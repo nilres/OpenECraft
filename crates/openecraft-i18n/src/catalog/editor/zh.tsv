@@ -106,6 +106,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	用于传递的模板文件；“新建 › 来自模板文件…”可从中新建项目
 A template of this name is replaced.	将替换同名模板。
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	模板设置新页的页类型、图框、标题栏、结构和描述，并放置其内容。
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	没有端子的端子排：向其添加备用端子，或用其标识放置端子
 A way through free air costs this many times the way in a duct or routing path	穿过自由空间的路径成本是线槽或布线路径中的这么多倍
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	工作区将导航器中的页和设备限定为项目的一部分。筛选：空 = 任意，* = 任意字符；A1 也包括 A1.2。
 AI agents on this computer (MCP)	此计算机上的 AI 智能体（MCP）
@@ -121,6 +122,7 @@ Active	激活
 Actuators on the door	柜门上的操作元件
 Add a command	添加命令
 Add a level	添加层级
+Add a spare terminal	添加备用端子
 Add a target language to translate the project texts.	添加目标语言以翻译项目文本。
 Add an AI service	添加 AI 服务
 Add control point	添加控制点
@@ -370,7 +372,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	对话
 Check	检查
 Check ({} errors)	检查（{} 个错误）
+Check again	重新检查
 Check all	全部勾选
+Check cancelled: the results shown are those of an earlier state	检查已取消：显示的结果属于较早的状态
 Check for updates	检查更新
 Check in project as new version of {}	将项目签入为 {} 的新版本
 Check in to Vault	签入到 Vault
@@ -380,6 +384,7 @@ Check scheme (JSON)	检查方案 (JSON)
 Check scheme taken over	已采用检查方案
 Check settings: checks, message levels, accepted messages	检查设置：检查、消息级别、已接受的消息
 Check settings…	检查设置…
+Check the project as it is now	按当前状态检查项目
 Checked in {} as version {}	已将 {} 签入为版本 {}
 Checked out	已签出
 Checklist	检查清单
@@ -1360,6 +1365,7 @@ Main working window	主工作窗口
 Make the selected elements of this project equal to the compared ones	使此项目中的所选元素与比较对象一致
 Maker	制造商
 Makes the current page content of the option	将当前页设为该选项的内容
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	在深色主题中使界面文字更浅，在浅色主题中使其更深
 Manage plugins	管理插件
 Management	管理
 Manufacturer's coordination tables	制造商配合表
@@ -1526,6 +1532,8 @@ New sub-page	新建子页
 New subsection	新建子分节
 New swing frame	新建旋转框架
 New tag for {}	{} 的新标识符
+New terminal strip	新建端子排
+New terminal strip…	新建端子排…
 New token	新令牌
 New zone	新建安装区
 New, empty placement scheme	新的空放置方案
@@ -1611,6 +1619,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not found: {}	未找到：{}
 Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
 Not in the project parts – synchronize in parts management	不在项目部件中 – 请在部件管理中同步
+Not known until the project is checked again	在再次检查项目之前未知
 Not led through its control points: see the messages	未经过其控制点：请查看消息
 Not on a wire	不在导线上
 Not placed	未放置
@@ -2128,6 +2137,7 @@ Restart and update	重新启动并更新
 Restore	恢复
 Restore down	向下还原
 Resulting: {} · {} · {} · {} m	结果：{} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	较早状态的结果：自上次检查以来项目已更改
 Results of the project check	项目检查的结果
 Retry connection	重试连接
 Return path	回线
@@ -2440,6 +2450,7 @@ Source language	源语言
 Space	空格键
 Space behind the door that devices must keep free (door-mounted devices, handles)	柜门后方设备必须保持空出的空间（柜门安装设备、把手）
 Space kept free of routes, or for one class only: click two corners	不允许布线或仅供一个类别使用的空间：单击两个角点
+Spare terminal {} added to {}	备用端子 {} 已添加到 {}
 Spare terminals	备用端子
 Special text	特殊文本
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊文本：绘制页时将填入项目和页属性，例如 {page} 或 {prop:Name}
@@ -2471,6 +2482,7 @@ Still reported	仍在报告
 Stock length	库存长度
 Stop placing for this device	停止为此设备放置
 Stop request	停止请求
+Stop the check at once; the results shown stay those of an earlier state until the next change	立即停止检查；在下次更改之前，显示的结果仍属于较早的状态
 Stopped after {} requests to the model. Send a message to go on.	向模型发出 {} 个请求后已停止。发送消息以继续。
 Stratification (factor c)	温度分层（系数 c）
 Strings	组串
@@ -2564,6 +2576,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	各条件以 ';' 分隔：键=值（等于）、键~文本（包含）或任意位置出现的文本
 Test connection	测试连接
 Test joints	测试接头
+Text contrast	文字对比度
 Text offset	文本偏移
 Text size	文本大小
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal 仅支持搜索和读取部件：请打开“数据门户”窗口以添加其部件。
@@ -2632,6 +2645,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	宏库没有页宏（宏 › 将页另存为宏…）。
 The macro {} is not a page macro	宏 {} 不是页宏
 The main project is closed: nothing can be copied into it.	主项目已关闭：无法向其中复制任何内容。
+The messages are those of an earlier state: check the project again before exporting them	这些消息属于较早的状态：导出前请重新检查项目
 The messages of the project check go along with the request	项目检查的消息随请求一起发送
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	视图中心在页面上的位置（mm，从绘图区左上角起算）；否则在其他视图旁边
 The model declined the request.	模型拒绝了请求。
@@ -2688,6 +2702,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	{} 的项
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
 The project folder has a new project ID	项目文件夹已有新的项目 ID
 The project has no reference drawings	项目没有参考图纸
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	项目在后台进行分析和检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，需要分析的视图在分析完成之前保持为空。
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	项目在页面旁的 worker 中检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，指向某个位置的消息在项目再次检查之前会被隐藏。
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。

@@ -449,7 +449,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "params", "report_queries", "simulation", "table"]),
     ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
-    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "xlsx"]),
+    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
@@ -473,12 +473,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("kbl", &["analysis", "harness", "model", "netlist", "parts", "plugs", "production", "routing3d", "xml", "zip"]),
     ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
     ("wire_machines", &["analysis", "harness_export", "model", "xml"]),
-    ("aml", &["devdesc", "model", "netlist", "parts", "plc", "plc_hw", "xml"]),
+    ("aml", &["devdesc", "interchange", "model", "netlist", "parts", "plc", "plc_hw", "xml"]),
     ("kicad", &["analysis", "device_boxes", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_image", &["geom", "graphics", "model", "symbols", "symlib"]),
     ("freecad", &["export3d", "model", "panel", "xml", "zip"]),
     ("solidcraft", &["zip"]),
-    ("integration", &["analysis", "cross_select", "freecad", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
+    ("integration", &["analysis", "cross_select", "freecad", "interchange", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),

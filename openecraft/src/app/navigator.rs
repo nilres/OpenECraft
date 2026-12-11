@@ -1,6 +1,15 @@
 use super::*;
 pub(crate) use openecraft_panes::app::navigator::*;
 
+/// The icon of a page in the page list: a schematic page drawn, the others as a character.
+pub(super) fn page_icon(kind: PageKind) -> egui::Atom<'static> {
+    if kind == PageKind::Schematic {
+        egui::Atom::paint(egui::Vec2::splat(16.0), |ui, args| icons::paint(ui.painter(), args.rect, Icon::SchematicPage, args.fallback_text_color))
+    } else {
+        egui::Atom::from(openecraft_view::page_icon(kind))
+    }
+}
+
 impl App {
     #[allow(clippy::too_many_lines)]
     /// One navigator tab (a docked pane), with the work area chooser above it.
@@ -45,9 +54,7 @@ impl App {
                         });
                         probe.below(strip);
                     } else {
-                        for i in shown {
-                            action = std::mem::replace(&mut action, PageAction::None).or(self.page_row(ui, i, &mut probe));
-                        }
+                        action = self.page_rows(ui, &shown, &mut probe);
                         probe.below(None);
                     }
                     if let Some(a) = self.page_drop(ui, &probe) {
@@ -227,9 +234,7 @@ impl App {
         let title = if g.designation.is_empty() { tr("(no structure)").to_string() } else { openecraft_view::group_title(&self.session.prj, g) };
         let mut action = PageAction::None;
         egui::CollapsingHeader::new(title).id_salt(("ptree", g.designation.as_str())).default_open(true).show(ui, |ui| {
-            for &i in &g.pages {
-                action = std::mem::replace(&mut action, PageAction::None).or(self.page_row(ui, i, probe));
-            }
+            action = std::mem::replace(&mut action, PageAction::None).or(self.page_rows(ui, &g.pages, probe));
             for child in &g.children {
                 action = std::mem::replace(&mut action, PageAction::None).or(self.page_group(ui, child, probe));
             }
@@ -237,22 +242,59 @@ impl App {
         action
     }
 
+    /// The rows of the pages `shown`; those of the panel layout under Panel layout, by
+    /// panel.
+    pub(super) fn page_rows(&self, ui: &mut egui::Ui, shown: &[usize], probe: &mut page_dnd::Probe) -> PageAction {
+        let prj = &self.session.prj;
+        let here = |pages: &[usize]| self.scroll_nav && pages.contains(&self.session.page);
+        let mut action = PageAction::None;
+        for row in openecraft_view::page_rows(prj, shown) {
+            let panels = match row {
+                openecraft_view::PageRow::Page(i) => {
+                    action = action.or(self.page_row(ui, i, probe));
+                    continue;
+                }
+                openecraft_view::PageRow::Panels(panels) => panels,
+            };
+            let first = prj.pages[panels[0].pages[0]].id;
+            let open = panels.iter().any(|p| here(&p.pages)).then_some(true);
+            let group = egui::CollapsingHeader::new(tr("Panel layout")).id_salt(("panel_pages", first)).default_open(true).open(open).show(ui, |ui| {
+                let mut action = PageAction::None;
+                for panel in &panels {
+                    let title = openecraft_view::panel_title(prj, panel.enclosure);
+                    let header = egui::CollapsingHeader::new(title).id_salt(("panel_pages", first, panel.enclosure)).default_open(true).open(here(&panel.pages).then_some(true)).show(ui, |ui| {
+                        let mut action = PageAction::None;
+                        for &i in &panel.pages {
+                            action = action.or(self.page_row(ui, i, probe));
+                        }
+                        action
+                    });
+                    probe.over(header.header_response.rect);
+                    action = action.or(header.body_returned.unwrap_or(PageAction::None));
+                }
+                action
+            });
+            probe.over(group.header_response.rect);
+            action = action.or(group.body_returned.unwrap_or(PageAction::None));
+        }
+        action
+    }
+
     /// One page of the page list; it is dragged to move it between pages or onto a
     /// section.
     pub(super) fn page_row(&self, ui: &mut egui::Ui, i: usize, probe: &mut page_dnd::Probe) -> PageAction {
         let pg = &self.session.prj.pages[i];
-        let icon = openecraft_view::page_icon(pg.kind);
         let mut text = egui::text::LayoutJob::default();
         let dragged = probe.dragged == Some(page_dnd::Dragged::Page(i));
         let color = if dragged { ui.visuals().weak_text_color() } else { ui.visuals().text_color() };
         let style = egui::TextFormat { color, ..Default::default() };
         let name = if self.page_tree { pg.name.clone() } else { structure::page_full_name(pg) };
-        text.append(&format!("{icon} {name}   {}", pg.description), 0.0, style.clone());
+        text.append(&format!("{name}   {}", pg.description), 0.0, style.clone());
         if let Some((mark, color)) = self.page_lock_mark(pg.id) {
             text.append(&mark, 8.0, egui::TextFormat { color, ..style });
         }
         let sectioned = !self.session.prj.sections.is_empty();
-        let mut r = ui.selectable_label(i == self.session.page, text);
+        let mut r = ui.add(egui::Button::selectable(i == self.session.page, (page_icon(pg.kind), text)));
         if probe.enabled {
             r = r.interact(egui::Sense::drag());
             r.dnd_set_drag_payload(page_dnd::Dragged::Page(i));
@@ -431,6 +473,8 @@ impl App {
     /// the plug parts): a click shows a placed one, spare ones are dragged into the page.
     fn strips_tab(&mut self, ui: &mut egui::Ui) {
         use openecraft_core::strips::{self, ElementKind};
+        let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
+        let (mut new_strip, mut spare) = (false, None);
         let prj = &self.session.prj;
         let mut jump = None;
         let mut start: Option<crate::editor::PlacePayload> = None;
@@ -447,7 +491,10 @@ impl App {
             .clicked()
         };
         egui::ScrollArea::vertical().id_salt("strips_nav").auto_shrink([false, false]).show(ui, |ui| {
-            ui.label(RichText::new(tr("Terminal strips")).strong());
+            ui.horizontal(|ui| {
+                ui.label(RichText::new(tr("Terminal strips")).strong());
+                new_strip = ui.add_enabled_ui(can_add, |ui| icons::button(ui, Icon::Plus, tr("New terminal strip…"))).inner.clicked();
+            });
             let tags = strips::strip_tags(prj);
             if tags.is_empty() {
                 ui.weak(tr("(no entries)"));
@@ -455,7 +502,7 @@ impl App {
             for tag in &tags {
                 let layout = strips::strip_layout(prj, tag);
                 let n = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_))).count();
-                egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({n})")).monospace()).id_salt(("strip_nav", tag)).show(ui, |ui| {
+                let header = egui::CollapsingHeader::new(RichText::new(format!("{tag}  ({n})")).monospace()).id_salt(("strip_nav", tag)).show(ui, |ui| {
                     for e in &layout {
                         match &e.kind {
                             ElementKind::Terminal(label) => {
@@ -480,6 +527,12 @@ impl App {
                             }
                             _ => {}
                         }
+                    }
+                });
+                header.header_response.context_menu(|ui| {
+                    if ui.add_enabled(can_add, egui::Button::new(tr("Add a spare terminal"))).clicked() {
+                        spare = Some(tag.clone());
+                        ui.close();
                     }
                 });
             }
@@ -514,6 +567,12 @@ impl App {
         });
         if let Some((page, id)) = jump {
             self.goto(page, id);
+        }
+        if new_strip {
+            self.run(&ui.ctx().clone(), Cmd::NewTerminalStrip);
+        }
+        if let Some(tag) = spare {
+            self.add_spare_terminal(&ui.ctx().clone(), &tag);
         }
         if let Some(pl) = start {
             self.editor.set_tool(Tool::Place(pl.symbol));

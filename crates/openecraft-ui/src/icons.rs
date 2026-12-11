@@ -15,6 +15,7 @@ use egui::{pos2, vec2, Color32, Id, Mesh, Painter, Pos2, Rect, Response, Sense, 
 pub enum Icon {
     File,
     FileNew,
+    SchematicPage,
     FolderOpen,
     Save,
     SaveAs,
@@ -201,8 +202,8 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 184] = [
-        Icon::File, Icon::FileNew, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
+    pub const ALL: [Icon; 185] = [
+        Icon::File, Icon::FileNew, Icon::SchematicPage, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
         Icon::SelectAll, Icon::PageProperties, Icon::Renumber, Icon::Previous, Icon::Next, Icon::Report, Icon::Table, Icon::Symbol,
@@ -248,6 +249,7 @@ impl Icon {
         match self {
             Icon::File => "P 4 1.5 10 1.5 13 4.5 13 14.5 4 14.5 ; M 10 1.5 10 4.5 13 4.5",
             Icon::FileNew => "P 3 1.5 9 1.5 12 4.5 12 9 ; M 12 9 12 14.5 3 14.5 3 1.5 ; M 9 1.5 9 4.5 12 4.5 ; M 7.5 7 7.5 12 ; M 5 9.5 10 9.5",
+            Icon::SchematicPage => "P 3 1.5 10 1.5 13 4.5 13 14.5 3 14.5 ; M 10 1.5 10 4.5 13 4.5 ; M 8 4.5 8 7 ; M 8 10.5 5.5 7.3 ; M 8 10.5 8 13",
             Icon::FolderOpen => "P 1.5 3 6 3 7.5 4.5 14.5 4.5 14.5 13.5 1.5 13.5 ; M 1.5 7 14.5 7",
             Icon::Save => "P 2 2 12 2 14 4 14 14 2 14 ; R 5 2 6 4 ; R 4.5 9 7 5",
             Icon::SaveAs => "M 9 14 2 14 2 2 11 2 13 4 13 7 ; R 4.5 2 5 3.5 ; M 4.5 14 4.5 9 9 9 ; P 9.5 15 10 12.5 14 8.5 15.5 10 11.5 14",

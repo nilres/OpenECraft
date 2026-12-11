@@ -82,3 +82,29 @@ fn pages_of_report_kinds_are_added() {
     assert_eq!(prj.pages.len(), pages + 1);
     assert!(run("add_page", Some(&mut prj), json!({ "kind": "bogus" }), &mut NoFiles).unwrap_err().starts_with("Unknown page type: bogus"));
 }
+
+#[test]
+fn an_export_profile_gives_the_export_its_language_parameters_and_characters() {
+    let mut prj = demo_project();
+    let net = openecraft_core::netlist::Netlist::build(&prj, true);
+    let first = openecraft_core::plc::points(&prj, &net).remove(0);
+    assert!(openecraft_core::plc::edit_point(&mut prj, &first, &first.address, "Motor_running", &first.function_text).unwrap());
+    let plain = run("export", Some(&mut prj), json!({ "format": "plc_table" }), &mut NoFiles).unwrap();
+    let plain = plain.as_str().map(str::to_string).unwrap_or_else(|| plain["content"].as_str().unwrap().to_string());
+    let longest = plain.lines().skip(1).map(|l| l.split(';').next().unwrap().len()).max().unwrap();
+    assert!(longest > 4, "{plain}");
+    let charset = openecraft_core::charset::Charset { max_len: Some(4), ..openecraft_core::plc::identifier() };
+    let profile = openecraft_core::model::integration::ExportProfile { name: "Short".into(), exporter: "plc_table".into(), charset: Some(charset), ..Default::default() };
+    openecraft_core::interchange::put_profile(&mut prj, profile).unwrap();
+    let short = run("export", Some(&mut prj), json!({ "profile": "Short" }), &mut NoFiles).unwrap();
+    assert!(short["content"].as_str().unwrap().lines().skip(1).all(|l| l.split(';').next().unwrap().chars().count() <= 4), "{short}");
+    assert!(!short["changed"].as_array().unwrap().is_empty(), "the names it cut are listed");
+    // The parameters given win over the profile's.
+    let svg = run("export", Some(&mut prj), json!({ "profile": "Short", "format": "svg", "page": "1" }), &mut NoFiles).unwrap();
+    assert!(svg.as_str().unwrap().contains("<svg"));
+    assert!(run("export", Some(&mut prj), json!({ "profile": "Long" }), &mut NoFiles).unwrap_err().contains("Long"));
+    assert!(run("export", Some(&mut prj), json!({}), &mut NoFiles).is_err(), "neither a format nor a profile");
+    let bad = openecraft_core::model::integration::ExportProfile { name: "Bad".into(), exporter: "svg".into(), options: [("colour".to_string(), "x".to_string())].into(), ..Default::default() };
+    openecraft_core::interchange::put_profile(&mut prj, bad).unwrap();
+    assert!(run("export", Some(&mut prj), json!({ "profile": "Bad", "page": "1" }), &mut NoFiles).unwrap_err().contains("colour"));
+}

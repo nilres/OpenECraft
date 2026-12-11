@@ -1392,7 +1392,6 @@ Pin terminal	Csapos saru
 Pipe	Csővezeték
 Piston diameter	Dugattyúátmérő
 Piston rod diameter	Dugattyúrúd-átmérő
-Placement	Elhelyezés
 Planned	Tervezett
 Plant	Létesítmény
 Plant number	Létesítményszám
@@ -1835,6 +1834,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Egyenesen
 Strain relief	Húzásmentesítő
 Stretched	Nyújtott
 Strip (mm)	Csupaszolás (mm)
+Strip {} already has {} spare terminals	A(z) {} sorkapocslécnek már {} tartalék sorkapcsa van
 Stripping from (mm)	Csupaszítás kezdete (mm)
 Stripping to (mm)	Csupaszítás vége (mm)
 Stroke	Löket

@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Ändhål från skenänden 
 End: device tag and connection point, e.g. -S1:14	Slut: apparatbeteckning och anslutningspunkt, t.ex. -S1:14
 Explain a page	Förklara en sida
 Explains the circuits and devices of a page	Förklarar kretsarna och apparaterna på en sida
-Export name as shown by list_exports	Exportnamn som det visas av list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporterar projektet i ett format från list_exports; binära format (dwg, jt) kräver en utdatafil
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Yta som planet är parallellt med: plate, left, right, rear, roof eller bottom (en svängram: plate)
 Face: plate, door, left, right, rear, roof or bottom	Yta: plate, door, left, right, rear, roof eller bottom
@@ -697,7 +696,6 @@ No safety function {}	Ingen säkerhetsfunktion {}
 No source {}	Ingen källa {}
 No standard of the project has {} {}	Ingen standard i projektet har {} {}
 No standard size of {} holds the layout of {}	Ingen standardstorlek av {} rymmer layouten för {}
-No terminal strip {}	Ingen plintrad {}
 No text with id {}	Ingen text med ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	Inga tre ledare möts vid {} / {} mm: ange stammens riktning
 No transformer: set {} first	Ingen transformator: ange {} först
