@@ -8,10 +8,13 @@
 //! finds what the uses ask for, in the rooms and on the task areas, and the glare of the
 //! luminaires stays below its limit – at the observers of the office and at the assumed
 //! seats of the other rooms; the report *Lighting of the rooms* lists it and the installation plan of the
-//! level shows the luminaires.
+//! level shows the luminaires. When the mains fail, emergency units keep every second
+//! panel of the office and the downlights of the corridor alight: the office is an open
+//! area, and an escape route leads from it through its door and along the corridor to
+//! the entrance.
 
 use super::*;
-use crate::lighting::{arrange, furniture, glare};
+use crate::lighting::{arrange, emergency, furniture, glare};
 use crate::model::panel::{Opening, SitePlace};
 use crate::panel::{self, buildings as bld, EnclosureExt, Face};
 use crate::parts::photometry::{LuminousArea, Photometry};
@@ -28,6 +31,13 @@ const PANEL_POWER: f32 = 30.0;
 pub(super) const PANEL_BEAM: f32 = 2.0;
 /// How far in front of the middle of a desk its observer sits, mm.
 pub(super) const SEAT: f32 = 700.0;
+/// Luminous flux of the emergency units, lm: of a panel of the office and of a
+/// downlight of the corridor.
+pub(super) const PANEL_UNIT: f32 = 300.0;
+pub(super) const DOWNLIGHT_UNIT: f32 = 150.0;
+/// Where the escape route begins: in front of the desks (floor plan of the office, mm).
+/// It turns to the door of the office and follows the corridor to the entrance.
+pub(super) const ROUTE_START: [f32; 2] = [4500.0, 4700.0];
 
 /// A room of the example.
 pub(super) struct Room {
@@ -98,7 +108,11 @@ pub(super) fn project() -> Project {
         e.lighting.usage = room.usage.into();
         z += room.size.1 + 2.0 * e.wall();
         let places = arrange::places(&prj.layout.enclosures[ri], room.field.0, room.field.1);
-        arrange::put(&mut prj, ri, room.luminaire, &places).expect("office lighting");
+        // The luminaires are devices of their room: +OF1-EA1 …
+        let code = crate::installation::code(&prj, crate::installation::Kind::Light);
+        for (n, item) in arrange::put(&mut prj, ri, room.luminaire, &places).expect("office lighting").into_iter().enumerate() {
+            crate::installation::name_item(&mut prj, item, &format!("{}-{}{}", room.name, code, n + 1)).expect("office lighting");
+        }
     }
     // Walls: 0 rear, 1 right, 2 front, 3 left. Windows in the outer walls of the
     // offices, their doors to the corridor, the entrance at the corridor's end.
@@ -136,6 +150,27 @@ pub(super) fn project() -> Project {
     })
     .expect("office lighting");
     furniture::add_task_area(&mut prj, meeting, None, Some(table)).expect("office lighting");
+
+    // The emergency lighting: units in every second panel of the office, which people
+    // cross between the desks, and in the downlights of the corridor; the escape route
+    // from the office to the entrance.
+    prj.layout.enclosures[office].lighting.open_area = true;
+    let lights = |prj: &Project, ri: usize| crate::lighting::luminaires(prj, ri);
+    // Every second panel of the field, like the fields of a chessboard.
+    let (columns, rows) = (ROOMS[0].size.0 / ROOMS[0].field.0 as f32, ROOMS[0].size.1 / ROOMS[0].field.1 as f32);
+    for l in lights(&prj, office).into_iter().filter(|l| ((l.at[0] / columns) as usize + (l.at[1] / rows) as usize) % 2 == 1) {
+        emergency::set_unit(&mut prj, office, l.item, PANEL_UNIT).expect("office lighting");
+    }
+    for l in lights(&prj, corridor) {
+        emergency::set_unit(&mut prj, corridor, l.item, DOWNLIGHT_UNIT).expect("office lighting");
+    }
+    let door = emergency::first_line(&prj.layout.enclosures[office])[1];
+    let along = ROOMS[1].size.1 / 2.0;
+    let line: Vec<[f32; 2]> = [(office, ROUTE_START), (office, [door[0], ROUTE_START[1]]), (office, door), (corridor, [door[0], along]), (corridor, [ROOMS[1].size.0, along])]
+        .into_iter()
+        .map(|(ri, q)| emergency::in_building(&prj, ri, q).expect("office lighting"))
+        .collect();
+    emergency::add_route(&mut prj, level, line, None).expect("office lighting");
 
     let plan = crate::ops::add_page(&mut prj, PageKind::InstallationPlan(level), 1);
     prj.pages[plan].name = "2".into();

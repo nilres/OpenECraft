@@ -1,7 +1,8 @@
 //! The panes of the lighting area: the lighting view with the results of the rooms, which
 //! are calculated beside the window, the data of the room, luminaire, piece of furniture,
-//! task area or observer picked in it and the table of the rooms, their task areas and
-//! their observers with the values asked for and reached. A pane takes the session
+//! task area, observer or escape route picked in it and the table of the rooms, their
+//! task areas and their observers with the values asked for and reached, and below them
+//! the emergency lighting: escape routes, open areas, high-risk task areas. A pane takes the session
 //! and the state of the area; what it writes is a command of the plugin `lighting`.
 
 use crate::session::Session;
@@ -10,9 +11,10 @@ use openecraft_api::Plugins;
 use openecraft_canvas::lighting_ui::{Action, LightingUi, Picked};
 use openecraft_core::engine::Origin;
 use openecraft_core::lighting::arrange;
+use openecraft_core::lighting::emergency::{self, EscapeRoute, RouteResult};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
-use openecraft_core::lighting::report::Verdict;
+use openecraft_core::lighting::report::{self, EmergencyRow, Verdict};
 use openecraft_core::lighting::{self, Calculation, RoomLighting, Source};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -28,6 +30,8 @@ struct Placing {
     at: [f32; 2],
     suspension: f32,
     turn: f32,
+    /// Luminous flux of its emergency unit, lm; 0: none.
+    unit: f32,
 }
 
 /// Values of the data pane that are not in the project yet (a field is being dragged).
@@ -43,6 +47,8 @@ enum Edit {
     TaskArea(u64, TaskArea),
     /// An observer by its id.
     Observer(u64, Observer),
+    /// An escape route by its id.
+    Route(u64, EscapeRoute),
 }
 
 /// What the list of what stands in a room was asked for.
@@ -72,8 +78,14 @@ struct FieldChoice {
 pub struct LightingPanes {
     pub view: LightingUi,
     pub results: Results,
-    /// The history revision the results were asked for.
-    rev: Option<u64>,
+    /// The rooms in emergency operation: those the emergency lighting is asked of, and
+    /// all rooms shown while the view shows the emergency lighting.
+    pub emergency: Results,
+    /// The escape routes with their light in emergency operation.
+    pub routes: Vec<RouteResult>,
+    /// The history revision the results were asked for, and whether the view showed the
+    /// emergency lighting then.
+    rev: Option<(u64, bool)>,
     edit: Option<Edit>,
     field: FieldChoice,
 }
@@ -82,14 +94,21 @@ impl LightingPanes {
     /// Has every room calculated whose result is not of its present state, and takes the
     /// results that are ready.
     pub fn refresh(&mut self, session: &Session, ctx: &egui::Context) {
-        let rev = session.history.rev;
+        let rev = (session.history.rev, self.view.show.emergency);
         if self.rev == Some(rev) {
             self.results.poll();
+            self.emergency.poll();
             return;
         }
-        let rooms = panel::rooms(&session.prj.layout);
-        self.results.keep(&rooms.iter().map(|&ri| session.prj.layout.enclosures[ri].id).collect());
-        self.results.update(Some(&crate::jobs::runner(ctx)), &session.prj, &rooms);
+        let prj: &Project = &session.prj;
+        let rooms = panel::rooms(&prj.layout);
+        let ids = |rooms: &[usize]| rooms.iter().map(|&ri| prj.layout.enclosures[ri].id).collect();
+        self.results.keep(&ids(&rooms));
+        self.results.update(Some(&crate::jobs::runner(ctx)), prj, &rooms);
+        let failed = if self.view.show.emergency { rooms } else { emergency::rooms(prj) };
+        self.emergency.keep(&ids(&failed));
+        self.emergency.update_emergency(Some(&crate::jobs::runner(ctx)), prj, &failed);
+        self.routes = emergency::routes(prj);
         self.rev = Some(rev);
     }
 
@@ -151,12 +170,12 @@ impl LightingPanes {
 
     /// A room or something in a room is picked: furniture and task areas go into that room.
     pub fn can_furnish(&self) -> bool {
-        self.view.picked.is_some()
+        self.view.picked.and_then(Picked::room).is_some()
     }
 
     /// The room picked, or that of what is picked: its id and name.
     fn furnished(&self, session: &Session) -> Result<(u64, String), String> {
-        let room = self.view.picked.map(Picked::room).and_then(|id| Some((id, room_index(&session.prj, id)?)));
+        let room = self.view.picked.and_then(Picked::room).and_then(|id| Some((id, room_index(&session.prj, id)?)));
         room.map(|(id, ri)| (id, session.prj.layout.enclosures[ri].name.clone())).ok_or_else(|| tr("Pick a room in the lighting view first").to_string())
     }
 
@@ -210,24 +229,41 @@ impl LightingPanes {
         }
     }
 
-    /// A piece of furniture, a task area or an observer is picked: Delete takes it out
-    /// of its room.
+    /// Adds an escape route to the level of the room picked – from the middle of the
+    /// room to its door – and picks it: its points are dragged from there. Gives the
+    /// message of a command that failed.
+    pub fn add_escape_route(&mut self, session: &mut Session, plugins: &Plugins) -> Option<String> {
+        let added = self.furnished(session).and_then(|(_, name)| run(session, plugins, "add_escape_route", json!({ "room": name })));
+        match added {
+            Ok(out) => {
+                if let Some(id) = out["id"].as_u64() {
+                    self.view.show_route(&session.prj, id);
+                }
+                None
+            }
+            Err(e) => Some(e),
+        }
+    }
+
+    /// A piece of furniture, a task area, an observer or an escape route is picked:
+    /// Delete takes it out of its room or off its level.
     pub fn can_delete(&self) -> bool {
-        matches!(self.view.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..) | Picked::Observer(..)))
+        matches!(self.view.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..) | Picked::Observer(..) | Picked::Route(..)))
     }
 
     /// Takes the piece of furniture, the task area or the observer picked out of its
     /// room and picks the room. Gives the message of a command that failed.
     pub fn delete_picked(&mut self, session: &mut Session, plugins: &Plugins) -> Option<String> {
         let (command, room, id) = match self.view.picked {
-            Some(Picked::Furniture(room, id)) => ("delete_furniture", room, id),
-            Some(Picked::TaskArea(room, id)) => ("delete_task_area", room, id),
-            Some(Picked::Observer(room, id)) => ("delete_observer", room, id),
+            Some(Picked::Furniture(room, id)) => ("delete_furniture", Some(room), id),
+            Some(Picked::TaskArea(room, id)) => ("delete_task_area", Some(room), id),
+            Some(Picked::Observer(room, id)) => ("delete_observer", Some(room), id),
+            Some(Picked::Route(_, id)) => ("delete_escape_route", None, id),
             _ => return None,
         };
         let error = run(session, plugins, command, json!({ "id": id })).err();
         if error.is_none() {
-            self.view.picked = Some(Picked::Room(room));
+            self.view.picked = room.map(Picked::Room);
             self.edit = None;
         }
         error
@@ -235,17 +271,19 @@ impl LightingPanes {
 
     /// Stops the running calculations, or starts those again that were stopped.
     pub fn toggle_calculation(&mut self) {
-        if self.results.running() > 0 {
+        if self.results.running() + self.emergency.running() > 0 {
             self.results.stop();
+            self.emergency.stop();
         } else {
             self.results.restart();
+            self.emergency.restart();
             self.rev = None;
         }
     }
 
     /// Every room is calculated or being calculated: none waits for Calculate.
     pub fn calculating(&self) -> bool {
-        !self.results.stopped()
+        !self.results.stopped() && !self.emergency.stopped()
     }
 
     /// Another project: nothing of the one before is left.
@@ -271,9 +309,11 @@ fn room_index(prj: &Project, id: u64) -> Option<usize> {
     prj.layout.enclosures.iter().position(|e| e.id == id && e.is_room())
 }
 
-/// The rooms the view shows that have a result, each with it.
+/// The rooms the view shows that have a result, each with it: that of the emergency
+/// lighting while the view shows it.
 fn shown_rooms(prj: &Project, st: &LightingPanes) -> Vec<(usize, Shown)> {
-    st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, st.results.get(prj.layout.enclosures[ri].id)?))).collect()
+    let results = if st.view.show.emergency { &st.emergency } else { &st.results };
+    st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, results.get(prj.layout.enclosures[ri].id)?))).collect()
 }
 
 /// The lighting view of the level chosen. Gives the message of a command that failed.
@@ -283,8 +323,10 @@ pub fn lighting_view_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
     st.view.settle(prj);
     let shown = shown_rooms(prj, st);
     let maps: Vec<RoomMap> = shown.iter().map(|(ri, s)| RoomMap { room: *ri, result: &s.result, current: s.current }).collect();
-    let (command, key, id, x, z) = match st.view.show(ui, prj, &maps)? {
+    let (command, key, id, x, z) = match st.view.show(ui, prj, &maps, &st.routes)? {
         Action::Delete => return st.delete_picked(session, plugins),
+        Action::MoveRoutePoint { id, index, x, z } => return run(session, plugins, "set_escape_route", json!({ "id": id, "point": index + 1, "x": number(x.round()), "z": number(z.round()) })).err(),
+        Action::AddRoutePoint { id, after, x, z } => return run(session, plugins, "set_escape_route", json!({ "id": id, "insert": after + 1, "x": number(x.round()), "z": number(z.round()) })).err(),
         Action::Move { item, x, z } => ("set_luminaire", "item", item, x, z),
         Action::MoveFurniture { id, x, z } => ("set_furniture", "id", id, x, z),
         Action::MoveTaskArea { id, x, z } => ("set_task_area", "id", id, x, z),
@@ -352,6 +394,7 @@ pub fn lighting_data_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
         Some(Picked::Furniture(room, id)) => error = furniture_data(session, plugins, st, ui, room, id),
         Some(Picked::TaskArea(room, id)) => error = task_data(session, plugins, st, ui, room, id),
         Some(Picked::Observer(room, id)) => error = observer_data(session, plugins, st, ui, room, id),
+        Some(Picked::Route(_, id)) => error = route_data(session, plugins, st, ui, id),
     });
     error
 }
@@ -403,6 +446,9 @@ fn room_form(ui: &mut egui::Ui, l: &mut RoomLighting, height: f32) {
         ui.label(tr("Distance of the points"));
         field(ui, &mut l.grid, 0.0..=10_000.0, 10.0, 0, " mm").on_hover_text(tr("0: by the size of the room"));
         ui.end_row();
+        ui.label(tr("Emergency lighting"));
+        ui.checkbox(&mut l.open_area, tr(emergency::OPEN.name)).on_hover_text(tr("People cross the room without a marked route: its floor less a border of 500 mm has to keep 0.5 lx in emergency operation"));
+        ui.end_row();
     });
 }
 
@@ -428,7 +474,61 @@ fn room_args(room: &str, now: &RoomLighting, l: &RoomLighting) -> Value {
     for (key, _, to) in numbers.into_iter().filter(|(_, from, to)| from != to) {
         args.insert(key.into(), number(to));
     }
+    if l.open_area != now.open_area {
+        args.insert("open_area".into(), json!(l.open_area));
+    }
     Value::Object(args)
+}
+
+/// What a row of the emergency lighting says in its last column, and in which colour.
+fn verdict_text(verdict: Verdict) -> (&'static str, Option<egui::Color32>) {
+    let colour = match verdict {
+        Verdict::NoLight => Some(crate::style::warning()),
+        Verdict::NothingRequired => None,
+        Verdict::Reached => Some(crate::style::ok()),
+        Verdict::NotReached => Some(crate::style::error()),
+    };
+    (tr(verdict.text()), colour)
+}
+
+/// The rows of the emergency lighting below a form: what each asks for and gets.
+fn emergency_figures(ui: &mut egui::Ui, salt: &str, rows: &[EmergencyRow]) {
+    for (i, r) in rows.iter().enumerate() {
+        ui.strong(tr_fmt!("{} in emergency operation", r.kind));
+        egui::Grid::new((salt, i)).num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+            row(ui, tr("Required"), r.required.clone());
+            if !r.average.is_empty() {
+                row(ui, tr("Average illuminance"), tr_fmt!("{} lx", r.average));
+            }
+            row(ui, tr("Smallest illuminance"), tr_fmt!("{} lx", r.smallest));
+            if !r.evenness.is_empty() {
+                row(ui, tr("Evenness"), r.evenness.clone());
+            }
+        });
+        let (text, colour) = verdict_text(r.verdict);
+        ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
+    }
+}
+
+/// The emergency lighting of a room below its figures: as an open area.
+fn room_emergency(ui: &mut egui::Ui, e: &panel::Enclosure, shown: Option<Shown>) {
+    if !e.lighting.open_area {
+        return;
+    }
+    ui.separator();
+    match shown.filter(|s| s.current) {
+        Some(s) => {
+            emergency_figures(ui, "lighting_room_emergency", &[report::open_row(e, &s.result)]);
+            row_text(ui, tr_fmt!("Luminaires that shine in emergency operation: {}", s.result.lights));
+        }
+        None => {
+            ui.label(RichText::new(tr("Calculating …")).weak());
+        }
+    }
+}
+
+fn row_text(ui: &mut egui::Ui, text: String) {
+    ui.label(RichText::new(text).weak());
 }
 
 fn row(ui: &mut egui::Ui, name: &str, value: String) {
@@ -507,6 +607,7 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     room_form(ui, &mut l, e.height);
     ui.separator();
     room_result(ui, &now, st.results.get(id));
+    room_emergency(ui, e, st.emergency.get(id));
     ui.separator();
     let ask = contents(ui, &things);
     ui.separator();
@@ -702,6 +803,9 @@ fn task_form(ui: &mut egui::Ui, t: &mut TaskArea, height: f32) -> bool {
         ui.label(tr("Required uniformity"));
         field(ui, &mut t.uniformity, 0.0..=1.0, 0.01, 2, "").on_hover_text(of_use);
         ui.end_row();
+        ui.label(tr("Emergency lighting"));
+        ui.checkbox(&mut t.high_risk, tr(emergency::RISK.name)).on_hover_text(tr("Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation"));
+        ui.end_row();
     });
     typing
 }
@@ -723,6 +827,9 @@ fn task_args(now: &TaskArea, t: &TaskArea) -> Value {
     let numbers = [("angle", now.angle, t.angle), ("width", now.width, t.width), ("depth", now.depth, t.depth), ("height", now.height, t.height), ("required", now.required, t.required), ("uniformity", now.uniformity, t.uniformity)];
     for (key, _, to) in numbers.into_iter().filter(|(_, from, to)| from != to) {
         args.insert(key.into(), number(to));
+    }
+    if t.high_risk != now.high_risk {
+        args.insert("high_risk".into(), json!(t.high_risk));
     }
     Value::Object(args)
 }
@@ -776,6 +883,18 @@ fn task_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     let typing = task_form(ui, &mut t, e.height);
     ui.separator();
     task_result(ui, st.results.get(room), id);
+    if now.high_risk {
+        ui.separator();
+        match st.emergency.get(room).filter(|s| s.current) {
+            Some(s) => {
+                let rows: Vec<EmergencyRow> = s.result.tasks.iter().zip(report::risk_rows(e, &s.result)).filter(|(t, _)| t.id == id).map(|(_, r)| r).collect();
+                emergency_figures(ui, "lighting_task_emergency", &rows);
+            }
+            None => {
+                ui.label(RichText::new(tr("Calculating …")).weak());
+            }
+        }
+    }
     ui.separator();
     let delete = ui.button(tr("Delete")).clicked();
     st.edit = (t != now).then(|| Edit::TaskArea(id, t.clone()));
@@ -961,6 +1080,18 @@ fn luminaire_form(ui: &mut egui::Ui, v: &mut Placing, lum: &lighting::Luminaire,
         if lum.power > 0.0 {
             row(ui, tr("Power"), format!("{:.0} W", lum.power));
         }
+        ui.label(tr("In emergency operation"));
+        ui.label(match (lum.emergency > 0.0, lum.standby) {
+            (true, true) => tr_fmt!("{} lm, an emergency luminaire: dark while the mains are there", format!("{:.0}", lum.emergency)),
+            (true, false) => tr_fmt!("{} lm", format!("{:.0}", lum.emergency)),
+            (false, _) => tr("Dark").to_string(),
+        });
+        ui.end_row();
+        if lum.flux > 0.0 {
+            ui.label(tr("Emergency unit"));
+            field(ui, &mut v.unit, 0.0..=lum.flux, 10.0, 0, " lm").on_hover_text(tr("Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says"));
+            ui.end_row();
+        }
     });
 }
 
@@ -968,7 +1099,7 @@ fn luminaire_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPan
     let prj: &Project = &session.prj;
     let ri = room_index(prj, room)?;
     let lum = lighting::luminaires(prj, ri).into_iter().find(|l| l.item == item)?;
-    let now = Placing { at: lum.at, suspension: lum.suspension.unwrap_or(0.0), turn: lum.turn };
+    let now = Placing { at: lum.at, suspension: lum.suspension.unwrap_or(0.0), turn: lum.turn, unit: emergency::unit(&prj.layout.enclosures[ri], item).unwrap_or(0.0) };
     let mut v = match &st.edit {
         Some(Edit::Luminaire(i, v)) if *i == item => *v,
         _ => now,
@@ -993,7 +1124,130 @@ fn luminaire_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPan
     if v.turn != now.turn {
         args.insert("turn".into(), number(v.turn));
     }
+    if v.unit != now.unit {
+        args.insert("emergency".into(), number(v.unit));
+    }
     run(session, plugins, "set_luminaire", Value::Object(args)).err()
+}
+
+/// The form of an escape route; true while its name is typed.
+fn route_form(ui: &mut egui::Ui, r: &mut EscapeRoute) -> bool {
+    let mut typing = false;
+    egui::Grid::new("lighting_route").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        typing = name_field(ui, &mut r.name);
+        ui.label(tr("Width"));
+        field(ui, &mut r.width, emergency::NARROWEST..=emergency::WIDEST, 10.0, 0, " mm").on_hover_text(tr("Its middle band is half as wide; a wider route is an open area or several routes"));
+        ui.end_row();
+    });
+    ui.strong(tr("Points of the centre line"));
+    ui.label(RichText::new(tr("From the start to the exit, in the floor plan of the building; in the lighting view they are dragged, a double click on the route adds one")).weak());
+    let mut gone = None;
+    let several = r.points.len() > 2;
+    egui::Grid::new("lighting_route_points").num_columns(3).spacing([10.0, 4.0]).show(ui, |ui| {
+        for (k, q) in r.points.iter_mut().enumerate() {
+            ui.label((k + 1).to_string());
+            ui.horizontal(|ui| {
+                ui.add(egui::DragValue::new(&mut q[0]).speed(10.0).max_decimals(0).update_while_editing(false).prefix("x ").suffix(" mm"));
+                ui.add(egui::DragValue::new(&mut q[1]).speed(10.0).max_decimals(0).update_while_editing(false).prefix("z ").suffix(" mm"));
+            });
+            if ui.add_enabled(several, egui::Button::new(tr("Remove")).small()).on_hover_text(tr("Takes the point out of the route")).clicked() {
+                gone = Some(k);
+            }
+            ui.end_row();
+        }
+    });
+    if let Some(k) = gone {
+        r.points.remove(k);
+    }
+    if ui.button(tr("Add point")).on_hover_text(tr("Adds a point one metre beyond the exit: the new exit")).clicked() {
+        if let [.., a, b] = r.points[..] {
+            let len = (b[0] - a[0]).hypot(b[1] - a[1]).max(1.0);
+            r.points.push([b[0] + (b[0] - a[0]) / len * 1000.0, b[1] + (b[1] - a[1]) / len * 1000.0]);
+        }
+    }
+    typing
+}
+
+/// What `set_escape_route` is told to turn `now` into `r`.
+fn route_args(now: &EscapeRoute, r: &EscapeRoute) -> Value {
+    let mut args = Map::new();
+    args.insert("id".into(), json!(now.id));
+    if r.name != now.name {
+        args.insert("name".into(), json!(r.name));
+    }
+    if r.width != now.width {
+        args.insert("width".into(), number(r.width));
+    }
+    if r.points != now.points {
+        args.insert("points".into(), Value::Array(r.points.iter().map(|q| json!([number(q[0]), number(q[1])])).collect()));
+    }
+    Value::Object(args)
+}
+
+/// The figures of an escape route below its form.
+fn route_result(ui: &mut egui::Ui, r: Option<&RouteResult>) {
+    let Some(r) = r else {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+        return;
+    };
+    egui::Grid::new("lighting_route_result").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        row(ui, tr("Length"), format!("{:.1} m", r.length));
+        row(ui, tr("Required"), report::route_row(r).required);
+        ui.label(tr("Smallest illuminance")).on_hover_text(tr("On the centre line, straight from the luminaires that shine in emergency operation"));
+        ui.label(tr_fmt!("{} lx", emergency::written(r.minimum)));
+        ui.end_row();
+        row(ui, tr("Largest illuminance"), tr_fmt!("{} lx", emergency::written(r.maximum)));
+        if r.maximum > 0.0 {
+            row(ui, tr("Evenness"), emergency::written_ratio(r.ratio()));
+        }
+        ui.label(tr("Middle band")).on_hover_text(tr("The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for"));
+        ui.label(tr_fmt!("{} lx", emergency::written(r.band)));
+        ui.end_row();
+    });
+    let (text, colour) = verdict_text(report::route_row(r).verdict);
+    ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
+    let missing = |kind: emergency::PlaceKind| r.places.iter().filter(|p| p.kind == kind && !p.lit).count();
+    let within = f64::from(emergency::NEAR) / 1000.0;
+    if missing(emergency::PlaceKind::Exit) > 0 {
+        ui.label(RichText::new(tr_fmt!("No emergency luminaire within {} m of the exit", within)).color(crate::style::warning()));
+    }
+    for (kind, count) in [(emergency::PlaceKind::Bend, missing(emergency::PlaceKind::Bend)), (emergency::PlaceKind::Door, missing(emergency::PlaceKind::Door))] {
+        if count > 0 && kind == emergency::PlaceKind::Bend {
+            ui.label(RichText::new(tr_fmt!("Bends without an emergency luminaire within {} m: {}", within, count)).color(crate::style::warning()));
+        } else if count > 0 {
+            ui.label(RichText::new(tr_fmt!("Doors without an emergency luminaire within {} m: {}", within, count)).color(crate::style::warning()));
+        }
+    }
+    if r.gap > 1.0 {
+        ui.label(RichText::new(tr_fmt!("{} m of the route lie outside the rooms of its level or in furniture and are not calculated", format!("{:.1}", r.gap))).color(crate::style::warning()));
+    }
+}
+
+fn route_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui, id: u64) -> Option<String> {
+    let prj: &Project = &session.prj;
+    let (bi, li, index) = emergency::find_route(prj, id)?;
+    let (b, level) = (&prj.layout.buildings[bi], &prj.layout.buildings[bi].levels[li]);
+    let now = level.escape_routes[index].clone();
+    let mut r = match &st.edit {
+        Some(Edit::Route(i, r)) if *i == id => r.clone(),
+        _ => now.clone(),
+    };
+    ui.heading(emergency::route_name(&now, index));
+    ui.label(RichText::new(format!("{} {}", b.name, level.name)).weak());
+    let typing = route_form(ui, &mut r);
+    ui.separator();
+    route_result(ui, st.routes.iter().find(|x| x.id == id));
+    ui.separator();
+    let delete = ui.button(tr("Delete")).clicked();
+    st.edit = (r != now).then(|| Edit::Route(id, r.clone()));
+    if delete {
+        return st.delete_picked(session, plugins);
+    }
+    if r == now || typing || ui.ctx().egui_is_using_pointer() {
+        return None;
+    }
+    st.edit = None;
+    run(session, plugins, "set_escape_route", route_args(&now, &r)).err()
 }
 
 /// What the table says of a room in its last column, and in which colour.
@@ -1036,6 +1290,7 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
     }
     let mut chosen = None;
     let mut task = None;
+    let mut route = None;
     egui::ScrollArea::both().id_salt("lighting_results").auto_shrink([false, false]).show(ui, |ui| {
         egui::Grid::new("lighting_results").striped(true).num_columns(10).spacing([14.0, 4.0]).show(ui, |ui| {
             for title in [tr("Room"), tr("Use"), tr("Required"), tr("Average"), tr("Smallest"), tr("Uniformity"), tr("UGR"), tr("Luminaires"), tr("Power"), tr("Result")] {
@@ -1113,15 +1368,48 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
                     ui.end_row();
                 }
             }
+            // The emergency lighting below the rooms: escape routes, open areas, high-risk task areas.
+            let emergency_row = |ui: &mut egui::Ui, r: &EmergencyRow, picked: bool, current: bool, tip: &str| {
+                let clicked = ui.selectable_label(picked, &r.name).on_hover_text(tip).clicked();
+                ui.label(&r.kind);
+                ui.label(&r.required);
+                for lux in [&r.average, &r.smallest] {
+                    ui.label(if lux.is_empty() { String::new() } else { tr_fmt!("{} lx", lux) });
+                }
+                ui.label(&r.evenness);
+                (0..3).for_each(|_| {
+                    ui.label("");
+                });
+                let (text, colour) = if current { verdict_text(r.verdict) } else { (tr("Calculating …"), None) };
+                ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
+                ui.end_row();
+                clicked
+            };
+            for r in &st.routes {
+                if emergency_row(ui, &report::route_row(r), st.view.picked == Some(Picked::Route(r.level, r.id)), true, tr("Shows the escape route in the lighting view")) {
+                    route = Some(r.id);
+                }
+            }
+            for ri in emergency::rooms(prj) {
+                let e = &prj.layout.enclosures[ri];
+                let Some(shown) = st.emergency.get(e.id) else { continue };
+                for r in report::room_rows(e, &shown.result) {
+                    if emergency_row(ui, &r, false, shown.current, tr("Shows the room in the lighting view")) {
+                        chosen = Some(ri);
+                    }
+                }
+            }
         });
     });
-    if let Some((ri, picked)) = task {
+    if let Some(id) = route {
+        st.view.show_route(prj, id);
+    } else if let Some((ri, picked)) = task {
         st.view.show_room(prj, ri);
         st.view.picked = Some(picked);
     } else if let Some(ri) = chosen {
         st.view.show_room(prj, ri);
     }
-    chosen.is_some() || task.is_some()
+    chosen.is_some() || task.is_some() || route.is_some()
 }
 
 #[cfg(test)]

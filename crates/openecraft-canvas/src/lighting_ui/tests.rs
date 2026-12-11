@@ -29,7 +29,7 @@ fn drawn(ui: &mut LightingUi, ctx: &egui::Context, prj: &Project, events: Vec<Ev
     let maps: Vec<RoomMap> = results.iter().map(|(ri, c)| RoomMap { room: *ri, result: c, current: true }).collect();
     let mut action = None;
     let mut out = ctx.run_ui(RawInput { screen_rect: Some(SCREEN), events, ..Default::default() }, |root| {
-        action = ui.show(root, prj, &maps);
+        action = ui.show(root, prj, &maps, &emergency::routes(prj));
     });
     out.textures_delta.clear();
     (action, out.shapes.into_iter().map(|s| s.shape).collect())
@@ -334,7 +334,7 @@ fn furniture_and_task_areas_are_picked_in_turn_and_dragged() {
     assert_eq!(ui.picked, Some(Picked::TaskArea(id, task)));
     click(&mut ui, &ctx, &prj, on);
     assert_eq!(ui.picked, Some(Picked::Furniture(id, desk)));
-    assert_eq!((ui.picked.map(Picked::room), ui.picked.and_then(Picked::thing), Picked::Room(id).thing()), (Some(id), Some(desk), None));
+    assert_eq!((ui.picked.and_then(Picked::room), ui.picked.and_then(Picked::thing), Picked::Room(id).thing()), (Some(id), Some(desk), None));
     // What is picked is what a drag takes, by the point it was pressed at.
     let from = screen(&ui, &prj, ri, [1300.0, 1100.0]);
     let to = screen(&ui, &prj, ri, [2300.0, 2100.0]);
@@ -444,7 +444,7 @@ fn an_observer_is_picked_dragged_deleted_and_shown_in_3d() {
         click(&mut ui, &ctx, &prj, on);
         assert_eq!(ui.picked, Some(want));
     }
-    assert_eq!((ui.picked.map(Picked::room), ui.picked.and_then(Picked::thing)), (Some(id), Some(who)));
+    assert_eq!((ui.picked.and_then(Picked::room), ui.picked.and_then(Picked::thing)), (Some(id), Some(who)));
     // Dragged it asks to be moved; a little beside its mark it is still taken.
     let to = screen(&ui, &prj, ri, [2500.0, 2200.0]);
     let asked = drag(&mut ui, &ctx, &prj, on + vec2(3.0, 2.0), to + vec2(3.0, 2.0));
@@ -470,4 +470,98 @@ fn an_observer_is_picked_dragged_deleted_and_shown_in_3d() {
     glare::remove_observer(&mut prj, ri, who).unwrap();
     ui.settle(&prj);
     assert_eq!(ui.picked, None);
+}
+
+/// A building with one level, the room +R1 of 6 × 4 m on it and an escape route along
+/// its middle: the project, the room, the level and the route.
+fn with_route() -> (Project, usize, u64, u64) {
+    let mut prj = Project::default();
+    let b = panel::buildings::add_building(&mut prj, "+B1").unwrap();
+    let level = prj.layout.buildings[b].levels[0].id;
+    let ri = panel::buildings::add_room(&mut prj, "+R1", Some(level)).unwrap();
+    let e = &mut prj.layout.enclosures[ri];
+    (e.width, e.depth) = (6000.0, 4000.0);
+    let line = [[1000.0, 2000.0], [5000.0, 2000.0]].map(|q| emergency::in_building(&prj, ri, q).unwrap()).to_vec();
+    let id = emergency::add_route(&mut prj, level, line, None).unwrap();
+    (prj, ri, level, id)
+}
+
+#[test]
+fn an_escape_route_is_picked_and_its_points_are_dragged_and_added() {
+    let (prj, ri, level, id) = with_route();
+    let room = prj.layout.enclosures[ri].id;
+    let ctx = egui::Context::default();
+    let mut ui = LightingUi::default();
+    frame(&mut ui, &ctx, &prj, vec![]);
+    assert_eq!(ui.one_level(&prj), Some(level));
+    let at = |ui: &LightingUi, q: [f32; 2]| screen(ui, &prj, ri, q);
+    let in_building = |q: [f32; 2]| emergency::in_building(&prj, ri, q).unwrap();
+    // Not picked, its points are not taken.
+    let (a, b) = (at(&ui, [5000.0, 2000.0]), at(&ui, [5000.0, 3000.0]));
+    let asked = drag(&mut ui, &ctx, &prj, a, b);
+    assert!(asked.is_empty() && !ui.dragging(), "{asked:?}");
+    let mut ui = LightingUi::default();
+    frame(&mut ui, &ctx, &prj, vec![]);
+    // A click on its line picks it, a click beside it the room.
+    let (beside, on) = (at(&ui, [500.0, 500.0]), at(&ui, [3000.0, 2000.0]));
+    click(&mut ui, &ctx, &prj, beside);
+    assert_eq!(ui.picked, Some(Picked::Room(room)));
+    click(&mut ui, &ctx, &prj, on);
+    assert_eq!(ui.picked, Some(Picked::Route(level, id)));
+    assert_eq!((ui.picked.and_then(Picked::room), ui.picked.and_then(Picked::thing)), (None, Some(id)));
+    // Its exit is dragged to a new place of the floor plan of the building.
+    let (a, b) = (at(&ui, [5000.0, 2000.0]), at(&ui, [5000.0, 3000.0]));
+    let asked = drag(&mut ui, &ctx, &prj, a, b);
+    let want = in_building([5000.0, 3000.0]);
+    assert!(matches!(asked[..], [Action::MoveRoutePoint { id: i, index: 1, x, z }] if i == id && (x - want[0]).abs() < 30.0 && (z - want[1]).abs() < 30.0), "{asked:?}");
+    assert!(!ui.dragging() && ui.picked == Some(Picked::Route(level, id)));
+    // Esc ends a move where it began.
+    let (a, b) = (at(&ui, [1000.0, 2000.0]), at(&ui, [1000.0, 3000.0]));
+    frame(&mut ui, &ctx, &prj, vec![Event::PointerMoved(a)]);
+    frame(&mut ui, &ctx, &prj, vec![button(a, true)]);
+    frame(&mut ui, &ctx, &prj, vec![Event::PointerMoved(b)]);
+    assert!(ui.dragging());
+    frame(&mut ui, &ctx, &prj, vec![Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }]);
+    assert!(!ui.dragging());
+    assert_eq!(frame(&mut ui, &ctx, &prj, vec![button(b, false)]), None);
+    // A double click on the line adds a point there, one on a point adds none.
+    let twice = |ui: &mut LightingUi, s: Pos2| {
+        (0..30).for_each(|_| {
+            frame(ui, &ctx, &prj, vec![]);
+        });
+        let mut asked: Vec<Action> = frame(ui, &ctx, &prj, vec![Event::PointerMoved(s)]).into_iter().collect();
+        for _ in 0..2 {
+            asked.extend(frame(ui, &ctx, &prj, vec![button(s, true)]));
+            asked.extend(frame(ui, &ctx, &prj, vec![button(s, false)]));
+        }
+        asked.extend(frame(ui, &ctx, &prj, vec![]));
+        asked
+    };
+    let s = at(&ui, [2000.0, 2000.0]);
+    let asked = twice(&mut ui, s);
+    let want = in_building([2000.0, 2000.0]);
+    assert!(matches!(asked[..], [Action::AddRoutePoint { id: i, after: 0, x, z }] if i == id && (x - want[0]).abs() < 30.0 && (z - want[1]).abs() < 30.0), "{asked:?}");
+    let s = at(&ui, [1000.0, 2000.0]);
+    assert!(twice(&mut ui, s).is_empty());
+    assert_eq!(ui.picked, Some(Picked::Route(level, id)));
+    // Delete asks to delete it.
+    let key = vec![Event::Key { key: egui::Key::Delete, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }];
+    assert_eq!(frame(&mut ui, &ctx, &prj, key), Some(Action::Delete));
+    // A route that is gone is picked no longer; one is shown by its id.
+    let mut gone = prj.clone();
+    emergency::remove_route(&mut gone, id).unwrap();
+    frame(&mut ui, &ctx, &gone, vec![]);
+    assert_eq!(ui.picked, None);
+    let mut other = LightingUi { all: true, ..LightingUi::default() };
+    assert_eq!(other.one_level(&prj), None);
+    other.show_route(&prj, id);
+    assert_eq!(other.picked, Some(Picked::Route(level, id)));
+    other.show_route(&prj, id + 999);
+    assert_eq!(other.picked, Some(Picked::Route(level, id)));
+}
+
+#[test]
+fn a_point_is_some_way_from_a_piece_of_a_route() {
+    let (a, b) = (pos2(10.0, 10.0), pos2(30.0, 10.0));
+    assert_eq!((to_piece(a, b, pos2(20.0, 13.0)), to_piece(a, b, pos2(6.0, 13.0)), to_piece(a, b, pos2(34.0, 10.0)), to_piece(a, a, pos2(13.0, 14.0))), (3.0, 5.0, 4.0, 5.0));
 }

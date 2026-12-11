@@ -146,6 +146,44 @@ eingegebenen *Grenzwert der Blendungsbewertung*.
 Die Bewertung ist eine Planungshilfe wie die Beleuchtungsstärke: berechnet für die
 gegebenen Plätze und Richtungen, nicht aus der Tabelle eines Herstellers genommen.
 
+## Notbeleuchtung
+
+Fällt das Netz aus, beleuchten nur die Leuchten die Räume, die im Notbetrieb leuchten.
+Die Berechnung nimmt, was sie direkt auf den Boden geben, 20 mm darüber und ohne das
+Licht, das die Flächen reflektieren, und hält es gegen das Geforderte:
+
+| Wo | Gefordert | Berechnet an |
+| --- | --- | --- |
+| Rettungsweg | 1 lx auf seiner Mittellinie und 0.5 lx auf seinem Mittelstreifen, halb so breit wie der Weg; der hellste Punkt höchstens das 40-Fache des dunkelsten | Punkten alle 250 mm entlang des Wegs, Raum für Raum |
+| Antipanikbereich | 0.5 lx auf dem Boden ohne einen Rand von 500 mm; der hellste Punkt höchstens das 40-Fache des dunkelsten | Den Punkten des Raums |
+| Arbeitsplatz mit besonderer Gefährdung | Ein Zehntel der Beleuchtungsstärke seiner Nutzung, mindestens 15 lx, mit einer Gleichmäßigkeit von 0.1 | Den Punkten des Bereichs der Sehaufgabe |
+
+Die Werte sind allgemein veröffentlichte. Das Ergebnis ist eine Planungshilfe, kein
+Nachweis nach einer Norm.
+
+| Eine Leuchte leuchtet im Notbetrieb, wenn | Mit |
+| --- | --- |
+| Ihr Artikel `Emergency luminous flux: 250 lm` oder `Emergency luminous flux: 10 %` in seinen technischen Daten hat | Diesem Lichtstrom oder diesem Anteil des eigenen |
+| Sie einen *Notlichtbaustein* in *Beleuchtungsdaten* hat | Dem dort eingegebenen Lichtstrom, unabhängig davon, was ihr Artikel sagt |
+
+Eine Notleuchte, eine Leuchte, deren Plansymbol die Notleuchte ist, ist dunkel, solange
+das Netz da ist, und zählt in der üblichen Berechnung nicht. Eine Leuchte mit
+Notlichtbaustein zählt in beiden.
+
+*Beleuchtung › Rettungsweg* fügt der Etage des gewählten Raums einen Weg hinzu, von der
+Mitte des Raums zu seiner Tür. In der Beleuchtungsansicht gewählt, zeigt er seine
+Punkte: sie werden gezogen, ein Doppelklick auf den Weg fügt einen hinzu, und
+*Beleuchtungsdaten* hat seinen Namen, seine Breite (500 bis 2000 mm) und seine Punkte.
+Ein Weg führt durch Räume und Türen zu seinem Ausgang, seinem letzten Punkt. Innerhalb
+von 2 m des Ausgangs, jedes Knicks und jeder Tür, durch die der Weg führt, muss eine
+Notleuchte hängen; die Ansicht markiert die Stellen ohne eine und den dunkelsten Punkt
+eines Wegs, der das Geforderte nicht erreicht.
+
+*Antipanikbereich* unter den Eingaben eines Raums und *Arbeitsplatz mit besonderer
+Gefährdung* im Formular eines Bereichs der Sehaufgabe fordern ihre Werte.
+*Beleuchtung › Notbetrieb* zeigt die Räume im Notbetrieb, auf einer eigenen Skala von
+0.2 bis 100 lx.
+
 ## Der Arbeitsbereich Beleuchtung
 
 *Werkzeuge › Beleuchtung* öffnet den Arbeitsbereich *Beleuchtung* mit seiner
@@ -165,6 +203,10 @@ Registerkarte ([Benutzeroberfläche](../user-interface.md)).
 - Beobachter werden im Plan mit ihrer Blickrichtung und ihrer Blendungsbewertung
   gezeichnet und in 3D in ihrer Augenhöhe; *Beleuchtungsergebnisse* hat die Bewertung
   jedes Raums in der Spalte *UGR* und listet die Beobachter unter ihren Räumen.
+- Rettungswege liegen über den Räumen ihrer Etage mit ihrem Namen, der
+  Beleuchtungsstärke an ihrem dunkelsten Punkt und der größten durch die kleinste;
+  *Beleuchtungsergebnisse* listet die Rettungswege, die Antipanikbereiche und die
+  Arbeitsplätze mit besonderer Gefährdung unter den Räumen.
 
 Die Räume werden im Hintergrund berechnet, sobald sie sich ändern.
 
@@ -208,6 +250,12 @@ seinem Grenzwert erreicht nicht, was er fordert. Das Blatt eines Raums nennt die
 Bewertung und ihren Grenzwert, zeigt die Beobachter mit ihrer und sagt, wenn der Raum
 an angenommenen Sitzplätzen bewertet ist oder warum er nicht bewertet ist.
 
+Der Bericht listet die Rettungswege, die Antipanikbereiche und die Arbeitsplätze mit
+besonderer Gefährdung unter den Räumen, jeden mit dem, was er fordert, der
+Beleuchtungsstärke an seinem dunkelsten Punkt und ob er es erreicht. Das Blatt eines
+Raums, der ein Antipanikbereich ist oder einen Arbeitsplatz mit besonderer Gefährdung
+hat, sagt in seinen Hinweisen, was er im Notbetrieb behält.
+
 ## Prüfung
 
 Die Prüfung *Beleuchtung: Räume und Leuchten* der Projektprüfung nennt, sobald ein Raum
@@ -220,6 +268,13 @@ Die Prüfung nennt auch Möbel und Bereiche der Sehaufgabe, deren Mitte außerha
 Grundrisses ihres Raums liegt.
 
 Die Prüfung nennt auch Beobachter, die außerhalb des Grundrisses ihres Raums stehen.
+
+Die Prüfung *Notbeleuchtung: Rettungswege, Antipanikbereiche und Arbeitsplätze mit
+besonderer Gefährdung* nennt einen Rettungsweg, der auf seiner Mittellinie oder seinem
+Mittelstreifen zu dunkel oder zu ungleichmäßig ist, einen Weg, der außerhalb der Räume
+seiner Etage verläuft, einen Ausgang, einen Knick oder eine Tür ohne Notleuchte
+innerhalb von 2 m, einen Antipanikbereich, der zu dunkel oder zu ungleichmäßig ist, und
+einen Arbeitsplatz mit besonderer Gefährdung, der sein Licht nicht behält.
 
 ## Befehlszeile
 
@@ -236,6 +291,8 @@ openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
+openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
+openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -258,6 +315,13 @@ liefert die Werte jedes Bereichs der Sehaufgabe.
 Grenzwert des Raums, und `calculate_lighting` liefert die Blendungsbewertung des Raums
 mit ihrem Grenzwert, seinem schlechtesten Sitzplatz und jedem Beobachter.
 
+`add_escape_route`, `set_escape_route` und `delete_escape_route` fügen der Etage eines
+Raums einen Rettungsweg hinzu, ändern ihn und nehmen ihn weg; `set_room_lighting` mit
+`--open_area`, `add_task_area` und `set_task_area` mit `--high_risk` und
+`set_luminaire` mit `--emergency`, dem Lichtstrom eines Notlichtbausteins, sagen, was
+gefordert ist und was leuchtet; `calculate_emergency_lighting` liefert die Wege und die
+Räume mit ihrem Licht im Notbetrieb.
+
 ## Das Beispiel
 
 Das Beispielprojekt *19 · Bürobeleuchtung* (`office_lighting`) hat ein Großraumbüro,
@@ -274,3 +338,8 @@ An jedem Schreibtisch des Büros sitzt ein Beobachter, der über ihn hinweg blic
 Panels haben eine Prismenabdeckung gegen Blendung: die Bewertung bleibt unter UGR 19,
 an den Beobachtern des Büros und an den angenommenen Sitzplätzen des
 Besprechungsraums.
+
+Fällt das Netz aus, halten Notlichtbausteine jedes zweite Panel des Büros mit 300 lm und
+die Downlights des Korridors mit 150 lm am Leuchten. Das Büro ist ein Antipanikbereich,
+und ein Rettungsweg führt aus ihm durch seine Tür und den Korridor entlang zum Eingang;
+beide erreichen das Geforderte.

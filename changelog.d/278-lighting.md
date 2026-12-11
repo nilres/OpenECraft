@@ -86,3 +86,21 @@
   `set_room_lighting --ugr_limit`, and `calculate_lighting` gives the rating. The
   panels of the example *Office lighting* got a low-glare cover, an observer sits at
   every desk, and its meeting room does with four panels.
+- **Lighting, emergency lighting:** the lighting calculation knows the rooms in emergency
+  operation, with only the luminaires that shine when the mains fail: a part says so in
+  its technical data (`Emergency luminous flux: 250 lm` or `10 %`, the emergency light of
+  the catalog has it), or a luminaire gets an *Emergency unit* in *Lighting data*.
+  *Lighting › Escape route* adds a route to the level of the room picked; its points are
+  dragged in the lighting view, a double click adds one. A route has to keep 1 lx on its
+  centre line and half of it on its middle band, its brightest point at most 40 times
+  its darkest, with an emergency luminaire within 2 m of its exit, its bends and the
+  doors it passes; a room marked *Open area* 0.5 lx on its floor, a *High-risk task
+  area* a tenth of its illuminance, at least 15 lx. *Lighting › Emergency* shows the
+  rooms in emergency operation on a scale of its own, *Lighting results* and the report
+  list routes, open areas and high-risk task areas, and the new check *Emergency
+  lighting* names what does not reach its values. The values are commonly published
+  ones: a planning aid, not a verification according to a standard. From the command
+  line: `add_escape_route`, `set_escape_route`, `delete_escape_route`,
+  `calculate_emergency_lighting`, `set_room_lighting --open_area`, `--high_risk` of the
+  task areas and `set_luminaire --emergency`. The example *Office lighting* got
+  emergency units, an open area and an escape route to its entrance.

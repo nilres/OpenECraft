@@ -143,6 +143,45 @@ d'éblouissement* saisie pour la salle.
 L'indice est une aide à la planification comme l'éclairement : calculé pour les
 emplacements et les directions donnés, non tiré du tableau d'un fabricant.
 
+## Éclairage de secours
+
+Quand le secteur tombe, seuls les luminaires allumés en fonctionnement de secours
+éclairent les salles. Le calcul prend ce qu'ils donnent directement sur le sol, 20 mm
+au-dessus et sans la lumière que les surfaces réfléchissent, et le compare à ce qui est
+demandé :
+
+| Où | Demandé | Calculé en |
+| --- | --- | --- |
+| Chemin d'évacuation | 1 lx sur son axe et 0.5 lx sur sa bande centrale, moitié moins large que le chemin ; le point le plus clair au plus 40 fois le plus sombre | Des points tous les 250 mm le long du chemin, salle par salle |
+| Zone antipanique | 0.5 lx sur le sol moins une bordure de 500 mm ; le point le plus clair au plus 40 fois le plus sombre | Les points de la salle |
+| Zone de travail à haut risque | Un dixième de l'éclairement de son usage, au moins 15 lx, avec une uniformité de 0.1 | Les points de la zone de travail |
+
+Les valeurs sont celles couramment publiées. Le résultat est une aide à la
+planification, pas une vérification selon une norme.
+
+| Un luminaire est allumé en fonctionnement de secours quand | Avec |
+| --- | --- |
+| Son article a `Emergency luminous flux: 250 lm` ou `Emergency luminous flux: 10 %` dans ses données techniques | Ce flux lumineux, ou cette part du sien |
+| Il a un *Module de secours* dans *Données d'éclairage* | Le flux lumineux saisi là, quoi que dise son article |
+
+Un bloc de secours, un luminaire dont le symbole de plan est le bloc de secours, est
+éteint tant que le secteur est présent et ne compte pas dans le calcul habituel. Un
+luminaire avec un module de secours compte dans les deux.
+
+*Éclairage › Chemin d'évacuation* ajoute un chemin au niveau de la salle choisie, du
+centre de la salle à sa porte. Choisi dans la vue d'éclairage, il montre ses points :
+on les fait glisser, un double clic sur le chemin en ajoute un, et *Données
+d'éclairage* a son nom, sa largeur (de 500 à 2000 mm) et ses points. Un chemin mène à
+travers salles et portes jusqu'à sa sortie, son dernier point. Un bloc de secours doit
+se trouver à moins de 2 m de la sortie, de chaque coude et de chaque porte que le
+chemin franchit ; la vue marque les endroits qui n'en ont pas et le point le plus
+sombre d'un chemin qui n'atteint pas ce qui est demandé.
+
+*Zone antipanique* parmi les entrées d'une salle et *Zone de travail à haut risque*
+dans le formulaire d'une zone de travail demandent leurs valeurs.
+*Éclairage › Secours* affiche les salles en fonctionnement de secours, sur une échelle
+propre de 0.2 à 100 lx.
+
 ## L'espace de travail Éclairage
 
 *Outils › Éclairage* ouvre l'espace de travail *Éclairage* avec son onglet
@@ -163,6 +202,10 @@ emplacements et les directions donnés, non tiré du tableau d'un fabricant.
   indice d'éblouissement, et en 3D à la hauteur de leurs yeux ; *Résultats d'éclairage*
   a l'indice de chaque salle dans la colonne *UGR* et liste les observateurs sous
   leurs salles.
+- Les chemins d'évacuation sont posés sur les salles de leur niveau avec leur nom,
+  l'éclairement à leur point le plus sombre et le plus grand sur le plus petit ;
+  *Résultats d'éclairage* liste les chemins d'évacuation, les zones antipanique et les
+  zones de travail à haut risque sous les salles.
 
 Les salles sont calculées en arrière-plan dès qu'elles changent.
 
@@ -206,6 +249,12 @@ au-dessus de sa limite n'atteint pas ce qu'elle demande. La feuille d'une salle 
 l'indice et sa limite, montre les observateurs avec le leur et dit quand la salle est
 évaluée à des places supposées ou pourquoi elle n'est pas évaluée.
 
+Le rapport liste les chemins d'évacuation, les zones antipanique et les zones de
+travail à haut risque sous les salles, chacun avec ce qu'il demande, l'éclairement à
+son point le plus sombre et s'il l'atteint. La feuille d'une salle qui est une zone
+antipanique ou qui a une zone de travail à haut risque dit dans ses notes ce qu'elle
+garde en fonctionnement de secours.
+
 ## Contrôle
 
 Le contrôle *Éclairage : salles et luminaires* du contrôle du projet nomme, dès qu'une
@@ -218,6 +267,13 @@ Le contrôle nomme aussi le mobilier et les zones de travail dont le centre se t
 hors du plan de leur salle.
 
 Le contrôle nomme aussi les observateurs qui se trouvent hors du plan de leur salle.
+
+Le contrôle *Éclairage de secours : chemins d'évacuation, zones antipanique et zones de
+travail à haut risque* nomme un chemin d'évacuation trop sombre sur son axe ou sa bande
+centrale ou trop inégal, un chemin qui passe hors des salles de son niveau, une sortie,
+un coude ou une porte sans bloc de secours à moins de 2 m, une zone antipanique trop
+sombre ou trop inégale et une zone de travail à haut risque qui ne garde pas sa
+lumière.
 
 ## Ligne de commande
 
@@ -234,6 +290,8 @@ openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
+openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
+openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -256,6 +314,13 @@ salle, les modifient et les retirent, `set_room_lighting` avec `--ugr_limit` fix
 limite de la salle, et `calculate_lighting` donne l'indice d'éblouissement de la salle
 avec sa limite, sa plus mauvaise place et chaque observateur.
 
+`add_escape_route`, `set_escape_route` et `delete_escape_route` ajoutent un chemin
+d'évacuation au niveau d'une salle, le modifient et le retirent ; `set_room_lighting`
+avec `--open_area`, `add_task_area` et `set_task_area` avec `--high_risk` et
+`set_luminaire` avec `--emergency`, le flux lumineux d'un module de secours, disent ce
+qui est demandé et ce qui est allumé ; `calculate_emergency_lighting` donne les chemins
+et les salles avec leur lumière en fonctionnement de secours.
+
 ## L'exemple
 
 Le projet d'exemple *19 · Éclairage de bureaux* (`office_lighting`) a un bureau
@@ -271,3 +336,8 @@ salle demande.
 À chaque bureau du bureau paysager est assis un observateur qui regarde par-dessus.
 Les panneaux ont un diffuseur à prismes contre l'éblouissement : l'indice reste sous
 UGR 19, aux observateurs du bureau et aux places supposées de la salle de réunion.
+
+Quand le secteur tombe, des modules de secours gardent allumés un panneau sur deux du
+bureau avec 300 lm et les downlights du couloir avec 150 lm. Le bureau est une zone
+antipanique, et un chemin d'évacuation en sort par sa porte et longe le couloir jusqu'à
+l'entrée ; tous deux atteignent ce qui est demandé.

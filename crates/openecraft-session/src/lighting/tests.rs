@@ -246,3 +246,29 @@ fn a_calculation_stopped_between_its_rounds_keeps_what_it_had() {
     let after = r.get(room).unwrap();
     assert!(r.running() == 0 && after.current && Arc::ptr_eq(&after.result, &before.result));
 }
+
+#[test]
+fn the_rooms_in_emergency_operation_are_results_of_their_own() {
+    let (mut prj, rooms, lights) = project();
+    let (mut usual, mut failed) = (Results::default(), Results::default());
+    usual.update(None, &prj, &rooms);
+    failed.update_emergency(None, &prj, &rooms);
+    let room = id(&prj, rooms[0]);
+    let (a, b) = (usual.get(room).unwrap(), failed.get(room).unwrap());
+    assert!(!a.result.emergency && a.result.lights == 1 && a.result.average > 0.0);
+    assert!(b.current && b.result.emergency && b.result.lights == 0 && b.result.maximum == 0.0);
+    // An emergency unit in the luminaire of the first room: only that room has light.
+    lighting::emergency::set_unit(&mut prj, rooms[0], lights[0], 200.0).unwrap();
+    failed.update_emergency(None, &prj, &rooms);
+    let lit = failed.get(room).unwrap();
+    assert!(lit.current && lit.result.lights == 1 && (lit.result.flux - 200.0).abs() < 0.5 && lit.result.maximum > 0.0 && lit.result.reflected == 0.0);
+    assert_eq!(failed.get(id(&prj, rooms[1])).unwrap().result.maximum, 0.0);
+    // With a runner the rooms are calculated beside the window, as the usual ones are.
+    let (runner, run) = held();
+    lighting::emergency::set_unit(&mut prj, rooms[1], lights[1], 100.0).unwrap();
+    failed.update_emergency(Some(&runner), &prj, &rooms);
+    assert!(failed.running() > 0);
+    run();
+    failed.poll();
+    assert!(failed.running() == 0 && failed.get(id(&prj, rooms[1])).is_some_and(|s| s.current && s.result.maximum > 0.0));
+}

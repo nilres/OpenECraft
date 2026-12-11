@@ -90,7 +90,7 @@ fn the_extent_takes_the_walls_in() {
 #[test]
 fn the_map_lies_inside_the_room_in_the_colours_of_its_values() {
     let (prj, ri, _) = project();
-    let rec = drawn(&prj, ri, Show { colours: true, isolines: false, values: false, glare: false }, true, None);
+    let rec = drawn(&prj, ri, Show { colours: true, isolines: false, values: false, glare: false, emergency: false }, true, None);
     let boxes = coloured(&rec);
     assert!(!boxes.is_empty());
     // 1 : 100 from (10, 10) plus the wall: the working plane lies 0.5 m inside the walls.
@@ -122,7 +122,7 @@ fn the_map_lies_inside_the_room_in_the_colours_of_its_values() {
     let (x, y) = on_plan(between);
     assert_eq!(ink_at(x, y), Some(Ink::Color(want)));
     // Without colours nothing is filled in a colour of the scale.
-    assert!(coloured(&drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false }, true, None)).is_empty());
+    assert!(coloured(&drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false, emergency: false }, true, None)).is_empty());
 }
 
 #[test]
@@ -131,15 +131,15 @@ fn lines_and_values_are_drawn_when_asked_for() {
     let c = lighting::calculate(&prj, ri).unwrap();
     let limits = isolines::levels(&c);
     assert!(!limits.is_empty());
-    let plain = drawn(&prj, ri, Show { colours: false, isolines: false, values: false, glare: false }, true, None);
-    let with_lines = drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false }, true, None);
+    let plain = drawn(&prj, ri, Show { colours: false, isolines: false, values: false, glare: false, emergency: false }, true, None);
+    let with_lines = drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false, emergency: false }, true, None);
     assert!(with_lines.lines.len() > plain.lines.len());
     // Each limit is named once, in its colour without the bands.
     for l in &limits {
         assert_eq!(with_lines.texts.iter().filter(|t| t.1 == format!("{l:.0}")).count(), 1, "{l}");
         assert!(with_lines.lines.iter().any(|x| x.2 == Ink::Color(isolines::colour(*l))));
     }
-    let with_values = drawn(&prj, ri, Show { colours: true, isolines: true, values: true, glare: false }, true, None);
+    let with_values = drawn(&prj, ri, Show { colours: true, isolines: true, values: true, glare: false, emergency: false }, true, None);
     let numbers: Vec<f64> = with_values.texts.iter().filter_map(|t| t.1.parse().ok()).collect();
     // The points are 4.3 mm apart on the plan: every second one along x has room.
     assert_eq!(numbers.len(), 4 * 5);
@@ -177,14 +177,14 @@ fn the_room_has_its_walls_its_luminaire_and_its_numbers() {
 #[test]
 fn the_legend_names_every_limit() {
     let mut rec = Rec::default();
-    legend(&mut rec, p(100.0, 50.0), 4.0);
+    legend(&mut rec, p(100.0, 50.0), 4.0, false);
     let (w, h) = legend_size(4.0);
     let bands: Vec<&(Ink, Vec<P>)> = coloured(&rec);
     assert_eq!(bands.len(), COLOURS.len());
     // The brightest band on top.
     assert_eq!(bands[0].0, Ink::Color(COLOURS[12]));
     assert!(bands.windows(2).all(|b| b[0].1[0].y < b[1].1[0].y));
-    for l in LEVELS {
+    for l in isolines::LEVELS {
         assert_eq!(rec.texts.iter().filter(|t| t.1 == format!("{l:.0}")).count(), 1);
     }
     assert!(rec.texts.iter().any(|t| t.1 == "lx"));
@@ -287,4 +287,92 @@ fn observers_and_assumed_seats_show_their_glare() {
     assert!(picked.circles.iter().any(|(c, ink)| (c.x - at.x).abs() < 0.01 && (c.y - at.y).abs() < 0.01 && *ink == Ink::Selected));
     let earlier = drawn(&prj, ri, Show::default(), false, None);
     assert!(earlier.circles.len() == plain.circles.len() + 2 && !earlier.texts.iter().any(|t| t.1.starts_with("UGR")));
+}
+
+/// A building with one level, the room +R1 of 6 × 4 m on it and an escape route along
+/// its middle: the project, the room, the level and the route.
+fn with_route() -> (Project, usize, u64, u64) {
+    let mut prj = Project::default();
+    let b = panel::buildings::add_building(&mut prj, "+B1").unwrap();
+    let level = prj.layout.buildings[b].levels[0].id;
+    let ri = panel::buildings::add_room(&mut prj, "+R1", Some(level)).unwrap();
+    let e = &mut prj.layout.enclosures[ri];
+    (e.width, e.depth) = (6000.0, 4000.0);
+    let line = [[1000.0, 2000.0], [5000.0, 2000.0]].map(|q| emergency::in_building(&prj, ri, q).unwrap()).to_vec();
+    let id = emergency::add_route(&mut prj, level, line, None).unwrap();
+    (prj, ri, level, id)
+}
+
+/// Hangs a ceiling light with an emergency unit of 400 lm at `at` of the floor plan of room `ri`.
+fn unit(prj: &mut Project, ri: usize, at: [f32; 2]) {
+    let q = panel::site_poses(prj)[ri].apply([at[0], 0.0, at[1]]);
+    let item = installation::place(prj, ri, LAMP, [q[0], q[2]]).unwrap();
+    emergency::set_unit(prj, ri, item, 400.0).unwrap();
+}
+
+#[test]
+fn escape_routes_are_drawn_with_their_light() {
+    let (mut prj, ri, level, id) = with_route();
+    let map = plan(&prj, &[ri]);
+    let routes = |prj: &Project, level: u64, picked: Option<u64>, results: &[RouteResult]| {
+        let mut rec = Rec::default();
+        with_lang(Lang::En, || draw_routes(&mut rec, prj, level, &map, results, picked));
+        rec
+    };
+    let on = |q: [f32; 2]| on_plan(&panel::site_poses(&prj)[ri], &map, [f64::from(q[0]) / 1000.0, f64::from(q[1]) / 1000.0]);
+    let near = |a: P, b: P| (a.x - b.x).abs() < 0.01 && (a.y - b.y).abs() < 0.01;
+    // Without a result: the line, the arrow at its exit and its name.
+    let plain = routes(&prj, level, None, &[]);
+    let (a, b) = (on([1000.0, 2000.0]), on([5000.0, 2000.0]));
+    assert!(plain.lines.iter().any(|(s, e, ink)| near(*s, a) && near(*e, b) && *ink == Ink::Color(ROUTE)), "{:?}", plain.lines);
+    let arrows: Vec<_> = plain.fills.iter().filter(|(ink, pts)| *ink == Ink::Color(ROUTE) && pts.len() == 3).collect();
+    assert!(arrows.len() == 1 && near(arrows[0].1[0], b), "{:?}", plain.fills);
+    assert!(plain.texts.iter().any(|(_, t, ink)| t == "Escape route 1" && *ink == Ink::Color(ROUTE)), "{:?}", plain.texts);
+    assert!(plain.circles.is_empty());
+    // Picked: in the ink of what is picked. Without light: said so, the exit has no luminaire.
+    let dark = routes(&prj, level, Some(id), &emergency::routes(&prj));
+    assert!(dark.texts.iter().any(|(_, t, ink)| t == "Escape route 1: no light" && *ink == Ink::Selected), "{:?}", dark.texts);
+    assert!(dark.lines.iter().any(|(s, e, ink)| near(*s, a) && near(*e, b) && *ink == Ink::Selected));
+    assert_eq!(dark.lines.iter().filter(|(_, _, ink)| *ink == Ink::Color(MISSING)).count(), 2, "a cross at the exit");
+    // With luminaires along it: what it gets, and nothing missing.
+    unit(&mut prj, ri, [1500.0, 2000.0]);
+    unit(&mut prj, ri, [4500.0, 2000.0]);
+    let results = emergency::routes(&prj);
+    assert!(results[0].meets() && results[0].places.iter().all(|p| p.lit));
+    let lit = routes(&prj, level, None, &results);
+    assert!(lit.texts.iter().any(|(_, t, _)| t.starts_with("Escape route 1: ") && t.contains(" lx, ") && t.ends_with(" : 1")), "{:?}", lit.texts);
+    assert!(lit.circles.is_empty() && lit.lines.iter().all(|(_, _, ink)| *ink != Ink::Color(MISSING)));
+    // Another level has none of it.
+    let other = routes(&prj, level + 1000, None, &results);
+    assert!(other.lines.is_empty() && other.texts.is_empty() && other.fills.is_empty());
+}
+
+#[test]
+fn the_map_of_the_emergency_lighting_has_a_scale_of_its_own() {
+    let (mut prj, ri, _, _) = with_route();
+    let dark = emergency::calculate(&prj, ri).unwrap();
+    assert_eq!(with_lang(Lang::En, || summary(&dark)), "Emergency operation: no light");
+    unit(&mut prj, ri, [1500.0, 2000.0]);
+    unit(&mut prj, ri, [4500.0, 2000.0]);
+    let (c, usual) = (emergency::calculate(&prj, ri).unwrap(), lighting::calculate(&prj, ri).unwrap());
+    assert!(c.emergency && !usual.emergency);
+    let said = with_lang(Lang::En, || summary(&c));
+    assert!(said.starts_with("Emergency operation: ") && said.contains(" lx at the darkest point, ") && said.ends_with(" : 1"), "{said}");
+    assert_eq!((number(&c, 0.666), number(&c, 7.26), number(&c, 31.4), number(&usual, 312.4)), ("0.67".to_string(), "7.3".to_string(), "31".to_string(), "312".to_string()));
+    // The legend names the limits of the scale shown.
+    let texts = |emergency: bool| {
+        let mut rec = Rec::default();
+        legend(&mut rec, p(0.0, 0.0), 4.0, emergency);
+        rec.texts.into_iter().map(|(_, t, _)| t).collect::<Vec<_>>()
+    };
+    let (failed, mains) = (texts(true), texts(false));
+    assert!(isolines::EMERGENCY.iter().all(|l| failed.contains(&limit(*l))) && failed.contains(&"0.5".to_string()), "{failed:?}");
+    assert!(isolines::LEVELS.iter().all(|l| mains.contains(&limit(*l))) && !mains.contains(&"0.5".to_string()), "{mains:?}");
+    // The values of the points are written with the digits that count, the colours are those of the scale.
+    let mut rec = Rec::default();
+    with_lang(Lang::En, || draw(&mut rec, &prj, &[ri], &[RoomMap { room: ri, result: &c, current: true }], &plan(&prj, &[ri]), Show { values: true, emergency: true, ..Show::default() }, None));
+    let values: Vec<f64> = rec.texts.iter().filter_map(|(_, t, _)| t.parse().ok()).collect();
+    assert!(values.len() >= c.values.len() && values.iter().all(|v| *v <= c.maximum + 0.5), "{values:?}");
+    let bands: Vec<[u8; 3]> = coloured(&rec).iter().filter_map(|(ink, _)| if let Ink::Color(rgb) = ink { Some(*rgb) } else { None }).collect();
+    assert!(!bands.is_empty() && bands.contains(&isolines::colour_in(true, c.maximum - 0.01)), "{bands:?}");
 }

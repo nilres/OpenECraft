@@ -428,7 +428,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   le champ de luminaires qui atteint ce que l'usage demande, `calculate_lighting`
   l'éclairement, `add_furniture` et `add_task_area` placent du mobilier et des zones de
   travail dans une salle, `add_observer` un observateur dont l'éblouissement est évalué
-  (UGR) ; `report --kind lighting` liste les salles et
+  (UGR), `add_escape_route` un chemin d'évacuation, que `calculate_emergency_lighting`
+  calcule avec le reste de l'éclairage de secours ; `report --kind lighting` liste les salles et
   `export --format lighting_report_pdf` écrit une page par salle avec la carte ;
   `export --format lighting_stf` et `--format lighting_ifc` écrivent les salles et
   leurs luminaires pour DIALux et Relux ([calcul d'éclairage](features/lighting.md)).

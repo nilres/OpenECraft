@@ -364,6 +364,8 @@ pub enum Cmd {
     LightingFurniture,
     LightingTaskArea,
     LightingObserver,
+    LightingEscapeRoute,
+    LightingEmergency,
     LightingLevel,
     LightingFit,
     Lighting3d,
@@ -1144,6 +1146,11 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Adds a task area to the room picked in the lighting view, on top of the piece of furniture picked: a rectangle where the light is calculated on its own and has to reach the values of its use")),
     d(C::LightingObserver, "lighting_observer", tr_const!("Observer"), I::Eye)
         .tip(tr_const!("Puts an observer into the room picked in the lighting view: someone at a place who looks one way, where the glare of the luminaires is rated (UGR); a room without observers is rated at assumed seats")),
+    d(C::LightingEscapeRoute, "lighting_escape_route", tr_const!("Escape route"), I::Route)
+        .tip(tr_const!("Adds an escape route to the level of the room picked in the lighting view, from the middle of the room to its door: its points are dragged from there, a double click on it adds one. Its light in emergency operation is calculated on its centre line")),
+    d(C::LightingEmergency, "lighting_emergency", tr_const!("Emergency"), I::Warning)
+        .toggle()
+        .tip(tr_const!("Shows the rooms in emergency operation: the light on their floors straight from the luminaires that shine then, on a scale of its own")),
     d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows, or all levels beside each other")),
     d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
     d(C::Lighting3d, "lighting_3d", tr_const!("3D"), I::Cube).toggle().tip(tr_const!("Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours")),

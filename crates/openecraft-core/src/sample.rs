@@ -173,7 +173,7 @@ pub const EXAMPLES: [Example; 19] = [
         level: 19,
         title: tr_const!("19 · Office lighting"),
         description: tr_const!("The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan."),
-        build: office_lighting::project,
+        build: || synced(office_lighting::project()),
     },
 ];
 

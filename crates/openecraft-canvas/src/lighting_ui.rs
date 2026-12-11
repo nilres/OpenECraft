@@ -5,7 +5,9 @@
 //! above it pans and zooms like the layout space, picks a room, a luminaire, a piece of
 //! furniture, a task area or an observer, moves a luminaire on the ceiling, furniture,
 //! task areas and observers on the floor plan and tells the illuminance under the pointer; in 3D it orbits, picks
-//! and tells the illuminance of the surface under the pointer. The view writes
+//! and tells the illuminance of the surface under the pointer. The escape routes of a
+//! level lie over its rooms from above: a click on one picks it, its points are dragged
+//! and a double click on it adds a point. The view writes
 //! nothing: it reports what was asked for ([`Action`]); who shows it owns the project and
 //! the results.
 
@@ -14,6 +16,7 @@ use crate::gestures::MouseAction;
 use crate::panel_ui::faces3d::{Face, Faces, Seen, Space};
 use egui::{vec2, Align2, Color32, FontId, PointerButton, Pos2, Rect, Sense, Stroke, Vec2};
 use openecraft_core::geom::{p, P};
+use openecraft_core::lighting::emergency::{self, RouteResult};
 use openecraft_core::lighting::{self, furniture, isolines};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -35,6 +38,10 @@ const NEAR: f32 = 10.0;
 /// How near the pointer has to be to the outline of furniture or of a task area to pick
 /// it from outside (a partition is thin), pixels.
 const EDGE: f32 = 4.0;
+/// How near the pointer has to be to an escape route to pick it and to one of its
+/// points to take it, pixels.
+const ON_ROUTE: f32 = 5.0;
+const ON_POINT: f32 = 8.0;
 
 /// What is picked in the view.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -49,21 +56,25 @@ pub enum Picked {
     TaskArea(u64, u64),
     /// An observer: the id of its room and its own.
     Observer(u64, u64),
+    /// An escape route: the id of its level and its own.
+    Route(u64, u64),
 }
 
 impl Picked {
-    /// The id of the room picked, or of the room of what is picked.
-    pub fn room(self) -> u64 {
+    /// The id of the room picked, or of the room of what is picked; none for an escape
+    /// route.
+    pub fn room(self) -> Option<u64> {
         match self {
-            Picked::Room(room) | Picked::Luminaire(room, _) | Picked::Furniture(room, _) | Picked::TaskArea(room, _) | Picked::Observer(room, _) => room,
+            Picked::Room(room) | Picked::Luminaire(room, _) | Picked::Furniture(room, _) | Picked::TaskArea(room, _) | Picked::Observer(room, _) => Some(room),
+            Picked::Route(..) => None,
         }
     }
 
-    /// The item or the id of what is picked in a room; none for a room.
+    /// The item or the id of what is picked in a room or on a level; none for a room.
     pub fn thing(self) -> Option<u64> {
         match self {
             Picked::Room(_) => None,
-            Picked::Luminaire(_, id) | Picked::Furniture(_, id) | Picked::TaskArea(_, id) | Picked::Observer(_, id) => Some(id),
+            Picked::Luminaire(_, id) | Picked::Furniture(_, id) | Picked::TaskArea(_, id) | Picked::Observer(_, id) | Picked::Route(_, id) => Some(id),
         }
     }
 }
@@ -80,9 +91,38 @@ pub enum Action {
     MoveTaskArea { id: u64, x: f32, z: f32 },
     /// The observer `id` was dragged: it goes to `x`, `z`.
     MoveObserver { id: u64, x: f32, z: f32 },
-    /// The key of Delete was pressed with a piece of furniture, a task area or an
-    /// observer picked.
+    /// Point `index` of escape route `id` was dragged: it goes to `x`, `z` of the floor
+    /// plan of its building, mm.
+    MoveRoutePoint { id: u64, index: usize, x: f32, z: f32 },
+    /// Escape route `id` was double-clicked between its points `after` and the next: a
+    /// point is added there, at `x`, `z` of the floor plan of its building.
+    AddRoutePoint { id: u64, after: usize, x: f32, z: f32 },
+    /// The key of Delete was pressed with a piece of furniture, a task area, an
+    /// observer or an escape route picked.
     Delete,
+}
+
+/// A point of an escape route being dragged.
+#[derive(Clone, Copy, Debug)]
+struct RouteDrag {
+    id: u64,
+    index: usize,
+    map: Map,
+    /// Where the building of the route stands in the plant.
+    pose: panel::SitePose,
+    /// Where the point is now, in the plant.
+    at: [f32; 2],
+    moved: bool,
+}
+
+/// An escape route as the view shows it.
+struct Line {
+    level: u64,
+    id: u64,
+    map: Map,
+    pose: panel::SitePose,
+    /// Its points in the plant.
+    points: Vec<[f32; 2]>,
 }
 
 /// What stands in a room and is picked and moved on the plan.
@@ -140,6 +180,7 @@ impl Spot {
 
 /// A level as the view lays it out.
 struct Sheet {
+    level: u64,
     name: String,
     rooms: Vec<usize>,
     map: Map,
@@ -177,6 +218,7 @@ pub struct LightingUi {
     /// belong to the page otherwise).
     pub keys_active: bool,
     drag: Option<Drag>,
+    route_drag: Option<RouteDrag>,
     /// For the status bar: the illuminance under the pointer, the place of a dragged luminaire.
     pub status: String,
     camera: Space,
@@ -197,6 +239,7 @@ impl Default for LightingUi {
             fit_pending: true,
             keys_active: true,
             drag: None,
+            route_drag: None,
             status: String::new(),
             camera: Space::default(),
             lit: None,
@@ -218,6 +261,7 @@ impl LightingUi {
             self.all = false;
             self.picked = None;
             self.drag = None;
+            self.route_drag = None;
             self.fit_pending = true;
         }
     }
@@ -238,6 +282,22 @@ impl LightingUi {
             self.drag = None;
             self.fit_pending = true;
         }
+    }
+
+    /// Shows the level of escape route `id` and picks the route.
+    pub fn show_route(&mut self, prj: &Project, id: u64) {
+        let Some((bi, li, _)) = emergency::find_route(prj, id) else { return };
+        let level = prj.layout.buildings[bi].levels[li].id;
+        if !self.all {
+            self.set_level(level);
+        }
+        self.picked = Some(Picked::Route(level, id));
+    }
+
+    /// The level shown, when it is one of a building and the only one shown: an escape
+    /// route can be added to it.
+    pub fn one_level(&self, prj: &Project) -> Option<u64> {
+        (!self.all && panel::buildings::level_by_id(&prj.layout, self.level).is_some()).then_some(self.level)
     }
 
     /// Shows room `ri` and picks it: its level, unless all levels are shown.
@@ -265,6 +325,7 @@ impl LightingUi {
             Some(Picked::Furniture(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].obstructions.iter().any(|o| o.id == own)),
             Some(Picked::TaskArea(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].task_areas.iter().any(|t| t.id == own)),
             Some(Picked::Observer(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].observers.iter().any(|o| o.id == own)),
+            Some(Picked::Route(_, id)) => emergency::find_route(prj, id).is_some(),
         };
         if !there {
             self.picked = None;
@@ -276,9 +337,10 @@ impl LightingUi {
         plan::levels(prj).into_iter().filter(|l| self.all || l.0 == self.level).flat_map(|l| plan::rooms_of(prj, l.0)).collect()
     }
 
-    /// A luminaire, a piece of furniture or a task area is being dragged.
+    /// A luminaire, a piece of furniture, a task area or a point of an escape route is
+    /// being dragged.
     pub fn dragging(&self) -> bool {
-        self.drag.is_some()
+        self.drag.is_some() || self.route_drag.is_some()
     }
 
     /// The point of the plan (mm) at `s` of the screen.
@@ -309,23 +371,49 @@ impl LightingUi {
         for (level, name) in plan::levels(prj).into_iter().filter(|l| self.all || l.0 == self.level) {
             let rooms = plan::rooms_of(prj, level);
             let Some((lo, hi)) = plan::extent(prj, &rooms) else { continue };
-            out.push(Sheet { name, rooms, map: Map::new(lo, p(x, 0.0), SCALE), x });
+            out.push(Sheet { level, name, rooms, map: Map::new(lo, p(x, 0.0), SCALE), x });
             x += (hi[0] - lo[0]) / SCALE + BETWEEN;
         }
         out
     }
 
-    /// The key of Delete was pressed for the furniture, the task area or the observer picked.
+    /// The escape routes of the levels of `sheets`.
+    fn lines(&self, prj: &Project, sheets: &[Sheet]) -> Vec<Line> {
+        let mut out = Vec::new();
+        for sheet in sheets {
+            let Some((bi, li)) = panel::buildings::find_level(&prj.layout, sheet.level) else { continue };
+            let b = &prj.layout.buildings[bi];
+            let pose = panel::buildings::building_pose(b);
+            out.extend(b.levels[li].escape_routes.iter().map(|r| Line { level: sheet.level, id: r.id, map: sheet.map, pose, points: r.points.iter().map(|q| plant(&pose, *q)).collect() }));
+        }
+        out
+    }
+
+    /// The point of `line` at `s` of the screen.
+    fn route_point_at(&self, rect: Rect, line: &Line, s: Pos2) -> Option<usize> {
+        let far = |q: &[f32; 2]| self.on_screen(rect, line.map.at(*q)).distance(s);
+        line.points.iter().enumerate().filter(|(_, q)| far(q) <= ON_POINT).min_by(|a, b| far(a.1).total_cmp(&far(b.1))).map(|(k, _)| k)
+    }
+
+    /// The piece of `line` at `s` of the screen: the number of the point it begins at.
+    fn route_piece_at(&self, rect: Rect, line: &Line, s: Pos2) -> Option<usize> {
+        let at = |q: [f32; 2]| self.on_screen(rect, line.map.at(q));
+        line.points.windows(2).position(|w| to_piece(at(w[0]), at(w[1]), s) <= ON_ROUTE)
+    }
+
+    /// The key of Delete was pressed for the furniture, the task area, the observer or
+    /// the escape route picked.
     fn delete_pressed(&self, ui: &egui::Ui) -> bool {
-        let deletable = matches!(self.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..) | Picked::Observer(..)));
+        let deletable = matches!(self.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..) | Picked::Observer(..) | Picked::Route(..)));
         deletable && self.keys_active && !ui.ctx().egui_wants_keyboard_input() && {
             let keys = crate::shortcuts::get(ui.ctx());
             ui.input(|i| keys.cmd_pressed(i, crate::commands::Cmd::Delete))
         }
     }
 
-    /// Draws the rooms shown with `maps`, the results of the rooms, and handles the pointer.
-    pub fn show(&mut self, ui: &mut egui::Ui, prj: &Project, maps: &[RoomMap]) -> Option<Action> {
+    /// Draws the rooms shown with `maps`, the results of the rooms, and the escape routes
+    /// with `routes`, their results, and handles the pointer.
+    pub fn show(&mut self, ui: &mut egui::Ui, prj: &Project, maps: &[RoomMap], routes: &[RouteResult]) -> Option<Action> {
         let pal = Palette::new(ui.visuals().dark_mode);
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
         let rect = resp.rect;
@@ -335,12 +423,14 @@ impl LightingUi {
         let sheets = self.sheets(prj);
         if sheets.is_empty() {
             self.drag = None;
+            self.route_drag = None;
             let text = tr("No rooms: draw the rooms in the layout space and place luminaires on their ceilings");
             painter.text(rect.center(), Align2::CENTER_CENTER, text, FontId::proportional(14.0), pal.text);
             return None;
         }
         if self.delete_pressed(ui) {
             self.drag = None;
+            self.route_drag = None;
             return Some(Action::Delete);
         }
         if self.space {
@@ -361,6 +451,7 @@ impl LightingUi {
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
         for sheet in &sheets {
             plan::draw(&mut d, prj, &sheet.rooms, maps, &sheet.map, self.show, picked);
+            plan::draw_routes(&mut d, prj, sheet.level, &sheet.map, routes, picked);
             if self.all {
                 d.text(p(sheet.x, -CAPTION * 0.6), &sheet.name, CAPTION, Anchor::Left, VAnchor::Bottom, Ink::Text);
             }
@@ -373,7 +464,18 @@ impl LightingUi {
                 painter.add(egui::Shape::closed_line(pts, Stroke::new(2.0, pal.selected)));
             }
         }
-        if let Some(drag) = self.drag.filter(|d| d.moved) {
+        if let Some(drag) = self.route_drag.filter(|d| d.moved) {
+            // The point where it goes, with the pieces to its neighbours.
+            let mut ghost = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror: None, textures: None, links: Vec::new() };
+            let c = drag.map.at(drag.at);
+            let neighbours = emergency::route(prj, drag.id).map_or(Vec::new(), |r| [drag.index.checked_sub(1), Some(drag.index + 1)].into_iter().flatten().filter_map(|k| r.points.get(k).copied()).collect());
+            for q in neighbours {
+                ghost.line(drag.map.at(plant(&drag.pose, q)), c, 0.4, Ink::Ghost, true);
+            }
+            ghost.rect(c - p(plan::ROUTE_POINT, plan::ROUTE_POINT), c + p(plan::ROUTE_POINT, plan::ROUTE_POINT), 0.3, Ink::Ghost, false);
+            let local = drag.pose.local([drag.at[0], 0.0, drag.at[1]]);
+            self.status = tr_fmt!("x {} mm, z {} mm", format!("{:.0}", local[0]), format!("{:.0}", local[2]));
+        } else if let Some(drag) = self.drag.filter(|d| d.moved) {
             let mut ghost = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror: None, textures: None, links: Vec::new() };
             let c = drag.map.at(drag.at);
             match drag.shape {
@@ -391,7 +493,7 @@ impl LightingUi {
             self.value_under(&painter, &pal, prj, &sheets, maps, rect, at);
         }
         if self.show.colours && !maps.is_empty() {
-            legend(&painter, &pal, rect);
+            legend(&painter, &pal, rect, self.show.emergency);
         }
         action
     }
@@ -465,21 +567,33 @@ impl LightingUi {
         // While a luminaire is moved only the middle button pans.
         let mods = ui.input(|i| i.modifiers);
         let gestures = crate::gestures::get(ui.ctx());
-        if gestures.dragged(MouseAction::PanView, resp, mods) && (self.drag.is_none() || resp.dragged_by(PointerButton::Middle)) {
+        if gestures.dragged(MouseAction::PanView, resp, mods) && (!self.dragging() || resp.dragged_by(PointerButton::Middle)) {
             self.offset += resp.drag_delta();
         }
         let poses = panel::site_poses(prj);
         let spots = self.spots(prj, sheets, &poses);
+        let lines = self.lines(prj, sheets);
         let id_of = |ri: usize| prj.layout.enclosures[ri].id;
+        // The escape route picked, as the view shows it.
+        let chosen = |picked: Option<Picked>| match picked {
+            Some(Picked::Route(_, id)) => lines.iter().find(|l| l.id == id),
+            _ => None,
+        };
 
         // Fingers navigating and Esc end a move where it began.
-        if gesture.touch || (self.drag.is_some() && ui.input(|i| i.key_pressed(egui::Key::Escape))) {
+        if gesture.touch || (self.dragging() && ui.input(|i| i.key_pressed(egui::Key::Escape))) {
             self.drag = None;
+            self.route_drag = None;
         }
         if resp.drag_started_by(PointerButton::Primary) {
             let pressed = ui.input(|i| i.pointer.press_origin());
+            // A point of the escape route picked goes before what lies under it.
+            self.route_drag = pressed.and_then(|s| {
+                let line = chosen(self.picked)?;
+                self.route_point_at(rect, line, s).map(|k| RouteDrag { id: line.id, index: k, map: line.map, pose: line.pose, at: line.points[k], moved: false })
+            });
             // What is picked is taken where it lies under the pointer, else what lies on top.
-            let taken = pressed.and_then(|s| {
+            let taken = pressed.filter(|_| self.route_drag.is_none()).and_then(|s| {
                 let hits = self.hits(rect, &spots, s);
                 let spot = hits.iter().find(|&&i| Some(spots[i].picked(prj)) == self.picked).or(hits.first()).map(|&i| &spots[i]);
                 spot.map(|spot| (spot, s))
@@ -501,8 +615,18 @@ impl LightingUi {
             drag.at = at;
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
         }
+        if let (Some(drag), Some(s)) = (&mut self.route_drag, pointer.filter(|_| resp.dragged_by(PointerButton::Primary))) {
+            let at = drag.map.plant(p((s.x - rect.min.x - self.offset.x) / self.zoom, (s.y - rect.min.y - self.offset.y) / self.zoom));
+            drag.moved |= at != drag.at;
+            drag.at = at;
+            ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
+        }
         let mut action = None;
         if resp.drag_stopped() {
+            if let Some(drag) = self.route_drag.take().filter(|d| d.moved) {
+                let local = drag.pose.local([drag.at[0], 0.0, drag.at[1]]);
+                action = Some(Action::MoveRoutePoint { id: drag.id, index: drag.index, x: local[0], z: local[2] });
+            }
             if let Some(drag) = self.drag.take().filter(|d| d.moved) {
                 let local = poses[drag.room].local([drag.at[0], 0.0, drag.at[1]]);
                 let (id, x, z) = (drag.item, local[0], local[2]);
@@ -520,12 +644,27 @@ impl LightingUi {
                 match hits.iter().position(|h| Some(*h) == self.picked) {
                     // A click on what is picked picks what lies below it: the desk under its task area.
                     Some(i) => Some(hits[(i + 1) % hits.len()]),
-                    None => hits.first().copied().or_else(|| self.room_on(prj, sheets, &poses, self.plan_at(rect, s)).map(|(ri, _)| Picked::Room(id_of(ri)))),
+                    // An escape route lies over the floor of its rooms.
+                    None => {
+                        let route = || lines.iter().find(|l| self.route_piece_at(rect, l, s).is_some()).map(|l| Picked::Route(l.level, l.id));
+                        hits.first().copied().or_else(route).or_else(|| self.room_on(prj, sheets, &poses, self.plan_at(rect, s)).map(|(ri, _)| Picked::Room(id_of(ri))))
+                    }
                 }
             });
         }
-        let under = resp.hover_pos().and_then(|s| self.hits(rect, &spots, s).first().map(|&i| spots[i].movable));
-        if self.drag.is_none() && under == Some(true) {
+        // A double click on the escape route picked adds a point where it was pressed.
+        if let (true, Some(s), Some(line)) = (resp.double_clicked(), pointer, chosen(self.picked)) {
+            if let Some(after) = self.route_piece_at(rect, line, s).filter(|_| self.route_point_at(rect, line, s).is_none()) {
+                let q = line.map.plant(self.plan_at(rect, s));
+                let local = line.pose.local([q[0], 0.0, q[1]]);
+                action = Some(Action::AddRoutePoint { id: line.id, after, x: local[0], z: local[2] });
+            }
+        }
+        let under = resp.hover_pos().and_then(|s| {
+            let handle = chosen(self.picked).and_then(|l| self.route_point_at(rect, l, s)).map(|_| true);
+            handle.or_else(|| self.hits(rect, &spots, s).first().map(|&i| spots[i].movable))
+        });
+        if !self.dragging() && under == Some(true) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grab);
         }
         action
@@ -539,12 +678,13 @@ impl LightingUi {
         let Some(m) = maps.iter().find(|m| m.room == ri) else { return };
         let local = poses[ri].local([q[0], 0.0, q[1]]);
         let Some(lux) = isolines::value_at(m.result, [f64::from(local[0]) / 1000.0, f64::from(local[2]) / 1000.0]) else { return };
-        self.tell(painter, pal, prj, ri, lux, at);
+        self.tell(painter, pal, prj, ri, plan::number(m.result, lux), at);
     }
 
-    /// Says the illuminance `lux` of room `ri` beside the pointer at `at` and in the status.
-    fn tell(&mut self, painter: &egui::Painter, pal: &Palette, prj: &Project, ri: usize, lux: f64, at: Pos2) {
-        let text = tr_fmt!("{} lx", format!("{lux:.0}"));
+    /// Says the illuminance `lux` (its number) of room `ri` beside the pointer at `at`
+    /// and in the status.
+    fn tell(&mut self, painter: &egui::Painter, pal: &Palette, prj: &Project, ri: usize, lux: String, at: Pos2) {
+        let text = tr_fmt!("{} lx", lux);
         self.status = tr_fmt!("{}: {}", prj.layout.enclosures[ri].name, text);
         let galley = painter.layout_no_wrap(text, FontId::proportional(12.0), pal.text);
         let corner = at + vec2(14.0, -8.0 - galley.size().y);
@@ -560,7 +700,7 @@ impl LightingUi {
         let shown: Vec<&RoomMap> = sheets.iter().flat_map(|s| &s.rooms).filter_map(|ri| maps.iter().find(|m| m.room == *ri)).collect();
         let mut h = std::collections::hash_map::DefaultHasher::new();
         for m in &shown {
-            (m.room, m.result.patches.len()).hash(&mut h);
+            (m.room, m.result.patches.len(), m.result.emergency).hash(&mut h);
             prj.layout.enclosures[m.room].obstructions.iter().for_each(|o| o.id.hash(&mut h));
             m.result.patches.iter().for_each(|patch| patch.lux.to_bits().hash(&mut h));
             let pose = &poses[m.room];
@@ -590,6 +730,7 @@ impl LightingUi {
     #[allow(clippy::too_many_arguments)]
     fn show_space(&mut self, ui: &egui::Ui, resp: &egui::Response, painter: &egui::Painter, pal: &Palette, prj: &Project, sheets: &[Sheet], maps: &[RoomMap]) {
         self.drag = None;
+        self.route_drag = None;
         let faces = self.lit(prj, sheets, maps).faces.clone();
         if faces.len() == 0 {
             painter.text(resp.rect.center(), Align2::CENTER_CENTER, tr("Calculating …"), FontId::proportional(14.0), pal.text);
@@ -666,18 +807,19 @@ impl LightingUi {
         }
         if let Some((ri, lux, _)) = resp.hover_pos().filter(|_| !resp.dragged()).and_then(|s| surface(&seen, s)) {
             let at = resp.hover_pos().unwrap_or_default();
-            self.tell(painter, pal, prj, ri, f64::from(lux), at);
+            let number = if self.show.emergency { emergency::written(f64::from(lux)) } else { format!("{lux:.0}") };
+            self.tell(painter, pal, prj, ri, number, at);
         }
-        legend(painter, pal, resp.rect);
+        legend(painter, pal, resp.rect, self.show.emergency);
     }
 }
 
 /// The legend of the colours in the lower right corner of the view: the same from above
 /// and in 3D.
-fn legend(painter: &egui::Painter, pal: &Palette, rect: Rect) {
+fn legend(painter: &egui::Painter, pal: &Palette, rect: Rect, emergency: bool) {
     let (w, h) = plan::legend_size(LEGEND_ROW);
     let mut l = EguiDraw { painter, origin: rect.right_bottom() - vec2(w + 10.0, h + 10.0), zoom: 1.0, pal, force: None, mirror: None, textures: None, links: Vec::new() };
-    plan::legend(&mut l, p(0.0, 0.0), LEGEND_ROW);
+    plan::legend(&mut l, p(0.0, 0.0), LEGEND_ROW, emergency);
 }
 
 /// How far point `s` is from the four-sided shape `c` on the screen: 0 inside it.
@@ -696,7 +838,14 @@ fn away(c: &[Pos2; 4], s: Pos2) -> f32 {
     if inside { 0.0 } else { far }
 }
 
-/// A point of the floor plan of a room (x, z, mm) in the plant.
+/// How far point `s` is from the piece from `a` to `b` on the screen.
+fn to_piece(a: Pos2, b: Pos2, s: Pos2) -> f32 {
+    let (edge, to) = (b - a, s - a);
+    let along = if edge.length_sq() > 0.0 { (to.dot(edge) / edge.length_sq()).clamp(0.0, 1.0) } else { 0.0 };
+    (to - edge * along).length()
+}
+
+/// A point of the floor plan of a room or of a building (x, z, mm) in the plant.
 fn plant(pose: &panel::SitePose, q: [f32; 2]) -> [f32; 2] {
     let w = pose.apply([q[0], 0.0, q[1]]);
     [w[0], w[2]]

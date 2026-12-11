@@ -132,7 +132,7 @@ fn template(prj: &Project, ri: usize, part: &str) -> Result<Light, String> {
 fn base(prj: &Project, ri: usize, keep: bool) -> Option<Scene> {
     let mut s = scene::scene(prj, ri)?;
     if !keep {
-        let going: Vec<u64> = luminaires(prj, ri).iter().filter(|l| l.suspension.is_some()).map(|l| l.item).collect();
+        let going: Vec<u64> = luminaires(prj, ri).iter().filter(|l| l.suspension.is_some() && !l.standby).map(|l| l.item).collect();
         s.lights.retain(|l| !going.contains(&l.item));
     }
     Some(s)
@@ -233,7 +233,8 @@ pub fn apply(prj: &mut Project, ri: usize, field: &Field, keep: bool) -> Result<
         return Err(tr_fmt!("No enclosure {}", ri));
     }
     if !keep {
-        let going: Vec<u64> = luminaires(prj, ri).iter().filter(|l| l.suspension.is_some()).map(|l| l.item).collect();
+        // The emergency luminaires stay: they are no part of the field.
+        let going: Vec<u64> = luminaires(prj, ri).iter().filter(|l| l.suspension.is_some() && !l.standby).map(|l| l.item).collect();
         panel::remove_items(&mut prj.layout.enclosures[ri], &going);
     }
     put(prj, ri, &field.part, &field.places)

@@ -1,8 +1,10 @@
 //! The lighting calculations of the open project ([`Results`]): one result per room, made
 //! beside the window and kept until the room, its luminaires or their light change. While
 //! a room is being calculated again, its result of before stays to be shown, and then the
-//! results the calculation gives out round by round: the map refines on screen. No UI code.
+//! results the calculation gives out round by round: the map refines on screen. The rooms
+//! in emergency operation are results of their own ([`Results::update_emergency`]). No UI code.
 
+use openecraft_core::lighting::scene::Scene;
 use openecraft_core::lighting::{self, Calculation};
 use openecraft_core::model::Project;
 use openecraft_jobs::{Ctx, Outcome, Runner, Slots};
@@ -48,9 +50,19 @@ impl Results {
     /// `rooms` (indices) that has none of its present state; with a `runner` beside the
     /// window, without one here and now.
     pub fn update(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize]) {
+        self.update_with(runner, prj, rooms, lighting::scene::scene);
+    }
+
+    /// [`Results::update`] for the rooms in emergency operation: results that are kept
+    /// apart from those of the usual lighting, in a `Results` of their own.
+    pub fn update_emergency(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize]) {
+        self.update_with(runner, prj, rooms, lighting::scene::emergency);
+    }
+
+    fn update_with(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize], scene_of: fn(&Project, usize) -> Option<Scene>) {
         self.take();
         for &ri in rooms {
-            let Some(scene) = lighting::scene::scene(prj, ri) else { continue };
+            let Some(scene) = scene_of(prj, ri) else { continue };
             let (id, key) = (prj.layout.enclosures[ri].id, scene.key());
             self.keys.insert(id, key);
             let done = self.done.get(&id).is_some_and(|d| d.key == key && d.finished);

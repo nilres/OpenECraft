@@ -347,14 +347,16 @@ refer to each other (the registry kinds take an `&Analysis`).
   a result before every round; `arrange` finds the regular field of luminaires a room needs by calculating
   fields; `furniture` holds the boxes and the task areas of a room and what changes them, `glare` the observers and
   the glare rating (UGR) of a room at them or at assumed seats, from the luminaires and the reflected light
-  of `indirect`, `visibility` the one
+  of `indirect`, `emergency` the escape routes of a level, the luminaires that shine when the mains fail and
+  what routes, open areas and high-risk task areas get from them (the scene `scene::emergency`: the direct
+  light on the floor, on a scale of its own), `visibility` the one
   test of whether two points see each other past walls and boxes, which `direct` and `indirect` both ask), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room
   (`Results`): calculated as a job beside the window, kept by the key of the scene (`Scene::key`) and shown
   as the earlier one while a room is calculated again, then round by round as the job gives its partial
   results (`Ctx::partial`); `crates/openecraft-canvas/src/lighting_ui.rs` is the
-  view (`LightingUi`: pan, zoom, pick, drag a luminaire, a piece of furniture, a task area or an observer, the value under the pointer; all levels beside each
+  view (`LightingUi`: pan, zoom, pick, drag a luminaire, a piece of furniture, a task area, an observer or a point of an escape route, the value under the pointer; all levels beside each
   other; the rooms in 3D with the pieces of their surfaces, `Calculation::patches`, as coloured faces on the
   scene, the camera and the renderers of the layout space: `panel_ui::faces3d`), which writes nothing
   and reports what was asked for. `crates/openecraft-panes/src/app/lighting_ui.rs` joins them in the panes of

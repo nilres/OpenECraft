@@ -403,3 +403,143 @@ fn observers_are_added_changed_rated_and_deleted() {
     let c = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
     assert_eq!((c[0]["glare"]["assumed_seats"].as_bool(), c[0]["glare"]["ugr"].as_f64()), (Some(true), Some(assumed)));
 }
+
+/// A new project with the building +B1, on its level the room +R1 (6 × 4 m) and two
+/// generic ceiling lights along its middle; gives the lights' items.
+fn floor_room() -> (Session, [u64; 2]) {
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    let b = panel::buildings::add_building(prj, "+B1").unwrap();
+    let level = prj.layout.buildings[b].levels[0].id;
+    let ri = panel::buildings::add_room(prj, "+R1", Some(level)).unwrap();
+    (prj.layout.enclosures[ri].width, prj.layout.enclosures[ri].depth) = (6000.0, 4000.0);
+    let items = [1500.0, 4500.0].map(|x| place(&mut s, "+R1", "GEN.LAMP-CEILING-LED", [x, 2000.0]));
+    (s, items)
+}
+
+fn emergency_issues(s: &Session) -> Vec<String> {
+    let prj = s.project().unwrap();
+    s.plugins.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.check == "emergency_lighting").map(|i| i.message()).collect()
+}
+
+#[test]
+fn escape_routes_are_added_changed_and_deleted() {
+    let (mut s, _) = floor_room();
+    let in_building = |s: &Session, q: [f32; 2]| {
+        let prj = s.project().unwrap();
+        emergency::in_building(prj, room_index(prj, "+R1").unwrap(), q).unwrap()
+    };
+    let points = |v: &Value| -> Vec<[f32; 2]> { v["points"].as_array().unwrap().iter().map(|q| [q[0].as_f64().unwrap() as f32, q[1].as_f64().unwrap() as f32]).collect() };
+    let close = |a: &[[f32; 2]], b: &[[f32; 2]]| a.len() == b.len() && a.iter().zip(b).all(|(p, q)| (p[0] - q[0]).abs() < 0.1 && (p[1] - q[1]).abs() < 0.1);
+    // Without points: through the middle of a room without a door, along its longer side.
+    let r = run(&mut s, "add_escape_route", json!({ "room": "+R1" })).unwrap();
+    let id = r["id"].as_u64().unwrap();
+    assert_eq!((r["name"].as_str(), r["building"].as_str(), r["width"].as_f64(), r["length"].as_f64()), (Some("Escape route 1"), Some("+B1"), Some(1000.0), Some(3.0)));
+    assert!(close(&points(&r), &[in_building(&s, [1500.0, 2000.0]), in_building(&s, [4500.0, 2000.0])]), "{r}");
+    // With points of the floor plan of the room, a name and a width.
+    let north = run(&mut s, "add_escape_route", json!({ "room": "+R1", "name": " North ", "width": 1200, "points": [[1000, 1000], [5000, 1000], [5000, 3000]] })).unwrap();
+    assert_eq!((north["name"].as_str(), north["width"].as_f64(), north["length"].as_f64()), (Some("North"), Some(1200.0), Some(6.0)));
+    assert!(close(&points(&north), &[[1000.0, 1000.0], [5000.0, 1000.0], [5000.0, 3000.0]].map(|q| in_building(&s, q))), "{north}");
+    // What cannot be a route is refused and leaves nothing behind.
+    assert!(run(&mut s, "add_escape_route", json!({ "room": "+R1", "points": [[1000, 1000]] })).is_err());
+    assert!(run(&mut s, "add_escape_route", json!({ "room": "+R1", "width": 5000 })).is_err());
+    assert!(run(&mut s, "add_escape_route", json!({ "room": "+NONE" })).is_err());
+    run(&mut s, "add_room", json!({ "name": "+R2" })).unwrap();
+    assert_eq!(run(&mut s, "add_escape_route", json!({ "room": "+R2" })).unwrap_err(), "Room +R2 stands on no level of a building: an escape route belongs to a level");
+    let routes = |s: &mut Session| run(s, "calculate_emergency_lighting", json!({})).unwrap()["escape_routes"].as_array().unwrap().clone();
+    assert_eq!(routes(&mut s).len(), 2);
+
+    // One point is moved, one added after another, one taken out: in the floor plan of the building.
+    let moved = run(&mut s, "set_escape_route", json!({ "id": id, "point": 2, "x": 5000, "z": 2500 })).unwrap();
+    assert!(close(&points(&moved), &[points(&r)[0], [5000.0, 2500.0]]), "{moved}");
+    let more = run(&mut s, "set_escape_route", json!({ "id": id, "insert": 1, "x": 3000, "z": 2200, "name": "Main", "width": 1500 })).unwrap();
+    assert_eq!((more["name"].as_str(), more["width"].as_f64()), (Some("Main"), Some(1500.0)));
+    assert!(close(&points(&more), &[points(&r)[0], [3000.0, 2200.0], [5000.0, 2500.0]]), "{more}");
+    let less = run(&mut s, "set_escape_route", json!({ "id": id, "remove": 2 })).unwrap();
+    assert!(close(&points(&less), &points(&moved)), "{less}");
+    let all = run(&mut s, "set_escape_route", json!({ "id": id, "points": [[500, 500], [2500, 500]] })).unwrap();
+    assert_eq!((points(&all), all["length"].as_f64()), (vec![[500.0, 500.0], [2500.0, 500.0]], Some(2.0)));
+    for bad in [
+        json!({ "id": id, "x": 100 }),
+        json!({ "id": id, "point": 1 }),
+        json!({ "id": id, "x": 100, "z": 100 }),
+        json!({ "id": id, "point": 5, "x": 0, "z": 0 }),
+        json!({ "id": id, "point": 1, "insert": 1, "x": 0, "z": 0 }),
+        json!({ "id": id, "remove": 1 }),
+        json!({ "id": id, "width": 100 }),
+        json!({ "id": id + 999 }),
+    ] {
+        assert!(run(&mut s, "set_escape_route", bad.clone()).is_err(), "{bad}");
+    }
+    let now = routes(&mut s);
+    assert_eq!((now[0]["name"].as_str(), points(&now[0]), now[0]["width"].as_f64()), (Some("Main"), vec![[500.0, 500.0], [2500.0, 500.0]], Some(1500.0)));
+
+    assert_eq!(run(&mut s, "delete_escape_route", json!({ "id": id })).unwrap()["deleted"].as_u64(), Some(id));
+    assert!(run(&mut s, "delete_escape_route", json!({ "id": id })).is_err());
+    assert_eq!(routes(&mut s).iter().map(|r| r["name"].as_str().unwrap().to_string()).collect::<Vec<_>>(), ["North"]);
+}
+
+#[test]
+fn the_emergency_lighting_is_calculated_and_checked() {
+    let (mut s, items) = floor_room();
+    // Nothing is asked of it yet: only what it would ask for.
+    let none = run(&mut s, "calculate_emergency_lighting", json!({})).unwrap();
+    assert!(none["escape_routes"].as_array().unwrap().is_empty() && none["rooms"].as_array().unwrap().is_empty());
+    let asked: Vec<(&str, f64)> = none["required"].as_array().unwrap().iter().map(|r| (r["place"].as_str().unwrap(), r["minimum"].as_f64().unwrap())).collect();
+    assert_eq!(asked, [("escape_route", 1.0), ("open_area", 0.5), ("high_risk", 15.0)]);
+    assert_eq!((none["required"][0]["ratio"].as_f64(), &none["required"][0]["uniformity"], none["required"][2]["uniformity"].as_f64()), (Some(40.0), &Value::Null, Some(0.1)));
+    assert!(emergency_issues(&s).is_empty());
+
+    // A route and an open area without a luminaire that shines in emergency operation.
+    run(&mut s, "add_escape_route", json!({ "room": "+R1", "points": [[1000, 2000], [5000, 2000]] })).unwrap();
+    let room = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "open_area": true })).unwrap();
+    assert_eq!(room["open_area"], true);
+    let dark = run(&mut s, "calculate_emergency_lighting", json!({})).unwrap();
+    let (route, area) = (&dark["escape_routes"][0], &dark["rooms"][0]);
+    assert_eq!((route["minimum"].as_f64(), route["reached"].as_bool(), &route["ratio"], route["rooms"][0].as_str()), (Some(0.0), Some(false), &Value::Null, Some("+R1")));
+    let places = |route: &Value| route["places"].as_array().unwrap().iter().map(|p| (p["kind"].as_str().unwrap().to_string(), p["luminaire"].as_bool().unwrap())).collect::<Vec<_>>();
+    assert_eq!(places(route), [("exit".to_string(), false)]);
+    assert_eq!((area["room"].as_str(), area["open_area"].as_bool(), area["luminaires"].as_u64(), area["reached"].as_bool()), (Some("+R1"), Some(true), Some(0), Some(false)));
+    let issues = emergency_issues(&s);
+    assert!(issues.iter().any(|m| m.starts_with("Escape route Escape route 1: 0.00 lx at the darkest point of its centre line")), "{issues:?}");
+    assert!(issues.iter().any(|m| m.contains("no emergency luminaire within 2 m of its exit")) && issues.iter().any(|m| m.starts_with("Room +R1: 0.00 lx at the darkest point of the open area")), "{issues:?}");
+    assert!(lighting_issues(&s).iter().all(|(_, m)| !issues.contains(m)), "a check of its own");
+
+    // An emergency unit in each luminaire: both shine with 400 lm.
+    for item in items {
+        let r = run(&mut s, "set_luminaire", json!({ "item": item, "emergency": 400 })).unwrap();
+        let l = r["luminaires"].as_array().unwrap().iter().find(|l| l["item"] == item).unwrap();
+        assert_eq!((l["emergency"].as_f64(), l["emergency_luminaire"].as_bool()), (Some(400.0), Some(false)), "{l}");
+    }
+    assert!(run(&mut s, "set_luminaire", json!({ "item": items[0], "emergency": 99_999 })).is_err());
+    let lit = run(&mut s, "calculate_emergency_lighting", json!({})).unwrap();
+    let (route, area) = (&lit["escape_routes"][0], &lit["rooms"][0]);
+    assert!(route["minimum"].as_f64().unwrap() >= 1.0 && route["band_minimum"].as_f64().unwrap() >= 0.5 && route["maximum"].as_f64() >= route["minimum"].as_f64(), "{route}");
+    assert!(route["reached"] == true && route["ratio"].as_f64().is_some_and(|r| (1.0..=40.0).contains(&r)) && route["darkest"].as_array().is_some_and(|q| q.len() == 2), "{route}");
+    assert_eq!(places(route), [("exit".to_string(), true)]);
+    assert_eq!((area["luminaires"].as_u64(), area["flux"].as_f64(), area["reached"].as_bool()), (Some(2), Some(800.0), Some(true)));
+    assert!(area["minimum"].as_f64().unwrap() >= 0.5 && area["high_risk_task_areas"].as_array().unwrap().is_empty(), "{area}");
+    assert!(emergency_issues(&s).is_empty(), "{:?}", emergency_issues(&s));
+    // The usual lighting knows nothing of it.
+    let usual = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
+    assert!(usual[0]["average"].as_f64().unwrap() > 50.0, "{usual}");
+
+    // A high-risk task area asks for more than two units give.
+    let added = run(&mut s, "add_task_area", json!({ "room": "+R1", "x": 3000, "z": 2000, "name": "Saw", "high_risk": true })).unwrap();
+    let task = added["id"].as_u64().unwrap();
+    assert_eq!(added["room"]["task_areas"][0]["high_risk"], true);
+    let risky = run(&mut s, "calculate_emergency_lighting", json!({})).unwrap();
+    let t = &risky["rooms"][0]["high_risk_task_areas"][0];
+    assert_eq!((t["id"].as_u64(), t["name"].as_str(), t["required"].as_f64(), t["required_uniformity"].as_f64()), (Some(task), Some("Saw"), Some(15.0), Some(0.1)), "{t}");
+    assert_eq!(t["reached"].as_bool(), Some(t["average"].as_f64().unwrap() >= 15.0), "{t}");
+    // It is one no longer: nothing is asked of it in emergency operation.
+    let usual = run(&mut s, "set_task_area", json!({ "id": task, "high_risk": false })).unwrap();
+    assert_eq!(usual["task_areas"][0]["high_risk"], false);
+    assert!(run(&mut s, "calculate_emergency_lighting", json!({})).unwrap()["rooms"][0]["high_risk_task_areas"].as_array().unwrap().is_empty());
+    // Without its unit a luminaire is dark again, and the room an open area no longer.
+    let r = run(&mut s, "set_luminaire", json!({ "item": items[0], "emergency": 0 })).unwrap();
+    let l = r["luminaires"].as_array().unwrap().iter().find(|l| l["item"] == items[0]).unwrap();
+    assert!(l.get("emergency").is_none(), "{l}");
+    assert_eq!(run(&mut s, "set_room_lighting", json!({ "room": "+R1", "open_area": false })).unwrap()["open_area"], false);
+    assert!(run(&mut s, "calculate_emergency_lighting", json!({})).unwrap()["rooms"].as_array().unwrap().is_empty());
+}

@@ -142,6 +142,43 @@ para la sala.
 El índice es una ayuda de planificación como la iluminancia: calculado para las
 posiciones y direcciones dadas, no tomado de la tabla de un fabricante.
 
+## Alumbrado de emergencia
+
+Cuando falla la red, solo las luminarias que lucen en funcionamiento de emergencia
+iluminan las salas. El cálculo toma lo que dan directamente sobre el suelo, 20 mm por
+encima y sin la luz que reflejan las superficies, y lo compara con lo exigido:
+
+| Dónde | Exigido | Calculado en |
+| --- | --- | --- |
+| Ruta de evacuación | 1 lx en su eje y 0.5 lx en su banda central, con la mitad del ancho de la ruta; el punto más claro como máximo 40 veces el más oscuro | Puntos cada 250 mm a lo largo de la ruta, sala por sala |
+| Zona antipánico | 0.5 lx en el suelo menos un borde de 500 mm; el punto más claro como máximo 40 veces el más oscuro | Los puntos de la sala |
+| Área de tarea de alto riesgo | Una décima parte de la iluminancia de su uso, al menos 15 lx, con una uniformidad de 0.1 | Los puntos del área de tarea |
+
+Los valores son los publicados habitualmente. El resultado es una ayuda de
+planificación, no una verificación según una norma.
+
+| Una luminaria luce en funcionamiento de emergencia cuando | Con |
+| --- | --- |
+| Su artículo tiene `Emergency luminous flux: 250 lm` o `Emergency luminous flux: 10 %` en sus datos técnicos | Ese flujo luminoso, o esa parte del suyo |
+| Tiene un *Kit de emergencia* en *Datos de iluminación* | El flujo luminoso escrito allí, diga lo que diga su artículo |
+
+Una luminaria de emergencia, una luminaria cuyo símbolo de plano es la luminaria de
+emergencia, está apagada mientras hay red y no cuenta en el cálculo habitual. Una
+luminaria con un kit de emergencia cuenta en ambos.
+
+*Iluminación › Ruta de evacuación* añade una ruta al nivel de la sala elegida, del
+centro de la sala a su puerta. Elegida en la vista de iluminación muestra sus puntos:
+se arrastran, un doble clic sobre la ruta añade uno, y *Datos de iluminación* tiene su
+nombre, su ancho (de 500 a 2000 mm) y sus puntos. Una ruta lleva a través de salas y
+puertas hasta su salida, su último punto. Debe haber una luminaria de emergencia a
+menos de 2 m de la salida, de cada giro y de cada puerta que la ruta atraviesa; la
+vista marca los lugares que no la tienen y el punto más oscuro de una ruta que no
+alcanza lo exigido.
+
+*Zona antipánico* entre las entradas de una sala y *Área de tarea de alto riesgo* en el
+formulario de un área de tarea exigen sus valores. *Iluminación › Emergencia* muestra
+las salas en funcionamiento de emergencia, en una escala propia de 0.2 a 100 lx.
+
 ## El espacio de trabajo Iluminación
 
 *Herramientas › Iluminación* abre el espacio de trabajo *Iluminación* con su pestaña
@@ -160,6 +197,10 @@ posiciones y direcciones dadas, no tomado de la tabla de un fabricante.
 - Los observadores se dibujan en el plano con la dirección de su mirada y su índice de
   deslumbramiento, y en 3D a la altura de sus ojos; *Resultados de iluminación* tiene
   el índice de cada sala en la columna *UGR* y lista los observadores bajo sus salas.
+- Las rutas de evacuación están sobre las salas de su nivel con su nombre, la
+  iluminancia en su punto más oscuro y la mayor entre la menor; *Resultados de
+  iluminación* lista las rutas de evacuación, las zonas antipánico y las áreas de tarea
+  de alto riesgo bajo las salas.
 
 Las salas se calculan en segundo plano cada vez que cambian.
 
@@ -203,6 +244,12 @@ sala por encima de su límite no alcanza lo que pide. La hoja de una sala nombra
 índice y su límite, muestra los observadores con el suyo y dice cuándo la sala se
 evalúa en asientos supuestos o por qué no se evalúa.
 
+El informe lista las rutas de evacuación, las zonas antipánico y las áreas de tarea de
+alto riesgo bajo las salas, cada una con lo que exige, la iluminancia en su punto más
+oscuro y si lo alcanza. La hoja de una sala que es una zona antipánico o tiene un área
+de tarea de alto riesgo dice en sus notas lo que conserva en funcionamiento de
+emergencia.
+
 ## Comprobación
 
 La comprobación *Iluminación: salas y luminarias* de la comprobación del proyecto
@@ -216,6 +263,13 @@ fuera de la planta de su sala.
 
 La comprobación nombra también los observadores que están fuera de la planta de su
 sala.
+
+La comprobación *Alumbrado de emergencia: rutas de evacuación, zonas antipánico y áreas
+de tarea de alto riesgo* nombra una ruta de evacuación demasiado oscura en su eje o en
+su banda central o demasiado desigual, una ruta que pasa fuera de las salas de su
+nivel, una salida, un giro o una puerta sin luminaria de emergencia a menos de 2 m, una
+zona antipánico demasiado oscura o demasiado desigual y un área de tarea de alto riesgo
+que no conserva su luz.
 
 ## Línea de comandos
 
@@ -232,6 +286,8 @@ openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
+openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
+openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -254,6 +310,13 @@ los cambian y los quitan, `set_room_lighting` con `--ugr_limit` fija el límite 
 sala, y `calculate_lighting` da el índice de deslumbramiento de la sala con su límite,
 su peor asiento y cada observador.
 
+`add_escape_route`, `set_escape_route` y `delete_escape_route` añaden una ruta de
+evacuación al nivel de una sala, la cambian y la quitan; `set_room_lighting` con
+`--open_area`, `add_task_area` y `set_task_area` con `--high_risk` y `set_luminaire`
+con `--emergency`, el flujo luminoso de un kit de emergencia, dicen lo que se exige y
+lo que luce; `calculate_emergency_lighting` da las rutas y las salas con su luz en
+funcionamiento de emergencia.
+
 ## El ejemplo
 
 El proyecto de ejemplo *19 · Iluminación de oficinas* (`office_lighting`) tiene una
@@ -270,3 +333,8 @@ En cada escritorio de la oficina se sienta un observador que mira por encima de 
 Los paneles tienen una cubierta de prismas contra el deslumbramiento: el índice queda
 por debajo de UGR 19, en los observadores de la oficina y en los asientos supuestos de
 la sala de reuniones.
+
+Cuando falla la red, kits de emergencia mantienen encendido uno de cada dos paneles de
+la oficina con 300 lm y los downlights del pasillo con 150 lm. La oficina es una zona
+antipánico, y una ruta de evacuación sale de ella por su puerta y sigue el pasillo
+hasta la entrada; ambas alcanzan lo exigido.

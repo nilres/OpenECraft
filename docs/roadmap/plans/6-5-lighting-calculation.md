@@ -616,6 +616,65 @@ are data rows like the uses ([decision 9](#decisions-for-the-maintainer)). Tests
 luminaire against the closed form, a route through two rooms, an open area with its border, a normal luminaire
 does not count.
 
+**As built.** `lighting::emergency` holds what is asked for as data rows (`ROUTE` 1 lx and at most 40 : 1,
+`OPEN` 0.5 lx and at most 40 : 1, `RISK` 15 lx with a uniformity of 0.1; the middle band of a route half of its
+centre line, a high-risk task area a tenth of the illuminance of its use): commonly published values, named as
+a planning aid. A luminaire shines in emergency operation with the flux its part states (`Emergency luminous
+flux: 250 lm` or `10 %` in the technical data) or with that of an emergency unit of its own
+(`Enclosure.emergency_units`, 0 to the flux of the luminaire). An emergency luminaire – a light whose plan
+symbol is the emergency light – is `standby`: dark in the usual scene, left alone by *Arrange*. The emergency
+scene (`scene::emergency`) is the scene of the room with `direct_only`: the plane 20 mm above the floor, a
+border of 500 mm, no reflected light, no glare, only the high-risk task areas, every luminaire dimmed to its
+emergency flux; `Calculation.emergency` says so, and the map has limits of its own (`isolines::EMERGENCY`,
+0.2 to 100 lx).
+
+An escape route (`Level.escape_routes`: name, width of 500 to 2000 mm, the points of its centre line in the
+floor plan of the building) is sampled every 250 mm, room by room with the emergency scene of the room it is
+in, on the centre line and on both edges of its middle band (half its width). `RouteResult` has the smallest
+and the largest value, the darkest point, the smallest of the band, what lies outside the rooms or in
+furniture, and the places where a luminaire has to hang within 2 m: the exit (the last point), bends of more
+than 20° and doors (where the route changes rooms). `emergency::problems` is the check `emergency_lighting`
+(declared reads: layout and parts): a route too dark on its centre line or band, too uneven, outside its rooms
+for more than 1 m, places without a luminaire, an open area too dark or too uneven, a high-risk task area
+below its illuminance or its uniformity.
+
+Commands of the plugin `lighting`: `add_escape_route` (points in the floor plan of the room, without them from
+the middle of the room to its door), `set_escape_route` (name, width, all points, or one point moved, added
+or taken out), `delete_escape_route`, `calculate_emergency_lighting` (what is asked for, the routes and the
+rooms with their light); `open_area` of `set_room_lighting`, `high_risk` of the task areas, `emergency` of
+`set_luminaire`. In the view a route lies over the rooms of its level (`lighting_plan::draw_routes`: a dashed
+line with an arrow at the exit, its name with the smallest value and the largest over the smallest, the
+darkest point and the places without a luminaire marked); a click picks it, its points are dragged, a double
+click adds one, *Delete* removes it. *Lighting › Escape route* adds one to the room picked, *Lighting ›
+Emergency* is the scene Emergency: the rooms shown come from results of their own
+(`Results::update_emergency`), with the legend and the value under the pointer in the emergency scale.
+*Lighting data* has a form for a route (name, width, points, its values and what is missing), *Open area*
+among the inputs of a room with what its floor keeps, *High-risk task area* in the form of a task area, and
+for a luminaire what it gives in emergency operation and the *Emergency unit*; *Lighting results* lists
+routes, open areas and high-risk task areas below the rooms, as the report table does, and the sheet of a
+room says in its notes what it keeps. The emergency light of the catalog states 250 lm; the example has
+emergency units in every second panel of the office (300 lm) and in the downlights of the corridor (150 lm),
+the office as an open area and a route from the office through its door and along the corridor to the
+entrance (1 lx and 40 : 1 kept, a luminaire at its door, its bends and its exit). Its luminaires are devices
+of their rooms now (`+OF1-EA1` …) and its ids are synced like those of the other examples: without a named
+device and with structure rows without ids it failed the tests of all examples that only the full run has.
+
+**Differs from the plan.**
+- A luminaire of the usual lighting counts in emergency operation when it has an emergency unit; the plan had
+  only the emergency flux of parts. Without it a converted panel, the common case in offices, could not be
+  planned.
+- The scene Emergency is a switch of the view (*Lighting › Emergency*), not an entry of a list of scenes: the
+  list comes with the daylight scenes of commit 14.
+- A route is checked on the edges of its middle band too, not only on its centre line.
+- Routes are not drawn in 3D and not on the sheet of a room; the sheet has notes for an open area and for
+  high-risk task areas.
+- "Too far from a luminaire" is tested at the exit, at bends and at doors of the route; signs, first-aid
+  points and fire-fighting equipment are not in the model and are not tested.
+
+**Not in this commit.** The duration of the emergency lighting, the time until it is on, and batteries are
+not planned. An escape route is not drawn on the installation plan. The 16 further languages of the new texts
+wait for the last stage, as the other commits' do.
+
 #### Commit 14: Daylight factor
 Glazing data of windows and roof windows with `set_glazing`, `lighting/daylight` with the overcast sky, the scene
 Daylight factor with average, median and the share of the room above a target, the target per use. Tests: a point

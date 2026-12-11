@@ -690,6 +690,10 @@ pub struct Level {
     /// building's floor plan.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub ref_drawings: Vec<super::RefDrawing>,
+    /// The escape routes of the level for the emergency lighting (see
+    /// `crate::lighting::emergency`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub escape_routes: Vec<super::lighting::EscapeRoute>,
 }
 
 /// A floor plan on paper put under a level: the rooms are drawn on it or found in it.
@@ -836,6 +840,10 @@ pub struct Enclosure {
     /// Rooms: the people whose glare is rated; none: seats are assumed.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub observers: Vec<super::lighting::Observer>,
+    /// Rooms: luminaires fitted with an emergency unit, with their light in emergency
+    /// operation.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub emergency_units: Vec<super::lighting::EmergencyUnit>,
     /// Enclosure system and its components (plinth, side panels, gland plate).
     #[serde(skip_serializing_if = "Build::is_default")]
     pub build: Build,
@@ -1647,6 +1655,7 @@ impl Default for Enclosure {
             obstructions: Vec::new(),
             task_areas: Vec::new(),
             observers: Vec::new(),
+            emergency_units: Vec::new(),
             build: Default::default(),
             groups: Vec::new(),
             bayed_to: 0,

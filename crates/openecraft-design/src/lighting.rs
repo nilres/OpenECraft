@@ -6,7 +6,9 @@
 //! luminaires reaches them directly ([`direct`]) and reflected by the surfaces of the
 //! room ([`indirect`]), summed up as a [`Calculation`] ([`result`]). A regular field of
 //! luminaires that gives a room its illuminance is found by trying ([`arrange`]).
-//! Furniture shades and reflects, and a task area has values of its own ([`furniture`]). What a
+//! Furniture shades and reflects, and a task area has values of its own ([`furniture`]).
+//! The light that is left when the mains fail – on escape routes, in open areas and on
+//! high-risk task areas – is [`emergency`]. What a
 //! report says of the rooms is in [`report`]; rooms and luminaires go to other lighting
 //! programs as a file ([`stf`]).
 //!
@@ -32,6 +34,7 @@ pub use crate::model::lighting::RoomLighting;
 
 pub mod arrange;
 pub mod direct;
+pub mod emergency;
 pub mod furniture;
 pub mod glare;
 pub mod grid;
@@ -188,7 +191,8 @@ pub fn light_of(part: &Part) -> (Option<Shared<Photometry>>, Source) {
     if let Some(light) = &part.photometry {
         return (Some(light.clone()), Source::File);
     }
-    match flux_of(part) {
+    // An emergency luminaire may only say what it gives in emergency operation.
+    match flux_of(part).or_else(|| emergency::lumens(part)) {
         Some(flux) => (Some(Photometry::diffuse(flux).into()), Source::Flux),
         None => (None, Source::Unknown),
     }
@@ -233,6 +237,10 @@ pub struct Luminaire {
     pub flux: f32,
     /// Electrical power, W; 0: unknown.
     pub power: f32,
+    /// Luminous flux in emergency operation, lm; 0: it is dark then.
+    pub emergency: f32,
+    /// An emergency luminaire: it shines in emergency operation only.
+    pub standby: bool,
 }
 
 impl Luminaire {
@@ -253,6 +261,7 @@ fn luminaire(prj: &Project, e: &Enclosure, it: &PanelItem) -> Option<Luminaire> 
     let below = if on_ceiling { hi[1] } else { (lo[1] + hi[1]) / 2.0 };
     let (light, source) = light_of(part);
     let power = light.as_ref().map(|l| l.power).filter(|w| *w > 0.0).or_else(|| crate::loads::parse_power(&part.power)).unwrap_or(0.0);
+    let (emergency, standby) = emergency::operation(e, it, part, light.as_ref().map_or(0.0, |l| l.flux()));
     Some(Luminaire {
         item: it.id,
         tag: it.tag.clone(),
@@ -267,6 +276,8 @@ fn luminaire(prj: &Project, e: &Enclosure, it: &PanelItem) -> Option<Luminaire> 
         light,
         source,
         power,
+        emergency,
+        standby,
     })
 }
 

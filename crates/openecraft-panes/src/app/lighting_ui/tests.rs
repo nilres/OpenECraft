@@ -369,3 +369,112 @@ fn an_observer_is_added_changed_moved_and_deleted_from_the_panes() {
     assert_eq!(st.delete_picked(&mut s, &plugins), None);
     assert_eq!((st.view.picked, s.prj.layout.enclosures[0].observers.len()), (Some(Picked::Room(id)), 0));
 }
+
+/// A session with the building +B1 and on its level the room +R1 of 6 × 4 m with two
+/// ceiling lights along its middle: the room and the lights.
+fn floor_session() -> (Session, u64, [u64; 2]) {
+    let mut prj = Project::default();
+    let b = panel::buildings::add_building(&mut prj, "+B1").unwrap();
+    let level = prj.layout.buildings[b].levels[0].id;
+    let ri = panel::buildings::add_room(&mut prj, "+R1", Some(level)).unwrap();
+    (prj.layout.enclosures[ri].width, prj.layout.enclosures[ri].depth) = (6000.0, 4000.0);
+    let id = prj.layout.enclosures[ri].id;
+    let items = [1500.0, 4500.0].map(|x| {
+        let q = panel::site_poses(&prj)[ri].apply([x, 0.0, 2000.0]);
+        installation::place(&mut prj, ri, LAMP, [q[0], q[2]]).unwrap()
+    });
+    (Session::new(prj, None), id, items)
+}
+
+/// Frames of the view until the room in emergency operation is of its present state.
+fn settle_emergency(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
+    let plugins = plugins();
+    for _ in 0..400 {
+        assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
+        if st.emergency.running() == 0 && st.emergency.get(id).is_some_and(|r| r.current) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    panic!("the room was not calculated in emergency operation");
+}
+
+#[test]
+fn an_escape_route_is_added_changed_and_deleted_from_the_panes() {
+    let (mut s, id, items) = floor_session();
+    let (ctx, plugins) = (egui::Context::default(), plugins());
+    let mut st = LightingPanes::default();
+    settle(&ctx, &mut s, &mut st, id);
+    assert!(st.routes.is_empty() && st.emergency.get(id).is_none(), "nothing is asked of the emergency lighting");
+    // Nothing picked: no room to begin in.
+    assert!(!st.can_furnish() && st.add_escape_route(&mut s, &plugins).is_some());
+    st.view.picked = Some(Picked::Room(id));
+    assert_eq!(st.add_escape_route(&mut s, &plugins), None);
+    let prj: &Project = &s.prj;
+    let (level, route) = (prj.layout.buildings[0].levels[0].id, prj.layout.buildings[0].levels[0].escape_routes[0].clone());
+    assert_eq!(st.view.picked, Some(Picked::Route(level, route.id)));
+    assert!(st.can_delete() && !st.can_furnish());
+    // The panes calculate it: dark without a luminaire that shines in emergency operation.
+    settle(&ctx, &mut s, &mut st, id);
+    assert!(st.routes.len() == 1 && st.routes[0].id == route.id && st.routes[0].maximum == 0.0 && !st.routes[0].meets());
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut s, &mut st, ui)));
+    assert_eq!((s.history.rev, &st.edit), (rev, &None));
+    for item in items {
+        run(&mut s, &plugins, "set_luminaire", json!({ "item": item, "emergency": 400 })).unwrap();
+    }
+    settle(&ctx, &mut s, &mut st, id);
+    assert!(st.routes[0].meets() && st.routes[0].minimum >= 1.0, "{} lx", st.routes[0].minimum);
+    // The form tells the command only what changed.
+    let mut changed = route.clone();
+    changed.name = "Main".into();
+    changed.width = 1200.0;
+    changed.points[1][0] += 500.0;
+    assert_eq!(route_args(&changed, &changed), json!({ "id": route.id }));
+    run(&mut s, &plugins, "set_escape_route", route_args(&route, &changed)).unwrap();
+    let prj: &Project = &s.prj;
+    assert_eq!(emergency::route(prj, route.id), Some(&changed));
+    // A point dragged in the view and one added by a double click go the same way.
+    run(&mut s, &plugins, "set_escape_route", json!({ "id": route.id, "insert": 1, "x": number(changed.points[0][0] + 1000.0), "z": number(changed.points[0][1] + 500.0) })).unwrap();
+    let prj: &Project = &s.prj;
+    assert_eq!(emergency::route(prj, route.id).map(|r| r.points.len()), Some(3));
+
+    // The room as an open area: calculated in emergency operation beside its usual light.
+    let (now, mut l) = (RoomLighting::default(), RoomLighting::default());
+    l.open_area = true;
+    assert_eq!(room_args("+R1", &now, &l), json!({ "room": "+R1", "open_area": true }));
+    run(&mut s, &plugins, "set_room_lighting", room_args("+R1", &now, &l)).unwrap();
+    settle(&ctx, &mut s, &mut st, id);
+    settle_emergency(&ctx, &mut s, &mut st, id);
+    let failed = st.emergency.get(id).unwrap();
+    assert!(failed.result.emergency && failed.result.lights == 2 && failed.result.minimum >= 0.5, "{} lx", failed.result.minimum);
+    st.view.picked = Some(Picked::Room(id));
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut s, &mut st, ui)));
+    // The view shows the usual light, and the emergency lighting when asked to.
+    let prj: &Project = &s.prj;
+    assert!(!shown_rooms(prj, &st)[0].1.result.emergency);
+    st.view.show.emergency = true;
+    settle_emergency(&ctx, &mut s, &mut st, id);
+    let prj: &Project = &s.prj;
+    assert!(shown_rooms(prj, &st)[0].1.result.emergency);
+    st.view.show.emergency = false;
+    // Stopping the calculation stops both.
+    st.toggle_calculation();
+    assert!(st.results.running() + st.emergency.running() == 0);
+
+    // A high-risk task area is told to the command too.
+    let (now, mut t) = (TaskArea { id: 7, ..TaskArea::default() }, TaskArea { id: 7, ..TaskArea::default() });
+    t.high_risk = true;
+    assert_eq!(task_args(&now, &t), json!({ "id": 7, "high_risk": true }));
+
+    // Deleted from the pane, back with one step.
+    st.view.picked = Some(Picked::Route(level, route.id));
+    assert_eq!(st.delete_picked(&mut s, &plugins), None);
+    let prj: &Project = &s.prj;
+    assert!(st.view.picked.is_none() && prj.layout.buildings[0].levels[0].escape_routes.is_empty());
+    s.undo();
+    let prj: &Project = &s.prj;
+    assert_eq!(prj.layout.buildings[0].levels[0].escape_routes.len(), 1);
+}

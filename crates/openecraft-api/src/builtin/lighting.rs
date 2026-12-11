@@ -2,7 +2,8 @@
 //! light that use asks for, working plane and reflectances – and of their luminaires
 //! with their light distributions, a check of these inputs, the calculation of the
 //! light on the working plane and the field of luminaires that gives a room its light
-//! ([`openecraft_core::lighting`]).
+//! ([`openecraft_core::lighting`]); the emergency lighting with its escape routes, open
+//! areas and high-risk task areas and a check of what it reaches.
 
 use super::rooms::room_index;
 use super::{add_ctx_commands, info, CtxSpec};
@@ -10,6 +11,7 @@ use crate::builtin::common::{int_in, num_in, NO_LIMIT, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use openecraft_core::lighting::arrange::{self, Field};
+use openecraft_core::lighting::emergency::{self, EscapeRoute};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::{self, RoomLighting};
@@ -31,6 +33,7 @@ impl Plugin for Lighting {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.check("lighting", tr_const!("Lighting: rooms and luminaires"), |prj, _| Ok(lighting::problems(prj))).check_reads(READS, |rd| Ok(lighting::problems(&rd.view(READS))));
+        reg.check("emergency_lighting", tr_const!("Emergency lighting: escape routes, open areas and high-risk task areas"), |prj, _| Ok(emergency::problems(prj))).check_reads(READS, |rd| Ok(emergency::problems(&rd.view(READS))));
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -65,6 +68,9 @@ const OBSERVER_X: Param = optional("x", Kind::Num, tr_const!("Where the observer
 const OBSERVER_Z: Param = optional("z", Kind::Num, tr_const!("Where the observer is in the floor plan of the room, mm along z (with x)"));
 const EYE: Param = optional("eye", Kind::Num, tr_const!("Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing"));
 const VIEW: Param = optional("angle", Kind::Num, tr_const!("Direction of view in degrees, clockwise on the plan: 0 looks along x"));
+const TASK_RISK: Param = optional("high_risk", Kind::Bool, tr_const!("Work that is dangerous in the dark is done there: the area keeps a tenth of its illuminance, at least 15 lx, in emergency operation"));
+const ROUTE_ID: Param = param("id", Kind::Int, tr_const!("Escape route: its id as calculate_emergency_lighting shows it"));
+const ROUTE_WIDTH: Param = optional("width", Kind::Num, tr_const!("Width of the route in mm, 500 to 2000 (default 1000)"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
@@ -115,6 +121,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("floor", Kind::Num, tr_const!("Reflectance of the floor, 0 to 1 (default 0.2)")),
             optional("maintenance", Kind::Num, tr_const!("Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)")),
             optional("grid", Kind::Num, tr_const!("Distance of the points of the calculation in mm; 0: by the size of the room")),
+            optional("open_area", Kind::Bool, tr_const!("People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation")),
             optional("reset", Kind::Bool, tr_const!("Back to the defaults first: no use, no required values")),
         ],
         run: set_room_lighting,
@@ -128,6 +135,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("turn", Kind::Num, tr_const!("Turn about the vertical in degrees: 0, 90, 180 or 270")),
             X,
             Z,
+            optional("emergency", Kind::Num, tr_const!("Luminous flux in lm that an emergency unit of this luminaire gives in emergency operation, whatever its part says; 0: as its part says")),
         ],
         run: set_luminaire,
     },
@@ -152,13 +160,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "add_task_area",
         help: tr_const!("Adds a task area to a room: a rectangle at a height where the light is calculated on its own and has to reach the values of its use, with a band of 500 mm around it that has to reach the next lower step; on a piece of furniture it lies on its top. calculate_lighting gives its values"),
-        params: &[param("room", Kind::Str, ROOM), optional("on", Kind::Int, tr_const!("Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge")), NAME, X, Z, ANGLE, WIDTH, DEPTH, ABOVE, TASK_USE, TASK_REQUIRED, TASK_UNIFORMITY],
+        params: &[param("room", Kind::Str, ROOM), optional("on", Kind::Int, tr_const!("Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge")), NAME, X, Z, ANGLE, WIDTH, DEPTH, ABOVE, TASK_USE, TASK_REQUIRED, TASK_UNIFORMITY, TASK_RISK],
         run: add_task_area,
     },
     CtxSpec {
         name: "set_task_area",
         help: tr_const!("Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach"),
-        params: &[TASK_ID, NAME, X, Z, ANGLE, WIDTH, DEPTH, ABOVE, TASK_USE, TASK_REQUIRED, TASK_UNIFORMITY],
+        params: &[TASK_ID, NAME, X, Z, ANGLE, WIDTH, DEPTH, ABOVE, TASK_USE, TASK_REQUIRED, TASK_UNIFORMITY, TASK_RISK],
         run: set_task_area,
     },
     CtxSpec {
@@ -186,6 +194,45 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: delete_observer,
     },
     CtxSpec {
+        name: "add_escape_route",
+        help: tr_const!("Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation"),
+        params: &[
+            param("room", Kind::Str, tr_const!("Room the route begins in (location, e.g. +ROOM1): the route goes on its level")),
+            NAME,
+            ROUTE_WIDTH,
+            optional("points", Kind::Points, tr_const!("The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door")),
+        ],
+        run: add_escape_route,
+    },
+    CtxSpec {
+        name: "set_escape_route",
+        help: tr_const!("Changes an escape route: its name, its width, all its points, or one point that is moved, added or taken out"),
+        params: &[
+            ROUTE_ID,
+            NAME,
+            ROUTE_WIDTH,
+            optional("points", Kind::Points, tr_const!("All points of its centre line in the floor plan of the building (x, z in mm), from the start to the exit")),
+            optional("point", Kind::Int, tr_const!("Number of the point that goes to x, z (1: the start)")),
+            optional("insert", Kind::Int, tr_const!("Number of the point after which a new point at x, z is added")),
+            optional("remove", Kind::Int, tr_const!("Number of the point that is taken out")),
+            optional("x", Kind::Num, tr_const!("Where the point goes in the floor plan of the building, mm along x (with z)")),
+            optional("z", Kind::Num, tr_const!("Where the point goes in the floor plan of the building, mm along z (with x)")),
+        ],
+        run: set_escape_route,
+    },
+    CtxSpec {
+        name: "delete_escape_route",
+        help: tr_const!("Takes an escape route off its level"),
+        params: &[ROUTE_ID],
+        run: delete_escape_route,
+    },
+    CtxSpec {
+        name: "calculate_emergency_lighting",
+        help: tr_const!("Calculates the emergency lighting: what the luminaires that shine in emergency operation give straight on the floor. For every escape route its points, the illuminance at the darkest and at the brightest point of its centre line and at the darkest point of its middle band (lx), the largest over the smallest, whether it reaches what is asked for and the places – exit, bends, doors – with whether an emergency luminaire hangs within 2 m; for every open area and every room with a high-risk task area the same on its floor and on these areas; and the values asked for. A planning aid with commonly published values, not a verification according to a standard"),
+        params: &[],
+        run: |ctx, _| Ok(emergency_json(ctx.project())),
+    },
+    CtxSpec {
         name: "set_part_photometry",
         help: tr_const!("Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part"),
         params: &[
@@ -209,7 +256,14 @@ fn room_json(prj: &Project, ri: usize) -> Value {
     let lights = lighting::luminaires(prj, ri);
     let list: Vec<Value> = lights
         .iter()
-        .map(|x| json!({ "item": x.item, "device": x.tag, "part": x.part, "x": x.at[0], "z": x.at[1], "height": x.height, "suspension": x.suspension, "turn": x.turn, "flux": x.flux.round(), "power": x.power, "light": x.source.key() }))
+        .map(|x| {
+            let mut light = json!({ "item": x.item, "device": x.tag, "part": x.part, "x": x.at[0], "z": x.at[1], "height": x.height, "suspension": x.suspension, "turn": x.turn, "flux": x.flux.round(), "power": x.power, "light": x.source.key() });
+            if x.emergency > 0.0 || x.standby {
+                light["emergency"] = json!(x.emergency.round());
+                light["emergency_luminaire"] = json!(x.standby);
+            }
+            light
+        })
         .collect();
     json!({
         "room": e.name,
@@ -225,11 +279,12 @@ fn room_json(prj: &Project, ri: usize) -> Value {
         "reflectances": { "ceiling": l.ceiling, "walls": l.walls, "floor": l.floor },
         "maintenance": l.maintenance,
         "grid": l.grid,
+        "open_area": l.open_area,
         "luminaires": list,
         "furniture": e.obstructions.iter().map(|o| json!({ "id": o.id, "name": o.name, "x": o.x, "z": o.z, "angle": o.angle, "width": o.width, "depth": o.depth, "height": o.height, "lift": o.lift, "reflectance": o.reflectance })).collect::<Vec<_>>(),
         "task_areas": e.task_areas.iter().enumerate().map(|(i, t)| {
             let target = furniture::task_target(l, t);
-            json!({ "id": t.id, "name": furniture::task_name(t, i), "x": t.x, "z": t.z, "angle": t.angle, "width": t.width, "depth": t.depth, "height": t.height, "use": t.usage, "required": target.map(|g| g.lux), "uniformity": target.map(|g| g.uniformity).filter(|u| *u > 0.0) })
+            json!({ "id": t.id, "name": furniture::task_name(t, i), "x": t.x, "z": t.z, "angle": t.angle, "width": t.width, "depth": t.depth, "height": t.height, "use": t.usage, "required": target.map(|g| g.lux), "uniformity": target.map(|g| g.uniformity).filter(|u| *u > 0.0), "high_risk": t.high_risk })
         }).collect::<Vec<_>>(),
         "observers": e.observers.iter().enumerate().map(|(i, o)| json!({ "id": o.id, "name": glare::observer_name(o, i), "x": o.x, "z": o.z, "eye": o.eye, "angle": o.angle })).collect::<Vec<_>>(),
         "flux": lights.iter().map(|x| x.flux).sum::<f32>().round(),
@@ -427,6 +482,9 @@ fn set_room_lighting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 *value = v;
             }
         }
+        if let Some(open) = truth(a, "open_area") {
+            l.open_area = open;
+        }
         lighting::check_room(&prj.layout.enclosures[ri], &l)?;
         prj.layout.enclosures[ri].lighting = l;
         Ok(room_json(prj, ri))
@@ -448,8 +506,16 @@ fn set_luminaire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             (None, None) => {}
             _ => return Err(tr("Give x and z together").to_string()),
         }
+        if let Some(flux) = num_in(a, "emergency", 0.0, NO_MAX)? {
+            emergency::set_unit(prj, ri, item, flux)?;
+        }
         Ok(room_json(prj, ri))
     })
+}
+
+/// A yes or no the arguments give; `None`: not said.
+fn truth(a: &Args, name: &str) -> Option<bool> {
+    a.0.get(name).and_then(Value::as_bool)
 }
 
 /// Place and turn as the arguments give them: x and z together.
@@ -492,6 +558,9 @@ fn task_values(a: &Args, mut t: TaskArea) -> Result<TaskArea, String> {
         if let Some(v) = num_in(a, name, 0.0, max)? {
             *value = v;
         }
+    }
+    if let Some(risk) = truth(a, "high_risk") {
+        t.high_risk = risk;
     }
     Ok(t)
 }
@@ -611,6 +680,135 @@ fn delete_observer(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let ri = glare::room_of_observer(prj, id).ok_or_else(|| tr_fmt!("No observer {}", id))?;
         glare::remove_observer(prj, ri, id)?;
         Ok(room_json(prj, ri))
+    })
+}
+
+/// An escape route as the commands answer: where it is and its points.
+fn route_json(prj: &Project, id: u64) -> Value {
+    let Some((bi, li, i)) = emergency::find_route(prj, id) else { return Value::Null };
+    let b = &prj.layout.buildings[bi];
+    let r = &b.levels[li].escape_routes[i];
+    json!({
+        "id": r.id,
+        "name": emergency::route_name(r, i),
+        "building": b.name,
+        "level": b.levels[li].name,
+        "width": r.width,
+        "length": rounded(f64::from(emergency::length(r)) / 1000.0, 2),
+        "points": r.points.iter().map(|q| json!([rounded(f64::from(q[0]), 1), rounded(f64::from(q[1]), 1)])).collect::<Vec<_>>(),
+    })
+}
+
+/// The emergency lighting of the project: what is asked for, the escape routes and the
+/// rooms that are open areas or have high-risk task areas, each with its light.
+pub fn emergency_json(prj: &Project) -> Value {
+    let lux = |v: f64| rounded(v, 2);
+    let routes: Vec<Value> = emergency::routes(prj)
+        .iter()
+        .map(|r| {
+            let mut out = route_json(prj, r.id);
+            out["rooms"] = json!(r.rooms.iter().map(|&ri| prj.layout.enclosures[ri].name.clone()).collect::<Vec<_>>());
+            out["minimum"] = json!(lux(r.minimum));
+            out["maximum"] = json!(lux(r.maximum));
+            out["band_minimum"] = json!(lux(r.band));
+            out["ratio"] = json!(r.ratio().map(|v| rounded(v, 1)));
+            out["reached"] = json!(r.meets());
+            out["darkest"] = json!(r.darkest.map(|q| json!([rounded(f64::from(q[0]), 0), rounded(f64::from(q[1]), 0)])));
+            out["not_calculated"] = json!(rounded(r.gap, 2));
+            out["places"] = json!(r.places.iter().map(|p| json!({ "kind": p.kind.key(), "x": rounded(f64::from(p.at[0]), 0), "z": rounded(f64::from(p.at[1]), 0), "luminaire": p.lit })).collect::<Vec<_>>());
+            out
+        })
+        .collect();
+    let rooms: Vec<Value> = emergency::rooms(prj)
+        .into_iter()
+        .filter_map(|ri| {
+            let (e, c) = (&prj.layout.enclosures[ri], emergency::calculate(prj, ri)?);
+            let tasks: Vec<Value> = c
+                .tasks
+                .iter()
+                .map(|t| json!({ "id": t.id, "name": t.name, "average": lux(t.average), "minimum": lux(t.minimum), "uniformity": rounded(t.uniformity, 2), "required": t.target.map(|g| g.lux), "required_uniformity": t.target.map(|g| rounded(f64::from(g.uniformity), 2)), "reached": t.meets() }))
+                .collect();
+            Some(json!({
+                "room": e.name,
+                "open_area": e.lighting.open_area,
+                "luminaires": c.lights,
+                "flux": c.flux.round(),
+                "average": lux(c.average),
+                "minimum": lux(c.minimum),
+                "maximum": lux(c.maximum),
+                "ratio": emergency::ratio(c.minimum, c.maximum).map(|v| rounded(v, 1)),
+                "reached": e.lighting.open_area.then(|| emergency::open_meets(&c)),
+                "high_risk_task_areas": tasks,
+            }))
+        })
+        .collect();
+    let asked: Vec<Value> = emergency::REQUIREMENTS.iter().map(|r| json!({ "place": r.key, "name": tr(r.name), "minimum": r.lux, "ratio": Some(r.ratio).filter(|v| *v > 0.0), "uniformity": Some(r.uniformity).filter(|v| *v > 0.0) })).collect();
+    json!({ "required": asked, "escape_routes": routes, "rooms": rooms })
+}
+
+fn add_escape_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let e = &prj.layout.enclosures[ri];
+        let given = a.points("points");
+        let line = if given.is_empty() { emergency::first_line(e) } else { given };
+        let outside = || tr_fmt!("Room {} stands on no level of a building: an escape route belongs to a level", e.name);
+        let points = line.iter().map(|q| emergency::in_building(prj, ri, *q)).collect::<Option<Vec<_>>>().ok_or_else(outside)?;
+        let id = emergency::add_route(prj, e.level, points, num_in(a, "width", 0.0, NO_MAX)?)?;
+        if let Some(name) = a.str("name") {
+            emergency::set_route(prj, id, |r| r.name = name.trim().to_string())?;
+        }
+        Ok(route_json(prj, id))
+    })
+}
+
+/// An escape route with the values of the arguments.
+fn route_values(a: &Args, mut r: EscapeRoute) -> Result<EscapeRoute, String> {
+    if let Some(name) = a.str("name") {
+        r.name = name.trim().to_string();
+    }
+    if let Some(width) = num_in(a, "width", 0.0, NO_MAX)? {
+        r.width = width;
+    }
+    let all = a.points("points");
+    if !all.is_empty() {
+        r.points = all;
+    }
+    let at = match (a.num("x"), a.num("z")) {
+        (Some(x), Some(z)) => Some([x, z]),
+        (None, None) => None,
+        _ => return Err(tr("Give x and z together").to_string()),
+    };
+    let count = r.points.len() as i64;
+    let number = |name: &str| -> Result<Option<usize>, String> { Ok(int_in(a, name, 1, count)?.map(|n| n as usize)) };
+    let (moved, after, gone) = (number("point")?, number("insert")?, number("remove")?);
+    match (moved, after, at) {
+        (Some(n), None, Some(q)) => r.points[n - 1] = q,
+        (None, Some(n), Some(q)) => r.points.insert(n, q),
+        (None, None, None) => {}
+        _ => return Err(tr("Give x and z with the number of one point: the point that is moved or the point a new one is added after").to_string()),
+    }
+    if let Some(n) = gone {
+        r.points.remove(n - 1);
+    }
+    Ok(r)
+}
+
+fn set_escape_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let now = emergency::route(prj, id).cloned().ok_or_else(|| tr_fmt!("No escape route {}", id))?;
+        let r = route_values(a, now)?;
+        emergency::set_route(prj, id, |slot| *slot = r)?;
+        Ok(route_json(prj, id))
+    })
+}
+
+fn delete_escape_route(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        emergency::remove_route(prj, id)?;
+        Ok(json!({ "deleted": id }))
     })
 }
 

@@ -431,7 +431,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   das Leuchtenfeld, das erreicht, was die Nutzung fordert, `calculate_lighting` die
   Beleuchtungsstärke, `add_furniture` und `add_task_area` stellen Möbel und Bereiche der
   Sehaufgabe in einen Raum, `add_observer` einen Beobachter, dessen Blendung bewertet
-  wird (UGR); `report --kind lighting` listet die Räume, und
+  wird (UGR), `add_escape_route` einen Rettungsweg, den `calculate_emergency_lighting`
+  mit der übrigen Notbeleuchtung berechnet; `report --kind lighting` listet die Räume, und
   `export --format lighting_report_pdf` schreibt eine Seite je Raum mit der Karte;
   `export --format lighting_stf` und `--format lighting_ifc` schreiben die Räume und
   ihre Leuchten für DIALux und Relux ([Beleuchtungsberechnung](features/lighting.md)).

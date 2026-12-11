@@ -1,15 +1,17 @@
 //! The lighting plan: the rooms of a level in the plant with the calculated light under
 //! them as a map – bands of illuminance in colours, the lines between the bands, the
 //! values at the points –, the furniture, the task areas and the observers of the rooms
-//! and the luminaires as their plan symbols. Drawn through
+//! and the luminaires as their plan symbols; over them the escape routes of the level
+//! ([`draw_routes`]). Drawn through
 //! [`Draw`], so the view of the editor and a printed report show the same picture.
 //! `Draw` has no transparency: the map lies under the walls, not over them.
 
 use super::installation_plan::{draw_room, plant, symbol_sized, Map};
 use super::*;
 use crate::installation::{self, Kind};
+use crate::lighting::emergency::{self, PlaceKind, RouteResult};
+use crate::lighting::isolines::{self, COLOURS};
 use crate::lighting::{furniture, glare};
-use crate::lighting::isolines::{self, COLOURS, LEVELS};
 use crate::lighting::Calculation;
 use crate::panel::EnclosureExt;
 
@@ -21,6 +23,11 @@ const VALUE: f32 = 1.5;
 pub const SYMBOL: f32 = 2.4;
 /// Radius of the mark of an observer on the plan, mm of paper.
 pub const OBSERVER: f32 = 1.3;
+/// Half the side of the mark of a point of an escape route, mm of paper.
+pub const ROUTE_POINT: f32 = 0.9;
+/// The colour of an escape route, and of what is missing on it.
+const ROUTE: [u8; 3] = [0, 140, 70];
+const MISSING: [u8; 3] = [200, 40, 40];
 
 /// What of a result the plan shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -33,11 +40,13 @@ pub struct Show {
     pub values: bool,
     /// The glare rating at the assumed seats of a room without observers.
     pub glare: bool,
+    /// The rooms in emergency operation: the results are those of the emergency lighting.
+    pub emergency: bool,
 }
 
 impl Default for Show {
     fn default() -> Self {
-        Show { colours: true, isolines: true, values: false, glare: false }
+        Show { colours: true, isolines: true, values: false, glare: false, emergency: false }
     }
 }
 
@@ -96,9 +105,21 @@ fn on_plan(pose: &panel::SitePose, map: &Map, q: [f64; 2]) -> P {
     map.at(plant(pose, [(q[0] * 1000.0) as f32, (q[1] * 1000.0) as f32]))
 }
 
-/// The ink of a text on the band of `lux`: light on the dark bands, dark on the bright ones.
-fn ink_on(lux: f64) -> Ink {
-    Ink::Color(if isolines::band(lux) < 7 { [255; 3] } else { [0; 3] })
+/// The ink of a text on the band of `lux` of result `c`: light on the dark bands, dark
+/// on the bright ones.
+fn ink_on(c: &Calculation, lux: f64) -> Ink {
+    Ink::Color(if isolines::band_in(c.emergency, lux) < 7 { [255; 3] } else { [0; 3] })
+}
+
+/// An illuminance of result `c` as its number: whole lux, in emergency operation with
+/// the digits that count.
+pub fn number(c: &Calculation, lux: f64) -> String {
+    if c.emergency { emergency::written(lux) } else { format!("{lux:.0}") }
+}
+
+/// A limit between two bands as its number ("0.5", "500").
+fn limit(lux: f64) -> String {
+    if lux < 1.0 { format!("{lux}") } else { format!("{lux:.0}") }
 }
 
 fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation, show: Show) {
@@ -116,7 +137,7 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
     if show.isolines {
         for level in isolines::levels(c) {
             // On the colours a line in the ink of the drawing, alone in the colour of its band.
-            let ink = if show.colours { Ink::Line } else { Ink::Color(isolines::colour(level)) };
+            let ink = if show.colours { Ink::Line } else { Ink::Color(isolines::colour_in(c.emergency, level)) };
             let lines = isolines::lines(c, level);
             for [a, b] in &lines {
                 d.line(on_plan(pose, map, *a), on_plan(pose, map, *b), if show.colours { THIN } else { THIN * 2.0 }, ink, false);
@@ -125,7 +146,7 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
             let longest = lines.iter().max_by(|a, b| length(a).total_cmp(&length(b)));
             if let Some([a, b]) = longest.filter(|_| !show.values) {
                 let at = on_plan(pose, map, [(a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0]);
-                d.text(at, &format!("{level:.0}"), VALUE, Anchor::Center, VAnchor::Middle, if show.colours { ink_on(level) } else { Ink::Text });
+                d.text(at, &limit(level), VALUE, Anchor::Center, VAnchor::Middle, if show.colours { ink_on(c, level) } else { Ink::Text });
             }
         }
     }
@@ -137,8 +158,8 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
         };
         let every = [(VALUE * 3.2 / apart(0)).ceil().max(1.0) as usize, (VALUE * 1.6 / apart(1)).ceil().max(1.0) as usize];
         for i in g.points().into_iter().filter(|i| (i % g.nx).is_multiple_of(every[0]) && (i / g.nx).is_multiple_of(every[1])) {
-            let ink = if show.colours { ink_on(value(i)) } else { Ink::Text };
-            d.text(on_plan(pose, map, g.point(i)), &format!("{:.0}", value(i)), VALUE, Anchor::Center, VAnchor::Middle, ink);
+            let ink = if show.colours { ink_on(c, value(i)) } else { Ink::Text };
+            d.text(on_plan(pose, map, g.point(i)), &number(c, value(i)), VALUE, Anchor::Center, VAnchor::Middle, ink);
         }
     }
 }
@@ -163,8 +184,8 @@ fn draw_furniture(d: &mut dyn Draw, prj: &Project, ri: usize, pose: &panel::Site
         for k in 0..4 {
             d.line(pts[k], pts[(k + 1) % 4], THIN * 1.6, ink(t.id), true);
         }
-        if let Some(r) = result.and_then(|c| c.tasks.iter().find(|r| r.id == t.id)) {
-            let text = tr_fmt!("{} lx", format!("{:.0}", r.average));
+        if let Some((c, r)) = result.and_then(|c| c.tasks.iter().find(|r| r.id == t.id).map(|r| (c, r))) {
+            let text = tr_fmt!("{} lx", number(c, r.average));
             let (at, wide) = (on([t.x, t.z]), text.chars().count() as f32 * VALUE * 0.6);
             d.rect(at - p(wide / 2.0 + 0.3, VALUE * 0.7), at + p(wide / 2.0 + 0.3, VALUE * 0.7), 0.0, Ink::Paper, true);
             d.text(at, &text, VALUE, Anchor::Center, VAnchor::Middle, Ink::Text);
@@ -227,7 +248,7 @@ pub fn faces(pose: &panel::SitePose, c: &Calculation) -> Vec<Face> {
         .iter()
         .map(|patch| {
             let toward = at(patch.normal);
-            Face { corners: patch.corners.map(at), normal: [0, 1, 2].map(|k| (toward[k] - zero[k]) / 1000.0), colour: isolines::colour(f64::from(patch.lux)), lux: patch.lux }
+            Face { corners: patch.corners.map(at), normal: [0, 1, 2].map(|k| (toward[k] - zero[k]) / 1000.0), colour: isolines::colour_in(c.emergency, f64::from(patch.lux)), lux: patch.lux }
         })
         .collect()
 }
@@ -238,6 +259,12 @@ fn length(s: &[[f64; 2]; 2]) -> f64 {
 
 /// What a room says of its light below its name.
 pub fn summary(c: &Calculation) -> String {
+    if c.emergency {
+        return match emergency::ratio(c.minimum, c.maximum) {
+            _ if c.lights == 0 => tr("Emergency operation: no light").to_string(),
+            ratio => tr_fmt!("Emergency operation: {} lx at the darkest point, {}", emergency::written(c.minimum), emergency::written_ratio(ratio)),
+        };
+    }
     match c.glare.as_ref().and_then(|g| g.ugr()) {
         Some(ugr) => tr_fmt!("{} lx, uniformity {}, UGR {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity), glare::written(ugr)),
         None => tr_fmt!("{} lx, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity)),
@@ -291,14 +318,68 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, rooms: &[usize], maps: &[RoomMap], 
     }
 }
 
+/// Draws the escape routes of level `level` over its rooms: the centre line dashed with
+/// an arrow at the exit, the name at the start and, with a result of `results`, the
+/// illuminance at the darkest point there and the places where a luminaire is missing.
+/// The route `picked` is marked and shows its points.
+pub fn draw_routes(d: &mut dyn Draw, prj: &Project, level: u64, map: &Map, results: &[RouteResult], picked: Option<u64>) {
+    let Some((bi, li)) = panel::buildings::find_level(&prj.layout, level) else { return };
+    let b = &prj.layout.buildings[bi];
+    let pose = panel::buildings::building_pose(b);
+    let on = |q: [f32; 2]| map.at(plant(&pose, q));
+    for (i, r) in b.levels[li].escape_routes.iter().enumerate() {
+        let pts: Vec<P> = r.points.iter().map(|q| on(*q)).collect();
+        let (Some(&first), Some(&last)) = (pts.first(), pts.last()) else { continue };
+        let chosen = picked == Some(r.id);
+        let ink = if chosen { Ink::Selected } else { Ink::Color(ROUTE) };
+        for w in pts.windows(2) {
+            d.line(w[0], w[1], THIN * 2.5, ink, true);
+        }
+        // The arrow at the exit, along the last piece.
+        if let Some(&before) = pts.iter().rev().nth(1) {
+            let (dx, dy) = (last.x - before.x, last.y - before.y);
+            let len = dx.hypot(dy).max(1e-6);
+            let (ux, uy) = (dx / len, dy / len);
+            let back = |along: f32, side: f32| p(last.x - ux * along - uy * side, last.y - uy * along + ux * side);
+            d.poly(&[last, back(2.4, 0.9), back(2.4, -0.9)], true, THIN, ink, true);
+        }
+        if chosen {
+            for q in &pts {
+                d.rect(*q - p(ROUTE_POINT, ROUTE_POINT), *q + p(ROUTE_POINT, ROUTE_POINT), 0.0, Ink::Paper, true);
+                d.rect(*q - p(ROUTE_POINT, ROUTE_POINT), *q + p(ROUTE_POINT, ROUTE_POINT), THIN * 1.6, ink, false);
+            }
+        }
+        let result = results.iter().find(|x| x.id == r.id);
+        let mut text = emergency::route_name(r, i);
+        if let Some(found) = result.filter(|x| !x.rooms.is_empty()) {
+            text = if found.maximum > 0.0 { tr_fmt!("{}: {} lx, {}", text, emergency::written(found.minimum), emergency::written_ratio(found.ratio())) } else { tr_fmt!("{}: no light", text) };
+            // Where it is darkest, and where a luminaire is missing.
+            if let Some(at) = found.darkest.filter(|_| !found.meets()) {
+                d.circle(on(at), 1.1, THIN * 2.0, Ink::Color(MISSING), false);
+            }
+            for place in found.places.iter().filter(|x| !x.lit) {
+                let at = on(place.at);
+                let k = if place.kind == PlaceKind::Exit { 2.2 } else { 1.6 };
+                d.line(at - p(k, k), at + p(k, k), THIN * 2.0, Ink::Color(MISSING), false);
+                d.line(at - p(k, -k), at + p(k, -k), THIN * 2.0, Ink::Color(MISSING), false);
+            }
+        }
+        let (at, wide) = (first + p(0.0, -(ROUTE_POINT + VALUE)), text.chars().count() as f32 * VALUE * 0.6);
+        d.rect(at - p(wide / 2.0 + 0.3, VALUE * 0.7), at + p(wide / 2.0 + 0.3, VALUE * 0.7), 0.0, Ink::Paper, true);
+        d.text(at, &text, VALUE, Anchor::Center, VAnchor::Middle, ink);
+    }
+}
+
 /// Size of the legend drawn by [`legend`] with rows `row` high: width and height.
 pub fn legend_size(row: f32) -> (f32, f32) {
     (row * 5.2, row * (COLOURS.len() as f32 + 1.6))
 }
 
 /// The legend of the colours: the bands from the brightest down with the limits between
-/// them, lx. `at` is its corner with the smallest x and y, `row` the height of a band.
-pub fn legend(d: &mut dyn Draw, at: P, row: f32) {
+/// them, lx: those of the emergency lighting with `emergency`. `at` is its corner with
+/// the smallest x and y, `row` the height of a band.
+pub fn legend(d: &mut dyn Draw, at: P, row: f32, emergency: bool) {
+    let limits = isolines::limits(emergency);
     let (w, h) = legend_size(row);
     d.rect(at, at + p(w, h), THIN, Ink::Paper, true);
     d.rect(at, at + p(w, h), THIN, Ink::Line, false);
@@ -309,8 +390,8 @@ pub fn legend(d: &mut dyn Draw, at: P, row: f32) {
         let y = top + k as f32 * row;
         d.rect(p(at.x + row * 0.4, y), p(at.x + row * 2.0, y + row), 0.0, Ink::Color(*colour), true);
         // The limit below the band.
-        if let Some(limit) = LEVELS.len().checked_sub(k + 1).map(|i| LEVELS[i]) {
-            d.text(p(at.x + row * 2.4, y + row), &format!("{limit:.0}"), text, Anchor::Left, VAnchor::Middle, Ink::Text);
+        if let Some(lux) = limits.len().checked_sub(k + 1).map(|i| limits[i]) {
+            d.text(p(at.x + row * 2.4, y + row), &limit(lux), text, Anchor::Left, VAnchor::Middle, Ink::Text);
         }
     }
 }

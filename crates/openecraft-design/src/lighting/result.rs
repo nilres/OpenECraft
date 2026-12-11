@@ -104,8 +104,11 @@ pub struct Calculation {
     /// The task areas of the room.
     pub tasks: Vec<TaskResult>,
     /// The glare of the luminaires; `None` in a result that is not the last one of
-    /// its calculation.
+    /// its calculation, and in emergency operation.
     pub glare: Option<Glare>,
+    /// The room in emergency operation: the light on its floor, straight from the
+    /// luminaires that shine then.
+    pub emergency: bool,
 }
 
 impl Calculation {
@@ -148,8 +151,7 @@ pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), part
     let direct_tasks = direct_at(scene, &all);
     let mut room = Radiosity::new(scene);
     let result = |room: &Radiosity| {
-        let reflected = room.at_points(scene, &grid, cancelled);
-        let reflected_tasks = room.at(scene, &all, cancelled);
+        let (reflected, reflected_tasks) = if scene.direct_only { (vec![0.0; grid.inside.len()], vec![0.0; all.len()]) } else { (room.at_points(scene, &grid, cancelled), room.at(scene, &all, cancelled)) };
         (!cancelled()).then(|| {
             let mut c = sum_up(scene, &grid, &direct, &reflected, room);
             let lux: Vec<f64> = direct_tasks.iter().zip(&reflected_tasks).map(|(d, r)| (d + r) * scene.maintenance).collect();
@@ -162,6 +164,9 @@ pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), part
             c
         })
     };
+    if scene.direct_only {
+        return result(&room);
+    }
     if room.left() > 0.0 {
         partial(result(&room)?);
         if !room.prepare(scene, cancelled) {
@@ -208,6 +213,7 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         estimated: scene.lights.iter().any(|l| l.estimated),
         tasks: Vec::new(),
         glare: None,
+        emergency: scene.direct_only,
         grid: grid.clone(),
     };
     c.bands = super::isolines::runs(&c);
@@ -233,7 +239,8 @@ fn corners(t: &Task, grow: f64) -> [[f64; 2]; 4] {
 /// area grown by the band, those on the area and those beside it. What lies outside the
 /// room, in a wall or inside a box is left out.
 fn places(scene: &Scene, t: &Task) -> Places {
-    let band = f64::from(BAND) / 1000.0;
+    // In emergency operation the area alone is asked for.
+    let band = if scene.direct_only { 0.0 } else { f64::from(BAND) / 1000.0 };
     let step = spacing(t.size[0].max(t.size[1]));
     let count = |len: f64| ((len / step).ceil() as usize).clamp(1, TASK_POINTS);
     let (n0, n1) = (count(t.size[0]), count(t.size[1]));

@@ -4,7 +4,7 @@ use super::*;
 fn result(nx: usize, nz: usize, values: &[f32]) -> Calculation {
     let grid = Grid { origin: [0.0, 0.0], step: [1.0, 1.0], nx, nz, inside: vec![true; nx * nz] };
     let (lo, hi) = values.iter().fold((f64::INFINITY, 0.0f64), |(lo, hi), v| (lo.min(f64::from(*v)), hi.max(f64::from(*v))));
-    Calculation { grid, values: values.to_vec(), average: 0.0, minimum: lo, maximum: hi, uniformity: 0.0, reflected: 0.0, surfaces: [0.0; 3], patches: Vec::new(), bands: Vec::new(), flux: 0.0, power: 0.0, area: 0.0, lights: 0, dark: 0, estimated: false, tasks: Vec::new(), glare: None }
+    Calculation { grid, values: values.to_vec(), average: 0.0, minimum: lo, maximum: hi, uniformity: 0.0, reflected: 0.0, surfaces: [0.0; 3], patches: Vec::new(), bands: Vec::new(), flux: 0.0, power: 0.0, area: 0.0, lights: 0, dark: 0, estimated: false, tasks: Vec::new(), glare: None, emergency: false }
 }
 
 fn near(a: V2, b: V2) -> bool {

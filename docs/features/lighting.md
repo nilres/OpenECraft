@@ -135,6 +135,42 @@ typed for the room.
 The rating is a planning aid as the illuminance is: calculated for the places and
 directions given, not taken from the table of a manufacturer.
 
+## Emergency lighting
+
+When the mains fail, only the luminaires that shine in emergency operation light the
+rooms. The calculation takes what they give straight on the floor, 20 mm above it and
+without the light the surfaces reflect, and holds it against what is asked for:
+
+| Where | Asked for | Calculated at |
+| --- | --- | --- |
+| Escape route | 1 lx on its centre line and 0.5 lx on its middle band, half as wide as the route; the brightest point at most 40 times the darkest | Points every 250 mm along the route, room by room |
+| Open area | 0.5 lx on the floor less a border of 500 mm; the brightest point at most 40 times the darkest | The points of the room |
+| High-risk task area | A tenth of the illuminance of its use, at least 15 lx, with a uniformity of 0.1 | The points of the task area |
+
+The values are commonly published ones. The result is a planning aid, not a
+verification according to a standard.
+
+| A luminaire shines in emergency operation when | With |
+| --- | --- |
+| Its part has `Emergency luminous flux: 250 lm` or `Emergency luminous flux: 10 %` in its technical data | That luminous flux, or that share of its own |
+| It has an *Emergency unit* in *Lighting data* | The luminous flux typed there, whatever its part says |
+
+An emergency luminaire, a light whose plan symbol is the emergency light, is dark while
+the mains are there and does not count in the usual calculation. A luminaire with an
+emergency unit counts in both.
+
+*Lighting › Escape route* adds a route to the level of the room picked, from the middle
+of the room to its door. Picked in the lighting view it shows its points: they are
+dragged, a double click on the route adds one, and *Lighting data* has its name, its
+width (500 to 2000 mm) and its points. A route leads through rooms and doors to its
+exit, its last point. An emergency luminaire has to hang within 2 m of the exit, of
+every bend and of every door the route passes; the view marks the places without one
+and the darkest point of a route that does not reach what is asked for.
+
+*Open area* among the inputs of a room and *High-risk task area* in the form of a task
+area ask for their values. *Lighting › Emergency* shows the rooms in emergency
+operation, on a scale of its own from 0.2 to 100 lx.
+
 ## The Lighting workspace
 
 *Tools › Lighting* opens the workspace *Lighting* with its tab
@@ -153,6 +189,9 @@ directions given, not taken from the table of a manufacturer.
 - Observers are drawn on the plan with the way they look and their glare rating, and in
   3D at the height of their eyes; *Lighting results* has the rating of every room in the
   column *UGR* and lists the observers below their rooms.
+- Escape routes lie over the rooms of their level with their name, the illuminance at
+  their darkest point and the largest over the smallest; *Lighting results* lists the
+  escape routes, the open areas and the high-risk task areas below the rooms.
 
 The rooms are calculated in the background whenever they change.
 
@@ -195,6 +234,11 @@ limit does not reach what it asks for. The sheet of a room names the rating and 
 limit, shows the observers with theirs and says when the room is rated at assumed seats
 or why it is not rated.
 
+The report lists the escape routes, the open areas and the high-risk task areas below
+the rooms, each with what it asks for, the illuminance at its darkest point and whether
+it reaches it. The sheet of a room that is an open area or has a high-risk task area
+says in its notes what it keeps in emergency operation.
+
 ## Check
 
 The check *Lighting: rooms and luminaires* of the project check names, once a room is
@@ -206,6 +250,12 @@ The check also names furniture and task areas whose middle lies outside the floo
 of their room.
 
 The check also names observers who stand outside the floor plan of their room.
+
+The check *Emergency lighting: escape routes, open areas and high-risk task areas* names
+an escape route that is too dark on its centre line or its middle band or too uneven, a
+route that runs outside the rooms of its level, an exit, a bend or a door without an
+emergency luminaire within 2 m, an open area that is too dark or too uneven and a
+high-risk task area that does not keep its light.
 
 ## Command line
 
@@ -222,6 +272,8 @@ openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
+openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
+openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -243,6 +295,13 @@ them and take them out, `set_room_lighting` with `--ugr_limit` sets the limit of
 room, and `calculate_lighting` gives the glare rating of the room with its limit, its
 worst seat and every observer.
 
+`add_escape_route`, `set_escape_route` and `delete_escape_route` add an escape route to
+the level of a room, change it and take it off; `set_room_lighting` with `--open_area`,
+`add_task_area` and `set_task_area` with `--high_risk` and `set_luminaire` with
+`--emergency`, the luminous flux of an emergency unit, say what is asked for and what
+shines; `calculate_emergency_lighting` gives the routes and the rooms with their light
+in emergency operation.
+
 ## The example
 
 The example project *19 · Office lighting* (`office_lighting`) has an open-plan
@@ -257,3 +316,8 @@ table; every desk and the table is a task area that reaches what its room asks f
 At every desk of the office sits an observer who looks across it. The panels have a
 cover of prisms against glare: the rating stays below UGR 19 at the observers of the
 office and at the assumed seats of the meeting room.
+
+When the mains fail, emergency units keep every second panel of the office alight with
+300 lm and the downlights of the corridor with 150 lm. The office is an open area, and
+an escape route leads from it through its door and along the corridor to the entrance;
+both reach what is asked for.

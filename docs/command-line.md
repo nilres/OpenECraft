@@ -384,7 +384,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Lighting**: `set_room_lighting` gives a room its use, `arrange_luminaires` the field
   of luminaires that reaches what the use asks for, `calculate_lighting` the illuminance,
   `add_furniture` and `add_task_area` put furniture and task areas into a room,
-  `add_observer` an observer whose glare is rated (UGR);
+  `add_observer` an observer whose glare is rated (UGR), `add_escape_route` an escape
+  route, which `calculate_emergency_lighting` calculates with the rest of the emergency
+  lighting;
   `report --kind lighting` lists the rooms and `export --format lighting_report_pdf`
   writes a page per room with the map; `export --format lighting_stf` and
   `--format lighting_ifc` write the rooms and their luminaires for DIALux and Relux

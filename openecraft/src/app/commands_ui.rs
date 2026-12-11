@@ -53,7 +53,7 @@ impl App {
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
             Cmd::LightingArrange => self.lighting.can_arrange(),
-            Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver => self.lighting.can_furnish(),
+            Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver | Cmd::LightingEscapeRoute => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
             Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
@@ -178,6 +178,7 @@ impl App {
             Cmd::LightingIsolines => self.lighting.view.show.isolines,
             Cmd::LightingValues => self.lighting.view.show.values,
             Cmd::LightingGlare => self.lighting.view.show.glare,
+            Cmd::LightingEmergency => self.lighting.view.show.emergency,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -816,6 +817,13 @@ impl App {
                     self.notify_error(ctx, e);
                 }
             }
+            Cmd::LightingEscapeRoute => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_escape_route(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingEmergency => self.lighting.view.show.emergency = !self.lighting.view.show.emergency,
             Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,

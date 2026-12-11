@@ -144,10 +144,10 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, sheet: &Sheet, at: P) {
         let map = Map::new(lo, origin, n);
         let maps = [RoomMap { room: sheet.room, result: c, current: true }];
         // On paper the values stand at the points, as many as have room.
-        lighting_plan::draw(d, prj, &[sheet.room], &maps, &map, Show { colours: true, isolines: true, values: true, glare: false }, None);
+        lighting_plan::draw(d, prj, &[sheet.room], &maps, &map, Show { values: true, ..Show::default() }, None);
         d.text(p(left, y + space.1 + 1.0), &format!("1 : {n:.0}"), TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
     }
-    lighting_plan::legend(d, p(right - lighting_plan::legend_size(BAND).0, y), BAND);
+    lighting_plan::legend(d, p(right - lighting_plan::legend_size(BAND).0, y), BAND, false);
     y += space.1 + 1.0 + ROW + 2.0;
 
     // What was found on the left, what it started from on the right.
@@ -207,7 +207,12 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, sheet: &Sheet, at: P) {
     // The notes, each on as many lines as it needs.
     d.line(p(left, y), p(right, y), THIN, Ink::Line, false);
     y += 2.0;
-    for note in report::notes(&e.lighting, c) {
+    // What is to be said of the emergency lighting stands before the last note.
+    let mut notes = report::notes(&e.lighting, c);
+    let last = notes.pop();
+    notes.extend(report::emergency_notes(prj, sheet.room));
+    notes.extend(last);
+    for note in notes {
         for text in crate::text::wrap(&note, TEXT, right - left) {
             d.text(p(left, y), &text, TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
             y += TEXT * 1.4;

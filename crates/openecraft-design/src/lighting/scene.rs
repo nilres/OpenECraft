@@ -3,7 +3,7 @@
 //! Lengths are metres here, so that candela over a distance squared is lux. This is the
 //! only reader of the room model: the modules of the calculation know a [`Scene`] only.
 
-use super::{furniture, glare, glare_limit, luminaires, RoomLighting, Source, Target};
+use super::{emergency, furniture, glare, glare_limit, luminaires, RoomLighting, Source, Target};
 use crate::model::Project;
 use crate::panel;
 use crate::parts::{Photometry, Shared};
@@ -147,6 +147,9 @@ pub struct Scene {
     pub maintenance: f64,
     /// Distance of the points, m; 0: by the size of the room.
     pub spacing: f64,
+    /// Only the light that comes straight from the luminaires counts, and the glare is
+    /// not rated: the room in emergency operation.
+    pub direct_only: bool,
 }
 
 const MM: f64 = 0.001;
@@ -174,6 +177,7 @@ impl Scene {
             reflectances: [l.ceiling, l.walls, l.floor].map(f64::from),
             maintenance: f64::from(l.maintenance),
             spacing: f64::from(l.grid) * MM,
+            direct_only: false,
         }
     }
 
@@ -191,7 +195,7 @@ impl Scene {
         let mut put = |v: f64| v.to_bits().hash(&mut h);
         self.outline.iter().chain(self.blockers.iter().flatten()).flatten().for_each(|v| put(*v));
         [self.height, self.plane, self.wall_zone, self.maintenance, self.spacing, self.glare_limit].into_iter().chain(self.reflectances).for_each(&mut put);
-        [self.outline.len(), self.blockers.len(), self.lights.len(), self.dark, self.solids.len(), self.tasks.len()].into_iter().for_each(|n| put(n as f64));
+        [self.outline.len(), self.blockers.len(), self.lights.len(), self.dark, self.solids.len(), self.tasks.len(), usize::from(self.direct_only)].into_iter().for_each(|n| put(n as f64));
         for s in &self.solids {
             s.origin.iter().chain(s.axes.iter().flatten()).chain(&s.size).chain(&[s.low, s.high, s.reflectance]).for_each(|v| put(*v));
         }
@@ -223,8 +227,26 @@ impl Scene {
 
 /// Room `ri` of the project as a scene; `None` if it is no room.
 pub fn scene(prj: &Project, ri: usize) -> Option<Scene> {
+    build(prj, ri, false)
+}
+
+/// Room `ri` in emergency operation: the luminaires that shine then, with the light
+/// they give then, straight on the floor less its border; of the task areas those of
+/// high risk. `None` if it is no room.
+pub fn emergency(prj: &Project, ri: usize) -> Option<Scene> {
+    build(prj, ri, true)
+}
+
+fn build(prj: &Project, ri: usize, failed: bool) -> Option<Scene> {
     let e = prj.layout.enclosures.get(ri).filter(|e| e.is_room())?;
     let mut scene = Scene::new(&e.name, panel::outline(e).into_iter().map(m).collect(), f64::from(e.height) * MM, &e.lighting);
+    if failed {
+        scene.direct_only = true;
+        scene.plane = f64::from(emergency::FLOOR) * MM;
+        scene.wall_zone = f64::from(emergency::BORDER) * MM;
+        scene.reflectances = [0.0; 3];
+        scene.glare_limit = 0.0;
+    }
     scene.blockers = e.inner_walls.iter().map(|w| panel::inner_footprint(w).map(m)).collect();
     let turned = |degrees: f32| {
         let a = f64::from(degrees).to_radians();
@@ -239,18 +261,24 @@ pub fn scene(prj: &Project, ri: usize) -> Option<Scene> {
         let c = &prj.layout.enclosures[ci];
         scene.solids.push(Solid::over(panel::footprint(prj, ri, ci).map(m), 0.0, f64::from(c.height.min(e.height)) * MM, furniture::CABINET));
     }
-    for (i, t) in e.task_areas.iter().enumerate() {
-        scene.tasks.push(Task { id: t.id, name: furniture::task_name(t, i), centre: m([t.x, t.z]), along: turned(t.angle), size: m([t.width, t.depth]), height: f64::from(t.height) * MM, target: furniture::task_target(&e.lighting, t) });
+    for (i, t) in e.task_areas.iter().enumerate().filter(|(_, t)| !failed || t.high_risk) {
+        let target = if failed { emergency::task_target(&e.lighting, t) } else { furniture::task_target(&e.lighting, t) };
+        scene.tasks.push(Task { id: t.id, name: furniture::task_name(t, i), centre: m([t.x, t.z]), along: turned(t.angle), size: m([t.width, t.depth]), height: f64::from(t.height) * MM, target });
     }
-    for (i, o) in e.observers.iter().enumerate() {
+    for (i, o) in e.observers.iter().enumerate().filter(|_| !failed) {
         let [x, z] = m([o.x, o.z]);
         scene.eyes.push(Eye { id: o.id, name: glare::observer_name(o, i), at: [x, z, f64::from(o.eye) * MM], view: turned(o.angle) });
     }
     for l in luminaires(prj, ri) {
-        let Some(light) = l.light else {
+        // An emergency luminaire is dark while the mains are there, the others when they fail.
+        if if failed { l.emergency <= 0.0 } else { l.standby } {
+            continue;
+        }
+        let Some(light) = l.light.filter(|_| !failed || l.flux > 0.0) else {
             scene.dark += 1;
             continue;
         };
+        let light = if failed { emergency::dimmed(&light, l.emergency / l.flux) } else { light };
         let turn = f64::from(l.turn).to_radians();
         // On the ceiling C0 follows the turn of the item, clockwise on the plan; on a
         // wall it points into the room.

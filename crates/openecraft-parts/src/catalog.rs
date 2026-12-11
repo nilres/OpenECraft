@@ -780,6 +780,7 @@ Breaking capacity: 100 kA".into();
     let p = c.add("GEN.LIGHT-EM-3W", "Emergency light LED 3 W, 3 h, IP65, for wall mounting", "Installation devices", "Emergency light", "E", 89.0, (350.0, 120.0, 60.0, 0.9), &[(Signal, "L N")]);
     p.voltage = "230 V AC".into();
     p.mounting_data.wall_mount = true;
+    p.tech_data = "Emergency luminous flux: 250 lm".into();
     room_installation(&mut c);
     let p = c.add("GEN.HEATER-100W", "Enclosure heater 100 W, 230 V AC, with fan", "Installation devices", "Enclosure heater", "E", 75.0, (70.0, 130.0, 70.0, 0.6), &[(Heater, "1 2")]);
     p.voltage = "230 V AC".into();

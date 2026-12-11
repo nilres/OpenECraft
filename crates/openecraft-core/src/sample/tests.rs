@@ -486,7 +486,46 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
         ("+CO1", "Corridor", "23.0", "Reached"),
         ("+MR1", "Meeting room", "15.4", "Reached"),
         ("+MR1: Table", "", "", "Reached"),
+        ("Escape route 1", "Escape route", "", "Reached"),
+        ("+OF1", "Open area", "", "Reached"),
     ];
     assert_eq!(rows, want);
     assert!(table.rows.iter().all(|r| r.len() == 12));
+}
+
+#[test]
+fn office_lighting_example_keeps_its_escape_route_lit() {
+    use crate::lighting::emergency;
+    let (prj, _) = checked("office_lighting");
+    assert!(emergency::problems(&prj).is_empty(), "{:?}", emergency::problems(&prj).iter().map(|i| i.message()).collect::<Vec<_>>());
+    // One route, through the office and the corridor, with a luminaire at its door, its
+    // bend and its exit.
+    let routes = emergency::routes(&prj);
+    let [route] = &routes[..] else { panic!("{} routes", routes.len()) };
+    let room = |name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).unwrap();
+    assert_eq!(route.rooms, vec![room("+OF1"), room("+CO1")]);
+    assert!(route.meets() && route.minimum >= emergency::ROUTE.lux && route.band >= emergency::ROUTE.lux * emergency::BAND_SHARE, "{} {}", route.minimum, route.band);
+    assert!(route.ratio().is_some_and(|r| r <= emergency::ROUTE.ratio), "{:?}", route.ratio());
+    let kinds: Vec<_> = route.places.iter().map(|p| (p.kind, p.lit)).collect();
+    assert_eq!(kinds.iter().filter(|(_, lit)| !lit).count(), 0, "{kinds:?}");
+    assert!(kinds.iter().any(|(k, _)| *k == emergency::PlaceKind::Door) && kinds.iter().any(|(k, _)| *k == emergency::PlaceKind::Exit), "{kinds:?}");
+    assert!((route.length - 6.7).abs() < 0.5, "{}", route.length);
+    // It leaves the office through its door: where the door is in the wall to the corridor.
+    let (office, door) = (&prj.layout.enclosures[room("+OF1")], emergency::first_line(&prj.layout.enclosures[room("+OF1")])[1]);
+    let opening = office.items.iter().find(|i| i.opening == crate::model::panel::Opening::Door).unwrap();
+    assert!((door[1] - office.depth).abs() < 1.0 && (door[0] - 7500.0).abs() < opening.w, "{door:?}");
+    assert_eq!(kinds.iter().filter(|(k, _)| *k == emergency::PlaceKind::Bend).count(), 2, "{kinds:?}");
+
+    // The office is the open area: every second panel shines, the others are dark.
+    assert_eq!(emergency::rooms(&prj), vec![room("+OF1")]);
+    let c = emergency::calculate(&prj, room("+OF1")).expect("office");
+    assert!(c.emergency && c.lights == 6 && emergency::open_meets(&c), "{} lights, {} to {} lx", c.lights, c.minimum, c.maximum);
+    assert!(c.minimum >= emergency::OPEN.lux && c.flux == f64::from(6.0 * office_lighting::PANEL_UNIT), "{} lx, {} lm", c.minimum, c.flux);
+    // The usual lighting does not know of it: the same field, the same light.
+    let usual = crate::lighting::calculate(&prj, room("+OF1")).expect("office");
+    assert!(!usual.emergency && usual.lights == 12);
+    // The report lists the route and the open area below the rooms.
+    let table = crate::lighting::report::table(&prj);
+    let names: Vec<&str> = table.rows.iter().map(|r| r[0].as_str()).collect();
+    assert!(names.contains(&"Escape route 1") && table.rows.iter().any(|r| r[1] == "Open area"), "{names:?}");
 }

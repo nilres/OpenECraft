@@ -33,6 +33,10 @@ pub struct RoomLighting {
     /// Distance of the points of the calculation, mm; 0: by the size of the room.
     #[serde(skip_serializing_if = "is_zero")]
     pub grid: f32,
+    /// People cross the room without a marked route (an open area of the emergency
+    /// lighting): its floor has to be lit in emergency operation.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub open_area: bool,
 }
 
 fn is_zero(v: &f32) -> bool {
@@ -41,7 +45,7 @@ fn is_zero(v: &f32) -> bool {
 
 impl Default for RoomLighting {
     fn default() -> Self {
-        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0 }
+        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0, open_area: false }
     }
 }
 
@@ -111,11 +115,15 @@ pub struct TaskArea {
     /// Required uniformity; 0: that of the use.
     #[serde(skip_serializing_if = "is_zero")]
     pub uniformity: f32,
+    /// Work that is dangerous in the dark is done there (a high-risk task area of the
+    /// emergency lighting): it keeps a share of its light in emergency operation.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub high_risk: bool,
 }
 
 impl Default for TaskArea {
     fn default() -> Self {
-        TaskArea { id: 0, name: String::new(), x: 0.0, z: 0.0, angle: 0.0, width: 1600.0, depth: 800.0, height: 750.0, usage: String::new(), required: 0.0, uniformity: 0.0 }
+        TaskArea { id: 0, name: String::new(), x: 0.0, z: 0.0, angle: 0.0, width: 1600.0, depth: 800.0, height: 750.0, usage: String::new(), required: 0.0, uniformity: 0.0, high_risk: false }
     }
 }
 
@@ -140,4 +148,35 @@ impl Default for Observer {
     fn default() -> Self {
         Observer { id: 0, name: String::new(), x: 0.0, z: 0.0, eye: 1200.0, angle: 0.0 }
     }
+}
+
+/// An escape route on a level: the line people leave along, through rooms and doors.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EscapeRoute {
+    pub id: u64,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub name: String,
+    /// Its centre line from its start to the exit: points in the floor plan of the
+    /// building (x, z), mm.
+    pub points: Vec<[f32; 2]>,
+    /// Its width, mm.
+    pub width: f32,
+}
+
+impl Default for EscapeRoute {
+    fn default() -> Self {
+        EscapeRoute { id: 0, name: String::new(), points: Vec::new(), width: 1000.0 }
+    }
+}
+
+/// A luminaire of a room that is fitted with an emergency unit: what it gives in
+/// emergency operation, whatever its part says.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EmergencyUnit {
+    /// The item of the luminaire.
+    pub item: u64,
+    /// Its luminous flux in emergency operation, lm.
+    pub flux: f32,
 }

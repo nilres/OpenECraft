@@ -1,8 +1,11 @@
 //! What a report says of the lighting of the rooms: the table of all rooms ([`table`])
 //! and, for the sheet of one room, what was asked ([`inputs`]), what the calculation
 //! found ([`results`]), with which luminaires ([`fittings`]) and what is to be said of
-//! it ([`notes`]). The texts are in the language of the moment they are made in.
+//! it ([`notes`]). The emergency lighting has rows of its own ([`emergency_rows`]): the
+//! escape routes, the open areas and the high-risk task areas. The texts are in the
+//! language of the moment they are made in.
 
+use super::emergency::{self, RouteResult};
 use super::glare;
 use super::result::TaskResult;
 use super::{glare_limit, luminaires, target, use_of, Calculation, RoomLighting, Source, Target};
@@ -134,7 +137,125 @@ pub fn table(prj: &Project) -> Table {
             t.push(row, None);
         }
     }
+    // The emergency lighting below the rooms: routes, open areas, high-risk task areas.
+    for row in emergency_rows(prj) {
+        let mut cells = vec![row.name, row.kind, row.required, row.average, row.smallest, row.evenness];
+        cells.extend([String::new(), String::new(), String::new(), String::new(), String::new(), tr(row.verdict.text()).to_string()]);
+        t.push(cells, None);
+    }
     t
+}
+
+/// A row of the emergency lighting: an escape route, an open area or a high-risk task
+/// area with what it asks for and what the calculation finds.
+#[derive(Clone, Debug, PartialEq)]
+pub struct EmergencyRow {
+    pub name: String,
+    /// What it is, in the language of the moment.
+    pub kind: String,
+    pub required: String,
+    /// Average illuminance, lx; empty on an escape route, where the darkest point counts.
+    pub average: String,
+    /// The illuminance at the darkest point, lx.
+    pub smallest: String,
+    /// The largest over the smallest illuminance ("12 : 1"); the uniformity of a
+    /// high-risk task area.
+    pub evenness: String,
+    pub verdict: Verdict,
+}
+
+/// What an escape route or an open area asks for, in words ("1 lx, at most 40 : 1").
+fn asked_of(r: &emergency::Requirement) -> String {
+    tr_fmt!("{} lx, at most {} : 1", r.lux, r.ratio)
+}
+
+/// The largest over the smallest illuminance in words; nothing without light.
+fn evenness(minimum: f64, maximum: f64) -> String {
+    if maximum > 0.0 { emergency::written_ratio(emergency::ratio(minimum, maximum)) } else { String::new() }
+}
+
+fn verdict(lit: bool, reached: bool) -> Verdict {
+    match (lit, reached) {
+        (false, _) => Verdict::NoLight,
+        (true, true) => Verdict::Reached,
+        (true, false) => Verdict::NotReached,
+    }
+}
+
+/// The row of an escape route.
+pub fn route_row(r: &RouteResult) -> EmergencyRow {
+    EmergencyRow {
+        name: r.name.clone(),
+        kind: tr(emergency::ROUTE.name).to_string(),
+        required: asked_of(&emergency::ROUTE),
+        average: String::new(),
+        smallest: emergency::written(r.minimum),
+        evenness: evenness(r.minimum, r.maximum),
+        verdict: verdict(r.maximum > 0.0, r.meets()),
+    }
+}
+
+/// The row of room `e` as an open area, `c` its result in emergency operation.
+pub fn open_row(e: &Enclosure, c: &Calculation) -> EmergencyRow {
+    EmergencyRow {
+        name: e.name.clone(),
+        kind: tr(emergency::OPEN.name).to_string(),
+        required: asked_of(&emergency::OPEN),
+        average: emergency::written(c.average),
+        smallest: emergency::written(c.minimum),
+        evenness: evenness(c.minimum, c.maximum),
+        verdict: verdict(c.lights > 0, emergency::open_meets(c)),
+    }
+}
+
+/// The rows of the high-risk task areas of room `e`, `c` its result in emergency operation.
+pub fn risk_rows(e: &Enclosure, c: &Calculation) -> Vec<EmergencyRow> {
+    c.tasks
+        .iter()
+        .map(|t| EmergencyRow {
+            name: tr_fmt!("{}: {}", e.name, t.name),
+            kind: tr(emergency::RISK.name).to_string(),
+            required: asked(t.target),
+            average: emergency::written(t.average),
+            smallest: emergency::written(t.minimum),
+            evenness: format!("{:.2}", t.uniformity),
+            verdict: verdict(c.lights > 0, t.meets() == Some(true)),
+        })
+        .collect()
+}
+
+/// The rows of room `e` in emergency operation: as an open area, then its high-risk
+/// task areas.
+pub fn room_rows(e: &Enclosure, c: &Calculation) -> Vec<EmergencyRow> {
+    let mut out = Vec::new();
+    if e.lighting.open_area {
+        out.push(open_row(e, c));
+    }
+    out.extend(risk_rows(e, c));
+    out
+}
+
+/// The emergency lighting of the project row by row: the escape routes, then the open
+/// areas and the high-risk task areas room by room.
+pub fn emergency_rows(prj: &Project) -> Vec<EmergencyRow> {
+    let mut out: Vec<EmergencyRow> = emergency::routes(prj).iter().map(route_row).collect();
+    for ri in emergency::rooms(prj) {
+        if let Some(c) = emergency::calculate(prj, ri) {
+            out.extend(room_rows(&prj.layout.enclosures[ri], &c));
+        }
+    }
+    out
+}
+
+/// What is to be said of room `ri` in emergency operation on its sheet: nothing unless
+/// it is an open area or has a high-risk task area.
+pub fn emergency_notes(prj: &Project, ri: usize) -> Vec<String> {
+    let Some(e) = prj.layout.enclosures.get(ri).filter(|e| emergency::asked(e)) else { return Vec::new() };
+    let Some(c) = emergency::calculate(prj, ri) else { return Vec::new() };
+    room_rows(e, &c)
+        .into_iter()
+        .map(|row| tr_fmt!("Emergency lighting, {} ({}): {} lx at the darkest point, asked for {}: {}", row.kind, row.name, row.smallest, row.required, tr(row.verdict.text())))
+        .collect()
 }
 
 /// The task areas of a room on its sheet, a row each: name, what it asks for, the
