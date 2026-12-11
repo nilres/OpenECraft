@@ -2254,6 +2254,7 @@ Zener diode	Zenerova dioda
 above	nahoře
 accepted	přijatý
 added	přidáno
+auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (potential {})	auto: {} (potenciál {})
 auto: {} (project default)	auto: {} (výchozí nastavení projektu)
 back-up {}	záložní {}

@@ -2724,6 +2724,7 @@ Zener diode	Z-Diode	Diode Zener	Diodo Zener
 above	oben	en haut	arriba
 accepted	angenommen	acceptée	aceptada
 added	hinzugefügt	ajouté	añadido
+auto: {} (cable {})	auto: {} (Kabel {})	auto : {} (câble {})	auto: {} (cable {})
 auto: {} (potential {})	auto: {} (Potenzial {})	auto : {} (potentiel {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (Projektvorgabe)	auto : {} (valeur par défaut du projet)	auto: {} (valor predeterminado del proyecto)
 back-up {}	Back-up {}	protection d'accompagnement {}	respaldo {}

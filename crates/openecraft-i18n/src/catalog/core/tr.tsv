@@ -2253,6 +2253,7 @@ Zener diode	Zener diyot
 above	üstte
 accepted	kabul edildi
 added	eklendi
+auto: {} (cable {})	otomatik: {} (kablo {})
 auto: {} (potential {})	otomatik: {} (potansiyel {})
 auto: {} (project default)	otomatik: {} (proje varsayılanı)
 back-up {}	yedek koruma {}

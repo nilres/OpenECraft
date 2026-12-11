@@ -2254,6 +2254,7 @@ Zener diode	Diodo Zener
 above	em cima
 accepted	aceito
 added	adicionado
+auto: {} (cable {})	auto: {} (cabo {})
 auto: {} (potential {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (padrão do projeto)
 back-up {}	back-up {}

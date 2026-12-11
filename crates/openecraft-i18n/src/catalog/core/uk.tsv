@@ -2254,6 +2254,7 @@ Zener diode	Стабілітрон
 above	зверху
 accepted	прийнято
 added	додано
+auto: {} (cable {})	авто: {} (кабель {})
 auto: {} (potential {})	авто: {} (потенціал {})
 auto: {} (project default)	авто: {} (стандарт проєкту)
 back-up {}	резервний захист {}

@@ -2176,6 +2176,7 @@ Zener diode	제너 다이오드
 above	위쪽
 accepted	수락됨
 added	추가됨
+auto: {} (cable {})	자동: {}(케이블 {})
 auto: {} (potential {})	자동: {}(전위 {})
 auto: {} (project default)	자동: {}(프로젝트 기본값)
 back-up {}	백업 {}
