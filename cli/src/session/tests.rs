@@ -379,3 +379,33 @@ fn a_save_of_a_project_with_a_value_that_is_no_number_stands() {
     assert!(written.device_ids_current() && written.names.contains_key(&tag), "kept as saved: the project with the ids, as written");
     assert!(s.project().unwrap().names == before.names, "the project as it was");
 }
+
+#[test]
+fn a_run_replays_the_journal_the_folder_lacks_and_writes_it_with_its_next_change() {
+    use openecraft_core::engine::{journal::Line, ClientId, Op, Origin, PropRef, Txn, TypedOp, Value, PROJECT};
+    let dir = temp_dir("session-replay");
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let page = ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].clone();
+    // An editor ended before its fold left a rename in the journal.
+    let op = TypedOp::SetProp { object: page.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(page.name.clone()), after: Value::Text("Replayed".into()) };
+    let line = Line::at(1, 0, "a1b2", &Txn::new(ClientId(0), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)]), 0);
+    let journal = dir.join("plant").join(journal::DIR);
+    std::fs::create_dir_all(&journal).unwrap();
+    std::fs::write(journal.join("0-2026-12-03-a1b2.jsonl"), line.to_json()).unwrap();
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, "Replayed");
+    assert_eq!(s.take_warnings().len(), 1, "the replay is told");
+    assert!(s.unsaved(), "the folder lacks it");
+    s.legacy_mut().unwrap().info.name = "Changed".into();
+    s.write_back().unwrap();
+    let stored = ProjectFolder::open(&file).unwrap().load().unwrap().project;
+    assert_eq!((stored.pages[0].name.as_str(), stored.info.name.as_str()), ("Replayed", "Changed"));
+    assert!(!journal.join("0-2026-12-03-a1b2.jsonl").exists(), "the replayed segment goes");
+    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &dir.join("plant")).unwrap(), 1);
+    // Opened again: nothing to replay.
+    let mut again = session();
+    again.open(file.to_str().unwrap()).unwrap();
+    assert!(again.take_warnings().is_empty());
+}

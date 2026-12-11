@@ -40,6 +40,7 @@ A room needs at least four walls	Egy helyiségnek legalább négy fal kell
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	A projekt mentése befejezés előtt megszakadt. Nyissa meg egyszer a projektet az asztali programban, amely befejezi a mentést, majd nyissa meg itt újra.
 A section number consists of letters and digits and does not start with 0	A szakaszszám betűkből és számjegyekből áll, és nem kezdődik 0-val
 A section number must not be empty or contain a dot	A szakaszszám nem lehet üres, és nem tartalmazhat pontot
+A segment of the operation journal cannot be read and stays: {}	A műveletnapló egy szegmense nem olvasható, és megmarad: {}
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Háromfázisú motor mindkét forgásirányban, reteszelt mágneskapcsolókkal: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Csillagban induló és deltában járó háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Közvetlenül bekapcsolt háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható sorkapocsterv, összeköttetéslista, készüléklista és anyagjegyzék
@@ -2361,6 +2362,10 @@ yellow	sárga
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	A műveletnapló {} módosítása ütközik a fájlokon időközben végzett módosításokkal: a fájlok megtartják értékeiket
+{} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva azokra a fájlokra, amelyeket egy másik program időközben módosított
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	A műveletnapló egész mezőkre vonatkozó {} módosítása nem alkalmazható újra: a napló nem tartalmazza az értékeiket
 {} differences taken over	{} különbség átvéve
 {} does not take these values	A(z) {} nem fogadja el ezeket az értékeket
 {} does not take {} and {}	A(z) {} nem fogadja el ezeket: {} és {}

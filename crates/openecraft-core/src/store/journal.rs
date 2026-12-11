@@ -31,7 +31,8 @@
 //! The session of a project folder feeds it (`openecraft-session`) and folds it into the
 //! files ([`crate::store::fold`]): the fold writes the last folded number into [`SEQ_FILE`]
 //! with the files and then drops the folded segments of its session ([`drop_folded`]).
-//! shortcut: no replay of the segments of other sessions and no history yet, plan 3.26 PR 3 and 4
+//! Opening the folder replays the lines after the folded number ([`crate::store::replay`]).
+//! shortcut: no history yet, plan 3.26 PR 4
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
@@ -330,13 +331,7 @@ pub fn drop_folded(fs: &dyn FileSystem, project_dir: &Path, client: u16, session
 /// file cannot be read or the number file does not parse: the number is not known then, and
 /// a writer must not start (it would give numbers twice); also when it is `u64::MAX`.
 pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
-    let path = project_dir.join(DIR).join(SEQ_FILE);
-    let folded = match fs.read(&path) {
-        Ok(bytes) => serde_json::from_slice::<FoldedSeq>(&bytes).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{SEQ_FILE}: {e}")))?.seq,
-        Err(e) if e.kind() == io::ErrorKind::NotFound => 0,
-        Err(e) => return Err(io::Error::new(e.kind(), format!("{SEQ_FILE}: {e}"))),
-    };
-    let mut max = folded;
+    let mut max = folded_seq(fs, project_dir)?;
     for (name, bytes) in segment_files(fs, project_dir)? {
         let bytes = bytes.map_err(|e| io::Error::new(e.kind(), format!("{name}: {e}")))?;
         max = max.max(lines::max_seq(&bytes));
@@ -346,6 +341,17 @@ pub fn last_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
         return Err(io::Error::new(io::ErrorKind::InvalidData, format!("{DIR}: sequence number {max}")));
     }
     Ok(max)
+}
+
+/// The last folded sequence number of the journal of `project_dir` ([`SEQ_FILE`]); 0 without
+/// one. An error when the file cannot be read or does not parse.
+pub fn folded_seq(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<u64> {
+    let path = project_dir.join(DIR).join(SEQ_FILE);
+    Ok(match fs.read(&path) {
+        Ok(bytes) => serde_json::from_slice::<FoldedSeq>(&bytes).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{SEQ_FILE}: {e}")))?.seq,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => 0,
+        Err(e) => return Err(io::Error::new(e.kind(), format!("{SEQ_FILE}: {e}"))),
+    })
 }
 
 /// A new name of an editing session: 8 hexadecimal digits of `random`.

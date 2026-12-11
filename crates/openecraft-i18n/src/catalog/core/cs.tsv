@@ -40,6 +40,7 @@ A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ukládání tohoto projektu bylo přerušeno před dokončením. Otevřete projekt jednou v desktopovém programu, který ukládání dokončí, a pak jej otevřete znovu zde.
 A section number consists of letters and digits and does not start with 0	Číslo oddílu se skládá z písmen a číslic a nezačíná číslicí 0
 A section number must not be empty or contain a dot	Číslo oddílu nesmí být prázdné ani obsahovat tečku
+A segment of the operation journal cannot be read and stays: {}	Segment deníku operací nelze přečíst a zůstává zachován: {}
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Třífázový motor v obou směrech otáčení se vzájemně blokovanými stykači: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Třífázový motor rozbíhaný do hvězdy a provozovaný v trojúhelníku: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Třífázový motor spínaný přímo: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně schéma svorkovnice, seznam spojení, seznam přístrojů a kusovník
@@ -2361,6 +2362,10 @@ yellow	žlutá
 {} cannot be changed	{} nelze změnit
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Změny deníku operací v rozporu se změnami provedenými mezitím v souborech: {}; soubory si ponechávají své hodnoty
+{} changes of the operation journal were not in the files yet: they were replayed	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity: {}
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Změny deníku operací, které ještě nebyly v souborech, byly znovu použity na soubory, které mezitím změnil jiný program: {}
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Změny celých polí v deníku operací nelze znovu použít, deník neobsahuje jejich hodnoty: {}
 {} differences taken over	Převzato rozdílů: {}
 {} does not take these values	{} tyto hodnoty nepřijímá
 {} does not take {} and {}	{} nepřijímá {} a {}

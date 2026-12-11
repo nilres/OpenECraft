@@ -605,6 +605,16 @@ impl ProjectFolder {
         self.manifest.layout >= FOLDER_LAYOUT
     }
 
+    /// The files that differ from the record of the last fold or save (`journal/folded.json`),
+    /// as this process last read or wrote them, otherwise as they are now: the hash check of
+    /// a replay of the journal (plan 3.26 PR 3). None without a record: nothing is known.
+    pub fn changed_since_fold(&self) -> Option<Vec<String>> {
+        let (dir, fs) = (self.dir(), &*self.fs);
+        let recorded = integrity::read_hashes(fs, dir)?;
+        let seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        Some(integrity::changed(Some(&recorded), &seen.folded()))
+    }
+
     /// The project from the open cache, or from the files; `write`: a miss writes the cache.
     fn read_cached(&self, write: bool) -> Result<((Loaded, Seen), Opened), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
@@ -1824,6 +1834,11 @@ impl ProjectFolderStore {
     /// Whether the folder is of the layout this version writes.
     pub fn is_current(&self) -> bool {
         self.folder.is_current()
+    }
+
+    /// [`ProjectFolder::changed_since_fold`].
+    pub fn changed_since_fold(&self) -> Option<Vec<String>> {
+        self.folder.changed_since_fold()
     }
 
     /// [`ProjectStore::commit_counted`] of a fold of the operation journal: the files and

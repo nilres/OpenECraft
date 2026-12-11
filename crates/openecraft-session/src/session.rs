@@ -5,7 +5,8 @@
 use openecraft_core::store::split_folder::Tracked;
 use openecraft_core::store::journal::{self, Journal};
 use openecraft_core::store::parts_index::{Narrowing, PartsIndex};
-use openecraft_core::store::{fold, layout, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{fold, layout, replay, ProjectFolderStore, ProjectStore};
+use openecraft_core::engine::replay::Conflict;
 
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
@@ -138,6 +139,14 @@ pub struct Session {
     journal: Option<Journal>,
     /// The number of the last entry of the history's log handed to the journal.
     journaled: u64,
+    /// The segments of the journal of other sessions replayed on opening the folder: they go
+    /// once a fold holds their lines ([`replay::drop_replayed`]).
+    replayed: Vec<String>,
+    /// The changes of the replay the project kept its own values for, with the ops that take
+    /// the journal's ([`Session::take_replayed`]).
+    replay_conflicts: Vec<Conflict>,
+    /// What the replay did, to show once ([`Session::take_notes`]).
+    replay_notes: Vec<String>,
     /// When the first transaction the files lack and the last transaction were committed
     /// (milliseconds of `clock`).
     unfolded_since: Option<u64>,
@@ -351,6 +360,26 @@ fn work(prj: &mut Project, file_name: Option<&str>) -> Option<(String, bool)> {
     Some((key, registered))
 }
 
+/// For a project folder: replays the lines of its journal that its files lack over `prj`,
+/// the project of the files (plan 3.26 PR 3). Gives the project of the files (normalised)
+/// when the replay changed `prj`, and what it did; none when the journal holds nothing of
+/// other sessions. A journal that cannot be read is left for the writer, which refuses it too.
+fn replay_journal(file_name: Option<&str>, prj: &mut Project) -> Option<(Option<Project>, replay::Replayed)> {
+    let manifest = std::path::Path::new(file_name?);
+    let dir = manifest.parent().filter(|_| layout::is_manifest(manifest) && manifest.is_file())?;
+    let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok()?;
+    if pending.is_empty() {
+        // Segments a fold held already, left by a program ended before it dropped them.
+        return (!pending.segments().is_empty()).then(|| (None, pending.replay(prj, false)));
+    }
+    // The hash check: files changed since the last fold (a pull, another program) make it a replay over foreign changes.
+    let foreign = ProjectFolderStore::open(manifest).ok().and_then(|store| store.changed_since_fold()).is_none_or(|changed| !changed.is_empty());
+    prj.normalize();
+    let base = prj.clone();
+    let replayed = pending.replay(prj, foreign);
+    Some((replayed.report.changed().then_some(base), replayed))
+}
+
 impl Session {
     /// Opens `prj` (normalised) on its first schematic page; it counts as saved. Its
     /// analysis is built in the background like that of a project opened later (the
@@ -391,6 +420,9 @@ impl Session {
             folded_rev: None,
             journal: None,
             journaled: 0,
+            replayed: Vec::new(),
+            replay_conflicts: Vec::new(),
+            replay_notes: Vec::new(),
             unfolded_since: None,
             last_edit: 0,
             fold_times: FoldTimes::default(),
@@ -439,9 +471,12 @@ impl Session {
     /// discarded) under the file name of this one.
     /// `tracked`: the files of a split project as it was read (none: they are looked
     /// at now).
-    pub fn replace(&mut self, prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
+    /// A project folder replays the transactions of its journal that its files lack
+    /// ([`replay`]): the next fold writes them.
+    pub fn replace(&mut self, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
         // What the folder of the project before lacks goes there first.
         self.fold_now();
+        let replayed = replay_journal(file_name.as_deref(), &mut prj);
         self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1 };
         self.prj.legacy_mut().normalize();
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
@@ -458,6 +493,18 @@ impl Session {
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
         self.mark_saved();
+        self.replay_conflicts.clear();
+        if let Some((base, replayed)) = replayed.filter(|_| self.stored.is_some()) {
+            // The files lack the replayed changes: the next fold writes them and drops the segments.
+            if let Some(base) = base {
+                self.stored = Some(base);
+            }
+            self.unfolded_since = Some(0);
+            self.last_edit = 0;
+            self.replay_notes = replayed.notes();
+            self.replay_conflicts = replayed.report.conflicts;
+            self.replayed = replayed.segments;
+        }
         self.replaced = true;
         self.cache_rev = None;
         self.opening = None;
@@ -623,6 +670,7 @@ impl Session {
         self.stored_checked = false;
         self.fold_retry = None;
         self.unfolded_since = None;
+        self.replayed.clear();
     }
 
     /// Like [`Session::attach_store`] for a project restored with unsaved changes: `base`
@@ -767,6 +815,25 @@ impl Session {
         self.journal.as_ref().and_then(Journal::error).map(|e| e.message())
     }
 
+    /// The changes of the journal replayed on opening that conflict with changes made to the
+    /// files meanwhile: the project kept the files' values.
+    pub fn replay_conflicts(&self) -> &[Conflict] {
+        &self.replay_conflicts
+    }
+
+    /// Takes the journal's values of the replay conflicts `picked` (indices of
+    /// [`Session::replay_conflicts`]) as one undo step; the other conflicts keep the files'
+    /// values. The list is empty afterwards. An error, changing nothing, when one of them no
+    /// longer fits the project (it was edited since).
+    pub fn take_replayed(&mut self, picked: &[usize]) -> Result<(), EngineError> {
+        let ops: Vec<Op> = picked.iter().filter_map(|&i| self.replay_conflicts.get(i)?.ours.clone()).map(Op::Typed).collect();
+        self.replay_conflicts.clear();
+        if ops.is_empty() {
+            return Ok(());
+        }
+        self.edit_ops(openecraft_core::engine::Origin::Editor, "replay_conflicts", ops)
+    }
+
     /// Writes the files of the transactions since the last fold, with the last folded
     /// sequence number, as one step (`fold`); then the folded segments of the journal go.
     /// shortcut: on the calling thread, only the changed files; a writer thread when a fold is
@@ -806,6 +873,7 @@ impl Session {
                 self.mark_saved();
                 if let (Some(journal), Some(seq), Some(dir)) = (&self.journal, seq, manifest.parent()) {
                     journal::drop_folded(&openecraft_core::fsys::Native, dir, journal.client(), journal.session(), seq);
+                    replay::drop_replayed(&openecraft_core::fsys::Native, dir, &std::mem::take(&mut self.replayed), seq);
                 }
             }
             Err(e) => {
@@ -1082,7 +1150,8 @@ impl Session {
 
     /// The warnings to show once: devices kept out of structure boxes, edits of protected objects taken back.
     pub fn take_notes(&mut self) -> Vec<String> {
-        let mut notes = std::mem::take(&mut self.structure_kept);
+        let mut notes = std::mem::take(&mut self.replay_notes);
+        notes.append(&mut self.structure_kept);
         notes.append(&mut self.refused);
         notes
     }

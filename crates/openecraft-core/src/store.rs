@@ -22,6 +22,7 @@ pub mod integrity;
 pub mod journal;
 pub mod layout;
 pub mod parts_index;
+pub mod replay;
 
 pub use crate::storage::folder::Saved;
 pub use layout::{ProjectFolder, ProjectFolderStore};
