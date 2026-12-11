@@ -1373,18 +1373,18 @@ fn an_edit_in_the_next_revision_is_one_undo_step_and_a_failing_one_changes_nothi
     assert!(refusal.can_start_revision());
     let mut s = Session::new(prj.clone(), None);
     let steps = s.history.undo_steps();
-    let failed = s.edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", |_| Err::<(), _>("no".into()));
+    let failed = s.edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", "R. Reviser", |_| Err::<(), _>("no".into()));
     assert_eq!(failed, Err("no".to_string()));
     assert_eq!((s.prj.clone(), s.history.undo_steps()), (prj.clone(), steps));
     let (name, ()) = s
-        .edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", |p| {
+        .edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", "R. Reviser", |p| {
             ops::rename_device(p, &tag, "-Z99");
             Ok(())
         })
         .unwrap();
     assert_eq!(name, "B");
     assert_eq!(s.history.undo_steps(), steps + 1);
-    assert_eq!(s.prj.revisions[1].date, "2026-11-01");
+    assert_eq!((s.prj.revisions[1].date.as_str(), s.prj.revisions[1].author.as_str()), ("2026-11-01", "R. Reviser"));
     assert!(s.prj.all_tags().iter().any(|t| t == "-Z99") && s.prj.pages.iter().any(|p| !p.locked) && s.prj.pages.iter().any(|p| p.locked));
     let after = s.prj.clone();
     s.undo();
