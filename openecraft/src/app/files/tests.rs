@@ -637,6 +637,7 @@ fn every_file_import_is_one_named_step_with_exact_undo_and_redo() {
     let point = openecraft_core::plc::points(&prj, &app.session.analysis.netlist).into_iter().find(|p| !p.address.is_empty()).expect("the demo has PLC points");
     let plc = format!("Address;Comment\n{};Imported comment\n", point.address);
     let dxf = openecraft_dwg::dwg::sheets_dxf(&prj, &app.session.analysis, &[1], false).unwrap();
+    let styles = "PIAFILEVERSION_2.0,STBVER1\nlineweight_table{\n 0=0.0\n}\nplot_style{\n 0{\n  name=\"Normal\"\n  color=-1006632961\n  screen=100\n  lineweight=0\n }\n}\n";
     let imports = [
         (file(Purpose::Forms, "forms.json", forms), "import_forms"),
         (file(Purpose::Symbols, "symbols.json", symbols), "import_symbols"),
@@ -646,6 +647,7 @@ fn every_file_import_is_one_named_step_with_exact_undo_and_redo() {
         (file(Purpose::PdfComments, "project.pdf", commented_pdf()), "import_pdf_comments"),
         (file(Purpose::SettingsScheme, "scheme.json", settings), "import_settings"),
         (file(Purpose::PlcTable, "symbols.csv", plc), "import_plc_symbol_table"),
+        (file(Purpose::PlotStyles, "styles.stb", styles), "import_plot_styles"),
         (file(Purpose::Logo, "logo.png", png()), "set_logo"),
         (file(Purpose::Drawing, "drawing.dxf", dxf), "import_dxf"),
         (file(Purpose::KicadBoard, "board.net", NETLIST), "import_kicad_board"),
