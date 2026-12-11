@@ -203,7 +203,8 @@ fn a_summary_wraps_long_values_to_its_width() {
 
 #[test]
 fn a_long_file_name_is_shortened_in_the_list_of_files() {
-    // The Files tab of the Parts pane listed a name on one line, as wide as it is (#774).
+    // The file list of the part editor's Data portal tab listed a name on one line, as
+    // wide as it is (#774).
     let name = format!("{}.pdf", "Operating_instructions_contactor_3RT2015_all_variants_".repeat(4));
     let files = [Attachment { id: "f1".into(), name, kind: openecraft_parts::portal::AttachmentKind::Manual, size: 2_345_678 }];
     let ctx = egui::Context::default();

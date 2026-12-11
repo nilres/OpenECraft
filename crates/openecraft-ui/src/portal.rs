@@ -692,9 +692,9 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                 if !p.attachments.is_empty() {
                     ui.add_space(6.0);
                     ui.strong(tr("Files"));
-                    for a in &p.attachments {
+                    for (i, a) in p.attachments.iter().enumerate() {
                         let link = client.file_link(&a.id).filter(|l| openecraft_parts::api::is_web_link(l));
-                        if let Some(usage) = file_row(ui, a, link, busy) {
+                        if let Some(usage) = file_row(ui, i, a, link, busy) {
                             client.download_file(&ctx, &a.id, &a.name, usage);
                         }
                     }
@@ -729,14 +729,14 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
 }
 
 /// A file of a part: its kind and name, then its size, Save, Use macros and link at the
-/// right ([`crate::part_editor::row_with_buttons`]).
-fn file_row(ui: &mut egui::Ui, a: &Attachment, link: Option<String>, busy: bool) -> Option<FileUse> {
+/// right ([`crate::part_editor::row_with_buttons`]); `index` is its row.
+fn file_row(ui: &mut egui::Ui, index: usize, a: &Attachment, link: Option<String>, busy: bool) -> Option<FileUse> {
     crate::part_editor::row_with_buttons(
         ui,
-        &a.id,
+        (index, &a.id),
         |ui| {
             ui.label(RichText::new(tr(a.kind.title())).weak());
-            ui.label(&a.name).on_hover_text(&a.name);
+            ui.label(&a.name);
         },
         |ui| {
             let mut usage = None;

@@ -908,7 +908,8 @@ pub fn attachment_list(ui: &mut egui::Ui, attachments: &[Attachment]) {
     egui::Grid::new(ui.next_auto_id()).num_columns(3).striped(true).max_col_width(names).show(ui, |ui| {
         for a in attachments {
             ui.label(tr(a.kind.title()));
-            ui.add(egui::Label::new(&a.name).truncate()).on_hover_text(&a.name);
+            // A shortened name shows the full one on hover (egui's tooltip of elided text).
+            ui.add(egui::Label::new(&a.name).truncate());
             ui.label(RichText::new(size_text(a.size)).weak());
             ui.end_row();
         }
@@ -919,8 +920,9 @@ pub fn attachment_list(ui: &mut egui::Ui, attachments: &[Attachment]) {
 /// the right leave, its texts shortened, so that a long name neither widens the window
 /// nor runs under a button. The widgets are made left to right, as shown, so that Tab
 /// and screen readers meet them in that order; the width of the buttons is that of the
-/// last frame (kept by `id_salt`, unique among the rows), a frame that measures it first
-/// is discarded.
+/// last frame (kept by `id_salt`, unique among the rows: a file's id is the hash of its
+/// content, the same file can be attached twice), a frame that measures it first is
+/// discarded.
 pub fn row_with_buttons<R>(ui: &mut egui::Ui, id_salt: impl std::hash::Hash + std::fmt::Debug, lead: impl FnOnce(&mut egui::Ui), buttons: impl FnOnce(&mut egui::Ui) -> R) -> R {
     let id = ui.make_persistent_id(("buttons_width", id_salt));
     ui.horizontal(|ui| {

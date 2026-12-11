@@ -249,7 +249,7 @@ fn a_file_row_keeps_its_buttons_off_the_kind_in_a_narrow_column() {
         for _ in 0..3 {
             let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(800.0, 600.0))), ..Default::default() };
             let mut out = ctx.run_ui(input, |ui| {
-                column = ui.allocate_ui(egui::vec2(190.0, 40.0), |ui| file_row(ui, &file, Some("https://example.com/f1".into()), false)).response.rect;
+                column = ui.allocate_ui(egui::vec2(190.0, 40.0), |ui| file_row(ui, 0, &file, Some("https://example.com/f1".into()), false)).response.rect;
             });
             out.textures_delta.clear();
         }
@@ -272,4 +272,28 @@ fn a_file_row_keeps_its_buttons_off_the_kind_in_a_narrow_column() {
             assert!(b.right() <= column.right() + 1.0, "{b:?} is outside the column {column:?}");
         }
     });
+}
+
+#[test]
+fn two_files_of_the_same_content_keep_the_widths_of_their_own_buttons() {
+    // A file's id is the hash of its content: the same file attached as macros and as a
+    // data sheet shared the remembered width of its buttons, so that every frame measured
+    // it again and was discarded.
+    let ctx = egui::Context::default();
+    let files = [
+        Attachment { id: "same".into(), name: "contactor.edz".into(), kind: AttachmentKind::Macro, size: 123_456 },
+        Attachment { id: "same".into(), name: "contactor.zip".into(), kind: AttachmentKind::Datasheet, size: 123_456 },
+    ];
+    let mut passes = Vec::new();
+    for _ in 0..4 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(800.0, 600.0))), ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            for (i, f) in files.iter().enumerate() {
+                file_row(ui, i, f, None, false);
+            }
+        });
+        passes.push(out.platform_output.num_completed_passes);
+        out.textures_delta.clear();
+    }
+    assert_eq!(passes.last(), Some(&1), "passes per frame: {passes:?}");
 }

@@ -13,7 +13,7 @@ fn a_long_file_name_keeps_the_remove_button_in_the_row() {
     for _ in 0..3 {
         let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(800.0, 600.0))), ..Default::default() };
         let mut out = ctx.run_ui(input, |ui| {
-            row = ui.allocate_ui(egui::vec2(320.0, 40.0), |ui| file_row(ui, &file, "https://example.com/f1".into(), true)).response.rect;
+            row = ui.allocate_ui(egui::vec2(320.0, 40.0), |ui| file_row(ui, 0, &file, "https://example.com/f1".into(), true)).response.rect;
         });
         out.textures_delta.clear();
     }

@@ -444,9 +444,9 @@ impl ManagerApp {
             let can_change = self.client.info.as_ref().is_some_and(|i| i.may_edit(&d.part.manufacturer)) && !self.client.busy() && !dirty;
             egui::CollapsingHeader::new(tr_fmt!("Files and history ({} files)", d.part.attachments.len())).id_salt("files").show(ui, |ui| {
                 let mut remove = None;
-                for a in &d.part.attachments {
+                for (i, a) in d.part.attachments.iter().enumerate() {
                     let url = self.client.endpoint().file_url(&a.id);
-                    if file_row(ui, a, url, can_change) {
+                    if file_row(ui, i, a, url, can_change) {
                         remove = Some(a.id.clone());
                     }
                 }
@@ -812,11 +812,12 @@ impl eframe::App for ManagerApp {
 }
 
 /// A file of a saved part: its kind and its name as a link, then its size and the button
-/// that removes it ([`pe::row_with_buttons`]). True if that button was clicked.
-fn file_row(ui: &mut egui::Ui, a: &openecraft_parts::portal::Attachment, url: String, can_change: bool) -> bool {
+/// that removes it ([`pe::row_with_buttons`]); `index` is its row. True if that button
+/// was clicked.
+fn file_row(ui: &mut egui::Ui, index: usize, a: &openecraft_parts::portal::Attachment, url: String, can_change: bool) -> bool {
     pe::row_with_buttons(
         ui,
-        &a.id,
+        (index, &a.id),
         |ui| {
             ui.label(RichText::new(tr(a.kind.title())).weak());
             ui.hyperlink_to(&a.name, url).on_hover_text(&a.name);
