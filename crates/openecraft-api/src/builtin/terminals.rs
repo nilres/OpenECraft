@@ -100,6 +100,13 @@ fn kind_code(k: JumperKind) -> &'static str {
     k.code()
 }
 
+/// The strip the parameter `strip` names: a stored tag as it is (one with blanks around it, as an old file or an
+/// import may keep it), else the trimmed one.
+fn strip_tag(prj: &Project, a: &Args) -> String {
+    let raw = a.req("strip");
+    if strips::strip_tags(prj).iter().any(|t| t == raw) { raw.to_string() } else { raw.trim().to_string() }
+}
+
 fn existing(prj: &Project, strip: &str) -> Result<(), String> {
     if strips::strip_tags(prj).iter().any(|t| t == strip) {
         Ok(())
@@ -121,7 +128,7 @@ fn list_strips(prj: &Project, _: &Args) -> Result<Value, String> {
 }
 
 fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
-    let strip = a.req("strip").trim();
+    let strip = &strip_tag(prj, a);
     existing(prj, strip)?;
     let an = Analysis::build(prj);
     let terminals: Vec<Value> = strips::rows(prj, strip, &an.netlist, &an.open)
@@ -162,7 +169,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let strip = a.req("strip").trim().to_string();
+        let strip = strip_tag(prj, a);
         let terminal = a.req("terminal").trim().to_string();
         let id = a.int("id").map(|v| v as u64);
         let list = strips::terminals(prj, &strip);
@@ -205,7 +212,7 @@ fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_jumper_kind(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let strip = a.req("strip").trim().to_string();
+        let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let number = int_in(a, "jumper", 0, u32::MAX.into())?.unwrap_or_default() as u32;
         let kind = match a.req("kind").trim().to_ascii_lowercase().as_str() {
@@ -227,7 +234,7 @@ fn set_jumper_kind(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let strip = a.req("strip").trim().to_string();
+        let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let labels: Vec<String> = strips::terminals(prj, &strip).into_iter().map(|t| t.label).collect();
         let spares = int_in(a, "spares", 0, 1000)?;
@@ -256,7 +263,7 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn move_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let strip = a.req("strip").trim().to_string();
+        let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         // As written: an empty designation is one; without `before` the end.
         panel::refitting(prj, &strip, |prj| strips::move_before(prj, &strip, a.req("terminal"), a.str("before")))?;
@@ -266,7 +273,7 @@ fn move_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn renumber_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let strip = a.req("strip").trim().to_string();
+        let strip = strip_tag(prj, a);
         existing(prj, &strip)?;
         let n = panel::refitting(prj, &strip, |prj| strips::renumber(prj, &strip));
         let mut out = get_strip(prj, a)?;
@@ -276,7 +283,7 @@ fn renumber_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn renumber_jumpers(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let strip = a.req("strip").trim().to_string();
+    let strip = strip_tag(prj, a);
     existing(prj, &strip)?;
     let n = strips::renumber_jumpers(prj, &strip);
     let mut out = get_strip(prj, a)?;

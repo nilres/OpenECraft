@@ -37,8 +37,6 @@ pub enum Material {
 }
 
 impl Material {
-    pub const ALL: [Material; 5] = [Material::Device, Material::Door, Material::Terminal, Material::Wire, Material::Cable];
-
     pub fn field(self, s: &mut Settings) -> &mut String {
         match self {
             Material::Device => &mut s.device_material,
@@ -191,9 +189,11 @@ fn scheme_args(s: &Scheme) -> Value {
 }
 
 /// Whether `set_marking_scheme` can make `after` of the project scheme `before`: it finds the scheme by its trimmed
-/// name, knows the separators of the pane and has no parameter for the byte order mark.
+/// name, knows the separators of the pane, has no parameter for the byte order mark and refuses a column listed twice
+/// (an old file may have one).
 fn by_command(before: &Scheme, after: &Scheme) -> bool {
     after.name == before.name && after.name == after.name.trim() && after.bom == before.bom && [";", ",", "\t"].contains(&after.separator.as_str()) && !after.columns.is_empty()
+        && after.columns.iter().enumerate().all(|(i, c)| !after.columns[..i].contains(c))
 }
 
 /// Runs the click `step` as one undo step (an edit still open, a text typed, is committed first). Gives the message to
@@ -313,16 +313,20 @@ fn scheme_step(session: &mut Session, plugins: &Plugins, click: SchemeClick, wir
             wiring(plugins)?;
             run_named(session, plugins, "move_marking_column", move_args(json!({ "name": scheme, "column": column }), before)).map(|_| None)
         }
-        // The copy keeps the byte order mark, which the command has no parameter for.
-        SchemeClick::Copy(scheme) => edit_copy(session, "copy_marking_scheme", |prj| {
-            if marking_names(prj).contains(&scheme.name) {
-                return Err(stale_list().to_string());
-            }
-            prj.marking.scheme = scheme.name.clone();
-            prj.marking.schemes.push(scheme);
-            Ok(())
-        })
-        .map(|()| None),
+        // The copy keeps the byte order mark, which the command has no parameter for. It selects the copy, so it is
+        // refused with the plugin off as choosing a scheme is.
+        SchemeClick::Copy(scheme) => {
+            wiring(plugins)?;
+            edit_copy(session, "copy_marking_scheme", |prj| {
+                if marking_names(prj).contains(&scheme.name) {
+                    return Err(stale_list().to_string());
+                }
+                prj.marking.scheme = scheme.name.clone();
+                prj.marking.schemes.push(scheme);
+                Ok(())
+            })
+            .map(|()| None)
+        }
         SchemeClick::Set(before, after) => {
             if !session.prj.marking.schemes.contains(&before) {
                 return Err(stale_list().to_string());

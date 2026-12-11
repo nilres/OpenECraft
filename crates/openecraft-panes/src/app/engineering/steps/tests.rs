@@ -265,3 +265,75 @@ fn outdated_macro_boxes_are_updated_in_one_step() {
     let message = one_step(&mut session, "update_macro_boxes", |s| engineering_step(s, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes)).unwrap();
     assert_eq!(message.as_deref(), Some("1 macro boxes updated"));
 }
+
+/// The demo project with its strip `-X1` tagged `-X1 `, as an old file or an import may keep a tag.
+fn blank_strip() -> Session {
+    let mut prj = openecraft_core::sample::demo_project();
+    for pg in &mut prj.pages {
+        for s in pg.symbols.iter_mut().filter(|s| s.tag == "-X1") {
+            s.tag = "-X1 ".into();
+        }
+    }
+    if let Some(data) = prj.strips.remove("-X1") {
+        prj.strips.insert("-X1 ".into(), data);
+    }
+    Session::new(prj, None)
+}
+
+#[test]
+fn a_strip_whose_tag_has_blanks_around_it_takes_the_clicks() {
+    let mut session = blank_strip();
+    assert!(strips::strip_tags(&session.prj).iter().any(|t| t == "-X1 "));
+    let strip = || "-X1 ".to_string();
+    let manual = session.prj.strips.get("-X1 ").is_some_and(|d| d.manual_accessories);
+    one_step(&mut session, "set_strip", |s| step(s, Step::Accessories { strip: strip(), automatic: manual })).unwrap();
+    assert_eq!(session.prj.strips["-X1 "].manual_accessories, !manual);
+    one_step(&mut session, "set_strip", |s| step(s, Step::PeRail { strip: strip(), on: true })).unwrap();
+    one_step(&mut session, "set_jumper_kind", |s| step(s, Step::JumperKind { strip: strip(), jumper: 2, kind: JumperKind::Wire })).unwrap();
+    assert_eq!(session.prj.strips["-X1 "].jumper_kinds.get(&2), Some(&JumperKind::Wire));
+    let first = strips::terminals(&session.prj, "-X1 ")[0].label.clone();
+    one_step(&mut session, "move_terminal", |s| step(s, Step::Move { strip: strip(), terminal: first.clone(), before: None })).unwrap();
+    one_step(&mut session, "set_strip", |s| step(s, Step::Sort(strip()))).unwrap();
+    let t = strips::terminals(&session.prj, "-X1 ").into_iter().next().unwrap();
+    step(&mut session, Step::Number { id: t.id, text: "77".into() }).unwrap();
+    one_step(&mut session, "renumber_strip", |s| step(s, Step::Renumber(strip()))).unwrap();
+    assert!(!session.prj.strips.contains_key("-X1"), "no second strip without the blank");
+}
+
+#[test]
+fn a_scheme_whose_name_has_blanks_around_it_is_selected_moved_and_removed() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let base = openecraft_core::marking::scheme(&prj.marking, None).unwrap_or_default();
+    prj.marking.schemes.push(Scheme { name: "Mine ".into(), ..base });
+    let mut session = Session::new(prj, None);
+    let n = session.prj.marking.schemes.len();
+    one_step(&mut session, "set_marking_scheme", |s| step(s, Step::Scheme(SchemeClick::Select("Mine ".into())))).unwrap();
+    assert_eq!(session.prj.marking.scheme, "Mine ");
+    assert_eq!(session.prj.marking.schemes.len(), n, "no new scheme without the blank");
+    let first = session.prj.marking.schemes.iter().find(|x| x.name == "Mine ").unwrap().columns[0];
+    one_step(&mut session, "move_marking_column", |s| step(s, Step::Scheme(SchemeClick::Move { scheme: "Mine ".into(), column: first.code().into(), before: None }))).unwrap();
+    assert_eq!(session.prj.marking.schemes.iter().find(|x| x.name == "Mine ").unwrap().columns.last(), Some(&first));
+    one_step(&mut session, "set_marking_scheme", |s| step(s, Step::Scheme(SchemeClick::Remove("Mine ".into())))).unwrap();
+    assert!(session.prj.marking.schemes.iter().all(|x| x.name.trim() != "Mine"));
+}
+
+#[test]
+fn a_scheme_with_a_column_listed_twice_takes_its_settings_as_a_step_of_the_pane() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let base = openecraft_core::marking::scheme(&prj.marking, None).unwrap_or_default();
+    let before = Scheme { name: "Old".into(), columns: vec![Column::Text, Column::Text], ..base };
+    prj.marking.schemes.push(before.clone());
+    let mut session = Session::new(prj, None);
+    let after = Scheme { header: !before.header, ..before.clone() };
+    one_step(&mut session, "edit_marking_scheme", |s| step(s, Step::Scheme(SchemeClick::Set(before.clone(), after.clone())))).unwrap();
+    assert!(session.prj.marking.schemes.contains(&after));
+}
+
+#[test]
+fn copying_a_scheme_is_refused_with_the_wiring_plugin_off() {
+    let mut session = session();
+    let mut plugins = plugins();
+    plugins.set_enabled("wiring", false);
+    let copy = Scheme { name: "Mine".into(), ..openecraft_core::marking::scheme(&session.prj.marking, None).unwrap_or_default() };
+    assert_eq!(refused(&mut session, |s| step_with(s, &plugins, Step::Scheme(SchemeClick::Copy(copy)))), wiring_off());
+}

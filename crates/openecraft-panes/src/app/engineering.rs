@@ -123,7 +123,7 @@ pub fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings, commands: boo
             .inner
             .response;
         combo.on_disabled_hover_text(wiring_off());
-        if ui.button(tr("Copy")).on_hover_text(tr("New project scheme from the selected one")).clicked() {
+        if ui.add_enabled(commands, egui::Button::new(tr("Copy"))).on_hover_text(tr("New project scheme from the selected one")).on_disabled_hover_text(wiring_off()).clicked() {
             let mut name = tr_fmt!("{} (copy)", current.name);
             while all.iter().any(|x| x.name == name) {
                 name.push('+');
