@@ -1970,6 +1970,7 @@ The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
 The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
+The lock {} was left by a program that stopped and was taken over	Durmuş bir programın bıraktığı {} kilidi devralındı
 The loop does not end within a cycle	Döngü bir çevrim içinde sonlanmıyor
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
@@ -2436,6 +2437,7 @@ yellow	sarı
 {} protective devices of the mains have no breaking capacity data	Şebekenin {} koruma cihazında kesme kapasitesi verisi yok
 {} regions were left out: a region cannot belong to a model option	{} bölge dışarıda bırakıldı: bir bölge bir model seçeneğine ait olamaz
 {} report references converted to report names	{} rapor referansı rapor adlarına dönüştürüldü
+{} revision lines of library items could not be written to the history of the project folder and were given up	Kütüphane öğelerinin {} revizyon satırı proje klasörünün geçmişine yazılamadı ve bırakıldı
 {} rooms, doors and devices of floor plans that found no place in the layout	Kat planlarından montaj alanında yer bulamayan odalar, kapılar ve cihazlar: {}
 {} s	{} sn
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} sayfa kat planı: {} oda, {} kapı ve {} cihaz içeriyor

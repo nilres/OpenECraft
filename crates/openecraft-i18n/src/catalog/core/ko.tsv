@@ -1900,6 +1900,7 @@ The last page cannot be deleted	마지막 페이지는 삭제할 수 없습니�
 The letter code scheme needs a name	문자 코드 스키마에 이름이 필요합니다
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	다단 단자의 단: 번호가 같은 단자를 순서대로 단에 배치했습니다
 The library holds {} macros; name one	라이브러리에 매크로가 {}개 있습니다. 하나를 지정하세요
+The lock {} was left by a program that stopped and was taken over	잠금 {}은(는) 중지된 프로그램이 남긴 것으로, 인계되었습니다
 The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 않습니다
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
@@ -2355,6 +2356,7 @@ yellow	노랑
 {} protective devices of the mains have no breaking capacity data	전원의 보호 장치 {}개에 차단 용량 데이터가 없습니다
 {} regions were left out: a region cannot belong to a model option	영역 {}개를 제외했습니다: 영역은 모델 옵션에 속할 수 없습니다
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
+{} revision lines of library items could not be written to the history of the project folder and were given up	라이브러리 항목의 개정 줄 {}개를 프로젝트 폴더의 기록에 쓸 수 없어 버렸습니다
 {} rooms, doors and devices of floor plans that found no place in the layout	평면도의 방, 문, 장치 {}개가 레이아웃 공간에서 자리를 찾지 못했습니다
 {} s	{}초
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	시트 {}개가 평면도입니다: 방 {}개, 문 {}개, 장치 {}개

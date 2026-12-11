@@ -1971,6 +1971,7 @@ The last page cannot be deleted	Az utolsó oldal nem törölhető
 The letter code scheme needs a name	A betűkódsémához név szükséges
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
 The library holds {} macros; name one	A könyvtárban {} makró van; nevezzen meg egyet
+The lock {} was left by a program that stopped and was taken over	A leállt program által hagyott {} zárolás át lett véve
 The loop does not end within a cycle	A hurok nem ér véget egy cikluson belül
 The macro box has no items left	A makródoboznak nem maradt eleme
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
@@ -2437,6 +2438,7 @@ yellow	sárga
 {} protective devices of the mains have no breaking capacity data	A hálózat {} védőkészülékének nincs megszakítóképesség-adata
 {} regions were left out: a region cannot belong to a model option	Kihagyott tartományok: {}; egy tartomány nem tartozhat modellopcióhoz
 {} report references converted to report names	{} kimutatáshivatkozás kimutatásnévvé alakítva
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} könyvtárelem-revíziósort nem sikerült a projektmappa előzményeibe írni, ezért elvetettük őket
 {} rooms, doors and devices of floor plans that found no place in the layout	Az alaprajzok helyiségei, ajtói és készülékei, amelyek nem találtak helyet a szerelési térben: {}
 {} s	{} mp
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} lap alaprajz: {} helyiség, {} ajtó és {} készülék van rajtuk
