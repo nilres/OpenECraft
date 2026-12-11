@@ -137,6 +137,7 @@ Baying kit	Kit di affiancamento
 Beacon, rotating	Lampeggiante rotante
 Belongs to	Appartiene a
 Bends	Curve
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Tra sezione e numero di pagina: niente o un carattere che non sia lettera, cifra, spazio o /
 Bimetal switch NC	Interruttore bimetallico NC
 Bimetal switch NO	Interruttore bimetallico NA
 Black box	Black box
@@ -2124,6 +2125,7 @@ Twin ferrule {} mm² {}	Puntalino doppio {} mm² {}
 Twin ferrules	Puntalini doppi
 Two connection points are named {}.	Due punti di connessione si chiamano {}.
 Two connection symbols on page {} lie on the same point	Due simboli di collegamento a pagina {} si trovano nello stesso punto
+Two pages would get the same name	Due pagine avrebbero lo stesso nome
 Two-way switch (installation)	Deviatore (installazione)
 Type designation (%)	Designazione del tipo (%)
 Type numbers	Numeri di tipo

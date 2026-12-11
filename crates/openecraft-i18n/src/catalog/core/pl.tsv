@@ -138,6 +138,7 @@ Beacon, rotating	Lampa obrotowa
 Belongs to	Należy do
 Bending order: {}	Kolejność gięcia: {}
 Bends	Zagięcia
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Między sekcją a numerem strony: nic albo jeden znak, który nie jest literą, cyfrą, spacją ani /
 Bimetal switch NC	Łącznik bimetalowy, rozwierny
 Bimetal switch NO	Łącznik bimetalowy, zwierny
 Black box	Black Box
@@ -2142,6 +2143,7 @@ Twin ferrule {} mm² {}	Tulejka podwójna {} mm² {}
 Twin ferrules	Tulejki podwójne
 Two connection points are named {}.	Dwa punkty połączenia mają nazwę {}.
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
+Two pages would get the same name	Dwie strony miałyby tę samą nazwę
 Two-way switch (installation)	Łącznik schodowy (instalacyjny)
 Type designation (%)	Oznaczenie typu (%)
 Type numbers	Numery typów

@@ -131,6 +131,7 @@ Baying kit	결합 키트
 Beacon, rotating	회전 경광등
 Belongs to	소속
 Bends	굽힘
+Between section and page number: nothing or one character that is no letter, digit, blank or /	구역과 페이지 번호 사이: 없음 또는 문자, 숫자, 공백, /가 아닌 한 글자
 Bimetal switch NC	바이메탈 스위치 b접점
 Bimetal switch NO	바이메탈 스위치 a접점
 Black box	블랙박스
@@ -2046,6 +2047,7 @@ Twin ferrule {} mm² {}	이중 페룰 {} mm² {}
 Twin ferrules	이중 페룰
 Two connection points are named {}.	두 연결 지점의 이름이 {}입니다.
 Two connection symbols on page {} lie on the same point	페이지 {}의 두 연결 기호가 같은 지점에 있습니다
+Two pages would get the same name	두 페이지가 같은 이름을 갖게 됩니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
 Type designation (%)	유형 지정(%)
 Type numbers	유형 번호

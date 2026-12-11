@@ -137,6 +137,7 @@ Baying kit	Rivitysliitin
 Beacon, rotating	Pyörivä majakkavalo
 Belongs to	Kuuluu kohteeseen
 Bends	Taivutukset
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Osion ja sivunumeron välissä: ei mitään tai yksi merkki, joka ei ole kirjain, numero, välilyönti eikä /
 Bimetal switch NC	Bimetallikytkin, avautuva
 Bimetal switch NO	Bimetallikytkin, sulkeutuva
 Black box	Musta laatikko
@@ -2126,6 +2127,7 @@ Twin ferrule {} mm² {}	Kaksoispääteholkki {} mm² {}
 Twin ferrules	Kaksoispääteholkit
 Two connection points are named {}.	Kahden liitäntäpisteen nimi on {}.
 Two connection symbols on page {} lie on the same point	Sivun {} kaksi liitossymbolia ovat samassa pisteessä
+Two pages would get the same name	Kaksi sivua saisi saman nimen
 Two-way switch (installation)	Vaihtokytkin (asennus)
 Type designation (%)	Tyyppimerkintä (%)
 Type numbers	Tyyppinumerot

@@ -131,6 +131,7 @@ Baying kit	連結キット
 Beacon, rotating	回転灯
 Belongs to	所属先
 Bends	曲げ
+Between section and page number: nothing or one character that is no letter, digit, blank or /	セクションとページ番号の間：なし、または英字、数字、空白、/ 以外の 1 文字
 Bimetal switch NC	バイメタルスイッチ b接点
 Bimetal switch NO	バイメタルスイッチ a接点
 Black box	ブラックボックス
@@ -2066,6 +2067,7 @@ Twin ferrule {} mm² {}	ツインフェルール {} mm² {}
 Twin ferrules	ツインフェルール
 Two connection points are named {}.	2 つの接続ポイントの名前が {} です。
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
+Two pages would get the same name	2 つのページが同じ名前になります
 Two-way switch (installation)	3 路スイッチ (屋内配線)
 Type designation (%)	タイプ指定 (%)
 Type numbers	型番

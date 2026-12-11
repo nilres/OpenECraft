@@ -137,6 +137,7 @@ Baying kit	Spojovací sada
 Beacon, rotating	Rotační maják
 Belongs to	Patří k
 Bends	Ohyby
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Mezi oddílem a číslem stránky: nic nebo jeden znak, který není písmeno, číslice, mezera ani /
 Bimetal switch NC	Bimetalový spínač, rozpínací
 Bimetal switch NO	Bimetalový spínač, spínací
 Black box	Black box
@@ -2124,6 +2125,7 @@ Twin ferrule {} mm² {}	Dvojitá dutinka {} mm² {}
 Twin ferrules	Dvojité dutinky
 Two connection points are named {}.	Dva přípojné body se jmenují {}.
 Two connection symbols on page {} lie on the same point	Dva symboly spojení na straně {} leží v tomtéž bodě
+Two pages would get the same name	Dvě stránky by dostaly stejný název
 Two-way switch (installation)	Střídavý přepínač (instalace)
 Type designation (%)	Typové označení (%)
 Type numbers	Typová čísla

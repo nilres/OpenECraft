@@ -298,6 +298,7 @@ Bend radius cables	Hajlítási sugár, kábelek
 Bend radius in drag chains	Hajlítási sugár energialáncokban
 Bend radius tubes	Hajlítási sugár, csövek
 Bend radius wires	Hajlítási sugár, vezetékek
+Between section and page number	A szakasz és az oldalszám között
 Block {}	{} blokk
 Blocked	Megszorult
 Bonding conductor	Potenciálkiegyenlítő vezető
@@ -992,6 +993,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length nélküli alkatrészekhez; a hosszabb profilokat toldani kell
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Hőmérsékleti adatok nélküli alkatrészekhez (Max temperature, Operating temperature); 0: nincs ellenőrzés
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Az EPLAN alkatrészkezelésbe való importáláshoz (P_ARTICLE_* attribútumok, en_US nyelvű szövegek)
+For the pages of all sections: . gives C.1, nothing C1	Minden szakasz oldalaira: . eredménye C.1, semmié C1
 Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Kereszthivatkozások formátuma, a céloldal struktúrája, megszakítási pontok, érintkezőtükrök
 Format…	Formátum…
@@ -2698,6 +2700,7 @@ The name is empty or used by another report block	A név üres, vagy egy másik 
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	A szerveren lévő név betűkből, számjegyekből, szóközökből, - _ . jelekből állhat (legfeljebb 64 karakter).
 The name {} is used twice: rename one of them	A(z) {} név kétszer szerepel: nevezze át az egyiket
 The names of its pages follow	Oldalainak neve is változik
+The names of the pages follow	Az oldalak neve is változik
 The new features of every version of OpenECraft, one page per version	Az OpenECraft minden verziójának új funkciói, verziónként egy oldal
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	A következő kattintás vagy beírt pont lesz ennek a lapnak a bázispontja: az állapotsor ehhez képest mutatja a koordinátákat, a beírt x y innen indul; !x y a lap egy pontját adja meg
 The object has changed in the meantime	Az objektum közben megváltozott

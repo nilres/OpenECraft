@@ -298,6 +298,7 @@ Bend radius cables	Poloměr ohybu kabelů
 Bend radius in drag chains	Poloměr ohybu v energetických řetězech
 Bend radius tubes	Poloměr ohybu trubek
 Bend radius wires	Poloměr ohybu vodičů
+Between section and page number	Mezi oddílem a číslem stránky
 Block {}	Blok {}
 Blocked	Zablokováno
 Bonding conductor	Vodič pospojování
@@ -992,6 +993,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pro artikly bez teplotních údajů (Max temperature, Operating temperature); 0: nekontroluje se
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pro import do správy artiklů EPLAN (atributy P_ARTICLE_*, texty v en_US)
+For the pages of all sections: . gives C.1, nothing C1	Pro stránky všech oddílů: . dá C.1, nic dá C1
 Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Formát křížových odkazů, struktura cílové stránky, body přerušení, zrcadla kontaktů
 Format…	Formát…
@@ -2698,6 +2700,7 @@ The name is empty or used by another report block	Název je prázdný nebo ho po
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Název na serveru se skládá z písmen, číslic, mezer, - _ . (nejvýše 64 znaků).
 The name {} is used twice: rename one of them	Název {} se používá dvakrát: jeden z nich přejmenujte
 The names of its pages follow	Názvy jeho stránek se změní s ním
+The names of the pages follow	Názvy stránek se změní s tím
 The new features of every version of OpenECraft, one page per version	Nové funkce každé verze OpenECraft, jedna stránka na verzi
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Další kliknutí nebo zadaný bod se stane základním bodem této stránky: stavový řádek ukazuje souřadnice vůči němu a zadané x y začínají od něj; !x y zadá bod stránky
 The object has changed in the meantime	Objekt se mezitím změnil
