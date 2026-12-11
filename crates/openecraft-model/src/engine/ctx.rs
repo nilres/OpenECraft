@@ -257,7 +257,7 @@ impl<'a> Ctx<'a> {
 pub fn diff(before: &Project, after: &Project) -> Vec<TypedOp> {
     let mut ops = Vec::new();
     stats::compared(before.pages.len().min(after.pages.len()));
-    if before.pages != after.pages || before.devices != after.devices || before.names != after.names || !super::tables::same_parts(&before.parts, &after.parts) {
+    if before.pages != after.pages || before.devices != after.devices || before.names != after.names || before.parts != after.parts {
         ops = object_ops(before, after).unwrap_or_else(|| {
             let mut whole = Vec::new();
             let field = |b: FieldValue, a: FieldValue| TypedOp::SetField { before: std::sync::Arc::new(b), after: std::sync::Arc::new(a) };
@@ -270,7 +270,7 @@ pub fn diff(before: &Project, after: &Project) -> Vec<TypedOp> {
             if before.names != after.names {
                 whole.push(field(FieldValue::names(before.names.clone()), FieldValue::names(after.names.clone())));
             }
-            if !super::tables::same_parts(&before.parts, &after.parts) {
+            if before.parts != after.parts {
                 whole.push(field(FieldValue::parts(before.parts.clone()), FieldValue::parts(after.parts.clone())));
             }
             whole
@@ -310,7 +310,7 @@ pub(super) fn diff_pages_with(before: &Project, after: &Project, pages: &[u64], 
     debug_assert!(
         {
             let mut check = Project { pages: before.pages.clone(), devices: before.devices.clone(), names: before.names.clone(), parts: before.parts.clone(), ..Project::default() };
-            ops.iter().all(|o| o.apply(&mut check).is_ok()) && check.pages == after.pages && check.devices == after.devices && check.names == after.names && super::tables::same_parts(&check.parts, &after.parts)
+            ops.iter().all(|o| o.apply(&mut check).is_ok()) && check.pages == after.pages && check.devices == after.devices && check.names == after.names && check.parts == after.parts
         },
         "a step changed pages or devices it did not name: {pages:?}"
     );
@@ -382,7 +382,7 @@ fn object_ops(before: &Project, after: &Project) -> Option<Vec<TypedOp>> {
     for op in &ops {
         op.apply(&mut check).ok()?;
     }
-    (check.pages == after.pages && check.devices == after.devices && check.names == after.names && super::tables::same_parts(&check.parts, &after.parts)).then_some(ops)
+    (check.pages == after.pages && check.devices == after.devices && check.names == after.names && check.parts == after.parts).then_some(ops)
 }
 
 /// The ops of one page that differs: what its objects did (deletes, creates, moves, changes)
