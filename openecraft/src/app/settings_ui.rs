@@ -800,8 +800,10 @@ impl App {
                 // the value shown alone; it is applied when the editing ends (the field
                 // loses the focus, the drag stops, the page is left, the dialog closes),
                 // so that no value passed on the way drops undo steps or recent projects.
+                // An arrow key steps by one (a whole number's default speed of 0.25 is
+                // rounded back to the value).
                 let mut n = self.settings.counting.filter(|(k, _)| *k == key).map_or(value, |(_, n)| n);
-                let r = ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).clamp_existing_to_range(false).update_while_editing(false));
+                let r = ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).speed(1.0).clamp_existing_to_range(false).update_while_editing(false));
                 if r.changed() {
                     self.settings.counting = Some((key, n));
                 }
