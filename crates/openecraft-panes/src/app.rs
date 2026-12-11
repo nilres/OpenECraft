@@ -371,6 +371,25 @@ pub fn edit_copy_as(session: &mut Session, origin: openecraft_core::engine::Orig
     })
 }
 
+/// Changes a copy of the project by `f` and keeps the ops of the difference open: they become
+/// one undo step when the gesture ends, every call of the same gesture adding to them. What
+/// `f` refuses changes nothing.
+pub fn open_copy(session: &mut Session, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    let mut next = Project::clone(&session.prj);
+    f(&mut next)?;
+    open_changes(session, &next)
+}
+
+/// The difference of `next`, a changed copy of the project, as ops that stay open (see [`open_copy`]): for a view that
+/// draws on the copy while it reads the rest of the session.
+pub fn open_changes(session: &mut Session, next: &Project) -> Result<(), String> {
+    let ops = openecraft_core::engine::diff(&session.prj, next);
+    if ops.is_empty() {
+        return Ok(());
+    }
+    session.apply_ops(ops.into_iter().map(openecraft_core::engine::Op::Typed).collect()).map_err(|e| e.to_string())
+}
+
 /// Why a click on a row that no longer holds what the pane showed does nothing.
 pub fn stale_list() -> &'static str {
     tr("The list changed since it was shown; nothing was changed.")

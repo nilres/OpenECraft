@@ -18,10 +18,20 @@ impl App {
         }
     }
 
+    /// Draws a view of the panel layout on a copy of the project: what it changed is an edit that stays open
+    /// (`open_changes`), one undo step when the gesture ends.
+    pub(super) fn layout_view(&mut self, view: impl FnOnce(&mut PanelUi, &mut Project, &openecraft_core::analysis::Analysis, &PartsDb)) {
+        let mut next = Project::clone(&self.session.prj);
+        view(&mut self.panel_ui, &mut next, &self.session.analysis, &self.parts_db);
+        if let Err(e) = super::open_changes(&mut self.session, &next) {
+            self.panel_ui.status = e;
+        }
+    }
+
     pub(super) fn layout_spaces_pane(&mut self, ui: &mut egui::Ui) {
         use super::buildings_ui::{buildings_on, buildings_step, Step};
         self.panel_ui.buildings_off = !buildings_on(&self.plugins);
-        self.panel_ui.navigator(ui, self.session.prj.legacy_mut(), &self.parts_db);
+        self.layout_view(|v, prj, _, db| v.navigator(ui, prj, db));
         // New building runs the command of the buildings plugin, as in the Buildings pane.
         if std::mem::take(&mut self.panel_ui.new_building) {
             match buildings_step(&mut self.session, &self.plugins, Step::AddBuilding) {
@@ -38,13 +48,13 @@ impl App {
     pub(super) fn layout_properties_pane(&mut self, ui: &mut egui::Ui) {
         egui::ScrollArea::vertical().id_salt("panel_props").auto_shrink([false, false]).show(ui, |ui| {
             if !self.roof_properties(ui) {
-                self.panel_ui.properties(ui, self.session.prj.legacy_mut(), &self.session.analysis, &self.parts_db);
+                self.layout_view(|v, prj, an, db| v.properties(ui, prj, an, db));
             }
         });
     }
 
     pub(super) fn layout_view_pane(&mut self, ui: &mut egui::Ui) {
-        self.panel_ui.canvas(ui, self.session.prj.legacy_mut(), &self.session.analysis, &self.parts_db);
+        self.layout_view(|v, prj, an, db| v.canvas(ui, prj, an, db));
     }
 
     pub(super) fn wiring_checklist_pane(&mut self, ui: &mut egui::Ui) {
@@ -78,7 +88,7 @@ impl App {
 
     /// After the panes: the requests of the panel layout and the assistants.
     pub(super) fn layout_requests(&mut self, ctx: &egui::Context, idx: &Index) {
-        self.panel_ui.dialogs(ctx, self.session.prj.legacy_mut(), &self.parts_db);
+        self.layout_view(|v, prj, _, db| v.dialogs(ctx, prj, db));
         if let Some(drop) = self.panel_ui.fetch_part.take() {
             self.fetch_enclosure(ctx, drop);
         }
@@ -156,3 +166,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

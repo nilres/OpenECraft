@@ -1,6 +1,7 @@
 // uses of the module
 use super::super::App;
-use openecraft_core::engine::Origin;
+use super::super::test_steps::{one_step, refused};
+use super::{start_revision, Prompt};
 use openecraft_core::model::Project;
 use openecraft_core::{ops, revision, subproject};
 
@@ -58,11 +59,22 @@ fn renaming_a_level_of_released_pages_offers_the_next_revision_and_one_undo_take
     assert_eq!(app.session.prj, before);
     // Yes: the next revision takes the rename, as one undo step.
     let prompt = app.released.take().unwrap();
-    app.session.edit_in_next_revision(Origin::Editor, "rename_structure", &prompt.refusal, "2026-12-03", |prj| openecraft_core::ops::rename_level(prj, aspect, &old, "ZZ9").map(|_| ())).unwrap();
+    one_step(&mut app.session, "rename_structure", |s| start_revision(s, &prompt, "2026-12-03")).unwrap();
     assert_eq!(app.session.prj.revisions.len(), 2);
     assert!(app.session.prj.pages.iter().any(|pg| openecraft_core::structure::Dt::of_page(pg).get(aspect) == "ZZ9" && !pg.locked));
     app.session.undo();
     assert_eq!(app.session.prj, before);
+}
+
+#[test]
+fn a_revision_that_cannot_take_the_change_changes_nothing() {
+    let (mut app, tag) = released_app();
+    let refusal = ops::rename_released(&app.session.prj, &tag);
+    // The edit fails on the unlocked pages too: no revision is started.
+    let prompt = Prompt { command: "rename_device", refusal, retry: Box::new(|_| Err("no".into())), error: None };
+    let error = refused(&mut app.session, |s| start_revision(s, &prompt, "2026-12-03"));
+    assert_eq!(error, "no");
+    assert_eq!(app.session.prj.revisions.len(), 1);
 }
 
 #[test]

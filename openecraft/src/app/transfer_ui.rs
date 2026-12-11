@@ -95,7 +95,7 @@ impl App {
         let at = target.session.prj.pages.len();
         let dest = folder(&target.session);
         let folders = transfer::Folders { from: source.as_deref(), to: dest.as_deref() };
-        let result = target.session.edit(openecraft_core::engine::Origin::Editor, "copy_pages_to_project", |prj| transfer::copy_pages_between(from, pages, prj, at, folders));
+        let result = copy_step(&mut target.session, "copy_pages_from_project", |prj| transfer::copy_pages_between(from, pages, prj, at, folders));
         if let Ok(r) = &result {
             if let Some(i) = r.pages.first().and_then(|id| target.session.prj.pages.iter().position(|p| p.id == *id)) {
                 // As a change of the page: the tool and the selection belong to the page shown.
@@ -119,7 +119,7 @@ impl App {
         let from = &self.session.prj;
         let Some(target) = self.parked.iter_mut().find(|p| p.project == to) else { return };
         let onto = target.session.prj.pages[onto].id;
-        let result = target.session.edit(openecraft_core::engine::Origin::Editor, "copy_objects_to_project", |prj| transfer::copy_objects(from, page, items, prj, onto, None));
+        let result = copy_step(&mut target.session, "copy_objects_to_project", |prj| transfer::copy_objects(from, page, items, prj, onto, None));
         if let Ok(r) = &result {
             target.editor.cancel();
             target.editor.selection = r.objects.clone();
@@ -195,6 +195,16 @@ fn on_screen(r: egui::Rect, v: &egui::ViewportInfo, zoom: f32) -> egui::Rect {
 /// virtual desktops are not known elsewhere, so a window under them still takes the page.
 fn drop_rects(viewports: &egui::ViewportIdMap<egui::ViewportInfo>, zoom: f32) -> Vec<(egui::ViewportId, egui::Rect)> {
     viewports.iter().filter(|(_, v)| v.minimized != Some(true) && v.occluded != Some(true)).filter_map(|(id, v)| Some((*id, on_screen(v.inner_rect?, v, zoom)))).collect()
+}
+
+/// A copy into the open project of `session` as the undo step `command`: a copy that fails changes nothing.
+fn copy_step(session: &mut Session, command: &str, copy: impl FnOnce(&mut Project) -> Result<Copied, String>) -> Result<Copied, String> {
+    let mut copied = None;
+    super::edit_copy(session, command, |prj| {
+        copied = Some(copy(prj)?);
+        Ok(())
+    })?;
+    copied.ok_or_else(String::new)
 }
 
 #[cfg(test)]
