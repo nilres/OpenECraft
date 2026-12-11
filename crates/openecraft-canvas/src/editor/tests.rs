@@ -2368,6 +2368,18 @@ fn leaving_the_page_ends_the_wire_begun_and_the_selection() {
     assert_eq!(ed.tool, Tool::Wire, "the tool stays chosen");
 }
 
+#[test]
+fn leaving_the_page_hides_the_keyboard_cursor_so_the_next_toggle_shows_it() {
+    let mut ed = Editor::default();
+    ed.key_cursor.toggle();
+    ed.key_cursor.at = Some((1, p(10., 10.)));
+    ed.leave_page();
+    assert!(!ed.key_cursor.active(), "the command is not drawn as on over the next page");
+    assert_eq!(ed.key_cursor.on(1), None, "coming back does not bring the old point");
+    ed.key_cursor.toggle();
+    assert!(ed.key_cursor.active(), "one toggle shows it on the next page");
+}
+
 fn shift_key(key: Key) -> Event {
     Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::SHIFT }
 }

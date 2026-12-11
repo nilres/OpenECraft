@@ -1165,11 +1165,12 @@ impl Editor {
         self.coords.picking_base = false;
     }
 
-    /// Another page is shown: the operation in progress and the selection belonged to
-    /// the page before.
+    /// Another page is shown: the operation in progress, the selection and the keyboard
+    /// cursor belonged to the page before.
     pub fn leave_page(&mut self) {
         self.cancel();
         self.selection.clear();
+        self.key_cursor.hide();
     }
 
     fn s2w(&self, rect: Rect, s: Pos2) -> P {
