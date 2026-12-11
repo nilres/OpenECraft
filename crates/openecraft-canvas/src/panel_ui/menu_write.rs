@@ -27,7 +27,8 @@ pub enum MenuWrite {
 }
 
 impl MenuWrite {
-    /// The name of the undo step: the command of the command line that does the same.
+    /// The name of the undo step: the command of the command line that does the same where there is one
+    /// (`remove_panel_macro` has none).
     pub fn command(&self) -> &'static str {
         match self {
             MenuWrite::RemoveMacro(_) => "remove_panel_macro",

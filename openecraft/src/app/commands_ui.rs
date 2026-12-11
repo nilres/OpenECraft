@@ -30,16 +30,6 @@ fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: 
     run_named(session, plugins, name, args)
 }
 
-/// The name of page `page` for a command of a plugin; refused when another page has the same name.
-fn page_arg(prj: &Project, page: usize) -> Result<String, String> {
-    let pg = prj.pages.get(page).ok_or_else(|| openecraft_core::engine::EngineError::Missing(0).to_string())?;
-    let full = structure::page_full_name(pg);
-    if structure::find_page(prj, &full) != Ok(Some(page)) {
-        return Err(tr_fmt!("Page name {} is used more than once: cross references are ambiguous", full));
-    }
-    Ok(full)
-}
-
 impl App {
     /// Whether a command can run now.
     pub(super) fn cmd_enabled(&self, cmd: Cmd) -> bool {
@@ -464,12 +454,14 @@ impl App {
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
-                match command_step(&mut self.session, &self.plugins, "sort_pages", json!({})) {
-                    Ok(answer) if answer["changed"] == true => {
+                // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
+                // ids repeat, which the command cannot address.
+                match step(&mut self.session, "sort_pages", |prj| Ok(openecraft_core::page_tree::sort_pages(prj))) {
+                    Ok(true) => {
                         self.session.page = self.session.prj.pages.iter().position(|p| p.id == id).unwrap_or(0);
                         self.notify(ctx, tr("Pages sorted by designation"));
                     }
-                    Ok(_) => self.notify(ctx, tr("The pages are already in the order of their designation")),
+                    Ok(false) => self.notify(ctx, tr("The pages are already in the order of their designation")),
                     Err(e) => self.notify_error(ctx, e),
                 }
             }
@@ -588,11 +580,9 @@ impl App {
                 self.editor.cancel();
             }
             Cmd::AutoConnectSelection => {
-                let ids: Vec<u64> = self.editor.selection.iter().copied().collect();
-                let ran = page_arg(&self.session.prj, page).and_then(|name| command_step(&mut self.session, &self.plugins, "autoconnect", json!({ "page": name, "ids": ids })));
-                match ran {
-                    Ok(answer) => {
-                        let n = answer["ids"].as_array().map_or(0, Vec::len);
+                let ids = self.editor.selection.clone();
+                match step(&mut self.session, "autoconnect", |prj| Ok(routing::apply_autoconnect(prj, page, &ids))) {
+                    Ok(n) => {
                         self.notify(ctx, super::counted(n, tr("1 connection drawn automatically"), tr_fmt!("{} connections drawn automatically", n)));
                     }
                     Err(e) => self.notify_error(ctx, e),
@@ -890,9 +880,9 @@ impl App {
         ids
     }
 
-    /// Deletes page `page` by the command `delete_page` (undo brings it back).
+    /// Deletes page `page` as the step `delete_page`, the page addressed by its place (undo brings it back).
     pub(super) fn delete_page(&mut self, ctx: &egui::Context, page: usize) {
-        match page_arg(&self.session.prj, page).and_then(|name| command_step(&mut self.session, &self.plugins, "delete_page", json!({ "page": name }))) {
+        match step(&mut self.session, "delete_page", |prj| ops::delete_page(prj, page).map_err(|e| tr(e).to_string())) {
             Ok(_) => {
                 self.session.page = page.min(self.session.prj.pages.len().saturating_sub(1));
                 self.editor.selection.clear();

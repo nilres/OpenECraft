@@ -409,19 +409,46 @@ fn the_page_commands_are_one_named_step_each() {
 #[test]
 fn a_refused_page_command_changes_nothing() {
     let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
-    // Two pages of the same name: the command cannot tell which one is meant.
-    let name = app.session.prj.pages[0].name.clone();
-    app.session.prj.legacy_mut().pages[1].name = name;
+    // A released page.
+    app.session.prj.legacy_mut().pages[1].locked = true;
     app.session = crate::session::Session::new(snapshot(&app), None);
-    changes_nothing(&mut app, "deleting a page whose name is used twice", |app| app.delete_page(&ctx, 1));
-    // The plugin of the pages switched off.
-    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
-    app.plugins.set_enabled("pages", false);
-    assert!(app.plugins.command("sort_pages").is_none() && app.plugins.command("delete_page").is_none());
-    app.session.page = 1;
-    app.exec(&ctx, Cmd::MovePageDown);
-    changes_nothing(&mut app, "sorting the pages", |app| app.exec(&ctx, Cmd::SortPages));
-    changes_nothing(&mut app, "deleting a page", |app| app.delete_page(&ctx, 1));
+    changes_nothing(&mut app, "deleting a released page", |app| app.delete_page(&ctx, 1));
+    // The last page.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.pages.truncate(1);
+    let (mut app, ctx) = app_with(prj);
+    changes_nothing(&mut app, "deleting the last page", |app| app.delete_page(&ctx, 0));
+}
+
+/// The demo whose pages are changed by `f`, in the reverse order, with the wires of a page of symbols taken away;
+/// that page.
+fn demo_with(f: impl FnOnce(&mut Project)) -> (Project, usize) {
+    let mut prj = openecraft_core::sample::demo_project();
+    f(&mut prj);
+    prj.pages.reverse();
+    let page = prj.pages.iter().position(|pg| !pg.symbols.is_empty() && !pg.wires.is_empty()).unwrap();
+    prj.pages[page].wires.clear();
+    (prj, page)
+}
+
+#[test]
+fn sorting_deleting_and_connecting_address_the_page_by_its_place_as_before() {
+    let projects = [
+        ("repeated ids", demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.id = 0))),
+        ("a name used twice", demo_with(|prj| prj.pages[1].name = prj.pages[0].name.clone())),
+        ("a name with a blank", demo_with(|prj| prj.pages[0].name = "3 ".into())),
+    ];
+    for (what, (prj, page)) in projects {
+        let (mut app, ctx) = app_with(prj);
+        app.session.page = page;
+        app.editor.selection = app.session.prj.pages[page].symbols.iter().map(|s| s.id).collect();
+        one_named_step(&mut app, "autoconnect", |app| app.exec(&ctx, Cmd::AutoConnectSelection));
+        app.session.page = 0;
+        one_named_step(&mut app, "sort_pages", |app| app.exec(&ctx, Cmd::SortPages));
+        let pages = app.session.prj.pages.len();
+        one_named_step(&mut app, "delete_page", |app| app.delete_page(&ctx, 1));
+        assert_eq!(app.session.prj.pages.len(), pages - 1, "{what}");
+    }
 }
 
 /// A blank page with two pieces of a wire in a line, two symbols whose ends face each other, and a connection
@@ -470,11 +497,9 @@ fn a_refused_drawing_command_changes_nothing() {
     let (mut app, ctx) = app_with(prj);
     app.session.page = page;
     app.editor.selection = std::collections::BTreeSet::from([9001]);
-    // The plugins switched off.
-    app.plugins.set_enabled("drawing", false);
+    // The plugin switched off.
     app.plugins.set_enabled("potentials", false);
-    assert!(app.plugins.command("autoconnect").is_none() && app.plugins.command("set_wire_colors").is_none());
-    changes_nothing(&mut app, "drawing wires automatically", |app| app.exec(&ctx, Cmd::AutoConnectSelection));
+    assert!(app.plugins.command("set_wire_colors").is_none());
     changes_nothing(&mut app, "switching the wire colours", |app| app.exec(&ctx, Cmd::WireColours));
     // A protected symbol refuses the steps written on a copy.
     let mut prj = openecraft_core::sample::demo_project();
