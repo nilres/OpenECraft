@@ -276,8 +276,8 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 /// The built-in commands converted to typed operations, one line per area: each is a
 /// [`CtxSpec`] of its area, and a step it makes in a history never sets the pages, device rows
 /// or parts whole (debug and test builds panic; `Plugins::add` refuses a listed command without
-/// a context body). An area moves its commands from its `Spec` table to a `CtxSpec` table,
-/// changes the project through the `Ctx` and adds their names here (docs/architecture.md).
+/// a context body). A new command is a `CtxSpec` entry of its area: it changes the project
+/// through the `Ctx`, and its name is added here (docs/architecture.md).
 /// Commands that only read ([`effect`] `Read`) are listed too: they run through a context and
 /// make no step.
 pub const TYPED: &[&str] = &[

@@ -593,11 +593,10 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut edited = prj.clone();
     let sub = subproject::extract(&mut edited, a.req("name"), a.str("description").unwrap_or_default(), &pages, &today())?;
     let path = Path::new(a.req("path"));
+    // The step first: a refused one (a protected page) writes no file. A file that cannot be written fails the tool,
+    // which takes the step back (`tools::call`).
+    s.edit_typed("extract_subproject", |_| Ok((edited, ())))?;
     write(path, sub.to_json().as_bytes())?;
-    // The file stays written: a step that cannot be recorded is a warning then, not a failure.
-    if let Err(e) = s.edit_typed("extract_subproject", |_| Ok((edited, ()))) {
-        s.warn(e);
-    }
     Ok(json!({ "path": path.display().to_string(), "pages": sub.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>(), "devices": sub.devices.len() }))
 }
 

@@ -529,11 +529,6 @@ impl Session {
         }
     }
 
-    /// Adds a warning to the answer of the tool that runs: a change that could not be recorded after a file was written.
-    pub fn warn(&mut self, warning: String) {
-        self.warnings.push(warning);
-    }
-
     /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
     /// written, or pages of report blocks that could not follow a command.
     pub fn take_warnings(&mut self) -> Vec<String> {
@@ -631,11 +626,12 @@ impl Session {
     }
 
     /// Puts back the project as it was before a failed tool, at the state `state` with the project `before`: the steps
-    /// it made are undone. A tool that replaced the whole project (opened one) puts the one before back the same way,
-    /// as a replacement.
+    /// it made are undone. A tool that replaced the whole project (opened one) left no step to undo back to that state:
+    /// the one before is put back the same way, as a replacement. A tool that made no step touches nothing (the
+    /// projects are not compared: one holding a value that is no number never equals itself).
     pub fn take_back(&mut self, state: Option<u64>, before: Project) {
         while self.state() != state && self.can_undo() && self.undo().is_ok_and(|done| done) {}
-        if self.project.is_some() && self.project.as_ref() != Some(&before) {
+        if self.project.is_some() && self.state() != state && !self.can_undo() {
             if let Some(h) = &mut self.history {
                 h.replace(&before, "take_back");
             }

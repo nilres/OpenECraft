@@ -37,15 +37,19 @@ Operationsprotokolls des Projekts aus (mit dem Namen des Befehls und der Oberfl�
 ein fehlgeschlagener Befehl ändert nichts, und die Nacharbeiten danach (Geräte folgen
 Strukturrahmen und Regionen, Kabelverschraubungen) gehören zum selben Schritt. Das Projekt, das ein
 externes Plugin zurückgibt, wird als Unterschied zu dem Projekt aufgezeichnet, das es
-bekommen hat.
+bekommen hat. Eine Änderung, die kein Rückgängig-Schritt werden kann (sie passt nicht zum
+zuletzt übernommenen Projekt), wird abgelehnt: Der Befehl schlägt fehl und das Projekt bleibt, wie es war.
 
 Ein Rust-Plugin kann einen Befehl mit `reg.command_ctx(name, help, params, body)`
 statt `reg.command(…)` registrieren: Der Rumpf bekommt einen `Ctx` (`project`, `set`,
 `create`, `delete`, `edit`) statt eines `&mut Project`, und was er ändert, wird als
 typisierte Operationen aufgezeichnet, sodass Rückgängig und Wiederholen die Ids der
 Dinge behalten, die der Befehl angelegt, gelöscht und verschoben hat. `Command` hat ein
-neues öffentliches Feld `ctx` (`None` bei den anderen Befehlen) und wird von der
+neues öffentliches Feld `ctx` (`None` bei Befehlen, die `reg.command` registriert; die
+Befehle externer Plugins haben eines) und wird von der
 Registry gebaut; Code, der ein `Command { … }`-Literal baut, muss es ergänzen.
+Der Tabellentyp `builtin::Spec` und `builtin::add_commands` von `openecraft-api` sind
+entfernt: Ein eingebauter Befehl ist ein Eintrag `CtxSpec` (`add_ctx_commands`).
 `openecraft-cli plugins` listet die geladenen Plugins,
 *Werkzeuge › Plugins verwalten* im Editor aktiviert und deaktiviert sie (vom Editor
 gemerkt).

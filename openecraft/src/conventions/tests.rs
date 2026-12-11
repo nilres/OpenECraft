@@ -732,8 +732,8 @@ fn the_legal_notice_is_set_the_same_way_everywhere() {
 /// comparing the whole project (`History::track`, `track_as`, `amend`). Counted are the places
 /// that hand the open project out for such a write (`legacy_mut()`, `Session::edit` and
 /// `edit_in_next_revision`, `plugins_and_project()` of the command line), the built-in and
-/// external commands without a context body (`Spec` entries, `Registry::command`: `run_txn`
-/// compares the project after them) and the comparisons themselves. `&mut Project` parameters
+/// external commands without a context body (`Spec` entries, `Registry::command`) and the
+/// comparisons themselves. `&mut Project` parameters
 /// are not counted: they run inside `Ctx::edit`, a command or one of the handouts counted, so
 /// they are plumbing. A site off the list fails the test; so does a count that fell (lower the
 /// number: a ratchet). Once the list is empty, no write bypasses an operation.

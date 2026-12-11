@@ -756,17 +756,28 @@ fn subprojects_and_copied_pages_are_one_named_step_each_also_where_page_ids_repe
 }
 
 #[test]
-fn a_subproject_whose_step_is_refused_is_written_with_a_warning_and_changes_nothing() {
+fn a_subproject_whose_step_is_refused_writes_no_file_and_changes_nothing() {
     let dir = temp_dir("subproject-refused");
     let mut prj = openecraft_core::sample::demo_project();
     let id = prj.pages[1].id;
     prj.protection.objects.insert(id, openecraft_core::model::protection::Source::Manual);
     let mut s = session();
     s.replace(prj, None);
-    let (before, steps) = (s.project().unwrap().clone(), s.steps());
     let path = dir.join("sub.oec");
-    let r = run(&mut s, "extract_subproject", json!({ "name": "Power", "path": path.display().to_string(), "pages": "2" })).unwrap();
-    assert!(path.is_file(), "the file stays written");
-    assert!(r["warning"].as_str().unwrap().contains("protected"), "{r}");
-    assert!(*s.project().unwrap() == before && s.steps() == steps, "no change and no step");
+    let e = refused(&mut s, "extract_subproject", json!({ "name": "Power", "path": path.display().to_string(), "pages": "2" }));
+    assert!(e.contains("protected"), "{e}");
+    assert!(!path.exists(), "no file written");
+}
+
+#[test]
+fn a_subproject_that_cannot_be_written_takes_its_step_back() {
+    let dir = temp_dir("subproject-unwritable");
+    let mut s = session();
+    s.replace(openecraft_core::sample::demo_project(), None);
+    // A folder where the file should be: the write fails after the step was made.
+    let path = dir.join("sub.oec");
+    std::fs::create_dir_all(&path).unwrap();
+    let before = s.project().unwrap().clone();
+    assert!(run(&mut s, "extract_subproject", json!({ "name": "Power", "path": path.display().to_string(), "pages": "2" })).is_err());
+    assert!(*s.project().unwrap() == before && !s.can_undo(), "the step is taken back");
 }

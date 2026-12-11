@@ -394,3 +394,21 @@ fn a_failed_tool_takes_back_the_steps_it_made() {
     s.take_back(state, before.clone());
     assert!(*s.project().unwrap() == before && s.history.as_ref().unwrap().committed() == &before);
 }
+
+#[test]
+fn a_failed_tool_keeps_the_undo_steps_of_a_project_with_a_value_that_is_no_number() {
+    use crate::testing::run;
+    use serde_json::json;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "store_harness_topology", json!({ "harness": "-WH1" })).unwrap();
+    run(&mut s, "set_harness_node", json!({ "harness": "-WH1", "id": "NX", "x": 10.0, "y": 20.0, "z": 30.0 })).unwrap();
+    // A point that is no number: the project never equals itself again.
+    run(&mut s, "set_harness_segment", json!({ "harness": "-WH1", "id": "SX", "start": "NX", "end": "NX", "points": "nan,0,0; 10,0,0" })).unwrap();
+    assert!(s.project().unwrap() != s.project().unwrap() && s.can_undo());
+    let steps = s.steps();
+    let missing = temp_dir("session-nan-failed-tool").join("missing.oec");
+    assert!(run(&mut s, "copy_pages_from_project", json!({ "path": missing.to_str().unwrap(), "pages": "1" })).is_err());
+    assert!(s.can_undo(), "the undo steps are kept");
+    assert_eq!(s.steps(), steps, "no step, no replacement");
+}
