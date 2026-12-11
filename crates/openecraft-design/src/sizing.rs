@@ -217,6 +217,12 @@ pub fn declared_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usi
     })
 }
 
+/// The function definition of the symbol passes the current and has pairs of its own that
+/// do not fit it ([`crate::functions::fitting_pairs`]): they are not used.
+pub fn unfitting_pairs(prj: &Project, s: &SymbolInst) -> bool {
+    crate::functions::of_symbol(prj, s).is_some_and(|d| crate::functions::passes_through(d.kind) && !crate::functions::fitting_pairs(prj, d))
+}
+
 /// The conductor passes through from `pin` to this one, whatever the kind of the device:
 /// the other end of the primary of a current transformer, a pair declared by the
 /// function definition ([`declared_partner`]).

@@ -774,7 +774,7 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
     // Pairs that do not fit the definition are not followed (`functions::fitting_pairs`).
     for (pi, page) in prj.pages.iter().enumerate() {
         for s in &page.symbols {
-            if crate::functions::of_symbol(prj, s).is_some_and(|d| crate::functions::passes_through(d.kind) && !crate::functions::fitting_pairs(prj, d)) {
+            if crate::sizing::unfitting_pairs(prj, s) {
                 out.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there", s.tag));
             }
         }
