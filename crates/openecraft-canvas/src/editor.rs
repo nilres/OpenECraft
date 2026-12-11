@@ -47,6 +47,8 @@ pub enum Tool {
     Sector,
     Polyline,
     Polygon,
+    /// Smooth curve through the clicked points.
+    Spline,
     Dimension(DimKind),
     /// Connection definition point on a wire.
     ConnDef,
@@ -91,6 +93,7 @@ impl Tool {
             Tool::Sector => ShapeKind::Arc,
             Tool::Polyline => ShapeKind::Polyline,
             Tool::Polygon => ShapeKind::Polygon,
+            Tool::Spline => ShapeKind::Polyline,
             _ => return None,
         })
     }
@@ -956,8 +959,8 @@ fn decode_image(ctx: &egui::Context, doc: &openecraft_core::document::Document) 
     openecraft_ui::pictures::decode(&doc.bytes().ok()?, openecraft_ui::pictures::max_side(ctx))
 }
 
-fn ghost_shape(g: &mut dyn Draw, kind: ShapeKind, a: P, b: P, pts: Vec<P>) {
-    let s = Shape { kind, a, b, pts, ..Default::default() };
+fn ghost_shape(g: &mut dyn Draw, kind: ShapeKind, a: P, b: P) {
+    let s = Shape { kind, a, b, ..Default::default() };
     render::draw_shape(g, &s, Ink::Ghost);
 }
 
@@ -1054,6 +1057,7 @@ impl Editor {
             Tool::Arc => tr("Click the centre, the start point and the end point (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Sector => tr("Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
+            Tool::Spline => tr_fmt!("Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish", self.key(finish)),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
             Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
@@ -2047,7 +2051,7 @@ impl Editor {
             }
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse => {
                 if let (Some(&a), Some(kind)) = (self.pts.first(), self.tool.shape_kind()) {
-                    ghost_shape(g, kind, a, sn, Vec::new());
+                    ghost_shape(g, kind, a, sn);
                 }
             }
             Tool::DeviceBox => {
@@ -2073,12 +2077,13 @@ impl Editor {
                 }
                 _ => {}
             },
-            Tool::Polyline | Tool::Polygon => {
+            Tool::Polyline | Tool::Polygon | Tool::Spline => {
                 if !self.pts.is_empty() {
                     let mut pts = self.pts.clone();
                     pts.push(sn);
                     let kind = self.tool.shape_kind().unwrap_or_default();
-                    ghost_shape(g, kind, P::default(), P::default(), pts);
+                    let s = Shape { kind, pts, spline: self.tool == Tool::Spline, ..Default::default() };
+                    render::draw_shape(g, &s, Ink::Ghost);
                 }
             }
             Tool::Dimension(kind) => match self.pts.as_slice() {
@@ -2391,7 +2396,7 @@ impl Editor {
         }
     }
 
-    /// Ends a polyline / polygon (if it has enough points).
+    /// Ends a polyline, polygon or spline (if it has enough points).
     fn finish_poly(&mut self, prj: &mut Project, page_i: usize) {
         let Some(kind) = self.tool.shape_kind().filter(|k| matches!(k, ShapeKind::Polyline | ShapeKind::Polygon)) else { return };
         let mut pts = std::mem::take(&mut self.pts);
@@ -2400,7 +2405,8 @@ impl Editor {
         if pts.len() >= needed {
             let id = prj.new_id();
             let layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Shape);
-            prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, pts, layer, ..Default::default() });
+            let spline = self.tool == Tool::Spline;
+            prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, pts, spline, layer, ..Default::default() });
         }
     }
 
@@ -2687,7 +2693,7 @@ impl Editor {
         let shift = self.gestures.held(Role::AddToSelection, mods);
         let finish = self.gestures.double_clicked(MouseAction::FinishByDoubleClick, resp, mods);
         if self.gestures.clicked(MouseAction::CancelTool, resp, mods) {
-            if matches!(self.tool, Tool::Polyline | Tool::Polygon) && !self.pts.is_empty() {
+            if matches!(self.tool, Tool::Polyline | Tool::Polygon | Tool::Spline) && !self.pts.is_empty() {
                 self.finish_poly(prj, page_i);
             } else if self.wire_start.is_some() || !self.pts.is_empty() {
                 self.wire_start = None;
@@ -2789,7 +2795,7 @@ impl Editor {
                     }
                 }
             }
-            Tool::Polyline | Tool::Polygon => {
+            Tool::Polyline | Tool::Polygon | Tool::Spline => {
                 if let Some(sn) = click {
                     if !self.pts.last().is_some_and(|l| l.same(sn)) {
                         self.pts.push(sn);
