@@ -240,6 +240,15 @@ Stufen werden als **Prüfschema**-Datei (JSON) zwischen Projekten ausgetauscht. 
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
 
+**Im Web-Editor** läuft die Prüfung in einem Worker neben der Seite, so dass die Seite
+währenddessen bedienbar bleibt; *Abbrechen* neben *Projekt wird geprüft* in der Statusleiste
+beendet sie sofort. Die angezeigten Ergebnisse sind dann die eines früheren Stands: Die Zahlen in
+der Statusleiste und der Titel des Bereichs Meldungen tragen ein "?", der Bereich exportiert sie
+nicht, und *Erneut prüfen* prüft das Projekt im jetzigen Stand. Nach dem Hinzufügen oder Löschen
+von Seiten, Geräten oder Leitungen sind Meldungen, die auf eine Stelle zeigen, bis zur nächsten
+Prüfung ausgeblendet. Auf jeder Plattform zeigen die Prüfeinstellungen, solange eine Prüfung läuft
+oder nachdem sie abgebrochen wurde, nicht an, ob eine akzeptierte Meldung noch gemeldet wird.
+
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, 3D-Makros,
 Seitenvorlagen und die Plotstiltabelle in einer geordneten Liste von Normen vor General
 suchen (`set_standards`). Die Prüfung warnt, wenn ein Plotrahmen, den die Seiten verwenden,

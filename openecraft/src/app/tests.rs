@@ -3,6 +3,21 @@ use super::*;
 use eframe::Storage as _;
 
 #[test]
+fn page_tabs_follow_the_order_of_the_pages() {
+    let mut prj = Project {
+        pages: ["1", "2", "2.1", "3", "10"].iter().enumerate().map(|(i, n)| Page::new(i as u64 + 1, n, "", PageKind::Schematic)).collect(),
+        ..Default::default()
+    };
+    // Opened last page first; a tab of a deleted page is left out.
+    let opened = vec![5, 1, 3, 99];
+    assert_eq!(ordered_page_tabs(&prj, &opened), [1, 3, 5]);
+    // Move page up / down changes the order of the tabs too.
+    prj.pages.swap(0, 4);
+    assert_eq!(ordered_page_tabs(&prj, &opened), [5, 3, 1]);
+    assert!(ordered_page_tabs(&prj, &[]).is_empty());
+}
+
+#[test]
 fn tablet_mode_of_a_wiring_start_is_not_stored() {
     let mut shell = ShellState { tablet_once: true, ..Default::default() };
     assert!(shell.tablet());

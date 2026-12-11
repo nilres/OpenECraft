@@ -80,6 +80,7 @@ Channel	Csatorna
 Characteristic	Jelleggörbe
 Check settings	Ellenőrzési beállítások
 Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
+Checking the project	A projekt ellenőrzése folyamatban
 Checks	Ellenőrzések
 Circuit	Áramkör
 Circuit breaker	Kismegszakító
@@ -433,6 +434,7 @@ No such page	Nincs ilyen oldal
 No such roof	Nincs ilyen tető
 No such section	Nincs ilyen szakasz
 No symbol with id {}	Nincs {} azonosítójú szimbólum
+No terminal strip {}	Nincs ilyen sorkapocsléc: {}
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block named {}	Nincs {} nevű szövegmező
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
@@ -528,6 +530,7 @@ Pin	Érintkezőtű
 Pin layout: {}	Lábelrendezés: {}
 Pin side	Tűoldal
 Place	Hely
+Placement	Elhelyezés
 Placement scheme	Elhelyezési séma
 Plate on stand-offs	Lap távtartókon
 Plate standoff	Laptávtartó

@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Otwory końcowe od końca 
 End: device tag and connection point, e.g. -S1:14	Koniec: oznaczenie urządzenia i punkt połączenia, np. -S1:14
 Explain a page	Objaśnij stronę
 Explains the circuits and devices of a page	Objaśnia obwody i urządzenia strony
-Export name as shown by list_exports	Nazwa eksportu wyświetlana przez list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksportuje projekt w formacie z list_exports; formaty binarne (dwg, jt) wymagają pliku wyjściowego
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Powierzchnia, do której płaszczyzna jest równoległa: plate, left, right, rear, roof lub bottom (rama uchylna: plate)
 Face: plate, door, left, right, rear, roof or bottom	Powierzchnia: plate, door, left, right, rear, roof lub bottom
@@ -698,7 +697,6 @@ No safety function {}	Brak funkcji bezpieczeństwa {}
 No source {}	Brak źródła {}
 No standard of the project has {} {}	Żadna norma projektu nie ma {} {}
 No standard size of {} holds the layout of {}	Żaden rozmiar standardowy {} nie mieści zabudowy {}
-No terminal strip {}	Brak listwy zaciskowej {}
 No text with id {}	Brak tekstu o identyfikatorze {}
 No three wires meet at {} / {} mm: give the direction of the stem	W {} / {} mm nie spotykają się trzy przewody: podaj kierunek trzonu
 No transformer: set {} first	Brak transformatora: najpierw ustaw {}
