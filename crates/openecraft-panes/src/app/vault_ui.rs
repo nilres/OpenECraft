@@ -11,17 +11,14 @@ use openecraft_i18n::tr_fmt;
 use openecraft_ui::part_editor::{self as pe, ModelKind};
 
 /// Puts the model of the vault file `name` into the part `number`: into the project's part as the step
-/// `import_part_model`, else into the database's. Gives the message to show; a model that cannot be read changes
+/// `assign_model`, else into the database's. Gives the message to show; a model that cannot be read changes
 /// nothing.
 pub fn import_part_model(session: &mut Session, db: &mut PartsDb, number: &str, kind: ModelKind, name: &str, bytes: &[u8]) -> Result<String, String> {
     if session.prj.parts.iter().any(|p| p.number == number) {
-        let mut msg = String::new();
-        super::edit_copy(session, "import_part_model", |prj| {
+        return super::edit_step(session, "assign_model", |prj| {
             let part = prj.parts.iter_mut().find(|p| p.number == number).ok_or_else(|| tr_fmt!("part {} not found", number))?;
-            msg = pe::apply_model(part, kind, name, bytes)?;
-            Ok(())
-        })?;
-        return Ok(msg);
+            pe::apply_model(part, kind, name, bytes)
+        });
     }
     let part = db.parts.iter_mut().find(|p| p.number == number).ok_or_else(|| tr_fmt!("part {} not found", number))?;
     pe::apply_model(part, kind, name, bytes)

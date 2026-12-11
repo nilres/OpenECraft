@@ -280,6 +280,9 @@ impl App {
                 }
             });
             ui.end_row();
+            ui.label(tr("Text contrast"));
+            ui.horizontal(|ui| self.cmd_menu(ui, Cmd::TextContrast));
+            ui.end_row();
             ui.label(tr("Tablet mode"));
             let mut tablet = self.shell.tablet();
             if ui.checkbox(&mut tablet, tr(commands::def(Cmd::TabletMode).tip)).changed() {

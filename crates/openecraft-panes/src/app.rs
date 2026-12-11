@@ -115,6 +115,8 @@ pub const SERVER_PROJECT_KEY: &str = "project_server_project";
 pub struct ShellState {
     pub ribbon_minimized: bool,
     pub ui_scale: f32,
+    /// Strength of the text of the user interface (0 the colours of egui, 1 the strongest).
+    pub text_contrast: f32,
     pub tablet: bool,
     /// Tablet mode for this session only (`--wiring`, `#wiring`), not stored.
     #[serde(skip)]
@@ -204,6 +206,7 @@ impl Default for ShellState {
         ShellState {
             ribbon_minimized: false,
             ui_scale: 1.0,
+            text_contrast: 0.0,
             tablet: false,
             tablet_once: false,
             dirty: false,
@@ -359,6 +362,17 @@ pub struct ImportForm {
 /// nothing changes and the error is given.
 pub fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
     edit_copy_as(session, openecraft_core::engine::Origin::Editor, command, f)
+}
+
+/// Changes the open project by `f` as one undo step named `command` ([`edit_copy`]) and gives what `f` gave. When `f`
+/// fails nothing changes and no step is made.
+pub fn edit_step<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let mut out = None;
+    edit_copy(session, command, |prj| {
+        out = Some(f(prj)?);
+        Ok(())
+    })?;
+    Ok(out.expect("the change ran"))
 }
 
 /// Like [`edit_copy`] for a change made by `origin` (an AI agent: `Origin::Mcp`).

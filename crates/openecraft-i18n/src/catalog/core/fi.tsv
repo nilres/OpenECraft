@@ -1385,7 +1385,6 @@ Pin terminal	Tappikaapelikenkä
 Pipe	Putkisto
 Piston diameter	Männän halkaisija
 Piston rod diameter	Männänvarren halkaisija
-Placement	Sijoittelu
 Planned	Suunniteltu
 Plant	Laitos
 Plant number	Laitoksen numero
@@ -1828,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Suoraan {
 Strain relief	Vedonpoisto
 Stretched	Venytetty
 Strip (mm)	Kuorinta (mm)
+Strip {} already has {} spare terminals	Riviliitinrimalla {} on jo {} varariviliitintä
 Stripping from (mm)	Kuorinta alkaen (mm)
 Stripping to (mm)	Kuorinta päättyen (mm)
 Stroke	Isku

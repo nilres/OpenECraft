@@ -26,7 +26,7 @@ fn a_model_from_the_vault_is_one_step_for_a_project_part_and_none_for_a_database
     let mut session = crate::session::Session::new(prj, None);
     let mut db = PartsDb { parts: vec![Part { number: "DB.MODEL".into(), ..Default::default() }] };
     let obj = "v 0 0 0\nv 30 0 0\nv 30 20 0\nv 0 20 10\nf 1 2 3\nf 1 3 4\n";
-    let msg = one_step(&mut session, "import_part_model", |s| import_part_model(s, &mut db, "PRJ.MODEL", ModelKind::Mesh3d, "part.obj", obj.as_bytes()).unwrap());
+    let msg = one_step(&mut session, "assign_model", |s| import_part_model(s, &mut db, "PRJ.MODEL", ModelKind::Mesh3d, "part.obj", obj.as_bytes()).unwrap());
     assert!(msg.contains("part.obj"), "{msg}");
     assert!(session.prj.parts.iter().find(|p| p.number == "PRJ.MODEL").unwrap().model_3d.is_some());
     // A file that is no model, a part nowhere: nothing changes.

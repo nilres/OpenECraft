@@ -33,6 +33,8 @@ pub struct EngineeringUi {
     pub show_strips: bool,
     pub show_potentials: bool,
     pub strip: String,
+    /// The tag typed for a new terminal strip (New terminal strip dialog).
+    pub new_strip: Option<String>,
     pub show_plc: bool,
     pub card: String,
     pub show_revisions: bool,

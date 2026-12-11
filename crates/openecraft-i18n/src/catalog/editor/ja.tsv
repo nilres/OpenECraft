@@ -106,6 +106,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	受け渡し用のテンプレートファイル。「新規 › テンプレートファイルから…」でそこからプロジェクトを開始できます
 A template of this name is replaced.	この名前のテンプレートは置き換えられます。
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	テンプレートは、新しいページのページタイプ、図枠、表題欄、構造、説明を設定し、その内容を配置します。
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	端子のない端子台：予備端子を追加するか、その記号で端子を配置します
 A way through free air costs this many times the way in a duct or routing path	空中を通る経路のコストは、ダクトまたは配線経路を通る場合のこの倍数になります
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	作業領域は、ナビゲーター内のページとデバイスをプロジェクトの一部に限定します。フィルター: 空 = すべて、* = 任意の文字。A1 は A1.2 も含みます。
 AI agents on this computer (MCP)	このコンピューター上の AI エージェント (MCP)
@@ -121,6 +122,7 @@ Active	有効
 Actuators on the door	扉の操作部
 Add a command	コマンドを追加
 Add a level	階層を追加
+Add a spare terminal	予備端子を追加
 Add a target language to translate the project texts.	プロジェクトテキストを翻訳するには、ターゲット言語を追加してください。
 Add an AI service	AI サービスを追加
 Add control point	経由点を追加
@@ -370,7 +372,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	チャット
 Check	チェック
 Check ({} errors)	チェック ({} 件のエラー)
+Check again	再チェック
 Check all	すべて選択
+Check cancelled: the results shown are those of an earlier state	チェックを取り消しました：表示中の結果は以前の状態のものです
 Check for updates	更新を確認
 Check in project as new version of {}	プロジェクトを {} の新しいバージョンとしてチェックイン
 Check in to Vault	Vault にチェックイン
@@ -380,6 +384,7 @@ Check scheme (JSON)	チェックスキーム (JSON)
 Check scheme taken over	チェックスキームを取り込みました
 Check settings: checks, message levels, accepted messages	チェックの設定: チェック、メッセージレベル、承認済みメッセージ
 Check settings…	チェックの設定…
+Check the project as it is now	現在の状態でプロジェクトをチェック
 Checked in {} as version {}	{} をバージョン {} としてチェックインしました
 Checked out	チェックアウト済み
 Checklist	チェックリスト
@@ -1358,6 +1363,7 @@ Main working window	メイン作業ウィンドウ
 Make the selected elements of this project equal to the compared ones	このプロジェクトの選択した要素を比較対象と同じにします
 Maker	メーカー
 Makes the current page content of the option	現在のページをオプションの内容にします
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	ダークテーマでは画面の文字を明るく、ライトテーマでは暗くします
 Manage plugins	プラグインの管理
 Management	管理
 Manufacturer's coordination tables	メーカーの協調表
@@ -1524,6 +1530,8 @@ New sub-page	新しいサブページ
 New subsection	新しいサブセクション
 New swing frame	スイングフレームを新規作成
 New tag for {}	{} の新しいタグ
+New terminal strip	新しい端子台
+New terminal strip…	新しい端子台…
 New token	新しいトークン
 New zone	新しいゾーン
 New, empty placement scheme	新しい空の配置スキーム
@@ -1609,6 +1617,7 @@ Not connected yet: no device, no cable. Choose the protective device of its circ
 Not found: {}	見つかりません: {}
 Not imported, as a standard of the project has them: {}	プロジェクトの規格にあるため、インポートしませんでした: {}
 Not in the project parts – synchronize in parts management	プロジェクト部品にありません – 部品管理で同期してください
+Not known until the project is checked again	プロジェクトを再度チェックするまで不明
 Not led through its control points: see the messages	経由点を通っていません: メッセージを確認してください
 Not on a wire	電線上にありません
 Not placed	未配置
@@ -2126,6 +2135,7 @@ Restart and update	再起動して更新
 Restore	復元
 Restore down	元のサイズに戻す
 Resulting: {} · {} · {} · {} m	結果: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	以前の状態の結果です。前回のチェック以降にプロジェクトが変更されました
 Results of the project check	プロジェクトのチェック結果
 Retry connection	接続を再試行
 Return path	帰路
@@ -2439,6 +2449,7 @@ Source language	ソース言語
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	扉の裏側でデバイスが空けておく必要がある空間 (扉取付機器、ハンドル)
 Space kept free of routes, or for one class only: click two corners	ルートを通さない、または 1 つのクラス専用の空間: 2 つのコーナーをクリック
+Spare terminal {} added to {}	予備端子 {} を {} に追加しました
 Spare terminals	予備端子
 Special text	特殊テキスト
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊テキスト: {page} や {prop:Name} などのプロジェクトプロパティとページプロパティは、ページの描画時に埋め込まれます
@@ -2470,6 +2481,7 @@ Still reported	引き続き報告されています
 Stock length	定尺長
 Stop placing for this device	このデバイスの配置を終了
 Stop request	リクエストを停止
+Stop the check at once; the results shown stay those of an earlier state until the next change	チェックをすぐに停止します。次の変更まで、表示中の結果は以前の状態のものです
 Stopped after {} requests to the model. Send a message to go on.	モデルへの {} 回のリクエスト後に停止しました。続けるにはメッセージを送信してください。
 Stratification (factor c)	温度成層 (係数 c)
 Strings	ストリング
@@ -2563,6 +2575,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	条件は ';' で区切ります: キー=値 (一致)、キー~テキスト (含む)、または任意の位置にあるテキスト
 Test connection	接続をテスト
 Test joints	試験用接続端子
+Text contrast	文字のコントラスト
 Text offset	テキストのオフセット
 Text size	テキストサイズ
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal では部品の検索と読み取りのみ可能です。部品を追加するには、データポータルのウィンドウを開いてください。
@@ -2631,6 +2644,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	マクロライブラリにページマクロがありません (マクロ › ページをマクロとして保存…)。
 The macro {} is not a page macro	マクロ {} はページマクロではありません
 The main project is closed: nothing can be copied into it.	メインプロジェクトは閉じています。ここには何もコピーできません。
+The messages are those of an earlier state: check the project again before exporting them	メッセージは以前の状態のものです。エクスポートする前にプロジェクトを再チェックしてください
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	図面領域の左上隅からのページ上のビュー中心（mm）。指定しない場合は他のビューの横
 The model declined the request.	モデルがリクエストを拒否しました。
@@ -2687,6 +2701,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	{} のプ
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました
 The project has no reference drawings	プロジェクトに参照図面はありません
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	プロジェクトはバックグラウンドで分析およびチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後、分析が必要なビューは完了するまで空のままです。
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	プロジェクトはページの横の worker でチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後は、場所を指すメッセージはプロジェクトが再度チェックされるまで非表示になります。
 The project server does not answer: changes are not saved on it until the connection is back	プロジェクトサーバーが応答しません：接続が戻るまで変更はサーバーに保存されません
 The project server has confirmed no save of this session yet	プロジェクトサーバーはこのセッションの保存をまだ確認していません
 The project server {} could not open {}.	プロジェクトサーバー {} は {} を開けませんでした。

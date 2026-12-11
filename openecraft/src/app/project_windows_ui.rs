@@ -151,6 +151,8 @@ impl App {
         self.activate(want);
         let busy = self.input_busy(&ctx);
         self.checks_beside(&ctx);
+        // The worker of the page checks the project in front only.
+        self.session.check_elsewhere(false);
         self.session.refresh(&self.plugins, busy);
         if let Some(progress) = self.session.opening() {
             ui.spinner();

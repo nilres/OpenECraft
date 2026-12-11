@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Een sjabloonbestand om door te geven; Nieuw › Uit een sjabloonbestand… start er projecten mee
 A template of this name is replaced.	Een sjabloon met deze naam wordt vervangen.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Een sjabloon bepaalt het paginatype, het plotkader, het titelblok, de structuur en de beschrijving van een nieuwe pagina en plaatst de inhoud ervan.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Een klemmenstrook zonder klemmen: voeg reserveklemmen toe of plaats klemmen met zijn kenmerk
 A way through free air costs this many times the way in a duct or routing path	Een weg vrij door de lucht kost zoveel keer de weg in een goot of routeringspad
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Een werkgebied beperkt de pagina's en apparaten in de navigator tot een deel van het project. Filters: leeg = alles, * = willekeurige tekens; A1 omvat ook A1.2.
 AI agents on this computer (MCP)	AI-agents op deze computer (MCP)
@@ -122,6 +123,7 @@ Active	Actief
 Actuators on the door	Bedieningselementen in de deur
 Add a command	Een opdracht toevoegen
 Add a level	Niveau toevoegen
+Add a spare terminal	Reserveklem toevoegen
 Add a target language to translate the project texts.	Voeg een doeltaal toe om de projectteksten te vertalen.
 Add an AI service	AI-dienst toevoegen
 Add control point	Steunpunt toevoegen
@@ -375,7 +377,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chats
 Check	Controle
 Check ({} errors)	Controle ({} fouten)
+Check again	Opnieuw controleren
 Check all	Alles aanvinken
+Check cancelled: the results shown are those of an earlier state	Controle geannuleerd: de getoonde resultaten zijn die van een eerdere toestand
 Check for updates	Controleren op updates
 Check in project as new version of {}	Project inchecken als nieuwe versie van {}
 Check in to Vault	Inchecken in Vault
@@ -385,6 +389,7 @@ Check scheme (JSON)	Controleschema (JSON)
 Check scheme taken over	Controleschema overgenomen
 Check settings: checks, message levels, accepted messages	Controle-instellingen: controles, meldingsniveaus, geaccepteerde meldingen
 Check settings…	Controle-instellingen…
+Check the project as it is now	Het project in de huidige toestand controleren
 Checked in {} as version {}	{} ingecheckt als versie {}
 Checked out	Uitgecheckt
 Checklist	Checklist
@@ -1382,6 +1387,7 @@ Main working window	Hoofdwerkvenster
 Make the selected elements of this project equal to the compared ones	De geselecteerde elementen van dit project gelijkmaken aan de vergeleken elementen
 Maker	Fabrikant
 Makes the current page content of the option	Maakt de huidige pagina tot inhoud van de optie
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Maakt de tekst van de gebruikersinterface lichter in het donkere thema en donkerder in het lichte thema
 Manage plugins	Plugins beheren
 Management	Beheer
 Manufacturer's coordination tables	Coördinatietabellen van de fabrikanten
@@ -1551,6 +1557,8 @@ New sub-page	Nieuwe subpagina
 New subsection	Nieuwe subsectie
 New swing frame	Nieuw zwenkframe
 New tag for {}	Nieuwe aanduiding voor {}
+New terminal strip	Nieuwe klemmenstrook
+New terminal strip…	Nieuwe klemmenstrook…
 New token	Nieuw token
 New zone	Nieuwe zone
 New, empty placement scheme	Nieuw, leeg plaatsingsschema
@@ -1637,6 +1645,7 @@ Not declared	Niet opgegeven
 Not found: {}	Niet gevonden: {}
 Not imported, as a standard of the project has them: {}	Niet geïmporteerd, omdat een norm van het project ze heeft: {}
 Not in the project parts – synchronize in parts management	Niet in de projectartikelen – synchroniseer in het artikelbeheer
+Not known until the project is checked again	Onbekend tot het project opnieuw wordt gecontroleerd
 Not led through its control points: see the messages	Niet via zijn steunpunten gelegd: zie de meldingen
 Not on a wire	Niet op een draad
 Not placed	Niet geplaatst
@@ -2161,6 +2170,7 @@ Restart and update	Opnieuw starten en bijwerken
 Restore	Herstellen
 Restore down	Vorig formaat
 Resulting: {} · {} · {} · {} m	Resultaat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Resultaten van een eerdere toestand: het project is gewijzigd sinds de laatste controle
 Results of the project check	Resultaten van de projectcontrole
 Retry connection	Verbinding opnieuw proberen
 Return path	Retourgeleider
@@ -2481,6 +2491,7 @@ Source language	Brontaal
 Space	Spatiebalk
 Space behind the door that devices must keep free (door-mounted devices, handles)	Ruimte achter de deur die apparaten vrij moeten houden (deurinbouwapparaten, handgrepen)
 Space kept free of routes, or for one class only: click two corners	Ruimte die vrij blijft van routes, of alleen voor één klasse is: klik op twee hoeken
+Spare terminal {} added to {}	Reserveklem {} toegevoegd aan {}
 Spare terminals	Reserveklemmen
 Special text	Speciale tekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciale tekst: project- en pagina-eigenschappen zoals {page} of {prop:Name} worden ingevuld wanneer de pagina wordt getekend
@@ -2512,6 +2523,7 @@ Still reported	Wordt nog gemeld
 Stock length	Voorraadlengte
 Stop placing for this device	Plaatsen voor dit apparaat beëindigen
 Stop request	Aanvraag stoppen
+Stop the check at once; the results shown stay those of an earlier state until the next change	De controle direct stoppen; de getoonde resultaten blijven die van een eerdere toestand tot de volgende wijziging
 Stopped after {} requests to the model. Send a message to go on.	Gestopt na {} aanvragen aan het model. Stuur een bericht om verder te gaan.
 Stratification (factor c)	Stratificatie (factor c)
 Strings	Strings
@@ -2606,6 +2618,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termen gescheiden door ';': sleutel=waarde (gelijk), sleutel~tekst (bevat) of tekst op een willekeurige plaats
 Test connection	Verbinding testen
 Test joints	Meetverbindingen
+Text contrast	Tekstcontrast
 Text offset	Tekstverschuiving
 Text size	Tekstgrootte
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Het EPLAN Data Portal biedt alleen het zoeken en lezen van artikelen: open het venster Dataportaal om de artikelen ervan toe te voegen.
@@ -2674,6 +2687,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	De macrobibliotheek heeft geen paginamacro's (Macro's › Pagina opslaan als macro…).
 The macro {} is not a page macro	Macro {} is geen paginamacro
 The main project is closed: nothing can be copied into it.	Het hoofdproject is gesloten: er kan niets naartoe worden gekopieerd.
+The messages are those of an earlier state: check the project again before exporting them	De meldingen zijn die van een eerdere toestand: controleer het project opnieuw voordat u ze exporteert
 The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Het midden van het aanzicht op de pagina in mm vanaf de linkerbovenhoek van het tekengebied; anders naast de andere aanzichten
 The model declined the request.	Het model heeft de aanvraag geweigerd.
@@ -2731,6 +2745,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	De projec
 The project database needs the desktop version: the browser cannot search folders.	De projectdatabase vereist de desktopversie: de browser kan geen mappen doorzoeken.
 The project folder has a new project ID	De projectmap heeft een nieuwe project-ID
 The project has no reference drawings	Het project heeft geen referentietekeningen
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Het project wordt op de achtergrond geanalyseerd en gecontroleerd; de getoonde resultaten zijn die van een eerdere toestand tot dat klaar is. Nadat pagina's, apparaten of draden zijn toegevoegd of verwijderd, blijven de weergaven die de analyse nodig hebben leeg tot die klaar is.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Het project wordt gecontroleerd in een worker naast de pagina; de getoonde resultaten zijn die van een eerdere toestand tot dat klaar is. Nadat pagina's, apparaten of draden zijn toegevoegd of verwijderd, zijn meldingen die naar een plaats wijzen verborgen tot het project opnieuw is gecontroleerd.
 The project server does not answer: changes are not saved on it until the connection is back	De projectserver antwoordt niet: wijzigingen worden daar pas opgeslagen als de verbinding terug is
 The project server has confirmed no save of this session yet	De projectserver heeft nog geen opslag van deze sessie bevestigd
 The project server {} could not open {}.	De projectserver {} kon {} niet openen.
