@@ -231,6 +231,8 @@ Archive and version	Arşiv ve sürüm
 Archive project…	Projeyi arşivle…
 Arms	Kollar
 Array	Dizi
+Arrow at the end	Sonda ok
+Arrow at the start	Başta ok
 As a click on the page: a switch changes over, a push button is pressed for a moment	Sayfadaki bir tıklama gibi: şalter konum değiştirir, butona kısa süre basılır
 As defined by the check	Kontrolün tanımladığı gibi
 As set for the project	Projede ayarlandığı gibi
@@ -481,6 +483,7 @@ Close page tab	Sayfa sekmesini kapat
 Close project	Projeyi kapat
 Close shared project	Paylaşılan projeyi kapat
 Closed / filled	Kapalı / dolu
+Closed arrow	Kapalı ok
 Closed curve	Kapalı eğri
 Closed {} on the project server	{} proje sunucusunda kapatıldı
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft'ı kapatır, indirilen güncellemeyi yükler ve yeniden başlatır
@@ -960,6 +963,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Dosya �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Diğer sistemlerin dosyaları (CSV, JSON, KiCad, FreeCAD)
 Fill	Doldur
 Filled	Dolu
+Filled arrow	Dolu ok
 Filter connections…	Bağlantıları filtrele…
 Filter…	Filtre…
 Find	Bul
@@ -1576,6 +1580,7 @@ Next wire	Sonraki tel
 No PLC cards in the project.	Projede PLC kartı yok.
 No PLC inputs / outputs placed.	Yerleştirilmiş PLC girişi / çıkışı yok.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Aksesuar yok: rakorlar, konnektörler, ekran kelepçeleri … malzeme listesine girer ve kabloya göre kontrol edilir.
+No arrow	Ok yok
 No bus systems.	Bus sistemi yok.
 No busbar	Bara yok
 No cable passage to {}: wires to it are not routed	{} ile kablo geçişi yok: oraya giden teller yönlendirilmez
@@ -1699,6 +1704,7 @@ Only when filled	Yalnızca doluysa
 Open a specific project	Belirli bir proje aç
 Open and save shared projects, lock pages	Paylaşılan projeleri aç ve kaydet, sayfaları kilitle
 Open archive…	Arşiv aç…
+Open arrow	Açık ok
 Open as project	Proje olarak aç
 Open cable ducts	Kablo kanallarını aç
 Open demo project	Demo projeyi aç

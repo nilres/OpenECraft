@@ -229,6 +229,8 @@ Archive and version	아카이브 및 버전
 Archive project…	프로젝트 아카이브…
 Arms	가지
 Array	어레이
+Arrow at the end	끝 화살표
+Arrow at the start	시작 화살표
 As a click on the page: a switch changes over, a push button is pressed for a moment	페이지에서 클릭한 것과 같음: 스위치는 전환되고 푸시 버튼은 잠시 누른 상태가 됩니다
 As defined by the check	검사에서 정의한 대로
 As set for the project	프로젝트 설정대로
@@ -474,6 +476,7 @@ Close page tab	페이지 탭 닫기
 Close project	프로젝트 닫기
 Close shared project	공유 프로젝트 닫기
 Closed / filled	닫힘 / 채움
+Closed arrow	닫힌 화살표
 Closed curve	닫힌 곡선
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
@@ -945,6 +948,7 @@ File › Start: new, recent, demo and example projects and the tutorial	파일 �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	다른 시스템의 파일(CSV, JSON, KiCad, FreeCAD)
 Fill	채우기
 Filled	채움
+Filled arrow	채운 화살표
 Filter connections…	연결 필터…
 Filter…	필터…
 Find	찾기
@@ -1547,6 +1551,7 @@ Next wire	다음 전선
 No PLC cards in the project.	프로젝트에 PLC 카드가 없습니다.
 No PLC inputs / outputs placed.	배치된 PLC 입력 / 출력이 없습니다.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	부속품이 없습니다. 글랜드, 커넥터, 차폐 클램프 등은 부품 목록에 포함되며 케이블과 대조하여 검사됩니다.
+No arrow	화살표 없음
 No bus systems.	버스 시스템이 없습니다.
 No busbar	부스바 없음
 No cable passage to {}: wires to it are not routed	{}(으)로의 케이블 통로 없음: 그쪽 전선은 배선 경로가 지정되지 않음
@@ -1668,6 +1673,7 @@ Only when filled	채워진 경우에만
 Open a specific project	특정 프로젝트 열기
 Open and save shared projects, lock pages	공유 프로젝트 열기 및 저장, 페이지 잠금
 Open archive…	아카이브 열기…
+Open arrow	열린 화살표
 Open as project	프로젝트로 열기
 Open cable ducts	케이블 덕트 열기
 Open demo project	데모 프로젝트 열기

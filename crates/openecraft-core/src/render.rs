@@ -311,16 +311,38 @@ pub fn draw_shape(d: &mut dyn Draw, s: &Shape, ink: Ink) {
 }
 
 /// A shape with the line weight and line type of its layer where it has none of its own.
-fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
-    let width = match look.weight(s.width) {
+/// The width a shape's lines are drawn with: its own, the layer's or the symbol line.
+pub fn shape_width(s: &Shape, look: graphics::Look) -> f32 {
+    match look.weight(s.width) {
         w if w > 0.0 => w,
         _ => SYMBOL_W,
-    };
+    }
+}
+
+fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
+    let width = shape_width(s, look);
     let (pts, closed) = graphics::outline(s);
     if pts.len() < 2 {
         return;
     }
-    let pieces = graphics::spline_pieces(s);
+    // Closed and filled arrow heads: the line stops at their base (a spline then runs
+    // along its points).
+    let (pts, pieces) = match graphics::arrow_cut(s, width) {
+        Some(cut) => (cut, Vec::new()),
+        None => (pts, graphics::spline_pieces(s)),
+    };
+    for h in graphics::arrows(s, width) {
+        let corners = h.points();
+        match h.end {
+            LineEnd::Open => d.poly(&corners, false, width, ink, false),
+            _ => {
+                if h.end == LineEnd::Filled && ink != Ink::Ghost {
+                    d.poly(&corners, true, 0.0, ink, true);
+                }
+                d.poly(&corners, true, width, ink, false);
+            }
+        }
+    }
     if s.fill && closed && ink != Ink::Ghost {
         if graphics::is_sector(s) {
             d.fan(pts[0], &pts[1..], ink);

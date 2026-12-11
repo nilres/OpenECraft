@@ -231,6 +231,8 @@ Archive and version	Arkiv og version
 Archive project…	Arkivér projekt…
 Arms	Arme
 Array	Felt
+Arrow at the end	Pil i slutningen
+Arrow at the start	Pil i starten
 As a click on the page: a switch changes over, a push button is pressed for a moment	Som et klik på siden: en afbryder skifter, en trykknap trykkes kortvarigt
 As defined by the check	Som defineret af kontrollen
 As set for the project	Som angivet for projektet
@@ -481,6 +483,7 @@ Close page tab	Luk sidefane
 Close project	Luk projekt
 Close shared project	Luk delt projekt
 Closed / filled	Lukket / udfyldt
+Closed arrow	Lukket pil
 Closed curve	Lukket kurve
 Closed {} on the project server	{} er lukket på projektserveren
 Closes OpenECraft, installs the downloaded update and starts it again	Lukker OpenECraft, installerer den hentede opdatering og starter det igen
@@ -960,6 +963,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Filer �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer fra andre systemer (CSV, JSON, KiCad, FreeCAD)
 Fill	Udfyld
 Filled	Udfyldt
+Filled arrow	Udfyldt pil
 Filter connections…	Filtrer forbindelser…
 Filter…	Filtrer…
 Find	Søg
@@ -1576,6 +1580,7 @@ Next wire	Næste ledning
 No PLC cards in the project.	Ingen PLC-kort i projektet.
 No PLC inputs / outputs placed.	Ingen PLC-indgange / -udgange placeret.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Intet tilbehør: forskruninger, stikforbindere, skærmklemmer … indgår i styklisten og kontrolleres mod kablet.
+No arrow	Ingen pil
 No bus systems.	Ingen bussystemer.
 No busbar	Ingen skinne
 No cable passage to {}: wires to it are not routed	Ingen kabelgennemføring til {}: Ledninger dertil føres ikke
@@ -1699,6 +1704,7 @@ Only when filled	Kun hvis udfyldt
 Open a specific project	Åbn et bestemt projekt
 Open and save shared projects, lock pages	Åbn og gem delte projekter, lås sider
 Open archive…	Åbn arkiv…
+Open arrow	Åben pil
 Open as project	Åbn som projekt
 Open cable ducts	Åbn kabelkanaler
 Open demo project	Åbn demoprojekt

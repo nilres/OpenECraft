@@ -305,6 +305,8 @@ Archive project…	Projekt archivieren…	Archiver le projet…	Archivar proyect
 Arms	Arme	Bras	Brazos
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
+Arrow at the end	Pfeil am Ende	Flèche à la fin	Flecha al final
+Arrow at the start	Pfeil am Anfang	Flèche au début	Flecha al inicio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
 As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
@@ -634,6 +636,7 @@ Close page tab	Seitenregisterkarte schließen	Fermer l'onglet de page	Cerrar la 
 Close project	Projekt schließen	Fermer le projet	Cerrar el proyecto
 Close shared project	Gemeinsames Projekt schließen	Fermer le projet partagé	Cerrar el proyecto compartido
 Closed / filled	Geschlossen / gefüllt	Fermé / rempli	Cerrado / relleno
+Closed arrow	Geschlossener Pfeil	Flèche fermée	Flecha cerrada
 Closed curve	Geschlossene Kurve	Courbe fermée	Curva cerrada
 Closed {} on the project server	{} auf dem Projektserver geschlossen	{} fermé sur le serveur de projets	{} cerrado en el servidor de proyectos
 Closes OpenECraft, installs the downloaded update and starts it again	Schließt OpenECraft, installiert das heruntergeladene Update und startet es neu	Ferme OpenECraft, installe la mise à jour téléchargée et le redémarre	Cierra OpenECraft, instala la actualización descargada y lo vuelve a iniciar
@@ -1207,6 +1210,7 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Dateien anderer Systeme (CSV,
 File…	Datei…	Fichier…	Archivo…
 Fill	Füllen	Remplir	Rellenar
 Filled	Gefüllt	Rempli	Relleno
+Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
@@ -1955,6 +1959,7 @@ Next wire	Nächster Draht	Fil suivant	Cable siguiente
 No PLC cards in the project.	Keine SPS-Karten im Projekt.	Aucune carte API dans le projet.	No hay tarjetas PLC en el proyecto.
 No PLC inputs / outputs placed.	Keine SPS-Ein- / Ausgänge platziert.	Aucune entrée / sortie API placée.	No hay entradas / salidas PLC colocadas.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Kein Zubehör: Verschraubungen, Steckverbinder, Schirmklemmen … gehen in die Stückliste ein und werden gegen das Kabel geprüft.	Aucun accessoire : presse-étoupes, connecteurs, colliers de blindage … entrent dans la nomenclature et sont vérifiés par rapport au câble.	Sin accesorios: prensaestopas, conectores, abrazaderas de pantalla … entran en la lista de materiales y se comprueban frente al cable.
+No arrow	Kein Pfeil	Pas de flèche	Sin flecha
 No building yet: create one with New building, then put rooms on its levels.	Noch kein Gebäude: mit Neues Gebäude anlegen, dann Räume auf seine Ebenen stellen.	Aucun bâtiment : créez-en un avec Nouveau bâtiment, puis placez des pièces sur ses niveaux.	Aún no hay edificios: cree uno con Nuevo edificio y coloque salas en sus niveles.
 No bus systems.	Keine Bussysteme.	Aucun système de bus.	No hay sistemas de bus.
 No busbar	Keine Schiene	Aucune barrette	Sin barra
@@ -2114,6 +2119,7 @@ Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir 
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
 Open archive…	Archiv öffnen…	Ouvrir une archive…	Abrir archivo comprimido…
+Open arrow	Offener Pfeil	Flèche ouverte	Flecha abierta
 Open as project	Als Projekt öffnen	Ouvrir comme projet	Abrir como proyecto
 Open cable ducts	Kabelkanäle öffnen	Ouvrir les goulottes	Abrir las canaletas
 Open demo project	Demoprojekt öffnen	Ouvrir le projet de démonstration	Abrir proyecto de demostración

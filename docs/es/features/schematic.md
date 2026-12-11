@@ -414,6 +414,13 @@ predeterminada de su tipo; exportación DXF / DWG por capa. *Subir* y *Bajar* ca
 mostrarlas y no cambia lo que se dibuja encima. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
+**Extremos en flecha:** las líneas, arcos, polilíneas y splines abiertos llevan una punta
+de flecha al inicio y al final (*Flecha al inicio* y *Flecha al final* en sus propiedades:
+sin flecha, flecha abierta, cerrada o rellena; línea de comandos / MCP: `set_shape_arrows`).
+La punta crece con el grosor de la línea (2,5 mm de largo, diez veces el grosor de las
+líneas más anchas), sigue una curva y se dibuja igual en pantalla y en la exportación PDF,
+SVG y DXF / DWG; la línea termina en la base de una punta cerrada o rellena.
+
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se

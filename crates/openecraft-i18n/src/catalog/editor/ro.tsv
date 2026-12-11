@@ -231,6 +231,8 @@ Archive and version	Arhivă și versiune
 Archive project…	Arhivare proiect…
 Arms	Brațe
 Array	Câmp
+Arrow at the end	Săgeată la sfârșit
+Arrow at the start	Săgeată la început
 As a click on the page: a switch changes over, a push button is pressed for a moment	Ca un clic în pagină: un comutator comută, un buton este apăsat scurt
 As defined by the check	Așa cum este definit de verificare
 As set for the project	Conform setării proiectului
@@ -481,6 +483,7 @@ Close page tab	Închidere filă de pagină
 Close project	Închidere proiect
 Close shared project	Închidere proiect partajat
 Closed / filled	Închis / umplut
+Closed arrow	Săgeată închisă
 Closed curve	Curbă închisă
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
@@ -960,6 +963,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Fișier 
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Fișiere ale altor sisteme (CSV, JSON, KiCad, FreeCAD)
 Fill	Completare
 Filled	Umplut
+Filled arrow	Săgeată plină
 Filter connections…	Filtrare conexiuni…
 Filter…	Filtru…
 Find	Căutare
@@ -1576,6 +1580,7 @@ Next wire	Conductorul următor
 No PLC cards in the project.	Nu există carduri PLC în proiect.
 No PLC inputs / outputs placed.	Nu sunt plasate intrări / ieșiri PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Niciun accesoriu: presetupele, conectorii, clemele de ecran … intră în lista de materiale și sunt verificate în raport cu cablul.
+No arrow	Fără săgeată
 No bus systems.	Nu există sisteme de magistrală.
 No busbar	Fără bară
 No cable passage to {}: wires to it are not routed	Nicio trecere de cabluri spre {}: conductoarele spre aceasta nu sunt pozate
@@ -1699,6 +1704,7 @@ Only when filled	Doar dacă este completat
 Open a specific project	Deschide un anumit proiect
 Open and save shared projects, lock pages	Deschiderea și salvarea proiectelor partajate, blocarea paginilor
 Open archive…	Deschidere arhivă…
+Open arrow	Săgeată deschisă
 Open as project	Deschidere ca proiect
 Open cable ducts	Deschide canalele de cabluri
 Open demo project	Deschidere proiect demonstrativ

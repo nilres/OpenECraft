@@ -231,6 +231,8 @@ Archive and version	Archívum és verzió
 Archive project…	Projekt archiválása…
 Arms	Karok
 Array	Mező
+Arrow at the end	Nyíl a végén
+Arrow at the start	Nyíl az elején
 As a click on the page: a switch changes over, a push button is pressed for a moment	Mint egy kattintás az oldalon: a kapcsoló átvált, a nyomógomb rövid időre lenyomódik
 As defined by the check	Ahogy az ellenőrzés meghatározza
 As set for the project	A projekt beállítása szerint
@@ -481,6 +483,7 @@ Close page tab	Oldallap bezárása
 Close project	Projekt bezárása
 Close shared project	Megosztott projekt bezárása
 Closed / filled	Zárt / kitöltött
+Closed arrow	Zárt nyíl
 Closed curve	Zárt görbe
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
@@ -960,6 +963,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Fájl �
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Más rendszerek fájljai (CSV, JSON, KiCad, FreeCAD)
 Fill	Kitöltés
 Filled	Kitöltött
+Filled arrow	Kitöltött nyíl
 Filter connections…	Összeköttetések szűrése…
 Filter…	Szűrés…
 Find	Keresés
@@ -1576,6 +1580,7 @@ Next wire	Következő vezeték
 No PLC cards in the project.	Nincsenek PLC-kártyák a projektben.
 No PLC inputs / outputs placed.	Nincsenek elhelyezett PLC-bemenetek / -kimenetek.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nincsenek tartozékok: a tömszelencék, csatlakozók, árnyékolásbilincsek … bekerülnek az anyagjegyzékbe, és a kábelhez képest ellenőrzésre kerülnek.
+No arrow	Nincs nyíl
 No bus systems.	Nincsenek buszrendszerek.
 No busbar	Nincs sín
 No cable passage to {}: wires to it are not routed	Nincs kábelátvezetés ehhez: {}: az oda menő vezetékek nincsenek fektetve
@@ -1699,6 +1704,7 @@ Only when filled	Csak ha ki van töltve
 Open a specific project	Adott projekt megnyitása
 Open and save shared projects, lock pages	Megosztott projektek megnyitása és mentése, oldalak zárolása
 Open archive…	Archívum megnyitása…
+Open arrow	Nyitott nyíl
 Open as project	Megnyitás projektként
 Open cable ducts	Kábelcsatornák megnyitása
 Open demo project	Bemutatóprojekt megnyitása

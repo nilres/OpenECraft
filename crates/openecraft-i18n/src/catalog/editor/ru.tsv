@@ -231,6 +231,8 @@ Archive and version	Архив и версия
 Archive project…	Архивировать проект…
 Arms	Плечи
 Array	Поле
+Arrow at the end	Стрелка в конце
+Arrow at the start	Стрелка в начале
 As a click on the page: a switch changes over, a push button is pressed for a moment	Как щелчок на листе: выключатель переключается, кнопка нажимается на мгновение
 As defined by the check	Как задано проверкой
 As set for the project	Как задано для проекта
@@ -481,6 +483,7 @@ Close page tab	Закрыть вкладку листа
 Close project	Закрыть проект
 Close shared project	Закрыть общий проект
 Closed / filled	Замкнутый / с заливкой
+Closed arrow	Закрытая стрелка
 Closed curve	Замкнутая кривая
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
@@ -959,6 +962,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Файл
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файлы других систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заполнить
 Filled	С заливкой
+Filled arrow	Залитая стрелка
 Filter connections…	Фильтр соединений…
 Filter…	Фильтр…
 Find	Найти
@@ -1575,6 +1579,7 @@ Next wire	Следующий провод
 No PLC cards in the project.	В проекте нет плат ПЛК.
 No PLC inputs / outputs placed.	Входы / выходы ПЛК не размещены.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Нет принадлежностей: кабельные вводы, разъёмы, зажимы экрана … включаются в спецификацию и проверяются на соответствие кабелю.
+No arrow	Без стрелки
 No bus systems.	Шинных систем нет.
 No busbar	Без шины
 No cable passage to {}: wires to it are not routed	Нет кабельного прохода к {}: провода туда не прокладываются
@@ -1698,6 +1703,7 @@ Only when filled	Только если заполнено
 Open a specific project	Открыть определённый проект
 Open and save shared projects, lock pages	Открытие и сохранение общих проектов, блокировка листов
 Open archive…	Открыть архив…
+Open arrow	Открытая стрелка
 Open as project	Открыть как проект
 Open cable ducts	Открыть кабельные каналы
 Open demo project	Открыть демонстрационный проект

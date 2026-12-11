@@ -417,6 +417,14 @@ l'affichage et ne change pas ce qui est dessiné au-dessus. *Exporter…* et *Im
 leurs paramètres à d'autres projets sous forme de schéma de paramètres (le schéma complet
 les contient aussi).
 
+**Extrémités en flèche :** les lignes, arcs, polylignes et splines ouvertes prennent une
+pointe de flèche à leur début et à leur fin (*Flèche au début* et *Flèche à la fin* dans
+leurs propriétés : pas de flèche, flèche ouverte, fermée ou pleine ; ligne de commande /
+MCP : `set_shape_arrows`). La pointe grandit avec l'épaisseur du trait (2,5 mm de long, dix
+fois l'épaisseur des traits plus larges), suit une courbe et se dessine de la même façon à
+l'écran et dans l'export PDF, SVG et DXF / DWG ; le trait s'arrête à la base d'une pointe
+fermée ou pleine.
+
 Un élément sélectionné montre des **poignées** qui changent sa taille ou sa forme quand on
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
 cadres de structure et boîtes d'appareil, les coins des images (le rapport d'aspect est

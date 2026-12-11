@@ -368,6 +368,13 @@ display only and does not change what draws on top.
 *Export…* and *Import…* of the Layers pane carry the layers with their settings to
 other projects as a settings scheme (the whole scheme carries them too).
 
+**Arrow ends:** lines, arcs, polylines and open splines take an arrow head at their start
+and at their end (*Arrow at the start* and *Arrow at the end* in their properties: no arrow,
+open, closed or filled arrow; command line / MCP: `set_shape_arrows`). The head grows with
+the line width (2.5 mm long, ten times the width of wider lines), follows a curve and is
+drawn alike on screen and in the PDF, SVG and DXF / DWG export; the line stops at the base
+of a closed or filled head.
+
 A selected item shows **grips** that change its size or shape while dragged, on the
 grid: the corners and edge middles of rectangles, ellipses, structure boxes and device
 boxes, the corners of images (the aspect ratio is kept), the ends and corner points of

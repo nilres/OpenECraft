@@ -417,6 +417,14 @@ nur der Anzeige und ändert nicht, was obenauf gezeichnet wird.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 
+**Pfeilenden:** Linien, Bögen, Polylinien und offene Splines tragen eine Pfeilspitze an
+ihrem Anfang und an ihrem Ende (*Pfeil am Anfang* und *Pfeil am Ende* in ihren
+Eigenschaften: kein Pfeil, offener, geschlossener oder gefüllter Pfeil; Kommandozeile / MCP:
+`set_shape_arrows`). Die Spitze wächst mit der Linienbreite (2,5 mm lang, das Zehnfache der
+Breite breiterer Linien), folgt einer Kurve und wird auf dem Bildschirm und im PDF-, SVG-
+und DXF- / DWG-Export gleich gezeichnet; die Linie endet an der Basis einer geschlossenen
+oder gefüllten Spitze.
+
 Ein ausgewähltes Element zeigt **Griffe**, die beim Ziehen seine Größe oder Form ändern,
 im Raster: die Ecken und Kantenmitten von Rechtecken, Ellipsen, Strukturkästen und
 Geräteboxen, die Ecken von Bildern (das Seitenverhältnis bleibt), die Enden und Eckpunkte

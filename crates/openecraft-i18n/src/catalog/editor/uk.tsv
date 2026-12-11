@@ -231,6 +231,8 @@ Archive and version	Архів і версія
 Archive project…	Архівувати проєкт…
 Arms	Плечі
 Array	Поле
+Arrow at the end	Стрілка в кінці
+Arrow at the start	Стрілка на початку
 As a click on the page: a switch changes over, a push button is pressed for a moment	Як клацання на сторінці: вимикач перемикається, кнопка натискається на мить
 As defined by the check	Як визначено перевіркою
 As set for the project	Як задано для проєкту
@@ -481,6 +483,7 @@ Close page tab	Закрити вкладку сторінки
 Close project	Закрити проєкт
 Close shared project	Закрити спільний проєкт
 Closed / filled	Замкнений / заповнений
+Closed arrow	Закрита стрілка
 Closed curve	Замкнена крива
 Closed {} on the project server	{} закрито на сервері проєктів
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
@@ -959,6 +962,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Файл
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файли інших систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заповнити
 Filled	Заповнений
+Filled arrow	Залита стрілка
 Filter connections…	Фільтрувати з’єднання…
 Filter…	Фільтр…
 Find	Знайти
@@ -1575,6 +1579,7 @@ Next wire	Наступний провід
 No PLC cards in the project.	У проєкті немає плат ПЛК.
 No PLC inputs / outputs placed.	Входи / виходи ПЛК не розміщено.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Немає аксесуарів: вводи, роз’єми, затискачі екрана … потрапляють до специфікації та перевіряються щодо кабелю.
+No arrow	Без стрілки
 No bus systems.	Немає шинних систем.
 No busbar	Без шини
 No cable passage to {}: wires to it are not routed	Немає кабельного проходу до {}: проводи до нього не прокладаються
@@ -1698,6 +1703,7 @@ Only when filled	Лише якщо заповнено
 Open a specific project	Відкрити певний проєкт
 Open and save shared projects, lock pages	Відкривати та зберігати спільні проєкти, блокувати сторінки
 Open archive…	Відкрити архів…
+Open arrow	Відкрита стрілка
 Open as project	Відкрити як проєкт
 Open cable ducts	Відкрити кабельні канали
 Open demo project	Відкрити демонстраційний проєкт

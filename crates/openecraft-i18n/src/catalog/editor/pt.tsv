@@ -231,6 +231,8 @@ Archive and version	Arquivo compactado e versão
 Archive project…	Arquivar projeto…
 Arms	Braços
 Array	Arranjo
+Arrow at the end	Seta no fim
+Arrow at the start	Seta no início
 As a click on the page: a switch changes over, a push button is pressed for a moment	Como um clique na página: uma chave comuta, um botão é pressionado por um instante
 As defined by the check	Conforme definido pela verificação
 As set for the project	Conforme definido no projeto
@@ -481,6 +483,7 @@ Close page tab	Fechar guia de página
 Close project	Fechar projeto
 Close shared project	Fechar projeto compartilhado
 Closed / filled	Fechado / preenchido
+Closed arrow	Seta fechada
 Closed curve	Curva fechada
 Closed {} on the project server	{} fechado no servidor de projetos
 Closes OpenECraft, installs the downloaded update and starts it again	Fecha o OpenECraft, instala a atualização baixada e o inicia novamente
@@ -960,6 +963,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Arquivo 
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Arquivos de outros sistemas (CSV, JSON, KiCad, FreeCAD)
 Fill	Preencher
 Filled	Preenchido
+Filled arrow	Seta preenchida
 Filter connections…	Filtrar conexões…
 Filter…	Filtrar…
 Find	Localizar
@@ -1576,6 +1580,7 @@ Next wire	Próximo fio
 No PLC cards in the project.	Nenhum cartão de CLP no projeto.
 No PLC inputs / outputs placed.	Nenhuma entrada / saída de CLP posicionada.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nenhum acessório: prensa-cabos, conectores, braçadeiras de blindagem … entram na lista de materiais e são verificados em relação ao cabo.
+No arrow	Sem seta
 No bus systems.	Nenhum sistema de barramento.
 No busbar	Sem barramento
 No cable passage to {}: wires to it are not routed	Nenhuma passagem de cabos para {}: os fios até ele não são roteados
@@ -1699,6 +1704,7 @@ Only when filled	Somente se preenchido
 Open a specific project	Abrir um projeto específico
 Open and save shared projects, lock pages	Abrir e salvar projetos compartilhados, bloquear páginas
 Open archive…	Abrir arquivo compactado…
+Open arrow	Seta aberta
 Open as project	Abrir como projeto
 Open cable ducts	Abrir canaletas
 Open demo project	Abrir projeto de demonstração

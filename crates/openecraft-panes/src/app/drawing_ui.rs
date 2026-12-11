@@ -172,6 +172,18 @@ pub fn box_line_title(l: structure::BoxLine) -> &'static str {
     }
 }
 
+/// The name of an arrow head at the end of a shape; an end of a later version by its
+/// stored name.
+pub fn arrow_title(e: LineEnd) -> &'static str {
+    match e {
+        LineEnd::None => tr("No arrow"),
+        LineEnd::Open => tr("Open arrow"),
+        LineEnd::Closed => tr("Closed arrow"),
+        LineEnd::Filled => tr("Filled arrow"),
+        LineEnd::Other(name) => name,
+    }
+}
+
 pub fn anchor_title(a: Anchor) -> &'static str {
     match a {
         Anchor::Left => tr("Left"),

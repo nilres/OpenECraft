@@ -35,3 +35,15 @@ fn a_spline_is_written_as_cubic_curves() {
     assert!(paths.iter().all(|l| l.contains(" Z\"") && l.matches(" C").count() == 3), "{paths:?}");
     assert!(!paths[0].contains("fill=\"none\""), "{paths:?}");
 }
+
+#[test]
+fn arrow_heads_are_written_as_polygons_beside_the_line() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].shapes.push(Shape { id, a: p(20.0, 20.0), b: p(60.0, 20.0), start_arrow: LineEnd::Open, end_arrow: LineEnd::Filled, ..Default::default() });
+    let svg = page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0);
+    assert!(svg.contains("<polyline points=\"22.50,19.17 20.00,20.00 22.50,20.83\" fill=\"none\""), "{svg}");
+    let filled: Vec<&str> = svg.lines().filter(|l| l.starts_with("<polygon points=\"57.50,20.83 60.00,20.00 57.50,19.17\"")).collect();
+    assert_eq!(filled.len(), 2, "the fill and the outline: {svg}");
+    assert!(svg.contains("<line x1=\"20.00\" y1=\"20.00\" x2=\"57.50\" y2=\"20.00\""), "{svg}");
+}

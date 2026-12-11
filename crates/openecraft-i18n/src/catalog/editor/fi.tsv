@@ -231,6 +231,8 @@ Archive and version	Arkisto ja versio
 Archive project…	Arkistoi projekti…
 Arms	Haarat
 Array	Kenttä
+Arrow at the end	Nuoli lopussa
+Arrow at the start	Nuoli alussa
 As a click on the page: a switch changes over, a push button is pressed for a moment	Kuten napsautus sivulla: kytkin vaihtaa tilaa, painiketta painetaan hetken
 As defined by the check	Tarkistuksen määrittämä
 As set for the project	Projektin asetuksen mukaan
@@ -485,6 +487,7 @@ Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
 Close shared project	Sulje jaettu projekti
 Closed / filled	Suljettu / täytetty
+Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
@@ -971,6 +974,7 @@ File › Start: new, recent, demo and example projects and the tutorial	Tiedosto
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedostot (CSV, JSON, KiCad, FreeCAD)
 Fill	Täytä
 Filled	Täytetty
+Filled arrow	Täytetty nuoli
 Filter connections…	Suodata yhteyksiä…
 Filter…	Suodatin…
 Find	Etsi
@@ -1589,6 +1593,7 @@ Next wire	Seuraava johto
 No PLC cards in the project.	Projektissa ei ole PLC-kortteja.
 No PLC inputs / outputs placed.	PLC-tuloja / -lähtöjä ei ole sijoitettu.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Ei tarvikkeita: läpiviennit, liittimet, suojavaippapuristimet … menevät osaluetteloon ja tarkistetaan kaapelia vasten.
+No arrow	Ei nuolta
 No bus systems.	Ei väyläjärjestelmiä.
 No busbar	Ei kiskoa
 No cable passage to {}: wires to it are not routed	Ei kaapelin läpivientiaukkoa kohteeseen {}: sinne meneviä johtoja ei reititetä
@@ -1716,6 +1721,7 @@ Only when filled	Vain kun täytetty
 Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
 Open archive…	Avaa arkisto…
+Open arrow	Avoin nuoli
 Open as project	Avaa projektina
 Open cable ducts	Avaa johtokanavat
 Open demo project	Avaa esittelyprojekti

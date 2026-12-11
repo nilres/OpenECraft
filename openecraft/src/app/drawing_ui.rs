@@ -188,6 +188,7 @@ impl App {
                 ui.checkbox(&mut s.dashed, "");
                 ui.end_row();
                 spline_closed_row(ui, s);
+                arrow_rows(ui, s);
                 if graphics::shape_closed(s) {
                     ui.label(tr("Filled"));
                     ui.checkbox(&mut s.fill, "");
@@ -1276,6 +1277,23 @@ fn spline_closed_row(ui: &mut egui::Ui, s: &mut Shape) {
         s.kind = if closed { ShapeKind::Polygon } else { ShapeKind::Polyline };
     }
     ui.end_row();
+}
+
+/// The arrow heads at the start and the end of a line, an arc, a polyline or an open
+/// spline.
+fn arrow_rows(ui: &mut egui::Ui, s: &mut Shape) {
+    if !graphics::takes_arrows(s) {
+        return;
+    }
+    for (label, salt, end) in [(tr("Arrow at the start"), "sarrow_start", &mut s.start_arrow), (tr("Arrow at the end"), "sarrow_end", &mut s.end_arrow)] {
+        ui.label(label);
+        egui::ComboBox::from_id_salt(salt).selected_text(arrow_title(*end)).show_ui(ui, |ui| {
+            for e in LineEnd::KNOWN {
+                ui.selectable_value(end, e, arrow_title(e));
+            }
+        });
+        ui.end_row();
+    }
 }
 
 #[cfg(test)]

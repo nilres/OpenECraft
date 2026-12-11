@@ -1966,3 +1966,64 @@ fn a_dash_dot_spline_draws_its_dashes_across_the_steps_of_the_curve() {
     let longest = draw.polys.iter().map(|(q, _, _)| q.windows(2).map(|w| w[0].dist(w[1])).sum::<f32>()).fold(0.0, f32::max);
     assert!((longest - 6.0).abs() < 1e-3, "{longest}");
 }
+
+#[test]
+fn arrow_heads_are_drawn_at_the_ends_and_the_line_stops_at_a_filled_one() {
+    let line = Shape { a: p(0.0, 0.0), b: p(40.0, 0.0), start_arrow: LineEnd::Open, end_arrow: LineEnd::Filled, ..Default::default() };
+    let mut draw = Rec::default();
+    draw_shape(&mut draw, &line, Ink::Line);
+    // The open head is two strokes from the tip, the filled one a filled and an outlined triangle.
+    let open: Vec<_> = draw.polys.iter().filter(|(q, _, _)| q[1].same(p(0.0, 0.0))).collect();
+    assert_eq!(open.len(), 1, "{:?}", draw.polys);
+    assert!((open[0].0[0].x - 2.5).abs() < 1e-3);
+    let filled: Vec<_> = draw.polys.iter().filter(|(q, _, _)| q[1].same(p(40.0, 0.0))).collect();
+    assert_eq!(filled.iter().map(|f| f.2).collect::<Vec<_>>(), [true, false]);
+    // The line runs from the start to the base of the filled head.
+    assert_eq!(draw.line_positions.len(), 1);
+    let (a, b) = draw.line_positions[0];
+    assert!(a.same(p(0.0, 0.0)) && b.same(p(37.5, 0.0)), "{a:?} {b:?}");
+    // A ghost (while drawn) fills nothing.
+    let mut ghost = Rec::default();
+    draw_shape(&mut ghost, &line, Ink::Ghost);
+    assert!(ghost.polys.iter().all(|(_, _, fill)| !fill));
+}
+
+#[test]
+fn arrow_heads_grow_with_the_width_of_the_layer() {
+    let line = Shape { a: p(0.0, 0.0), b: p(40.0, 0.0), end_arrow: LineEnd::Closed, layer: "Thick".into(), ..Default::default() };
+    let mut prj = Project::default();
+    prj.layers.push(graphics::Layer { weight: 0.5, ..graphics::Layer::new("Thick") });
+    let mut draw = Rec::default();
+    draw_shape_on_layer(&mut draw, &line, Ink::Line, graphics::Look::of(&prj, "Thick"));
+    let head = &draw.polys[0].0;
+    assert!((head[0].x - 35.0).abs() < 1e-3, "{head:?}");
+    assert!(draw.line_positions[0].1.same(p(35.0, 0.0)));
+}
+
+#[test]
+fn a_spline_with_an_arrow_keeps_its_curve_up_to_the_head() {
+    let s = Shape { kind: ShapeKind::Polyline, pts: vec![p(0.0, 0.0), p(20.0, 10.0), p(40.0, 0.0)], spline: true, end_arrow: LineEnd::Filled, ..Default::default() };
+    let mut draw = Rec::default();
+    draw_shape(&mut draw, &s, Ink::Line);
+    let curve = draw.polys.iter().find(|(q, _, _)| q.len() > 3).unwrap();
+    assert!(curve.0[0].same(p(0.0, 0.0)));
+    let end = *curve.0.last().unwrap();
+    assert!((end.dist(p(40.0, 0.0)) - 2.5).abs() < 1e-3, "{end:?}");
+    // An open head leaves the curve whole: it is still drawn by its pieces.
+    struct Pieces(usize);
+    impl Draw for Pieces {
+        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+        fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+        fn curve(&mut self, pieces: &[crate::geom::Cubic], _: bool, _: f32, _: Ink, _: bool) {
+            self.0 += pieces.len();
+        }
+    }
+    let mut pieces = Pieces(0);
+    draw_shape(&mut pieces, &Shape { end_arrow: LineEnd::Open, ..s.clone() }, Ink::Line);
+    assert_eq!(pieces.0, 2);
+    let mut pieces = Pieces(0);
+    draw_shape(&mut pieces, &s, Ink::Line);
+    assert_eq!(pieces.0, 0);
+}
