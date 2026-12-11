@@ -292,7 +292,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    project, kept by the editor's and the command line's sessions) appends the entries of the item files
    it added, changed, renamed or removed (ID, key, hash, previous hash) to
    `history/<client>/<date>-<copy>-<session>.jsonl` under `journal/history.lock`, the working copy's
-   ID and number kept in the computer's record (`working_copy::Computer::copies`)),
+   ID and number kept in the computer's record (`working_copy::Computer::copies`); `history::library` reads
+   the entries back on demand, each item's in the order of their hash chain, with its changed date and
+   whether it was changed outside the history),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:

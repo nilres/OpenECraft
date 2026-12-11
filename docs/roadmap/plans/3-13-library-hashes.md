@@ -355,6 +355,19 @@ changed by an older build shows "changed outside the history" and the next save 
 and counted; the rows module lists every item of the demo with its hash; the shell tests find the command's place
 and the pane's command.
 
+As built: `store::history::library` reads lines copied by a sync (`copied`) already as the lines they copy, so PR 4
+only writes them; revisions linked both ways (a revert on two working copies) are taken by time. `history_json`
+gives `notes` (what `LibraryHistory::check` reports) and `skipped_lines`; there is no folder check in the shared
+`check` tool, which knows no folder: the command line's `check` of a project folder adds the notes as its warning,
+and the pane shows them above the list (the writer's notes of a lock taken over and lines given up are already
+shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved and by
+*Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
+`Listing`, without UI code and unit tested), in a ribbon group *Library* of the *Master data* tab; dates are shown
+in UTC; it does not group revisions by session and day yet (question 7). The author is a setting of this computer,
+`project.revision_author` (refused for the project like the start settings), set in *Settings › Author* or with
+`set_setting_level`; the command line's option `--author` wins over it for a run and gives way to a command's own
+parameter of that name after the command (`import_pdf_comments --author`).
+
 **PR 4 (M). The sync rule, the tools and the editor's host.** `store::library_sync` (section 5) with the tombstone
 rows, the tool `sync_library` with `dry_run` and `take`, the pending notes on the writer, the JSON answers shared by
 both hosts, and `EditorHost`'s library access with `library_history` and `sync_library`. Done-when 1 on the command

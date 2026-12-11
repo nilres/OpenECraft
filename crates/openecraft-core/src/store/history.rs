@@ -25,7 +25,14 @@
 //! way. A lock file older than [`STALE`] was left by a killed program: it is taken over and
 //! reported once ([`Writer::take_notes`], shown by the front ends with their other notes), as
 //! are the lines given up when the writer closes. A line that cannot be written never fails the
-//! save.
+//! save. The author of a line is the setting of this computer [`default_author`] reads, else
+//! the login name; the command line's `--author` sets it per run.
+//!
+//! Reading (3.13 PR 3): [`library`] reads the entries of every segment on demand, by item and
+//! in the order of their chain ([`order`]); [`LibraryHistory::of`] gives an item's revisions,
+//! its changed date and whether it was changed outside the history, [`LibraryHistory::check`]
+//! what the check reports (lines skipped, such items), [`history_json`] the answer of the tool
+//! `library_history`.
 //! shortcut: a writer of its own until the operation journal writes the history (plan 3.26 PR 4 takes the entries over)
 
 use crate::engine::journal::utc_time;
@@ -253,7 +260,7 @@ impl Writer {
         Writer {
             host,
             front_end: origin_name(host).into(),
-            author: login_name(),
+            author: default_author(),
             command: String::new(),
             client: 0,
             name,
@@ -479,8 +486,14 @@ fn origin_name(origin: Origin) -> &'static str {
     }
 }
 
+/// The author a new writer names: the setting of this computer
+/// ([`crate::settings::REVISION_AUTHOR`], Settings › Author), else the login name.
+pub fn default_author() -> String {
+    crate::settings::outer(crate::settings::REVISION_AUTHOR).map(|(v, _)| v.trim().to_string()).filter(|v| !v.is_empty()).unwrap_or_else(login_name)
+}
+
 /// The login name of the user (none in the browser).
-fn login_name() -> String {
+pub fn login_name() -> String {
     std::env::var("USERNAME").or_else(|_| std::env::var("USER")).unwrap_or_default()
 }
 
@@ -549,6 +562,256 @@ fn branch_name(fs: &dyn FileSystem, dir: &Path) -> String {
             return "cli".into();
         }
     }
+}
+
+/// One revision of an item as read from the history ([`library`]): the entry with what its
+/// line says of it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Revision {
+    pub copy: String,
+    pub seq: u64,
+    /// As the line has it ([`parse_time`] reads it).
+    pub time: String,
+    /// The instant of `time`, milliseconds since 1970 (UTC); none for a time that does not read.
+    #[serde(skip)]
+    pub at: Option<i64>,
+    pub author: String,
+    pub front_end: String,
+    pub command: String,
+    /// The key the item had after the revision.
+    pub key: String,
+    pub hash: Option<String>,
+    pub prev: Vec<String>,
+}
+
+/// The library entries of a folder's history ([`library`]), by item.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct LibraryHistory {
+    /// The revisions of every item the history names, by kind and ID, in their order ([`order`]).
+    pub items: BTreeMap<(String, String), Vec<Revision>>,
+    /// Lines that could not be read, skipped.
+    pub damaged: usize,
+    /// Lines of a newer version of the line form, skipped.
+    pub newer: usize,
+}
+
+/// What the history says of one item of the project.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct ItemHistory {
+    pub kind: String,
+    pub key: String,
+    pub id: String,
+    /// The item's hash now.
+    pub hash: String,
+    /// The time of the latest revision, in their order, whose hash is the item's now; none for
+    /// an item without revisions and for one changed outside the history.
+    pub changed: Option<String>,
+    /// The item has revisions and none of them has its hash now: it was changed outside the
+    /// history (a build before this one, the merge driver, a hand edit).
+    pub outside: bool,
+    pub revisions: Vec<Revision>,
+}
+
+impl LibraryHistory {
+    /// The revisions of the item `id` of `kind`, in their order.
+    pub fn revisions(&self, kind: &str, id: &str) -> &[Revision] {
+        self.items.get(&(kind.to_string(), id.to_string())).map_or(&[], Vec::as_slice)
+    }
+
+    /// The history of the item `item` of the project.
+    pub fn of(&self, item: &Item) -> ItemHistory {
+        let revisions = self.revisions(&item.kind, &item.id).to_vec();
+        let changed = revisions.iter().rev().find(|r| r.hash.as_deref() == Some(item.hash.as_str())).map(|r| r.time.clone());
+        let outside = !revisions.is_empty() && changed.is_none();
+        ItemHistory { kind: item.kind.clone(), key: item.key.clone(), id: item.id.clone(), hash: item.hash.clone(), changed, outside, revisions }
+    }
+
+    /// Every hash the item `id` of `kind` had or replaced in the history.
+    pub fn chain(&self, kind: &str, id: &str) -> BTreeSet<&str> {
+        self.revisions(kind, id).iter().flat_map(|r| r.hash.iter().chain(&r.prev)).map(String::as_str).collect()
+    }
+
+    /// What the check of the history reports for the project's `items`, translated: lines
+    /// skipped, items changed outside the history.
+    pub fn check(&self, items: &[Item]) -> Vec<String> {
+        let mut notes = Vec::new();
+        if self.damaged > 0 {
+            notes.push(tr_fmt!("{} lines of the history of the project folder could not be read and were skipped", self.damaged));
+        }
+        if self.newer > 0 {
+            notes.push(tr_fmt!("{} lines of the history of the project folder were written by a newer version and were skipped", self.newer));
+        }
+        let outside = items.iter().filter(|i| self.of(i).outside).count();
+        if outside > 0 {
+            notes.push(tr_fmt!("{} library items were changed outside the history (by an older version, a merge or by hand); their next change links them again", outside));
+        }
+        notes
+    }
+}
+
+/// Reads the library entries of every segment of the history of the folder `dir`,
+/// de-duplicated by (`copy`, `seq`) and item, the revisions of each item in their order ([`order`]).
+/// A line that does not read is counted in [`LibraryHistory::damaged`], one of a newer
+/// version in [`LibraryHistory::newer`]; both are skipped. A line copied from another folder
+/// (`{"v", "copy", "seq", "copied": <line>}`) counts as the line it copies with the entries
+/// it holds: several partial copies of one line and the line itself add up. Read on demand
+/// (the pane, the tools), never at open.
+pub fn library(fs: &dyn FileSystem, dir: &Path) -> LibraryHistory {
+    let mut out = LibraryHistory::default();
+    let mut seen = BTreeSet::new();
+    let mut found: BTreeMap<(String, String), Vec<Revision>> = BTreeMap::new();
+    let mut clients = fs.list(&dir.join(DIR)).unwrap_or_default();
+    clients.sort_by(|a, b| a.name.cmp(&b.name));
+    for client in clients.into_iter().filter(|e| e.stat.is_dir) {
+        let mut segments = fs.list(&client.path).unwrap_or_default();
+        segments.sort_by(|a, b| a.name.cmp(&b.name));
+        for segment in segments.into_iter().filter(|e| !e.stat.is_dir && e.name.ends_with(".jsonl")) {
+            let Ok(bytes) = fs.read(&segment.path) else { continue };
+            for text in bytes.split(|b| *b == b'\n').filter(|t| !t.iter().all(u8::is_ascii_whitespace)) {
+                match read_line(text) {
+                    Read::Line(line) => {
+                        let at = parse_time(&line.time);
+                        for e in line.library {
+                            if !seen.insert((line.copy.clone(), line.seq, e.kind.clone(), e.id.clone())) {
+                                continue;
+                            }
+                            let revision = Revision { copy: line.copy.clone(), seq: line.seq, time: line.time.clone(), at, author: line.author.clone(), front_end: line.front_end.clone(), command: line.command.clone(), key: e.key, hash: e.hash, prev: e.prev };
+                            found.entry((e.kind, e.id)).or_default().push(revision);
+                        }
+                    }
+                    Read::Newer => out.newer += 1,
+                    Read::Damaged => out.damaged += 1,
+                }
+            }
+        }
+    }
+    out.items = found.into_iter().map(|(id, revisions)| (id, order(revisions))).collect();
+    out
+}
+
+enum Read {
+    Line(Box<Line>),
+    Newer,
+    Damaged,
+}
+
+fn read_line(text: &[u8]) -> Read {
+    let newer = |v: &serde_json::Value| v.get("v").and_then(serde_json::Value::as_u64).is_some_and(|v| v > u64::from(VERSION));
+    let Ok(value) = serde_json::from_slice::<serde_json::Value>(text) else { return Read::Damaged };
+    if newer(&value) {
+        return Read::Newer;
+    }
+    let value = match value.get("copied") {
+        Some(copied) if newer(copied) => return Read::Newer,
+        Some(copied) => copied.clone(),
+        None => value,
+    };
+    match serde_json::from_value::<Line>(value) {
+        Ok(line) if !line.copy.is_empty() => Read::Line(Box::new(line)),
+        _ => Read::Damaged,
+    }
+}
+
+/// The revisions of one item in their order: by the chain first (a revision whose `prev`
+/// names another's `hash` follows it), then by `seq` within one working copy, and by time
+/// only between revisions that neither link nor share a working copy, so that a clock that
+/// is wrong on one computer can only misplace unlinked revisions. Revisions linked both ways
+/// (a revert on two working copies) are taken by time.
+pub fn order(revisions: Vec<Revision>) -> Vec<Revision> {
+    let n = revisions.len();
+    let mut before: Vec<BTreeSet<usize>> = vec![BTreeSet::new(); n];
+    for (a, ra) in revisions.iter().enumerate() {
+        for (b, rb) in revisions.iter().enumerate() {
+            let same_copy = ra.copy == rb.copy;
+            let linked = ra.hash.as_ref().is_some_and(|h| rb.prev.contains(h)) && !(same_copy && ra.seq > rb.seq);
+            if a != b && (linked || (same_copy && ra.seq < rb.seq)) {
+                before[b].insert(a);
+            }
+        }
+    }
+    let key = |i: usize| (revisions[i].at.unwrap_or(i64::MAX), revisions[i].copy.clone(), revisions[i].seq);
+    let mut left: BTreeSet<usize> = (0..n).collect();
+    let mut sorted = Vec::with_capacity(n);
+    while !left.is_empty() {
+        let ready = left.iter().copied().filter(|&i| before[i].iter().all(|a| !left.contains(a))).min_by_key(|&i| key(i));
+        // Linked both ways: the earliest of those left.
+        let Some(next) = ready.or_else(|| left.iter().copied().min_by_key(|&i| key(i))) else { break };
+        left.remove(&next);
+        sorted.push(next);
+    }
+    let mut slots: Vec<Option<Revision>> = revisions.into_iter().map(Some).collect();
+    sorted.into_iter().filter_map(|i| slots[i].take()).collect()
+}
+
+/// Milliseconds since 1970 (UTC) of a time in RFC 3339 form: `2026-12-07T14:05:09.120Z`, with
+/// any number of fraction digits or none, `Z` or an offset (`+01:00`, `-0500`). The writer
+/// writes the first form; lines copied from elsewhere may hold the others. Times are compared
+/// as instants, never as text.
+pub fn parse_time(text: &str) -> Option<i64> {
+    let t = text.trim();
+    let b = t.as_bytes();
+    if b.len() < 20 || !matches!(b[10], b'T' | b't' | b' ') || b[13] != b':' || b[16] != b':' {
+        return None;
+    }
+    let secs = i64::try_from(openecraft_parts::unix_from_date(t)?).ok()?;
+    let mut rest = t.get(19..)?;
+    let mut ms = 0;
+    if let Some(r) = rest.strip_prefix('.').or_else(|| rest.strip_prefix(',')) {
+        let digits = r.len() - r.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+        if digits == 0 {
+            return None;
+        }
+        let first: String = r[..digits].chars().chain("000".chars()).take(3).collect();
+        ms = first.parse::<i64>().ok()?;
+        rest = &r[digits..];
+    }
+    let offset = match rest {
+        "Z" | "z" => 0,
+        _ => {
+            let sign = match rest.as_bytes().first()? {
+                b'+' => 1,
+                b'-' => -1,
+                _ => return None,
+            };
+            let hm: String = rest[1..].chars().filter(|c| *c != ':').collect();
+            if hm.len() != 4 || !hm.chars().all(|c| c.is_ascii_digit()) {
+                return None;
+            }
+            sign * (hm[..2].parse::<i64>().ok()? * 60 + hm[2..].parse::<i64>().ok()?)
+        }
+    };
+    Some(secs * 1000 + ms - offset * 60_000)
+}
+
+/// The answer of the tool `library_history` for the project's `items` and the history of its
+/// folder (none: the project is not in a folder, `history` false): with `select` (kind and
+/// key) that item's revisions, else every item with its changed date and number of revisions;
+/// `notes` what the check of the history reports ([`LibraryHistory::check`]).
+pub fn history_json(history: Option<&LibraryHistory>, items: &[Item], select: Option<(&str, &str)>) -> Result<serde_json::Value, String> {
+    use serde_json::json;
+    let empty = LibraryHistory::default();
+    let h = history.unwrap_or(&empty);
+    let mut out = match select {
+        Some((kind, key)) => {
+            let item = items.iter().find(|i| i.kind == kind && i.key == key).ok_or_else(|| tr_fmt!("No library item {} of the kind {}", key, kind))?;
+            let i = h.of(item);
+            json!({ "kind": i.kind, "key": i.key, "id": i.id, "hash": i.hash, "changed": i.changed, "outside_history": i.outside, "revisions": i.revisions })
+        }
+        None => {
+            let list: Vec<serde_json::Value> = items
+                .iter()
+                .map(|item| {
+                    let i = h.of(item);
+                    json!({ "kind": i.kind, "key": i.key, "id": i.id, "hash": i.hash, "changed": i.changed, "outside_history": i.outside, "revisions": i.revisions.len() })
+                })
+                .collect();
+            json!({ "items": list })
+        }
+    };
+    out["history"] = json!(history.is_some());
+    out["skipped_lines"] = json!(h.damaged + h.newer);
+    out["notes"] = json!(h.check(items));
+    Ok(out)
 }
 
 #[cfg(test)]

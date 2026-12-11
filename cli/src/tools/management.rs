@@ -7,7 +7,6 @@ use openecraft_core::archive::{self, ArchiveOptions, ARCHIVE_EXT};
 use openecraft_core::project_copy;
 use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::storage::{merge, INDEX_EXT};
-use openecraft_core::store::history::Writer;
 use openecraft_core::store::{layout, is_split_index, FolderStore, ProjectFolder, ProjectFolderStore};
 use openecraft_core::{subproject, transfer};
 use openecraft_core::working_copy;
@@ -379,7 +378,7 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         // A project folder converted in place is saved over, keeping its project ID.
         layout::EXT if layout::is_manifest(path) && output == path => {
             // A conversion that writes the item files anew records them as revisions.
-            let mut writer = Writer::cli();
+            let mut writer = s.new_writer();
             writer.set_origin(s.origin);
             writer.command = "convert_project".into();
             let saved = ProjectFolderStore::save_to(&output, &prj, Some(&mut writer));

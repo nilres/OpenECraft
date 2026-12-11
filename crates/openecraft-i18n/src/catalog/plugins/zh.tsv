@@ -487,7 +487,6 @@ Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
 Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
-Library items	库条目
 Line in the source language	源语言中的行
 Line-to-line voltage in V	线电压 (V)
 Linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
@@ -735,7 +734,6 @@ Only list the new tags, change nothing	仅列出新标识符，不做任何更�
 Only schematic, overview and graphics pages keep a grid size	只有原理图页、概览页和图形页保留栅格大小
 Only shows the package, no job is recorded	仅显示包，不记录作业
 Only shows what would change	仅显示将要更改的内容
-Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
 Only the items whose number starts with these segments, e.g. 1.10	仅限编号以这些分段开头的条目，例如 1.10
 Only the pages of this work area (list_structure)	仅限此工作区的页 (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	仅来自此级别的设置：default、company、workstation、user 或 project
@@ -1236,7 +1234,6 @@ Unknown jump style: {}	未知的跳线样式：{}
 Unknown jumper kind: {}	未知跳线类型：{}
 Unknown jumping wire: {}	未知的跳线导线：{}
 Unknown kind of library item: {}	未知的库条目类型：{}
-Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown kind of library item: {} (one of {})	未知的库项类型：{}（应为 {} 之一）
 Unknown kind of mounting plane: {}	未知的安装平面类型：{}
 Unknown kind: {}	未知类型：{}

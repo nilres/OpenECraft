@@ -740,3 +740,251 @@ fn only_library_files_are_read_for_a_writer() {
     assert!(!Touched::new(true).wants("library2/x.json"));
     assert!(!Touched::new(false).wants("library/general/symbol/x.json"));
 }
+
+// ---------------------------------------------------------------- reading (3.13 PR 3)
+
+/// A line of the history as another program or computer may have written it.
+fn hand_line(copy: &str, seq: u64, time: &str, author: &str, id: &str, hash: &str, prev: &[&str]) -> String {
+    let line = Line {
+        v: VERSION,
+        copy: copy.into(),
+        seq,
+        client: "0".into(),
+        session: format!("{copy}-cli-main"),
+        time: time.into(),
+        front_end: "cli".into(),
+        author: author.into(),
+        command: "edit".into(),
+        library: vec![Entry { kind: "symbol".into(), id: id.into(), key: "user:x".into(), hash: Some(hash.into()), prev: prev.iter().map(|p| p.to_string()).collect() }],
+    };
+    serde_json::to_string(&line).unwrap()
+}
+
+fn put_segment(fs: &Fs, dir: &Path, name: &str, lines: &[String]) {
+    let folder = dir.join(DIR).join("0");
+    fs.create_dir_all(&folder).unwrap();
+    fs.write(&folder.join(name), lines.iter().map(|l| format!("{l}\n")).collect::<String>().as_bytes()).unwrap();
+}
+
+fn item(id: &str, hash: &str) -> Item {
+    Item { kind: "symbol".into(), key: "user:x".into(), id: id.into(), hash: hash.into() }
+}
+
+fn hashes(revisions: &[Revision]) -> Vec<&str> {
+    revisions.iter().map(|r| r.hash.as_deref().unwrap_or("-")).collect()
+}
+
+#[test]
+fn an_item_edited_three_times_shows_three_revisions_with_their_dates_and_authors() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/read/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    let rec = record();
+    let mut prj = with_items();
+    create(&fs, &manifest, &prj);
+    type Clock = (fn() -> u64, &'static str);
+    let clocks: [Clock; 3] = [(|| 86_400_000, "ann"), (|| 2 * 86_400_000, "bob"), (|| 3 * 86_400_000 + 1, "cy")];
+    for (n, (clock, author)) in clocks.into_iter().enumerate() {
+        let mut w = editor(&rec, "s1");
+        (w.now_ms, w.author) = (clock, author.into());
+        let mut next = prj.clone();
+        next.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = format!("X {n}");
+        commit(&fs, &manifest, &prj, &next, &mut w);
+        prj = next;
+    }
+    let now = hash_of(&prj, "symbol", "user:x");
+    let h = library(&*fs, dir);
+    let i = h.of(&now);
+    assert_eq!(i.revisions.len(), 3);
+    assert_eq!(i.revisions.iter().map(|r| r.author.as_str()).collect::<Vec<_>>(), ["ann", "bob", "cy"]);
+    assert_eq!(i.revisions.iter().map(|r| r.time.as_str()).collect::<Vec<_>>(), ["1970-01-02T00:00:00.000Z", "1970-01-03T00:00:00.000Z", "1970-01-04T00:00:00.001Z"]);
+    assert_eq!(i.changed.as_deref(), Some("1970-01-04T00:00:00.001Z"), "the latest revision's date");
+    assert!(!i.outside);
+    assert_eq!(i.revisions[2].hash.as_deref(), Some(now.hash.as_str()));
+    assert_eq!(i.revisions[1].prev, [i.revisions[0].hash.clone().unwrap()], "linked");
+    assert!(h.check(std::slice::from_ref(&now)).is_empty());
+    let chain = h.chain("symbol", &now.id);
+    assert_eq!(chain.len(), 4, "the hash before the first edit and the three after");
+    // The tool's answer: one item with its revisions, or every item with their number.
+    let one = history_json(Some(&h), std::slice::from_ref(&now), Some(("symbol", "user:x"))).unwrap();
+    assert_eq!((one["changed"].as_str(), one["revisions"].as_array().map(Vec::len), one["history"].as_bool()), (Some("1970-01-04T00:00:00.001Z"), Some(3), Some(true)));
+    assert_eq!(one["revisions"][0]["author"], "ann");
+    let all = history_json(Some(&h), &library::items(&prj).unwrap().items, None).unwrap();
+    let listed = all["items"].as_array().unwrap();
+    assert_eq!(listed.iter().find(|i| i["key"] == "user:x").unwrap()["revisions"], 3);
+    assert!(listed.iter().filter(|i| i["key"] != "user:x").all(|i| i["revisions"] == 0 && i["changed"].is_null() && i["outside_history"] == false));
+    assert!(history_json(Some(&h), &[now], Some(("symbol", "nothing"))).is_err());
+}
+
+#[test]
+fn a_merge_that_kept_the_older_revision_shows_its_date_and_no_gap() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let (a, b) = (PathBuf::from("/mem/merge/a/plant/Plant.oecproj"), PathBuf::from("/mem/merge/b/plant/Plant.oecproj"));
+    let (dir_a, dir_b) = (a.parent().unwrap(), b.parent().unwrap());
+    let rec = record();
+    let prj = with_items();
+    create(&fs, &a, &prj);
+    let edit = |p: &Project, name: &str| {
+        let mut next = p.clone();
+        next.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = name.into();
+        next
+    };
+    let first = edit(&prj, "X 1");
+    let mut w = editor(&rec, "s1");
+    w.now_ms = || 1_000;
+    commit(&fs, &a, &prj, &first, &mut w);
+    // A clone at another place: another working copy.
+    copy_tree(&fs, &memory, dir_a, dir_b);
+    let (ours, theirs) = (edit(&first, "X ours"), edit(&first, "X theirs"));
+    let mut wa = editor(&rec, "s2");
+    wa.now_ms = || 2_000;
+    commit(&fs, &a, &first, &ours, &mut wa);
+    let mut wb = editor(&rec, "s3");
+    wb.now_ms = || 3_000;
+    commit(&fs, &b, &first, &theirs, &mut wb);
+    assert_ne!(wa.copy(), wb.copy());
+    // The merge takes both histories (file by file: the segment before the clone is the same in both) and keeps
+    // the first edit's item.
+    for (rel, bytes) in files_below(&memory, &dir_b.join(DIR)) {
+        let to = dir_a.join(DIR).join(&rel);
+        if fs.exists(&to) {
+            assert_eq!(fs.read(&to).unwrap(), bytes);
+        }
+        fs.write(&to, &bytes).unwrap();
+    }
+    let h = library(&*fs, dir_a);
+    let kept = hash_of(&first, "symbol", "user:x");
+    let i = h.of(&kept);
+    assert_eq!(i.revisions.len(), 3);
+    assert_eq!(i.changed.as_deref(), Some("1970-01-01T00:00:01.000Z"), "the date of the revision whose hash it has");
+    assert!(!i.outside, "no gap");
+    assert_eq!(hashes(&i.revisions)[0], kept.hash, "the first edit first: both others follow it");
+    assert!(h.check(&[kept]).is_empty());
+}
+
+#[test]
+fn a_working_copy_whose_clock_is_a_day_behind_keeps_linked_revisions_in_chain_order() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/clock/plant");
+    // Copy aaaa (right clock) writes h1 after h0; bbbb, whose clock is a day behind, then h2 after h1.
+    put_segment(&fs, &dir, "2026-12-08-aaaa0000-cli-main.jsonl", &[hand_line("aaaa0000", 1, "2026-12-08T10:00:00.000Z", "ann", "id1", "h1", &["h0"]), hand_line("aaaa0000", 2, "2026-12-08T11:00:00.000Z", "ann", "id1", "h3", &["h2"])]);
+    put_segment(&fs, &dir, "2026-12-07-bbbb0000-cli-main.jsonl", &[hand_line("bbbb0000", 1, "2026-12-07T12:00:00.000Z", "bob", "id1", "h2", &["h1"])]);
+    let h = library(&*fs, &dir);
+    assert_eq!(hashes(h.revisions("symbol", "id1")), ["h1", "h2", "h3"]);
+    assert_eq!(h.of(&item("id1", "h2")).changed.as_deref(), Some("2026-12-07T12:00:00.000Z"));
+    // Unlinked revisions of two copies go by their time; those of one copy by their number.
+    let dir = PathBuf::from("/mem/clock2/plant");
+    put_segment(&fs, &dir, "2026-12-08-aaaa0000-cli-main.jsonl", &[hand_line("aaaa0000", 7, "2026-12-08T10:00:00.000Z", "ann", "id1", "a1", &["x"]), hand_line("aaaa0000", 8, "2026-12-01T10:00:00.000Z", "ann", "id1", "a2", &["y"])]);
+    put_segment(&fs, &dir, "2026-12-07-bbbb0000-cli-main.jsonl", &[hand_line("bbbb0000", 1, "2026-12-07T12:00:00.000Z", "bob", "id1", "b1", &["z"])]);
+    assert_eq!(hashes(library(&*fs, &dir).revisions("symbol", "id1")), ["b1", "a1", "a2"]);
+}
+
+#[test]
+fn times_with_an_offset_and_without_fractions_are_read_as_instants() {
+    assert_eq!(parse_time("1970-01-01T00:00:00.000Z"), Some(0));
+    assert_eq!(parse_time("2026-12-07T14:05:09.120Z"), parse_time("2026-12-07T15:05:09.12+01:00"));
+    assert_eq!(parse_time("2026-12-07T14:05:09Z").map(|t| t % 1000), Some(0));
+    assert_eq!(parse_time("2026-12-07T09:05:09-0500"), parse_time("2026-12-07T14:05:09Z"));
+    assert_eq!(parse_time("2026-12-07T14:05:09.123456Z"), parse_time("2026-12-07T14:05:09.123Z"));
+    for bad in ["2026-12-07", "2026-12-07T14:05:09", "2026-12-07T14:05:09.Z", "2026-12-07T14:05:09+1", "yesterday"] {
+        assert_eq!(parse_time(bad), None, "{bad}");
+    }
+    // Compared as instants: the line with the offset is the earlier one.
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/times/plant");
+    put_segment(&fs, &dir, "a.jsonl", &[hand_line("aaaa0000", 1, "2026-12-07T14:00:00Z", "ann", "id1", "a", &["x"])]);
+    put_segment(&fs, &dir, "b.jsonl", &[hand_line("bbbb0000", 1, "2026-12-07T15:30:00+02:00", "bob", "id1", "b", &["y"])]);
+    assert_eq!(hashes(library(&*fs, &dir).revisions("symbol", "id1")), ["b", "a"]);
+}
+
+#[test]
+fn an_item_changed_by_an_older_build_is_outside_the_history_until_its_next_save() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/gap/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    let rec = record();
+    let prj = with_items();
+    create(&fs, &manifest, &prj);
+    let first = rename_symbol(&prj);
+    commit(&fs, &manifest, &prj, &first, &mut editor(&rec, "s1"));
+    // An older build saves without a writer.
+    let mut older = first.clone();
+    older.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "X old build".into();
+    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    store.load().unwrap();
+    store.commit_with(&Changeset::between(Some(&first), &older).unwrap(), None).unwrap();
+    let gap = hash_of(&older, "symbol", "user:x");
+    let h = library(&*fs, dir);
+    let i = h.of(&gap);
+    assert!(i.outside && i.changed.is_none() && i.revisions.len() == 1);
+    assert_eq!(h.check(std::slice::from_ref(&gap)).len(), 1);
+    assert_eq!(history_json(Some(&h), std::slice::from_ref(&gap), None).unwrap()["items"][0]["outside_history"], true);
+    // The next save names that hash as the previous one: linked again.
+    let mut next = older.clone();
+    next.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "X again".into();
+    commit(&fs, &manifest, &older, &next, &mut editor(&rec, "s2"));
+    let h = library(&*fs, dir);
+    let i = h.of(&hash_of(&next, "symbol", "user:x"));
+    assert!(!i.outside && i.changed.is_some());
+    assert_eq!(i.revisions[1].prev, [gap.hash]);
+}
+
+#[test]
+fn damaged_lines_and_lines_of_a_newer_version_are_skipped_and_counted() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/damaged/plant");
+    let newer = hand_line("aaaa0000", 3, "2026-12-07T14:00:00Z", "ann", "id1", "n", &["b"]).replace("\"v\":1", "\"v\":2");
+    let copied = format!("{{\"v\":1,\"copy\":\"cccc0000\",\"seq\":1,\"copied\":{}}}", hand_line("bbbb0000", 1, "2026-12-06T14:00:00Z", "bob", "id1", "c", &["x"]));
+    put_segment(&fs, &dir, "2026-12-07-aaaa0000-cli-main.jsonl", &[hand_line("aaaa0000", 1, "2026-12-07T12:00:00Z", "ann", "id1", "a", &["c"]), "{\"v\":1,\"copy\":\"aaaa\"".into(), newer, "not json".into()]);
+    // The same line twice (a segment copied under another name) and a copied line.
+    put_segment(&fs, &dir, "copy.jsonl", &[hand_line("aaaa0000", 1, "2026-12-07T12:00:00Z", "ann", "id1", "a", &["c"]), copied]);
+    let h = library(&*fs, &dir);
+    assert_eq!((h.damaged, h.newer), (2, 1));
+    assert_eq!(hashes(h.revisions("symbol", "id1")), ["c", "a"], "de-duplicated by copy and number; the copied line as the line it copies");
+    assert_eq!(h.check(&[]).len(), 2);
+    assert_eq!(history_json(Some(&h), &[], None).unwrap()["skipped_lines"], 3);
+    // No folder: no history, nothing skipped.
+    let none = history_json(None, &[item("id1", "a")], None).unwrap();
+    assert_eq!((none["history"].as_bool(), none["items"][0]["revisions"].as_u64()), (Some(false), Some(0)));
+}
+
+#[test]
+fn the_author_is_the_setting_of_this_computer_else_the_login_name() {
+    use crate::settings::{self, Levels};
+    let mut levels = Levels::default();
+    settings::set_in(&mut levels.user, settings::REVISION_AUTHOR, "Ann Smith").unwrap();
+    assert_eq!(settings::with_levels(levels, || Writer::cli().author.clone()), "Ann Smith");
+    assert_eq!(settings::with_levels(Levels::default(), || Writer::cli().author.clone()), login_name());
+    assert!(settings::check_project(settings::REVISION_AUTHOR, "Ann").is_err(), "a setting of this computer, not of the project");
+}
+
+#[test]
+fn partial_copies_of_a_line_and_the_line_itself_add_up() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/partial/plant");
+    // The line S/7 of the source changed the items X and Y.
+    let mut full: Line = serde_json::from_str(&hand_line("5555aaaa", 7, "2026-12-07T12:00:00Z", "ann", "X", "x1", &["x0"])).unwrap();
+    full.library.push(Entry { kind: "symbol".into(), id: "Y".into(), key: "user:y".into(), hash: Some("y1".into()), prev: vec!["y0".into()] });
+    let only = |id: &str| {
+        let mut part = full.clone();
+        part.library.retain(|e| e.id == id);
+        format!("{{\"v\":1,\"copy\":\"cccc0000\",\"seq\":{},\"copied\":{}}}", if id == "X" { 1 } else { 2 }, serde_json::to_string(&part).unwrap())
+    };
+    // A sync took both items: one copied line for each.
+    put_segment(&fs, &dir, "2026-12-07-cccc0000-cli-main.jsonl", &[only("X"), only("Y")]);
+    let h = library(&*fs, &dir);
+    assert_eq!((hashes(h.revisions("symbol", "X")), hashes(h.revisions("symbol", "Y"))), (vec!["x1"], vec!["y1"]));
+    // The partial copy in client folder "12" is read before the full line in "3".
+    let fs: Fs = MemoryFs::shared();
+    for (client, line) in [("12", only("X")), ("3", serde_json::to_string(&full).unwrap())] {
+        let folder = dir.join(DIR).join(client);
+        fs.create_dir_all(&folder).unwrap();
+        fs.write(&folder.join("2026-12-07-x-cli-main.jsonl"), format!("{line}\n").as_bytes()).unwrap();
+    }
+    let h = library(&*fs, &dir);
+    assert_eq!((hashes(h.revisions("symbol", "X")), hashes(h.revisions("symbol", "Y"))), (vec!["x1"], vec!["y1"]), "Y keeps the revision of the full line, X has it once");
+}

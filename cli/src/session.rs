@@ -95,6 +95,8 @@ pub struct Session {
     /// The revision lines of the library items the writes of the project folder make
     /// (`store::history`): one segment per working copy, day and branch.
     pub writer: Writer,
+    /// The author of the revision lines (`--author`); none: the setting of this computer, else the login name.
+    pub author: Option<String>,
 }
 
 impl Session {
@@ -126,6 +128,7 @@ impl Session {
             simulation: None,
             parts_index: RefCell::new(None),
             writer: Writer::cli(),
+            author: None,
         }
     }
 
@@ -256,7 +259,7 @@ impl Session {
         }
         // Another project: a writer of its own (the lines of the one before are written as it goes).
         if path != self.path {
-            self.writer.replace(Writer::cli());
+            self.writer.replace(self.new_writer());
         }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
@@ -548,6 +551,39 @@ impl Session {
         if let Err(e) = self.edit_typed("sync_device_ids", |_| Ok((prj, ()))) {
             self.warnings.push(e);
         }
+    }
+
+    /// A writer of the revision lines naming the author of `--author`, if given.
+    pub fn new_writer(&self) -> Writer {
+        let mut writer = Writer::cli();
+        writer.author = self.author_name();
+        writer
+    }
+
+    /// The author the revision lines name: `--author`, else the setting of this computer,
+    /// else the login name.
+    fn author_name(&self) -> String {
+        self.author.as_deref().map(str::trim).filter(|a| !a.is_empty()).map_or_else(openecraft_core::store::history::default_author, str::to_string)
+    }
+
+    /// Sets the author of the revision lines (`--author`), for the open project's writer too.
+    pub fn set_author(&mut self, author: Option<String>) {
+        self.author = author;
+        self.writer.author = self.author_name();
+    }
+
+    /// The history of the library items of the open project folder, read now; none for a
+    /// project that is not in a folder.
+    pub fn library_history(&self) -> Option<openecraft_core::store::history::LibraryHistory> {
+        let manifest = self.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file())?;
+        Some(openecraft_core::store::history::library(&openecraft_core::fsys::Native, manifest.parent()?))
+    }
+
+    /// What the check of the history of the open project folder finds
+    /// (`LibraryHistory::check`); nothing for a project that is not in a folder.
+    pub fn history_check(&self) -> Vec<String> {
+        let (Some(history), Some(prj)) = (self.library_history(), self.project.as_ref()) else { return Vec::new() };
+        openecraft_core::storage::library::items(prj).map(|items| history.check(&items.items)).unwrap_or_default()
     }
 
     /// Adds a warning to the answer of the tool that runs.
