@@ -762,6 +762,7 @@ The project changed: the simulation starts at rest again	项目已更改：仿�
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
 The project name is empty	项目名称为空
 The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
+The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The scheme needs a name	方案需要名称
 The sign-in was cancelled	登录已取消
 The template has no parameter {}	模板没有参数 {}

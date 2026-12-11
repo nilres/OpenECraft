@@ -768,6 +768,7 @@ The project changed: the simulation starts at rest again	Проєкт зміне
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The project name is empty	Назва проєкту порожня
 The reference drawing {} has no linked file	В опорного креслення {} немає пов’язаного файлу
+The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
 The scheme needs a name	Схемі потрібна назва
 The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}

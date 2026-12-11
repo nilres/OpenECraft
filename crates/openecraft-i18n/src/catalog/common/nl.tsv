@@ -768,6 +768,7 @@ The project changed: the simulation starts at rest again	Het project is gewijzig
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
 The project name is empty	De projectnaam is leeg
 The reference drawing {} has no linked file	De referentietekening {} heeft geen gekoppeld bestand
+The scheme names columns the report does not have: {}	Het schema noemt kolommen die het rapport niet heeft: {}
 The scheme needs a name	Het schema heeft een naam nodig
 The sign-in was cancelled	De aanmelding is geannuleerd
 The template has no parameter {}	De sjabloon heeft geen parameter {}

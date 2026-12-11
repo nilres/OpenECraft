@@ -762,6 +762,7 @@ The project changed: the simulation starts at rest again	프로젝트가 변경�
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
 The project name is empty	프로젝트 이름이 비어 있습니다
 The reference drawing {} has no linked file	참조 도면 {}에 연결된 파일이 없습니다
+The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
 The scheme needs a name	스키마에는 이름이 필요합니다
 The sign-in was cancelled	로그인이 취소되었습니다
 The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니다

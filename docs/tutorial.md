@@ -174,7 +174,9 @@ panel layout. Most steps below can be tried on it.
   diagrams and the PLC assignment to their graphical form.
 - The bill of materials sums all parts of the devices, terminals, cables, harnesses,
   panel layout material, ferrules and marker material; assemblies list their
-  components.
+  components. Its form in *Master data › Forms* also offers the data of the parts as
+  columns (identifying letter, order number, supplier, weight, …): a form that ticks
+  one shows it, the standard form keeps the columns of the report.
 - *Project data › Edit in table* changes devices, connections, terminals, cables, plug
   pins, PLC points, pages and parts in bulk (filter, fill, find and replace, CSV); the
   navigators open it for their rows.

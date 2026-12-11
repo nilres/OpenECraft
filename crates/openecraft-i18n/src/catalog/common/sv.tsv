@@ -768,6 +768,7 @@ The project changed: the simulation starts at rest again	Projektet har ändrats:
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
 The project name is empty	Projektnamnet är tomt
 The reference drawing {} has no linked file	Referensritningen {} har ingen länkad fil
+The scheme names columns the report does not have: {}	Schemat nämner kolumner som rapporten inte har: {}
 The scheme needs a name	Schemat behöver ett namn
 The sign-in was cancelled	Inloggningen avbröts
 The template has no parameter {}	Mallen har ingen parameter {}
