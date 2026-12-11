@@ -1099,6 +1099,7 @@ Switches the project options with a condition by the configurator options	条件
 Symbol id	シンボル ID
 Symbol ids	シンボル ID
 Symbol key from list_symbols	list_symbols のシンボルキー
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	配置するシンボル: 部品のインポート済み EPLAN バリアント、または部品の機能の接続点を持つプロジェクトのシンボル
 Symbol {} draws no contact image	シンボル {} は接点イメージを描画しません
 Symbol {} has no connection point {}	シンボル {} に接続ポイント {} はありません
 Symbols, wires, texts, cable and connection definitions on schematic pages	回路図ページ上のシンボル、電線、テキスト、ケーブル定義と接続定義
@@ -1137,6 +1138,7 @@ The cable has an overall shield	ケーブルに一括シールドがある
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	回路のシミュレーション: 押しボタン、リレー、ランプ、モーターとその電圧・電流、期待値付きのシナリオ
 The classes may overlap (no collision)	クラスの重なりを許可 (干渉なし)
 The configuration (JSON)	構成 (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	シンボル {} の接続点 ({}) は部品 {} のどの機能の接続点とも一致しません ({})
 The copies would leave the page	コピーがページの外に出てしまいます
 The counting step must be at least 1	カウントの増分は 1 以上である必要があります
 The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 から 10000 ms の範囲である必要があります
@@ -1388,6 +1390,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is a room: use mount_on_wall	{} は部屋です：mount_on_wall を使用してください
 {} is ambiguous: use #id:pin	{} があいまいです: #id:pin を使用してください
 {} is an enclosure already	{} は既にエンクロージャーです
+{} is no EPLAN variant of part {} and no symbol of the project	{} は部品 {} の EPLAN バリアントでもプロジェクトのシンボルでもありません
 {} is not a connection point (TAG:PIN)	{} は接続ポイントではありません (TAG:PIN)
 {} is not a language of the project	{} はプロジェクトの言語ではありません
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} は check が表示するメッセージコードではありません (例: wires.3f9a1c)

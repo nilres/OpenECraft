@@ -1109,6 +1109,7 @@ Switches the project options with a condition by the configurator options	A felt
 Symbol id	Szimbólumazonosító
 Symbol ids	Szimbólumazonosítók
 Symbol key from list_symbols	Szimbólumkulcs a list_symbols kimenetéből
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Elhelyezendő szimbólum: az alkatrész importált EPLAN-változata vagy a projekt egy szimbóluma az alkatrész egy funkciójának csatlakozási pontjaival
 Symbol {} draws no contact image	A(z) {} szimbólum nem rajzol érintkezőtükröt
 Symbol {} has no connection point {}	A(z) {} szimbólumnak nincs {} csatlakozási pontja
 Symbols, wires, texts, cable and connection definitions on schematic pages	Szimbólumok, vezetékek, szövegek, kábel- és összeköttetés-definíciók a kapcsolási rajz oldalain
@@ -1148,6 +1149,7 @@ The cable has an overall shield	A kábel teljes árnyékolással rendelkezik
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Az áramkörök szimulálva: nyomógombok, relék, jelzőlámpák és motorok feszültségeikkel és áramaikkal, forgatókönyvek elvárásokkal
 The classes may overlap (no collision)	Az osztályok átfedhetik egymást (nincs ütközés)
 The configuration (JSON)	A konfiguráció (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	A(z) {} szimbólum csatlakozási pontjai ({}) nem egyeznek a(z) {} alkatrész egyik funkciójáéval sem ({})
 The copies would leave the page	A másolatok kikerülnének az oldalról
 The counters this computer kept for the project, by client number	A számítógép által a projekthez tárolt számlálók kliensszám szerint
 The counting step must be at least 1	A számlálási lépésköz legalább 1 legyen
@@ -1403,6 +1405,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is a room: use mount_on_wall	A(z) {} egy helyiség: használja a mount_on_wall parancsot
 {} is ambiguous: use #id:pin	{} nem egyértelmű: használja a #id:pin formát
 {} is an enclosure already	A(z) {} már szekrény
+{} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma
 {} is not a connection point (TAG:PIN)	{} nem csatlakozási pont (AZONOSÍTÓ:TŰ)
 {} is not a language of the project	{} nem a projekt nyelve
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	A(z) {} nem a check által mutatott üzenetkód (pl. wires.3f9a1c)

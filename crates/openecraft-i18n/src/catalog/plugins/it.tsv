@@ -1109,6 +1109,7 @@ Switches the project options with a condition by the configurator options	Commut
 Symbol id	ID simbolo
 Symbol ids	ID simboli
 Symbol key from list_symbols	Chiave del simbolo da list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Simbolo da posizionare: una variante EPLAN importata dell'articolo o un simbolo del progetto con i punti di connessione di una funzione dell'articolo
 Symbol {} draws no contact image	Il simbolo {} non disegna un'immagine dei contatti
 Symbol {} has no connection point {}	Il simbolo {} non ha il punto di connessione {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Simboli, conduttori, testi, definizioni di cavo e di collegamento sulle pagine di schema
@@ -1148,6 +1149,7 @@ The cable has an overall shield	Il cavo ha uno schermo complessivo
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	I circuiti simulati: pulsanti, relè, lampade e motori con le loro tensioni e correnti, scenari con attese
 The classes may overlap (no collision)	Le classi possono sovrapporsi (nessuna collisione)
 The configuration (JSON)	La configurazione (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	I punti di connessione del simbolo {} ({}) non sono quelli di una funzione dell'articolo {} ({})
 The copies would leave the page	Le copie uscirebbero dalla pagina
 The counters this computer kept for the project, by client number	I contatori che questo computer ha conservato per il progetto, per numero client
 The counting step must be at least 1	Il passo di conteggio deve essere almeno 1
@@ -1403,6 +1405,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is a room: use mount_on_wall	{} è un locale: usare mount_on_wall
 {} is ambiguous: use #id:pin	{} è ambiguo: usa #id:pin
 {} is an enclosure already	{} è già un armadio
+{} is no EPLAN variant of part {} and no symbol of the project	{} non è una variante EPLAN dell'articolo {} né un simbolo del progetto
 {} is not a connection point (TAG:PIN)	{} non è un punto di connessione (SIGLA:PIN)
 {} is not a language of the project	{} non è una lingua del progetto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} non è un codice messaggio come mostrato da check (ad es. wires.3f9a1c)
