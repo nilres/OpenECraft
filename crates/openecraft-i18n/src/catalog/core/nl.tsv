@@ -2265,6 +2265,7 @@ Zener diode	Zenerdiode
 above	boven
 accepted	geaccepteerd
 added	toegevoegd
+auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (potential {})	auto: {} (potentiaal {})
 auto: {} (project default)	auto: {} (projectstandaard)
 back-up {}	back-up {}

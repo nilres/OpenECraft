@@ -2264,6 +2264,7 @@ Zener diode	Diodă Zener
 above	sus
 accepted	acceptat
 added	adăugat
+auto: {} (cable {})	auto: {} (cablu {})
 auto: {} (potential {})	auto: {} (potențial {})
 auto: {} (project default)	auto: {} (implicit proiect)
 back-up {}	protecție de rezervă {}

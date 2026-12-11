@@ -2206,6 +2206,7 @@ Zener diode	ツェナーダイオード
 above	上
 accepted	受理
 added	追加
+auto: {} (cable {})	自動: {} (ケーブル {})
 auto: {} (potential {})	自動: {} (電位 {})
 auto: {} (project default)	自動: {} (プロジェクトの既定値)
 back-up {}	バックアップ {}

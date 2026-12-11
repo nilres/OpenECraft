@@ -2266,6 +2266,7 @@ Zener diode	Zener-diodi
 above	ylhäällä
 accepted	hyväksytty
 added	lisätty
+auto: {} (cable {})	auto: {} (kaapeli {})
 auto: {} (potential {})	auto: {} (potentiaali {})
 auto: {} (project default)	auto: {} (projektin oletus)
 back-up {}	varasuoja {}

@@ -2263,6 +2263,7 @@ Zener diode	Zenerdiode
 above	oven
 accepted	accepteret
 added	tilføjet
+auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (potential {})	auto: {} (potentiale {})
 auto: {} (project default)	auto: {} (projektstandard)
 back-up {}	backup {}

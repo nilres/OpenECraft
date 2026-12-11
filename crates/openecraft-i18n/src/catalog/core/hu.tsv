@@ -2264,6 +2264,7 @@ Zener diode	Zener-dióda
 above	fent
 accepted	elfogadva
 added	hozzáadva
+auto: {} (cable {})	auto: {} ({} kábel)
 auto: {} (potential {})	auto: {} ({} potenciál)
 auto: {} (project default)	auto: {} (projekt alapértelmezése)
 back-up {}	tartalékvédelem: {}
