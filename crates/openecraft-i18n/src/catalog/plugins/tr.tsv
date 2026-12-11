@@ -1110,6 +1110,7 @@ Switches the project options with a condition by the configurator options	Koşul
 Symbol id	Sembol kimliği
 Symbol ids	Sembol kimlikleri
 Symbol key from list_symbols	list_symbols listesinden sembol anahtarı
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Yerleştirilecek sembol: parçanın içe aktarılmış bir EPLAN varyantı veya parçanın bir işlevinin bağlantı noktalarına sahip bir proje sembolü
 Symbol {} draws no contact image	{} sembolü kontak görüntüsü çizmez
 Symbol {} has no connection point {}	{} sembolünün {} bağlantı noktası yok
 Symbols, wires, texts, cable and connection definitions on schematic pages	Şema sayfalarındaki semboller, teller, metinler, kablo ve bağlantı tanımları
@@ -1149,6 +1150,7 @@ The cable has an overall shield	Kablonun genel ekranı var
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Devrelerin simülasyonu: gerilim ve akımlarıyla butonlar, röleler, lambalar ve motorlar, beklentili senaryolar
 The classes may overlap (no collision)	Sınıflar üst üste binebilir (çakışma yok)
 The configuration (JSON)	Yapılandırma (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	{} sembolünün bağlantı noktaları ({}), {} parçasının hiçbir işlevinin bağlantı noktaları değil ({})
 The copies would leave the page	Kopyalar sayfanın dışına çıkar
 The counters this computer kept for the project, by client number	Bu bilgisayarın proje için tuttuğu sayaçlar, istemci numarasına göre
 The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
@@ -1404,6 +1406,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is a room: use mount_on_wall	{} bir odadır: mount_on_wall kullanın
 {} is ambiguous: use #id:pin	{} belirsiz: #id:pin kullanın
 {} is an enclosure already	{} zaten bir pano
+{} is no EPLAN variant of part {} and no symbol of the project	{} ne {} parçasının bir EPLAN varyantı ne de projenin bir sembolü
 {} is not a connection point (TAG:PIN)	{} bir bağlantı noktası değil (ETİKET:PIN)
 {} is not a language of the project	{} projenin bir dili değil
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{}, check tarafından gösterilen bir mesaj kodu değil (ör. wires.3f9a1c)

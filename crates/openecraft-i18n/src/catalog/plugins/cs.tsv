@@ -1110,6 +1110,7 @@ Switches the project options with a condition by the configurator options	Přepn
 Symbol id	ID symbolu
 Symbol ids	ID symbolů
 Symbol key from list_symbols	Klíč symbolu z list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Symbol k umístění: importovaná varianta EPLAN artiklu nebo symbol projektu s připojovacími body funkce artiklu
 Symbol {} draws no contact image	Symbol {} nekreslí zrcadlo kontaktů
 Symbol {} has no connection point {}	Symbol {} nemá přípojný bod {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboly, vodiče, texty, definice kabelů a spojení na stránkách schémat
@@ -1149,6 +1150,7 @@ The cable has an overall shield	Kabel má celkové stínění
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Simulované obvody: tlačítka, relé, kontrolky a motory s jejich napětími a proudy, scénáře s očekáváními
 The classes may overlap (no collision)	Třídy se smějí překrývat (žádná kolize)
 The configuration (JSON)	Konfigurace (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	Připojovací body symbolu {} ({}) nejsou body žádné funkce artiklu {} ({})
 The copies would leave the page	Kopie by opustily stránku
 The counters this computer kept for the project, by client number	Čítače, které si tento počítač pro projekt uchoval, podle čísla klienta
 The counting step must be at least 1	Krok číslování musí být alespoň 1
@@ -1404,6 +1406,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is a room: use mount_on_wall	{} je místnost: použijte mount_on_wall
 {} is ambiguous: use #id:pin	{} je nejednoznačné: použijte #id:pin
 {} is an enclosure already	{} je již skříň
+{} is no EPLAN variant of part {} and no symbol of the project	{} není variantou EPLAN artiklu {} ani symbolem projektu
 {} is not a connection point (TAG:PIN)	{} není přípojný bod (TAG:PIN)
 {} is not a language of the project	{} není jazykem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} není kód hlášení, jak jej zobrazuje check (např. wires.3f9a1c)

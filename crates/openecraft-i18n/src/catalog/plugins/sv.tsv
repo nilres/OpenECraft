@@ -1110,6 +1110,7 @@ Switches the project options with a condition by the configurator options	Koppla
 Symbol id	Symbol-ID
 Symbol ids	Symbol-ID:n
 Symbol key from list_symbols	Symbolnyckel från list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Symbol att placera: en importerad EPLAN-variant av artikeln eller en symbol i projektet med anslutningspunkterna för en funktion hos artikeln
 Symbol {} draws no contact image	Symbolen {} ritar ingen kontaktavbildning
 Symbol {} has no connection point {}	Symbolen {} har ingen anslutningspunkt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboler, ledningar, texter, kabel- och förbindelsedefinitioner på schemasidor
@@ -1149,6 +1150,7 @@ The cable has an overall shield	Kabeln har en totalskärm
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Kretsarna simulerade: tryckknappar, reläer, lampor och motorer med sina spänningar och strömmar, scenarier med förväntningar
 The classes may overlap (no collision)	Klasserna får överlappa (ingen kollision)
 The configuration (JSON)	Konfigurationen (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	Anslutningspunkterna för symbolen {} ({}) är inte de för en funktion hos artikeln {} ({})
 The copies would leave the page	Kopiorna skulle hamna utanför sidan
 The counters this computer kept for the project, by client number	Räknarna som den här datorn sparade för projektet, per klientnummer
 The counting step must be at least 1	Räknesteget måste vara minst 1
@@ -1404,6 +1406,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is a room: use mount_on_wall	{} är ett rum: använd mount_on_wall
 {} is ambiguous: use #id:pin	{} är tvetydig: använd #id:pin
 {} is an enclosure already	{} är redan en kapsling
+{} is no EPLAN variant of part {} and no symbol of the project	{} är varken en EPLAN-variant av artikeln {} eller en symbol i projektet
 {} is not a connection point (TAG:PIN)	{} är inte en anslutningspunkt (TAG:PIN)
 {} is not a language of the project	{} är inte ett språk i projektet
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} är ingen meddelandekod som check visar (t.ex. wires.3f9a1c)

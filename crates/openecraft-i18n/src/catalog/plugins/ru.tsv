@@ -1110,6 +1110,7 @@ Switches the project options with a condition by the configurator options	Пер
 Symbol id	Идентификатор символа
 Symbol ids	Идентификаторы символов
 Symbol key from list_symbols	Ключ символа из list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Символ для размещения: импортированный вариант EPLAN изделия или символ проекта с точками подключения функции изделия
 Symbol {} draws no contact image	Символ {} не рисует зеркало контактов
 Symbol {} has no connection point {}	У символа {} нет точки подключения {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Символы, провода, тексты, определения кабелей и соединений на листах схем
@@ -1149,6 +1150,7 @@ The cable has an overall shield	У кабеля общий экран
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Симуляция цепей: кнопки, реле, лампы и двигатели с их напряжениями и токами, сценарии с ожиданиями
 The classes may overlap (no collision)	Классы могут перекрываться (нет коллизии)
 The configuration (JSON)	Конфигурация (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки подключения символа {} ({}) не совпадают с точками ни одной функции изделия {} ({})
 The copies would leave the page	Копии вышли бы за пределы листа
 The counters this computer kept for the project, by client number	Счётчики, которые этот компьютер сохранил для проекта, по номерам клиентов
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
@@ -1404,6 +1406,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is a room: use mount_on_wall	{} — помещение: используйте mount_on_wall
 {} is ambiguous: use #id:pin	{} неоднозначно: используйте #id:pin
 {} is an enclosure already	{} уже является корпусом
+{} is no EPLAN variant of part {} and no symbol of the project	{} не является ни вариантом EPLAN изделия {}, ни символом проекта
 {} is not a connection point (TAG:PIN)	{} не является точкой подключения (TAG:PIN)
 {} is not a language of the project	{} не является языком проекта
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не является кодом сообщения, как его показывает check (например wires.3f9a1c)
