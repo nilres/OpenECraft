@@ -59,3 +59,24 @@ fn the_report_tools_are_named_steps() {
     let r = one_step(&mut s, "generate_report_blocks", json!({ "name": "Cables" }), "generate_report_blocks");
     assert_eq!(r["pages"], 2);
 }
+
+/// The section of a report block: its pages are generated there, not in the last section
+/// that has pages (#831).
+#[test]
+fn a_report_block_generates_its_pages_in_its_section() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "add_section", json!({ "number": "E" })).unwrap();
+    run(&mut s, "set_page", json!({ "page": "1", "section": "E" })).unwrap();
+    run(&mut s, "add_section", json!({ "number": "R" })).unwrap();
+    assert!(run(&mut s, "set_report_block", json!({ "name": "Parts", "kind": "bill_of_materials", "section": "Q" })).is_err(), "no section Q");
+    let b = run(&mut s, "set_report_block", json!({ "name": "Parts", "kind": "bill_of_materials", "per_group": false, "section": "R" })).unwrap();
+    assert_eq!(b["section"], "R");
+    run(&mut s, "generate_report_blocks", json!({ "name": "Parts" })).unwrap();
+    let blocks = run(&mut s, "list_report_blocks", json!({})).unwrap();
+    let pages = blocks[0]["pages"].as_array().unwrap();
+    assert!(!pages.is_empty() && pages.iter().all(|p| p.as_str().unwrap().starts_with("R.")), "{pages:?}");
+    // Empty: the section of the first page again.
+    let b = run(&mut s, "set_report_block", json!({ "name": "Parts", "section": "" })).unwrap();
+    assert_eq!(b["section"], "");
+}

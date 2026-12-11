@@ -23,6 +23,7 @@ pub static TOOLS: &[Tool] = &[
             optional("groups", Kind::Str, tr_const!("Groups to generate, wildcards allowed (-X*, -W1); empty: all")),
             optional("function", Kind::Str, tr_const!("Function (=) of the generated pages")),
             optional("location", Kind::Str, tr_const!("Location (+) of the generated pages")),
+            optional("section", Kind::Str, tr_const!("Section of the generated pages (list_sections); empty: the section of the block's first page")),
         ],
         needs_project: true,
         run: set_report_block,
@@ -61,6 +62,7 @@ fn set_report_block(s: &mut Session, a: &Args) -> Result<Value, String> {
     let kind = a.str("kind").map(|k| report_id(&s.plugins, k)).transpose()?;
     edit_copy(s, "set_report_block", |prj| {
         let name = a.req("name").trim().to_string();
+        let section = a.str("section").map(|v| section_id(prj, v)).transpose()?;
         let index = match prj.report_blocks.iter().position(|b| b.name == name) {
             Some(i) => i,
             None => {
@@ -84,6 +86,9 @@ fn set_report_block(s: &mut Session, a: &Args) -> Result<Value, String> {
             if let Some(v) = a.str(field) {
                 *value = v.trim_start_matches(['=', '+']).to_string();
             }
+        }
+        if let Some(id) = section {
+            b.section = id;
         }
         let b = prj.report_blocks[index].clone();
         if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {

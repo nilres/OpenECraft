@@ -388,3 +388,55 @@ fn the_table_form_leaves_out_the_columns_of_the_graphic() {
     let t = page_table(&prj, &an, pi).unwrap();
     assert_eq!(t.headers, ["Terminal", "Jumper kind"]);
 }
+
+/// The pages of a block stay together in one section: that of its first page, else the
+/// block's own; when fewer pages are wanted, those in the section stay (#831).
+#[test]
+fn the_pages_of_a_block_stay_together_in_one_section() {
+    use openecraft_core::sections;
+    let mut prj = demo_project();
+    prj.forms.schemes.push(ReportScheme { name: "Short".into(), kind: ReportKind::CableConnections.into(), form: ReportForm { rows: 1, ..Default::default() } });
+    let a = sections::add(&mut prj, 0, "Schematic");
+    let r = sections::add(&mut prj, 0, "Reports");
+    while let Some(i) = (0..prj.pages.len()).find(|&i| sections::of_page(&prj, i) != a) {
+        sections::move_page(&mut prj, i, a).unwrap();
+    }
+    prj.report_blocks.push(ReportBlock { scheme: "Short".into(), ..block("Cables", ReportKind::CableConnections) });
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let in_order = |prj: &Project, s: u64| {
+        let pages = block_pages_of(prj, "Cables");
+        let firsts: Vec<usize> = pages.iter().map(|&i| prj.pages[i].report.as_ref().unwrap().first).collect();
+        pages.iter().all(|&i| sections::of_page(prj, i) == s) && firsts.is_sorted() && pages.windows(2).all(|w| w[1] == w[0] + 1)
+    };
+    // -W1 has four cores: four pages in the last section that has pages.
+    assert_eq!(generate(&mut prj, &an, 0), Ok(4));
+    assert!(in_order(&prj, a));
+    // The first page moved into the reports section takes the others with it.
+    let first = block_pages_of(&prj, "Cables")[0];
+    let id = prj.pages[first].id;
+    sections::move_page(&mut prj, first, r).unwrap();
+    assert_eq!(generate(&mut prj, &an, 0), Ok(4));
+    assert!(in_order(&prj, r));
+    let pages = block_pages_of(&prj, "Cables");
+    assert_eq!(prj.pages[pages[0]].id, id);
+    assert!(pages.iter().all(|&i| prj.pages[i].name.starts_with("2.")), "{:?}", pages.iter().map(|&i| &prj.pages[i].name).collect::<Vec<_>>());
+    // Fewer pages: the first page stays, in its section.
+    prj.forms.schemes[0].form.rows = 2;
+    assert_eq!(generate(&mut prj, &an, 0), Ok(2));
+    let pages = block_pages_of(&prj, "Cables");
+    assert_eq!(prj.pages[pages[0]].id, id);
+    assert!(in_order(&prj, r));
+    // A section of the block: its pages go there.
+    prj.report_blocks[0].section = a;
+    assert_eq!(generate(&mut prj, &an, 0), Ok(2));
+    assert!(in_order(&prj, a));
+    // A new block with a section starts its pages there, also when the section has none.
+    prj.report_blocks.push(ReportBlock { per_group: false, section: r, ..block("Devices", ReportKind::DeviceList) });
+    assert_eq!(generate(&mut prj, &an, 1), Ok(1));
+    let devices = block_pages_of(&prj, "Devices");
+    assert_eq!(sections::of_page(&prj, devices[0]), r);
+    assert_eq!(prj.pages[devices[0]].name, "2.1");
+    // Saved with the project.
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.report_blocks, prj.report_blocks);
+}
