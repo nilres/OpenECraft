@@ -70,8 +70,9 @@ pub struct SymbolEditor {
     /// Where the canvas was drawn last: the room the symbol list, the properties, the tools and the
     /// hint leave (`CANVAS` at the origin before the first frame).
     pub view: egui::Rect,
-    /// Where the symbol list and the properties were drawn last.
+    /// Where the symbol list was drawn last.
     pub list: egui::Rect,
+    /// Where the properties column was drawn last.
     pub props: egui::Rect,
     /// The selected symbol is fitted to the canvas when it is drawn next (its size is known then).
     pub fit_pending: bool,
@@ -95,8 +96,9 @@ pub fn canvas_size(available: egui::Vec2, reserve: f32) -> egui::Vec2 {
 /// The width range of the properties column and the width it starts with, in pixels.
 pub const PROPS_WIDTH: (f32, f32, f32) = (200.0, 270.0, 600.0);
 
-/// The width of the symbol list and the least width the canvas keeps before the properties take more.
+/// The width of the symbol list.
 pub const LIST_WIDTH: f32 = 180.0;
+/// The least width the canvas keeps before the properties take more.
 const CANVAS_USABLE: f32 = 120.0;
 
 /// The widest the properties column becomes in a pane `available` pixels wide: what the symbol list and
