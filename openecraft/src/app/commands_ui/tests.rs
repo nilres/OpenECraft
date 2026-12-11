@@ -550,7 +550,7 @@ fn every_menu_of_the_layout_space_writes_one_named_step() {
     let run = |app: &mut App, write: MenuWrite| app.layout_menu_write(&ctx, Some(write));
     one_named_step(&mut app, "remove_panel_macro", |app| run(app, MenuWrite::RemoveMacro("Mine".into())));
     let socket = openecraft_core::parts::Part { number: "TEST.SOCKET".into(), ..Default::default() };
-    one_named_step(&mut app, "place_installation", |app| run(app, MenuWrite::Installation(socket.clone())));
+    one_named_step(&mut app, "place_installation", |app| run(app, MenuWrite::Installation(Box::new(socket.clone()))));
     assert_eq!(app.panel_ui.tool, crate::panel_ui::Tool::Accessory("TEST.SOCKET".into()), "the tool places it");
     one_named_step(&mut app, "add_earth_electrode", |app| run(app, MenuWrite::AddElectrode { building: b, kind: ElectrodeKind::Ring }));
     one_named_step(&mut app, "set_earth_electrode", |app| run(app, MenuWrite::RemoveElectrode { building: b, index: 0 }));

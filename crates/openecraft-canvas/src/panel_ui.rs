@@ -3968,7 +3968,7 @@ impl PanelUi {
             .inner;
         let p = chosen?;
         ui.close();
-        Some(MenuWrite::Installation(p))
+        Some(MenuWrite::Installation(Box::new(p)))
     }
 
     /// The protective device of the schematic the socket outlets, switches, lights and

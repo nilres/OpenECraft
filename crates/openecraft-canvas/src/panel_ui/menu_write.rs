@@ -10,7 +10,7 @@ pub enum MenuWrite {
     RemoveMacro(String),
     /// An outlet, a switch or a manifold to place: its part into the project (with its accessories from a shipped
     /// catalog), then the tool that places it.
-    Installation(parts::Part),
+    Installation(Box<parts::Part>),
     /// An earth electrode of a kind added to building `building`.
     AddElectrode { building: usize, kind: panel::ElectrodeKind },
     /// Earth electrode `index` of building `building` deleted.
@@ -63,7 +63,7 @@ impl MenuWrite {
                             }
                         }
                     }
-                    prj.parts.push(p.clone());
+                    prj.parts.push(p.as_ref().clone());
                 }
                 Ok(None)
             }
