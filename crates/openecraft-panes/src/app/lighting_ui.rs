@@ -1,7 +1,7 @@
 //! The panes of the lighting area: the lighting view with the results of the rooms, which
-//! are calculated beside the window, the data of the room, luminaire, piece of furniture
-//! or task area picked in it and the table of the rooms and their task areas with the
-//! values asked for and reached. A pane takes the session
+//! are calculated beside the window, the data of the room, luminaire, piece of furniture,
+//! task area or observer picked in it and the table of the rooms, their task areas and
+//! their observers with the values asked for and reached. A pane takes the session
 //! and the state of the area; what it writes is a command of the plugin `lighting`.
 
 use crate::session::Session;
@@ -11,6 +11,7 @@ use openecraft_canvas::lighting_ui::{Action, LightingUi, Picked};
 use openecraft_core::engine::Origin;
 use openecraft_core::lighting::arrange;
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
+use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::report::Verdict;
 use openecraft_core::lighting::{self, Calculation, RoomLighting, Source};
 use openecraft_core::model::Project;
@@ -40,6 +41,8 @@ enum Edit {
     Furniture(u64, Obstruction),
     /// A task area by its id.
     TaskArea(u64, TaskArea),
+    /// An observer by its id.
+    Observer(u64, Observer),
 }
 
 /// What the list of what stands in a room was asked for.
@@ -48,6 +51,7 @@ enum Ask {
     /// A piece of furniture of this kind.
     Furniture(&'static str),
     TaskArea,
+    Observer,
 }
 
 /// What a field of luminaires is arranged with in the pane of a room.
@@ -193,17 +197,32 @@ impl LightingPanes {
         }
     }
 
-    /// A piece of furniture or a task area is picked: Delete takes it out of its room.
-    pub fn can_delete(&self) -> bool {
-        matches!(self.view.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..)))
+    /// Puts an observer into the middle of the room picked – seated, looking along x –
+    /// and picks it. Gives the message of a command that failed.
+    pub fn add_observer(&mut self, session: &mut Session, plugins: &Plugins) -> Option<String> {
+        let added = self.furnished(session).and_then(|(room, name)| Ok((room, run(session, plugins, "add_observer", json!({ "room": name }))?)));
+        match added {
+            Ok((room, out)) => {
+                self.view.picked = out["id"].as_u64().map(|id| Picked::Observer(room, id));
+                None
+            }
+            Err(e) => Some(e),
+        }
     }
 
-    /// Takes the piece of furniture or the task area picked out of its room and picks
-    /// the room. Gives the message of a command that failed.
+    /// A piece of furniture, a task area or an observer is picked: Delete takes it out
+    /// of its room.
+    pub fn can_delete(&self) -> bool {
+        matches!(self.view.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..) | Picked::Observer(..)))
+    }
+
+    /// Takes the piece of furniture, the task area or the observer picked out of its
+    /// room and picks the room. Gives the message of a command that failed.
     pub fn delete_picked(&mut self, session: &mut Session, plugins: &Plugins) -> Option<String> {
         let (command, room, id) = match self.view.picked {
             Some(Picked::Furniture(room, id)) => ("delete_furniture", room, id),
             Some(Picked::TaskArea(room, id)) => ("delete_task_area", room, id),
+            Some(Picked::Observer(room, id)) => ("delete_observer", room, id),
             _ => return None,
         };
         let error = run(session, plugins, command, json!({ "id": id })).err();
@@ -269,6 +288,7 @@ pub fn lighting_view_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
         Action::Move { item, x, z } => ("set_luminaire", "item", item, x, z),
         Action::MoveFurniture { id, x, z } => ("set_furniture", "id", id, x, z),
         Action::MoveTaskArea { id, x, z } => ("set_task_area", "id", id, x, z),
+        Action::MoveObserver { id, x, z } => ("set_observer", "id", id, x, z),
     };
     let mut args = Map::new();
     args.insert(key.into(), json!(id));
@@ -331,6 +351,7 @@ pub fn lighting_data_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
         Some(Picked::Luminaire(room, item)) => error = luminaire_data(session, plugins, st, ui, room, item),
         Some(Picked::Furniture(room, id)) => error = furniture_data(session, plugins, st, ui, room, id),
         Some(Picked::TaskArea(room, id)) => error = task_data(session, plugins, st, ui, room, id),
+        Some(Picked::Observer(room, id)) => error = observer_data(session, plugins, st, ui, room, id),
     });
     error
 }
@@ -357,6 +378,9 @@ fn room_form(ui: &mut egui::Ui, l: &mut RoomLighting, height: f32) {
         ui.end_row();
         ui.label(tr("Required uniformity"));
         field(ui, &mut l.uniformity, 0.0..=1.0, 0.01, 2, "").on_hover_text(of_use);
+        ui.end_row();
+        ui.label(tr("Limit of the glare rating"));
+        field(ui, &mut l.glare, 0.0..=40.0, 1.0, 0, "").on_hover_text(tr("Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use"));
         ui.end_row();
         ui.label(tr("Working plane"));
         field(ui, &mut l.plane, 0.0..=height.max(0.0), 10.0, 0, " mm").on_hover_text(tr("Height of the working plane above the floor"));
@@ -392,6 +416,7 @@ fn room_args(room: &str, now: &RoomLighting, l: &RoomLighting) -> Value {
     let numbers = [
         ("required", now.required, l.required),
         ("uniformity", now.uniformity, l.uniformity),
+        ("ugr_limit", now.glare, l.glare),
         ("plane", now.plane, l.plane),
         ("wall_zone", now.wall_zone, l.wall_zone),
         ("ceiling", now.ceiling, l.ceiling),
@@ -424,6 +449,15 @@ fn room_result(ui: &mut egui::Ui, l: &RoomLighting, shown: Option<Shown>) {
         row(ui, tr("Smallest illuminance"), tr_fmt!("{} lx", format!("{:.0}", c.minimum)));
         row(ui, tr("Largest illuminance"), tr_fmt!("{} lx", format!("{:.0}", c.maximum)));
         row(ui, tr("Uniformity"), format!("{:.2}", c.uniformity));
+        if let Some(g) = &c.glare {
+            ui.label(tr("Glare rating")).on_hover_text(tr("The unified glare rating (UGR) of the luminaires at the seat where they glare most"));
+            ui.label(match (g.ugr(), g.limit > 0.0) {
+                (Some(ugr), true) => tr_fmt!("UGR {}, at most {}", glare::written(ugr), g.limit),
+                (Some(ugr), false) => tr_fmt!("UGR {}", glare::written(ugr)),
+                (None, _) => tr("Not rated").to_string(),
+            });
+            ui.end_row();
+        }
         row(ui, tr("Illuminance of the walls"), tr_fmt!("{} lx", format!("{:.0}", c.surfaces[1])));
         row(ui, tr("Illuminance of the ceiling"), tr_fmt!("{} lx", format!("{:.0}", c.surfaces[0])));
         row(ui, tr("Luminaires"), c.lights.to_string());
@@ -433,10 +467,20 @@ fn room_result(ui: &mut egui::Ui, l: &RoomLighting, shown: Option<Shown>) {
     if !shown.current {
         ui.label(RichText::new(tr("Calculating …")).weak());
     } else if let Some(target) = lighting::target(l) {
-        if c.meets(&target) {
+        if c.meets(&target) && c.meets_glare() != Some(false) {
             ui.label(RichText::new(tr("The required values are reached")).color(crate::style::ok()));
         } else {
             ui.label(RichText::new(tr("The required values are not reached")).color(crate::style::error()));
+        }
+    }
+    if let Some(g) = c.glare.as_ref().filter(|_| shown.current) {
+        if g.meets() == Some(false) {
+            ui.label(RichText::new(tr_fmt!("The glare rating UGR {} is above its limit of {}", glare::written(g.ugr().unwrap_or(0.0)), g.limit)).color(crate::style::error()));
+        }
+        if let Some(why) = g.unrated.filter(|u| *u != glare::Unrated::NoLight) {
+            ui.label(RichText::new(tr(why.text())).weak());
+        } else if g.assumed && g.ugr().is_some() {
+            ui.label(RichText::new(tr("The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room")).weak());
         }
     }
     if c.dark > 0 {
@@ -456,7 +500,9 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
         _ => now.clone(),
     };
     let furniture = e.obstructions.iter().map(|o| (Picked::Furniture(id, o.id), if o.name.is_empty() { tr("Furniture").to_string() } else { o.name.clone() }));
-    let things: Vec<(Picked, String)> = furniture.chain(e.task_areas.iter().enumerate().map(|(i, t)| (Picked::TaskArea(id, t.id), furniture::task_name(t, i)))).collect();
+    let tasks = e.task_areas.iter().enumerate().map(|(i, t)| (Picked::TaskArea(id, t.id), furniture::task_name(t, i)));
+    let observers = e.observers.iter().enumerate().map(|(i, o)| (Picked::Observer(id, o.id), glare::observer_name(o, i)));
+    let things: Vec<(Picked, String)> = furniture.chain(tasks).chain(observers).collect();
     ui.heading(&name);
     room_form(ui, &mut l, e.height);
     ui.separator();
@@ -473,6 +519,7 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
         }
         Some(Ask::Furniture(kind)) => return st.add_furniture(session, plugins, kind),
         Some(Ask::TaskArea) => return st.add_task_area(session, plugins),
+        Some(Ask::Observer) => return st.add_observer(session, plugins),
         None => {}
     }
     let mut error = None;
@@ -487,10 +534,11 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     error
 }
 
-/// The furniture and the task areas of a room, each to pick, and what adds one.
+/// The furniture, the task areas and the observers of a room, each to pick, and what
+/// adds one.
 fn contents(ui: &mut egui::Ui, things: &[(Picked, String)]) -> Option<Ask> {
     let mut ask = None;
-    ui.strong(tr("Furniture and task areas"));
+    ui.strong(tr("Furniture, task areas and observers"));
     for (picked, name) in things {
         if ui.selectable_label(false, name).on_hover_text(tr("Picks it in the lighting view")).clicked() {
             ask = Some(Ask::Pick(*picked));
@@ -499,7 +547,7 @@ fn contents(ui: &mut egui::Ui, things: &[(Picked, String)]) -> Option<Ask> {
     if things.is_empty() {
         ui.label(RichText::new(tr("None: the room is calculated empty")).weak());
     }
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         ui.menu_button(tr("Add furniture"), |ui| {
             for kind in furniture::PRESETS {
                 if ui.button(tr(kind.name)).clicked() {
@@ -512,6 +560,9 @@ fn contents(ui: &mut egui::Ui, things: &[(Picked, String)]) -> Option<Ask> {
         .on_hover_text(tr("A box that shades the light and reflects it"));
         if ui.button(tr("Add task area")).on_hover_text(tr("A rectangle where the light is calculated on its own and has to reach values of its own")).clicked() {
             ask = Some(Ask::TaskArea);
+        }
+        if ui.button(tr("Add observer")).on_hover_text(tr("Someone at a place who looks one way: the glare of the luminaires is rated there, and no longer at assumed seats")).clicked() {
+            ask = Some(Ask::Observer);
         }
     });
     ask
@@ -738,6 +789,110 @@ fn task_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     run(session, plugins, "set_task_area", task_args(&now, &t)).err()
 }
 
+/// The form of an observer; true while its name is typed.
+fn observer_form(ui: &mut egui::Ui, o: &mut Observer, height: f32) -> bool {
+    let mut typing = false;
+    egui::Grid::new("lighting_observer").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        typing = name_field(ui, &mut o.name);
+        ui.label(tr("Place"));
+        ui.horizontal(|ui| {
+            ui.add(egui::DragValue::new(&mut o.x).speed(10.0).max_decimals(0).update_while_editing(false).prefix("x ").suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut o.z).speed(10.0).max_decimals(0).update_while_editing(false).prefix("z ").suffix(" mm"));
+        })
+        .response
+        .on_hover_text(tr("Where the observer is in the floor plan of the room"));
+        ui.end_row();
+        ui.label(tr("Height of the eyes"));
+        ui.horizontal(|ui| {
+            field(ui, &mut o.eye, 300.0..=height.max(300.0), 10.0, 0, " mm").on_hover_text(tr("Above the floor"));
+            if ui.selectable_label(o.eye == glare::SEATED, tr("Seated")).on_hover_text(tr_fmt!("{} mm", glare::SEATED)).clicked() {
+                o.eye = glare::SEATED;
+            }
+            if ui.selectable_label(o.eye == glare::STANDING, tr("Standing")).on_hover_text(tr_fmt!("{} mm", glare::STANDING)).clicked() {
+                o.eye = glare::STANDING;
+            }
+        });
+        ui.end_row();
+        ui.label(tr("Direction of view"));
+        field(ui, &mut o.angle, 0.0..=360.0, 1.0, 0, "°").on_hover_text(tr("Clockwise on the plan: 0 looks along x"));
+        ui.end_row();
+    });
+    typing
+}
+
+/// What `set_observer` is told to turn `now` into `o`.
+fn observer_args(now: &Observer, o: &Observer) -> Value {
+    let mut args = Map::new();
+    args.insert("id".into(), json!(now.id));
+    if o.name != now.name {
+        args.insert("name".into(), json!(o.name));
+    }
+    if (o.x, o.z) != (now.x, now.z) {
+        args.insert("x".into(), number(o.x));
+        args.insert("z".into(), number(o.z));
+    }
+    for (key, _, to) in [("eye", now.eye, o.eye), ("angle", now.angle, o.angle)].into_iter().filter(|(_, from, to)| from != to) {
+        args.insert(key.into(), number(to));
+    }
+    Value::Object(args)
+}
+
+/// The glare of an observer below its form.
+fn observer_result(ui: &mut egui::Ui, shown: Option<Shown>, id: u64) {
+    let Some(g) = shown.as_ref().filter(|s| s.current).and_then(|s| s.result.glare.as_ref()) else {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+        return;
+    };
+    let Some(seat) = g.of(id) else {
+        ui.label(RichText::new(g.unrated.map_or(tr("Not rated"), |u| tr(u.text()))).weak());
+        return;
+    };
+    egui::Grid::new("lighting_observer_result").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        ui.label(tr("Glare rating")).on_hover_text(tr("The unified glare rating (UGR) of the luminaires the observer sees, as new"));
+        ui.label(tr_fmt!("UGR {}", glare::written(seat.ugr)));
+        ui.end_row();
+        if g.limit > 0.0 {
+            row(ui, tr("Limit of the glare rating"), tr_fmt!("UGR {}", g.limit));
+        }
+        ui.label(tr("Luminance of the background")).on_hover_text(tr("From the light the surfaces of the room reflect to the eyes"));
+        ui.label(format!("{:.0} cd/m²", seat.background));
+        ui.end_row();
+    });
+    if g.limit > 0.0 {
+        if glare::within(seat.ugr, g.limit) {
+            ui.label(RichText::new(tr("The required values are reached")).color(crate::style::ok()));
+        } else {
+            ui.label(RichText::new(tr("The required values are not reached")).color(crate::style::error()));
+        }
+    }
+}
+
+fn observer_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui, room: u64, id: u64) -> Option<String> {
+    let prj: &Project = &session.prj;
+    let e = &prj.layout.enclosures[room_index(prj, room)?];
+    let (index, now) = e.observers.iter().enumerate().find(|(_, o)| o.id == id).map(|(i, o)| (i, o.clone()))?;
+    let mut o = match &st.edit {
+        Some(Edit::Observer(i, o)) if *i == id => o.clone(),
+        _ => now.clone(),
+    };
+    ui.heading(glare::observer_name(&now, index));
+    ui.label(RichText::new(&e.name).weak());
+    let typing = observer_form(ui, &mut o, e.height);
+    ui.separator();
+    observer_result(ui, st.results.get(room), id);
+    ui.separator();
+    let delete = ui.button(tr("Delete")).clicked();
+    st.edit = (o != now).then(|| Edit::Observer(id, o.clone()));
+    if delete {
+        return st.delete_picked(session, plugins);
+    }
+    if o == now || typing || ui.ctx().egui_is_using_pointer() {
+        return None;
+    }
+    st.edit = None;
+    run(session, plugins, "set_observer", observer_args(&now, &o)).err()
+}
+
 /// What a field of luminaires is made of in room `id`, and the button that arranges it;
 /// true when it was pressed.
 fn field_form(session: &Session, st: &mut LightingPanes, ui: &mut egui::Ui, id: u64) -> bool {
@@ -867,9 +1022,9 @@ fn task_state(shown: Option<&Shown>, t: &lighting::result::TaskResult) -> (&'sta
     (tr(verdict.text()), colour)
 }
 
-/// The rooms and below each its task areas with the values asked for and reached. A
-/// click on a room or a task area shows it in the lighting view: `true` when one was
-/// chosen.
+/// The rooms and below each its task areas and its observers with the values asked for
+/// and reached. A click on a room, a task area or an observer shows it in the lighting
+/// view: `true` when one was chosen.
 pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: &mut egui::Ui) -> bool {
     st.refresh(session, ui.ctx());
     let prj: &Project = &session.prj;
@@ -882,29 +1037,30 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
     let mut chosen = None;
     let mut task = None;
     egui::ScrollArea::both().id_salt("lighting_results").auto_shrink([false, false]).show(ui, |ui| {
-        egui::Grid::new("lighting_results").striped(true).num_columns(9).spacing([14.0, 4.0]).show(ui, |ui| {
-            for title in [tr("Room"), tr("Use"), tr("Required"), tr("Average"), tr("Smallest"), tr("Uniformity"), tr("Luminaires"), tr("Power"), tr("Result")] {
+        egui::Grid::new("lighting_results").striped(true).num_columns(10).spacing([14.0, 4.0]).show(ui, |ui| {
+            for title in [tr("Room"), tr("Use"), tr("Required"), tr("Average"), tr("Smallest"), tr("Uniformity"), tr("UGR"), tr("Luminaires"), tr("Power"), tr("Result")] {
                 ui.label(RichText::new(title).strong());
             }
             ui.end_row();
             for ri in rooms {
                 let e = &prj.layout.enclosures[ri];
                 let shown = st.results.get(e.id);
-                let target = lighting::target(&e.lighting);
                 if ui.selectable_label(st.view.picked == Some(Picked::Room(e.id)), &e.name).on_hover_text(tr("Shows the room in the lighting view")).clicked() {
                     chosen = Some(ri);
                 }
                 ui.label(lighting::use_of(&e.lighting.usage).map_or("", |u| tr(u.name)));
-                ui.label(target.map_or(String::new(), |t| if t.uniformity > 0.0 { tr_fmt!("{} lx, uniformity {}", t.lux, t.uniformity) } else { tr_fmt!("{} lx", t.lux) }));
+                ui.label(lighting::report::required(&e.lighting));
                 match shown.as_ref().map(|s| &s.result) {
                     Some(c) => {
                         ui.label(tr_fmt!("{} lx", format!("{:.0}", c.average)));
                         ui.label(tr_fmt!("{} lx", format!("{:.0}", c.minimum)));
                         ui.label(format!("{:.2}", c.uniformity));
+                        let why = c.glare.as_ref().and_then(|g| g.unrated).map_or(tr("The glare rating of the luminaires at the seat where they glare most"), |u| tr(u.text()));
+                        ui.label(lighting::report::rating(c)).on_hover_text(why);
                         ui.label(if c.dark > 0 { format!("{} + {}", c.lights, c.dark) } else { c.lights.to_string() }).on_hover_text(tr("Luminaires that shine, and those that stay dark for lack of data"));
                         ui.label(format!("{:.1} W/m²", c.power_density()));
                     }
-                    None => (0..5).for_each(|_| {
+                    None => (0..6).for_each(|_| {
                         ui.label("");
                     }),
                 }
@@ -924,7 +1080,35 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
                     ui.label(format!("{:.2}", t.uniformity));
                     ui.label("");
                     ui.label("");
+                    ui.label("");
                     let (text, colour) = task_state(shown.as_ref(), t);
+                    ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
+                    ui.end_row();
+                }
+                // Its observers, each with the glare where it is.
+                let glare = shown.as_ref().filter(|s| s.current).and_then(|s| s.result.glare.as_ref());
+                for (i, o) in e.observers.iter().enumerate() {
+                    let picked = Picked::Observer(e.id, o.id);
+                    if ui.selectable_label(st.view.picked == Some(picked), format!("    {}", glare::observer_name(o, i))).on_hover_text(tr("Shows the observer in the lighting view")).clicked() {
+                        task = Some((ri, picked));
+                    }
+                    let limit = glare.map_or(0.0, |g| g.limit);
+                    ui.label("");
+                    ui.label(if limit > 0.0 { tr_fmt!("UGR at most {}", limit) } else { String::new() });
+                    (0..3).for_each(|_| {
+                        ui.label("");
+                    });
+                    let seat = glare.and_then(|g| g.of(o.id));
+                    ui.label(seat.map_or(String::new(), |s| glare::written(s.ugr)));
+                    ui.label("");
+                    ui.label("");
+                    let (text, colour) = match (glare, seat) {
+                        (None, _) => (tr("Calculating …"), None),
+                        (Some(_), None) => (tr("Not rated"), None),
+                        (Some(_), Some(_)) if limit <= 0.0 => (tr(Verdict::NothingRequired.text()), None),
+                        (Some(_), Some(s)) if glare::within(s.ugr, limit) => (tr(Verdict::Reached.text()), Some(crate::style::ok())),
+                        (Some(_), Some(_)) => (tr(Verdict::NotReached.text()), Some(crate::style::error())),
+                    };
                     ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
                     ui.end_row();
                 }

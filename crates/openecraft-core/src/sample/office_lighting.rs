@@ -4,12 +4,14 @@
 //! gives it: LED panels of the project with a light distribution of their own in the
 //! offices, generic downlights in the corridor. The office is furnished with two blocks
 //! of desks and a shelf, the meeting room with its table; every desk and the table is a
-//! task area. The calculation finds what the uses ask for, in the rooms and on the task
-//! areas; the report *Lighting of the rooms* lists it and the installation plan of the
+//! task area, and at every desk sits an observer who looks across it. The calculation
+//! finds what the uses ask for, in the rooms and on the task areas, and the glare of the
+//! luminaires stays below its limit – at the observers of the office and at the assumed
+//! seats of the other rooms; the report *Lighting of the rooms* lists it and the installation plan of the
 //! level shows the luminaires.
 
 use super::*;
-use crate::lighting::{arrange, furniture};
+use crate::lighting::{arrange, furniture, glare};
 use crate::model::panel::{Opening, SitePlace};
 use crate::panel::{self, buildings as bld, EnclosureExt, Face};
 use crate::parts::photometry::{LuminousArea, Photometry};
@@ -21,6 +23,11 @@ pub(super) const DOWNLIGHT: &str = "GEN.LAMP-DOWNLIGHT-LED";
 /// Luminous flux, lm, and power, W, of the panel.
 pub(super) const PANEL_FLUX: f32 = 3600.0;
 const PANEL_POWER: f32 = 30.0;
+/// How tight the beam of the panel is: its intensity falls with the cosine of the angle
+/// to this power (1: a matt cover; 2: a cover of prisms that keeps the light off the eyes).
+pub(super) const PANEL_BEAM: f32 = 2.0;
+/// How far in front of the middle of a desk its observer sits, mm.
+pub(super) const SEAT: f32 = 700.0;
 
 /// A room of the example.
 pub(super) struct Room {
@@ -38,7 +45,7 @@ pub(super) struct Room {
 pub(super) const ROOMS: [Room; 3] = [
     Room { name: "+OF1", description: "Open-plan office", usage: "office", size: (9000.0, 6000.0), luminaire: PANEL, field: (4, 3) },
     Room { name: "+CO1", description: "Corridor", usage: "corridor", size: (9000.0, 1800.0), luminaire: DOWNLIGHT, field: (4, 1) },
-    Room { name: "+MR1", description: "Meeting room", usage: "meeting", size: (5000.0, 4000.0), luminaire: PANEL, field: (3, 2) },
+    Room { name: "+MR1", description: "Meeting room", usage: "meeting", size: (5000.0, 4000.0), luminaire: PANEL, field: (2, 2) },
 ];
 
 /// The desks of the open-plan office, two blocks of two back to back: their middles in
@@ -59,17 +66,17 @@ pub(super) fn project() -> Project {
     add_page(&mut prj, "1", "Cover sheet", PageKind::Cover);
 
     // The panel: the generic ceiling light as a square of 600 mm with more light and a
-    // matt cover, its light distribution in the part.
+    // cover of prisms against glare, its light distribution in the part.
     let mut part = crate::parts::catalog().iter().find(|p| p.number == "GEN.LAMP-CEILING-LED").cloned().expect("office lighting");
     part.number = PANEL.into();
     part.order_number = "PANEL-LED-600".into();
     part.type_number = part.order_number.clone();
-    part.description = "LED panel 30 W, 3600 lm, 4000 K, IP20, 600 x 600 mm, surface-mounted".into();
+    part.description = "LED panel 30 W, 3600 lm, 4000 K, IP20, 600 x 600 mm, surface-mounted, low glare".into();
     (part.width, part.height, part.depth) = (600.0, 600.0, 40.0);
     part.power = format!("{PANEL_POWER:.0} W");
     part.price = 79.0;
     part.tech_data = format!("Ceiling mounting: yes\nLuminous flux: {PANEL_FLUX:.0} lm");
-    let mut light = Photometry::diffuse(PANEL_FLUX);
+    let mut light = Photometry::beam(PANEL_FLUX, PANEL_BEAM);
     light.name = "LED panel 30 W".into();
     light.power = PANEL_POWER;
     light.luminous = LuminousArea { c0: 600.0, c90: 600.0, heights: [0.0; 4], round: false };
@@ -111,6 +118,10 @@ pub(super) fn project() -> Project {
         let desk = furniture::add_obstruction(&mut prj, office, "desk", Some(*at)).expect("office lighting");
         furniture::set_obstruction(&mut prj, office, desk, |o| o.name = format!("Desk {}", i + 1)).expect("office lighting");
         furniture::add_task_area(&mut prj, office, None, Some(desk)).expect("office lighting");
+        // Who works at it looks across it at the desk it stands back to back with.
+        let behind = i % 2 == 0;
+        let seat = glare::add_observer(&mut prj, office, Some([at[0], at[1] + if behind { -SEAT } else { SEAT }])).expect("office lighting");
+        glare::set_observer(&mut prj, office, seat, |o| o.angle = if behind { 90.0 } else { 270.0 }).expect("office lighting");
     }
     let shelf = furniture::add_obstruction(&mut prj, office, "shelf", Some([8750.0, 3000.0])).expect("office lighting");
     furniture::set_obstruction(&mut prj, office, shelf, |o| {

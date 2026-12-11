@@ -415,13 +415,31 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
             assert_eq!(t.meets(), Some(true), "{name} {}: {:.0} lx, uniformity {:.2}; around it {:.0} lx, {:.2}", t.name, t.average, t.uniformity, around[0], around[1]);
             assert!(t.points >= 12 && t.height == 0.75, "{name} {}", t.name);
         }
+
+        // The luminaires do not glare more than the use allows: at the observers of the
+        // office, at assumed seats in the rooms without.
+        let g = c.glare.as_ref().unwrap();
+        assert_eq!((g.unrated, g.meets(), c.meets_glare()), (None, Some(true), Some(true)), "{name}: UGR {:?}", g.ugr());
+        assert_eq!((g.limit, g.assumed), (f64::from(target.ugr), e.observers.is_empty()), "{name}");
+        assert!(g.ugr().unwrap() < g.limit - 2.0 && g.ugr().unwrap() > 10.0, "{name}: UGR {:?}", g.ugr());
+        if !g.assumed {
+            assert_eq!(g.seats.iter().map(|s| s.id).collect::<Vec<_>>(), e.observers.iter().map(|o| o.id).collect::<Vec<_>>());
+        }
+    }
+    // An observer at every desk of the office, looking across it.
+    let office = prj.layout.enclosures.iter().find(|e| e.name == "+OF1").unwrap();
+    assert_eq!(office.observers.len(), office_lighting::DESKS.len());
+    for (o, desk) in office.observers.iter().zip(office_lighting::DESKS) {
+        let ahead = if o.angle == 90.0 { 1.0 } else { -1.0 };
+        assert!(o.x == desk[0] && (o.z + ahead * office_lighting::SEAT - desk[1]).abs() < 0.5 && [90.0, 270.0].contains(&o.angle), "{o:?}");
     }
     let furnished = |name: &str| prj.layout.enclosures.iter().find(|e| e.name == name).map(|e| (e.obstructions.len(), e.task_areas.len()));
     assert_eq!((furnished("+OF1"), furnished("+CO1"), furnished("+MR1")), (Some((office_lighting::DESKS.len() + 1, office_lighting::DESKS.len())), Some((0, 0)), Some((1, 1))));
 
     // Reference: with black surfaces the illuminance at every point of the open-plan
-    // office is the sum over its panels by the inverse square law, each a matt surface
-    // (intensity flux / pi straight down, falling with the cosine).
+    // office is the sum over its panels by the inverse square law, each with a beam of
+    // its own (intensity flux (n + 1) / 2 pi straight down, falling with the cosine to
+    // the power n).
     let mut black = prj.clone();
     let ri = black.layout.enclosures.iter().position(|e| e.name == "+OF1").unwrap();
     // Without the furniture: it reflects too, and the shelf takes points of the plane.
@@ -438,7 +456,8 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
             .map(|p| {
                 let h = f64::from(p.height) / 1000.0 - plane;
                 let d2 = h * h + (f64::from(p.at[0]) / 1000.0 - q[0]).powi(2) + (f64::from(p.at[1]) / 1000.0 - q[1]).powi(2);
-                maintenance * f64::from(office_lighting::PANEL_FLUX) / std::f64::consts::PI * h * h / (d2 * d2)
+                let n = f64::from(office_lighting::PANEL_BEAM);
+                maintenance * f64::from(office_lighting::PANEL_FLUX) * (n + 1.0) / (2.0 * std::f64::consts::PI) * (h / d2.sqrt()).powf(n + 1.0) / d2
             })
             .sum()
     };
@@ -457,16 +476,17 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
     // The report lists the three rooms and below each its task areas, each reaching
     // what it asks for.
     let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || lighting::report::table(&prj));
-    let rows: Vec<(&str, &str, &str)> = table.rows.iter().map(|r| (r[0].as_str(), r[1].as_str(), r[10].as_str())).collect();
+    let rows: Vec<(&str, &str, &str, &str)> = table.rows.iter().map(|r| (r[0].as_str(), r[1].as_str(), r[6].as_str(), r[11].as_str())).collect();
     let want = [
-        ("+OF1", "Office", "Reached"),
-        ("+OF1: Desk 1", "", "Reached"),
-        ("+OF1: Desk 2", "", "Reached"),
-        ("+OF1: Desk 3", "", "Reached"),
-        ("+OF1: Desk 4", "", "Reached"),
-        ("+CO1", "Corridor", "Reached"),
-        ("+MR1", "Meeting room", "Reached"),
-        ("+MR1: Table", "", "Reached"),
+        ("+OF1", "Office", "15.7", "Reached"),
+        ("+OF1: Desk 1", "", "", "Reached"),
+        ("+OF1: Desk 2", "", "", "Reached"),
+        ("+OF1: Desk 3", "", "", "Reached"),
+        ("+OF1: Desk 4", "", "", "Reached"),
+        ("+CO1", "Corridor", "23.0", "Reached"),
+        ("+MR1", "Meeting room", "15.4", "Reached"),
+        ("+MR1: Table", "", "", "Reached"),
     ];
     assert_eq!(rows, want);
+    assert!(table.rows.iter().all(|r| r.len() == 12));
 }

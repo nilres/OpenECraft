@@ -9,6 +9,7 @@
 
 use super::direct::{direct, direct_at};
 use super::furniture::{surround, BAND, BAND_UNIFORMITY};
+use super::glare::{self, Glare};
 use super::grid::{free, grid, inside, spacing, Grid};
 use super::indirect::{Radiosity, Surface};
 use super::scene::{Scene, Task};
@@ -102,6 +103,9 @@ pub struct Calculation {
     pub estimated: bool,
     /// The task areas of the room.
     pub tasks: Vec<TaskResult>,
+    /// The glare of the luminaires; `None` in a result that is not the last one of
+    /// its calculation.
+    pub glare: Option<Glare>,
 }
 
 impl Calculation {
@@ -118,6 +122,12 @@ impl Calculation {
     /// Whether the room reaches `target`: the illuminance on average and the uniformity.
     pub fn meets(&self, target: &Target) -> bool {
         self.average >= f64::from(target.lux) && self.uniformity >= f64::from(target.uniformity)
+    }
+
+    /// Whether the glare keeps to the limit of the room; `None` where it is not rated
+    /// or the room has no limit.
+    pub fn meets_glare(&self) -> Option<bool> {
+        self.glare.as_ref().and_then(Glare::meets)
     }
 }
 
@@ -166,7 +176,9 @@ pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), part
             }
         }
     }
-    result(&room)
+    let mut done = result(&room)?;
+    done.glare = Some(glare::rate(scene, &room, cancelled)?);
+    Some(done)
 }
 
 /// The figures of a room from the direct and the reflected light at its points, lx as new.
@@ -195,6 +207,7 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         dark: scene.dark,
         estimated: scene.lights.iter().any(|l| l.estimated),
         tasks: Vec::new(),
+        glare: None,
         grid: grid.clone(),
     };
     c.bands = super::isolines::runs(&c);

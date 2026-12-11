@@ -307,3 +307,65 @@ fn furniture_and_a_task_area_are_added_changed_and_deleted_from_the_panes() {
     assert_eq!(st.delete_picked(&mut s, &plugins), None);
     assert!(s.prj.layout.enclosures[0].obstructions.is_empty() && s.prj.layout.enclosures[0].task_areas.len() == 1);
 }
+
+#[test]
+fn an_observer_is_added_changed_moved_and_deleted_from_the_panes() {
+    let (mut s, id, _) = session();
+    let plugins = plugins();
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    // Nothing picked: there is no room to put it into.
+    assert!(st.add_observer(&mut s, &plugins).is_some());
+    st.view.picked = Some(Picked::Room(id));
+    assert_eq!(st.add_observer(&mut s, &plugins), None);
+    let o = s.prj.layout.enclosures[0].observers[0].clone();
+    assert_eq!((st.view.picked, [o.x, o.z], o.eye, o.angle), (Some(Picked::Observer(id, o.id)), [2000.0, 1500.0], glare::SEATED, 0.0));
+    assert!(st.can_delete() && st.can_furnish());
+
+    // The panes show it with its glare and write nothing by themselves.
+    settle(&ctx, &mut s, &mut st, id);
+    let rev = s.history.rev;
+    for picked in [Picked::Room(id), Picked::Observer(id, o.id)] {
+        st.view.picked = Some(picked);
+        assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+        assert_eq!((s.history.rev, &st.edit), (rev, &None));
+    }
+    assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut s, &mut st, ui)));
+    let shown = st.results.get(id).unwrap();
+    let rated = shown.result.glare.as_ref().unwrap();
+    assert!(!rated.assumed && rated.of(o.id).is_some() && rated.seats.len() == 1);
+
+    // Only what changed is told.
+    let turned = Observer { angle: 90.0, eye: glare::STANDING, ..o.clone() };
+    assert_eq!(observer_args(&o, &turned), json!({ "id": o.id, "eye": 1700.0, "angle": 90.0 }));
+    let named = Observer { x: 500.0, name: "Desk".into(), ..o.clone() };
+    assert_eq!(observer_args(&o, &named), json!({ "id": o.id, "name": "Desk", "x": 500.0, "z": o.z }));
+    let now = s.prj.layout.enclosures[0].lighting.clone();
+    assert_eq!(room_args("+R1", &now, &RoomLighting { glare: 16.0, ..now.clone() }), json!({ "room": "+R1", "ugr_limit": 16.0 }));
+
+    // Picked it is what a drag takes, though it sits below the luminaire; one step.
+    st.view.picked = Some(Picked::Observer(id, o.id));
+    let area = frame(&ctx, vec![], |ui| ui.available_rect_before_wrap());
+    let prj: &Project = &s.prj;
+    let (lo, _) = plan::extent(prj, &[0]).unwrap();
+    let q = panel::site_poses(prj)[0].apply([o.x, 0.0, o.z]);
+    let map = openecraft_core::render::installation_plan::Map::new(lo, openecraft_core::geom::p(0.0, 0.0), 50.0);
+    let (from, by) = (st.view.on_screen(area, map.at([q[0], q[2]])), vec2(-60.0, 40.0));
+    let button = |pos: Pos2, pressed: bool| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::default() };
+    let mut events = vec![vec![Event::PointerMoved(from)], vec![button(from, true)]];
+    events.extend((1..=5).map(|i| vec![Event::PointerMoved(from + by * (i as f32 / 5.0))]));
+    events.extend([vec![button(from + by, false)], vec![]]);
+    for e in events {
+        assert_eq!(frame(&ctx, e, |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    }
+    let mm = 50.0 / st.view.zoom;
+    let moved = s.prj.layout.enclosures[0].observers[0].clone();
+    assert!((moved.x - (o.x + by.x * mm)).abs() < 2.0 && (moved.z - (o.z + by.y * mm)).abs() < 2.0, "{moved:?}");
+    assert_eq!(st.view.picked, Some(Picked::Observer(id, o.id)));
+    s.undo();
+    assert_eq!(s.prj.layout.enclosures[0].observers[0], o);
+
+    // Delete takes it and picks its room.
+    assert_eq!(st.delete_picked(&mut s, &plugins), None);
+    assert_eq!((st.view.picked, s.prj.layout.enclosures[0].observers.len()), (Some(Picked::Room(id)), 0));
+}

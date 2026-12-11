@@ -26,6 +26,8 @@ drawn a second time.
   part of the plane ([furniture and task areas](#furniture-and-task-areas)).
 - **Task areas**: rectangles at a height where the light is calculated at points of
   their own and has to reach what is done there.
+- **Glare**: the unified glare rating (UGR) of the luminaires, at the eyes of the
+  observers of a room or at assumed seats ([glare](#glare)).
 - **Result**: the maintained illuminance on average, at the darkest and at the
   brightest point, the uniformity (darkest over average), the illuminance of the walls
   and the ceiling, the luminous flux, the power and the power per area.
@@ -56,10 +58,14 @@ project and on the parts server. The generic luminaires of the catalog have one.
 | *Wall zone* | Strip along the walls that is no part of the working plane | 500 mm |
 | Reflectances | Of the ceiling, the walls and the floor | 0.7, 0.5, 0.2 |
 | *Maintenance factor* | The share of the light that is left with aged lamps and dirty surfaces | 0.8 |
+| *Limit of the glare rating* | Largest glare rating (UGR) allowed, 10 to 40 | That of the use |
 
 The values of the uses are those commonly published from EN 12464-1 for workplaces
 (an office 500 lx with a uniformity of 0.6, a corridor 100 lx with 0.4) and usual guide
 values for dwellings.
+
+The uses of workplaces also name the largest glare rating allowed (an office UGR 19,
+a corridor UGR 28).
 
 ## Furniture and task areas
 
@@ -95,6 +101,40 @@ reach the next lower step, with a uniformity of 0.4.
 A click on what is picked picks what lies below it: the desk under its task area.
 *Delete* takes the furniture or the task area picked out of its room.
 
+## Glare
+
+The glare of the luminaires is rated by the unified glare rating (UGR, CIE 117): the
+luminance of every luminaire as an observer sees it, its size in the field of view and
+how far it lies off the line of sight (Guth's position index), against the luminance
+of the background that the reflected light of the room gives the eyes.
+
+*Lighting › Observer* puts an observer into the room picked: a place, the height of
+the eyes (1200 mm seated, 1700 mm standing) and the direction of view, set in
+*Lighting data* and dragged in the lighting view, which writes the rating below each
+observer. A room without observers is rated at assumed seats: on a grid of 1.5 m,
+seated, looking along both axes of the room. *Lighting › Glare* shows them, each
+looking the way the luminaires glare most. The rating of a room is that of its worst
+seat; it has to keep to the limit of the use, or to the *Limit of the glare rating*
+typed for the room.
+
+| What | How it counts |
+| --- | --- |
+| Luminance of a luminaire | Its intensity towards the eyes over the luminous area seen from there, as new: without the maintenance factor |
+| A long or a near luminaire | Part by part |
+| A luminaire behind furniture or a wall | Not at all |
+| Field of view | Luminaires ahead of and above the eyes, as far to the side and upwards as the position index goes |
+| Background | The light the surfaces reflect to the eyes, facing the direction of view |
+
+| A room is not rated when | Why |
+| --- | --- |
+| A luminaire has no light distribution or no luminous area: one calculated from its luminous flux, one that stays dark, one on a wall | Its luminance is not known |
+| A luminous area is below 0.005 m² or above 1.5 m² | The rating is not made for such sources |
+| A luminaire sends less than a tenth of its light downwards | Light by way of the ceiling is not rated this way |
+| No light is reflected to the eyes | There is no background to hold the luminaires against |
+
+The rating is a planning aid as the illuminance is: calculated for the places and
+directions given, not taken from the table of a manufacturer.
+
 ## The Lighting workspace
 
 *Tools › Lighting* opens the workspace *Lighting* with its tab
@@ -110,6 +150,9 @@ A click on what is picked picks what lies below it: the desk under its task area
 - Furniture and task areas are drawn on the plan and in 3D and are picked and dragged
   like the luminaires; a task area shows its average illuminance, and *Lighting
   results* lists the task areas below their rooms.
+- Observers are drawn on the plan with the way they look and their glare rating, and in
+  3D at the height of their eyes; *Lighting results* has the rating of every room in the
+  column *UGR* and lists the observers below their rooms.
 
 The rooms are calculated in the background whenever they change.
 
@@ -147,6 +190,11 @@ The report lists the task areas of a room below it. The sheet of a room has them
 what they ask for, what they get, the average of the band around them and whether they
 reach it.
 
+The report has the glare rating of every room in the column *UGR*; a room above its
+limit does not reach what it asks for. The sheet of a room names the rating and its
+limit, shows the observers with theirs and says when the room is rated at assumed seats
+or why it is not rated.
+
 ## Check
 
 The check *Lighting: rooms and luminaires* of the project check names, once a room is
@@ -156,6 +204,8 @@ calculated from their luminous flux only and luminaires that stay dark.
 
 The check also names furniture and task areas whose middle lies outside the floor plan
 of their room.
+
+The check also names observers who stand outside the floor plan of their room.
 
 ## Command line
 
@@ -171,6 +221,7 @@ openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LE
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
+openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -187,6 +238,11 @@ the value at every point of the grid.
 change it and take it out, `add_task_area`, `set_task_area` and `delete_task_area` do
 the same for task areas, and `calculate_lighting` gives the values of every task area.
 
+`add_observer`, `set_observer` and `delete_observer` put observers into a room, change
+them and take them out, `set_room_lighting` with `--ugr_limit` sets the limit of the
+room, and `calculate_lighting` gives the glare rating of the room with its limit, its
+worst seat and every observer.
+
 ## The example
 
 The example project *19 · Office lighting* (`office_lighting`) has an open-plan
@@ -197,3 +253,7 @@ rooms as pages.
 
 The office is furnished with two blocks of desks and a shelf, the meeting room with its
 table; every desk and the table is a task area that reaches what its room asks for.
+
+At every desk of the office sits an observer who looks across it. The panels have a
+cover of prisms against glare: the rating stays below UGR 19 at the observers of the
+office and at the assumed seats of the meeting room.

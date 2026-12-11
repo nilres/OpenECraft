@@ -833,6 +833,9 @@ pub struct Enclosure {
     /// Rooms: areas where the light has to reach values of their own.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub task_areas: Vec<super::lighting::TaskArea>,
+    /// Rooms: the people whose glare is rated; none: seats are assumed.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub observers: Vec<super::lighting::Observer>,
     /// Enclosure system and its components (plinth, side panels, gland plate).
     #[serde(skip_serializing_if = "Build::is_default")]
     pub build: Build,
@@ -1643,6 +1646,7 @@ impl Default for Enclosure {
             lighting: Default::default(),
             obstructions: Vec::new(),
             task_areas: Vec::new(),
+            observers: Vec::new(),
             build: Default::default(),
             groups: Vec::new(),
             bayed_to: 0,

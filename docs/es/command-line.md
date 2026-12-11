@@ -420,7 +420,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   donde terminó la llamada anterior ([simulación de circuitos](features/simulation.md)).
 - **Iluminación**: `set_room_lighting` da a una sala su uso, `arrange_luminaires` el campo
   de luminarias que alcanza lo que pide el uso, `calculate_lighting` la iluminancia,
-  `add_furniture` y `add_task_area` colocan mobiliario y áreas de tarea en una sala;
+  `add_furniture` y `add_task_area` colocan mobiliario y áreas de tarea en una sala,
+  `add_observer` un observador cuyo deslumbramiento se evalúa (UGR);
   `report --kind lighting` lista las salas y `export --format lighting_report_pdf`
   escribe una página por sala con el mapa; `export --format lighting_stf` y
   `--format lighting_ifc` escriben las salas y sus luminarias para DIALux y Relux

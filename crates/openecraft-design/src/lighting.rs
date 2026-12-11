@@ -33,6 +33,7 @@ pub use crate::model::lighting::RoomLighting;
 pub mod arrange;
 pub mod direct;
 pub mod furniture;
+pub mod glare;
 pub mod grid;
 pub mod handover;
 pub mod indirect;
@@ -117,7 +118,13 @@ pub fn target(l: &RoomLighting) -> Option<Target> {
     let of_use = use_of(&l.usage);
     let lux = if l.required > 0.0 { l.required } else { of_use.map_or(0.0, |u| u.lux) };
     let uniformity = if l.uniformity > 0.0 { l.uniformity } else { of_use.map_or(0.0, |u| u.uniformity) };
-    (lux > 0.0).then_some(Target { lux, uniformity, ugr: of_use.map_or(0.0, |u| u.ugr) })
+    (lux > 0.0).then_some(Target { lux, uniformity, ugr: glare_limit(l) })
+}
+
+/// The largest glare rating (UGR) a room allows: its typed limit, else that of its use;
+/// 0: none.
+pub fn glare_limit(l: &RoomLighting) -> f32 {
+    if l.glare > 0.0 { l.glare } else { use_of(&l.usage).map_or(0.0, |u| u.ugr) }
 }
 
 /// Checks the values of a room's lighting before they are kept.
@@ -127,6 +134,9 @@ pub fn check_room(e: &Enclosure, l: &RoomLighting) -> Result<(), String> {
     }
     if l.required < 0.0 || !(0.0..=1.0).contains(&l.uniformity) {
         return Err(tr("The required illuminance cannot be negative, the uniformity lies between 0 and 1").to_string());
+    }
+    if l.glare != 0.0 && !(10.0..=40.0).contains(&l.glare) {
+        return Err(tr("A limit of the glare rating lies between 10 and 40; 0 takes that of the use").to_string());
     }
     if [l.ceiling, l.walls, l.floor].iter().any(|r| !(0.0..=1.0).contains(r)) {
         return Err(tr("A reflectance lies between 0 and 1").to_string());
@@ -357,6 +367,9 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         }
         for (i, t) in e.task_areas.iter().enumerate().filter(|(_, t)| !panel::inside_outline(&outline, [t.x, t.z])) {
             out.push(crate::issue!(Severity::Warning, None, "Room {}: the task area {} lies outside the floor plan of the room", e.name, furniture::task_name(t, i)));
+        }
+        for (i, o) in e.observers.iter().enumerate().filter(|(_, o)| !panel::inside_outline(&outline, [o.x, o.z])) {
+            out.push(crate::issue!(Severity::Warning, None, "Room {}: the observer {} stands outside the floor plan of the room", e.name, glare::observer_name(o, i)));
         }
         let mut named: Vec<&str> = Vec::new();
         for light in lights {

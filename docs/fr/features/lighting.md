@@ -28,6 +28,9 @@ Rien n'est dessiné une seconde fois.
   du plan ([mobilier et zones de travail](#mobilier-et-zones-de-travail)).
 - **Zones de travail** : des rectangles à une hauteur où la lumière est calculée en
   des points propres et doit atteindre ce qui s'y fait.
+- **Éblouissement** : le taux d'éblouissement unifié (UGR) des luminaires, aux yeux
+  des observateurs d'une salle ou à des places supposées
+  ([éblouissement](#éblouissement)).
 - **Résultat** : l'éclairement à maintenir en moyenne, au point le plus sombre et au
   point le plus clair, l'uniformité (point le plus sombre sur la moyenne), l'éclairement
   des murs et du plafond, le flux lumineux, la puissance et la puissance par surface.
@@ -59,10 +62,14 @@ d'articles. Les luminaires génériques du catalogue en ont une.
 | *Zone de bord* | Bande le long des murs qui ne fait pas partie du plan utile | 500 mm |
 | Facteurs de réflexion | Du plafond, des murs et du sol | 0,7, 0,5, 0,2 |
 | *Facteur de maintenance* | La part de la lumière qui reste avec des lampes vieillies et des surfaces sales | 0,8 |
+| *Limite de l'indice d'éblouissement* | Indice d'éblouissement (UGR) maximal admis, 10 à 40 | Celle de l'usage |
 
 Les valeurs des usages sont celles couramment publiées d'après EN 12464-1 pour les
 lieux de travail (un bureau 500 lx avec une uniformité de 0,6, un couloir 100 lx avec
 0,4) et des valeurs indicatives usuelles pour les logements.
+
+Les usages des lieux de travail nomment aussi l'indice d'éblouissement maximal admis
+(un bureau UGR 19, un couloir UGR 28).
 
 ## Mobilier et zones de travail
 
@@ -100,6 +107,42 @@ uniformité de 0,4.
 Un clic sur ce qui est choisi choisit ce qui se trouve dessous : le bureau sous sa zone
 de travail. *Supprimer* retire de sa salle le meuble ou la zone de travail choisis.
 
+## Éblouissement
+
+L'éblouissement des luminaires est évalué par le taux d'éblouissement unifié (UGR,
+CIE 117) : la luminance de chaque luminaire tel qu'un observateur le voit, sa taille
+dans le champ de vision et son écart par rapport à la ligne de visée (indice de
+position de Guth), face à la luminance du fond que la lumière réfléchie de la salle
+donne aux yeux.
+
+*Éclairage › Observateur* place un observateur dans la salle choisie : un emplacement,
+la hauteur des yeux (1200 mm assis, 1700 mm debout) et la direction du regard, réglés
+dans *Données d'éclairage* et glissés dans la vue d'éclairage, qui écrit l'indice sous
+chaque observateur. Une salle sans observateurs est évaluée à des places supposées :
+sur une grille de 1,5 m, assis, regardant le long des deux axes de la salle.
+*Éclairage › Éblouissement* les affiche, chacune regardant dans la direction où les
+luminaires éblouissent le plus. L'indice d'une salle est celui de sa plus mauvaise
+place ; il doit respecter la limite de l'usage, ou la *Limite de l'indice
+d'éblouissement* saisie pour la salle.
+
+| Quoi | Comment cela compte |
+| --- | --- |
+| Luminance d'un luminaire | Son intensité vers les yeux divisée par la surface lumineuse vue de là, à l'état neuf : sans le facteur de maintenance |
+| Un luminaire long ou proche | Partie par partie |
+| Un luminaire derrière du mobilier ou un mur | Pas du tout |
+| Champ de vision | Les luminaires devant et au-dessus des yeux, aussi loin sur le côté et vers le haut que va l'indice de position |
+| Fond | La lumière que les surfaces réfléchissent vers les yeux, dans la direction du regard |
+
+| Une salle n'est pas évaluée quand | Pourquoi |
+| --- | --- |
+| Un luminaire n'a pas de distribution lumineuse ou pas de surface lumineuse : calculé d'après son flux lumineux, resté sombre, ou sur un mur | Sa luminance n'est pas connue |
+| Une surface lumineuse est inférieure à 0,005 m² ou supérieure à 1,5 m² | L'indice n'est pas prévu pour de telles sources |
+| Un luminaire envoie moins d'un dixième de sa lumière vers le bas | La lumière par le plafond n'est pas évaluée ainsi |
+| Aucune lumière n'est réfléchie vers les yeux | Il n'y a pas de fond auquel comparer les luminaires |
+
+L'indice est une aide à la planification comme l'éclairement : calculé pour les
+emplacements et les directions donnés, non tiré du tableau d'un fabricant.
+
 ## L'espace de travail Éclairage
 
 *Outils › Éclairage* ouvre l'espace de travail *Éclairage* avec son onglet
@@ -116,6 +159,10 @@ de travail. *Supprimer* retire de sa salle le meuble ou la zone de travail chois
   choisissent et se font glisser comme les luminaires ; une zone de travail affiche son
   éclairement moyen, et *Résultats d'éclairage* liste les zones de travail sous leurs
   salles.
+- Les observateurs sont dessinés sur le plan avec la direction de leur regard et leur
+  indice d'éblouissement, et en 3D à la hauteur de leurs yeux ; *Résultats d'éclairage*
+  a l'indice de chaque salle dans la colonne *UGR* et liste les observateurs sous
+  leurs salles.
 
 Les salles sont calculées en arrière-plan dès qu'elles changent.
 
@@ -154,6 +201,11 @@ Le rapport liste les zones de travail d'une salle sous celle-ci. La feuille d'un
 les présente avec ce qu'elles demandent, ce qu'elles reçoivent, la moyenne de la bande
 autour d'elles et si elles l'atteignent.
 
+Le rapport a l'indice d'éblouissement de chaque salle dans la colonne *UGR* ; une salle
+au-dessus de sa limite n'atteint pas ce qu'elle demande. La feuille d'une salle nomme
+l'indice et sa limite, montre les observateurs avec le leur et dit quand la salle est
+évaluée à des places supposées ou pourquoi elle n'est pas évaluée.
+
 ## Contrôle
 
 Le contrôle *Éclairage : salles et luminaires* du contrôle du projet nomme, dès qu'une
@@ -164,6 +216,8 @@ sombres.
 
 Le contrôle nomme aussi le mobilier et les zones de travail dont le centre se trouve
 hors du plan de leur salle.
+
+Le contrôle nomme aussi les observateurs qui se trouvent hors du plan de leur salle.
 
 ## Ligne de commande
 
@@ -179,6 +233,7 @@ openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LE
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
+openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -196,6 +251,11 @@ salle, le modifient et le retirent, `add_task_area`, `set_task_area` et
 `delete_task_area` font de même pour les zones de travail, et `calculate_lighting`
 donne les valeurs de chaque zone de travail.
 
+`add_observer`, `set_observer` et `delete_observer` placent des observateurs dans une
+salle, les modifient et les retirent, `set_room_lighting` avec `--ugr_limit` fixe la
+limite de la salle, et `calculate_lighting` donne l'indice d'éblouissement de la salle
+avec sa limite, sa plus mauvaise place et chaque observateur.
+
 ## L'exemple
 
 Le projet d'exemple *19 · Éclairage de bureaux* (`office_lighting`) a un bureau
@@ -207,3 +267,7 @@ rapport des salles comme pages.
 Le bureau est meublé de deux blocs de bureaux et d'une étagère, la salle de réunion de
 sa table ; chaque bureau et la table sont une zone de travail qui atteint ce que sa
 salle demande.
+
+À chaque bureau du bureau paysager est assis un observateur qui regarde par-dessus.
+Les panneaux ont un diffuseur à prismes contre l'éblouissement : l'indice reste sous
+UGR 19, aux observateurs du bureau et aux places supposées de la salle de réunion.

@@ -30,6 +30,7 @@
 7 · Revisions, review and change requests	7 · Revisionen, Prüfung und Änderungsanträge	7 · Révisions, revue et demandes de modification	7 · Revisiones, revisión y solicitudes de cambio
 8 · Control cabinets in a line-up	8 · Schaltschränke in einer Anreihung	8 · Armoires électriques juxtaposées	8 · Armarios eléctricos en batería
 9 · Electrical room	9 · Elektroraum	9 · Local électrique	9 · Sala eléctrica
+< 10	< 10	< 10	< 10
 A building keeps at least one level	Ein Gebäude behält mindestens eine Ebene	Un bâtiment garde au moins un niveau	Un edificio conserva al menos un nivel
 A building needs a name	Ein Gebäude braucht einen Namen	Un bâtiment a besoin d'un nom	Un edificio necesita un nombre
 A compressed stream of the PDF file is damaged	Ein komprimierter Datenstrom der PDF-Datei ist beschädigt	Un flux compressé du fichier PDF est endommagé	Un flujo comprimido del archivo PDF está dañado
@@ -47,6 +48,7 @@ A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	
 A let line is a variable, not an element	Eine let-Zeile ist eine Variable, kein Element	Une ligne let est une variable, pas un élément	Una línea let es una variable, no un elemento
 A letter code has the letters A to Z only: {}	Ein Kennbuchstabe besteht nur aus den Buchstaben A bis Z: {}	Un code lettre ne contient que les lettres A à Z : {}	Un código de letras solo tiene las letras de la A a la Z: {}
 A level is at least {} mm high	Eine Ebene ist mindestens {} mm hoch	Un niveau a au moins {} mm de haut	Un nivel tiene al menos {} mm de altura
+A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ein Grenzwert der Blendungsbewertung liegt zwischen 10 und 40; 0 nimmt den der Nutzung	Une limite de l'indice d'éblouissement se situe entre 10 et 40 ; 0 prend celle de l'usage	Un límite del índice de deslumbramiento está entre 10 y 40; 0 toma el del uso
 A link joins building entries of two different rooms	Eine Verbindung verbindet Gebäudeeinführungen zweier verschiedener Räume	Une liaison relie les entrées de bâtiment de deux pièces différentes	Un enlace une entradas de edificio de dos salas distintas
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
 A luminaire turns in steps of 90°	Eine Leuchte dreht sich in Schritten von 90°	Un luminaire tourne par pas de 90°	Una luminaria gira en pasos de 90°
@@ -133,6 +135,7 @@ An address expected instead of {}	Statt {} wird eine Adresse erwartet	Une adress
 An enclosure or panel item shows a tag other than the name of its device	Ein Gehäuse oder Aufbauelement zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Une enveloppe ou un élément d'implantation affiche un repère autre que le nom de son appareil	Una envolvente o un elemento de montaje muestra una designación distinta del nombre de su aparato
 An image of the PDF file cannot be read: {}	Ein Bild der PDF-Datei kann nicht gelesen werden: {}	Une image du fichier PDF ne peut pas être lue : {}	No se puede leer una imagen del archivo PDF: {}
 An image of the PDF file has no size or is too large	Ein Bild der PDF-Datei hat keine Größe oder ist zu groß	Une image du fichier PDF n'a pas de taille ou est trop grande	Una imagen del archivo PDF no tiene tamaño o es demasiado grande
+An observer has to stand in the floor plan of {}	Ein Beobachter muss im Grundriss von {} stehen	Un observateur doit se trouver dans le plan de {}	Un observador debe estar en la planta de {}
 An option cannot hide all pages	Eine Option kann nicht alle Seiten ausblenden	Une option ne peut pas masquer toutes les pages	Una opción no puede ocultar todas las páginas
 Analog input module	Analogeingabebaugruppe	Module d'entrées analogiques	Módulo de entradas analógicas
 Analog output module	Analogausgabebaugruppe	Module de sorties analogiques	Módulo de salidas analógicas
@@ -891,6 +894,13 @@ Generic function	Allgemeine Funktion	Fonction générique	Función genérica
 Generic parts where the chosen manufacturer has none: {}	Generische Artikel, wo der gewählte Hersteller keinen hat: {}	Articles génériques là où le fabricant choisi n'en a pas : {}	Artículos genéricos donde el fabricante elegido no tiene ninguno: {}
 Geometry	Geometrie	Géométrie	Geometría
 Give the property to compare	Die zu vergleichende Eigenschaft angeben	Indiquez la propriété à comparer	Indique la propiedad que se va a comparar
+Glare is not rated: a luminaire has a luminous area above 1.5 m², larger than the rating is made for	Die Blendung wird nicht bewertet: Eine Leuchte hat eine leuchtende Fläche über 1,5 m², größer als die, für die die Bewertung gedacht ist	L'éblouissement n'est pas évalué : un luminaire a une surface lumineuse supérieure à 1,5 m², plus grande que celles pour lesquelles l'indice est prévu	El deslumbramiento no se evalúa: una luminaria tiene una superficie luminosa superior a 1,5 m², mayor que aquellas para las que está pensado el índice
+Glare is not rated: a luminaire has a luminous area below 0.005 m², smaller than the rating is made for	Die Blendung wird nicht bewertet: Eine Leuchte hat eine leuchtende Fläche unter 0,005 m², kleiner als die, für die die Bewertung gedacht ist	L'éblouissement n'est pas évalué : un luminaire a une surface lumineuse inférieure à 0,005 m², plus petite que celles pour lesquelles l'indice est prévu	El deslumbramiento no se evalúa: una luminaria tiene una superficie luminosa inferior a 0,005 m², menor que aquellas para las que está pensado el índice
+Glare is not rated: a luminaire lights the room by way of the ceiling	Die Blendung wird nicht bewertet: Eine Leuchte beleuchtet den Raum über die Decke	L'éblouissement n'est pas évalué : un luminaire éclaire la salle par le plafond	El deslumbramiento no se evalúa: una luminaria ilumina la sala a través del techo
+Glare is not rated: no light is reflected to the eyes	Die Blendung wird nicht bewertet: Zu den Augen wird kein Licht reflektiert	L'éblouissement n'est pas évalué : aucune lumière n'est réfléchie vers les yeux	El deslumbramiento no se evalúa: no se refleja luz hacia los ojos
+Glare is not rated: no luminaire shines in the room	Die Blendung wird nicht bewertet: Im Raum leuchtet keine Leuchte	L'éblouissement n'est pas évalué : aucun luminaire n'éclaire dans la salle	El deslumbramiento no se evalúa: ninguna luminaria ilumina en la sala
+Glare is not rated: the light distribution or the luminous area of a luminaire is not known	Die Blendung wird nicht bewertet: Die Lichtverteilung oder die leuchtende Fläche einer Leuchte ist nicht bekannt	L'éblouissement n'est pas évalué : la distribution lumineuse ou la surface lumineuse d'un luminaire n'est pas connue	El deslumbramiento no se evalúa: no se conoce la distribución luminosa o la superficie luminosa de una luminaria
+Glare is not rated: there is no place for a seat in the room	Die Blendung wird nicht bewertet: Im Raum ist kein Platz für einen Sitzplatz	L'éblouissement n'est pas évalué : il n'y a pas de place pour un siège dans la salle	El deslumbramiento no se evalúa: no hay sitio para un asiento en la sala
 Gram	Gramm	Gramme	Gramo
 Graphic (no electrical function)	Grafik (ohne elektrische Funktion)	Graphique (sans fonction électrique)	Gráfico (sin función eléctrica)
 Graphics A4 portrait	Grafik A4 hoch	Graphique A4 portrait	Gráfico A4 vertical
@@ -1502,6 +1512,7 @@ Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
 Object {} is protected: remove its protection to change or delete it	Objekt {} ist geschützt: Heben Sie den Schutz auf, um es zu ändern oder zu löschen	L'objet {} est protégé : retirez sa protection pour le modifier ou le supprimer	El objeto {} está protegido: quite su protección para cambiarlo o borrarlo
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekte werden nur auf eine Schaltplan-, Übersichts- oder Grafikseite kopiert; Seite {} ist keine davon	Les objets ne sont copiés que sur une page de schéma, de vue d'ensemble ou graphique ; la page {} n'en est pas une	Los objetos solo se copian en una página de esquema, de vista general o gráfica; la página {} no es ninguna de ellas
+Observer {}	Beobachter {}	Observateur {}	Observador {}
 Office	Büro	Bureau	Oficina
 Ohm	Ohm	Ohm	Ohmio
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
@@ -1987,6 +1998,7 @@ Room {} stands outside the plot boundary	Raum {} steht außerhalb der Grundstüc
 Room {} would need more than {} luminaires {} for {} lx	Raum {} würde mehr als {} Leuchten {} für {} lx benötigen	La salle {} aurait besoin de plus de {} luminaires {} pour {} lx	La sala {} necesitaría más de {} luminarias {} para {} lx
 Room {}: luminaire {} lies outside the floor plan of the room	Raum {}: Leuchte {} liegt außerhalb des Grundrisses des Raums	Salle {} : le luminaire {} se trouve hors du plan de la salle	Sala {}: la luminaria {} está fuera de la planta de la sala
 Room {}: the furniture {} lies outside the floor plan of the room	Raum {}: das Möbelstück {} liegt außerhalb des Grundrisses des Raums	Salle {} : le meuble {} se trouve hors du plan de la salle	Sala {}: el mueble {} está fuera de la planta de la sala
+Room {}: the observer {} stands outside the floor plan of the room	Raum {}: der Beobachter {} steht außerhalb des Grundrisses des Raums	Salle {} : l'observateur {} se trouve hors du plan de la salle	Sala {}: el observador {} está fuera de la planta de la sala
 Room {}: the roof comes down to its floor; part of the room lies outside the building	Raum {}: das Dach reicht bis auf seinen Boden; ein Teil des Raums liegt außerhalb des Gebäudes	Salle {} : le toit descend jusqu'à son sol ; une partie de la salle est hors du bâtiment	Sala {}: la cubierta llega hasta su suelo; parte de la sala queda fuera del edificio
 Room {}: the task area {} lies outside the floor plan of the room	Raum {}: der Bereich der Sehaufgabe {} liegt außerhalb des Grundrisses des Raums	Salle {} : la zone de travail {} se trouve hors du plan de la salle	Sala {}: el área de tarea {} está fuera de la planta de la sala
 Room {}: the use {} is not in the table of the lighting requirements	Raum {}: die Nutzung {} steht nicht in der Tabelle der Beleuchtungsanforderungen	Salle {} : l'usage {} ne figure pas dans le tableau des exigences d'éclairage	Sala {}: el uso {} no está en la tabla de requisitos de iluminación
@@ -2393,6 +2405,7 @@ The edit would change the released pages {}: start the next revision to change t
 The embedded copy of the reference drawing is damaged	Die eingebettete Kopie der Referenzzeichnung ist beschädigt	La copie incorporée du dessin de référence est endommagée	La copia incrustada del dibujo de referencia está dañada
 The embedded document {} is damaged	Das eingebettete Dokument {} ist beschädigt	Le document intégré {} est endommagé	El documento incrustado {} está dañado
 The export holds no schematic pages	Der Export enthält keine Stromlaufplanseiten	L'export ne contient aucune page de schéma	La exportación no contiene páginas de esquema
+The eyes of an observer are at least 300 mm above the floor and below the ceiling at {} mm	Die Augen eines Beobachters liegen mindestens 300 mm über dem Boden und unter der Decke bei {} mm	Les yeux d'un observateur sont à au moins 300 mm au-dessus du sol et sous le plafond à {} mm	Los ojos de un observador están al menos a 300 mm sobre el suelo y por debajo del techo a {} mm
 The file has no column {}	Die Datei hat keine Spalte {}	Le fichier n'a pas de colonne {}	El archivo no tiene la columna {}
 The file is damaged or not a project of Elektroplanung	Die Datei ist beschädigt oder kein Projekt von Elektroplanung	Le fichier est endommagé ou n'est pas un projet d'Elektroplanung	El archivo está dañado o no es un proyecto de Elektroplanung
 The file is empty	Die Datei ist leer	Le fichier est vide	El archivo está vacío
@@ -2641,6 +2654,7 @@ Type of the part (%)	Typ des Artikels (%)	Type de l'article (%)	Tipo de la pieza
 U max (V)	U max (V)	U max (V)	U máx. (V)
 U mean (V)	U mittel (V)	U moy. (V)	U media (V)
 U min (V)	U min (V)	U min (V)	U mín. (V)
+UGR {} at assumed seats	UGR {} an angenommenen Sitzplätzen	UGR {} à des places supposées	UGR {} en asientos supuestos
 UL listed	UL-gelistet	Homologué UL	Certificado UL
 UV resistant	UV-beständig	Résistant aux UV	Resistente a los rayos UV
 Unbalance {} %	Unsymmetrie {} %	Déséquilibre {} %	Desequilibrio {} %
@@ -3045,6 +3059,9 @@ yellow	gelb	jaune	amarillo
 {} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)	{} Arten von Datensätzen oder Zeichnungen auf den Stromlaufplanseiten konnten nicht gelesen werden (fehlende Zeichnungen, unbekannte Datensätze)	{} types d'enregistrements ou de dessins sur les pages de schéma n'ont pas pu être lus (dessins manquants, enregistrements inconnus)	{} tipos de registros o dibujos de las páginas de esquema no se pudieron leer (dibujos que faltan, registros desconocidos)
 {} lies on the common edge of the regions {} and {}, which give it different values	{} liegt auf der gemeinsamen Kante der Regionen {} und {}, die ihm verschiedene Werte geben	{} se trouve sur le bord commun des régions {} et {}, qui lui donnent des valeurs différentes	{} está en el borde común de las regiones {} y {}, que le dan valores distintos
 {} lies outside page {}	{} liegt außerhalb von Seite {}	{} se trouve hors de la page {}	{} está fuera de la página {}
+{} lx, UGR at most {}	{} lx, UGR höchstens {}	{} lx, UGR au plus {}	{} lx, UGR como máximo {}
+{} lx, uniformity {}, UGR at most {}	{} lx, Gleichmäßigkeit {}, UGR höchstens {}	{} lx, uniformité {}, UGR au plus {}	{} lx, uniformidad {}, UGR como máximo {}
+{} lx, uniformity {}, UGR {}	{} lx, Gleichmäßigkeit {}, UGR {}	{} lx, uniformité {}, UGR {}	{} lx, uniformidad {}, UGR {}
 {} meter places but {} selective main circuit breakers ({})	{} Zählerplätze, aber {} selektive Hauptleitungsschutzschalter ({})	{} emplacements de compteur mais {} disjoncteurs de branchement sélectifs ({})	{} puestos de contador pero {} interruptores selectivos de acometida ({})
 {} meter places need a main switch after the meter, there are {} ({})	{} Zählerplätze brauchen einen Hauptschalter nach dem Zähler, es gibt {} ({})	{} emplacements de compteur exigent un interrupteur principal après le compteur, il y en a {} ({})	{} puestos de contador necesitan un interruptor principal después del contador, hay {} ({})
 {} min {} s	{} min {} s	{} min {} s	{} min {} s

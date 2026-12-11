@@ -72,3 +72,17 @@
   the sheet of a room list the task areas with what they ask for and reach. From the
   command line: `add_furniture`, `set_furniture`, `delete_furniture`, `add_task_area`,
   `set_task_area`, `delete_task_area`. The example *Office lighting* is furnished.
+- **Lighting, glare:** the lighting calculation rates the glare of the luminaires with the
+  unified glare rating (UGR): at observers (*Lighting › Observer*: a place, the height of
+  the eyes, a direction of view) or, in a room without any, at assumed seats on a grid,
+  which *Lighting › Glare* shows. The rating of a room is that of its worst seat and has
+  to keep to the limit of its use (an office 19, a corridor 28) or to a limit typed for
+  the room; a room above it does not reach what it asks for. Luminaires hidden by
+  furniture do not glare; a room whose luminaires have no light distribution or a
+  luminous area outside 0.005 to 1.5 m², or that is lit by way of the ceiling, is named
+  as not rated. The lighting view draws the observers with their rating, *Lighting
+  data*, *Lighting results*, the report (column *UGR*) and the sheet of a room have it.
+  From the command line: `add_observer`, `set_observer`, `delete_observer`,
+  `set_room_lighting --ugr_limit`, and `calculate_lighting` gives the rating. The
+  panels of the example *Office lighting* got a low-glare cover, an observer sits at
+  every desk, and its meeting room does with four panels.

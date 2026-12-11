@@ -428,3 +428,46 @@ fn the_delete_key_asks_to_delete_the_furniture_or_task_area_picked() {
         ui.keys_active = true;
     }
 }
+
+#[test]
+fn an_observer_is_picked_dragged_deleted_and_shown_in_3d() {
+    use lighting::glare;
+    let (mut prj, ri, desk, task) = furnished();
+    let id = prj.layout.enclosures[ri].id;
+    // An observer in the middle of the desk: on top of its task area and of the desk.
+    let who = glare::add_observer(&mut prj, ri, Some([1000.0, 1000.0])).unwrap();
+    let ctx = egui::Context::default();
+    let mut ui = LightingUi::default();
+    frame(&mut ui, &ctx, &prj, vec![]);
+    let on = screen(&ui, &prj, ri, [1000.0, 1000.0]);
+    for want in [Picked::Observer(id, who), Picked::TaskArea(id, task), Picked::Furniture(id, desk), Picked::Observer(id, who)] {
+        click(&mut ui, &ctx, &prj, on);
+        assert_eq!(ui.picked, Some(want));
+    }
+    assert_eq!((ui.picked.map(Picked::room), ui.picked.and_then(Picked::thing)), (Some(id), Some(who)));
+    // Dragged it asks to be moved; a little beside its mark it is still taken.
+    let to = screen(&ui, &prj, ri, [2500.0, 2200.0]);
+    let asked = drag(&mut ui, &ctx, &prj, on + vec2(3.0, 2.0), to + vec2(3.0, 2.0));
+    assert_eq!(asked.len(), 1, "{asked:?}");
+    let Action::MoveObserver { id: moved, x, z } = asked[0] else { panic!("{asked:?}") };
+    assert!(moved == who && (x - 2500.0).abs() < 1.0 && (z - 2200.0).abs() < 1.0, "{x} {z}");
+    // The key of Delete asks to delete it, from above and in 3D.
+    let key = || vec![Event::Key { key: egui::Key::Delete, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE }];
+    assert_eq!(frame(&mut ui, &ctx, &prj, key()), Some(Action::Delete));
+    ui.set_space(true);
+    frame(&mut ui, &ctx, &prj, vec![]);
+    assert_eq!(frame(&mut ui, &ctx, &prj, key()), Some(Action::Delete));
+    // In 3D it stands with its eyes at their height: a click there picks it.
+    let seen = ui.camera.seen(SCREEN).unwrap();
+    let pose = panel::site_poses(&prj)[ri];
+    let floor = seen.at(pose.apply([3500.0, 0.0, 2500.0])).unwrap();
+    click(&mut ui, &ctx, &prj, floor);
+    assert_eq!(ui.picked, Some(Picked::Room(id)));
+    let eyes = seen.at(pose.apply([1000.0, 1200.0, 1000.0])).unwrap();
+    click(&mut ui, &ctx, &prj, eyes);
+    assert_eq!(ui.picked, Some(Picked::Observer(id, who)));
+    // Gone it is not picked any more.
+    glare::remove_observer(&mut prj, ri, who).unwrap();
+    ui.settle(&prj);
+    assert_eq!(ui.picked, None);
+}

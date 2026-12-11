@@ -16,6 +16,9 @@ pub struct RoomLighting {
     /// Required uniformity (smallest over average illuminance); 0: that of the use.
     #[serde(skip_serializing_if = "is_zero")]
     pub uniformity: f32,
+    /// Largest glare rating (UGR) allowed; 0: that of the use.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub glare: f32,
     /// Height of the working plane above the floor, mm.
     pub plane: f32,
     /// Strip along the walls that is no part of the working plane, mm.
@@ -38,7 +41,7 @@ fn is_zero(v: &f32) -> bool {
 
 impl Default for RoomLighting {
     fn default() -> Self {
-        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0 }
+        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0 }
     }
 }
 
@@ -113,5 +116,28 @@ pub struct TaskArea {
 impl Default for TaskArea {
     fn default() -> Self {
         TaskArea { id: 0, name: String::new(), x: 0.0, z: 0.0, angle: 0.0, width: 1600.0, depth: 800.0, height: 750.0, usage: String::new(), required: 0.0, uniformity: 0.0 }
+    }
+}
+
+/// Someone in a room whose glare is rated: where the eyes are and where they look.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Observer {
+    pub id: u64,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub name: String,
+    /// The place in the floor plan of the room, mm.
+    pub x: f32,
+    pub z: f32,
+    /// Height of the eyes above the floor, mm: 1200 seated, 1700 standing.
+    pub eye: f32,
+    /// The direction of view, degrees clockwise on the plan: along x at 0.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub angle: f32,
+}
+
+impl Default for Observer {
+    fn default() -> Self {
+        Observer { id: 0, name: String::new(), x: 0.0, z: 0.0, eye: 1200.0, angle: 0.0 }
     }
 }

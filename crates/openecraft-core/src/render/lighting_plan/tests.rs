@@ -90,7 +90,7 @@ fn the_extent_takes_the_walls_in() {
 #[test]
 fn the_map_lies_inside_the_room_in_the_colours_of_its_values() {
     let (prj, ri, _) = project();
-    let rec = drawn(&prj, ri, Show { colours: true, isolines: false, values: false }, true, None);
+    let rec = drawn(&prj, ri, Show { colours: true, isolines: false, values: false, glare: false }, true, None);
     let boxes = coloured(&rec);
     assert!(!boxes.is_empty());
     // 1 : 100 from (10, 10) plus the wall: the working plane lies 0.5 m inside the walls.
@@ -122,7 +122,7 @@ fn the_map_lies_inside_the_room_in_the_colours_of_its_values() {
     let (x, y) = on_plan(between);
     assert_eq!(ink_at(x, y), Some(Ink::Color(want)));
     // Without colours nothing is filled in a colour of the scale.
-    assert!(coloured(&drawn(&prj, ri, Show { colours: false, isolines: true, values: false }, true, None)).is_empty());
+    assert!(coloured(&drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false }, true, None)).is_empty());
 }
 
 #[test]
@@ -131,15 +131,15 @@ fn lines_and_values_are_drawn_when_asked_for() {
     let c = lighting::calculate(&prj, ri).unwrap();
     let limits = isolines::levels(&c);
     assert!(!limits.is_empty());
-    let plain = drawn(&prj, ri, Show { colours: false, isolines: false, values: false }, true, None);
-    let with_lines = drawn(&prj, ri, Show { colours: false, isolines: true, values: false }, true, None);
+    let plain = drawn(&prj, ri, Show { colours: false, isolines: false, values: false, glare: false }, true, None);
+    let with_lines = drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false }, true, None);
     assert!(with_lines.lines.len() > plain.lines.len());
     // Each limit is named once, in its colour without the bands.
     for l in &limits {
         assert_eq!(with_lines.texts.iter().filter(|t| t.1 == format!("{l:.0}")).count(), 1, "{l}");
         assert!(with_lines.lines.iter().any(|x| x.2 == Ink::Color(isolines::colour(*l))));
     }
-    let with_values = drawn(&prj, ri, Show { colours: true, isolines: true, values: true }, true, None);
+    let with_values = drawn(&prj, ri, Show { colours: true, isolines: true, values: true, glare: false }, true, None);
     let numbers: Vec<f64> = with_values.texts.iter().filter_map(|t| t.1.parse().ok()).collect();
     // The points are 4.3 mm apart on the plan: every second one along x has room.
     assert_eq!(numbers.len(), 4 * 5);
@@ -154,7 +154,8 @@ fn the_room_has_its_walls_its_luminaire_and_its_numbers() {
     let rec = drawn(&prj, ri, Show::default(), true, None);
     let c = lighting::calculate(&prj, ri).unwrap();
     assert!(rec.texts.iter().any(|t| t.1 == "+R1" && t.2 == Ink::Text));
-    assert!(rec.texts.iter().any(|t| t.1 == format!("{:.0} lx, uniformity {:.2}", c.average, c.uniformity)));
+    let ugr = glare::written(c.glare.as_ref().unwrap().ugr().unwrap());
+    assert!(rec.texts.iter().any(|t| t.1 == format!("{:.0} lx, uniformity {:.2}, UGR {ugr}", c.average, c.uniformity)), "{:?}", rec.texts);
     // The luminaire in the middle of the room, on paper.
     let t = prj.layout.enclosures[ri].wall() / 100.0;
     let middle = p(10.0 + t + 20.0, 10.0 + t + 15.0);
@@ -245,4 +246,45 @@ fn furniture_and_task_areas_are_drawn_on_the_plan() {
     assert!(has(&earlier, [2500.0, 2300.0], [3500.0, 2300.0], Ink::Selected) && has(&earlier, [200.0, 600.0], [1800.0, 600.0], Ink::Line));
     let picked = drawn(&prj, ri, Show::default(), true, Some(task));
     assert!(has(&picked, [200.0, 600.0], [1800.0, 600.0], Ink::Selected) && has(&picked, [200.0, 600.0], [1800.0, 600.0], Ink::Line), "the task area marked on its desk");
+}
+
+#[test]
+fn observers_and_assumed_seats_show_their_glare() {
+    let (mut prj, ri, _) = project();
+    let c = lighting::calculate(&prj, ri).unwrap();
+    let g = c.glare.as_ref().unwrap();
+    assert!(g.assumed && g.seats.len() >= 4);
+    // The assumed seats are drawn when asked for: a mark each with its rating.
+    let plain = drawn(&prj, ri, Show::default(), true, None);
+    let seats = drawn(&prj, ri, Show { glare: true, ..Show::default() }, true, None);
+    assert_eq!(seats.circles.len(), plain.circles.len() + 2 * g.seats.len());
+    assert_eq!(seats.texts.len(), plain.texts.len() + g.seats.len());
+    let map = plan(&prj, &[ri]);
+    let pose = panel::site_poses(&prj)[ri];
+    for s in &g.seats {
+        let at = map.at(plant(&pose, [s.at[0] * 1000.0, s.at[1] * 1000.0]));
+        assert!(seats.circles.iter().any(|(c, ink)| (c.x - at.x).abs() < 0.01 && (c.y - at.y).abs() < 0.01 && *ink == Ink::Line), "{s:?}");
+        assert!(seats.texts.iter().any(|t| t.1 == glare::written(s.ugr) && (t.0.x - at.x).abs() < 0.01 && t.0.y > at.y));
+    }
+    // An earlier result shows none of them.
+    assert_eq!(drawn(&prj, ri, Show { glare: true, ..Show::default() }, false, None).circles.len(), plain.circles.len());
+
+    // An observer is drawn always, with its rating and a tip the way it looks (along z).
+    let id = glare::add_observer(&mut prj, ri, Some([1000.0, 1000.0])).unwrap();
+    glare::set_observer(&mut prj, ri, id, |o| o.angle = 90.0).unwrap();
+    let c = lighting::calculate(&prj, ri).unwrap();
+    let rated = glare::written(c.glare.as_ref().unwrap().of(id).unwrap().ugr);
+    let at = map.at(plant(&pose, [1000.0, 1000.0]));
+    for show in [Show::default(), Show { glare: true, ..Show::default() }] {
+        let rec = drawn(&prj, ri, show, true, None);
+        assert_eq!(rec.circles.len(), plain.circles.len() + 2, "no assumed seats beside an observer");
+        assert!(rec.texts.iter().any(|t| t.1 == format!("UGR {rated}") && t.0.y > at.y));
+        let tip = rec.fills.iter().find(|f| f.0 == Ink::Line && f.1.len() == 3).expect("its tip");
+        assert!(tip.1.iter().all(|q| q.y > at.y) && tip.1.iter().any(|q| (q.x - at.x).abs() < 0.01 && (q.y - at.y - OBSERVER * 2.4).abs() < 0.01), "{tip:?}");
+    }
+    // Picked it is drawn as the selection; while the room is calculated without its rating.
+    let picked = drawn(&prj, ri, Show::default(), true, Some(id));
+    assert!(picked.circles.iter().any(|(c, ink)| (c.x - at.x).abs() < 0.01 && (c.y - at.y).abs() < 0.01 && *ink == Ink::Selected));
+    let earlier = drawn(&prj, ri, Show::default(), false, None);
+    assert!(earlier.circles.len() == plain.circles.len() + 2 && !earlier.texts.iter().any(|t| t.1.starts_with("UGR")));
 }

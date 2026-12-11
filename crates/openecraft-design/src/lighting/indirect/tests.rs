@@ -199,6 +199,16 @@ fn a_room_lit_evenly_reflects_evenly() {
     scene.plane = 0.0;
     let floor = even.at_points(&scene, &grid(&scene), NOBODY);
     assert!(grid(&scene).points().iter().all(|&i| close(floor[i], 100.0, 0.01)));
+    // And so it does to eyes anywhere in it, whichever way they look.
+    let ways = [[1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.6, 0.8, 0.0], [0.0, 0.0, 1.0], [0.0, 0.6, -0.8]];
+    for p in [[2.0, 2.0, 1.2], [0.5, 3.4, 1.7], [3.0, 1.0, 3.5]] {
+        let seen = even.facing(&scene, p, &ways);
+        assert!(seen.len() == 5 && seen.iter().all(|e| close(*e, 100.0, 0.01)), "{p:?}: {seen:?}");
+    }
+    // Up is what a point of a plane gets there.
+    let at = [1.3, 2.2, 1.0];
+    assert!(close(r.facing(&scene, at, &[UP])[0], r.at(&scene, &[at], NOBODY)[0], 1e-9));
+    assert!(r.facing(&scene, at, &[]).is_empty());
 }
 
 #[test]
@@ -360,9 +370,14 @@ fn how_long_a_furnished_room_takes() {
     for boxes in [0usize, 50] {
         scene.solids = (0..boxes).map(|i| Solid::at([1.5 + 1.9 * (i % 10) as f64, 1.0 + 2.0 * (i / 10) as f64], [1.0, 0.0], [1.6, 0.8], 0.0, 0.75, 0.5)).collect();
         scene.tasks = scene.solids.iter().enumerate().map(|(i, s)| Task { id: i as u64 + 1, name: String::new(), centre: [s.origin[0] + 0.8, s.origin[1] + 0.4], along: [1.0, 0.0], size: [1.6, 0.8], height: 0.75, target: None }).collect();
-        let start = std::time::Instant::now();
-        let mut partials = Vec::new();
-        let c = crate::lighting::result::calculate_with(&scene, NOBODY, &mut |p| partials.push((start.elapsed(), p.average))).unwrap();
-        println!("{} m² with {boxes} desks: {} patches, {} points, {} task areas, {:?}; partial results {partials:?}, average {:.1} lx", w * d, patches(&scene).len(), c.grid.points().len(), c.tasks.len(), start.elapsed(), c.average);
+        // Points of light are not rated for glare; panels of 0.6 m are, at the assumed seats.
+        for size in [0.0, 0.6] {
+            scene.lights.iter_mut().for_each(|l| l.size = [size; 2]);
+            let start = std::time::Instant::now();
+            let mut partials = Vec::new();
+            let c = crate::lighting::result::calculate_with(&scene, NOBODY, &mut |p| partials.push((start.elapsed(), p.average))).unwrap();
+            let glare = c.glare.as_ref().map(|g| (g.seats.len(), g.ugr(), g.unrated));
+            println!("{} m² with {boxes} desks, luminaires of {size} m: {} patches, {} points, {} task areas, {:?}; glare {glare:?}; partial results {partials:?}, average {:.1} lx", w * d, patches(&scene).len(), c.grid.points().len(), c.tasks.len(), start.elapsed(), c.average);
+        }
     }
 }

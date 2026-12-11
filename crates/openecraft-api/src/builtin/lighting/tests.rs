@@ -269,7 +269,7 @@ fn the_report_lists_the_rooms_and_declares_what_it_reads() {
     let (direct, query) = with_lang(Lang::En, || ((report.run)(prj, &an).unwrap(), an.report(prj, openecraft_core::model::ReportKind::Lighting).unwrap()));
     assert_eq!(*query, direct, "the query gives what the function gives");
     assert_eq!(direct.rows.len(), 1);
-    assert_eq!((direct.rows[0][0].as_str(), direct.rows[0][1].as_str(), direct.rows[0][2].as_str(), direct.rows[0][10].as_str()), ("+R1", "Office", "500 lx, uniformity 0.6", "Not reached"));
+    assert_eq!((direct.rows[0][0].as_str(), direct.rows[0][1].as_str(), direct.rows[0][2].as_str(), direct.rows[0][11].as_str()), ("+R1", "Office", "500 lx, uniformity 0.6, UGR at most 19", "Not reached"));
     // The export of the sheets is offered with it.
     let e = s.plugins.exporter("lighting_report").unwrap();
     let svg = with_lang(Lang::En, || (e.run)(prj, &an, &Args(json!({ "room": "+R1" }).as_object().unwrap())).map(|x| x.text().unwrap())).unwrap();
@@ -278,8 +278,12 @@ fn the_report_lists_the_rooms_and_declares_what_it_reads() {
     run(&mut s, "arrange_luminaires", json!({ "room": "+R1", "part": "GEN.LAMP-CEILING-LED" })).unwrap();
     let prj = s.project().unwrap();
     let table = with_lang(Lang::En, || (s.plugins.report("lighting").unwrap().run)(prj, &Analysis::build(prj)).unwrap());
-    assert_eq!(table.rows[0][10], "Reached");
-    assert!(table.rows[0][6].parse::<usize>().unwrap() > 4);
+    // The field reaches the illuminance; the verdict also holds the glare against its limit.
+    let c = lighting::calculate(prj, 0).unwrap();
+    assert!(c.meets(&lighting::target(&prj.layout.enclosures[0].lighting).unwrap()));
+    assert_eq!(table.rows[0][11], if c.meets_glare() == Some(false) { "Not reached" } else { "Reached" });
+    assert_eq!(table.rows[0][6], glare::written(c.glare.as_ref().unwrap().ugr().unwrap()));
+    assert!(table.rows[0][7].parse::<usize>().unwrap() > 4);
 }
 
 #[test]
@@ -341,4 +345,61 @@ fn furniture_and_task_areas_are_added_changed_calculated_and_deleted() {
     assert!(lighting_issues(&s).iter().all(|(_, m)| !m.contains("furniture")));
     s.project_mut().unwrap().layout.enclosures[0].obstructions[0].x = 9000.0;
     assert!(lighting_issues(&s).iter().any(|(sev, m)| *sev == Severity::Warning && m.contains("furniture") && m.contains("outside")), "{:?}", lighting_issues(&s));
+}
+
+#[test]
+fn observers_are_added_changed_rated_and_deleted() {
+    let (mut s, _) = lit_room();
+    let set = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    assert_eq!((set["ugr_limit"].as_f64(), set["observers"].as_array().map(Vec::len)), (Some(19.0), Some(0)));
+    // Without observers the room is rated at assumed seats.
+    let c = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
+    let g = &c[0]["glare"];
+    assert_eq!((g["assumed_seats"].as_bool(), g["limit"].as_f64(), &g["not_rated"], &g["reason"]), (Some(true), Some(19.0), &Value::Null, &Value::Null), "{g}");
+    assert!(g["seats"].as_u64().unwrap() >= 4 && g["observers"].as_array().unwrap().is_empty(), "{g}");
+    let assumed = g["ugr"].as_f64().unwrap();
+    assert_eq!((g["worst"]["ugr"].as_f64(), g["reached"].as_bool(), &g["worst"]["id"]), (Some(assumed), Some(assumed <= 19.0), &Value::Null), "{g}");
+
+    // An observer who looks at the luminaire from the left wall.
+    let added = run(&mut s, "add_observer", json!({ "room": "+R1", "x": 500, "z": 1500, "name": "Reception" })).unwrap();
+    let id = added["id"].as_u64().unwrap();
+    let o = &added["room"]["observers"][0];
+    assert_eq!((o["id"].as_u64(), o["name"].as_str(), o["x"].as_f64(), o["z"].as_f64(), o["eye"].as_f64(), o["angle"].as_f64()), (Some(id), Some("Reception"), Some(500.0), Some(1500.0), Some(1200.0), Some(0.0)));
+    // What is refused leaves nothing behind.
+    for bad in [json!({ "room": "+R1", "x": 9000, "z": 1500 }), json!({ "room": "+R1", "x": 500 }), json!({ "room": "+R1", "eye": 100 }), json!({ "room": "+R1", "eye": 2800 }), json!({ "room": "+R9" })] {
+        assert!(run(&mut s, "add_observer", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(run(&mut s, "list_lighting", json!({})).unwrap()[0]["observers"].as_array().unwrap().len(), 1);
+    let c = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
+    let g = &c[0]["glare"];
+    let seat = &g["observers"][0];
+    assert_eq!((g["assumed_seats"].as_bool(), g["seats"].as_u64(), g["observers"].as_array().map(Vec::len)), (Some(false), Some(1), Some(1)), "{g}");
+    assert_eq!((seat["id"].as_u64(), seat["name"].as_str(), seat["x"].as_f64(), seat["z"].as_f64(), seat["eye"].as_f64(), seat["angle"].as_f64()), (Some(id), Some("Reception"), Some(500.0), Some(1500.0), Some(1200.0), Some(0.0)), "{seat}");
+    let facing = seat["ugr"].as_f64().unwrap();
+    assert!(facing >= 10.0 && seat["background"].as_f64().unwrap() > 0.0 && g["ugr"].as_f64() == Some(facing) && g["worst"]["id"].as_u64() == Some(id), "{g}");
+
+    // Turned to the wall the observer sees no luminaire: nothing glares. Standing, without a name.
+    let set = run(&mut s, "set_observer", json!({ "id": id, "angle": 540, "eye": 1700, "name": "" })).unwrap();
+    let o = &set["observers"][0];
+    assert_eq!((o["name"].as_str(), o["eye"].as_f64(), o["angle"].as_f64()), (Some("Observer 1"), Some(1700.0), Some(180.0)));
+    let c = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
+    assert_eq!((c[0]["glare"]["ugr"].as_f64(), c[0]["glare"]["reached"].as_bool()), (Some(0.0), Some(true)), "{}", c[0]["glare"]);
+    assert!(run(&mut s, "set_observer", json!({ "id": id, "eye": 2900 })).is_err() && run(&mut s, "set_observer", json!({ "id": id + 1000, "eye": 1200 })).is_err());
+    assert!(run(&mut s, "set_observer", json!({ "id": id, "x": -500, "z": 1500 })).is_err());
+
+    // A limit of the room itself, and what is no limit.
+    let set = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "ugr_limit": 16 })).unwrap();
+    assert_eq!(set["ugr_limit"].as_f64(), Some(16.0));
+    assert!(run(&mut s, "set_room_lighting", json!({ "room": "+R1", "ugr_limit": 5 })).is_err() && run(&mut s, "set_room_lighting", json!({ "room": "+R1", "ugr_limit": 41 })).is_err());
+    assert_eq!(run(&mut s, "set_room_lighting", json!({ "room": "+R1", "ugr_limit": 0 })).unwrap()["ugr_limit"].as_f64(), Some(19.0));
+
+    // An observer left outside a room made smaller: the check says so.
+    assert!(lighting_issues(&s).iter().all(|(_, m)| !m.contains("observer")));
+    s.project_mut().unwrap().layout.enclosures[0].observers[0].x = 9000.0;
+    assert!(lighting_issues(&s).iter().any(|(sev, m)| *sev == Severity::Warning && m.contains("the observer Observer 1 stands outside")), "{:?}", lighting_issues(&s));
+    // Deleted, the room is rated at assumed seats again.
+    let left = run(&mut s, "delete_observer", json!({ "id": id })).unwrap();
+    assert!(left["observers"].as_array().unwrap().is_empty() && run(&mut s, "delete_observer", json!({ "id": id })).is_err());
+    let c = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
+    assert_eq!((c[0]["glare"]["assumed_seats"].as_bool(), c[0]["glare"]["ugr"].as_f64()), (Some(true), Some(assumed)));
 }

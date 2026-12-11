@@ -29,6 +29,9 @@ wird ein zweites Mal gezeichnet.
   ([Möbel und Bereiche der Sehaufgabe](#möbel-und-bereiche-der-sehaufgabe)).
 - **Bereiche der Sehaufgabe**: Rechtecke in einer Höhe, auf denen das Licht an eigenen
   Punkten berechnet wird und erreichen muss, was dort getan wird.
+- **Blendung**: die vereinheitlichte Blendungsbewertung (UGR) der Leuchten, an den
+  Augen der Beobachter eines Raums oder an angenommenen Sitzplätzen
+  ([Blendung](#blendung)).
 - **Ergebnis**: der Wartungswert der Beleuchtungsstärke im Mittel, am dunkelsten und
   am hellsten Punkt, die Gleichmäßigkeit (dunkelster Punkt durch Mittel), die
   Beleuchtungsstärke der Wände und der Decke, der Lichtstrom, die Leistung und die
@@ -61,10 +64,14 @@ Leuchten des Katalogs haben eine.
 | *Randzone* | Streifen entlang der Wände, der nicht zur Nutzebene gehört | 500 mm |
 | Reflexionsgrade | Der Decke, der Wände und des Bodens | 0,7, 0,5, 0,2 |
 | *Wartungsfaktor* | Der Anteil des Lichts, der mit gealterten Lampen und verschmutzten Flächen bleibt | 0,8 |
+| *Grenzwert der Blendungsbewertung* | Größte zulässige Blendungsbewertung (UGR), 10 bis 40 | Der der Nutzung |
 
 Die Werte der Nutzungen sind die für Arbeitsstätten üblicherweise aus EN 12464-1
 veröffentlichten (ein Büro 500 lx mit einer Gleichmäßigkeit von 0,6, ein Korridor
 100 lx mit 0,4) und übliche Richtwerte für Wohnungen.
+
+Die Nutzungen von Arbeitsstätten nennen auch die größte zulässige Blendungsbewertung
+(ein Büro UGR 19, ein Korridor UGR 28).
 
 ## Möbel und Bereiche der Sehaufgabe
 
@@ -103,6 +110,42 @@ Ein Klick auf das Gewählte wählt, was darunter liegt: den Schreibtisch unter s
 Bereich der Sehaufgabe. *Löschen* nimmt das gewählte Möbelstück oder den gewählten
 Bereich der Sehaufgabe aus seinem Raum.
 
+## Blendung
+
+Die Blendung der Leuchten wird mit der vereinheitlichten Blendungsbewertung (UGR,
+CIE 117) bewertet: die Leuchtdichte jeder Leuchte, wie ein Beobachter sie sieht, ihre
+Größe im Gesichtsfeld und wie weit sie von der Blickrichtung entfernt liegt
+(Positionsindex nach Guth), gegen die Leuchtdichte des Hintergrunds, die das
+reflektierte Licht des Raums den Augen gibt.
+
+*Beleuchtung › Beobachter* setzt einen Beobachter in den gewählten Raum: ein Platz, die
+Augenhöhe (1200 mm sitzend, 1700 mm stehend) und die Blickrichtung, eingestellt in
+*Beleuchtungsdaten* und gezogen in der Beleuchtungsansicht, die die Bewertung unter
+jeden Beobachter schreibt. Ein Raum ohne Beobachter wird an angenommenen Sitzplätzen
+bewertet: in einem Raster von 1,5 m, sitzend, mit Blick entlang beider Achsen des
+Raums. *Beleuchtung › Blendung* zeigt sie, jeweils in der Blickrichtung, in der die
+Leuchten am stärksten blenden. Die Bewertung eines Raums ist die seines schlechtesten
+Sitzplatzes; sie muss den Grenzwert der Nutzung einhalten oder den für den Raum
+eingegebenen *Grenzwert der Blendungsbewertung*.
+
+| Was | Wie es zählt |
+| --- | --- |
+| Leuchtdichte einer Leuchte | Ihre Lichtstärke zu den Augen durch die von dort gesehene leuchtende Fläche, im Neuzustand: ohne den Wartungsfaktor |
+| Eine lange oder nahe Leuchte | Teil für Teil |
+| Eine Leuchte hinter Möbeln oder einer Wand | Gar nicht |
+| Gesichtsfeld | Leuchten vor und über den Augen, so weit zur Seite und nach oben, wie der Positionsindex reicht |
+| Hintergrund | Das Licht, das die Flächen zu den Augen reflektieren, in Blickrichtung |
+
+| Ein Raum wird nicht bewertet, wenn | Warum |
+| --- | --- |
+| Eine Leuchte keine Lichtverteilung oder keine leuchtende Fläche hat: eine aus ihrem Lichtstrom berechnete, eine, die dunkel bleibt, eine an einer Wand | Ihre Leuchtdichte ist nicht bekannt |
+| Eine leuchtende Fläche unter 0,005 m² oder über 1,5 m² liegt | Für solche Quellen ist die Bewertung nicht gedacht |
+| Eine Leuchte weniger als ein Zehntel ihres Lichts nach unten sendet | Licht über die Decke wird so nicht bewertet |
+| Kein Licht zu den Augen reflektiert wird | Es gibt keinen Hintergrund, gegen den die Leuchten gehalten werden |
+
+Die Bewertung ist eine Planungshilfe wie die Beleuchtungsstärke: berechnet für die
+gegebenen Plätze und Richtungen, nicht aus der Tabelle eines Herstellers genommen.
+
 ## Der Arbeitsbereich Beleuchtung
 
 *Werkzeuge › Beleuchtung* öffnet den Arbeitsbereich *Beleuchtung* mit seiner
@@ -119,6 +162,9 @@ Registerkarte ([Benutzeroberfläche](../user-interface.md)).
   Leuchten gewählt und gezogen; ein Bereich der Sehaufgabe zeigt seine mittlere
   Beleuchtungsstärke, und *Beleuchtungsergebnisse* listet die Bereiche der Sehaufgabe
   unter ihren Räumen.
+- Beobachter werden im Plan mit ihrer Blickrichtung und ihrer Blendungsbewertung
+  gezeichnet und in 3D in ihrer Augenhöhe; *Beleuchtungsergebnisse* hat die Bewertung
+  jedes Raums in der Spalte *UGR* und listet die Beobachter unter ihren Räumen.
 
 Die Räume werden im Hintergrund berechnet, sobald sie sich ändern.
 
@@ -157,6 +203,11 @@ Der Bericht listet die Bereiche der Sehaufgabe eines Raums unter ihm. Das Blatt 
 Raums führt sie mit dem, was sie fordern, was sie bekommen, dem Mittel des Streifens um
 sie und ob sie es erreichen.
 
+Der Bericht hat die Blendungsbewertung jedes Raums in der Spalte *UGR*; ein Raum über
+seinem Grenzwert erreicht nicht, was er fordert. Das Blatt eines Raums nennt die
+Bewertung und ihren Grenzwert, zeigt die Beobachter mit ihrer und sagt, wenn der Raum
+an angenommenen Sitzplätzen bewertet ist oder warum er nicht bewertet ist.
+
 ## Prüfung
 
 Die Prüfung *Beleuchtung: Räume und Leuchten* der Projektprüfung nennt, sobald ein Raum
@@ -167,6 +218,8 @@ dunkel bleiben.
 
 Die Prüfung nennt auch Möbel und Bereiche der Sehaufgabe, deren Mitte außerhalb des
 Grundrisses ihres Raums liegt.
+
+Die Prüfung nennt auch Beobachter, die außerhalb des Grundrisses ihres Raums stehen.
 
 ## Befehlszeile
 
@@ -182,6 +235,7 @@ openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LE
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
+openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -199,6 +253,11 @@ gibt auch den Wert an jedem Punkt des Rasters.
 `delete_task_area` tun dasselbe für Bereiche der Sehaufgabe, und `calculate_lighting`
 liefert die Werte jedes Bereichs der Sehaufgabe.
 
+`add_observer`, `set_observer` und `delete_observer` setzen Beobachter in einen Raum,
+ändern sie und nehmen sie heraus, `set_room_lighting` mit `--ugr_limit` setzt den
+Grenzwert des Raums, und `calculate_lighting` liefert die Blendungsbewertung des Raums
+mit ihrem Grenzwert, seinem schlechtesten Sitzplatz und jedem Beobachter.
+
 ## Das Beispiel
 
 Das Beispielprojekt *19 · Bürobeleuchtung* (`office_lighting`) hat ein Großraumbüro,
@@ -210,3 +269,8 @@ Seiten.
 Das Büro ist mit zwei Blöcken von Schreibtischen und einem Regal möbliert, der
 Besprechungsraum mit seinem Tisch; jeder Schreibtisch und der Tisch ist ein Bereich der
 Sehaufgabe, der erreicht, was sein Raum fordert.
+
+An jedem Schreibtisch des Büros sitzt ein Beobachter, der über ihn hinweg blickt. Die
+Panels haben eine Prismenabdeckung gegen Blendung: die Bewertung bleibt unter UGR 19,
+an den Beobachtern des Büros und an den angenommenen Sitzplätzen des
+Besprechungsraums.

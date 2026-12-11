@@ -29,6 +29,9 @@ dibuja por segunda vez.
   ([mobiliario y áreas de tarea](#mobiliario-y-áreas-de-tarea)).
 - **Áreas de tarea**: rectángulos a una altura donde la luz se calcula en puntos
   propios y debe alcanzar lo que se hace allí.
+- **Deslumbramiento**: el índice de deslumbramiento unificado (UGR) de las luminarias,
+  en los ojos de los observadores de una sala o en asientos supuestos
+  ([deslumbramiento](#deslumbramiento)).
 - **Resultado**: la iluminancia mantenida en promedio, en el punto más oscuro y en el
   más claro, la uniformidad (punto más oscuro entre el promedio), la iluminancia de las
   paredes y del techo, el flujo luminoso, la potencia y la potencia por superficie.
@@ -60,10 +63,14 @@ luminarias genéricas del catálogo tienen una.
 | *Zona perimetral* | Franja a lo largo de las paredes que no forma parte del plano de trabajo | 500 mm |
 | Reflectancias | Del techo, de las paredes y del suelo | 0,7, 0,5, 0,2 |
 | *Factor de mantenimiento* | La parte de la luz que queda con lámparas envejecidas y superficies sucias | 0,8 |
+| *Límite del índice de deslumbramiento* | Índice de deslumbramiento (UGR) máximo admitido, de 10 a 40 | El del uso |
 
 Los valores de los usos son los publicados habitualmente a partir de EN 12464-1 para
 los lugares de trabajo (una oficina 500 lx con una uniformidad de 0,6, un pasillo
 100 lx con 0,4) y valores orientativos habituales para las viviendas.
+
+Los usos de los lugares de trabajo nombran también el índice de deslumbramiento máximo
+admitido (una oficina UGR 19, un pasillo UGR 28).
 
 ## Mobiliario y áreas de tarea
 
@@ -99,6 +106,42 @@ alrededor debe alcanzar el escalón inferior, con una uniformidad de 0,4.
 Un clic en lo elegido elige lo que hay debajo: el escritorio bajo su área de tarea.
 *Eliminar* quita de su sala el mueble o el área de tarea elegidos.
 
+## Deslumbramiento
+
+El deslumbramiento de las luminarias se evalúa con el índice de deslumbramiento
+unificado (UGR, CIE 117): la luminancia de cada luminaria tal como la ve un observador,
+su tamaño en el campo visual y cuánto se aparta de la línea de visión (índice de
+posición de Guth), frente a la luminancia del fondo que la luz reflejada de la sala da
+a los ojos.
+
+*Iluminación › Observador* coloca un observador en la sala elegida: una posición, la
+altura de los ojos (1200 mm sentado, 1700 mm de pie) y la dirección de la mirada,
+ajustadas en *Datos de iluminación* y arrastradas en la vista de iluminación, que
+escribe el índice debajo de cada observador. Una sala sin observadores se evalúa en
+asientos supuestos: sobre una retícula de 1,5 m, sentado, mirando a lo largo de ambos
+ejes de la sala. *Iluminación › Deslumbramiento* los muestra, cada uno mirando hacia
+donde las luminarias deslumbran más. El índice de una sala es el de su peor asiento;
+debe respetar el límite del uso, o el *Límite del índice de deslumbramiento* escrito
+para la sala.
+
+| Qué | Cómo cuenta |
+| --- | --- |
+| Luminancia de una luminaria | Su intensidad hacia los ojos entre la superficie luminosa vista desde allí, en estado nuevo: sin el factor de mantenimiento |
+| Una luminaria larga o cercana | Parte por parte |
+| Una luminaria detrás de mobiliario o de una pared | Nada |
+| Campo visual | Las luminarias delante y por encima de los ojos, tan al lado y tan arriba como llega el índice de posición |
+| Fondo | La luz que las superficies reflejan hacia los ojos, en la dirección de la mirada |
+
+| Una sala no se evalúa cuando | Por qué |
+| --- | --- |
+| Una luminaria no tiene distribución luminosa o superficie luminosa: una calculada a partir de su flujo luminoso, una que queda a oscuras, una en una pared | No se conoce su luminancia |
+| Una superficie luminosa es inferior a 0,005 m² o superior a 1,5 m² | El índice no está pensado para tales fuentes |
+| Una luminaria envía menos de una décima parte de su luz hacia abajo | La luz a través del techo no se evalúa así |
+| No se refleja luz hacia los ojos | No hay fondo con el que comparar las luminarias |
+
+El índice es una ayuda de planificación como la iluminancia: calculado para las
+posiciones y direcciones dadas, no tomado de la tabla de un fabricante.
+
 ## El espacio de trabajo Iluminación
 
 *Herramientas › Iluminación* abre el espacio de trabajo *Iluminación* con su pestaña
@@ -114,6 +157,9 @@ Un clic en lo elegido elige lo que hay debajo: el escritorio bajo su área de ta
 - El mobiliario y las áreas de tarea se dibujan en el plano y en 3D, y se eligen y
   arrastran como las luminarias; un área de tarea muestra su iluminancia media, y
   *Resultados de iluminación* lista las áreas de tarea bajo sus salas.
+- Los observadores se dibujan en el plano con la dirección de su mirada y su índice de
+  deslumbramiento, y en 3D a la altura de sus ojos; *Resultados de iluminación* tiene
+  el índice de cada sala en la columna *UGR* y lista los observadores bajo sus salas.
 
 Las salas se calculan en segundo plano cada vez que cambian.
 
@@ -152,6 +198,11 @@ El informe lista las áreas de tarea de una sala debajo de ella. La hoja de una 
 presenta con lo que piden, lo que reciben, la media de la franja alrededor y si lo
 alcanzan.
 
+El informe tiene el índice de deslumbramiento de cada sala en la columna *UGR*; una
+sala por encima de su límite no alcanza lo que pide. La hoja de una sala nombra el
+índice y su límite, muestra los observadores con el suyo y dice cuándo la sala se
+evalúa en asientos supuestos o por qué no se evalúa.
+
 ## Comprobación
 
 La comprobación *Iluminación: salas y luminarias* de la comprobación del proyecto
@@ -162,6 +213,9 @@ quedan a oscuras.
 
 La comprobación nombra también el mobiliario y las áreas de tarea cuyo centro está
 fuera de la planta de su sala.
+
+La comprobación nombra también los observadores que están fuera de la planta de su
+sala.
 
 ## Línea de comandos
 
@@ -177,6 +231,7 @@ openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LE
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
 openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
+openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -194,6 +249,11 @@ lo cambian y lo quitan, `add_task_area`, `set_task_area` y `delete_task_area` ha
 mismo con las áreas de tarea, y `calculate_lighting` da los valores de cada área de
 tarea.
 
+`add_observer`, `set_observer` y `delete_observer` colocan observadores en una sala,
+los cambian y los quitan, `set_room_lighting` con `--ugr_limit` fija el límite de la
+sala, y `calculate_lighting` da el índice de deslumbramiento de la sala con su límite,
+su peor asiento y cada observador.
+
 ## El ejemplo
 
 El proyecto de ejemplo *19 · Iluminación de oficinas* (`office_lighting`) tiene una
@@ -205,3 +265,8 @@ salas como páginas.
 La oficina está amueblada con dos bloques de escritorios y una estantería, la sala de
 reuniones con su mesa; cada escritorio y la mesa son un área de tarea que alcanza lo
 que pide su sala.
+
+En cada escritorio de la oficina se sienta un observador que mira por encima de él.
+Los paneles tienen una cubierta de prismas contra el deslumbramiento: el índice queda
+por debajo de UGR 19, en los observadores de la oficina y en los asientos supuestos de
+la sala de reuniones.

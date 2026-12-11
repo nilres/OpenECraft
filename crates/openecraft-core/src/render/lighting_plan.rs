@@ -1,14 +1,14 @@
 //! The lighting plan: the rooms of a level in the plant with the calculated light under
 //! them as a map – bands of illuminance in colours, the lines between the bands, the
-//! values at the points –, the furniture and the task areas of the rooms and the
-//! luminaires as their plan symbols. Drawn through
+//! values at the points –, the furniture, the task areas and the observers of the rooms
+//! and the luminaires as their plan symbols. Drawn through
 //! [`Draw`], so the view of the editor and a printed report show the same picture.
 //! `Draw` has no transparency: the map lies under the walls, not over them.
 
 use super::installation_plan::{draw_room, plant, symbol_sized, Map};
 use super::*;
 use crate::installation::{self, Kind};
-use crate::lighting::furniture;
+use crate::lighting::{furniture, glare};
 use crate::lighting::isolines::{self, COLOURS, LEVELS};
 use crate::lighting::Calculation;
 use crate::panel::EnclosureExt;
@@ -19,6 +19,8 @@ const NAME: f32 = 2.4;
 const VALUE: f32 = 1.5;
 /// Radius of the symbols of the luminaires, mm on the plan.
 pub const SYMBOL: f32 = 2.4;
+/// Radius of the mark of an observer on the plan, mm of paper.
+pub const OBSERVER: f32 = 1.3;
 
 /// What of a result the plan shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -29,11 +31,13 @@ pub struct Show {
     pub isolines: bool,
     /// The illuminance at the points of the calculation.
     pub values: bool,
+    /// The glare rating at the assumed seats of a room without observers.
+    pub glare: bool,
 }
 
 impl Default for Show {
     fn default() -> Self {
-        Show { colours: true, isolines: true, values: false }
+        Show { colours: true, isolines: true, values: false, glare: false }
     }
 }
 
@@ -168,6 +172,38 @@ fn draw_furniture(d: &mut dyn Draw, prj: &Project, ri: usize, pose: &panel::Site
     }
 }
 
+/// Draws someone at `at` of the plan who looks towards `toward`: a circle with a tip,
+/// and `text` below it on paper.
+fn draw_seat(d: &mut dyn Draw, at: P, toward: P, text: Option<String>, ink: Ink) {
+    let (dx, dy) = (toward.x - at.x, toward.y - at.y);
+    let len = dx.hypot(dy).max(1e-6);
+    let (ux, uy) = (dx / len, dy / len);
+    let along = |k: f32, side: f32| p(at.x + ux * k - uy * side, at.y + uy * k + ux * side);
+    d.poly(&[along(OBSERVER * 0.9, OBSERVER * 0.8), along(OBSERVER * 2.4, 0.0), along(OBSERVER * 0.9, -OBSERVER * 0.8)], true, THIN, ink, true);
+    d.circle(at, OBSERVER, 0.0, Ink::Paper, true);
+    d.circle(at, OBSERVER, THIN * 1.6, ink, false);
+    if let Some(text) = text {
+        let (below, wide) = (at + p(0.0, OBSERVER + VALUE * 1.1), text.chars().count() as f32 * VALUE * 0.6);
+        d.rect(below - p(wide / 2.0 + 0.3, VALUE * 0.7), below + p(wide / 2.0 + 0.3, VALUE * 0.7), 0.0, Ink::Paper, true);
+        d.text(below, &text, VALUE, Anchor::Center, VAnchor::Middle, Ink::Text);
+    }
+}
+
+/// The observers of a room with their glare rating once `result` has one, and with
+/// `assumed` the seats a room without observers is rated at, each looking its worst way.
+fn draw_observers(d: &mut dyn Draw, e: &panel::Enclosure, on: &dyn Fn([f32; 2]) -> P, result: Option<&Calculation>, assumed: bool, picked: Option<u64>) {
+    let glare = result.and_then(|c| c.glare.as_ref());
+    for o in &e.observers {
+        let (s, c) = o.angle.to_radians().sin_cos();
+        let text = glare.and_then(|g| g.of(o.id)).map(|s| tr_fmt!("UGR {}", glare::written(s.ugr)));
+        draw_seat(d, on([o.x, o.z]), on([o.x + 1000.0 * c, o.z + 1000.0 * s]), text, if picked == Some(o.id) { Ink::Selected } else { Ink::Line });
+    }
+    for s in glare.filter(|g| assumed && g.assumed).map_or(&[][..], |g| &g.seats) {
+        let at = [s.at[0] * 1000.0, s.at[1] * 1000.0];
+        draw_seat(d, on(at), on([at[0] + 1000.0 * s.view[0], at[1] + 1000.0 * s.view[1]]), Some(glare::written(s.ugr)), Ink::Line);
+    }
+}
+
 /// A lit piece of a surface of a room in the plant, for a view in 3D.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Face {
@@ -202,7 +238,10 @@ fn length(s: &[[f64; 2]; 2]) -> f64 {
 
 /// What a room says of its light below its name.
 pub fn summary(c: &Calculation) -> String {
-    tr_fmt!("{} lx, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity))
+    match c.glare.as_ref().and_then(|g| g.ugr()) {
+        Some(ugr) => tr_fmt!("{} lx, uniformity {}, UGR {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity), glare::written(ugr)),
+        None => tr_fmt!("{} lx, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity)),
+    }
 }
 
 /// Draws `rooms` with the map of each result of `maps`, their walls, furniture, task
@@ -224,6 +263,10 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, rooms: &[usize], maps: &[RoomMap], 
         // On the colours the symbol stands on paper.
         d.circle(c, SYMBOL * 1.15, 0.0, Ink::Paper, true);
         symbol_sized(d, prj, &i.symbol, c, i.facing.map(|f| p(-f[0], -f[1])), ink, SYMBOL);
+    }
+    for &ri in rooms {
+        let result = maps.iter().find(|m| m.room == ri && m.current).map(|m| m.result);
+        draw_observers(d, &prj.layout.enclosures[ri], &|q| map.at(plant(&poses[ri], q)), result, show.glare, picked);
     }
     for &ri in rooms {
         let e = &prj.layout.enclosures[ri];

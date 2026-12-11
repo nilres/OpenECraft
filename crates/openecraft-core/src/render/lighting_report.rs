@@ -144,7 +144,7 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, sheet: &Sheet, at: P) {
         let map = Map::new(lo, origin, n);
         let maps = [RoomMap { room: sheet.room, result: c, current: true }];
         // On paper the values stand at the points, as many as have room.
-        lighting_plan::draw(d, prj, &[sheet.room], &maps, &map, Show { colours: true, isolines: true, values: true }, None);
+        lighting_plan::draw(d, prj, &[sheet.room], &maps, &map, Show { colours: true, isolines: true, values: true, glare: false }, None);
         d.text(p(left, y + space.1 + 1.0), &format!("1 : {n:.0}"), TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
     }
     lighting_plan::legend(d, p(right - lighting_plan::legend_size(BAND).0, y), BAND);

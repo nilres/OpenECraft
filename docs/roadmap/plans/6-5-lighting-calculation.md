@@ -448,7 +448,8 @@ its column is cut, within a word too) and the notes. An empty sum of flux or pow
 
 The example `office_lighting` (level 19): an office building with one level and three rooms wall to wall, an
 open-plan office (500 lx, 4 × 3 LED panels of the project with a light distribution in the part), a corridor
-(100 lx, 4 downlights of the catalog) and a meeting room (500 lx, 3 × 2 panels), windows and doors, the
+(100 lx, 4 downlights of the catalog) and a meeting room (500 lx, 3 × 2 panels; 2 × 2 since commit 12 gave the
+panels a tighter beam), windows and doors, the
 installation plan of the level and the report as pages. The fields are written into the example as numbers
 of columns and rows (`arrange::places`, `arrange::put`), so building it calculates nothing; its test proves
 that `arrange::field` finds exactly these fields and that every room reaches its requirement. The done-when
@@ -556,6 +557,56 @@ patch is taken at the patch's middle, as for walls.
 seat, worst direction), UGR and its limit per room in the results, the report and the requirements table. Tests:
 one luminaire and one seat calculated by hand in the test, a seat that turns away, a luminaire outside the range
 "not rated", a luminaire hidden by a shelf does not glare.
+
+**As built.** `lighting::glare` rates a scene once its reflected light is known (`glare::rate`, called at the
+end of `calculate_with`; partial results carry no rating): UGR = 8 · log10(0.25 / Lb · Σ L² ω / p²). Per
+luminaire and seat: L is the intensity towards the eye (as new, without the maintenance factor) over the
+luminous area seen from there, ω that area over the square of the distance, p Guth's position index as a
+formula of the angles beside and above the line of sight. A luminaire is taken part by part (`direct::pieces`),
+a part the eye does not see (`visibility`) does not count, and only parts ahead of and above the eye count,
+as far to the side and upwards as the position index goes (above ≤ 1.9 × ahead, beside ≤ 3 × ahead). Lb is
+the reflected illuminance at the eye on a plane facing the view (`Radiosity::facing`) over π. A room is
+rated at its observers (`Enclosure.observers`: place, height of the eyes, direction of view; 1200 mm seated,
+1700 mm standing), each looking its way; without any at assumed seats on a grid of at least 1.5 m, 0.4 m off
+the walls, at most 64, seated, that look along both axes of the room, each counted the way it is worst. The
+room's rating is the worst seat (`Glare::worst`). The limit is `RoomLighting.glare` (10 to 40), else that of
+the use (`glare_limit`); rating and limit are compared as written, to one decimal, and a rating below 10 is
+written "< 10". `Calculation::meets` stays illuminance and uniformity (the search of *Arrange* uses it: more
+luminaires do not mend glare); `meets_glare` is the verdict on the limit, and `report::Verdict` holds both.
+
+Commands of the plugin `lighting`: `add_observer`, `set_observer`, `delete_observer`, `ugr_limit` of
+`set_room_lighting`; `list_lighting` lists the observers and the limit, `calculate_lighting` gives `glare`
+(rating, limit, reached, why not rated, the worst seat, every observer). The check names observers outside
+their room. In the view an observer is a circle with a tip the way it looks and its rating below it, picked
+(on top of task areas and furniture), dragged and deleted like furniture; in 3D a line from the floor to the
+eyes and one the way it looks. *Lighting › Glare* (the map "Glare" of the plan) draws the assumed seats with
+their ratings, each looking its worst way. *Lighting data* has a form for an observer (name, place, height of
+the eyes with *Seated* and *Standing*, direction of view) with its rating, the limit and the luminance of the
+background, the limit of the room among its inputs and the rating among its results; *Lighting results* has
+a column *UGR* and a row per observer. The report table has the column *UGR* and the limit with what is
+asked ("500 lx, uniformity 0.6, UGR at most 19"), the sheet of a room the rating and its limit in its lists,
+the observers on its plan and notes for a rating above the limit, assumed seats and "not rated". The example
+has an observer at every desk of the office; its panels got a beam that falls with the square of the cosine
+(a cover of prisms) instead of a matt cover, which brings the office from UGR 21 to 15.7 at the desks and
+lets the meeting room do with 2 × 2 panels (UGR 15.4 at assumed seats; the corridor 23.0 of 28).
+
+**Differs from the plan.**
+- The range the rating is made for is checked per luminaire by its luminous area, 0.005 to 1.5 m² (the range
+  CIE 147 names), not by the solid angle at each seat: a room is rated or not, whatever the seat.
+- A luminous area below the range is "not rated". CIE 147 has a formula for small sources; it could not be
+  checked against a public source, so it is not built.
+- "Not rated" also for: a luminaire without a light distribution or a luminous area (estimated from its
+  flux, dark, or on a wall, which is a point in the calculation), a luminaire with less than a tenth of its
+  light downwards, and a room where no light is reflected to the eyes.
+- The luminance of a luminaire is the same over its luminous area (intensity over projected area); a
+  manufacturer's UGR table is not read.
+
+**Measured** (release, desktop): the room of 200 m² with 18 panels of 0.6 m is rated at 55 assumed seats
+(220 directions) in under 1 ms empty (57.6 ms in all, 57.1 ms unrated) and in about 5 ms with 50 desks
+(139 ms in all, 134 ms unrated).
+
+**Not in this commit.** An observer is not turned by dragging (the direction is a field of *Lighting data*).
+The 16 further languages of the new texts wait for the last stage, as the other commits' do.
 
 #### Commit 13: Emergency lighting
 `Level.escape_routes`, open areas, high-risk task areas, the emergency flux of parts and placed luminaires, the

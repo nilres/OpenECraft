@@ -363,12 +363,14 @@ pub enum Cmd {
     LightingArrange,
     LightingFurniture,
     LightingTaskArea,
+    LightingObserver,
     LightingLevel,
     LightingFit,
     Lighting3d,
     LightingColours,
     LightingIsolines,
     LightingValues,
+    LightingGlare,
 }
 
 /// Commands that need no open project: after File › Close project and at the start only
@@ -1140,12 +1142,17 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Puts a desk, a shelf, a partition or a machine into the room picked in the lighting view: a box that shades the light and reflects it")),
     d(C::LightingTaskArea, "lighting_task_area", tr_const!("Task area"), I::Rect)
         .tip(tr_const!("Adds a task area to the room picked in the lighting view, on top of the piece of furniture picked: a rectangle where the light is calculated on its own and has to reach the values of its use")),
+    d(C::LightingObserver, "lighting_observer", tr_const!("Observer"), I::Eye)
+        .tip(tr_const!("Puts an observer into the room picked in the lighting view: someone at a place who looks one way, where the glare of the luminaires is rated (UGR); a room without observers is rated at assumed seats")),
     d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows, or all levels beside each other")),
     d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
     d(C::Lighting3d, "lighting_3d", tr_const!("3D"), I::Cube).toggle().tip(tr_const!("Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours")),
     d(C::LightingColours, "lighting_colours", tr_const!("Colours"), I::Heat).toggle().tip(tr_const!("Shows the illuminance on the working plane as bands of colour")),
     d(C::LightingIsolines, "lighting_isolines", tr_const!("Isolines"), I::Layer).toggle().tip(tr_const!("Shows the lines of equal illuminance between the bands")),
     d(C::LightingValues, "lighting_values", tr_const!("Values"), I::Numbering).toggle().tip(tr_const!("Shows the illuminance at the points of the calculation, lx")),
+    d(C::LightingGlare, "lighting_glare", tr_const!("Glare"), I::Dots)
+        .toggle()
+        .tip(tr_const!("Shows the glare rating (UGR) at the assumed seats of the rooms without observers, each looking the way the luminaires glare most")),
     d(C::SimulationExport, "simulation_export", tr_const!("Export"), I::Download)
         .menu()
         .tip(tr_const!("Saves the pages in the simulated state, the timing diagram or the recorded values")),

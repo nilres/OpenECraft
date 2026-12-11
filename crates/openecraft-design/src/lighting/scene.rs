@@ -3,7 +3,7 @@
 //! Lengths are metres here, so that candela over a distance squared is lux. This is the
 //! only reader of the room model: the modules of the calculation know a [`Scene`] only.
 
-use super::{furniture, luminaires, RoomLighting, Source, Target};
+use super::{furniture, glare, glare_limit, luminaires, RoomLighting, Source, Target};
 use crate::model::Project;
 use crate::panel;
 use crate::parts::{Photometry, Shared};
@@ -105,6 +105,17 @@ pub struct Task {
     pub target: Option<Target>,
 }
 
+/// Someone in a room whose glare is rated.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Eye {
+    pub id: u64,
+    pub name: String,
+    /// The eyes: x and z of the floor plan and their height, m.
+    pub at: [f64; 3],
+    /// The direction of view in the floor plan, length 1.
+    pub view: V2,
+}
+
 /// A room for the lighting calculation.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Scene {
@@ -120,6 +131,10 @@ pub struct Scene {
     pub solids: Vec<Solid>,
     /// The task areas.
     pub tasks: Vec<Task>,
+    /// The observers; none: the glare is rated at assumed seats.
+    pub eyes: Vec<Eye>,
+    /// The largest glare rating the room allows; 0: none.
+    pub glare_limit: f64,
     pub lights: Vec<Light>,
     /// Luminaires that are left out because nothing is known of their light.
     pub dark: usize,
@@ -150,6 +165,8 @@ impl Scene {
             blockers: Vec::new(),
             solids: Vec::new(),
             tasks: Vec::new(),
+            eyes: Vec::new(),
+            glare_limit: f64::from(glare_limit(l)),
             lights: Vec::new(),
             dark: 0,
             plane: f64::from(l.plane) * MM,
@@ -173,7 +190,7 @@ impl Scene {
         let mut h = std::collections::hash_map::DefaultHasher::new();
         let mut put = |v: f64| v.to_bits().hash(&mut h);
         self.outline.iter().chain(self.blockers.iter().flatten()).flatten().for_each(|v| put(*v));
-        [self.height, self.plane, self.wall_zone, self.maintenance, self.spacing].into_iter().chain(self.reflectances).for_each(&mut put);
+        [self.height, self.plane, self.wall_zone, self.maintenance, self.spacing, self.glare_limit].into_iter().chain(self.reflectances).for_each(&mut put);
         [self.outline.len(), self.blockers.len(), self.lights.len(), self.dark, self.solids.len(), self.tasks.len()].into_iter().for_each(|n| put(n as f64));
         for s in &self.solids {
             s.origin.iter().chain(s.axes.iter().flatten()).chain(&s.size).chain(&[s.low, s.high, s.reflectance]).for_each(|v| put(*v));
@@ -182,6 +199,10 @@ impl Scene {
             t.centre.iter().chain(&t.along).chain(&t.size).chain(&[t.height, t.id as f64]).for_each(|v| put(*v));
             let of = t.target.map_or([-1.0; 2], |g| [f64::from(g.lux), f64::from(g.uniformity)]);
             of.into_iter().for_each(&mut put);
+        }
+        for e in &self.eyes {
+            e.at.iter().chain(&e.view).chain(&[e.id as f64]).for_each(|v| put(*v));
+            e.name.bytes().for_each(|b| put(f64::from(b)));
         }
         for l in &self.lights {
             l.at.iter().chain(&l.c0).chain(&l.size).for_each(|v| put(*v));
@@ -220,6 +241,10 @@ pub fn scene(prj: &Project, ri: usize) -> Option<Scene> {
     }
     for (i, t) in e.task_areas.iter().enumerate() {
         scene.tasks.push(Task { id: t.id, name: furniture::task_name(t, i), centre: m([t.x, t.z]), along: turned(t.angle), size: m([t.width, t.depth]), height: f64::from(t.height) * MM, target: furniture::task_target(&e.lighting, t) });
+    }
+    for (i, o) in e.observers.iter().enumerate() {
+        let [x, z] = m([o.x, o.z]);
+        scene.eyes.push(Eye { id: o.id, name: glare::observer_name(o, i), at: [x, z, f64::from(o.eye) * MM], view: turned(o.angle) });
     }
     for l in luminaires(prj, ri) {
         let Some(light) = l.light else {

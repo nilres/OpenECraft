@@ -3,8 +3,9 @@
 //! found ([`results`]), with which luminaires ([`fittings`]) and what is to be said of
 //! it ([`notes`]). The texts are in the language of the moment they are made in.
 
+use super::glare;
 use super::result::TaskResult;
-use super::{luminaires, target, use_of, Calculation, RoomLighting, Source, Target};
+use super::{glare_limit, luminaires, target, use_of, Calculation, RoomLighting, Source, Target};
 use crate::installation;
 use crate::model::Project;
 use crate::panel::{self, Enclosure};
@@ -27,7 +28,7 @@ impl Verdict {
         match target(l) {
             _ if c.lights == 0 => Verdict::NoLight,
             None => Verdict::NothingRequired,
-            Some(t) if c.meets(&t) => Verdict::Reached,
+            Some(t) if c.meets(&t) && c.meets_glare() != Some(false) => Verdict::Reached,
             Some(_) => Verdict::NotReached,
         }
     }
@@ -63,14 +64,26 @@ pub fn required(l: &RoomLighting) -> String {
     asked(target(l))
 }
 
-/// A target in words ("500 lx, uniformity 0.6"); empty: none.
+/// A target in words ("500 lx, uniformity 0.6, UGR at most 19"); empty: none.
 pub fn asked(target: Option<Target>) -> String {
     match target {
+        Some(t) if t.uniformity > 0.0 && t.ugr > 0.0 => tr_fmt!("{} lx, uniformity {}, UGR at most {}", t.lux, t.uniformity, t.ugr),
         Some(t) if t.uniformity > 0.0 => tr_fmt!("{} lx, uniformity {}", t.lux, t.uniformity),
+        Some(t) if t.ugr > 0.0 => tr_fmt!("{} lx, UGR at most {}", t.lux, t.ugr),
         Some(t) => tr_fmt!("{} lx", t.lux),
         None => String::new(),
     }
 }
+
+/// The glare rating of a result in a word: its number, "Not rated", or nothing without
+/// light and while the calculation has not come to it.
+pub fn rating(c: &Calculation) -> String {
+    match &c.glare {
+        Some(g) if g.unrated != Some(glare::Unrated::NoLight) => g.ugr().map_or_else(|| tr("Not rated").to_string(), glare::written),
+        _ => String::new(),
+    }
+}
+
 
 /// The use of a room by its name; empty: not said.
 fn use_name(l: &RoomLighting) -> String {
@@ -86,6 +99,7 @@ pub fn table(prj: &Project) -> Table {
         (tr_const!("Average (lx)"), 0.8),
         (tr_const!("Smallest (lx)"), 0.8),
         (tr_const!("Uniformity"), 0.9),
+        (tr_const!("UGR"), 0.7),
         (tr_const!("Luminaires"), 0.8),
         (tr_const!("Luminous flux (lm)"), 0.9),
         (tr_const!("Power (W)"), 0.7),
@@ -103,6 +117,7 @@ pub fn table(prj: &Project) -> Table {
                 format!("{:.0}", c.average),
                 format!("{:.0}", c.minimum),
                 format!("{:.2}", c.uniformity),
+                rating(&c),
                 if c.dark > 0 { format!("{} + {}", c.lights, c.dark) } else { c.lights.to_string() },
                 format!("{:.0}", c.flux),
                 format!("{:.0}", c.power),
@@ -115,7 +130,7 @@ pub fn table(prj: &Project) -> Table {
         for task in &c.tasks {
             let usage = e.task_areas.iter().find(|t| t.id == task.id).and_then(|t| use_of(&t.usage)).map_or(String::new(), |u| tr(u.name).to_string());
             let mut row = vec![tr_fmt!("{}: {}", e.name, task.name), usage, asked(task.target), format!("{:.0}", task.average), format!("{:.0}", task.minimum), format!("{:.2}", task.uniformity)];
-            row.extend([String::new(), String::new(), String::new(), String::new(), tr(Verdict::of_task(&c, task).text()).to_string()]);
+            row.extend([String::new(), String::new(), String::new(), String::new(), String::new(), tr(Verdict::of_task(&c, task).text()).to_string()]);
             t.push(row, None);
         }
     }
@@ -156,6 +171,9 @@ pub fn inputs(e: &Enclosure) -> Vec<Line> {
             out.push(line(tr_const!("Required uniformity"), format!("{:.2}", t.uniformity)));
         }
     }
+    if glare_limit(l) > 0.0 {
+        out.push(line(tr_const!("Limit of the glare rating"), tr_fmt!("UGR {}", glare_limit(l))));
+    }
     out.push(line(tr_const!("Height of the room"), format!("{:.0} mm", e.height)));
     out.push(line(tr_const!("Working plane"), tr_fmt!("{} mm above the floor", format!("{:.0}", l.plane))));
     out.push(line(tr_const!("Wall zone"), format!("{:.0} mm", l.wall_zone)));
@@ -170,11 +188,20 @@ pub fn inputs(e: &Enclosure) -> Vec<Line> {
 pub fn results(c: &Calculation) -> Vec<Line> {
     let lx = |v: f64| tr_fmt!("{} lx", format!("{v:.0}"));
     let points = c.grid.inside.iter().filter(|i| **i).count();
-    vec![
+    let glare = match c.glare.as_ref().map(|g| (g.ugr(), g.assumed)) {
+        Some((Some(ugr), true)) => Some(tr_fmt!("UGR {} at assumed seats", glare::written(ugr))),
+        Some((Some(ugr), false)) => Some(tr_fmt!("UGR {}", glare::written(ugr))),
+        Some((None, _)) => Some(tr("Not rated").to_string()),
+        None => None,
+    };
+    let mut out = vec![
         line(tr_const!("Average illuminance"), lx(c.average)),
         line(tr_const!("Smallest illuminance"), lx(c.minimum)),
         line(tr_const!("Largest illuminance"), lx(c.maximum)),
         line(tr_const!("Uniformity"), format!("{:.2}", c.uniformity)),
+    ];
+    out.extend(glare.map(|g| line(tr_const!("Glare rating"), g)));
+    out.extend([
         line(tr_const!("Reflected light in the average"), lx(c.reflected)),
         line(tr_const!("Illuminance of the walls"), lx(c.surfaces[1])),
         line(tr_const!("Illuminance of the ceiling"), lx(c.surfaces[0])),
@@ -182,7 +209,8 @@ pub fn results(c: &Calculation) -> Vec<Line> {
         line(tr_const!("Power"), format!("{:.0} W, {:.1} W/m²", c.power, c.power_density())),
         line(tr_const!("Floor area"), format!("{:.1} m²", c.area)),
         line(tr_const!("Points of the calculation"), tr_fmt!("{}, {} m apart", points, format!("{:.2}", c.grid.step[0].max(c.grid.step[1])))),
-    ]
+    ]);
+    out
 }
 
 /// The luminaires of a room that are of one part.
@@ -241,6 +269,16 @@ pub fn notes(l: &RoomLighting, c: &Calculation) -> Vec<String> {
     let short: Vec<&str> = c.tasks.iter().filter(|t| Verdict::of_task(c, t) == Verdict::NotReached).map(|t| t.name.as_str()).collect();
     if !short.is_empty() {
         out.push(tr_fmt!("Task areas that do not reach their values: {}", short.join(", ")));
+    }
+    if let Some(g) = &c.glare {
+        if g.meets() == Some(false) {
+            out.push(tr_fmt!("The glare rating UGR {} is above its limit of {}", glare::written(g.ugr().unwrap_or(0.0)), g.limit));
+        }
+        if let Some(why) = g.unrated.filter(|u| *u != glare::Unrated::NoLight) {
+            out.push(tr(why.text()).to_string());
+        } else if g.assumed && g.ugr().is_some() {
+            out.push(tr("The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room").to_string());
+        }
     }
     if c.dark > 0 {
         out.push(tr_fmt!("Luminaires without a light distribution and without a luminous flux stay dark: {}", c.dark));

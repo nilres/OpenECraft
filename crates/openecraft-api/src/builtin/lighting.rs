@@ -11,6 +11,7 @@ use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use openecraft_core::lighting::arrange::{self, Field};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
+use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::{self, RoomLighting};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -59,6 +60,11 @@ const TASK_REQUIRED: Param = optional("required", Kind::Num, tr_const!("Required
 const TASK_UNIFORMITY: Param = optional("uniformity", Kind::Num, tr_const!("Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use"));
 const FURNITURE_ID: Param = param("id", Kind::Int, tr_const!("Furniture: its id as list_lighting shows it"));
 const TASK_ID: Param = param("id", Kind::Int, tr_const!("Task area: its id as list_lighting shows it"));
+const OBSERVER_ID: Param = param("id", Kind::Int, tr_const!("Observer: its id as list_lighting shows it"));
+const OBSERVER_X: Param = optional("x", Kind::Num, tr_const!("Where the observer is in the floor plan of the room, mm along x (with z)"));
+const OBSERVER_Z: Param = optional("z", Kind::Num, tr_const!("Where the observer is in the floor plan of the room, mm along z (with x)"));
+const EYE: Param = optional("eye", Kind::Num, tr_const!("Height of the eyes above the floor in mm: 1200 seated (the default), 1700 standing"));
+const VIEW: Param = optional("angle", Kind::Num, tr_const!("Direction of view in degrees, clockwise on the plan: 0 looks along x"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
@@ -101,6 +107,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("use", Kind::Str, tr_const!("Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none")),
             optional("required", Kind::Num, tr_const!("Required illuminance on the working plane in lx; 0: that of the use")),
             optional("uniformity", Kind::Num, tr_const!("Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use")),
+            optional("ugr_limit", Kind::Num, tr_const!("Largest glare rating (UGR) allowed, 10 to 40; 0: that of the use")),
             optional("plane", Kind::Num, tr_const!("Height of the working plane above the floor in mm (default 750)")),
             optional("wall_zone", Kind::Num, tr_const!("Strip along the walls that is no part of the working plane, in mm (default 500)")),
             optional("ceiling", Kind::Num, tr_const!("Reflectance of the ceiling, 0 to 1 (default 0.7)")),
@@ -161,6 +168,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |ctx, a| delete(ctx, a, true),
     },
     CtxSpec {
+        name: "add_observer",
+        help: tr_const!("Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room"),
+        params: &[param("room", Kind::Str, ROOM), NAME, OBSERVER_X, OBSERVER_Z, EYE, VIEW],
+        run: add_observer,
+    },
+    CtxSpec {
+        name: "set_observer",
+        help: tr_const!("Moves or turns an observer of a room, or changes its name or the height of its eyes"),
+        params: &[OBSERVER_ID, NAME, OBSERVER_X, OBSERVER_Z, EYE, VIEW],
+        run: set_observer,
+    },
+    CtxSpec {
+        name: "delete_observer",
+        help: tr_const!("Takes an observer out of its room"),
+        params: &[OBSERVER_ID],
+        run: delete_observer,
+    },
+    CtxSpec {
         name: "set_part_photometry",
         help: tr_const!("Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part"),
         params: &[
@@ -194,7 +219,7 @@ fn room_json(prj: &Project, ri: usize) -> Value {
         "use_name": lighting::use_of(&l.usage).map(|u| tr(u.name)),
         "required": target.map(|t| t.lux),
         "uniformity": target.map(|t| t.uniformity).filter(|u| *u > 0.0),
-        "ugr_limit": target.map(|t| t.ugr).filter(|u| *u > 0.0),
+        "ugr_limit": Some(lighting::glare_limit(l)).filter(|u| *u > 0.0),
         "plane": l.plane,
         "wall_zone": l.wall_zone,
         "reflectances": { "ceiling": l.ceiling, "walls": l.walls, "floor": l.floor },
@@ -206,8 +231,37 @@ fn room_json(prj: &Project, ri: usize) -> Value {
             let target = furniture::task_target(l, t);
             json!({ "id": t.id, "name": furniture::task_name(t, i), "x": t.x, "z": t.z, "angle": t.angle, "width": t.width, "depth": t.depth, "height": t.height, "use": t.usage, "required": target.map(|g| g.lux), "uniformity": target.map(|g| g.uniformity).filter(|u| *u > 0.0) })
         }).collect::<Vec<_>>(),
+        "observers": e.observers.iter().enumerate().map(|(i, o)| json!({ "id": o.id, "name": glare::observer_name(o, i), "x": o.x, "z": o.z, "eye": o.eye, "angle": o.angle })).collect::<Vec<_>>(),
         "flux": lights.iter().map(|x| x.flux).sum::<f32>().round(),
         "power": lights.iter().map(|x| x.power).sum::<f32>(),
+    })
+}
+
+/// The glare of a calculated room: its rating and limit, the seat it comes from and the
+/// rating of every observer; why there is none.
+fn glare_json(g: &glare::Glare) -> Value {
+    let seat = |s: &glare::SeatGlare| {
+        json!({
+            "id": Some(s.id).filter(|id| *id != 0),
+            "name": Some(&s.name).filter(|n| !n.is_empty()),
+            "x": rounded(f64::from(s.at[0]) * 1000.0, 0),
+            "z": rounded(f64::from(s.at[1]) * 1000.0, 0),
+            "eye": rounded(f64::from(s.at[2]) * 1000.0, 0),
+            "angle": rounded(f64::from(s.view[1]).atan2(f64::from(s.view[0])).to_degrees().rem_euclid(360.0), 1),
+            "ugr": rounded(s.ugr, 1),
+            "background": rounded(s.background, 1),
+        })
+    };
+    json!({
+        "ugr": g.ugr().map(|u| rounded(u, 1)),
+        "limit": Some(g.limit).filter(|l| *l > 0.0),
+        "reached": g.meets(),
+        "not_rated": g.unrated.map(|u| u.key()),
+        "reason": g.unrated.map(|u| tr(u.text())),
+        "assumed_seats": g.assumed,
+        "seats": g.seats.len(),
+        "worst": g.worst().map(seat),
+        "observers": if g.assumed { Vec::new() } else { g.seats.iter().map(seat).collect::<Vec<_>>() },
     })
 }
 
@@ -286,6 +340,9 @@ pub fn calculation_json(prj: &Project, ri: usize, points: bool) -> Value {
         };
         out["task_areas"] = json!(c.tasks.iter().map(task).collect::<Vec<_>>());
     }
+    if let Some(g) = &c.glare {
+        out["glare"] = glare_json(g);
+    }
     if points {
         let row = |r: usize| (0..g.nx).map(|k| r * g.nx + k).map(|i| g.inside[i].then(|| rounded(f64::from(c.values[i]), 1))).collect::<Vec<_>>();
         out["values"] = json!((0..g.nz).map(row).collect::<Vec<_>>());
@@ -357,6 +414,7 @@ fn set_room_lighting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         for (name, max, value) in [
             ("required", NO_MAX, &mut l.required),
             ("uniformity", 1.0, &mut l.uniformity),
+            ("ugr_limit", 40.0, &mut l.glare),
             ("plane", NO_MAX, &mut l.plane),
             ("wall_zone", NO_MAX, &mut l.wall_zone),
             ("ceiling", 1.0, &mut l.ceiling),
@@ -505,6 +563,53 @@ fn delete(ctx: &mut Ctx, a: &Args, task: bool) -> Result<Value, String> {
             return Err(missing());
         }
         furniture::remove(prj, ri, id)?;
+        Ok(room_json(prj, ri))
+    })
+}
+
+/// An observer with the values of the arguments.
+fn observer_values(a: &Args, mut o: Observer) -> Result<Observer, String> {
+    if let Some(name) = a.str("name") {
+        o.name = name.trim().to_string();
+    }
+    place(a, &mut o.x, &mut o.z, &mut o.angle)?;
+    if let Some(v) = num_in(a, "eye", 0.0, NO_MAX)? {
+        o.eye = v;
+    }
+    Ok(o)
+}
+
+fn add_observer(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let id = glare::add_observer(prj, ri, None)?;
+        let new = prj.layout.enclosures[ri].observers.iter().find(|o| o.id == id).cloned().unwrap_or_default();
+        // Nothing stays of an observer whose values are refused.
+        let set = observer_values(a, new).and_then(|o| glare::set_observer(prj, ri, id, |slot| *slot = o));
+        if let Err(e) = set {
+            let _ = glare::remove_observer(prj, ri, id);
+            return Err(e);
+        }
+        Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+    })
+}
+
+fn set_observer(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let found = glare::room_of_observer(prj, id).and_then(|ri| prj.layout.enclosures[ri].observers.iter().find(|o| o.id == id).cloned().map(|o| (ri, o)));
+        let (ri, o) = found.ok_or_else(|| tr_fmt!("No observer {}", id))?;
+        let o = observer_values(a, o)?;
+        glare::set_observer(prj, ri, id, |slot| *slot = o)?;
+        Ok(room_json(prj, ri))
+    })
+}
+
+fn delete_observer(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let ri = glare::room_of_observer(prj, id).ok_or_else(|| tr_fmt!("No observer {}", id))?;
+        glare::remove_observer(prj, ri, id)?;
         Ok(room_json(prj, ri))
     })
 }

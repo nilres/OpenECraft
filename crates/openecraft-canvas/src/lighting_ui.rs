@@ -3,8 +3,8 @@
 //! asked for, or the rooms in 3D with the light of their surfaces as colours
 //! ([`crate::panel_ui::faces3d`]: the camera and the renderers of the layout space). From
 //! above it pans and zooms like the layout space, picks a room, a luminaire, a piece of
-//! furniture or a task area, moves a luminaire on the ceiling, furniture and task areas
-//! on the floor plan and tells the illuminance under the pointer; in 3D it orbits, picks
+//! furniture, a task area or an observer, moves a luminaire on the ceiling, furniture,
+//! task areas and observers on the floor plan and tells the illuminance under the pointer; in 3D it orbits, picks
 //! and tells the illuminance of the surface under the pointer. The view writes
 //! nothing: it reports what was asked for ([`Action`]); who shows it owns the project and
 //! the results.
@@ -47,13 +47,15 @@ pub enum Picked {
     Furniture(u64, u64),
     /// A task area: the id of its room and its own.
     TaskArea(u64, u64),
+    /// An observer: the id of its room and its own.
+    Observer(u64, u64),
 }
 
 impl Picked {
     /// The id of the room picked, or of the room of what is picked.
     pub fn room(self) -> u64 {
         match self {
-            Picked::Room(room) | Picked::Luminaire(room, _) | Picked::Furniture(room, _) | Picked::TaskArea(room, _) => room,
+            Picked::Room(room) | Picked::Luminaire(room, _) | Picked::Furniture(room, _) | Picked::TaskArea(room, _) | Picked::Observer(room, _) => room,
         }
     }
 
@@ -61,7 +63,7 @@ impl Picked {
     pub fn thing(self) -> Option<u64> {
         match self {
             Picked::Room(_) => None,
-            Picked::Luminaire(_, id) | Picked::Furniture(_, id) | Picked::TaskArea(_, id) => Some(id),
+            Picked::Luminaire(_, id) | Picked::Furniture(_, id) | Picked::TaskArea(_, id) | Picked::Observer(_, id) => Some(id),
         }
     }
 }
@@ -76,7 +78,10 @@ pub enum Action {
     MoveFurniture { id: u64, x: f32, z: f32 },
     /// The task area `id` was dragged: its middle goes to `x`, `z`.
     MoveTaskArea { id: u64, x: f32, z: f32 },
-    /// The key of Delete was pressed with a piece of furniture or a task area picked.
+    /// The observer `id` was dragged: it goes to `x`, `z`.
+    MoveObserver { id: u64, x: f32, z: f32 },
+    /// The key of Delete was pressed with a piece of furniture, a task area or an
+    /// observer picked.
     Delete,
 }
 
@@ -84,6 +89,7 @@ pub enum Action {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Kind {
     Luminaire,
+    Observer,
     TaskArea,
     Furniture,
 }
@@ -125,6 +131,7 @@ impl Spot {
         let room = prj.layout.enclosures[self.room].id;
         match self.kind {
             Kind::Luminaire => Picked::Luminaire(room, self.item),
+            Kind::Observer => Picked::Observer(room, self.item),
             Kind::TaskArea => Picked::TaskArea(room, self.item),
             Kind::Furniture => Picked::Furniture(room, self.item),
         }
@@ -257,6 +264,7 @@ impl LightingUi {
             Some(Picked::Luminaire(id, item)) => room(id).is_some_and(|ri| lighting::luminaires(prj, ri).iter().any(|l| l.item == item)),
             Some(Picked::Furniture(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].obstructions.iter().any(|o| o.id == own)),
             Some(Picked::TaskArea(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].task_areas.iter().any(|t| t.id == own)),
+            Some(Picked::Observer(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].observers.iter().any(|o| o.id == own)),
         };
         if !there {
             self.picked = None;
@@ -307,9 +315,9 @@ impl LightingUi {
         out
     }
 
-    /// The key of Delete was pressed for the furniture or the task area picked.
+    /// The key of Delete was pressed for the furniture, the task area or the observer picked.
     fn delete_pressed(&self, ui: &egui::Ui) -> bool {
-        let deletable = matches!(self.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..)));
+        let deletable = matches!(self.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..) | Picked::Observer(..)));
         deletable && self.keys_active && !ui.ctx().egui_wants_keyboard_input() && {
             let keys = crate::shortcuts::get(ui.ctx());
             ui.input(|i| keys.cmd_pressed(i, crate::commands::Cmd::Delete))
@@ -370,6 +378,7 @@ impl LightingUi {
             let c = drag.map.at(drag.at);
             match drag.shape {
                 Some(shape) => ghost.poly(&shape.map(|q| drag.map.at([drag.at[0] + q[0], drag.at[1] + q[1]])), true, 0.3, Ink::Ghost, false),
+                None if drag.kind == Kind::Observer => ghost.circle(c, plan::OBSERVER, 0.3, Ink::Ghost, false),
                 None => {
                     ghost.circle(c, plan::SYMBOL, 0.3, Ink::Ghost, false);
                     ghost.line(c - p(plan::SYMBOL, 0.0), c + p(plan::SYMBOL, 0.0), 0.3, Ink::Ghost, false);
@@ -396,7 +405,8 @@ impl LightingUi {
         })
     }
 
-    /// What can be picked in the rooms of `sheets`: luminaires, task areas, furniture.
+    /// What can be picked in the rooms of `sheets`: luminaires, observers, task areas,
+    /// furniture.
     fn spots(&self, prj: &Project, sheets: &[Sheet], poses: &[panel::SitePose]) -> Vec<Spot> {
         let mut spots: Vec<Spot> = Vec::new();
         for sheet in sheets {
@@ -405,6 +415,10 @@ impl LightingUi {
                 for l in lighting::luminaires(prj, ri) {
                     let at = plant(pose, l.at);
                     spots.push(Spot { room: ri, kind: Kind::Luminaire, item: l.item, at, on_plan: map.at(at), map, movable: l.suspension.is_some(), shape: None });
+                }
+                for o in &e.observers {
+                    let at = plant(pose, [o.x, o.z]);
+                    spots.push(Spot { room: ri, kind: Kind::Observer, item: o.id, at, on_plan: map.at(at), map, movable: true, shape: None });
                 }
                 let mut boxed = |kind: Kind, id: u64, middle: [f32; 2], corners: [[f32; 2]; 4]| {
                     let at = plant(pose, middle);
@@ -422,12 +436,15 @@ impl LightingUi {
     }
 
     /// What of `spots` lies at `s` of the screen, what lies on top first: the nearest
-    /// luminaire, the task areas, the furniture.
+    /// luminaire, the nearest observer, the task areas, the furniture.
     fn hits(&self, rect: Rect, spots: &[Spot], s: Pos2) -> Vec<usize> {
-        let reach = (plan::SYMBOL * 1.3 * self.zoom).max(9.0);
         let far = |spot: &Spot| self.on_screen(rect, spot.on_plan).distance(s);
-        let lamps = spots.iter().enumerate().filter(|(_, spot)| spot.kind == Kind::Luminaire && far(spot) <= reach);
-        let mut out: Vec<usize> = lamps.min_by(|a, b| far(a.1).total_cmp(&far(b.1))).map(|(i, _)| i).into_iter().collect();
+        let mut out: Vec<usize> = Vec::new();
+        for (kind, size) in [(Kind::Luminaire, plan::SYMBOL), (Kind::Observer, plan::OBSERVER)] {
+            let reach = (size * 1.3 * self.zoom).max(9.0);
+            let near = spots.iter().enumerate().filter(|(_, spot)| spot.kind == kind && far(spot) <= reach);
+            out.extend(near.min_by(|a, b| far(a.1).total_cmp(&far(b.1))).map(|(i, _)| i));
+        }
         for kind in [Kind::TaskArea, Kind::Furniture] {
             let on = |spot: &Spot| spot.shape.is_some_and(|c| away(&c.map(|q| self.on_screen(rect, spot.map.at(q))), s) <= EDGE);
             out.extend(spots.iter().enumerate().filter(|(_, spot)| spot.kind == kind && on(spot)).map(|(i, _)| i));
@@ -491,6 +508,7 @@ impl LightingUi {
                 let (id, x, z) = (drag.item, local[0], local[2]);
                 action = Some(match drag.kind {
                     Kind::Luminaire => Action::Move { item: id, x, z },
+                    Kind::Observer => Action::MoveObserver { id, x, z },
                     Kind::Furniture => Action::MoveFurniture { id, x, z },
                     Kind::TaskArea => Action::MoveTaskArea { id, x, z },
                 });
@@ -612,6 +630,24 @@ impl LightingUi {
             let stroke = Stroke::new(if picked { 2.5 } else { 1.4 }, if picked { pal.selected } else { pal.line });
             painter.extend(egui::Shape::dashed_line(&[c[0], c[1], c[2], c[3], c[0]], stroke, 6.0, 4.0));
         }
+        // The observers: a line from the floor to their eyes and one the way they look.
+        let mut eyes: Vec<(Pos2, usize, u64)> = Vec::new();
+        for &ri in sheets.iter().flat_map(|s| &s.rooms) {
+            for o in &prj.layout.enclosures[ri].observers {
+                let (sin, cos) = o.angle.to_radians().sin_cos();
+                let at = |q: [f32; 3]| seen.at(poses[ri].apply(q));
+                let (Some(foot), Some(eye)) = (at([o.x, 0.0, o.z]), at([o.x, o.eye, o.z])) else { continue };
+                let picked = self.picked == Some(Picked::Observer(id_of(ri), o.id));
+                let stroke = Stroke::new(if picked { 2.5 } else { 1.4 }, if picked { pal.selected } else { pal.line });
+                painter.line_segment([foot, eye], stroke);
+                if let Some(ahead) = at([o.x + 400.0 * cos, o.eye, o.z + 400.0 * sin]) {
+                    painter.line_segment([eye, ahead], stroke);
+                }
+                painter.circle(eye, 3.5, pal.paper, stroke);
+                eyes.push((eye, ri, o.id));
+            }
+        }
+        let eye_at = |s: Pos2| eyes.iter().filter(|d| d.0.distance(s) <= NEAR).min_by(|a, b| a.0.distance(s).total_cmp(&b.0.distance(s)));
         let dot_at = |s: Pos2| dots.iter().filter(|d| d.0.distance(s) <= NEAR).min_by(|a, b| a.0.distance(s).total_cmp(&b.0.distance(s)));
         let surface = |seen: &Seen, s: Pos2| seen.face_at(&faces, s).and_then(|(i, _)| self.lit.as_ref().and_then(|l| l.of.get(i).copied()));
         if resp.clicked() {
@@ -619,6 +655,9 @@ impl LightingUi {
             self.picked = at.and_then(|s| {
                 if let Some((_, ri, item)) = dot_at(s) {
                     return Some(Picked::Luminaire(id_of(*ri), *item));
+                }
+                if let Some((_, ri, id)) = eye_at(s) {
+                    return Some(Picked::Observer(id_of(*ri), *id));
                 }
                 // A click on the task area picked picks what lies under it.
                 let area = areas.iter().find(|a| away(&a.0, s) <= 0.0).map(|(_, ri, id)| Picked::TaskArea(id_of(*ri), *id)).filter(|a| Some(*a) != self.picked);

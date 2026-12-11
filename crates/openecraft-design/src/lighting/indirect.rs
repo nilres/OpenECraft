@@ -450,6 +450,20 @@ impl Radiosity {
         })
     }
 
+    /// The reflected illuminance at place `p` on small areas that face `normals` (length
+    /// 1), lx as new: what the patches in front of each send there, and the light still
+    /// to come. This is what the eyes of someone at `p` get from the surfaces.
+    pub fn facing(&self, scene: &Scene, p: V3, normals: &[V3]) -> Vec<f64> {
+        let mut out = vec![self.ambient(); normals.len()];
+        for (j, patch) in self.patches.iter().enumerate().filter(|(j, _)| self.shot[*j] > 0.0) {
+            let shares: Vec<f64> = normals.iter().map(|n| seen(p, *n, patch)).collect();
+            if shares.iter().any(|s| *s > 0.0) && (self.open || sees(scene, p, patch.eye())) {
+                out.iter_mut().zip(shares).for_each(|(sum, share)| *sum += self.shot[j] * share);
+            }
+        }
+        out
+    }
+
     /// The patches with their illuminance so far times `maintenance`, the light still
     /// to come spread over all of them.
     pub fn lit(&self, maintenance: f64) -> Vec<super::result::Lit> {
