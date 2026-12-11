@@ -504,6 +504,7 @@ Page {} of {}	Sida {} av {}
 Page {}: {}	Sida {}: {}
 Pages	Sidor
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sidor: namn och intervall, t.ex. 1-3, 5 (standard: alla sidor)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Par av anslutningspunkter som strömmen går igenom, t.ex. 1:2 3:4 5:6 N:N' (en direktmätande elmätare); tomt: inga
 Panel layout	Skåplayout
 Parameter {} has the wrong type	Parametern {} har fel typ
 Part	Artikel
@@ -769,6 +770,7 @@ The project changed: the simulation starts at rest again	Projektet har ändrats:
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
 The project name is empty	Projektnamnet är tomt
 The reference drawing {} has no linked file	Referensritningen {} har ingen länkad fil
+The scheme names columns the report does not have: {}	Schemat nämner kolumner som rapporten inte har: {}
 The scheme needs a name	Schemat behöver ett namn
 The sign-in was cancelled	Inloggningen avbröts
 The template has no parameter {}	Mallen har ingen parameter {}
@@ -801,6 +803,7 @@ Unknown field: {}	Okänt fält: {}
 Unknown format: {}	Okänt format: {}
 Unknown function definition: {}	Okänd funktionsdefinition: {}
 Unknown language: {}	Okänt språk: {}
+Unknown macro box	Okänd makroruta
 Unknown node: {}	Okänd nod: {}
 Unknown option {}	Okänt alternativ {}
 Unknown parameter: {}	Okänd parameter: {}

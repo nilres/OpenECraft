@@ -176,7 +176,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             PAGE,
             param("part", Kind::Str, tr_const!("Part number, e.g. GEN.LMP-GN-24")),
-            optional("variant", Kind::Str, tr_const!("Imported EPLAN symbol key")),
+            optional("variant", Kind::Str, tr_const!("Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part")),
             param("x", Kind::Num, tr_const!("X position in mm")),
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ROTATION,
@@ -1029,9 +1029,11 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         return Ok(json!({"part":number,"ids":ids,"macro":m.name,"wires":wires}));
     }
     let choice = openecraft_core::symlib::ema::part_symbol_for_card(prj, &part, key, tag);
-    let (symbol, pins) = choice
-        .or_else(|| if key.is_none() { openecraft_core::unplaced::part_symbol(&part) } else { None })
-        .ok_or_else(|| tr_fmt!("Part {} has no function with a symbol", number))?;
+    let (symbol, pins) = match (choice, key) {
+        (Some(found), _) => found,
+        (None, None) => openecraft_core::unplaced::part_symbol(&part).ok_or_else(|| tr_fmt!("Part {} has no function with a symbol", number))?,
+        (None, Some(key)) => variant_symbol(prj, &part, key)?,
+    };
     let def = symbol_def(prj, symbol)?;
     if let (Some(tag), Some(c)) = (tag, &def.plc_channel) {
         if prj.channel_placed(tag, &c.family, c.input, c.index) {
@@ -1059,6 +1061,18 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         out["wires_cut"] = json!(cut);
     }
     Ok(out)
+}
+
+/// A symbol of the project that is no EPLAN variant of the part, placed for it.
+fn variant_symbol(prj: &Project, part: &parts::Part, key: &str) -> Result<(&'static str, Vec<String>), String> {
+    use openecraft_core::unplaced::{part_symbol_as, Mismatch};
+    part_symbol_as(prj, part, key).map_err(|mismatch| match mismatch {
+        Mismatch::Unknown => tr_fmt!("{} is no EPLAN variant of part {} and no symbol of the project", key, part.number),
+        Mismatch::Pins(pins) => {
+            let functions: Vec<String> = part.functions.iter().map(|f| f.pin_list().join(" ")).filter(|p| !p.is_empty()).collect();
+            tr_fmt!("The connection points of symbol {} ({}) are not those of a function of part {} ({})", key, pins.join(" "), part.number, functions.join(" / "))
+        }
+    })
 }
 
 fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {

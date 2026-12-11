@@ -6,7 +6,7 @@ use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::panel::EnclosureExt;
 use super::gpu3d::Camera;
 use super::routing_ui::PICK;
-use super::{PanelUi, Tool, View};
+use super::{MenuWrite, PanelUi, Tool, View};
 use egui::{Color32, PointerButton, Pos2, Rect, Stroke};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, DoorHinge, Face, MountingPlane, PlaneGrip, PlaneKind, SitePose, PLANE_BASES};
@@ -227,14 +227,7 @@ impl PanelUi {
     pub fn add_plane(&mut self, prj: &mut Project, kind: PlaneKind) -> Option<u64> {
         let ei = self.enclosure_index(prj)?;
         let e = &prj.layout.enclosures[ei];
-        let base = match (kind, self.face) {
-            (PlaneKind::Partition, f) if f != Face::Plate && PLANE_BASES.contains(&f) => f,
-            (PlaneKind::Partition, _) => Face::Left,
-            (PlaneKind::Barrier, f) if PLANE_BASES.contains(&f) => f,
-            (PlaneKind::Plate, f) if PLANE_BASES.contains(&f) => f,
-            _ => Face::Plate,
-        };
-        match panel::add_plane(prj, ei, panel::default_plane(e, kind, base)) {
+        match panel::add_plane(prj, ei, panel::default_plane(e, kind, self.plane_base(kind))) {
             Ok(id) => {
                 self.front_face(Face::Plane(id, 0), false);
                 self.status = tr_fmt!("{} added", prj.layout.enclosures[ei].face_title(Face::Plane(id, 0)));
@@ -244,6 +237,18 @@ impl PanelUi {
                 self.status = msg;
                 None
             }
+        }
+    }
+
+    /// The face a new plane of `kind` is parallel to: a plate parallel to the face shown (where a plane can be
+    /// parallel to it), a partition parallel to the wall shown, otherwise to the left side.
+    fn plane_base(&self, kind: PlaneKind) -> Face {
+        match (kind, self.face) {
+            (PlaneKind::Partition, f) if f != Face::Plate && PLANE_BASES.contains(&f) => f,
+            (PlaneKind::Partition, _) => Face::Left,
+            (PlaneKind::Barrier, f) if PLANE_BASES.contains(&f) => f,
+            (PlaneKind::Plate, f) if PLANE_BASES.contains(&f) => f,
+            _ => Face::Plate,
         }
     }
 
@@ -264,11 +269,12 @@ impl PanelUi {
 
     /// The mounting planes of the cabinet shown (Layout space › View › Mounting
     /// planes): their sides to show, and new planes.
-    pub fn planes_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project) {
+    pub fn planes_menu(&mut self, ui: &mut egui::Ui, prj: &Project) -> Option<MenuWrite> {
         let Some(ei) = self.enclosure_index(prj).filter(|&i| !prj.layout.enclosures[i].is_room() && !prj.layout.enclosures[i].is_assembly()) else {
             ui.weak(tr("Choose a cabinet first: mounting planes divide its inside."));
-            return;
+            return None;
         };
+        let mut write = None;
         let e = &prj.layout.enclosures[ei];
         for f in panel::plane_faces(e) {
             if ui.selectable_label(self.face == f && self.view == View::Front, e.face_title(f)).clicked() {
@@ -281,18 +287,18 @@ impl PanelUi {
         }
         for kind in PlaneKind::ALL {
             if icons::text_button(ui, Icon::Plus, new_title(kind)).clicked() {
-                self.add_plane(prj, kind);
+                write = Some(MenuWrite::AddPlane { enclosure: ei, kind, base: self.plane_base(kind) });
                 ui.close();
             }
         }
         if let Some(pl) = panel::plane_of(&prj.layout.enclosures[ei], self.face) {
-            let id = pl.id;
             ui.separator();
             if icons::text_button(ui, Icon::Delete, &tr_fmt!("Remove {}", pl.name)).on_hover_text(tr("Removes the mounting plane with everything mounted on it")).clicked() {
-                self.remove_plane(prj, id);
+                write = Some(MenuWrite::RemovePlane { enclosure: ei, id: pl.id, name: pl.name.clone() });
                 ui.close();
             }
         }
+        write
     }
 
     /// The mounting planes among the properties of cabinet `ei`: name, kind, place,

@@ -17,7 +17,7 @@ pub const ROWS_PER_PAGE: usize = 40;
 pub const LINEUP_ROWS_PER_PAGE: usize = 24;
 
 pub fn column(table: &Table, name: &str) -> Option<usize> {
-    table.column(name)
+    forms::find_column(&table.headers, name)
 }
 
 /// The rows of a report filtered and sorted by a form (a sorted table loses its tree).
@@ -246,7 +246,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     let cols: Vec<usize> = if graphic || layout.is_some() {
         (0..table.headers.len()).collect()
     } else {
-        forms::report_columns(form, &table.headers).into_iter().filter(|&c| !part.view.hidden.iter().any(|h| crate::table::header_matches(&table.headers[c], h))).collect()
+        forms::report_columns(form, &table).into_iter().filter(|&c| !part.view.hidden.iter().any(|h| crate::table::header_matches(&table.headers[c], h))).collect()
     };
     let width = |c: usize| form.and_then(|f| forms::header_value(&f.widths, &table.headers[c])).copied().filter(|w| *w > 0.0).unwrap_or(table.widths[c]);
     let mut out_rows: Vec<Vec<String>> = shown.iter().map(|&i| cols.iter().map(|&c| table.rows[i].get(c).cloned().unwrap_or_default()).collect()).collect();
@@ -270,7 +270,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     let (cols, mut out_rows) = if graphic || layout.is_some() {
         (cols, out_rows)
     } else {
-        let named = |c: usize| form.is_some_and(|f| f.columns.iter().any(|n| crate::table::header_matches(&table.headers[c], n)));
+        let named = |c: usize| form.is_some_and(|f| f.columns.iter().any(|n| forms::find_column(&table.headers, n) == Some(c)));
         let keep: Vec<usize> = (0..cols.len()).filter(|&i| named(cols[i]) || !helper_columns(kind).iter().any(|h| *table.headers[cols[i]] == **h)).collect();
         // A jumper kind named by the form is shown in the language of the page.
         let kind_col = keep.iter().position(|&i| *table.headers[cols[i]] == *"Jumper kind");
@@ -404,7 +404,7 @@ pub fn total_row(table: &Table, rows: &[usize], cols: &[usize], summed: &[String
     let mut out: Vec<String> = cols
         .iter()
         .map(|&c| {
-            if !summed.iter().any(|s| crate::table::header_matches(&table.headers[c], s)) {
+            if !summed.iter().any(|s| forms::find_column(&table.headers, s) == Some(c)) {
                 return String::new();
             }
             let values: Vec<(f64, &str)> = rows.iter().filter_map(|&i| cell_number(table.rows[i].get(c)?)).collect();

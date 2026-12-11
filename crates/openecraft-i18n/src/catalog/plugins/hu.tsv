@@ -1,4 +1,5 @@
 # English<TAB>Magyar – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	. (alapértelmezett), üres, ha semmi, vagy más karakter, például -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: a bal / felső ágból egyenesen a másik ágba, majd a szárba · 2: ugyanez a jobb / alsó ágból · 3: a szárból a bal / felső ágba, majd a másikba · 4: a szárból először a jobb / alsó ágba (alapértelmezés 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: a vonal felső / bal vége keresztben a jobb / alsó ágba megy · 2: a bal / felső ágba (alapértelmezés 2)
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
@@ -740,6 +741,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Csak ehhez a könyvtárelem-fajtához (pl. plot_frame): egyedül a general csak a General-t adja neki, az üres sorrend visszaviszi a projekt listájához
 Only lines without a translation into this language	Csak az erre a nyelvre le nem fordított sorok
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
+Only meters and generic functions declare pairs of connection points the current passes through	Csak a mérőműszerek és az általános funkciók adhatnak meg csatlakozási pontpárokat, amelyeken át az áram folyik
 Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási rajz-, áttekintő és grafikus oldalak tartanak meg rácsméretet
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
@@ -1019,6 +1021,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Beállítja a szövegmezőt minden olyan oldalon, amely nem választ, vagy egy típus oldalain
 Sets the translation of a line of the project texts (empty removes it)	Beállítja a projektszövegek egy sorának fordítását (üres érték eltávolítja)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Beállítja a definiált potenciál nélküli hálózatok érszínét és keresztmetszetét (üres = nincs)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Megadja, mi áll az oldalnevekben a szakasz és az oldalszám között (C.1, C1, C-1); az oldalak neve is változik
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Beállítja, hogy a szekrényből kilépő kábel, amely nem talál szabad tömszelencét, kapjon-e a méretének megfelelőt: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél (alapértelmezetten be)
 Settings levels	Beállítási szintek
 Settings of the project resolved through the program default, company, workstation, user and project levels	A projekt beállításai a program alapértéke, vállalat, munkaállomás, felhasználó és projekt szinteken át
@@ -1109,6 +1112,7 @@ Switches the project options with a condition by the configurator options	A felt
 Symbol id	Szimbólumazonosító
 Symbol ids	Szimbólumazonosítók
 Symbol key from list_symbols	Szimbólumkulcs a list_symbols kimenetéből
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Elhelyezendő szimbólum: az alkatrész importált EPLAN-változata vagy a projekt egy szimbóluma az alkatrész egy funkciójának csatlakozási pontjaival
 Symbol {} draws no contact image	A(z) {} szimbólum nem rajzol érintkezőtükröt
 Symbol {} has no connection point {}	A(z) {} szimbólumnak nincs {} csatlakozási pontja
 Symbols, wires, texts, cable and connection definitions on schematic pages	Szimbólumok, vezetékek, szövegek, kábel- és összeköttetés-definíciók a kapcsolási rajz oldalain
@@ -1148,6 +1152,7 @@ The cable has an overall shield	A kábel teljes árnyékolással rendelkezik
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Az áramkörök szimulálva: nyomógombok, relék, jelzőlámpák és motorok feszültségeikkel és áramaikkal, forgatókönyvek elvárásokkal
 The classes may overlap (no collision)	Az osztályok átfedhetik egymást (nincs ütközés)
 The configuration (JSON)	A konfiguráció (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	A(z) {} szimbólum csatlakozási pontjai ({}) nem egyeznek a(z) {} alkatrész egyik funkciójáéval sem ({})
 The copies would leave the page	A másolatok kikerülnének az oldalról
 The counters this computer kept for the project, by client number	A számítógép által a projekthez tárolt számlálók kliensszám szerint
 The counting step must be at least 1	A számlálási lépésköz legalább 1 legyen
@@ -1403,6 +1408,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is a room: use mount_on_wall	A(z) {} egy helyiség: használja a mount_on_wall parancsot
 {} is ambiguous: use #id:pin	{} nem egyértelmű: használja a #id:pin formát
 {} is an enclosure already	A(z) {} már szekrény
+{} is no EPLAN variant of part {} and no symbol of the project	{} nem EPLAN-változata a(z) {} alkatrésznek, és nem is a projekt szimbóluma
 {} is not a connection point (TAG:PIN)	{} nem csatlakozási pont (AZONOSÍTÓ:TŰ)
 {} is not a language of the project	{} nem a projekt nyelve
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	A(z) {} nem a check által mutatott üzenetkód (pl. wires.3f9a1c)

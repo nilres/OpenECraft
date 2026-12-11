@@ -29,6 +29,7 @@ A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
+A pair the current passes through joins connection point {} to itself	Para, przez którą przepływa prąd, łączy punkt połączenia {} z nim samym
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
@@ -138,6 +139,7 @@ Beacon, rotating	Lampa obrotowa
 Belongs to	Należy do
 Bending order: {}	Kolejność gięcia: {}
 Bends	Zagięcia
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Między sekcją a numerem strony: nic albo jeden znak, który nie jest literą, cyfrą, spacją ani /
 Bimetal switch NC	Łącznik bimetalowy, rozwierny
 Bimetal switch NO	Łącznik bimetalowy, zwierny
 Black box	Black Box
@@ -312,6 +314,7 @@ Connection definition point on page {} is not on a wire	Punkt definicji połącz
 Connection definitions	Definicje połączeń
 Connection list	Lista połączeń
 Connection point descriptions	Opisy punktów połączeń
+Connection point {} is in more than one pair the current passes through	Punkt połączenia {} występuje w więcej niż jednej parze, przez którą przepływa prąd
 Connection point {} is not on the {} mm grid.	Punkt połączenia {} nie leży na siatce {} mm.
 Connection point {} lies on another one.	Punkt połączenia {} leży na innym.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol połączenia na stronie {} łączy swoje połączenie w pętlę: symbole połączenia dają mu więcej przewodów, niż potrzebują jego urządzenia
@@ -583,6 +586,11 @@ End sleeve	Tulejka zakończeniowa
 End treatment	Obróbka końców
 Energy	Energia
 Energy limitation class	Klasa ograniczenia energii
+Energy meter	Licznik energii
+Energy meter (single-line)	Licznik energii (jednokreskowy)
+Energy meter 3-phase	Licznik energii 3-fazowy
+Energy meter 3-phase, transformer-operated	Licznik energii 3-fazowy, półpośredni
+Energy meter, transformer-operated	Licznik energii, półpośredni
 Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
 Entire project	Cały projekt
@@ -2006,6 +2014,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Strona {} należy do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Strony rysowane ręcznie wraz z ich urządzeniami; bez stron raportów, wzorów wierceń i widoków modelu
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
+The pairs the current passes through name connection point {}, which the definition does not have	Pary, przez które przepływa prąd, wskazują punkt połączenia {}, którego definicja nie ma
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The part {} belongs in {}	Artykuł {} należy do {}
 The plot boundary crosses itself	Granica działki przecina samą siebie
@@ -2142,6 +2151,7 @@ Twin ferrule {} mm² {}	Tulejka podwójna {} mm² {}
 Twin ferrules	Tulejki podwójne
 Two connection points are named {}.	Dwa punkty połączenia mają nazwę {}.
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
+Two pages would get the same name	Dwie strony miałyby tę samą nazwę
 Two-way switch (installation)	Łącznik schodowy (instalacyjny)
 Type designation (%)	Oznaczenie typu (%)
 Type numbers	Numery typów
@@ -2163,7 +2173,6 @@ Unknown function {} in the formula	Nieznana funkcja {} w formule
 Unknown job {}	Nieznane zlecenie {}
 Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown macro	Nieznane makro
-Unknown macro box	Nieznana ramka makra
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown object: {}	Nieznany obiekt: {}
 Unknown revision	Nieznana rewizja
@@ -2264,6 +2273,7 @@ Within a suite, wall mounted, roof covered	Wewnątrz szeregu, montaż naścienny
 Word document	Dokument programu Word
 Working line	Przewód roboczy
 Workstation	Stanowisko
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Każdą parę punktów połączeń, przez które przepływa prąd, zapisz jako 1:2, pary rozdzielone spacjami
 Wrong number of values for {}	Nieprawidłowa liczba wartości dla {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok produkcji
@@ -2272,6 +2282,7 @@ Zener diode	Dioda Zenera
 above	u góry
 accepted	zaakceptowany
 added	dodano
+auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (potential {})	auto: {} (potencjał {})
 auto: {} (project default)	auto: {} (domyślne projektu)
 back-up {}	ochrona wsteczna {}
@@ -2616,6 +2627,7 @@ yellow	żółty
 {}: the lightning protection has no earth electrode	{}: ochrona odgromowa nie ma uziomu
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: the module {} of PV array {} has no electrical data	{}: moduł {} instalacji PV {} nie ma danych elektrycznych
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: pary, przez które przepływa prąd, nie pasują do punktów połączenia jego definicji funkcji, obliczenia zatrzymują się tam
 {}: the station has no port {}	{}: stacja nie ma portu {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: łańcuchy instalacji PV {} łączą {} modułów, instalacja ma {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) jest większa niż obszar roboczy {}

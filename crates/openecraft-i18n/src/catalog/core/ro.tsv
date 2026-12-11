@@ -29,6 +29,7 @@ A let line is a variable, not an element	O linie let este o variabilă, nu un el
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
 A name expected instead of {}	Se așteaptă un nume în loc de {}
+A pair the current passes through joins connection point {} to itself	O pereche prin care trece curentul leagă punctul de conexiune {} de el însuși
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
@@ -137,6 +138,7 @@ Baying kit	Set de alăturare
 Beacon, rotating	Girofar
 Belongs to	Aparține de
 Bends	Curburi
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Între secțiune și numărul paginii: nimic sau un caracter care nu este literă, cifră, spațiu sau /
 Bimetal switch NC	Comutator bimetalic NÎ
 Bimetal switch NO	Comutator bimetalic ND
 Black box	Cutie neagră
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	Punctul de definire a co
 Connection definitions	Definiții de conexiune
 Connection list	Listă de conexiuni
 Connection point descriptions	Descrieri ale punctelor de conexiune
+Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
 Connection point {} is not on the {} mm grid.	Punctul de conexiune {} nu se află pe grila de {} mm.
 Connection point {} lies on another one.	Punctul de conexiune {} se suprapune peste altul.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Simbolul de conexiune de pe pagina {} cablează conexiunea sa în buclă: simbolurile conexiunii îi dau mai multe fire decât au nevoie aparatele sale
@@ -576,6 +579,11 @@ End sleeve	Manșon de capăt
 End treatment	Tratarea capetelor
 Energy	Energie
 Energy limitation class	Clasă de limitare a energiei
+Energy meter	Contor de energie
+Energy meter (single-line)	Contor de energie (monofilar)
+Energy meter 3-phase	Contor de energie trifazat
+Energy meter 3-phase, transformer-operated	Contor de energie trifazat, prin transformatoare
+Energy meter, transformer-operated	Contor de energie, prin transformatoare
 Engineered	Proiectat
 Engineering unit	Unitate fizică
 Entire project	Întregul proiect
@@ -1989,6 +1997,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Pagina {} trebuie să fie în {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Paginile desenate manual cu dispozitivele lor; fără pagini de raport, modele de găurire sau vederi de model
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
+The pairs the current passes through name connection point {}, which the definition does not have	Perechile prin care trece curentul numesc punctul de conexiune {}, pe care definiția nu îl are
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
@@ -2124,6 +2133,7 @@ Twin ferrule {} mm² {}	Manșon dublu {} mm² {}
 Twin ferrules	Manșoane duble
 Two connection points are named {}.	Două puncte de conexiune se numesc {}.
 Two connection symbols on page {} lie on the same point	Două simboluri de conexiune de pe pagina {} se află în același punct
+Two pages would get the same name	Două pagini ar primi același nume
 Two-way switch (installation)	Comutator cap-scară (instalații)
 Type designation (%)	Denumire de tip (%)
 Type numbers	Numere de tip
@@ -2145,7 +2155,6 @@ Unknown function {} in the formula	Funcție necunoscută {} în formulă
 Unknown job {}	Comandă de lucru necunoscută {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
-Unknown macro box	Casetă macro necunoscută
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown object: {}	Obiect necunoscut: {}
 Unknown revision	Revizie necunoscută
@@ -2246,6 +2255,7 @@ Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe 
 Word document	Document Word
 Working line	Conductă de lucru
 Workstation	Stație de lucru
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Scrieți fiecare pereche de puncte de conexiune prin care trece curentul ca 1:2, perechile separate prin spații
 Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație
@@ -2254,6 +2264,7 @@ Zener diode	Diodă Zener
 above	sus
 accepted	acceptat
 added	adăugat
+auto: {} (cable {})	auto: {} (cablu {})
 auto: {} (potential {})	auto: {} (potențial {})
 auto: {} (project default)	auto: {} (implicit proiect)
 back-up {}	protecție de rezervă {}
@@ -2592,6 +2603,7 @@ yellow	galben
 {}: the lightning protection has no earth electrode	{}: protecția contra trăsnetului nu are priză de pământ
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
 {}: the module {} of PV array {} has no electrical data	{}: modulul {} al câmpului fotovoltaic {} nu are date electrice
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: perechile prin care trece curentul nu se potrivesc cu punctele de conexiune ale definiției sale de funcție, calculele se opresc acolo
 {}: the station has no port {}	{}: stația nu are portul {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: șirurile câmpului fotovoltaic {} conectează {} module, câmpul are {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) este mai mare decât zona de lucru a {}

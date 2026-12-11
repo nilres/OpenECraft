@@ -504,6 +504,7 @@ Page {} of {}	Страница {} из {}
 Page {}: {}	Лист {}: {}
 Pages	Листы
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Листы: имена и диапазоны, например 1-3, 5 (по умолчанию: все листы)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Пары точек подключения, через которые проходит ток, напр. 1:2 3:4 5:6 N:N' (счётчик прямого включения); пусто: нет
 Panel layout	Компоновка шкафа
 Parameter {} has the wrong type	Параметр {} имеет неверный тип
 Part	Изделие
@@ -769,6 +770,7 @@ The project changed: the simulation starts at rest again	Проект измен
 The project has no circuits fed from the mains	В проекте нет цепей, питаемых от сети
 The project name is empty	Имя проекта пустое
 The reference drawing {} has no linked file	У опорного чертежа {} нет связанного файла
+The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The scheme needs a name	Для схемы требуется имя
 The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
@@ -801,6 +803,7 @@ Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
 Unknown language: {}	Неизвестный язык: {}
+Unknown macro box	Неизвестная рамка макроса
 Unknown node: {}	Неизвестный узел: {}
 Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
