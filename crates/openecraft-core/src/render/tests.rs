@@ -2027,3 +2027,37 @@ fn a_spline_with_an_arrow_keeps_its_curve_up_to_the_head() {
     draw_shape(&mut pieces, &s, Ink::Line);
     assert_eq!(pieces.0, 0);
 }
+
+#[test]
+fn a_dashed_spline_with_a_filled_head_keeps_its_dashes_up_to_the_head() {
+    let s = Shape {
+        kind: ShapeKind::Polyline,
+        pts: vec![p(0.0, 0.0), p(20.0, 10.0), p(40.0, 0.0)],
+        spline: true,
+        dashed: true,
+        end_arrow: LineEnd::Filled,
+        ..Default::default()
+    };
+    let cut = graphics::arrow_cut(&s, SYMBOL_W).unwrap();
+    let len: f32 = cut.windows(2).map(|w| w[0].dist(w[1])).sum();
+    let mut draw = Rec::default();
+    draw_shape(&mut draw, &s, Ink::Line);
+    // Dashes of 1.5 mm with gaps of 1 mm along the curve, not one per short step of it.
+    assert!(draw.lines.is_empty(), "{}", draw.lines.len());
+    let tip = p(40.0, 0.0);
+    let n = draw.polys.iter().filter(|(q, _, _)| !q.iter().any(|c| c.same(tip))).count() as f32;
+    assert!(n >= (len / 2.5).floor() && n <= (len / 2.5).ceil(), "{n} strokes on {len} mm");
+    // The same on a dash-dot layer: the longest stroke is the 6 mm dash.
+    let mut prj = Project::default();
+    prj.layers.push(graphics::Layer { line_type: graphics::LineType::DashDot, ..graphics::Layer::new("Hidden") });
+    let mut dotted = Rec::default();
+    draw_shape_on_layer(&mut dotted, &Shape { dashed: false, ..s }, Ink::Line, graphics::Look::of(&prj, "Hidden"));
+    assert!(dotted.lines.is_empty());
+    let longest = dotted
+        .polys
+        .iter()
+        .filter(|(q, _, _)| !q.iter().any(|c| c.same(tip)))
+        .map(|(q, _, _)| q.windows(2).map(|w| w[0].dist(w[1])).sum::<f32>())
+        .fold(0.0, f32::max);
+    assert!((longest - 6.0).abs() < 1e-3, "{longest}");
+}

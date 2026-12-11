@@ -354,9 +354,9 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
     }
     let dotted = !s.dashed && look.line_type() == graphics::LineType::DashDot;
     let dashed = s.dashed || look.line_type() == graphics::LineType::Dashed;
-    if (dashed || dotted) && !pieces.is_empty() {
+    if (dashed || dotted) && graphics::is_spline(s) {
         // The points of a curve lie close together: the pattern runs on along the whole
-        // curve instead of starting again at each of them.
+        // curve instead of starting again at each of them (also when it stops at a head).
         let marks: &[(f64, f64)] = if dotted { &[(0.0, 6.0), (7.2, 0.4)] } else { &[(0.0, 1.5)] };
         patterned(d, &pts, closed, width, ink, if dotted { 8.8 } else { 2.5 }, marks);
     } else if dashed || dotted || matches!(s.kind, ShapeKind::Line | ShapeKind::Rect) {
