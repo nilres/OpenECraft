@@ -138,6 +138,7 @@ Baying kit	Sammanbyggnadssats
 Beacon, rotating	Roterande varningsljus
 Belongs to	Tillhör
 Bends	Böjar
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Mellan avsnitt och sidnummer: inget eller ett tecken som inte är bokstav, siffra, blanksteg eller /
 Bimetal switch NC	Bimetallbrytare, brytande
 Bimetal switch NO	Bimetallbrytare, slutande
 Black box	Black box
@@ -2132,6 +2133,7 @@ Twin ferrule {} mm² {}	Dubbel ändhylsa {} mm² {}
 Twin ferrules	Dubbla ändhylsor
 Two connection points are named {}.	Två anslutningspunkter heter {}.
 Two connection symbols on page {} lie on the same point	Två förbindelsesymboler på sida {} ligger i samma punkt
+Two pages would get the same name	Två sidor skulle få samma namn
 Two-way switch (installation)	Trappströmställare (installation)
 Type designation (%)	Typbeteckning (%)
 Type numbers	Typnummer

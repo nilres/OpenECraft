@@ -138,6 +138,7 @@ Baying kit	Kit de acoplamento
 Beacon, rotating	Sinalizador rotativo
 Belongs to	Pertence a
 Bends	Curvas
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Entre seção e número da página: nada ou um caractere que não seja letra, dígito, espaço nem /
 Bimetal switch NC	Chave bimetálica NF
 Bimetal switch NO	Chave bimetálica NA
 Black box	Black box
@@ -2132,6 +2133,7 @@ Twin ferrule {} mm² {}	Terminal tubular duplo {} mm² {}
 Twin ferrules	Terminais tubulares duplos
 Two connection points are named {}.	Dois pontos de conexão se chamam {}.
 Two connection symbols on page {} lie on the same point	Dois símbolos de conexão na página {} estão no mesmo ponto
+Two pages would get the same name	Duas páginas teriam o mesmo nome
 Two-way switch (installation)	Interruptor paralelo (instalação)
 Type designation (%)	Designação de tipo (%)
 Type numbers	Números de tipo

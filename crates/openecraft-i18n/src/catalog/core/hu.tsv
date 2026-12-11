@@ -138,6 +138,7 @@ Baying kit	Sorolókészlet
 Beacon, rotating	Forgófényes jelzőlámpa
 Belongs to	Hozzátartozik
 Bends	Hajlítások
+Between section and page number: nothing or one character that is no letter, digit, blank or /	A szakasz és az oldalszám között: semmi, vagy egy karakter, amely nem betű, számjegy, szóköz és nem /
 Bimetal switch NC	Bimetál kapcsoló, nyitóérintkező
 Bimetal switch NO	Bimetál kapcsoló, záróérintkező
 Black box	Fekete doboz
@@ -2132,6 +2133,7 @@ Twin ferrule {} mm² {}	Iker érvéghüvely {} mm² {}
 Twin ferrules	Iker érvéghüvelyek
 Two connection points are named {}.	Két csatlakozási pont neve {}.
 Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapcsolati szimbólum ugyanazon a ponton fekszik
+Two pages would get the same name	Két oldal ugyanazt a nevet kapná
 Two-way switch (installation)	Váltókapcsoló (installációs)
 Type designation (%)	Típusjelölés (%)
 Type numbers	Típusszámok

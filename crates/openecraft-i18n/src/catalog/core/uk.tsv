@@ -138,6 +138,7 @@ Baying kit	Комплект для з’єднання шаф
 Beacon, rotating	Проблисковий маяк
 Belongs to	Належить до
 Bends	Згини
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Між розділом і номером сторінки: нічого або один символ, що не є літерою, цифрою, пробілом чи /
 Bimetal switch NC	Біметалевий вимикач, розмикальний
 Bimetal switch NO	Біметалевий вимикач, замикальний
 Black box	Чорний ящик
@@ -2132,6 +2133,7 @@ Twin ferrule {} mm² {}	Подвійний наконечник-гільза {} 
 Twin ferrules	Подвійні наконечники-гільзи
 Two connection points are named {}.	Дві точки підключення називаються {}.
 Two connection symbols on page {} lie on the same point	Два символи з'єднань на сторінці {} лежать в одній точці
+Two pages would get the same name	Дві сторінки отримали б однакове ім'я
 Two-way switch (installation)	Прохідний вимикач (електроустановка)
 Type designation (%)	Позначення типу (%)
 Type numbers	Номери типів

@@ -138,6 +138,7 @@ Baying kit	Koppelset
 Beacon, rotating	Zwaailamp
 Belongs to	Hoort bij
 Bends	Bochten
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Tussen sectie en paginanummer: niets of één teken dat geen letter, cijfer, spatie of / is
 Bimetal switch NC	Bimetaalschakelaar verbreekcontact
 Bimetal switch NO	Bimetaalschakelaar maakcontact
 Black box	Black box
@@ -2133,6 +2134,7 @@ Twin ferrule {} mm² {}	Dubbele adereindhuls {} mm² {}
 Twin ferrules	Dubbele adereindhulzen
 Two connection points are named {}.	Twee aansluitpunten heten {}.
 Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen op pagina {} liggen op hetzelfde punt
+Two pages would get the same name	Twee pagina's zouden dezelfde naam krijgen
 Two-way switch (installation)	Wisselschakelaar (installatie)
 Type designation (%)	Typeaanduiding (%)
 Type numbers	Typenummers

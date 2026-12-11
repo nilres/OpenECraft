@@ -138,6 +138,7 @@ Baying kit	Yan yana bağlama kiti
 Beacon, rotating	Döner ikaz lambası
 Belongs to	Ait olduğu öğe
 Bends	Bükümler
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Bölüm ile sayfa numarası arasında: hiçbir şey veya harf, rakam, boşluk ya da / olmayan tek bir karakter
 Bimetal switch NC	Bimetal şalter NK
 Bimetal switch NO	Bimetal şalter NA
 Black box	Kara kutu
@@ -2131,6 +2132,7 @@ Twin ferrule {} mm² {}	İkiz yüksük {} mm² {}
 Twin ferrules	İkiz yüksükler
 Two connection points are named {}.	İki bağlantı noktasının adı {}.
 Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki bağlantı sembolü aynı noktada
+Two pages would get the same name	İki sayfa aynı adı alırdı
 Two-way switch (installation)	Vaviyen anahtar (tesisat)
 Type designation (%)	Tip tanımı (%)
 Type numbers	Tip numaraları

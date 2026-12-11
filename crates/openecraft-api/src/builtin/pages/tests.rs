@@ -192,6 +192,21 @@ fn renumber_pages_sets_the_names_by_property_ops() {
 }
 
 #[test]
+fn set_section_separator_renames_the_pages_of_the_sections_in_one_step() {
+    let (p, mut prj) = setup();
+    let c = sections::add(&mut prj, 0, "");
+    sections::set_number(&mut prj, c, "C").unwrap();
+    sections::move_page(&mut prj, 0, c).unwrap();
+    let page = prj.pages.iter().position(|pg| pg.section == c).unwrap();
+    assert_eq!(prj.pages[page].name, "C.1");
+    let after = step(&p, &prj, "set_section_separator", json!({ "separator": "" }), true, &[prj.pages[page].id]);
+    assert_eq!((after.pages[page].name.as_str(), sections::page_separator(&after)), ("C1", ""));
+    let mut work = prj.clone();
+    let out = p.run(p.command("set_section_separator").unwrap(), &mut work, &Map::from_iter([("separator".to_string(), json!("ab"))]));
+    assert!(out.is_err(), "{out:?}");
+}
+
+#[test]
 fn sort_pages_reorders_the_pages_keeping_their_ids() {
     let (p, mut prj) = setup();
     let last = prj.pages.len() - 1;

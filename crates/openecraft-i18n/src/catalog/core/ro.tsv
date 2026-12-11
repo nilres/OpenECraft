@@ -138,6 +138,7 @@ Baying kit	Set de alăturare
 Beacon, rotating	Girofar
 Belongs to	Aparține de
 Bends	Curburi
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Între secțiune și numărul paginii: nimic sau un caracter care nu este literă, cifră, spațiu sau /
 Bimetal switch NC	Comutator bimetalic NÎ
 Bimetal switch NO	Comutator bimetalic ND
 Black box	Cutie neagră
@@ -2132,6 +2133,7 @@ Twin ferrule {} mm² {}	Manșon dublu {} mm² {}
 Twin ferrules	Manșoane duble
 Two connection points are named {}.	Două puncte de conexiune se numesc {}.
 Two connection symbols on page {} lie on the same point	Două simboluri de conexiune de pe pagina {} se află în același punct
+Two pages would get the same name	Două pagini ar primi același nume
 Two-way switch (installation)	Comutator cap-scară (instalații)
 Type designation (%)	Denumire de tip (%)
 Type numbers	Numere de tip

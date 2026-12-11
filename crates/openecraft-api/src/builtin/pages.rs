@@ -1,7 +1,7 @@
 //! Page commands: list, show, add, change and delete pages and page sections.
 
 use crate::builtin::common::*;
-use crate::params::{optional, Args, Kind};
+use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::engine::{PropRef, Value as Prop};
@@ -102,6 +102,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Deletes a page section; its pages and subsections go to the section above"),
         params: &[SECTION],
         run: delete_section,
+    },
+    CtxSpec {
+        name: "set_section_separator",
+        help: tr_const!("Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow"),
+        params: &[param("separator", Kind::Str, tr_const!(". (default), empty for none or another character such as -"))],
+        run: set_section_separator,
     },
     CtxSpec {
         name: "set_page",
@@ -283,6 +289,13 @@ fn delete_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let number = sections::full_number(prj, id);
         sections::delete(prj, id).map_err(tr)?;
         Ok(json!({ "deleted": number }))
+    })
+}
+
+fn set_section_separator(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        sections::set_page_separator(prj, a.req("separator").trim()).map_err(tr)?;
+        Ok(json!({ "separator": sections::page_separator(prj), "pages": prj.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>() }))
     })
 }
 
