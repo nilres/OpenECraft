@@ -833,8 +833,10 @@ Hosts advertising `form_customization` accept these further fields of
   is a text drawn across every page by the state of the revision workflow; placeholders
   `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` and
   `{rev.N.approved_by|approved_date}` give the state and who approved a revision.
-- Report forms take `totals` (columns summed below the last row), `shade_rows` and
-  `align` (`{column: "Left" | "Center" | "Right"}`); frozen report pages keep them in
+- Report forms take `totals` (columns summed below the last row), `hide_sums` (leaves
+  out the sums the report makes itself, the prices of the parts list per currency; a
+  form otherwise adds them to its total row in place of the report's own sum rows),
+  `shade_rows` and `align` (`{column: "Left" | "Center" | "Right"}`); frozen report pages keep them in
   `totals`, `shade_rows` and `align` of their table.
 
 Commands: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`

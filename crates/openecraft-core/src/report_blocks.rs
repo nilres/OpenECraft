@@ -20,9 +20,12 @@ pub fn column(table: &Table, name: &str) -> Option<usize> {
     forms::find_column(&table.headers, name)
 }
 
-/// The rows of a report filtered and sorted by a form (a sorted table loses its tree).
+/// The rows of a report filtered and sorted by a form (a sorted table loses its tree),
+/// without the report's own total rows ([`Table::sum_rows`]).
 pub fn scheme_table(table: &Table, form: Option<&ReportForm>) -> Table {
     let Some(form) = form else { return table.clone() };
+    // The report's own total rows give way to those of the form (`totals`).
+    let data = table.rows.len().saturating_sub(table.sum_rows);
     let filters: Vec<(usize, &forms::RowFilter)> = form.filters.iter().filter_map(|f| Some((column(table, &f.column)?, f))).collect();
     // (cells, jump target, depth)
     type Row = (Vec<String>, Option<(usize, u64)>, u8);
@@ -30,6 +33,7 @@ pub fn scheme_table(table: &Table, form: Option<&ReportForm>) -> Table {
         .rows
         .iter()
         .zip(&table.targets)
+        .take(data)
         .enumerate()
         .filter(|(_, (r, _))| filters.iter().all(|(c, f)| f.passes(r.get(*c).map(String::as_str).unwrap_or(""))))
         .map(|(i, (r, t))| (r.clone(), *t, table.depth.get(i).copied().unwrap_or(0)))
@@ -229,8 +233,8 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         return Some(frozen);
     }
     let form = forms::report_form(prj, kind, &part.scheme);
-    let table = an.report(prj, kind)?;
-    let table = view_table(&scheme_table(&table, form), &part.view);
+    let report = an.report(prj, kind)?;
+    let table = view_table(&scheme_table(&report, form), &part.view);
     let gc = group_column(&table, form);
     let in_group = |i: usize| {
         let g = table.rows[i].get(gc).map(String::as_str).unwrap_or("");
@@ -330,9 +334,11 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
     let lineup = if kind == ReportId::from(ReportKind::TerminalLineup) { lineup_boxes(&table, &shown) } else { Vec::new() };
     let table_form = form.filter(|_| !graphic && layout.is_none());
     let totals = match table_form {
-        Some(f) if !f.totals.is_empty() && more == 0 => total_row(&table, &rows, &cols, &f.totals),
+        Some(f) if more == 0 => total_row(&table, &rows, &cols, &form_totals(&report, f)),
         _ => Vec::new(),
     };
+    // No total row when no summed column is shown.
+    let totals = if totals.iter().any(|c| !c.is_empty()) { totals } else { Vec::new() };
     let align = table_form
         .filter(|f| !f.align.is_empty())
         .map(|f| cols.iter().map(|&c| forms::header_value(&f.align, &table.headers[c]).copied().unwrap_or(crate::symbols::Anchor::Left)).collect())
@@ -398,8 +404,10 @@ pub fn cell_number(cell: &str) -> Option<(f64, &str)> {
 }
 
 /// Total row of the rows `rows` of `table` for the shown columns `cols`: the sums
-/// of the columns named in `summed` (with the unit of their first value), "Total"
-/// in the first column when it is not summed.
+/// of the columns named in `summed` with the unit of their values, values of different
+/// units (of [`Table::units`] too: currencies) apart and side by side, "Total" in the
+/// first column when it is not summed. A value not known (`?`, `2.5 + ?`) makes the sum
+/// `… + ?`.
 pub fn total_row(table: &Table, rows: &[usize], cols: &[usize], summed: &[String]) -> Vec<String> {
     let mut out: Vec<String> = cols
         .iter()
@@ -407,20 +415,94 @@ pub fn total_row(table: &Table, rows: &[usize], cols: &[usize], summed: &[String
             if !summed.iter().any(|s| forms::find_column(&table.headers, s) == Some(c)) {
                 return String::new();
             }
-            let values: Vec<(f64, &str)> = rows.iter().filter_map(|&i| cell_number(table.rows[i].get(c)?)).collect();
-            let sum: f64 = values.iter().map(|v| v.0).sum();
-            let unit = values.first().map(|v| v.1).unwrap_or("");
-            let mut s = format!("{:.3}", sum).trim_end_matches('0').trim_end_matches('.').to_string();
-            if s == "-0" {
-                s = "0".into();
+            let unit_column = table.units.iter().find(|u| u.0 == c).map(|u| u.1);
+            // (unit, sum, decimal places, a value, a value not known) in the order of the rows
+            let mut sums: Vec<(&str, f64, usize, bool, bool)> = Vec::new();
+            for &i in rows {
+                let Some(cell) = table.rows[i].get(c).map(|s| s.trim()) else { continue };
+                let (value, rest) = match cell_number(cell) {
+                    Some((n, rest)) => (Some((n, decimals(cell))), rest),
+                    None if cell == "?" => (None, ""),
+                    None => continue,
+                };
+                let unknown = rest.ends_with('?');
+                let own = rest.trim_end_matches('?').trim_end().trim_end_matches('+').trim_end();
+                let unit = match unit_column {
+                    Some(u) => table.rows[i].get(u).and_then(|cell| cell_number(cell)).and_then(|(_, rest)| rest.split_whitespace().last()).filter(|w| !w.starts_with('/')).unwrap_or(""),
+                    None => own,
+                };
+                let at = match sums.iter().position(|s| s.0 == unit) {
+                    Some(at) => at,
+                    None => {
+                        sums.push((unit, 0.0, 0, false, false));
+                        sums.len() - 1
+                    }
+                };
+                let s = &mut sums[at];
+                if let Some((n, places)) = value {
+                    s.1 += n;
+                    s.2 = s.2.max(places);
+                    s.3 = true;
+                }
+                s.4 |= unknown || value.is_none();
             }
-            if unit.is_empty() { s } else { format!("{s} {unit}") }
+            if sums.is_empty() {
+                return "0".into();
+            }
+            // Values not known without a unit beside values with one: their sums are not known.
+            let loose = sums.len() > 1 && sums.iter().any(|s| s.0.is_empty() && !s.3);
+            if loose {
+                sums.retain(|s| !s.0.is_empty() || s.3);
+                if let Some(last) = sums.last_mut() {
+                    last.4 = true;
+                }
+            }
+            let several = sums.len() > 1;
+            let texts: Vec<String> = sums
+                .into_iter()
+                .map(|(unit, sum, places, known, unknown)| {
+                    let mut s = if known || !unknown { format!("{sum:.places$}") } else { "?".into() };
+                    if s.starts_with('-') && s.chars().all(|c| matches!(c, '-' | '0' | '.')) {
+                        s.remove(0);
+                    }
+                    // A currency is named by the column of the unit price unless there are several.
+                    if !unit.is_empty() && (unit_column.is_none() || several) {
+                        s = format!("{s} {unit}");
+                    }
+                    if known && unknown { format!("{s} + ?") } else { s }
+                })
+                .collect();
+            texts.join(", ")
         })
         .collect();
     if out.iter().any(|c| !c.is_empty()) && out.first().is_some_and(String::is_empty) {
         out[0] = tr("Total").into();
     }
     out
+}
+
+/// The columns a form sums: those of its `totals` and, unless it hides them
+/// ([`ReportForm::hide_sums`]), those the report sums itself in its total rows
+/// ([`Table::sum_rows`]).
+pub fn form_totals(report: &Table, form: &ReportForm) -> Vec<String> {
+    let mut out = form.totals.clone();
+    if !form.hide_sums {
+        let sums = &report.rows[report.rows.len().saturating_sub(report.sum_rows)..];
+        for (c, header) in report.headers.iter().enumerate() {
+            let summed = sums.iter().any(|r| r.get(c).is_some_and(|v| v.trim() == "?" || cell_number(v).is_some()));
+            if summed && !out.iter().any(|t| forms::find_column(std::slice::from_ref(header), t).is_some()) {
+                out.push(header.to_string());
+            }
+        }
+    }
+    out
+}
+
+/// Decimal places of the leading number of a cell (at most 3).
+fn decimals(cell: &str) -> usize {
+    let digits = cell.trim().trim_start_matches(['-', '+']);
+    let number = &digits[..digits.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',')).unwrap_or(digits.len())];
+    number.find(['.', ',']).map(|i| number.len() - i - 1).unwrap_or(0).min(3)
 }
 
 /// Drawing elements of the terminal line-up rows (all columns of the report).

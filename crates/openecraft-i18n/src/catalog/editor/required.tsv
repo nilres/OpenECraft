@@ -212,6 +212,7 @@ Adds new parts and updates existing ones in the local parts database	Fügt neue 
 Adds parts that only exist in the project to the database	Fügt Artikel, die nur im Projekt vorhanden sind, zur Datenbank hinzu	Ajoute à la base les articles qui n'existent que dans le projet	Añade a la base de datos los artículos que solo existen en el proyecto
 Adds the identifiers used on pages and in device tags	Fügt die auf Seiten und in Betriebsmittelkennzeichen verwendeten Kennzeichen hinzu	Ajoute les identificateurs utilisés sur les pages et dans les repères d'appareils	Añade los identificadores usados en páginas y en las referencias de dispositivos
 Adds the project files and archives of a folder and its subfolders	Fügt die Projektdateien und Archive eines Ordners und seiner Unterordner hinzu	Ajoute les fichiers de projet et les archives d'un dossier et de ses sous-dossiers	Añade los archivos de proyecto y los archivos comprimidos de una carpeta y sus subcarpetas
+Adds up the prices per currency in the total row below the last row of the report	Addiert die Preise je Währung in der Summenzeile unter der letzten Zeile des Berichts	Additionne les prix par devise dans la ligne de total sous la dernière ligne du rapport	Suma los precios por moneda en la fila de total debajo de la última fila del informe
 Adds user defined properties, function definitions and schemes of a property library file	Fügt benutzerdefinierte Eigenschaften, Funktionsdefinitionen und Schemata einer Eigenschaftsbibliothek hinzu	Ajoute les propriétés utilisateur, définitions de fonction et schémas d'un fichier de bibliothèque de propriétés	Añade las propiedades de usuario, definiciones de función y esquemas de un archivo de biblioteca de propiedades
 Affected pages ({})	Betroffene Seiten ({})	Pages concernées ({})	Páginas afectadas ({})
 Agent	Agent	Agent	Agente
@@ -3139,6 +3140,7 @@ Subproject {} inserted: {} pages replaced by {}	Teilprojekt {} eingefügt: {} Se
 Subprojects	Teilprojekte	Sous-projets	Subproyectos
 Subsystem {}	Teilsystem {}	Sous-système {}	Subsistema {}
 Suggested texts	Vorgeschlagene Texte	Textes suggérés	Textos sugeridos
+Sum of the prices	Summe der Preise	Somme des prix	Suma de los precios
 Sums the column in a row below the last row of the report	Summiert die Spalte in einer Zeile unter der letzten Zeile der Auswertung	Additionne la colonne dans une ligne sous la dernière ligne du rapport	Suma la columna en una fila bajo la última fila del informe
 Supply and conditions	Einspeisung und Bedingungen	Alimentation et conditions	Alimentación y condiciones
 Surge protection	Überspannungsschutz	Protection contre les surtensions	Protección contra sobretensiones

@@ -154,6 +154,7 @@ Adds new parts and updates existing ones in the local parts database	새 부품�
 Adds parts that only exist in the project to the database	프로젝트에만 있는 부품을 데이터베이스에 추가합니다
 Adds the identifiers used on pages and in device tags	페이지와 장치 태그에 사용된 식별자를 추가합니다
 Adds the project files and archives of a folder and its subfolders	폴더 및 하위 폴더의 프로젝트 파일과 아카이브를 추가합니다
+Adds up the prices per currency in the total row below the last row of the report	보고서 마지막 행 아래의 합계 행에 통화별로 가격을 합산합니다
 Adds user defined properties, function definitions and schemes of a property library file	속성 라이브러리 파일의 사용자 정의 속성, 기능 정의 및 스키마를 추가합니다
 Affected pages ({})	영향을 받는 페이지({})
 Agent	에이전트
@@ -2505,6 +2506,7 @@ Subproject {} inserted: {} pages replaced by {}	하위 프로젝트 {}을(를) �
 Subprojects	하위 프로젝트
 Subsystem {}	하위 시스템 {}
 Suggested texts	추천 텍스트
+Sum of the prices	가격 합계
 Sums the column in a row below the last row of the report	보고서 마지막 행 아래 행에 열의 합계를 표시합니다
 Supply and conditions	전원 공급 및 조건
 Surge protection	서지 보호
