@@ -108,6 +108,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Soubor šablony k předání dál; Nový › Ze souboru šablony… z něj zakládá projekty
 A template of this name is replaced.	Šablona s tímto názvem bude nahrazena.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Šablona určuje typ stránky, rámeček výkresu, rohové razítko, strukturu a popis nové stránky a umístí její obsah.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Svorkovnice bez svorek: přidejte rezervní svorky nebo umístěte svorky s jejím označením
 A way through free air costs this many times the way in a duct or routing path	Cesta volným prostorem stojí tolikrát více než cesta v kanálu nebo trase vedení
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Pracovní oblast omezí stránky a přístroje v navigátoru na část projektu. Filtry: prázdné = libovolné, * = libovolné znaky; A1 zahrnuje i A1.2.
 AI agents on this computer (MCP)	Agenti AI na tomto počítači (MCP)
@@ -123,6 +124,7 @@ Active	Aktivní
 Actuators on the door	Ovládací prvky na dveřích
 Add a command	Přidat příkaz
 Add a level	Přidat úroveň
+Add a spare terminal	Přidat rezervní svorku
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
 Add an AI service	Přidat službu AI
 Add control point	Přidat průchozí bod
@@ -376,7 +378,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chaty
 Check	Kontrola
 Check ({} errors)	Kontrola (chyby: {})
+Check again	Zkontrolovat znovu
 Check all	Zaškrtnout vše
+Check cancelled: the results shown are those of an earlier state	Kontrola zrušena: zobrazené výsledky odpovídají dřívějšímu stavu
 Check for updates	Zkontrolovat aktualizace
 Check in project as new version of {}	Vrátit projekt se změnami jako novou verzi {}
 Check in to Vault	Vrátit do Vaultu
@@ -386,6 +390,7 @@ Check scheme (JSON)	Schéma kontroly (JSON)
 Check scheme taken over	Schéma kontroly převzato
 Check settings: checks, message levels, accepted messages	Nastavení kontroly: kontroly, úrovně hlášení, přijatá hlášení
 Check settings…	Nastavení kontroly…
+Check the project as it is now	Zkontrolovat projekt v aktuálním stavu
 Checked in {} as version {}	{} vráceno se změnami jako verze {}
 Checked out	Rezervováno
 Checklist	Kontrolní seznam
@@ -1384,6 +1389,7 @@ Main working window	Hlavní pracovní okno
 Make the selected elements of this project equal to the compared ones	Sladit vybrané prvky tohoto projektu s porovnávanými
 Maker	Výrobce
 Makes the current page content of the option	Udělá z aktuální stránky obsah volby
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Zesvětlí text uživatelského rozhraní v tmavém motivu a ztmaví ho ve světlém motivu
 Manage plugins	Spravovat pluginy
 Management	Správa
 Manufacturer's coordination tables	Koordinační tabulky výrobců
@@ -1553,6 +1559,8 @@ New sub-page	Nová podstránka
 New subsection	Nový pododdíl
 New swing frame	Nový výklopný rám
 New tag for {}	Nové označení pro {}
+New terminal strip	Nová svorkovnice
+New terminal strip…	Nová svorkovnice…
 New token	Nový token
 New zone	Nová zóna
 New, empty placement scheme	Nové prázdné schéma umístění
@@ -1640,6 +1648,7 @@ Not every setting of the settings files of this computer could be read	Ne všech
 Not found: {}	Nenalezeno: {}
 Not imported, as a standard of the project has them: {}	Neimportováno, protože je má norma projektu: {}
 Not in the project parts – synchronize in parts management	Není mezi artikly projektu – synchronizujte ve správě artiklů
+Not known until the project is checked again	Není známo, dokud nebude projekt znovu zkontrolován
 Not led through its control points: see the messages	Nevede přes své průchozí body: viz zprávy
 Not on a wire	Neleží na vodiči
 Not placed	Neumístěno
@@ -2164,6 +2173,7 @@ Restart and update	Restartovat a aktualizovat
 Restore	Obnovit
 Restore down	Obnovit
 Resulting: {} · {} · {} · {} m	Výsledek: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Výsledky dřívějšího stavu: projekt se od poslední kontroly změnil
 Results of the project check	Výsledky kontroly projektu
 Retry connection	Zkusit připojení znovu
 Return path	Zpětný vodič
@@ -2484,6 +2494,7 @@ Source language	Zdrojový jazyk
 Space	Mezerník
 Space behind the door that devices must keep free (door-mounted devices, handles)	Prostor za dveřmi, který musí přístroje ponechat volný (přístroje montované do dveří, rukojeti)
 Space kept free of routes, or for one class only: click two corners	Prostor bez tras nebo jen pro jednu třídu: klikněte na dva rohy
+Spare terminal {} added to {}	Rezervní svorka {} přidána do {}
 Spare terminals	Rezervní svorky
 Special text	Speciální text
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciální text: vlastnosti projektu a stránky jako {page} nebo {prop:Name} se doplní při vykreslení stránky
@@ -2515,6 +2526,7 @@ Still reported	Stále se hlásí
 Stock length	Skladová délka
 Stop placing for this device	Ukončit umísťování pro tento přístroj
 Stop request	Zastavit požadavek
+Stop the check at once; the results shown stay those of an earlier state until the next change	Okamžitě zastavit kontrolu; zobrazené výsledky odpovídají dřívějšímu stavu až do další změny
 Stopped after {} requests to the model. Send a message to go on.	Zastaveno po požadavcích na model: {}. Pokračujte odesláním zprávy.
 Stratification (factor c)	Teplotní vrstvení (součinitel c)
 Strings	Stringy
@@ -2609,6 +2621,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Výrazy oddělené ';': klíč=hodnota (rovná se), klíč~text (obsahuje) nebo text kdekoli
 Test connection	Otestovat připojení
 Test joints	Zkušební svorky
+Text contrast	Kontrast textu
 Text offset	Posun textu
 Text size	Velikost textu
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal nabízí pouze vyhledávání a čtení artiklů: chcete-li jeho artikly přidat, otevřete okno datového portálu.
@@ -2678,6 +2691,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	Knihovna maker neobsahuje žádná makra stránek (Makra › Uložit stránku jako makro…).
 The macro {} is not a page macro	Makro {} není makro stránky
 The main project is closed: nothing can be copied into it.	Hlavní projekt je zavřený: nelze do něj nic kopírovat.
+The messages are those of an earlier state: check the project again before exporting them	Zprávy odpovídají dřívějšímu stavu: před exportem projekt znovu zkontrolujte
 The messages of the project check go along with the request	Zprávy kontroly projektu se odešlou s požadavkem
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Střed pohledu na stránce v mm od levého horního rohu kreslicí plochy; jinak vedle ostatních pohledů
 The model declined the request.	Model požadavek odmítl.
@@ -2736,6 +2750,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	Data proj
 The project database needs the desktop version: the browser cannot search folders.	Databáze projektů vyžaduje desktopovou verzi: prohlížeč nemůže prohledávat složky.
 The project folder has a new project ID	Složka projektu má nové ID projektu
 The project has no reference drawings	Projekt nemá žádné referenční výkresy
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt se analyzuje a kontroluje na pozadí; do té doby zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení nebo vodičů zůstanou pohledy, které analýzu potřebují, prázdné, dokud neskončí.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt se kontroluje ve workeru vedle stránky; do jeho dokončení zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení či vodičů jsou až do další kontroly projektu skryty zprávy, které ukazují na místo.
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace
 The project server {} could not open {}.	Server projektů {} nemohl otevřít {}.

@@ -79,6 +79,7 @@ Channel	Canale
 Characteristic	Caratteristica
 Check settings	Impostazioni della verifica
 Check {} failed: {}	Verifica {} non riuscita: {}
+Checking the project	Verifica del progetto in corso
 Checks	Verifiche
 Circuit	Circuito
 Circuit breaker	Interruttore automatico
@@ -431,6 +432,7 @@ No such page	Pagina inesistente
 No such roof	Tetto inesistente
 No such section	Sezione inesistente
 No symbol with id {}	Nessun simbolo con ID {}
+No terminal strip {}	Nessuna morsettiera {}
 No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}
 No title block named {}	Nessun cartiglio di nome {}
 No title block of the project named {}	Nessun cartiglio del progetto di nome {}
@@ -526,6 +528,7 @@ Pin	Pin
 Pin layout: {}	Disposizione dei pin: {}
 Pin side	Lato maschio
 Place	Posto
+Placement	Posizionamento
 Placement scheme	Schema di posizionamento
 Plate on stand-offs	Piastra su distanziali
 Plate standoff	Distanziale per piastra

@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	전달용 템플릿 파일. 새로 만들기 › 템플릿 파일에서…로 이 파일에서 프로젝트를 시작합니다
 A template of this name is replaced.	이 이름의 템플릿이 교체됩니다.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	템플릿은 새 페이지의 페이지 유형, 플롯 프레임, 표제란, 구조 및 설명을 설정하고 내용을 배치합니다.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	단자가 없는 단자대: 예비 단자를 추가하거나 해당 기호로 단자를 배치합니다
 A way through free air costs this many times the way in a duct or routing path	자유 공간을 지나는 경로의 비용이 덕트나 배선 경로를 지나는 경우의 몇 배인지
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	작업 영역은 탐색기의 페이지와 장치를 프로젝트의 일부로 제한합니다. 필터: 비우면 모두, * = 임의의 문자. A1은 A1.2도 포함합니다.
 AI agents on this computer (MCP)	이 컴퓨터의 AI 에이전트(MCP)
@@ -122,6 +123,7 @@ Active	활성
 Actuators on the door	도어의 조작부
 Add a command	명령 추가
 Add a level	수준 추가
+Add a spare terminal	예비 단자 추가
 Add a target language to translate the project texts.	프로젝트 텍스트를 번역하려면 대상 언어를 추가하세요.
 Add an AI service	AI 서비스 추가
 Add control point	경유점 추가
@@ -370,7 +372,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	채팅
 Check	검사
 Check ({} errors)	검사(오류 {}개)
+Check again	다시 검사
 Check all	모두 선택
+Check cancelled: the results shown are those of an earlier state	검사가 취소되었습니다: 표시된 결과는 이전 상태의 것입니다
 Check for updates	업데이트 확인
 Check in project as new version of {}	프로젝트를 {}의 새 버전으로 체크 인
 Check in to Vault	Vault에 체크인
@@ -380,6 +384,7 @@ Check scheme (JSON)	검사 스키마(JSON)
 Check scheme taken over	검사 스키마를 적용했습니다
 Check settings: checks, message levels, accepted messages	검사 설정: 검사, 메시지 수준, 승인된 메시지
 Check settings…	검사 설정…
+Check the project as it is now	현재 상태의 프로젝트 검사
 Checked in {} as version {}	{}을(를) 버전 {}(으)로 체크 인했습니다
 Checked out	체크 아웃됨
 Checklist	체크리스트
@@ -1358,6 +1363,7 @@ Main working window	주 작업 창
 Make the selected elements of this project equal to the compared ones	이 프로젝트의 선택한 요소를 비교 대상과 같게 만듭니다
 Maker	제조업체
 Makes the current page content of the option	현재 페이지를 옵션의 내용으로 지정합니다
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	어두운 테마에서는 화면 텍스트를 더 밝게, 밝은 테마에서는 더 어둡게 합니다
 Manage plugins	플러그인 관리
 Management	관리
 Manufacturer's coordination tables	제조업체 협조 표
@@ -1524,6 +1530,8 @@ New sub-page	새 하위 페이지
 New subsection	새 하위 구역
 New swing frame	회전 프레임 새로 만들기
 New tag for {}	{}의 새 태그
+New terminal strip	새 단자대
+New terminal strip…	새 단자대…
 New token	새 토큰
 New zone	새 구역
 New, empty placement scheme	새 빈 배치 스키마
@@ -1610,6 +1618,7 @@ Not every setting of the settings files of this computer could be read	이 컴�
 Not found: {}	찾을 수 없음: {}
 Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
 Not in the project parts – synchronize in parts management	프로젝트 부품에 없음 – 부품 관리에서 동기화하세요
+Not known until the project is checked again	프로젝트를 다시 검사할 때까지 알 수 없음
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
 Not on a wire	전선 위에 없음
 Not placed	배치 안 됨
@@ -2126,6 +2135,7 @@ Restart and update	다시 시작하여 업데이트
 Restore	복원
 Restore down	이전 크기로 복원
 Resulting: {} · {} · {} · {} m	결과: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	이전 상태의 결과입니다. 마지막 검사 이후 프로젝트가 변경되었습니다
 Results of the project check	프로젝트 검사 결과
 Retry connection	연결 다시 시도
 Return path	리턴 경로
@@ -2439,6 +2449,7 @@ Source language	원본 언어
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	장치가 비워 두어야 하는 도어 뒤 공간(도어 장착 장치, 손잡이)
 Space kept free of routes, or for one class only: click two corners	경로가 지나지 않도록 비워 두거나 한 클래스 전용으로 둘 공간: 두 모서리를 클릭하세요
+Spare terminal {} added to {}	예비 단자 {}을(를) {}에 추가했습니다
 Spare terminals	예비 단자
 Special text	특수 텍스트
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	특수 텍스트: {page} 또는 {prop:Name} 같은 프로젝트 및 페이지 속성은 페이지를 그릴 때 채워집니다
@@ -2470,6 +2481,7 @@ Still reported	계속 보고됨
 Stock length	재고 길이
 Stop placing for this device	이 장치의 배치 중지
 Stop request	요청 중지
+Stop the check at once; the results shown stay those of an earlier state until the next change	검사를 즉시 중지합니다. 다음 변경까지 표시된 결과는 이전 상태의 것입니다
 Stopped after {} requests to the model. Send a message to go on.	모델에 {}번 요청한 후 중지했습니다. 계속하려면 메시지를 보내십시오.
 Stratification (factor c)	온도 성층(계수 c)
 Strings	스트링
@@ -2563,6 +2575,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	검색어는 ';'으로 구분: key=value(일치), key~text(포함) 또는 위치에 관계없이 찾을 텍스트
 Test connection	연결 테스트
 Test joints	시험 단자
+Text contrast	텍스트 대비
 Text offset	텍스트 오프셋
 Text size	텍스트 크기
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal은 부품 검색 및 읽기만 제공합니다. 부품을 추가하려면 데이터 포털 창을 여세요.
@@ -2632,6 +2645,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	매크로 라이브러리에 페이지 매크로가 없습니다(매크로 › 페이지를 매크로로 저장…).
 The macro {} is not a page macro	매크로 {}은(는) 페이지 매크로가 아닙니다
 The main project is closed: nothing can be copied into it.	기본 프로젝트가 닫힘 상태입니다. 아무것도 복사할 수 없습니다.
+The messages are those of an earlier state: check the project again before exporting them	메시지는 이전 상태의 것입니다. 내보내기 전에 프로젝트를 다시 검사하십시오
 The messages of the project check go along with the request	프로젝트 검사 메시지를 요청과 함께 보냅니다
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	도면 영역 왼쪽 위 모서리로부터 페이지 위 뷰의 중심(mm). 그렇지 않으면 다른 뷰 옆
 The model declined the request.	모델이 요청을 거부했습니다.
@@ -2689,6 +2703,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	{}의 프
 The project database needs the desktop version: the browser cannot search folders.	프로젝트 데이터베이스에는 데스크톱 버전이 필요합니다. 브라우저에서는 폴더를 검색할 수 없습니다.
 The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다
 The project has no reference drawings	프로젝트에 참조 도면이 없습니다
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	프로젝트를 백그라운드에서 분석하고 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 전선을 추가하거나 삭제한 후에는 분석이 필요한 보기가 완료될 때까지 비어 있습니다.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	프로젝트를 페이지 옆의 worker에서 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 전선을 추가하거나 삭제한 후에는 위치를 가리키는 메시지가 프로젝트를 다시 검사할 때까지 숨겨집니다.
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
 The project server has confirmed no save of this session yet	프로젝트 서버가 이 세션의 저장을 아직 확인하지 않았습니다
 The project server {} could not open {}.	프로젝트 서버 {}에서 {}을(를) 열 수 없습니다.

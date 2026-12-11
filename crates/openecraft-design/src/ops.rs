@@ -1411,6 +1411,33 @@ pub fn new_cable_problem(prj: &Project, tag: &str) -> Option<String> {
     prj.all_tags().iter().any(|t| t == tag).then(|| tr_fmt!("Device {} already exists", tag))
 }
 
+/// Why a new terminal strip cannot get the tag `tag` (None: it can): an invalid tag, or
+/// one of a device, strip, cable or harness that exists.
+pub fn new_strip_problem(prj: &Project, tag: &str) -> Option<String> {
+    let tag = tag.trim();
+    if let Err(problem) = check_tag(tag) {
+        return Some(problem);
+    }
+    let used = crate::structure::device_tags(prj).contains(tag) || prj.unplaced_tags().any(|t| t == tag);
+    used.then(|| tr_fmt!("Device {} already exists", tag))
+}
+
+/// The tag the next new terminal strip is offered: the letters of the project's scheme.
+pub fn next_strip_tag(prj: &Project) -> String {
+    prj.next_tag("", &crate::letter_codes::letter_for(prj, Some("terminal"), "X"))
+}
+
+/// A new terminal strip without terminals; spare terminals are added to it and
+/// terminals placed with its tag. Returns the tag.
+pub fn add_strip(prj: &mut Project, tag: &str) -> Result<String, String> {
+    if let Some(problem) = new_strip_problem(prj, tag) {
+        return Err(problem);
+    }
+    let tag = tag.trim().to_string();
+    prj.strips.entry(tag.clone()).or_default();
+    Ok(tag)
+}
+
 /// Moves cable references after renaming the inventory entry.
 pub fn rename_cable(prj: &mut Project, old: &str, new: &str) {
     if old.is_empty() || old==new {return}

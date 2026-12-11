@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Eindboringen vanaf het rai
 End: device tag and connection point, e.g. -S1:14	Einde: apparaataanduiding en aansluitpunt, bijv. -S1:14
 Explain a page	Pagina uitleggen
 Explains the circuits and devices of a page	Legt de stroomkringen en apparaten van een pagina uit
-Export name as shown by list_exports	Exportnaam zoals weergegeven door list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporteert het project in een indeling van list_exports; binaire indelingen (dwg, jt) vereisen een uitvoerbestand
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Vlak waaraan het montagevlak evenwijdig is: plate, left, right, rear, roof of bottom (een zwenkframe: plate)
 Face: plate, door, left, right, rear, roof or bottom	Vlak: plate, door, left, right, rear, roof of bottom
@@ -697,7 +696,6 @@ No safety function {}	Geen veiligheidsfunctie {}
 No source {}	Geen bron {}
 No standard of the project has {} {}	Geen norm van het project heeft {} {}
 No standard size of {} holds the layout of {}	Geen standaardmaat van {} biedt plaats aan de lay-out van {}
-No terminal strip {}	Geen klemmenstrook {}
 No text with id {}	Geen tekst met ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	Op {} / {} mm komen geen drie draden samen: geef de richting van de steel op
 No transformer: set {} first	Geen transformator: stel eerst {} in

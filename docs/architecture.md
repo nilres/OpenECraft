@@ -348,7 +348,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   panic). Cancelling is cooperative: the job stops at its next check. A `Runner` is the injected spawn and
   notify (repaint); `Runner::inline()` runs the work at once, the path without threads, with the same results.
   `Slots` keeps one job per key, so a newer job of the key (a revision) cancels the older one. Analysis on
-  workers (1.3) and the checks as a background job (1.6) are built on it; jobs on a server are 5.7.
+  workers (1.3) is built on it; jobs on a server are 5.7. A page has one thread, so a job for another instance of
+  the module (1.6) cannot be a closure: `openecraft_jobs::remote::{Kind, run}` names it, with a text input and a
+  text output (`openecraft_session::worker` has the check).
 - Analysis beside the window (roadmap 1.3): a `Session` with a runner (`Session::set_runner`, given by the editor
   where there are threads) builds the structure of the analysis (netlists, index, wiring, panels) as a job under
   one `Slots` key on a copy of the project and of the queries (with the change set since their last build). The
@@ -363,7 +365,10 @@ refer to each other (the registry kinds take an `&Analysis`).
   enclosures changes it and the session shows an empty analysis until the new one is adopted, so that no reader
   looks up a place that is gone. A command that writes to the project from the analysis or exports from it
   calls `Session::analysis_now`, which builds it at once. Without a runner (command line, MCP, the website,
-  tests) everything runs in `refresh`.
+  tests) everything runs in `refresh`, except in the web editor (roadmap 1.6): there `Session::check_elsewhere`
+  builds the analysis without its checks, `Session::check_request` gives the job (`worker::check_input`) that
+  `openecraft_ui::io::JobWorker` posts to a worker of the page (`worker.js`, a second instance of the module),
+  and `Session::checks_found` takes its answer; Cancel stops the worker (`Worker::terminate`).
 - `crates/openecraft-canvas/src/jobs.rs` puts the thread of the editor and the repaint under it and runs work
   that would hold up the window on another thread
   (exports with an analysis of their own from `Session::snapshot`, with progress and a Cancel button in the

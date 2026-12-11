@@ -67,23 +67,54 @@ pub struct SymbolEditor {
     pub zoom: f32,
     /// Where the symbol origin lies from the middle of the canvas, in pixels.
     pub pan: egui::Vec2,
+    /// Where the canvas was drawn last: the room the symbol list, the properties, the tools and the
+    /// hint leave (`CANVAS` at the origin before the first frame).
+    pub view: egui::Rect,
+    /// Where the symbol list was drawn last.
+    pub list: egui::Rect,
+    /// Where the properties column was drawn last.
+    pub props: egui::Rect,
+    /// The selected symbol is fitted to the canvas when it is drawn next (its size is known then).
+    pub fit_pending: bool,
 }
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false }
     }
 }
 
-/// Size of the drawing canvas in pixels.
+/// Size of the drawing canvas in pixels before it has been drawn.
 pub const CANVAS: egui::Vec2 = vec2(400.0, 340.0);
+
+/// The size of the canvas in the room `available` leaves, `reserve` pixels of height kept for what
+/// stands below it: all of it (never more, so that it does not cover the properties in a narrow pane).
+pub fn canvas_size(available: egui::Vec2, reserve: f32) -> egui::Vec2 {
+    vec2(available.x, available.y - reserve).max(egui::Vec2::splat(1.0))
+}
+
+/// The width range of the properties column and the width it starts with, in pixels.
+pub const PROPS_WIDTH: (f32, f32, f32) = (200.0, 270.0, 600.0);
+
+/// The width of the symbol list.
+pub const LIST_WIDTH: f32 = 180.0;
+/// The least width the canvas keeps before the properties take more.
+const CANVAS_USABLE: f32 = 120.0;
+
+/// The widest the properties column becomes in a pane `available` pixels wide: what the symbol list and
+/// a usable canvas leave, but not less than its own least width.
+pub fn props_max(available: f32, spacing: f32) -> f32 {
+    let (min, _, max) = PROPS_WIDTH;
+    (available - LIST_WIDTH - 2.0 * spacing - CANVAS_USABLE).clamp(min, max)
+}
 
 impl SymbolEditor {
     /// Zooms and pans the canvas so that the symbol `u` fills most of it.
     pub fn fit(&mut self, u: &UserSymbol) {
         let b = symbols::bounds_of(&u.prims, u.pins.iter().map(|pin| pin.pos));
         let (w, h) = (b.max.x - b.min.x, b.max.y - b.min.y);
-        self.zoom = (CANVAS.x * 0.8 / w.max(1.0)).min(CANVAS.y * 0.8 / h.max(1.0)).clamp(3.0, 60.0);
+        let view = self.view.size();
+        self.zoom = (view.x * 0.8 / w.max(1.0)).min(view.y * 0.8 / h.max(1.0)).clamp(3.0, 60.0);
         self.pan = -vec2(b.min.x + b.max.x, b.min.y + b.max.y) * 0.5 * self.zoom;
     }
 
@@ -668,9 +699,13 @@ pub fn handles(se: &SymbolEditor, u: &UserSymbol, to_screen: impl Fn(P) -> Pos2)
     Handles::new(symbol_grips::grips(prim), turn, symbol_grips::frame(prim).map_or(0.0, |f| f.angle), to_screen)
 }
 
-pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
+pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size: egui::Vec2) {
     let pal = Palette::new(ui.visuals().dark_mode);
-    let (resp, painter) = ui.allocate_painter(CANVAS, Sense::click_and_drag());
+    let (resp, painter) = ui.allocate_painter(size, Sense::click_and_drag());
+    se.view = resp.rect;
+    if std::mem::take(&mut se.fit_pending) {
+        se.fit(u);
+    }
     let rect = resp.rect;
     painter.rect_filled(rect, 4.0, pal.paper);
     let navigating = navigate(ui, se, &resp);
@@ -876,3 +911,6 @@ pub fn add_pin(se: &mut SymbolEditor, u: &mut UserSymbol, pos: P) {
         se.hit = Some(Hit::Pin(u.pins.len() - 1));
     }
 }
+
+#[cfg(test)]
+mod tests;
