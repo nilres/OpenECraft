@@ -25,8 +25,9 @@
 //! way. A lock file older than [`STALE`] was left by a killed program: it is taken over and
 //! reported once ([`Writer::take_notes`], shown by the front ends with their other notes), as
 //! are the lines given up when the writer closes. A line that cannot be written never fails the
-//! save. The author of a line is the setting of this computer [`default_author`] reads, else
-//! the login name; the command line's `--author` sets it per run.
+//! save. The author of a line is the login name unless the front end names another: the
+//! setting of this computer (`openecraft_session::session::default_author`), or the command
+//! line's `--author` per run.
 //!
 //! Reading (3.13 PR 3): [`library`] reads the entries of every segment on demand, by item and
 //! in the order of their chain ([`order`]); [`LibraryHistory::of`] gives an item's revisions,
@@ -260,7 +261,7 @@ impl Writer {
         Writer {
             host,
             front_end: origin_name(host).into(),
-            author: default_author(),
+            author: login_name(),
             command: String::new(),
             client: 0,
             name,
@@ -486,11 +487,6 @@ fn origin_name(origin: Origin) -> &'static str {
     }
 }
 
-/// The author a new writer names: the setting of this computer
-/// ([`crate::settings::REVISION_AUTHOR`], Settings › Author), else the login name.
-pub fn default_author() -> String {
-    crate::settings::outer(crate::settings::REVISION_AUTHOR).map(|(v, _)| v.trim().to_string()).filter(|v| !v.is_empty()).unwrap_or_else(login_name)
-}
 
 /// The login name of the user (none in the browser).
 pub fn login_name() -> String {

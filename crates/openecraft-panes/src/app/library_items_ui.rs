@@ -105,6 +105,9 @@ fn short(hash: &str) -> &str {
     hash.get(..12).unwrap_or(hash)
 }
 
+/// The writes, legacy writes, unsaved state and file name of the project a listing was made for.
+type Made = (u64, u64, bool, Option<String>);
+
 #[derive(Default)]
 pub struct LibraryItemsUi {
     pub open: bool,
@@ -112,7 +115,7 @@ pub struct LibraryItemsUi {
     /// The kind and ID of the selected item.
     pub selected: Option<(String, String)>,
     /// The rows and the state of the project they were made for.
-    listing: Option<((u64, u64, bool, Option<String>), Listing)>,
+    listing: Option<(Made, Listing)>,
 }
 
 impl LibraryItemsUi {

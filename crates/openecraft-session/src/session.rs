@@ -345,7 +345,7 @@ impl Session {
             stored_checked: false,
             save_error: None,
             store_foreign: 0,
-            writer: Writer::editor(),
+            writer: { let mut w = Writer::editor(); w.author = default_author(); w },
             replaced: true,
             opening: None,
             waiting: None,
@@ -1958,6 +1958,15 @@ impl<A> Guard<A> {
 
 fn first_schematic(prj: &Project) -> usize {
     prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap_or(0)
+}
+
+/// The author the revision lines of library items name: the setting of this computer
+/// ([`openecraft_core::settings::REVISION_AUTHOR`], Settings › Author), else the login name.
+pub fn default_author() -> String {
+    openecraft_core::settings::outer(openecraft_core::settings::REVISION_AUTHOR)
+        .map(|(v, _)| v.trim().to_string())
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(openecraft_core::store::history::login_name)
 }
 
 #[cfg(test)]

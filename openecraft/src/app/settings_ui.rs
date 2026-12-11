@@ -79,7 +79,7 @@ impl App {
                 }
             }
             // The open project's writer names it from its next line on.
-            self.session.writer.author = openecraft_core::store::history::default_author();
+            self.session.writer.author = openecraft_session::session::default_author();
         } else if !response.has_focus() && !response.changed() {
             self.settings.author = None;
         }

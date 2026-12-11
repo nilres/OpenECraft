@@ -563,7 +563,7 @@ impl Session {
     /// The author the revision lines name: `--author`, else the setting of this computer,
     /// else the login name.
     fn author_name(&self) -> String {
-        self.author.as_deref().map(str::trim).filter(|a| !a.is_empty()).map_or_else(openecraft_core::store::history::default_author, str::to_string)
+        self.author.as_deref().map(str::trim).filter(|a| !a.is_empty()).map_or_else(openecraft_session::session::default_author, str::to_string)
     }
 
     /// Sets the author of the revision lines (`--author`), for the open project's writer too.

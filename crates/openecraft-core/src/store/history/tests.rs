@@ -953,13 +953,9 @@ fn damaged_lines_and_lines_of_a_newer_version_are_skipped_and_counted() {
 }
 
 #[test]
-fn the_author_is_the_setting_of_this_computer_else_the_login_name() {
-    use crate::settings::{self, Levels};
-    let mut levels = Levels::default();
-    settings::set_in(&mut levels.user, settings::REVISION_AUTHOR, "Ann Smith").unwrap();
-    assert_eq!(settings::with_levels(levels, || Writer::cli().author.clone()), "Ann Smith");
-    assert_eq!(settings::with_levels(Levels::default(), || Writer::cli().author.clone()), login_name());
-    assert!(settings::check_project(settings::REVISION_AUTHOR, "Ann").is_err(), "a setting of this computer, not of the project");
+fn a_new_writer_names_the_login_name_until_its_front_end_names_another() {
+    assert_eq!(Writer::cli().author, login_name());
+    assert_eq!(Writer::editor().author, login_name());
 }
 
 #[test]
