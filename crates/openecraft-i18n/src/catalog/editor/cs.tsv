@@ -51,6 +51,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referenční výkres ztratil odkaz na svůj soubor: propojte jej znovu.
 1 window	1 okno
 1. File › New creates a project (or open the demo from File › Start).	1. Soubor › Nový vytvoří projekt (nebo otevřete demo v Soubor › Začátek).
+2D and 3D environment	Prostředí 2D a 3D
 3D macro	3D makro
 3D macro {} inserted	3D makro {} vloženo
 3D macro {} saved	3D makro {} uloženo
@@ -1264,6 +1265,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Kept changes	Uchované změny
+Kept in the settings file of the user and used by every project.	Uloženo v souboru nastavení uživatele a použito každým projektem.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
 Key tips of the ribbon	Přístupové klávesy pásu karet
 Key: {}	Klíč: {}
@@ -2638,6 +2640,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistent používá službu AI, kterou připojíte, s vaším vlastním klíčem. Klíče se uchovávají ve správci pověření systému (Windows) nebo jen pro tuto relaci; nikdy v nastavení ani v projektu.
 The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The baselines changed meanwhile	Základní verze se mezitím změnily
+The browser keeps no settings file: the environment keeps the program default.	Prohlížeč nemá soubor nastavení: prostředí ponechává výchozí hodnotu programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
 The change request is gone	Požadavek na změnu už neexistuje
 The changes are written in English.	Změny jsou popsány anglicky.

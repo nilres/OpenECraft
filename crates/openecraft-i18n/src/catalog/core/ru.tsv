@@ -287,6 +287,9 @@ Coils / Relays	Катушки / реле
 Coils and contacts	Катушки и контакты
 Coils, valves, lamps, heaters and motors	Катушки, клапаны, лампы, нагреватели и двигатели
 Collision	Коллизия
+Colour of highlighted objects	Цвет выделенных объектов
+Colour of new objects being placed	Цвет новых объектов при размещении
+Colour of selected objects	Цвет выбранных объектов
 Column Segment is missing	Отсутствует столбец Segment
 Column {} cannot be changed	Столбец {} нельзя изменить
 Commissioning date	Дата ввода в эксплуатацию
@@ -481,6 +484,7 @@ Disconnector 3-pole QS (GB)	Разъединитель 3-полюсный QS (GB
 Disconnector 3-pole QS (GOST)	Разъединитель 3-полюсный QS (ГОСТ)
 Disconnector 3-pole, lockable	Разъединитель 3-полюсный, с запиранием
 Displacement	Рабочий объём
+Distance at which the pointer snaps to a key point	Расстояние, на котором указатель привязывается к ключевой точке
 Distribution board	Распределительный щит
 Distribution board (IEC 61439)	Распределительный щит (IEC 61439)
 Division by zero in the formula	Деление на ноль в формуле
@@ -762,6 +766,7 @@ Heating element	Нагревательный элемент
 Heating element three-phase	Нагревательный элемент трёхфазный
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
 Hertz	Герц
+Hide the axis triad of the 3D view	Скрыть оси координат 3D-вида
 Higher-level product (-)	Вышестоящее изделие (-)
 Higher-level product of the page	Вышестоящий продукт листа
 Highest (°C)	Максимум (°C)
@@ -1772,6 +1777,7 @@ Single-pole switching devices in the line conductors	Однополюсные к
 Siren	Сирена
 Site address	Адрес места установки
 Size (mm)	Размер (мм)
+Size of the grips of a selected item	Размер ручек выбранного элемента
 Skipped	Пропущено
 Sliding to the left	Раздвижная влево
 Sliding to the right	Раздвижная вправо
@@ -2062,6 +2068,7 @@ Through-beam transmitter	Излучатель оптического датчи�
 Thyristor	Тиристор
 Tightening torque	Момент затяжки
 Tilted on a flat roof	С наклоном на плоской крыше
+Time a key point stays marked after the pointer left it	Время, в течение которого ключевая точка остаётся отмеченной после ухода указателя
 Time function	Временная функция
 Time range	Диапазон времени
 Time relay coil KT (GB)	Катушка реле времени KT (GB)
@@ -2450,6 +2457,7 @@ yellow	жёлтый
 {} single part assignments converted to part lists	Отдельных назначений изделий преобразовано в списки изделий: {}
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
+{} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
 {} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}

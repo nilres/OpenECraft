@@ -287,6 +287,9 @@ Coils / Relays	Bobinler / Röleler
 Coils and contacts	Bobinler ve kontaklar
 Coils, valves, lamps, heaters and motors	Bobinler, valfler, lambalar, ısıtıcılar ve motorlar
 Collision	Çakışma
+Colour of highlighted objects	Vurgulanan nesnelerin rengi
+Colour of new objects being placed	Yerleştirilen yeni nesnelerin rengi
+Colour of selected objects	Seçili nesnelerin rengi
 Column Segment is missing	Segment sütunu eksik
 Column {} cannot be changed	{} sütunu değiştirilemez
 Commissioning date	Devreye alma tarihi
@@ -481,6 +484,7 @@ Disconnector 3-pole QS (GB)	Ayırıcı 3 kutuplu QS (GB)
 Disconnector 3-pole QS (GOST)	Ayırıcı 3 kutuplu QS (GOST)
 Disconnector 3-pole, lockable	Ayırıcı 3 kutuplu, kilitlenebilir
 Displacement	Deplasman hacmi
+Distance at which the pointer snaps to a key point	İşaretçinin bir anahtar noktaya yakalandığı mesafe
 Distribution board	Dağıtım panosu
 Distribution board (IEC 61439)	Dağıtım panosu (IEC 61439)
 Division by zero in the formula	Formülde sıfıra bölme
@@ -762,6 +766,7 @@ Heating element	Isıtıcı eleman
 Heating element three-phase	Üç fazlı ısıtıcı eleman
 Heating, ventilation and air conditioning	Isıtma, havalandırma ve iklimlendirme
 Hertz	Hertz
+Hide the axis triad of the 3D view	3B görünümün eksen üçlüsünü gizle
 Higher-level product (-)	Üst düzey ürün (-)
 Higher-level product of the page	Sayfanın üst düzey ürünü
 Highest (°C)	En yüksek (°C)
@@ -1772,6 +1777,7 @@ Single-pole switching devices in the line conductors	Faz iletkenlerinde tek kutu
 Siren	Siren
 Site address	Kurulum yeri adresi
 Size (mm)	Boyut (mm)
+Size of the grips of a selected item	Seçili bir öğenin tutamaçlarının boyutu
 Skipped	Atlandı
 Sliding to the left	Sola sürgülü
 Sliding to the right	Sağa sürgülü
@@ -2061,6 +2067,7 @@ Through-beam transmitter	Karşılıklı tip verici
 Thyristor	Tristör
 Tightening torque	Sıkma torku
 Tilted on a flat roof	Düz çatıda eğimli
+Time a key point stays marked after the pointer left it	İşaretçi ayrıldıktan sonra bir anahtar noktanın işaretli kaldığı süre
 Time function	Zaman fonksiyonu
 Time range	Zaman aralığı
 Time relay coil KT (GB)	Zaman rölesi bobini KT (GB)
@@ -2449,6 +2456,7 @@ yellow	sarı
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
+{} takes a colour written #rrggbb, not {}	{} #rrggbb biçiminde bir renk alır, {} değil
 {} takes a whole number from {} to {}	{}, {} ile {} arasında bir tam sayı alır
 {} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi

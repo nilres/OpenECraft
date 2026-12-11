@@ -101,6 +101,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   settings file of the user alone: a company or workstation file that holds it gets a
   note, and `set_setting_level` refuses it there. The notes of reading the settings files
   are shown by the editor at start.
+- **Environment of the user**: `project.handle_size` is the size of the grips of a
+  selected item in the flat views and of the control points of the 3D view (7 px without
+  a value, 3 to 30), `project.key_point_radius` how near the pointer snaps to a key point
+  of the object snap (10 px, 2 to 50) and `project.key_point_time` how long its marker
+  stays after the pointer left it (0 ms, 0 to 10,000). `project.selection_color`,
+  `project.highlight_color` and `project.new_object_color` (written `#rrggbb`) paint
+  what is selected, what is highlighted and the preview of what is placed in the page
+  editor, the panel layout and the 3D view in place of the colours of the theme;
+  `project.hide_axis_triad` hides the axis triad of the 3D view. They are settings of
+  this computer, like `project.recent_projects`: `set_setting_level --level user --key
+  handle_size --value 12` keeps one, and *Settings › 2D and 3D environment* of the editor
+  writes the same file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),

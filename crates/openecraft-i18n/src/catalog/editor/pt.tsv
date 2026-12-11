@@ -51,6 +51,7 @@
 1 reference drawing lost the link to its file: link it again.	1 desenho de referência perdeu o vínculo com seu arquivo: vincule-o novamente.
 1 window	1 janela
 1. File › New creates a project (or open the demo from File › Start).	1. Arquivo › Novo cria um projeto (ou abra a demonstração em Arquivo › Início).
+2D and 3D environment	Ambiente 2D e 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro 3D {} inserida
 3D macro {} saved	Macro 3D {} salva
@@ -1264,6 +1265,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
 Kept changes	Alterações guardadas
+Kept in the settings file of the user and used by every project.	Guardado no arquivo de configurações do usuário e usado por todos os projetos.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Guardadas no arquivo de configurações do usuário. Um projeto pode definir seu próprio número de passos de desfazer; o nome e os projetos recentes são configurações deste computador.
 Key tips of the ribbon	Teclas de acesso da faixa de opções
 Key: {}	Chave: {}
@@ -2638,6 +2640,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	O assistente usa o serviço de IA que você conectar, com sua própria chave. As chaves ficam no armazenamento de credenciais do sistema (Windows) ou apenas nesta sessão; nunca nas configurações ou no projeto.
 The assistant wants to change the project: {}	O assistente quer alterar o projeto: {}
 The baselines changed meanwhile	As linhas de base mudaram entretanto
+The browser keeps no settings file: the environment keeps the program default.	O navegador não guarda arquivo de configurações: o ambiente mantém o padrão do programa.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The change request is gone	A solicitação de alteração não existe mais
 The changes are written in English.	As alterações estão escritas em inglês.

@@ -51,6 +51,7 @@
 1 reference drawing lost the link to its file: link it again.	1 件の参照図面がファイルへのリンクを失いました。もう一度リンクしてください。
 1 window	ウインドウ 1
 1. File › New creates a project (or open the demo from File › Start).	1. ファイル › 新規でプロジェクトを作成します（またはファイル › 開始からデモを開きます）。
+2D and 3D environment	2D および 3D 環境
 3D macro	3D マクロ
 3D macro {} inserted	3D マクロ {} を挿入しました
 3D macro {} saved	3D マクロ {} を保存しました
@@ -1246,6 +1247,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Kept changes	保管された変更
+Kept in the settings file of the user and used by every project.	ユーザーの設定ファイルに保存され、すべてのプロジェクトで使用されます。
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	ユーザーの設定ファイルに保存されます。プロジェクトは独自の元に戻す手順の数を設定できます。名前と最近のプロジェクトはこのコンピューターの設定です。
 Key tips of the ribbon	リボンのアクセスキー
 Key: {}	キー: {}
@@ -2595,6 +2597,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	アシスタントは、接続した AI サービスをご自身のキーで使用します。キーはシステムの資格情報ストア (Windows) に保存されるか、このセッションの間だけ保持されます。設定やプロジェクトには保存されません。
 The assistant wants to change the project: {}	アシスタントがプロジェクトを変更しようとしています: {}
 The baselines changed meanwhile	その間にベースラインが変更されました
+The browser keeps no settings file: the environment keeps the program default.	ブラウザーには設定ファイルがありません。環境はプログラムの既定値のままです。
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	ブラウザーは設定ファイルを保持しません: 名前と最近のプロジェクトはプログラムの既定値のままです。元に戻す回数はプロジェクトまたはプログラムの既定値から取られます。
 The change request is gone	変更依頼はもうありません
 The changes are written in English.	変更内容は英語で書かれています。

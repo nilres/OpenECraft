@@ -5,13 +5,15 @@
 //! `egui::Ui`; the application around it (the editor, the website) owns both. Keys,
 //! mouse gestures and colours come from `openecraft-shell`. [`jobs`] runs work that
 //! would hold up the window on another thread. [`handles`] draws and picks the grips and
-//! the turning handle of a selected item in the flat views. [`view_history`] keeps the
+//! the turning handle of a selected item in the flat views. [`env`] reads the settings of
+//! the 2D and 3D environment of the user. [`view_history`] keeps the
 //! views of the page editor for View › History › View back and View forward.
 
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 pub mod coords;
 pub mod editor;
+pub mod env;
 pub mod handles;
 pub mod jobs;
 pub mod page_grid;

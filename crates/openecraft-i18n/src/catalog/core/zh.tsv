@@ -270,6 +270,9 @@ Coils / Relays	线圈 / 继电器
 Coils and contacts	线圈和触点
 Coils, valves, lamps, heaters and motors	线圈、阀、指示灯、加热器和电机
 Collision	碰撞
+Colour of highlighted objects	高亮对象的颜色
+Colour of new objects being placed	正在放置的新对象的颜色
+Colour of selected objects	所选对象的颜色
 Column Segment is missing	缺少 Segment 列
 Column {} cannot be changed	列 {} 无法更改
 Commissioning date	调试日期
@@ -462,6 +465,7 @@ Disconnector 3-pole QS (GB)	隔离开关，3 极 QS (GB)
 Disconnector 3-pole QS (GOST)	隔离开关，3 极 QS (GOST)
 Disconnector 3-pole, lockable	隔离开关，3 极，可锁定
 Displacement	排量
+Distance at which the pointer snaps to a key point	指针捕捉到关键点的距离
 Distribution board	配电箱
 Distribution board (IEC 61439)	配电柜 (IEC 61439)
 Division by zero in the formula	公式中除以零
@@ -735,6 +739,7 @@ Heating (W)	加热 (W)
 Heating element	加热元件
 Heating element three-phase	三相加热元件
 Heating, ventilation and air conditioning	供暖、通风与空调
+Hide the axis triad of the 3D view	隐藏 3D 视图的坐标轴
 Higher-level product (-)	上级产品 (-)
 Higher-level product of the page	页的上级产品
 Highest (°C)	最高 (°C)
@@ -1706,6 +1711,7 @@ Single-pole switching devices in the line conductors	相线中的单极开关装
 Siren	警报器
 Site address	安装场所地址
 Size (mm)	大小 (mm)
+Size of the grips of a selected item	所选项目的夹点大小
 Skipped	已跳过
 Sliding to the left	向左推拉
 Sliding to the right	向右推拉
@@ -1978,6 +1984,7 @@ Through-beam transmitter	对射式发射器
 Thyristor	晶闸管
 Tightening torque	拧紧力矩
 Tilted on a flat roof	平屋顶上倾斜安装
+Time a key point stays marked after the pointer left it	指针离开后关键点保持标记的时间
 Time function	时间功能
 Time range	时间范围
 Time relay coil KT (GB)	时间继电器线圈 KT (GB)
@@ -2359,6 +2366,7 @@ yellow	黄色
 {} single part assignments converted to part lists	已将 {} 个单个部件分配转换为部件列表
 {} stands outside the plot boundary	{} 位于场地边界之外
 {} symbols, {} wires, {} texts / graphics	{} 个符号、{} 条导线、{} 个文本 / 图形
+{} takes a colour written #rrggbb, not {}	{} 接受 #rrggbb 格式的颜色，而不是 {}
 {} takes a whole number from {} to {}	{} 需要从 {} 到 {} 的整数
 {} takes {} values	{} 需要 {} 个值
 {} texts are not translated into {}	{} 个文本未翻译为 {}

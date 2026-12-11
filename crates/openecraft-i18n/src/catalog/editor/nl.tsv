@@ -51,6 +51,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referentietekening is de koppeling met haar bestand kwijt: koppel haar opnieuw.
 1 window	1 raam
 1. File › New creates a project (or open the demo from File › Start).	1. Bestand › Nieuw maakt een project (of open de demo via Bestand › Begin).
+2D and 3D environment	2D- en 3D-omgeving
 3D macro	3D-macro
 3D macro {} inserted	3D-macro {} ingevoegd
 3D macro {} saved	3D-macro {} opgeslagen
@@ -1264,6 +1265,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
+Kept in the settings file of the user and used by every project.	Bewaard in het instellingenbestand van de gebruiker en gebruikt door elk project.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Bewaard in het instellingenbestand van de gebruiker. Een project kan een eigen aantal stappen ongedaan maken instellen; de naam en de recente projecten zijn instellingen van deze computer.
 Key tips of the ribbon	Toegangstoetsen van het lint
 Key: {}	Sleutel: {}
@@ -2638,6 +2640,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	De assistent gebruikt de AI-dienst die u verbindt, met uw eigen sleutel. Sleutels worden bewaard in de referentieopslag van het systeem (Windows) of alleen voor deze sessie; nooit in de instellingen of het project.
 The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
 The baselines changed meanwhile	De baselines zijn intussen gewijzigd
+The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.

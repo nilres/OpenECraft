@@ -290,6 +290,9 @@ Coils / Relays	Cewki / przekaźniki
 Coils and contacts	Cewki i styki
 Coils, valves, lamps, heaters and motors	Cewki, zawory, lampki, grzałki i silniki
 Collision	Kolizja
+Colour of highlighted objects	Kolor wyróżnionych obiektów
+Colour of new objects being placed	Kolor nowych obiektów podczas wstawiania
+Colour of selected objects	Kolor zaznaczonych obiektów
 Column Segment is missing	Brak kolumny Segment
 Column {} cannot be changed	Nie można zmienić kolumny {}
 Commissioning date	Data uruchomienia
@@ -488,6 +491,7 @@ Disconnector 3-pole QS (GB)	Odłącznik 3-biegunowy QS (GB)
 Disconnector 3-pole QS (GOST)	Odłącznik 3-biegunowy QS (GOST)
 Disconnector 3-pole, lockable	Odłącznik 3-biegunowy, z możliwością zamknięcia na kłódkę
 Displacement	Objętość robocza
+Distance at which the pointer snaps to a key point	Odległość, z której wskaźnik przyciąga się do punktu charakterystycznego
 Distribution board	Rozdzielnica
 Distribution board (IEC 61439)	Rozdzielnica (IEC 61439)
 Division by zero in the formula	Dzielenie przez zero w formule
@@ -770,6 +774,7 @@ Heating element	Element grzejny
 Heating element three-phase	Element grzejny trójfazowy
 Heating, ventilation and air conditioning	Ogrzewanie, wentylacja i klimatyzacja
 Hertz	Herc
+Hide the axis triad of the 3D view	Ukryj trójścian osi widoku 3D
 Higher-level product (-)	Produkt nadrzędny (-)
 Higher-level product of the page	Produkt nadrzędny strony
 Highest (°C)	Najwyższa (°C)
@@ -1786,6 +1791,7 @@ Single-pole switching devices in the line conductors	Łączniki jednobiegunowe w
 Siren	Syrena
 Site address	Adres miejsca instalacji
 Size (mm)	Rozmiar (mm)
+Size of the grips of a selected item	Rozmiar uchwytów zaznaczonego elementu
 Skipped	Pominięto
 Sliding to the left	Przesuwne w lewo
 Sliding to the right	Przesuwne w prawo
@@ -2080,6 +2086,7 @@ Through-beam transmitter	Nadajnik bariery jednodrożnej
 Thyristor	Tyrystor
 Tightening torque	Moment dokręcania
 Tilted on a flat roof	Pochylony na dachu płaskim
+Time a key point stays marked after the pointer left it	Czas, przez jaki punkt charakterystyczny pozostaje oznaczony po opuszczeniu go przez wskaźnik
 Time function	Funkcja czasowa
 Time range	Zakres czasowy
 Time relay coil KT (GB)	Cewka przekaźnika czasowego KT (GB)
@@ -2468,6 +2475,7 @@ yellow	żółty
 {} single part assignments converted to part lists	Przekonwertowano pojedyncze przypisania artykułów na listy artykułów: {}
 {} stands outside the plot boundary	{} stoi poza granicą działki
 {} symbols, {} wires, {} texts / graphics	Symbole: {}, przewody: {}, teksty / grafiki: {}
+{} takes a colour written #rrggbb, not {}	{} przyjmuje kolor zapisany jako #rrggbb, a nie {}
 {} takes a whole number from {} to {}	{} przyjmuje liczbę całkowitą od {} do {}
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
 {} texts are not translated into {}	Teksty nieprzetłumaczone na {1}: {0}

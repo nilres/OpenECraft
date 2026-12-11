@@ -107,6 +107,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   se lee del archivo de ajustes del usuario: un archivo de la empresa o del puesto de
   trabajo que lo contenga recibe una nota, y `set_setting_level` lo rechaza allí. El
   editor muestra al iniciar las notas de la lectura de los archivos de ajustes.
+- **Entorno del usuario**: `project.handle_size` es el tamaño de los tiradores de un
+  elemento seleccionado en las vistas planas y de los puntos de paso de la vista 3D
+  (7 px sin valor, de 3 a 30), `project.key_point_radius` la distancia a la que el
+  puntero se ajusta a un punto clave de la referencia a objetos (10 px, de 2 a 50) y
+  `project.key_point_time` el tiempo que su marca sigue después de que el puntero lo deja
+  (0 ms, de 0 a 10.000). `project.selection_color`, `project.highlight_color` y
+  `project.new_object_color` (escritos `#rrggbb`) pintan lo seleccionado, lo resaltado y
+  la vista previa de lo que se coloca en el editor de páginas, el diseño del armario y la
+  vista 3D en lugar de los colores del tema; `project.hide_axis_triad` oculta el triedro
+  de ejes de la vista 3D. Son ajustes de este equipo, como `project.recent_projects`:
+  `set_setting_level --level user --key handle_size --value 12` guarda uno, y *Ajustes ›
+  Entorno 2D y 3D* del editor escribe el mismo archivo.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que

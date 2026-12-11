@@ -108,6 +108,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Benutzers gelesen: eine Firmen- oder Arbeitsplatzdatei, die sie enthält, bekommt einen
   Hinweis, und `set_setting_level` lehnt sie dort ab. Die Hinweise beim Lesen der
   Einstellungsdateien zeigt der Editor beim Start.
+- **Umgebung des Benutzers**: `project.handle_size` ist die Größe der Griffe eines
+  ausgewählten Elements in den flachen Ansichten und der Stützpunkte der 3D-Ansicht (7 px
+  ohne Wert, 3 bis 30), `project.key_point_radius` der Abstand, ab dem der Zeiger auf
+  einen Fangpunkt des Objektfangs springt (10 px, 2 bis 50), und `project.key_point_time`
+  die Dauer, die seine Markierung bleibt, nachdem der Zeiger ihn verlassen hat (0 ms, 0
+  bis 10.000). `project.selection_color`, `project.highlight_color` und
+  `project.new_object_color` (geschrieben `#rrggbb`) färben das Ausgewählte, das
+  Hervorgehobene und die Vorschau dessen, was platziert wird, im Seiteneditor, im
+  Schaltschrankaufbau und in der 3D-Ansicht anstelle der Farben des Designs;
+  `project.hide_axis_triad` blendet das Achsenkreuz der 3D-Ansicht aus. Es sind
+  Einstellungen dieses Computers wie `project.recent_projects`: `set_setting_level
+  --level user --key handle_size --value 12` hält einen Wert, und *Einstellungen › 2D-
+  und 3D-Umgebung* des Editors schreibt dieselbe Datei.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
   `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt

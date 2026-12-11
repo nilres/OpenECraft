@@ -51,6 +51,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referencetegning mistede linket til sin fil: link den igen.
 1 window	1 vindue
 1. File › New creates a project (or open the demo from File › Start).	1. Filer › Ny opretter et projekt (eller åbn demoen fra Filer › Start).
+2D and 3D environment	2D- og 3D-miljø
 3D macro	3D-makro
 3D macro {} inserted	3D-makroen {} er indsat
 3D macro {} saved	3D-makroen {} er gemt
@@ -1264,6 +1265,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Kept changes	Gemte ændringer
+Kept in the settings file of the user and used by every project.	Gemmes i brugerens indstillingsfil og bruges af hvert projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Gemmes i brugerens indstillingsfil. Et projekt kan angive sit eget antal fortryd-trin; navnet og de seneste projekter er indstillinger for denne computer.
 Key tips of the ribbon	Båndets genvejstaster
 Key: {}	Nøgle: {}
@@ -2638,6 +2640,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Assistenten bruger den AI-tjeneste, du forbinder, med din egen nøgle. Nøgler gemmes i systemets lager til legitimationsoplysninger (Windows) eller kun i denne session; aldrig i indstillingerne eller projektet.
 The assistant wants to change the project: {}	Assistenten vil ændre projektet: {}
 The baselines changed meanwhile	Baselines er ændret i mellemtiden
+The browser keeps no settings file: the environment keeps the program default.	Browseren har ingen indstillingsfil: miljøet beholder programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browseren har ingen indstillingsfil: navnet og de seneste projekter beholder programmets standard; antallet af fortryd-trin kommer fra projektet eller programmets standard.
 The change request is gone	Ændringsanmodningen findes ikke mere
 The changes are written in English.	Ændringerne er skrevet på engelsk.

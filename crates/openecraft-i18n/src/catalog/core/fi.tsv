@@ -287,6 +287,9 @@ Coils / Relays	Kelat / releet
 Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collision	Törmäys
+Colour of highlighted objects	Korostettujen objektien väri
+Colour of new objects being placed	Sijoitettavien uusien objektien väri
+Colour of selected objects	Valittujen objektien väri
 Column Segment is missing	Sarake Segment puuttuu
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
 Commissioning date	Käyttöönottopäivä
@@ -481,6 +484,7 @@ Disconnector 3-pole QS (GB)	Erotin, 3-napainen QS (GB)
 Disconnector 3-pole QS (GOST)	Erotin, 3-napainen QS (GOST)
 Disconnector 3-pole, lockable	Erotin, 3-napainen, lukittava
 Displacement	Kierrostilavuus
+Distance at which the pointer snaps to a key point	Etäisyys, jolta osoitin tarttuu avainpisteeseen
 Distribution board	Jakokeskus
 Distribution board (IEC 61439)	Jakokeskus (IEC 61439)
 Division by zero in the formula	Jako nollalla kaavassa
@@ -762,6 +766,7 @@ Heating element	Lämmitysvastus
 Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
 Hertz	Hertsi
+Hide the axis triad of the 3D view	Piilota 3D-näkymän akselisto
 Higher-level product (-)	Ylemmän tason tuote (-)
 Higher-level product of the page	Sivun ylemmän tason tuote
 Highest (°C)	Enintään (°C)
@@ -1772,6 +1777,7 @@ Single-pole switching devices in the line conductors	Yksinapaiset kytkinlaitteet
 Siren	Sireeni
 Site address	Asennuspaikan osoite
 Size (mm)	Koko (mm)
+Size of the grips of a selected item	Valitun kohteen kahvojen koko
 Skipped	Ohitettu
 Sliding to the left	Liukuva vasemmalle
 Sliding to the right	Liukuva oikealle
@@ -2064,6 +2070,7 @@ Through-beam transmitter	Läpisäteilyvalokennon lähetin
 Thyristor	Tyristori
 Tightening torque	Kiristysmomentti
 Tilted on a flat roof	Kallistettuna tasakatolla
+Time a key point stays marked after the pointer left it	Aika, jonka avainpiste pysyy merkittynä osoittimen poistuttua
 Time function	Aikatoiminto
 Time range	Aika-alue
 Time relay coil KT (GB)	Aikareleen kela KT (GB)
@@ -2452,6 +2459,7 @@ yellow	keltainen
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
+{} takes a colour written #rrggbb, not {}	{} hyväksyy värin muodossa #rrggbb, ei {}
 {} takes a whole number from {} to {}	{} ottaa kokonaisluvun väliltä {}–{}
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}

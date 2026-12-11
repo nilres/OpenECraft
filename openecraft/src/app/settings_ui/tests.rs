@@ -278,3 +278,28 @@ fn the_choice_with_the_management_plugin_switched_off_is_refused_and_changes_not
     assert!(set_accept_properties(&mut session, &plugins, accept).is_err());
     assert_eq!((project(&session), session.history.rev, session.prj.writes()), (before, rev, writes));
 }
+
+#[test]
+fn the_environment_page_shows_the_settings_and_writes_what_waits_when_it_is_left() {
+    use openecraft_core::settings::{with_levels, HANDLE_SIZE, NEW_OBJECT_COLOR, SELECTION_COLOR};
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    WRITTEN.with(|w| w.borrow_mut().clear());
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Environment);
+    let frame = |app: &mut App| ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+    with_levels(user_levels(&[(HANDLE_SIZE, "12"), (SELECTION_COLOR, "#00ff00")]), || frame(&mut app));
+    assert_eq!(app.settings.node, Node::Environment);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()), "showing the page writes nothing");
+    // A colour being chosen stays while its picker is open, and is written when the page
+    // is left.
+    app.settings.coloring = Some((NEW_OBJECT_COLOR, [1, 2, 3]));
+    app.settings.identity = Some("J. Doe".into());
+    egui::Popup::open_id(&ctx, egui::Id::new("a picker"));
+    frame(&mut app);
+    assert_eq!(WRITTEN.with(|w| w.borrow().clone()), [("project.identity".to_string(), "J. Doe".to_string())], "the name of the General page");
+    app.settings.node = Node::Appearance;
+    frame(&mut app);
+    let written = WRITTEN.with(|w| w.borrow().clone());
+    assert_eq!(written[1..], [(NEW_OBJECT_COLOR.to_string(), "#010203".to_string())]);
+}

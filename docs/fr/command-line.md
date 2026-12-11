@@ -107,6 +107,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   un fichier de l'entreprise ou du poste de travail qui le contient reçoit une remarque,
   et `set_setting_level` l'y refuse. L'éditeur affiche au démarrage les remarques de la
   lecture des fichiers de réglages.
+- **Environnement de l'utilisateur** : `project.handle_size` est la taille des poignées
+  d'un élément sélectionné dans les vues planes et des points de passage de la vue 3D
+  (7 px sans valeur, de 3 à 30), `project.key_point_radius` la distance à laquelle le
+  pointeur s'accroche à un point clé de l'accrochage aux objets (10 px, de 2 à 50) et
+  `project.key_point_time` la durée pendant laquelle son repère reste après le départ du
+  pointeur (0 ms, de 0 à 10 000). `project.selection_color`, `project.highlight_color`
+  et `project.new_object_color` (écrits `#rrggbb`) colorent ce qui est sélectionné, ce
+  qui est mis en évidence et l'aperçu de ce qui est placé dans l'éditeur de pages,
+  l'implantation d'armoire et la vue 3D à la place des couleurs du thème ;
+  `project.hide_axis_triad` masque le trièdre des axes de la vue 3D. Ce sont des
+  réglages de cet ordinateur, comme `project.recent_projects` : `set_setting_level
+  --level user --key handle_size --value 12` en garde un, et *Paramètres ›
+  Environnement 2D et 3D* de l'éditeur écrit le même fichier.
 - **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
   de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
   précis l'emporte. `list_settings` liste les réglages avec leur valeur et le niveau dont

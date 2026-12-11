@@ -290,9 +290,82 @@ const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
 
 /// A setting of this computer alone: the project level neither takes nor gives a value
 /// ([`IDENTITY`]: a project file must not sign for its users; [`REOPEN_PROJECT`],
-/// [`REOPEN_PAGE`] and [`RECENT_PROJECTS`]: asked before a project is open).
+/// [`REOPEN_PAGE`] and [`RECENT_PROJECTS`]: asked before a project is open; the settings
+/// of the environment ([`ENVIRONMENT`]): how this computer shows every project).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS) || ENVIRONMENT.contains(&key)
+}
+
+/// The size of the grips of a selected item in the flat views and of the control points
+/// in the 3D view, px (roadmap F27B.9, handler size); none: [`HANDLE_SIZE_DEFAULT`].
+pub const HANDLE_SIZE: &str = "project.handle_size";
+/// How near the pointer snaps to a key point (an object snap), px; none:
+/// [`KEY_POINT_RADIUS_DEFAULT`].
+pub const KEY_POINT_RADIUS: &str = "project.key_point_radius";
+/// How long the marker of a key point stays after the pointer left it, ms; none: 0.
+pub const KEY_POINT_TIME: &str = "project.key_point_time";
+/// The colour of what is selected in the 2D and 3D views (`#rrggbb`); none: the theme's.
+pub const SELECTION_COLOR: &str = "project.selection_color";
+/// The colour of what is highlighted (potentials, the selected wire and its ends).
+pub const HIGHLIGHT_COLOR: &str = "project.highlight_color";
+/// The colour of a new object while it is placed (the preview at the pointer).
+pub const NEW_OBJECT_COLOR: &str = "project.new_object_color";
+/// The 3D view shows no axis triad in its corner.
+pub const HIDE_AXIS_TRIAD: &str = "project.hide_axis_triad";
+
+/// The settings of the 2D and 3D environment of the user (roadmap F27B.9, E-27-443 and
+/// E-27-447), in the order the settings dialog shows them.
+pub const ENVIRONMENT: [&str; 7] = [HANDLE_SIZE, KEY_POINT_RADIUS, KEY_POINT_TIME, SELECTION_COLOR, HIGHLIGHT_COLOR, NEW_OBJECT_COLOR, HIDE_AXIS_TRIAD];
+
+/// The colours of the environment.
+pub const COLORS: [&str; 3] = [SELECTION_COLOR, HIGHLIGHT_COLOR, NEW_OBJECT_COLOR];
+
+pub const HANDLE_SIZE_DEFAULT: usize = 7;
+pub const KEY_POINT_RADIUS_DEFAULT: usize = 10;
+const HANDLE_SIZE_RANGE: (i64, i64) = (3, 30);
+const KEY_POINT_RADIUS_RANGE: (i64, i64) = (2, 50);
+const KEY_POINT_TIME_RANGE: (i64, i64) = (0, 10_000);
+
+/// The size of the grips ([`HANDLE_SIZE`]), px.
+pub fn handle_size() -> f32 {
+    outer_count(HANDLE_SIZE, HANDLE_SIZE_DEFAULT, HANDLE_SIZE_RANGE) as f32
+}
+
+/// How near the pointer snaps to a key point ([`KEY_POINT_RADIUS`]), px.
+pub fn key_point_radius() -> f32 {
+    outer_count(KEY_POINT_RADIUS, KEY_POINT_RADIUS_DEFAULT, KEY_POINT_RADIUS_RANGE) as f32
+}
+
+/// How long the marker of a key point stays ([`KEY_POINT_TIME`]), seconds.
+pub fn key_point_time() -> f64 {
+    outer_count(KEY_POINT_TIME, 0, KEY_POINT_TIME_RANGE) as f64 / 1000.0
+}
+
+/// The colour of the levels of this computer for `key` (one of [`COLORS`]), if one is set.
+pub fn color(key: &str) -> Option<[u8; 3]> {
+    outer(key).and_then(|(v, _)| parse_color(&v))
+}
+
+/// Whether the 3D view shows its axis triad ([`HIDE_AXIS_TRIAD`]).
+pub fn axis_triad() -> bool {
+    outer(HIDE_AXIS_TRIAD).is_none_or(|(v, _)| v != "true")
+}
+
+/// A colour written `#rrggbb`.
+pub fn parse_color(text: &str) -> Option<[u8; 3]> {
+    let hex = text.trim().strip_prefix('#').filter(|h| h.len() == 6 && h.is_ascii())?;
+    let byte = |i: usize| u8::from_str_radix(&hex[i..i + 2], 16).ok();
+    Some([byte(0)?, byte(2)?, byte(4)?])
+}
+
+/// The text of a colour: `#rrggbb`.
+pub fn color_text([r, g, b]: [u8; 3]) -> String {
+    format!("#{r:02x}{g:02x}{b:02x}")
+}
+
+/// A whole number of a setting of the levels of this computer within its range.
+fn outer_count(key: &str, default: usize, range: (i64, i64)) -> usize {
+    count(&outer(key).map(|(v, _)| v).unwrap_or_default(), default, range)
 }
 
 /// A setting of the user alone: the company and workstation files neither give nor take a
@@ -316,13 +389,19 @@ pub fn range(key: &str) -> Option<(i64, i64)> {
     match key {
         UNDO_STEPS => Some(UNDO_STEPS_RANGE),
         RECENT_PROJECTS => Some(RECENT_PROJECTS_RANGE),
+        HANDLE_SIZE => Some(HANDLE_SIZE_RANGE),
+        KEY_POINT_RADIUS => Some(KEY_POINT_RADIUS_RANGE),
+        KEY_POINT_TIME => Some(KEY_POINT_TIME_RANGE),
         _ => None,
     }
 }
 
-/// Refuses a value outside the range of a setting (`key` the full key, `value` checked by
-/// its type; "" passes).
+/// Refuses a value outside the range of a setting and a colour not written `#rrggbb`
+/// (`key` the full key, `value` checked by its type; "" passes).
 pub fn check_range(key: &str, value: &str) -> Result<(), String> {
+    if COLORS.contains(&key) && !value.trim().is_empty() && parse_color(value).is_none() {
+        return Err(tr_fmt!("{} takes a colour written #rrggbb, not {}", key, value.trim()));
+    }
     let (Some((least, most)), Ok(n)) = (range(key), value.trim().parse::<i64>()) else { return Ok(()) };
     if n < least || n > most {
         return Err(tr_fmt!("{} takes a whole number from {} to {}", key, least, most));

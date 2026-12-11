@@ -2367,3 +2367,35 @@ fn leaving_the_page_ends_the_wire_begun_and_the_selection() {
     assert!(!ed.busy() && ed.selection.is_empty());
     assert_eq!(ed.tool, Tool::Wire, "the tool stays chosen");
 }
+
+#[test]
+fn the_key_point_radius_of_the_user_sets_how_near_the_pointer_snaps() {
+    use openecraft_core::settings::{with_levels, Levels, KEY_POINT_RADIUS};
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.3, 20.7), b: p(50.3, 20.7), ..Default::default() });
+    let mut ed = Editor { snap_kinds: SnapKinds::default().toggled(SnapKind::Endpoint), ..Default::default() };
+    // 20 px left of the end of the wire: beyond the default 10 px, within 30 px.
+    let w = p(10.3 - 20.0 / ed.zoom, 20.7);
+    ed.snap_pointer(&prj, 0, 1, w, None);
+    assert_eq!(ed.snap_found, None);
+    let levels = Levels { user: [(KEY_POINT_RADIUS.to_string(), "30".to_string())].into(), ..Default::default() };
+    with_levels(levels, || assert_eq!(ed.snap_pointer(&prj, 0, 1, w, None), p(10.3, 20.7)));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Endpoint));
+}
+
+#[test]
+fn the_colours_of_the_user_paint_the_selection_the_highlight_and_new_objects() {
+    use openecraft_core::settings::{with_levels, Levels, HIGHLIGHT_COLOR, NEW_OBJECT_COLOR, SELECTION_COLOR};
+    let theme = Palette::new(false);
+    let user = [(SELECTION_COLOR, "#00ff00"), (HIGHLIGHT_COLOR, "#0000ff"), (NEW_OBJECT_COLOR, "#ff0000")];
+    let levels = Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
+    with_levels(levels, || {
+        for dark in [false, true] {
+            let pal = Palette::new(dark);
+            assert_eq!(pal.ink(Ink::Selected), Color32::from_rgb(0, 255, 0));
+            assert_eq!(pal.ink(Ink::Highlight), Color32::from_rgb(0, 0, 255));
+            assert_eq!(pal.ink(Ink::Ghost), Color32::from_rgba_unmultiplied(255, 0, 0, theme.ghost.a()));
+        }
+    });
+    assert_eq!(Palette::new(false).selected, theme.selected, "without a colour of the user: the theme's");
+}
