@@ -2438,6 +2438,7 @@ yellow	galben
 {} protective devices of the mains have no breaking capacity data	{} dispozitive de protecție ale rețelei nu au date despre capacitatea de rupere
 {} regions were left out: a region cannot belong to a model option	Regiuni omise: {}; o regiune nu poate aparține unei opțiuni de model
 {} report references converted to report names	{} referințe de raport convertite în nume de raport
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} linii de revizie ale elementelor de bibliotecă nu au putut fi scrise în istoricul dosarului de proiect și au fost abandonate
 {} rooms, doors and devices of floor plans that found no place in the layout	{} încăperi, uși și aparate din planuri care nu și-au găsit loc în spațiul de montaj
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} foi sunt planuri cu {} încăperi, {} uși și {} aparate

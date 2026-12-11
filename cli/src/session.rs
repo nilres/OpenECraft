@@ -256,7 +256,7 @@ impl Session {
         }
         // Another project: a writer of its own (the lines of the one before are written as it goes).
         if path != self.path {
-            self.writer = Writer::cli();
+            self.writer.replace(Writer::cli());
         }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
@@ -550,10 +550,18 @@ impl Session {
         }
     }
 
+    /// Adds a warning to the answer of the tool that runs.
+    pub fn warn(&mut self, warning: String) {
+        self.warnings.push(warning);
+    }
+
     /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
-    /// written, or pages of report blocks that could not follow a command.
+    /// written, pages of report blocks that could not follow a command, or what the writer of the revision lines has to
+    /// tell (a lock taken over, lines given up).
     pub fn take_warnings(&mut self) -> Vec<String> {
-        std::mem::take(&mut self.warnings)
+        let mut warnings = std::mem::take(&mut self.warnings);
+        warnings.extend(self.writer.take_notes().iter().map(|n| n.message()));
+        warnings
     }
 
     /// [`PartQuery::search`] of the parts of the open project and the built-in catalog, with

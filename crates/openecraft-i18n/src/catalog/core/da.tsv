@@ -2437,6 +2437,7 @@ yellow	gul
 {} protective devices of the mains have no breaking capacity data	{} beskyttelsesenheder i forsyningsnettet har ingen data for brydeevne
 {} regions were left out: a region cannot belong to a model option	{} områder blev udeladt: et område kan ikke høre til en modelindstilling
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionslinjer for bibliotekselementer kunne ikke skrives til projektmappens historik og blev opgivet
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, døre og apparater fra plantegninger, som ikke fandt plads i monteringsrummet
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} ark er plantegninger med {} rum, {} døre og {} apparater

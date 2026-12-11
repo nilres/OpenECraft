@@ -333,7 +333,7 @@ fn a_command_on_a_project_folder_writes_a_revision_line_of_the_library_items_it_
     for (origin, name) in [(openecraft_core::engine::Origin::Cli, "X 1"), (openecraft_core::engine::Origin::Mcp, "X 2")] {
         s.origin = origin;
         s.edit("rename_symbol", |p| p.symbols.iter_mut().find(|u| u.key == "user:x").unwrap().name = name.into()).unwrap();
-        s.commit();
+        s.commit("rename_symbol").unwrap();
         assert!(!s.unsaved());
     }
     let found = lines();
@@ -413,4 +413,25 @@ fn a_save_of_a_project_with_a_value_that_is_no_number_stands() {
     let written = s.saved.as_ref().unwrap();
     assert!(written.device_ids_current() && written.names.contains_key(&tag), "kept as saved: the project with the ids, as written");
     assert!(s.project().unwrap().names == before.names, "the project as it was");
+}
+
+#[test]
+fn a_lock_of_the_history_taken_over_is_a_warning_of_the_tool() {
+    let dir = temp_dir("session-history-lock");
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.symbols.push(openecraft_core::model::symlib::UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    // Left by a program killed a minute ago.
+    let lock = dir.join("plant").join(openecraft_core::store::history::LOCK);
+    std::fs::create_dir_all(lock.parent().unwrap()).unwrap();
+    std::fs::write(&lock, b"killed").unwrap();
+    std::fs::File::options().write(true).open(&lock).unwrap().set_modified(std::time::SystemTime::now() - std::time::Duration::from_secs(60)).unwrap();
+    s.edit("rename_symbol", |p| p.symbols.iter_mut().find(|u| u.key == "user:x").unwrap().name = "X 1".into()).unwrap();
+    s.commit("rename_symbol").unwrap();
+    let warnings = s.take_warnings();
+    assert!(warnings.iter().any(|w| w.contains("history.lock")), "{warnings:?}");
+    assert!(dir.join("plant/history").is_dir());
 }

@@ -2438,6 +2438,7 @@ yellow	жёлтый
 {} protective devices of the mains have no breaking capacity data	Защитных устройств сети без данных об отключающей способности: {}
 {} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не может принадлежать опции модели
 {} report references converted to report names	Ссылок на отчёты преобразовано в имена отчётов: {}
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} строк ревизий элементов библиотеки не удалось записать в историю папки проекта, и они были отброшены
 {} rooms, doors and devices of floor plans that found no place in the layout	Помещения, двери и устройства с планов, не нашедшие места в монтажном пространстве: {}
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Листов с планами помещений: {}; помещений: {}, дверей: {}, устройств: {}

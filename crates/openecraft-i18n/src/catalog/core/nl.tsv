@@ -2439,6 +2439,7 @@ yellow	geel
 {} protective devices of the mains have no breaking capacity data	{} beveiligingsapparaten van het net hebben geen gegevens over het uitschakelvermogen
 {} regions were left out: a region cannot belong to a model option	{} gebieden zijn weggelaten: een gebied kan niet bij een modeloptie horen
 {} report references converted to report names	{} rapportverwijzingen omgezet in rapportnamen
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} revisieregels van bibliotheekitems konden niet naar de geschiedenis van de projectmap worden geschreven en zijn opgegeven
 {} rooms, doors and devices of floor plans that found no place in the layout	{} ruimtes, deuren en apparaten van plattegronden die geen plaats in de montageruimte vonden
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} bladen zijn plattegronden met {} ruimtes, {} deuren en {} apparaten

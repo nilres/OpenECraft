@@ -333,8 +333,13 @@ the editor, the session crate and the command line keep one per open project; `c
 
 As built: the editor's session name is 8 random hex digits (two opens of one working copy on one day must not
 share a segment); without a computer record the writer keeps the working copy in a record of its own (one per
-open). The author is the login name; its setting and command line option, and showing a taken-over lock (kept by
-the writer, `Writer::take_notes`), follow with `check` in PR 3. A save that records edits of two origins writes one
+open). The author is the login name; its setting and command line option follow with `check` in PR 3. A lock taken
+over and lines given up are told by the front ends with their other notes (the editor's notes, the warning of a tool's
+answer). The branch is read at every write: a program open across a `git switch` writes to the segment of the new
+branch (the editor to a new session name); a reftable repository, whose `HEAD` file names no branch, writes to `cli`.
+A save that fails after writing item files keeps their line pending for the next save; while lines are pending the
+lock is tried once without waiting. The sequence number is raised from the last lines of the working copy's segments
+of the newest day only. A save that records edits of two origins writes one
 line named after the last step's origin: the editor and the command line write per operation, so a save holds one
 step. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
 behind the segments) and as a record lost (a new working copy, whose numbers never meet the old ones).

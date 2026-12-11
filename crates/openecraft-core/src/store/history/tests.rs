@@ -491,3 +491,230 @@ fn the_front_end_of_a_line_is_the_origin_of_its_edits() {
     w.set_origin(Origin::Mcp);
     assert_eq!(w.front_end, "mcp");
 }
+
+#[test]
+fn a_writer_open_across_a_branch_switch_writes_the_lines_after_it_to_a_segment_of_the_new_branch() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let repo = PathBuf::from("/mem/switch");
+    let dir = repo.join("plant");
+    fs.create_dir_all(&dir).unwrap();
+    let rec = record();
+    for (n, mut w) in [cli(&rec), editor(&rec, "s")].into_iter().enumerate() {
+        git(&fs, &repo, "feat/a");
+        w.record(&fs, &dir, "p", entry(n * 10 + 1));
+        git(&fs, &repo, "feat/b");
+        w.record(&fs, &dir, "p", entry(n * 10 + 2));
+        w.record(&fs, &dir, "p", entry(n * 10 + 3));
+    }
+    let found = lines(&*fs, &dir);
+    let segment_of = |n: usize| found.iter().find(|(_, l)| l.library[0].id == format!("id{n}")).map(|(s, _)| s.clone()).unwrap();
+    // The command line: the segment of each branch.
+    assert!(segment_of(1).ends_with("-cli-feat+a.jsonl"), "{}", segment_of(1));
+    assert!(segment_of(2).ends_with("-cli-feat+b.jsonl"), "{}", segment_of(2));
+    assert_eq!(segment_of(2), segment_of(3));
+    // The editor: a new session name after the switch, kept while the branch stays.
+    assert!(segment_of(11).ends_with("-s.jsonl"), "{}", segment_of(11));
+    assert_ne!(segment_of(12), segment_of(11));
+    assert_eq!(segment_of(12), segment_of(13));
+    let seqs: BTreeSet<u64> = found.iter().map(|(_, l)| l.seq).collect();
+    assert_eq!(seqs.len(), 6, "the working copy counts on across the switch");
+}
+
+#[test]
+fn a_reftable_head_and_a_relative_gitdir_give_the_branch_or_plain_cli() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    // A reftable repository: the `HEAD` file names no branch.
+    let dir = PathBuf::from("/mem/reftable/plant");
+    fs.create_dir_all(&dir).unwrap();
+    fs.create_dir_all(Path::new("/mem/reftable/.git/reftable")).unwrap();
+    fs.write(Path::new("/mem/reftable/.git/HEAD"), b"ref: refs/heads/.invalid\n").unwrap();
+    assert_eq!(branch_name(&*fs, &dir), "cli");
+    // A submodule: `.git` names its git folder relative to the work tree.
+    let sub = PathBuf::from("/mem/super/sub/plant");
+    fs.create_dir_all(&sub).unwrap();
+    fs.create_dir_all(Path::new("/mem/super/.git/modules/sub")).unwrap();
+    fs.write(Path::new("/mem/super/.git/modules/sub/HEAD"), b"ref: refs/heads/main\n").unwrap();
+    fs.write(Path::new("/mem/super/sub/.git"), b"gitdir: ../.git/modules/sub\n").unwrap();
+    assert_eq!(branch_name(&*fs, &sub), "cli-main");
+}
+
+#[test]
+fn a_relative_gitdir_on_the_disk_gives_the_branch() {
+    // On Windows the canonical path has the verbatim prefix, under which `..` does not resolve.
+    let root = std::env::temp_dir().join(format!("openecraft-history-gitdir-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let sub = root.join("super/sub/plant");
+    std::fs::create_dir_all(&sub).unwrap();
+    std::fs::create_dir_all(root.join("super/.git/modules/sub")).unwrap();
+    std::fs::write(root.join("super/.git/modules/sub/HEAD"), b"ref: refs/heads/feat/x\n").unwrap();
+    std::fs::write(root.join("super/sub/.git"), b"gitdir: ../.git/modules/sub\n").unwrap();
+    assert_eq!(branch_name(&crate::fsys::Native, &sub), "cli-feat+x");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+/// A file system whose writes of page files fail while `fail` is set (a page held open).
+#[derive(Debug)]
+struct PagesFail {
+    inner: Arc<MemoryFs>,
+    fail: std::sync::atomic::AtomicBool,
+}
+
+impl PagesFail {
+    fn refuses(&self, path: &Path) -> bool {
+        self.fail.load(std::sync::atomic::Ordering::SeqCst) && path.to_string_lossy().replace('\\', "/").contains("/pages/")
+    }
+}
+
+impl FileSystem for PagesFail {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.inner.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        if self.refuses(path) {
+            return Err(ErrorKind::PermissionDenied.into());
+        }
+        self.inner.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.inner.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        if self.refuses(to) {
+            return Err(ErrorKind::PermissionDenied.into());
+        }
+        self.inner.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.inner.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<fsys::Stat> {
+        self.inner.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.inner.canonicalize(path)
+    }
+    fn id(&self) -> u64 {
+        self.inner.id()
+    }
+}
+
+#[test]
+fn a_commit_that_fails_after_writing_an_item_file_keeps_its_line_for_the_next_one() {
+    let memory = MemoryFs::shared();
+    let failing = Arc::new(PagesFail { inner: memory.clone(), fail: false.into() });
+    let fs: Fs = failing.clone();
+    let manifest = PathBuf::from("/mem/failing/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    let rec = record();
+    let mut w = editor(&rec, "s");
+    let prj = with_items();
+    create(&fs, &manifest, &prj);
+    // The symbol and a page in one step: the item file is written first, then the page fails.
+    let mut edited = rename_symbol(&prj);
+    edited.pages[0].name.push_str(" (edited)");
+    w.command = "edit_both".into();
+    failing.fail.store(true, std::sync::atomic::Ordering::SeqCst);
+    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    store.load().unwrap();
+    assert!(store.commit_with(&Changeset::between(Some(&prj), &edited).unwrap(), Some(&mut w)).is_err());
+    assert_eq!((w.pending(), lines(&*fs, dir).len()), (1, 0), "kept, not written by a failed commit");
+    // The retry finds the item file written already: the line kept goes with it.
+    failing.fail.store(false, std::sync::atomic::Ordering::SeqCst);
+    w.command = "retry".into();
+    store.commit_with(&Changeset::between(Some(&prj), &edited).unwrap(), Some(&mut w)).unwrap();
+    let found = lines(&*fs, dir);
+    assert_eq!(found.len(), 1);
+    let (old, new) = (hash_of(&prj, "symbol", "user:x"), hash_of(&edited, "symbol", "user:x"));
+    assert_eq!((found[0].1.command.as_str(), found[0].1.library[0].hash.as_deref(), found[0].1.library[0].prev.clone()), ("edit_both", Some(new.hash.as_str()), vec![old.hash]));
+    assert_eq!(w.pending(), 0);
+}
+
+#[test]
+fn lines_pending_from_a_held_lock_are_tried_without_waiting_at_the_next_saves() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/nowait/plant");
+    fs.create_dir_all(&dir.join("journal")).unwrap();
+    let rec = record();
+    let mut w = cli(&rec);
+    w.wait = Duration::from_millis(400);
+    let held = fsys::Lock::take(&fs, &dir.join(LOCK), "other").unwrap();
+    let started = std::time::Instant::now();
+    w.record(&fs, &dir, "p", entry(1));
+    assert!(started.elapsed() >= Duration::from_millis(400));
+    assert_eq!(w.pending(), 1);
+    // A save with or without items of its own does not wait again while lines are pending.
+    for entries in [entry(2), Vec::new()] {
+        let started = std::time::Instant::now();
+        w.record(&fs, &dir, "p", entries);
+        assert!(started.elapsed() < Duration::from_millis(300), "{:?}", started.elapsed());
+    }
+    assert_eq!(w.pending(), 2);
+    drop(held);
+    w.record(&fs, &dir, "p", Vec::new());
+    assert_eq!((w.pending(), lines(&*fs, &dir).len()), (0, 2));
+}
+
+#[test]
+fn notes_are_kept_as_templates_and_go_on_with_the_next_writer() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/notes/plant");
+    fs.create_dir_all(&dir.join("journal")).unwrap();
+    let rec = record();
+    let mut w = cli(&rec);
+    w.wait = Duration::ZERO;
+    let held = fsys::Lock::take(&fs, &dir.join(LOCK), "other").unwrap();
+    w.record(&fs, &dir, "p", entry(1));
+    // Another project opened while the lock is still held: the line is given up and told.
+    w.replace(cli(&rec));
+    let notes = w.take_notes();
+    assert_eq!(notes, [Note::Dropped(1)]);
+    assert!(notes[0].message().contains('1'));
+    // A lock left by a killed program: named by its path.
+    w.now_ms = || 31_000;
+    w.record(&fs, &dir, "p", entry(2));
+    let notes = w.take_notes();
+    assert!(matches!(&notes[..], [Note::LockTakenOver(path)] if path.ends_with("history.lock")), "{notes:?}");
+    assert!(notes[0].message().contains("history.lock"));
+    drop(held);
+}
+
+#[test]
+fn the_number_is_raised_from_the_last_lines_of_the_newest_day() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/newest/plant");
+    let folder = dir.join(DIR).join("0");
+    fs.create_dir_all(&folder).unwrap();
+    let line = |seq: u64| format!("{{\"copy\":\"abcd1234\",\"seq\":{seq}}}\n");
+    fs.write(&folder.join("2026-12-01-abcd1234-s1.jsonl"), (line(1) + &line(2)).as_bytes()).unwrap();
+    fs.write(&folder.join("2026-12-02-abcd1234-s2.jsonl"), (line(3) + &line(4)).as_bytes()).unwrap();
+    // Another session of the same day, and a line cut off by a crash.
+    fs.write(&folder.join("2026-12-02-abcd1234-cli.jsonl"), (line(5) + "{\"copy\":\"abcd").as_bytes()).unwrap();
+    fs.write(&folder.join("2026-12-03-ffff0000-cli.jsonl"), line(9).as_bytes()).unwrap();
+    assert_eq!(highest_seq(&*fs, &dir, "abcd1234"), 5);
+    assert_eq!(highest_seq(&*fs, &dir, "00000000"), 0);
+}
+
+#[test]
+fn only_library_files_are_read_for_a_writer() {
+    assert!(Touched::new(true).wants("library/general/symbol/x.json"));
+    assert!(!Touched::new(true).wants("pages/1.json"));
+    assert!(!Touched::new(true).wants("library2/x.json"));
+    assert!(!Touched::new(false).wants("library/general/symbol/x.json"));
+}

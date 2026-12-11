@@ -364,7 +364,7 @@ impl Session {
         self.copies.check(file_name.as_deref().map(std::path::Path::new));
         self.file_name = file_name;
         // Another project: a writer of its own (the lines of the one before are written as it goes).
-        self.writer = Writer::editor();
+        self.writer.replace(Writer::editor());
         self.attach_store();
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
@@ -843,10 +843,12 @@ impl Session {
         Ok(value)
     }
 
-    /// The warnings to show once: devices kept out of structure boxes, edits of protected objects taken back.
+    /// The warnings to show once: devices kept out of structure boxes, edits of protected objects taken back, what the
+    /// writer of the revision lines has to tell (a lock taken over, lines given up).
     pub fn take_notes(&mut self) -> Vec<String> {
         let mut notes = std::mem::take(&mut self.structure_kept);
         notes.append(&mut self.refused);
+        notes.extend(self.writer.take_notes().iter().map(|n| n.message()));
         notes
     }
 
