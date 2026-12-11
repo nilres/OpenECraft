@@ -2826,13 +2826,14 @@ impl Editor {
         }
     }
 
-    /// A frame of the drag under way: what is dragged follows the pointer.
+    /// A frame of the drag under way: what is dragged follows the pointer. It writes the page alone, so
+    /// that its ops are found by comparing that page.
     fn drag_step(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, idx: &Index, page_i: usize, world: Option<P>) {
         match (&mut self.drag, world) {
             // A pointer held still writes nothing: the project is copied only when the drag changes it.
             (Drag::Bend { id, start, controls, t, last }, Some(q)) if *last != Some(q) => {
                 *last = Some(q);
-                if let Some(w) = prj.write().pages[page_i].wires.iter_mut().find(|w| w.id == *id) {
+                if let Some(w) = prj.write_page(page_i).pages[page_i].wires.iter_mut().find(|w| w.id == *id) {
                     bend_wire(w, q, *start, *controls, *t, self.grid);
                 }
             }
@@ -2840,7 +2841,7 @@ impl Editor {
                 let total = lines.snap_from(w - *start, points, self.grid);
                 let delta = total - *applied;
                 if delta.x != 0.0 || delta.y != 0.0 {
-                    moving.step(prj.write(), page_i, items, delta);
+                    moving.step(prj.write_page(page_i), page_i, items, delta);
                     *applied = total;
                 }
             }
@@ -2848,7 +2849,7 @@ impl Editor {
                 let total = lines.snap_from(w - *start, &[*from], self.grid);
                 let delta = total - *applied;
                 if delta.x != 0.0 || delta.y != 0.0 {
-                    moving.step(prj.write(), page_i, &BTreeSet::new(), delta);
+                    moving.step(prj.write_page(page_i), page_i, &BTreeSet::new(), delta);
                     *applied = total;
                 }
             }
@@ -2857,7 +2858,7 @@ impl Editor {
                 let step = if ui.input(|i| i.modifiers.alt) { 1.0 } else { 15.0 };
                 let to = ((direction(turning.pivot, w) - *start) / step).round() * step;
                 if to != *deg {
-                    grips::turn(&mut prj.write().pages[page_i], turning, to);
+                    grips::turn(&mut prj.write_page(page_i).pages[page_i], turning, to);
                     *deg = to;
                 }
             }
@@ -2867,14 +2868,14 @@ impl Editor {
                 let at = w.snap(self.grid);
                 if *last != Some(at) {
                     // A device box too small for its points keeps its last size.
-                    let _ = grips::drag_on_grid(prj.write(), page_i, grab, w, self.grid);
+                    let _ = grips::drag_on_grid(prj.write_page(page_i), page_i, grab, w, self.grid);
                     *last = Some(at);
                 }
             }
             (Drag::Prop { handle, start, orig, side, last }, Some(w)) if *last != Some((w - *start).snap(0.5)) => {
                 let delta = (w - *start).snap(0.5);
                 *last = Some(delta);
-                Self::drag_prop(prj.write(), idx, page_i, *handle, *orig, delta, *side);
+                Self::drag_prop(prj.write_page(page_i), idx, page_i, *handle, *orig, delta, *side);
             }
             _ => {}
         }

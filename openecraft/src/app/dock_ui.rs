@@ -529,11 +529,14 @@ impl App {
         self.simulation_on_page(page);
         // The page is read where it lies; a frame that writes it gives its change as ops, an edit
         // that stays open until the gesture ends (the commit after it makes it one undo step).
-        let mut prj = openecraft_core::engine::CopyOnWrite::new(&self.session.prj);
+        // A drag keeps the copy between its frames, so that a frame of it copies nothing.
+        let mut prj = openecraft_core::engine::CopyOnWrite::with_copy(&self.session.prj, self.page_copy.take(&self.session.prj));
         let out = self.editor.ui(ui, &mut prj, page, idx, &self.session.analysis);
         let ops = prj.ops();
-        if let Err(e) = self.session.apply_typed(ops) {
-            self.notify_failure(&ctx, tr("The change could not be made an undo step and was not made"), e.to_string());
+        let copy = prj.into_copy().filter(|_| self.editor.busy());
+        match self.session.apply_typed(ops) {
+            Ok(()) => self.page_copy.keep(&self.session.prj, copy),
+            Err(e) => self.notify_failure(&ctx, tr("The change could not be made an undo step and was not made"), e.to_string()),
         }
         if out.open_properties && matches!(self.editor.tool, Tool::Junction(_)) {
             self.show_symbol_tool_properties();

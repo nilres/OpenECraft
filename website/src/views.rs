@@ -103,15 +103,17 @@ fn schematic(ui: &mut egui::Ui, studio: &mut Studio) {
     studio.editor.keys_active = true;
     let index = std::mem::take(&mut s.index);
     // As in the editor: a frame that writes the page gives its change as an edit that stays open.
-    let mut prj = CopyOnWrite::new(&s.prj);
+    let mut prj = CopyOnWrite::with_copy(&s.prj, studio.page_copy.take(&s.prj));
     let out = studio.editor.ui(ui, &mut prj, s.page, &index, &s.analysis);
     let ops = prj.ops();
+    let copy = prj.into_copy().filter(|_| studio.editor.busy());
     s.index = index;
     if let Some(message) = out.message {
         studio.message = message;
     }
-    if let Err(e) = s.apply_typed(ops) {
-        studio.message = e.to_string();
+    match s.apply_typed(ops) {
+        Ok(()) => studio.page_copy.keep(&s.prj, copy),
+        Err(e) => studio.message = e.to_string(),
     }
     if let Some(url) = out.open_url {
         ui.ctx().open_url(egui::OpenUrl::new_tab(url));

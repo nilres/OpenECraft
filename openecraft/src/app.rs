@@ -124,6 +124,8 @@ pub struct App {
     /// project (`replace_project`).
     opened: Option<openecraft_core::store::split_folder::Tracked>,
     editor: Editor,
+    /// The copy of the project a drag on the page writes, kept between its frames.
+    page_copy: crate::session::HeldCopy,
     io: FileIo,
     /// Arrangement of the panes of the current workspace.
     dock: egui_tiles::Tree<Pane>,
@@ -569,6 +571,7 @@ impl App {
                 editor.gestures = gestures;
                 editor
             },
+            page_copy: Default::default(),
             io: FileIo::default(),
             dock,
             docks,
