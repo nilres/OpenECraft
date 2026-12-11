@@ -323,7 +323,7 @@ pub const TYPED: &[&str] = &[
     "set_check", "set_message_level", "accept_message",
     "list_settings", "get_setting", "set_setting", "reset_setting",
     "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "resolve_library_item",
-    "set_integration_profile", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "import_kicad_board", "import_kicad_symbols",
+    "set_integration_profile", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "list_import_schemes", "set_import_scheme", "remove_import_scheme", "list_export_profiles", "set_export_profile", "remove_export_profile", "import_kicad_board", "import_kicad_symbols",
     "add_rack", "mount_in_rack",
     "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "save_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",
@@ -358,7 +358,7 @@ pub const TYPED: &[&str] = &[
     // regions
     "list_regions", "get_regions_at", "add_region", "update_region", "delete_region",
     // terminals
-    "list_strips", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
+    "list_strips", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
     "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_accessories", "list_unplaced",
     "set_option", "delete_option", "add_rule", "delete_rule", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",

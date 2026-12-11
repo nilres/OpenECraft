@@ -1385,7 +1385,6 @@ Pin terminal	Stiftkabelsko
 Pipe	Rørledning
 Piston diameter	Stempeldiameter
 Piston rod diameter	Stempelstangsdiameter
-Placement	Placering
 Planned	Planlagt
 Plant	Anlæg
 Plant number	Anlægsnummer
@@ -1828,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Ligeud fr
 Strain relief	Trækaflastning
 Stretched	Strakt
 Strip (mm)	Afisolering (mm)
+Strip {} already has {} spare terminals	Klemrækken {} har allerede {} reserveklemmer
 Stripping from (mm)	Afisolering fra (mm)
 Stripping to (mm)	Afisolering til (mm)
 Stroke	Slaglængde

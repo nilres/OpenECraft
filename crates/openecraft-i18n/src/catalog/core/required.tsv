@@ -125,8 +125,12 @@ Ampere-hour meter	Amperestundenzähler	Compteur d'ampères-heures	Contador de am
 An ID of client {}, which has no file {} ({} IDs of this client in the files)	Eine ID des Clients {}, der keine Datei {} hat ({} IDs dieses Clients in den Dateien)	Un ID du client {}, qui n'a pas de fichier {} ({} ID de ce client dans les fichiers)	Un ID del cliente {}, que no tiene archivo {} ({} ID de este cliente en los archivos)
 An address expected instead of {}	Statt {} wird eine Adresse erwartet	Une adresse est attendue à la place de {}	Se espera una dirección en lugar de {}
 An enclosure or panel item shows a tag other than the name of its device	Ein Gehäuse oder Aufbauelement zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Une enveloppe ou un élément d'implantation affiche un repère autre que le nom de son appareil	Una envolvente o un elemento de montaje muestra una designación distinta del nombre de su aparato
+An export profile needs a name	Ein Exportprofil braucht einen Namen	Un profil d'exportation a besoin d'un nom	Un perfil de exportación necesita un nombre
+An export profile needs an export	Ein Exportprofil braucht einen Export	Un profil d'exportation a besoin d'une exportation	Un perfil de exportación necesita una exportación
 An image of the PDF file cannot be read: {}	Ein Bild der PDF-Datei kann nicht gelesen werden: {}	Une image du fichier PDF ne peut pas être lue : {}	No se puede leer una imagen del archivo PDF: {}
 An image of the PDF file has no size or is too large	Ein Bild der PDF-Datei hat keine Größe oder ist zu groß	Une image du fichier PDF n'a pas de taille ou est trop grande	Una imagen del archivo PDF no tiene tamaño o es demasiado grande
+An import scheme needs a name	Ein Importschema braucht einen Namen	Un schéma d'importation a besoin d'un nom	Un esquema de importación necesita un nombre
+An import scheme needs the column of the device tag	Ein Importschema braucht die Spalte des Betriebsmittelkennzeichens	Un schéma d'importation a besoin de la colonne du repère d'appareil	Un esquema de importación necesita la columna de la designación de dispositivo
 An option cannot hide all pages	Eine Option kann nicht alle Seiten ausblenden	Une option ne peut pas masquer toutes les pages	Una opción no puede ocultar todas las páginas
 Analog input module	Analogeingabebaugruppe	Module d'entrées analogiques	Módulo de entradas analógicas
 Analog output module	Analogausgabebaugruppe	Module de sorties analogiques	Módulo de salidas analógicas
@@ -1213,6 +1217,7 @@ Manufacturing line (stations as levels)	Fertigungslinie (Stationen als Ebenen)	L
 Marking (CSV)	Beschriftung (CSV)	Repérage (CSV)	Marcado (CSV)
 Marking (Excel)	Beschriftung (Excel)	Repérage (Excel)	Marcado (Excel)
 Mass	Masse	Masse	Masa
+Matches nothing in the project	Passt zu nichts im Projekt	Ne correspond à rien dans le projet	No coincide con nada del proyecto
 Mating faces	Steckseiten	Faces d'accouplement	Caras de acoplamiento
 Max. pressure (bar)	Max. Druck (bar)	Pression max. (bar)	Presión máx. (bar)
 Maximum ambient temperature	Maximale Umgebungstemperatur	Température ambiante maximale	Temperatura ambiente máxima
@@ -1445,6 +1450,7 @@ Not an Excel workbook (.xlsx)	Keine Excel-Arbeitsmappe (.xlsx)	Pas un classeur E
 Not an image	Kein Bild	Pas une image	No es una imagen
 Not bounds as min..max: {}	Keine Grenzen als min..max: {}	Pas des bornes de la forme min..max : {}	No son límites como min..max: {}
 Not connected	Nicht aufgelegt	Non raccordé	No conectado
+Not in the file; it is used on pages or in the layout, so it is not deleted	Nicht in der Datei; es wird auf Seiten oder im Aufbau verwendet und daher nicht gelöscht	Absent du fichier ; il est utilisé sur des pages ou dans l'implantation, il n'est donc pas supprimé	No está en el archivo; se usa en páginas o en la disposición, por lo que no se elimina
 Not in the single-line diagram	Nicht im Übersichtsschaltplan	Absent du schéma unifilaire	No está en el esquema unifilar
 Not of the form the reader takes: {}	Nicht in der Form, die der Leser annimmt: {}	Pas de la forme que le lecteur accepte : {}	No tiene la forma que acepta el lector: {}
 Nothing to show in this model view	Diese Modellansicht zeigt nichts	Rien à afficher dans cette vue du modèle	Esta vista del modelo no muestra nada
@@ -1666,7 +1672,6 @@ Pipe connection (in / out)	Rohranschluss (Zu- / Ablauf)	Raccordement de tuyauter
 Pipe runs go on the walls, the ceiling or the floor inside the room	Rohrtrassen liegen an Wänden, Decke oder Boden im Raum	Les chemins de tuyauterie se posent sur les murs, le plafond ou le sol à l'intérieur de la pièce	Los recorridos de tubería van en las paredes, el techo o el suelo dentro de la sala
 Piston diameter	Kolbendurchmesser	Diamètre du piston	Diámetro del pistón
 Piston rod diameter	Kolbenstangendurchmesser	Diamètre de la tige de piston	Diámetro del vástago
-Placement	Platzierung	Placement	Ubicación
 Planned	Geplant	Planifiée	Planificado
 Plant	Anlage	Installation	Instalación
 Plant number	Anlagennummer	Numéro d'installation	Número de instalación
@@ -2160,6 +2165,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Geradeaus
 Strain relief	Zugentlastung	Serre-câble	Alivio de tracción
 Stretched	Gestreckt	Étiré	Estirado
 Strip (mm)	Abisolierung (mm)	Dénudage (mm)	Pelado (mm)
+Strip {} already has {} spare terminals	Klemmleiste {} hat schon {} Reserveklemmen	Le bornier {} a déjà {} bornes de réserve	La regleta {} ya tiene {} bornes de reserva
 Stripping from (mm)	Abisolieren von (mm)	Dénudage début (mm)	Pelado origen (mm)
 Stripping to (mm)	Abisolieren nach (mm)	Dénudage fin (mm)	Pelado destino (mm)
 Stroke	Hub	Course	Carrera
@@ -2428,6 +2434,7 @@ The regular expression is longer than {} characters	Der reguläre Ausdruck ist l
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Die Relaisschaltung aus Stufe 2, in einen Schaltschrank mit zwei Montageebenen eingebaut: Leitungsschutzschalter und Klemmenleiste auf der Montageplatte, das Relais auf einer Platte auf Abstandsbolzen davor mit eigener Tragschiene und eigenem Kabelkanal, Taster und Leuchten in der Tür; die Drähte zwischen den beiden Ebenen werden in 3D um die Platte herum verlegt und liefern ihre Längen, die Platte hat ihr eigenes Bohrbild, und ihre Abstandsbolzen werden in die Montageplatte gebohrt.	Le circuit à relais du niveau 2 monté dans une armoire sur deux niveaux de montage : disjoncteur et bornier sur la plaque de montage, le relais sur une plaque sur entretoises placée devant, avec son propre rail de montage et sa propre goulotte, boutons-poussoirs et voyants dans la porte ; les fils entre les deux niveaux sont routés en 3D autour de la plaque et donnent leurs longueurs, la plaque a son propre plan de perçage et ses entretoises sont percées dans la plaque de montage.	El circuito de relé del nivel 2 montado en un armario con dos niveles de montaje: interruptor automático y regletero en la placa de montaje, el relé en una placa sobre separadores delante de ella con su propio carril de montaje y su propia canaleta, pulsadores y lámparas en la puerta; los hilos entre los dos niveles se enrutan en 3D alrededor de la placa y dan sus longitudes, la placa tiene su propio patrón de taladrado y sus separadores se taladran en la placa de montaje.
 The released state before the changes	Der freigegebene Stand vor den Änderungen	L'état libéré avant les modifications	El estado liberado antes de los cambios
 The replacement table {} is used by the format of {}	Die Ersetzungstabelle {} wird vom Format von {} verwendet	La table de remplacement {} est utilisée par le format de {}	La tabla de sustitución {} la usa el formato de {}
+The replacement {} must be one of the accepted characters	Der Ersatz {} muss eines der angenommenen Zeichen sein	Le remplacement {} doit être l'un des caractères acceptés	El sustituto {} debe ser uno de los caracteres aceptados
 The result of a format needs at least one part	Das Ergebnis eines Formats braucht mindestens einen Teil	Le résultat d'un format a besoin d'au moins une partie	El resultado de un formato necesita al menos una parte
 The revision is already released	Die Revision ist bereits freigegeben	La révision est déjà diffusée	La revisión ya está liberada
 The revision is not approved	Die Revision ist nicht genehmigt	La révision n'est pas approuvée	La revisión no está aprobada
@@ -2576,6 +2583,7 @@ Units {} to {} are outside the rack ({} U)	Die Einheiten {} bis {} liegen außer
 Units {} to {} are taken by {}	Die Einheiten {} bis {} sind durch {} belegt	Les unités {} à {} sont occupées par {}	Las unidades {} a {} están ocupadas por {}
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Unbekanntes Attributziel: {} (tag, function_text, label, part oder device.<Eigenschaft>)	Cible d'attribut inconnue : {} (tag, function_text, label, part ou device.<propriété>)	Destino de atributo desconocido: {} (tag, function_text, label, part o device.<propiedad>)
 Unknown cable {}	Unbekanntes Kabel {}	Câble inconnu {}	Cable desconocido {}
+Unknown conversion: {}	Unbekannte Umrechnung: {}	Conversion inconnue : {}	Conversión desconocida: {}
 Unknown copy scope {}: give full, without_reports, header or interactive	Unbekannter Kopierumfang {}: full, without_reports, header oder interactive angeben	Étendue de copie {} inconnue : indiquez full, without_reports, header ou interactive	Alcance de copia {} desconocido: indique full, without_reports, header o interactive
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
 Unknown function {}	Unbekannte Funktion {}	Fonction inconnue {}	Función desconocida {}
@@ -2850,6 +2858,7 @@ yellow	gelb	jaune	amarillo
 {} cannot be changed for the project	{} kann nicht für das Projekt geändert werden	{} ne peut pas être modifié pour le projet	{} no se puede cambiar para el proyecto
 {} cannot be removed	{} kann nicht entfernt werden	{} ne peut pas être supprimé	{} no se puede quitar
 {} cannot be renamed	{} kann nicht umbenannt werden	{} ne peut pas être renommé	{} no se puede renombrar
+{} cards were found by their ID although their device tag changed	{} Karten wurden über ihre ID gefunden, obwohl sich ihr Betriebsmittelkennzeichen geändert hat	{} cartes ont été trouvées par leur ID bien que leur repère d'appareil ait changé	Se encontraron {} tarjetas por su ID aunque cambió su designación de dispositivo
 {} connection markers, {} placeholders and {} transfers on the schematic pages were left out	{} Verbindungsmarken, {} Platzhalter und {} Übergaben auf den Stromlaufplanseiten wurden ausgelassen	{} repères de connexion, {} espaces réservés et {} reports sur les pages de schéma ont été ignorés	{} marcas de conexión, {} marcadores de posición y {} transferencias en las páginas de esquema se omitieron
 {} custom property values moved to property rows	{} Werte benutzerdefinierter Eigenschaften wurden in Eigenschaftszeilen verschoben	{} valeurs de propriétés personnalisées déplacées vers des lignes de propriétés	{} valores de propiedades personalizadas movidos a filas de propiedades
 {} device, cable and harness names saved as rows	{} Namen von Geräten, Kabeln und Kabelbäumen als Zeilen gespeichert	{} noms d'appareils, de câbles et de faisceaux enregistrés en lignes	{} nombres de aparatos, cables y mazos guardados como filas

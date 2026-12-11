@@ -73,7 +73,8 @@ fn main() {
     if let Some(lang) = stored.or_else(browser) {
         openecraft_i18n::set_lang(lang);
     }
-    // The worker of the page (`worker.js`) has no window: it only searches routings.
+    // The worker of the page (`worker.js`) has no window: it only searches routings and
+    // runs jobs (`run_job`).
     let Some(window) = web_sys::window() else { return };
     // `…/#wiring` opens the wiring assistant (tablets in the workshop), `…/#project=…`
     // the project of a share link, `…/#server=…&open=…` a project of a project server
@@ -114,6 +115,14 @@ fn main() {
 #[wasm_bindgen::prelude::wasm_bindgen]
 pub fn search_routing(project: &str, lang: &str, prebuilt: &str) -> Result<String, wasm_bindgen::JsValue> {
     openecraft_session::session::search_routing(project, lang, prebuilt).map_err(|e| wasm_bindgen::JsValue::from_str(&e))
+}
+
+/// Runs a job of a named kind (`openecraft_session::worker::KINDS`: the checks of the
+/// project) on its input: called in the worker of the page (`worker.js`).
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen::prelude::wasm_bindgen]
+pub fn run_job(kind: &str, input: &str) -> Result<String, wasm_bindgen::JsValue> {
+    openecraft_session::worker::run(kind, input).map_err(|e| wasm_bindgen::JsValue::from_str(&e))
 }
 
 /// Whether this instance has the texts of a language (`worker.js` fetches the

@@ -77,6 +77,7 @@ Channel	通道
 Characteristic	特性
 Check settings	检查设置
 Check {} failed: {}	检查 {} 失败：{}
+Checking the project	正在检查项目
 Checks	检查
 Circuit	回路
 Circuit breaker	断路器
@@ -426,6 +427,7 @@ No such page	该页不存在
 No such roof	没有此屋顶
 No such section	没有此分节
 No symbol with id {}	没有 ID 为 {} 的符号
+No terminal strip {}	端子排 {} 不存在
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block named {}	没有名为 {} 的标题栏
 No title block of the project named {}	项目中没有名为 {} 的标题栏
@@ -521,6 +523,7 @@ Pin	插针
 Pin layout: {}	引脚布局：{}
 Pin side	插针侧
 Place	位置
+Placement	放置
 Placement scheme	放置方案
 Plate on stand-offs	支座上的板
 Plate standoff	板支座

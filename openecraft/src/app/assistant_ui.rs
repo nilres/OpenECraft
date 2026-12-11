@@ -183,7 +183,7 @@ impl App {
         };
         let along = self.assistant.settings.along;
         let selection: Vec<u64> = if along.selection { self.editor.selection.iter().copied().collect() } else { Vec::new() };
-        let issues = along.issues.then_some(self.session.analysis.issues.as_slice());
+        let issues = along.issues.then_some((self.session.analysis.issues.as_slice(), !self.session.issues_outdated()));
         let mut ctx_text = context::context(&self.session.prj, along.page.then_some(self.session.page), &selection, issues);
         let mentioned = self.mentions(&text);
         if !mentioned.is_empty() {
@@ -582,12 +582,15 @@ impl App {
         let page = self.session.prj.pages.get(self.session.page).map(openecraft_core::structure::page_full_name).unwrap_or_default();
         let selected = self.editor.selection.len();
         let errors = self.session.analysis.issues.iter().filter(|i| !i.accepted && i.severity == openecraft_core::issue::Severity::Error).count();
+        let current = !self.session.issues_outdated();
         let along = &mut self.assistant.settings.along;
         ui.horizontal_wrapped(|ui| {
             ui.weak(tr("Along:"));
             ui.toggle_value(&mut along.page, tr_fmt!("Page {}", page)).on_hover_text(tr("The page shown goes along with the request"));
             ui.toggle_value(&mut along.selection, tr_fmt!("Selection ({})", selected)).on_hover_text(tr("The items selected on the page go along with the request"));
-            ui.toggle_value(&mut along.issues, tr_fmt!("Check ({} errors)", errors)).on_hover_text(tr("The messages of the project check go along with the request"));
+            // Of an earlier state after a cancel: the label is marked like the status bar's count.
+            let check = if current { tr_fmt!("Check ({} errors)", errors) } else { format!("{} ?", tr_fmt!("Check ({} errors)", errors)) };
+            ui.toggle_value(&mut along.issues, check).on_hover_text(tr("The messages of the project check go along with the request"));
         });
     }
 

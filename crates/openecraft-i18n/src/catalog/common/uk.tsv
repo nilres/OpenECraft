@@ -79,6 +79,7 @@ Channel	Канал
 Characteristic	Характеристика
 Check settings	Параметри перевірки
 Check {} failed: {}	Помилка перевірки {}: {}
+Checking the project	Триває перевірка проєкту
 Checks	Перевірки
 Circuit	Коло
 Circuit breaker	Автоматичний вимикач
@@ -431,6 +432,7 @@ No such page	Такої сторінки немає
 No such roof	Немає такого даху
 No such section	Такого розділу немає
 No symbol with id {}	Немає символу з ідентифікатором {}
+No terminal strip {}	Немає клемної колодки {}
 No terminal {} on strip {}	Немає клеми {} на колодці {}
 No title block named {}	Немає основного напису з назвою {}
 No title block of the project named {}	Немає основного напису проєкту з назвою {}
@@ -526,6 +528,7 @@ Pin	Штир
 Pin layout: {}	Розташування контактів: {}
 Pin side	Сторона штирів
 Place	Місце
+Placement	Розміщення
 Placement scheme	Схема розміщення
 Plate on stand-offs	Панель на стійках
 Plate standoff	Стійка панелі

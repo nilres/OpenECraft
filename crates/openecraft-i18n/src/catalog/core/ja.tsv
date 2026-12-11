@@ -1346,7 +1346,6 @@ Pin terminal	棒形端子
 Pipe	配管
 Piston diameter	ピストン径
 Piston rod diameter	ピストンロッド径
-Placement	配置
 Planned	計画済み
 Plant	プラント
 Plant number	プラント番号
@@ -1787,6 +1786,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	直進：
 Strain relief	ストレインリリーフ
 Stretched	伸縮
 Strip (mm)	被覆剥き (mm)
+Strip {} already has {} spare terminals	端子台 {} には既に {} 個の予備端子があります
 Stripping from (mm)	接続元側の被覆剥き長 (mm)
 Stripping to (mm)	接続先側の被覆剥き長 (mm)
 Stroke	ストローク

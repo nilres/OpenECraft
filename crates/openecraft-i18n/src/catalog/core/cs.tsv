@@ -1385,7 +1385,6 @@ Pin terminal	Kolíkové oko
 Pipe	Potrubí
 Piston diameter	Průměr pístu
 Piston rod diameter	Průměr pístnice
-Placement	Umístění
 Planned	Plánováno
 Plant	Zařízení
 Plant number	Číslo zařízení
@@ -1828,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Rovně z 
 Strain relief	Odlehčení tahu
 Stretched	Roztaženo
 Strip (mm)	Odizolování (mm)
+Strip {} already has {} spare terminals	Svorkovnice {} už má {} rezervních svorek
 Stripping from (mm)	Odizolování od (mm)
 Stripping to (mm)	Odizolování do (mm)
 Stroke	Zdvih

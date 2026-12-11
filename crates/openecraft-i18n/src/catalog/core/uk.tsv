@@ -1385,7 +1385,6 @@ Pin terminal	Штировий наконечник
 Pipe	Трубопровід
 Piston diameter	Діаметр поршня
 Piston rod diameter	Діаметр штока
-Placement	Розміщення
 Planned	Заплановано
 Plant	Установка
 Plant number	Номер установки
@@ -1828,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Прям�
 Strain relief	Розвантаження від натягу
 Stretched	Розтягнуто
 Strip (mm)	Зачищення (мм)
+Strip {} already has {} spare terminals	Клемна колодка {} вже має {} резервних клем
 Stripping from (mm)	Зачищення від (мм)
 Stripping to (mm)	Зачищення до (мм)
 Stroke	Хід

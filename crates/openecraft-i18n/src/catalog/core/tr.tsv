@@ -1385,7 +1385,6 @@ Pin terminal	Pin kablo pabucu
 Pipe	Boru
 Piston diameter	Piston çapı
 Piston rod diameter	Piston kolu çapı
-Placement	Yerleştirme
 Planned	Planlandı
 Plant	Tesis
 Plant number	Tesis numarası
@@ -1827,6 +1826,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Düz {} i
 Strain relief	Çekme kuvveti giderici
 Stretched	Uzatılmış
 Strip (mm)	Soyma (mm)
+Strip {} already has {} spare terminals	{} klemens şeridinde zaten {} yedek klemens var
 Stripping from (mm)	Soyma başlangıç (mm)
 Stripping to (mm)	Soyma bitiş (mm)
 Stroke	Strok
