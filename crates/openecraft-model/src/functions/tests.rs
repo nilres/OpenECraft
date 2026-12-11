@@ -207,6 +207,11 @@ fn copies_keep_the_pairs_of_their_base_and_follow_a_new_symbol_with_built_in_one
     own.symbol = "kwh3_ct".into();
     follow_through(&base, &mut own);
     assert_eq!(own.through.as_deref(), Some("1:2"));
+    // None declared on a symbol without built-in pairs stays none on a meter symbol.
+    let none = FunctionDef { symbol: "ammeter".into(), through: Some(String::new()), ..derive(&prj, builtin_def("fn.meter").unwrap()) };
+    let mut on_kwh3 = FunctionDef { symbol: "kwh3".into(), ..none.clone() };
+    follow_through(&none, &mut on_kwh3);
+    assert_eq!(on_kwh3.through.as_deref(), Some(""));
 }
 
 #[test]

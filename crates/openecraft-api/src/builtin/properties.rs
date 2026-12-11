@@ -699,9 +699,12 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(v) => d.through = Some(v.into()),
         None => functions::follow_through(&base, &mut d),
     }
-    // Refused where the call sets or moves the pairs; stored pairs that no longer fit stay.
-    if ["through", "symbol", "pins"].iter().any(|k| a.str(k).is_some()) {
+    // Pairs the call sets are refused where they do not fit; pairs that stop fitting the
+    // symbol or connection points the call sets are dropped; stored ones that no longer fit stay.
+    if a.str("through").is_some() {
         d.through = functions::refit_through(&d, &functions::through_points(prj, &d))?;
+    } else if a.str("symbol").is_some() || a.str("pins").is_some() {
+        d.through = functions::refit_through(&d, &functions::through_points(prj, &d)).unwrap_or(Some(String::new()));
     }
     if let Some(v) = a.str("description") {
         d.description = v.into();

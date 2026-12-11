@@ -119,13 +119,16 @@ pub fn number(text: &str) -> Option<f32> {
     num.replace(',', ".").parse().ok()
 }
 
-/// A current in kA as a part states it: the smallest number followed by `kA`
+/// A current in kA as a part states it: the smallest number followed by `kA`, in any case
 /// (`50 kA (230 V), 25 kA (400 V)` → 25), else the first number (`6` → 6).
 pub fn kilo_amps(text: &str) -> Option<f32> {
-    let stated = text.match_indices("kA").filter_map(|(i, _)| {
+    // ASCII lowercase keeps the byte positions of `text`.
+    let lower = text.to_ascii_lowercase();
+    let stated = lower.match_indices("ka").filter(|(i, _)| !text[i + 2..].starts_with(char::is_alphabetic)).filter_map(|(i, _)| {
         let before = text[..i].trim_end();
         let start = before.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ',').len();
-        before[start..].trim_start_matches([',', '.']).replace(',', ".").parse::<f32>().ok()
+        // A comma before the number separates it from the one before (`50 kA,25 kA`).
+        before[start..].trim_start_matches(',').replace(',', ".").parse::<f32>().ok()
     });
     stated.reduce(f32::min).or_else(|| number(text))
 }

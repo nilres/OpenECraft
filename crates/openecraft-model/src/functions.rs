@@ -353,7 +353,7 @@ pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String
 pub fn follow_through(base: &FunctionDef, d: &mut FunctionDef) {
     let moved = d.symbol != base.symbol || d.pins != base.pins;
     // Inherited pairs (`None`) keep following the symbol the definition is placed on.
-    let builtin_pairs = base.through.as_deref().is_some_and(|t| t == builtin_through(&base.symbol));
+    let builtin_pairs = fitted_through(&base.symbol).is_some_and(|f| base.through.as_deref() == Some(f));
     if let Some(fitted) = fitted_through(&d.symbol).filter(|_| moved && builtin_pairs && d.through == base.through) {
         d.through = Some(fitted.into());
     }

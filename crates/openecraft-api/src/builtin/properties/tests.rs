@@ -245,8 +245,20 @@ fn function_definitions_are_defined_and_assigned() {
     run(&mut s, "define_function", json!({ "key": "user.none", "from": "fn.energy_meter", "through": "" })).unwrap();
     let none = run(&mut s, "define_function", json!({ "key": "user.none", "symbol": "kwh3_ct" })).unwrap();
     assert_eq!((none["through"].as_str(), none["through_inherited"].as_bool()), (Some(""), Some(false)), "{none}");
-    let e = run(&mut s, "define_function", json!({ "key": "user.meter", "symbol": "kwh3_ct" })).unwrap_err();
-    assert!(e.contains("passes through") && e.contains("connection point 1"), "{e}");
+    // Pairs that stop fitting another symbol or other connection points are dropped; pairs
+    // given that do not fit are refused.
+    let moved = run(&mut s, "define_function", json!({ "key": "user.moved", "from": "user.meter", "symbol": "kwh3_ct" })).unwrap();
+    assert_eq!(moved["through"], "", "{moved}");
+    let e = run(&mut s, "define_function", json!({ "key": "user.moved", "symbol": "kwh3", "through": "1:9" })).unwrap_err();
+    assert!(e.contains("passes through") && e.contains("connection point 9"), "{e}");
+    let em = run(&mut s, "define_function", json!({ "key": "user.em", "from": "fn.energy_meter", "pins": "L1 L1' N N'" })).unwrap();
+    assert_eq!(em["through"], "", "{em}");
+    let prj = s.project_mut().unwrap();
+    let mut lamp = openecraft_core::symlib::from_def(&prj.symbol("lamp").unwrap(), &prj.symbols);
+    lamp.key = "user:my_meter".into();
+    prj.symbols.push(lamp);
+    let em = run(&mut s, "define_function", json!({ "key": "user.em2", "from": "fn.energy_meter", "symbol": "user:my_meter" })).unwrap();
+    assert_eq!(em["through"], "", "{em}");
     // Pairs stored before that no longer fit stay through other edits and a copy.
     s.project_mut().unwrap().property_db.functions.iter_mut().find(|d| d.key == "user.meter").unwrap().pins = "L1 L1' N N'".into();
     run(&mut s, "define_function", json!({ "key": "user.meter", "description": "x" })).unwrap();

@@ -388,7 +388,7 @@ fn a_duplicated_definition_given_another_symbol_takes_its_pairs_as_the_command_d
     own.through = Some("1:2".into());
     open_edit(&mut session, Edit::Function(own.clone())).unwrap();
     session.commit(true);
-    // Pairs that no longer fit stay with the new symbol, marked by the field; the command refuses them.
+    // Pairs that no longer fit stay with the new symbol, marked by the field; the command drops them.
     own.symbol = "kwh3_ct".into();
     open_edit(&mut session, Edit::Function(own)).unwrap();
     session.commit(true);
