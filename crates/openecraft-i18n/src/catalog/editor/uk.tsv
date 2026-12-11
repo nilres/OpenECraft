@@ -108,6 +108,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Файл шаблону для передавання іншим; Новий › Із файлу шаблону… створює з нього проєкти
 A template of this name is replaced.	Шаблон із цією назвою буде замінено.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Шаблон задає тип сторінки, рамку аркуша, основний напис, структуру й опис нової сторінки та розміщує її вміст.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Клемна колодка без клем: додайте резервні клеми або розмістіть клеми з її позначенням
 A way through free air costs this many times the way in a duct or routing path	Шлях у вільному просторі коштує в стільки разів більше, ніж у каналі чи на трасі прокладання
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Робоча область обмежує сторінки й пристрої в навігаторі частиною проєкту. Фільтри: порожньо = будь-що, * = будь-які символи; A1 охоплює також A1.2.
 AI agents on this computer (MCP)	ШІ-агенти на цьому комп'ютері (MCP)
@@ -123,6 +124,7 @@ Active	Активна
 Actuators on the door	Органи керування на дверцятах
 Add a command	Додати команду
 Add a level	Додати рівень
+Add a spare terminal	Додати резервну клему
 Add a target language to translate the project texts.	Додайте цільову мову, щоб перекладати тексти проєкту.
 Add an AI service	Додати ШІ-службу
 Add control point	Додати опорну точку
@@ -376,7 +378,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Чати
 Check	Перевірка
 Check ({} errors)	Перевірка (помилок: {})
+Check again	Перевірити знову
 Check all	Позначити все
+Check cancelled: the results shown are those of an earlier state	Перевірку скасовано: показано результати для попереднього стану
 Check for updates	Перевірити оновлення
 Check in project as new version of {}	Повернути проєкт як нову версію {}
 Check in to Vault	Помістити у Vault
@@ -386,6 +390,7 @@ Check scheme (JSON)	Схема перевірки (JSON)
 Check scheme taken over	Схему перевірки перенесено
 Check settings: checks, message levels, accepted messages	Параметри перевірки: перевірки, рівні повідомлень, прийняті повідомлення
 Check settings…	Параметри перевірки…
+Check the project as it is now	Перевірити проєкт у поточному стані
 Checked in {} as version {}	{} повернуто як версію {}
 Checked out	Отримано для редагування
 Checklist	Контрольний список
@@ -1387,6 +1392,7 @@ Main working window	Головне робоче вікно
 Make the selected elements of this project equal to the compared ones	Зробити вибрані елементи цього проєкту такими самими, як порівнювані
 Maker	Виробник
 Makes the current page content of the option	Робить поточну сторінку вмістом опції
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Робить текст інтерфейсу світлішим у темній темі й темнішим у світлій
 Manage plugins	Керувати плагінами
 Management	Керування
 Manufacturer's coordination tables	Таблиці координації виробників
@@ -1556,6 +1562,8 @@ New sub-page	Нова підсторінка
 New subsection	Новий підрозділ
 New swing frame	Нова поворотна рама
 New tag for {}	Нове позначення для {}
+New terminal strip	Нова клемна колодка
+New terminal strip…	Нова клемна колодка…
 New token	Новий токен
 New zone	Нова зона
 New, empty placement scheme	Нова порожня схема розміщення
@@ -1642,6 +1650,7 @@ Not declared	Не вказано
 Not found: {}	Не знайдено: {}
 Not imported, as a standard of the project has them: {}	Не імпортовано, бо вони є у стандарті проєкту: {}
 Not in the project parts – synchronize in parts management	Немає у виробах проєкту – синхронізуйте в керуванні виробами
+Not known until the project is checked again	Невідомо, доки проєкт не буде перевірено знову
 Not led through its control points: see the messages	Не проходить через свої опорні точки: див. повідомлення
 Not on a wire	Не на проводі
 Not placed	Не розміщено
@@ -2166,6 +2175,7 @@ Restart and update	Перезапустити й оновити
 Restore	Відновити
 Restore down	Відновити
 Resulting: {} · {} · {} · {} m	Результат: {} · {} · {} · {} м
+Results of an earlier state: the project changed since it was last checked	Результати попереднього стану: проєкт змінився після останньої перевірки
 Results of the project check	Результати перевірки проєкту
 Retry connection	Повторити з'єднання
 Return path	Зворотний провідник
@@ -2486,6 +2496,7 @@ Source language	Мова оригіналу
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
 Space kept free of routes, or for one class only: click two corners	Простір, вільний від трас або лише для одного класу: клацніть два кути
+Spare terminal {} added to {}	Резервну клему {} додано до {}
 Spare terminals	Резервні клеми
 Special text	Спеціальний текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Спеціальний текст: властивості проєкту та сторінки, як-от {page} або {prop:Name}, підставляються під час відображення сторінки
@@ -2517,6 +2528,7 @@ Still reported	Досі повідомляється
 Stock length	Складська довжина
 Stop placing for this device	Припинити розміщення для цього пристрою
 Stop request	Зупинити запит
+Stop the check at once; the results shown stay those of an earlier state until the next change	Негайно зупинити перевірку; до наступної зміни показуються результати для попереднього стану
 Stopped after {} requests to the model. Send a message to go on.	Зупинено після запитів до моделі: {}. Надішліть повідомлення, щоб продовжити.
 Stratification (factor c)	Розшарування (коефіцієнт c)
 Strings	Ланцюжки
@@ -2611,6 +2623,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Умови через ';': ключ=значення (дорівнює), ключ~текст (містить) або текст у будь-якому місці
 Test connection	Перевірити підключення
 Test joints	Контрольні з'єднання
+Text contrast	Контраст тексту
 Text offset	Зміщення тексту
 Text size	Розмір тексту
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal пропонує лише пошук і читання виробів: відкрийте вікно порталу даних, щоб додати його вироби.
@@ -2679,6 +2692,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	Бібліотека макросів не містить макросів сторінок (Макроси › Зберегти сторінку як макрос…).
 The macro {} is not a page macro	Макрос {} — не макрос сторінки
 The main project is closed: nothing can be copied into it.	Основний проєкт закрито: до нього нічого не можна скопіювати.
+The messages are those of an earlier state: check the project again before exporting them	Повідомлення стосуються попереднього стану: перед експортом перевірте проєкт знову
 The messages of the project check go along with the request	Повідомлення перевірки проєкту додаються до запиту
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Середина вигляду на сторінці в мм від лівого верхнього кута області креслення; інакше поруч з іншими виглядами
 The model declined the request.	Модель відхилила запит.
@@ -2736,6 +2750,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	Дані 
 The project database needs the desktop version: the browser cannot search folders.	Для бази даних проєктів потрібна настільна версія: браузер не може шукати в папках.
 The project folder has a new project ID	Папка проєкту має новий ID проєкту
 The project has no reference drawings	У проєкті немає опорних креслень
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проєкт аналізується й перевіряється у фоновому режимі; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів види, яким потрібен аналіз, залишаються порожніми до його завершення.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проєкт перевіряється у воркері поруч зі сторінкою; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів повідомлення, що вказують на місце, приховані до повторної перевірки проєкту.
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі
 The project server {} could not open {}.	Сервер проєктів {} не зміг відкрити {}.

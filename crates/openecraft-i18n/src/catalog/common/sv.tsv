@@ -79,6 +79,7 @@ Channel	Kanal
 Characteristic	Karakteristik
 Check settings	Kontrollinställningar
 Check {} failed: {}	Kontrollen {} misslyckades: {}
+Checking the project	Projektet kontrolleras
 Checks	Kontroller
 Circuit	Krets
 Circuit breaker	Dvärgbrytare
@@ -431,6 +432,7 @@ No such page	Sidan finns inte
 No such roof	Inget sådant tak
 No such section	Avsnittet finns inte
 No symbol with id {}	Ingen symbol med ID {}
+No terminal strip {}	Ingen plintrad {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
 No title block named {}	Ingen namnruta med namnet {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
@@ -526,6 +528,7 @@ Pin	Stift
 Pin layout: {}	Stiftlayout: {}
 Pin side	Stiftsida
 Place	Plats
+Placement	Placering
 Placement scheme	Placeringsschema
 Plate on stand-offs	Plåt på distanser
 Plate standoff	Plåtdistans

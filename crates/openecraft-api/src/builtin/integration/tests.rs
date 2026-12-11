@@ -113,7 +113,7 @@ fn the_kicad_imports_are_one_named_step_with_exact_undo_and_a_failure_changes_no
 #[test]
 fn the_context_commands_of_the_area_are_typed() {
     let p = crate::Plugins::new(Vec::<String>::new());
-    for name in ["import_kicad_board", "import_kicad_symbols", "list_foreign_keys", "set_foreign_key", "remove_foreign_key"] {
+    for name in ["import_kicad_board", "import_kicad_symbols", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "list_import_schemes", "set_import_scheme", "remove_import_scheme", "list_export_profiles", "set_export_profile", "remove_export_profile"] {
         assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
     }
 }
@@ -138,4 +138,42 @@ fn foreign_keys_are_typed_steps_that_undo() {
     assert!(p.run(&set, &mut work, json!({ "system": "eplan", "foreign": "P3", "object": 999_999_999 }).as_object().unwrap()).is_err(), "no such object");
     let prj = step(&p, &prj, "remove_foreign_key", json!({ "system": "eplan", "foreign": "P2" }), true, &[]);
     assert!(prj.foreign_keys.is_empty());
+}
+
+#[test]
+fn import_schemes_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "fields": [{ "field": "part", "column": "Artikel" }], "missing": "mark" });
+    let prj = step(&p, &prj, "set_import_scheme", json!({ "scheme": scheme }), true, &[]);
+    let s = &prj.integration.import_schemes[0];
+    assert_eq!((s.key.column.as_str(), s.fields[0].from.column.as_str()), ("Kennzeichen", "Artikel"));
+    let mut work = prj.clone();
+    let list = p.command("list_import_schemes").unwrap().clone();
+    assert_eq!(p.run(&list, &mut work, json!({}).as_object().unwrap()).unwrap()["schemes"][0]["missing"], "mark");
+    let set = p.command("set_import_scheme").unwrap().clone();
+    for bad in [json!({ "name": "X" }), json!({ "name": "X", "key": { "column": "A", "convert": "reverse" } }), json!({ "name": "X", "key": { "column": "A" }, "fields": [{ "field": "colour", "column": "B" }] })] {
+        assert!(p.run(&set, &mut work, json!({ "scheme": bad }).as_object().unwrap()).is_err(), "{bad}");
+    }
+    let prj = step(&p, &prj, "remove_import_scheme", json!({ "name": "ERP" }), true, &[]);
+    assert!(prj.integration.import_schemes.is_empty());
+}
+
+#[test]
+fn export_profiles_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let profile = json!({ "name": "S7", "exporter": "plc_table", "options": { "x": " " }, "charset": { "extra": "_", "max_len": 8, "no_leading_digit": true } });
+    let prj = step(&p, &prj, "set_export_profile", json!({ "profile": profile }), true, &[]);
+    let pr = &prj.integration.export_profiles[0];
+    assert_eq!((pr.exporter.as_str(), pr.options.len(), pr.charset.as_ref().and_then(|c| c.max_len)), ("plc_table", 0, Some(8)), "empty options are dropped");
+    let mut work = prj.clone();
+    let list = p.command("list_export_profiles").unwrap().clone();
+    assert_eq!(p.run(&list, &mut work, json!({}).as_object().unwrap()).unwrap()["profiles"][0]["name"], "S7");
+    let set = p.command("set_export_profile").unwrap().clone();
+    for bad in [json!({ "name": "X" }), json!({ "exporter": "plc_table" }), json!({ "name": "X", "exporter": "plc_table", "charset": { "extra": "", "replacement": "-" } })] {
+        assert!(p.run(&set, &mut work, json!({ "profile": bad }).as_object().unwrap()).is_err(), "{bad}");
+    }
+    let prj = step(&p, &prj, "remove_export_profile", json!({ "name": "S7" }), true, &[]);
+    assert!(prj.integration.export_profiles.is_empty());
 }

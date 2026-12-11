@@ -443,8 +443,10 @@ No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontr
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
+No export profile named {}	Kein Exportprofil namens {}	Aucun profil d'exportation nommé {}	Ningún perfil de exportación llamado {}
 No fixing {}	Keine Befestigung {}	Aucune fixation {}	Ninguna fijación {}
 No harness {}	Kein Kabelbaum {}	Aucun faisceau {}	Ningún mazo {}
+No import scheme named {}	Kein Importschema mit dem Namen {}	Aucun schéma d'importation nommé {}	Ningún esquema de importación llamado {}
 No item with id {}	Kein Element mit der ID {}	Aucun élément avec l'ID {}	Ningún elemento con el ID {}
 No items to save in {}	Keine Elemente zum Speichern in {}	Aucun élément à enregistrer dans {}	Ningún elemento que guardar en {}
 No labeling scheme named {}	Kein Beschriftungsschema namens {}	Aucun schéma de repérage nommé {}	No hay ningún esquema de marcado llamado {}
@@ -478,6 +480,7 @@ No such page	Diese Seite gibt es nicht	Cette page n'existe pas	Esta página no e
 No such roof	Kein solches Dach	Toit introuvable	No existe esa cubierta
 No such section	Abschnitt nicht vorhanden	Section introuvable	No existe esa sección
 No symbol with id {}	Kein Symbol mit der ID {}	Aucun symbole avec l'ID {}	Ningún símbolo con el ID {}
+No terminal strip {}	Keine Klemmleiste {}	Aucun bornier {}	Ninguna regleta {}
 No terminal {} on strip {}	Keine Klemme {} auf Leiste {}	Aucune borne {} sur le bornier {}	Ningún borne {} en la regleta {}
 No title block named {}	Kein Schriftfeld namens {}	Aucun cartouche nommé {}	No hay ningún cajetín llamado {}
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
@@ -493,6 +496,7 @@ Not a symbol id: {}	Keine Symbol-ID: {}	Pas un identifiant de symbole : {}	No es
 Not a title block file: {}	Keine Schriftfelddatei: {}	Ce n'est pas un fichier de cartouches : {}	No es un archivo de cajetines: {}
 Not a valid rule set file: {}	Keine gültige Regelwerksdatei: {}	Fichier de règles non valide : {}	Archivo de reglas no válido: {}
 Not applicable	Entfällt	Sans objet	No aplicable
+Not in the file	Nicht in der Datei	Absent du fichier	No está en el archivo
 Not in the schematic	Nicht im Schaltplan	Pas dans le schéma	No está en el esquema
 Not passed	Nicht bestanden	Non conforme	No aprobado
 Not signed	Nicht unterschrieben	Non signé	Sin firmar
@@ -579,6 +583,7 @@ Pin layout: {}	Pinbild: {}	Disposition des broches : {}	Disposición de pines: {
 Pin side	Stiftseite	Côté broche	Lado macho
 Place	Platz	Emplacement	Posición
 Placed wire labels	Platzierte Aderbeschriftungen	Étiquettes de fils placées	Etiquetas de cables colocadas
+Placement	Platzierung	Placement	Ubicación
 Placement scheme	Platzierungsschema	Schéma de placement	Esquema de colocación
 Plate on stand-offs	Platte auf Abstandsbolzen	Plaque sur entretoises	Placa sobre separadores
 Plate standoff	Plattenabstandsbolzen	Entretoise de plaque	Separador de placa

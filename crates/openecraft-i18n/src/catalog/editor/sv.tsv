@@ -108,6 +108,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	En mallfil att lämna vidare; Ny › Från en mallfil… startar projekt från den
 A template of this name is replaced.	En mall med det här namnet ersätts.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	En mall anger sidtyp, ritningsram, namnruta, struktur och beskrivning för en ny sida och placerar dess innehåll.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	En plintrad utan plintar: lägg till reservplintar eller placera plintar med dess beteckning
 A way through free air costs this many times the way in a duct or routing path	En väg genom fri luft kostar så här många gånger vägen i en kanal eller dragningsväg
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Ett arbetsområde begränsar sidorna och apparaterna i navigatorn till en del av projektet. Filter: tomt = valfritt, * = valfria tecken; A1 omfattar även A1.2.
 AI agents on this computer (MCP)	AI-agenter på den här datorn (MCP)
@@ -123,6 +124,7 @@ Active	Aktiv
 Actuators on the door	Manöverdon i dörren
 Add a command	Lägg till ett kommando
 Add a level	Lägg till nivå
+Add a spare terminal	Lägg till en reservplint
 Add a target language to translate the project texts.	Lägg till ett målspråk för att översätta projekttexterna.
 Add an AI service	Lägg till en AI-tjänst
 Add control point	Lägg till stödpunkt
@@ -376,7 +378,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chattar
 Check	Kontroll
 Check ({} errors)	Kontroll ({} fel)
+Check again	Kontrollera igen
 Check all	Markera alla
+Check cancelled: the results shown are those of an earlier state	Kontrollen avbröts: resultaten som visas gäller ett tidigare tillstånd
 Check for updates	Sök efter uppdateringar
 Check in project as new version of {}	Checka in projektet som ny version av {}
 Check in to Vault	Checka in i Vault
@@ -386,6 +390,7 @@ Check scheme (JSON)	Kontrollschema (JSON)
 Check scheme taken over	Kontrollschemat överfört
 Check settings: checks, message levels, accepted messages	Kontrollinställningar: kontroller, meddelandenivåer, godkända meddelanden
 Check settings…	Kontrollinställningar…
+Check the project as it is now	Kontrollera projektet som det är nu
 Checked in {} as version {}	{} incheckad som version {}
 Checked out	Utcheckad
 Checklist	Checklista
@@ -1388,6 +1393,7 @@ Main working window	Huvudarbetsfönster
 Make the selected elements of this project equal to the compared ones	Gör de markerade elementen i det här projektet lika med de jämförda
 Maker	Tillverkare
 Makes the current page content of the option	Gör den aktuella sidan till innehåll i alternativet
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Gör texten i användargränssnittet ljusare i det mörka temat och mörkare i det ljusa temat
 Manage plugins	Hantera plugins
 Management	Hantering
 Manufacturer's coordination tables	Tillverkarnas koordinationstabeller
@@ -1557,6 +1563,8 @@ New sub-page	Ny undersida
 New subsection	Nytt underavsnitt
 New swing frame	Ny svängram
 New tag for {}	Ny beteckning för {}
+New terminal strip	Ny plintrad
+New terminal strip…	Ny plintrad…
 New token	Ny token
 New zone	Ny zon
 New, empty placement scheme	Nytt, tomt placeringsschema
@@ -1643,6 +1651,7 @@ Not declared	Ej angiven
 Not found: {}	Hittades inte: {}
 Not imported, as a standard of the project has them: {}	Inte importerade, eftersom en standard i projektet har dem: {}
 Not in the project parts – synchronize in parts management	Inte bland projektets artiklar – synkronisera i artikelhanteringen
+Not known until the project is checked again	Okänt tills projektet kontrolleras igen
 Not led through its control points: see the messages	Inte dragen genom sina stödpunkter: se meddelandena
 Not on a wire	Inte på en ledning
 Not placed	Inte placerad
@@ -2167,6 +2176,7 @@ Restart and update	Starta om och uppdatera
 Restore	Återställ
 Restore down	Återställ
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Resultat från ett tidigare tillstånd: projektet har ändrats sedan den senaste kontrollen
 Results of the project check	Resultat av projektkontrollen
 Retry connection	Försök ansluta igen
 Return path	Återledare
@@ -2487,6 +2497,7 @@ Source language	Källspråk
 Space	Blanksteg
 Space behind the door that devices must keep free (door-mounted devices, handles)	Utrymme bakom dörren som apparater måste hålla fritt (dörrmonterade apparater, handtag)
 Space kept free of routes, or for one class only: click two corners	Utrymme som hålls fritt från dragningar, eller endast för en klass: klicka på två hörn
+Spare terminal {} added to {}	Reservplint {} tillagd i {}
 Spare terminals	Reservplintar
 Special text	Specialtext
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtext: projekt- och sidegenskaper som {page} eller {prop:Name} fylls i när sidan ritas
@@ -2518,6 +2529,7 @@ Still reported	Rapporteras fortfarande
 Stock length	Lagerlängd
 Stop placing for this device	Sluta placera för den här apparaten
 Stop request	Stoppa förfrågan
+Stop the check at once; the results shown stay those of an earlier state until the next change	Stoppa kontrollen direkt; resultaten som visas gäller ett tidigare tillstånd fram till nästa ändring
 Stopped after {} requests to the model. Send a message to go on.	Stoppade efter {} förfrågningar till modellen. Skicka ett meddelande för att fortsätta.
 Stratification (factor c)	Skiktning (faktor c)
 Strings	Strängar
@@ -2612,6 +2624,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termer åtskilda med ';': nyckel=värde (lika med), nyckel~text (innehåller) eller text var som helst
 Test connection	Testa anslutning
 Test joints	Provklämmor
+Text contrast	Textkontrast
 Text offset	Textförskjutning
 Text size	Textstorlek
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal erbjuder endast sökning och läsning av artiklar: öppna dataportalfönstret för att lägga till dess artiklar.
@@ -2680,6 +2693,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har inga sidmakron (Makron › Spara sida som makro…).
 The macro {} is not a page macro	Makro {} är inte ett sidmakro
 The main project is closed: nothing can be copied into it.	Huvudprojektet är stängt: inget kan kopieras dit.
+The messages are those of an earlier state: check the project again before exporting them	Meddelandena gäller ett tidigare tillstånd: kontrollera projektet igen innan du exporterar dem
 The messages of the project check go along with the request	Projektkontrollens meddelanden följer med förfrågan
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Vyns mitt på sidan i mm från ritytans övre vänstra hörn; annars bredvid de andra vyerna
 The model declined the request.	Modellen avböjde förfrågan.
@@ -2737,6 +2751,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	Projektda
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kräver skrivbordsversionen: webbläsaren kan inte söka i mappar.
 The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
 The project has no reference drawings	Projektet har inga referensritningar
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseras och kontrolleras i bakgrunden; resultaten som visas gäller ett tidigare tillstånd tills det är klart. Efter att sidor, enheter eller ledare har lagts till eller tagits bort förblir vyerna som behöver analysen tomma tills den är klar.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektet kontrolleras i en worker bredvid sidan; resultaten som visas gäller ett tidigare tillstånd tills den är klar. Efter att sidor, enheter eller ledare har lagts till eller tagits bort är meddelanden som pekar på en plats dolda tills projektet kontrolleras igen.
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.

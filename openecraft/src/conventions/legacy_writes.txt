@@ -14,7 +14,6 @@ crates/openecraft-session/src/session.rs 9
 openecraft/src/app/commands_ui.rs 20
 openecraft/src/app/dock_ui.rs 1
 openecraft/src/app/engineering.rs 12
-openecraft/src/app/files.rs 18
 openecraft/src/app/layout_panes.rs 4
 openecraft/src/app/released_ui.rs 1
 openecraft/src/app/symbol_editor.rs 1

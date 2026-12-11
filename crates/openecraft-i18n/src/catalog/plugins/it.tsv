@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Fori di estremità dall'es
 End: device tag and connection point, e.g. -S1:14	Fine: sigla dispositivo e punto di connessione, ad es. -S1:14
 Explain a page	Spiega una pagina
 Explains the circuits and devices of a page	Spiega i circuiti e i dispositivi di una pagina
-Export name as shown by list_exports	Nome dell'esportazione come mostrato da list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Esporta il progetto in un formato di list_exports; i formati binari (dwg, jt) richiedono un file di output
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Faccia a cui il piano è parallelo: plate, left, right, rear, roof o bottom (un telaio girevole: plate)
 Face: plate, door, left, right, rear, roof or bottom	Faccia: plate, door, left, right, rear, roof o bottom
@@ -697,7 +696,6 @@ No safety function {}	Nessuna funzione di sicurezza {}
 No source {}	Nessuna sorgente {}
 No standard of the project has {} {}	Nessuna norma del progetto ha {} {}
 No standard size of {} holds the layout of {}	Nessuna grandezza standard di {} contiene il layout di {}
-No terminal strip {}	Nessuna morsettiera {}
 No text with id {}	Nessun testo con ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	In {} / {} mm non si incontrano tre conduttori: indicare la direzione del gambo
 No transformer: set {} first	Nessun trasformatore: imposta prima {}
