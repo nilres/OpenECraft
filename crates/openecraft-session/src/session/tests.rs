@@ -1373,18 +1373,18 @@ fn an_edit_in_the_next_revision_is_one_undo_step_and_a_failing_one_changes_nothi
     assert!(refusal.can_start_revision());
     let mut s = Session::new(prj.clone(), None);
     let steps = s.history.undo_steps();
-    let failed = s.edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", |_| Err::<(), _>("no".into()));
+    let failed = s.edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", "R. Reviser", |_| Err::<(), _>("no".into()));
     assert_eq!(failed, Err("no".to_string()));
     assert_eq!((s.prj.clone(), s.history.undo_steps()), (prj.clone(), steps));
     let (name, ()) = s
-        .edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", |p| {
+        .edit_in_next_revision(openecraft_core::engine::Origin::Editor, "rename_device", &refusal, "2026-11-01", "R. Reviser", |p| {
             ops::rename_device(p, &tag, "-Z99");
             Ok(())
         })
         .unwrap();
     assert_eq!(name, "B");
     assert_eq!(s.history.undo_steps(), steps + 1);
-    assert_eq!(s.prj.revisions[1].date, "2026-11-01");
+    assert_eq!((s.prj.revisions[1].date.as_str(), s.prj.revisions[1].author.as_str()), ("2026-11-01", "R. Reviser"));
     assert!(s.prj.all_tags().iter().any(|t| t == "-Z99") && s.prj.pages.iter().any(|p| !p.locked) && s.prj.pages.iter().any(|p| p.locked));
     let after = s.prj.clone();
     s.undo();
@@ -2759,6 +2759,35 @@ fn checks_waiting_for_the_worker_run_here_when_it_stops() {
     assert!(!s.checks_in_worker());
     s.refresh(&plugins, false);
     assert_eq!(s.analysis.issues, found_here(&s, &plugins));
+}
+
+#[test]
+fn the_undo_steps_follow_the_setting_at_a_new_step_and_never_at_undo() {
+    use openecraft_core::settings::{self, UNDO_STEPS};
+    let mut s = Session::new(openecraft_core::model::Project::default(), None);
+    assert_eq!(s.history.limit(), openecraft_core::history::MAX_STEPS);
+    s.edit(openecraft_core::engine::Origin::Editor, "set_setting", |prj| settings::set(prj, UNDO_STEPS, "3").unwrap());
+    assert_eq!(s.history.limit(), 3);
+    s.undo();
+    assert_eq!(s.history.limit(), 3, "undo drops no step and leaves the limit");
+    assert!(s.history.can_redo());
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |prj| prj.info.name = "Other".into());
+    assert_eq!(s.history.limit(), openecraft_core::history::MAX_STEPS, "the next step reads the setting");
+    let levels = settings::Levels { user: [(UNDO_STEPS.to_string(), "6".to_string())].into_iter().collect(), ..Default::default() };
+    settings::with_levels(levels, || s.follow_undo_steps());
+    assert_eq!(s.history.limit(), 6);
+}
+
+#[test]
+fn a_command_that_changes_the_undo_steps_applies_them_at_its_step() {
+    use openecraft_core::settings::{self, UNDO_STEPS};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(openecraft_core::model::Project::default(), None);
+    let command = plugins.command("set_setting").expect("a built-in command").clone();
+    let args = serde_json::json!({ "key": UNDO_STEPS, "value": "4" });
+    s.run_command(&plugins, &command, openecraft_core::engine::Origin::Mcp, args.as_object().unwrap()).unwrap();
+    assert_eq!(s.history.limit(), 4);
+    assert_eq!(settings::undo_steps(&s.prj), 4);
 }
 
 #[test]

@@ -311,7 +311,8 @@ impl Session {
         let working = work(&mut prj, file_name.as_deref());
         let mut copies = CopyNotice::default();
         copies.check(file_name.as_deref().map(std::path::Path::new));
-        let history = History::new(&prj);
+        let mut history = History::new(&prj);
+        history.limit_by(openecraft_core::settings::undo_steps);
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
@@ -393,6 +394,7 @@ impl Session {
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.history.replace(&self.prj, "replace_project");
+        self.follow_undo_steps();
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
         self.mark_saved();
@@ -517,6 +519,7 @@ impl Session {
     pub fn take_over(&mut self, from: &Project, names: &std::collections::BTreeSet<String>, tracked: Tracked) {
         self.open.clear();
         self.history.rebase(&mut self.prj.project, |p| openecraft_core::storage::take_over(p, from, names));
+        self.follow_undo_steps();
         self.tracked = Some(tracked);
         self.page = self.page.min(self.prj.pages.len().saturating_sub(1));
         self.mark_saved();
@@ -528,6 +531,7 @@ impl Session {
     /// own, so undo never brings back an edit the server refused. An edit still open stays open.
     pub fn sync(&mut self, f: impl Fn(&Project) -> Project) {
         self.history.rebase(&mut self.prj.project, f);
+        self.follow_undo_steps();
         self.clamp_page();
     }
 
@@ -736,13 +740,13 @@ impl Session {
 
     /// Like [`Session::edit`] for an edit that `refusal` named the released pages of: in the same undo step the next
     /// revision is started for them (`openecraft_core::revision::start_next`) and `f` runs on the unlocked pages.
-    /// When `f` fails nothing changed. Gives the name of the revision with `f`'s answer.
-    pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
+    /// When `f` fails nothing changed. `author` signs the revision: the user name of the front end
+    /// (`settings::signer` with the names it knows). Gives the name of the revision with `f`'s answer.
+    pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, author: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
         let shown = self.refused.len();
         let result = self.edit(origin, command, |prj| {
             let before = prj.clone();
-            let author = prj.info.creator.clone();
-            let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, &author).and_then(|name| f(prj).map(|r| (name, r)));
+            let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, author).and_then(|name| f(prj).map(|r| (name, r)));
             if result.is_err() {
                 *prj = before;
             }
@@ -949,6 +953,13 @@ impl Session {
         self.committed_legacy = self.prj.legacy_writes();
         self.flush_store();
         Ok(changed)
+    }
+
+    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
+    /// any level): after the settings of this computer changed or a rebase. A new step
+    /// reads it by itself (`History::limit_by`); undo and redo never drop a step.
+    pub fn follow_undo_steps(&mut self) {
+        self.history.follow_limit();
     }
 
     /// Rebuilds the analysis after a committed change or a change of the language
