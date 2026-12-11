@@ -179,3 +179,18 @@ fn pins_on_one_point_are_written_as_one_designation() {
     assert_eq!(places(&kit, q).iter().map(|l| (l.pin, l.text.as_str())).collect::<Vec<_>>(), [(1, "2/4/6"), (2, "3/5")]);
     assert_eq!(pin_label_stacks(&def, kit.prj.pages[0].symbols.iter().find(|s| s.id == q).unwrap()), [(1, "2/4/6".to_string()), (2, "3/5".to_string())]);
 }
+
+#[test]
+fn terminals_show_their_connection_point_designations() {
+    let mut kit = Kit::new();
+    let x = kit.sym("term", 100.0, 100.0, "-X1", "1");
+    assert!(places(&kit, x).is_empty(), "a terminal without designations draws none");
+    sym(&mut kit, x).pins = vec!["a".into(), "b".into()];
+    let l = places(&kit, x);
+    assert_eq!(l.iter().map(|l| (l.pin, l.text.as_str())).collect::<Vec<_>>(), [(0, "a"), (1, "b")]);
+    // Each at the end of its own lead: "a" at the top, "b" at the bottom.
+    assert!(l[0].bounds.center().y < 100.0 && l[1].bounds.center().y > 100.0, "{l:?}");
+    let x4 = kit.sym("term_4", 140.0, 100.0, "-X1", "2");
+    sym(&mut kit, x4).pins = ["a", "b", "c", "d"].map(String::from).to_vec();
+    assert_eq!(places(&kit, x4).len(), 4);
+}

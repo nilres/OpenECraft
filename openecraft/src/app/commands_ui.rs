@@ -47,6 +47,7 @@ impl App {
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer() && self.can_rename_cable(),
+            Cmd::NewTerminalStrip => !self.remote.viewer(),
             Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
@@ -430,6 +431,7 @@ impl App {
                 self.io.open(ctx, Purpose::Document);
             }
             Cmd::NewSection => self.new_section(ctx),
+            Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
@@ -661,6 +663,8 @@ impl App {
             Cmd::WireNumbering => self.settings.open_at(settings_ui::Node::WireNumbering),
             Cmd::UpdateReportBlocks => self.generate_report_blocks(ctx),
             Cmd::CheckSettings => self.settings.open_at(settings_ui::Node::Checks),
+            // Also after a cancelled check (the status bar and the Messages pane offer it then).
+            Cmd::CheckAgain => self.session.plugins_changed(),
             Cmd::CrossReferences => self.settings.open_at(settings_ui::Node::CrossReferences),
             Cmd::WireCrossings => self.settings.open_at(settings_ui::Node::Wires),
             Cmd::Marking => self.settings.open_at(settings_ui::Node::Marking),
@@ -1052,6 +1056,11 @@ impl App {
                     ui.selectable_value(&mut self.shell.ui_scale, s, format!("{:.0} %", s * 100.0));
                 }
             }
+            Cmd::TextContrast => {
+                ui.add(egui::Slider::new(&mut self.shell.text_contrast, 0.0..=1.0).show_value(false));
+                let ratio = crate::style::text_ratio(ui.visuals().dark_mode, self.shell.text_contrast);
+                ui.label(format!("{ratio:.1} : 1"));
+            }
             Cmd::Language => {
                 for l in openecraft_i18n::Lang::ALL {
                     if ui.selectable_label(openecraft_i18n::lang() == l, l.native_name()).clicked() {
@@ -1279,9 +1288,10 @@ impl App {
     /// Ctrl+Tab: the next page tab.
     fn cycle_page_tab(&mut self, forward: bool) {
         let Some(cur) = self.session.prj.pages.get(self.session.page).map(|p| p.id) else { return };
-        let Some(at) = self.page_tabs.iter().position(|id| *id == cur) else { return };
-        let n = self.page_tabs.len();
-        let next = self.page_tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }];
+        let tabs = self.ordered_page_tabs();
+        let Some(at) = tabs.iter().position(|id| *id == cur) else { return };
+        let n = tabs.len();
+        let next = tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }];
         if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
             self.turn_page(i, 0);
         }
@@ -1291,10 +1301,12 @@ impl App {
         if self.page_tabs.len() < 2 {
             return;
         }
-        let at = self.page_tabs.iter().position(|t| *t == id).unwrap_or(0);
+        let mut tabs = self.ordered_page_tabs();
+        let at = tabs.iter().position(|t| *t == id).unwrap_or(0);
+        tabs.retain(|t| *t != id);
         self.page_tabs.retain(|t| *t != id);
         if self.session.prj.pages.get(self.session.page).map(|p| p.id) == Some(id) {
-            let next = self.page_tabs[at.min(self.page_tabs.len() - 1)];
+            let next = tabs[at.min(tabs.len() - 1)];
             if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
                 self.turn_page(i, 0);
             }

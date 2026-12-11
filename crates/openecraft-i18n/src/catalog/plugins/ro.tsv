@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Găurile de capăt de la c
 End: device tag and connection point, e.g. -S1:14	Sfârșit: identificator de dispozitiv și punct de conexiune, de ex. -S1:14
 Explain a page	Explică o pagină
 Explains the circuits and devices of a page	Explică circuitele și dispozitivele unei pagini
-Export name as shown by list_exports	Numele exportului, așa cum este afișat de list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportă proiectul într-un format din list_exports; formatele binare (dwg, jt) necesită un fișier de ieșire
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Fața cu care planul este paralel: plate, left, right, rear, roof sau bottom (un cadru rabatabil: plate)
 Face: plate, door, left, right, rear, roof or bottom	Față: plate, door, left, right, rear, roof sau bottom
@@ -697,7 +696,6 @@ No safety function {}	Nicio funcție de securitate {}
 No source {}	Nicio sursă {}
 No standard of the project has {} {}	Niciun standard al proiectului nu are {} {}
 No standard size of {} holds the layout of {}	Nicio mărime standard a {} nu cuprinde amplasarea din {}
-No terminal strip {}	Nu există șirul de borne {}
 No text with id {}	Niciun text cu ID-ul {}
 No three wires meet at {} / {} mm: give the direction of the stem	La {} / {} mm nu se întâlnesc trei fire: indicați direcția tijei
 No transformer: set {} first	Niciun transformator: setați mai întâi {}

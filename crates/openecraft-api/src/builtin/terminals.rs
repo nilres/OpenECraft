@@ -37,6 +37,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| list_strips(c.project(), a),
     },
     CtxSpec {
+        name: "add_strip",
+        help: tr_const!("Adds a terminal strip without terminals; spare terminals are added to it with add_spare_terminal"),
+        params: &[STRIP],
+        run: |c, a| c.edit(|p| add_strip(p, a)),
+    },
+    CtxSpec {
+        name: "add_spare_terminal",
+        help: tr_const!("Adds a spare terminal at the end of a strip and returns its designation; the Strips / plugs navigator places it into a page"),
+        params: &[STRIP],
+        run: |c, a| c.edit(|p| add_spare_terminal(p, a)),
+    },
+    CtxSpec {
         name: "get_strip",
         help: tr_const!("Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers"),
         params: &[STRIP],
@@ -95,6 +107,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| renumber_jumpers(p, a)),
     },
 ];
+
+fn add_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let tag = openecraft_core::ops::add_strip(prj, a.req("strip"))?;
+    Ok(json!({ "strip": tag }))
+}
+
+fn add_spare_terminal(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let strip = a.req("strip").trim().to_string();
+    let label = panel::refitting(prj, &strip, |prj| strips::add_spare(prj, &strip))?;
+    Ok(json!({ "strip": strip, "terminal": label, "spares": prj.strips[&strip].spares }))
+}
 
 fn kind_code(k: JumperKind) -> &'static str {
     k.code()
@@ -230,7 +253,7 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let strip = a.req("strip").trim().to_string();
         existing(prj, &strip)?;
         let labels: Vec<String> = strips::terminals(prj, &strip).into_iter().map(|t| t.label).collect();
-        let spares = int_in(a, "spares", 0, 1000)?;
+        let spares = int_in(a, "spares", 0, i64::from(strips::MAX_SPARES))?;
         let order: Option<Vec<String>> = a.str("order").map(|o| o.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect());
         if let Some(unknown) = order.iter().flatten().find(|o| !labels.contains(o)) {
             return Err(tr_fmt!("No terminal {} on strip {}", unknown, a.req("strip")));

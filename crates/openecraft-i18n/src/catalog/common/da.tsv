@@ -79,6 +79,7 @@ Channel	Kanal
 Characteristic	Karakteristik
 Check settings	Kontrolindstillinger
 Check {} failed: {}	Kontrol {} mislykkedes: {}
+Checking the project	Projektet kontrolleres
 Checks	Kontroller
 Circuit	Kreds
 Circuit breaker	Automatsikring
@@ -431,6 +432,7 @@ No such page	Siden findes ikke
 No such roof	Intet sådant tag
 No such section	Afsnittet findes ikke
 No symbol with id {}	Intet symbol med id {}
+No terminal strip {}	Ingen klemrække {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
 No title block named {}	Intet tegningshoved med navnet {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
@@ -526,6 +528,7 @@ Pin	Ben
 Pin layout: {}	Benplacering: {}
 Pin side	Benside
 Place	Plads
+Placement	Placering
 Placement scheme	Placeringsskema
 Plate on stand-offs	Plade på afstandsbolte
 Plate standoff	Pladeafstandsbolt

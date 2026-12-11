@@ -468,3 +468,27 @@ fn a_device_list_is_imported_twice_into_the_open_project() {
     run(&mut s, "undo", json!({})).unwrap();
     assert!(s.project().unwrap().devices.get("-K91").is_none() && s.project().unwrap().foreign_keys.is_empty());
 }
+
+#[test]
+fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
+    let dir = temp_dir("project-import-scheme");
+    let file = dir.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Materialnr;Artikel\nK91;100;3rt2015\nF91;101;5SY6\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path })).is_err(), "no tag column without a scheme");
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper" }], "missing": "delete" });
+    run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(2), Some("erp")), "{done}");
+    assert_eq!(s.project().unwrap().devices.get("-K91").unwrap().parts[0].number, "3RT2015");
+
+    std::fs::write(&file, "Kennzeichen;Materialnr;Artikel\nK91;100;3RT2015\n").unwrap();
+    let gone = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((gone["to_delete"].as_u64(), gone["deleted"].as_u64()), (Some(1), Some(0)), "a deletion only when named");
+    assert!(s.project().unwrap().devices.get("-F91").is_some());
+    let named = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "only": "-F91", "dry_run": false })).unwrap();
+    assert_eq!(named["deleted"].as_u64(), Some(1));
+    assert!(s.project().unwrap().devices.get("-F91").is_none());
+}

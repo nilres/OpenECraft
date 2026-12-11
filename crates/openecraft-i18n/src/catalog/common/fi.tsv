@@ -79,6 +79,7 @@ Channel	Kanava
 Characteristic	Ominaiskäyrä
 Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
+Checking the project	Projektia tarkistetaan
 Checks	Tarkistukset
 Circuit	Virtapiiri
 Circuit breaker	Johdonsuojakatkaisija
@@ -431,6 +432,7 @@ No such page	Sivua ei ole
 No such roof	Ei tällaista kattoa
 No such section	Osiota ei ole
 No symbol with id {}	Ei symbolia tunnisteella {}
+No terminal strip {}	Riviliitinrimaa {} ei ole
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block named {}	Nimiötä {} ei ole
 No title block of the project named {}	Projektissa ei ole nimiötä {}
@@ -526,6 +528,7 @@ Pin	Nasta
 Pin layout: {}	Nastajärjestys: {}
 Pin side	Nastapuoli
 Place	Paikka
+Placement	Sijoittelu
 Placement scheme	Sijoitteluskeema
 Plate on stand-offs	Levy välitapeilla
 Plate standoff	Levyn välitappi
