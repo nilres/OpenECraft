@@ -29,7 +29,8 @@ drawn a second time.
 - **Glare**: the unified glare rating (UGR) of the luminaires, at the eyes of the
   observers of a room or at assumed seats ([glare](#glare)).
 - **Daylight**: a scene of its own, the daylight factor: what an overcast sky gives the
-  working plane through the windows, the luminaires off.
+  working plane through the windows, the luminaires off; and the rooms with their
+  luminaires and the daylight together.
 - **Result**: the maintained illuminance on average, at the darkest and at the
   brightest point, the uniformity (darkest over average), the illuminance of the walls
   and the ceiling, the luminous flux, the power and the power per area.
@@ -188,6 +189,14 @@ depend on the place, the time or the way the windows face.
   ceiling, the walls, the floor and the furniture reflect. Furniture shades the
   windows.
 - Glass reflects less than the wall it lies in, by day and under the luminaires.
+- The opening of a window is as deep as the outer walls of its room are thick, 300 mm
+  without a value (*Outer walls* among the inputs of the room); a roof window lies as
+  deep as its roof is thick. A deep opening hides part of the sky from the points
+  beside it.
+- The buildings of the plot stand around the room: the outer walls and the tops of the
+  other rooms and the roofs with their overhangs, those of its own building too. They
+  hide the sky and send back 0.3 of the light they get, and the ground at their foot
+  is darker.
 
 | A window lets through | From |
 | --- | --- |
@@ -200,13 +209,24 @@ living room, 1 % in a bedroom, none in corridors and stores – or for the one t
 *Daylight factor* among its inputs. It has it when half of the working plane reaches
 it: the median counts, not the average, which a bright strip at the windows raises.
 
-The wall a window sits in has no thickness in the calculation and nothing stands
-outside: neighbouring buildings and trees do not shade. The values asked for are
-commonly published ones. The result is a planning aid, not a verification according
-to a standard.
+The plot can say what the sky gives at its place: the *Median illuminance outside*,
+the illuminance under the open sky that half of the daylight hours of a year reach,
+from the climate data of the place. A room whose use asks for daylight then asks for
+the daylight factor that gives 300 lx at it – 2.2 % at 13 900 lx – and a daylight
+factor typed for the room stays.
+
+Trees, the buildings beyond the plot and the land around it are no part of the
+calculation. The values asked for are commonly published ones. The result is a
+planning aid, not a verification according to a standard.
 
 *Lighting › Daylight factor* shows the rooms by day, on a scale of its own from 0.2 to
 20 %.
+
+*Lighting › With daylight* shows the rooms with their luminaires and the daylight
+together: the illuminance of the luminaires and, at every point, its daylight factor
+of the *Illuminance outside* of the plot, 10 000 lx under an overcast sky without a
+value. The glare rating and the task areas stay those of the luminaires alone and are
+not shown in this scene.
 
 ## The Lighting workspace
 
@@ -231,7 +251,9 @@ to a standard.
   escape routes, the open areas and the high-risk task areas below the rooms.
 - *Lighting data* lists the windows of the room picked with their glass and their
   frame; *Lighting results* lists the daylight factor of the rooms that ask for one
-  below the emergency lighting.
+  below the emergency lighting. With nothing picked, *Lighting data* holds the
+  daylight of the plot: the *Illuminance outside* and the *Median illuminance
+  outside*.
 
 The rooms are calculated in the background whenever they change.
 
@@ -325,6 +347,8 @@ openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 15
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
+openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -356,8 +380,11 @@ in emergency operation.
 `calculate_daylight` gives the daylight factor of a room or of every room with its
 windows, with `--points` at every point of the grid; `set_glazing` sets the glass and
 the frame of a window by the id `list_lighting` shows, and `set_room_lighting` with
-`--daylight_factor` and `--glass_dirt` what the room asks for and the dirt on its
-glass.
+`--daylight_factor`, `--glass_dirt` and `--wall_thickness` what the room asks for, the
+dirt on its glass and how thick its outer walls are. `set_daylight` sets the
+illuminance outside and the median illuminance outside of the plot, and
+`calculate_with_daylight` gives the rooms with their luminaires and the daylight
+together, with `--outside` at another illuminance outside.
 
 ## The example
 
@@ -379,5 +406,6 @@ When the mains fail, emergency units keep every second panel of the office aligh
 an escape route leads from it through its door and along the corridor to the entrance;
 both reach what is asked for.
 
-By day the bands of windows of the office and of the meeting room give half of their
-working planes more than the 2 % their uses ask for.
+By day the windows of the office – a band in one wall and a window in the wall beside
+it – and of the meeting room give half of their working planes more than the 2.2 % that
+are 300 lx at the 13 900 lx typed as the median illuminance outside of the plot.

@@ -483,7 +483,7 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
     let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || lighting::report::table(&prj));
     let rows: Vec<(&str, &str, &str, &str)> = table.rows.iter().map(|r| (r[0].as_str(), r[1].as_str(), r[6].as_str(), r[11].as_str())).collect();
     let want = [
-        ("+OF1", "Office", "16.2", "Reached"),
+        ("+OF1", "Office", "16.3", "Reached"),
         ("+OF1: Desk 1", "", "", "Reached"),
         ("+OF1: Desk 2", "", "", "Reached"),
         ("+OF1: Desk 3", "", "", "Reached"),
@@ -542,20 +542,26 @@ fn office_lighting_example_has_daylight() {
     use crate::lighting::daylight;
     let (prj, _) = checked("office_lighting");
     let room = |name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).unwrap();
-    // The office and the meeting room ask for the 2 % of their use; the corridor asks for none.
+    // The office and the meeting room ask for what gives 300 lx in half of the daylight
+    // hours of the place, 2.2 %; the corridor asks for none.
+    assert_eq!(daylight::of_place(&prj.layout.daylight).map(|d| daylight::written(f64::from(d))), Some("2.2".to_string()));
     assert_eq!(daylight::rooms(&prj), vec![room("+OF1"), room("+MR1")]);
     assert!(daylight::problems(&prj).is_empty());
-    for (name, windows) in [("+OF1", 3), ("+MR1", 1)] {
+    for (name, windows) in [("+OF1", 4), ("+MR1", 1)] {
         let (ri, e) = (room(name), &prj.layout.enclosures[room(name)]);
         let panes = daylight::panes(&prj, ri);
         assert!(panes.len() == windows && panes.iter().all(|p| p.open && p.wall > 0), "{name}: {panes:?}");
         let c = daylight::calculate(&prj, ri).expect(name);
         // Lit from one side: bright at the windows, half of the plane above what is asked for.
-        assert!(c.kind == crate::lighting::SceneKind::Daylight && daylight::meets(&c, daylight::target(&e.lighting)), "{name}: {} % on half of the plane", c.median);
-        assert!(c.median > 2.0 && c.median < c.average && c.average < 6.0 && c.minimum > 0.5 && c.maximum > 8.0 && c.maximum < 20.0, "{name}: {} to {} %, {} on average", c.minimum, c.maximum, c.average);
+        assert!(c.kind == crate::lighting::SceneKind::Daylight && daylight::meets(&c, daylight::target(&prj.layout.daylight, &e.lighting)), "{name}: {} % on half of the plane", c.median);
+        assert!(c.median > 2.4 && c.median < c.average && c.average < 6.0 && c.minimum > 0.5 && c.maximum > 8.0 && c.maximum < 20.0, "{name}: {} to {} %, {} on average", c.minimum, c.maximum, c.average);
     }
     // The corridor lies between the rooms: no window of its own.
     assert!(daylight::panes(&prj, room("+CO1")).is_empty());
     let rows = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || crate::lighting::report::daylight_rows(&prj));
-    assert_eq!(rows.iter().map(|r| (r.name.as_str(), r.kind.as_str(), r.required.as_str(), r.verdict)).collect::<Vec<_>>(), [("+OF1", "Daylight factor", "2.0 % on half of the working plane", crate::lighting::report::Verdict::Reached), ("+MR1", "Daylight factor", "2.0 % on half of the working plane", crate::lighting::report::Verdict::Reached)]);
+    assert_eq!(rows.iter().map(|r| (r.name.as_str(), r.kind.as_str(), r.required.as_str(), r.verdict)).collect::<Vec<_>>(), [("+OF1", "Daylight factor", "2.2 % on half of the working plane: 300 lx at 13900 lx outside", crate::lighting::report::Verdict::Reached), ("+MR1", "Daylight factor", "2.2 % on half of the working plane: 300 lx at 13900 lx outside", crate::lighting::report::Verdict::Reached)]);
+    // With the luminaires on under an overcast sky of 10 000 lx the office has both lights.
+    let (night, day) = (crate::lighting::calculate(&prj, room("+OF1")).unwrap(), daylight::calculate(&prj, room("+OF1")).unwrap());
+    let both = crate::lighting::result::with_daylight(&night, &day, f64::from(prj.layout.daylight.outside)).unwrap();
+    assert!(prj.layout.daylight.outside == 10_000.0 && both.average > night.average + 300.0 && both.minimum > night.minimum + 80.0, "{} lx after {} lx", both.average, night.average);
 }

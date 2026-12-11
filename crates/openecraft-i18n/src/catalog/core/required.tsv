@@ -2462,6 +2462,7 @@ The function definition needs a key and a name	Die Funktionsdefinition braucht e
 The function test is OK or Not OK, not {}	Die Funktionsprüfung ist OK oder Nicht OK, nicht {}	L'essai de fonctionnement est OK ou Non conforme, pas {}	La prueba de funcionamiento es OK o No conforme, no {}
 The grid operator does not allow {}: {} instead	Der Netzbetreiber lässt {} nicht zu: stattdessen {}	Le gestionnaire de réseau n'autorise pas {} : {} à la place	La distribuidora no permite {}: en su lugar {}
 The harness tag {} cannot be built from its structure and name; it is kept as written	Das Kabelbaumkennzeichen {} lässt sich nicht aus Struktur und Name aufbauen; es bleibt wie geschrieben erhalten	Le repère de faisceau {} ne peut pas être construit à partir de sa structure et de son nom ; il est conservé tel quel	La designación de mazo {} no se puede construir con su estructura y nombre; se conserva tal como está escrita
+The illuminance outside is above 0	Die Beleuchtungsstärke im Freien liegt über 0	L'éclairement extérieur est supérieur à 0	La iluminancia exterior es superior a 0
 The image is too large ({} × {} pixels)	Das Bild ist zu groß ({} × {} Pixel)	L'image est trop grande ({} × {} pixels)	La imagen es demasiado grande ({} × {} píxeles)
 The index of the project names no file layout: it was not written by OpenECraft	Der Index des Projekts nennt kein Dateilayout: er wurde nicht von OpenECraft geschrieben	L'index du projet n'indique aucune structure de fichiers : il n'a pas été écrit par OpenECraft	El índice del proyecto no indica ninguna estructura de archivos: no fue escrito por OpenECraft
 The inner wall leaves the room	Die Innenwand verlässt den Raum	Le mur intérieur sort de la salle	La pared interior sale de la sala
@@ -2484,6 +2485,7 @@ The lower limit {} is above the upper limit {}	Die untere Grenze {} liegt über 
 The luminaire can hang 0 to {} mm below the ceiling	Die Leuchte kann 0 bis {} mm unter der Decke hängen	Le luminaire peut être suspendu de 0 à {} mm sous le plafond	La luminaria puede colgar de 0 a {} mm por debajo del techo
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
 The maintenance factor is above 0 and at most 1	Der Wartungsfaktor liegt über 0 und höchstens bei 1	Le facteur de maintenance est supérieur à 0 et au plus égal à 1	El factor de mantenimiento es mayor que 0 y como máximo 1
+The median illuminance outside is 0 or above	Der Median der Beleuchtungsstärke im Freien liegt bei 0 oder darüber	La médiane de l'éclairement extérieur est de 0 ou plus	La mediana de la iluminancia exterior es 0 o superior
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
 The meter cabinet has no field for control devices ({})	Der Zählerschrank hat kein Feld für Steuergeräte ({})	L'armoire de comptage n'a pas de champ pour les appareils de commande ({})	El armario de contadores no tiene campo para aparatos de control ({})
 The middle of the furniture has to lie in the floor plan of {}	Die Mitte des Möbelstücks muss im Grundriss von {} liegen	Le centre du meuble doit se trouver dans le plan de {}	El centro del mueble debe estar en la planta de {}
@@ -2497,6 +2499,7 @@ The office building of level 16 on installation plan pages: one page per level w
 The operation journal cannot be written ({}): {}	Das Operationsjournal kann nicht geschrieben werden ({}): {}	Le journal des transactions ne peut pas être écrit ({}) : {}	No se puede escribir el diario de operaciones ({}): {}
 The operation journal stopped: its lines are not written	Das Operationsjournal wurde angehalten: seine Zeilen werden nicht geschrieben	Le journal des transactions s'est arrêté : ses lignes ne sont pas écrites	El diario de operaciones se detuvo: sus líneas no se escriben
 The option needs a name	Die Option braucht einen Namen	L'option doit avoir un nom	La opción necesita un nombre
+The outer walls of a room are 0 to 2000 mm thick	Die Außenwände eines Raums sind 0 bis 2000 mm dick	Les murs extérieurs d'une salle ont une épaisseur de 0 à 2000 mm	Las paredes exteriores de una sala tienen un grosor de 0 a 2000 mm
 The outline of region {} on page {} crosses itself	Der Umriss der Region {} auf Seite {} kreuzt sich selbst	Le contour de la région {} de la page {} se croise lui-même	El contorno de la región {} de la página {} se cruza a sí mismo
 The outline of the region crosses itself	Der Umriss der Region kreuzt sich selbst	Le contour de la région se croise lui-même	El contorno de la región se cruza a sí mismo
 The outline of the region encloses no area	Der Umriss der Region umschließt keine Fläche	Le contour de la région n'entoure aucune surface	El contorno de la región no encierra ninguna superficie
@@ -2964,6 +2967,7 @@ working	Arbeit	travail	trabajo
 yellow	gelb	jaune	amarillo
 {} % of the module spaces of the distribution are free, {} % are to be kept free	{} % der Teilungseinheiten der Verteilung sind frei, {} % sollen frei bleiben	{} % des modules de la distribution sont libres, {} % doivent rester libres	El {} % de los módulos de la distribución están libres, el {} % debe quedar libre
 {} % on half of the working plane	{} % auf der Hälfte der Nutzebene	{} % sur la moitié du plan utile	{} % en la mitad del plano de trabajo
+{} % on half of the working plane: {} lx at {} lx outside	{} % auf der Hälfte der Nutzebene: {} lx bei {} lx im Freien	{} % sur la moitié du plan utile : {} lx pour {} lx à l'extérieur	{} % en la mitad del plano de trabajo: {} lx con {} lx en el exterior
 {} (at character {})	{} (bei Zeichen {})	{} (au caractère {})	{} (en el carácter {})
 {} (multi-line)	{} (allpolig)	{} (multifilaire)	{} (multifilar)
 {} (protective device up to {} A)	{} (Schutzeinrichtung bis {} A)	{} (dispositif de protection jusqu'à {} A)	{} (dispositivo de protección hasta {} A)
@@ -3095,6 +3099,7 @@ yellow	gelb	jaune	amarillo
 {} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)	{} Arten von Datensätzen oder Zeichnungen auf den Stromlaufplanseiten konnten nicht gelesen werden (fehlende Zeichnungen, unbekannte Datensätze)	{} types d'enregistrements ou de dessins sur les pages de schéma n'ont pas pu être lus (dessins manquants, enregistrements inconnus)	{} tipos de registros o dibujos de las páginas de esquema no se pudieron leer (dibujos que faltan, registros desconocidos)
 {} lies on the common edge of the regions {} and {}, which give it different values	{} liegt auf der gemeinsamen Kante der Regionen {} und {}, die ihm verschiedene Werte geben	{} se trouve sur le bord commun des régions {} et {}, qui lui donnent des valeurs différentes	{} está en el borde común de las regiones {} y {}, que le dan valores distintos
 {} lies outside page {}	{} liegt außerhalb von Seite {}	{} se trouve hors de la page {}	{} está fuera de la página {}
+{} lx with daylight, uniformity {}	{} lx mit Tageslicht, Gleichmäßigkeit {}	{} lx avec lumière du jour, uniformité {}	{} lx con luz diurna, uniformidad {}
 {} lx, UGR at most {}	{} lx, UGR höchstens {}	{} lx, UGR au plus {}	{} lx, UGR como máximo {}
 {} lx, at most {} : 1	{} lx, höchstens {} : 1	{} lx, au plus {} : 1	{} lx, como máximo {} : 1
 {} lx, uniformity {}, UGR at most {}	{} lx, Gleichmäßigkeit {}, UGR höchstens {}	{} lx, uniformité {}, UGR au plus {}	{} lx, uniformidad {}, UGR como máximo {}

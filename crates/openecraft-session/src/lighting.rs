@@ -3,7 +3,8 @@
 //! a room is being calculated again, its result of before stays to be shown, and then the
 //! results the calculation gives out round by round: the map refines on screen. The rooms
 //! in emergency operation are results of their own ([`Results::update_emergency`]), so are
-//! those by day ([`Results::update_daylight`]). No UI code.
+//! those by day ([`Results::update_daylight`]); the luminaires and the daylight together
+//! are the sum of two of them ([`Both`]). No UI code.
 
 use openecraft_core::lighting::scene::Scene;
 use openecraft_core::lighting::{self, Calculation};
@@ -177,6 +178,60 @@ impl Results {
     pub fn clear(&mut self) {
         self.stop();
         *self = Results::default();
+    }
+}
+
+/// The rooms with their luminaires and the daylight together: for each the sum of its
+/// result by night and its result by day, made anew when one of the two or the light
+/// outside changes.
+#[derive(Default)]
+pub struct Both {
+    kept: HashMap<u64, Sum>,
+}
+
+struct Sum {
+    /// What it is the sum of.
+    night: Arc<Calculation>,
+    day: Arc<Calculation>,
+    /// Illuminance under the open sky, lx.
+    outside: f32,
+    shown: Shown,
+}
+
+impl Both {
+    /// Adds up what `night` and `day` have of each room at `outside` lx under the open sky.
+    pub fn update(&mut self, night: &Results, day: &Results, outside: f32) {
+        self.kept.retain(|id, _| night.done.contains_key(id) && day.done.contains_key(id));
+        for id in night.done.keys() {
+            let (Some(a), Some(b)) = (night.get(*id), day.get(*id)) else { continue };
+            let (current, partial) = (a.current && b.current, (a.current || a.partial) && (b.current || b.partial));
+            if let Some(sum) = self.kept.get_mut(id).filter(|s| Arc::ptr_eq(&s.night, &a.result) && Arc::ptr_eq(&s.day, &b.result) && s.outside == outside) {
+                (sum.shown.current, sum.shown.partial) = (current, partial && !current);
+                continue;
+            }
+            match lighting::result::with_daylight(&a.result, &b.result, f64::from(outside)) {
+                Some(result) => {
+                    let shown = Shown { result: Arc::new(result), current, partial: partial && !current };
+                    self.kept.insert(*id, Sum { night: a.result, day: b.result, outside, shown });
+                }
+                // Two states of the room that do not fit: the sum of before stays to be shown.
+                None => {
+                    if let Some(sum) = self.kept.get_mut(id) {
+                        (sum.shown.current, sum.shown.partial) = (false, false);
+                    }
+                }
+            }
+        }
+    }
+
+    /// Both lights of the room with id `room`, if both were ever calculated.
+    pub fn get(&self, room: u64) -> Option<Shown> {
+        self.kept.get(&room).map(|s| s.shown.clone())
+    }
+
+    /// Forgets every sum.
+    pub fn clear(&mut self) {
+        self.kept.clear();
     }
 }
 

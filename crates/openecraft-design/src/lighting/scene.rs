@@ -4,7 +4,7 @@
 //! only reader of the room model: the modules of the calculation know a [`Scene`] only.
 
 use super::daylight::{self, Sky};
-use super::{emergency, furniture, glare, glare_limit, luminaires, RoomLighting, Source, Target};
+use super::{emergency, furniture, glare, glare_limit, luminaires, outside, RoomLighting, Source, Target};
 use crate::model::Project;
 use crate::panel;
 use crate::parts::{Photometry, Shared};
@@ -131,6 +131,57 @@ pub struct Window {
     pub passes: f64,
     /// The sky is seen through it: it is no window to another room.
     pub open: bool,
+    /// How thick the wall or the roof around it is, m: its opening is as deep, and a
+    /// point beside the window sees less of the sky through it.
+    pub depth: f64,
+}
+
+/// A flat face that stands outside a room and hides the sky: a wall or a roof of a
+/// building of the plot. It is seen from the side its normal points to.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Shade {
+    /// Its corners around it: x and z of the floor plan of the room and the height
+    /// above its floor, m.
+    pub corners: Vec<[f64; 3]>,
+    /// Away from what it belongs to, length 1.
+    pub normal: [f64; 3],
+    /// The share of the light on it that it sends back.
+    pub reflectance: f64,
+}
+
+impl Shade {
+    /// How far along the line from `from` in the direction `dir` its front is met;
+    /// `None`: not at all, or from behind.
+    pub fn met(&self, from: [f64; 3], dir: [f64; 3]) -> Option<f64> {
+        let dot = |a: [f64; 3], b: [f64; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+        let facing = dot(self.normal, dir);
+        let first = *self.corners.first()?;
+        if facing >= -1e-12 {
+            return None;
+        }
+        let far = dot(self.normal, [first[0] - from[0], first[1] - from[1], first[2] - from[2]]) / facing;
+        if far <= 1e-9 {
+            return None;
+        }
+        // On the two axes the face is widest in: is the point inside its corners?
+        let flat = (0..3).max_by(|a, b| self.normal[*a].abs().total_cmp(&self.normal[*b].abs())).unwrap_or(2);
+        let (i, j) = ((flat + 1) % 3, (flat + 2) % 3);
+        let q = [from[i] + dir[i] * far, from[j] + dir[j] * far];
+        let mut odd = false;
+        for k in 0..self.corners.len() {
+            let (a, b) = (self.corners[k], self.corners[(k + 1) % self.corners.len()]);
+            if (a[j] > q[1]) != (b[j] > q[1]) && q[0] < a[i] + (q[1] - a[j]) / (b[j] - a[j]) * (b[i] - a[i]) {
+                odd = !odd;
+            }
+        }
+        odd.then_some(far)
+    }
+
+    /// The middle of its corners.
+    pub fn middle(&self) -> [f64; 3] {
+        let n = self.corners.len().max(1) as f64;
+        [0, 1, 2].map(|k| self.corners.iter().map(|c| c[k]).sum::<f64>() / n)
+    }
 }
 
 /// What shines in a scene, and so what its values are.
@@ -144,10 +195,13 @@ pub enum Kind {
     /// The overcast sky through the windows: the daylight factor, the light inside in
     /// percent of the light under the open sky.
     Daylight,
+    /// The luminaires and the overcast sky together, at an illuminance outside that is
+    /// typed for the plot, lx: the sum of the two scenes.
+    WithDaylight,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 3] = [Kind::Normal, Kind::Emergency, Kind::Daylight];
+    pub const ALL: [Kind; 4] = [Kind::Normal, Kind::Emergency, Kind::Daylight, Kind::WithDaylight];
 
     /// Machine readable name.
     pub fn key(self) -> &'static str {
@@ -155,6 +209,7 @@ impl Kind {
             Kind::Normal => "normal",
             Kind::Emergency => "emergency",
             Kind::Daylight => "daylight_factor",
+            Kind::WithDaylight => "with_daylight",
         }
     }
 
@@ -172,7 +227,7 @@ impl Kind {
     /// needs it.
     pub fn written(self, value: f64) -> String {
         match self {
-            Kind::Normal => format!("{value:.0}"),
+            Kind::Normal | Kind::WithDaylight => format!("{value:.0}"),
             Kind::Emergency => emergency::written(value),
             Kind::Daylight => daylight::written(value),
         }
@@ -218,6 +273,12 @@ pub struct Scene {
     /// The sky that shines through the windows; `None`: it is night. With a sky the
     /// values are percent of the light under the open sky.
     pub sky: Option<Sky>,
+    /// What stands outside and hides the sky from the windows: the walls and roofs of
+    /// the buildings of the plot.
+    pub outside: Vec<Shade>,
+    /// The height of the ground outside above the floor of the room, m; `None`: the
+    /// room stands alone, on ground that nothing shades.
+    pub ground: Option<f64>,
 }
 
 const MM: f64 = 0.001;
@@ -248,6 +309,8 @@ impl Scene {
             direct_only: false,
             windows: Vec::new(),
             sky: None,
+            outside: Vec::new(),
+            ground: None,
         }
     }
 
@@ -289,7 +352,15 @@ impl Scene {
         }
         put(self.windows.len() as f64 + self.sky.map_or(0.0, |s| 0.25 * (1.0 + f64::from(s as u8))));
         for w in &self.windows {
-            w.corners.iter().flatten().chain(&w.normal).chain(&[w.passes, w.id as f64, f64::from(u8::from(w.open))]).for_each(|v| put(*v));
+            w.corners.iter().flatten().chain(&w.normal).chain(&[w.passes, w.id as f64, f64::from(u8::from(w.open)), w.depth]).for_each(|v| put(*v));
+        }
+        // What stands outside counts where the sky shines.
+        if self.sky.is_some() {
+            put(self.outside.len() as f64);
+            put(self.ground.unwrap_or(f64::NAN));
+            for s in &self.outside {
+                s.corners.iter().flatten().chain(&s.normal).chain(&[s.reflectance, s.corners.len() as f64]).for_each(|v| put(*v));
+            }
         }
         for l in &self.lights {
             l.at.iter().chain(&l.c0).chain(&l.size).for_each(|v| put(*v));
@@ -320,9 +391,10 @@ pub fn daylight(prj: &Project, ri: usize) -> Option<Scene> {
     build(prj, ri, Kind::Daylight)
 }
 
-/// Room `ri` in the scene `kind`.
+/// Room `ri` in the scene `kind`; the luminaires and the daylight together are no scene
+/// of their own but the sum of two ([`super::result::with_daylight`]).
 pub fn of_kind(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
-    build(prj, ri, kind)
+    (kind != Kind::WithDaylight).then(|| build(prj, ri, kind)).flatten()
 }
 
 /// Room `ri` in emergency operation: the luminaires that shine then, with the light
@@ -404,6 +476,7 @@ fn build(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
     }
     scene.windows = daylight::windows(prj, ri);
     if kind == Kind::Daylight {
+        (scene.outside, scene.ground) = outside::surroundings(prj, ri);
         scene.sky = Some(Sky::Overcast);
         scene.maintenance = 1.0;
         scene.glare_limit = 0.0;

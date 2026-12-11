@@ -342,7 +342,7 @@ pub static TABS: &[Tab] = &[
             g("luminaires", tr_const!("Luminaires"), &[L(C::LightingArrange)]),
             g("furniture", tr_const!("Furniture"), &[L(C::LightingFurniture), L(C::LightingTaskArea), L(C::LightingObserver)]),
             g("emergency", tr_const!("Emergency lighting"), &[L(C::LightingEscapeRoute), L(C::LightingEmergency)]),
-            g("daylight", tr_const!("Daylight"), &[L(C::LightingDaylight)]),
+            g("daylight", tr_const!("Daylight"), &[L(C::LightingDaylight), L(C::LightingWithDaylight)]),
             g("view", tr_const!("View"), &[L(C::LightingLevel), S(C::LightingFit), S(C::Lighting3d)]),
             g("show", tr_const!("Show"), &[S(C::LightingColours), S(C::LightingIsolines), S(C::LightingValues), S(C::LightingGlare)]).icon(openecraft_ui::icons::Icon::Eye),
             g("panes", tr_const!("Panes"), &[S(C::LightingView), S(C::LightingPane), S(C::LightingResults)]),

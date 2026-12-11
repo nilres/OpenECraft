@@ -18,11 +18,12 @@ use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::report::{self, EmergencyRow, Verdict};
 use openecraft_core::lighting::{self, Calculation, RoomLighting, SceneKind, Source};
+use openecraft_core::model::lighting::Daylight;
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::render::lighting_plan::{self as plan, RoomMap};
 use openecraft_i18n::{tr, tr_fmt};
-use openecraft_session::lighting::{Results, Shown};
+use openecraft_session::lighting::{Both, Results, Shown};
 use serde_json::{json, Map, Value};
 
 /// What of a luminaire the pane changes.
@@ -53,6 +54,8 @@ enum Edit {
     Route(u64, EscapeRoute),
     /// A window by its id: what its glass lets through and the share of its frame.
     Glazing(u64, [f32; 2]),
+    /// The daylight of the plot.
+    Daylight(Daylight),
 }
 
 /// What the list of what stands in a room was asked for.
@@ -88,6 +91,8 @@ pub struct LightingPanes {
     /// The rooms by day: those a daylight factor is asked of, and all rooms shown while
     /// the view shows the daylight factor.
     pub daylight: Results,
+    /// The rooms with their luminaires and the daylight together, while the view shows them so.
+    pub both: Both,
     /// The escape routes with their light in emergency operation.
     pub routes: Vec<RouteResult>,
     /// The history revision the results were asked for, and the scene the view showed then.
@@ -106,8 +111,19 @@ impl LightingPanes {
             self.results.poll();
             self.emergency.poll();
             self.daylight.poll();
-            return;
+        } else {
+            self.calculate(session, ctx, scene);
+            self.rev = Some(rev);
         }
+        if scene == SceneKind::WithDaylight {
+            self.both.update(&self.results, &self.daylight, session.prj.layout.daylight.outside);
+        } else {
+            self.both.clear();
+        }
+    }
+
+    /// Starts the calculation of every room whose result is not of its present state.
+    fn calculate(&mut self, session: &Session, ctx: &egui::Context, scene: SceneKind) {
         let prj: &Project = &session.prj;
         let rooms = panel::rooms(&prj.layout);
         let ids = |rooms: &[usize]| rooms.iter().map(|&ri| prj.layout.enclosures[ri].id).collect();
@@ -116,11 +132,10 @@ impl LightingPanes {
         let failed = if scene == SceneKind::Emergency { rooms.clone() } else { emergency::rooms(prj) };
         self.emergency.keep(&ids(&failed));
         self.emergency.update_emergency(Some(&crate::jobs::runner(ctx)), prj, &failed);
-        let by_day = if scene == SceneKind::Daylight { rooms } else { daylight::rooms(prj) };
+        let by_day = if matches!(scene, SceneKind::Daylight | SceneKind::WithDaylight) { rooms } else { daylight::rooms(prj) };
         self.daylight.keep(&ids(&by_day));
         self.daylight.update_daylight(Some(&crate::jobs::runner(ctx)), prj, &by_day);
         self.routes = emergency::routes(prj);
-        self.rev = Some(rev);
     }
 
     /// Another project is in front: its rooms are looked at anew, nothing typed is kept.
@@ -331,12 +346,13 @@ fn room_index(prj: &Project, id: u64) -> Option<usize> {
 /// The rooms the view shows that have a result, each with it: that of the scene the
 /// view shows.
 fn shown_rooms(prj: &Project, st: &LightingPanes) -> Vec<(usize, Shown)> {
-    let results = match st.view.show.scene {
-        SceneKind::Normal => &st.results,
-        SceneKind::Emergency => &st.emergency,
-        SceneKind::Daylight => &st.daylight,
+    let of = |room: u64| match st.view.show.scene {
+        SceneKind::Normal => st.results.get(room),
+        SceneKind::Emergency => st.emergency.get(room),
+        SceneKind::Daylight => st.daylight.get(room),
+        SceneKind::WithDaylight => st.both.get(room),
     };
-    st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, results.get(prj.layout.enclosures[ri].id)?))).collect()
+    st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, of(prj.layout.enclosures[ri].id)?))).collect()
 }
 
 /// The lighting view of the level chosen. Gives the message of a command that failed.
@@ -409,8 +425,9 @@ pub fn lighting_data_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
     let mut error = None;
     egui::ScrollArea::vertical().id_salt("lighting_data").auto_shrink([false, false]).show(ui, |ui| match st.view.picked {
         None => {
-            st.edit = None;
             ui.label(tr("Pick a room or a luminaire in the lighting view"));
+            ui.separator();
+            error = plot_data(session, plugins, st, ui);
         }
         Some(Picked::Room(id)) => error = room_data(session, plugins, st, ui, id),
         Some(Picked::Luminaire(room, item)) => error = luminaire_data(session, plugins, st, ui, room, item),
@@ -478,13 +495,49 @@ fn room_form(ui: &mut egui::Ui, l: &mut RoomLighting, height: f32) {
         ui.label(tr("Dirt on the glass"));
         field(ui, &mut l.glass_dirt, 0.01..=1.0, 0.01, 2, "").on_hover_text(tr("The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass"));
         ui.end_row();
+        ui.label(tr("Outer walls"));
+        field(ui, &mut l.reveal, 0.0..=2000.0, 10.0, 0, " mm").on_hover_text(tr("How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky"));
+        ui.end_row();
     });
+}
+
+/// The daylight of the plot, shown while nothing is picked: the light outside the rooms
+/// are shown at with their luminaires, and what half of the daylight hours reach.
+fn plot_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> Option<String> {
+    let now = session.prj.layout.daylight;
+    let mut day = match &st.edit {
+        Some(Edit::Daylight(d)) => *d,
+        _ => now,
+    };
+    ui.strong(tr("Daylight of the plot"));
+    egui::Grid::new("lighting_plot_daylight").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        ui.label(tr("Illuminance outside"));
+        field(ui, &mut day.outside, 1.0..=150_000.0, 100.0, 0, " lx").on_hover_text(tr("The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together"));
+        ui.end_row();
+        ui.label(tr("Median illuminance outside"));
+        field(ui, &mut day.median, 0.0..=150_000.0, 100.0, 0, " lx").on_hover_text(tr("The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use"));
+        ui.end_row();
+    });
+    if let Some(factor) = daylight::of_place(&day) {
+        ui.label(RichText::new(tr_fmt!("Rooms whose use asks for daylight need a daylight factor of {} %: {} lx at this illuminance outside", daylight::written(f64::from(factor)), daylight::LEVEL)).weak());
+    }
+    // A field being dragged writes when it is let go.
+    if day == now {
+        st.edit = None;
+        return None;
+    }
+    if ui.ctx().egui_is_using_pointer() {
+        st.edit = Some(Edit::Daylight(day));
+        return None;
+    }
+    st.edit = None;
+    run(session, plugins, "set_daylight", json!({ "outside": number(day.outside), "median": number(day.median) })).err()
 }
 
 /// The daylight of a room below its figures: what its windows give it under an overcast
 /// sky, where a daylight factor is asked for.
-fn room_daylight(ui: &mut egui::Ui, e: &panel::Enclosure, shown: Option<Shown>, windows: usize) {
-    if daylight::target(&e.lighting) <= 0.0 {
+fn room_daylight(ui: &mut egui::Ui, day: &Daylight, e: &panel::Enclosure, shown: Option<Shown>, windows: usize) {
+    if daylight::target(day, &e.lighting) <= 0.0 {
         return;
     }
     ui.separator();
@@ -493,7 +546,7 @@ fn room_daylight(ui: &mut egui::Ui, e: &panel::Enclosure, shown: Option<Shown>, 
         ui.label(RichText::new(tr("Calculating …")).weak());
         return;
     };
-    let r = report::daylight_row(e, &s.result, windows);
+    let r = report::daylight_row(day, e, &s.result, windows);
     egui::Grid::new("lighting_room_daylight").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
         row(ui, tr("Required"), r.required.clone());
         row(ui, tr("Average"), tr_fmt!("{} %", r.average));
@@ -588,6 +641,7 @@ fn room_args(room: &str, now: &RoomLighting, l: &RoomLighting) -> Value {
         ("grid", now.grid, l.grid),
         ("daylight_factor", now.daylight, l.daylight),
         ("glass_dirt", now.glass_dirt, l.glass_dirt),
+        ("wall_thickness", now.reveal, l.reveal),
     ];
     for (key, _, to) in numbers.into_iter().filter(|(_, from, to)| from != to) {
         args.insert(key.into(), number(to));
@@ -728,7 +782,7 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     ui.separator();
     room_result(ui, &now, st.results.get(id));
     room_emergency(ui, e, st.emergency.get(id));
-    room_daylight(ui, e, st.daylight.get(id), glass.iter().filter(|p| p.open).count());
+    room_daylight(ui, &prj.layout.daylight, e, st.daylight.get(id), glass.iter().filter(|p| p.open).count());
     ui.separator();
     let (glazing, glaze) = windows_form(ui, &glass, &st.edit);
     ui.separator();
@@ -1530,7 +1584,7 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
             for ri in daylight::rooms(prj) {
                 let e = &prj.layout.enclosures[ri];
                 let Some(shown) = st.daylight.get(e.id) else { continue };
-                let r = report::daylight_row(e, &shown.result, daylight::panes(prj, ri).iter().filter(|p| p.open).count());
+                let r = report::daylight_row(&prj.layout.daylight, e, &shown.result, daylight::panes(prj, ri).iter().filter(|p| p.open).count());
                 if ui.selectable_label(false, &r.name).on_hover_text(tr("Shows the room in the lighting view")).clicked() {
                     chosen = Some(ri);
                 }

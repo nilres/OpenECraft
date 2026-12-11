@@ -181,6 +181,7 @@ impl App {
             Cmd::LightingGlare => self.lighting.view.show.glare,
             Cmd::LightingEmergency => self.lighting.view.show.scene == SceneKind::Emergency,
             Cmd::LightingDaylight => self.lighting.view.show.scene == SceneKind::Daylight,
+            Cmd::LightingWithDaylight => self.lighting.view.show.scene == SceneKind::WithDaylight,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -827,6 +828,7 @@ impl App {
             }
             Cmd::LightingEmergency => self.lighting.toggle_scene(SceneKind::Emergency),
             Cmd::LightingDaylight => self.lighting.toggle_scene(SceneKind::Daylight),
+            Cmd::LightingWithDaylight => self.lighting.toggle_scene(SceneKind::WithDaylight),
             Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,

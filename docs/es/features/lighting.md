@@ -33,7 +33,8 @@ dibuja por segunda vez.
   en los ojos de los observadores de una sala o en asientos supuestos
   ([deslumbramiento](#deslumbramiento)).
 - **Luz diurna**: una escena propia, el factor de luz diurna: lo que un cielo cubierto
-  da al plano de trabajo a través de las ventanas, con las luminarias apagadas.
+  da al plano de trabajo a través de las ventanas, con las luminarias apagadas; y las
+  salas con sus luminarias y la luz diurna juntas.
 - **Resultado**: la iluminancia mantenida en promedio, en el punto más oscuro y en el
   más claro, la uniformidad (punto más oscuro entre el promedio), la iluminancia de las
   paredes y del techo, el flujo luminoso, la potencia y la potencia por superficie.
@@ -196,6 +197,14 @@ No depende del lugar, de la hora ni de la orientación de las ventanas.
   el techo, las paredes, el suelo y el mobiliario. El mobiliario da sombra a las
   ventanas.
 - El vidrio refleja menos que la pared en la que está, de día y bajo las luminarias.
+- El hueco de una ventana es tan profundo como gruesas son las paredes exteriores de
+  su sala, 300 mm sin valor (*Paredes exteriores* entre las entradas de la sala); una
+  ventana de tejado es tan profunda como grueso es su tejado. Un hueco profundo oculta
+  parte del cielo a los puntos que están a su lado.
+- Los edificios de la parcela rodean la sala: las paredes exteriores y las caras
+  superiores de las otras salas y los tejados con sus aleros, también los de su propio
+  edificio. Ocultan el cielo y devuelven 0,3 de la luz que reciben, y el suelo a su pie
+  es más oscuro.
 
 | Una ventana deja pasar | De dónde |
 | --- | --- |
@@ -209,13 +218,24 @@ como *Factor de luz diurna* entre sus entradas. Lo tiene cuando la mitad del pla
 trabajo lo alcanza: cuenta la mediana, no la media, que una franja clara junto a las
 ventanas eleva.
 
-La pared en la que está una ventana no tiene espesor en el cálculo y fuera no hay
-nada: los edificios vecinos y los árboles no dan sombra. Los valores exigidos son los
-publicados habitualmente. El resultado es una ayuda de planificación, no una
-verificación según una norma.
+La parcela puede decir lo que da el cielo en su lugar: la *Mediana de la iluminancia
+exterior*, la iluminancia bajo el cielo abierto que alcanza la mitad de las horas de
+luz diurna de un año, según los datos climáticos del lugar. Una sala cuyo uso requiere
+luz diurna exige entonces el factor de luz diurna que da 300 lx con ella – 2,2 % con
+13 900 lx – y un factor de luz diurna escrito para la sala se mantiene.
+
+Los árboles, los edificios fuera de la parcela y el terreno a su alrededor no forman
+parte del cálculo. Los valores exigidos son los publicados habitualmente. El resultado
+es una ayuda de planificación, no una verificación según una norma.
 
 *Iluminación › Factor de luz diurna* muestra las salas de día, en una escala propia
 de 0.2 a 20 %.
+
+*Iluminación › Con luz diurna* muestra las salas con sus luminarias y la luz diurna
+juntas: la iluminancia de las luminarias y, en cada punto, su factor de luz diurna de
+la *Iluminancia exterior* de la parcela, 10 000 lx bajo un cielo cubierto sin valor. El
+índice de deslumbramiento y las áreas de tarea siguen siendo los de las luminarias
+solas y no se muestran en esta escena.
 
 ## El espacio de trabajo Iluminación
 
@@ -241,7 +261,9 @@ de 0.2 a 20 %.
   de alto riesgo bajo las salas.
 - *Datos de iluminación* lista las ventanas de la sala elegida con su vidrio y su
   marco; *Resultados de iluminación* lista el factor de luz diurna de las salas que
-  exigen uno bajo el alumbrado de emergencia.
+  exigen uno bajo el alumbrado de emergencia. Sin nada elegido, *Datos de iluminación*
+  contiene la luz diurna de la parcela: la *Iluminancia exterior* y la *Mediana de la
+  iluminancia exterior*.
 
 Las salas se calculan en segundo plano cada vez que cambian.
 
@@ -340,6 +362,8 @@ openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 15
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
+openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -372,8 +396,11 @@ funcionamiento de emergencia.
 `calculate_daylight` da el factor de luz diurna de una sala o de todas las salas con
 sus ventanas, con `--points` en cada punto de la cuadrícula; `set_glazing` define el
 vidrio y el marco de una ventana por el id que muestra `list_lighting`, y
-`set_room_lighting` con `--daylight_factor` y `--glass_dirt` lo que la sala exige y la
-suciedad de su vidrio.
+`set_room_lighting` con `--daylight_factor`, `--glass_dirt` y `--wall_thickness` lo que
+la sala exige, la suciedad de su vidrio y el grosor de sus paredes exteriores.
+`set_daylight` define la iluminancia exterior y la mediana de la iluminancia exterior
+de la parcela, y `calculate_with_daylight` da las salas con sus luminarias y la luz
+diurna juntas, con `--outside` con otra iluminancia exterior.
 
 ## El ejemplo
 
@@ -397,5 +424,7 @@ la oficina con 300 lm y los downlights del pasillo con 150 lm. La oficina es una
 antipánico, y una ruta de evacuación sale de ella por su puerta y sigue el pasillo
 hasta la entrada; ambas alcanzan lo exigido.
 
-De día, las bandas de ventanas de la oficina y de la sala de reuniones dan a la mitad
-de sus planos de trabajo más del 2 % que exigen sus usos.
+De día, las ventanas de la oficina – una banda en una pared y una ventana en la pared
+contigua – y de la sala de reuniones dan a la mitad de sus planos de trabajo más del
+2,2 % que son 300 lx con los 13 900 lx escritos como mediana de la iluminancia exterior
+de la parcela.

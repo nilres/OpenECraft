@@ -424,7 +424,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `add_observer` un observador cuyo deslumbramiento se evalúa (UGR), `add_escape_route`
   una ruta de evacuación, que `calculate_emergency_lighting` calcula con el resto del
   alumbrado de emergencia, `calculate_daylight` el factor de luz diurna de las salas a
-  través de sus ventanas, cuyo vidrio define `set_glazing`;
+  través de sus ventanas, cuyo vidrio define `set_glazing`, `calculate_with_daylight` las salas
+  con sus luminarias y la luz diurna juntas con la iluminancia exterior que define
+  `set_daylight`;
   `report --kind lighting` lista las salas y `export --format lighting_report_pdf`
   escribe una página por sala con el mapa; `export --format lighting_stf` y
   `--format lighting_ifc` escriben las salas y sus luminarias para DIALux y Relux

@@ -20,16 +20,22 @@ fn room(w: f64, d: f64, h: f64, reflectances: [f64; 3]) -> Scene {
 
 /// A window in the wall along x at z = 0, from `a` to `b` along x and from `sill` up to `top`.
 fn in_wall(a: f64, b: f64, sill: f64, top: f64, passes: f64) -> Window {
-    Window { id: 1, corners: [[a, 0.0, sill], [b, 0.0, sill], [b, 0.0, top], [a, 0.0, top]], normal: [0.0, 1.0, 0.0], passes, open: true }
+    Window { id: 1, corners: [[a, 0.0, sill], [b, 0.0, sill], [b, 0.0, top], [a, 0.0, top]], normal: [0.0, 1.0, 0.0], passes, open: true, depth: 0.0 }
 }
 
 /// A window in a flat roof at height `h`, from `lo` to `hi` on the floor plan.
 fn in_roof(lo: [f64; 2], hi: [f64; 2], h: f64, passes: f64) -> Window {
-    Window { id: 2, corners: [[lo[0], lo[1], h], [hi[0], lo[1], h], [hi[0], hi[1], h], [lo[0], hi[1], h]], normal: [0.0, 0.0, -1.0], passes, open: true }
+    Window { id: 2, corners: [[lo[0], lo[1], h], [hi[0], lo[1], h], [hi[0], hi[1], h], [lo[0], hi[1], h]], normal: [0.0, 0.0, -1.0], passes, open: true, depth: 0.0 }
+}
+
+/// What window `w` of scene `s` gives a small area at `p` facing `n`.
+fn seen(s: &Scene, sky: Sky, w: &Window, p: V3, n: V3) -> f64 {
+    through(&Outside::new(s, sky), w, p, n)
 }
 
 /// What window `w` gives a small area at `p` facing `n`, summed over the directions the
-/// area looks in: another way to the same number than the cells of the window.
+/// area looks in: another way to the same number than the cells of the window. A line
+/// of sight has to pass the outer end of a deep opening too.
 fn by_directions(sky: Sky, w: &Window, p: V3, n: V3) -> f64 {
     const BANDS: usize = 720;
     const TURNS: usize = 2880;
@@ -49,7 +55,9 @@ fn by_directions(sky: Sky, w: &Window, p: V3, n: V3) -> f64 {
             let t = dot(w.normal, sub(w.corners[0], p)) / onto;
             let hit = sub([0, 1, 2].map(|i| p[i] + t * d[i]), w.corners[0]);
             let (s, r) = (dot(hit, u) / dot(u, u), dot(hit, v) / dot(v, v));
-            if t > 0.0 && (0.0..=1.0).contains(&s) && (0.0..=1.0).contains(&r) {
+            let end = sub([0, 1, 2].map(|i| hit[i] + w.depth / -onto * d[i] + w.normal[i] * w.depth), [0.0; 3]);
+            let (s2, r2) = (dot(end, u) / dot(u, u), dot(end, v) / dot(v, v));
+            if t > 0.0 && [s, r, s2, r2].iter().all(|k| (0.0..=1.0).contains(k)) {
                 sum += sky.radiance(up) / PI * toward * flat * rise * turn;
             }
         }
@@ -99,23 +107,23 @@ fn an_opening_under_an_even_sky_has_the_closed_form_of_its_share() {
 fn the_overcast_sky_through_a_window_is_what_the_directions_sum_up_to() {
     let mut s = room(6.0, 5.0, 2.8, [0.0; 3]);
     // A window in a wall, one in a flat roof and one in a slope.
-    let slope = Window { id: 3, corners: [[4.0, 3.0, 2.0], [5.0, 3.0, 2.0], [5.0, 4.0, 2.7], [4.0, 4.0, 2.7]], normal: [0.0, 0.7 / 1.49f64.sqrt(), -1.0 / 1.49f64.sqrt()], passes: 0.7, open: true };
+    let slope = Window { id: 3, corners: [[4.0, 3.0, 2.0], [5.0, 3.0, 2.0], [5.0, 4.0, 2.7], [4.0, 4.0, 2.7]], normal: [0.0, 0.7 / 1.49f64.sqrt(), -1.0 / 1.49f64.sqrt()], passes: 0.7, open: true, depth: 0.0 };
     s.windows = vec![in_wall(2.0, 4.0, 0.9, 2.1, 0.5), in_roof([1.0, 2.0], [2.0, 3.5], 2.8, 0.6), slope];
     for p in [[3.0, 0.6, 0.75], [3.0, 2.5, 0.75], [0.7, 4.3, 0.75], [1.5, 2.7, 0.75], [5.2, 1.0, 0.0]] {
         for w in &s.windows {
-            let (cells, directions) = (through(&s, Sky::Overcast, w, p, UP), by_directions(Sky::Overcast, w, p, UP));
+            let (cells, directions) = (seen(&s, Sky::Overcast, w, p, UP), by_directions(Sky::Overcast, w, p, UP));
             assert!((cells - directions).abs() <= 0.01 * directions + 0.002, "window {} at {p:?}: {cells} and {directions}", w.id);
         }
     }
     // The ceiling sees the ground through the wall window, a wall both.
     for (p, n) in [([3.0, 2.0, 2.8 - 1e-4], [0.0, 0.0, -1.0]), ([3.0, 5.0 - 1e-4, 1.4], [0.0, -1.0, 0.0])] {
-        let (cells, directions) = (through(&s, Sky::Overcast, &s.windows[0], p, n), by_directions(Sky::Overcast, &s.windows[0], p, n));
+        let (cells, directions) = (seen(&s, Sky::Overcast, &s.windows[0], p, n), by_directions(Sky::Overcast, &s.windows[0], p, n));
         assert!(cells > 0.0 && (cells - directions).abs() <= 0.01 * directions + 0.002, "{p:?}: {cells} and {directions}");
     }
     // Behind a shelf nothing of the wall window is seen; the roof window still shines.
     s.solids.push(scene::Solid::at([3.0, 0.3], [1.0, 0.0], [3.0, 0.2], 0.0, 2.8, 0.5));
-    assert_eq!(through(&s, Sky::Overcast, &s.windows[0], [3.0, 2.5, 0.75], UP), 0.0);
-    assert!(through(&s, Sky::Overcast, &s.windows[1], [3.0, 2.5, 0.75], UP) > 0.0);
+    assert_eq!(seen(&s, Sky::Overcast, &s.windows[0], [3.0, 2.5, 0.75], UP), 0.0);
+    assert!(seen(&s, Sky::Overcast, &s.windows[1], [3.0, 2.5, 0.75], UP) > 0.0);
 }
 
 #[test]
@@ -141,9 +149,11 @@ fn what_comes_in_through_a_window_lands_in_the_room() {
     let landed = |s: &Scene| first_light(s, Sky::Overcast, &all).iter().zip(&all).map(|(e, p)| e * p.area).sum::<f64>();
     let entering = outside(Sky::Overcast, [0.0, -1.0, 0.0]) * 2.0 * 1.2 * 0.5 + 100.0 * 1.0 * 0.4;
     assert!((landed(&s) - entering).abs() < 1e-4 * entering, "{} of {entering}", landed(&s));
+    let around = Outside::new(&s, Sky::Overcast);
+    assert!((super::entering(&around, &s.windows[0]) + super::entering(&around, &s.windows[1]) - entering).abs() < 1e-4 * entering);
     // The places of the patches alone come close to it.
     let wall = &s.windows[0];
-    let raw: f64 = all.iter().map(|p| through(&s, Sky::Overcast, wall, [0, 1, 2].map(|k| p.centre[k] + p.normal[k] * 1e-4), p.normal) * p.area).sum();
+    let raw: f64 = all.iter().map(|p| seen(&s, Sky::Overcast, wall, [0, 1, 2].map(|k| p.centre[k] + p.normal[k] * 1e-4), p.normal) * p.area).sum();
     let of_wall = outside(Sky::Overcast, [0.0, -1.0, 0.0]) * 2.0 * 1.2 * 0.5;
     assert!((raw - of_wall).abs() < 0.1 * of_wall, "{raw} of {of_wall}");
     // A window to another room lets no daylight in.
@@ -308,11 +318,12 @@ fn a_roof_window_lights_the_room_under_it() {
 #[test]
 fn the_daylight_factor_asked_for_is_that_of_the_use_or_typed() {
     let office = RoomLighting { usage: "office".into(), ..Default::default() };
-    assert_eq!(target(&office), 2.0);
-    assert_eq!(target(&RoomLighting { daylight: 3.5, ..office.clone() }), 3.5);
-    assert_eq!(target(&RoomLighting { usage: "corridor".into(), ..Default::default() }), 0.0);
-    assert_eq!(target(&RoomLighting::default()), 0.0);
-    assert_eq!(target(&RoomLighting { daylight: 1.0, ..Default::default() }), 1.0);
+    let day = Daylight::default();
+    assert_eq!(target(&day, &office), 2.0);
+    assert_eq!(target(&day, &RoomLighting { daylight: 3.5, ..office.clone() }), 3.5);
+    assert_eq!(target(&day, &RoomLighting { usage: "corridor".into(), ..Default::default() }), 0.0);
+    assert_eq!(target(&day, &RoomLighting::default()), 0.0);
+    assert_eq!(target(&day, &RoomLighting { daylight: 1.0, ..Default::default() }), 1.0);
     let (mut prj, [front, back]) = floor();
     assert!(rooms(&prj).is_empty());
     prj.layout.enclosures[back].lighting.usage = "bedroom".into();
@@ -324,4 +335,155 @@ fn the_daylight_factor_asked_for_is_that_of_the_use_or_typed() {
     }
     assert!(check_room(e, &RoomLighting { daylight: 5.0, glass_dirt: 1.0, ..office }).is_ok());
     assert_eq!([0.0, 0.44, 2.449, 9.94, 9.96, 14.4].map(written), ["0.0", "0.4", "2.4", "9.9", "10", "14"]);
+}
+
+#[test]
+fn a_deep_opening_shows_less_of_the_sky_from_the_side() {
+    let mut s = room(6.0, 5.0, 2.8, [0.0; 3]);
+    let thin = in_wall(2.0, 4.0, 0.9, 2.1, 0.5);
+    let deep = Window { depth: 0.3, ..thin.clone() };
+    s.windows = vec![deep.clone()];
+    // Against the sum over the directions that pass both ends of the opening.
+    for p in [[3.0, 2.5, 0.75], [0.7, 1.0, 0.75], [5.5, 0.6, 0.75], [3.0, 0.4, 0.0]] {
+        let (cells, directions) = (seen(&s, Sky::Overcast, &deep, p, UP), by_directions(Sky::Overcast, &deep, p, UP));
+        assert!((cells - directions).abs() <= 0.02 * directions + 0.002, "{p:?}: {cells} and {directions}");
+        let free = seen(&s, Sky::Overcast, &thin, p, UP);
+        assert!(cells < free, "{p:?}: {cells} of {free}");
+        // Under an even sky the part of the window that is seen is all there is to it.
+        let (cells, directions) = (seen(&s, Sky::Even, &deep, p, UP), by_directions(Sky::Even, &deep, p, UP));
+        assert!((cells - directions).abs() <= 0.006 * directions, "{p:?}: {cells} and {directions}");
+    }
+    // Straight before it the least is lost, from far beside it most, and all from
+    // where the outer end lies behind the wall.
+    let share = |p: V3| seen(&s, Sky::Even, &deep, p, UP) / seen(&s, Sky::Even, &thin, p, UP);
+    assert!(share([3.0, 3.0, 0.75]) > 0.7 && share([0.3, 0.5, 0.75]) < 0.5, "{} and {}", share([3.0, 3.0, 0.75]), share([0.3, 0.5, 0.75]));
+    assert_eq!(seen(&s, Sky::Even, &deep, [0.2, 0.02, 0.75], UP), 0.0);
+    // Less comes in, and what lands in the room is that, before it is made to be it.
+    let around = Outside::new(&s, Sky::Overcast);
+    let (now, before) = (entering(&around, &deep), entering(&around, &thin));
+    assert!(now < 0.95 * before && now > 0.6 * before, "{now} of {before}");
+    let all = patches(&s);
+    let raw: f64 = all.iter().map(|p| through(&around, &deep, [0, 1, 2].map(|k| p.centre[k] + p.normal[k] * 1e-4), p.normal) * p.area).sum();
+    assert!((raw - now).abs() < 0.1 * now, "{raw} of {now}");
+    let landed: f64 = first_light(&s, Sky::Overcast, &all).iter().zip(&all).map(|(e, p)| e * p.area).sum();
+    assert!((landed - now).abs() < 1e-4 * now, "{landed} of {now}");
+    // The room keeps the depth of its outer walls, a roof window that of its roof.
+    let (mut prj, [front, _]) = floor();
+    panel::add_opening(&mut prj, front, Opening::Window, Face::Wall(0), Some(1000.0), None, None).unwrap();
+    assert_eq!((panes(&prj, front)[0].depth, windows(&prj, front)[0].depth), (300.0, 0.3));
+    let free = calculate(&prj, front).unwrap().average;
+    prj.layout.enclosures[front].lighting.reveal = 0.0;
+    assert_eq!(windows(&prj, front)[0].depth, 0.0);
+    let thin = calculate(&prj, front).unwrap().average;
+    assert!(free < 0.97 * thin && free > 0.6 * thin, "{free} of {thin} %");
+    let e = &prj.layout.enclosures[front];
+    assert!(check_room(e, &RoomLighting { reveal: -1.0, ..Default::default() }).is_err() && check_room(e, &RoomLighting { reveal: 2500.0, ..Default::default() }).is_err());
+}
+
+#[test]
+fn a_wall_before_a_window_shines_with_what_it_sends_back() {
+    use crate::lighting::outside::BUILT;
+    use crate::lighting::scene::Shade;
+    // A wall across everything the window looks at, 5 m before it.
+    let wall = |top: f64| Shade { corners: vec![[-500.0, -5.0, -500.0], [500.0, -5.0, -500.0], [500.0, -5.0, top], [-500.0, -5.0, top]], normal: [0.0, 1.0, 0.0], reflectance: BUILT };
+    let mut s = room(6.0, 5.0, 2.8, [0.0; 3]);
+    s.windows.push(in_wall(2.0, 4.0, 0.9, 2.1, 0.5));
+    let quad = s.windows[0].corners;
+    for sky in [Sky::Even, Sky::Overcast] {
+        s.outside = vec![wall(500.0)];
+        // Nothing shades the wall: it sends back its share of what a wall gets.
+        let shine = BUILT * outside(sky, [0.0, 1.0, 0.0]);
+        let around = Outside::new(&s, sky);
+        assert!(!around.free() && (around.face(0) - shine).abs() < 1e-9, "{} and {shine}", around.face(0));
+        for (p, n) in [([3.0, 2.0, 0.75], UP), ([0.8, 1.0, 0.75], UP), ([3.0, 2.0, 2.8 - 1e-4], [0.0, 0.0, -1.0]), ([3.0, 5.0 - 1e-4, 1.4], [0.0, -1.0, 0.0])] {
+            let (got, form) = (from_sky(&s, sky, p, n), factor(p, n, &quad) * 0.5 * shine);
+            assert!(form > 0.0 && (got - form).abs() < 1e-9 * form, "{sky:?} at {p:?}: {got} and {form}");
+        }
+        // Far less than the sky gave: the wall is no lamp.
+        s.outside.clear();
+        assert!(from_sky(&s, sky, [3.0, 2.0, 0.75], UP) > 3.0 * factor([3.0, 2.0, 0.75], UP, &quad) * 0.5 * shine);
+    }
+    // A wall of 4 m: below the line its top draws on the window the wall, above it the sky.
+    s.outside = vec![wall(4.0)];
+    let shine = Outside::new(&s, Sky::Even).face(0);
+    for p in [[3.0, 2.0, 0.75], [1.0, 3.5, 0.75], [4.5, 3.0, 0.0]] {
+        // The line of sight over the top of the wall crosses the window at this height.
+        let line = p[2] + (4.0 - p[2]) * p[1] / (p[1] + 5.0);
+        assert!(line > 0.9 && line < 2.1, "{line}");
+        let [a, b, c, d] = quad;
+        let (low, high) = ([a, b, [b[0], 0.0, line], [a[0], 0.0, line]], [[a[0], 0.0, line], [b[0], 0.0, line], c, d]);
+        let form = 0.5 * (factor(p, UP, &low) * shine + factor(p, UP, &high) * 100.0);
+        let got = from_sky(&s, Sky::Even, p, UP);
+        assert!((got - form).abs() < 0.02 * form, "{p:?}: {got} and {form}");
+    }
+    // The whole room is darker behind it, and a room without a window stays dark.
+    s.reflectances = [0.7, 0.5, 0.2];
+    let shaded = result::calculate(&s);
+    s.outside.clear();
+    let free = result::calculate(&s);
+    assert!(shaded.average < 0.8 * free.average && shaded.average > 0.2 * free.average, "{} of {} %", shaded.average, free.average);
+    s.windows.clear();
+    s.outside = vec![wall(4.0)];
+    assert_eq!(result::calculate(&s).maximum, 0.0);
+}
+
+#[test]
+fn the_place_says_which_daylight_factor_gives_its_light() {
+    let mut day = Daylight::default();
+    assert!(day.is_default() && day.outside == 10_000.0 && of_place(&day).is_none());
+    let office = RoomLighting { usage: "office".into(), ..Default::default() };
+    let bedroom = RoomLighting { usage: "bedroom".into(), ..Default::default() };
+    assert_eq!((target(&day, &office), target(&day, &bedroom)), (2.0, 1.0));
+    // 300 lx in half of the daylight hours: at 15 000 lx outside that is 2 %.
+    day.median = 15_000.0;
+    assert_eq!(of_place(&day), Some(2.0));
+    day.median = 12_000.0;
+    assert_eq!((target(&day, &office), target(&day, &bedroom)), (2.5, 2.5));
+    // A typed one stays, and a use that asks for no daylight asks for none.
+    assert_eq!(target(&day, &RoomLighting { daylight: 1.2, ..office.clone() }), 1.2);
+    assert_eq!(target(&day, &RoomLighting { usage: "corridor".into(), ..Default::default() }), 0.0);
+    day.median = 100.0;
+    assert_eq!(of_place(&day), Some(100.0));
+    let (mut prj, [front, _]) = floor();
+    prj.layout.enclosures[front].lighting.usage = "office".into();
+    set_daylight(&mut prj, Some(8000.0), None).unwrap();
+    assert_eq!(prj.layout.daylight, Daylight { outside: 8000.0, median: 0.0 });
+    set_daylight(&mut prj, None, Some(15_000.0)).unwrap();
+    assert_eq!(prj.layout.daylight, Daylight { outside: 8000.0, median: 15_000.0 });
+    for (outside, median) in [(Some(0.0), None), (Some(-1.0), None), (Some(f32::NAN), None), (None, Some(-1.0)), (None, Some(f32::INFINITY))] {
+        assert!(set_daylight(&mut prj, outside, median).is_err(), "{outside:?} {median:?}");
+    }
+    // The row of the room says what its target stands for.
+    let c = calculate(&prj, front).unwrap();
+    let row = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || crate::lighting::report::daylight_row(&prj.layout.daylight, &prj.layout.enclosures[front], &c, 0));
+    assert_eq!(row.required, "2.0 % on half of the working plane: 300 lx at 15000 lx outside");
+}
+
+#[test]
+fn the_luminaires_and_the_daylight_add_up() {
+    let (mut prj, [front, back]) = floor();
+    for ri in [front, back] {
+        place(&mut prj, ri, "GEN.LAMP-CEILING-LED", [3000.0, 1500.0]);
+    }
+    panel::add_opening(&mut prj, front, Opening::Window, Face::Wall(0), None, Some((2400.0, 1400.0)), None).unwrap();
+    let night = result::calculate(&scene::scene(&prj, front).unwrap());
+    let day = calculate(&prj, front).unwrap();
+    let both = result::with_daylight(&night, &day, 8000.0).unwrap();
+    assert!(both.kind == Kind::WithDaylight && Kind::WithDaylight.unit() == "lx" && both.glare.is_none() && both.tasks.is_empty() && both.lights == 1);
+    for i in both.grid.points() {
+        let sum = f64::from(night.values[i]) + 80.0 * f64::from(day.values[i]);
+        assert!((f64::from(both.values[i]) - sum).abs() < 1e-3 * sum, "{} and {sum}", both.values[i]);
+    }
+    assert!((both.average - (night.average + 80.0 * day.average)).abs() < 1e-6 * both.average, "{} lx", both.average);
+    assert!(both.minimum >= night.minimum && both.maximum > night.maximum && both.median > night.median && both.minimum <= both.median && both.median <= both.maximum);
+    assert!((both.uniformity - both.minimum / both.average).abs() < 1e-12 && (both.reflected - (night.reflected + 80.0 * day.reflected)).abs() < 1e-9);
+    assert!(both.patches.len() == night.patches.len() && both.patches.iter().zip(&night.patches).all(|(b, n)| b.lux >= n.lux && b.corners == n.corners) && !both.bands.is_empty());
+    // By night nothing is added; a room without a window has its luminaires alone.
+    assert_eq!(result::with_daylight(&night, &day, 0.0).unwrap().values, night.values);
+    let (dark, none) = (result::calculate(&scene::scene(&prj, back).unwrap()), calculate(&prj, back).unwrap());
+    let alone = result::with_daylight(&dark, &none, 8000.0).unwrap();
+    assert!(none.maximum == 0.0 && alone.values == dark.values && (alone.average - dark.average).abs() < 1e-6 * dark.average);
+    // Two results of the same kind, or of two rooms, are no sum.
+    assert!(result::with_daylight(&night, &night, 8000.0).is_none() && result::with_daylight(&day, &day, 8000.0).is_none() && result::with_daylight(&dark, &day, 8000.0).is_none());
+    assert!(scene::of_kind(&prj, front, Kind::WithDaylight).is_none() && Kind::from_key("with_daylight") == Some(Kind::WithDaylight));
 }

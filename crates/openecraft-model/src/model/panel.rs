@@ -82,6 +82,10 @@ pub struct Layout {
     /// `crate::panel::plot`).
     #[serde(skip_serializing_if = "Plot::is_default")]
     pub plot: Plot,
+    /// The daylight of the plot for the lighting calculation (see
+    /// `crate::lighting::daylight`).
+    #[serde(skip_serializing_if = "super::lighting::Daylight::is_default")]
+    pub daylight: super::lighting::Daylight,
 }
 
 /// Colour code of the insulating collars of ferrules; the sizes are those of
@@ -1633,6 +1637,7 @@ impl Default for Layout {
             buildings: Vec::new(),
             site_links: Vec::new(),
             plot: Default::default(),
+            daylight: Default::default(),
             installation_pages: Vec::new(),
         }
     }
@@ -2444,7 +2449,7 @@ impl Layout {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot } = self;
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight } = self;
         list(enclosures, &other.enclosures, one)
             && one(wire_reserve, &other.wire_reserve)
             && *ferrules == other.ferrules
@@ -2466,6 +2471,7 @@ impl Layout {
             && list(site_links, &other.site_links, one)
             && *installation_pages == other.installation_pages
             && one(plot, &other.plot)
+            && one(daylight, &other.daylight)
     }
 
     pub fn placed_tags(&self) -> HashSet<&str> {

@@ -46,6 +46,7 @@ pub mod grid;
 pub mod handover;
 pub mod indirect;
 pub mod isolines;
+pub mod outside;
 pub mod report;
 pub mod result;
 pub mod scene;
@@ -166,6 +167,9 @@ pub fn check_room(e: &Enclosure, l: &RoomLighting) -> Result<(), String> {
     }
     if !(l.glass_dirt > 0.0 && l.glass_dirt <= 1.0) {
         return Err(tr("What dirt leaves of the daylight on the glass is above 0 and at most 1").to_string());
+    }
+    if !(0.0..=2000.0).contains(&l.reveal) {
+        return Err(tr("The outer walls of a room are 0 to 2000 mm thick").to_string());
     }
     Ok(())
 }

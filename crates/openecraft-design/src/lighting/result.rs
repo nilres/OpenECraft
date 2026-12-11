@@ -6,6 +6,9 @@
 //! reflected light is worked out in rounds ([`ROUNDS`]), and after each the result so
 //! far is given out ([`calculate_with`]): right on average from the first, the values
 //! finding their places with every round.
+//!
+//! The luminaires and the daylight together are the sum of two results
+//! ([`with_daylight`]): light adds up.
 
 use super::direct::{direct, direct_at};
 use super::furniture::{surround, BAND, BAND_UNIFORMITY};
@@ -112,8 +115,8 @@ pub struct Calculation {
     /// its calculation, and in emergency operation.
     pub glare: Option<Glare>,
     /// What shone: the luminaires (lx), those of emergency operation straight on the
-    /// floor (lx), or the overcast sky through the windows (all values are daylight
-    /// factors then, percent).
+    /// floor (lx), the overcast sky through the windows (all values are daylight
+    /// factors then, percent), or the luminaires and that sky together (lx).
     pub kind: Kind,
 }
 
@@ -202,26 +205,62 @@ pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), part
     Some(done)
 }
 
+/// The average, the smallest, the largest and the median of the values at the points
+/// of the working plane.
+fn figures(on_plane: &[usize], values: &[f64]) -> [f64; 4] {
+    let mut sorted: Vec<f64> = on_plane.iter().map(|&i| values[i]).collect();
+    sorted.sort_by(f64::total_cmp);
+    let median = match sorted.len() {
+        0 => return [0.0; 4],
+        n if n % 2 == 1 => sorted[n / 2],
+        n => (sorted[n / 2 - 1] + sorted[n / 2]) / 2.0,
+    };
+    [sorted.iter().sum::<f64>() / sorted.len() as f64, sorted[0], sorted[sorted.len() - 1].max(0.0), median]
+}
+
+/// The luminaires of a room and its daylight together: `normal`, the result of its
+/// luminaires, and `day`, its daylight factors, at the illuminance `outside` under the
+/// open sky, lx. The task areas and the glare are those of the luminaires alone and
+/// are left out. `None` if the two are not results of the same points of one room.
+pub fn with_daylight(normal: &Calculation, day: &Calculation, outside: f64) -> Option<Calculation> {
+    if normal.kind != Kind::Normal || day.kind != Kind::Daylight || normal.grid != day.grid || normal.patches.len() != day.patches.len() {
+        return None;
+    }
+    let share = outside.max(0.0) / 100.0;
+    let values: Vec<f64> = normal.values.iter().zip(&day.values).map(|(n, d)| f64::from(*n) + f64::from(*d) * share).collect();
+    let [average, minimum, maximum, median] = figures(&normal.grid.points(), &values);
+    let mut c = Calculation {
+        values: values.iter().map(|v| *v as f32).collect(),
+        average,
+        minimum,
+        maximum,
+        uniformity: if average > 0.0 { minimum / average } else { 0.0 },
+        median,
+        reflected: normal.reflected + day.reflected * share,
+        surfaces: [0, 1, 2].map(|k| normal.surfaces[k] + day.surfaces[k] * share),
+        patches: normal.patches.iter().zip(&day.patches).map(|(n, d)| Lit { lux: n.lux + d.lux * share as f32, ..*n }).collect(),
+        bands: Vec::new(),
+        tasks: Vec::new(),
+        glare: None,
+        kind: Kind::WithDaylight,
+        grid: normal.grid.clone(),
+        ..*normal
+    };
+    c.bands = super::isolines::runs(&c);
+    Some(c)
+}
+
 /// The figures of a room from the direct and the reflected light at its points, lx as new.
 fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &Radiosity) -> Calculation {
     let values: Vec<f64> = (0..grid.inside.len()).map(|i| if grid.inside[i] { (direct[i] + reflected[i]) * scene.maintenance } else { 0.0 }).collect();
     let on_plane = grid.points();
     let mean = |of: &dyn Fn(usize) -> f64| if on_plane.is_empty() { 0.0 } else { on_plane.iter().map(|&i| of(i)).sum::<f64>() / on_plane.len() as f64 };
-    let average = mean(&|i| values[i]);
-    let minimum = on_plane.iter().map(|&i| values[i]).fold(f64::INFINITY, f64::min);
-    let minimum = if minimum.is_finite() { minimum } else { 0.0 };
-    let mut sorted: Vec<f64> = on_plane.iter().map(|&i| values[i]).collect();
-    sorted.sort_by(f64::total_cmp);
-    let median = match sorted.len() {
-        0 => 0.0,
-        n if n % 2 == 1 => sorted[n / 2],
-        n => (sorted[n / 2 - 1] + sorted[n / 2]) / 2.0,
-    };
+    let [average, minimum, maximum, median] = figures(&on_plane, &values);
     let mut c = Calculation {
         values: values.iter().map(|v| *v as f32).collect(),
         average,
         minimum,
-        maximum: on_plane.iter().map(|&i| values[i]).fold(0.0, f64::max),
+        maximum,
         uniformity: if average > 0.0 { minimum / average } else { 0.0 },
         median,
         reflected: mean(&|i| reflected[i]) * scene.maintenance,

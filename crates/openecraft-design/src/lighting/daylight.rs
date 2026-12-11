@@ -15,25 +15,33 @@
 //! ([`from_sky`]). The glass, the frame and the
 //! dirt on the glass take their shares ([`Pane::passes`]): the light transmittance and
 //! the frame share of the window, typed ([`set_glazing`]), else from its part
-//! (`Light transmittance: 70 %`, `Frame share: 30 %`), else the usual values. The depth
-//! of the wall around a window and what stands outside are not seen: the sky is free.
-//! A window in a wall another room of the level lies behind sees no sky.
+//! (`Light transmittance: 70 %`, `Frame share: 30 %`), else the usual values. Its
+//! opening is as deep as the wall or the roof it is in ([`Window::depth`]): from a
+//! point beside it less of it is seen through. A window in a wall another room of the
+//! level lies behind sees no sky.
+//!
+//! **Outside** ([`super::outside`]) the buildings of the plot hide the sky and send
+//! back some light themselves, and the ground is darker where they shade it. Where
+//! something stands before a window, its cells are cut finer along the edges of it.
 //!
 //! **Reflected light** is that of the luminaires' calculation: the light of the sky
 //! lands on the surfaces of the room ([`first_light`], scaled so that what lands is what
 //! comes in through each window) and is passed on by [`super::indirect`].
 //!
-//! **What is asked for** ([`target`]): the daylight factor of the use of the room or a
-//! typed one, reached where at least [`SHARE`] of the working plane has it ([`meets`]).
+//! **What is asked for** ([`target`]): a typed daylight factor, else that of the use of
+//! the room – [`LEVEL`] at the illuminance outside that half of the daylight hours
+//! reach, where the plot states it – reached where at least [`SHARE`] of the working
+//! plane has it ([`meets`]).
 
 use super::grid::Grid;
 use super::indirect::{dot, factor, len, sub, Patch};
+use super::outside::{dome, room_at, Outside, Seen, BEHIND};
 use super::result::Calculation;
 use super::scene::{Scene, Window};
 use super::visibility::{sees, V3};
 use super::{use_of, RoomLighting};
 use crate::issue::{Issue, Severity};
-use crate::model::lighting::Glazing;
+use crate::model::lighting::{Daylight, Glazing};
 use crate::model::Project;
 use crate::panel::{self, roofs, EnclosureExt, Face, Opening};
 use crate::parts::Part;
@@ -50,6 +58,9 @@ pub const GROUND: f64 = 0.2;
 pub const PANE: f64 = 0.1;
 /// The share of the working plane that has to reach the daylight factor asked for.
 pub const SHARE: f64 = 0.5;
+/// The illuminance that share of the working plane is to have from daylight alone in
+/// half of the daylight hours of a year, lx.
+pub const LEVEL: f32 = 300.0;
 /// Largest side of a cell of a window, m: small enough for the shadow of a desk.
 const COARSE: f64 = 0.5;
 /// A cell is cut on while its side is more than this share of its distance, so that
@@ -57,10 +68,16 @@ const COARSE: f64 = 0.5;
 const NEAR: f64 = 0.35;
 const FINE: f64 = 0.02;
 const DEPTH: usize = 6;
+/// How often a cell is cut on where its parts see different things outside.
+const EDGES: usize = 4;
 /// How far a line of sight to a window ends in front of it, m.
 const NUDGE: f64 = 1e-4;
-/// How far behind the outside of a wall another room is looked for, mm.
-const BEHIND: f32 = 200.0;
+/// Bands of height the outside is cut into for what comes in through a window, and the
+/// places along each side of the window it is looked at from.
+const ENTERING: usize = 36;
+const PLACES: usize = 3;
+/// A roof window lies this far below the underside of its roof, mm.
+const RECESS: f32 = 5.0;
 const MM: f64 = 0.001;
 
 /// A sky: how bright it is in every direction, as a share of what it gives a plane
@@ -111,15 +128,28 @@ pub fn outside(sky: Sky, normal: V3) -> f64 {
 }
 
 /// What window `w` gives a small area at `p` that faces `n` (length 1), percent.
-fn through(scene: &Scene, sky: Sky, w: &Window, p: V3, n: V3) -> f64 {
+fn through(around: &Outside, w: &Window, p: V3, n: V3) -> f64 {
     // From behind the glass, or in its plane, nothing is seen of it.
-    if !w.open || w.passes <= 0.0 || dot(w.normal, sub(p, w.corners[0])) <= 1e-6 {
+    let before = dot(w.normal, sub(p, w.corners[0]));
+    if !w.open || w.passes <= 0.0 || before <= 1e-6 {
         return 0.0;
     }
     let (u, v) = (sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0]));
-    let cells = |side: V3| ((len(side) / COARSE).ceil() as usize).max(1);
-    let (nu, nv) = (cells(u), cells(v));
-    let mut rows: Vec<f64> = (0..=nv).map(|j| j as f64 / nv as f64).collect();
+    // Through a deep opening the point sees the part of the window that lies before
+    // the outer end of the opening: that end, drawn towards the foot of the point.
+    let (mut us, mut vs) = ([0.0, 1.0], [0.0, 1.0]);
+    if w.depth > 0.0 {
+        let near = before / (before + w.depth);
+        let foot = [dot(sub(p, w.corners[0]), u) / dot(u, u), dot(sub(p, w.corners[0]), v) / dot(v, v)];
+        let part = |f: f64| [(f * (1.0 - near)).max(0.0), (f + (1.0 - f) * near).min(1.0)];
+        (us, vs) = (part(foot[0]), part(foot[1]));
+        if us[1] - us[0] <= 1e-9 || vs[1] - vs[0] <= 1e-9 {
+            return 0.0;
+        }
+    }
+    let cells = |side: V3, part: [f64; 2]| ((len(side) * (part[1] - part[0]) / COARSE).ceil() as usize).max(1);
+    let (nu, nv) = (cells(u, us), cells(v, vs));
+    let mut rows: Vec<f64> = (0..=nv).map(|j| vs[0] + (vs[1] - vs[0]) * j as f64 / nv as f64).collect();
     // The sky ends at the height of the point, the ground begins: no cell of a window
     // in a wall lies across that line.
     if u[2].abs() < 1e-9 && v[2].abs() > 1e-9 {
@@ -131,48 +161,124 @@ fn through(scene: &Scene, sky: Sky, w: &Window, p: V3, n: V3) -> f64 {
     let at = |s: f64, t: f64| [0, 1, 2].map(|k| w.corners[0][k] + u[k] * s + v[k] * t);
     let mut sum = 0.0;
     for i in 0..nu {
-        let (s0, s1) = (i as f64 / nu as f64, (i + 1) as f64 / nu as f64);
+        let (s0, s1) = (us[0] + (us[1] - us[0]) * i as f64 / nu as f64, us[0] + (us[1] - us[0]) * (i + 1) as f64 / nu as f64);
         for t in rows.windows(2) {
-            sum += cell(scene, sky, w, p, n, [at(s0, t[0]), at(s1, t[0]), at(s1, t[1]), at(s0, t[1])], 0);
+            sum += cell(around, w, p, n, [at(s0, t[0]), at(s1, t[0]), at(s1, t[1]), at(s0, t[1])], 0, EDGES);
         }
     }
     sum * w.passes
 }
 
-/// What the piece `quad` of window `w` gives a small area at `p` facing `n`, before
-/// the glass takes its share.
-fn cell(scene: &Scene, sky: Sky, w: &Window, p: V3, n: V3, quad: [V3; 4], depth: usize) -> f64 {
-    let middle = [0, 1, 2].map(|k| (quad[0][k] + quad[1][k] + quad[2][k] + quad[3][k]) / 4.0);
-    let toward = sub(middle, p);
+/// What the line of sight from `p` through point `on` of window `w` ends at, and what
+/// comes back along it, as [`Sky::radiance`].
+fn along(around: &Outside, w: &Window, p: V3, on: V3) -> (Seen, f64) {
+    let toward = sub(on, p);
     let far = len(toward);
+    let inside = [0, 1, 2].map(|k| on[k] + w.normal[k] * NUDGE);
+    if far <= 0.0 || !sees(around.scene, p, inside) {
+        return (Seen::Nothing, 0.0);
+    }
+    let dir = toward.map(|k| k / far);
+    if around.free() {
+        return if dir[2] > 0.0 { (Seen::Sky, around.sky.radiance(dir[2])) } else { around.beyond(on, dir) };
+    }
+    // On from the outer end of the opening.
+    let out = w.depth / -dot(dir, w.normal).min(-1e-9);
+    around.beyond([0, 1, 2].map(|k| on[k] + dir[k] * out), dir)
+}
+
+fn quarters(quad: [V3; 4]) -> [[V3; 4]; 4] {
+    let between = |a: V3, b: V3| [0, 1, 2].map(|k| (a[k] + b[k]) / 2.0);
+    let [a, b, c, d] = quad;
+    let (ab, bc, cd, da) = (between(a, b), between(b, c), between(c, d), between(d, a));
+    let middle = between(ab, cd);
+    [[a, ab, middle, da], [ab, b, bc, middle], [middle, bc, c, cd], [da, middle, cd, d]]
+}
+
+fn middle(quad: &[V3; 4]) -> V3 {
+    [0, 1, 2].map(|k| (quad[0][k] + quad[1][k] + quad[2][k] + quad[3][k]) / 4.0)
+}
+
+/// What the piece `quad` of window `w` gives a small area at `p` facing `n`, before
+/// the glass takes its share. It may be cut on `edges` times more where its parts see
+/// different things outside.
+fn cell(around: &Outside, w: &Window, p: V3, n: V3, quad: [V3; 4], depth: usize, edges: usize) -> f64 {
+    let at = middle(&quad);
+    let far = len(sub(at, p));
     let side = len(sub(quad[1], quad[0])).max(len(sub(quad[3], quad[0])));
     if depth < DEPTH && side > FINE && side > NEAR * far {
-        let between = |a: V3, b: V3| [0, 1, 2].map(|k| (a[k] + b[k]) / 2.0);
-        let [a, b, c, d] = quad;
-        let (ab, bc, cd, da) = (between(a, b), between(b, c), between(c, d), between(d, a));
-        return [[a, ab, middle, da], [ab, b, bc, middle], [middle, bc, c, cd], [da, middle, cd, d]].into_iter().map(|q| cell(scene, sky, w, p, n, q, depth + 1)).sum();
+        return quarters(quad).into_iter().map(|q| cell(around, w, p, n, q, depth + 1, edges)).sum();
     }
     let share = factor(p, n, &quad);
-    let inside = [0, 1, 2].map(|k| middle[k] + w.normal[k] * NUDGE);
-    if share > 0.0 && far > 0.0 && sees(scene, p, inside) { share * sky.radiance(toward[2] / far) } else { 0.0 }
+    if share <= 0.0 {
+        return 0.0;
+    }
+    let (what, shine) = along(around, w, p, at);
+    if around.free() {
+        return share * shine;
+    }
+    // Something stands outside: where a corner of the cell sees something else than
+    // its middle, an edge crosses it. The sky and the ground part at the horizon,
+    // which the rows of the window follow.
+    let kind = |s: Seen| if s == Seen::Ground { Seen::Sky } else { s };
+    let corners = quad.map(|c| along(around, w, p, c));
+    if corners.iter().all(|c| kind(c.0) == kind(what)) {
+        share * shine
+    } else if edges == 0 {
+        share * (shine + corners.iter().map(|c| c.1).sum::<f64>()) / 5.0
+    } else {
+        quarters(quad).into_iter().map(|q| cell(around, w, p, n, q, depth, edges - 1)).sum()
+    }
 }
 
 /// What the sky gives a small area at `p` that faces `n` (length 1) through the windows
 /// of the scene, in percent of a plane under the open sky.
 pub fn from_sky(scene: &Scene, sky: Sky, p: V3, n: V3) -> f64 {
-    scene.windows.iter().map(|w| through(scene, sky, w, p, n)).sum()
+    let around = Outside::new(scene, sky);
+    scene.windows.iter().map(|w| through(&around, w, p, n)).sum()
+}
+
+/// What comes in through window `w`: the light on its opening from outside, less what
+/// the walls of the opening stop and what the glass takes, in percent of a plane under
+/// the open sky times its area, m².
+pub fn entering(around: &Outside, w: &Window) -> f64 {
+    if !w.open || w.passes <= 0.0 {
+        return 0.0;
+    }
+    let (u, v) = (sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0]));
+    let out = w.normal.map(|k| -k);
+    let (mut got, mut free) = (0.0, 0.0);
+    for i in 0..PLACES * PLACES {
+        let (s, t) = (((i % PLACES) as f64 + 0.5) / PLACES as f64, ((i / PLACES) as f64 + 0.5) / PLACES as f64);
+        let from = [0, 1, 2].map(|k| w.corners[0][k] + u[k] * s + v[k] * t);
+        dome(out, ENTERING, |d, share| {
+            free += share * around.sky.radiance(d[2]);
+            // The line leaves the opening at its outer end, or ends at its wall.
+            let far = w.depth / dot(d, out).max(1e-9);
+            let end = [0, 1, 2].map(|k| from[k] + d[k] * far);
+            let on = sub(end, w.corners[0]);
+            let (a, b) = (dot(on, u) / dot(u, u), dot(on, v) / dot(v, v));
+            if (0.0..=1.0).contains(&a) && (0.0..=1.0).contains(&b) {
+                got += share * around.beyond(end, d).1;
+            }
+        });
+    }
+    let area = len(super::indirect::cross(u, v));
+    // Where nothing hides the sky and the opening has no depth it is all of it.
+    if free > 0.0 { outside(around.sky, out) * got / free * area * w.passes } else { 0.0 }
 }
 
 /// The light of the sky at the points of the grid, on a plane seen from above, percent;
 /// 0 at the points that are no part of the working plane.
 pub fn direct(scene: &Scene, sky: Sky, grid: &Grid) -> Vec<f64> {
+    let around = Outside::new(scene, sky);
     let points: Vec<usize> = (0..grid.inside.len()).collect();
     crate::parallel::par_map(&points, |&i| {
         if !grid.inside[i] {
             return 0.0;
         }
         let q = grid.point(i);
-        from_sky(scene, sky, [q[0], q[1], scene.plane], [0.0, 0.0, 1.0])
+        scene.windows.iter().map(|w| through(&around, w, [q[0], q[1], scene.plane], [0.0, 0.0, 1.0])).sum()
     })
 }
 
@@ -180,6 +286,7 @@ pub fn direct(scene: &Scene, sky: Sky, grid: &Grid) -> Vec<f64> {
 /// places of the patch, scaled so that the patches get what comes in through that
 /// window. All of it lands: the room is closed.
 pub fn first_light(scene: &Scene, sky: Sky, patches: &[Patch]) -> Vec<f64> {
+    let around = Outside::new(scene, sky);
     let all: Vec<usize> = (0..patches.len()).collect();
     let mut received = vec![0.0; patches.len()];
     for w in scene.windows.iter().filter(|w| w.open && w.passes > 0.0) {
@@ -190,12 +297,11 @@ pub fn first_light(scene: &Scene, sky: Sky, patches: &[Patch]) -> Vec<f64> {
                 .into_iter()
                 .map(|(s, t)| {
                     let at = [0, 1, 2].map(|k| p.centre[k] + s * along[k] + t * up[k] + p.normal[k] * NUDGE);
-                    through(scene, sky, w, at, p.normal) / 4.0
+                    through(&around, w, at, p.normal) / 4.0
                 })
                 .sum::<f64>()
         });
-        let area = len(super::indirect::cross(sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0])));
-        let entering = outside(sky, w.normal.map(|k| -k)) * area * w.passes;
+        let entering = entering(&around, w);
         let landed: f64 = of_one.iter().zip(patches).map(|(e, p)| e * p.area).sum();
         if landed > 0.0 {
             of_one.iter_mut().for_each(|e| *e *= entering / landed);
@@ -225,6 +331,9 @@ pub struct Pane {
     /// direction into the room.
     pub corners: [V3; 4],
     pub normal: V3,
+    /// How deep its opening is: the thickness of the outer walls of the room, or of
+    /// the roof it is in, mm.
+    pub depth: f32,
 }
 
 impl Pane {
@@ -272,13 +381,7 @@ pub fn panes(prj: &Project, ri: usize) -> Vec<Pane> {
         // Another room of the level behind the wall: a window into it, not to the sky.
         let middle = it.x + it.w / 2.0;
         let behind = [s[0] + r[0] * middle - wall.normal[0] * (e.wall() + BEHIND), s[1] + r[1] * middle - wall.normal[1] * (e.wall() + BEHIND)];
-        let plant = pose.apply([behind[0], 0.0, behind[1]]);
-        let open = !prj.layout.enclosures.iter().enumerate().any(|(k, o)| {
-            k != ri && o.is_room() && o.level == e.level && poses.get(k).is_some_and(|p| {
-                let q = p.local(plant);
-                super::grid::inside(&panel::outline(o).into_iter().map(|c| [f64::from(c[0]), f64::from(c[1])]).collect::<Vec<_>>(), [f64::from(q[0]), f64::from(q[2])])
-            })
-        });
+        let open = !room_at(&prj.layout, &poses, ri, pose.apply([behind[0], 0.0, behind[1]]));
         let typed = e.glazings.iter().find(|g| g.item == it.id).map_or([None; 2], |g| [g.transmittance, g.frame]);
         let (transmittance, frame, typed) = glazing(prj, typed, &it.part);
         out.push(Pane {
@@ -291,11 +394,13 @@ pub fn panes(prj: &Project, ri: usize) -> Vec<Pane> {
             open,
             corners: [at(it.x, sill), at(it.x + it.w, sill), at(it.x + it.w, sill + it.h), at(it.x, sill + it.h)],
             normal: [f64::from(wall.normal[0]), f64::from(wall.normal[1]), 0.0],
+            depth: e.lighting.reveal.max(0.0),
         });
     }
     let roofs_of = panel::buildings::building_of(&prj.layout, ri).map(|bi| &prj.layout.buildings[bi].roofs);
     for (roof, window, quad) in roofs::room_windows(prj, &poses, ri) {
-        let Some(w) = roofs_of.and_then(|r| r.get(roof)).and_then(|r| r.windows.get(window)) else { continue };
+        let Some(over) = roofs_of.and_then(|r| r.get(roof)) else { continue };
+        let Some(w) = over.windows.get(window) else { continue };
         let corners = quad.map(|q| [f64::from(q[0]) * MM, f64::from(q[2]) * MM, f64::from(q[1]) * MM]);
         let across = super::indirect::cross(sub(corners[1], corners[0]), sub(corners[3], corners[0]));
         let size = len(across);
@@ -305,7 +410,7 @@ pub fn panes(prj: &Project, ri: usize) -> Vec<Pane> {
         // Into the room is down.
         let normal = across.map(|k| if across[2] > 0.0 { -k / size } else { k / size });
         let (transmittance, frame, typed) = glazing(prj, [w.transmittance, w.frame], &w.part);
-        out.push(Pane { id: w.id, wall: 0, size: [w.width, w.length], transmittance, frame, typed, open: true, corners, normal });
+        out.push(Pane { id: w.id, wall: 0, size: [w.width, w.length], transmittance, frame, typed, open: true, corners, normal, depth: over.thickness.max(0.0) + RECESS });
     }
     out
 }
@@ -313,7 +418,7 @@ pub fn panes(prj: &Project, ri: usize) -> Vec<Pane> {
 /// The windows of room `ri` for a scene.
 pub fn windows(prj: &Project, ri: usize) -> Vec<Window> {
     let dirt = prj.layout.enclosures.get(ri).map_or(1.0, |e| e.lighting.glass_dirt);
-    panes(prj, ri).into_iter().map(|p| Window { id: p.id, corners: p.corners, normal: p.normal, passes: p.passes(dirt), open: p.open }).collect()
+    panes(prj, ri).into_iter().map(|p| Window { id: p.id, corners: p.corners, normal: p.normal, passes: p.passes(dirt), open: p.open, depth: f64::from(p.depth) * MM }).collect()
 }
 
 /// Types the light transmittance of the glass (above 0 to 1) and the share that is
@@ -347,15 +452,42 @@ pub fn set_glazing(prj: &mut Project, id: u64, transmittance: Option<f32>, frame
     Ok(())
 }
 
+/// The daylight factor that gives [`LEVEL`] at the illuminance outside that half of
+/// the daylight hours of a year reach on the plot, percent; `None`: the plot does not
+/// state it.
+pub fn of_place(day: &Daylight) -> Option<f32> {
+    (day.median > 0.0).then(|| (100.0 * LEVEL / day.median).min(100.0))
+}
+
 /// The daylight factor half of the working plane of a room has to reach, percent: its
-/// typed one, else that of its use; 0: none is asked for.
-pub fn target(l: &RoomLighting) -> f32 {
-    if l.daylight > 0.0 { l.daylight } else { use_of(&l.usage).map_or(0.0, |u| u.daylight) }
+/// typed one, else, where its use asks for daylight, that of the place ([`of_place`])
+/// or that of the use; 0: none is asked for.
+pub fn target(day: &Daylight, l: &RoomLighting) -> f32 {
+    if l.daylight > 0.0 {
+        return l.daylight;
+    }
+    let of_use = use_of(&l.usage).map_or(0.0, |u| u.daylight);
+    if of_use > 0.0 { of_place(day).unwrap_or(of_use) } else { 0.0 }
 }
 
 /// The rooms a daylight factor is asked of.
 pub fn rooms(prj: &Project) -> Vec<usize> {
-    prj.layout.enclosures.iter().enumerate().filter(|(_, e)| e.is_room() && target(&e.lighting) > 0.0).map(|(ri, _)| ri).collect()
+    prj.layout.enclosures.iter().enumerate().filter(|(_, e)| e.is_room() && target(&prj.layout.daylight, &e.lighting) > 0.0).map(|(ri, _)| ri).collect()
+}
+
+/// Types the illuminance outside the rooms are shown at beside their luminaires
+/// (above 0) and the illuminance half of the daylight hours of a year reach on the
+/// plot (0: not known), lx; `None` keeps a value.
+pub fn set_daylight(prj: &mut Project, outside: Option<f32>, median: Option<f32>) -> Result<(), String> {
+    if outside.is_some_and(|v| !(v > 0.0 && v.is_finite())) {
+        return Err(tr("The illuminance outside is above 0").to_string());
+    }
+    if median.is_some_and(|v| !(v >= 0.0 && v.is_finite())) {
+        return Err(tr("The median illuminance outside is 0 or above").to_string());
+    }
+    let day = &mut prj.layout.daylight;
+    (day.outside, day.median) = (outside.unwrap_or(day.outside), median.unwrap_or(day.median));
+    Ok(())
 }
 
 /// The daylight factors of room `ri` under the overcast sky; `None` if it is no room.

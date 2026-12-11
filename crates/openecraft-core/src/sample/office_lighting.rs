@@ -31,6 +31,10 @@ const PANEL_POWER: f32 = 30.0;
 pub(super) const PANEL_BEAM: f32 = 2.0;
 /// Width and height of a window of the office, mm: bands of glass from the sill up.
 const WINDOW: (f32, f32) = (2400.0, 1700.0);
+/// The illuminance under the open sky that half of the daylight hours of a year reach
+/// where the building stands, lx: the rooms ask for the daylight factor that gives
+/// 300 lx at it, 2.2 %.
+pub(super) const MEDIAN_OUTSIDE: f32 = 13_900.0;
 /// How far in front of the middle of a desk its observer sits, mm.
 pub(super) const SEAT: f32 = 700.0;
 /// Luminous flux of the emergency units, lm: of a panel of the office and of a
@@ -117,12 +121,15 @@ pub(super) fn project() -> Project {
         }
     }
     // Walls: 0 rear, 1 right, 2 front, 3 left. Windows in the outer walls of the
-    // offices, their doors to the corridor, the entrance at the corridor's end.
+    // offices (the office has one in its side wall too: its walls are 300 mm thick and
+    // hide part of the sky), their doors to the corridor, the entrance at the corridor's end.
+    prj.layout.daylight.median = MEDIAN_OUTSIDE;
     let room = |prj: &Project, name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).expect("office lighting");
     let (office, corridor, meeting) = (room(&prj, "+OF1"), room(&prj, "+CO1"), room(&prj, "+MR1"));
     for x in [600.0, 3300.0, 6000.0] {
         panel::add_opening(&mut prj, office, Opening::Window, Face::Wall(0), Some(x), Some(WINDOW), None).expect("office lighting");
     }
+    panel::add_opening(&mut prj, office, Opening::Window, Face::Wall(3), Some(1800.0), Some(WINDOW), None).expect("office lighting");
     panel::add_opening(&mut prj, office, Opening::Door, Face::Wall(2), Some(1500.0), None, None).expect("office lighting");
     panel::add_opening(&mut prj, corridor, Opening::Door, Face::Wall(1), None, None, None).expect("office lighting");
     panel::add_opening(&mut prj, meeting, Opening::Door, Face::Wall(0), Some(1500.0), None, None).expect("office lighting");

@@ -12,6 +12,7 @@ use super::glare;
 use super::result::TaskResult;
 use super::{glare_limit, luminaires, target, use_of, Calculation, RoomLighting, Source, Target};
 use crate::installation;
+use crate::model::lighting::Daylight;
 use crate::model::Project;
 use crate::panel::{self, Enclosure};
 use crate::table::Table;
@@ -173,13 +174,19 @@ pub struct DaylightRow {
 }
 
 /// The row of room `e`, `c` its result by day and `windows` how many of its windows
-/// look at the sky.
-pub fn daylight_row(e: &Enclosure, c: &Calculation, windows: usize) -> DaylightRow {
-    let asked = daylight::target(&e.lighting);
+/// look at the sky; `day` is the daylight of the plot.
+pub fn daylight_row(day: &Daylight, e: &Enclosure, c: &Calculation, windows: usize) -> DaylightRow {
+    let asked = daylight::target(day, &e.lighting);
+    // What the place asks for says what it stands for.
+    let required = if e.lighting.daylight <= 0.0 && daylight::of_place(day).is_some() {
+        tr_fmt!("{} % on half of the working plane: {} lx at {} lx outside", daylight::written(f64::from(asked)), format!("{:.0}", daylight::LEVEL), format!("{:.0}", day.median))
+    } else {
+        tr_fmt!("{} % on half of the working plane", daylight::written(f64::from(asked)))
+    };
     DaylightRow {
         name: e.name.clone(),
         kind: tr("Daylight factor").to_string(),
-        required: tr_fmt!("{} % on half of the working plane", daylight::written(f64::from(asked))),
+        required,
         average: daylight::written(c.average),
         median: daylight::written(c.median),
         smallest: daylight::written(c.minimum),
@@ -194,7 +201,7 @@ pub fn daylight_rows(prj: &Project) -> Vec<DaylightRow> {
         .into_iter()
         .filter_map(|ri| {
             let windows = daylight::panes(prj, ri).iter().filter(|p| p.open).count();
-            daylight::calculate(prj, ri).map(|c| daylight_row(&prj.layout.enclosures[ri], &c, windows))
+            daylight::calculate(prj, ri).map(|c| daylight_row(&prj.layout.daylight, &prj.layout.enclosures[ri], &c, windows))
         })
         .collect()
 }
@@ -202,10 +209,10 @@ pub fn daylight_rows(prj: &Project) -> Vec<DaylightRow> {
 /// What the sheet of room `ri` says of its daylight; nothing where no daylight factor
 /// is asked for.
 pub fn daylight_notes(prj: &Project, ri: usize) -> Vec<String> {
-    let Some(e) = prj.layout.enclosures.get(ri).filter(|e| e.is_room() && daylight::target(&e.lighting) > 0.0) else { return Vec::new() };
+    let Some(e) = prj.layout.enclosures.get(ri).filter(|e| e.is_room() && daylight::target(&prj.layout.daylight, &e.lighting) > 0.0) else { return Vec::new() };
     let windows = daylight::panes(prj, ri).iter().filter(|p| p.open).count();
     let Some(c) = daylight::calculate(prj, ri) else { return Vec::new() };
-    let row = daylight_row(e, &c, windows);
+    let row = daylight_row(&prj.layout.daylight, e, &c, windows);
     if windows == 0 {
         return vec![tr_fmt!("Daylight: the room has no window to the sky, asked for {}", row.required)];
     }

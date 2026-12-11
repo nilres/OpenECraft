@@ -431,7 +431,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (UGR), `add_escape_route` un chemin d'évacuation, que `calculate_emergency_lighting`
   calcule avec le reste de l'éclairage de secours, `calculate_daylight` le facteur de
   lumière du jour des salles à travers leurs fenêtres, dont `set_glazing` définit le
-  vitrage ; `report --kind lighting` liste les salles et
+  vitrage, `calculate_with_daylight` les salles avec leurs luminaires et la lumière du
+  jour ensemble pour l'éclairement extérieur que `set_daylight` définit ;
+  `report --kind lighting` liste les salles et
   `export --format lighting_report_pdf` écrit une page par salle avec la carte ;
   `export --format lighting_stf` et `--format lighting_ifc` écrivent les salles et
   leurs luminaires pour DIALux et Relux ([calcul d'éclairage](features/lighting.md)).

@@ -42,6 +42,8 @@ pub struct RoomLighting {
     pub daylight: f32,
     /// What dirt on the glass of its windows leaves of the daylight, above 0 to 1.
     pub glass_dirt: f32,
+    /// How thick its outer walls are, mm: the openings of its windows are as deep.
+    pub reveal: f32,
 }
 
 fn is_zero(v: &f32) -> bool {
@@ -50,7 +52,7 @@ fn is_zero(v: &f32) -> bool {
 
 impl Default for RoomLighting {
     fn default() -> Self {
-        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0, open_area: false, daylight: 0.0, glass_dirt: 0.9 }
+        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0, open_area: false, daylight: 0.0, glass_dirt: 0.9, reveal: 300.0 }
     }
 }
 
@@ -172,6 +174,31 @@ pub struct EscapeRoute {
 impl Default for EscapeRoute {
     fn default() -> Self {
         EscapeRoute { id: 0, name: String::new(), points: Vec::new(), width: 1000.0 }
+    }
+}
+
+/// The daylight of the plot as the lighting calculation is told it.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Daylight {
+    /// The illuminance under the open, overcast sky the rooms are shown at when their
+    /// luminaires and the daylight shine together, lx.
+    pub outside: f32,
+    /// The illuminance of the sky that half of the daylight hours of a year reach at
+    /// the place, lx; 0: not known. The daylight factor a room asks for follows it.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub median: f32,
+}
+
+impl Default for Daylight {
+    fn default() -> Self {
+        Daylight { outside: 10_000.0, median: 0.0 }
+    }
+}
+
+impl Daylight {
+    pub fn is_default(&self) -> bool {
+        *self == Daylight::default()
     }
 }
 

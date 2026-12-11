@@ -44,7 +44,7 @@ pub const DAYLIGHT: [f64; 12] = [0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.5, 10
 /// The limits between the bands of the map of a scene.
 pub fn limits(kind: Kind) -> &'static [f64; 12] {
     match kind {
-        Kind::Normal => &LEVELS,
+        Kind::Normal | Kind::WithDaylight => &LEVELS,
         Kind::Emergency => &EMERGENCY,
         Kind::Daylight => &DAYLIGHT,
     }

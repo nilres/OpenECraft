@@ -272,6 +272,9 @@ pub fn summary(c: &Calculation) -> String {
             ratio => tr_fmt!("Emergency operation: {} lx at the darkest point, {}", emergency::written(c.minimum), emergency::written_ratio(ratio)),
         };
     }
+    if c.kind == SceneKind::WithDaylight {
+        return tr_fmt!("{} lx with daylight, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity));
+    }
     match c.glare.as_ref().and_then(|g| g.ugr()) {
         Some(ugr) => tr_fmt!("{} lx, uniformity {}, UGR {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity), glare::written(ugr)),
         None => tr_fmt!("{} lx, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity)),

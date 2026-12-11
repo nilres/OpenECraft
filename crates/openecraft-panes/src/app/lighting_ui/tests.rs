@@ -549,3 +549,56 @@ fn the_panes_show_the_rooms_by_day_and_set_the_glass_of_their_windows() {
     // Nothing waits for Calculate: the rooms by day are calculated with the others.
     assert!(st.results.running() + st.emergency.running() + st.daylight.running() == 0 && st.calculating());
 }
+
+#[test]
+fn the_panes_show_both_lights_and_set_the_daylight_of_the_plot() {
+    let (mut s, id, _) = floor_session();
+    let (ctx, plugins) = (egui::Context::default(), plugins());
+    let mut st = LightingPanes::default();
+    run(&mut s, &plugins, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    settle(&ctx, &mut s, &mut st, id);
+    // The usual light alone: no room is calculated by day, nothing is added up.
+    assert!(st.daylight.get(id).is_none() && st.both.get(id).is_none());
+    let night = st.results.get(id).unwrap().result;
+    // With the daylight: every room is calculated by day too and shown as the sum.
+    st.toggle_scene(SceneKind::WithDaylight);
+    assert_eq!(st.view.show.scene, SceneKind::WithDaylight);
+    settle_daylight(&ctx, &mut s, &mut st, id);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    let prj: &Project = &s.prj;
+    let day = st.daylight.get(id).unwrap().result;
+    let shown = shown_rooms(prj, &st);
+    let both = &shown[0].1;
+    assert!(both.current && both.result.kind == SceneKind::WithDaylight && day.average > 0.5, "{} %", day.average);
+    assert!((both.result.average - (night.average + 100.0 * day.average)).abs() < 1e-6 * both.result.average, "{} lx", both.result.average);
+    let before = both.result.average;
+
+    // Nothing picked: the data pane has the daylight of the plot and asks for nothing.
+    st.view.picked = None;
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(s.history.rev == rev && st.edit.is_none());
+    // What is typed there is written once the pointer is free; the sum follows without
+    // a room being calculated again.
+    st.edit = Some(Edit::Daylight(Daylight { outside: 5000.0, median: 15_000.0 }));
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    let prj: &Project = &s.prj;
+    assert!(st.edit.is_none() && prj.layout.daylight == Daylight { outside: 5000.0, median: 15_000.0 });
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(st.results.running() + st.daylight.running() == 0);
+    let dimmer = st.both.get(id).unwrap();
+    assert!(dimmer.current && (dimmer.result.average - (night.average + 50.0 * day.average)).abs() < 1e-6 * before && dimmer.result.average < before);
+    s.undo();
+    let prj: &Project = &s.prj;
+    assert_eq!(prj.layout.daylight, Daylight::default());
+
+    // The room says how thick its outer walls are.
+    let (now, mut l) = (RoomLighting::default(), RoomLighting::default());
+    l.reveal = 240.0;
+    assert_eq!(room_args("+R1", &now, &l), json!({ "room": "+R1", "wall_thickness": 240.0 }));
+    // Back to the usual light: the sums are let go.
+    st.toggle_scene(SceneKind::WithDaylight);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    let prj: &Project = &s.prj;
+    assert!(st.view.show.scene == SceneKind::Normal && st.both.get(id).is_none() && shown_rooms(prj, &st)[0].1.result.kind == SceneKind::Normal);
+}

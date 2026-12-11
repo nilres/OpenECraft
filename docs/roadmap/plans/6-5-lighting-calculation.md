@@ -589,7 +589,8 @@ the observers on its plan and notes for a rating above the limit, assumed seats 
 has an observer at every desk of the office; its panels got a beam that falls with the square of the cosine
 (a cover of prisms) instead of a matt cover, which brings the office from UGR 21 to 15.7 at the desks and
 lets the meeting room do with 2 × 2 panels (UGR 15.4 at assumed seats; the corridor 23.0 of 28). With the dark
-panes of the larger windows of commit 14 the ratings are 16.2 and 16.0.
+panes of the larger windows of commit 14 the ratings are 16.2 and 16.0, with the window in the side wall of
+the office of commit 15 16.3 and 16.0.
 
 **Differs from the plan.**
 - The range the rating is made for is checked per luminaire by its luminous area, 0.005 to 1.5 m² (the range
@@ -740,6 +741,52 @@ The other buildings of the plot and the own roof as what hides and reflects the 
 daylight" at a typed illuminance outside; in the results, per room, the daylight factor against a target derived
 from a typed median illuminance outside (from commit 18 on taken from the weather file when there is one). Tests:
 a wall in front of a window against the closed form, the sum of both scenes, a room without windows has zero.
+
+**As built.** `lighting::outside` holds what stands around a room by day. `surroundings` makes faces
+(`scene::Shade`: corners, the normal they look along, a reflectance of 0.3) of the plot in the room's own
+coordinates: the outer walls of every room (none where another room of the level lies behind it, the fronts
+of rooms in a row reaching over the wall between them, up to the ceiling a roof cuts), the tops of the rooms
+nothing stands on and the faces of the roofs with their overhangs, the room's own building included; and the
+height of the ground below the floor. `Outside` gives every face the light at its middle, from the sky and
+the ground it sees, and the ground a map of cells of 2 m within 20 m with what the faces leave it of the
+sky and send back to it; both are scaled so that a face and a ground nothing shades have their closed forms.
+A line of sight through a window ends at the sky, at a face or on the ground (`Outside::beyond`). Only the
+faces a window can look at are kept, so a room nothing stands before is calculated as in commit 14.
+
+The opening of a window is deep (`scene::Window.depth`): as deep as the outer walls of its room are thick
+(`RoomLighting.reveal`, 300 mm; the walls of a room are drawn 10 mm thin, so the thickness is an input of
+its own), a roof window as deep as its roof. A point sees the part of the window that lies before the outer
+end of the opening, cut exactly; the reveals are dark. Where a cell of the window sees something else at a
+corner than at its middle, it is cut in four, up to four times, so the edge of a building is followed. What
+comes in through a window (`daylight::entering`) is summed over the directions at places of the opening, and
+the first light of the surfaces is scaled to it as before.
+
+The plot has its daylight (`Layout.daylight`: `outside`, the illuminance under the open, overcast sky the
+rooms are shown at with their luminaires, 10 000 lx; `median`, what half of the daylight hours of a year
+reach). With a median, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at
+it (`daylight::of_place`, `daylight::target`); the report says so with the target ("2.2 % on half of the
+working plane: 300 lx at 13900 lx outside"). The scene *With daylight* (`Kind::WithDaylight`, lx, the scale
+of the artificial light) is no calculation of its own: `result::with_daylight` adds the daylight factors of a
+room, taken at the illuminance outside, to its result under the luminaires, point by point and patch by
+patch. `Both` of the session keeps the sums and makes one anew when a result or the illuminance outside
+changes; *Lighting › With daylight* shows them. *Lighting data* has the thickness of the outer walls among
+the inputs of a room and, with nothing picked, the daylight of the plot. Commands: `set_daylight`,
+`calculate_with_daylight`, `wall_thickness` of `set_room_lighting`; `calculate_daylight` says where the
+target comes from (`required_by`) and whether something stands before the windows (`shaded`). The example
+has 13 900 lx as its median (2.2 %); its office got a window in its side wall, since 300 mm of wall take a
+fifth of the daylight: half of the working planes has 3.1 % and 2.5 %.
+
+**Differs from the plan.**
+- The thickness of the walls was not in the plan of this commit; without it a wall before a window would
+  have been the only thing that hides the sky, and the daylight factors of commit 14 were too high.
+- The scene with both lights has no glare rating and no values of the task areas: those are of the
+  luminaires alone.
+- The results list no row for the scene with both lights; `calculate_with_daylight` gives its figures.
+
+**Not in this commit.** Trees, buildings beyond the plot and the land around it. The faces outside reflect
+0.3 whatever they are made of, and light is reflected between them once only (a face takes what the faces it
+sees would have unshaded). The reveals of a window send no light on. The median illuminance outside is typed;
+commit 18 takes it from the weather file. The 16 further languages wait for the last stage.
 
 ### Stage 3: sun, skies, a year of weather, glare from windows, blinds
 

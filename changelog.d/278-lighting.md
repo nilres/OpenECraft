@@ -121,3 +121,17 @@
   `calculate_daylight`, `set_glazing`, `set_room_lighting --daylight_factor` and
   `--glass_dirt`. The example *Office lighting* got bands of windows that give its
   office and its meeting room their daylight.
+- **Lighting, daylight from outside in:** by day the buildings of the plot stand around
+  a room: the outer walls and tops of the other rooms and the roofs with their
+  overhangs hide the sky, send back part of their light and shade the ground. The
+  opening of a window is as deep as the outer walls of its room are thick (*Outer
+  walls* in *Lighting data*, 300 mm, `set_room_lighting --wall_thickness`; a roof window
+  as deep as its roof), which hides part of the sky from the points beside it: the
+  daylight factors are lower than before. With nothing picked, *Lighting data* holds
+  the daylight of the plot. With its *Median illuminance outside* – what half of the
+  daylight hours of a year reach at the place – a room whose use asks for daylight asks
+  for the daylight factor that gives 300 lx at it. *Lighting › With daylight* shows the
+  rooms with their luminaires and the daylight together at the *Illuminance outside* of
+  the plot (10 000 lx under an overcast sky). From the command line: `set_daylight`,
+  `calculate_with_daylight`. The office of the example *Office lighting* got a window
+  in its side wall and the example a median illuminance outside of 13 900 lx.

@@ -33,7 +33,8 @@ wird ein zweites Mal gezeichnet.
   Augen der Beobachter eines Raums oder an angenommenen Sitzplätzen
   ([Blendung](#blendung)).
 - **Tageslicht**: eine eigene Szene, der Tageslichtquotient: was ein bedeckter Himmel
-  der Nutzebene durch die Fenster gibt, die Leuchten aus.
+  der Nutzebene durch die Fenster gibt, die Leuchten aus; und die Räume mit ihren
+  Leuchten und dem Tageslicht zusammen.
 - **Ergebnis**: der Wartungswert der Beleuchtungsstärke im Mittel, am dunkelsten und
   am hellsten Punkt, die Gleichmäßigkeit (dunkelster Punkt durch Mittel), die
   Beleuchtungsstärke der Wände und der Decke, der Lichtstrom, die Leistung und die
@@ -203,6 +204,14 @@ in die die Fenster zeigen.
   verschatten die Fenster.
 - Glas reflektiert weniger als die Wand, in der es liegt, bei Tag und unter den
   Leuchten.
+- Die Öffnung eines Fensters ist so tief, wie die Außenwände seines Raums dick sind,
+  300 mm ohne Angabe (*Außenwände* unter den Eingaben des Raums); ein Dachfenster liegt
+  so tief, wie sein Dach dick ist. Eine tiefe Öffnung verdeckt den Punkten neben ihr
+  einen Teil des Himmels.
+- Die Gebäude des Grundstücks stehen um den Raum: die Außenwände und die Oberseiten der
+  anderen Räume und die Dächer mit ihren Überständen, auch die des eigenen Gebäudes.
+  Sie verdecken den Himmel und werfen 0,3 des Lichts zurück, das sie bekommen, und der
+  Boden an ihrem Fuß ist dunkler.
 
 | Ein Fenster lässt durch | Woher |
 | --- | --- |
@@ -216,13 +225,25 @@ Ein Raum fordert den Tageslichtquotienten seiner Nutzung – 2 %, wo gearbeitet 
 ihn, wenn die Hälfte der Nutzebene ihn erreicht: es zählt der Median, nicht das
 Mittel, das ein heller Streifen an den Fenstern anhebt.
 
-Die Wand, in der ein Fenster sitzt, hat in der Berechnung keine Dicke, und draußen
-steht nichts: Nachbargebäude und Bäume verschatten nicht. Die geforderten Werte sind
-üblicherweise veröffentlichte. Das Ergebnis ist eine Planungshilfe, kein Nachweis
-nach einer Norm.
+Das Grundstück kann angeben, was der Himmel an seinem Ort gibt: den *Median der
+Beleuchtungsstärke im Freien*, die Beleuchtungsstärke unter offenem Himmel, die die
+Hälfte der Tageslichtstunden eines Jahres erreicht, aus den Klimadaten des Orts. Ein
+Raum, dessen Nutzung Tageslicht verlangt, fordert dann den Tageslichtquotienten, der
+bei ihr 300 lx ergibt – 2,2 % bei 13 900 lx –, und ein für den Raum eingetragener
+Tageslichtquotient bleibt.
+
+Bäume, die Gebäude außerhalb des Grundstücks und das Gelände um es herum sind nicht
+Teil der Berechnung. Die geforderten Werte sind üblicherweise veröffentlichte. Das
+Ergebnis ist eine Planungshilfe, kein Nachweis nach einer Norm.
 
 *Beleuchtung › Tageslichtquotient* zeigt die Räume bei Tag, auf einer eigenen Skala
 von 0.2 bis 20 %.
+
+*Beleuchtung › Mit Tageslicht* zeigt die Räume mit ihren Leuchten und dem Tageslicht
+zusammen: die Beleuchtungsstärke der Leuchten und, an jedem Punkt, seinen
+Tageslichtquotienten von der *Beleuchtungsstärke im Freien* des Grundstücks, 10 000 lx
+unter bedecktem Himmel ohne Angabe. Die Blendungsbewertung und die Bereiche der
+Sehaufgabe bleiben die der Leuchten allein und werden in dieser Szene nicht gezeigt.
 
 ## Der Arbeitsbereich Beleuchtung
 
@@ -249,7 +270,9 @@ Registerkarte ([Benutzeroberfläche](../user-interface.md)).
   Arbeitsplätze mit besonderer Gefährdung unter den Räumen.
 - *Beleuchtungsdaten* listet die Fenster des gewählten Raums mit ihrem Glas und ihrem
   Rahmen; *Beleuchtungsergebnisse* listet den Tageslichtquotienten der Räume, die
-  einen fordern, unter der Notbeleuchtung.
+  einen fordern, unter der Notbeleuchtung. Ist nichts gewählt, enthält
+  *Beleuchtungsdaten* das Tageslicht des Grundstücks: die *Beleuchtungsstärke im
+  Freien* und den *Median der Beleuchtungsstärke im Freien*.
 
 Die Räume werden im Hintergrund berechnet, sobald sie sich ändern.
 
@@ -347,6 +370,8 @@ openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 15
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
+openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -379,8 +404,12 @@ Räume mit ihrem Licht im Notbetrieb.
 `calculate_daylight` liefert den Tageslichtquotienten eines Raums oder aller Räume mit
 seinen Fenstern, mit `--points` an jedem Punkt des Rasters; `set_glazing` legt das
 Glas und den Rahmen eines Fensters über die Id fest, die `list_lighting` zeigt, und
-`set_room_lighting` mit `--daylight_factor` und `--glass_dirt`, was der Raum fordert,
-und die Verschmutzung seines Glases.
+`set_room_lighting` mit `--daylight_factor`, `--glass_dirt` und `--wall_thickness`, was
+der Raum fordert, die Verschmutzung seines Glases und wie dick seine Außenwände sind.
+`set_daylight` legt die Beleuchtungsstärke im Freien und den Median der
+Beleuchtungsstärke im Freien des Grundstücks fest, und `calculate_with_daylight`
+liefert die Räume mit ihren Leuchten und dem Tageslicht zusammen, mit `--outside` bei
+einer anderen Beleuchtungsstärke im Freien.
 
 ## Das Beispiel
 
@@ -404,5 +433,7 @@ die Downlights des Korridors mit 150 lm am Leuchten. Das Büro ist ein Antipanik
 und ein Rettungsweg führt aus ihm durch seine Tür und den Korridor entlang zum Eingang;
 beide erreichen das Geforderte.
 
-Bei Tag geben die Fensterbänder des Büros und des Besprechungsraums der Hälfte ihrer
-Nutzebenen mehr als die 2 %, die ihre Nutzungen fordern.
+Bei Tag geben die Fenster des Büros – ein Band in einer Wand und ein Fenster in der
+Wand daneben – und des Besprechungsraums der Hälfte ihrer Nutzebenen mehr als die
+2,2 %, die 300 lx bei den 13 900 lx sind, die als Median der Beleuchtungsstärke im
+Freien des Grundstücks eingetragen sind.

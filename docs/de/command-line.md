@@ -433,7 +433,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sehaufgabe in einen Raum, `add_observer` einen Beobachter, dessen Blendung bewertet
   wird (UGR), `add_escape_route` einen Rettungsweg, den `calculate_emergency_lighting`
   mit der übrigen Notbeleuchtung berechnet, `calculate_daylight` den Tageslichtquotienten
-  der Räume durch ihre Fenster, deren Glas `set_glazing` festlegt; `report --kind lighting` listet die Räume, und
+  der Räume durch ihre Fenster, deren Glas `set_glazing` festlegt,
+  `calculate_with_daylight` die Räume mit ihren Leuchten und dem Tageslicht zusammen bei
+  der Beleuchtungsstärke im Freien, die `set_daylight` festlegt; `report --kind lighting` listet die Räume, und
   `export --format lighting_report_pdf` schreibt eine Seite je Raum mit der Karte;
   `export --format lighting_stf` und `--format lighting_ifc` schreiben die Räume und
   ihre Leuchten für DIALux und Relux ([Beleuchtungsberechnung](features/lighting.md)).

@@ -292,3 +292,53 @@ fn the_rooms_by_day_are_results_of_their_own() {
     assert!(lit.current && lit.result.maximum > 0.5 && lit.result.lights == 0 && lit.result.glare.is_none(), "{} %", lit.result.maximum);
     assert!(Arc::ptr_eq(&day.get(id(&prj, rooms[1])).unwrap().result, &other.result));
 }
+
+#[test]
+fn both_lights_of_a_room_are_the_sum_of_its_two_results() {
+    use openecraft_core::lighting::SceneKind;
+    use openecraft_core::model::panel::{Face, Opening};
+    let (mut prj, rooms, lights) = project();
+    panel::add_opening(&mut prj, rooms[0], Opening::Window, Face::Wall(0), None, Some((1600.0, 1200.0)), None).unwrap();
+    let room = id(&prj, rooms[0]);
+    let (mut night, mut day, mut both) = (Results::default(), Results::default(), Both::default());
+    both.update(&night, &day, 10_000.0);
+    assert!(both.get(room).is_none());
+    night.update(None, &prj, &rooms);
+    both.update(&night, &day, 10_000.0);
+    assert!(both.get(room).is_none());
+    day.update_daylight(None, &prj, &rooms);
+    both.update(&night, &day, 10_000.0);
+    let sum = both.get(room).unwrap();
+    let (a, b) = (night.get(room).unwrap().result, day.get(room).unwrap().result);
+    assert!(sum.current && !sum.partial && sum.result.kind == SceneKind::WithDaylight);
+    assert!((sum.result.average - (a.average + 100.0 * b.average)).abs() < 1e-6 * sum.result.average && b.average > 0.0, "{} lx", sum.result.average);
+    // The room without a window has its luminaires alone.
+    let alone = both.get(id(&prj, rooms[1])).unwrap();
+    assert_eq!(alone.result.values, night.get(id(&prj, rooms[1])).unwrap().result.values);
+    // Nothing changed: the same sum; another light outside: a new one.
+    both.update(&night, &day, 10_000.0);
+    assert!(Arc::ptr_eq(&both.get(room).unwrap().result, &sum.result));
+    both.update(&night, &day, 5000.0);
+    let dimmer = both.get(room).unwrap();
+    assert!(dimmer.current && (dimmer.result.average - (a.average + 50.0 * b.average)).abs() < 1e-6 * dimmer.result.average);
+    // While the room is calculated again, the sum of before is shown as of an earlier state.
+    let (runner, run) = held();
+    openecraft_core::lighting::move_to(&mut prj, rooms[0], lights[0], [1000.0, 1000.0]).unwrap();
+    night.update(Some(&runner), &prj, &rooms);
+    day.update_daylight(Some(&runner), &prj, &rooms);
+    both.update(&night, &day, 5000.0);
+    let old = both.get(room).unwrap();
+    assert!(!old.current && !old.partial && Arc::ptr_eq(&old.result, &dimmer.result));
+    run();
+    night.poll();
+    day.poll();
+    both.update(&night, &day, 5000.0);
+    let new = both.get(room).unwrap();
+    assert!(new.current && !Arc::ptr_eq(&new.result, &dimmer.result));
+    // A room that is gone leaves no sum.
+    night.keep(&HashSet::from([id(&prj, rooms[1])]));
+    both.update(&night, &day, 5000.0);
+    assert!(both.get(room).is_none() && both.get(id(&prj, rooms[1])).is_some());
+    both.clear();
+    assert!(both.get(id(&prj, rooms[1])).is_none());
+}

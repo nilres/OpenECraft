@@ -32,7 +32,8 @@ Rien n'est dessiné une seconde fois.
   des observateurs d'une salle ou à des places supposées
   ([éblouissement](#éblouissement)).
 - **Lumière du jour** : une scène à part, le facteur de lumière du jour : ce qu'un ciel
-  couvert donne au plan utile à travers les fenêtres, les luminaires éteints.
+  couvert donne au plan utile à travers les fenêtres, les luminaires éteints ; et les
+  salles avec leurs luminaires et la lumière du jour ensemble.
 - **Résultat** : l'éclairement à maintenir en moyenne, au point le plus sombre et au
   point le plus clair, l'uniformité (point le plus sombre sur la moyenne), l'éclairement
   des murs et du plafond, le flux lumineux, la puissance et la puissance par surface.
@@ -201,6 +202,14 @@ fenêtres.
   fait de l'ombre aux fenêtres.
 - Le vitrage réfléchit moins que le mur où il se trouve, de jour comme sous les
   luminaires.
+- L'ouverture d'une fenêtre est aussi profonde que les murs extérieurs de sa salle
+  sont épais, 300 mm sans valeur (*Murs extérieurs* parmi les entrées de la salle) ;
+  une fenêtre de toit est aussi profonde que son toit est épais. Une ouverture profonde
+  cache une partie du ciel aux points situés à côté d'elle.
+- Les bâtiments du terrain entourent la salle : les murs extérieurs et les dessus des
+  autres salles et les toits avec leurs débords, ceux de son propre bâtiment aussi. Ils
+  cachent le ciel et renvoient 0,3 de la lumière qu'ils reçoivent, et le sol à leur
+  pied est plus sombre.
 
 | Une fenêtre laisse passer | D'où |
 | --- | --- |
@@ -214,13 +223,24 @@ réserves – ou celui saisi comme *Facteur de lumière du jour* parmi ses entr�
 l'a quand la moitié du plan utile l'atteint : c'est la médiane qui compte, pas la
 moyenne, qu'une bande claire près des fenêtres relève.
 
-Le mur où se trouve une fenêtre n'a pas d'épaisseur dans le calcul et rien ne se
-trouve dehors : les bâtiments voisins et les arbres ne font pas d'ombre. Les valeurs
-demandées sont celles couramment publiées. Le résultat est une aide à la
-planification, pas une vérification selon une norme.
+Le terrain peut dire ce que le ciel donne sur son lieu : la *Médiane de l'éclairement
+extérieur*, l'éclairement sous le ciel dégagé qu'atteint la moitié des heures de jour
+d'une année, d'après les données climatiques du lieu. Une salle dont l'usage demande
+de la lumière du jour demande alors le facteur de lumière du jour qui y donne 300 lx
+– 2,2 % pour 13 900 lx – et un facteur de lumière du jour saisi pour la salle reste.
+
+Les arbres, les bâtiments hors du terrain et le relief autour de lui ne font pas
+partie du calcul. Les valeurs demandées sont celles couramment publiées. Le résultat
+est une aide à la planification, pas une vérification selon une norme.
 
 *Éclairage › Facteur de lumière du jour* affiche les salles de jour, sur une échelle
 propre de 0.2 à 20 %.
+
+*Éclairage › Avec lumière du jour* affiche les salles avec leurs luminaires et la
+lumière du jour ensemble : l'éclairement des luminaires et, en chaque point, son
+facteur de lumière du jour de l'*Éclairement extérieur* du terrain, 10 000 lx sous un
+ciel couvert sans valeur. Le taux d'éblouissement et les zones de travail restent ceux
+des luminaires seuls et ne sont pas affichés dans cette scène.
 
 ## L'espace de travail Éclairage
 
@@ -248,7 +268,9 @@ propre de 0.2 à 20 %.
   zones de travail à haut risque sous les salles.
 - *Données d'éclairage* liste les fenêtres de la salle choisie avec leur vitrage et
   leur cadre ; *Résultats d'éclairage* liste le facteur de lumière du jour des salles
-  qui en demandent un sous l'éclairage de secours.
+  qui en demandent un sous l'éclairage de secours. Sans rien de choisi, *Données
+  d'éclairage* contient la lumière du jour du terrain : l'*Éclairement extérieur* et
+  la *Médiane de l'éclairement extérieur*.
 
 Les salles sont calculées en arrière-plan dès qu'elles changent.
 
@@ -347,6 +369,8 @@ openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 15
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
+openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -379,8 +403,12 @@ et les salles avec leur lumière en fonctionnement de secours.
 `calculate_daylight` donne le facteur de lumière du jour d'une salle ou de toutes les
 salles avec ses fenêtres, avec `--points` en chaque point de la grille ; `set_glazing`
 définit le vitrage et le cadre d'une fenêtre par l'identifiant que `list_lighting`
-affiche, et `set_room_lighting` avec `--daylight_factor` et `--glass_dirt` ce que la
-salle demande et la salissure de son vitrage.
+affiche, et `set_room_lighting` avec `--daylight_factor`, `--glass_dirt` et
+`--wall_thickness` ce que la salle demande, la salissure de son vitrage et l'épaisseur
+de ses murs extérieurs. `set_daylight` définit l'éclairement extérieur et la médiane
+de l'éclairement extérieur du terrain, et `calculate_with_daylight` donne les salles
+avec leurs luminaires et la lumière du jour ensemble, avec `--outside` pour un autre
+éclairement extérieur.
 
 ## L'exemple
 
@@ -403,5 +431,7 @@ bureau avec 300 lm et les downlights du couloir avec 150 lm. Le bureau est une z
 antipanique, et un chemin d'évacuation en sort par sa porte et longe le couloir jusqu'à
 l'entrée ; tous deux atteignent ce qui est demandé.
 
-De jour, les bandeaux de fenêtres du bureau et de la salle de réunion donnent à la
-moitié de leurs plans utiles plus que les 2 % que leurs usages demandent.
+De jour, les fenêtres du bureau – un bandeau dans un mur et une fenêtre dans le mur
+voisin – et de la salle de réunion donnent à la moitié de leurs plans utiles plus que
+les 2,2 % qui font 300 lx pour les 13 900 lx saisis comme médiane de l'éclairement
+extérieur du terrain.

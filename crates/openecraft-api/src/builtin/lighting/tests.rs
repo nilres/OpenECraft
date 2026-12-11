@@ -630,3 +630,61 @@ fn a_roof_window_takes_glass_of_its_own() {
     let after = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0]["average"].as_f64().unwrap();
     assert!(before > 0.1 && (after / before - 0.5).abs() < 0.01, "{after} after {before}");
 }
+
+#[test]
+fn the_daylight_of_the_plot_sets_the_target_and_adds_to_the_luminaires() {
+    let (mut s, _) = floor_room();
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    run(&mut s, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    // Nothing is known of the place: the office asks for the 2 % of its use.
+    let plot = run(&mut s, "set_daylight", json!({})).unwrap();
+    assert_eq!((plot["outside"].as_f64(), plot["median"].as_f64(), plot["daylight_factor"].as_f64(), plot["level"].as_f64()), (Some(10_000.0), None, None, Some(300.0)));
+    let d = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0].clone();
+    assert_eq!((d["required"].as_f64(), d["required_by"].as_str(), d["median_outside"].as_f64(), d["shaded"].as_bool()), (Some(2.0), Some("use"), None, Some(false)), "{d}");
+    // Half of the daylight hours reach 12 000 lx: 300 lx are 2.5 % of them.
+    let plot = run(&mut s, "set_daylight", json!({ "median": 12000 })).unwrap();
+    assert_eq!((plot["outside"].as_f64(), plot["median"].as_f64(), plot["daylight_factor"].as_f64()), (Some(10_000.0), Some(12_000.0), Some(2.5)));
+    let asked = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0].clone();
+    assert_eq!((asked["required"].as_f64(), asked["required_by"].as_str(), asked["median_outside"].as_f64(), asked["average"].as_f64()), (Some(2.5), Some("place"), Some(12_000.0), d["average"].as_f64()), "{asked}");
+    assert_eq!(run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap()[0]["daylight_factor"].as_f64(), Some(2.5));
+    // A daylight factor typed for the room stays.
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "daylight_factor": 1 })).unwrap();
+    let typed = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0].clone();
+    assert_eq!((typed["required"].as_f64(), typed["required_by"].as_str()), (Some(1.0), Some("room")));
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "daylight_factor": 0 })).unwrap();
+
+    // The outer walls are 300 mm thick and the openings as deep; thinner walls show more sky.
+    let listed = run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap();
+    assert_eq!((listed[0]["wall_thickness"].as_f64(), listed[0]["windows"][0]["depth"].as_f64()), (Some(300.0), Some(300.0)));
+    let thin = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "wall_thickness": 0 })).unwrap();
+    assert_eq!((thin["wall_thickness"].as_f64(), thin["windows"][0]["depth"].as_f64()), (Some(0.0), Some(0.0)));
+    let free = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0]["average"].as_f64().unwrap();
+    let deep = d["average"].as_f64().unwrap();
+    assert!(deep < 0.97 * free && deep > 0.6 * free, "{deep} of {free} %");
+    assert_eq!(run(&mut s, "set_room_lighting", json!({ "room": "+R1", "wall_thickness": 300 })).unwrap()["wall_thickness"].as_f64(), Some(300.0));
+    for bad in [json!({ "room": "+R1", "wall_thickness": 2500 }), json!({ "room": "+R1", "wall_thickness": -1 })] {
+        assert!(run(&mut s, "set_room_lighting", bad.clone()).is_err(), "{bad}");
+    }
+    for bad in [json!({ "outside": 0 }), json!({ "outside": -10 }), json!({ "median": -5 })] {
+        assert!(run(&mut s, "set_daylight", bad.clone()).is_err(), "{bad}");
+    }
+
+    // Both lights: the luminaires and, at the light outside of the plot, the daylight.
+    let night = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap()[0]["average"].as_f64().unwrap();
+    let both = run(&mut s, "calculate_with_daylight", json!({ "room": "+R1", "points": true })).unwrap()[0].clone();
+    assert_eq!((both["room"].as_str(), both["sky"].as_str(), both["unit"].as_str(), both["outside"].as_f64()), (Some("+R1"), Some("overcast"), Some("lx"), Some(10_000.0)), "{both}");
+    let (average, by_day) = (both["average"].as_f64().unwrap(), both["daylight"].as_f64().unwrap());
+    assert!((both["luminaires"].as_f64().unwrap() - night).abs() < 0.06 && (by_day - 100.0 * deep).abs() < 0.6 && (average - night - by_day).abs() < 0.2, "{both} after {night} lx and {deep} %");
+    assert!((both["daylight_factor"].as_f64().unwrap() - deep).abs() < 0.006 && both["minimum"].as_f64() <= both["median"].as_f64() && both["median"].as_f64() <= both["maximum"].as_f64());
+    let values = both["values"].as_array().unwrap();
+    assert!(values.len() as u64 == both["points"].as_u64().unwrap() && values.iter().all(|v| v["lux"].as_f64().is_some_and(|l| l > 0.0) && v["x"].is_number() && v["z"].is_number()));
+    // At another light outside: typed for once, or that of the plot.
+    let dim = run(&mut s, "calculate_with_daylight", json!({ "outside": 2000 })).unwrap()[0].clone();
+    assert!((dim["daylight"].as_f64().unwrap() - 20.0 * deep).abs() < 0.2 && dim["outside"].as_f64() == Some(2000.0) && dim.get("values").is_none(), "{dim}");
+    assert_eq!(run(&mut s, "set_daylight", json!({ "outside": 2000 })).unwrap()["outside"].as_f64(), Some(2000.0));
+    assert_eq!(run(&mut s, "calculate_with_daylight", json!({ "room": "+R1" })).unwrap()[0]["average"], dim["average"]);
+    assert!(run(&mut s, "calculate_with_daylight", json!({ "room": "+NONE" })).is_err() && run(&mut s, "calculate_with_daylight", json!({ "outside": -1 })).is_err());
+    // The daylight of the plot is part of the project.
+    let day = s.project().unwrap().layout.daylight;
+    assert_eq!((day.outside, day.median), (2000.0, 12_000.0));
+}

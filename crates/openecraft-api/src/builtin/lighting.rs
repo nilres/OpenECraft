@@ -127,6 +127,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("open_area", Kind::Bool, tr_const!("People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation")),
             optional("daylight_factor", Kind::Num, tr_const!("Daylight factor in percent that half of the working plane has to reach under an overcast sky, 0 to 100; 0: that of the use")),
             optional("glass_dirt", Kind::Num, tr_const!("The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)")),
+            optional("wall_thickness", Kind::Num, tr_const!("Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep")),
             optional("reset", Kind::Bool, tr_const!("Back to the defaults first: no use, no required values")),
         ],
         run: set_room_lighting,
@@ -255,6 +256,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |ctx, a| calculate_daylight(ctx.project(), a),
     },
     CtxSpec {
+        name: "set_daylight",
+        help: tr_const!("Sets the daylight of the plot for the lighting calculation: the illuminance under the open, overcast sky at which the rooms are calculated with their luminaires and the daylight together, and the illuminance outside that half of the daylight hours of a year reach at the place. With the second, a room whose use asks for daylight asks for the daylight factor that gives 300 lx at it; gives both values and that daylight factor"),
+        params: &[
+            optional("outside", Kind::Num, tr_const!("Illuminance under the open, overcast sky in lx, above 0 (default 10000)")),
+            optional("median", Kind::Num, tr_const!("Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known")),
+        ],
+        run: set_daylight,
+    },
+    CtxSpec {
+        name: "calculate_with_daylight",
+        help: tr_const!("Calculates the light of the luminaires of a room or of every room together with the daylight under an overcast sky: the illuminance on the working plane (lx) on average, on half of it, at its darkest and at its brightest point, and what the luminaires and the daylight each give on average. The daylight is the daylight factor of each point at the illuminance outside of the plot (set_daylight) or at the one given"),
+        params: &[
+            optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")),
+            optional("outside", Kind::Num, tr_const!("Illuminance under the open, overcast sky in lx; without: that of the plot")),
+            optional("points", Kind::Bool, tr_const!("Also give the illuminance at every point of the grid")),
+        ],
+        run: |ctx, a| calculate_with_daylight(ctx.project(), a),
+    },
+    CtxSpec {
         name: "set_part_photometry",
         help: tr_const!("Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part"),
         params: &[
@@ -302,8 +322,9 @@ fn room_json(prj: &Project, ri: usize) -> Value {
         "maintenance": l.maintenance,
         "grid": l.grid,
         "open_area": l.open_area,
-        "daylight_factor": Some(daylight::target(l)).filter(|d| *d > 0.0),
+        "daylight_factor": Some(daylight::target(&prj.layout.daylight, l)).filter(|d| *d > 0.0),
         "glass_dirt": l.glass_dirt,
+        "wall_thickness": l.reveal,
         "windows": daylight::panes(prj, ri).iter().map(window_json).collect::<Vec<_>>(),
         "luminaires": list,
         "furniture": e.obstructions.iter().map(|o| json!({ "id": o.id, "name": o.name, "x": o.x, "z": o.z, "angle": o.angle, "width": o.width, "depth": o.depth, "height": o.height, "lift": o.lift, "reflectance": o.reflectance })).collect::<Vec<_>>(),
@@ -328,6 +349,7 @@ fn window_json(p: &daylight::Pane) -> Value {
         "height": p.size[1],
         "transmittance": p.transmittance,
         "frame": p.frame,
+        "depth": p.depth,
         "sky": p.open,
     })
 }
@@ -531,6 +553,9 @@ fn set_room_lighting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = num_in(a, "glass_dirt", 0.0, 1.0)? {
             l.glass_dirt = v;
         }
+        if let Some(v) = num_in(a, "wall_thickness", 0.0, 2000.0)? {
+            l.reveal = v;
+        }
         lighting::check_room(&prj.layout.enclosures[ri], &l)?;
         prj.layout.enclosures[ri].lighting = l;
         Ok(room_json(prj, ri))
@@ -555,11 +580,26 @@ pub fn daylight_json(prj: &Project, ri: usize, points: bool) -> Value {
     let e = &prj.layout.enclosures[ri];
     let Some(c) = daylight::calculate(prj, ri) else { return json!({ "room": e.name }) };
     let percent = |v: f64| rounded(v, 2);
-    let asked = daylight::target(&e.lighting);
+    let day = &prj.layout.daylight;
+    let asked = daylight::target(day, &e.lighting);
+    // Where the daylight factor asked for comes from: typed for the room, the place or the use.
+    let from = if asked <= 0.0 {
+        None
+    } else if e.lighting.daylight > 0.0 {
+        Some("room")
+    } else if daylight::of_place(day).is_some() {
+        Some("place")
+    } else {
+        Some("use")
+    };
+    let shaded = lighting::scene::daylight(prj, ri).is_some_and(|s| !lighting::outside::Outside::new(&s, daylight::Sky::Overcast).free());
     let mut out = json!({
         "room": e.name,
         "sky": "overcast",
         "unit": "%",
+        "required_by": from,
+        "median_outside": Some(day.median).filter(|m| *m > 0.0),
+        "shaded": shaded,
         "average": percent(c.average),
         "median": percent(c.median),
         "minimum": percent(c.minimum),
@@ -590,6 +630,56 @@ pub fn daylight_json(prj: &Project, ri: usize, points: bool) -> Value {
 
 fn calculate_daylight(prj: &Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| daylight_json(prj, ri, a.flag("points"))).collect()))
+}
+
+/// The daylight of the plot as the commands answer.
+fn plot_daylight_json(prj: &Project) -> Value {
+    let day = &prj.layout.daylight;
+    json!({ "outside": day.outside, "median": Some(day.median).filter(|m| *m > 0.0), "level": daylight::LEVEL, "daylight_factor": daylight::of_place(day).map(|d| rounded(f64::from(d), 2)) })
+}
+
+fn set_daylight(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        daylight::set_daylight(prj, num_in(a, "outside", 0.0, NO_MAX)?, num_in(a, "median", 0.0, NO_MAX)?)?;
+        Ok(plot_daylight_json(prj))
+    })
+}
+
+/// The luminaires of room `ri` and its daylight together at `outside` lx under the open sky.
+pub fn with_daylight_json(prj: &Project, ri: usize, outside: f64, points: bool) -> Value {
+    let e = &prj.layout.enclosures[ri];
+    let both = lighting::calculate(prj, ri).zip(daylight::calculate(prj, ri)).and_then(|(night, day)| Some((lighting::result::with_daylight(&night, &day, outside)?, night, day)));
+    let Some((c, night, day)) = both else { return json!({ "room": e.name }) };
+    let target = lighting::target(&e.lighting);
+    let mut out = json!({
+        "room": e.name,
+        "sky": "overcast",
+        "outside": rounded(outside, 0),
+        "unit": "lx",
+        "average": rounded(c.average, 1),
+        "median": rounded(c.median, 1),
+        "minimum": rounded(c.minimum, 1),
+        "maximum": rounded(c.maximum, 1),
+        "uniformity": rounded(c.uniformity, 2),
+        "luminaires": rounded(night.average, 1),
+        "daylight": rounded(day.average * outside / 100.0, 1),
+        "daylight_factor": rounded(day.average, 2),
+        "required": target.map(|t| t.lux),
+        "reached": target.map(|t| c.meets(&t)),
+        "points": c.grid.points().len(),
+    });
+    if points {
+        out["values"] = Value::Array(c.grid.points().into_iter().map(|i| { let q = c.grid.point(i); json!({ "x": (q[0] * 1000.0).round(), "z": (q[1] * 1000.0).round(), "lux": rounded(f64::from(c.values[i]), 1) }) }).collect());
+    }
+    out
+}
+
+fn calculate_with_daylight(prj: &Project, a: &Args) -> Result<Value, String> {
+    let outside = match num_in(a, "outside", 0.0, NO_MAX)? {
+        Some(lux) => f64::from(lux),
+        None => f64::from(prj.layout.daylight.outside),
+    };
+    Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| with_daylight_json(prj, ri, outside, a.flag("points"))).collect()))
 }
 
 fn set_luminaire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

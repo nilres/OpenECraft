@@ -351,13 +351,17 @@ refer to each other (the registry kinds take an `&Analysis`).
   what routes, open areas and high-risk task areas get from them (the scene `scene::emergency`: the direct
   light on the floor, on a scale of its own), `daylight` the overcast sky, the windows of a room with their
   glass and the daylight factor they give (the scene `scene::daylight`: the luminaires off, the values in
-  percent; `scene::Kind` names the three scenes), `visibility` the one
+  percent), `outside` what stands around a room by day (the faces of the buildings and roofs of the plot
+  and the ground they shade, which hide the sky and send light back; a line of sight through a window ends
+  at one of them), `result::with_daylight` the sum of a room under its luminaires and by day at an
+  illuminance outside (`scene::Kind` names the four scenes; the fourth is this sum and no scene that is
+  calculated), `visibility` the one
   test of whether two points see each other past walls and boxes, which `direct` and `indirect` both ask), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room
   (`Results`): calculated as a job beside the window, kept by the key of the scene (`Scene::key`) and shown
   as the earlier one while a room is calculated again, then round by round as the job gives its partial
-  results (`Ctx::partial`); `crates/openecraft-canvas/src/lighting_ui.rs` is the
+  results (`Ctx::partial`), and the sums of both lights (`Both`); `crates/openecraft-canvas/src/lighting_ui.rs` is the
   view (`LightingUi`: pan, zoom, pick, drag a luminaire, a piece of furniture, a task area, an observer or a point of an escape route, the value under the pointer; all levels beside each
   other; the rooms in 3D with the pieces of their surfaces, `Calculation::patches`, as coloured faces on the
   scene, the camera and the renderers of the layout space: `panel_ui::faces3d`), which writes nothing
