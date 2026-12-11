@@ -67,6 +67,7 @@ A cable that leaves an enclosure and finds no free gland gets one of its size: i
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	更改代码后，方案成为项目自己的方案；项目模板会将其传递下去。设备在重命名之前保留其标签。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	一条输送带：带控制电路和 PLC 输入输出的电机直接启动。
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	具有新 ID 的副本是独立的项目；保留 ID 的副本作为同一项目继续。
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	页面上供键盘使用的光标：方向键按步长移动它，Shift 加方向键跳到下一个插入点或连接点，Enter 用当前工具在该处单击；未选中任何内容时方向键也会显示它，移动鼠标会隐藏它
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	在相邻机柜侧板的相同位置开一个相同大小的孔：两者共同构成电缆过孔
 A drag to the side turns the 3D view the other way round	向侧面拖动时 3D 视图反向旋转
 A drag up or down tilts the 3D view the other way round	向上或向下拖动时 3D 视图反向倾斜
@@ -1248,6 +1249,11 @@ Keeps the page where it is: cross references and jumps from the navigators open 
 Kept changes	保留的更改
 Key tips of the ribbon	功能区访问键
 Key: {}	键：{}
+Keyboard cursor	键盘光标
+Keyboard cursor to the next point above	键盘光标移到上方的下一个点
+Keyboard cursor to the next point below	键盘光标移到下方的下一个点
+Keyboard cursor to the next point on the left	键盘光标移到左侧的下一个点
+Keyboard cursor to the next point on the right	键盘光标移到右侧的下一个点
 Keyboard shortcuts	键盘快捷方式
 Keyboard shortcuts…	键盘快捷方式…
 Keys and gestures	按键和动作
@@ -1442,11 +1448,11 @@ Move right	右移
 Move right in the 3D view (held)	在 3D 视图中向右移动（按住）
 Move selection by	按偏移移动所选内容
 Move selection by…	按偏移移动所选内容…
-Move selection down by one increment	将所选内容向下移动一个步长
-Move selection left by one increment	将所选内容向左移动一个步长
-Move selection right by one increment	将所选内容向右移动一个步长
-Move selection up by one increment	将所选内容向上移动一个步长
 Move the devices of this page into the new structure	将此页的设备移动到新结构中
+Move the selection or the keyboard cursor down by one increment	将所选内容或键盘光标向下移动一个步长
+Move the selection or the keyboard cursor left by one increment	将所选内容或键盘光标向左移动一个步长
+Move the selection or the keyboard cursor right by one increment	将所选内容或键盘光标向右移动一个步长
+Move the selection or the keyboard cursor up by one increment	将所选内容或键盘光标向上移动一个步长
 Move to section	移到分节
 Move to window	移到窗口
 Move up	上移
@@ -2733,7 +2739,7 @@ The standard {} has a template of this name: choose another name	标准 {} 已�
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The status bar counts the coordinates in steps of the grid instead of mm	状态栏以栅格步数而非毫米计算坐标
-The step of the arrow keys that move the selection: the grid size or a step of its own	移动所选内容的方向键步长：栅格大小或单独的步长
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	移动所选内容或键盘光标的方向键步长：栅格大小或单独的步长
 The symbol is no longer in the library	符号已不在库中
 The symbol is placed in the project	该符号已在项目中使用
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	系统未提供窗口的位置：请通过页的右键菜单 › 复制到项目 复制该页。
