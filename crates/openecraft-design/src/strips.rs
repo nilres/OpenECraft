@@ -27,6 +27,27 @@ fn is_terminal(prj: &Project, s: &SymbolInst) -> bool {
     prj.symbol(&s.sym).map(|d| d.func) == Some(Func::Terminal)
 }
 
+/// The most spare terminals a strip can have.
+pub const MAX_SPARES: u32 = 1000;
+
+/// Adds a spare terminal (not in the schematic) at the end of `strip` and returns its
+/// designation; the navigator places it into a page like the others.
+pub fn add_spare(prj: &mut Project, strip: &str) -> Result<String, String> {
+    if !strip_tags(prj).iter().any(|t| t == strip) {
+        return Err(tr_fmt!("No terminal strip {}", strip));
+    }
+    let data = prj.strips.entry(strip.to_string()).or_default();
+    if data.spares >= MAX_SPARES {
+        return Err(tr_fmt!("Strip {} already has {} spare terminals", strip, MAX_SPARES));
+    }
+    data.spares += 1;
+    let last = strip_layout(prj, strip).into_iter().rev().find_map(|e| match e.kind {
+        ElementKind::Spare(label) => Some(label),
+        _ => None,
+    });
+    Ok(last.unwrap_or_default())
+}
+
 /// Tags of all terminal strips.
 pub fn strip_tags(prj: &Project) -> Vec<String> {
     let mut v: Vec<String> =

@@ -10,7 +10,7 @@ use crate::{Effect, Exported, Plugins};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
-use openecraft_core::{frame, ops, page_templates, sections, structure};
+use openecraft_core::{frame, interchange, ops, page_templates, sections, structure};
 use openecraft_core::translation;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Map, Value};
@@ -85,7 +85,8 @@ pub static TOOLS: &[Tool] = &[
         name: "export",
         help: tr_const!("Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file"),
         params: &[
-            param("format", Kind::Str, tr_const!("Export name as shown by list_exports")),
+            optional("format", Kind::Str, tr_const!("Export name as shown by list_exports (default: the export of the profile)")),
+            optional("profile", Kind::Str, tr_const!("Export profile of the project (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win")),
             optional("language", Kind::Str, tr_const!("Language of the project texts and reports (a project language, default the source language)")),
             optional("path", Kind::Str, tr_const!("Output file; without it the content is returned")),
             optional("page", Kind::Str, tr_const!("Page (svg: required, dxf, dwg: default all pages)")),
@@ -271,12 +272,18 @@ fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
     }
 }
 
-/// Runs the exporter `format` with `language`, `page` and `options` of `a`; `file`
-/// is the name of the file it goes to.
+/// Runs the exporter `format` with `language`, `page` and `options` of `a`, or those of
+/// the export profile `profile` (the others given win); `file` is the name of the file it
+/// goes to.
 pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
-    let name = a.req("format");
+    let profile = match a.str("profile") {
+        Some(p) => Some(interchange::profile(prj, p)?),
+        None => None,
+    };
+    let name = a.str("format").or(profile.map(|p| p.exporter.as_str())).ok_or_else(|| tr_fmt!("Missing parameter: {}", "format"))?;
     let e = plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
-    let lang = match a.str("language") {
+    let language = a.str("language").or(profile.map(|p| p.language.as_str()).filter(|l| !l.is_empty()));
+    let lang = match language {
         Some(l) => {
             let code = translation::normalize_code(l).filter(|c| prj.languages.all().contains(c));
             code.ok_or_else(|| tr_fmt!("{} is not a language of the project", l))?
@@ -284,7 +291,11 @@ pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&
         None => prj.languages.source.clone(),
     };
     let takes = |n: &str| e.params.iter().any(|p| p.name == n);
-    let mut args = Map::new();
+    let mut args = match profile {
+        Some(p) => interchange::profile_args(p, &e.params)?,
+        None => Map::new(),
+    };
+    let charset = args.remove(interchange::CHARSET);
     if let Some(page) = a.str("page").filter(|_| takes("page")) {
         args.insert("page".into(), page.into());
     }
@@ -297,6 +308,10 @@ pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&
         args.insert(k, value);
     }
     params::check(&e.params, &args)?;
+    // Only an exporter that writes names in the characters of its target reads them.
+    if let Some(c) = charset.filter(|_| e.accepts.is_some()) {
+        args.insert(interchange::CHARSET.into(), c);
+    }
     translation::with_language(prj, &lang, |prj| {
         let mut an = Analysis::build(prj);
         an.set_reports(plugins.reports().cloned());

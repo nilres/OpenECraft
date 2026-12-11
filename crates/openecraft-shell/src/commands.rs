@@ -195,6 +195,7 @@ pub enum Cmd {
     FullScreen,
     Theme,
     UiScale,
+    TextContrast,
     Language,
     MinimizeRibbon,
     // Devices, connections, project data, tools, master data
@@ -203,6 +204,7 @@ pub enum Cmd {
     UpdateReportBlocks,
     PdfInLanguage,
     CheckSettings,
+    CheckAgain,
     CrossReferences,
     WireCrossings,
     Marking,
@@ -227,6 +229,7 @@ pub enum Cmd {
     CableEditor,
     Potentials,
     TerminalStrips,
+    NewTerminalStrip,
     Plugs,
     PlcOverview,
     PlcHardware,
@@ -403,6 +406,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::CommandLine,
     Cmd::Theme,
     Cmd::UiScale,
+    Cmd::TextContrast,
     Cmd::Language,
     Cmd::MinimizeRibbon,
     Cmd::Shortcuts,
@@ -633,7 +637,7 @@ pub static ALL: &[Def] = &[
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
     d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::Copy).menu()
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),
-    d(C::NewSchematicPage, "new_schematic_page", tr_const!("New schematic page"), I::FileNew),
+    d(C::NewSchematicPage, "new_schematic_page", tr_const!("New schematic page"), I::SchematicPage),
     d(C::NewPage, "new_page", tr_const!("New page"), I::FileNew).menu().tip(tr_const!("Cover sheet, overview, graphics, report, mounting layout or a page template")),
     d(C::NewSubPage, "new_sub_page", tr_const!("New sub-page"), I::FileNew)
         .tip(tr_const!("A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering")),
@@ -833,6 +837,9 @@ pub static ALL: &[Def] = &[
     d(C::FullScreen, "full_screen", tr_const!("Full screen"), I::FullScreen).keys("F11").tip(tr_const!("Shows the window in use full screen; F11 again ends it")),
     d(C::Theme, "theme", tr_const!("Theme"), I::Theme).menu(),
     d(C::UiScale, "ui_scale", tr_const!("UI scale"), I::Scale).menu(),
+    d(C::TextContrast, "text_contrast", tr_const!("Text contrast"), I::Theme)
+        .menu()
+        .tip(tr_const!("Makes the text of the user interface lighter in the dark theme and darker in the light theme")),
     d(C::Language, "language", tr_const!("Language"), I::Language).menu(),
     d(C::MinimizeRibbon, "minimize_ribbon", tr_const!("Minimize the ribbon"), I::ChevronUp).keys("Ctrl+F1"),
     // ---------------------------------------------------------------- engineering
@@ -842,6 +849,7 @@ pub static ALL: &[Def] = &[
     d(C::UpdateReportBlocks, "update_report_blocks", tr_const!("Update report blocks"), I::Report),
     d(C::PdfInLanguage, "pdf_in_language", tr_const!("Export as PDF in language"), I::Languages).menu(),
     d(C::CheckSettings, "check_settings", tr_const!("Check settings…"), I::Settings).tip(tr_const!("Check settings: checks, message levels, accepted messages")),
+    d(C::CheckAgain, "check_again", tr_const!("Check again"), I::Check).tip(tr_const!("Check the project as it is now")),
     d(C::CrossReferences, "cross_references", tr_const!("Cross references…"), I::CrossRef)
         .tip(tr_const!("Format of cross references, structure of the target page, interruption points, contact images")),
     d(C::WireCrossings, "wire_crossings", tr_const!("Wire crossings…"), I::Wire)
@@ -873,6 +881,7 @@ pub static ALL: &[Def] = &[
     d(C::CableEditor, "cables", tr_const!("Cables"), I::Cable).tool(ToolPane::Cables),
     d(C::Potentials, "potentials", tr_const!("Potentials"), I::Potential).tool(ToolPane::Potentials),
     d(C::TerminalStrips, "terminal_strips", tr_const!("Terminal strips"), I::Terminal).tool(ToolPane::TerminalStrips),
+    d(C::NewTerminalStrip, "new_terminal_strip", tr_const!("New terminal strip…"), I::Terminal).tip(tr_const!("A terminal strip without terminals: add spare terminals to it, or place terminals with its tag")),
     d(C::Plugs, "plugs", tr_const!("Plugs"), I::Plug).tool(ToolPane::Plugs),
     d(C::PlcOverview, "plc_overview", tr_const!("PLC overview"), I::Plc).tool(ToolPane::PlcOverview),
     d(C::PlcHardware, "plc_hardware", tr_const!("PLC hardware and bus topology"), I::Plc)

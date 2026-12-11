@@ -398,11 +398,7 @@ struct IssueDesc {
 /// An issue of the plugin; `page` alone points at the page (item 0), a page the
 /// project does not have at nothing.
 fn issue(d: IssueDesc, pages: usize) -> Issue {
-    let severity = match d.severity.as_str() {
-        "error" => Severity::Error,
-        "info" => Severity::Info,
-        _ => Severity::Warning,
-    };
+    let severity = Severity::from_key(&d.severity).unwrap_or(Severity::Warning);
     let target = d.page.filter(|p| *p < pages).map(|p| (p, d.item.unwrap_or(0)));
     Issue::plain(severity, d.message, target)
 }

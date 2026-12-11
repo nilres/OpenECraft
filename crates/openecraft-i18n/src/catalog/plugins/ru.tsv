@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Концевые отве�
 End: device tag and connection point, e.g. -S1:14	Конец: обозначение устройства и точка подключения, например -S1:14
 Explain a page	Объяснить лист
 Explains the circuits and devices of a page	Объясняет цепи и устройства листа
-Export name as shown by list_exports	Имя экспорта, как показывает list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Экспортирует проект в формат из list_exports; для двоичных форматов (dwg, jt) требуется выходной файл
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Поверхность, которой плоскость параллельна: plate, left, right, rear, roof или bottom (поворотная рама: plate)
 Face: plate, door, left, right, rear, roof or bottom	Поверхность: plate, door, left, right, rear, roof или bottom
@@ -696,7 +695,6 @@ No safety function {}	Нет функции безопасности {}
 No source {}	Нет источника {}
 No standard of the project has {} {}	Ни в одном стандарте проекта нет {} {}
 No standard size of {} holds the layout of {}	Ни один стандартный размер {} не вмещает компоновку {}
-No terminal strip {}	Нет клеммной колодки {}
 No text with id {}	Нет текста с идентификатором {}
 No three wires meet at {} / {} mm: give the direction of the stem	В точке {} / {} мм не сходятся три провода: укажите направление ножки
 No transformer: set {} first	Нет трансформатора: сначала задайте {}

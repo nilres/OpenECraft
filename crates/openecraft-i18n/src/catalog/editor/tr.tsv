@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Başkalarına vermek için bir şablon dosyası; Yeni › Bir şablon dosyasından… bununla projeler başlatır
 A template of this name is replaced.	Bu ada sahip bir şablon değiştirilir.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Şablon, yeni bir sayfanın sayfa tipini, çizim çerçevesini, antetini, yapısını ve açıklamasını belirler ve içeriğini yerleştirir.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Klemenssiz bir klemens şeridi: yedek klemens ekleyin veya klemensleri onun etiketiyle yerleştirin
 A way through free air costs this many times the way in a duct or routing path	Serbest havadan geçen bir yol, kanal veya yönlendirme yolundaki yolun bu kadar katı maliyetlidir
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Çalışma alanı, gezgindeki sayfaları ve cihazları projenin bir bölümüyle sınırlar. Filtreler: boş = herhangi, * = herhangi karakterler; A1, A1.2'yi de kapsar.
 AI agents on this computer (MCP)	Bu bilgisayardaki yapay zeka ajanları (MCP)
@@ -122,6 +123,7 @@ Active	Etkin
 Actuators on the door	Kapıdaki kumanda elemanları
 Add a command	Komut ekle
 Add a level	Düzey ekle
+Add a spare terminal	Yedek klemens ekle
 Add a target language to translate the project texts.	Proje metinlerini çevirmek için bir hedef dil ekleyin.
 Add an AI service	Yapay zeka hizmeti ekle
 Add control point	Ara nokta ekle
@@ -374,7 +376,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Sohbetler
 Check	Kontrol
 Check ({} errors)	Kontrol ({} hata)
+Check again	Yeniden kontrol et
 Check all	Tümünü işaretle
+Check cancelled: the results shown are those of an earlier state	Kontrol iptal edildi: gösterilen sonuçlar önceki bir duruma ait
 Check for updates	Güncellemeleri denetle
 Check in project as new version of {}	Projeyi {} öğesinin yeni sürümü olarak iade et
 Check in to Vault	Vault'a teslim et
@@ -384,6 +388,7 @@ Check scheme (JSON)	Kontrol şeması (JSON)
 Check scheme taken over	Kontrol şeması devralındı
 Check settings: checks, message levels, accepted messages	Kontrol ayarları: kontroller, mesaj seviyeleri, kabul edilen mesajlar
 Check settings…	Kontrol ayarları…
+Check the project as it is now	Projeyi şu anki haliyle kontrol et
 Checked in {} as version {}	{} sürüm {} olarak iade edildi
 Checked out	Kullanıma alındı
 Checklist	Kontrol listesi
@@ -1381,6 +1386,7 @@ Main working window	Ana çalışma penceresi
 Make the selected elements of this project equal to the compared ones	Bu projenin seçili öğelerini karşılaştırılanlarla aynı yap
 Maker	Üretici
 Makes the current page content of the option	Geçerli sayfayı seçeneğin içeriği yapar
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Arayüz metnini koyu temada daha açık, açık temada daha koyu yapar
 Manage plugins	Eklentileri yönet
 Management	Yönetim
 Manufacturer's coordination tables	Üreticinin koordinasyon tabloları
@@ -1550,6 +1556,8 @@ New sub-page	Yeni alt sayfa
 New subsection	Yeni alt bölüm
 New swing frame	Yeni döner çerçeve
 New tag for {}	{} için yeni etiket
+New terminal strip	Yeni klemens şeridi
+New terminal strip…	Yeni klemens şeridi…
 New token	Yeni belirteç
 New zone	Yeni bölge
 New, empty placement scheme	Yeni, boş yerleştirme şeması
@@ -1636,6 +1644,7 @@ Not declared	Belirtilmedi
 Not found: {}	Bulunamadı: {}
 Not imported, as a standard of the project has them: {}	İçe aktarılmadı, çünkü projenin bir standardında var: {}
 Not in the project parts – synchronize in parts management	Proje parçalarında yok – parça yönetiminde eşitleyin
+Not known until the project is checked again	Proje yeniden kontrol edilene kadar bilinmiyor
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın
 Not on a wire	Bir tel üzerinde değil
 Not placed	Yerleştirilmedi
@@ -2160,6 +2169,7 @@ Restart and update	Yeniden başlat ve güncelle
 Restore	Geri yükle
 Restore down	Önceki boyut
 Resulting: {} · {} · {} · {} m	Sonuç: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Önceki bir durumun sonuçları: proje son kontrolden bu yana değişti
 Results of the project check	Proje kontrolünün sonuçları
 Retry connection	Bağlantıyı yeniden dene
 Return path	Dönüş iletkeni
@@ -2479,6 +2489,7 @@ Source language	Kaynak dil
 Space	Ara çubuğu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Kapının arkasında cihazların boş bırakması gereken alan (kapıya monte cihazlar, kollar)
 Space kept free of routes, or for one class only: click two corners	Güzergâhlardan boş tutulan veya yalnızca bir sınıfa ayrılan alan: iki köşeye tıklayın
+Spare terminal {} added to {}	Yedek klemens {} şuraya eklendi: {}
 Spare terminals	Yedek klemensler
 Special text	Özel metin
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Özel metin: {page} veya {prop:Name} gibi proje ve sayfa özellikleri sayfa çizilirken doldurulur
@@ -2509,6 +2520,7 @@ Still reported	Hâlâ bildiriliyor
 Stock length	Stok uzunluğu
 Stop placing for this device	Bu cihaz için yerleştirmeyi bitir
 Stop request	İsteği durdur
+Stop the check at once; the results shown stay those of an earlier state until the next change	Kontrolü hemen durdur; gösterilen sonuçlar bir sonraki değişikliğe kadar önceki bir duruma ait kalır
 Stopped after {} requests to the model. Send a message to go on.	Modele yapılan {} istekten sonra durduruldu. Devam etmek için bir mesaj gönderin.
 Stratification (factor c)	Tabakalaşma (c faktörü)
 Strings	Diziler
@@ -2603,6 +2615,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	';' ile ayrılmış terimler: anahtar=değer (eşit), anahtar~metin (içerir) veya herhangi bir yerde bulunan metin
 Test connection	Bağlantıyı test et
 Test joints	Ölçü klemensleri
+Text contrast	Metin kontrastı
 Text offset	Metin kaydırması
 Text size	Metin boyutu
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal yalnızca parça arama ve okuma sunar: parçalarını eklemek için veri portalı penceresini açın.
@@ -2671,6 +2684,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	Makro kütüphanesinde sayfa makrosu yok (Makrolar › Sayfayı makro olarak kaydet…).
 The macro {} is not a page macro	{} makrosu bir sayfa makrosu değildir
 The main project is closed: nothing can be copied into it.	Ana proje kapalı: içine hiçbir şey kopyalanamaz.
+The messages are those of an earlier state: check the project again before exporting them	İletiler önceki bir duruma ait: dışa aktarmadan önce projeyi yeniden kontrol edin
 The messages of the project check go along with the request	Proje kontrolünün mesajları istekle birlikte gönderilir
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Görünüşün sayfadaki ortası, çizim alanının sol üst köşesinden mm cinsinden; aksi halde diğer görünüşlerin yanında
 The model declined the request.	Model isteği reddetti.
@@ -2728,6 +2742,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	{} projes
 The project database needs the desktop version: the browser cannot search folders.	Proje veritabanı için masaüstü sürümü gerekir: tarayıcı klasörlerde arama yapamaz.
 The project folder has a new project ID	Proje klasörünün yeni bir proje kimliği var
 The project has no reference drawings	Projede referans çizimi yok
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proje arka planda analiz edilip kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra analize ihtiyaç duyan görünümler bu bitene kadar boş kalır.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Proje sayfanın yanındaki bir worker içinde kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra bir yeri gösteren iletiler proje yeniden kontrol edilene kadar gizlenir.
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
 The project server has confirmed no save of this session yet	Proje sunucusu bu oturumun henüz hiçbir kaydını onaylamadı
 The project server {} could not open {}.	Proje sunucusu {} şunu açamadı: {}.

@@ -173,7 +173,7 @@ pub static TABS: &[Tab] = &[
                     S(C::SaveWorkspace),
                 ],
             ),
-            g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon)]),
+            g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon), S(C::TextContrast)]),
             // Last, so that the key tips of the groups before stay as they were.
             g("history", tr_const!("History"), &[S(C::ViewBack), S(C::ViewForward)]),
         ],
@@ -187,7 +187,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("navigators", tr_const!("Navigators"), &[S(C::DevicesPane), S(C::StripsPane), S(C::PlcPane)]),
             g("numbering", tr_const!("Numbering"), &[L(C::DeviceNumbering), S(C::RenameDevice)]),
-            g("terminals", tr_const!("Terminals"), &[L(C::TerminalStrips)]),
+            g("terminals", tr_const!("Terminals"), &[L(C::TerminalStrips), S(C::NewTerminalStrip)]),
             g("plugs", tr_const!("Plugs"), &[L(C::Plugs)]),
             g("plc", tr_const!("PLC"), &[L(C::PlcOverview), S(C::PlcHardware)]),
             g("parts", tr_const!("Parts"), &[L(C::PartSelection)]),
@@ -221,7 +221,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'P',
         context: false,
         groups: &[
-            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings)]),
+            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings), S(C::CheckAgain)]),
             g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks)]),
             g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),

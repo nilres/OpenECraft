@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Un fișier de șablon de transmis mai departe; Nou › Dintr-un fișier șablon… pornește proiecte din el
 A template of this name is replaced.	Un șablon cu acest nume va fi înlocuit.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Un șablon setează tipul paginii, chenarul, cartușul, structura și descrierea unei pagini noi și îi plasează conținutul.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Un șir de borne fără borne: adăugați borne de rezervă sau plasați borne cu marcajul său
 A way through free air costs this many times the way in a duct or routing path	Un traseu prin aer liber costă de atâtea ori mai mult decât un traseu într-un canal sau pe o cale de pozare
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	O zonă de lucru limitează paginile și dispozitivele din navigator la o parte a proiectului. Filtre: gol = oricare, * = orice caractere; A1 include și A1.2.
 AI agents on this computer (MCP)	Agenți IA pe acest computer (MCP)
@@ -122,6 +123,7 @@ Active	Activă
 Actuators on the door	Elemente de acționare pe ușă
 Add a command	Adăugare comandă
 Add a level	Adăugați un nivel
+Add a spare terminal	Adăugați o bornă de rezervă
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
 Add an AI service	Adăugare serviciu IA
 Add control point	Adăugare punct de trecere
@@ -374,7 +376,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Discuții
 Check	Verificare
 Check ({} errors)	Verificare ({} erori)
+Check again	Verifică din nou
 Check all	Bifare totală
+Check cancelled: the results shown are those of an earlier state	Verificare anulată: rezultatele afișate sunt ale unei stări anterioare
 Check for updates	Caută actualizări
 Check in project as new version of {}	Check-in proiect ca versiune nouă a {}
 Check in to Vault	Depunere în Vault
@@ -384,6 +388,7 @@ Check scheme (JSON)	Schemă de verificare (JSON)
 Check scheme taken over	Schemă de verificare preluată
 Check settings: checks, message levels, accepted messages	Setări de verificare: verificări, niveluri de mesaj, mesaje acceptate
 Check settings…	Setări de verificare…
+Check the project as it is now	Verifică proiectul în starea actuală
 Checked in {} as version {}	{} a fost înregistrat (check-in) ca versiunea {}
 Checked out	În check-out
 Checklist	Listă de verificare
@@ -1381,6 +1386,7 @@ Main working window	Fereastra de lucru principală
 Make the selected elements of this project equal to the compared ones	Face elementele selectate ale acestui proiect egale cu cele comparate
 Maker	Producător
 Makes the current page content of the option	Face din pagina curentă conținut al opțiunii
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Face textul interfeței mai deschis în tema întunecată și mai închis în tema luminoasă
 Manage plugins	Gestionare pluginuri
 Management	Gestionare
 Manufacturer's coordination tables	Tabelele de coordonare ale producătorilor
@@ -1550,6 +1556,8 @@ New sub-page	Subpagină nouă
 New subsection	Subsecțiune nouă
 New swing frame	Cadru rabatabil nou
 New tag for {}	Identificator nou pentru {}
+New terminal strip	Șir de borne nou
+New terminal strip…	Șir de borne nou…
 New token	Token nou
 New zone	Zonă nouă
 New, empty placement scheme	Schemă de plasare nouă, goală
@@ -1636,6 +1644,7 @@ Not declared	Nedeclarată
 Not found: {}	Negăsit: {}
 Not imported, as a standard of the project has them: {}	Neimportate, deoarece un standard al proiectului le are: {}
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
+Not known until the project is checked again	Necunoscut până când proiectul este verificat din nou
 Not led through its control points: see the messages	Nu trece prin punctele sale de trecere: vedeți mesajele
 Not on a wire	Nu se află pe un conductor
 Not placed	Neplasat
@@ -2160,6 +2169,7 @@ Restart and update	Repornește și actualizează
 Restore	Restaurare
 Restore down	Restabilire
 Resulting: {} · {} · {} · {} m	Rezultat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Rezultatele unei stări anterioare: proiectul s-a schimbat de la ultima verificare
 Results of the project check	Rezultatele verificării proiectului
 Retry connection	Reîncearcă conexiunea
 Return path	Conductor de întoarcere
@@ -2479,6 +2489,7 @@ Source language	Limbă sursă
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
 Space kept free of routes, or for one class only: click two corners	Spațiu păstrat liber de trasee sau rezervat unei singure clase: faceți clic pe două colțuri
+Spare terminal {} added to {}	Borna de rezervă {} a fost adăugată la {}
 Spare terminals	Borne de rezervă
 Special text	Text special
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Text special: proprietățile proiectului și ale paginii, cum ar fi {page} sau {prop:Name}, sunt completate la desenarea paginii
@@ -2509,6 +2520,7 @@ Still reported	Încă raportat
 Stock length	Lungime de stoc
 Stop placing for this device	Oprire plasare pentru acest dispozitiv
 Stop request	Oprește cererea
+Stop the check at once; the results shown stay those of an earlier state until the next change	Oprește imediat verificarea; rezultatele afișate rămân ale unei stări anterioare până la următoarea modificare
 Stopped after {} requests to the model. Send a message to go on.	Oprit după {} cereri către model. Trimiteți un mesaj pentru a continua.
 Stratification (factor c)	Stratificare (factor c)
 Strings	Șiruri
@@ -2603,6 +2615,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termeni separați prin ';': cheie=valoare (egal), cheie~text (conține) sau text găsit oriunde
 Test connection	Testare conexiune
 Test joints	Piese de separație
+Text contrast	Contrastul textului
 Text offset	Decalaj text
 Text size	Dimensiune text
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal oferă numai căutarea și citirea articolelor: deschideți fereastra portalului de date pentru a adăuga articolele sale.
@@ -2671,6 +2684,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	Biblioteca de macro-uri nu are macro-uri de pagină (Macro-uri › Salvare pagină ca macro…).
 The macro {} is not a page macro	Macro-ul {} nu este un macro de pagină
 The main project is closed: nothing can be copied into it.	Proiectul principal este închis: nu se poate copia nimic în el.
+The messages are those of an earlier state: check the project again before exporting them	Mesajele sunt ale unei stări anterioare: verificați din nou proiectul înainte de a le exporta
 The messages of the project check go along with the request	Mesajele verificării proiectului însoțesc cererea
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Mijlocul vederii pe pagină în mm din colțul stânga sus al zonei de desen; altfel lângă celelalte vederi
 The model declined the request.	Modelul a refuzat cererea.
@@ -2727,6 +2741,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	Datele pr
 The project database needs the desktop version: the browser cannot search folders.	Baza de date de proiecte necesită versiunea desktop: browserul nu poate căuta în foldere.
 The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou
 The project has no reference drawings	Proiectul nu are desene de referință
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proiectul este analizat și verificat în fundal; până la final, rezultatele afișate sunt ale unei stări anterioare. După ce pagini, dispozitive sau fire au fost adăugate sau șterse, vederile care au nevoie de analiză rămân goale până când aceasta se termină.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Proiectul este verificat într-un worker lângă pagină; până la final, rezultatele afișate sunt ale unei stări anterioare. După adăugarea sau ștergerea de pagini, dispozitive sau fire, mesajele care indică un loc sunt ascunse până când proiectul este verificat din nou.
 The project server does not answer: changes are not saved on it until the connection is back	Serverul de proiecte nu răspunde: modificările nu sunt salvate pe el până nu revine conexiunea
 The project server has confirmed no save of this session yet	Serverul de proiecte nu a confirmat încă nicio salvare a acestei sesiuni
 The project server {} could not open {}.	Serverul de proiecte {} nu a putut deschide {}.

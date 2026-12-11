@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Koncové otvory od konce p
 End: device tag and connection point, e.g. -S1:14	Konec: označení přístroje a přípojný bod, např. -S1:14
 Explain a page	Vysvětlit stránku
 Explains the circuits and devices of a page	Vysvětlí obvody a přístroje stránky
-Export name as shown by list_exports	Název exportu, jak jej zobrazuje list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportuje projekt ve formátu z list_exports; binární formáty (dwg, jt) vyžadují výstupní soubor
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Plocha, se kterou je rovina rovnoběžná: plate, left, right, rear, roof nebo bottom (výklopný rám: plate)
 Face: plate, door, left, right, rear, roof or bottom	Plocha: plate, door, left, right, rear, roof nebo bottom
@@ -696,7 +695,6 @@ No safety function {}	Žádná bezpečnostní funkce {}
 No source {}	Žádný zdroj {}
 No standard of the project has {} {}	Žádná norma projektu nemá {} {}
 No standard size of {} holds the layout of {}	Žádná standardní velikost {} nepojme rozvržení {}
-No terminal strip {}	Žádná svorkovnice {}
 No text with id {}	Žádný text s ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	V {} / {} mm se nestýkají tři vodiče: zadejte směr stopky
 No transformer: set {} first	Žádný transformátor: nejprve nastavte {}

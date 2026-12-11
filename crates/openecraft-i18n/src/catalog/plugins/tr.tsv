@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Genişliğin katı olarak 
 End: device tag and connection point, e.g. -S1:14	Bitiş: cihaz etiketi ve bağlantı noktası, ör. -S1:14
 Explain a page	Sayfayı açıkla
 Explains the circuits and devices of a page	Bir sayfanın devrelerini ve cihazlarını açıklar
-Export name as shown by list_exports	list_exports tarafından gösterilen dışa aktarım adı
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Projeyi list_exports formatlarından birinde dışa aktarır; ikili formatlar (dwg, jt) için çıktı dosyası gerekir
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Düzlemin paralel olduğu yüzey: plate, left, right, rear, roof veya bottom (döner çerçeve: plate)
 Face: plate, door, left, right, rear, roof or bottom	Yüzey: plate, door, left, right, rear, roof veya bottom
@@ -696,7 +695,6 @@ No safety function {}	{} güvenlik fonksiyonu yok
 No source {}	{} kaynağı yok
 No standard of the project has {} {}	Projenin hiçbir standardında {} {} yok
 No standard size of {} holds the layout of {}	{0} standart boyutlarından hiçbiri {1} yerleşimini almıyor
-No terminal strip {}	{} klemens şeridi yok
 No text with id {}	{} kimlikli metin yok
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm'de üç tel birleşmiyor: gövdenin yönünü belirtin
 No transformer: set {} first	Transformatör yok: önce {} ayarlayın

@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	En skabelonfil til videregivelse; Ny › Fra en skabelonfil… starter projekter ud fra den
 A template of this name is replaced.	En skabelon med dette navn erstattes.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	En skabelon angiver sidetype, plotramme, tegningshoved, struktur og beskrivelse for en ny side og placerer dens indhold.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	En klemrække uden klemmer: tilføj reserveklemmer, eller placér klemmer med dens mærkning
 A way through free air costs this many times the way in a duct or routing path	En vej gennem fri luft koster så mange gange mere end vejen i en kanal eller føringsvej
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Et arbejdsområde begrænser siderne og enhederne i navigatoren til en del af projektet. Filtre: tom = alle, * = vilkårlige tegn; A1 omfatter også A1.2.
 AI agents on this computer (MCP)	AI-agenter på denne computer (MCP)
@@ -122,6 +123,7 @@ Active	Aktiv
 Actuators on the door	Betjeningselementer på døren
 Add a command	Tilføj en kommando
 Add a level	Tilføj niveau
+Add a spare terminal	Tilføj en reserveklemme
 Add a target language to translate the project texts.	Tilføj et målsprog for at oversætte projektteksterne.
 Add an AI service	Tilføj en AI-tjeneste
 Add control point	Tilføj støttepunkt
@@ -374,7 +376,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chats
 Check	Kontrol
 Check ({} errors)	Kontrol ({} fejl)
+Check again	Kontrollér igen
 Check all	Markér alle
+Check cancelled: the results shown are those of an earlier state	Kontrollen blev annulleret: de viste resultater er fra en tidligere tilstand
 Check for updates	Søg efter opdateringer
 Check in project as new version of {}	Tjek projektet ind som ny version af {}
 Check in to Vault	Tjek ind i Vault
@@ -384,6 +388,7 @@ Check scheme (JSON)	Kontrolskema (JSON)
 Check scheme taken over	Kontrolskema overtaget
 Check settings: checks, message levels, accepted messages	Kontrolindstillinger: kontroller, meddelelsesniveauer, accepterede meddelelser
 Check settings…	Kontrolindstillinger…
+Check the project as it is now	Kontrollér projektet, som det er nu
 Checked in {} as version {}	{} er tjekket ind som version {}
 Checked out	Tjekket ud
 Checklist	Tjekliste
@@ -1381,6 +1386,7 @@ Main working window	Hovedarbejdsvindue
 Make the selected elements of this project equal to the compared ones	Gør de valgte elementer i dette projekt lig med de sammenlignede
 Maker	Producent
 Makes the current page content of the option	Gør den aktuelle side til indhold i optionen
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Gør teksten i brugerfladen lysere i det mørke tema og mørkere i det lyse tema
 Manage plugins	Administrer plugins
 Management	Administration
 Manufacturer's coordination tables	Producenternes koordinationstabeller
@@ -1550,6 +1556,8 @@ New sub-page	Ny underside
 New subsection	Nyt underafsnit
 New swing frame	Ny svingramme
 New tag for {}	Ny mærkning for {}
+New terminal strip	Ny klemrække
+New terminal strip…	Ny klemrække…
 New token	Nyt token
 New zone	Ny zone
 New, empty placement scheme	Nyt, tomt placeringsskema
@@ -1636,6 +1644,7 @@ Not declared	Ikke angivet
 Not found: {}	Ikke fundet: {}
 Not imported, as a standard of the project has them: {}	Ikke importeret, da en standard i projektet har dem: {}
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
+Not known until the project is checked again	Ikke kendt, før projektet kontrolleres igen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
 Not on a wire	Ikke på en ledning
 Not placed	Ikke placeret
@@ -2160,6 +2169,7 @@ Restart and update	Genstart og opdater
 Restore	Gendan
 Restore down	Gendan
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Resultater fra en tidligere tilstand: projektet er ændret siden sidste kontrol
 Results of the project check	Resultater af projektkontrollen
 Retry connection	Prøv forbindelsen igen
 Return path	Returleder
@@ -2479,6 +2489,7 @@ Source language	Kildesprog
 Space	Mellemrum
 Space behind the door that devices must keep free (door-mounted devices, handles)	Plads bag døren, som enheder skal holde fri (dørmonterede enheder, greb)
 Space kept free of routes, or for one class only: click two corners	Plads, der holdes fri for føringer eller kun til én klasse: Klik på to hjørner
+Spare terminal {} added to {}	Reserveklemme {} tilføjet til {}
 Spare terminals	Reserveklemmer
 Special text	Specialtekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtekst: projekt- og sideegenskaber som {page} eller {prop:Name} udfyldes, når siden tegnes
@@ -2509,6 +2520,7 @@ Still reported	Rapporteres stadig
 Stock length	Lagerlængde
 Stop placing for this device	Stop placering for denne enhed
 Stop request	Stop anmodning
+Stop the check at once; the results shown stay those of an earlier state until the next change	Stop kontrollen med det samme; de viste resultater er fra en tidligere tilstand indtil næste ændring
 Stopped after {} requests to the model. Send a message to go on.	Stoppet efter {} anmodninger til modellen. Send en besked for at fortsætte.
 Stratification (factor c)	Lagdeling (faktor c)
 Strings	Strenge
@@ -2603,6 +2615,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Termer adskilt af ';': nøgle=værdi (lig med), nøgle~tekst (indeholder) eller tekst et vilkårligt sted
 Test connection	Test forbindelse
 Test joints	Målesamlinger
+Text contrast	Tekstkontrast
 Text offset	Tekstforskydning
 Text size	Tekststørrelse
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	EPLAN Data Portal giver kun mulighed for at søge efter og læse artikler: åbn dataportalvinduet for at tilføje dets artikler.
@@ -2671,6 +2684,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har ingen sidemakroer (Makroer › Gem side som makro…).
 The macro {} is not a page macro	Makroen {} er ikke en sidemakro
 The main project is closed: nothing can be copied into it.	Hovedprojektet er lukket: intet kan kopieres ind i det.
+The messages are those of an earlier state: check the project again before exporting them	Meddelelserne er fra en tidligere tilstand: kontrollér projektet igen, før du eksporterer dem
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
 The model declined the request.	Modellen afviste anmodningen.
@@ -2728,6 +2742,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	Projektda
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID
 The project has no reference drawings	Projektet har ingen referencetegninger
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseres og kontrolleres i baggrunden; de viste resultater er fra en tidligere tilstand, indtil det er færdigt. Efter at sider, enheder eller ledninger er tilføjet eller slettet, forbliver de visninger, der har brug for analysen, tomme, indtil den er færdig.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektet kontrolleres i en worker ved siden af siden; de viste resultater er fra en tidligere tilstand, indtil den er færdig. Efter at sider, enheder eller ledninger er tilføjet eller slettet, er meddelelser, der peger på et sted, skjult, indtil projektet kontrolleres igen.
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.

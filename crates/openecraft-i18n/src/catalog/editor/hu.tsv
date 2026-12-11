@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Továbbadható sablonfájl; az Új › Sablonfájlból… projekteket indít belőle
 A template of this name is replaced.	Az ilyen nevű sablon lecserélődik.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	A sablon meghatározza egy új oldal típusát, rajzkeretét, szövegmezőjét, struktúráját és leírását, és elhelyezi a tartalmát.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Sorkapocsléc sorkapcsok nélkül: adjon hozzá tartalék sorkapcsokat, vagy helyezzen el sorkapcsokat a jelölésével
 A way through free air costs this many times the way in a duct or routing path	A szabad téren át vezető út ennyiszer többe kerül, mint a csatornában vagy fektetési úton vezető
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	A munkaterület a navigátorban az oldalakat és készülékeket a projekt egy részére korlátozza. Szűrők: üres = bármi, * = tetszőleges karakterek; az A1 az A1.2-t is lefedi.
 AI agents on this computer (MCP)	MI-ügynökök ezen a számítógépen (MCP)
@@ -122,6 +123,7 @@ Active	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add a command	Parancs hozzáadása
 Add a level	Szint hozzáadása
+Add a spare terminal	Tartalék sorkapocs hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
 Add an AI service	MI-szolgáltatás hozzáadása
 Add control point	Támpont hozzáadása
@@ -374,7 +376,9 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Csevegések
 Check	Ellenőrzés
 Check ({} errors)	Ellenőrzés ({} hiba)
+Check again	Újraellenőrzés
 Check all	Összes bejelölése
+Check cancelled: the results shown are those of an earlier state	Ellenőrzés megszakítva: a megjelenített eredmények egy korábbi állapotra vonatkoznak
 Check for updates	Frissítések keresése
 Check in project as new version of {}	Projekt beadása {} új verziójaként
 Check in to Vault	Bejelentkeztetés a Vaultba
@@ -384,6 +388,7 @@ Check scheme (JSON)	Ellenőrzési séma (JSON)
 Check scheme taken over	Ellenőrzési séma átvéve
 Check settings: checks, message levels, accepted messages	Ellenőrzési beállítások: ellenőrzések, üzenetszintek, elfogadott üzenetek
 Check settings…	Ellenőrzési beállítások…
+Check the project as it is now	A projekt ellenőrzése a jelenlegi állapotában
 Checked in {} as version {}	{} beadva {} verzióként
 Checked out	Kivéve
 Checklist	Ellenőrzőlista
@@ -1381,6 +1386,7 @@ Main working window	Fő munkaablak
 Make the selected elements of this project equal to the compared ones	A projekt kijelölt elemeinek az összehasonlítottakhoz igazítása
 Maker	Gyártó
 Makes the current page content of the option	Az aktuális oldalt az opció tartalmává teszi
+Makes the text of the user interface lighter in the dark theme and darker in the light theme	Világosabbá teszi a felhasználói felület szövegét a sötét témában, és sötétebbé a világos témában
 Manage plugins	Bővítmények kezelése
 Management	Kezelés
 Manufacturer's coordination tables	Gyártói koordinációs táblázatok
@@ -1550,6 +1556,8 @@ New sub-page	Új aloldal
 New subsection	Új alszakasz
 New swing frame	Új lengőkeret
 New tag for {}	Új azonosító ehhez: {}
+New terminal strip	Új sorkapocsléc
+New terminal strip…	Új sorkapocsléc…
 New token	Új token
 New zone	Új zóna
 New, empty placement scheme	Új, üres elhelyezési séma
@@ -1636,6 +1644,7 @@ Not declared	Nincs megadva
 Not found: {}	Nem található: {}
 Not imported, as a standard of the project has them: {}	Nincs importálva, mert a projekt egyik szabványában megvannak: {}
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
+Not known until the project is checked again	Nem ismert, amíg a projektet újra nem ellenőrzik
 Not led through its control points: see the messages	Nem halad át a támpontjain: lásd az üzeneteket
 Not on a wire	Nincs vezetéken
 Not placed	Nincs elhelyezve
@@ -2160,6 +2169,7 @@ Restart and update	Újraindítás és frissítés
 Restore	Visszaállítás
 Restore down	Előző méret
 Resulting: {} · {} · {} · {} m	Eredmény: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Egy korábbi állapot eredményei: a projekt az utolsó ellenőrzés óta megváltozott
 Results of the project check	A projekt ellenőrzésének eredményei
 Retry connection	Kapcsolódás újra
 Return path	Visszavezető
@@ -2479,6 +2489,7 @@ Source language	Forrásnyelv
 Space	Szóköz
 Space behind the door that devices must keep free (door-mounted devices, handles)	Az ajtó mögötti tér, amelyet a készülékeknek szabadon kell hagyniuk (ajtóba szerelt készülékek, fogantyúk)
 Space kept free of routes, or for one class only: click two corners	Nyomvonalaktól mentesen tartott vagy egyetlen osztály számára fenntartott tér: kattintson két sarokra
+Spare terminal {} added to {}	A(z) {} tartalék sorkapocs hozzáadva ehhez: {}
 Spare terminals	Tartalék sorkapcsok
 Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki
@@ -2509,6 +2520,7 @@ Still reported	Még jelentett
 Stock length	Szálhossz
 Stop placing for this device	Elhelyezés befejezése ennél a készüléknél
 Stop request	Kérés leállítása
+Stop the check at once; the results shown stay those of an earlier state until the next change	Az ellenőrzés azonnali leállítása; a következő módosításig a megjelenített eredmények egy korábbi állapotra vonatkoznak
 Stopped after {} requests to the model. Send a message to go on.	Leállítva {} modellkérés után. A folytatáshoz küldjön egy üzenetet.
 Stratification (factor c)	Rétegződés (c tényező)
 Strings	Stringek
@@ -2603,6 +2615,7 @@ Terminals with the same jumper number are bridged (same potential). Spare termin
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Kifejezések ';' karakterrel elválasztva: kulcs=érték (egyenlő), kulcs~szöveg (tartalmazza) vagy bárhol előforduló szöveg
 Test connection	Kapcsolat tesztelése
 Test joints	Mérési csatlakozók
+Text contrast	Szövegkontraszt
 Text offset	Szöveg eltolása
 Text size	Szövegméret
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Az EPLAN Data Portal csak alkatrészek keresését és olvasását kínálja: alkatrészeinek hozzáadásához nyissa meg az adatportál ablakát.
@@ -2671,6 +2684,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	A makrókönyvtárban nincsenek oldalmakrók (Makrók › Oldal mentése makróként…).
 The macro {} is not a page macro	A(z) {} makró nem oldalmakró
 The main project is closed: nothing can be copied into it.	A fő projekt be van zárva: semmi sem másolható bele.
+The messages are those of an earlier state: check the project again before exporting them	Az üzenetek egy korábbi állapotra vonatkoznak: exportálás előtt ellenőrizze újra a projektet
 The messages of the project check go along with the request	A projektellenőrzés üzenetei a kéréssel együtt mennek
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	A nézet közepe az oldalon mm-ben a rajzterület bal felső sarkától; különben a többi nézet mellett
 The model declined the request.	A modell elutasította a kérést.
@@ -2727,6 +2741,8 @@ The project data of {} is locked by {}: nothing can be copied into it.	A(z) {} p
 The project database needs the desktop version: the browser cannot search folders.	A projektadatbázishoz az asztali verzió szükséges: a böngésző nem tud mappákban keresni.
 The project folder has a new project ID	A projektmappa új projektazonosítót kapott
 The project has no reference drawings	A projektnek nincsenek referenciarajzai
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	A projekt elemzése és ellenőrzése a háttérben fut; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után az elemzést igénylő nézetek üresek maradnak, amíg el nem készül.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	A projekt ellenőrzése egy workerben fut az oldal mellett; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után a helyre mutató üzenetek a projekt következő ellenőrzéséig rejtve maradnak.
 The project server does not answer: changes are not saved on it until the connection is back	A projektkiszolgáló nem válaszol: a módosítások nem kerülnek oda mentésre, amíg a kapcsolat helyre nem áll
 The project server has confirmed no save of this session yet	A projektszerver még nem erősítette meg ennek a munkamenetnek egyetlen mentését sem
 The project server {} could not open {}.	A(z) {} projektkiszolgáló nem tudta megnyitni ezt: {}.

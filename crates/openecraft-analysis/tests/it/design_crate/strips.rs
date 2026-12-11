@@ -1108,3 +1108,38 @@ fn a_new_terminal_before_all_of_its_kind_stays_with_its_kind() {
     assert_eq!(labels(&prj), ["PE", "1", "2", "3"]);
     assert_eq!(manual_rank(&["PE", "2", "3"].map(String::from), "1"), 2);
 }
+
+#[test]
+fn a_new_strip_has_no_terminals_and_takes_spare_terminals() {
+    let mut prj = Project::default();
+    assert_eq!(openecraft_core::ops::add_strip(&mut prj, " -X1 ").unwrap(), "-X1");
+    assert_eq!(strip_tags(&prj), ["-X1"]);
+    assert!(terminals(&prj, "-X1").is_empty());
+    assert_eq!(openecraft_core::ops::next_strip_tag(&prj), "-X2");
+    assert_eq!(add_spare(&mut prj, "-X1").unwrap(), "1");
+    assert_eq!(add_spare(&mut prj, "-X1").unwrap(), "2");
+    assert_eq!(prj.strips["-X1"].spares, 2);
+    assert!(add_spare(&mut prj, "-X2").is_err());
+}
+
+#[test]
+fn spare_terminals_follow_the_highest_designation_up_to_the_limit() {
+    let mut prj = demo_project();
+    let last = terminals(&prj, "-X1").iter().filter_map(|t| t.label.parse::<u32>().ok()).max().unwrap();
+    assert_eq!(add_spare(&mut prj, "-X1").unwrap(), (last + 1).to_string());
+    prj.strips.get_mut("-X1").unwrap().spares = MAX_SPARES;
+    assert!(add_spare(&mut prj, "-X1").is_err());
+    assert_eq!(prj.strips["-X1"].spares, MAX_SPARES);
+}
+
+#[test]
+fn a_new_strip_needs_a_valid_tag_no_device_has() {
+    let mut prj = demo_project();
+    let before = prj.clone();
+    for tag in ["", "X2", "-X 2", "-X2;X3", "-X1", "-K1", "-W1"] {
+        assert!(openecraft_core::ops::new_strip_problem(&prj, tag).is_some(), "{tag}");
+        assert!(openecraft_core::ops::add_strip(&mut prj, tag).is_err(), "{tag}");
+    }
+    assert_eq!(prj, before);
+    assert_eq!(openecraft_core::ops::new_strip_problem(&prj, "-X9"), None);
+}
