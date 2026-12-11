@@ -113,3 +113,17 @@ fn a_device_list_is_read_from_csv() {
     assert_eq!(inc.records[1].foreign, "");
     assert!(device_csv("name;part\nx;y\n", "erp").is_err(), "no tag column");
 }
+
+#[test]
+fn only_the_chosen_rows_are_applied() {
+    let mut prj = Project::default();
+    let file = incoming(vec![record("1", "-K1", &[("description", "One")]), record("2", "-K2", &[("description", "Two")]), record("", "", &[])]);
+    let p = propose(&prj, &file).unwrap();
+    let chosen = p.only(&BTreeSet::from(["-K2".to_string(), String::new()]));
+    assert_eq!(chosen.rows.len(), 1, "the ambiguous row is never chosen");
+    apply(&mut prj, &chosen);
+    assert!(prj.devices.get("-K1").is_none());
+    assert_eq!(prj.devices.get("-K2").unwrap().description, "Two");
+    assert_eq!(prj.foreign_keys.object("erp", "1"), None);
+    assert!(prj.foreign_keys.object("erp", "2").is_some());
+}

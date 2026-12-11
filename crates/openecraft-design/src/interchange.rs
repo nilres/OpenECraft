@@ -114,6 +114,13 @@ impl Proposal {
     pub fn changes_anything(&self) -> bool {
         self.rows.iter().any(|r| matches!(r.action, Action::Add | Action::Change) || r.records_key)
     }
+
+    /// The proposal with only the rows of the given device tags, the user's choice in a
+    /// preview; ambiguous rows are left out, they change nothing anyway.
+    pub fn only(&self, keys: &BTreeSet<String>) -> Proposal {
+        let rows = self.rows.iter().filter(|r| r.action != Action::Ambiguous && keys.contains(&r.key)).cloned().collect();
+        Proposal { rows, ..self.clone() }
+    }
 }
 
 /// Reads a device list (CSV, separated by `;` or `,`, the first line naming the columns):
