@@ -123,3 +123,20 @@ fn a_refused_step_of_a_pane_is_shown_and_changes_nothing() {
     assert_eq!(openecraft_core::model::Project::clone(&app.session.prj), before);
     assert_eq!(app.messages.last().unwrap().text, steps::terminals_off());
 }
+
+#[test]
+fn showing_a_scheme_selected_by_a_name_with_blanks_around_it_writes_nothing() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let base = marking::scheme(&prj.marking, None).unwrap_or_default();
+    prj.marking.schemes.push(marking::Scheme { name: " Mine".into(), ..base });
+    prj.marking.scheme = " Mine".into();
+    app.session = crate::session::Session::new(prj, None);
+    let before = openecraft_core::model::Project::clone(&app.session.prj);
+    draw(&mut app, &ctx, App::marking_body);
+    draw(&mut app, &ctx, App::marking_body);
+    assert!(!app.session.has_open_ops());
+    assert_eq!(openecraft_core::model::Project::clone(&app.session.prj), before);
+    assert!(!app.session.can_undo());
+}

@@ -266,8 +266,20 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         }
         Step::Renumber(strip) => {
             terminals(plugins)?;
-            let out = run_named(session, plugins, "renumber_strip", json!({ "strip": strip }))?;
-            Ok(Some(tr_fmt!("{}: {} terminals renumbered", strip, out["renumbered"].as_u64().unwrap_or_default())))
+            let n = match run_named(session, plugins, "renumber_strip", json!({ "strip": strip })) {
+                Ok(out) => out["renumbered"].as_u64().unwrap_or_default() as usize,
+                // An old project whose ids repeat: the command cannot name the pages it changes.
+                Err(e) if repeating(&e) => {
+                    let mut n = 0;
+                    edit_copy(session, "renumber_terminals", |prj| {
+                        n = panel::refitting(prj, &strip, |prj| strips::renumber(prj, &strip));
+                        Ok(())
+                    })?;
+                    n
+                }
+                Err(e) => return Err(e),
+            };
+            Ok(Some(tr_fmt!("{}: {} terminals renumbered", strip, n)))
         }
         // Placed in the panel layout, the strip takes the length of its blocks after a change of a level or a key.
         Step::Level { strip, terminal, level } => edit_copy(session, "set_terminal_level", |prj| {
@@ -292,8 +304,19 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             if !plc_on(plugins) {
                 return Err(plc_off().to_string());
             }
-            let out = run_named(session, plugins, "set_plc_card", json!({ "card": card, "readdress": true }))?;
-            Ok(Some(tr_fmt!("{}: {} addresses changed", card, out["addresses_changed"].as_u64().unwrap_or_default())))
+            let n = match run_named(session, plugins, "set_plc_card", json!({ "card": card, "readdress": true })) {
+                Ok(out) => out["addresses_changed"].as_u64().unwrap_or_default() as usize,
+                Err(e) if repeating(&e) => {
+                    let mut n = 0;
+                    edit_copy(session, "readdress_plc_card", |prj| {
+                        n = plc::readdress(prj, &card);
+                        Ok(())
+                    })?;
+                    n
+                }
+                Err(e) => return Err(e),
+            };
+            Ok(Some(tr_fmt!("{}: {} addresses changed", card, n)))
         }
     }
 }
@@ -343,6 +366,13 @@ fn scheme_step(session: &mut Session, plugins: &Plugins, click: SchemeClick, wir
             .map(|()| None)
         }
     }
+}
+
+/// Whether a command was refused because the project repeats ids (pages of an old file all have id 0): it cannot
+/// name the objects it changes, a step of the pane sets them whole as the pane always did. That step has a name of its
+/// own: a typed command must not set the pages whole.
+fn repeating(error: &str) -> bool {
+    error == tr("The change gives objects ids that repeat")
 }
 
 /// The names of the labeling schemes there are.

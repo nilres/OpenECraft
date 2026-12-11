@@ -337,3 +337,25 @@ fn copying_a_scheme_is_refused_with_the_wiring_plugin_off() {
     let copy = Scheme { name: "Mine".into(), ..openecraft_core::marking::scheme(&session.prj.marking, None).unwrap_or_default() };
     assert_eq!(refused(&mut session, |s| step_with(s, &plugins, Step::Scheme(SchemeClick::Copy(copy)))), wiring_off());
 }
+
+#[test]
+fn renumbering_and_readdressing_work_in_an_old_project_whose_page_ids_repeat() {
+    let mut prj = openecraft_core::sample::demo_project();
+    for pg in &mut prj.pages {
+        pg.id = 0;
+    }
+    assert!(prj.pages.len() >= 2);
+    let mut session = Session::new(prj, None);
+    let t = terminal(&session, "-X1", "1");
+    step(&mut session, Step::Number { id: t.id, text: "77".into() }).unwrap();
+    let message = one_step(&mut session, "renumber_terminals", |s| step(s, Step::Renumber("-X1".into()))).unwrap().unwrap();
+    assert!(message.starts_with("-X1: "), "{message}");
+    assert!(strips::terminals(&session.prj, "-X1").iter().all(|t| t.label != "77"));
+    let point = plc::points(&session.prj, &openecraft_core::analysis::Analysis::build(&session.prj).netlist).into_iter().next().expect("a PLC point");
+    let mut data = session.prj.plc_cards.get(&point.card).cloned().unwrap_or_default();
+    data.start_byte += 10;
+    session.prj.legacy_mut().plc_cards.insert(point.card.clone(), data);
+    session.commit(true);
+    let message = one_step(&mut session, "readdress_plc_card", |s| step(s, Step::Readdress(point.card.clone()))).unwrap().unwrap();
+    assert!(message.starts_with(&format!("{}: ", point.card)), "{message}");
+}

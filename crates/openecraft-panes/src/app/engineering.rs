@@ -228,12 +228,16 @@ pub fn scheme_editor(ui: &mut egui::Ui, s: &mut marking::Settings, commands: boo
     if after != before {
         click = Some(SchemeClick::Set(before, after));
     }
+    // A name stored with blanks around it (an old file) stays as it is until the user renames the scheme.
     let new_name = x.name.trim().to_string();
-    if new_name != old_name {
+    if new_name != old_name.trim() {
         if new_name.is_empty() || all.iter().any(|y| y.name == new_name && y.name != old_name && !marking::is_builtin(&y.name)) {
             x.name = old_name;
-        } else if s.scheme == old_name || s.scheme.is_empty() {
-            s.scheme = new_name;
+        } else {
+            x.name = new_name.clone();
+            if s.scheme == old_name || s.scheme == old_name.trim() || s.scheme.is_empty() {
+                s.scheme = new_name;
+            }
         }
     }
     click
