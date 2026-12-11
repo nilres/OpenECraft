@@ -503,9 +503,10 @@ impl App {
         // Kept per state, built again when the pane edited the text of a part between commits.
         let narrowing = if self.parts_ui.filters_project_text() { self.session.parts_narrowing() } else { None };
         // Drawn on a copy of the project: what the pane changed in the project's parts is an edit that stays open.
-        let mut next = Project::clone(&self.session.prj);
-        let actions = self.parts_ui.manager(ui, &mut self.parts_db, &mut next, narrowing.as_deref());
-        if let Err(e) = open_changes(&mut self.session, &next) {
+        let may_edit = frame_may_edit(&ctx);
+        let prj = self.view_copy.get(&self.session, may_edit);
+        let actions = self.parts_ui.manager(ui, &mut self.parts_db, prj, narrowing.as_deref());
+        if let Err(e) = self.view_copy.finish(&mut self.session, may_edit) {
             self.notify_error(&ctx, e);
         }
         self.parts_actions(&ctx, actions);

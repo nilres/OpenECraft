@@ -383,11 +383,58 @@ pub fn open_copy(session: &mut Session, f: impl FnOnce(&mut Project) -> Result<(
 /// The difference of `next`, a changed copy of the project, as ops that stay open (see [`open_copy`]): for a view that
 /// draws on the copy while it reads the rest of the session.
 pub fn open_changes(session: &mut Session, next: &Project) -> Result<(), String> {
-    let ops = openecraft_core::engine::diff(&session.prj, next);
+    let mut ops = openecraft_core::engine::diff(&session.prj, next);
+    // A value that is not a number is never `==` to itself: an op that changes nothing by value (NaN for NaN) is dropped,
+    // so that a project holding one is not changed, nor refused, every frame.
+    ops.retain(|op| serde_json::to_value(op).ok() != serde_json::to_value(op.inverse()).ok());
     if ops.is_empty() {
         return Ok(());
     }
     session.apply_ops(ops.into_iter().map(openecraft_core::engine::Op::Typed).collect()).map_err(|e| e.to_string())
+}
+
+/// Whether the user may have changed something in this frame: input came (a key, the pointer moved or is down, a file
+/// is dragged or dropped). A frame without it, a repaint, changes nothing.
+pub fn frame_may_edit(ctx: &egui::Context) -> bool {
+    ctx.input(|i| !i.events.is_empty() || i.pointer.any_down() || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty())
+}
+
+/// A copy of the project for the views that write through `&mut Project` (panel layout, parts management). A frame that
+/// may edit draws on a fresh copy and makes what changed an open edit ([`open_changes`]); a frame that cannot draws on
+/// the copy kept, cloned again only when the project changed since, and compares nothing.
+#[derive(Default)]
+pub struct ViewCopy {
+    /// What the copy was taken of: the committed state, the writes and the size of the project.
+    key: Option<(u64, u64, u64, usize, u64)>,
+    prj: Project,
+}
+
+impl ViewCopy {
+    fn key(session: &Session) -> (u64, u64, u64, usize, u64) {
+        (session.history.state(), session.prj.writes(), session.prj.legacy_writes(), session.prj.pages.len(), session.prj.next_id)
+    }
+
+    /// The copy to draw on; fresh when the frame `may_edit` (a stale copy is never compared).
+    pub fn get(&mut self, session: &Session, may_edit: bool) -> &mut Project {
+        let key = Self::key(session);
+        if may_edit || self.key != Some(key) {
+            openecraft_core::engine::stats::cloned_project();
+            self.prj = Project::clone(&session.prj);
+            self.key = Some(key);
+        }
+        &mut self.prj
+    }
+
+    /// After drawing on [`ViewCopy::get`]: what the view changed in a frame that `may_edit`, as an open edit. A refused
+    /// edit changes nothing and the next frame takes a fresh copy.
+    pub fn finish(&mut self, session: &mut Session, may_edit: bool) -> Result<(), String> {
+        if !may_edit {
+            return Ok(());
+        }
+        let done = open_changes(session, &self.prj);
+        self.key = done.is_ok().then(|| Self::key(session));
+        done
+    }
 }
 
 /// Why a click on a row that no longer holds what the pane showed does nothing.

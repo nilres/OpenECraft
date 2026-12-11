@@ -196,6 +196,8 @@ pub struct App {
     parts_ui: PartsUi,
     workspace: Workspace,
     panel_ui: PanelUi,
+    /// The copy of the project the panel layout views and the parts management draw on.
+    view_copy: openecraft_panes::app::ViewCopy,
     wiring_ui: WiringUi,
     mounting_ui: MountingUi,
     /// The running simulation and the form of its pane.
@@ -610,6 +612,7 @@ impl App {
             parts_ui,
             workspace,
             panel_ui: PanelUi::default(),
+            view_copy: Default::default(),
             wiring_ui: WiringUi::default(),
             simulation: Default::default(),
             mounting_ui: MountingUi::default(),

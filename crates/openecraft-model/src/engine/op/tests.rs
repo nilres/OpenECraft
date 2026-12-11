@@ -105,6 +105,26 @@ fn cables_with_a_length_that_is_not_a_number_are_no_change() {
 }
 
 #[test]
+fn parts_with_a_measure_that_is_not_a_number_are_no_change() {
+    let mut a = Project::default();
+    a.parts.push(openecraft_parts::Part { number: "NAN.WIDTH".into(), width: f32::NAN, ..Default::default() });
+    let b = a.clone();
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    // A real change of the part is one, and its op fits the project that holds the NaN.
+    let mut c = a.clone();
+    c.parts[0].description = "Unknown width".into();
+    let ops = crate::engine::diff(&a, &c);
+    assert!(!ops.is_empty());
+    let mut d = a.clone();
+    for op in &ops {
+        op.apply(&mut d).unwrap();
+    }
+    assert_eq!(d.parts[0].description, "Unknown width");
+    let whole = TypedOp::set_field(FieldValue::parts(a.parts.clone()), FieldValue::parts(c.parts.clone()));
+    whole.apply(&mut a.clone()).unwrap();
+}
+
+#[test]
 fn buildings_with_a_value_that_is_not_a_number_are_no_change() {
     let mut a = Project::default();
     a.layout.buildings.push(crate::model::panel::Building { id: 1, name: "+B1".into(), roofs: vec![crate::model::panel::Roof { id: 2, pitch: f32::NAN, ..Default::default() }], ..Default::default() });

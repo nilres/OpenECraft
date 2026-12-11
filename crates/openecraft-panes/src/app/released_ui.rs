@@ -15,8 +15,13 @@ pub struct Prompt {
     pub error: Option<String>,
 }
 
-/// Makes the edit of `prompt` in the next revision as one undo step named after its command: the revision is started for
-/// the released pages and the edit made again (`revision::change_in_next_revision`). When either fails nothing changes.
+/// Makes the edit of `prompt` in the next revision as one undo step named after its command: the next revision is
+/// started for the released pages of the prompt (`revision::start_next`), then the edit is made on them. When either
+/// fails nothing changes.
 pub fn start_revision(session: &mut Session, prompt: &Prompt, date: &str) -> Result<(), String> {
-    super::edit_copy(session, prompt.command, |prj| openecraft_core::revision::change_in_next_revision(prj, true, date, |p| (prompt.retry)(p)))
+    super::edit_copy(session, prompt.command, |prj| {
+        let author = prj.info.creator.clone();
+        openecraft_core::revision::start_next(prj, &prompt.refusal.pages, date, &author)?;
+        (prompt.retry)(prj)
+    })
 }

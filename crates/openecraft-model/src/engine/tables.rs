@@ -89,14 +89,26 @@ pub(super) fn foreign_key_ops(before: &ForeignKeys, after: &ForeignKeys) -> Vec<
 }
 
 /// Inserts (`before` is `None`), removes (`after` is `None`) or replaces the part at `at`.
+/// Whether two parts hold the same values, a measure that is not a number too (`==` never finds NaN equal to itself;
+/// a part read from a file without a value can hold one).
+pub(crate) fn same_part(a: &Part, b: &Part) -> bool {
+    a == b || serde_json::to_value(a).ok() == serde_json::to_value(b).ok()
+}
+
+/// [`same_part`] for two lists of parts.
+pub(crate) fn same_parts(a: &[Part], b: &[Part]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(x, y)| same_part(x, y))
+}
+
 pub(super) fn set_part(p: &mut Project, at: usize, before: &Option<Box<Part>>, after: &Option<Box<Part>>) -> Result<(), EngineError> {
     let stale = || EngineError::Stale(format!("part {at}"));
+    let found = |b: &Part, p: &Project| p.parts.get(at).is_some_and(|x| same_part(x, b));
     match (before, after) {
         (None, Some(x)) if at <= p.parts.len() => p.parts.insert(at, (**x).clone()),
-        (Some(b), None) if p.parts.get(at) == Some(&**b) => {
+        (Some(b), None) if found(b, p) => {
             p.parts.remove(at);
         }
-        (Some(b), Some(x)) if p.parts.get(at) == Some(&**b) => p.parts[at] = (**x).clone(),
+        (Some(b), Some(x)) if found(b, p) => p.parts[at] = (**x).clone(),
         (None, None) => return Err(EngineError::Invalid("part op without a part".into())),
         _ => return Err(stale()),
     }
@@ -189,8 +201,8 @@ fn device_ops(devices: &ByDevice<DeviceData>, ids: &NameTable, to_devices: &ByDe
 fn part_ops(before: &Project, after: &Project) -> Vec<TypedOp> {
     let mut ops = Vec::new();
     let (a, b) = (&before.parts, &after.parts);
-    let head = a.iter().zip(b).take_while(|(x, y)| x == y).count();
-    let tail = a[head..].iter().rev().zip(b[head..].iter().rev()).take_while(|(x, y)| x == y).count();
+    let head = a.iter().zip(b).take_while(|(x, y)| same_part(x, y)).count();
+    let tail = a[head..].iter().rev().zip(b[head..].iter().rev()).take_while(|(x, y)| same_part(x, y)).count();
     let (old, new) = (&a[head..a.len() - tail], &b[head..b.len() - tail]);
     let part = |x: Option<&Part>| x.cloned().map(Box::new);
     let both = old.len().min(new.len());

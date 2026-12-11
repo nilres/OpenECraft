@@ -104,6 +104,7 @@ macro_rules! project_fields {
                     (FieldValue::review(a), FieldValue::review(b)) => a.same(b),
                     (FieldValue::property_db(a), FieldValue::property_db(b)) => a.same(b),
                     (FieldValue::field(a), FieldValue::field(b)) => a.same(b),
+                    (FieldValue::parts(a), FieldValue::parts(b)) => super::tables::same_parts(a, b),
                     _ => self == other,
                 }
             }
@@ -131,6 +132,9 @@ macro_rules! project_fields {
                 }
                 if let FieldValue::field(v) = self {
                     return p.field.same(v);
+                }
+                if let FieldValue::parts(v) = self {
+                    return super::tables::same_parts(&p.parts, v);
                 }
                 match self { $(FieldValue::$f(v) => p.$f == *v),* }
             }

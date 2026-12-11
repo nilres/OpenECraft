@@ -9,10 +9,19 @@ fn app() -> (egui::Context, App) {
     (ctx, app)
 }
 
-fn draw(ctx: &egui::Context, app: &mut App, f: impl FnMut(&mut App, &mut egui::Ui)) {
+fn draw(ctx: &egui::Context, app: &mut App, events: Vec<egui::Event>, f: impl FnMut(&mut App, &mut egui::Ui)) {
     let mut f = f;
-    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), ..Default::default() }, |ui| f(app, ui))
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200., 900.))), events, ..Default::default() }, |ui| f(app, ui))
         .drop_without_applying_deltas();
+}
+
+fn all_views(app: &mut App, ui: &mut egui::Ui) {
+    app.layout_spaces_pane(ui);
+    app.layout_properties_pane(ui);
+    app.layout_view_pane(ui);
+    app.parts_pane(ui);
+    let ctx = ui.ctx().clone();
+    app.layout_view(&ctx, |v, prj, _, db| v.dialogs(&ctx, prj, db));
 }
 
 #[test]
@@ -20,18 +29,34 @@ fn drawing_the_layout_views_writes_nothing() {
     let (ctx, mut app) = app();
     let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
     let before = project(&app.session);
+    // The pointer moves over the views: frames that may edit, compared with a fresh copy.
     for _ in 0..2 {
-        draw(&ctx, &mut app, |app, ui| {
-            app.layout_spaces_pane(ui);
-            app.layout_properties_pane(ui);
-            app.layout_view_pane(ui);
-            let ctx = ui.ctx().clone();
-            app.layout_view(|v, prj, _, db| v.dialogs(&ctx, prj, db));
-        });
+        draw(&ctx, &mut app, vec![egui::Event::PointerMoved(egui::pos2(300., 300.))], all_views);
     }
     assert_eq!((app.session.history.rev, app.session.prj.writes()), (rev, writes));
     assert!(!app.session.has_open_ops());
     assert_eq!(project(&app.session), before);
+}
+
+#[test]
+fn a_frame_without_input_neither_copies_nor_compares_the_project() {
+    use openecraft_core::engine::stats;
+    let (ctx, mut app) = app();
+    draw(&ctx, &mut app, Vec::new(), all_views);
+    stats::reset();
+    for _ in 0..3 {
+        draw(&ctx, &mut app, Vec::new(), all_views);
+    }
+    let counts = stats::counts();
+    assert_eq!((counts.projects_cloned, counts.pages_compared), (0, 0), "{counts:?}");
+    // The dialogs of the panel layout are closed: `layout_requests` draws them on no copy, even in a frame with input.
+    assert!(!app.panel_ui.dialog_open());
+    // A change of the project in between: the next frame draws on a new copy.
+    app.layout_view_as(true, |v, prj, _, _| v.new_room(prj));
+    app.session.commit(true);
+    stats::reset();
+    draw(&ctx, &mut app, Vec::new(), all_views);
+    assert_eq!(stats::counts().projects_cloned, 1);
 }
 
 #[test]
@@ -40,7 +65,7 @@ fn a_change_of_a_view_stays_open_and_is_one_step_when_the_gesture_ends() {
     let before = project(&app.session);
     let rev = app.session.history.rev;
     let rooms = before.layout.enclosures.len();
-    app.layout_view(|v, prj, _, _| v.new_room(prj));
+    app.layout_view_as(true, |v, prj, _, _| v.new_room(prj));
     assert!(app.session.has_open_ops(), "an open edit");
     assert_eq!(app.session.history.rev, rev, "still open");
     assert_eq!(app.session.prj.layout.enclosures.len(), rooms + 1);
@@ -64,4 +89,37 @@ fn a_refused_change_on_the_copy_changes_nothing() {
     assert_eq!(error, Err("no".to_string()));
     assert_eq!((project(&app.session), app.session.history.rev, app.session.prj.writes()), (before, rev, writes));
     assert!(!app.session.has_open_ops());
+}
+
+/// A NaN in the project (a part read from a BMEcat file without a width): drawing writes nothing and says nothing,
+/// an edit still goes in.
+#[test]
+fn a_nan_in_the_project_is_no_change_and_edits_still_go_in() {
+    let (ctx, mut app) = app();
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(openecraft_core::parts::Part { number: "NAN.WIDTH".into(), width: f32::NAN, ..Default::default() });
+    app.replace_project(prj, None);
+    assert!(app.session.prj.parts.iter().any(|p| p.width.is_nan()), "the project holds the NaN");
+    let (rev, writes, notes) = (app.session.history.rev, app.session.prj.writes(), app.messages.len());
+    assert_eq!(super::super::open_copy(&mut app.session, |_| Ok(())), Ok(()));
+    for _ in 0..2 {
+        draw(&ctx, &mut app, vec![egui::Event::PointerMoved(egui::pos2(300., 300.))], all_views);
+    }
+    assert_eq!((app.session.history.rev, app.session.prj.writes(), app.messages.len()), (rev, writes, notes));
+    assert!(!app.session.has_open_ops());
+    assert!(app.panel_ui.status.is_empty(), "{}", app.panel_ui.status);
+    let rooms = app.session.prj.layout.enclosures.len();
+    app.layout_view_as(true, |v, prj, _, _| v.new_room(prj));
+    assert!(app.session.has_open_ops(), "the edit went in: {}", app.panel_ui.status);
+    app.session.commit(true);
+    assert_eq!((app.session.history.rev, app.session.prj.layout.enclosures.len()), (rev + 1, rooms + 1));
+    // The part that holds the NaN can be edited too (the parts management draws on the same copy).
+    let edit = |prj: &mut Project| {
+        prj.parts.iter_mut().find(|p| p.number == "NAN.WIDTH").unwrap().description = "Unknown width".into();
+        Ok(())
+    };
+    assert_eq!(super::super::open_copy(&mut app.session, edit), Ok(()));
+    app.session.commit(true);
+    assert_eq!(app.session.history.rev, rev + 2);
+    assert!(app.session.prj.parts.iter().any(|p| p.description == "Unknown width" && p.width.is_nan()));
 }
