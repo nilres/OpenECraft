@@ -30,3 +30,26 @@ fn errors_are_shown_in_the_error_colour_not_as_success() {
         assert_ne!(Level::Error.color(dark, Color32::GRAY), Level::Ok.color(dark, Color32::GRAY));
     }
 }
+
+/// Fields at rest have a frame that stands out from the pane in both themes.
+#[test]
+fn fields_at_rest_have_a_visible_frame() {
+    for dark in [false, true] {
+        let mut v = if dark { egui::Visuals::dark() } else { egui::Visuals::light() };
+        frame_fields(&mut v);
+        let stroke = v.widgets.inactive.bg_stroke;
+        assert!(stroke.width >= 1.0);
+        assert!(contrast(stroke.color, v.panel_fill) > 1.4, "dark {dark}: {}", contrast(stroke.color, v.panel_fill));
+    }
+}
+
+/// The frame, the tab bars and the content of the panes can be told apart in both themes.
+#[test]
+fn the_zones_of_the_window_have_tones_of_their_own() {
+    for v in [egui::Visuals::light(), egui::Visuals::dark()] {
+        let t = tones(&v);
+        assert!(contrast(t.frame, t.header) > 1.15, "frame and header, dark {}", v.dark_mode);
+        assert!(contrast(t.header, t.content) > 1.08, "header and content, dark {}", v.dark_mode);
+        assert!(contrast(t.frame, t.content) > 1.1, "frame and content, dark {}", v.dark_mode);
+    }
+}

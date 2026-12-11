@@ -710,7 +710,7 @@ pub fn default_tree_for(workspace: Workspace) -> Tree<Pane> {
             let library = tabs(&mut tiles, &[Pane::Library]);
             let props = tabs(&mut tiles, &[Pane::Properties]);
             let side = linear(&mut tiles, LinearDir::Vertical, &[(library, 1.3), (props, 1.0)]);
-            linear(&mut tiles, LinearDir::Horizontal, &[(nav, 230.0), (center, 910.0), (side, 300.0)])
+            linear(&mut tiles, LinearDir::Horizontal, &[(nav, 320.0), (center, 820.0), (side, 300.0)])
         }
         Workspace::Panel => {
             let nav = tabs(&mut tiles, &[Pane::LayoutSpaces, Pane::Navigator(LeftTab::Devices)]);

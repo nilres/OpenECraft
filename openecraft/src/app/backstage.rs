@@ -6,7 +6,9 @@ pub(crate) use openecraft_panes::app::backstage::*;
 impl App {
     pub(super) fn backstage_ui(&mut self, ui: &mut egui::Ui, page: Page) {
         let ctx = ui.ctx().clone();
-        egui::Panel::left("backstage_nav").exact_size(250.0).show(ui, |ui| {
+        // The rail of File in the tone of the tab bars, the page beside it in the content's.
+        let rail = egui::Frame::side_top_panel(ui.style()).fill(crate::style::tones(ui.visuals()).header).inner_margin(egui::Margin::symmetric(10, 4));
+        egui::Panel::left("backstage_nav").exact_size(250.0).frame(rail).show_separator_line(false).show(ui, |ui| {
             ui.add_space(6.0);
             let back = ui.add_enabled_ui(!self.closed, |ui| icons::text_button(ui, Icon::ChevronLeft, tr("Back"))).inner;
             if back.on_hover_text(tr("Back to the project (Esc)")).on_disabled_hover_text(tr("No project is open: open or create one")).clicked() {
@@ -41,11 +43,11 @@ impl App {
                 }
             }
         });
-        egui::CentralPanel::default().show(ui, |ui| {
+        egui::CentralPanel::default().frame(egui::Frame::central_panel(ui.style()).inner_margin(egui::Margin::symmetric(24, 8))).show(ui, |ui| {
             egui::ScrollArea::vertical().id_salt("backstage_page").auto_shrink([false, false]).show(ui, |ui| {
-                ui.add_space(8.0);
-                ui.heading(tr(page.title()));
-                ui.add_space(8.0);
+                ui.add_space(12.0);
+                ui.label(RichText::new(tr(page.title())).size(30.0));
+                ui.add_space(12.0);
                 match page {
                     Page::Start => self.start_page(ui),
                     Page::New => self.backstage_new(ui),
