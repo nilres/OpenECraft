@@ -56,7 +56,7 @@ impl App {
     /// Why nothing may be copied into the open project `to`, or onto its page `page`, when
     /// `to` is the main project: it is closed, the rights of the main project on the
     /// project server, its project data or the page locked by another user.
-    fn copy_refused(&self, to: u32, page: Option<usize>) -> Option<String> {
+    pub(super) fn copy_refused(&self, to: u32, page: Option<usize>) -> Option<String> {
         if to != crate::projects::MAIN {
             return None;
         }
@@ -77,6 +77,84 @@ impl App {
         Some(tr_fmt!("Page {} is locked by {}: nothing can be copied onto it.", pg.name, holder.user))
     }
 
+    /// The pages chosen in the page list that can be copied: those marked, else the
+    /// current one; not those of the panel layout and of buildings.
+    pub(super) fn chosen_pages(&self) -> Vec<usize> {
+        let prj = &self.session.prj;
+        self.page_marks.chosen(self.session.page, prj.pages.len()).into_iter().filter(|&i| transfer::copies(prj.pages[i].kind)).collect()
+    }
+
+    /// Copies the chosen pages as they are now (Ctrl+C in the page list); their names go
+    /// to the clipboard of the system, so that Ctrl+V reaches the app.
+    pub(super) fn copy_pages(&mut self, ctx: &egui::Context) {
+        let pages = self.chosen_pages();
+        if pages.is_empty() {
+            return self.notify_error(ctx, tr("Pages of the panel layout and of buildings stay in their project"));
+        }
+        let names: Vec<String> = pages.iter().map(|&i| structure::page_full_name(&self.session.prj.pages[i])).collect();
+        ctx.copy_text(names.join("\n"));
+        let n = pages.len();
+        self.page_clip = Some(PageClip { project: self.current, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) });
+        self.notify(ctx, super::counted(n, tr("1 page copied"), tr_fmt!("{} pages copied", n)));
+    }
+
+    /// Inserts the copied pages after the current page as one step; the copies get free
+    /// page names and their devices new tags. From another open project the pages are
+    /// copied as by Copy to project.
+    pub(super) fn paste_pages(&mut self, ctx: &egui::Context) {
+        let Some(clip) = self.page_clip.take() else { return };
+        if let Some(e) = self.copy_refused(self.current, None) {
+            self.page_clip = Some(clip);
+            return self.notify_error(ctx, e);
+        }
+        let at = (self.session.page + 1).min(self.session.prj.pages.len());
+        let here = project_folder(&self.session);
+        let folders = (clip.project != self.current).then(|| transfer::Folders { from: clip.folder.as_deref(), to: here.as_deref() });
+        let mut copied = Copied::default();
+        let result = edit_copy(&mut self.session, "paste_pages", |prj| {
+            copied = transfer::copy_pages_at(&clip.source, &clip.pages, prj, at, folders)?;
+            Ok(())
+        });
+        self.page_clip = Some(clip);
+        self.pages_added(ctx, result.map(|()| copied), false);
+    }
+
+    /// Duplicates the chosen pages after the last of them as one step.
+    pub(super) fn duplicate_pages(&mut self, ctx: &egui::Context) {
+        let pages = self.chosen_pages();
+        let at = pages.iter().max().map_or(self.session.prj.pages.len(), |i| i + 1);
+        let mut copied = Copied::default();
+        let result = edit_copy(&mut self.session, "duplicate_pages", |prj| {
+            copied = transfer::duplicate_pages(prj, &pages, at)?;
+            Ok(())
+        });
+        self.pages_added(ctx, result.map(|()| copied), true);
+    }
+
+    /// Shows the first of the pages pasted or duplicated (`duplicated`) and says how many.
+    fn pages_added(&mut self, ctx: &egui::Context, result: Result<Copied, String>, duplicated: bool) {
+        let r = match result {
+            Ok(r) => r,
+            Err(e) => return self.notify_error(ctx, e),
+        };
+        self.page_marks = Default::default();
+        if let Some(i) = r.pages.first().and_then(|id| self.session.prj.pages.iter().position(|p| p.id == *id)) {
+            self.goto_page(i, 0);
+        }
+        let n = r.pages.len();
+        let text = match duplicated {
+            true => super::counted(n, tr("1 page duplicated"), tr_fmt!("{} pages duplicated", n)),
+            false => super::counted(n, tr("1 page pasted"), tr_fmt!("{} pages pasted", n)),
+        };
+        let unlinked = match r.unlinked.len() {
+            0 => None,
+            1 => Some(tr("1 reference drawing lost the link to its file: link it again.").to_string()),
+            n => Some(tr_fmt!("{} reference drawings lost the link to their files: link them again.", n)),
+        };
+        let text = std::iter::once(text).chain(unlinked).collect::<Vec<_>>().join("\n");
+        self.notify(ctx, text);
+    }
+
     /// The name of the open project `to`, without the mark of unsaved changes.
     fn plain_name(&self, to: u32) -> String {
         self.session_of(to).map(|s| s.prj.info.name.clone()).unwrap_or_default()
@@ -88,7 +166,7 @@ impl App {
         if let Some(e) = self.copy_refused(to, None) {
             return self.notify_error(ctx, e);
         }
-        let folder = |s: &Session| s.file_name.as_deref().and_then(|f| openecraft_core::ref_drawing::base_folder(std::path::Path::new(f)));
+        let folder = project_folder;
         let source = folder(&self.session);
         let from = &self.session.prj;
         let Some(target) = self.parked.iter_mut().find(|p| p.project == to) else { return };
@@ -182,6 +260,21 @@ impl App {
             drop => drop,
         }
     }
+}
+
+/// Pages copied in the page list: the project as it was then, the places of the pages
+/// in it, the open project (`crate::projects`) and the folder its reference drawings are
+/// relative to.
+pub(super) struct PageClip {
+    project: u32,
+    source: Project,
+    pages: Vec<usize>,
+    folder: Option<std::path::PathBuf>,
+}
+
+/// The folder the reference drawings of the project of `s` are relative to.
+fn project_folder(s: &Session) -> Option<std::path::PathBuf> {
+    s.file_name.as_deref().and_then(|f| openecraft_core::ref_drawing::base_folder(std::path::Path::new(f)))
 }
 
 /// A rectangle of a window in the space the screens share.

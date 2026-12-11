@@ -61,7 +61,14 @@ impl App {
                         action = action.or(PageAction::Section(a));
                     }
                     let (goto, lock_action) = match action {
-                        PageAction::Goto(i) => (Some(i), None),
+                        PageAction::Goto(i) => {
+                            self.page_marks = Default::default();
+                            (Some(i), None)
+                        }
+                        PageAction::Mark(i, shift) => {
+                            self.page_marks.click(i, self.session.page, self.session.prj.pages.len(), !shift, shift);
+                            (None, None)
+                        }
                         PageAction::Properties(i) => {
                             self.page_props = Some(i);
                             (None, None)
@@ -76,6 +83,10 @@ impl App {
                             (None, None)
                         }
                         PageAction::Run(i, cmd) => {
+                            // A page right-clicked outside the marked ones is the page the command acts on.
+                            if !self.page_marks.is_marked(i, self.session.prj.pages.len()) {
+                                self.page_marks = Default::default();
+                            }
                             self.goto_page(i, 0);
                             self.run(&ui.ctx().clone(), cmd);
                             (None, None)
@@ -294,7 +305,8 @@ impl App {
             text.append(&mark, 8.0, egui::TextFormat { color, ..style });
         }
         let sectioned = !self.session.prj.sections.is_empty();
-        let mut r = ui.add(egui::Button::selectable(i == self.session.page, (page_icon(pg.kind), text)));
+        let marked = i == self.session.page || self.page_marks.is_marked(i, self.session.prj.pages.len());
+        let mut r = ui.add(egui::Button::selectable(marked, (page_icon(pg.kind), text)));
         if probe.enabled {
             r = r.interact(egui::Sense::drag());
             r.dnd_set_drag_payload(page_dnd::Dragged::Page(i));
@@ -305,7 +317,8 @@ impl App {
         }
         let mut action = PageAction::None;
         if r.clicked() {
-            action = PageAction::Goto(i);
+            let m = ui.input(|input| input.modifiers);
+            action = if m.shift || m.command { PageAction::Mark(i, m.shift) } else { PageAction::Goto(i) };
         }
         r.context_menu(|ui| {
             if ui.button(tr("Page properties…")).clicked() {
@@ -322,7 +335,16 @@ impl App {
             }
             ui.separator();
             use crate::commands::{def, Cmd};
-            for (cmd, enabled) in [(Cmd::NewSchematicPage, true), (Cmd::RenumberPages, true), (Cmd::DeletePage, self.session.prj.pages.len() > 1 && !pg.locked)] {
+            let copies = openecraft_core::transfer::copies(pg.kind);
+            let commands = [
+                (Cmd::NewSchematicPage, true),
+                (Cmd::RenumberPages, true),
+                (Cmd::DuplicatePage, copies),
+                (Cmd::CopyPages, copies),
+                (Cmd::PastePages, self.page_clip.is_some()),
+                (Cmd::DeletePage, self.session.prj.pages.len() > 1 && !pg.locked),
+            ];
+            for (cmd, enabled) in commands {
                 if ui.add_enabled(enabled, egui::Button::new(tr(def(cmd).title))).clicked() {
                     action = PageAction::Run(i, cmd);
                     ui.close();

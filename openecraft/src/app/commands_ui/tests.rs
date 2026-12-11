@@ -600,3 +600,45 @@ fn every_menu_of_the_layout_space_writes_one_named_step() {
     assert_eq!(panel_state(&app), shown, "a refused menu changed the panel");
     no_step(&mut app, "a menu not clicked", |app| app.layout_menu_write(&ctx, None));
 }
+
+/// Issue #851: the pages marked in the page list are duplicated, or copied with Ctrl+C there and
+/// pasted after the current page with Ctrl+V, as one named step each; also where page ids and
+/// names repeat (old projects).
+#[test]
+fn pages_are_duplicated_copied_and_pasted_by_their_place() {
+    let projects = [
+        ("the demo", demo_with(|_| {})),
+        ("repeated ids", demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.id = 0))),
+        ("a name used twice", demo_with(|prj| prj.pages[1].name = prj.pages[0].name.clone())),
+    ];
+    for (what, (prj, page)) in projects {
+        let (mut app, ctx) = app_with(prj);
+        let pages = app.session.prj.pages.len();
+        app.session.page = page;
+        assert_eq!(app.chosen_pages(), vec![page], "{what}");
+        one_named_step(&mut app, "duplicate_pages", |app| app.exec(&ctx, Cmd::DuplicatePage));
+        assert_eq!(app.session.prj.pages.len(), pages + 1, "{what}");
+        assert_eq!(app.session.page, page + 1, "{what}: the copy is shown");
+        assert_eq!(app.session.prj.pages[page + 1].symbols.len(), app.session.prj.pages[page].symbols.len(), "{what}");
+        assert_ne!(app.session.prj.pages[page + 1].name, app.session.prj.pages[page].name, "{what}");
+
+        // Ctrl+C and Ctrl+V while the page list is worked in: two marked pages after the current one.
+        let copied: Vec<usize> = (0..app.session.prj.pages.len()).filter(|&i| openecraft_core::transfer::copies(app.session.prj.pages[i].kind)).take(2).collect();
+        let (a, b) = (copied[0], copied[1]);
+        app.session.page = a;
+        app.page_marks.click(b, a, app.session.prj.pages.len(), true, false);
+        assert_eq!(app.chosen_pages(), vec![a, b], "{what}");
+        app.active_pane = Some(Pane::Navigator(LeftTab::Pages));
+        let key = |app: &mut App, event: egui::Event| {
+            ctx.run_ui(egui::RawInput { events: vec![event], ..Default::default() }, |ui| app.command_keys(ui.ctx())).textures_delta.clear();
+        };
+        no_step(&mut app, "copying pages", |app| key(app, egui::Event::Copy));
+        assert!(app.page_clip.is_some(), "{what}");
+        let count = app.session.prj.pages.len();
+        app.session.page = count - 1;
+        one_named_step(&mut app, "paste_pages", |app| key(app, egui::Event::Paste("1".into())));
+        assert_eq!(app.session.prj.pages.len(), count + 2, "{what}");
+        assert_eq!(app.session.prj.pages[count].description, app.session.prj.pages[a].description, "{what}");
+        assert_eq!(app.session.prj.pages[count + 1].description, app.session.prj.pages[b].description, "{what}");
+    }
+}
