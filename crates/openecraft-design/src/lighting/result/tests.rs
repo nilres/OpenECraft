@@ -148,3 +148,63 @@ fn a_room_without_light_or_without_points_has_zeros() {
     assert!(c.grid.points().is_empty() && c.estimated);
     assert_eq!((c.average, c.minimum, c.uniformity), (0.0, 0.0, 0.0));
 }
+
+#[test]
+fn a_task_area_has_its_own_values_and_a_shelf_over_it_takes_its_light() {
+    use crate::lighting::scene::{Solid, Task};
+    use crate::lighting::Target;
+    let mut scene = room();
+    scene.lights.push(light([2.0, 1.5], 4000.0, 36.0));
+    let desk = Solid::over([[1.2, 0.2], [2.8, 0.2], [2.8, 1.0], [1.2, 1.0]], 0.0, 0.75, 0.5);
+    scene.solids.push(desk.clone());
+    scene.tasks.push(Task { id: 7, name: "Desk".into(), centre: [2.0, 0.6], along: [1.0, 0.0], size: [1.6, 0.8], height: 0.75, target: Some(Target { lux: 300.0, uniformity: 0.6, ugr: 0.0 }) });
+    let c = calculate(&scene);
+    let t = &c.tasks[0];
+    assert_eq!((c.tasks.len(), t.id, t.name.as_str(), t.height), (1, 7, "Desk", 0.75));
+    assert!(t.corners.iter().zip([[1.2, 0.2], [2.8, 0.2], [2.8, 1.0], [1.2, 1.0]]).all(|(a, b)| (a[0] - b[0]).abs() < 1e-9 && (a[1] - b[1]).abs() < 1e-9), "{:?}", t.corners);
+    // 1.6 m: points 0.28 m apart, six by three.
+    assert_eq!(t.points, 18);
+    assert!(t.minimum > 0.0 && t.minimum <= t.average && t.average <= t.maximum && (t.uniformity - t.minimum / t.average).abs() < 1e-12);
+    // The desk stands at the wall: the band is cut there, and beside the desk it is
+    // lit like the desk.
+    let [around, even] = t.around.unwrap();
+    assert!(around > 0.5 * t.average && around < 1.5 * t.average && even > 0.0 && even <= 1.0, "{around} {}", t.average);
+    assert_eq!(t.around_target(), Some(200.0));
+    assert_eq!(t.meets(), Some(t.average >= 300.0 && t.uniformity >= 0.6 && around >= 200.0 && even >= 0.4));
+    // The values of the room's working plane do not change with the task area.
+    let mut plain = scene.clone();
+    plain.tasks.clear();
+    let p = calculate(&plain);
+    assert_eq!((p.average, p.minimum, p.tasks.len()), (c.average, c.minimum, 0));
+
+    // A shelf between the luminaire and the desk: only reflected light is left on it.
+    scene.solids.push(Solid::over([[1.0, 0.0], [3.0, 0.0], [3.0, 1.3], [1.0, 1.3]], 1.6, 1.7, 0.5));
+    let shaded = calculate(&scene);
+    let s = &shaded.tasks[0];
+    assert!(s.average > 0.0 && s.average < 0.5 * t.average, "{} of {}", s.average, t.average);
+    // Nothing asked: no verdict. A hard target: not reached.
+    scene.tasks[0].target = None;
+    assert_eq!(calculate(&scene).tasks[0].meets(), None);
+    scene.tasks[0].target = Some(Target { lux: 5000.0, uniformity: 0.0, ugr: 0.0 });
+    assert_eq!(calculate(&scene).tasks[0].meets(), Some(false));
+}
+
+#[test]
+fn what_stands_through_the_working_plane_is_no_part_of_it() {
+    use crate::lighting::scene::Solid;
+    let mut scene = room();
+    scene.wall_zone = 0.0;
+    scene.lights.push(light([2.0, 1.5], 4000.0, 36.0));
+    let plain = calculate(&scene);
+    // A desk as high as the plane keeps its points, a cabinet through it takes them.
+    scene.solids.push(Solid::over([[0.0, 0.0], [1.6, 0.0], [1.6, 0.8], [0.0, 0.8]], 0.0, 0.75, 0.5));
+    let desk = calculate(&scene);
+    assert_eq!(desk.grid.points().len(), plain.grid.points().len());
+    scene.solids.push(Solid::over([[3.0, 2.0], [4.0, 2.0], [4.0, 3.0], [3.0, 3.0]], 0.0, 2.0, 0.5));
+    let cabinet = calculate(&scene);
+    let gone = plain.grid.points().len() - cabinet.grid.points().len();
+    assert!(gone > 0 && (0..cabinet.grid.inside.len()).all(|i| cabinet.grid.inside[i] != scene.solids[1].covers(cabinet.grid.point(i))), "{gone}");
+    assert!(cabinet.values.iter().zip(&cabinet.grid.inside).all(|(v, on)| *on || *v == 0.0));
+    // Its faces are lit and shown with the surfaces of the room.
+    assert!(cabinet.patches.len() > plain.patches.len());
+}

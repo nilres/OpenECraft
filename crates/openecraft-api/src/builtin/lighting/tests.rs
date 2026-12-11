@@ -281,3 +281,64 @@ fn the_report_lists_the_rooms_and_declares_what_it_reads() {
     assert_eq!(table.rows[0][10], "Reached");
     assert!(table.rows[0][6].parse::<usize>().unwrap() > 4);
 }
+
+#[test]
+fn furniture_and_task_areas_are_added_changed_calculated_and_deleted() {
+    let (mut s, _) = lit_room();
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "corridor" })).unwrap();
+    let before = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
+    assert!(before[0].get("task_areas").is_none());
+
+    // A desk of the size of its kind, and a shelf with sizes of its own on the wall.
+    let added = run(&mut s, "add_furniture", json!({ "room": "+R1", "kind": "desk", "x": 2000, "z": 600, "name": "Desk A" })).unwrap();
+    let desk = added["id"].as_u64().unwrap();
+    let f = &added["room"]["furniture"][0];
+    assert_eq!((f["id"].as_u64(), f["name"].as_str(), f["x"].as_f64(), f["z"].as_f64(), f["width"].as_f64(), f["depth"].as_f64(), f["height"].as_f64(), f["lift"].as_f64()), (Some(desk), Some("Desk A"), Some(2000.0), Some(600.0), Some(1600.0), Some(800.0), Some(750.0), Some(0.0)));
+    let shelf = run(&mut s, "add_furniture", json!({ "room": "+R1", "kind": "shelf", "x": 2000, "z": 200, "width": 1800, "depth": 300, "height": 100, "lift": 1500, "reflectance": 0.3 })).unwrap()["id"].as_u64().unwrap();
+    assert_ne!(desk, shelf);
+    // What is refused leaves nothing behind.
+    for bad in [json!({ "room": "+R1", "kind": "throne" }), json!({ "room": "+R1", "kind": "desk", "x": 9000, "z": 600 }), json!({ "room": "+R1", "kind": "desk", "x": 100 }), json!({ "room": "+R1", "kind": "shelf", "height": 5000 }), json!({ "room": "+R9", "kind": "desk" })] {
+        assert!(run(&mut s, "add_furniture", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(run(&mut s, "list_lighting", json!({})).unwrap()[0]["furniture"].as_array().unwrap().len(), 2);
+
+    // A task area on the desk asks for what an office asks for.
+    let added = run(&mut s, "add_task_area", json!({ "room": "+R1", "on": desk, "use": "office" })).unwrap();
+    let task = added["id"].as_u64().unwrap();
+    let t = &added["room"]["task_areas"][0];
+    assert_eq!((t["id"].as_u64(), t["name"].as_str(), t["x"].as_f64(), t["height"].as_f64(), t["use"].as_str(), t["required"].as_f64()), (Some(task), Some("Desk A"), Some(2000.0), Some(750.0), Some("office"), Some(500.0)));
+    assert!((t["uniformity"].as_f64().unwrap() - 0.6).abs() < 1e-6);
+    assert!(run(&mut s, "add_task_area", json!({ "room": "+R1", "on": 999_999 })).is_err());
+    assert!(run(&mut s, "add_task_area", json!({ "room": "+R1", "use": "ballroom" })).is_err());
+    assert_eq!(run(&mut s, "list_lighting", json!({})).unwrap()[0]["task_areas"].as_array().unwrap().len(), 1);
+
+    // The calculation gives its values; one ceiling light is not enough for an office desk.
+    let c = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap();
+    let r = &c[0]["task_areas"][0];
+    assert_eq!((r["id"].as_u64(), r["name"].as_str(), r["required"].as_f64(), r["required_around"].as_f64(), r["reached"].as_bool(), r["points"].as_u64()), (Some(task), Some("Desk A"), Some(500.0), Some(300.0), Some(false), Some(18)));
+    let lit = r["average"].as_f64().unwrap();
+    assert!(lit > 0.0 && r["minimum"].as_f64().unwrap() <= lit && r["around"].as_f64().unwrap() > 0.0 && r["around_uniformity"].as_f64().unwrap() > 0.0, "{r}");
+    // The shelf moved between the luminaire and the desk takes light from it.
+    run(&mut s, "set_furniture", json!({ "id": shelf, "x": 2000, "z": 1000, "width": 2000, "depth": 1200, "lift": 1600 })).unwrap();
+    let shaded = run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap()[0]["task_areas"][0]["average"].as_f64().unwrap();
+    assert!(shaded < 0.7 * lit, "{shaded} of {lit}");
+    assert!(run(&mut s, "set_furniture", json!({ "id": shelf, "lift": 2790 })).is_err() && run(&mut s, "set_furniture", json!({ "id": task, "lift": 0 })).is_err());
+
+    // A task area with values of its own, moved off the desk.
+    let set = run(&mut s, "set_task_area", json!({ "id": task, "x": 3000, "z": 2200, "angle": 450, "required": 200, "uniformity": 0.4, "height": 800, "name": "Bench" })).unwrap();
+    let t = &set["task_areas"][0];
+    assert_eq!((t["name"].as_str(), t["x"].as_f64(), t["z"].as_f64(), t["angle"].as_f64(), t["height"].as_f64(), t["required"].as_f64()), (Some("Bench"), Some(3000.0), Some(2200.0), Some(90.0), Some(800.0), Some(200.0)));
+    assert!(run(&mut s, "set_task_area", json!({ "id": task, "height": 2800 })).is_err() && run(&mut s, "set_task_area", json!({ "id": desk, "height": 700 })).is_err());
+    assert_eq!(run(&mut s, "list_lighting", json!({})).unwrap()[0]["task_areas"][0]["name"].as_str(), Some("Bench"));
+
+    // Each is deleted by its own command.
+    assert!(run(&mut s, "delete_furniture", json!({ "id": task })).is_err() && run(&mut s, "delete_task_area", json!({ "id": desk })).is_err());
+    run(&mut s, "delete_task_area", json!({ "id": task })).unwrap();
+    let left = run(&mut s, "delete_furniture", json!({ "id": desk })).unwrap();
+    assert_eq!((left["furniture"].as_array().unwrap().len(), left["task_areas"].as_array().unwrap().len()), (1, 0));
+    assert!(run(&mut s, "delete_furniture", json!({ "id": desk })).is_err());
+    // A room made smaller leaves furniture outside it: the check says so.
+    assert!(lighting_issues(&s).iter().all(|(_, m)| !m.contains("furniture")));
+    s.project_mut().unwrap().layout.enclosures[0].obstructions[0].x = 9000.0;
+    assert!(lighting_issues(&s).iter().any(|(sev, m)| *sev == Severity::Warning && m.contains("furniture") && m.contains("outside")), "{:?}", lighting_issues(&s));
+}

@@ -1,12 +1,14 @@
 //! The lighting plan: the rooms of a level in the plant with the calculated light under
 //! them as a map – bands of illuminance in colours, the lines between the bands, the
-//! values at the points – and the luminaires as their plan symbols. Drawn through
+//! values at the points –, the furniture and the task areas of the rooms and the
+//! luminaires as their plan symbols. Drawn through
 //! [`Draw`], so the view of the editor and a printed report show the same picture.
 //! `Draw` has no transparency: the map lies under the walls, not over them.
 
 use super::installation_plan::{draw_room, plant, symbol_sized, Map};
 use super::*;
 use crate::installation::{self, Kind};
+use crate::lighting::furniture;
 use crate::lighting::isolines::{self, COLOURS, LEVELS};
 use crate::lighting::Calculation;
 use crate::panel::EnclosureExt;
@@ -137,6 +139,35 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
     }
 }
 
+/// Draws the furniture of room `ri` as its outlines – crossed out where it stands
+/// through the working plane and takes its place – and the task areas dashed, each with
+/// its average illuminance when `result` is of the room as it is.
+fn draw_furniture(d: &mut dyn Draw, prj: &Project, ri: usize, pose: &panel::SitePose, map: &Map, result: Option<&Calculation>, picked: Option<u64>) {
+    let e = &prj.layout.enclosures[ri];
+    let on = |q: [f32; 2]| map.at(plant(pose, q));
+    let ink = |id: u64| if picked == Some(id) { Ink::Selected } else { Ink::Line };
+    for o in &e.obstructions {
+        let pts = furniture::footprint(o).map(on);
+        d.poly(&pts, true, THIN * 1.6, ink(o.id), false);
+        if o.lift < e.lighting.plane && o.lift + o.height > e.lighting.plane {
+            d.line(pts[0], pts[2], THIN, ink(o.id), false);
+            d.line(pts[1], pts[3], THIN, ink(o.id), false);
+        }
+    }
+    for t in &e.task_areas {
+        let pts = furniture::outline(t).map(on);
+        for k in 0..4 {
+            d.line(pts[k], pts[(k + 1) % 4], THIN * 1.6, ink(t.id), true);
+        }
+        if let Some(r) = result.and_then(|c| c.tasks.iter().find(|r| r.id == t.id)) {
+            let text = tr_fmt!("{} lx", format!("{:.0}", r.average));
+            let (at, wide) = (on([t.x, t.z]), text.chars().count() as f32 * VALUE * 0.6);
+            d.rect(at - p(wide / 2.0 + 0.3, VALUE * 0.7), at + p(wide / 2.0 + 0.3, VALUE * 0.7), 0.0, Ink::Paper, true);
+            d.text(at, &text, VALUE, Anchor::Center, VAnchor::Middle, Ink::Text);
+        }
+    }
+}
+
 /// A lit piece of a surface of a room in the plant, for a view in 3D.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Face {
@@ -174,8 +205,9 @@ pub fn summary(c: &Calculation) -> String {
     tr_fmt!("{} lx, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity))
 }
 
-/// Draws `rooms` with the map of each result of `maps`, their walls, luminaires (the one
-/// of item `picked` marked) and names, `map` laying the plant out on the plan.
+/// Draws `rooms` with the map of each result of `maps`, their walls, furniture, task
+/// areas, luminaires (what has the item or id `picked` marked) and names, `map` laying
+/// the plant out on the plan.
 pub fn draw(d: &mut dyn Draw, prj: &Project, rooms: &[usize], maps: &[RoomMap], map: &Map, show: Show, picked: Option<u64>) {
     let poses = panel::site_poses(prj);
     for m in maps.iter().filter(|m| rooms.contains(&m.room)) {
@@ -183,6 +215,8 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, rooms: &[usize], maps: &[RoomMap], 
     }
     for &ri in rooms {
         draw_room(d, prj, ri, &poses[ri], map);
+        let result = maps.iter().find(|m| m.room == ri && m.current).map(|m| m.result);
+        draw_furniture(d, prj, ri, &poses[ri], map, result, picked);
     }
     for i in installation::items(prj, &poses).iter().filter(|i| i.kind == Kind::Light && rooms.contains(&i.room)) {
         let c = map.at(i.at);

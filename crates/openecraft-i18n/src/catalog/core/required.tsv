@@ -54,7 +54,7 @@ A name expected at the end of the program	Am Ende des Programms wird ein Name er
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Ein Papierbereichs-Layout je Seite (AutoCAD 2004) statt der Seiten nebeneinander im Modellbereich	Une présentation de l'espace papier par page (AutoCAD 2004) au lieu des pages côte à côte dans l'espace objet	Una presentación del espacio papel por página (AutoCAD 2004) en lugar de las páginas una junto a otra en el espacio modelo
 A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un chemin de tuyauterie tourne à angle droit	Un recorrido de tuberías gira en ángulo recto
-A planning aid, not a verification according to a standard: the maintained illuminance of the empty room from the light distributions of its luminaires and the light its surfaces reflect, without furniture and without daylight	Eine Planungshilfe, kein Nachweis nach einer Norm: der Wartungswert der Beleuchtungsstärke des leeren Raums aus den Lichtverteilungen seiner Leuchten und dem Licht, das seine Flächen reflektieren, ohne Möbel und ohne Tageslicht	Une aide à la planification, pas une vérification selon une norme : l'éclairement à maintenir de la salle vide d'après les distributions lumineuses de ses luminaires et la lumière que ses surfaces réfléchissent, sans mobilier et sans lumière du jour	Una ayuda de planificación, no una verificación según una norma: la iluminancia mantenida de la sala vacía a partir de las distribuciones luminosas de sus luminarias y de la luz que reflejan sus superficies, sin muebles y sin luz natural
+A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Eine Planungshilfe, kein Nachweis nach einer Norm: der Wartungswert der Beleuchtungsstärke des Raums aus den Lichtverteilungen seiner Leuchten und dem Licht, das seine Flächen und seine Möbel reflektieren, ohne Tageslicht	Une aide à la planification, pas une vérification selon une norme : l'éclairement à maintenir de la salle d'après les distributions lumineuses de ses luminaires et la lumière que ses surfaces et son mobilier réfléchissent, sans lumière du jour	Una ayuda de planificación, no una verificación según una norma: la iluminancia mantenida de la sala a partir de las distribuciones luminosas de sus luminarias y de la luz que reflejan sus superficies y su mobiliario, sin luz natural
 A plot boundary has at least three corners	Eine Grundstücksgrenze hat mindestens drei Ecken	Une limite de terrain a au moins trois sommets	Un límite de parcela tiene al menos tres esquinas
 A port cannot be connected to itself	Ein Port kann nicht mit sich selbst verbunden werden	Un port ne peut pas être relié à lui-même	Un puerto no se puede conectar consigo mismo
 A reflectance lies between 0 and 1	Ein Reflexionsgrad liegt zwischen 0 und 1	Un facteur de réflexion est compris entre 0 et 1	Una reflectancia está entre 0 y 1
@@ -72,6 +72,8 @@ A stair leads up: its upper level must be above the one it starts on	Eine Treppe
 A stair needs a level above the one it starts on	Eine Treppe braucht eine Ebene über der, auf der sie beginnt	Un escalier a besoin d'un niveau au-dessus de celui où il commence	Una escalera necesita un nivel por encima de aquel en el que empieza
 A structure identifier of a report block or of pre-planning names row {}, which the file lacks: set it again	Ein Strukturkennzeichen eines Berichtsblocks oder der Vorplanung nennt die Zeile {}, die in der Datei fehlt: Bitte erneut setzen	Un identifiant de structure d'un bloc de rapport ou de la pré-planification désigne la ligne {}, absente du fichier : à redéfinir	Un identificador de estructura de un bloque de informe o de la planificación previa nombra la fila {}, que falta en el archivo: vuelva a definirlo
 A symbol shows a tag other than the name of its device	Ein Symbol zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Un symbole affiche un repère autre que le nom de son appareil	Un símbolo muestra una designación distinta del nombre de su aparato
+A task area is at least 100 mm wide and deep	Ein Bereich der Sehaufgabe ist mindestens 100 mm breit und tief	Une zone de travail a au moins 100 mm de largeur et de profondeur	Un área de tarea tiene al menos 100 mm de ancho y de profundidad
+A task area lies between the floor and the ceiling at {} mm	Ein Bereich der Sehaufgabe liegt zwischen dem Boden und der Decke in {} mm Höhe	Une zone de travail se trouve entre le sol et le plafond à {} mm	Un área de tarea está entre el suelo y el techo a {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Ein Drehstrommotor in beiden Drehrichtungen mit verriegelten Schützen: Leistungs- und Steuerstromkreis aus der Motorleistung bemessen, wahlweise Auswertungsseiten	Un moteur triphasé dans les deux sens avec contacteurs verrouillés : circuits de puissance et de commande dimensionnés d'après la puissance du moteur, pages de rapport au choix	Un motor trifásico en ambos sentidos con contactores enclavados: circuito de potencia y de mando dimensionados a partir de la potencia del motor, páginas de informe opcionales
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Ein Drehstrommotor, der in Stern anläuft und in Dreieck läuft: Leistungs- und Steuerstromkreis aus der Motorleistung bemessen, wahlweise Auswertungsseiten	Un moteur triphasé démarré en étoile et fonctionnant en triangle : circuits de puissance et de commande dimensionnés d'après la puissance du moteur, pages de rapport au choix	Un motor trifásico que arranca en estrella y funciona en triángulo: circuito de potencia y de mando dimensionados a partir de la potencia del motor, páginas de informe opcionales
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Ein direkt eingeschalteter Drehstrommotor: Leistungs- und Steuerstromkreis aus der Motorleistung bemessen, wahlweise Klemmenplan, Verbindungsliste, Betriebsmittelliste und Stückliste	Un moteur triphasé démarré en direct : circuits de puissance et de commande dimensionnés d'après la puissance du moteur, au choix plan de bornes, liste des connexions, liste des appareils et nomenclature	Un motor trifásico arrancado en directo: circuito de potencia y de mando dimensionados a partir de la potencia del motor, opcionalmente esquema de bornes, lista de conexiones, lista de equipos y lista de materiales
@@ -552,6 +554,7 @@ Description of the page's document kind (structure management)	Beschreibung der 
 Description of the page's function (structure management)	Beschreibung der Funktion der Seite (Strukturkennzeichenverwaltung)	Description de la fonction de la page (gestion de structure)	Descripción de la función de la página (gestión de estructura)
 Description of the page's location (structure management)	Beschreibung des Orts der Seite (Strukturkennzeichenverwaltung)	Description de l'emplacement de la page (gestion de structure)	Descripción de la ubicación de la página (gestión de estructura)
 Designer	Konstrukteur	Concepteur	Proyectista
+Desk	Schreibtisch	Bureau	Escritorio
 Developed length (mm)	Gestreckte Länge (mm)	Longueur développée (mm)	Longitud desarrollada (mm)
 Device connection box	Geräteanschlussdose	Boîte de raccordement d'appareil	Caja de conexión de aparato
 Device connection diagram	Geräteanschlussplan	Plan de raccordement des appareils	Esquema de conexión de equipos
@@ -831,6 +834,8 @@ Function, installation site and location	Funktion, Aufstellungsort und Ort	Fonct
 Functional assignment	Funktionale Zuordnung	Affectation fonctionnelle	Asignación funcional
 Functional assignment (==)	Funktionale Zuordnung (==)	Affectation fonctionnelle (==)	Asignación funcional (==)
 Functional bonding	Funktionspotentialausgleich	Liaison équipotentielle fonctionnelle	Conexión equipotencial funcional
+Furniture is at least 10 mm wide, deep and high	Möbel sind mindestens 10 mm breit, tief und hoch	Un meuble a au moins 10 mm de largeur, de profondeur et de hauteur	Un mueble tiene al menos 10 mm de ancho, de profundidad y de altura
+Furniture stands between the floor and the ceiling at {} mm	Möbel stehen zwischen dem Boden und der Decke in {} mm Höhe	Un meuble se trouve entre le sol et le plafond à {} mm	Un mueble está entre el suelo y el techo a {} mm
 Further reference designations	Weitere Referenzkennzeichen	Autres désignations de référence	Otras designaciones de referencia
 Fuse (NFPA)	Sicherung (NFPA)	Fusible (NFPA)	Fusible (NFPA)
 Fuse (single-line)	Sicherung (einpolig dargestellt)	Fusible (unifilaire)	Fusible (unifilar)
@@ -1393,6 +1398,7 @@ No document embedded - choose a file in the page properties	Kein Dokument eingeb
 No enclosure: an open assembly	Kein Gehäuse: eine offene Schaltgerätekombination	Pas d'enveloppe : un ensemble ouvert	Sin envolvente: un conjunto abierto
 No ferrule for {} at {} (wire to {})	Keine Aderendhülse für {} an {} (Leitung nach {})	Aucun embout pour {} en {} (fil vers {})	Ninguna puntera para {} en {} (cable hacia {})
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kein freier Platz für eine Kabelverschraubung auf den Flächen, durch die das Kabel austreten kann: Platz schaffen oder einen Kabeleinführungsflansch ergänzen	Pas de place libre pour un presse-étoupe sur les faces par lesquelles le câble peut sortir : faites de la place ou ajoutez une bride d'entrée de câbles	No hay sitio libre para un prensaestopas en las caras por las que puede salir el cable: haga sitio o añada una brida de entrada de cables
+No furniture and no task area {}	Kein Möbelstück und kein Bereich der Sehaufgabe {}	Aucun meuble ni zone de travail {}	Ningún mueble ni área de tarea {}
 No holes or cutouts in this enclosure	Keine Bohrungen oder Ausschnitte in diesem Gehäuse	Aucun perçage ni découpe dans cette enveloppe	No hay taladros ni recortes en esta envolvente
 No identifying letter for the device tag.	Kein Kennbuchstabe für das Betriebsmittelkennzeichen.	Pas de lettre d'identification pour le repère d'appareil.	Falta la letra identificativa de la designación del dispositivo.
 No internal separation	Keine innere Unterteilung	Pas de séparation interne	Sin separación interna
@@ -1980,7 +1986,9 @@ Room {} has no use and no required illuminance: give the illuminance the field i
 Room {} stands outside the plot boundary	Raum {} steht außerhalb der Grundstücksgrenze	La pièce {} se trouve hors de la limite du terrain	La sala {} está fuera del límite de la parcela
 Room {} would need more than {} luminaires {} for {} lx	Raum {} würde mehr als {} Leuchten {} für {} lx benötigen	La salle {} aurait besoin de plus de {} luminaires {} pour {} lx	La sala {} necesitaría más de {} luminarias {} para {} lx
 Room {}: luminaire {} lies outside the floor plan of the room	Raum {}: Leuchte {} liegt außerhalb des Grundrisses des Raums	Salle {} : le luminaire {} se trouve hors du plan de la salle	Sala {}: la luminaria {} está fuera de la planta de la sala
+Room {}: the furniture {} lies outside the floor plan of the room	Raum {}: das Möbelstück {} liegt außerhalb des Grundrisses des Raums	Salle {} : le meuble {} se trouve hors du plan de la salle	Sala {}: el mueble {} está fuera de la planta de la sala
 Room {}: the roof comes down to its floor; part of the room lies outside the building	Raum {}: das Dach reicht bis auf seinen Boden; ein Teil des Raums liegt außerhalb des Gebäudes	Salle {} : le toit descend jusqu'à son sol ; une partie de la salle est hors du bâtiment	Sala {}: la cubierta llega hasta su suelo; parte de la sala queda fuera del edificio
+Room {}: the task area {} lies outside the floor plan of the room	Raum {}: der Bereich der Sehaufgabe {} liegt außerhalb des Grundrisses des Raums	Salle {} : la zone de travail {} se trouve hors du plan de la salle	Sala {}: el área de tarea {} está fuera de la planta de la sala
 Room {}: the use {} is not in the table of the lighting requirements	Raum {}: die Nutzung {} steht nicht in der Tabelle der Beleuchtungsanforderungen	Salle {} : l'usage {} ne figure pas dans le tableau des exigences d'éclairage	Sala {}: el uso {} no está en la tabla de requisitos de iluminación
 Room {}: the working plane at {} mm is not below the ceiling	Raum {}: die Nutzebene auf {} mm liegt nicht unter der Decke	Salle {} : le plan utile à {} mm n'est pas sous le plafond	Sala {}: el plano de trabajo a {} mm no está por debajo del techo
 Room {}: {} has neither a light distribution nor a luminous flux and stays dark in the lighting calculation	Raum {}: {} hat weder Lichtverteilung noch Lichtstrom und bleibt in der Lichtberechnung dunkel	Salle {} : {} n'a ni distribution lumineuse ni flux lumineux et reste éteint dans le calcul d'éclairage	Sala {}: {} no tiene distribución luminosa ni flujo luminoso y queda apagada en el cálculo de iluminación
@@ -2094,6 +2102,7 @@ Shed roof	Pultdach	Toit en appentis	Cubierta a un agua
 Sheet number	Blattnummer	Numéro de feuille	Número de hoja
 Sheet steel	Stahlblech	Tôle d'acier	Chapa de acero
 Sheets of a kind that is not known: {}	Blätter einer unbekannten Art: {}	Feuilles d'un type inconnu : {}	Hojas de un tipo desconocido: {}
+Shelf	Regal	Étagère	Estantería
 Shield clamp	Schirmklemme	Collier de blindage	Abrazadera de pantalla
 Shield of bus cable {} is not connected at both ends	Schirm des Buskabels {} ist nicht an beiden Enden aufgelegt	Le blindage du câble de bus {} n'est pas raccordé aux deux extrémités	La pantalla del cable de bus {} no está conectada en ambos extremos
 Shield of motor cable {} must be connected at both ends	Schirm der Motorleitung {} muss beidseitig aufgelegt sein	Le blindage du câble moteur {} doit être raccordé aux deux extrémités	La pantalla del cable de motor {} debe conectarse en ambos extremos
@@ -2258,6 +2267,7 @@ Surge protection type	Überspannungsschutz-Typ	Type de parafoudre	Tipo de protec
 Surge protection where required	Überspannungsschutz, wo gefordert	Protection contre les surtensions là où elle est exigée	Protección contra sobretensiones donde se exige
 Surge protective device	Überspannungsschutz	Parafoudre	Protector contra sobretensiones
 Surge suppressor	Überspannungsbegrenzer	Limiteur de surtension	Supresor de sobretensiones
+Surroundings (lx)	Umgebung (lx)	Environs (lx)	Entorno (lx)
 Swing frame {}	Schwenkrahmen {}	Cadre pivotant {}	Bastidor pivotante {}
 Switch	Schalter	Interrupteur	Interruptor
 Switch, 1-pole (installation)	Ausschalter, einpolig (Installation)	Interrupteur unipolaire (installation)	Interruptor unipolar (instalación)
@@ -2287,6 +2297,9 @@ Tape	Band	Ruban	Cinta
 Tapped hole	Gewindebohrung	Trou taraudé	Agujero roscado
 Tapping	Gewindeschneiden	Taraudage	Roscado
 Target	Ziel	Cible	Destino
+Task area {}	Sehaufgabe {}	Zone de travail {}	Área de tarea {}
+Task areas	Sehaufgaben	Zones de travail	Áreas de tarea
+Task areas that do not reach their values: {}	Bereiche der Sehaufgabe, die ihre Werte nicht erreichen: {}	Zones de travail qui n'atteignent pas leurs valeurs : {}	Áreas de tarea que no alcanzan sus valores: {}
 Technical characteristics	Technische Kenngrößen	Caractéristiques techniques	Características técnicas
 Temperature	Temperatur	Température	Temperatura
 Temperature controller	Temperaturregler	Régulateur de température	Regulador de temperatura
@@ -2428,6 +2441,8 @@ The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boît
 The maintenance factor is above 0 and at most 1	Der Wartungsfaktor liegt über 0 und höchstens bei 1	Le facteur de maintenance est supérieur à 0 et au plus égal à 1	El factor de mantenimiento es mayor que 0 y como máximo 1
 The meter cabinet has no connection point zone (APZ) ({})	Der Zählerschrank hat keinen Abschlusspunkt Zählerplatz (APZ) ({})	L'armoire de comptage n'a pas de zone du point de raccordement (APZ) ({})	El armario de contadores no tiene zona del punto de conexión (APZ) ({})
 The meter cabinet has no field for control devices ({})	Der Zählerschrank hat kein Feld für Steuergeräte ({})	L'armoire de comptage n'a pas de champ pour les appareils de commande ({})	El armario de contadores no tiene campo para aparatos de control ({})
+The middle of the furniture has to lie in the floor plan of {}	Die Mitte des Möbelstücks muss im Grundriss von {} liegen	Le centre du meuble doit se trouver dans le plan de {}	El centro del mueble debe estar en la planta de {}
+The middle of the task area has to lie in the floor plan of {}	Die Mitte des Bereichs der Sehaufgabe muss im Grundriss von {} liegen	Le centre de la zone de travail doit se trouver dans le plan de {}	El centro del área de tarea debe estar en la planta de {}
 The name of a replacement table must not be empty or start or end with a blank	Der Name einer Ersetzungstabelle darf nicht leer sein und nicht mit einem Leerzeichen beginnen oder enden	Le nom d'une table de remplacement ne doit pas être vide ni commencer ou finir par un espace	El nombre de una tabla de sustitución no debe estar vacío ni empezar o terminar con un espacio
 The netlist has no component {} with connected pins	Die Netzliste hat kein Bauteil {} mit angeschlossenen Pins	La liste d'équipotentielles n'a pas de composant {} avec des broches connectées	La lista de redes no tiene ningún componente {} con pines conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Die Netzliste hat keine Steckverbinder (Referenzen J, P, X, CN, TB): die Bauteile angeben, deren Pins die Anschlüsse der Platine sind	La liste d'équipotentielles n'a pas de connecteurs (références J, P, X, CN, TB) : indiquez les composants dont les broches sont les connexions de la carte	La lista de redes no tiene conectores (referencias J, P, X, CN, TB): indique los componentes cuyos pines son las conexiones de la placa
@@ -2643,6 +2658,7 @@ Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} 
 Unknown function {}	Unbekannte Funktion {}	Fonction inconnue {}	Función desconocida {}
 Unknown function {} in the formula	Unbekannte Funktion {} in der Formel	Fonction inconnue {} dans la formule	Función desconocida {} en la fórmula
 Unknown job {}	Unbekannter Auftrag {}	Ordre inconnu {}	Orden desconocida {}
+Unknown kind of furniture: {}	Unbekannte Art von Möbelstück: {}	Type de meuble inconnu : {}	Tipo de mueble desconocido: {}
 Unknown letter-code class: {}	Unbekannte Kennbuchstabenklasse: {}	Classe des codes lettres inconnue : {}	Clase del código de letras desconocida: {}
 Unknown macro	Unbekanntes Makro	Macro inconnue	Macro desconocida
 Unknown macro box	Unbekannter Makrokasten	Boîte de macro inconnue	Caja de macro desconocida
@@ -2785,6 +2801,7 @@ above	oben	en haut	arriba
 accepted	angenommen	acceptée	aceptada
 added	hinzugefügt	ajouté	añadido
 and {} more parts	und {} weitere Artikel	et {} autres articles	y {} artículos más
+and {} more task areas	und {} weitere Bereiche der Sehaufgabe	et {} autres zones de travail	y {} áreas de tarea más
 auto: {} (potential {})	auto: {} (Potenzial {})	auto : {} (potentiel {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (Projektvorgabe)	auto : {} (valeur par défaut du projet)	auto: {} (valor predeterminado del proyecto)
 back-up {}	Back-up {}	protection d'accompagnement {}	respaldo {}

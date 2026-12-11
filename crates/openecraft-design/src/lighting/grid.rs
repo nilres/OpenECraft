@@ -1,5 +1,6 @@
 //! The points of the working plane the illuminance is calculated at: a regular grid over
-//! the floor plan of a room, less the strip along its walls and the inner walls.
+//! the floor plan of a room, less the strip along its walls, the inner walls and what
+//! stands through the plane (a cabinet, a shelf).
 //!
 //! The distance of the points follows the usual rule for such grids (as EN 12464-1
 //! gives it): p = 0.2 · 5^log10(d) with d the longer side of the area in metres, so
@@ -84,10 +85,15 @@ fn grid_with(scene: &Scene, zone: f64) -> Grid {
     grid.inside = (0..nx * nz)
         .map(|i| {
             let q = grid.point(i);
-            inside(&scene.outline, q) && edges(&scene.outline).all(|(a, b)| distance(a, b, q) >= reach) && !scene.blockers.iter().any(|b| inside(b, q))
+            inside(&scene.outline, q) && edges(&scene.outline).all(|(a, b)| distance(a, b, q) >= reach) && !scene.blockers.iter().any(|b| inside(b, q)) && free(scene, q, scene.plane)
         })
         .collect();
     grid
+}
+
+/// No box of the scene stands through the height `h` at point `q` of the floor plan.
+pub fn free(scene: &Scene, q: V2, h: f64) -> bool {
+    !scene.solids.iter().any(|s| s.crosses(h) && s.covers(q))
 }
 
 /// The grid of a scene. A room too small for its wall zone is calculated up to its walls.

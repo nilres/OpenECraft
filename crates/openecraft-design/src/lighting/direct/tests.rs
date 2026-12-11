@@ -1,4 +1,5 @@
 use super::*;
+use crate::lighting::visibility::visible;
 use crate::lighting::RoomLighting;
 use crate::parts::photometry::Symmetry;
 use crate::parts::{Photometry, Shared};
@@ -181,4 +182,34 @@ fn the_light_of_every_luminaire_adds_up_at_the_points_of_the_grid() {
     let grid = crate::lighting::grid::grid(&scene);
     let landed: f64 = direct(&scene, &grid).iter().sum::<f64>() * grid.step[0] * grid.step[1];
     assert!(landed > 0.985 * 2000.0 && landed < 0.999 * 2000.0, "{landed}");
+}
+
+#[test]
+fn a_box_throws_the_shadow_its_edges_say() {
+    use crate::lighting::scene::Solid;
+    let mut scene = hall();
+    let l = light([10.0, 10.0, 3.0], Photometry::even(1000.0));
+    let open = |p: [f64; 3]| illuminance(&hall(), &l, p);
+    // A box of 1 m by 2 m, 1 m high, 1 m beside the point under the source.
+    scene.solids.push(Solid::over([[11.0, 9.0], [12.0, 9.0], [12.0, 11.0], [11.0, 11.0]], 0.0, 1.0, 0.5));
+    // The ray over its far upper edge meets the floor at 10 + 2 · 3 / (3 − 1) = 13 m.
+    assert_eq!(illuminance(&scene, &l, [12.99, 10.0, 0.0]), 0.0);
+    assert_eq!(illuminance(&scene, &l, [13.01, 10.0, 0.0]), open([13.01, 10.0, 0.0]));
+    assert_eq!(illuminance(&scene, &l, [12.01, 10.0, 0.0]), 0.0);
+    // Beside it the shadow ends where the ray past its upper corner at 11.67 m lands:
+    // 1.5 m off the axis at 12.5 m.
+    assert_eq!(illuminance(&scene, &l, [12.5, 11.49, 0.0]), 0.0);
+    assert_eq!(illuminance(&scene, &l, [12.5, 11.51, 0.0]), open([12.5, 11.51, 0.0]));
+    // Before it and on its top the light arrives as without it.
+    for p in [[10.5, 10.0, 0.0], [11.5, 10.0, 1.0], [10.0, 14.0, 0.0]] {
+        assert!(illuminance(&scene, &l, p) > 0.0 && illuminance(&scene, &l, p) == open(p), "{p:?}");
+    }
+    // The same box as a shelf at 1.5 m: light under it, its shadow further out.
+    scene.solids[0] = Solid::over([[11.0, 9.0], [12.0, 9.0], [12.0, 11.0], [11.0, 11.0]], 1.5, 1.6, 0.5);
+    assert_eq!(illuminance(&scene, &l, [11.5, 10.0, 0.0]), open([11.5, 10.0, 0.0]));
+    assert_eq!(illuminance(&scene, &l, [13.1, 10.0, 0.0]), 0.0);
+    // At many points at once.
+    scene.lights.push(l.clone());
+    let at = direct_at(&scene, &[[11.5, 10.0, 0.0], [13.1, 10.0, 0.0]]);
+    assert!(at[0] > 0.0 && at[1] == 0.0);
 }

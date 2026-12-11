@@ -5,7 +5,8 @@
 //! [`scene::Scene`], its working plane a [`grid::Grid`] of points, the light of the
 //! luminaires reaches them directly ([`direct`]) and reflected by the surfaces of the
 //! room ([`indirect`]), summed up as a [`Calculation`] ([`result`]). A regular field of
-//! luminaires that gives a room its illuminance is found by trying ([`arrange`]). What a
+//! luminaires that gives a room its illuminance is found by trying ([`arrange`]).
+//! Furniture shades and reflects, and a task area has values of its own ([`furniture`]). What a
 //! report says of the rooms is in [`report`]; rooms and luminaires go to other lighting
 //! programs as a file ([`stf`]).
 //!
@@ -31,6 +32,7 @@ pub use crate::model::lighting::RoomLighting;
 
 pub mod arrange;
 pub mod direct;
+pub mod furniture;
 pub mod grid;
 pub mod handover;
 pub mod indirect;
@@ -39,6 +41,7 @@ pub mod report;
 pub mod result;
 pub mod scene;
 pub mod stf;
+pub mod visibility;
 
 pub use result::Calculation;
 
@@ -349,6 +352,12 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             out.push(crate::issue!(Severity::Info, None, "Room {} has a use for the lighting calculation but no luminaires", e.name));
         }
         let outline = panel::outline(e);
+        for o in e.obstructions.iter().filter(|o| !panel::inside_outline(&outline, [o.x, o.z])) {
+            out.push(crate::issue!(Severity::Warning, None, "Room {}: the furniture {} lies outside the floor plan of the room", e.name, o.name));
+        }
+        for (i, t) in e.task_areas.iter().enumerate().filter(|(_, t)| !panel::inside_outline(&outline, [t.x, t.z])) {
+            out.push(crate::issue!(Severity::Warning, None, "Room {}: the task area {} lies outside the floor plan of the room", e.name, furniture::task_name(t, i)));
+        }
         let mut named: Vec<&str> = Vec::new();
         for light in lights {
             if !panel::inside_outline(&outline, light.at) {

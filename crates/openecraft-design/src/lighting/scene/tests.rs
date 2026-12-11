@@ -164,3 +164,50 @@ fn the_key_of_a_scene_follows_what_the_calculation_reads() {
         assert!(keys[i + 1..].iter().all(|o| o != k), "{i}");
     }
 }
+
+#[test]
+fn furniture_cabinets_and_task_areas_become_part_of_the_scene() {
+    use crate::lighting::furniture::{add_obstruction, add_task_area, set_obstruction, set_task_area, CABINET};
+    use crate::model::panel::SitePlace;
+    let (mut prj, ri) = room();
+    let plain = scene(&prj, ri).unwrap();
+    assert!(plain.solids.is_empty() && plain.tasks.is_empty());
+    let desk = add_obstruction(&mut prj, ri, "desk", Some([1000.0, 1000.0])).unwrap();
+    set_obstruction(&mut prj, ri, desk, |o| {
+        o.angle = 90.0;
+        o.lift = 100.0;
+        o.reflectance = 0.3;
+    })
+    .unwrap();
+    let on = add_task_area(&mut prj, ri, None, Some(desk)).unwrap();
+    set_task_area(&mut prj, ri, on, |t| t.usage = "office".into()).unwrap();
+    // A cabinet standing in the room is a box as well, once.
+    let cabinet = panel::new_enclosure(&mut prj, "", "+CAB");
+    prj.layout.enclosures.push(cabinet);
+    let ci = prj.layout.enclosures.len() - 1;
+    panel::set_room(&mut prj, ci, Some(ri), Some(SitePlace { x: 2500.0, z: 0.0, angle: 0.0 })).unwrap();
+    let s = scene(&prj, ri).unwrap();
+    assert_eq!((s.solids.len(), s.tasks.len()), (2, 1));
+    // The desk, turned a quarter: 0.8 m along x and 1.6 m along z about (1, 1).
+    let d = &s.solids[0];
+    let c = d.corners();
+    let (lo, hi) = ([c.iter().map(|q| q[0]).fold(f64::INFINITY, f64::min), c.iter().map(|q| q[1]).fold(f64::INFINITY, f64::min)], [c.iter().map(|q| q[0]).fold(0.0, f64::max), c.iter().map(|q| q[1]).fold(0.0, f64::max)]);
+    assert!(near(lo[0], 0.6) && near(hi[0], 1.4) && near(lo[1], 0.2) && near(hi[1], 1.8), "{c:?}");
+    assert!(near(d.low, 0.1) && near(d.high, 0.85) && near(d.reflectance, 0.3));
+    let (c, e) = (&s.solids[1], &prj.layout.enclosures[ci]);
+    assert!(near(c.low, 0.0) && near(c.high, f64::from(e.height) / 1000.0) && c.reflectance == CABINET);
+    let foot = panel::footprint(&prj, ri, ci);
+    assert!(c.corners().iter().zip(&foot).all(|(a, b)| near(a[0], f64::from(b[0]) / 1000.0) && near(a[1], f64::from(b[1]) / 1000.0)), "{:?} {foot:?}", c.corners());
+    // The task area on the desk, with what an office asks for.
+    let t = &s.tasks[0];
+    assert!(t.id == on && near(t.centre[0], 1.0) && near(t.centre[1], 1.0) && near(t.along[1], 1.0) && near(t.size[0], 1.6) && near(t.height, 0.85));
+    assert_eq!(t.target.map(|g| g.lux), Some(500.0));
+    // All of it is part of what the result depends on.
+    assert_ne!(s.key(), plain.key());
+    let mut moved = s.clone();
+    moved.tasks[0].height = 0.9;
+    assert_ne!(moved.key(), s.key());
+    let mut other = s.clone();
+    other.solids[0].reflectance = 0.4;
+    assert_ne!(other.key(), s.key());
+}

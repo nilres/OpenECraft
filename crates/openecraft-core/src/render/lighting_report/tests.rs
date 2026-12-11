@@ -164,3 +164,42 @@ fn a_text_that_is_too_long_for_its_column_is_cut() {
     let number = fitted("MANUFACTURER.LUMINAIRE-WITH-A-VERY-LONG-TYPE-NUMBER-4000K", 40.0);
     assert!(number.starts_with("MANUFACTURER.") && number.ends_with('…') && crate::text::est_width(&number, TEXT) <= 40.0, "{number}");
 }
+
+#[test]
+fn the_task_areas_of_a_room_are_listed_and_take_their_lines_from_the_plan() {
+    use crate::lighting::furniture;
+    let mut prj = project();
+    let scale = |prj: &Project| {
+        let rec = drawn(prj, &sheets(prj, Some(0))[0], p(0.0, 0.0));
+        rec.texts.iter().find(|t| t.1.starts_with("1 : ")).map(|t| t.1.clone()).unwrap()
+    };
+    assert_eq!(scale(&prj), "1 : 30");
+    let desk = furniture::add_obstruction(&mut prj, 0, "desk", Some([2000.0, 1500.0])).unwrap();
+    furniture::add_task_area(&mut prj, 0, None, Some(desk)).unwrap();
+    let sheet = &sheets(&prj, Some(0))[0];
+    let rec = drawn(&prj, sheet, p(0.0, 0.0));
+    let has = |text: &str| rec.texts.iter().any(|t| t.1 == text);
+    let y = |text: &str| rec.texts.iter().find(|t| t.1 == text).map(|t| t.0.y).unwrap();
+    let t = &sheet.result.tasks[0];
+    assert!(has("Task areas") && has("Surroundings (lx)") && has("Desk") && has("500 lx, uniformity 0.6") && has(&format!("{:.0}", t.average)) && has("Not reached"));
+    assert!(has("Task areas that do not reach their values: Desk"));
+    assert!(y("Results") < y("Task areas") && y("Task areas") < y("Luminaires"));
+    // Many of them, and many parts: the list ends with how many are left out and the sheet still fits.
+    for k in 0..TASKS + 2 {
+        furniture::add_task_area(&mut prj, 0, Some([500.0 + 400.0 * k as f32, 2500.0]), None).unwrap();
+    }
+    let catalog = crate::parts::catalog();
+    let lamp = catalog.iter().find(|p| p.number == LAMP).unwrap();
+    for k in 0..PARTS + 2 {
+        let mut part = lamp.clone();
+        part.number = format!("X.LAMP-{k}");
+        prj.parts.push(part);
+        let q = panel::site_poses(&prj)[0].apply([400.0 + 300.0 * k as f32, 0.0, 600.0]);
+        installation::place(&mut prj, 0, &format!("X.LAMP-{k}"), [q[0], q[2]]).unwrap();
+    }
+    let rec = drawn(&prj, &sheets(&prj, Some(0))[0], p(0.0, 0.0));
+    assert!(rec.texts.iter().any(|t| t.1 == "and 3 more task areas") && rec.texts.iter().any(|t| t.1 == "and 3 more parts"));
+    assert!(rec.texts.iter().any(|t| t.1 == "Task area 5") && !rec.texts.iter().any(|t| t.1 == "Task area 6"));
+    assert!(rec.texts.iter().all(|t| t.0.y <= SHEET.1 - MARGIN), "the longest lists still fit");
+    assert_ne!(scale(&prj), "1 : 30", "the plan gave its space");
+}

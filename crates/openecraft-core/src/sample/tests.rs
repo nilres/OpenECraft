@@ -396,19 +396,37 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
                 let (u, v) = ([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [d[0] - a[0], d[1] - a[1], d[2] - a[2]]);
                 let cross = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
                 let area = f64::from((cross[0] * cross[0] + cross[1] * cross[1] + cross[2] * cross[2]).sqrt());
-                let reflectance = if patch.normal[2] > 0.5 { l.floor } else if patch.normal[2] < -0.5 { l.ceiling } else { l.walls };
+                // A little behind a side of a piece of furniture lies the furniture.
+                let [x, z, up] = [0, 1, 2].map(|k| (patch.corners.iter().map(|q| q[k]).sum::<f32>() / 4.0 - patch.normal[k] * 0.002) * 1000.0);
+                let own = lighting::furniture::holding(e, [x, up, z]).and_then(|id| e.obstructions.iter().find(|o| o.id == id));
+                let reflectance = own.map_or(if patch.normal[2] > 0.5 { l.floor } else if patch.normal[2] < -0.5 { l.ceiling } else { l.walls }, |o| o.reflectance);
                 area * f64::from(patch.lux) * f64::from(1.0 - reflectance)
             })
             .sum();
         let left = c.flux * f64::from(l.maintenance);
         assert!((taken / left - 1.0).abs() < 0.03, "{name}: {taken:.0} lm taken up of {left:.0} lm");
+
+        // Every desk and the table is a task area that reaches what its room asks for,
+        // with the band around it.
+        assert_eq!(c.tasks.len(), e.task_areas.len());
+        for t in &c.tasks {
+            let around = t.around.unwrap();
+            assert_eq!(t.target, Some(lighting::Target { ugr: 0.0, ..target }), "{name} {}", t.name);
+            assert_eq!(t.meets(), Some(true), "{name} {}: {:.0} lx, uniformity {:.2}; around it {:.0} lx, {:.2}", t.name, t.average, t.uniformity, around[0], around[1]);
+            assert!(t.points >= 12 && t.height == 0.75, "{name} {}", t.name);
+        }
     }
+    let furnished = |name: &str| prj.layout.enclosures.iter().find(|e| e.name == name).map(|e| (e.obstructions.len(), e.task_areas.len()));
+    assert_eq!((furnished("+OF1"), furnished("+CO1"), furnished("+MR1")), (Some((office_lighting::DESKS.len() + 1, office_lighting::DESKS.len())), Some((0, 0)), Some((1, 1))));
 
     // Reference: with black surfaces the illuminance at every point of the open-plan
     // office is the sum over its panels by the inverse square law, each a matt surface
     // (intensity flux / pi straight down, falling with the cosine).
     let mut black = prj.clone();
     let ri = black.layout.enclosures.iter().position(|e| e.name == "+OF1").unwrap();
+    // Without the furniture: it reflects too, and the shelf takes points of the plane.
+    black.layout.enclosures[ri].obstructions.clear();
+    black.layout.enclosures[ri].task_areas.clear();
     let l = &mut black.layout.enclosures[ri].lighting;
     (l.ceiling, l.walls, l.floor) = (0.0, 0.0, 0.0);
     let (plane, maintenance) = (f64::from(l.plane) / 1000.0, f64::from(l.maintenance));
@@ -436,7 +454,19 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
     assert!((c.average / mean - 1.0).abs() < 0.01, "{:.1} lx on average, {mean:.1} lx by the law", c.average);
     assert!(c.reflected.abs() < 1e-6);
 
-    // The report lists the three rooms, each reaching what it asks for.
+    // The report lists the three rooms and below each its task areas, each reaching
+    // what it asks for.
     let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || lighting::report::table(&prj));
-    assert_eq!(table.rows.iter().map(|r| (r[0].as_str(), r[1].as_str(), r[10].as_str())).collect::<Vec<_>>(), [("+OF1", "Office", "Reached"), ("+CO1", "Corridor", "Reached"), ("+MR1", "Meeting room", "Reached")]);
+    let rows: Vec<(&str, &str, &str)> = table.rows.iter().map(|r| (r[0].as_str(), r[1].as_str(), r[10].as_str())).collect();
+    let want = [
+        ("+OF1", "Office", "Reached"),
+        ("+OF1: Desk 1", "", "Reached"),
+        ("+OF1: Desk 2", "", "Reached"),
+        ("+OF1: Desk 3", "", "Reached"),
+        ("+OF1: Desk 4", "", "Reached"),
+        ("+CO1", "Corridor", "Reached"),
+        ("+MR1", "Meeting room", "Reached"),
+        ("+MR1: Table", "", "Reached"),
+    ];
+    assert_eq!(rows, want);
 }

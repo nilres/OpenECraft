@@ -345,18 +345,19 @@ refer to each other (the registry kinds take an `&Analysis`).
 - The lighting area (roadmap 6.5) is four layers: `openecraft_core::lighting` calculates a room
   (`Scene`, `Calculation`, `isolines`; the light the surfaces reflect is `indirect`, a radiosity that gives
   a result before every round; `arrange` finds the regular field of luminaires a room needs by calculating
-  fields), `openecraft_core::render::lighting_plan` draws the rooms of a level
+  fields; `furniture` holds the boxes and the task areas of a room and what changes them, `visibility` the one
+  test of whether two points see each other past walls and boxes, which `direct` and `indirect` both ask), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room
   (`Results`): calculated as a job beside the window, kept by the key of the scene (`Scene::key`) and shown
   as the earlier one while a room is calculated again, then round by round as the job gives its partial
   results (`Ctx::partial`); `crates/openecraft-canvas/src/lighting_ui.rs` is the
-  view (`LightingUi`: pan, zoom, pick, drag a luminaire, the value under the pointer; all levels beside each
+  view (`LightingUi`: pan, zoom, pick, drag a luminaire, a piece of furniture or a task area, the value under the pointer; all levels beside each
   other; the rooms in 3D with the pieces of their surfaces, `Calculation::patches`, as coloured faces on the
   scene, the camera and the renderers of the layout space: `panel_ui::faces3d`), which writes nothing
   and reports what was asked for. `crates/openecraft-panes/src/app/lighting_ui.rs` joins them in the panes of
   the Lighting workspace: they take the session and `LightingPanes`, and write with the commands of the
-  plugin `lighting` (`set_luminaire`, `set_room_lighting`). What is said of a room on paper is one place too:
+  plugin `lighting` (`set_luminaire`, `set_room_lighting`, `add_furniture`, `set_task_area`, …). What is said of a room on paper is one place too:
   `lighting::report` (the verdict, the table of the report kind `lighting`, the lists of inputs and results,
   the luminaires part by part, the notes), drawn as a sheet per room by `render::lighting_report` through
   `Draw`; the export `lighting_report` of core stacks the sheets in one SVG, `lighting_report_pdf` of

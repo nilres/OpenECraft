@@ -224,7 +224,6 @@ up to {} mm²	最多 {} mm²
 {} wires per connection point	每个连接点 {} 根导线
 {} × {} mm, {} elements	{} × {} mm，{} 个元素
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm，{} 个元素，来自部件的 EPLAN 宏
-{} × {} × {} mm	{} × {} × {} mm
 {} × {} × {} mm, {} triangles	{} × {} × {} mm，{} 个三角形
 {}, {} wires per connection point	{}，每个连接点 {} 根导线
 {}: 2D front view with {} elements assigned to {}	{0}：包含 {1} 个元素的 2D 正视图已分配给 {2}

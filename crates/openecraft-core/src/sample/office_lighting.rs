@@ -2,12 +2,14 @@
 //! office building – the open-plan office +OF1, the corridor +CO1 and the meeting room
 //! +MR1 – say what they are used for, and each has the field of luminaires *Arrange*
 //! gives it: LED panels of the project with a light distribution of their own in the
-//! offices, generic downlights in the corridor. The calculation finds what the uses ask
-//! for; the report *Lighting of the rooms* lists it and the installation plan of the
+//! offices, generic downlights in the corridor. The office is furnished with two blocks
+//! of desks and a shelf, the meeting room with its table; every desk and the table is a
+//! task area. The calculation finds what the uses ask for, in the rooms and on the task
+//! areas; the report *Lighting of the rooms* lists it and the installation plan of the
 //! level shows the luminaires.
 
 use super::*;
-use crate::lighting::arrange;
+use crate::lighting::{arrange, furniture};
 use crate::model::panel::{Opening, SitePlace};
 use crate::panel::{self, buildings as bld, EnclosureExt, Face};
 use crate::parts::photometry::{LuminousArea, Photometry};
@@ -38,6 +40,10 @@ pub(super) const ROOMS: [Room; 3] = [
     Room { name: "+CO1", description: "Corridor", usage: "corridor", size: (9000.0, 1800.0), luminaire: DOWNLIGHT, field: (4, 1) },
     Room { name: "+MR1", description: "Meeting room", usage: "meeting", size: (5000.0, 4000.0), luminaire: PANEL, field: (3, 2) },
 ];
+
+/// The desks of the open-plan office, two blocks of two back to back: their middles in
+/// the floor plan of the room, mm.
+pub(super) const DESKS: [[f32; 2]; 4] = [[3000.0, 2600.0], [3000.0, 3400.0], [6000.0, 2600.0], [6000.0, 3400.0]];
 
 pub(super) fn project() -> Project {
     let mut prj = Project { pages: Vec::new(), ..Default::default() };
@@ -98,6 +104,27 @@ pub(super) fn project() -> Project {
     panel::add_opening(&mut prj, corridor, Opening::Door, Face::Wall(1), None, None, None).expect("office lighting");
     panel::add_opening(&mut prj, meeting, Opening::Door, Face::Wall(0), Some(1500.0), None, None).expect("office lighting");
     panel::add_opening(&mut prj, meeting, Opening::Window, Face::Wall(2), Some(2500.0), None, None).expect("office lighting");
+
+    // The furniture: the desks of the office and a shelf at its right wall, the table of
+    // the meeting room. Every desk and the table is a task area.
+    for (i, at) in DESKS.iter().enumerate() {
+        let desk = furniture::add_obstruction(&mut prj, office, "desk", Some(*at)).expect("office lighting");
+        furniture::set_obstruction(&mut prj, office, desk, |o| o.name = format!("Desk {}", i + 1)).expect("office lighting");
+        furniture::add_task_area(&mut prj, office, None, Some(desk)).expect("office lighting");
+    }
+    let shelf = furniture::add_obstruction(&mut prj, office, "shelf", Some([8750.0, 3000.0])).expect("office lighting");
+    furniture::set_obstruction(&mut prj, office, shelf, |o| {
+        o.name = "Shelf".into();
+        o.angle = 90.0;
+    })
+    .expect("office lighting");
+    let table = furniture::add_obstruction(&mut prj, meeting, "desk", Some([2500.0, 2000.0])).expect("office lighting");
+    furniture::set_obstruction(&mut prj, meeting, table, |o| {
+        o.name = "Table".into();
+        (o.width, o.depth) = (2400.0, 1200.0);
+    })
+    .expect("office lighting");
+    furniture::add_task_area(&mut prj, meeting, None, Some(table)).expect("office lighting");
 
     let plan = crate::ops::add_page(&mut prj, PageKind::InstallationPlan(level), 1);
     prj.pages[plan].name = "2".into();

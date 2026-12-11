@@ -1,6 +1,6 @@
 //! The lighting report of a room as a sheet (A4 upright): its floor plan with the map of
 //! the illuminance and the legend, what the calculation found and what it started from,
-//! the luminaires part by part and the notes, the last one saying that it is a planning
+//! its task areas, the luminaires part by part and the notes, the last one saying that it is a planning
 //! aid. Drawn through [`Draw`], so an SVG and a PDF show the same sheet.
 
 use super::installation_plan::{fit_scale, room_description, Map};
@@ -24,6 +24,8 @@ const ROW: f32 = 4.3;
 const THIN: f32 = 0.18;
 /// The parts a sheet lists at most.
 const PARTS: usize = 8;
+/// The task areas a sheet lists at most: the floor plan gives them its space.
+const TASKS: usize = 5;
 
 /// The sheet of a room: the room and what its calculation found.
 pub struct Sheet {
@@ -130,25 +132,51 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, sheet: &Sheet, at: P) {
     d.line(p(left, y), p(right, y), THIN * 2.0, Ink::Line, false);
     y += 3.0;
 
-    // The floor plan with the map in the middle of its space, the legend beside it.
+    // The floor plan with the map in the middle of its space, the legend beside it; the
+    // list of the task areas takes its lines from that space.
+    let tasks = report::task_rows(c);
+    let listed = tasks.len().min(TASKS) + usize::from(tasks.len() > TASKS);
+    let space = if tasks.is_empty() { PLAN } else { (PLAN.0, PLAN.1 - (HEAD * 1.35 + 1.4 + ROW * (listed + 1) as f32 + 3.0)) };
     if let Some((lo, hi)) = lighting_plan::extent(prj, &[sheet.room]) {
         let real = (hi[0] - lo[0], hi[1] - lo[1]);
-        let n = fit_scale(real, PLAN);
-        let origin = p(left + (PLAN.0 - real.0 / n) / 2.0, y + (PLAN.1 - real.1 / n) / 2.0);
+        let n = fit_scale(real, space);
+        let origin = p(left + (space.0 - real.0 / n) / 2.0, y + (space.1 - real.1 / n) / 2.0);
         let map = Map::new(lo, origin, n);
         let maps = [RoomMap { room: sheet.room, result: c, current: true }];
         // On paper the values stand at the points, as many as have room.
         lighting_plan::draw(d, prj, &[sheet.room], &maps, &map, Show { colours: true, isolines: true, values: true }, None);
-        d.text(p(left, y + PLAN.1 + 1.0), &format!("1 : {n:.0}"), TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
+        d.text(p(left, y + space.1 + 1.0), &format!("1 : {n:.0}"), TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
     }
     lighting_plan::legend(d, p(right - lighting_plan::legend_size(BAND).0, y), BAND);
-    y += PLAN.1 + 1.0 + ROW + 2.0;
+    y += space.1 + 1.0 + ROW + 2.0;
 
     // What was found on the left, what it started from on the right.
     let middle = (left + right) / 2.0;
     let found = heading(d, tr("Results"), left, middle - 4.0, y);
     let asked = heading(d, tr("Basis of the calculation"), middle + 4.0, right, y);
     y = list(d, &report::results(c), left, middle - 4.0, found).max(list(d, &report::inputs(e), middle + 4.0, right, asked)) + 3.0;
+
+    // The task areas, each with what it asks for and what it gets.
+    if !tasks.is_empty() {
+        y = heading(d, tr("Task areas"), left, right, y);
+        let columns = [(tr("Task area"), 0.0, Anchor::Left), (tr("Required"), 46.0, Anchor::Left), (tr("Average (lx)"), 108.0, Anchor::Right), (tr("Smallest (lx)"), 126.0, Anchor::Right), (tr("Uniformity"), 144.0, Anchor::Right), (tr("Surroundings (lx)"), 164.0, Anchor::Right), (tr("Result"), right - left, Anchor::Right)];
+        for (name, x, anchor) in columns {
+            d.text(p(left + x, y), name, TEXT, anchor, VAnchor::Top, Ink::Text);
+        }
+        y += ROW;
+        for row in tasks.iter().take(TASKS) {
+            for (k, (text, (_, x, anchor))) in row.iter().zip(columns).enumerate() {
+                let text = if k < 2 { fitted(text, 44.0) } else { text.clone() };
+                d.text(p(left + x, y), &text, TEXT, anchor, VAnchor::Top, Ink::Text);
+            }
+            y += ROW;
+        }
+        if tasks.len() > TASKS {
+            d.text(p(left, y), &tr_fmt!("and {} more task areas", tasks.len() - TASKS), TEXT, Anchor::Left, VAnchor::Top, Ink::Text);
+            y += ROW;
+        }
+        y += 3.0;
+    }
 
     // The luminaires part by part.
     y = heading(d, tr("Luminaires"), left, right, y);

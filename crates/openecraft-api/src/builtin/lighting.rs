@@ -10,6 +10,7 @@ use crate::builtin::common::{int_in, num_in, NO_LIMIT, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use openecraft_core::lighting::arrange::{self, Field};
+use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::{self, RoomLighting};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -42,6 +43,22 @@ const FIELD: &[Param] = &[
     optional("required", Kind::Num, tr_const!("Illuminance on the working plane the field is to reach, in lx; without: what the room asks for")),
     optional("keep", Kind::Bool, tr_const!("The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place")),
 ];
+
+const NAME: Param = optional("name", Kind::Str, tr_const!("Its name"));
+const X: Param = optional("x", Kind::Num, tr_const!("Where its middle goes in the floor plan of the room, mm along x (with z)"));
+const Z: Param = optional("z", Kind::Num, tr_const!("Where its middle goes in the floor plan of the room, mm along z (with x)"));
+const ANGLE: Param = optional("angle", Kind::Num, tr_const!("Turn about the vertical in degrees, clockwise on the plan"));
+const WIDTH: Param = optional("width", Kind::Num, tr_const!("Width in mm"));
+const DEPTH: Param = optional("depth", Kind::Num, tr_const!("Depth in mm"));
+const HEIGHT: Param = optional("height", Kind::Num, tr_const!("Height in mm"));
+const LIFT: Param = optional("lift", Kind::Num, tr_const!("Height of its lower edge above the floor in mm (0: it stands on the floor)"));
+const REFLECTANCE: Param = optional("reflectance", Kind::Num, tr_const!("Reflectance of its surfaces, 0 to 1"));
+const ABOVE: Param = optional("height", Kind::Num, tr_const!("Height above the floor in mm"));
+const TASK_USE: Param = optional("use", Kind::Str, tr_const!("What is done there: a key of list_lighting_uses (office, workshop_fine, …); empty: as the room"));
+const TASK_REQUIRED: Param = optional("required", Kind::Num, tr_const!("Required illuminance on the task area in lx; 0: that of its use or of the room"));
+const TASK_UNIFORMITY: Param = optional("uniformity", Kind::Num, tr_const!("Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use"));
+const FURNITURE_ID: Param = param("id", Kind::Int, tr_const!("Furniture: its id as list_lighting shows it"));
+const TASK_ID: Param = param("id", Kind::Int, tr_const!("Task area: its id as list_lighting shows it"));
 
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
@@ -102,10 +119,46 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("item", Kind::Int, tr_const!("Luminaire: its item as list_lighting shows it")),
             optional("suspension", Kind::Num, tr_const!("How far it hangs below the ceiling in mm (0: on the ceiling)")),
             optional("turn", Kind::Num, tr_const!("Turn about the vertical in degrees: 0, 90, 180 or 270")),
-            optional("x", Kind::Num, tr_const!("Where its middle goes in the floor plan of the room, mm along x (with z)")),
-            optional("z", Kind::Num, tr_const!("Where its middle goes in the floor plan of the room, mm along z (with x)")),
+            X,
+            Z,
         ],
         run: set_luminaire,
+    },
+    CtxSpec {
+        name: "add_furniture",
+        help: tr_const!("Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room"),
+        params: &[param("room", Kind::Str, ROOM), param("kind", Kind::Str, tr_const!("Kind of furniture: desk, shelf, partition or machine")), NAME, X, Z, ANGLE, WIDTH, DEPTH, HEIGHT, LIFT, REFLECTANCE],
+        run: add_furniture,
+    },
+    CtxSpec {
+        name: "set_furniture",
+        help: tr_const!("Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance"),
+        params: &[FURNITURE_ID, NAME, X, Z, ANGLE, WIDTH, DEPTH, HEIGHT, LIFT, REFLECTANCE],
+        run: set_furniture,
+    },
+    CtxSpec {
+        name: "delete_furniture",
+        help: tr_const!("Takes a piece of furniture out of its room"),
+        params: &[FURNITURE_ID],
+        run: |ctx, a| delete(ctx, a, false),
+    },
+    CtxSpec {
+        name: "add_task_area",
+        help: tr_const!("Adds a task area to a room: a rectangle at a height where the light is calculated on its own and has to reach the values of its use, with a band of 500 mm around it that has to reach the next lower step; on a piece of furniture it lies on its top. calculate_lighting gives its values"),
+        params: &[param("room", Kind::Str, ROOM), optional("on", Kind::Int, tr_const!("Id of a piece of furniture the task area lies on: it takes its place, its size and its upper edge")), NAME, X, Z, ANGLE, WIDTH, DEPTH, ABOVE, TASK_USE, TASK_REQUIRED, TASK_UNIFORMITY],
+        run: add_task_area,
+    },
+    CtxSpec {
+        name: "set_task_area",
+        help: tr_const!("Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach"),
+        params: &[TASK_ID, NAME, X, Z, ANGLE, WIDTH, DEPTH, ABOVE, TASK_USE, TASK_REQUIRED, TASK_UNIFORMITY],
+        run: set_task_area,
+    },
+    CtxSpec {
+        name: "delete_task_area",
+        help: tr_const!("Takes a task area out of its room"),
+        params: &[TASK_ID],
+        run: |ctx, a| delete(ctx, a, true),
     },
     CtxSpec {
         name: "set_part_photometry",
@@ -148,6 +201,11 @@ fn room_json(prj: &Project, ri: usize) -> Value {
         "maintenance": l.maintenance,
         "grid": l.grid,
         "luminaires": list,
+        "furniture": e.obstructions.iter().map(|o| json!({ "id": o.id, "name": o.name, "x": o.x, "z": o.z, "angle": o.angle, "width": o.width, "depth": o.depth, "height": o.height, "lift": o.lift, "reflectance": o.reflectance })).collect::<Vec<_>>(),
+        "task_areas": e.task_areas.iter().enumerate().map(|(i, t)| {
+            let target = furniture::task_target(l, t);
+            json!({ "id": t.id, "name": furniture::task_name(t, i), "x": t.x, "z": t.z, "angle": t.angle, "width": t.width, "depth": t.depth, "height": t.height, "use": t.usage, "required": target.map(|g| g.lux), "uniformity": target.map(|g| g.uniformity).filter(|u| *u > 0.0) })
+        }).collect::<Vec<_>>(),
         "flux": lights.iter().map(|x| x.flux).sum::<f32>().round(),
         "power": lights.iter().map(|x| x.power).sum::<f32>(),
     })
@@ -208,6 +266,26 @@ pub fn calculation_json(prj: &Project, ri: usize, points: bool) -> Value {
             "points": g.points().len(),
         },
     });
+    if !c.tasks.is_empty() {
+        let task = |t: &lighting::result::TaskResult| {
+            json!({
+                "id": t.id,
+                "name": t.name,
+                "average": rounded(t.average, 1),
+                "minimum": rounded(t.minimum, 1),
+                "maximum": rounded(t.maximum, 1),
+                "uniformity": rounded(t.uniformity, 2),
+                "around": t.around.map(|a| rounded(a[0], 1)),
+                "around_uniformity": t.around.map(|a| rounded(a[1], 2)),
+                "required": t.target.map(|g| rounded(f64::from(g.lux), 1)),
+                "required_uniformity": t.target.map(|g| rounded(f64::from(g.uniformity), 2)).filter(|u| *u > 0.0),
+                "required_around": t.around_target(),
+                "reached": t.meets(),
+                "points": t.points,
+            })
+        };
+        out["task_areas"] = json!(c.tasks.iter().map(task).collect::<Vec<_>>());
+    }
     if points {
         let row = |r: usize| (0..g.nx).map(|k| r * g.nx + k).map(|i| g.inside[i].then(|| rounded(f64::from(c.values[i]), 1))).collect::<Vec<_>>();
         out["values"] = json!((0..g.nz).map(row).collect::<Vec<_>>());
@@ -312,6 +390,121 @@ fn set_luminaire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             (None, None) => {}
             _ => return Err(tr("Give x and z together").to_string()),
         }
+        Ok(room_json(prj, ri))
+    })
+}
+
+/// Place and turn as the arguments give them: x and z together.
+fn place(a: &Args, x: &mut f32, z: &mut f32, angle: &mut f32) -> Result<(), String> {
+    match (a.num("x"), a.num("z")) {
+        (Some(nx), Some(nz)) => (*x, *z) = (nx, nz),
+        (None, None) => {}
+        _ => return Err(tr("Give x and z together").to_string()),
+    }
+    if let Some(v) = a.num("angle").filter(|v| v.is_finite()) {
+        *angle = v.rem_euclid(360.0);
+    }
+    Ok(())
+}
+
+/// A piece of furniture with the values of the arguments.
+fn furniture_values(a: &Args, mut o: Obstruction) -> Result<Obstruction, String> {
+    if let Some(name) = a.str("name") {
+        o.name = name.trim().to_string();
+    }
+    place(a, &mut o.x, &mut o.z, &mut o.angle)?;
+    for (name, max, value) in [("width", NO_MAX, &mut o.width), ("depth", NO_MAX, &mut o.depth), ("height", NO_MAX, &mut o.height), ("lift", NO_MAX, &mut o.lift), ("reflectance", 1.0, &mut o.reflectance)] {
+        if let Some(v) = num_in(a, name, 0.0, max)? {
+            *value = v;
+        }
+    }
+    Ok(o)
+}
+
+/// A task area with the values of the arguments.
+fn task_values(a: &Args, mut t: TaskArea) -> Result<TaskArea, String> {
+    if let Some(name) = a.str("name") {
+        t.name = name.trim().to_string();
+    }
+    place(a, &mut t.x, &mut t.z, &mut t.angle)?;
+    if let Some(key) = a.str("use") {
+        t.usage = lighting::use_of(key).map_or_else(|| key.trim().to_string(), |u| u.key.to_string());
+    }
+    for (name, max, value) in [("width", NO_MAX, &mut t.width), ("depth", NO_MAX, &mut t.depth), ("height", NO_MAX, &mut t.height), ("required", NO_MAX, &mut t.required), ("uniformity", 1.0, &mut t.uniformity)] {
+        if let Some(v) = num_in(a, name, 0.0, max)? {
+            *value = v;
+        }
+    }
+    Ok(t)
+}
+
+fn id_of(a: &Args) -> Result<u64, String> {
+    Ok(int_in(a, "id", 1, NO_LIMIT)?.unwrap_or(0) as u64)
+}
+
+fn add_furniture(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let id = furniture::add_obstruction(prj, ri, a.req("kind"), None)?;
+        let new = prj.layout.enclosures[ri].obstructions.iter().find(|o| o.id == id).cloned().unwrap_or_default();
+        // Nothing stays of a piece whose values are refused.
+        let set = furniture_values(a, new).and_then(|o| furniture::set_obstruction(prj, ri, id, |slot| *slot = o));
+        if let Err(e) = set {
+            let _ = furniture::remove(prj, ri, id);
+            return Err(e);
+        }
+        Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+    })
+}
+
+fn set_furniture(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let found = furniture::room_of(prj, id).and_then(|ri| prj.layout.enclosures[ri].obstructions.iter().find(|o| o.id == id).cloned().map(|o| (ri, o)));
+        let (ri, o) = found.ok_or_else(|| tr_fmt!("No furniture {}", id))?;
+        let o = furniture_values(a, o)?;
+        furniture::set_obstruction(prj, ri, id, |slot| *slot = o)?;
+        Ok(room_json(prj, ri))
+    })
+}
+
+fn add_task_area(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let ri = room_index(prj, a.req("room"))?;
+        let on = int_in(a, "on", 1, NO_LIMIT)?.map(|v| v as u64);
+        let id = furniture::add_task_area(prj, ri, None, on)?;
+        let new = prj.layout.enclosures[ri].task_areas.iter().find(|t| t.id == id).cloned().unwrap_or_default();
+        let set = task_values(a, new).and_then(|t| furniture::set_task_area(prj, ri, id, |slot| *slot = t));
+        if let Err(e) = set {
+            let _ = furniture::remove(prj, ri, id);
+            return Err(e);
+        }
+        Ok(json!({ "id": id, "room": room_json(prj, ri) }))
+    })
+}
+
+fn set_task_area(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let found = furniture::room_of(prj, id).and_then(|ri| prj.layout.enclosures[ri].task_areas.iter().find(|t| t.id == id).cloned().map(|t| (ri, t)));
+        let (ri, t) = found.ok_or_else(|| tr_fmt!("No task area {}", id))?;
+        let t = task_values(a, t)?;
+        furniture::set_task_area(prj, ri, id, |slot| *slot = t)?;
+        Ok(room_json(prj, ri))
+    })
+}
+
+/// Takes a piece of furniture (`task` false) or a task area out of its room.
+fn delete(ctx: &mut Ctx, a: &Args, task: bool) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        let missing = || if task { tr_fmt!("No task area {}", id) } else { tr_fmt!("No furniture {}", id) };
+        let ri = furniture::room_of(prj, id).ok_or_else(missing)?;
+        let e = &prj.layout.enclosures[ri];
+        if task != e.task_areas.iter().any(|t| t.id == id) {
+            return Err(missing());
+        }
+        furniture::remove(prj, ri, id)?;
         Ok(room_json(prj, ri))
     })
 }

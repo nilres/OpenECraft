@@ -827,6 +827,12 @@ pub struct Enclosure {
     /// Rooms: use, working plane and reflectances for the lighting calculation.
     #[serde(skip_serializing_if = "super::lighting::RoomLighting::is_default")]
     pub lighting: super::lighting::RoomLighting,
+    /// Rooms: furniture that shades and reflects light (see `crate::lighting`).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub obstructions: Vec<super::lighting::Obstruction>,
+    /// Rooms: areas where the light has to reach values of their own.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub task_areas: Vec<super::lighting::TaskArea>,
     /// Enclosure system and its components (plinth, side panels, gland plate).
     #[serde(skip_serializing_if = "Build::is_default")]
     pub build: Build,
@@ -1635,6 +1641,8 @@ impl Default for Enclosure {
             items: Vec::new(),
             climate: Default::default(),
             lighting: Default::default(),
+            obstructions: Vec::new(),
+            task_areas: Vec::new(),
             build: Default::default(),
             groups: Vec::new(),
             bayed_to: 0,

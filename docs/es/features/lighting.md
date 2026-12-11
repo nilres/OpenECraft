@@ -22,12 +22,19 @@ dibuja por segunda vez.
 - **Luz reflejada**: techo, paredes y suelo se dividen en parches que reenvían la luz
   que reciben, según su reflectancia, hasta que no queda nada por reenviar. Una pared
   interior mantiene la luz en su lado.
+- **Mobiliario**: escritorios, estanterías, paredes de separación y máquinas son
+  prismas que dan sombra y reflejan la luz; los armarios que están en una sala son
+  prismas así sin dibujarse de nuevo. Un punto del plano de trabajo dentro de un prisma
+  que lo atraviesa no forma parte del plano
+  ([mobiliario y áreas de tarea](#mobiliario-y-áreas-de-tarea)).
+- **Áreas de tarea**: rectángulos a una altura donde la luz se calcula en puntos
+  propios y debe alcanzar lo que se hace allí.
 - **Resultado**: la iluminancia mantenida en promedio, en el punto más oscuro y en el
   más claro, la uniformidad (punto más oscuro entre el promedio), la iluminancia de las
   paredes y del techo, el flujo luminoso, la potencia y la potencia por superficie.
 
 El resultado es una ayuda de planificación, no una verificación según una norma: la
-iluminancia mantenida de la sala vacía, sin muebles y sin luz natural.
+iluminancia mantenida de la sala con su mobiliario, sin luz natural.
 
 ## Distribuciones luminosas
 
@@ -58,6 +65,40 @@ Los valores de los usos son los publicados habitualmente a partir de EN 12464-1 
 los lugares de trabajo (una oficina 500 lx con una uniformidad de 0,6, un pasillo
 100 lx con 0,4) y valores orientativos habituales para las viviendas.
 
+## Mobiliario y áreas de tarea
+
+*Iluminación › Mobiliario* coloca un mueble en la sala elegida; *Datos de iluminación*
+ofrece lo mismo en *Mobiliario y áreas de tarea*.
+
+| Tipo | Ancho × profundidad × altura | Reflectancia |
+| --- | --- | --- |
+| *Escritorio* (`desk`) | 1600 × 800 × 750 mm | 0,5 |
+| *Estantería* (`shelf`) | 1000 × 400 × 2000 mm | 0,5 |
+| *Pared de separación* (`partition`) | 1600 × 60 × 1600 mm | 0,5 |
+| *Máquina* (`machine`) | 2000 × 1000 × 1800 mm | 0,3 |
+
+Un mueble es un prisma. Su nombre, posición, giro, tamaño, altura sobre el suelo (una
+estantería en una pared) y reflectancia se ajustan en *Datos de iluminación*, y se
+arrastra a su sitio en la vista de iluminación. Da sombra a la luz de las luminarias y
+a la que reflejan las superficies, y sus caras reflejan luz ellas mismas.
+
+*Iluminación › Área de tarea* añade un área de tarea: un rectángulo donde la luz se
+calcula en puntos propios. Con un mueble elegido queda sobre su parte superior y se
+mueve, gira y sube con él. Un área de tarea debe alcanzar la iluminancia y la
+uniformidad de su uso, o valores introducidos, o los de su sala. La franja de 500 mm
+alrededor debe alcanzar el escalón inferior, con una uniformidad de 0,4.
+
+| Área de tarea | Franja alrededor |
+| --- | --- |
+| 750 lx y más | 500 lx |
+| 500 lx | 300 lx |
+| 300 lx | 200 lx |
+| 200 lx | 150 lx |
+| Menos | El mismo valor |
+
+Un clic en lo elegido elige lo que hay debajo: el escritorio bajo su área de tarea.
+*Eliminar* quita de su sala el mueble o el área de tarea elegidos.
+
 ## El espacio de trabajo Iluminación
 
 *Herramientas › Iluminación* abre el espacio de trabajo *Iluminación* con su pestaña
@@ -70,6 +111,9 @@ los lugares de trabajo (una oficina 500 lx con una uniformidad de 0,6, un pasill
 - *Datos de iluminación* contiene las entradas de la sala elegida, o la posición, la
   suspensión y el giro de la luminaria elegida.
 - *Resultados de iluminación* lista las salas con lo requerido y lo alcanzado.
+- El mobiliario y las áreas de tarea se dibujan en el plano y en 3D, y se eligen y
+  arrastran como las luminarias; un área de tarea muestra su iluminancia media, y
+  *Resultados de iluminación* lista las áreas de tarea bajo sus salas.
 
 Las salas se calculan en segundo plano cada vez que cambian.
 
@@ -104,6 +148,10 @@ contiene lo que escriben exportadores abiertos de este formato. El archivo IFC s
 releyó con el lector IFC de FreeCAD. Ninguno de los dos archivos se ha abierto aún
 en DIALux evo ni en ReluxDesktop.
 
+El informe lista las áreas de tarea de una sala debajo de ella. La hoja de una sala las
+presenta con lo que piden, lo que reciben, la media de la franja alrededor y si lo
+alcanzan.
+
 ## Comprobación
 
 La comprobación *Iluminación: salas y luminarias* de la comprobación del proyecto
@@ -111,6 +159,9 @@ nombra, en cuanto una sala está preparada para el cálculo: un uso que no está
 tabla, un plano de trabajo que no queda bajo el techo, luminarias fuera de la planta de
 su sala, luminarias calculadas solo a partir de su flujo luminoso y luminarias que
 quedan a oscuras.
+
+La comprobación nombra también el mobiliario y las áreas de tarea cuyo centro está
+fuera de la planta de su sala.
 
 ## Línea de comandos
 
@@ -124,6 +175,8 @@ openecraft-cli set_room_lighting -p office.oec --room +MR1 --use meeting --plane
 openecraft-cli import_photometry -p office.oec --path panel.ldt --part PRJ.PANEL-LED-600
 openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
+openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
+openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -136,6 +189,11 @@ openecraft-cli export -p office.oec --format lighting_ifc --path office.ifc
 cuelga o gira una luminaria, y `calculate_lighting` con `--points` da también el valor
 en cada punto de la malla.
 
+`add_furniture`, `set_furniture` y `delete_furniture` colocan mobiliario en una sala,
+lo cambian y lo quitan, `add_task_area`, `set_task_area` y `delete_task_area` hacen lo
+mismo con las áreas de tarea, y `calculate_lighting` da los valores de cada área de
+tarea.
+
 ## El ejemplo
 
 El proyecto de ejemplo *19 · Iluminación de oficinas* (`office_lighting`) tiene una
@@ -143,3 +201,7 @@ oficina diáfana, un pasillo y una sala de reuniones en un nivel: paneles LED co
 propia distribución luminosa en las oficinas, downlights en el pasillo, cada sala con
 el campo que *Distribuir* le da, el plano de instalación del nivel y el informe de las
 salas como páginas.
+
+La oficina está amueblada con dos bloques de escritorios y una estantería, la sala de
+reuniones con su mesa; cada escritorio y la mesa son un área de tarea que alcanza lo
+que pide su sala.

@@ -230,3 +230,80 @@ fn a_field_of_luminaires_is_arranged_in_the_room_picked() {
     st.follow_project();
     assert!(st.field.done.is_none());
 }
+
+#[test]
+fn furniture_and_a_task_area_are_added_changed_and_deleted_from_the_panes() {
+    let (mut s, id, _) = session();
+    let plugins = plugins();
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    // Nothing picked: there is no room to put them into.
+    assert!(!st.can_furnish() && !st.can_delete());
+    assert!(st.add_furniture(&mut s, &plugins, "desk").is_some() && st.add_task_area(&mut s, &plugins).is_some());
+    assert_eq!(st.delete_picked(&mut s, &plugins), None);
+    st.view.picked = Some(Picked::Room(id));
+    assert!(st.can_furnish() && !st.can_delete());
+    assert!(st.add_furniture(&mut s, &plugins, "throne").is_some());
+    // A desk goes to a free place and is picked; a task area lies on what is picked.
+    assert_eq!(st.add_furniture(&mut s, &plugins, "desk"), None);
+    let desk = s.prj.layout.enclosures[0].obstructions[0].clone();
+    assert_eq!(st.view.picked, Some(Picked::Furniture(id, desk.id)));
+    assert_eq!(st.add_task_area(&mut s, &plugins), None);
+    let task = s.prj.layout.enclosures[0].task_areas[0].clone();
+    assert_eq!((st.view.picked, [task.x, task.z], task.height), (Some(Picked::TaskArea(id, task.id)), [desk.x, desk.z], 750.0));
+    // With a task area picked the next one lies in the middle of the room, at the working plane:
+    // here that is on the desk too.
+    assert_eq!(st.add_task_area(&mut s, &plugins), None);
+    let second = s.prj.layout.enclosures[0].task_areas[1].clone();
+    assert_eq!(([second.x, second.z], st.view.picked), ([2000.0, 1500.0], Some(Picked::TaskArea(id, second.id))));
+
+    // The panes show them and write nothing by themselves.
+    settle(&ctx, &mut s, &mut st, id);
+    let rev = s.history.rev;
+    for picked in [Picked::Room(id), Picked::Furniture(id, desk.id), Picked::TaskArea(id, task.id)] {
+        st.view.picked = Some(picked);
+        assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+        assert_eq!((s.history.rev, &st.edit), (rev, &None));
+    }
+    assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut s, &mut st, ui)));
+    let shown = st.results.get(id).unwrap();
+    assert_eq!(shown.result.tasks.len(), 2);
+    assert_eq!(task_state(Some(&shown), &shown.result.tasks[0]).0, "Nothing required");
+    assert_eq!(task_state(None, &shown.result.tasks[0]).0, "Calculating …");
+
+    // The desk dragged in the view takes its task area with it, as one step.
+    st.view.picked = Some(Picked::Furniture(id, desk.id));
+    let area = frame(&ctx, vec![], |ui| ui.available_rect_before_wrap());
+    let prj: &Project = &s.prj;
+    let (lo, _) = plan::extent(prj, &[0]).unwrap();
+    let q = panel::site_poses(prj)[0].apply([desk.x, 0.0, desk.z]);
+    let map = openecraft_core::render::installation_plan::Map::new(lo, openecraft_core::geom::p(0.0, 0.0), 50.0);
+    let (from, by) = (st.view.on_screen(area, map.at([q[0], q[2]])), vec2(60.0, -40.0));
+    let button = |pos: Pos2, pressed: bool| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::default() };
+    let mut events = vec![vec![Event::PointerMoved(from)], vec![button(from, true)]];
+    events.extend((1..=5).map(|i| vec![Event::PointerMoved(from + by * (i as f32 / 5.0))]));
+    events.extend([vec![button(from + by, false)], vec![]]);
+    for e in events {
+        assert_eq!(frame(&ctx, e, |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    }
+    let mm = 50.0 / st.view.zoom;
+    let (moved, with) = (s.prj.layout.enclosures[0].obstructions[0].clone(), s.prj.layout.enclosures[0].task_areas[0].clone());
+    assert!((moved.x - (desk.x + by.x * mm)).abs() < 2.0 && (moved.z - (desk.z + by.y * mm)).abs() < 2.0, "{moved:?}");
+    assert_eq!(([with.x, with.z], s.prj.layout.enclosures[0].task_areas[1].x), ([moved.x, moved.z], moved.x));
+    s.undo();
+    assert_eq!(s.prj.layout.enclosures[0].obstructions[0], desk);
+    assert_eq!(s.prj.layout.enclosures[0].task_areas[0], task);
+
+    // Only what changed is told; Delete takes what is picked and picks its room.
+    let wide = Obstruction { width: 1800.0, x: 1200.0, name: "Bench".into(), ..desk.clone() };
+    assert_eq!(furniture_args(&desk, &wide), json!({ "id": desk.id, "name": "Bench", "x": 1200.0, "z": desk.z, "width": 1800.0 }));
+    let asks = TaskArea { usage: "office".into(), required: 750.0, ..task.clone() };
+    assert_eq!(task_args(&task, &asks), json!({ "id": task.id, "use": "office", "required": 750.0 }));
+    st.view.picked = Some(Picked::TaskArea(id, second.id));
+    assert!(st.can_delete());
+    assert_eq!(st.delete_picked(&mut s, &plugins), None);
+    assert_eq!((st.view.picked, s.prj.layout.enclosures[0].task_areas.len()), (Some(Picked::Room(id)), 1));
+    st.view.picked = Some(Picked::Furniture(id, desk.id));
+    assert_eq!(st.delete_picked(&mut s, &plugins), None);
+    assert!(s.prj.layout.enclosures[0].obstructions.is_empty() && s.prj.layout.enclosures[0].task_areas.len() == 1);
+}

@@ -1,5 +1,5 @@
-//! Reflected light of a room by radiosity: floor, ceiling and walls are cut into
-//! patches ([`patches`]), each a matt surface that sends back its share of the light
+//! Reflected light of a room by radiosity: floor, ceiling, walls and the faces of its
+//! furniture are cut into patches ([`patches`]), each a matt surface that sends back its share of the light
 //! that falls on it. The light of the luminaires lands on the patches first
 //! ([`Radiosity::new`]); then, again and again, the patch with the most light it has
 //! not passed on yet shoots it at all the others ([`Radiosity::shoot`]), until what is
@@ -14,15 +14,17 @@
 //!
 //! **How much a patch sees of another** is the configuration factor of a rectangle from
 //! a point ([`factor`]), exact for any distance, taken at the middle of the receiving
-//! patch. Walls and inner walls stand from the floor to the ceiling, so two places see
-//! each other when the line between them on the plan crosses no wall.
+//! patch. Two patches see each other when nothing stands on the line between them
+//! ([`super::visibility`]): no wall, and no box of the furniture, which shades the
+//! floor under a desk and is lit itself.
 //!
 //! The order of the work is fixed and all sums are `f64` in the order of the patches,
 //! so the same room gives the same values on every thread count.
 
-use super::direct::{illuminance_on, visible};
+use super::direct::illuminance_on;
 use super::grid::{inside, Grid};
 use super::scene::{Light, Scene, V2};
+use super::visibility::sees;
 use std::f64::consts::PI;
 
 /// A point or a direction in the room: x and z of the floor plan and the height, m.
@@ -36,6 +38,8 @@ const FAR: f64 = 36.0;
 const NUDGE: f64 = 1e-4;
 /// The largest reflectance: a room of mirrors never ends.
 const BRIGHTEST: f64 = 0.98;
+/// Less than this is no size and no distance, m.
+const EDGE: f64 = 1e-6;
 
 /// The kind of surface a patch is part of, in the order of [`Scene::reflectances`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -43,6 +47,8 @@ pub enum Surface {
     Ceiling,
     Wall,
     Floor,
+    /// A face of a piece of furniture or of a cabinet.
+    Furniture,
 }
 
 /// A rectangle of a surface of the room.
@@ -65,9 +71,9 @@ impl Patch {
         Patch { surface, corners, centre, normal, area, reflectance: reflectance.clamp(0.0, BRIGHTEST) }
     }
 
-    /// Where the patch is on the floor plan for a line of sight.
-    fn plan(&self) -> V2 {
-        [self.centre[0] + self.normal[0] * NUDGE, self.centre[1] + self.normal[1] * NUDGE]
+    /// Where a line of sight to the patch ends: its middle, a hair in front of it.
+    fn eye(&self) -> V3 {
+        [0, 1, 2].map(|k| self.centre[k] + self.normal[k] * NUDGE)
     }
 }
 
@@ -160,7 +166,7 @@ fn bands(scene: &Scene, size: f64) -> Vec<[f64; 2]> {
 }
 
 /// The patches of the wall from `a` to `b` that faces `normal` on the plan.
-fn wall(out: &mut Vec<Patch>, a: V2, b: V2, normal: V2, bands: &[[f64; 2]], size: f64, reflectance: f64) {
+fn wall(out: &mut Vec<Patch>, surface: Surface, [a, b]: [V2; 2], normal: V2, bands: &[[f64; 2]], size: f64, reflectance: f64) {
     let length = (b[0] - a[0]).hypot(b[1] - a[1]);
     if length < 1e-6 {
         return;
@@ -170,7 +176,7 @@ fn wall(out: &mut Vec<Patch>, a: V2, b: V2, normal: V2, bands: &[[f64; 2]], size
     for k in 0..count {
         let (p, q) = (at(k), at(k + 1));
         for [low, high] in bands {
-            out.push(Patch::new(Surface::Wall, [[p[0], p[1], *low], [q[0], q[1], *low], [q[0], q[1], *high], [p[0], p[1], *high]], [normal[0], normal[1], 0.0], reflectance));
+            out.push(Patch::new(surface, [[p[0], p[1], *low], [q[0], q[1], *low], [q[0], q[1], *high], [p[0], p[1], *high]], [normal[0], normal[1], 0.0], reflectance));
         }
     }
 }
@@ -196,7 +202,9 @@ fn mesh(scene: &Scene, size: f64) -> Vec<Patch> {
         for i in 0..nx * nz {
             let (x, z) = (lo[0] + (i % nx) as f64 * step[0], lo[1] + (i / nx) as f64 * step[1]);
             let middle = [x + step[0] / 2.0, z + step[1] / 2.0];
-            if inside(&scene.outline, middle) && !scene.blockers.iter().any(|b| inside(b, middle)) {
+            // No floor under a box that stands on it, no ceiling over one that reaches it.
+            let taken = scene.solids.iter().any(|s| s.covers(middle) && if surface == Surface::Floor { s.low <= EDGE } else { s.high >= scene.height - EDGE });
+            if inside(&scene.outline, middle) && !scene.blockers.iter().any(|b| inside(b, middle)) && !taken {
                 out.push(Patch::new(surface, [[x, z, height], [x + step[0], z, height], [x + step[0], z + step[1], height], [x, z + step[1], height]], [0.0, 0.0, up], reflectance));
             }
         }
@@ -210,14 +218,45 @@ fn mesh(scene: &Scene, size: f64) -> Vec<Patch> {
     let n = scene.outline.len();
     for i in 0..n {
         let (a, b) = (scene.outline[i], scene.outline[(i + 1) % n]);
-        wall(&mut out, a, b, left(a, b, around.signum()), &bands, size, walls);
+        wall(&mut out, Surface::Wall, [a, b], left(a, b, around.signum()), &bands, size, walls);
     }
     // An inner wall shines from each of its sides, away from its inside.
     for ring in &scene.blockers {
         let sign = -turn(ring).signum();
         for i in 0..4 {
             let (a, b) = (ring[i], ring[(i + 1) % 4]);
-            wall(&mut out, a, b, left(a, b, sign), &bands, size, walls);
+            wall(&mut out, Surface::Wall, [a, b], left(a, b, sign), &bands, size, walls);
+        }
+    }
+    // A box shines from its sides, from its top below the ceiling and from its
+    // underside above the floor.
+    for s in &scene.solids {
+        let ring = s.corners();
+        if s.size[0] < EDGE || s.size[1] < EDGE || s.high - s.low < EDGE {
+            continue;
+        }
+        let rows = (((s.high - s.low) / size).ceil() as usize).max(1);
+        let step = (s.high - s.low) / rows as f64;
+        let rows: Vec<[f64; 2]> = (0..rows).map(|k| [s.low + k as f64 * step, s.low + (k + 1) as f64 * step]).collect();
+        let sign = -turn(&ring).signum();
+        for i in 0..4 {
+            let (a, b) = (ring[i], ring[(i + 1) % 4]);
+            wall(&mut out, Surface::Furniture, [a, b], left(a, b, sign), &rows, size, s.reflectance);
+        }
+        let (n0, n1) = (((s.size[0] / size).ceil() as usize).max(1), ((s.size[1] / size).ceil() as usize).max(1));
+        let at = |i: usize, j: usize, h: f64| {
+            let (u, v) = (s.size[0] * i as f64 / n0 as f64, s.size[1] * j as f64 / n1 as f64);
+            [s.origin[0] + s.axes[0][0] * u + s.axes[1][0] * v, s.origin[1] + s.axes[0][1] * u + s.axes[1][1] * v, h]
+        };
+        for (h, up, there) in [(s.high, 1.0, s.high < scene.height - EDGE), (s.low, -1.0, s.low > EDGE)] {
+            if !there {
+                continue;
+            }
+            for i in 0..n0 {
+                for j in 0..n1 {
+                    out.push(Patch::new(Surface::Furniture, [at(i, j, h), at(i + 1, j, h), at(i + 1, j + 1, h), at(i, j + 1, h)], [0.0, 0.0, up], s.reflectance));
+                }
+            }
         }
     }
     out
@@ -289,7 +328,7 @@ impl Radiosity {
         }
         let unshot: Vec<f64> = patches.iter().zip(&received).map(|(p, e)| p.reflectance * e).collect();
         let first = patches.iter().zip(&unshot).map(|(p, b)| p.area * b).sum();
-        let open = scene.blockers.is_empty() && convex(&scene.outline);
+        let open = scene.blockers.is_empty() && scene.solids.is_empty() && convex(&scene.outline);
         Radiosity { shot: vec![0.0; patches.len()], received, unshot, rows: Vec::new(), open, first, patches }
     }
 
@@ -309,14 +348,14 @@ impl Radiosity {
 
     fn row(&self, scene: &Scene, i: usize) -> Box<[f32]> {
         let shooter = &self.patches[i];
-        let from = shooter.plan();
+        let from = shooter.eye();
         let seen: Vec<f64> = self
             .patches
             .iter()
             .enumerate()
             .map(|(j, p)| {
                 let share = if j == i { 0.0 } else { seen(p.centre, p.normal, shooter) };
-                if share > 0.0 && (self.open || visible(scene, p.plan(), from)) { share } else { 0.0 }
+                if share > 0.0 && (self.open || sees(scene, p.eye(), from)) { share } else { 0.0 }
             })
             .collect();
         // All the light of a shot lands: the shares are scaled to the area of the shooter.
@@ -380,21 +419,31 @@ impl Radiosity {
     /// The reflected illuminance at the points of the grid, on a plane seen from above,
     /// lx as new; 0 at the points that are no part of the working plane.
     pub fn at_points(&self, scene: &Scene, grid: &Grid, cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<f64> {
+        let on = grid.points();
+        let places: Vec<V3> = on.iter().map(|&i| grid.point(i)).map(|q| [q[0], q[1], scene.plane]).collect();
+        let mut out = vec![0.0; grid.inside.len()];
+        on.iter().zip(self.at(scene, &places, cancelled)).for_each(|(&i, e)| out[i] = e);
+        out
+    }
+
+    /// The reflected illuminance at `points` of horizontal planes seen from above, lx
+    /// as new: what the patches above each point send down, and the light still to come.
+    pub fn at(&self, scene: &Scene, points: &[V3], cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<f64> {
         let ambient = self.ambient();
-        let above: Vec<usize> = (0..self.patches.len()).filter(|&j| self.shot[j] > 0.0 && self.patches[j].corners.iter().any(|c| c[2] > scene.plane + 1e-9)).collect();
-        let points: Vec<usize> = (0..grid.inside.len()).collect();
-        crate::parallel::par_map(&points, |&i| {
-            if !grid.inside[i] || cancelled() {
+        let shining: Vec<usize> = (0..self.patches.len()).filter(|&j| self.shot[j] > 0.0).collect();
+        crate::parallel::par_map(points, |&p| {
+            if cancelled() {
                 return 0.0;
             }
-            let q = grid.point(i);
-            let p = [q[0], q[1], scene.plane];
-            let from: f64 = above
+            let from: f64 = shining
                 .iter()
                 .map(|&j| {
                     let patch = &self.patches[j];
+                    if !patch.corners.iter().any(|c| c[2] > p[2] + 1e-9) {
+                        return 0.0;
+                    }
                     let share = seen(p, [0.0, 0.0, 1.0], patch);
-                    if share > 0.0 && (self.open || visible(scene, q, patch.plan())) { self.shot[j] * share } else { 0.0 }
+                    if share > 0.0 && (self.open || sees(scene, p, patch.eye())) { self.shot[j] * share } else { 0.0 }
                 })
                 .sum();
             ambient + from
@@ -447,7 +496,7 @@ fn first_light(scene: &Scene, light: &Light, patches: &[Patch]) -> Vec<f64> {
             let surface = if half == 1 { Surface::Ceiling } else { Surface::Floor };
             let distance = |p: &Patch| (p.centre[0] - light.at[0]).hypot(p.centre[1] - light.at[1]);
             let nearest = (0..patches.len()).filter(|&j| patches[j].surface == surface).min_by(|a, b| distance(&patches[*a]).total_cmp(&distance(&patches[*b])));
-            if let Some(j) = nearest.filter(|&j| visible(scene, [light.at[0], light.at[1]], patches[j].plan())) {
+            if let Some(j) = nearest.filter(|&j| sees(scene, light.at, patches[j].eye())) {
                 parts[j][half] = flux / patches[j].area;
             }
         }

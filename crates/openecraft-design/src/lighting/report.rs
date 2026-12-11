@@ -3,7 +3,8 @@
 //! found ([`results`]), with which luminaires ([`fittings`]) and what is to be said of
 //! it ([`notes`]). The texts are in the language of the moment they are made in.
 
-use super::{luminaires, target, use_of, Calculation, RoomLighting, Source};
+use super::result::TaskResult;
+use super::{luminaires, target, use_of, Calculation, RoomLighting, Source, Target};
 use crate::installation;
 use crate::model::Project;
 use crate::panel::{self, Enclosure};
@@ -31,6 +32,16 @@ impl Verdict {
         }
     }
 
+    /// What the result of task area `t` says of what it asks for, in the room of `c`.
+    pub fn of_task(c: &Calculation, t: &TaskResult) -> Verdict {
+        match t.meets() {
+            _ if c.lights == 0 => Verdict::NoLight,
+            None => Verdict::NothingRequired,
+            Some(true) => Verdict::Reached,
+            Some(false) => Verdict::NotReached,
+        }
+    }
+
     /// English text, a catalog entry.
     pub fn text(self) -> &'static str {
         match self {
@@ -49,7 +60,12 @@ pub fn rooms(prj: &Project) -> Vec<usize> {
 
 /// What a room asks for in words ("500 lx, uniformity 0.6"); empty: nothing.
 pub fn required(l: &RoomLighting) -> String {
-    match target(l) {
+    asked(target(l))
+}
+
+/// A target in words ("500 lx, uniformity 0.6"); empty: none.
+pub fn asked(target: Option<Target>) -> String {
+    match target {
         Some(t) if t.uniformity > 0.0 => tr_fmt!("{} lx, uniformity {}", t.lux, t.uniformity),
         Some(t) => tr_fmt!("{} lx", t.lux),
         None => String::new(),
@@ -95,8 +111,28 @@ pub fn table(prj: &Project) -> Table {
             ],
             None,
         );
+        // Its task areas below it, each with what it asks for itself.
+        for task in &c.tasks {
+            let usage = e.task_areas.iter().find(|t| t.id == task.id).and_then(|t| use_of(&t.usage)).map_or(String::new(), |u| tr(u.name).to_string());
+            let mut row = vec![tr_fmt!("{}: {}", e.name, task.name), usage, asked(task.target), format!("{:.0}", task.average), format!("{:.0}", task.minimum), format!("{:.2}", task.uniformity)];
+            row.extend([String::new(), String::new(), String::new(), String::new(), tr(Verdict::of_task(&c, task).text()).to_string()]);
+            t.push(row, None);
+        }
     }
     t
+}
+
+/// The task areas of a room on its sheet, a row each: name, what it asks for, the
+/// illuminance on average and at its darkest point (lx), the uniformity, the average of
+/// the band around it (lx) and whether it reaches what it asks for.
+pub fn task_rows(c: &Calculation) -> Vec<[String; 7]> {
+    c.tasks
+        .iter()
+        .map(|t| {
+            let around = t.around.map_or(String::new(), |a| format!("{:.0}", a[0]));
+            [t.name.clone(), asked(t.target), format!("{:.0}", t.average), format!("{:.0}", t.minimum), format!("{:.2}", t.uniformity), around, tr(Verdict::of_task(c, t).text()).to_string()]
+        })
+        .collect()
 }
 
 /// A line of the sheet of a room: what it is and its value.
@@ -202,13 +238,17 @@ pub fn notes(l: &RoomLighting, c: &Calculation) -> Vec<String> {
         Verdict::NoLight => out.push(tr("No luminaire of the room shines").to_string()),
         Verdict::NothingRequired => {}
     }
+    let short: Vec<&str> = c.tasks.iter().filter(|t| Verdict::of_task(c, t) == Verdict::NotReached).map(|t| t.name.as_str()).collect();
+    if !short.is_empty() {
+        out.push(tr_fmt!("Task areas that do not reach their values: {}", short.join(", ")));
+    }
     if c.dark > 0 {
         out.push(tr_fmt!("Luminaires without a light distribution and without a luminous flux stay dark: {}", c.dark));
     }
     if c.estimated {
         out.push(tr("A luminaire is calculated from its luminous flux alone: give its part a light distribution").to_string());
     }
-    out.push(tr("A planning aid, not a verification according to a standard: the maintained illuminance of the empty room from the light distributions of its luminaires and the light its surfaces reflect, without furniture and without daylight").to_string());
+    out.push(tr("A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight").to_string());
     out
 }
 

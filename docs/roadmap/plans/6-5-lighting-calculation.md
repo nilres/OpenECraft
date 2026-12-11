@@ -512,6 +512,45 @@ area. Tests: the shadow of a box under a point source against the closed form, t
 a box, a task area under a shelf, a standing cabinet counted once. Measured again: a room of 200 m² with 50
 boxes; this is where reflected light gets expensive, and where a limit or a coarser mesh is set if needed.
 
+**As built.** `Enclosure.obstructions` (`Obstruction`: name, place, turn, size, height of the lower edge,
+reflectance) and `Enclosure.task_areas` (`TaskArea`: name, place, turn, size, height, a use or typed values);
+`lighting::furniture` holds the four kinds to start from (desk, shelf, partition, machine), the checks, what
+adds, changes and removes them and the free place a new piece goes to. The scene has them as `Solid` (a box
+over a turned rectangle between two heights) and `Task`; the cabinets that stand in a room are solids too, once
+each, from `panel::cabinets_in` and `panel::footprint`. `lighting::visibility::sees` is the one test of two
+points in space: the walls on the plan as before, each box by a slab test with a skin of a micrometre, so that
+what touches a box is not behind it. `direct` and `indirect` both ask it; the luminaires reach the points
+through it, the patches each other. Furniture is meshed into patches (`Surface::Furniture`: sides, top below
+the ceiling, underside above the floor); the floor under a standing box and the ceiling over one that reaches
+it are no patches. A point of the working plane inside a box that stands through the plane is no part of it.
+A task area is calculated at points of its own (at most 40 along a side, by the grid rule) and at the points
+of the band of 500 mm around it that lie in the room, in no wall and in no box; `TaskResult` has the
+average, smallest and largest value, the uniformity, the band's average and uniformity and what is asked:
+the task area's typed values, else its use, else its room, and for the band the next lower step
+(750 → 500 → 300 → 200 → 150 lx, below that the same) with a uniformity of 0.4. A task area on a piece of
+furniture moves, turns and rises with it (`furniture::lies_on`, in `set_obstruction`).
+
+Commands of the plugin `lighting`: `add_furniture`, `set_furniture`, `delete_furniture`, `add_task_area`,
+`set_task_area`, `delete_task_area` (the plan named them `add_obstruction` …; "furniture" is what the user
+calls it); `list_lighting` lists both, `calculate_lighting` gives the task areas' results. The check names
+furniture and task areas outside their room. In the view both are drawn on the plan (furniture as its outline,
+crossed out where it stands through the working plane; a task area dashed with its average illuminance),
+picked (what lies on top first; a click on what is picked picks what lies below it) and dragged; in 3D the
+furniture is its lit patches and a task area a dashed outline, both picked by a click. *Lighting data* has a
+form for each and lists them under their room, *Lighting results* a row per task area, the ribbon *Furniture*
+and *Task area*, and Delete takes what is picked. The report table has a row per task area below its room,
+the sheet of a room a list of them (the floor plan gives its lines), the notes name those that fall short.
+The example has desks, a shelf and a table, each desk and the table a task area that reaches 500 lx.
+
+**Measured** (release, desktop): a room of 200 m² with 18 luminaires, empty: 1768 patches,
+78 ms; with 50 desks and 50 task areas: 1188 patches, 168 ms, the first partial result after 29 ms. No limit,
+no coarser mesh and no grid over the boxes was needed: every visibility test runs over all boxes with a
+reject by height first. The mesh is not finer for furniture, so fewer patches are left of the floor under it.
+
+**Not in this commit.** Furniture is not moved in 3D (nothing is). Boxes that touch or overlap keep the
+patches of the faces between them; they get no light and cost a little time. The shadow a box throws on a
+patch is taken at the patch's middle, as for walls.
+
 #### Commit 12: Glare
 `lighting/glare`, `Enclosure.observers` and their commands, seats in the view, the map "Glare" (the value at each
 seat, worst direction), UGR and its limit per room in the results, the report and the requirements table. Tests:

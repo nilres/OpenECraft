@@ -61,3 +61,14 @@
   with the illuminance it asks for and the luminaires with their type. The files name
   no light distribution, and they have not been opened in DIALux evo or ReluxDesktop
   yet.
+- **Lighting, furniture and task areas:** a room takes furniture for the lighting
+  calculation: desks, shelves, partitions and machines as boxes that shade the light
+  and reflect it (*Lighting › Furniture*); the cabinets that stand in a room count
+  without being drawn again. A task area (*Lighting › Task area*) is a rectangle where
+  the light is calculated on its own: it has to reach the illuminance and uniformity of
+  its use, the band of 500 mm around it the next lower step. On a piece of furniture it
+  lies on its top and moves with it. Both are drawn in the lighting view, from above and
+  in 3D, picked, dragged and set in *Lighting data*; *Lighting results*, the report and
+  the sheet of a room list the task areas with what they ask for and reach. From the
+  command line: `add_furniture`, `set_furniture`, `delete_furniture`, `add_task_area`,
+  `set_task_area`, `delete_task_area`. The example *Office lighting* is furnished.

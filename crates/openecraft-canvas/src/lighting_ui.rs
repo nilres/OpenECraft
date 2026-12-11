@@ -2,9 +2,10 @@
 //! (`render::lighting_plan`, drawn through `Draw`), all levels beside each other when
 //! asked for, or the rooms in 3D with the light of their surfaces as colours
 //! ([`crate::panel_ui::faces3d`]: the camera and the renderers of the layout space). From
-//! above it pans and zooms like the layout space, picks a room or a luminaire, moves a
-//! luminaire on the ceiling and tells the illuminance under the pointer; in 3D it orbits,
-//! picks and tells the illuminance of the surface under the pointer. The view writes
+//! above it pans and zooms like the layout space, picks a room, a luminaire, a piece of
+//! furniture or a task area, moves a luminaire on the ceiling, furniture and task areas
+//! on the floor plan and tells the illuminance under the pointer; in 3D it orbits, picks
+//! and tells the illuminance of the surface under the pointer. The view writes
 //! nothing: it reports what was asked for ([`Action`]); who shows it owns the project and
 //! the results.
 
@@ -13,7 +14,7 @@ use crate::gestures::MouseAction;
 use crate::panel_ui::faces3d::{Face, Faces, Seen, Space};
 use egui::{vec2, Align2, Color32, FontId, PointerButton, Pos2, Rect, Sense, Stroke, Vec2};
 use openecraft_core::geom::{p, P};
-use openecraft_core::lighting::{self, isolines};
+use openecraft_core::lighting::{self, furniture, isolines};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::render::installation_plan::Map;
@@ -31,6 +32,9 @@ const BETWEEN: f32 = 16.0;
 const CAPTION: f32 = 3.2;
 /// How near the pointer has to be to a luminaire in 3D to pick it, pixels.
 const NEAR: f32 = 10.0;
+/// How near the pointer has to be to the outline of furniture or of a task area to pick
+/// it from outside (a partition is thin), pixels.
+const EDGE: f32 = 4.0;
 
 /// What is picked in the view.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,6 +43,27 @@ pub enum Picked {
     Room(u64),
     /// A luminaire: the id of its room and its item.
     Luminaire(u64, u64),
+    /// A piece of furniture: the id of its room and its own.
+    Furniture(u64, u64),
+    /// A task area: the id of its room and its own.
+    TaskArea(u64, u64),
+}
+
+impl Picked {
+    /// The id of the room picked, or of the room of what is picked.
+    pub fn room(self) -> u64 {
+        match self {
+            Picked::Room(room) | Picked::Luminaire(room, _) | Picked::Furniture(room, _) | Picked::TaskArea(room, _) => room,
+        }
+    }
+
+    /// The item or the id of what is picked in a room; none for a room.
+    pub fn thing(self) -> Option<u64> {
+        match self {
+            Picked::Room(_) => None,
+            Picked::Luminaire(_, id) | Picked::Furniture(_, id) | Picked::TaskArea(_, id) => Some(id),
+        }
+    }
 }
 
 /// What the user asked for in the view.
@@ -47,31 +72,63 @@ pub enum Action {
     /// Luminaire `item` was dragged: its middle goes to `x`, `z` of the floor plan of its
     /// room, mm.
     Move { item: u64, x: f32, z: f32 },
+    /// The piece of furniture `id` was dragged: its middle goes to `x`, `z`.
+    MoveFurniture { id: u64, x: f32, z: f32 },
+    /// The task area `id` was dragged: its middle goes to `x`, `z`.
+    MoveTaskArea { id: u64, x: f32, z: f32 },
+    /// The key of Delete was pressed with a piece of furniture or a task area picked.
+    Delete,
 }
 
-/// A luminaire being dragged.
+/// What stands in a room and is picked and moved on the plan.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Kind {
+    Luminaire,
+    TaskArea,
+    Furniture,
+}
+
+/// A luminaire, a piece of furniture or a task area being dragged.
 #[derive(Clone, Copy, Debug)]
 struct Drag {
     /// Index of its room and the map of its level.
     room: usize,
     map: Map,
+    kind: Kind,
     item: u64,
     /// Its middle less the point pressed, in the plant.
     grab: [f32; 2],
     /// Where its middle is now, in the plant.
     at: [f32; 2],
     moved: bool,
+    /// The corners of furniture and of a task area less its middle, in the plant.
+    shape: Option<[[f32; 2]; 4]>,
 }
 
-/// A luminaire as the view shows it.
+/// A luminaire, a piece of furniture or a task area as the view shows it.
 struct Spot {
     room: usize,
+    kind: Kind,
     item: u64,
     /// Its middle in the plant and on the plan.
     at: [f32; 2],
     on_plan: P,
     map: Map,
-    ceiling: bool,
+    /// It is moved on the plan: all but the luminaires on a wall.
+    movable: bool,
+    /// The corners of furniture and of a task area in the plant.
+    shape: Option<[[f32; 2]; 4]>,
+}
+
+impl Spot {
+    fn picked(&self, prj: &Project) -> Picked {
+        let room = prj.layout.enclosures[self.room].id;
+        match self.kind {
+            Kind::Luminaire => Picked::Luminaire(room, self.item),
+            Kind::TaskArea => Picked::TaskArea(room, self.item),
+            Kind::Furniture => Picked::Furniture(room, self.item),
+        }
+    }
 }
 
 /// A level as the view lays it out.
@@ -88,8 +145,9 @@ struct Lit {
     /// What they were made from.
     key: u64,
     faces: Faces,
-    /// For each face the index of its room and its illuminance, lx.
-    of: Vec<(usize, f32)>,
+    /// For each face the index of its room, its illuminance, lx, and the id of the piece
+    /// of furniture it is a side of (0: a surface of the room).
+    of: Vec<(usize, f32, u64)>,
 }
 
 pub struct LightingUi {
@@ -108,6 +166,9 @@ pub struct LightingUi {
     pub offset: Vec2,
     /// The next frame shows all rooms of the level.
     pub fit_pending: bool,
+    /// The keys of the view act: it is the document in use (plain keys such as Delete
+    /// belong to the page otherwise).
+    pub keys_active: bool,
     drag: Option<Drag>,
     /// For the status bar: the illuminance under the pointer, the place of a dragged luminaire.
     pub status: String,
@@ -127,6 +188,7 @@ impl Default for LightingUi {
             zoom: 4.0,
             offset: Vec2::ZERO,
             fit_pending: true,
+            keys_active: true,
             drag: None,
             status: String::new(),
             camera: Space::default(),
@@ -193,6 +255,8 @@ impl LightingUi {
             None => true,
             Some(Picked::Room(id)) => room(id).is_some(),
             Some(Picked::Luminaire(id, item)) => room(id).is_some_and(|ri| lighting::luminaires(prj, ri).iter().any(|l| l.item == item)),
+            Some(Picked::Furniture(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].obstructions.iter().any(|o| o.id == own)),
+            Some(Picked::TaskArea(id, own)) => room(id).is_some_and(|ri| prj.layout.enclosures[ri].task_areas.iter().any(|t| t.id == own)),
         };
         if !there {
             self.picked = None;
@@ -204,7 +268,7 @@ impl LightingUi {
         plan::levels(prj).into_iter().filter(|l| self.all || l.0 == self.level).flat_map(|l| plan::rooms_of(prj, l.0)).collect()
     }
 
-    /// A luminaire is being dragged.
+    /// A luminaire, a piece of furniture or a task area is being dragged.
     pub fn dragging(&self) -> bool {
         self.drag.is_some()
     }
@@ -243,6 +307,15 @@ impl LightingUi {
         out
     }
 
+    /// The key of Delete was pressed for the furniture or the task area picked.
+    fn delete_pressed(&self, ui: &egui::Ui) -> bool {
+        let deletable = matches!(self.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..)));
+        deletable && self.keys_active && !ui.ctx().egui_wants_keyboard_input() && {
+            let keys = crate::shortcuts::get(ui.ctx());
+            ui.input(|i| keys.cmd_pressed(i, crate::commands::Cmd::Delete))
+        }
+    }
+
     /// Draws the rooms shown with `maps`, the results of the rooms, and handles the pointer.
     pub fn show(&mut self, ui: &mut egui::Ui, prj: &Project, maps: &[RoomMap]) -> Option<Action> {
         let pal = Palette::new(ui.visuals().dark_mode);
@@ -258,6 +331,10 @@ impl LightingUi {
             painter.text(rect.center(), Align2::CENTER_CENTER, text, FontId::proportional(14.0), pal.text);
             return None;
         }
+        if self.delete_pressed(ui) {
+            self.drag = None;
+            return Some(Action::Delete);
+        }
         if self.space {
             self.show_space(ui, &resp, &painter, &pal, prj, &sheets, maps);
             return None;
@@ -272,10 +349,7 @@ impl LightingUi {
         let action = self.navigate(ui, &resp, prj, &sheets);
 
         let origin = rect.min + self.offset;
-        let picked = match self.picked {
-            Some(Picked::Luminaire(_, item)) => Some(item),
-            _ => None,
-        };
+        let picked = self.picked.and_then(Picked::thing);
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
         for sheet in &sheets {
             plan::draw(&mut d, prj, &sheet.rooms, maps, &sheet.map, self.show, picked);
@@ -294,9 +368,14 @@ impl LightingUi {
         if let Some(drag) = self.drag.filter(|d| d.moved) {
             let mut ghost = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: Some(Ink::Ghost), mirror: None, textures: None, links: Vec::new() };
             let c = drag.map.at(drag.at);
-            ghost.circle(c, plan::SYMBOL, 0.3, Ink::Ghost, false);
-            ghost.line(c - p(plan::SYMBOL, 0.0), c + p(plan::SYMBOL, 0.0), 0.3, Ink::Ghost, false);
-            ghost.line(c - p(0.0, plan::SYMBOL), c + p(0.0, plan::SYMBOL), 0.3, Ink::Ghost, false);
+            match drag.shape {
+                Some(shape) => ghost.poly(&shape.map(|q| drag.map.at([drag.at[0] + q[0], drag.at[1] + q[1]])), true, 0.3, Ink::Ghost, false),
+                None => {
+                    ghost.circle(c, plan::SYMBOL, 0.3, Ink::Ghost, false);
+                    ghost.line(c - p(plan::SYMBOL, 0.0), c + p(plan::SYMBOL, 0.0), 0.3, Ink::Ghost, false);
+                    ghost.line(c - p(0.0, plan::SYMBOL), c + p(0.0, plan::SYMBOL), 0.3, Ink::Ghost, false);
+                }
+            }
             let local = poses[drag.room].local([drag.at[0], 0.0, drag.at[1]]);
             self.status = tr_fmt!("x {} mm, z {} mm", format!("{:.0}", local[0]), format!("{:.0}", local[2]));
         } else if let Some(at) = resp.hover_pos() {
@@ -317,6 +396,45 @@ impl LightingUi {
         })
     }
 
+    /// What can be picked in the rooms of `sheets`: luminaires, task areas, furniture.
+    fn spots(&self, prj: &Project, sheets: &[Sheet], poses: &[panel::SitePose]) -> Vec<Spot> {
+        let mut spots: Vec<Spot> = Vec::new();
+        for sheet in sheets {
+            for &ri in &sheet.rooms {
+                let (e, pose, map) = (&prj.layout.enclosures[ri], &poses[ri], sheet.map);
+                for l in lighting::luminaires(prj, ri) {
+                    let at = plant(pose, l.at);
+                    spots.push(Spot { room: ri, kind: Kind::Luminaire, item: l.item, at, on_plan: map.at(at), map, movable: l.suspension.is_some(), shape: None });
+                }
+                let mut boxed = |kind: Kind, id: u64, middle: [f32; 2], corners: [[f32; 2]; 4]| {
+                    let at = plant(pose, middle);
+                    spots.push(Spot { room: ri, kind, item: id, at, on_plan: map.at(at), map, movable: true, shape: Some(corners.map(|q| plant(pose, q))) });
+                };
+                for t in &e.task_areas {
+                    boxed(Kind::TaskArea, t.id, [t.x, t.z], furniture::outline(t));
+                }
+                for o in &e.obstructions {
+                    boxed(Kind::Furniture, o.id, [o.x, o.z], furniture::footprint(o));
+                }
+            }
+        }
+        spots
+    }
+
+    /// What of `spots` lies at `s` of the screen, what lies on top first: the nearest
+    /// luminaire, the task areas, the furniture.
+    fn hits(&self, rect: Rect, spots: &[Spot], s: Pos2) -> Vec<usize> {
+        let reach = (plan::SYMBOL * 1.3 * self.zoom).max(9.0);
+        let far = |spot: &Spot| self.on_screen(rect, spot.on_plan).distance(s);
+        let lamps = spots.iter().enumerate().filter(|(_, spot)| spot.kind == Kind::Luminaire && far(spot) <= reach);
+        let mut out: Vec<usize> = lamps.min_by(|a, b| far(a.1).total_cmp(&far(b.1))).map(|(i, _)| i).into_iter().collect();
+        for kind in [Kind::TaskArea, Kind::Furniture] {
+            let on = |spot: &Spot| spot.shape.is_some_and(|c| away(&c.map(|q| self.on_screen(rect, spot.map.at(q))), s) <= EDGE);
+            out.extend(spots.iter().enumerate().filter(|(_, spot)| spot.kind == kind && on(spot)).map(|(i, _)| i));
+        }
+        out
+    }
+
     /// Pans, zooms, picks and drags.
     fn navigate(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &Project, sheets: &[Sheet]) -> Option<Action> {
         let rect = resp.rect;
@@ -334,17 +452,7 @@ impl LightingUi {
             self.offset += resp.drag_delta();
         }
         let poses = panel::site_poses(prj);
-        let mut spots: Vec<Spot> = Vec::new();
-        for sheet in sheets {
-            for &ri in &sheet.rooms {
-                for l in lighting::luminaires(prj, ri) {
-                    let at = plant(&poses[ri], l.at);
-                    spots.push(Spot { room: ri, item: l.item, at, on_plan: sheet.map.at(at), map: sheet.map, ceiling: l.suspension.is_some() });
-                }
-            }
-        }
-        let reach = (plan::SYMBOL * 1.3 * self.zoom).max(9.0);
-        let spot_at = |ui: &LightingUi, s: Pos2| spots.iter().map(|spot| (spot, ui.on_screen(rect, spot.on_plan).distance(s))).filter(|(_, far)| *far <= reach).min_by(|a, b| a.1.total_cmp(&b.1)).map(|(spot, _)| spot);
+        let spots = self.spots(prj, sheets, &poses);
         let id_of = |ri: usize| prj.layout.enclosures[ri].id;
 
         // Fingers navigating and Esc end a move where it began.
@@ -353,11 +461,18 @@ impl LightingUi {
         }
         if resp.drag_started_by(PointerButton::Primary) {
             let pressed = ui.input(|i| i.pointer.press_origin());
-            if let Some((spot, s)) = pressed.and_then(|s| spot_at(self, s).map(|spot| (spot, s))) {
-                self.picked = Some(Picked::Luminaire(id_of(spot.room), spot.item));
-                if spot.ceiling {
+            // What is picked is taken where it lies under the pointer, else what lies on top.
+            let taken = pressed.and_then(|s| {
+                let hits = self.hits(rect, &spots, s);
+                let spot = hits.iter().find(|&&i| Some(spots[i].picked(prj)) == self.picked).or(hits.first()).map(|&i| &spots[i]);
+                spot.map(|spot| (spot, s))
+            });
+            if let Some((spot, s)) = taken {
+                self.picked = Some(spot.picked(prj));
+                if spot.movable {
                     let q = spot.map.plant(self.plan_at(rect, s));
-                    self.drag = Some(Drag { room: spot.room, map: spot.map, item: spot.item, grab: [spot.at[0] - q[0], spot.at[1] - q[1]], at: spot.at, moved: false });
+                    let shape = spot.shape.map(|c| c.map(|q| [q[0] - spot.at[0], q[1] - spot.at[1]]));
+                    self.drag = Some(Drag { room: spot.room, map: spot.map, kind: spot.kind, item: spot.item, grab: [spot.at[0] - q[0], spot.at[1] - q[1]], at: spot.at, moved: false, shape });
                 }
             }
         }
@@ -373,16 +488,26 @@ impl LightingUi {
         if resp.drag_stopped() {
             if let Some(drag) = self.drag.take().filter(|d| d.moved) {
                 let local = poses[drag.room].local([drag.at[0], 0.0, drag.at[1]]);
-                action = Some(Action::Move { item: drag.item, x: local[0], z: local[2] });
+                let (id, x, z) = (drag.item, local[0], local[2]);
+                action = Some(match drag.kind {
+                    Kind::Luminaire => Action::Move { item: id, x, z },
+                    Kind::Furniture => Action::MoveFurniture { id, x, z },
+                    Kind::TaskArea => Action::MoveTaskArea { id, x, z },
+                });
             }
         }
         if resp.clicked() {
-            self.picked = pointer.and_then(|s| match spot_at(self, s) {
-                Some(spot) => Some(Picked::Luminaire(id_of(spot.room), spot.item)),
-                None => self.room_on(prj, sheets, &poses, self.plan_at(rect, s)).map(|(ri, _)| Picked::Room(id_of(ri))),
+            self.picked = pointer.and_then(|s| {
+                let hits: Vec<Picked> = self.hits(rect, &spots, s).into_iter().map(|i| spots[i].picked(prj)).collect();
+                match hits.iter().position(|h| Some(*h) == self.picked) {
+                    // A click on what is picked picks what lies below it: the desk under its task area.
+                    Some(i) => Some(hits[(i + 1) % hits.len()]),
+                    None => hits.first().copied().or_else(|| self.room_on(prj, sheets, &poses, self.plan_at(rect, s)).map(|(ri, _)| Picked::Room(id_of(ri)))),
+                }
             });
         }
-        if self.drag.is_none() && resp.hover_pos().and_then(|s| spot_at(self, s)).is_some_and(|spot| spot.ceiling) {
+        let under = resp.hover_pos().and_then(|s| self.hits(rect, &spots, s).first().map(|&i| spots[i].movable));
+        if self.drag.is_none() && under == Some(true) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::Grab);
         }
         action
@@ -418,6 +543,7 @@ impl LightingUi {
         let mut h = std::collections::hash_map::DefaultHasher::new();
         for m in &shown {
             (m.room, m.result.patches.len()).hash(&mut h);
+            prj.layout.enclosures[m.room].obstructions.iter().for_each(|o| o.id.hash(&mut h));
             m.result.patches.iter().for_each(|patch| patch.lux.to_bits().hash(&mut h));
             let pose = &poses[m.room];
             [[0.0; 3], [1000.0, 0.0, 0.0], [0.0, 0.0, 1000.0]].iter().flat_map(|q| pose.apply(*q)).for_each(|v| v.to_bits().hash(&mut h));
@@ -427,9 +553,12 @@ impl LightingUi {
             let mut faces = Vec::new();
             let mut of = Vec::new();
             for m in &shown {
-                for f in plan::faces(&poses[m.room], m.result) {
+                let e = &prj.layout.enclosures[m.room];
+                for (f, patch) in plan::faces(&poses[m.room], m.result).into_iter().zip(&m.result.patches) {
                     faces.push(Face { corners: f.corners, normal: f.normal, colour: Color32::from_rgb(f.colour[0], f.colour[1], f.colour[2]) });
-                    of.push((m.room, f.lux));
+                    // A little behind a side of furniture lies the furniture; the patch has x, z and the height in m.
+                    let [x, z, up] = [0, 1, 2].map(|k| (patch.corners.iter().map(|c| c[k]).sum::<f32>() / 4.0 - patch.normal[k] * 0.002) * 1000.0);
+                    of.push((m.room, f.lux, furniture::holding(e, [x, up, z]).unwrap_or(0)));
                 }
             }
             self.lit = Some(Lit { key, faces: Faces::new(&faces), of });
@@ -468,16 +597,35 @@ impl LightingUi {
             let picked = self.picked == Some(Picked::Luminaire(id_of(*ri), *item));
             painter.circle(*s, 4.5, pal.paper, Stroke::new(if picked { 2.5 } else { 1.2 }, if picked { pal.selected } else { pal.line }));
         }
+        // The task areas as dashed outlines at their height.
+        let mut areas: Vec<([Pos2; 4], usize, u64)> = Vec::new();
+        for &ri in sheets.iter().flat_map(|s| &s.rooms) {
+            for t in &prj.layout.enclosures[ri].task_areas {
+                let corners = furniture::outline(t).map(|q| seen.at(poses[ri].apply([q[0], t.height, q[1]])));
+                if let [Some(a), Some(b), Some(c), Some(d)] = corners {
+                    areas.push(([a, b, c, d], ri, t.id));
+                }
+            }
+        }
+        for (c, ri, id) in &areas {
+            let picked = self.picked == Some(Picked::TaskArea(id_of(*ri), *id));
+            let stroke = Stroke::new(if picked { 2.5 } else { 1.4 }, if picked { pal.selected } else { pal.line });
+            painter.extend(egui::Shape::dashed_line(&[c[0], c[1], c[2], c[3], c[0]], stroke, 6.0, 4.0));
+        }
         let dot_at = |s: Pos2| dots.iter().filter(|d| d.0.distance(s) <= NEAR).min_by(|a, b| a.0.distance(s).total_cmp(&b.0.distance(s)));
         let surface = |seen: &Seen, s: Pos2| seen.face_at(&faces, s).and_then(|(i, _)| self.lit.as_ref().and_then(|l| l.of.get(i).copied()));
         if resp.clicked() {
             let at = resp.interact_pointer_pos();
-            self.picked = at.and_then(|s| match dot_at(s) {
-                Some((_, ri, item)) => Some(Picked::Luminaire(id_of(*ri), *item)),
-                None => surface(&seen, s).map(|(ri, _)| Picked::Room(id_of(ri))),
+            self.picked = at.and_then(|s| {
+                if let Some((_, ri, item)) = dot_at(s) {
+                    return Some(Picked::Luminaire(id_of(*ri), *item));
+                }
+                // A click on the task area picked picks what lies under it.
+                let area = areas.iter().find(|a| away(&a.0, s) <= 0.0).map(|(_, ri, id)| Picked::TaskArea(id_of(*ri), *id)).filter(|a| Some(*a) != self.picked);
+                area.or_else(|| surface(&seen, s).map(|(ri, _, own)| if own == 0 { Picked::Room(id_of(ri)) } else { Picked::Furniture(id_of(ri), own) }))
             });
         }
-        if let Some((ri, lux)) = resp.hover_pos().filter(|_| !resp.dragged()).and_then(|s| surface(&seen, s)) {
+        if let Some((ri, lux, _)) = resp.hover_pos().filter(|_| !resp.dragged()).and_then(|s| surface(&seen, s)) {
             let at = resp.hover_pos().unwrap_or_default();
             self.tell(painter, pal, prj, ri, f64::from(lux), at);
         }
@@ -491,6 +639,22 @@ fn legend(painter: &egui::Painter, pal: &Palette, rect: Rect) {
     let (w, h) = plan::legend_size(LEGEND_ROW);
     let mut l = EguiDraw { painter, origin: rect.right_bottom() - vec2(w + 10.0, h + 10.0), zoom: 1.0, pal, force: None, mirror: None, textures: None, links: Vec::new() };
     plan::legend(&mut l, p(0.0, 0.0), LEGEND_ROW);
+}
+
+/// How far point `s` is from the four-sided shape `c` on the screen: 0 inside it.
+fn away(c: &[Pos2; 4], s: Pos2) -> f32 {
+    let (mut side, mut inside, mut far) = (0.0f32, true, f32::MAX);
+    for k in 0..4 {
+        let (edge, to) = (c[(k + 1) % 4] - c[k], s - c[k]);
+        let cross = edge.x * to.y - edge.y * to.x;
+        if cross != 0.0 {
+            inside &= side == 0.0 || side == cross.signum();
+            side = cross.signum();
+        }
+        let along = if edge.length_sq() > 0.0 { (to.dot(edge) / edge.length_sq()).clamp(0.0, 1.0) } else { 0.0 };
+        far = far.min((to - edge * along).length());
+    }
+    if inside { 0.0 } else { far }
 }
 
 /// A point of the floor plan of a room (x, z, mm) in the plant.

@@ -100,3 +100,42 @@ fn the_sheet_of_a_room_says_what_was_asked_found_and_used() {
         assert!(inputs(&prj.layout.enclosures[ri]).iter().all(|l| l.0 != "Use" && l.0 != "Required illuminance"));
     });
 }
+
+#[test]
+fn task_areas_stand_below_their_room_with_what_they_ask_for() {
+    use crate::lighting::furniture;
+    with_lang(Lang::En, || {
+        let (mut prj, ri) = room();
+        prj.layout.enclosures[ri].lighting.usage = "corridor".into();
+        place(&mut prj, ri, CEILING, [2000.0, 1500.0]);
+        let desk = furniture::add_obstruction(&mut prj, ri, "desk", Some([2000.0, 1500.0])).unwrap();
+        // One task area asks for what an office asks for, one for what its room asks for.
+        let office = furniture::add_task_area(&mut prj, ri, None, Some(desk)).unwrap();
+        furniture::set_task_area(&mut prj, ri, office, |t| t.usage = "office".into()).unwrap();
+        furniture::add_task_area(&mut prj, ri, Some([700.0, 700.0]), None).unwrap();
+        let c = calculate(&prj, ri).unwrap();
+        let t = table(&prj);
+        assert_eq!(t.rows.len(), 3);
+        assert_eq!(t.rows[1][..3], ["+R1: Desk", "Office", "500 lx, uniformity 0.6"].map(String::from));
+        assert_eq!(t.rows[1][3..6], [format!("{:.0}", c.tasks[0].average), format!("{:.0}", c.tasks[0].minimum), format!("{:.2}", c.tasks[0].uniformity)]);
+        assert_eq!((t.rows[1][6..10].concat().as_str(), t.rows[1][10].as_str()), ("", "Not reached"));
+        assert_eq!(t.rows[2][..3], ["+R1: Task area 2", "", "100 lx, uniformity 0.4"].map(String::from));
+        assert!(t.rows.iter().all(|r| r.len() == t.headers.len()));
+        // On the sheet of the room: a row each, with the band around it.
+        let rows = task_rows(&c);
+        assert_eq!(rows.len(), 2);
+        assert_eq!((rows[0][0].as_str(), rows[0][1].as_str(), rows[0][6].as_str()), ("Desk", "500 lx, uniformity 0.6", "Not reached"));
+        assert_eq!(rows[0][5], format!("{:.0}", c.tasks[0].around.unwrap()[0]));
+        assert_eq!(Verdict::of_task(&c, &c.tasks[0]), Verdict::NotReached);
+        // The notes name the task areas that fall short.
+        let said = notes(&prj.layout.enclosures[ri].lighting, &c);
+        assert!(said.contains(&"Task areas that do not reach their values: Desk, Task area 2".to_string()), "{said:?}");
+        assert!(said.last().unwrap().contains("its furniture reflect"));
+        // Nothing asked: the task area says so; without light there is none to reach.
+        prj.layout.enclosures[ri].lighting.usage.clear();
+        let c = calculate(&prj, ri).unwrap();
+        assert_eq!((Verdict::of_task(&c, &c.tasks[1]), asked(c.tasks[1].target).as_str()), (Verdict::NothingRequired, ""));
+        let dark = Calculation { lights: 0, ..c.clone() };
+        assert_eq!(Verdict::of_task(&dark, &dark.tasks[0]), Verdict::NoLight);
+    });
+}

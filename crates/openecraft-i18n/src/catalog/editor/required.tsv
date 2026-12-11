@@ -1,6 +1,7 @@
 # English<TAB>Deutsch<TAB>Français<TAB>Español – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenzial {}	   |  Potentiel {}	   |  Potencial {}
   (built-in)	  (eingebaut)	  (intégré)	  (integrado)
+(as the room)	(wie der Raum)	(comme la salle)	(como la sala)
 (choose a part)	(Artikel wählen)	(choisir un article)	(elegir un artículo)
 (choose)	(auswählen)	(choisir)	(elegir)
 (custom size)	(benutzerdefinierte Größe)	(taille personnalisée)	(tamaño personalizado)
@@ -45,6 +46,7 @@
 0: by the size of the room	0: nach der Größe des Raums	0 : selon la taille de la salle	0: según el tamaño de la sala
 0: no wrapping	0: kein Umbruch	0 : pas de retour à la ligne	0: sin ajuste
 0: that of the use	0: der Wert der Nutzung	0 : la valeur de l'usage	0: el valor del uso
+0: that of the use or of the room	0: der Wert der Nutzung oder des Raums	0 : la valeur de l'usage ou de la salle	0: el valor del uso o de la sala
 0: the length of the centre curve	0: die Länge der Mittellinie	0 : la longueur de la ligne médiane	0: la longitud de la línea central
 1 cable duct	1 Kabelkanal	1 goulotte	1 canaleta
 1 connection drawn automatically	1 Verbindung automatisch gezeichnet	1 liaison tracée automatiquement	1 conexión dibujada automáticamente
@@ -95,6 +97,7 @@ A DXF or DWG of another trade under the drawing: linked to its file, kept as an 
 A baseline needs a name	Eine Baseline braucht einen Namen	Une référence a besoin d'un nom	Una línea base necesita un nombre
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Eine Baseline speichert das ganze Projekt (Seiten, Geräte, Artikel, Einstellungen). Die Freigabe einer Revision speichert eine.	Une référence enregistre tout le projet (pages, appareils, articles, paramètres). La diffusion d'une révision en enregistre une.	Una línea base guarda todo el proyecto (páginas, dispositivos, artículos, ajustes). Liberar una revisión guarda una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Eine in KiCad entworfene Platine als Gerätebox mit einem Anschlusspunkt für jeden Pin ihrer Steckverbinder, aus ihrer Netzliste	Une carte conçue dans KiCad comme boîte d'appareil avec un point de connexion pour chaque broche de ses connecteurs, d'après sa liste d'équipotentielles	Una placa diseñada en KiCad como caja de dispositivo con un punto de conexión por cada pin de sus conectores, a partir de su lista de redes
+A box that shades the light and reflects it	Ein Quader, der das Licht abschattet und reflektiert	Un parallélépipède qui fait de l'ombre et réfléchit la lumière	Un prisma que da sombra y refleja la luz
 A bug report takes along what the import knows about the file; the file itself is not sent.	Ein Fehlerbericht nimmt mit, was der Import über die Datei weiß; die Datei selbst wird nicht gesendet.	Un rapport de bogue emporte ce que l'import sait du fichier ; le fichier lui-même n'est pas envoyé.	Un informe de error incluye lo que la importación sabe del archivo; el archivo en sí no se envía.
 A building with one level at ground level, beside what stands in the plant	Ein Gebäude mit einer Ebene auf Geländehöhe, neben dem, was in der Anlage steht	Un bâtiment avec un niveau au niveau du sol, à côté de ce qui se trouve déjà dans l'installation	Un edificio con un nivel a cota de terreno, junto a lo que ya está en la instalación
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Eine Kabelverschraubung für jedes Kabel, das ein Gehäuse verlässt und keine freie Verschraubung findet, die es aufnimmt	Un presse-étoupe pour chaque câble qui sort d'une armoire et ne trouve aucun presse-étoupe libre qui le prenne	Un prensaestopas para cada cable que sale de un armario y no encuentra ningún prensaestopas libre que lo admita
@@ -140,6 +143,7 @@ A profile needs a name that no other profile has	Ein Profil braucht einen Namen,
 A project definition based on this one, with its own defaults and scheme	Eine Projektdefinition auf Basis dieser, mit eigenen Vorgabewerten und Schema	Une définition de projet basée sur celle-ci, avec ses propres valeurs par défaut et son schéma	Una definición de proyecto basada en esta, con sus propios valores predeterminados y esquema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Eine aus dem Dateimanager geöffnete Projektdatei öffnet stattdessen. Ungespeicherte Änderungen der letzten Sitzung werden nie ohne Rückfrage verworfen.	Un fichier de projet ouvert depuis le gestionnaire de fichiers s'ouvre à la place. Les modifications non enregistrées de la dernière session ne sont jamais abandonnées sans demander.	En su lugar se abre un archivo de proyecto abierto desde el explorador de archivos. Los cambios sin guardar de la última sesión nunca se descartan sin preguntar.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Ein Projektordner ist ein Ordner mit Dateien: der Browser kann ihn nicht öffnen. Wandeln Sie ihn zuerst in eine Projektdatei (.oec) um.	Un dossier de projet est un dossier de fichiers : le navigateur ne peut pas l'ouvrir. Convertissez-le d'abord en fichier de projet (.oec).	Una carpeta de proyecto es una carpeta de archivos: el navegador no puede abrirla. Conviértala primero en un archivo de proyecto (.oec).
+A rectangle where the light is calculated on its own and has to reach values of its own	Ein Rechteck, auf dem das Licht eigens berechnet wird und eigene Werte erreichen muss	Un rectangle où la lumière est calculée à part et doit atteindre ses propres valeurs	Un rectángulo donde la luz se calcula por separado y debe alcanzar valores propios
 A reference point at the origin of the plant	Ein Bezugspunkt im Ursprung der Anlage	Un point de référence à l'origine de l'installation	Un punto de referencia en el origen de la instalación
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Ein Auswertungsblock erzeugt die Seiten einer Auswertung, z. B. einen Klemmenplan je Leiste, und aktualisiert sie.	Un bloc de rapports génère les pages d'un rapport, p. ex. un plan de bornes par bornier, et les met à jour.	Un bloque de informes genera las páginas de un informe, p. ej. un esquema de bornes por regleta, y las actualiza.
 A room in which cabinets stand; rails, cable ducts and wall-mounted devices go on its walls and ceiling	Ein Raum, in dem Schaltschränke stehen; Tragschienen, Kabelkanäle und Wandgeräte kommen an seine Wände und Decke	Une salle dans laquelle se trouvent des armoires ; rails, goulottes et appareils muraux se placent sur ses murs et son plafond	Una sala en la que se encuentran armarios; carriles, canaletas y equipos murales van en sus paredes y techo
@@ -163,6 +167,7 @@ API key of the service	API-Schlüssel des Dienstes	Clé API du service	Clave API
 APPROVED	FREIGEGEBEN	APPROUVÉ	APROBADO
 APZ, distribution	APZ, Verteilung	APZ, distribution	APZ, distribución
 About OpenECraft	Über OpenECraft	À propos d'OpenECraft	Acerca de OpenECraft
+About the vertical, clockwise on the plan	Um die Senkrechte, im Plan im Uhrzeigersinn	Autour de la verticale, dans le sens horaire sur le plan	Alrededor de la vertical, en sentido horario en el plano
 Above / left of the definition line	Oberhalb / links der Definitionslinie	Au-dessus / à gauche de la ligne de définition	Encima / a la izquierda de la línea de definición
 Above the floor	Über dem Boden	Au-dessus du sol	Sobre el suelo
 Above the project name	Über dem Projektnamen	Au-dessus du nom du projet	Encima del nombre del proyecto
@@ -182,6 +187,7 @@ Add default property	Standardeigenschaft hinzufügen	Ajouter une propriété par
 Add dimension	Bemaßung hinzufügen	Ajouter une cote	Añadir cota
 Add filter	Filter hinzufügen	Ajouter un filtre	Añadir filtro
 Add folder…	Ordner hinzufügen…	Ajouter un dossier…	Añadir carpeta…
+Add furniture	Möbel hinzufügen	Ajouter du mobilier	Añadir mobiliario
 Add group	Gruppe hinzufügen	Ajouter un groupe	Añadir grupo
 Add missing parts of the example catalog	Fehlende Artikel des Beispielkatalogs hinzufügen	Ajouter les articles manquants du catalogue d'exemple	Añadir los artículos que faltan del catálogo de ejemplo
 Add node	Knoten hinzufügen	Ajouter un nœud	Añadir nodo
@@ -192,6 +198,7 @@ Add property	Eigenschaft hinzufügen	Ajouter une propriété	Añadir propiedad
 Add row	Zeile hinzufügen	Ajouter une ligne	Añadir fila
 Add rule	Regel hinzufügen	Ajouter une règle	Añadir regla
 Add sort key	Sortierung hinzufügen	Ajouter un critère de tri	Añadir criterio de orden
+Add task area	Bereich der Sehaufgabe hinzufügen	Ajouter une zone de travail	Añadir área de tarea
 Add the facing cutout in {}	Gegenüberliegenden Ausschnitt in {} hinzufügen	Ajouter la découpe en face dans {}	Añadir el recorte enfrentado en {}
 Add the missing ones	Fehlende hinzufügen	Ajouter ceux qui manquent	Añadir los que faltan
 Add to device	Zum Betriebsmittel hinzufügen	Ajouter à l'appareil	Añadir al dispositivo
@@ -206,6 +213,8 @@ Additional power loss	Zusätzliche Verlustleistung	Puissance dissipée suppléme
 Address scheme	Adressschema	Schéma d'adressage	Esquema de direcciones
 Addresses and sign-in of the servers are set in their panes:	Adressen und Anmeldung der Server werden in ihren Fenstern eingestellt:	Les adresses et la connexion des serveurs se règlent dans leurs panneaux :	Las direcciones y el inicio de sesión de los servidores se ajustan en sus paneles:
 Adds / replaces all parts of the local database on the server	Fügt alle Artikel der lokalen Datenbank auf dem Server hinzu / ersetzt sie	Ajoute / remplace tous les articles de la base locale sur le serveur	Añade / reemplaza en el servidor todos los artículos de la base de datos local
+Adds a task area on its top, as large as it; it moves with it	Legt einen Bereich der Sehaufgabe auf seine Oberseite, so groß wie es; er wandert mit	Ajoute une zone de travail sur son dessus, de la même taille ; elle se déplace avec lui	Añade un área de tarea sobre su parte superior, del mismo tamaño; se mueve con él
+Adds a task area to the room picked in the lighting view, on top of the piece of furniture picked: a rectangle where the light is calculated on its own and has to reach the values of its use	Fügt dem in der Beleuchtungsansicht gewählten Raum einen Bereich der Sehaufgabe hinzu, auf dem gewählten Möbelstück: ein Rechteck, auf dem das Licht eigens berechnet wird und die Werte seiner Nutzung erreichen muss	Ajoute une zone de travail à la salle choisie dans la vue d'éclairage, sur le meuble choisi : un rectangle où la lumière est calculée à part et doit atteindre les valeurs de son usage	Añade un área de tarea a la sala elegida en la vista de iluminación, sobre el mueble elegido: un rectángulo donde la luz se calcula por separado y debe alcanzar los valores de su uso
 Adds all lines of the project texts to the dictionary	Übernimmt alle Zeilen der Projekttexte ins Wörterbuch	Ajoute toutes les lignes des textes du projet au dictionnaire	Añade todas las líneas de los textos del proyecto al diccionario
 Adds new parts and updates existing ones in the local parts database	Fügt neue Artikel hinzu und aktualisiert vorhandene in der lokalen Artikeldatenbank	Ajoute de nouveaux articles et met à jour ceux qui existent dans la base d'articles locale	Añade artículos nuevos y actualiza los existentes en la base de datos de artículos local
 Adds parts that only exist in the project to the database	Fügt Artikel, die nur im Projekt vorhanden sind, zur Datenbank hinzu	Ajoute à la base les articles qui n'existent que dans le projet	Añade a la base de datos los artículos que solo existen en el proyecto
@@ -1313,6 +1322,8 @@ Function text of the functions in this column that have none of their own (devic
 Function texts	Funktionstexte	Textes de fonction	Textos de función
 Functions of the parts	Funktionen der Artikel	Fonctions des articles	Funciones de los artículos
 Functions of the project data not placed yet	Funktionen der Projektdaten, die noch nicht platziert sind	Fonctions des données de projet pas encore placées	Funciones de los datos del proyecto aún no colocadas
+Furniture	Möbel	Mobilier	Mobiliario
+Furniture and task areas	Möbel und Bereiche der Sehaufgabe	Mobilier et zones de travail	Mobiliario y áreas de tarea
 Further devices	Weitere Betriebsmittel	Autres appareils	Otros equipos
 Further project settings	Weitere Projekteinstellungen	Autres paramètres du projet	Más ajustes del proyecto
 Gap	Abstand	Écart	Separación
@@ -1387,6 +1398,7 @@ Height above sea level	Höhe über dem Meeresspiegel	Altitude	Altura sobre el ni
 Height above the floor	Höhe über dem Boden	Hauteur au-dessus du sol	Altura sobre el suelo
 Height above the mounting plate	Höhe über der Montageplatte	Hauteur au-dessus de la plaque de montage	Altura sobre la placa de montaje
 Height above the plate	Höhe über der Platte	Hauteur au-dessus de la plaque	Altura sobre la placa
+Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs	Höhe seiner Unterkante über dem Boden: ein Regal an einer Wand, ein Hängeschrank	Hauteur de son bord inférieur au-dessus du sol : une étagère murale, une armoire suspendue	Altura de su borde inferior sobre el suelo: una estantería en una pared, un armario colgado
 Height of the lower edge of the modules above the ground	Höhe der Unterkante der Module über dem Boden	Hauteur du bord inférieur des modules au-dessus du sol	Altura del borde inferior de los módulos sobre el terreno
 Height of the plinth, 0 without plinth	Höhe des Sockels, 0 ohne Sockel	Hauteur du socle, 0 sans socle	Altura del zócalo, 0 sin zócalo
 Height of the rod above the covering	Höhe der Stange über der Dacheindeckung	Hauteur de la tige au-dessus de la couverture	Altura de la punta sobre la cubierta
@@ -1553,6 +1565,7 @@ Invert the direction of panning by scrolling	Richtung des Verschiebens durch Scr
 Invert vertically	Vertikal umkehren	Inverser verticalement	Invertir verticalmente
 Inverter or charge controller (devices with PV input data)	Wechselrichter oder Laderegler (Betriebsmittel mit PV-Eingangsdaten)	Onduleur ou régulateur de charge (appareils avec des données d'entrée PV)	Inversor o regulador de carga (dispositivos con datos de entrada FV)
 Isolines	Isolinien	Isolignes	Isolíneas
+It stands through the working plane: the points in it are no part of the plane	Es steht durch die Nutzebene: die Punkte darin gehören nicht zur Ebene	Il traverse le plan utile : les points qu'il contient ne font pas partie du plan	Atraviesa el plano de trabajo: los puntos que contiene no forman parte del plano
 It takes the place of the bundled template of this name.	Sie tritt an die Stelle der mitgelieferten Vorlage dieses Namens.	Il prend la place du modèle fourni de ce nom.	Ocupa el lugar de la plantilla incluida con este nombre.
 Items copied: {}	Kopierte Elemente: {}	Éléments copiés : {}	Elementos copiados: {}
 Items copied: {} (devices left out: {}, a device is placed once)	Kopierte Elemente: {} (ausgelassene Betriebsmittel: {}, ein Betriebsmittel wird nur einmal platziert)	Éléments copiés : {} (appareils omis : {}, un appareil n'est placé qu'une fois)	Elementos copiados: {} (dispositivos omitidos: {}, un dispositivo se coloca una sola vez)
@@ -2037,6 +2050,7 @@ None – editing a page or the project data locks it.	Keine – das Bearbeiten e
 None: it stays dark	Keine: Sie bleibt dunkel	Aucune : il reste éteint	Ninguna: permanece apagada
 None: national rules only	Keiner: nur nationale Regeln	Aucun : règles nationales seulement	Ninguna: solo reglas nacionales
 None: not into the schematic	Keins: nicht in den Schaltplan	Aucun : pas dans le schéma	Ninguno: no al esquema
+None: the room is calculated empty	Keine: der Raum wird leer berechnet	Aucun : la salle est calculée vide	Ninguno: la sala se calcula vacía
 Not a page template file: {}	Keine Seitenvorlagen-Datei: {}	Pas un fichier de modèles de page : {}	No es un archivo de plantillas de página: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Kein Punkt: x y, @dx dy, @Länge<Winkel oder !x y eingeben	Pas un point : saisissez x y, @dx dy, @longueur<angle ou !x y	No es un punto: escriba x y, @dx dy, @longitud<ángulo o !x y
 Not a symbol library: {}	Keine Symbolbibliothek: {}	Ce n'est pas une bibliothèque de symboles : {}	No es una biblioteca de símbolos: {}
@@ -2323,6 +2337,7 @@ Pick	Wählen	Choisir	Elegir
 Pick a part in the list.	Einen Artikel in der Liste wählen.	Choisir un article dans la liste.	Elija un artículo de la lista.
 Pick a room in the lighting view first	Wählen Sie zuerst einen Raum in der Beleuchtungsansicht	Choisissez d'abord une salle dans la vue d'éclairage	Elija primero una sala en la vista de iluminación
 Pick a room or a luminaire in the lighting view	Wählen Sie in der Beleuchtungsansicht einen Raum oder eine Leuchte	Choisissez une salle ou un luminaire dans la vue d'éclairage	Elija una sala o una luminaria en la vista de iluminación
+Picks it in the lighting view	Wählt es in der Beleuchtungsansicht	Le choisit dans la vue d'éclairage	Lo elige en la vista de iluminación
 Picture of	Bild von	Image de	Imagen de
 Pie of a circle: centre, start point and end point	Kreissektor: Mittelpunkt, Startpunkt und Endpunkt	Secteur de cercle : centre, point de départ et point d'arrivée	Sector circular: centro, punto inicial y punto final
 Pin to the top of the list	Oben in der Liste anheften	Épingler en haut de la liste	Fijar al principio de la lista
@@ -2503,6 +2518,7 @@ Put into the vault	Im Vault ablegen	Placer dans le Vault	Colocar en el Vault
 Put the pane back into the main window	Den Bereich wieder im Hauptfenster andocken	Remettre le panneau dans la fenêtre principale	Volver a colocar el panel en la ventana principal
 Put the pane back into the workspace	Das Fenster wieder im Arbeitsbereich andocken	Remettre le panneau dans l'espace de travail	Volver a acoplar el panel en el espacio de trabajo
 Put under the level	Unter die Ebene legen	Placer sous le niveau	Colocar bajo el nivel
+Puts a desk, a shelf, a partition or a machine into the room picked in the lighting view: a box that shades the light and reflects it	Stellt einen Schreibtisch, ein Regal, eine Trennwand oder eine Maschine in den in der Beleuchtungsansicht gewählten Raum: ein Quader, der das Licht abschattet und reflektiert	Place un bureau, une étagère, une séparation ou une machine dans la salle choisie dans la vue d'éclairage : un parallélépipède qui fait de l'ombre et réfléchit la lumière	Coloca un escritorio, una estantería, una pared de separación o una máquina en la sala elegida en la vista de iluminación: un prisma que da sombra y refleja la luz
 Puts a pane hidden to an edge back into the workspace	Setzt ein an den Rand ausgeblendetes Fenster wieder in den Arbeitsbereich	Remet dans l'espace de travail un panneau masqué sur un bord	Vuelve a poner en el espacio de trabajo un panel oculto en un borde
 Puts a regular field of the luminaire chosen in the pane Lighting data on the ceiling of the room picked: the smallest one that reaches the required illuminance	Setzt ein regelmäßiges Feld der im Fenster Beleuchtungsdaten gewählten Leuchte an die Decke des gewählten Raums: das kleinste, das die geforderte Beleuchtungsstärke erreicht	Place au plafond de la salle choisie un champ régulier du luminaire choisi dans le volet Données d'éclairage : le plus petit qui atteint l'éclairement requis	Coloca en el techo de la sala elegida un campo regular de la luminaria elegida en el panel Datos de iluminación: el más pequeño que alcanza la iluminancia requerida
 Puts every device of the simulation back to rest and its time to zero	Setzt jedes Betriebsmittel der Simulation in den Ruhezustand und ihre Zeit auf null zurück	Remet chaque appareil de la simulation au repos et son temps à zéro	Devuelve cada dispositivo de la simulación al reposo y su tiempo a cero
@@ -2560,6 +2576,7 @@ Reference drawing {} read again: {} drawing elements (not shown: {})	Referenzzei
 Reference drawing…	Referenzzeichnung…	Dessin de référence…	Dibujo de referencia…
 Reference point	Bezugspunkt	Point de référence	Punto de referencia
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Bezugspunkt bei x {} m, z {} m gesetzt; seine Koordinaten im Bereich Gebäude eingeben	Point de référence placé en x {} m, z {} m ; saisir ses coordonnées dans le volet Bâtiments	Punto de referencia colocado en x {} m, z {} m; introduzca sus coordenadas en el panel Edificios
+Reflectance	Reflexionsgrad	Facteur de réflexion	Reflectancia
 Refresh example catalog parts (GEN.*)	Beispielkatalog-Artikel (GEN.*) aktualisieren	Actualiser les articles du catalogue d'exemple (GEN.*)	Actualizar los artículos del catálogo de ejemplo (GEN.*)
 Rejected and closed ones too	Auch abgelehnte und geschlossene	Aussi les refusées et clôturées	También las rechazadas y cerradas
 Relative column width	Relative Spaltenbreite	Largeur relative de la colonne	Ancho relativo de la columna
@@ -2668,6 +2685,7 @@ Report with all harness wires	Bericht mit allen Kabelbaum-Leitungen	Rapport avec
 Representation	Darstellung	Représentation	Representación
 Representations	Darstellungsarten	Représentations	Representaciones
 Requester	Antragsteller	Demandeur	Solicitante
+Required in the surroundings	Gefordert im Umgebungsbereich	Requis dans la zone environnante	Requerido en el área circundante
 Reservation	Reservierung	Réservation	Reserva
 Reservations	Reservierungen	Réservations	Reservas
 Reserve per cable end	Zugabe je Kabelende	Réserve par extrémité de câble	Reserva por extremo de cable
@@ -3014,6 +3032,7 @@ Shows the page in a window of its own with the ribbon, to move to another monito
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zeigt die auf dem Projektserver gespeicherten Eigenschaften; Sie ändern sie hier, wenn Sie dürfen und niemand die Projektdaten gesperrt hat	Affiche les propriétés enregistrées sur le serveur de projets ; vous les modifiez ici si vous en avez le droit et si personne n'a verrouillé les données du projet	Muestra las propiedades guardadas en el servidor de proyectos; se cambian aquí si tiene permiso y nadie ha bloqueado los datos del proyecto
 Shows the room in the lighting view	Zeigt den Raum in der Beleuchtungsansicht	Affiche la salle dans la vue d'éclairage	Muestra la sala en la vista de iluminación
 Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours	Zeigt die Räume in 3D mit der Beleuchtungsstärke ihrer Decken, Wände und Böden als Farben	Affiche les salles en 3D avec l'éclairement de leurs plafonds, murs et sols en couleurs	Muestra las salas en 3D con la iluminancia de sus techos, paredes y suelos como colores
+Shows the task area in the lighting view	Zeigt den Bereich der Sehaufgabe in der Beleuchtungsansicht	Affiche la zone de travail dans la vue d'éclairage	Muestra el área de tarea en la vista de iluminación
 Shows the window in use full screen; F11 again ends it	Zeigt das Programmfenster, in dem gearbeitet wird, im Vollbild; F11 beendet es wieder	Affiche en plein écran la fenêtre utilisée ; F11 à nouveau le quitte	Muestra a pantalla completa la ventana en uso; F11 de nuevo lo termina
 Shrink to fit	Verkleinern, bis es passt	Réduire pour ajuster	Reducir para ajustar
 Side by side	Nebeneinander	Côte à côte	Uno al lado del otro
@@ -3148,6 +3167,7 @@ Suggested texts	Vorgeschlagene Texte	Textes suggérés	Textos sugeridos
 Sums the column in a row below the last row of the report	Summiert die Spalte in einer Zeile unter der letzten Zeile der Auswertung	Additionne la colonne dans une ligne sous la dernière ligne du rapport	Suma la columna en una fila bajo la última fila del informe
 Supply and conditions	Einspeisung und Bedingungen	Alimentation et conditions	Alimentación y condiciones
 Surge protection	Überspannungsschutz	Protection contre les surtensions	Protección contra sobretensiones
+Surroundings	Umgebungsbereich	Zone environnante	Área circundante
 Swing frames out	Schwenkrahmen ausgeschwenkt	Cadres pivotants sortis	Bastidores pivotantes fuera
 Swing the enclosure door open or shut (door devices and their wires move with it)	Gehäusetür auf- oder zuschwenken (Türgeräte und ihre Drähte schwenken mit)	Ouvrir ou fermer la porte de l'armoire (les appareils de porte et leurs fils pivotent avec elle)	Abrir o cerrar la puerta del armario (los equipos de la puerta y sus cables giran con ella)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Die Schranktür auf- oder zuschwenken (Türgeräte und ihre Drähte bewegen sich mit); der Winkel steht im Menü eines Rechtsklicks	Ouvrir ou fermer la porte de l'armoire (les appareils de porte et leurs fils suivent) ; l'angle est dans le menu du clic droit	Abrir o cerrar la puerta del armario (los aparatos de la puerta y sus hilos se mueven con ella); el ángulo está en el menú del clic derecho
@@ -3203,6 +3223,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the rights of the role away, whatever other grants give	Entzieht die Rechte der Rolle, unabhängig davon, was andere Freigaben geben	Retire les droits du rôle, quoi que donnent les autres attributions	Retira los derechos del rol, den lo que den otras asignaciones
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Nimmt den Weg mit dem geringsten Gewicht: seine Länge in Rasterschritten, 1,2 je Knick und 1,5 je gekreuzter Leitung. Aus: Die Leitungen werden gedehnt und behalten ihre Ecken.	Prend le chemin du plus faible poids : sa longueur en pas de grille, 1,2 par coude et 1,5 par fil croisé. Désactivé : les fils s'étirent et gardent leurs angles.	Toma el camino de menor peso: su longitud en pasos de cuadrícula, 1,2 por codo y 1,5 por cable cruzado. Desactivado: los cables se estiran y conservan sus esquinas.
 Target languages	Zielsprachen	Langues cibles	Idiomas de destino
+Task area on it	Sehaufgabe darauf	Zone de travail dessus	Área de tarea encima
 Tell me of new releases, install them when I say so	Neue Versionen melden, erst auf meinen Wunsch installieren	Me signaler les nouvelles versions, les installer quand je le décide	Avisarme de las nuevas versiones e instalarlas cuando yo lo diga
 Temperature rise at the roof against the middle (IEC/TR 60890)	Temperaturerhöhung am Dach gegenüber der Mitte (IEC/TR 60890)	Échauffement au toit par rapport au milieu (CEI/TR 60890)	Aumento de temperatura en el techo respecto al centro (IEC/TR 60890)
 Template	Vorlage	Modèle	Plantilla
@@ -3238,6 +3259,7 @@ The assistant reads the project and answers; it changes nothing	Der Assistent li
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Der Assistent sendet Ihre Anfragen, was dazu mitgeht (Seite, Auswahl, Meldungen der Prüfung) und die Ergebnisse seiner Werkzeuge an den gewählten KI-Dienst. Dessen Bedingungen bestimmen, was damit geschieht.	L'assistant envoie vos requêtes, ce qui les accompagne (page, sélection, messages du contrôle) et les résultats de ses outils au service IA choisi. Ses conditions décident de ce qu'il en advient.	El asistente envía sus solicitudes, lo que las acompaña (página, selección, mensajes de la comprobación) y los resultados de sus herramientas al servicio de IA elegido. Sus condiciones deciden qué ocurre con ellos.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Der Assistent nutzt den KI-Dienst, den Sie verbinden, mit Ihrem eigenen Schlüssel. Schlüssel liegen in der Anmeldeinformationsverwaltung des Systems (Windows) oder nur für diese Sitzung vor; nie in den Einstellungen oder im Projekt.	L'assistant utilise le service IA que vous connectez, avec votre propre clé. Les clés sont conservées dans le gestionnaire d'identifiants du système (Windows) ou pour cette session seulement ; jamais dans les paramètres ou le projet.	El asistente usa el servicio de IA que usted conecta, con su propia clave. Las claves se guardan en el almacén de credenciales del sistema (Windows) o solo durante esta sesión; nunca en los ajustes ni en el proyecto.
 The assistant wants to change the project: {}	Der Assistent möchte das Projekt ändern: {}	L'assistant veut modifier le projet : {}	El asistente quiere cambiar el proyecto: {}
+The band of 500 mm around the task area, as far as it lies in the room	Der Streifen von 500 mm um den Bereich der Sehaufgabe, soweit er im Raum liegt	La bande de 500 mm autour de la zone de travail, pour autant qu'elle se trouve dans la salle	La franja de 500 mm alrededor del área de tarea, en la medida en que queda en la sala
 The baselines changed meanwhile	Die Baselines wurden inzwischen geändert	Les références ont changé entre-temps	Las líneas base cambiaron entretanto
 The building with its levels, shafts and stairs	Das Gebäude mit seinen Ebenen, Schächten und Treppen	Le bâtiment avec ses niveaux, gaines et escaliers	El edificio con sus niveles, patinillos y escaleras
 The bundle with protections, fixings and connectors in 3D	Das Bündel mit Schutz, Befestigungen und Steckverbindern in 3D	Le faisceau avec protections, fixations et connecteurs en 3D	El mazo con protecciones, fijaciones y conectores en 3D

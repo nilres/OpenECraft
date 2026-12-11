@@ -148,7 +148,7 @@ fn a_luminaire_on_the_ceiling_is_dragged_to_its_new_place() {
     let to = screen(&ui, &prj, ri, [1000.0, 2000.0]) + vec2(3.0, 2.0);
     let asked = drag(&mut ui, &ctx, &prj, from, to);
     assert_eq!(asked.len(), 1, "{asked:?}");
-    let Action::Move { item: moved, x, z } = asked[0];
+    let Action::Move { item: moved, x, z } = asked[0] else { panic!("{asked:?}") };
     assert_eq!(moved, item);
     assert!((x - 1000.0).abs() < 1.0 && (z - 2000.0).abs() < 1.0, "{x} {z}");
     assert_eq!(ui.picked, Some(Picked::Luminaire(prj.layout.enclosures[ri].id, item)));
@@ -233,7 +233,7 @@ fn all_levels_lie_beside_each_other() {
     let (from, to) = (screen(&ui, &prj, second, [2500.0, 1500.0]), screen(&ui, &prj, second, [1500.0, 1000.0]));
     let asked = drag(&mut ui, &ctx, &prj, from, to);
     assert_eq!(asked.len(), 1, "{asked:?}");
-    let Action::Move { item: moved, x, z } = asked[0];
+    let Action::Move { item: moved, x, z } = asked[0] else { panic!("{asked:?}") };
     assert!(moved == item && (x - 1500.0).abs() < 1.0 && (z - 1000.0).abs() < 1.0, "{moved} {x} {z}");
     // Showing a room keeps all levels; choosing a level shows it alone again.
     ui.show_room(&prj, first);
@@ -311,4 +311,120 @@ fn the_legend_is_the_same_from_above_and_in_3d() {
     // A band and a limit for every colour of the scale.
     assert!(above.len() >= 2 * isolines::COLOURS.len() - 1, "{}", above.len());
     assert_eq!(above, space);
+}
+
+/// The project with a desk at 1000, 1000 of the room and a task area on it; their ids.
+fn furnished() -> (Project, usize, u64, u64) {
+    let (mut prj, ri, _) = project();
+    let desk = furniture::add_obstruction(&mut prj, ri, "desk", Some([1000.0, 1000.0])).unwrap();
+    let task = furniture::add_task_area(&mut prj, ri, None, Some(desk)).unwrap();
+    (prj, ri, desk, task)
+}
+
+#[test]
+fn furniture_and_task_areas_are_picked_in_turn_and_dragged() {
+    let (mut prj, ri, desk, task) = furnished();
+    let id = prj.layout.enclosures[ri].id;
+    let ctx = egui::Context::default();
+    let mut ui = LightingUi::default();
+    frame(&mut ui, &ctx, &prj, vec![]);
+    // On the desk lies its task area: a click picks it, the next one the desk under it.
+    let on = screen(&ui, &prj, ri, [1000.0, 1000.0]);
+    click(&mut ui, &ctx, &prj, on);
+    assert_eq!(ui.picked, Some(Picked::TaskArea(id, task)));
+    click(&mut ui, &ctx, &prj, on);
+    assert_eq!(ui.picked, Some(Picked::Furniture(id, desk)));
+    assert_eq!((ui.picked.map(Picked::room), ui.picked.and_then(Picked::thing), Picked::Room(id).thing()), (Some(id), Some(desk), None));
+    // What is picked is what a drag takes, by the point it was pressed at.
+    let from = screen(&ui, &prj, ri, [1300.0, 1100.0]);
+    let to = screen(&ui, &prj, ri, [2300.0, 2100.0]);
+    let asked = drag(&mut ui, &ctx, &prj, from, to);
+    assert_eq!(asked.len(), 1, "{asked:?}");
+    let Action::MoveFurniture { id: moved, x, z } = asked[0] else { panic!("{asked:?}") };
+    assert!(moved == desk && (x - 2000.0).abs() < 1.0 && (z - 2000.0).abs() < 1.0, "{x} {z}");
+    assert_eq!(ui.picked, Some(Picked::Furniture(id, desk)));
+    // With the room picked a drag takes what lies on top: the task area.
+    let floor = screen(&ui, &prj, ri, [3500.0, 500.0]);
+    click(&mut ui, &ctx, &prj, floor);
+    assert_eq!(ui.picked, Some(Picked::Room(id)));
+    let asked = drag(&mut ui, &ctx, &prj, from, to);
+    let Action::MoveTaskArea { id: moved, x, z } = asked[0] else { panic!("{asked:?}") };
+    assert!(moved == task && (x - 2000.0).abs() < 1.0 && (z - 2000.0).abs() < 1.0, "{x} {z}");
+    assert_eq!(ui.picked, Some(Picked::TaskArea(id, task)));
+    // A partition is thin: a click a little beside it still picks it.
+    let wall = furniture::add_obstruction(&mut prj, ri, "partition", Some([3000.0, 2500.0])).unwrap();
+    frame(&mut ui, &ctx, &prj, vec![]);
+    let beside = screen(&ui, &prj, ri, [3000.0, 2530.0]) + vec2(0.0, 3.0);
+    click(&mut ui, &ctx, &prj, beside);
+    assert_eq!(ui.picked, Some(Picked::Furniture(id, wall)));
+    // What is gone is not picked any more.
+    furniture::remove(&mut prj, ri, wall).unwrap();
+    ui.settle(&prj);
+    assert_eq!(ui.picked, None);
+    ui.picked = Some(Picked::TaskArea(id, task));
+    ui.settle(&prj);
+    assert_eq!(ui.picked, Some(Picked::TaskArea(id, task)));
+}
+
+#[test]
+fn furniture_and_task_areas_are_drawn_and_picked_in_3d() {
+    let (prj, ri, desk, task) = furnished();
+    let id = prj.layout.enclosures[ri].id;
+    let ctx = egui::Context::default();
+    let mut ui = LightingUi::default();
+    ui.set_space(true);
+    frame(&mut ui, &ctx, &prj, vec![]);
+    // The sides and the top of the desk are surfaces of their own.
+    let lit = ui.lit.as_ref().unwrap();
+    let sides = lit.of.iter().filter(|f| f.2 == desk).count();
+    assert!(sides >= 5 && sides < lit.of.len() / 2, "{sides} of {}", lit.of.len());
+    let seen = ui.camera.seen(SCREEN).unwrap();
+    let pose = panel::site_poses(&prj)[ri];
+    // On its top lies the task area: a click picks it, the next one the desk.
+    let top = seen.at(pose.apply([1000.0, 750.0, 1000.0])).unwrap();
+    click(&mut ui, &ctx, &prj, top);
+    assert_eq!(ui.picked, Some(Picked::TaskArea(id, task)));
+    let dashes = |ui: &mut LightingUi| drawn(ui, &ctx, &prj, vec![]).1.iter().filter(|s| matches!(s, egui::Shape::LineSegment { .. })).count();
+    assert!(dashes(&mut ui) > 8, "the outline of the task area in dashes");
+    click(&mut ui, &ctx, &prj, top);
+    assert_eq!(ui.picked, Some(Picked::Furniture(id, desk)));
+    let floor = seen.at(pose.apply([3500.0, 0.0, 2500.0])).unwrap();
+    click(&mut ui, &ctx, &prj, floor);
+    assert_eq!(ui.picked, Some(Picked::Room(id)));
+}
+
+#[test]
+fn a_point_is_in_a_shape_of_the_screen_or_some_way_from_it() {
+    let c = [pos2(10.0, 10.0), pos2(30.0, 10.0), pos2(30.0, 20.0), pos2(10.0, 20.0)];
+    assert_eq!(away(&c, pos2(20.0, 15.0)), 0.0);
+    assert_eq!(away(&c, pos2(10.0, 10.0)), 0.0);
+    assert!((away(&c, pos2(20.0, 23.0)) - 3.0).abs() < 1e-4 && (away(&c, pos2(34.0, 23.0)) - 5.0).abs() < 1e-4);
+    // Turned the other way round it is the same shape.
+    let back = [c[3], c[2], c[1], c[0]];
+    assert_eq!(away(&back, pos2(20.0, 15.0)), 0.0);
+    assert!((away(&back, pos2(6.0, 15.0)) - 4.0).abs() < 1e-4);
+}
+
+#[test]
+fn the_delete_key_asks_to_delete_the_furniture_or_task_area_picked() {
+    let (prj, ri, desk, task) = furnished();
+    let id = prj.layout.enclosures[ri].id;
+    let ctx = egui::Context::default();
+    let mut ui = LightingUi::default();
+    let key = || vec![Event::Key { key: egui::Key::Delete, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE }];
+    frame(&mut ui, &ctx, &prj, vec![]);
+    // A room or a luminaire is not deleted here.
+    assert_eq!(frame(&mut ui, &ctx, &prj, key()), None);
+    ui.picked = Some(Picked::Room(id));
+    assert_eq!(frame(&mut ui, &ctx, &prj, key()), None);
+    for (picked, space) in [(Picked::Furniture(id, desk), false), (Picked::TaskArea(id, task), false), (Picked::Furniture(id, desk), true)] {
+        ui.picked = Some(picked);
+        ui.space = space;
+        assert_eq!(frame(&mut ui, &ctx, &prj, key()), Some(Action::Delete), "{picked:?} {space}");
+        assert_eq!(frame(&mut ui, &ctx, &prj, vec![]), None);
+        // The view is not the document in use: the key belongs to another.
+        ui.keys_active = false;
+        assert_eq!(frame(&mut ui, &ctx, &prj, key()), None);
+        ui.keys_active = true;
+    }
 }

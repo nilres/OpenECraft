@@ -20,12 +20,18 @@ drawn a second time.
 - **Reflected light**: ceiling, walls and floor are divided into patches that send on
   the light they get, by their reflectance, until nothing is left to send. An inner
   wall keeps the light on its side.
+- **Furniture**: desks, shelves, partitions and machines are boxes that shade the
+  light and reflect it; the cabinets that stand in a room are such boxes without being
+  drawn again. A point of the working plane inside a box that stands through it is no
+  part of the plane ([furniture and task areas](#furniture-and-task-areas)).
+- **Task areas**: rectangles at a height where the light is calculated at points of
+  their own and has to reach what is done there.
 - **Result**: the maintained illuminance on average, at the darkest and at the
   brightest point, the uniformity (darkest over average), the illuminance of the walls
   and the ceiling, the luminous flux, the power and the power per area.
 
 The result is a planning aid, not a verification according to a standard: the
-maintained illuminance of the empty room, without furniture and without daylight.
+maintained illuminance of the room with its furniture, without daylight.
 
 ## Light distributions
 
@@ -55,6 +61,40 @@ The values of the uses are those commonly published from EN 12464-1 for workplac
 (an office 500 lx with a uniformity of 0.6, a corridor 100 lx with 0.4) and usual guide
 values for dwellings.
 
+## Furniture and task areas
+
+*Lighting › Furniture* puts a piece of furniture into the room picked; *Lighting data*
+offers the same under *Furniture and task areas*.
+
+| Kind | Width × depth × height | Reflectance |
+| --- | --- | --- |
+| *Desk* (`desk`) | 1600 × 800 × 750 mm | 0.5 |
+| *Shelf* (`shelf`) | 1000 × 400 × 2000 mm | 0.5 |
+| *Partition* (`partition`) | 1600 × 60 × 1600 mm | 0.5 |
+| *Machine* (`machine`) | 2000 × 1000 × 1800 mm | 0.3 |
+
+A piece of furniture is a box. Its name, place, turn, size, height above the floor (a
+shelf on a wall) and reflectance are set in *Lighting data*, and it is dragged to its
+place in the lighting view. It shades the light of the luminaires and the light the
+surfaces reflect, and its sides reflect light themselves.
+
+*Lighting › Task area* adds a task area: a rectangle where the light is calculated at
+points of its own. With a piece of furniture picked it lies on its top and moves,
+turns and rises with it. A task area has to reach the illuminance and the uniformity
+of its use, or typed values, or those of its room. The band of 500 mm around it has to
+reach the next lower step, with a uniformity of 0.4.
+
+| Task area | Band around it |
+| --- | --- |
+| 750 lx and more | 500 lx |
+| 500 lx | 300 lx |
+| 300 lx | 200 lx |
+| 200 lx | 150 lx |
+| Less | The same |
+
+A click on what is picked picks what lies below it: the desk under its task area.
+*Delete* takes the furniture or the task area picked out of its room.
+
 ## The Lighting workspace
 
 *Tools › Lighting* opens the workspace *Lighting* with its tab
@@ -67,6 +107,9 @@ values for dwellings.
 - *Lighting data* holds the inputs of the room picked, or the place, the suspension
   and the turn of the luminaire picked.
 - *Lighting results* lists the rooms with what is required and reached.
+- Furniture and task areas are drawn on the plan and in 3D and are picked and dragged
+  like the luminaires; a task area shows its average illuminance, and *Lighting
+  results* lists the task areas below their rooms.
 
 The rooms are calculated in the background whenever they change.
 
@@ -100,12 +143,19 @@ STF has no public description; the file holds what open exporters of it write. T
 IFC file was read back with the IFC reader of FreeCAD. Neither file has been opened
 in DIALux evo or ReluxDesktop yet.
 
+The report lists the task areas of a room below it. The sheet of a room has them with
+what they ask for, what they get, the average of the band around them and whether they
+reach it.
+
 ## Check
 
 The check *Lighting: rooms and luminaires* of the project check names, once a room is
 set up for the calculation: a use that is not in the table, a working plane that is not
 below the ceiling, luminaires outside the floor plan of their room, luminaires that are
 calculated from their luminous flux only and luminaires that stay dark.
+
+The check also names furniture and task areas whose middle lies outside the floor plan
+of their room.
 
 ## Command line
 
@@ -119,6 +169,8 @@ openecraft-cli set_room_lighting -p office.oec --room +MR1 --use meeting --plane
 openecraft-cli import_photometry -p office.oec --path panel.ldt --part PRJ.PANEL-LED-600
 openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
+openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
+openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -131,6 +183,10 @@ openecraft-cli export -p office.oec --format lighting_ifc --path office.ifc
 moves, hangs or turns a luminaire, and `calculate_lighting` with `--points` also gives
 the value at every point of the grid.
 
+`add_furniture`, `set_furniture` and `delete_furniture` put furniture into a room,
+change it and take it out, `add_task_area`, `set_task_area` and `delete_task_area` do
+the same for task areas, and `calculate_lighting` gives the values of every task area.
+
 ## The example
 
 The example project *19 · Office lighting* (`office_lighting`) has an open-plan
@@ -138,3 +194,6 @@ office, a corridor and a meeting room on one level: LED panels with a light
 distribution of their own in the offices, downlights in the corridor, each room with
 the field *Arrange* gives it, the installation plan of the level and the report of the
 rooms as pages.
+
+The office is furnished with two blocks of desks and a shelf, the meeting room with its
+table; every desk and the table is a task area that reaches what its room asks for.

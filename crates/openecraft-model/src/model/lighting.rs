@@ -47,3 +47,71 @@ impl RoomLighting {
         *self == RoomLighting::default()
     }
 }
+
+/// Furniture of a room for the lighting calculation: a box that shades and reflects
+/// light (a desk, a shelf, a partition, a machine).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Obstruction {
+    pub id: u64,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub name: String,
+    /// The middle of its footprint in the floor plan of the room, mm.
+    pub x: f32,
+    pub z: f32,
+    /// Its turn about the vertical, degrees clockwise on the plan: its width runs along
+    /// x at 0.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub angle: f32,
+    /// Its footprint (width and depth) and its height, mm.
+    pub width: f32,
+    pub depth: f32,
+    pub height: f32,
+    /// Height of its lower edge above the floor, mm (a shelf on a wall).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub lift: f32,
+    /// Reflectance of its surfaces, 0 to 1.
+    pub reflectance: f32,
+}
+
+impl Default for Obstruction {
+    fn default() -> Self {
+        Obstruction { id: 0, name: String::new(), x: 0.0, z: 0.0, angle: 0.0, width: 1600.0, depth: 800.0, height: 750.0, lift: 0.0, reflectance: 0.5 }
+    }
+}
+
+/// An area of a room where the light has to reach values of its own (a desk, a bench):
+/// a rectangle at a height above the floor.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct TaskArea {
+    pub id: u64,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub name: String,
+    /// Its middle in the floor plan of the room, mm.
+    pub x: f32,
+    pub z: f32,
+    /// Its turn about the vertical, degrees clockwise on the plan.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub angle: f32,
+    /// Width and depth, mm.
+    pub width: f32,
+    pub depth: f32,
+    /// Height above the floor, mm.
+    pub height: f32,
+    /// What is done there: the key of a row of the requirements; empty: as the room.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub usage: String,
+    /// Required maintained illuminance, lx; 0: that of the use.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub required: f32,
+    /// Required uniformity; 0: that of the use.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub uniformity: f32,
+}
+
+impl Default for TaskArea {
+    fn default() -> Self {
+        TaskArea { id: 0, name: String::new(), x: 0.0, z: 0.0, angle: 0.0, width: 1600.0, depth: 800.0, height: 750.0, usage: String::new(), required: 0.0, uniformity: 0.0 }
+    }
+}

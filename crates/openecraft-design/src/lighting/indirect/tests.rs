@@ -289,3 +289,80 @@ fn how_long_rooms_take() {
         }
     }
 }
+
+#[test]
+fn furniture_is_cut_into_patches_that_face_outwards() {
+    use crate::lighting::scene::Solid;
+    let mut scene = room(4.0, 3.0, 2.8, 0.5);
+    let plain = patches(&scene);
+    scene.solids.push(Solid::over([[1.0, 1.0], [2.5, 1.0], [2.5, 2.0], [1.0, 2.0]], 0.0, 0.75, 0.3));
+    let all = patches(&scene);
+    let of: Vec<&Patch> = all.iter().filter(|p| p.surface == Surface::Furniture).collect();
+    let area = |up: f64| of.iter().filter(|p| p.normal[2] == up).map(|p| p.area).sum::<f64>();
+    assert!(close(area(1.0), 1.5, 1e-9) && area(-1.0) == 0.0 && close(area(0.0), 5.0 * 0.75, 1e-9), "{} {}", area(1.0), area(0.0));
+    for p in &of {
+        // A step along the normal leaves the box.
+        let q = [0, 1, 2].map(|k| p.centre[k] + 0.05 * p.normal[k]);
+        assert!(!(q[0] > 1.0 && q[0] < 2.5 && q[1] > 1.0 && q[1] < 2.0 && q[2] < 0.75), "{p:?}");
+        assert!(p.reflectance == 0.3 && close(len(p.normal), 1.0, 1e-12));
+    }
+    let floor = |all: &[Patch]| all.iter().filter(|p| p.surface == Surface::Floor).map(|p| p.area).sum::<f64>();
+    // The floor under it is gone, patch by patch: about its 1.5 m².
+    assert!(floor(&all) < floor(&plain) - 1.0 && floor(&all) > floor(&plain) - 2.5, "{} {}", floor(&all), floor(&plain));
+    assert!(all.iter().filter(|p| p.surface == Surface::Ceiling).count() == plain.iter().filter(|p| p.surface == Surface::Ceiling).count());
+    // A shelf has an underside; a cabinet up to the ceiling has no top and takes its ceiling.
+    scene.solids[0] = Solid::over([[1.0, 1.0], [2.5, 1.0], [2.5, 2.0], [1.0, 2.0]], 1.5, 2.8, 0.3);
+    let all = patches(&scene);
+    let of: Vec<&Patch> = all.iter().filter(|p| p.surface == Surface::Furniture).collect();
+    assert!(of.iter().any(|p| p.normal[2] == -1.0 && close(p.centre[2], 1.5, 1e-9)) && of.iter().all(|p| p.normal[2] != 1.0));
+    assert!(close(floor(&all), floor(&plain), 1e-9) && all.iter().filter(|p| p.surface == Surface::Ceiling).count() < plain.iter().filter(|p| p.surface == Surface::Ceiling).count());
+}
+
+#[test]
+fn no_light_is_lost_or_made_in_a_room_with_a_box() {
+    use crate::lighting::scene::Solid;
+    // Everything reflects ρ: whatever stands in the room, the flux Φ becomes Φ / (1 − ρ)
+    // on its surfaces.
+    let reflectance = 0.5;
+    let mut scene = room(4.0, 3.0, 2.8, reflectance);
+    scene.lights = vec![light([2.0, 1.5, 2.7], Photometry::diffuse(2000.0))];
+    scene.solids.push(Solid::over([[0.6, 0.5], [2.2, 0.5], [2.2, 1.3], [0.6, 1.3]], 0.0, 0.75, reflectance));
+    // A box hangs under the luminaire, turned.
+    scene.solids.push(Solid::at([2.0, 1.5], [0.6, 0.8], [0.8, 0.4], 1.2, 2.0, reflectance));
+    let r = solved(&scene, 1e-6);
+    assert!(close(landed(&r), 2000.0 / (1.0 - reflectance), 1e-4), "{}", landed(&r));
+    // The top of the desk is lit; the floor under the hanging box gets reflected light
+    // only, much less than the floor beside it.
+    let mean = |pick: &dyn Fn(&Patch) -> bool| {
+        let of: Vec<(&Patch, &f64)> = r.patches.iter().zip(&r.received).filter(|(p, _)| pick(p)).collect();
+        of.iter().map(|(p, e)| p.area * **e).sum::<f64>() / of.iter().map(|(p, _)| p.area).sum::<f64>()
+    };
+    let top = mean(&|p| p.surface == Surface::Furniture && p.normal[2] == 1.0 && close(p.centre[2], 0.75, 1e-9));
+    let under = mean(&|p| p.surface == Surface::Floor && scene.solids[1].covers([p.centre[0], p.centre[1]]));
+    let beside = mean(&|p| p.surface == Surface::Floor && !scene.solids[1].covers([p.centre[0], p.centre[1]]));
+    assert!(top > 0.5 * beside && under > 0.0 && under < 0.6 * beside, "{top} {beside} {under}");
+    // The same room gives the same numbers again.
+    assert_eq!(solved(&scene, 1e-6).received, r.received);
+}
+
+/// How long a room of 200 m² with 50 desks takes: `cargo test --release -p openecraft-design
+/// lighting::indirect::tests::how_long_a_furnished -- --ignored --nocapture`.
+#[test]
+#[ignore]
+fn how_long_a_furnished_room_takes() {
+    use crate::lighting::scene::{Solid, Task};
+    let (w, d, h) = (20.0, 10.0, 3.0);
+    let mut scene = room(w, d, h, 0.5);
+    scene.reflectances = [0.7, 0.5, 0.2];
+    for i in 0..18 {
+        scene.lights.push(light([w * ((i % 6) as f64 + 0.5) / 6.0, d * ((i / 6) as f64 + 0.5) / 3.0, h - 0.1], Photometry::diffuse(4000.0)));
+    }
+    for boxes in [0usize, 50] {
+        scene.solids = (0..boxes).map(|i| Solid::at([1.5 + 1.9 * (i % 10) as f64, 1.0 + 2.0 * (i / 10) as f64], [1.0, 0.0], [1.6, 0.8], 0.0, 0.75, 0.5)).collect();
+        scene.tasks = scene.solids.iter().enumerate().map(|(i, s)| Task { id: i as u64 + 1, name: String::new(), centre: [s.origin[0] + 0.8, s.origin[1] + 0.4], along: [1.0, 0.0], size: [1.6, 0.8], height: 0.75, target: None }).collect();
+        let start = std::time::Instant::now();
+        let mut partials = Vec::new();
+        let c = crate::lighting::result::calculate_with(&scene, NOBODY, &mut |p| partials.push((start.elapsed(), p.average))).unwrap();
+        println!("{} m² with {boxes} desks: {} patches, {} points, {} task areas, {:?}; partial results {partials:?}, average {:.1} lx", w * d, patches(&scene).len(), c.grid.points().len(), c.tasks.len(), start.elapsed(), c.average);
+    }
+}

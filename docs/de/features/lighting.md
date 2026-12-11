@@ -22,13 +22,20 @@ wird ein zweites Mal gezeichnet.
 - **Reflektiertes Licht**: Decke, Wände und Boden werden in Teilflächen geteilt, die
   das Licht, das sie bekommen, nach ihrem Reflexionsgrad weitergeben, bis nichts mehr
   weiterzugeben ist. Eine Innenwand hält das Licht auf ihrer Seite.
+- **Möbel**: Schreibtische, Regale, Trennwände und Maschinen sind Quader, die das
+  Licht abschatten und reflektieren; die Schränke, die in einem Raum stehen, sind solche
+  Quader, ohne noch einmal gezeichnet zu werden. Ein Punkt der Nutzebene in einem
+  Quader, der durch sie hindurch steht, gehört nicht zur Ebene
+  ([Möbel und Bereiche der Sehaufgabe](#möbel-und-bereiche-der-sehaufgabe)).
+- **Bereiche der Sehaufgabe**: Rechtecke in einer Höhe, auf denen das Licht an eigenen
+  Punkten berechnet wird und erreichen muss, was dort getan wird.
 - **Ergebnis**: der Wartungswert der Beleuchtungsstärke im Mittel, am dunkelsten und
   am hellsten Punkt, die Gleichmäßigkeit (dunkelster Punkt durch Mittel), die
   Beleuchtungsstärke der Wände und der Decke, der Lichtstrom, die Leistung und die
   Leistung je Fläche.
 
 Das Ergebnis ist eine Planungshilfe, kein Nachweis nach einer Norm: der Wartungswert
-der Beleuchtungsstärke des leeren Raums, ohne Möbel und ohne Tageslicht.
+der Beleuchtungsstärke des Raums mit seinen Möbeln, ohne Tageslicht.
 
 ## Lichtverteilungen
 
@@ -59,6 +66,43 @@ Die Werte der Nutzungen sind die für Arbeitsstätten üblicherweise aus EN 1246
 veröffentlichten (ein Büro 500 lx mit einer Gleichmäßigkeit von 0,6, ein Korridor
 100 lx mit 0,4) und übliche Richtwerte für Wohnungen.
 
+## Möbel und Bereiche der Sehaufgabe
+
+*Beleuchtung › Möbel* stellt ein Möbelstück in den gewählten Raum; *Beleuchtungsdaten*
+bietet dasselbe unter *Möbel und Bereiche der Sehaufgabe*.
+
+| Art | Breite × Tiefe × Höhe | Reflexionsgrad |
+| --- | --- | --- |
+| *Schreibtisch* (`desk`) | 1600 × 800 × 750 mm | 0,5 |
+| *Regal* (`shelf`) | 1000 × 400 × 2000 mm | 0,5 |
+| *Trennwand* (`partition`) | 1600 × 60 × 1600 mm | 0,5 |
+| *Maschine* (`machine`) | 2000 × 1000 × 1800 mm | 0,3 |
+
+Ein Möbelstück ist ein Quader. Name, Platz, Drehung, Größe, Höhe über dem Boden (ein
+Regal an einer Wand) und Reflexionsgrad werden in *Beleuchtungsdaten* eingestellt, und
+in der Beleuchtungsansicht wird es an seinen Platz gezogen. Es schattet das Licht der
+Leuchten und das von den Flächen reflektierte Licht ab, und seine Seiten reflektieren
+selbst Licht.
+
+*Beleuchtung › Sehaufgabe* fügt einen Bereich der Sehaufgabe hinzu: ein Rechteck, auf
+dem das Licht an eigenen Punkten berechnet wird. Ist ein Möbelstück gewählt, liegt er
+auf dessen Oberseite und wandert, dreht und hebt sich mit ihm. Ein Bereich der
+Sehaufgabe muss die Beleuchtungsstärke und die Gleichmäßigkeit seiner Nutzung
+erreichen, oder eingegebene Werte, oder die seines Raums. Der Streifen von 500 mm
+darum muss die nächstniedrigere Stufe erreichen, mit einer Gleichmäßigkeit von 0,4.
+
+| Bereich der Sehaufgabe | Streifen darum |
+| --- | --- |
+| 750 lx und mehr | 500 lx |
+| 500 lx | 300 lx |
+| 300 lx | 200 lx |
+| 200 lx | 150 lx |
+| Weniger | Derselbe Wert |
+
+Ein Klick auf das Gewählte wählt, was darunter liegt: den Schreibtisch unter seinem
+Bereich der Sehaufgabe. *Löschen* nimmt das gewählte Möbelstück oder den gewählten
+Bereich der Sehaufgabe aus seinem Raum.
+
 ## Der Arbeitsbereich Beleuchtung
 
 *Werkzeuge › Beleuchtung* öffnet den Arbeitsbereich *Beleuchtung* mit seiner
@@ -71,6 +115,10 @@ Registerkarte ([Benutzeroberfläche](../user-interface.md)).
 - *Beleuchtungsdaten* enthält die Eingaben des gewählten Raums oder den Platz, die
   Abhängung und die Drehung der gewählten Leuchte.
 - *Beleuchtungsergebnisse* listet die Räume mit dem, was gefordert und erreicht ist.
+- Möbel und Bereiche der Sehaufgabe werden im Plan und in 3D gezeichnet und wie die
+  Leuchten gewählt und gezogen; ein Bereich der Sehaufgabe zeigt seine mittlere
+  Beleuchtungsstärke, und *Beleuchtungsergebnisse* listet die Bereiche der Sehaufgabe
+  unter ihren Räumen.
 
 Die Räume werden im Hintergrund berechnet, sobald sie sich ändern.
 
@@ -105,6 +153,10 @@ Bestellnummer, oder ihre LDT- oder IES-Datei wird dort zugewiesen. STF hat keine
 schreiben. Die IFC-Datei wurde mit dem IFC-Leser von FreeCAD zurückgelesen. Keine
 der beiden Dateien wurde bisher in DIALux evo oder ReluxDesktop geöffnet.
 
+Der Bericht listet die Bereiche der Sehaufgabe eines Raums unter ihm. Das Blatt eines
+Raums führt sie mit dem, was sie fordern, was sie bekommen, dem Mittel des Streifens um
+sie und ob sie es erreichen.
+
 ## Prüfung
 
 Die Prüfung *Beleuchtung: Räume und Leuchten* der Projektprüfung nennt, sobald ein Raum
@@ -112,6 +164,9 @@ für die Berechnung eingerichtet ist: eine Nutzung, die nicht in der Tabelle ste
 Nutzebene, die nicht unter der Decke liegt, Leuchten außerhalb des Grundrisses ihres
 Raums, Leuchten, die nur aus ihrem Lichtstrom berechnet werden, und Leuchten, die
 dunkel bleiben.
+
+Die Prüfung nennt auch Möbel und Bereiche der Sehaufgabe, deren Mitte außerhalb des
+Grundrisses ihres Raums liegt.
 
 ## Befehlszeile
 
@@ -125,6 +180,8 @@ openecraft-cli set_room_lighting -p office.oec --room +MR1 --use meeting --plane
 openecraft-cli import_photometry -p office.oec --path panel.ldt --part PRJ.PANEL-LED-600
 openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
+openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
+openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -137,6 +194,11 @@ openecraft-cli export -p office.oec --format lighting_ifc --path office.ifc
 verschiebt, hängt ab oder dreht eine Leuchte, und `calculate_lighting` mit `--points`
 gibt auch den Wert an jedem Punkt des Rasters.
 
+`add_furniture`, `set_furniture` und `delete_furniture` stellen Möbel in einen Raum,
+ändern sie und nehmen sie heraus, `add_task_area`, `set_task_area` und
+`delete_task_area` tun dasselbe für Bereiche der Sehaufgabe, und `calculate_lighting`
+liefert die Werte jedes Bereichs der Sehaufgabe.
+
 ## Das Beispiel
 
 Das Beispielprojekt *19 · Bürobeleuchtung* (`office_lighting`) hat ein Großraumbüro,
@@ -144,3 +206,7 @@ einen Korridor und einen Besprechungsraum auf einer Etage: LED-Panels mit eigene
 Lichtverteilung in den Büros, Downlights im Korridor, jeder Raum mit dem Feld, das
 *Anordnen* ihm gibt, der Installationsplan der Etage und der Bericht der Räume als
 Seiten.
+
+Das Büro ist mit zwei Blöcken von Schreibtischen und einem Regal möbliert, der
+Besprechungsraum mit seinem Tisch; jeder Schreibtisch und der Tisch ist ein Bereich der
+Sehaufgabe, der erreicht, was sein Raum fordert.

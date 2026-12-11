@@ -4,13 +4,14 @@
 //!
 //! That law holds for a source that is small against its distance. A luminaire nearer
 //! than [`FAR`] times its size is split into pieces that each send their share of the
-//! same distribution ([`pieces`]). A point sees a luminaire while the line between them
-//! crosses no wall: inner walls, and the walls of the room itself around a corner.
+//! same distribution ([`pieces`]). A point sees a luminaire while nothing stands on the
+//! line between them ([`super::visibility`]): no wall and no piece of furniture.
 //! [`illuminance_on`] gives the same for a surface that faces any way, which is how the
 //! light reaches walls, floor and ceiling before they reflect it ([`super::indirect`]).
 
 use super::grid::Grid;
 use super::scene::{Light, Scene, V2};
+use super::visibility::{sees, V3};
 
 /// A luminaire counts as a point from this many times its size away.
 pub const FAR: f64 = 5.0;
@@ -45,21 +46,6 @@ pub fn pieces(light: &Light, distance: f64) -> Vec<V2> {
     (0..n0).flat_map(|i| (0..n90).map(move |j| [along(light.size[0], n0, i), along(light.size[1], n90, j)])).collect()
 }
 
-fn crosses(a: V2, b: V2, c: V2, d: V2) -> bool {
-    let side = |p: V2, q: V2, r: V2| (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
-    let (s1, s2, s3, s4) = (side(a, b, c), side(a, b, d), side(c, d, a), side(c, d, b));
-    // Touching an end is no crossing: a luminaire on a wall still shines into its room.
-    const EPS: f64 = 1e-9;
-    ((s1 > EPS && s2 < -EPS) || (s1 < -EPS && s2 > EPS)) && ((s3 > EPS && s4 < -EPS) || (s3 < -EPS && s4 > EPS))
-}
-
-/// Nothing stands between the points `a` and `b` of the floor plan.
-pub fn visible(scene: &Scene, a: V2, b: V2) -> bool {
-    let ring = |poly: &[V2]| (0..poly.len()).any(|i| crosses(a, b, poly[i], poly[(i + 1) % poly.len()]));
-    // The diagonals too: a line through two opposite corners of a wall crosses no side of it.
-    !ring(&scene.outline) && !scene.blockers.iter().any(|w| ring(w) || crosses(a, b, w[0], w[2]) || crosses(a, b, w[1], w[3]))
-}
-
 /// Illuminance in lux that `light` gives at point `p` (x, z, height above the floor, m)
 /// of a horizontal plane seen from above, as new (without the maintenance factor).
 pub fn illuminance(scene: &Scene, light: &Light, p: [f64; 3]) -> f64 {
@@ -82,7 +68,7 @@ pub fn illuminance_on(scene: &Scene, light: &Light, p: [f64; 3], normal: [f64; 3
             let d2 = dx * dx + dz * dz + down * down;
             // How steeply the light falls on the surface.
             let toward = normal[2] * down - normal[0] * dx - normal[1] * dz;
-            if toward <= 0.0 || d2 <= 0.0 || !visible(scene, at, [p[0], p[1]]) {
+            if toward <= 0.0 || d2 <= 0.0 || !sees(scene, [at[0], at[1], light.at[2]], p) {
                 return 0.0;
             }
             let d = d2.sqrt();
@@ -104,6 +90,12 @@ pub fn direct(scene: &Scene, grid: &Grid) -> Vec<f64> {
         let q = grid.point(i);
         scene.lights.iter().map(|l| illuminance(scene, l, [q[0], q[1], scene.plane])).sum()
     })
+}
+
+/// Direct illuminance of every luminaire at `points` of horizontal planes seen from
+/// above, lux as new.
+pub fn direct_at(scene: &Scene, points: &[V3]) -> Vec<f64> {
+    crate::parallel::par_map(points, |p| scene.lights.iter().map(|l| illuminance(scene, l, *p)).sum())
 }
 
 #[cfg(test)]

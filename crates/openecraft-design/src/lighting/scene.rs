@@ -3,7 +3,7 @@
 //! Lengths are metres here, so that candela over a distance squared is lux. This is the
 //! only reader of the room model: the modules of the calculation know a [`Scene`] only.
 
-use super::{luminaires, RoomLighting, Source};
+use super::{furniture, luminaires, RoomLighting, Source, Target};
 use crate::model::Project;
 use crate::panel;
 use crate::parts::{Photometry, Shared};
@@ -31,6 +31,80 @@ pub struct Light {
     pub power: f64,
 }
 
+/// A box in a room that stops and reflects light: a piece of furniture, a cabinet.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Solid {
+    /// A corner of its footprint, the directions of its two sides from there (length 1)
+    /// and how long they are, m.
+    pub origin: V2,
+    pub axes: [V2; 2],
+    pub size: V2,
+    /// Its lower and its upper edge above the floor, m.
+    pub low: f64,
+    pub high: f64,
+    pub reflectance: f64,
+}
+
+impl Solid {
+    /// The box over the rectangle `corners` (in their order around it).
+    pub fn over(corners: [V2; 4], low: f64, high: f64, reflectance: f64) -> Solid {
+        let side = |to: V2| {
+            let d = [to[0] - corners[0][0], to[1] - corners[0][1]];
+            let len = d[0].hypot(d[1]);
+            (if len > 0.0 { [d[0] / len, d[1] / len] } else { [1.0, 0.0] }, len)
+        };
+        let ((u, w), (v, d)) = (side(corners[1]), side(corners[3]));
+        Solid { origin: corners[0], axes: [u, v], size: [w, d], low: low.min(high), high: high.max(low), reflectance }
+    }
+
+    /// The box whose footprint has its middle at `centre`, its width along `along`
+    /// (length 1) and the size `size` (width, depth).
+    pub fn at(centre: V2, along: V2, size: V2, low: f64, high: f64, reflectance: f64) -> Solid {
+        let across = [-along[1], along[0]];
+        let origin = [centre[0] - along[0] * size[0] / 2.0 - across[0] * size[1] / 2.0, centre[1] - along[1] * size[0] / 2.0 - across[1] * size[1] / 2.0];
+        Solid { origin, axes: [along, across], size, low: low.min(high), high: high.max(low), reflectance }
+    }
+
+    /// The corners of its footprint, around it.
+    pub fn corners(&self) -> [V2; 4] {
+        let [u, v] = self.axes;
+        let at = |s: f64, t: f64| [self.origin[0] + u[0] * s + v[0] * t, self.origin[1] + u[1] * s + v[1] * t];
+        [at(0.0, 0.0), at(self.size[0], 0.0), at(self.size[0], self.size[1]), at(0.0, self.size[1])]
+    }
+
+    /// Point `q` of the floor plan along its two sides, from its corner.
+    pub fn local(&self, q: V2) -> V2 {
+        let d = [q[0] - self.origin[0], q[1] - self.origin[1]];
+        [d[0] * self.axes[0][0] + d[1] * self.axes[0][1], d[0] * self.axes[1][0] + d[1] * self.axes[1][1]]
+    }
+
+    /// Point `q` of the floor plan lies in its footprint.
+    pub fn covers(&self, q: V2) -> bool {
+        let l = self.local(q);
+        l[0] > 0.0 && l[0] < self.size[0] && l[1] > 0.0 && l[1] < self.size[1]
+    }
+
+    /// It reaches through the height `h`: a point of its footprint there is inside it.
+    pub fn crosses(&self, h: f64) -> bool {
+        self.low < h - 1e-6 && self.high > h + 1e-6
+    }
+}
+
+/// An area of a room where the light is asked for on its own.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Task {
+    pub id: u64,
+    pub name: String,
+    /// Its middle, the direction of its width (length 1) and its size, m.
+    pub centre: V2,
+    pub along: V2,
+    pub size: V2,
+    /// Height above the floor, m.
+    pub height: f64,
+    /// What its light has to reach.
+    pub target: Option<Target>,
+}
+
 /// A room for the lighting calculation.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Scene {
@@ -42,6 +116,10 @@ pub struct Scene {
     /// Footprints of the inner walls, m: they stand from the floor to the ceiling and
     /// no light passes them.
     pub blockers: Vec<[V2; 4]>,
+    /// Furniture and cabinets: boxes that stop light and send it back.
+    pub solids: Vec<Solid>,
+    /// The task areas.
+    pub tasks: Vec<Task>,
     pub lights: Vec<Light>,
     /// Luminaires that are left out because nothing is known of their light.
     pub dark: usize,
@@ -70,6 +148,8 @@ impl Scene {
             outline,
             height,
             blockers: Vec::new(),
+            solids: Vec::new(),
+            tasks: Vec::new(),
             lights: Vec::new(),
             dark: 0,
             plane: f64::from(l.plane) * MM,
@@ -94,7 +174,15 @@ impl Scene {
         let mut put = |v: f64| v.to_bits().hash(&mut h);
         self.outline.iter().chain(self.blockers.iter().flatten()).flatten().for_each(|v| put(*v));
         [self.height, self.plane, self.wall_zone, self.maintenance, self.spacing].into_iter().chain(self.reflectances).for_each(&mut put);
-        [self.outline.len(), self.blockers.len(), self.lights.len(), self.dark].into_iter().for_each(|n| put(n as f64));
+        [self.outline.len(), self.blockers.len(), self.lights.len(), self.dark, self.solids.len(), self.tasks.len()].into_iter().for_each(|n| put(n as f64));
+        for s in &self.solids {
+            s.origin.iter().chain(s.axes.iter().flatten()).chain(&s.size).chain(&[s.low, s.high, s.reflectance]).for_each(|v| put(*v));
+        }
+        for t in &self.tasks {
+            t.centre.iter().chain(&t.along).chain(&t.size).chain(&[t.height, t.id as f64]).for_each(|v| put(*v));
+            let of = t.target.map_or([-1.0; 2], |g| [f64::from(g.lux), f64::from(g.uniformity)]);
+            of.into_iter().for_each(&mut put);
+        }
         for l in &self.lights {
             l.at.iter().chain(&l.c0).chain(&l.size).for_each(|v| put(*v));
             put(l.power + if l.round { 0.5 } else { 0.0 });
@@ -117,6 +205,22 @@ pub fn scene(prj: &Project, ri: usize) -> Option<Scene> {
     let e = prj.layout.enclosures.get(ri).filter(|e| e.is_room())?;
     let mut scene = Scene::new(&e.name, panel::outline(e).into_iter().map(m).collect(), f64::from(e.height) * MM, &e.lighting);
     scene.blockers = e.inner_walls.iter().map(|w| panel::inner_footprint(w).map(m)).collect();
+    let turned = |degrees: f32| {
+        let a = f64::from(degrees).to_radians();
+        [a.cos(), a.sin()]
+    };
+    for o in &e.obstructions {
+        let (low, high) = (f64::from(o.lift.max(0.0)) * MM, f64::from((o.lift.max(0.0) + o.height).min(e.height)) * MM);
+        scene.solids.push(Solid::at(m([o.x, o.z]), turned(o.angle), m([o.width, o.depth]), low, high, f64::from(o.reflectance)));
+    }
+    // The cabinets that stand in the room are boxes too: nobody draws them a second time.
+    for ci in panel::cabinets_in(&prj.layout, ri) {
+        let c = &prj.layout.enclosures[ci];
+        scene.solids.push(Solid::over(panel::footprint(prj, ri, ci).map(m), 0.0, f64::from(c.height.min(e.height)) * MM, furniture::CABINET));
+    }
+    for (i, t) in e.task_areas.iter().enumerate() {
+        scene.tasks.push(Task { id: t.id, name: furniture::task_name(t, i), centre: m([t.x, t.z]), along: turned(t.angle), size: m([t.width, t.depth]), height: f64::from(t.height) * MM, target: furniture::task_target(&e.lighting, t) });
+    }
     for l in luminaires(prj, ri) {
         let Some(light) = l.light else {
             scene.dark += 1;

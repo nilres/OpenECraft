@@ -216,3 +216,33 @@ fn the_surfaces_stand_in_the_plant_in_the_colours_of_their_light() {
     assert!(lux_of(1.0) > lux_of(-1.0) && lux_of(-1.0) > 0.0);
     assert!(isolines::band(f64::from(lux_of(1.0))) > isolines::band(f64::from(lux_of(-1.0))));
 }
+
+#[test]
+fn furniture_and_task_areas_are_drawn_on_the_plan() {
+    use crate::lighting::furniture;
+    let (mut prj, ri, _) = project();
+    let desk = furniture::add_obstruction(&mut prj, ri, "desk", Some([1000.0, 1000.0])).unwrap();
+    let shelf = furniture::add_obstruction(&mut prj, ri, "shelf", Some([3000.0, 2500.0])).unwrap();
+    let task = furniture::add_task_area(&mut prj, ri, None, Some(desk)).unwrap();
+    let map = plan(&prj, &[ri]);
+    let pose = panel::site_poses(&prj)[ri];
+    let at = |q: [f32; 2]| map.at(plant(&pose, q));
+    let near = |a: P, b: P| (a.x - b.x).abs() < 1e-3 && (a.y - b.y).abs() < 1e-3;
+    let has = |rec: &Rec, a: [f32; 2], b: [f32; 2], ink: Ink| rec.lines.iter().any(|l| l.2 == ink && ((near(l.0, at(a)) && near(l.1, at(b))) || (near(l.0, at(b)) && near(l.1, at(a)))));
+    let rec = drawn(&prj, ri, Show::default(), true, None);
+    // The desk as its outline; the shelf stands through the working plane: crossed out.
+    assert!(has(&rec, [200.0, 600.0], [1800.0, 600.0], Ink::Line) && has(&rec, [1800.0, 600.0], [1800.0, 1400.0], Ink::Line));
+    assert!(!has(&rec, [200.0, 600.0], [1800.0, 1400.0], Ink::Line));
+    assert!(has(&rec, [2500.0, 2300.0], [3500.0, 2700.0], Ink::Line) && has(&rec, [3500.0, 2300.0], [2500.0, 2700.0], Ink::Line));
+    // The task area says what it gets on average, on paper.
+    let c = lighting::calculate(&prj, ri).unwrap();
+    let text = format!("{:.0} lx", c.tasks[0].average);
+    assert!(rec.texts.iter().any(|t| t.1 == text && near(t.0, at([1000.0, 1000.0]))), "{text}");
+    assert!(rec.fills.iter().any(|f| f.0 == Ink::Paper && f.1.iter().all(|q| (q.y - at([1000.0, 1000.0]).y).abs() < 2.0)));
+    // An earlier result has no number for it; what is picked is marked.
+    let earlier = drawn(&prj, ri, Show::default(), false, Some(shelf));
+    assert!(!earlier.texts.iter().any(|t| t.1 == text));
+    assert!(has(&earlier, [2500.0, 2300.0], [3500.0, 2300.0], Ink::Selected) && has(&earlier, [200.0, 600.0], [1800.0, 600.0], Ink::Line));
+    let picked = drawn(&prj, ri, Show::default(), true, Some(task));
+    assert!(has(&picked, [200.0, 600.0], [1800.0, 600.0], Ink::Selected) && has(&picked, [200.0, 600.0], [1800.0, 600.0], Ink::Line), "the task area marked on its desk");
+}

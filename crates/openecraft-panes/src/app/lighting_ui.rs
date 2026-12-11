@@ -1,6 +1,7 @@
 //! The panes of the lighting area: the lighting view with the results of the rooms, which
-//! are calculated beside the window, the data of the room or luminaire picked in it and
-//! the table of the rooms with the values asked for and reached. A pane takes the session
+//! are calculated beside the window, the data of the room, luminaire, piece of furniture
+//! or task area picked in it and the table of the rooms and their task areas with the
+//! values asked for and reached. A pane takes the session
 //! and the state of the area; what it writes is a command of the plugin `lighting`.
 
 use crate::session::Session;
@@ -9,6 +10,7 @@ use openecraft_api::Plugins;
 use openecraft_canvas::lighting_ui::{Action, LightingUi, Picked};
 use openecraft_core::engine::Origin;
 use openecraft_core::lighting::arrange;
+use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::report::Verdict;
 use openecraft_core::lighting::{self, Calculation, RoomLighting, Source};
 use openecraft_core::model::Project;
@@ -34,6 +36,18 @@ enum Edit {
     Room(u64, RoomLighting),
     /// A luminaire by its item.
     Luminaire(u64, Placing),
+    /// A piece of furniture by its id.
+    Furniture(u64, Obstruction),
+    /// A task area by its id.
+    TaskArea(u64, TaskArea),
+}
+
+/// What the list of what stands in a room was asked for.
+enum Ask {
+    Pick(Picked),
+    /// A piece of furniture of this kind.
+    Furniture(&'static str),
+    TaskArea,
 }
 
 /// What a field of luminaires is arranged with in the pane of a room.
@@ -131,6 +145,75 @@ impl LightingPanes {
         }
     }
 
+    /// A room or something in a room is picked: furniture and task areas go into that room.
+    pub fn can_furnish(&self) -> bool {
+        self.view.picked.is_some()
+    }
+
+    /// The room picked, or that of what is picked: its id and name.
+    fn furnished(&self, session: &Session) -> Result<(u64, String), String> {
+        let room = self.view.picked.map(Picked::room).and_then(|id| Some((id, room_index(&session.prj, id)?)));
+        room.map(|(id, ri)| (id, session.prj.layout.enclosures[ri].name.clone())).ok_or_else(|| tr("Pick a room in the lighting view first").to_string())
+    }
+
+    /// Puts a piece of furniture of kind `kind` into the room picked, at a free place
+    /// near its middle, and picks it. Gives the message of a command that failed.
+    pub fn add_furniture(&mut self, session: &mut Session, plugins: &Plugins, kind: &str) -> Option<String> {
+        let added = self.furnished(session).and_then(|(room, name)| Ok((room, run(session, plugins, "add_furniture", json!({ "room": name, "kind": kind }))?)));
+        match added {
+            Ok((room, out)) => {
+                self.view.picked = out["id"].as_u64().map(|id| Picked::Furniture(room, id));
+                None
+            }
+            Err(e) => Some(e),
+        }
+    }
+
+    /// Adds a task area to the room picked – on top of the piece of furniture picked,
+    /// else in the middle of the room – and picks it. Gives the message of a command that
+    /// failed.
+    pub fn add_task_area(&mut self, session: &mut Session, plugins: &Plugins) -> Option<String> {
+        let on = match self.view.picked {
+            Some(Picked::Furniture(_, id)) => json!(id),
+            _ => Value::Null,
+        };
+        let added = self.furnished(session).and_then(|(room, name)| {
+            let mut args = json!({ "room": name });
+            if !on.is_null() {
+                args["on"] = on;
+            }
+            Ok((room, run(session, plugins, "add_task_area", args)?))
+        });
+        match added {
+            Ok((room, out)) => {
+                self.view.picked = out["id"].as_u64().map(|id| Picked::TaskArea(room, id));
+                None
+            }
+            Err(e) => Some(e),
+        }
+    }
+
+    /// A piece of furniture or a task area is picked: Delete takes it out of its room.
+    pub fn can_delete(&self) -> bool {
+        matches!(self.view.picked, Some(Picked::Furniture(..) | Picked::TaskArea(..)))
+    }
+
+    /// Takes the piece of furniture or the task area picked out of its room and picks
+    /// the room. Gives the message of a command that failed.
+    pub fn delete_picked(&mut self, session: &mut Session, plugins: &Plugins) -> Option<String> {
+        let (command, room, id) = match self.view.picked {
+            Some(Picked::Furniture(room, id)) => ("delete_furniture", room, id),
+            Some(Picked::TaskArea(room, id)) => ("delete_task_area", room, id),
+            _ => return None,
+        };
+        let error = run(session, plugins, command, json!({ "id": id })).err();
+        if error.is_none() {
+            self.view.picked = Some(Picked::Room(room));
+            self.edit = None;
+        }
+        error
+    }
+
     /// Stops the running calculations, or starts those again that were stopped.
     pub fn toggle_calculation(&mut self) {
         if self.results.running() > 0 {
@@ -181,10 +264,34 @@ pub fn lighting_view_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
     st.view.settle(prj);
     let shown = shown_rooms(prj, st);
     let maps: Vec<RoomMap> = shown.iter().map(|(ri, s)| RoomMap { room: *ri, result: &s.result, current: s.current }).collect();
-    match st.view.show(ui, prj, &maps) {
-        Some(Action::Move { item, x, z }) => run(session, plugins, "set_luminaire", json!({ "item": item, "x": number(x.round()), "z": number(z.round()) })).err(),
-        None => None,
+    let (command, key, id, x, z) = match st.view.show(ui, prj, &maps)? {
+        Action::Delete => return st.delete_picked(session, plugins),
+        Action::Move { item, x, z } => ("set_luminaire", "item", item, x, z),
+        Action::MoveFurniture { id, x, z } => ("set_furniture", "id", id, x, z),
+        Action::MoveTaskArea { id, x, z } => ("set_task_area", "id", id, x, z),
+    };
+    let mut args = Map::new();
+    args.insert(key.into(), json!(id));
+    args.insert("x".into(), number(x.round()));
+    args.insert("z".into(), number(z.round()));
+    run(session, plugins, command, Value::Object(args)).err()
+}
+
+/// The kinds of furniture, for the menu of the ribbon: a click puts one into the room
+/// picked. Gives the message of a command that failed.
+pub fn lighting_furniture_menu(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> Option<String> {
+    let mut error = None;
+    if !st.can_furnish() {
+        ui.label(tr("Pick a room in the lighting view first"));
     }
+    for kind in furniture::PRESETS {
+        let size = tr_fmt!("{} × {} × {} mm", kind.size[0], kind.size[1], kind.size[2]);
+        if ui.add_enabled(st.can_furnish(), egui::Button::new(tr(kind.name))).on_hover_text(size).clicked() {
+            error = st.add_furniture(session, plugins, kind.key);
+            ui.close();
+        }
+    }
+    error
 }
 
 /// The levels with rooms, for the menu of the ribbon.
@@ -222,6 +329,8 @@ pub fn lighting_data_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
         }
         Some(Picked::Room(id)) => error = room_data(session, plugins, st, ui, id),
         Some(Picked::Luminaire(room, item)) => error = luminaire_data(session, plugins, st, ui, room, item),
+        Some(Picked::Furniture(room, id)) => error = furniture_data(session, plugins, st, ui, room, id),
+        Some(Picked::TaskArea(room, id)) => error = task_data(session, plugins, st, ui, room, id),
     });
     error
 }
@@ -346,13 +455,26 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
         Some(Edit::Room(i, l)) if *i == id => l.clone(),
         _ => now.clone(),
     };
+    let furniture = e.obstructions.iter().map(|o| (Picked::Furniture(id, o.id), if o.name.is_empty() { tr("Furniture").to_string() } else { o.name.clone() }));
+    let things: Vec<(Picked, String)> = furniture.chain(e.task_areas.iter().enumerate().map(|(i, t)| (Picked::TaskArea(id, t.id), furniture::task_name(t, i)))).collect();
     ui.heading(&name);
     room_form(ui, &mut l, e.height);
     ui.separator();
     room_result(ui, &now, st.results.get(id));
     ui.separator();
+    let ask = contents(ui, &things);
+    ui.separator();
     let arrange = field_form(session, st, ui, id);
     st.edit = (l != now).then(|| Edit::Room(id, l.clone()));
+    match ask {
+        Some(Ask::Pick(picked)) => {
+            st.view.picked = Some(picked);
+            return None;
+        }
+        Some(Ask::Furniture(kind)) => return st.add_furniture(session, plugins, kind),
+        Some(Ask::TaskArea) => return st.add_task_area(session, plugins),
+        None => {}
+    }
     let mut error = None;
     // A field being dragged writes when it is let go.
     if l != now && !ui.ctx().egui_is_using_pointer() {
@@ -363,6 +485,257 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
         error = st.arrange(session, plugins);
     }
     error
+}
+
+/// The furniture and the task areas of a room, each to pick, and what adds one.
+fn contents(ui: &mut egui::Ui, things: &[(Picked, String)]) -> Option<Ask> {
+    let mut ask = None;
+    ui.strong(tr("Furniture and task areas"));
+    for (picked, name) in things {
+        if ui.selectable_label(false, name).on_hover_text(tr("Picks it in the lighting view")).clicked() {
+            ask = Some(Ask::Pick(*picked));
+        }
+    }
+    if things.is_empty() {
+        ui.label(RichText::new(tr("None: the room is calculated empty")).weak());
+    }
+    ui.horizontal(|ui| {
+        ui.menu_button(tr("Add furniture"), |ui| {
+            for kind in furniture::PRESETS {
+                if ui.button(tr(kind.name)).clicked() {
+                    ask = Some(Ask::Furniture(kind.key));
+                    ui.close();
+                }
+            }
+        })
+        .response
+        .on_hover_text(tr("A box that shades the light and reflects it"));
+        if ui.button(tr("Add task area")).on_hover_text(tr("A rectangle where the light is calculated on its own and has to reach values of its own")).clicked() {
+            ask = Some(Ask::TaskArea);
+        }
+    });
+    ask
+}
+
+/// The name of a piece of furniture or a task area; true while it is typed.
+fn name_field(ui: &mut egui::Ui, name: &mut String) -> bool {
+    ui.label(tr("Name"));
+    let typing = ui.add(egui::TextEdit::singleline(name).desired_width(190.0)).has_focus();
+    ui.end_row();
+    typing
+}
+
+/// Where a piece of furniture or a task area lies and how it is turned.
+fn place_fields(ui: &mut egui::Ui, x: &mut f32, z: &mut f32, angle: &mut f32) {
+    ui.label(tr("Place"));
+    ui.horizontal(|ui| {
+        ui.add(egui::DragValue::new(x).speed(10.0).max_decimals(0).update_while_editing(false).prefix("x ").suffix(" mm"));
+        ui.add(egui::DragValue::new(z).speed(10.0).max_decimals(0).update_while_editing(false).prefix("z ").suffix(" mm"));
+    })
+    .response
+    .on_hover_text(tr("Its middle in the floor plan of the room"));
+    ui.end_row();
+    ui.label(tr("Turn"));
+    field(ui, angle, 0.0..=360.0, 1.0, 0, "°").on_hover_text(tr("About the vertical, clockwise on the plan"));
+    ui.end_row();
+}
+
+fn size_fields(ui: &mut egui::Ui, width: &mut f32, depth: &mut f32, least: f32) {
+    ui.label(tr("Width"));
+    field(ui, width, least..=100_000.0, 10.0, 0, " mm");
+    ui.end_row();
+    ui.label(tr("Depth"));
+    field(ui, depth, least..=100_000.0, 10.0, 0, " mm");
+    ui.end_row();
+}
+
+/// The form of a piece of furniture; true while its name is typed.
+fn furniture_form(ui: &mut egui::Ui, o: &mut Obstruction, height: f32) -> bool {
+    let mut typing = false;
+    egui::Grid::new("lighting_furniture").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        typing = name_field(ui, &mut o.name);
+        place_fields(ui, &mut o.x, &mut o.z, &mut o.angle);
+        size_fields(ui, &mut o.width, &mut o.depth, 10.0);
+        ui.label(tr("Height"));
+        field(ui, &mut o.height, 10.0..=height.max(10.0), 10.0, 0, " mm");
+        ui.end_row();
+        ui.label(tr("Above the floor"));
+        field(ui, &mut o.lift, 0.0..=height.max(0.0), 10.0, 0, " mm").on_hover_text(tr("Height of its lower edge above the floor: a shelf on a wall, a cabinet that hangs"));
+        ui.end_row();
+        ui.label(tr("Reflectance"));
+        field(ui, &mut o.reflectance, 0.0..=1.0, 0.01, 2, "");
+        ui.end_row();
+    });
+    typing
+}
+
+/// What `set_furniture` is told to turn `now` into `o`.
+fn furniture_args(now: &Obstruction, o: &Obstruction) -> Value {
+    let mut args = Map::new();
+    args.insert("id".into(), json!(now.id));
+    if o.name != now.name {
+        args.insert("name".into(), json!(o.name));
+    }
+    if (o.x, o.z) != (now.x, now.z) {
+        args.insert("x".into(), number(o.x));
+        args.insert("z".into(), number(o.z));
+    }
+    let numbers = [("angle", now.angle, o.angle), ("width", now.width, o.width), ("depth", now.depth, o.depth), ("height", now.height, o.height), ("lift", now.lift, o.lift), ("reflectance", now.reflectance, o.reflectance)];
+    for (key, _, to) in numbers.into_iter().filter(|(_, from, to)| from != to) {
+        args.insert(key.into(), number(to));
+    }
+    Value::Object(args)
+}
+
+fn furniture_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui, room: u64, id: u64) -> Option<String> {
+    let prj: &Project = &session.prj;
+    let e = &prj.layout.enclosures[room_index(prj, room)?];
+    let now = e.obstructions.iter().find(|o| o.id == id)?.clone();
+    let mut o = match &st.edit {
+        Some(Edit::Furniture(i, o)) if *i == id => o.clone(),
+        _ => now.clone(),
+    };
+    ui.heading(if now.name.is_empty() { tr("Furniture").to_string() } else { now.name.clone() });
+    ui.label(RichText::new(&e.name).weak());
+    let typing = furniture_form(ui, &mut o, e.height);
+    if now.lift < e.lighting.plane && now.lift + now.height > e.lighting.plane {
+        ui.label(RichText::new(tr("It stands through the working plane: the points in it are no part of the plane")).weak());
+    }
+    ui.separator();
+    let mut asked = None;
+    ui.horizontal(|ui| {
+        if ui.button(tr("Task area on it")).on_hover_text(tr("Adds a task area on its top, as large as it; it moves with it")).clicked() {
+            asked = Some(true);
+        }
+        if ui.button(tr("Delete")).clicked() {
+            asked = Some(false);
+        }
+    });
+    st.edit = (o != now).then(|| Edit::Furniture(id, o.clone()));
+    match asked {
+        Some(true) => return st.add_task_area(session, plugins),
+        Some(false) => return st.delete_picked(session, plugins),
+        None => {}
+    }
+    // What is typed or dragged is written when it is left or let go.
+    if o == now || typing || ui.ctx().egui_is_using_pointer() {
+        return None;
+    }
+    st.edit = None;
+    run(session, plugins, "set_furniture", furniture_args(&now, &o)).err()
+}
+
+/// The form of a task area; true while its name is typed.
+fn task_form(ui: &mut egui::Ui, t: &mut TaskArea, height: f32) -> bool {
+    let mut typing = false;
+    egui::Grid::new("lighting_task_area").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        typing = name_field(ui, &mut t.name);
+        place_fields(ui, &mut t.x, &mut t.z, &mut t.angle);
+        size_fields(ui, &mut t.width, &mut t.depth, 100.0);
+        ui.label(tr("Height above the floor"));
+        field(ui, &mut t.height, 0.0..=height.max(0.0), 10.0, 0, " mm");
+        ui.end_row();
+        ui.label(tr("Use"));
+        let shown = lighting::use_of(&t.usage).map_or(tr("(as the room)"), |u| tr(u.name));
+        egui::ComboBox::from_id_salt("lighting_task_use").selected_text(shown).width(190.0).show_ui(ui, |ui| {
+            ui.selectable_value(&mut t.usage, String::new(), tr("(as the room)"));
+            for u in lighting::USES {
+                ui.selectable_value(&mut t.usage, u.key.to_string(), tr(u.name)).on_hover_text(tr_fmt!("{} lx, uniformity {}", u.lux, u.uniformity));
+            }
+        });
+        ui.end_row();
+        let of_use = tr("0: that of the use or of the room");
+        ui.label(tr("Required illuminance"));
+        field(ui, &mut t.required, 0.0..=20_000.0, 10.0, 0, " lx").on_hover_text(of_use);
+        ui.end_row();
+        ui.label(tr("Required uniformity"));
+        field(ui, &mut t.uniformity, 0.0..=1.0, 0.01, 2, "").on_hover_text(of_use);
+        ui.end_row();
+    });
+    typing
+}
+
+/// What `set_task_area` is told to turn `now` into `t`.
+fn task_args(now: &TaskArea, t: &TaskArea) -> Value {
+    let mut args = Map::new();
+    args.insert("id".into(), json!(now.id));
+    if t.name != now.name {
+        args.insert("name".into(), json!(t.name));
+    }
+    if t.usage != now.usage {
+        args.insert("use".into(), json!(t.usage));
+    }
+    if (t.x, t.z) != (now.x, now.z) {
+        args.insert("x".into(), number(t.x));
+        args.insert("z".into(), number(t.z));
+    }
+    let numbers = [("angle", now.angle, t.angle), ("width", now.width, t.width), ("depth", now.depth, t.depth), ("height", now.height, t.height), ("required", now.required, t.required), ("uniformity", now.uniformity, t.uniformity)];
+    for (key, _, to) in numbers.into_iter().filter(|(_, from, to)| from != to) {
+        args.insert(key.into(), number(to));
+    }
+    Value::Object(args)
+}
+
+/// The figures of a task area below its form.
+fn task_result(ui: &mut egui::Ui, shown: Option<Shown>, id: u64) {
+    let Some(shown) = shown else {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+        return;
+    };
+    let Some(t) = shown.result.tasks.iter().find(|t| t.id == id) else {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+        return;
+    };
+    let lx = |v: f64| tr_fmt!("{} lx", format!("{v:.0}"));
+    egui::Grid::new("lighting_task_result").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        row(ui, tr("Average illuminance"), lx(t.average));
+        row(ui, tr("Smallest illuminance"), lx(t.minimum));
+        row(ui, tr("Largest illuminance"), lx(t.maximum));
+        row(ui, tr("Uniformity"), format!("{:.2}", t.uniformity));
+        if let Some([average, uniformity]) = t.around {
+            ui.label(tr("Surroundings")).on_hover_text(tr("The band of 500 mm around the task area, as far as it lies in the room"));
+            ui.label(tr_fmt!("{} lx, uniformity {}", format!("{average:.0}"), format!("{uniformity:.2}")));
+            ui.end_row();
+        }
+        if let Some(lux) = t.around_target() {
+            row(ui, tr("Required in the surroundings"), tr_fmt!("{} lx, uniformity {}", format!("{lux:.0}"), furniture::BAND_UNIFORMITY));
+        }
+    });
+    if !shown.current {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+    } else if let Some(reached) = t.meets() {
+        if reached {
+            ui.label(RichText::new(tr("The required values are reached")).color(crate::style::ok()));
+        } else {
+            ui.label(RichText::new(tr("The required values are not reached")).color(crate::style::error()));
+        }
+    }
+}
+
+fn task_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui, room: u64, id: u64) -> Option<String> {
+    let prj: &Project = &session.prj;
+    let e = &prj.layout.enclosures[room_index(prj, room)?];
+    let (index, now) = e.task_areas.iter().enumerate().find(|(_, t)| t.id == id).map(|(i, t)| (i, t.clone()))?;
+    let mut t = match &st.edit {
+        Some(Edit::TaskArea(i, t)) if *i == id => t.clone(),
+        _ => now.clone(),
+    };
+    ui.heading(furniture::task_name(&now, index));
+    ui.label(RichText::new(&e.name).weak());
+    let typing = task_form(ui, &mut t, e.height);
+    ui.separator();
+    task_result(ui, st.results.get(room), id);
+    ui.separator();
+    let delete = ui.button(tr("Delete")).clicked();
+    st.edit = (t != now).then(|| Edit::TaskArea(id, t.clone()));
+    if delete {
+        return st.delete_picked(session, plugins);
+    }
+    if t == now || typing || ui.ctx().egui_is_using_pointer() {
+        return None;
+    }
+    st.edit = None;
+    run(session, plugins, "set_task_area", task_args(&now, &t)).err()
 }
 
 /// What a field of luminaires is made of in room `id`, and the button that arranges it;
@@ -481,8 +854,22 @@ fn state(l: &RoomLighting, shown: Option<&Shown>) -> (&'static str, Option<egui:
     (tr(verdict.text()), colour)
 }
 
-/// The rooms with the values asked for and reached. A click on a room shows it in the
-/// lighting view: `true` when one was chosen.
+/// What the table says of a task area in its last column, and in which colour.
+fn task_state(shown: Option<&Shown>, t: &lighting::result::TaskResult) -> (&'static str, Option<egui::Color32>) {
+    let Some(shown) = shown.filter(|s| s.current) else { return (tr("Calculating …"), None) };
+    let verdict = Verdict::of_task(&shown.result, t);
+    let colour = match verdict {
+        Verdict::NoLight => Some(crate::style::warning()),
+        Verdict::NothingRequired => None,
+        Verdict::Reached => Some(crate::style::ok()),
+        Verdict::NotReached => Some(crate::style::error()),
+    };
+    (tr(verdict.text()), colour)
+}
+
+/// The rooms and below each its task areas with the values asked for and reached. A
+/// click on a room or a task area shows it in the lighting view: `true` when one was
+/// chosen.
 pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: &mut egui::Ui) -> bool {
     st.refresh(session, ui.ctx());
     let prj: &Project = &session.prj;
@@ -493,6 +880,7 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
         return false;
     }
     let mut chosen = None;
+    let mut task = None;
     egui::ScrollArea::both().id_salt("lighting_results").auto_shrink([false, false]).show(ui, |ui| {
         egui::Grid::new("lighting_results").striped(true).num_columns(9).spacing([14.0, 4.0]).show(ui, |ui| {
             for title in [tr("Room"), tr("Use"), tr("Required"), tr("Average"), tr("Smallest"), tr("Uniformity"), tr("Luminaires"), tr("Power"), tr("Result")] {
@@ -523,13 +911,33 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
                 let (text, colour) = state(&e.lighting, shown.as_ref());
                 ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
                 ui.end_row();
+                // Its task areas below it, each with what it asks for itself.
+                for t in shown.iter().flat_map(|s| &s.result.tasks) {
+                    let picked = Picked::TaskArea(e.id, t.id);
+                    if ui.selectable_label(st.view.picked == Some(picked), format!("    {}", t.name)).on_hover_text(tr("Shows the task area in the lighting view")).clicked() {
+                        task = Some((ri, picked));
+                    }
+                    ui.label(e.task_areas.iter().find(|a| a.id == t.id).and_then(|a| lighting::use_of(&a.usage)).map_or("", |u| tr(u.name)));
+                    ui.label(lighting::report::asked(t.target));
+                    ui.label(tr_fmt!("{} lx", format!("{:.0}", t.average)));
+                    ui.label(tr_fmt!("{} lx", format!("{:.0}", t.minimum)));
+                    ui.label(format!("{:.2}", t.uniformity));
+                    ui.label("");
+                    ui.label("");
+                    let (text, colour) = task_state(shown.as_ref(), t);
+                    ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
+                    ui.end_row();
+                }
             }
         });
     });
-    if let Some(ri) = chosen {
+    if let Some((ri, picked)) = task {
+        st.view.show_room(prj, ri);
+        st.view.picked = Some(picked);
+    } else if let Some(ri) = chosen {
         st.view.show_room(prj, ri);
     }
-    chosen.is_some()
+    chosen.is_some() || task.is_some()
 }
 
 #[cfg(test)]

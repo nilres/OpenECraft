@@ -225,7 +225,6 @@ up to {} mm²	{} mm² まで
 {} wires per connection point	接続ポイントあたり {} 本の電線
 {} × {} mm, {} elements	{} × {} mm、{} 個の要素
 {} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm、{} 個の要素、部品の EPLAN マクロから
-{} × {} × {} mm	{} × {} × {} mm
 {} × {} × {} mm, {} triangles	{} × {} × {} mm、{} 個の三角形
 {}, {} wires per connection point	{}、接続ポイントあたり {} 本の電線
 {}: 2D front view with {} elements assigned to {}	{0}: {1} 個の要素を持つ 2D 正面図を {2} に割り当てました

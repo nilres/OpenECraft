@@ -29,6 +29,8 @@ impl App {
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
+            // In the lighting view Delete takes the furniture or the task area picked.
+            Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.is_some(),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
@@ -51,6 +53,7 @@ impl App {
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
             Cmd::LightingArrange => self.lighting.can_arrange(),
+            Cmd::LightingFurniture | Cmd::LightingTaskArea => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
             Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
@@ -456,6 +459,11 @@ impl App {
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
+            Cmd::Delete if self.active_doc == Pane::LightingView => {
+                if let Some(e) = self.lighting.delete_picked(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::Delete => {
                 let items = self.editor.items(&self.session.prj, page);
                 self.delete_items(page, &items, "delete");
@@ -795,6 +803,12 @@ impl App {
                     self.notify_error(ctx, e);
                 }
             }
+            Cmd::LightingTaskArea => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_task_area(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
@@ -869,6 +883,11 @@ impl App {
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
             Cmd::LightingLevel => super::lighting_ui::lighting_level_menu(&self.session.prj, &mut self.lighting.view, ui),
+            Cmd::LightingFurniture => {
+                if let Some(e) = super::lighting_ui::lighting_furniture_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
@@ -1178,6 +1197,7 @@ impl App {
         let page_active = self.active_doc.is_page() && self.backstage.is_none();
         self.editor.keys_active = page_active && !self.search.is_open();
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
+        self.lighting.view.keys_active = self.active_doc == Pane::LightingView && self.backstage.is_none();
         self.shortcut_commands(ctx, page_active);
         if self.backstage.is_some() && ctx.input(|i| i.key_pressed(Key::Escape)) {
             self.backstage = None;

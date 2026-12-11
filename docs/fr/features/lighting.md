@@ -21,12 +21,19 @@ Rien n'est dessiné une seconde fois.
 - **Lumière réfléchie** : plafond, murs et sol sont divisés en éléments de surface qui
   renvoient la lumière qu'ils reçoivent, selon leur facteur de réflexion, jusqu'à ce
   qu'il ne reste rien à renvoyer. Un mur intérieur garde la lumière de son côté.
+- **Mobilier** : bureaux, étagères, séparations et machines sont des parallélépipèdes
+  qui font de l'ombre et réfléchissent la lumière ; les armoires qui se trouvent dans
+  une salle sont de tels parallélépipèdes sans être dessinées une seconde fois. Un
+  point du plan utile situé dans un parallélépipède qui le traverse ne fait pas partie
+  du plan ([mobilier et zones de travail](#mobilier-et-zones-de-travail)).
+- **Zones de travail** : des rectangles à une hauteur où la lumière est calculée en
+  des points propres et doit atteindre ce qui s'y fait.
 - **Résultat** : l'éclairement à maintenir en moyenne, au point le plus sombre et au
   point le plus clair, l'uniformité (point le plus sombre sur la moyenne), l'éclairement
   des murs et du plafond, le flux lumineux, la puissance et la puissance par surface.
 
 Le résultat est une aide à la planification, pas une vérification selon une norme :
-l'éclairement à maintenir de la salle vide, sans mobilier et sans lumière du jour.
+l'éclairement à maintenir de la salle avec son mobilier, sans lumière du jour.
 
 ## Distributions lumineuses
 
@@ -57,6 +64,42 @@ Les valeurs des usages sont celles couramment publiées d'après EN 12464-1 pour
 lieux de travail (un bureau 500 lx avec une uniformité de 0,6, un couloir 100 lx avec
 0,4) et des valeurs indicatives usuelles pour les logements.
 
+## Mobilier et zones de travail
+
+*Éclairage › Mobilier* place un meuble dans la salle choisie ; *Données d'éclairage*
+propose la même chose sous *Mobilier et zones de travail*.
+
+| Type | Largeur × profondeur × hauteur | Facteur de réflexion |
+| --- | --- | --- |
+| *Bureau* (`desk`) | 1600 × 800 × 750 mm | 0,5 |
+| *Étagère* (`shelf`) | 1000 × 400 × 2000 mm | 0,5 |
+| *Séparation* (`partition`) | 1600 × 60 × 1600 mm | 0,5 |
+| *Machine* (`machine`) | 2000 × 1000 × 1800 mm | 0,3 |
+
+Un meuble est un parallélépipède. Son nom, son emplacement, sa rotation, sa taille, sa
+hauteur au-dessus du sol (une étagère murale) et son facteur de réflexion se règlent
+dans *Données d'éclairage*, et il se fait glisser à sa place dans la vue d'éclairage.
+Il fait de l'ombre à la lumière des luminaires et à celle que les surfaces
+réfléchissent, et ses faces réfléchissent elles-mêmes la lumière.
+
+*Éclairage › Zone de travail* ajoute une zone de travail : un rectangle où la lumière
+est calculée en des points propres. Si un meuble est choisi, elle repose sur son dessus
+et se déplace, tourne et monte avec lui. Une zone de travail doit atteindre
+l'éclairement et l'uniformité de son usage, ou des valeurs saisies, ou ceux de sa
+salle. La bande de 500 mm autour d'elle doit atteindre le palier inférieur, avec une
+uniformité de 0,4.
+
+| Zone de travail | Bande autour |
+| --- | --- |
+| 750 lx et plus | 500 lx |
+| 500 lx | 300 lx |
+| 300 lx | 200 lx |
+| 200 lx | 150 lx |
+| Moins | La même valeur |
+
+Un clic sur ce qui est choisi choisit ce qui se trouve dessous : le bureau sous sa zone
+de travail. *Supprimer* retire de sa salle le meuble ou la zone de travail choisis.
+
 ## L'espace de travail Éclairage
 
 *Outils › Éclairage* ouvre l'espace de travail *Éclairage* avec son onglet
@@ -69,6 +112,10 @@ lieux de travail (un bureau 500 lx avec une uniformité de 0,6, un couloir 100 l
 - *Données d'éclairage* contient les entrées de la salle choisie, ou l'emplacement, la
   suspension et la rotation du luminaire choisi.
 - *Résultats d'éclairage* liste les salles avec ce qui est requis et atteint.
+- Le mobilier et les zones de travail sont dessinés sur le plan et en 3D, et se
+  choisissent et se font glisser comme les luminaires ; une zone de travail affiche son
+  éclairement moyen, et *Résultats d'éclairage* liste les zones de travail sous leurs
+  salles.
 
 Les salles sont calculées en arrière-plan dès qu'elles changent.
 
@@ -103,6 +150,10 @@ n'a pas de description publique ; le fichier contient ce qu'écrivent des export
 ouverts de ce format. Le fichier IFC a été relu avec le lecteur IFC de FreeCAD. Aucun
 des deux fichiers n'a encore été ouvert dans DIALux evo ni dans ReluxDesktop.
 
+Le rapport liste les zones de travail d'une salle sous celle-ci. La feuille d'une salle
+les présente avec ce qu'elles demandent, ce qu'elles reçoivent, la moyenne de la bande
+autour d'elles et si elles l'atteignent.
+
 ## Contrôle
 
 Le contrôle *Éclairage : salles et luminaires* du contrôle du projet nomme, dès qu'une
@@ -110,6 +161,9 @@ salle est préparée pour le calcul : un usage qui n'est pas dans le tableau, un
 utile qui n'est pas sous le plafond, des luminaires hors du plan de leur salle, des
 luminaires calculés seulement d'après leur flux lumineux et des luminaires qui restent
 sombres.
+
+Le contrôle nomme aussi le mobilier et les zones de travail dont le centre se trouve
+hors du plan de leur salle.
 
 ## Ligne de commande
 
@@ -123,6 +177,8 @@ openecraft-cli set_room_lighting -p office.oec --room +MR1 --use meeting --plane
 openecraft-cli import_photometry -p office.oec --path panel.ldt --part PRJ.PANEL-LED-600
 openecraft-cli estimate_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
 openecraft-cli arrange_luminaires -p office.oec --room +MR1 --part PRJ.PANEL-LED-600
+openecraft-cli add_furniture -p office.oec --room +MR1 --kind shelf --x 4700 --z 2000 --angle 90
+openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use office
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -135,6 +191,11 @@ openecraft-cli export -p office.oec --format lighting_ifc --path office.ifc
 `set_luminaire` déplace, suspend ou tourne un luminaire, et `calculate_lighting` avec
 `--points` donne aussi la valeur à chaque point de la grille.
 
+`add_furniture`, `set_furniture` et `delete_furniture` placent du mobilier dans une
+salle, le modifient et le retirent, `add_task_area`, `set_task_area` et
+`delete_task_area` font de même pour les zones de travail, et `calculate_lighting`
+donne les valeurs de chaque zone de travail.
+
 ## L'exemple
 
 Le projet d'exemple *19 · Éclairage de bureaux* (`office_lighting`) a un bureau
@@ -142,3 +203,7 @@ paysager, un couloir et une salle de réunion sur un niveau : des panneaux LED a
 propre distribution lumineuse dans les bureaux, des downlights dans le couloir, chaque
 salle avec le champ que *Disposer* lui donne, le plan d'installation du niveau et le
 rapport des salles comme pages.
+
+Le bureau est meublé de deux blocs de bureaux et d'une étagère, la salle de réunion de
+sa table ; chaque bureau et la table sont une zone de travail qui atteint ce que sa
+salle demande.

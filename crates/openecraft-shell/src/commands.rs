@@ -361,6 +361,8 @@ pub enum Cmd {
     // Lighting
     LightingCalculate,
     LightingArrange,
+    LightingFurniture,
+    LightingTaskArea,
     LightingLevel,
     LightingFit,
     Lighting3d,
@@ -1133,6 +1135,11 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out")),
     d(C::LightingArrange, "lighting_arrange", tr_const!("Arrange"), I::Grid)
         .tip(tr_const!("Puts a regular field of the luminaire chosen in the pane Lighting data on the ceiling of the room picked: the smallest one that reaches the required illuminance")),
+    d(C::LightingFurniture, "lighting_furniture", tr_const!("Furniture"), I::DeviceBox)
+        .menu()
+        .tip(tr_const!("Puts a desk, a shelf, a partition or a machine into the room picked in the lighting view: a box that shades the light and reflects it")),
+    d(C::LightingTaskArea, "lighting_task_area", tr_const!("Task area"), I::Rect)
+        .tip(tr_const!("Adds a task area to the room picked in the lighting view, on top of the piece of furniture picked: a rectangle where the light is calculated on its own and has to reach the values of its use")),
     d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows, or all levels beside each other")),
     d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
     d(C::Lighting3d, "lighting_3d", tr_const!("3D"), I::Cube).toggle().tip(tr_const!("Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours")),
