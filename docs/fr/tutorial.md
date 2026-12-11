@@ -204,7 +204,10 @@ ci-dessous peuvent y être essayées.
   et l'affectation API à leur forme graphique.
 - La nomenclature totalise tous les articles des appareils, bornes, câbles, faisceaux, du
   matériel d'implantation d'armoire, des embouts et du matériel de marquage ; les
-  ensembles listent leurs composants.
+  ensembles listent leurs composants. Son formulaire dans *Données de base ›
+  Formulaires* propose aussi les données des articles comme colonnes (lettre
+  d'identification, référence de commande, fournisseur, poids, …) : un formulaire qui en
+  coche une l'affiche, le formulaire standard garde les colonnes du rapport.
 - *Données de projet › Modifier dans un tableau* modifie en masse les appareils,
   liaisons, bornes, câbles, broches de connecteur, points API, pages et articles (filtre,
   remplissage, rechercher et remplacer, CSV) ; les navigateurs l'ouvrent pour leurs

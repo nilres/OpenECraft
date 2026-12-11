@@ -763,6 +763,7 @@ The project changed: the simulation starts at rest again	プロジェクトが�
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The project name is empty	プロジェクト名が空です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
+The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The scheme needs a name	スキームには名前が必要です
 The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません

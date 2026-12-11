@@ -59,3 +59,22 @@ fn the_report_tools_are_named_steps() {
     let r = one_step(&mut s, "generate_report_blocks", json!({ "name": "Cables" }), "generate_report_blocks");
     assert_eq!(r["pages"], 2);
 }
+
+#[test]
+fn a_bom_scheme_shows_part_data_and_warns_of_unknown_columns() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    // The steps of #845: the columns of a scheme with the identifier of the parts.
+    let form = json!({ "columns": ["Artikelnummer", "identifier", "Bestellnummer", "Lieferant", "Lagerort"] });
+    let set = run(&mut s, "set_report_scheme", json!({ "name": "ERP", "kind": "bill_of_materials", "form": form })).unwrap();
+    assert_eq!(set["unknown_columns"], json!(["Lagerort"]));
+    assert!(set["warnings"][0].as_str().unwrap().contains("Lagerort"));
+    let bom = run(&mut s, "report", json!({ "kind": "bill_of_materials", "scheme": "ERP" })).unwrap();
+    assert_eq!(bom["headers"], json!(["Part number", "Identifying letter", "Order number", "Supplier"]));
+    assert_eq!(bom["unknown_columns"], json!(["Lagerort"]));
+    // The bill of materials without a scheme keeps its own columns.
+    let plain = run(&mut s, "report", json!({ "kind": "bill_of_materials" })).unwrap();
+    assert!(!plain["headers"].as_array().unwrap().contains(&json!("Identifying letter")));
+    let good = run(&mut s, "set_report_scheme", json!({ "name": "ERP", "kind": "bill_of_materials", "form": { "columns": ["Pos", "part.identifier"] } })).unwrap();
+    assert!(good.get("warnings").is_none(), "{good}");
+}

@@ -769,6 +769,7 @@ The project changed: the simulation starts at rest again	Il progetto è cambiato
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The project name is empty	Il nome del progetto è vuoto
 The reference drawing {} has no linked file	Il disegno di riferimento {} non ha un file collegato
+The scheme names columns the report does not have: {}	Lo schema indica colonne che il report non ha: {}
 The scheme needs a name	Lo schema richiede un nome
 The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}

@@ -769,6 +769,7 @@ The project changed: the simulation starts at rest again	Projekt se změnil: sim
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
 The project name is empty	Název projektu je prázdný
 The reference drawing {} has no linked file	Referenční výkres {} nemá propojený soubor
+The scheme names columns the report does not have: {}	Schéma uvádí sloupce, které výkaz nemá: {}
 The scheme needs a name	Schéma potřebuje název
 The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}

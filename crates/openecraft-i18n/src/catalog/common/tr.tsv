@@ -769,6 +769,7 @@ The project changed: the simulation starts at rest again	Proje değişti: simül
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
 The project name is empty	Proje adı boş
 The reference drawing {} has no linked file	{} referans çiziminin ilişkilendirilmiş dosyası yok
+The scheme names columns the report does not have: {}	Düzen, raporda olmayan sütunları adlandırıyor: {}
 The scheme needs a name	Şema için bir ad gerekli
 The sign-in was cancelled	Oturum açma iptal edildi
 The template has no parameter {}	Şablonda {} parametresi yok

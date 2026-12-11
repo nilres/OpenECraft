@@ -769,6 +769,7 @@ The project changed: the simulation starts at rest again	Proiectul s-a modificat
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
 The project name is empty	Numele proiectului este gol
 The reference drawing {} has no linked file	Desenul de referință {} nu are fișier legat
+The scheme names columns the report does not have: {}	Schema numește coloane pe care raportul nu le are: {}
 The scheme needs a name	Schema necesită un nume
 The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
