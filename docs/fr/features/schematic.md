@@ -375,7 +375,7 @@ sien. La barre d'état affiche alors la position du curseur sur cette page par r
 lui, marquée Δ, jusqu'à *Réinitialiser le point de base*. *Coordonnées en unités de
 grille* compte les coordonnées de la barre d'état en pas de grille, marquées de × et de la
 taille de la grille. *Incrément* est le pas des touches fléchées qui déplacent la
-sélection : la taille de la grille, sauf si un autre pas est choisi. Point de base,
+sélection ou le curseur clavier : la taille de la grille, sauf si un autre pas est choisi. Point de base,
 incrément et unités de grille appartiennent à l'éditeur, comme le zoom, et ne sont pas
 enregistrés dans le projet ; ouvrir ou créer un projet oublie le point de base. F8 et la
 fenêtre agissent pour une page de la fenêtre principale et sont désactivés tant que la

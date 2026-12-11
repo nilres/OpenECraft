@@ -374,7 +374,7 @@ tiene el suyo. La barra de estado muestra entonces la posición del cursor en es
 respecto a él, marcada con Δ, hasta *Restablecer punto base*. *Coordenadas en unidades de
 rejilla* cuenta las coordenadas de la barra de estado en pasos de la rejilla, marcadas con
 × y el tamaño de la rejilla. *Incremento* es el paso de las teclas de flecha que mueven la
-selección: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
+selección o el cursor de teclado: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
 incremento y las unidades de rejilla pertenecen al editor, como el zoom, y no se guardan
 en el proyecto; abrir o crear un proyecto olvida el punto base. F8 y la ventana actúan
 para una página de la ventana principal y están desactivados mientras la página en uso

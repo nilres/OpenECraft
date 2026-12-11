@@ -375,7 +375,7 @@ anderen Seite gesetzt, wandert er dorthin, und ein zweiter Seitenbereich hat sei
 eigenen. Die Statusleiste zeigt die Position des Cursors auf dieser Seite dann relativ zu
 ihm, mit Δ markiert, bis *Basispunkt zurücksetzen*. *Koordinaten in Rastereinheiten*
 zählt die Koordinaten der Statusleiste in Rasterschritten, markiert mit × und der
-Rastergröße. *Schrittweite* ist der Schritt der Pfeiltasten, die die Auswahl verschieben:
+Rastergröße. *Schrittweite* ist der Schritt der Pfeiltasten, die die Auswahl oder den Tastaturcursor verschieben:
 die Rastergröße, sofern keine andere gewählt ist. Basispunkt, Schrittweite und
 Rastereinheiten gehören wie der Zoom zum Editor und werden nicht im Projekt gespeichert;
 Öffnen oder Anlegen eines Projekts vergisst den Basispunkt. F8 und das Fenster wirken für

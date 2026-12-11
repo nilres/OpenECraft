@@ -329,7 +329,7 @@ page pane has one base point: setting it on another page moves it there, and a s
 page pane has its own. The status bar then shows the position of the cursor on that page
 relative to it, marked Δ, until *Reset base point*. *Coordinates in grid units* counts
 the coordinates of the status bar in steps of the grid, marked with × and the grid size.
-*Increment* is the step of the arrow keys that move the selection: the grid size unless
+*Increment* is the step of the arrow keys that move the selection or the keyboard cursor: the grid size unless
 another step is chosen. Base point, increment and grid units belong to the editor, like
 zoom, and are not saved in the project; opening or creating a project forgets the base
 point. F8 and the window work for a page in the main window and are off while the page
