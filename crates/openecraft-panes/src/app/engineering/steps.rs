@@ -200,7 +200,7 @@ fn by_command(before: &Scheme, after: &Scheme) -> bool {
 /// show for it, if any; a step that is refused gives the reason and changes nothing. The terminal strip clicks with a
 /// command of their own run it, so do the scheme clicks and readdressing a card; they give the reason and change
 /// nothing when their plugin is switched off (the panes grey them out). The rest has no command and is a step of the
-/// pane. Saving a macro box writes the library `lib` only when the step was made.
+/// pane. Saving a macro box writes the library `lib` once the box was read, also when its page is protected.
 #[allow(clippy::too_many_lines)]
 pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &PartsDb, lib: &mut MacroLibrary, step: Step) -> Result<Option<String>, String> {
     let terminals = |plugins: &Plugins| if terminals_on(plugins) { Ok(()) } else { Err(terminals_off()) };
@@ -218,14 +218,26 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             }
             Ok(Some(msg))
         }
+        // The library takes the macro once the box was read; a page that may not change (protected) keeps its box as
+        // it was, the reason shown with the message, as the commit always took that part back.
         Step::SaveBox(at) => {
-            let mut next = lib.clone();
-            edit_copy(session, "save_macro_box", |prj| {
+            let mut next = None;
+            let step = edit_copy(session, "save_macro_box", |prj| {
                 box_page(prj, at)?;
-                macro_boxes::save_to_library(prj, at.page, at.id, &mut next)
-            })?;
-            *lib = next;
-            Ok(Some(tr("Macro saved to the library").to_string()))
+                let mut saved = lib.clone();
+                macro_boxes::save_to_library(prj, at.page, at.id, &mut saved)?;
+                next = Some(saved);
+                Ok(())
+            });
+            let Some(saved) = next else {
+                return step.map(|()| None);
+            };
+            *lib = saved;
+            let msg = tr("Macro saved to the library").to_string();
+            Ok(Some(match step {
+                Ok(()) => msg,
+                Err(e) => format!("{msg}\n{e}"),
+            }))
         }
         Step::RemoveBox(at) => edit_copy(session, "remove_macro_box", |prj| {
             box_page(prj, at)?;

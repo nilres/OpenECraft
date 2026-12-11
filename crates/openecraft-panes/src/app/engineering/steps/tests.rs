@@ -259,6 +259,22 @@ fn a_box_on_a_page_that_changed_is_refused_and_the_library_stays() {
 }
 
 #[test]
+fn a_box_on_a_protected_page_goes_to_the_library_and_the_page_stays() {
+    let (session, _, at) = boxed();
+    let mut prj = project(&session);
+    prj.protection.objects.insert(at.page_id, openecraft_core::model::protection::Source::Manual);
+    let mut session = Session::new(prj, None);
+    let (before, rev) = (project(&session), session.history.rev);
+    let mut lib = MacroLibrary::default();
+    let message = engineering_step(&mut session, &plugins(), &PartsDb::default(), &mut lib, Step::SaveBox(at)).unwrap().unwrap();
+    assert!(message.starts_with("Macro saved to the library\n"), "{message}");
+    assert!(lib.get("Box").is_some());
+    assert_eq!(project(&session), before);
+    assert_eq!(session.history.rev, rev);
+    assert!(!session.has_open_ops());
+}
+
+#[test]
 fn outdated_macro_boxes_are_updated_in_one_step() {
     let (mut session, lib, _) = boxed();
     let mut lib = lib;
