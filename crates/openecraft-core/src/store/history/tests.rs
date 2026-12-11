@@ -396,6 +396,28 @@ fn a_line_that_cannot_be_written_goes_with_the_next_save_or_when_the_writer_clos
 }
 
 #[test]
+fn a_line_that_failed_draws_its_number_again_after_another_writer_of_the_copy() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/redraw/plant");
+    fs.create_dir_all(&dir).unwrap();
+    let rec = record();
+    let mut ed = editor(&rec, "s1");
+    fs.write(&dir.join(DIR), b"in the way").unwrap();
+    ed.record(&fs, &dir, "p", entry(1));
+    assert_eq!(ed.pending(), 1);
+    fs.remove_file(&dir.join(DIR)).unwrap();
+    // The command line writes to the same copy while the editor's line waits.
+    let mut c = cli(&rec);
+    c.record(&fs, &dir, "p", entry(2));
+    ed.record(&fs, &dir, "p", Vec::new());
+    let found = lines(&*fs, &dir);
+    assert_eq!(found.len(), 2);
+    assert_eq!(found.iter().map(|(_, l)| l.copy.clone()).collect::<BTreeSet<_>>().len(), 1, "one working copy");
+    assert_eq!(found.iter().map(|(_, l)| l.seq).collect::<BTreeSet<_>>(), BTreeSet::from([1, 2]), "{found:?}");
+}
+
+#[test]
 fn save_as_and_an_import_start_without_history_and_the_first_change_names_the_hash_it_came_with() {
     let memory = MemoryFs::shared();
     let fs: Fs = memory.clone();

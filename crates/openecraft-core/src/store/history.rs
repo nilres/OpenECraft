@@ -402,6 +402,9 @@ impl Writer {
             let folder = dir.join(DIR).join(&line.client);
             let segment = folder.join(format!("{}-{}.jsonl", line.time.get(..10).unwrap_or_default(), line.session));
             if fs.create_dir_all(&folder).and_then(|()| fs.append(&segment, format!("{json}\n").as_bytes())).is_err() {
+                // Not written: the next try draws number, copy and segment again, since another
+                // writer of the copy may take this number meanwhile.
+                (line.seq, line.copy, line.session) = (0, String::new(), String::new());
                 break;
             }
             b.seq = b.seq.max(line.seq);
