@@ -79,6 +79,7 @@ Channel	Kanál
 Characteristic	Charakteristika
 Check settings	Nastavení kontroly
 Check {} failed: {}	Kontrola {} selhala: {}
+Checking the project	Probíhá kontrola projektu
 Checks	Kontroly
 Circuit	Obvod
 Circuit breaker	Jistič
@@ -431,6 +432,7 @@ No such page	Taková stránka neexistuje
 No such roof	Taková střecha neexistuje
 No such section	Takový oddíl neexistuje
 No symbol with id {}	Žádný symbol s ID {}
+No terminal strip {}	Žádná svorkovnice {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
 No title block named {}	Žádné rohové razítko s názvem {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
@@ -526,6 +528,7 @@ Pin	Kolík
 Pin layout: {}	Rozložení pinů: {}
 Pin side	Strana kolíků
 Place	Místo
+Placement	Umístění
 Placement scheme	Schéma umístění
 Plate on stand-offs	Deska na distančních sloupcích
 Plate standoff	Distanční sloupek desky

@@ -481,6 +481,7 @@ impl App {
         self.copied_folder_window(ctx);
         self.copy_project_window(ctx);
         self.save_macro_dialog(ctx);
+        self.new_strip_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.save_template_window(ctx);
         self.plugins_windows(ctx);

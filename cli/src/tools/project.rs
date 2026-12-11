@@ -68,7 +68,8 @@ pub static TOOLS: &[Tool] = &[
             optional("merger", Kind::Str, tr_const!("Name of the import (default: chosen by the extension)")),
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
-            optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all)")),
+            optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
+            optional("scheme", Kind::Str, tr_const!("Import scheme of the project that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
         ],
         needs_project: true,
         run: import_into,
@@ -313,15 +314,23 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         options.insert(k, value);
     }
     let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
-    let mut proposal = interchange::propose(s.project()?, &incoming)?;
-    if let Some(only) = a.str("only") {
-        proposal = proposal.only(&only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect());
+    let prj = s.project()?;
+    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| interchange::scheme(prj, n.trim())).transpose()?;
+    let mut proposal = interchange::propose_with(prj, &incoming, scheme)?;
+    // A deletion only when its tag is named.
+    let chosen = match a.str("only") {
+        Some(only) => only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect(),
+        None => proposal.rows.iter().filter(|r| r.action != Action::Delete).map(|r| r.key.clone()).collect(),
+    };
+    let apply = proposal.only(&chosen);
+    if a.str("only").is_some() {
+        proposal = apply.clone();
     }
     let dry_run = a.value("dry_run").and_then(Value::as_bool).unwrap_or(true);
-    let applied = !dry_run && proposal.changes_anything();
+    let applied = !dry_run && apply.changes_anything();
     if applied {
         edit_copy(s, "import_into", |prj| {
-            interchange::apply(prj, &proposal);
+            interchange::apply(prj, &apply);
             Ok(())
         })?;
     }
@@ -333,6 +342,11 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         "changed": proposal.count(Action::Change),
         "unchanged": proposal.count(Action::Unchanged),
         "ambiguous": proposal.count(Action::Ambiguous),
+        "not_in_file": proposal.count(Action::Missing),
+        "to_delete": proposal.count(Action::Delete),
+        "deleted": if applied { apply.count(Action::Delete) } else { 0 },
+        "scheme": proposal.scheme,
+        "columns": proposal.columns,
         "rows": proposal.rows,
         "ignored_fields": proposal.ignored,
         "not_imported": proposal.left_out,

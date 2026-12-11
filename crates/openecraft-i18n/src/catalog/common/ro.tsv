@@ -79,6 +79,7 @@ Channel	Canal
 Characteristic	Caracteristică
 Check settings	Setări de verificare
 Check {} failed: {}	Verificarea {} a eșuat: {}
+Checking the project	Se verifică proiectul
 Checks	Verificări
 Circuit	Circuit
 Circuit breaker	Întrerupător automat
@@ -431,6 +432,7 @@ No such page	Pagina nu există
 No such roof	Nu există un astfel de acoperiș
 No such section	Secțiunea nu există
 No symbol with id {}	Niciun simbol cu ID-ul {}
+No terminal strip {}	Nu există șirul de borne {}
 No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No title block named {}	Niciun cartuș numit {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
@@ -526,6 +528,7 @@ Pin	Pin
 Pin layout: {}	Dispunerea pinilor: {}
 Pin side	Partea pinului
 Place	Loc
+Placement	Plasare
 Placement scheme	Schemă de plasare
 Plate on stand-offs	Placă pe distanțiere
 Plate standoff	Distanțier de placă

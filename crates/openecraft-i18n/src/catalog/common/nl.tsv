@@ -79,6 +79,7 @@ Channel	Kanaal
 Characteristic	Karakteristiek
 Check settings	Controle-instellingen
 Check {} failed: {}	Controle {} mislukt: {}
+Checking the project	Project wordt gecontroleerd
 Checks	Controles
 Circuit	Stroomkring
 Circuit breaker	Installatieautomaat
@@ -431,6 +432,7 @@ No such page	Deze pagina bestaat niet
 No such roof	Geen dergelijk dak
 No such section	Sectie bestaat niet
 No symbol with id {}	Geen symbool met id {}
+No terminal strip {}	Geen klemmenstrook {}
 No terminal {} on strip {}	Geen klem {} op strook {}
 No title block named {}	Geen titelblok met de naam {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
@@ -526,6 +528,7 @@ Pin	Pen
 Pin layout: {}	Pinindeling: {}
 Pin side	Penzijde
 Place	Plaats
+Placement	Plaatsing
 Placement scheme	Plaatsingsschema
 Plate on stand-offs	Plaat op afstandsbouten
 Plate standoff	Afstandsbout voor plaat

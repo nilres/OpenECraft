@@ -77,6 +77,7 @@ Channel	チャンネル
 Characteristic	特性
 Check settings	チェックの設定
 Check {} failed: {}	チェック {} が失敗しました: {}
+Checking the project	プロジェクトをチェック中
 Checks	チェック
 Circuit	回路
 Circuit breaker	遮断器
@@ -426,6 +427,7 @@ No such page	該当するページはありません
 No such roof	その屋根はありません
 No such section	そのセクションはありません
 No symbol with id {}	ID {} のシンボルはありません
+No terminal strip {}	端子台 {} がありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No title block named {}	{} という名前の表題欄はありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
@@ -521,6 +523,7 @@ Pin	ピン
 Pin layout: {}	ピン配置: {}
 Pin side	ピン側
 Place	位置
+Placement	配置
 Placement scheme	配置スキーム
 Plate on stand-offs	スペーサー上の板
 Plate standoff	板用スペーサー

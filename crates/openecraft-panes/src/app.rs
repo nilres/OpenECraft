@@ -115,6 +115,8 @@ pub const SERVER_PROJECT_KEY: &str = "project_server_project";
 pub struct ShellState {
     pub ribbon_minimized: bool,
     pub ui_scale: f32,
+    /// Strength of the text of the user interface (0 the colours of egui, 1 the strongest).
+    pub text_contrast: f32,
     pub tablet: bool,
     /// Tablet mode for this session only (`--wiring`, `#wiring`), not stored.
     #[serde(skip)]
@@ -204,6 +206,7 @@ impl Default for ShellState {
         ShellState {
             ribbon_minimized: false,
             ui_scale: 1.0,
+            text_contrast: 0.0,
             tablet: false,
             tablet_once: false,
             dirty: false,

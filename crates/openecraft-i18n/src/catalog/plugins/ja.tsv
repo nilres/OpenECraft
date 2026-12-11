@@ -312,7 +312,6 @@ End holes from the bar end as a multiple of the width	バー端からの端部�
 End: device tag and connection point, e.g. -S1:14	終点: デバイスタグと接続ポイント (例: -S1:14)
 Explain a page	ページを説明
 Explains the circuits and devices of a page	ページの回路とデバイスを説明します
-Export name as shown by list_exports	list_exports で表示されるエクスポート名
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports の形式でプロジェクトをエクスポートします。バイナリ形式 (dwg、jt) には出力ファイルが必要です
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	取付面が平行になる面: plate、left、right、rear、roof または bottom (スイングフレーム: plate)
 Face: plate, door, left, right, rear, roof or bottom	面: plate、door、left、right、rear、roof または bottom
@@ -689,7 +688,6 @@ No safety function {}	安全機能 {} はありません
 No source {}	電源 {} がありません
 No standard of the project has {} {}	プロジェクトのどの規格にも {} {} がありません
 No standard size of {} holds the layout of {}	{} の標準サイズには {} のレイアウトが収まりません
-No terminal strip {}	端子台 {} がありません
 No text with id {}	ID {} のテキストがありません
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm に3本の接続線が交わっていません：軸の方向を指定してください
 No transformer: set {} first	変圧器がありません: 先に {} を設定してください

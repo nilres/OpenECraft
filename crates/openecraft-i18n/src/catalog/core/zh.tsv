@@ -1323,7 +1323,6 @@ Pin terminal	针形端子
 Pipe	管道
 Piston diameter	活塞直径
 Piston rod diameter	活塞杆直径
-Placement	放置
 Planned	已计划
 Plant	工厂
 Plant number	工厂编号
@@ -1761,6 +1760,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	直通：
 Strain relief	拉力释放
 Stretched	拉伸
 Strip (mm)	剥线 (mm)
+Strip {} already has {} spare terminals	端子排 {} 已有 {} 个备用端子
 Stripping from (mm)	起点端剥线长度 (mm)
 Stripping to (mm)	终点端剥线长度 (mm)
 Stroke	行程

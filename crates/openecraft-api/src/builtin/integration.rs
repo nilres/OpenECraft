@@ -92,7 +92,71 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[param("system", Kind::Str, tr_const!("Name of the other system, e.g. eplan")), param("foreign", Kind::Str, tr_const!("ID of the object in the other system"))],
         run: remove_foreign_key,
     },
+    CtxSpec {
+        name: "list_import_schemes",
+        help: tr_const!("Lists the import schemes of the project: how the columns of a file of another system become devices (import_into scheme)"),
+        params: &[],
+        run: |c, _| Ok(json!({ "schemes": c.project().integration.import_schemes })),
+    },
+    CtxSpec {
+        name: "set_import_scheme",
+        help: tr_const!("Adds an import scheme to the project, or replaces the one of its name: the columns of the device tag, the ID and the fields, each with a conversion, and what happens to a device of the system the file no longer names"),
+        params: &[param(
+            "scheme",
+            Kind::Object,
+            tr_const!("The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); conversion steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new"),
+        )],
+        run: set_import_scheme,
+    },
+    CtxSpec {
+        name: "remove_import_scheme",
+        help: tr_const!("Removes an import scheme from the project"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the import scheme"))],
+        run: |c, a| {
+            let name = a.req("name").to_string();
+            c.edit(|prj| if openecraft_core::interchange::remove_scheme(prj, &name) { Ok(json!({ "removed": name })) } else { Err(tr_fmt!("No import scheme named {}", name)) })
+        },
+    },
+    CtxSpec {
+        name: "list_export_profiles",
+        help: tr_const!("Lists the export profiles of the project: an export with its language, parameters and the characters its target accepts (export profile)"),
+        params: &[],
+        run: |c, _| Ok(json!({ "profiles": c.project().integration.export_profiles })),
+    },
+    CtxSpec {
+        name: "set_export_profile",
+        help: tr_const!("Adds an export profile to the project, or replaces the one of its name"),
+        params: &[param(
+            "profile",
+            Kind::Object,
+            tr_const!("The profile as JSON: name, exporter (list_exports), language, options (parameter names and values as text), charset (extra, replacement, unicode, max_len, no_leading_digit, collapse)"),
+        )],
+        run: set_export_profile,
+    },
+    CtxSpec {
+        name: "remove_export_profile",
+        help: tr_const!("Removes an export profile from the project"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the export profile"))],
+        run: |c, a| {
+            let name = a.req("name").to_string();
+            c.edit(|prj| if openecraft_core::interchange::remove_profile(prj, &name) { Ok(json!({ "removed": name })) } else { Err(tr_fmt!("No export profile named {}", name)) })
+        },
+    },
 ];
+
+fn set_export_profile(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let value = a.value("profile").cloned().unwrap_or_default();
+    let profile: openecraft_core::model::integration::ExportProfile = serde_json::from_value(value).map_err(|e| tr_fmt!("Parameter {} has the wrong type", format!("profile: {e}")))?;
+    let name = profile.name.trim().to_string();
+    ctx.edit(|prj| openecraft_core::interchange::put_profile(prj, profile).map(|()| json!({ "profile": name, "profiles": prj.integration.export_profiles.len() })))
+}
+
+fn set_import_scheme(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let value = a.value("scheme").cloned().unwrap_or_default();
+    let scheme: openecraft_core::model::integration::ImportScheme = serde_json::from_value(value).map_err(|e| tr_fmt!("Parameter {} has the wrong type", format!("scheme: {e}")))?;
+    let name = scheme.name.clone();
+    ctx.edit(|prj| openecraft_core::interchange::put_scheme(prj, scheme).map(|()| json!({ "scheme": name, "schemes": prj.integration.import_schemes.len() })))
+}
 
 pub fn connector(a: &Args) -> Result<&'static integration::Connector, String> {
     let id = a.req("connector");
