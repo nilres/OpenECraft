@@ -407,7 +407,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("grid", &["issue", "model", "panel", "parts"]),
     ("electrical", &["model", "netlist", "parts", "potentials", "properties", "protection", "sizing"]),
     ("protection", &["electrical", "model", "parts", "sizing"]),
-    ("sizing", &["electrical", "issue", "model", "netlist", "parts", "potentials", "production", "rules", "symbols", "units", "wirenum"]),
+    // sizing: the pairs of connection points the function definitions declare the current passes (#644)
+    ("sizing", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "production", "rules", "symbols", "units", "wirenum"]),
     ("inspection", &["electrical", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "xlsx"]),
     ("assembly", &["electrical", "issue", "loads", "model", "netlist", "panel", "protection", "shortcircuit", "sizing", "table"]),
     ("shortcircuit", &["electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "rules", "sizing"]),

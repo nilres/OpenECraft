@@ -740,6 +740,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Solo per questo tipo di elemento di libreria (ad es. plot_frame): general da solo gli dà solo General, un ordine vuoto lo riporta all'elenco del progetto
 Only lines without a translation into this language	Solo righe senza traduzione in questa lingua
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
+Only meters and generic functions declare pairs of connection points the current passes through	Solo gli strumenti di misura e le funzioni generiche dichiarano coppie di punti di connessione attraversati dalla corrente
 Only schematic, overview and graphics pages keep a grid size	Solo le pagine di schema, di panoramica e grafiche mantengono una dimensione della griglia
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
 Only shows what would change	Mostra solo cosa cambierebbe

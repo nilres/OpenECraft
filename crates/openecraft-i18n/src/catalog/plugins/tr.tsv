@@ -740,6 +740,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Yalnızca bu kütüphane öğesi türü için (ör. plot_frame): tek başına general ona yalnızca General verir, boş bir sıra onu projenin listesine geri döndürür
 Only lines without a translation into this language	Yalnızca bu dile çevirisi olmayan satırlar
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
+Only meters and generic functions declare pairs of connection points the current passes through	Yalnızca ölçü aletleri ve genel işlevler akımın geçtiği bağlantı noktası çiftlerini bildirir
 Only schematic, overview and graphics pages keep a grid size	Yalnızca şema, genel bakış ve grafik sayfaları bir ızgara boyutu tutar
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
 Only shows what would change	Yalnızca nelerin değişeceğini gösterir

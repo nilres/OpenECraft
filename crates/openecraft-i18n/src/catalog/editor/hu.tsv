@@ -609,6 +609,7 @@ Crossed wires	Keresztezett vezetékek
 Ctrl + click on the text opens it as well	A szövegre Ctrl + kattintás szintén megnyitja
 Ctrl+A	Ctrl+A
 Current at maximum power	Áram maximális teljesítménynél
+Current passes through	Áthaladó áram
 Current-carrying capacity: {} × IEC 60204-1, table 6	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat
 Current: {} A	Áram: {} A
 Customer rule sets	Ügyfél-szabálykészletek
@@ -3090,6 +3091,7 @@ inherited	öröklött
 inherited from region {}	a(z) {} tartománytól öröklött
 inherited from structure box {}	a(z) {} struktúrakerettől öröklött
 inherited from the page	az oldaltól öröklött
+inherited from the symbol	a szimbólumtól öröklött
 inherited: {}	öröklött: {}
 kW	kW
 known	ismert

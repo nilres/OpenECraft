@@ -504,6 +504,7 @@ Page {} of {}	Página {} de {}
 Page {}: {}	Página {}: {}
 Pages	Páginas
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Páginas: nomes e intervalos, por exemplo, 1-3, 5 (padrão: todas as páginas)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Pares de pontos de conexão pelos quais a corrente passa, p. ex. 1:2 3:4 5:6 N:N' (um medidor de energia direto); vazio: nenhum
 Panel layout	Layout do painel
 Parameter {} has the wrong type	O parâmetro {} tem o tipo errado
 Part	Peça

@@ -50,6 +50,7 @@ A link joins building entries of two different rooms	Eine Verbindung verbindet G
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
+A pair the current passes through joins connection point {} to itself	Ein Paar, durch das der Strom fließt, verbindet den Anschlusspunkt {} mit sich selbst	Une paire que le courant traverse relie le point de connexion {} à lui-même	Un par que atraviesa la corriente une el punto de conexión {} consigo mismo
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Ein Papierbereichs-Layout je Seite (AutoCAD 2004) statt der Seiten nebeneinander im Modellbereich	Une présentation de l'espace papier par page (AutoCAD 2004) au lieu des pages côte à côte dans l'espace objet	Una presentación del espacio papel por página (AutoCAD 2004) en lugar de las páginas una junto a otra en el espacio modelo
 A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un chemin de tuyauterie tourne à angle droit	Un recorrido de tuberías gira en ángulo recto
 A plot boundary has at least three corners	Eine Grundstücksgrenze hat mindestens drei Ecken	Une limite de terrain a au moins trois sommets	Un límite de parcela tiene al menos tres esquinas
@@ -404,6 +405,7 @@ Connection definition point on page {} is not on a wire	Verbindungsdefinitionspu
 Connection definitions	Verbindungsdefinitionen	Définitions de connexion	Definiciones de conexión
 Connection list	Verbindungsliste	Liste des liaisons	Lista de conexiones
 Connection point descriptions	Anschlussbeschreibungen	Descriptions des points de connexion	Descripciones de los puntos de conexión
+Connection point {} is in more than one pair the current passes through	Der Anschlusspunkt {} steht in mehr als einem Paar, durch das der Strom fließt	Le point de connexion {} figure dans plus d'une paire que le courant traverse	El punto de conexión {} está en más de un par que atraviesa la corriente
 Connection point {} is not on the {} mm grid.	Anschlusspunkt {} liegt nicht auf dem {}-mm-Raster.	Le point de connexion {} n'est pas sur la grille de {} mm.	El punto de conexión {} no está en la cuadrícula de {} mm.
 Connection point {} lies on another one.	Anschlusspunkt {} liegt auf einem anderen.	Le point de connexion {} est superposé à un autre.	El punto de conexión {} coincide con otro.
 Connection scope	Verbindungsbereich	Portée de connexion	Ámbito de conexión
@@ -699,6 +701,7 @@ Energy meter	Energiezähler	Compteur d'énergie	Contador de energía
 Energy meter (single-line)	Energiezähler (einpolig)	Compteur d'énergie (unifilaire)	Contador de energía (unifilar)
 Energy meter 3-phase	Energiezähler 3-phasig	Compteur d'énergie triphasé	Contador de energía trifásico
 Energy meter 3-phase, transformer-operated	Energiezähler 3-phasig, Wandlermessung	Compteur d'énergie triphasé, sur transformateurs	Contador de energía trifásico, con transformadores
+Energy meter, transformer-operated	Energiezähler, Wandlermessung	Compteur d'énergie sur transformateurs	Contador de energía con transformadores
 Engineered	Projektiert	Étudiée	Diseñado
 Engineering unit	Physikalische Einheit	Unité physique	Unidad física
 Entire project	Gesamtes Projekt	Projet entier	Proyecto completo
@@ -2395,6 +2398,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Die Seite {} gehört in {}	La page {} va dans {}	La página {} va en {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Die von Hand gezeichneten Seiten mit ihren Betriebsmitteln; keine Auswertungsseiten, Bohrbilder oder Modellansichten	Les pages dessinées à la main avec leurs appareils ; ni pages de rapport, ni plans de perçage, ni vues du modèle	Las páginas dibujadas a mano con sus dispositivos; sin páginas de informe, patrones de taladrado ni vistas de modelo
 The pages were changed after the submission; submit the revision again	Die Seiten wurden nach dem Einreichen geändert; reichen Sie die Revision erneut ein	Les pages ont été modifiées après la soumission ; soumettez à nouveau la révision	Las páginas se cambiaron tras el envío; envíe la revisión de nuevo
+The pairs the current passes through name connection point {}, which the definition does not have	Die Paare, durch die der Strom fließt, nennen den Anschlusspunkt {}, den die Definition nicht hat	Les paires que le courant traverse nomment le point de connexion {}, que la définition n'a pas	Los pares que atraviesa la corriente nombran el punto de conexión {}, que la definición no tiene
 The part numbers {} differ only in case	Die Artikelnummern {} unterscheiden sich nur in der Groß-/Kleinschreibung	Les numéros d'article {} ne diffèrent que par la casse	Los números de artículo {} solo difieren en mayúsculas y minúsculas
 The part {} belongs in {}	Der Artikel {} gehört in {}	L'article {} va dans {}	El artículo {} va en {}
 The pattern of a property cannot use the flag x: {}	Das Muster einer Eigenschaft kann das Flag x nicht verwenden: {}	Le modèle d'une propriété ne peut pas utiliser l'indicateur x : {}	El patrón de una propiedad no puede usar el indicador x: {}
@@ -2716,6 +2720,7 @@ Without a bit width the start bit is one of the bits of a byte, 0 to 7, not {}	O
 Word document	Word-Dokument	Document Word	Documento de Word
 Working line	Arbeitsleitung	Conduite de travail	Línea de trabajo
 Workstation	Arbeitsplatz	Poste de travail	Puesto de trabajo
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Jedes Paar von Anschlusspunkten, durch die der Strom fließt, als 1:2 schreiben, die Paare durch Leerzeichen getrennt	Écrivez chaque paire de points de connexion que le courant traverse sous la forme 1:2, les paires séparées par des espaces	Escriba cada par de puntos de conexión por los que pasa la corriente como 1:2, los pares separados por espacios
 Wrong number of values for {}	Falsche Anzahl Werte für {}	Mauvais nombre de valeurs pour {}	Número de valores incorrecto para {}
 X (mm)	X (mm)	X (mm)	X (mm)
 XLPE / EPR (90 °C)	VPE / EPR (90 °C)	PR / EPR (90 °C)	XLPE / EPR (90 °C)
@@ -3203,6 +3208,7 @@ yellow	gelb	jaune	amarillo
 {}: the lightning protection has no earth electrode	{}: der Blitzschutz hat keinen Erder	{} : la protection contre la foudre n'a pas de prise de terre	{}: la protección contra el rayo no tiene electrodo de tierra
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: der Blitzschutz hat keine Wände, an denen er verläuft: das Gebäude hat keine Räume oder Dächer	{} : la protection contre la foudre n'a pas de murs à suivre : le bâtiment n'a ni pièces ni toits	{}: la protección contra el rayo no tiene muros que seguir: el edificio no tiene locales ni tejados
 {}: the module {} of PV array {} has no electrical data	{}: das Modul {} der PV-Anlage {} hat keine elektrischen Daten	{} : le module {} du champ photovoltaïque {} n'a pas de données électriques	{}: el módulo {} del campo fotovoltaico {} no tiene datos eléctricos
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: Die Paare, durch die der Strom fließt, passen nicht zu den Anschlusspunkten seiner Funktionsdefinition, die Berechnungen enden dort	{} : les paires que le courant traverse ne correspondent pas aux points de connexion de sa définition de fonction, les calculs s'arrêtent là	{}: los pares que atraviesa la corriente no corresponden a los puntos de conexión de su definición de función, los cálculos se detienen ahí
 {}: the rated conditional short-circuit current holds with a short-circuit protective device, but none is at or upstream of the incoming terminals	{}: Der bedingte Bemessungskurzschlussstrom gilt mit einer Kurzschlussschutzeinrichtung, aber an und vor den Einspeiseklemmen ist keine	{} : le courant de court-circuit conditionnel assigné suppose un dispositif de protection contre les courts-circuits, mais il n'y en a aucun aux bornes d'arrivée ni en amont	{}: la corriente de cortocircuito condicional asignada requiere un dispositivo de protección contra cortocircuitos, pero no hay ninguno en los bornes de entrada ni aguas arriba
 {}: the station has no port {}	{}: Die Station hat keinen Port {}	{} : la station n'a pas de port {}	{}: la estación no tiene el puerto {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: die Strings der PV-Anlage {} verschalten {} Module, die Anlage hat {}	{} : les chaînes du champ photovoltaïque {} raccordent {} modules, le champ en a {}	{}: los strings del campo fotovoltaico {} conectan {} módulos, el campo tiene {}

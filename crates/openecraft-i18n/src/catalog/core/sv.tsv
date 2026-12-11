@@ -29,6 +29,7 @@ A let line is a variable, not an element	En let-rad är en variabel, inte ett el
 A letter code has the letters A to Z only: {}	En bokstavskod har bara bokstäverna A till Z: {}
 A name expected at the end of the program	Ett namn förväntas i slutet av programmet
 A name expected instead of {}	Ett namn förväntas i stället för {}
+A pair the current passes through joins connection point {} to itself	Ett par som strömmen passerar förbinder anslutningspunkten {} med sig själv
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	Förbindelsedefinitionsp
 Connection definitions	Förbindelsedefinitioner
 Connection list	Förbindelselista
 Connection point descriptions	Beskrivningar av anslutningspunkter
+Connection point {} is in more than one pair the current passes through	Anslutningspunkten {} ingår i mer än ett par som strömmen passerar
 Connection point {} is not on the {} mm grid.	Anslutningspunkt {} ligger inte på {} mm-rutnätet.
 Connection point {} lies on another one.	Anslutningspunkt {} ligger på en annan.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Förbindelsesymbolen på sida {} kopplar sin förbindelse i en slinga: förbindelsens symboler ger den fler ledare än dess apparater behöver
@@ -576,6 +578,11 @@ End sleeve	Ändhylsa
 End treatment	Ändbehandling
 Energy	Energi
 Energy limitation class	Energibegränsningsklass
+Energy meter	Elmätare
+Energy meter (single-line)	Elmätare (enlinje)
+Energy meter 3-phase	Elmätare 3-fas
+Energy meter 3-phase, transformer-operated	Elmätare 3-fas, transformatormätning
+Energy meter, transformer-operated	Elmätare, transformatormätning
 Engineered	Projekterad
 Engineering unit	Teknisk enhet
 Entire project	Hela projektet
@@ -1989,6 +1996,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Sidan {} hör hemma i {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De handritade sidorna med sina apparater; inga rapportsidor, borrmönster eller modellvyer
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
+The pairs the current passes through name connection point {}, which the definition does not have	Paren som strömmen passerar nämner anslutningspunkten {}, som definitionen inte har
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
@@ -2246,6 +2254,7 @@ Within a suite, wall mounted, roof covered	Inom en skåprad, väggmonterad, täc
 Word document	Word-dokument
 Working line	Arbetsledning
 Workstation	Arbetsstation
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Skriv varje par av anslutningspunkter som strömmen går igenom som 1:2, paren åtskilda med blanksteg
 Wrong number of values for {}	Fel antal värden för {}
 XLPE / EPR (90 °C)	PEX / EPR (90 °C)
 Year of construction	Tillverkningsår
@@ -2592,6 +2601,7 @@ yellow	gul
 {}: the lightning protection has no earth electrode	{}: åskskyddet har inget jordtag
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: the module {} of PV array {} has no electrical data	{}: modulen {} i solcellsfält {} har inga elektriska data
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: paren som strömmen passerar passar inte anslutningspunkterna i dess funktionsdefinition, beräkningarna stannar där
 {}: the station has no port {}	{}: stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strängarna i solcellsfält {} kopplar {} moduler, fältet har {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) är större än arbetsområdet för {}

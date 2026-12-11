@@ -602,6 +602,7 @@ Crossed wires	穿过的导线
 Ctrl + click on the text opens it as well	按 Ctrl + 单击文本也可将其打开
 Ctrl+A	Ctrl+A
 Current at maximum power	最大功率点电流
+Current passes through	电流通过
 Current-carrying capacity: {} × IEC 60204-1, table 6	载流量：{} × IEC 60204-1，表 6
 Current: {} A	电流：{} A
 Customer rule sets	客户规则集
@@ -3043,6 +3044,7 @@ inherited	继承
 inherited from region {}	继承自区域 {}
 inherited from structure box {}	继承自结构框 {}
 inherited from the page	继承自页
+inherited from the symbol	继承自符号
 inherited: {}	继承：{}
 kW	kW
 known	已知

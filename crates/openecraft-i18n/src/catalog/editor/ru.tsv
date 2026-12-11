@@ -608,6 +608,7 @@ Crossed wires	Пересекаемые провода
 Ctrl + click on the text opens it as well	Ctrl + щелчок по тексту также открывает его
 Ctrl+A	Ctrl+A
 Current at maximum power	Ток при максимальной мощности
+Current passes through	Ток проходит через
 Current-carrying capacity: {} × IEC 60204-1, table 6	Допустимый ток: {} × IEC 60204-1, таблица 6
 Current: {} A	Ток: {} A
 Customer rule sets	Наборы правил заказчика
@@ -3090,6 +3091,7 @@ inherited	наследуется
 inherited from region {}	унаследовано от области {}
 inherited from structure box {}	унаследовано от рамки структуры {}
 inherited from the page	унаследовано от листа
+inherited from the symbol	наследуется от символа
 inherited: {}	наследуется: {}
 kW	kW
 known	известна

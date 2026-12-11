@@ -29,6 +29,7 @@ A let line is a variable, not an element	Рядок let — це змінна, �
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
 A name expected at the end of the program	У кінці програми очікується ім’я
 A name expected instead of {}	Замість {} очікується ім’я
+A pair the current passes through joins connection point {} to itself	Пара, через яку проходить струм, з'єднує точку підключення {} саму з собою
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	Точка визнач�
 Connection definitions	Визначення з’єднань
 Connection list	Перелік з’єднань
 Connection point descriptions	Описи точок підключення
+Connection point {} is in more than one pair the current passes through	Точка підключення {} входить більш ніж в одну пару, через яку проходить струм
 Connection point {} is not on the {} mm grid.	Точка підключення {} не лежить на сітці {} мм.
 Connection point {} lies on another one.	Точка підключення {} лежить на іншій.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ з'єднання на сторінці {} з'єднує своє з'єднання в петлю: символи з'єднання дають йому більше проводів, ніж потрібно його пристроям
@@ -576,6 +578,11 @@ End sleeve	Кінцева втулка
 End treatment	Обробка кінців
 Energy	Енергія
 Energy limitation class	Клас обмеження енергії
+Energy meter	Лічильник електроенергії
+Energy meter (single-line)	Лічильник електроенергії (однолінійний)
+Energy meter 3-phase	Лічильник електроенергії трифазний
+Energy meter 3-phase, transformer-operated	Лічильник електроенергії трифазний, трансформаторного ввімкнення
+Energy meter, transformer-operated	Лічильник електроенергії, трансформаторного ввімкнення
 Engineered	Спроєктовано
 Engineering unit	Фізична одиниця
 Entire project	Увесь проєкт
@@ -1989,6 +1996,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Сторінка {} має бути в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Сторінки, накреслені вручну, з їхніми пристроями; без сторінок звітів, схем свердління та видів моделі
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
+The pairs the current passes through name connection point {}, which the definition does not have	Пари, через які проходить струм, називають точку підключення {}, якої немає у визначенні
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The part {} belongs in {}	Виріб {} має бути в {}
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
@@ -2246,6 +2254,7 @@ Within a suite, wall mounted, roof covered	Усередині ряду, наст
 Word document	Документ Word
 Working line	Робоча лінія
 Workstation	Робоча станція
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Записуйте кожну пару точок підключення, через які проходить струм, як 1:2, пари через пробіл
 Wrong number of values for {}	Неправильна кількість значень для {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення
@@ -2592,6 +2601,7 @@ yellow	жовтий
 {}: the lightning protection has no earth electrode	{}: у блискавкозахисту немає заземлювача
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: блискавкозахист не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
 {}: the module {} of PV array {} has no electrical data	{}: модуль {} фотоелектричного поля {} не має електричних даних
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: пари, через які проходить струм, не відповідають точкам підключення його визначення функції, розрахунки зупиняються там
 {}: the station has no port {}	{}: станція не має порту {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: ланцюжки фотоелектричного поля {} з'єднують {} модулів, у полі {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) більше за робочу зону {}

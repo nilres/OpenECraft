@@ -608,6 +608,7 @@ Crossed wires	Перетнуті проводи
 Ctrl + click on the text opens it as well	Ctrl + клацання тексту також відкриває його
 Ctrl+A	Ctrl+A
 Current at maximum power	Струм за максимальної потужності
+Current passes through	Струм проходить через
 Current-carrying capacity: {} × IEC 60204-1, table 6	Допустимий струм: {} × IEC 60204-1, таблиця 6
 Current: {} A	Струм: {} A
 Customer rule sets	Набори правил замовників
@@ -3090,6 +3091,7 @@ inherited	успадковується
 inherited from region {}	успадковано від області {}
 inherited from structure box {}	успадковано від рамки структури {}
 inherited from the page	успадковано від сторінки
+inherited from the symbol	успадковується від символу
 inherited: {}	успадковується: {}
 kW	kW
 known	відома

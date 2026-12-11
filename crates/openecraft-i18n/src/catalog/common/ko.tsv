@@ -499,6 +499,7 @@ Page {} of {}	{}/{} 페이지
 Page {}: {}	{} 페이지: {}
 Pages	페이지
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	페이지: 이름 및 범위(예: 1-3, 5, 기본값: 모든 페이지)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	전류가 통과하는 연결 지점 쌍, 예: 1:2 3:4 5:6 N:N' (직접 접속 전력량계), 비워 두면 없음
 Panel layout	패널 레이아웃
 Parameter {} has the wrong type	매개 변수 {}의 형식이 잘못되었습니다
 Part	부품

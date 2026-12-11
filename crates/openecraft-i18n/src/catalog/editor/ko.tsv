@@ -600,6 +600,7 @@ Crossed wires	교차된 전선
 Ctrl + click on the text opens it as well	텍스트를 Ctrl + 클릭해도 열립니다
 Ctrl+A	Ctrl+A
 Current at maximum power	최대 전력 시 전류
+Current passes through	전류 통과
 Current-carrying capacity: {} × IEC 60204-1, table 6	허용 전류: {} × IEC 60204-1, 표 6
 Current: {} A	전류: {} A
 Customer rule sets	고객 규칙 세트
@@ -3040,6 +3041,7 @@ inherited	상속됨
 inherited from region {}	영역 {}에서 상속됨
 inherited from structure box {}	구조 박스 {}에서 상속됨
 inherited from the page	페이지에서 상속됨
+inherited from the symbol	심볼에서 상속됨
 inherited: {}	상속됨: {}
 kW	kW
 known	알려짐

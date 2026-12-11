@@ -609,6 +609,7 @@ Crossed wires	Korsade ledningar
 Ctrl + click on the text opens it as well	Ctrl + klick på texten öppnar den också
 Ctrl+A	Ctrl+A
 Current at maximum power	Ström vid maximal effekt
+Current passes through	Ström går igenom
 Current-carrying capacity: {} × IEC 60204-1, table 6	Strömbelastningsförmåga: {} × IEC 60204-1, tabell 6
 Current: {} A	Ström: {} A
 Customer rule sets	Kundregelverk
@@ -3091,6 +3092,7 @@ inherited	ärvs
 inherited from region {}	ärvt från området {}
 inherited from structure box {}	ärvt från strukturrutan {}
 inherited from the page	ärvt från sidan
+inherited from the symbol	ärvs från symbolen
 inherited: {}	ärvs: {}
 kW	kW
 known	känd
