@@ -1184,6 +1184,8 @@ impl Editor {
     pub fn leave_page(&mut self) {
         self.cancel();
         self.selection.clear();
+        self.snap_found = None;
+        self.snap_held = None;
     }
 
     fn s2w(&self, rect: Rect, s: Pos2) -> P {
@@ -1225,7 +1227,7 @@ impl Editor {
         if self.tool != Tool::Select {
             return None;
         }
-        let tol = (5.0 / self.zoom).max(0.3);
+        let tol = (crate::env::grip_hit() / self.zoom).max(0.3);
         let ends = prj.pages[page_i].wires.iter().filter(|w| self.selection.contains(&w.id)).flat_map(|w| [(w.id, true, w.a), (w.id, false, w.b)]);
         ends.map(|e| (e.2.dist(q), e)).filter(|(d, _)| *d <= tol).min_by(|x, y| x.0.total_cmp(&y.0)).map(|x| x.1)
     }
@@ -1242,7 +1244,7 @@ impl Editor {
 
     /// The grip of the single selected item under `q` (world).
     fn grip_hit(&self, prj: &Project, page_i: usize, q: P) -> Option<(u64, Grip)> {
-        let tol = (5.0 / self.zoom).max(0.3);
+        let tol = (crate::env::grip_hit() / self.zoom).max(0.3);
         let (id, grips) = self.selected_grips(prj, page_i);
         grips.into_iter().map(|(g, at)| (at.dist(q), g)).filter(|(d, _)| *d <= tol).min_by(|x, y| x.0.total_cmp(&y.0)).map(|(_, g)| (id, g))
     }
@@ -1945,9 +1947,10 @@ impl Editor {
                 painter.galley(at, text, pal.selected);
             }
         }
+        let grip = crate::env::grip_size();
         for (g, q) in self.selected_grips(prj, page_i).1 {
             let on = active == Some(g);
-            let r = Rect::from_center_size(self.w2s(rect, q), vec2(7.0, 7.0) * if on { 1.4 } else { 1.0 });
+            let r = Rect::from_center_size(self.w2s(rect, q), vec2(grip, grip) * if on { 1.4 } else { 1.0 });
             painter.rect_filled(r, 0.0, if on { pal.selected } else { pal.canvas });
             painter.rect_stroke(r, 0.0, Stroke::new(1.5, pal.selected), egui::StrokeKind::Inside);
         }
@@ -1956,7 +1959,7 @@ impl Editor {
             for w in prj.pages[page_i].wires.iter().filter(|w| self.selection.contains(&w.id)) {
                 if w.bend.is_some() { painter.circle_stroke(self.w2s(rect, w.point_at(0.5)), 4.0, Stroke::new(1.5, pal.selected)); }
                 for q in [w.a, w.b] {
-                    let r = Rect::from_center_size(self.w2s(rect, q), vec2(7.0, 7.0));
+                    let r = Rect::from_center_size(self.w2s(rect, q), vec2(grip, grip));
                     painter.rect_filled(r, 0.0, pal.canvas);
                     painter.rect_stroke(r, 0.0, Stroke::new(1.5, pal.selected), egui::StrokeKind::Inside);
                 }
