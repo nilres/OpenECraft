@@ -57,6 +57,7 @@ fn plugins(s: &mut Session, a: &Args) -> Result<Value, String> {
                 "checks": names(r.checks.iter().map(|x| x.name.as_str()).collect()),
                 "reports": names(r.reports.iter().map(|x| x.name.as_str()).collect()),
                 "exports": names(r.exporters.iter().map(|x| x.name.as_str()).collect()),
+                "events": r.events.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(),
                 "symbols": r.symbols.iter().map(|s| s.key.as_str()).collect::<Vec<_>>(),
                 "panes": r.panes.iter().map(|p| json!({ "name": p.name, "title": openecraft_api::params::text(&p.title), "help": openecraft_api::params::text(&p.help) })).collect::<Vec<_>>(),
                 "ribbon": r.ribbon.iter().map(|b| json!({ "command": b.command, "title": openecraft_api::params::text(&b.title), "group": openecraft_api::params::text(&b.group) })).collect::<Vec<_>>(),

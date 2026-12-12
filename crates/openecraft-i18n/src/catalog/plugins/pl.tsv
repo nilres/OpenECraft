@@ -858,6 +858,7 @@ Plugin {}: command {} needs no project but may change it; only a command with th
 Plugin {}: the name '{}' is invalid or already taken	Wtyczka {}: nazwa '{}' jest nieprawidłowa lub już zajęta
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Wtyczka {}: przycisk wstążki {} uruchamia polecenie {}, którego wtyczka nie ma
 Plugin {}: the symbol key '{}' must start with user: and be its own	Wtyczka {}: klucz symbolu '{}' musi zaczynać się od user: i być własny
+Plugin {}: unknown event {}	Wtyczka {}: nieznane zdarzenie {}
 Plugin {}: {}	Wtyczka {}: {}
 Plugs and their pins	Wtyki i ich piny
 Points in between: [[x, y], …]	Punkty pośrednie: [[x, y], …]

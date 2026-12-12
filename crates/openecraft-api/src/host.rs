@@ -197,6 +197,22 @@ impl Plugins {
         self.reports().find(|r| r.name == name)
     }
 
+    /// Tells the event handlers of the enabled plugins what changed since `since` (the revision of the last event of
+    /// the front end); nothing when the project is at `since`. Answers the errors of the handlers, one per handler,
+    /// which never take the change back.
+    pub fn project_changed(&self, prj: &Project, history: &History, since: u64) -> Vec<String> {
+        if history.rev == since {
+            return Vec::new();
+        }
+        let event = event_of(&history.changes_since(since), history.rev);
+        self.loaded
+            .iter()
+            .filter(|l| l.enabled)
+            .flat_map(|l| l.registry.events.iter().map(move |h| (&l.info.id, h)))
+            .filter_map(|(id, h)| (h.run)(prj, &event).err().map(|e| tr_fmt!("Plugin {}: {}", id, e)))
+            .collect()
+    }
+
     /// The symbols of the enabled plugins.
     pub fn symbols(&self) -> impl Iterator<Item = &openecraft_core::model::symlib::UserSymbol> {
         self.enabled().flat_map(|r| &r.symbols)
@@ -567,6 +583,23 @@ pub(crate) fn edit_copy<R>(ctx: &mut Ctx, f: impl FnOnce(&mut Project) -> Result
         ctx.apply(op)?;
     }
     Ok(r)
+}
+
+/// The event of the changes `changes`, at `revision`.
+fn event_of(changes: &openecraft_core::changes::ChangeSet, revision: u64) -> crate::ProjectEvent {
+    use openecraft_core::changes::Input;
+    let mut e = crate::ProjectEvent { revision, ..Default::default() };
+    for input in &changes.0 {
+        match input {
+            Input::Page(id) => e.pages.push(*id),
+            Input::Enclosure(id) => e.enclosures.push(*id),
+            Input::Pages => e.areas.push("pages".into()),
+            Input::Layout => e.areas.push("layout".into()),
+            Input::Area(name) => e.areas.push((*name).into()),
+            Input::All => e.everything = true,
+        }
+    }
+    e
 }
 
 #[cfg(test)]

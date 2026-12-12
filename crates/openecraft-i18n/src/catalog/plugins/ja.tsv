@@ -848,6 +848,7 @@ Plugin {}: command {} needs no project but may change it; only a command with th
 Plugin {}: the name '{}' is invalid or already taken	プラグイン {}: 名前「{}」は無効か、すでに使用されています
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	プラグイン {}：リボンのボタン {} はコマンド {} を開始しますが、プラグインにはそのコマンドがありません
 Plugin {}: the symbol key '{}' must start with user: and be its own	プラグイン {}：シンボルキー '{}' は user: で始まり、固有である必要があります
+Plugin {}: unknown event {}	プラグイン {}：不明なイベント {}
 Plugin {}: {}	プラグイン {}: {}
 Plugs and their pins	プラグとそのピン
 Points in between: [[x, y], …]	中間点: [[x, y], …]

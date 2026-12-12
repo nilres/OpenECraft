@@ -66,6 +66,8 @@ struct Description {
     panes: Vec<PaneDesc>,
     /// Data only: user symbols as a project file stores them.
     symbols: Vec<openecraft_core::model::symlib::UserSymbol>,
+    /// The events the plugin is told of with an `event` request: `changed`.
+    events: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -535,6 +537,16 @@ impl Plugin for External {
         }
         for m in desc.device_models {
             reg.device_model(m.model()?);
+        }
+        for e in desc.events {
+            if e != "changed" {
+                return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
+            }
+            let t = self.transport.clone();
+            // The ids of what changed, not the project: an event comes with every change.
+            reg.on_change(e, move |_, ev| {
+                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything })).map(|_| ())
+            });
         }
         for s in desc.symbols {
             reg.symbol(s);

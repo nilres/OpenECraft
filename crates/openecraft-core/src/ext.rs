@@ -377,6 +377,31 @@ pub struct Prompt {
 
 pub type PaneFn = dyn Fn(&Project) -> Result<Table, String> + Send + Sync;
 
+/// What changed in the project since the last event of the front end (docs/architecture/automation.md): sent after
+/// the commit, a batch or several steps as one event, with the ids of what changed and never its values.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ProjectEvent {
+    /// The revision of the project the event brings the plugin to.
+    pub revision: u64,
+    /// Hidden ids of the pages added, removed or edited.
+    pub pages: Vec<u64>,
+    /// Hidden ids of the enclosures of the panel layout added, removed or edited.
+    pub enclosures: Vec<u64>,
+    /// Other parts of the project that changed: `pages` (the list or its order), `layout`, or the name of a field.
+    pub areas: Vec<String>,
+    /// The front end no longer knows what changed (an opened project, a long history): anything may have.
+    pub everything: bool,
+}
+
+pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync;
+
+/// A handler of a plugin called after the project changed: it reads the project and cannot change it.
+#[derive(Clone)]
+pub struct EventHandler {
+    pub name: String,
+    pub run: Arc<EventFn>,
+}
+
 /// A pane of a plugin: a table of the open project that the editor shows in the pane Plugin panes and computes
 /// again after every change; the command line and the MCP server give it with `plugin_pane`.
 #[derive(Clone)]
@@ -420,6 +445,7 @@ pub struct Registry {
     /// Symbols of the plugin: user symbols (key `user:…`) that a project gets in its library when one is placed
     /// (`place_symbol`) or when the editor adds them (Add plugin symbols), so that it draws them without the plugin.
     pub symbols: Vec<crate::model::symlib::UserSymbol>,
+    pub events: Vec<EventHandler>,
 }
 
 impl Registry {
@@ -595,6 +621,12 @@ impl Registry {
         self
     }
 
+    /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
+    pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.events.push(EventHandler { name: name.into(), run: Arc::new(run) });
+        self
+    }
+
     /// A symbol of the plugin; its key starts with `user:`.
     pub fn symbol(&mut self, symbol: crate::model::symlib::UserSymbol) -> &mut Self {
         self.symbols.push(symbol);
@@ -638,7 +670,8 @@ impl Registry {
         let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
         let m = self.device_models.iter().map(|x| ("device_model", x.name.as_str()));
         let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m).chain(v)
+        let h = self.events.iter().map(|x| ("event", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m).chain(v).chain(h)
     }
 }
 

@@ -857,6 +857,7 @@ Plugin {}: command {} needs no project but may change it; only a command with th
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: navnet '{}' er ugyldigt eller allerede i brug
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: båndknappen {} starter kommandoen {}, som pluginet ikke har
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: symbolnøglen '{}' skal begynde med user: og være dens egen
+Plugin {}: unknown event {}	Plugin {}: ukendt hændelse {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
 Points in between: [[x, y], …]	Mellemliggende punkter: [[x, y], …]

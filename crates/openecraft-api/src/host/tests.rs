@@ -898,3 +898,74 @@ fn a_scaled_key_of_a_plugin_symbol_copies_the_symbol_it_scales() {
     p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": key, "x": 40, "y": 40 }))).unwrap();
     assert!(prj.symbols.iter().any(|s| s.key == "user:plugin_lamp") && prj.symbol(&key).is_some());
 }
+
+/// A plugin that records the events it is told of (and fails each with `fail`), with a symbol, a pane and a ribbon
+/// button: the four extension points of roadmap 2.12 in one plugin.
+struct Everything(std::sync::Arc<std::sync::Mutex<Vec<crate::ProjectEvent>>>, bool);
+
+impl Plugin for Everything {
+    fn info(&self) -> Info {
+        Info { id: "everything".into(), name: Text::Borrowed("Everything"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let (seen, fail) = (self.0.clone(), self.1);
+        reg.on_change("record", move |_, e| {
+            seen.lock().unwrap().push(e.clone());
+            if fail { Err("full".into()) } else { Ok(()) }
+        });
+        reg.symbol(openecraft_core::model::symlib::UserSymbol { key: "user:everything_lamp".into(), name: "Lamp".into(), library: "Everything".into(), letter: "P".into(), ..Default::default() });
+        reg.pane("page_count", "Pages", "How many pages", |prj| {
+            let mut t = Table::new(["Pages"]);
+            t.push(vec![prj.pages.len().to_string()], None);
+            Ok(t)
+        });
+        reg.command("count_pages", "Counts the pages", vec![], |prj, _| Ok(json!(prj.pages.len()))).ribbon_button("count_pages", "Count", "Pages");
+        Ok(())
+    }
+}
+
+#[test]
+fn a_plugin_adds_an_event_handler_a_symbol_a_pane_and_a_ribbon_button() {
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Everything(seen.clone(), false), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
+    let (name, id) = (page.name.clone(), page.id);
+    let mut h = History::new(&prj);
+    assert!(p.project_changed(&prj, &h, h.rev).is_empty() && seen.lock().unwrap().is_empty(), "nothing changed, no event");
+    let since = h.rev;
+    // The symbol goes into the project with its placement, and the change is one event naming the page.
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
+    assert!(prj.symbol("user:everything_lamp").is_some());
+    assert!(p.project_changed(&prj, &h, since).is_empty());
+    let events = seen.lock().unwrap().clone();
+    assert_eq!(events.len(), 1);
+    assert!(events[0].revision == h.rev && events[0].pages.contains(&id) && !events[0].everything, "{events:?}");
+    // The pane and the ribbon button.
+    let t = (p.pane("page_count").unwrap().run)(&prj).unwrap();
+    assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
+    assert_eq!(p.list().iter().find(|l| l.info.id == "everything").unwrap().registry.ribbon[0].command, "count_pages");
+    // A disabled plugin is told nothing.
+    p.set_enabled("everything", false);
+    h.undo(&mut prj);
+    assert!(p.project_changed(&prj, &h, since + 1).is_empty());
+    assert_eq!(seen.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn an_error_of_an_event_handler_names_the_plugin_and_keeps_the_change() {
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Everything(seen, true), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let name = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let since = h.rev;
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
+    let after = prj.clone();
+    let errors = p.project_changed(&prj, &h, since);
+    assert!(errors.len() == 1 && errors[0].contains("everything") && errors[0].contains("full"), "{errors:?}");
+    assert!(prj == after && h.can_undo(), "the change stays");
+}

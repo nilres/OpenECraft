@@ -857,6 +857,7 @@ Plugin {}: command {} needs no project but may change it; only a command with th
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: il nome '{}' non è valido o è già in uso
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: il pulsante della barra multifunzione {} avvia il comando {}, che il plugin non ha
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: la chiave del simbolo '{}' deve iniziare con user: ed essere propria
+Plugin {}: unknown event {}	Plugin {}: evento sconosciuto {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Connettori e relativi pin
 Points in between: [[x, y], …]	Punti intermedi: [[x, y], …]

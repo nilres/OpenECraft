@@ -701,3 +701,29 @@ fn symbols_are_read_from_describe() {
     let s: Vec<_> = p.symbols().collect();
     assert_eq!((s.len(), s[0].key.as_str(), s[0].library.as_str()), (1, "user:ext_lamp", "Ext"));
 }
+
+#[test]
+fn events_are_sent_with_the_ids_of_what_changed_and_without_the_project() {
+    let info = Info { id: "events".into(), name: Text::Owned("Events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let sent = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let plugin = External::new(info.clone(), Arc::new(move |req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "events": ["changed"] })),
+        Some("event") => {
+            log.lock().unwrap().push(req.clone());
+            Ok(json!({}))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("events".into())).unwrap();
+    let handler = &p.list()[0].registry.events[0];
+    let event = crate::ProjectEvent { revision: 3, pages: vec![7], areas: vec!["layout".into()], ..Default::default() };
+    (handler.run)(&openecraft_core::sample::demo_project(), &event).unwrap();
+    let req = sent.lock().unwrap()[0].clone();
+    assert_eq!((req["event"].clone(), req["revision"].clone(), req["pages"].clone(), req["areas"].clone()), (json!("changed"), json!(3), json!([7]), json!(["layout"])));
+    assert!(req.get("project").is_none());
+    // An event the host does not know refuses the plugin.
+    let unknown = External::new(info, Arc::new(|_: &Value| Ok(json!({ "events": ["saved"] }))));
+    assert!(Plugins::default().add(&unknown, Origin::External("events".into())).unwrap_err().contains("saved"));
+}

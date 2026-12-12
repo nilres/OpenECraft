@@ -59,6 +59,8 @@ pub struct Session {
     /// first write writes every file).
     rows_checked: bool,
     history: Option<History>,
+    /// The revision the event handlers of the plugins were last told of.
+    event_rev: u64,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
     queries: QueryDb,
     /// The file the project was read from when opening converted it from an older format:
@@ -108,6 +110,7 @@ impl Session {
             saved: None,
             rows_checked: false,
             history: None,
+            event_rev: 0,
             queries: QueryDb::default(),
             older: None,
             changed: Vec::new(),
@@ -233,6 +236,8 @@ impl Session {
             }
             None => self.history = Some(History::new(&prj)),
         }
+        // Another project is no change of it: its plugins are told of what changes from here.
+        self.event_rev = self.history.as_ref().map_or(0, |h| h.rev);
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
         self.archive = None;
@@ -643,6 +648,11 @@ impl Session {
     /// ([`Session::edit_typed`], [`Session::run_command`]), so there is nothing left to record.
     pub fn commit(&mut self) {
         self.write_folder();
+        if let (Some(h), Some(prj)) = (&self.history, &self.project) {
+            let errors = self.plugins.project_changed(prj, h, self.event_rev);
+            self.event_rev = h.rev;
+            self.warnings.extend(errors);
+        }
     }
 
     pub fn can_undo(&self) -> bool {

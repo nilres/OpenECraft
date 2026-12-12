@@ -1344,6 +1344,7 @@ Plugin {}: command {} needs no project but may change it; only a command with th
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: der Name '{}' ist ungültig oder schon vergeben	Plugin {} : le nom '{}' est invalide ou déjà pris	Plugin {}: el nombre '{}' no es válido o ya está ocupado
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: Die Menüband-Schaltfläche {} startet den Befehl {}, den das Plugin nicht hat	Plugin {} : le bouton du ruban {} lance la commande {}, que le plugin n'a pas	Plugin {}: el botón de la cinta de opciones {} inicia el comando {}, que el plugin no tiene
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: der Symbolschlüssel '{}' muss mit user: beginnen und eigen sein	Plugin {} : la clé de symbole '{}' doit commencer par user: et lui être propre	Plugin {}: la clave de símbolo '{}' debe empezar por user: y ser propia
+Plugin {}: unknown event {}	Plugin {}: unbekanntes Ereignis {}	Plugin {} : événement inconnu {}	Plugin {}: evento desconocido {}
 Plugin {}: {}	Plugin {}: {}	Plugin {} : {}	Plugin {}: {}
 Plugs and their pins	Stecker und ihre Kontakte	Connecteurs et leurs broches	Conectores y sus pines
 Points in between: [[x, y], …]	Zwischenpunkte: [[x, y], …]	Points intermédiaires : [[x, y], …]	Puntos intermedios: [[x, y], …]

@@ -848,6 +848,7 @@ Plugin {}: command {} needs no project but may change it; only a command with th
 Plugin {}: the name '{}' is invalid or already taken	插件 {}：名称 '{}' 无效或已被占用
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	插件 {}：功能区按钮 {} 启动命令 {}，但该插件没有此命令
 Plugin {}: the symbol key '{}' must start with user: and be its own	插件 {}：符号键 '{}' 必须以 user: 开头且不能重复
+Plugin {}: unknown event {}	插件 {}：未知的通知 {}
 Plugin {}: {}	插件 {}：{}
 Plugs and their pins	插头及其插针
 Points in between: [[x, y], …]	中间点：[[x, y], …]

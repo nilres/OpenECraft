@@ -848,6 +848,7 @@ Plugin {}: command {} needs no project but may change it; only a command with th
 Plugin {}: the name '{}' is invalid or already taken	플러그인 {}: 이름 '{}'이(가) 잘못되었거나 이미 사용 중입니다
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	플러그인 {}: 리본 버튼 {}이(가) 명령 {}을(를) 시작하지만 플러그인에 그 명령이 없습니다
 Plugin {}: the symbol key '{}' must start with user: and be its own	플러그인 {}: 심볼 키 '{}'은(는) user:로 시작하고 고유해야 합니다
+Plugin {}: unknown event {}	플러그인 {}: 알 수 없는 알림 {}
 Plugin {}: {}	플러그인 {}: {}
 Plugs and their pins	플러그 및 해당 핀
 Points in between: [[x, y], …]	중간 점: [[x, y], …]
