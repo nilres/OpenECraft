@@ -906,7 +906,6 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Um�
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Hodnoty zástupných symbolů KEY=hodnota; KEY2=hodnota (může používat {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Zasune kartu PLC (modul V/V) do stanice: nosný rám, slot, počáteční adresy a popis zařízení; přeadresuje její body
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Umístí most, kde se stýkají čtyři vodiče: spojení přichází z jedné strany a jde ke třem ostatním, nejprve k protilehlé, pak k levé / horní, pak k pravé / dolní
-Places a connection definition point on a wire; the connection takes its number, colour and cross-section	Umístí bod definice spojení na vodič; spojení převezme jeho číslo, barvu a průřez
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Umístí roh: stýkají se tam dva vodiče v pravém úhlu a připojovací body naproti jeho ramenům se k němu připojí
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Umístí směrovaný T-kus, kde se stýkají tři vodiče: určuje přístroj, od něhož vycházejí dva vodiče spojení (zdroj), a pořadí jejich cílů namísto pořadí ve schématu
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Umístí směrované křížení, kde se kříží dva vodiče: spojí je a každý konec jeho čáry je zapojen nejprve rovně a pak k jednomu rameni napříč
@@ -1301,8 +1300,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Pozemek nemá meteorologický rok (set_weather)
 The plugin program did not answer within {} s and was stopped	Program pluginu neodpověděl do {} s a byl ukončen
 The plugin program failed: {}	Program pluginu selhal: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Body její osy v půdorysu místnosti (x, z v mm), od začátku k východu; bez zadání: od středu místnosti k jejím dveřím
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)

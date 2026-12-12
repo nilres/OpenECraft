@@ -2905,6 +2905,7 @@ added	hinzugefügt	ajouté	añadido
 and {} more parts	und {} weitere Artikel	et {} autres articles	y {} artículos más
 and {} more task areas	und {} weitere Bereiche der Sehaufgabe	et {} autres zones de travail	y {} áreas de tarea más
 auto: {} (cable {})	auto: {} (Kabel {})	auto : {} (câble {})	auto: {} (cable {})
+auto: {} (connection class {})	auto: {} (Verbindungsklasse {})	auto : {} (classe de liaison {})	auto: {} (clase de conexión {})
 auto: {} (potential {})	auto: {} (Potenzial {})	auto : {} (potentiel {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (Projektvorgabe)	auto : {} (valeur par défaut du projet)	auto: {} (valor predeterminado del proyecto)
 back-up {}	Back-up {}	protection d'accompagnement {}	respaldo {}

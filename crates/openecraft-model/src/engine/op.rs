@@ -193,6 +193,7 @@ project_fields!(
     wire_numbering: WireNumbering,
     potentials: Vec<potentials::PotentialDef>,
     wire_defaults: potentials::WireDefaults,
+    connection_classes: Vec<potentials::ConnectionClass>,
     wire_colors: bool,
     wire_settings: WireSettings,
     strips: ByDevice<StripData>,

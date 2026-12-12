@@ -1,0 +1,145 @@
+//! Connection classes window: classes with wire colour, cross-section and wire type that
+//! wires refer to by name (Control 24 V, Safety …), the number of wires of each. Wires of a
+//! class take its values unless set on the wire; the class never joins their nets.
+
+use openecraft_ui::icons::{self, Icon};
+use openecraft_i18n::{tr, tr_fmt};
+use crate::session::Session;
+use super::{edit_copy, keep_refusal, show_refusal, stale_list};
+use super::potentials_ui::color_field;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::potentials::ConnectionClass;
+use egui::RichText;
+use std::collections::HashMap;
+
+/// Where the pane keeps the reason of a refused click.
+pub const ERROR_KEY: &str = "connection_classes_error";
+
+/// A click of the pane that changes the list or the wires: one undo step each.
+pub enum Step {
+    /// A new class, named after the number of the classes.
+    Add,
+    /// Renames the class of the row (and its wires) from the first name to the second; refused when the row holds
+    /// another name now or the new name is empty or taken.
+    Rename(usize, String, String),
+    /// Removes the class of the row; its wires and connection definition points lose it. Refused when the row holds
+    /// another name now.
+    Remove(usize, String),
+}
+
+/// Draws the pane. The fields besides the name edit a copy that becomes an edit of the session while it is typed (one
+/// undo step when the typing ends); a name is taken when its field is left, with the wires of the class, as a step of
+/// its own like the clicks that change the list. A refused one shows its reason on top of the pane.
+pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) {
+    show_refusal(ui, ERROR_KEY);
+    let mut wires: HashMap<&str, usize> = HashMap::new();
+    for w in session.prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.class.is_empty()) {
+        *wires.entry(w.class.as_str()).or_default() += 1;
+    }
+    let mut steps = Vec::new();
+    let mut classes = session.prj.connection_classes.clone();
+    ui.horizontal_wrapped(|ui| {
+        if icons::text_button(ui, Icon::Plus, tr("New connection class")).clicked() {
+            steps.push(Step::Add);
+        }
+    });
+    ui.weak(tr("Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them."));
+    ui.separator();
+    egui::ScrollArea::both().auto_shrink([false, true]).show(ui, |ui| {
+        egui::Grid::new("connection_classes").striped(true).num_columns(7).spacing([10.0, 4.0]).show(ui, |ui| {
+            for h in [tr("Class"), tr("Colour"), tr("Cross-section"), tr("Wire type"), tr("Description"), tr("Wires"), ""] {
+                ui.label(RichText::new(h).strong());
+            }
+            ui.end_row();
+            for (i, c) in classes.iter_mut().enumerate() {
+                if let Some(name) = name_field(ui, i, &c.name) {
+                    steps.push(Step::Rename(i, c.name.clone(), name));
+                }
+                ui.horizontal(|ui| color_field(ui, &mut c.color, "", "", 60.0));
+                ui.add(egui::TextEdit::singleline(&mut c.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
+                ui.add(egui::TextEdit::singleline(&mut c.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
+                ui.add(egui::TextEdit::singleline(&mut c.description).desired_width(180.0));
+                ui.label(wires.get(c.name.as_str()).copied().unwrap_or(0).to_string());
+                if icons::button(ui, Icon::Delete, tr("Delete")).on_hover_text(tr("Its wires take their values from the potential or the project default again")).clicked() {
+                    steps.push(Step::Remove(i, c.name.clone()));
+                }
+                ui.end_row();
+            }
+        });
+    });
+    let writes = session.prj.writes();
+    let mut error = open_classes(session, classes).err();
+    let acted = !steps.is_empty() || session.prj.writes() != writes;
+    for step in steps {
+        if let Err(e) = classes_step(session, step) {
+            error = Some(e);
+        }
+    }
+    keep_refusal(ui.ctx(), ERROR_KEY, error, acted);
+}
+
+/// The name field of row `i`: typed into a text of its own, the new name when the field is left changed.
+fn name_field(ui: &mut egui::Ui, i: usize, name: &str) -> Option<String> {
+    let id = ui.scope_id().with(("connection_class_name", i));
+    let mut text = ui.data(|d| d.get_temp::<String>(id)).unwrap_or_else(|| name.to_string());
+    let r = ui.add(egui::TextEdit::singleline(&mut text).desired_width(110.0));
+    if r.has_focus() {
+        ui.data_mut(|d| d.insert_temp(id, text.clone()));
+    } else {
+        ui.data_mut(|d| d.remove_temp::<String>(id));
+    }
+    (r.lost_focus() && text.trim() != name).then(|| text.trim().to_string())
+}
+
+/// The classes `after` instead of the project's, the names left as they are, as an edit that stays open while the
+/// user types: one undo step at the commit after the gesture.
+pub fn open_classes(session: &mut Session, mut after: Vec<ConnectionClass>) -> Result<(), String> {
+    let prj = &session.prj;
+    for (a, b) in after.iter_mut().zip(&prj.connection_classes) {
+        a.name.clone_from(&b.name);
+    }
+    if after == prj.connection_classes {
+        return Ok(());
+    }
+    let op = TypedOp::set_field(FieldValue::connection_classes(prj.connection_classes.clone()), FieldValue::connection_classes(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// Runs the click `step` as one undo step (an edit still open is committed first); a refused one changes nothing.
+pub fn classes_step(session: &mut Session, step: Step) -> Result<(), String> {
+    edit_copy(session, "edit_connection_classes", |prj| {
+        match step {
+            Step::Add => {
+                let mut n = prj.connection_classes.len() + 1;
+                while prj.connection_class(&tr_fmt!("Class {}", n)).is_some() {
+                    n += 1;
+                }
+                prj.connection_classes.push(ConnectionClass { name: tr_fmt!("Class {}", n), ..Default::default() });
+            }
+            Step::Rename(i, name, new) => {
+                if prj.connection_classes.get(i).is_none_or(|c| c.name != name) {
+                    return Err(stale_list().to_string());
+                }
+                if new.is_empty() {
+                    return Err(tr("A connection class needs a name").to_string());
+                }
+                if prj.connection_class(&new).is_some() {
+                    return Err(tr_fmt!("Connection class {} already exists", new));
+                }
+                prj.connection_classes[i].name.clone_from(&new);
+                prj.rename_class_references(&name, &new);
+            }
+            Step::Remove(i, name) => {
+                if prj.connection_classes.get(i).is_none_or(|c| c.name != name) {
+                    return Err(stale_list().to_string());
+                }
+                prj.connection_classes.remove(i);
+                prj.rename_class_references(&name, "");
+            }
+        }
+        Ok(())
+    })
+}
+
+#[cfg(test)]
+mod tests;

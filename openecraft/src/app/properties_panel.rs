@@ -200,15 +200,17 @@ impl App {
                 let first = self.session.prj.pages[pi].wires.iter().find(|w| w.id == wires[0]).cloned().unwrap_or_default();
                 let (mut color, mut cs) = (first.color.clone(), first.cross_section.clone());
                 let mut wire_type = first.wire_type.clone();
+                let mut class = first.class.clone();
                 let auto = potentials::props_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, first.id);
                 egui::Grid::new("wprops").num_columns(2).show(ui, |ui| {
                     potentials_ui::wire_fields(ui, &mut color, &mut cs, &auto);
                     ui.label(tr("Wire type"));
                     ui.text_edit_singleline(&mut wire_type);
                     ui.end_row();
+                    potentials_ui::class_field(ui, &mut class, &self.session.prj.connection_classes);
                 });
-                if color != first.color || cs != first.cross_section || wire_type != first.wire_type {
-                    out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section: cs, wire_type });
+                if color != first.color || cs != first.cross_section || wire_type != first.wire_type || class != first.class {
+                    out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section: cs, wire_type, class });
                 }
                 let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
                 let mut assign = None;
@@ -373,6 +375,7 @@ impl App {
                 ui.label(tr("Wire type"));
                 ui.text_edit_singleline(&mut w.wire_type);
                 ui.end_row();
+                potentials_ui::class_field(ui, &mut w.class, &self.session.prj.connection_classes);
                 ui.label(tr("From"));
                 ui.label(format!("{:.0} / {:.0}", w.a.x, w.a.y));
                 ui.end_row();

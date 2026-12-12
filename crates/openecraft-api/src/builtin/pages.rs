@@ -350,6 +350,7 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
                 "number": w.number,
                 "color": w.color,
                 "cross_section": w.cross_section,
+                "class": w.class,
                 "cable": w.cable,
                 "core": w.core,
                 "bezier_offsets": w.bend.map(|b| b.map(xy)),

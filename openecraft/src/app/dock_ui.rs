@@ -266,6 +266,7 @@ impl App {
                     self.show_reports = true;
                 }
             }
+            T::ConnectionClasses => openecraft_panes::app::connection_classes_ui::connection_classes_pane(&mut self.session, ui),
             T::TerminalStrips => self.strips_pane(ui),
             T::Plugs => {
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);
