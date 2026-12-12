@@ -468,7 +468,10 @@ impl App {
 
     /// The part selection and the small dialogs of the tools (they stay windows).
     pub(super) fn parts_management_and_part_selection_window(&mut self, ctx: &egui::Context) {
-        self.parts_ui.selector(ctx, &self.parts_db, self.session.prj.legacy_mut());
+        // Closed, the selection changes nothing: the project is not handed out (a drag on the page keeps its copy).
+        if self.parts_ui.selector_open() {
+            self.parts_ui.selector(ctx, &self.parts_db, self.session.prj.legacy_mut());
+        }
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
         self.format_window(ctx);

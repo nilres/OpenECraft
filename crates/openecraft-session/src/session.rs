@@ -29,6 +29,14 @@ pub struct Prj {
     project: Project,
     writes: u64,
     legacy_writes: u64,
+    generation: u64,
+}
+
+/// The last [`Prj::generation`] given out: every state of every open project has its own.
+static GENERATION: AtomicU64 = AtomicU64::new(0);
+
+fn next_generation() -> u64 {
+    GENERATION.fetch_add(1, Ordering::Relaxed) + 1
 }
 
 impl std::ops::Deref for Prj {
@@ -54,6 +62,7 @@ impl Prj {
     /// Writes to the project without naming the change: it is found by comparison at the
     /// next [`Session::commit`]. The conventions test counts the calls (`legacy_writes.txt`).
     pub fn legacy_mut(&mut self) -> &mut Project {
+        self.changed();
         self.writes += 1;
         self.legacy_writes += 1;
         &mut self.project
@@ -65,9 +74,38 @@ impl Prj {
         self.legacy_writes
     }
 
+    /// A number that changes with every change of the project, by any route (edits, undo, redo, the
+    /// states of a server, another project): a view that keeps a copy of the project between frames
+    /// knows by it that the copy is still the project.
+    pub fn generation(&self) -> u64 {
+        self.generation
+    }
+
+    fn changed(&mut self) {
+        self.generation = next_generation();
+    }
+
     /// How many times the project was handed out for writing ([`Prj::legacy_mut`], typed ops).
     pub fn writes(&self) -> u64 {
         self.writes
+    }
+}
+
+/// The copy of the project a view drawn every frame keeps while a gesture goes on
+/// (`engine::CopyOnWrite::with_copy`), so that a frame of a drag copies nothing: it is given back only
+/// while the project has not changed since ([`Prj::generation`]).
+#[derive(Default)]
+pub struct HeldCopy(Option<(u64, Box<Project>)>);
+
+impl HeldCopy {
+    /// The copy kept, if `prj` is still the project it is a copy of.
+    pub fn take(&mut self, prj: &Prj) -> Option<Box<Project>> {
+        self.0.take().filter(|(generation, _)| *generation == prj.generation()).map(|(_, copy)| copy)
+    }
+
+    /// Keeps `copy`, equal to `prj` now (its ops applied), for the next frame.
+    pub fn keep(&mut self, prj: &Prj, copy: Option<Box<Project>>) {
+        self.0 = copy.map(|copy| (prj.generation(), copy));
     }
 }
 
@@ -315,7 +353,7 @@ impl Session {
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
-            prj: Prj { project: prj, writes: 0, legacy_writes: 0 },
+            prj: Prj { project: prj, writes: 0, legacy_writes: 0, generation: next_generation() },
             page,
             history,
             open: Vec::new(),
@@ -382,7 +420,8 @@ impl Session {
     /// `tracked`: the files of a split project as it was read (none: they are looked
     /// at now).
     pub fn replace(&mut self, prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
-        self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1 };
+        // The write of the normalisation gives the new project its generation.
+        self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1, generation: 0 };
         self.prj.legacy_mut().normalize();
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = read.or_else(|| track(file_name.as_deref()));
@@ -516,6 +555,7 @@ impl Session {
     /// must not take back the changes of others. The result counts as saved.
     pub fn take_over(&mut self, from: &Project, names: &std::collections::BTreeSet<String>, tracked: Tracked) {
         self.open.clear();
+        self.prj.changed();
         self.history.rebase(&mut self.prj.project, |p| openecraft_core::storage::take_over(p, from, names));
         self.tracked = Some(tracked);
         self.page = self.page.min(self.prj.pages.len().saturating_sub(1));
@@ -527,6 +567,7 @@ impl Session {
     /// logged as one `Op::Rebase`), the route the server's newer states take. It is no undo step of its
     /// own, so undo never brings back an edit the server refused. An edit still open stays open.
     pub fn sync(&mut self, f: impl Fn(&Project) -> Project) {
+        self.prj.changed();
         self.history.rebase(&mut self.prj.project, f);
         self.clamp_page();
     }
@@ -616,6 +657,7 @@ impl Session {
         let committed = self.history.committed();
         if (committed.client, &committed.clients) != (self.prj.client, &self.prj.clients) {
             let copy = self.prj.working_copy();
+            self.prj.changed();
             self.history.rebase(&mut self.prj.project, |p| {
                 let mut p = p.clone();
                 p.go_on_as(&copy);
@@ -761,9 +803,19 @@ impl Session {
     /// taken back.
     pub fn apply_ops(&mut self, ops: Vec<Op>) -> Result<(), EngineError> {
         self.prj.writes += ops.len() as u64;
+        self.prj.changed();
         self.prj.project.apply_step(&ops)?;
         ops.into_iter().for_each(|op| self.open_op(op));
         Ok(())
+    }
+
+    /// [`Session::apply_ops`] for typed ops, such as what a view drawn in a frame wrote
+    /// (`engine::CopyOnWrite::ops`); no ops write nothing.
+    pub fn apply_typed(&mut self, ops: Vec<TypedOp>) -> Result<(), EngineError> {
+        if ops.is_empty() {
+            return Ok(());
+        }
+        self.apply_ops(ops.into_iter().map(Op::Typed).collect())
     }
 
     /// Like [`Session::apply_ops`], committed at once as one undo step named `command`.
@@ -858,6 +910,7 @@ impl Session {
         self.commit(true);
         // Nothing written beyond the last commit: the step compares the pages its ops name, not the project.
         self.history.set_known(self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy);
+        self.prj.changed();
         let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);
         self.history.set_known(false);
         let (value, kept) = ran?;
@@ -914,6 +967,7 @@ impl Session {
             // The fixups change the fields beside the pages when the ops name their pages: that is no write that names nothing.
             self.prj.writes += 1;
             self.prj.legacy_writes += u64::from(named.is_none());
+            self.prj.changed();
             let (prj, pages) = (&mut self.prj.project, named.as_deref());
             prj.sync_device_ids();
             // Library items added, removed or renamed get and keep their ids; ops that name pages only touch none.
@@ -929,6 +983,7 @@ impl Session {
         };
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command) {
             self.open.clear();
+            self.prj.changed();
             self.history.drop_uncommitted(&mut self.prj.project);
             self.committed_writes = self.prj.writes();
             self.committed_legacy = self.prj.legacy_writes();
@@ -1307,6 +1362,7 @@ impl Session {
             let clean = self.prj == *self.history.committed();
             // A write is counted only for pages added or removed: one that changes nothing would hold back
             // the checks in a worker until a commit ([`Session::check_request`]).
+            self.prj.changed();
             if openecraft_core::report_blocks::follow(&mut self.prj.project, &self.analysis) > 0 {
                 self.prj.legacy_mut();
                 if clean {
@@ -1756,10 +1812,12 @@ impl Session {
     pub fn undo(&mut self) {
         if !self.open.is_empty() && !self.history.can_undo() {
             self.open.clear();
+            self.prj.changed();
             self.history.drop_uncommitted(&mut self.prj.project);
         } else {
             self.open.clear();
             // The history applies the step: not a write to compare at the next commit.
+            self.prj.changed();
             self.refused.extend(self.history.undo(&mut self.prj.project));
         }
         self.clamp_page();
@@ -1768,6 +1826,7 @@ impl Session {
     /// Applies the step taken back last again; the current page stays inside the project as in [`Self::undo`].
     pub fn redo(&mut self) {
         self.open.clear();
+        self.prj.changed();
         self.refused.extend(self.history.redo(&mut self.prj.project));
         self.clamp_page();
     }
