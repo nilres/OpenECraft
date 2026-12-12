@@ -691,10 +691,9 @@ Moves one end of a wire: it leaves what it is connected to and connects to what 
 Moves or turns an observer of a room, or changes its name or the height of its eyes	Siirtää tai kääntää tilan tarkkailijaa tai muuttaa sen nimeä tai silmien korkeutta
 Moves symbols, wires and texts; connected wire ends follow	Siirtää symboleja, johtoja ja tekstejä; liitettyjen johtojen päät seuraavat
 Moves the page before this page of its section (or of the section given)	Siirtää sivun osionsa (tai annetun osion) tämän sivun eteen
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	Siirtää osion yläosionsa (tai annetun) tämän osion eteen; numerot jatkuvat järjestyksessä
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Siirtää osion yläosionsa (tai annetun) tämän osion eteen; osio säilyttää numeronsa, ellei numero ole siellä jo käytössä (numeroi uudelleen komennolla renumber_pages sections)
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Siirtää, kääntää tai muuttaa tilan kalusteen kokoa, nostaa sen irti lattiasta (hylly seinällä) tai muuttaa sen nimeä tai heijastuskerrointa
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Siirtää, kääntää tai muuttaa tilan tehtäväalueen kokoa tai muuttaa sen nimeä, korkeutta, käyttötarkoitusta tai saavutettavia arvoja
-Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Siirtää osion yläosionsa (tai annetun) tämän osion eteen; osio säilyttää numeronsa, ellei numero ole siellä jo käytössä (numeroi uudelleen komennolla renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Johtosarjan naulalautaesitys: haarat yhteisestä solmusta liittimiin pituuksineen, suuntineen, nipun halkaisijoineen ja nastoineen sekä piirustuksen mittakaava
 Name (default E1, E2, …)	Nimi (oletus E1, E2, …)
 Name (default F1, F2, …)	Nimi (oletus F1, F2, …)
