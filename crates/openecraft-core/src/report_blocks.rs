@@ -377,7 +377,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
 /// the tag as the page shows it (when no other device is shown the same).
 pub fn tag_pages(prj: &Project, parts: Option<crate::model::TagParts>) -> std::collections::BTreeMap<String, usize> {
     let mut out = std::collections::BTreeMap::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
             out.entry(s.tag.clone()).or_insert(pi);
         }

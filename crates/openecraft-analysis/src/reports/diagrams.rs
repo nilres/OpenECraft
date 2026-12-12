@@ -125,7 +125,7 @@ pub(super) fn phases_by_net(prj: &Project, nl: &openecraft_core::netlist::Netlis
     let turned = openecraft_core::sizing::fed_at_even(prj, nl);
     for f in openecraft_core::electrical::feeds(prj, nl) {
         let phases: Vec<&String> = f.phases.iter().collect();
-        for s in prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == f.device) {
+        for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == f.device) {
             for pin in 0..s.pins.len() {
                 let load = openecraft_core::sizing::on_line_side(s, pin, &turned) == Some(false);
                 let Some(d) = openecraft_core::sizing::designation_number(s, pin).filter(|d| *d > 0 && load) else { continue };
@@ -194,7 +194,7 @@ pub(super) fn pin_connections(prj: &Project, conns: &[Connection]) -> Table {
 pub(super) fn device_connections(prj: &Project, idx: &Index, conns: &[Connection]) -> Table {
     let mut t = columns(&[(tr_const!("Device"), 0.8), (tr_const!("Connection point"), 0.8), (tr_const!("Function"), 1.2)]);
     for tag in idx.sorted_tags() {
-        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| &s.tag == tag) {
                 let Some(def) = prj.symbol(&s.sym) else { continue };
                 if matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Overview | Func::Potential | Func::Interruption) {

@@ -806,7 +806,7 @@ fn behind(prj: &Project, nl: &Netlist, c: &electrical::Circuit) -> (Vec<String>,
         }
         nets.insert(n);
         for pr in &net.pins {
-            let Some(pg) = prj.pages.get(pr.page).filter(|pg| pg.kind == PageKind::Schematic) else { continue };
+            let Some(pg) = prj.pages.get(pr.page).filter(|pg| prj.analysed(pg)) else { continue };
             let Some(s) = pg.symbols.get(pr.sym) else { continue };
             if s.tag.is_empty() || s.tag == c.device {
                 continue;
@@ -845,7 +845,7 @@ fn device_kind(prj: &Project, tag: &str) -> Option<(Kind, Option<String>)> {
     let kinds: Vec<Kind> = prj
         .pages
         .iter()
-        .filter(|pg| pg.kind == PageKind::Schematic)
+        .filter(|pg| prj.analysed(pg))
         .flat_map(|pg| pg.symbols.iter())
         .filter(|s| s.tag == tag)
         .filter_map(|s| match (s.sym.as_str(), crate::parts::kind_of_symbol(&s.sym)) {
