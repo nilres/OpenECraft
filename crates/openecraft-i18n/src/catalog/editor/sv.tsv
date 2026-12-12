@@ -173,6 +173,7 @@ Align	Justera
 Aligned	Justerad
 Alignment	Justering
 All	Alla
+All bodies	Alla kroppar
 All connections take the values of their connection definition points	Alla förbindelser får värdena från sina förbindelsedefinitionspunkter
 All devices are numbered already.	Alla apparater är redan numrerade.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alla apparater mellan de här höjderna (11.2.1); 0 … 0 stänger av kontrollen
@@ -486,6 +487,7 @@ Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
 Closes the project, asking to save unsaved changes, and shows the start page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Grov
 Codes of the classes	Klassernas koder
 Codes of the structure management	Strukturhanteringens koder
 Collaboration	Samarbete
@@ -970,6 +972,7 @@ Find and replace in the whole project	Sök och ersätt i hela projektet
 Find results	Sökresultat
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Söker Vault-objekten för projektartiklarna via objektnummer eller egenskapen Part Number och visar ändringarna av artikel-ID, revision och livscykelstatus för granskning
 Find…	Sök…
+Fine	Fin
 Finish a wire, polyline, polygon or wall	Avsluta en ledning, polylinje, polygon eller vägg
 Finish or cancel the drawing, then back to selecting	Avsluta eller avbryt ritandet, sedan tillbaka till markering
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Avslutade ändringar i ett projekt som öppnats från projektservern sparas dit av sig själva; pågående inmatning sparas när den är avslutad. Lås behålls. Spara (Ctrl+S) sparar fortfarande direkt.
@@ -1167,6 +1170,7 @@ Import favorites…	Importera favoriter…
 Import into the parts database	Importera till artikeldatabasen
 Import library…	Importera bibliotek…
 Import macros…	Importera makron…
+Import of 3D data	Import av 3D-data
 Import page templates…	Importera sidmallar…
 Import parts (CSV / JSON)…	Importera artiklar (CSV / JSON)…
 Import parts…	Importera artiklar…
@@ -1638,6 +1642,7 @@ No voltage: no source reaches this wire	Ingen spänning: ingen källa når den h
 Node	Nod
 None – draw it with the redline / greenline tools of the toolbar.	Inga – rita dem med redline- / greenline-verktygen i verktygsfältet.
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
+Normal	Normal
 Not a page template file: {}	Inte en sidmallsfil: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Ingen punkt: skriv x y, @dx dy, @längd<vinkel eller !x y
 Not a symbol library: {}	Inte ett symbolbibliotek: {}
@@ -1699,6 +1704,7 @@ Only messages of the current page	Endast meddelanden för den aktuella sidan
 Only on pages of these types (none ticked: on all)	Endast på sidor av dessa typer (ingen markerad: på alla)
 Only parts whose function template provides the device's main function	Endast artiklar vars funktionsmall tillhandahåller apparatens huvudfunktion
 Only rows that pass all filters are shown	Endast rader som klarar alla filter visas
+Only the largest body	Endast den största kroppen
 Only when filled	Endast om ifylld
 Open a specific project	Öppna ett visst projekt
 Open and save shared projects, lock pages	Öppna och spara delade projekt, lås sidor
@@ -3039,7 +3045,9 @@ Wrap width (mm)	Radbrytningsbredd (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen för det andra systemet; senare importer upptäcker konflikter mot den här exporten
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet till projektet; en pågående simulering börjar om i vila med det
 Writing…	Skriver…
+X axis	X-axel
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Y-axel
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 You may only view this project.	Du får endast visa det här projektet.
 You may only view {}: nothing can be copied into it.	Du får endast visa {}: inget kan kopieras dit.
@@ -3049,6 +3057,7 @@ Your unsaved changes of it are taken back	Dina osparade ändringar i den tas til
 Your version of {}	Din version från {}
 Your version taken over: {}. Save to store it on the project server.	Din version övertagen: {}. Spara för att lagra den på projektservern.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Dina versioner av ändringar som ersattes av versionen på projektservern. De finns kvar här tills du kasserar dem.
+Z axis	Z-axel
 Zoom	Zooma
 Zoom in in the 3D view (held)	Zooma in i 3D-vyn (håll ned)
 Zoom out in the 3D view (held)	Zooma ut i 3D-vyn (håll ned)

@@ -70,6 +70,7 @@ Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Luokka; \" / \" erottaa sen tasot, esim. Moottorit / Tähti-kolmio
+Centimetre	Senttimetri
 Centre point	Keskipiste
 Centred	Keskitetty
 Certificates	Sertifikaatit
@@ -272,6 +273,7 @@ Identifying letter	Tunnuskirjain
 Image	Kuva
 Import	Tuonti
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Tuo PLC-laitteistokokoonpanon AutomationML-muodosta (esim. TIA Portalista viety): asemat, moduulit, osoitteet, aliverkot, porttiyhteydet ja muuttujien kommentit
+Inch	Tuuma
 Incomplete	Keskeneräinen
 Input	Tulo
 Insert after this page (default: at the end)	Lisää tämän sivun jälkeen (oletus: loppuun)
@@ -358,6 +360,8 @@ Material	Materiaali
 Measured at the origin	Mitattu liittymiskohdassa
 Medium	Väliaine
 Metal carriers meeting at a node are connected	Solmussa kohtaavat metalliset kannattimet on yhdistetty
+Metre	Metri
+Millimetre	Millimetri
 Minimum digits of the counter (leading zeros)	Laskurin vähimmäisnumeromäärä (etunollat)
 Missing parameter: {}	Puuttuva parametri: {}
 Missing value for --{}	Puuttuva arvo valitsimelle --{}

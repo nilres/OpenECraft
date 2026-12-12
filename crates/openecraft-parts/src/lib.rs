@@ -7,6 +7,7 @@
 //!   catalogs with ETIM / eCl@ss features ([`from_bmecat`]), EPLAN parts XML
 //!   ([`from_eplan_xml`], [`to_eplan_xml`])
 //! - 2D / 3D models of parts with SVG, STL, OBJ and IFC import ([`Model2d`], [`Mesh3d`])
+//!   and the import settings of 3D data ([`import3d::ImportOptions`])
 //! - the generic example catalog ([`default_catalog`]) and the manufacturer catalogs
 //!   shipped with OpenECraft ([`bundled`])
 //! - role based access control of the servers ([`access`])
@@ -39,6 +40,7 @@ mod graphics;
 pub mod mechanics;
 pub mod merge;
 mod ifc;
+pub mod import3d;
 pub mod legal;
 mod link;
 mod mounting;

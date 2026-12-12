@@ -173,6 +173,7 @@ Align	Uitlijnen
 Aligned	Uitgelijnd
 Alignment	Uitlijning
 All	Alle
+All bodies	Alle lichamen
 All connections take the values of their connection definition points	Alle verbindingen nemen de waarden van hun verbindingsdefinitiepunten over
 All devices are numbered already.	Alle apparaten zijn al genummerd.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle apparaten tussen deze hoogten (11.2.1); 0 … 0 schakelt de controle uit
@@ -486,6 +487,7 @@ Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the start page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Grof
 Codes of the classes	Codes van de klassen
 Codes of the structure management	Codes van het structuurbeheer
 Collaboration	Samenwerking
@@ -970,6 +972,7 @@ Find and replace in the whole project	Zoeken en vervangen in het hele project
 Find results	Zoekresultaten
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Zoekt de Vault-items van de projectartikelen op itemnummer of de eigenschap Part Number en toont de wijzigingen van item-ID, revisie en levenscyclusstatus ter beoordeling
 Find…	Zoeken…
+Fine	Fijn
 Finish a wire, polyline, polygon or wall	Een draad, polylijn, veelhoek of wand afronden
 Finish or cancel the drawing, then back to selecting	Tekenen afronden of annuleren, daarna terug naar selecteren
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Voltooide wijzigingen van een project dat van de projectserver is geopend, worden daar vanzelf opgeslagen; lopende invoer wordt opgeslagen zodra die is voltooid. Vergrendelingen blijven behouden. Opslaan (Ctrl+S) slaat nog steeds direct op.
@@ -1167,6 +1170,7 @@ Import favorites…	Favorieten importeren…
 Import into the parts database	Importeren in de artikeldatabase
 Import library…	Bibliotheek importeren…
 Import macros…	Macro's importeren…
+Import of 3D data	Import van 3D-gegevens
 Import page templates…	Paginasjablonen importeren…
 Import parts (CSV / JSON)…	Artikelen importeren (CSV / JSON)…
 Import parts…	Artikelen importeren…
@@ -1638,6 +1642,7 @@ No voltage: no source reaches this wire	Geen spanning: geen bron bereikt deze dr
 Node	Knooppunt
 None – draw it with the redline / greenline tools of the toolbar.	Geen – teken ze met de redline- / greenline-gereedschappen van de werkbalk.
 None – editing a page or the project data locks it.	Geen – als je een pagina of de projectgegevens bewerkt, worden die vergrendeld.
+Normal	Normaal
 Not a page template file: {}	Geen paginasjabloonbestand: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Geen punt: typ x y, @dx dy, @lengte<hoek of !x y
 Not a symbol library: {}	Geen symboolbibliotheek: {}
@@ -1699,6 +1704,7 @@ Only messages of the current page	Alleen meldingen van de huidige pagina
 Only on pages of these types (none ticked: on all)	Alleen op pagina's van deze typen (geen aangevinkt: op alle)
 Only parts whose function template provides the device's main function	Alleen artikelen waarvan de functiesjabloon de hoofdfunctie van het apparaat biedt
 Only rows that pass all filters are shown	Alleen rijen die aan alle filters voldoen, worden weergegeven
+Only the largest body	Alleen het grootste lichaam
 Only when filled	Alleen indien ingevuld
 Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
@@ -3039,7 +3045,9 @@ Wrap width (mm)	Afbreekbreedte (mm)
 Write the file for the other system; later imports detect conflicts against this export	Het bestand voor het andere systeem schrijven; latere imports detecteren conflicten ten opzichte van deze export
 Writes the program into the project; a running simulation starts at rest with it	Schrijft het programma naar het project; een lopende simulatie begint daarmee weer in rust
 Writing…	Schrijven…
+X axis	X-as
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Y-as
 YYYY-MM-DD	JJJJ-MM-DD
 You may only view this project.	Je mag dit project alleen bekijken.
 You may only view {}: nothing can be copied into it.	Je mag {} alleen bekijken: er kan niets naartoe worden gekopieerd.
@@ -3049,6 +3057,7 @@ Your unsaved changes of it are taken back	Je niet-opgeslagen wijzigingen daaraan
 Your version of {}	Jouw versie van {}
 Your version taken over: {}. Save to store it on the project server.	Jouw versie overgenomen: {}. Sla op om hem op de projectserver te bewaren.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Jouw versies van wijzigingen die door de versie op de projectserver zijn vervangen. Ze blijven hier tot je ze verwijdert.
+Z axis	Z-as
 Zoom	Zoom
 Zoom in in the 3D view (held)	Inzoomen in de 3D-weergave (ingedrukt houden)
 Zoom out in the 3D view (held)	Uitzoomen in de 3D-weergave (ingedrukt houden)

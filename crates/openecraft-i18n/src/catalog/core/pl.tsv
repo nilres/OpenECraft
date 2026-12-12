@@ -122,6 +122,7 @@ Auxiliary function: NO contact, on-delay	Funkcja pomocnicza: styk zwierny, opó�
 Auxiliary function: changeover	Funkcja pomocnicza: styk przełączny
 Auxiliary function: main contact	Funkcja pomocnicza: styk główny
 Auxiliary relay coil R (JIS)	Cewka przekaźnika pomocniczego R (JIS)
+Axis of imported 3D models that points up	Oś importowanych modeli 3D skierowana do góry
 B10d	B10d
 Ball valve	Zawór kulowy
 Bar	Bar
@@ -145,6 +146,7 @@ Black box 2 + 2 connections	Black Box 2 + 2 przyłącza
 Black box 4 + 4 connections	Black Box 4 + 4 przyłącza
 Black boxes	Black Box
 Black boxes / PLC boxes	Black Box / skrzynki PLC
+Bodies kept of imported 3D models with several	Zachowane bryły importowanych modeli 3D z wieloma bryłami
 Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawczy {} odwołuje się do nieznanego punktu połączenia wyrównawczego {}
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
@@ -233,7 +235,6 @@ Capacitor, polarized	Kondensator, spolaryzowany
 Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
-Centimetre	Centymetr
 Centre horizontally	Wyśrodkuj w poziomie
 Centre vertically	Wyśrodkuj w pionie
 Centrifugal pump	Pompa odśrodkowa
@@ -842,7 +843,6 @@ In engineering	W opracowaniu
 In production	W produkcji
 In the ceiling, along the walls	W suficie, wzdłuż ścian
 In the floor, along the walls	W podłodze, wzdłuż ścian
-Inch	Cal
 Incoming supply	Zasilanie
 Indicator lamp	Lampka sygnalizacyjna
 Indicator lamp HL (GB)	Lampka sygnalizacyjna HL (GB)
@@ -1059,11 +1059,9 @@ Message levels	Poziomy komunikatów
 Metal cable carrier	Metalowy nośnik kabli
 Meter	Miernik
 Meters, current transformers and drives in the main circuit	Mierniki, przekładniki prądowe i napędy w obwodzie głównym
-Metre	Metr
 Metric horsepower	Koń mechaniczny (metryczny)
 Milliampere	Miliamper
 Millibar	Milibar
-Millimetre	Milimetr
 Millisecond	Milisekunda
 Millivolt	Miliwolt
 Minimum ambient temperature	Minimalna temperatura otoczenia
@@ -1947,6 +1945,7 @@ Terminal strip overview	Przegląd listew zaciskowych
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
+Tessellation quality of imported 3D models	Jakość teselacji importowanych modeli 3D
 Text file	Plik tekstowy
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro 3D {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
@@ -2171,6 +2170,7 @@ UV resistant	Odporny na UV
 Unbalance {} %	Asymetria {} %
 Undervoltage relay	Przekaźnik podnapięciowy
 Unexpected {}	Nieoczekiwane: {}
+Unit of length of imported 3D models that name none	Jednostka długości importowanych modeli 3D, które jej nie podają
 Unit of measurement	Jednostka miary
 Unit price	Cena jednostkowa
 Unknown cable {}	Nieznany kabel {}

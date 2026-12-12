@@ -122,6 +122,7 @@ Auxiliary function: NO contact, on-delay	Hulpfunctie: maakcontact, opkomvertraag
 Auxiliary function: changeover	Hulpfunctie: wisselcontact
 Auxiliary function: main contact	Hulpfunctie: hoofdcontact
 Auxiliary relay coil R (JIS)	Spoel hulprelais R (JIS)
+Axis of imported 3D models that points up	As van geïmporteerde 3D-modellen die omhoog wijst
 B10d	B10d
 Ball valve	Kogelkraan
 Bar	Bar
@@ -144,6 +145,7 @@ Black box 2 + 2 connections	Black box 2 + 2 aansluitingen
 Black box 4 + 4 connections	Black box 4 + 4 aansluitingen
 Black boxes	Black boxes
 Black boxes / PLC boxes	Black boxes / PLC-boxen
+Bodies kept of imported 3D models with several	Behouden lichamen van geïmporteerde 3D-modellen met meerdere
 Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {} verwijst naar het onbekende aansluitpunt {}
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
@@ -231,7 +233,6 @@ Capacitor, polarized	Condensator, gepolariseerd
 Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
-Centimetre	Centimeter
 Centre horizontally	Horizontaal centreren
 Centre vertically	Verticaal centreren
 Centrifugal pump	Centrifugaalpomp
@@ -832,7 +833,6 @@ In engineering	In engineering
 In production	In productie
 In the ceiling, along the walls	In het plafond, langs de wanden
 In the floor, along the walls	In de vloer, langs de wanden
-Inch	Inch
 Incoming supply	Voeding
 Indicator lamp	Signaallamp
 Indicator lamp HL (GB)	Signaallamp HL (GB)
@@ -1048,11 +1048,9 @@ Megawatt-hour	Megawattuur
 Message levels	Meldingsniveaus
 Metal cable carrier	Metalen kabeldrager
 Meters, current transformers and drives in the main circuit	Meetinstrumenten, stroomtransformatoren en aandrijvingen in de hoofdstroomkring
-Metre	Meter
 Metric horsepower	Paardenkracht (metrisch)
 Milliampere	Milliampère
 Millibar	Millibar
-Millimetre	Millimeter
 Millisecond	Milliseconde
 Millivolt	Millivolt
 Minimum ambient temperature	Minimale omgevingstemperatuur
@@ -1933,6 +1931,7 @@ Terminal strip overview	Overzicht klemmenstroken
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
 Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
+Tessellation quality of imported 3D models	Tesselatiekwaliteit van geïmporteerde 3D-modellen
 Text file	Tekstbestand
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
@@ -2154,6 +2153,7 @@ UV resistant	UV-bestendig
 Unbalance {} %	Onbalans {} %
 Undervoltage relay	Onderspanningsrelais
 Unexpected {}	Onverwacht: {}
+Unit of length of imported 3D models that name none	Lengte-eenheid van geïmporteerde 3D-modellen zonder eigen eenheid
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}

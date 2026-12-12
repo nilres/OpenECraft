@@ -173,6 +173,7 @@ Align	Allinea
 Aligned	Allineata
 Alignment	Allineamento
 All	Tutti
+All bodies	Tutti i corpi
 All connections take the values of their connection definition points	Tutti i collegamenti assumono i valori dei loro punti di definizione collegamento
 All devices are numbered already.	Tutti i dispositivi sono già numerati.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Tutti i dispositivi tra queste altezze (11.2.1); 0 … 0 disattiva la verifica
@@ -486,6 +487,7 @@ Closed {} on the project server	{} chiuso sul server di progetto
 Closes OpenECraft, installs the downloaded update and starts it again	Chiude OpenECraft, installa l'aggiornamento scaricato e lo riavvia
 Closes the project, asking to save unsaved changes, and shows the start page	Chiude il progetto, chiedendo di salvare le modifiche non salvate, e mostra la pagina iniziale
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Grossolana
 Codes of the classes	Codici delle classi
 Codes of the structure management	Codici della gestione strutture
 Collaboration	Collaborazione
@@ -970,6 +972,7 @@ Find and replace in the whole project	Trova e sostituisci in tutto il progetto
 Find results	Risultati della ricerca
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Cerca gli elementi di Vault degli articoli del progetto tramite il numero dell'elemento o la proprietà Part Number e mostra le modifiche di ID elemento, revisione e stato del ciclo di vita per il riesame
 Find…	Trova…
+Fine	Fine
 Finish a wire, polyline, polygon or wall	Terminare un filo, una polilinea, un poligono o una parete
 Finish or cancel the drawing, then back to selecting	Terminare o annullare il disegno, poi tornare alla selezione
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Le modifiche concluse di un progetto aperto dal server di progetto vi vengono salvate automaticamente; un inserimento in corso viene salvato appena è concluso. I blocchi restano. Salva (Ctrl+S) continua a salvare subito.
@@ -1167,6 +1170,7 @@ Import favorites…	Importa preferiti…
 Import into the parts database	Importa nel database articoli
 Import library…	Importa libreria…
 Import macros…	Importa macro…
+Import of 3D data	Importazione di dati 3D
 Import page templates…	Importa modelli di pagina…
 Import parts (CSV / JSON)…	Importa articoli (CSV / JSON)…
 Import parts…	Importa articoli…
@@ -1638,6 +1642,7 @@ No voltage: no source reaches this wire	Nessuna tensione: nessuna sorgente raggi
 Node	Nodo
 None – draw it with the redline / greenline tools of the toolbar.	Nessuna – disegnale con gli strumenti redline / greenline della barra degli strumenti.
 None – editing a page or the project data locks it.	Nessuno – la modifica di una pagina o dei dati del progetto la blocca.
+Normal	Normale
 Not a page template file: {}	Non è un file di modelli di pagina: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Non è un punto: digitare x y, @dx dy, @lunghezza<angolo o !x y
 Not a symbol library: {}	Non è una libreria di simboli: {}
@@ -1699,6 +1704,7 @@ Only messages of the current page	Solo i messaggi della pagina corrente
 Only on pages of these types (none ticked: on all)	Solo su pagine di questi tipi (nessuno selezionato: su tutte)
 Only parts whose function template provides the device's main function	Solo articoli il cui modello di funzione fornisce la funzione principale del dispositivo
 Only rows that pass all filters are shown	Vengono mostrate solo le righe che soddisfano tutti i filtri
+Only the largest body	Solo il corpo più grande
 Only when filled	Solo se compilato
 Open a specific project	Apri un progetto specifico
 Open and save shared projects, lock pages	Apri e salva progetti condivisi, blocca pagine
@@ -3039,7 +3045,9 @@ Wrap width (mm)	Larghezza di a capo (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrivi il file per l'altro sistema; le importazioni successive rilevano i conflitti rispetto a questa esportazione
 Writes the program into the project; a running simulation starts at rest with it	Scrive il programma nel progetto; una simulazione in corso riparte a riposo con esso
 Writing…	Scrittura…
+X axis	Asse X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Asse Y
 YYYY-MM-DD	AAAA-MM-GG
 You may only view this project.	Puoi solo visualizzare questo progetto.
 You may only view {}: nothing can be copied into it.	Puoi solo visualizzare {}: non è possibile copiarvi nulla.
@@ -3049,6 +3057,7 @@ Your unsaved changes of it are taken back	Le tue modifiche non salvate vengono a
 Your version of {}	La tua versione del {}
 Your version taken over: {}. Save to store it on the project server.	La tua versione ripresa: {}. Salva per memorizzarla sul server di progetto.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Le tue versioni delle modifiche sostituite dalla versione sul server di progetto. Restano qui finché non le scarti.
+Z axis	Asse Z
 Zoom	Zoom
 Zoom in in the 3D view (held)	Ingrandire la vista 3D (tenere premuto)
 Zoom out in the 3D view (held)	Ridurre la vista 3D (tenere premuto)

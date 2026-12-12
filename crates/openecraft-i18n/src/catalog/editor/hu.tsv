@@ -173,6 +173,7 @@ Align	Igazítás
 Aligned	Igazított
 Alignment	Igazítás
 All	Összes
+All bodies	Minden test
 All connections take the values of their connection definition points	Minden összeköttetés átveszi az összeköttetés-definíciós pontjainak értékeit
 All devices are numbered already.	Minden készülék számozva van már.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Minden készülék e magasságok között (11.2.1); 0 … 0 kikapcsolja az ellenőrzést
@@ -486,6 +487,7 @@ Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Durva
 Codes of the classes	Az osztályok kódjai
 Codes of the structure management	A struktúrakezelés kódjai
 Collaboration	Együttműködés
@@ -970,6 +972,7 @@ Find and replace in the whole project	Keresés és csere a teljes projektben
 Find results	Találatok
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Megkeresi a projektalkatrészek Vault-elemeit elemszám vagy Part Number tulajdonság alapján, és áttekintésre megjeleníti a tételazonosító, a revízió és az életciklus-állapot változásait
 Find…	Keresés…
+Fine	Finom
 Finish a wire, polyline, polygon or wall	Vezeték, vonallánc, sokszög vagy fal befejezése
 Finish or cancel the drawing, then back to selecting	A rajzolás befejezése vagy megszakítása, majd vissza a kijelöléshez
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	A projektszerverről megnyitott projekt befejezett módosításai maguktól mentődnek oda; a folyamatban lévő bevitel a befejezése után mentődik. A zárolások megmaradnak. A Mentés (Ctrl+S) továbbra is azonnal ment.
@@ -1167,6 +1170,7 @@ Import favorites…	Kedvencek importálása…
 Import into the parts database	Importálás az alkatrész-adatbázisba
 Import library…	Könyvtár importálása…
 Import macros…	Makrók importálása…
+Import of 3D data	3D-adatok importálása
 Import page templates…	Oldalsablonok importálása…
 Import parts (CSV / JSON)…	Alkatrészek importálása (CSV / JSON)…
 Import parts…	Alkatrészek importálása…
@@ -1638,6 +1642,7 @@ No voltage: no source reaches this wire	Nincs feszültség: egyetlen forrás sem
 Node	Csomópont
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
+Normal	Normál
 Not a page template file: {}	Nem oldalsablonfájl: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Nem pont: írja be: x y, @dx dy, @hossz<szög vagy !x y
 Not a symbol library: {}	Nem szimbólumkönyvtár: {}
@@ -1699,6 +1704,7 @@ Only messages of the current page	Csak az aktuális oldal üzenetei
 Only on pages of these types (none ticked: on all)	Csak ilyen típusú oldalakon (nincs bejelölve: mindegyiken)
 Only parts whose function template provides the device's main function	Csak olyan alkatrészek, amelyek funkciósablonja biztosítja a készülék főfunkcióját
 Only rows that pass all filters are shown	Csak az összes szűrőnek megfelelő sorok jelennek meg
+Only the largest body	Csak a legnagyobb test
 Only when filled	Csak ha ki van töltve
 Open a specific project	Adott projekt megnyitása
 Open and save shared projects, lock pages	Megosztott projektek megnyitása és mentése, oldalak zárolása
@@ -3038,7 +3044,9 @@ Wrap width (mm)	Tördelési szélesség (mm)
 Write the file for the other system; later imports detect conflicts against this export	Fájl írása a másik rendszer számára; a későbbi importok ehhez az exporthoz képest észlelik az ütközéseket
 Writes the program into the project; a running simulation starts at rest with it	A programot a projektbe írja; a futó szimuláció ezzel nyugalmi állapotból indul újra
 Writing…	Írás…
+X axis	X tengely
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Y tengely
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 You may only view this project.	Ezt a projektet csak megtekintheti.
 You may only view {}: nothing can be copied into it.	A(z) {} projektet csak megtekintheti: semmi sem másolható bele.
@@ -3048,6 +3056,7 @@ Your unsaved changes of it are taken back	Az ezen végzett, nem mentett változt
 Your version of {}	Az Ön változata ({})
 Your version taken over: {}. Save to store it on the project server.	Az Ön változata átvéve: {}. Mentse a projektszerverre.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Az Ön változatai azokról a módosításokról, amelyeket a projektszerveren lévő változat lecserélt. Itt maradnak, amíg el nem veti őket.
+Z axis	Z tengely
 Zoom	Nagyítás
 Zoom in in the 3D view (held)	Nagyítás a 3D nézetben (nyomva tartva)
 Zoom out in the 3D view (held)	Kicsinyítés a 3D nézetben (nyomva tartva)

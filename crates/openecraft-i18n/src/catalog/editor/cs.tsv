@@ -173,6 +173,7 @@ Align	Zarovnat
 Aligned	Zarovnaná
 Alignment	Zarovnání
 All	Vše
+All bodies	Všechna tělesa
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Všechny přístroje mezi těmito výškami (11.2.1); 0 … 0 kontrolu vypne
@@ -486,6 +487,7 @@ Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
 Closes the project, asking to save unsaved changes, and shows the start page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Hrubá
 Codes of the classes	Kódy tříd
 Codes of the structure management	Kódy správy struktury
 Collaboration	Spolupráce
@@ -970,6 +972,7 @@ Find and replace in the whole project	Najít a nahradit v celém projektu
 Find results	Výsledky hledání
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Najde položky Vault artiklů projektu podle čísla položky nebo vlastnosti Part Number a zobrazí změny ID položky, revize a stavu životního cyklu ke kontrole
 Find…	Najít…
+Fine	Jemná
 Finish a wire, polyline, polygon or wall	Dokončit vodič, lomenou čáru, mnohoúhelník nebo stěnu
 Finish or cancel the drawing, then back to selecting	Dokončit nebo zrušit kreslení, pak zpět k výběru
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Dokončené změny projektu otevřeného z projektového serveru se na něj ukládají samy; probíhající zadávání se uloží, jakmile je dokončeno. Zámky zůstávají. Uložit (Ctrl+S) nadále ukládá ihned.
@@ -1167,6 +1170,7 @@ Import favorites…	Importovat oblíbené…
 Import into the parts database	Importovat do databáze artiklů
 Import library…	Importovat knihovnu…
 Import macros…	Importovat makra…
+Import of 3D data	Import 3D dat
 Import page templates…	Importovat šablony stránek…
 Import parts (CSV / JSON)…	Importovat artikly (CSV / JSON)…
 Import parts…	Importovat artikly…
@@ -1638,6 +1642,7 @@ No voltage: no source reaches this wire	Bez napětí: k tomuto vodiči nedosáhn
 Node	Uzel
 None – draw it with the redline / greenline tools of the toolbar.	Žádné – nakreslete je nástroji Redline / Greenline na panelu nástrojů.
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
+Normal	Normální
 Not a page template file: {}	Nejde o soubor šablon stránek: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Není bod: zadejte x y, @dx dy, @délka<úhel nebo !x y
 Not a symbol library: {}	Nejde o knihovnu symbolů: {}
@@ -1699,6 +1704,7 @@ Only messages of the current page	Pouze hlášení aktuální stránky
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
+Only the largest body	Jen největší těleso
 Only when filled	Jen když je vyplněno
 Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
@@ -3039,7 +3045,9 @@ Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writing…	Píše…
+X axis	Osa X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Osa Y
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Tento projekt si můžete pouze prohlížet.
 You may only view {}: nothing can be copied into it.	{} si můžete pouze prohlížet: nelze do něj nic kopírovat.
@@ -3049,6 +3057,7 @@ Your unsaved changes of it are taken back	Vaše neuložené změny v něm budou 
 Your version of {}	Vaše verze z {}
 Your version taken over: {}. Save to store it on the project server.	Vaše verze převzata: {}. Uložte ji na projektový server.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Vaše verze změn, které byly nahrazeny verzí z projektového serveru. Zůstanou zde, dokud je nezahodíte.
+Z axis	Osa Z
 Zoom	Lupa
 Zoom in in the 3D view (held)	Přiblížit 3D pohled (držet)
 Zoom out in the 3D view (held)	Oddálit 3D pohled (držet)

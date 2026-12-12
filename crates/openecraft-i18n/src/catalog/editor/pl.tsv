@@ -173,6 +173,7 @@ Align	Wyrównaj
 Aligned	Wyrównany
 Alignment	Wyrównanie
 All	Wszystkie
+All bodies	Wszystkie bryły
 All connections take the values of their connection definition points	Wszystkie połączenia przejmują wartości swoich punktów definicji połączenia
 All devices are numbered already.	Wszystkie urządzenia są już ponumerowane.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Wszystkie urządzenia między tymi wysokościami (11.2.1); 0 … 0 wyłącza kontrolę
@@ -486,6 +487,7 @@ Closed {} on the project server	Zamknięto {} na serwerze projektów
 Closes OpenECraft, installs the downloaded update and starts it again	Zamyka OpenECraft, instaluje pobraną aktualizację i uruchamia program ponownie
 Closes the project, asking to save unsaved changes, and shows the start page	Zamyka projekt, pytając o zapisanie niezapisanych zmian, i pokazuje stronę startową
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Zgrubna
 Codes of the classes	Kody klas
 Codes of the structure management	Kody zarządzania strukturą
 Collaboration	Współpraca
@@ -970,6 +972,7 @@ Find and replace in the whole project	Znajdź i zamień w całym projekcie
 Find results	Wyniki wyszukiwania
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Znajduje elementy Vault artykułów projektu według numeru elementu lub właściwości Part Number i wyświetla zmiany identyfikatora pozycji, rewizji i stanu cyklu życia do przejrzenia
 Find…	Znajdź…
+Fine	Dokładna
 Finish a wire, polyline, polygon or wall	Zakończenie przewodu, polilinii, wielokąta lub ściany
 Finish or cancel the drawing, then back to selecting	Zakończenie lub anulowanie rysowania, potem powrót do zaznaczania
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Zakończone zmiany projektu otwartego z serwera projektów są na nim zapisywane samoczynnie; trwające wprowadzanie jest zapisywane po jego zakończeniu. Blokady pozostają. Zapisz (Ctrl+S) nadal zapisuje od razu.
@@ -1168,6 +1171,7 @@ Import favorites…	Importuj ulubione…
 Import into the parts database	Importuj do bazy danych artykułów
 Import library…	Importuj bibliotekę…
 Import macros…	Importuj makra…
+Import of 3D data	Import danych 3D
 Import page templates…	Importuj szablony stron…
 Import parts (CSV / JSON)…	Importuj artykuły (CSV / JSON)…
 Import parts…	Importuj artykuły…
@@ -1639,6 +1643,7 @@ No voltage: no source reaches this wire	Brak napięcia: żadne źródło nie doc
 Node	Węzeł
 None – draw it with the redline / greenline tools of the toolbar.	Brak – narysuj je narzędziami redline / greenline z paska narzędzi.
 None – editing a page or the project data locks it.	Brak – edycja strony lub danych projektu blokuje je.
+Normal	Normalna
 Not a page template file: {}	To nie jest plik szablonów stron: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	To nie jest punkt: wpisz x y, @dx dy, @długość<kąt lub !x y
 Not a symbol library: {}	To nie jest biblioteka symboli: {}
@@ -1700,6 +1705,7 @@ Only messages of the current page	Tylko komunikaty bieżącej strony
 Only on pages of these types (none ticked: on all)	Tylko na stronach tych typów (żaden nie zaznaczony: na wszystkich)
 Only parts whose function template provides the device's main function	Tylko artykuły, których szablon funkcji zapewnia funkcję główną urządzenia
 Only rows that pass all filters are shown	Wyświetlane są tylko wiersze spełniające wszystkie filtry
+Only the largest body	Tylko największa bryła
 Only when filled	Tylko gdy wypełnione
 Open a specific project	Otwórz określony projekt
 Open and save shared projects, lock pages	Otwieraj i zapisuj projekty współdzielone, blokuj strony
@@ -3041,7 +3047,9 @@ Wrap width (mm)	Szerokość zawijania (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapisz plik dla innego systemu; późniejsze importy wykrywają konflikty względem tego eksportu
 Writes the program into the project; a running simulation starts at rest with it	Zapisuje program w projekcie; działająca symulacja zaczyna z nim od stanu spoczynku
 Writing…	Pisanie…
+X axis	Oś X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Oś Y
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Możesz tylko wyświetlać ten projekt.
 You may only view {}: nothing can be copied into it.	Możesz tylko wyświetlać {}: nie można do niego nic skopiować.
@@ -3051,6 +3059,7 @@ Your unsaved changes of it are taken back	Twoje niezapisane zmiany zostaną cofn
 Your version of {}	Twoja wersja z {}
 Your version taken over: {}. Save to store it on the project server.	Przejęto Twoją wersję: {}. Zapisz, aby przechować ją na serwerze projektów.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Twoje wersje zmian zastąpionych wersją z serwera projektów. Pozostają tutaj, dopóki ich nie odrzucisz.
+Z axis	Oś Z
 Zoom	Powiększenie
 Zoom in in the 3D view (held)	Powiększanie widoku 3D (przytrzymaj)
 Zoom out in the 3D view (held)	Pomniejszanie widoku 3D (przytrzymaj)

@@ -122,6 +122,7 @@ Auxiliary function: NO contact, on-delay	Segédfunkció: záróérintkező, megh
 Auxiliary function: changeover	Segédfunkció: váltóérintkező
 Auxiliary function: main contact	Segédfunkció: főérintkező
 Auxiliary relay coil R (JIS)	Segédrelé tekercse R (JIS)
+Axis of imported 3D models that points up	Importált 3D-modellek felfelé mutató tengelye
 B10d	B10d
 Ball valve	Golyóscsap
 Bar	Bar
@@ -144,6 +145,7 @@ Black box 2 + 2 connections	Fekete doboz 2 + 2 csatlakozással
 Black box 4 + 4 connections	Fekete doboz 4 + 4 csatlakozással
 Black boxes	Fekete dobozok
 Black boxes / PLC boxes	Fekete dobozok / PLC-dobozok
+Bodies kept of imported 3D models with several	Több testből álló importált 3D-modellek megtartott testei
 Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálkiegyenlítő vezető az ismeretlen {} potenciálkiegyenlítési pontra hivatkozik
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
@@ -231,7 +233,6 @@ Capacitor, polarized	Kondenzátor, polarizált
 Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
-Centimetre	Centiméter
 Centre horizontally	Vízszintes középre igazítás
 Centre vertically	Függőleges középre igazítás
 Centrifugal pump	Centrifugálszivattyú
@@ -832,7 +833,6 @@ In engineering	Tervezés alatt
 In production	Gyártás alatt
 In the ceiling, along the walls	A mennyezetben, a falak mentén
 In the floor, along the walls	A padlóban, a falak mentén
-Inch	Hüvelyk
 Incoming supply	Betáp
 Indicator lamp	Jelzőlámpa
 Indicator lamp HL (GB)	Jelzőlámpa HL (GB)
@@ -1049,11 +1049,9 @@ Message levels	Üzenetszintek
 Metal cable carrier	Fém kábeltartó
 Meter	Fogyasztásmérő
 Meters, current transformers and drives in the main circuit	Mérőműszerek, áramváltók és hajtások a főáramkörben
-Metre	Méter
 Metric horsepower	Lóerő (metrikus)
 Milliampere	Milliamper
 Millibar	Millibar
-Millimetre	Milliméter
 Millisecond	Milliszekundum
 Millivolt	Millivolt
 Minimum ambient temperature	Minimális környezeti hőmérséklet
@@ -1932,6 +1930,7 @@ Terminal strip overview	Sorkapocsléc-áttekintés
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
+Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
@@ -2153,6 +2152,7 @@ UV resistant	UV-álló
 Unbalance {} %	Aszimmetria: {} %
 Undervoltage relay	Feszültségcsökkenési relé
 Unexpected {}	Váratlan: {}
+Unit of length of imported 3D models that name none	Mértékegységet nem megadó importált 3D-modellek hosszegysége
 Unit of measurement	Mértékegység
 Unit price	Egységár
 Unknown cable {}	Ismeretlen kábel: {}

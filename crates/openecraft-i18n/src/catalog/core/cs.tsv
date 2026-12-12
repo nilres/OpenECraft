@@ -122,6 +122,7 @@ Auxiliary function: NO contact, on-delay	Pomocná funkce: spínací kontakt, zpo
 Auxiliary function: changeover	Pomocná funkce: přepínací kontakt
 Auxiliary function: main contact	Pomocná funkce: hlavní kontakt
 Auxiliary relay coil R (JIS)	Cívka pomocného relé R (JIS)
+Axis of imported 3D models that points up	Osa importovaných 3D modelů směřující nahoru
 B10d	B10d
 Ball valve	Kulový kohout
 Bar	Bar
@@ -144,6 +145,7 @@ Black box 2 + 2 connections	Black box 2 + 2 přípoje
 Black box 4 + 4 connections	Black box 4 + 4 přípoje
 Black boxes	Black boxy
 Black boxes / PLC boxes	Black boxy / boxy PLC
+Bodies kept of imported 3D models with several	Ponechaná tělesa importovaných 3D modelů s více tělesy
 Bonding conductor {} refers to the unknown bonding point {}	Vodič pospojování {} odkazuje na neznámý bod pospojování {}
 Bonding conductor {} – {} has no cross-section	Vodič pospojování {} – {} nemá průřez
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vodič pospojování {} – {} má {} mm², vyžaduje se alespoň {} mm²
@@ -231,7 +233,6 @@ Capacitor, polarized	Kondenzátor, polarizovaný
 Category tree of the part browser	Strom kategorií prohlížeče artiklů
 Ceiling	Strop
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Teploty článků: {} °C (U max), {} °C (U stř.), {} °C (U min)
-Centimetre	Centimetr
 Centre horizontally	Zarovnat vodorovně na střed
 Centre vertically	Zarovnat svisle na střed
 Centrifugal pump	Odstředivé čerpadlo
@@ -832,7 +833,6 @@ In engineering	V projektování
 In production	Ve výrobě
 In the ceiling, along the walls	Ve stropě, podél stěn
 In the floor, along the walls	V podlaze, podél stěn
-Inch	Palec
 Incoming supply	Napájecí přívod
 Indicator lamp	Signálka
 Indicator lamp HL (GB)	Signálka HL (GB)
@@ -1049,11 +1049,9 @@ Message levels	Úrovně hlášení
 Metal cable carrier	Kovová kabelová nosná konstrukce
 Meter	Elektroměr
 Meters, current transformers and drives in the main circuit	Měřicí přístroje, transformátory proudu a pohony v silovém obvodu
-Metre	Metr
 Metric horsepower	Koňská síla (metrická)
 Milliampere	Miliampér
 Millibar	Milibar
-Millimetre	Milimetr
 Millisecond	Milisekunda
 Millivolt	Milivolt
 Minimum ambient temperature	Minimální okolní teplota
@@ -1932,6 +1930,7 @@ Terminal strip overview	Přehled svorkovnic
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
+Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D modelů
 Text file	Textový soubor
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu
@@ -2153,6 +2152,7 @@ UV resistant	Odolný proti UV
 Unbalance {} %	Nesymetrie {} %
 Undervoltage relay	Podpěťové relé
 Unexpected {}	Neočekávané: {}
+Unit of length of imported 3D models that name none	Jednotka délky importovaných 3D modelů, které žádnou neuvádějí
 Unit of measurement	Měrná jednotka
 Unit price	Jednotková cena
 Unknown cable {}	Neznámý kabel {}

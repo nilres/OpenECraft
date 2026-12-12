@@ -70,6 +70,7 @@ Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" scheidt de niveaus, bijv. Motoren / Ster-driehoek
+Centimetre	Centimeter
 Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
@@ -272,6 +273,7 @@ Identifying letter	Kenletter
 Image	Afbeelding
 Import	Importeren
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importeert een PLC-hardwareconfiguratie uit AutomationML (bijv. geëxporteerd uit TIA Portal): stations, modules, adressen, subnetten, poortverbindingen en variabelecommentaren
+Inch	Inch
 Incomplete	Onvolledig
 Input	Ingang
 Insert after this page (default: at the end)	Invoegen na deze pagina (standaard: aan het einde)
@@ -358,6 +360,8 @@ Material	Materiaal
 Measured at the origin	Gemeten bij de oorsprong
 Medium	Medium
 Metal carriers meeting at a node are connected	Metalen kabeldragers die bij een knooppunt samenkomen, zijn verbonden
+Metre	Meter
+Millimetre	Millimeter
 Minimum digits of the counter (leading zeros)	Minimumaantal cijfers van de teller (voorloopnullen)
 Missing parameter: {}	Ontbrekende parameter: {}
 Missing value for --{}	Ontbrekende waarde voor --{}

@@ -124,6 +124,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (not project folders or split projects). They are settings of this computer:
   `set_setting_level --level user --key auto_backup --value true` keeps one, and
   *Settings › Paths, categories and backup* of the editor writes the same file.
+- **Import of 3D data of the user**: `project.import_tessellation` (`coarse`, `normal`,
+  `fine`) sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models
+  are divided into triangles; `project.import_unit` (`mm`, `cm`, `m`, `in`) is the unit
+  of STEP files without a length unit and of STL and OBJ files;
+  `project.import_bodies` (`all`, `largest`) keeps every body of a model or only its
+  largest one (the parts that do not touch it are left out); `project.import_up_axis`
+  (`z`, `y`, `x`) names the axis the file points up and turns the model to stand on Z.
+  They apply to the 3D models of parts and EDZ archives read afterwards. They are
+  settings of this computer: `set_setting_level --level user --key import_up_axis
+  --value y` keeps one, and *Settings › Import of 3D data* of the editor writes the same
+  file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),

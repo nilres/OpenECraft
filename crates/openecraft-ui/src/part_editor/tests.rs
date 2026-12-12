@@ -263,3 +263,13 @@ fn the_category_tree_changes_the_order_of_the_part_browser() {
         assert_eq!(part_groups(&refs, &PartFilter::default(), &order)[0].0, tr(TopGroup::Fluid.title()));
     });
 }
+
+#[test]
+fn an_stl_file_is_read_in_the_unit_and_with_the_up_axis_of_the_import_settings() {
+    use openecraft_parts::import3d::{ModelUnit, UpAxis};
+    let stl = "solid t\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 2 0\nendloop\nendfacet\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 0 3\nendloop\nendfacet\nendsolid t\n";
+    let read = |options: openecraft_step::ImportOptions| parse_model_3d_with("box.stl", stl.as_bytes(), &options).unwrap().size();
+    assert_eq!(read(Default::default()), [1.0, 2.0, 3.0]);
+    assert_eq!(read(openecraft_step::ImportOptions { unit: ModelUnit::Centimetre, ..Default::default() }), [10.0, 20.0, 30.0]);
+    assert_eq!(read(openecraft_step::ImportOptions { up: UpAxis::Y, ..Default::default() }), [1.0, 3.0, 2.0]);
+}

@@ -122,6 +122,7 @@ Auxiliary function: NO contact, on-delay	Função auxiliar: contato NA, retardo 
 Auxiliary function: changeover	Função auxiliar: contato reversor
 Auxiliary function: main contact	Função auxiliar: contato principal
 Auxiliary relay coil R (JIS)	Bobina de relé auxiliar R (JIS)
+Axis of imported 3D models that points up	Eixo dos modelos 3D importados que aponta para cima
 B10d	B10d
 Ball valve	Válvula de esfera
 Bar	Bar
@@ -144,6 +145,7 @@ Black box 2 + 2 connections	Black box 2 + 2 conexões
 Black box 4 + 4 connections	Black box 4 + 4 conexões
 Black boxes	Black boxes
 Black boxes / PLC boxes	Black boxes / caixas de CLP
+Bodies kept of imported 3D models with several	Corpos mantidos dos modelos 3D importados com vários
 Bonding conductor {} refers to the unknown bonding point {}	O condutor de equipotencialização {} faz referência ao ponto de equipotencialização desconhecido {}
 Bonding conductor {} – {} has no cross-section	O condutor de equipotencialização {} – {} não tem seção transversal
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	O condutor de equipotencialização {} – {} tem {} mm², são necessários pelo menos {} mm²
@@ -231,7 +233,6 @@ Capacitor, polarized	Capacitor, polarizado
 Category tree of the part browser	Árvore de categorias do navegador de peças
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
-Centimetre	Centímetro
 Centre horizontally	Centralizar horizontalmente
 Centre vertically	Centralizar verticalmente
 Centrifugal pump	Bomba centrífuga
@@ -832,7 +833,6 @@ In engineering	Em projeto
 In production	Em produção
 In the ceiling, along the walls	No teto, ao longo das paredes
 In the floor, along the walls	No piso, ao longo das paredes
-Inch	Polegada
 Incoming supply	Alimentação de entrada
 Indicator lamp	Lâmpada de sinalização
 Indicator lamp HL (GB)	Sinaleiro HL (GB)
@@ -1049,11 +1049,9 @@ Message levels	Níveis de mensagem
 Metal cable carrier	Suporte metálico de cabos
 Meter	Medidor
 Meters, current transformers and drives in the main circuit	Medidores, transformadores de corrente e acionamentos no circuito de potência
-Metre	Metro
 Metric horsepower	Cavalo-vapor (métrico)
 Milliampere	Miliampère
 Millibar	Milibar
-Millimetre	Milímetro
 Millisecond	Milissegundo
 Millivolt	Milivolt
 Minimum ambient temperature	Temperatura ambiente mínima
@@ -1932,6 +1930,7 @@ Terminal strip overview	Visão geral de réguas de bornes
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
+Tessellation quality of imported 3D models	Qualidade de tesselação dos modelos 3D importados
 Text file	Arquivo de texto
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
@@ -2153,6 +2152,7 @@ UV resistant	Resistente a UV
 Unbalance {} %	Desequilíbrio {} %
 Undervoltage relay	Relé de subtensão
 Unexpected {}	Inesperado: {}
+Unit of length of imported 3D models that name none	Unidade de comprimento dos modelos 3D importados que não indicam nenhuma
 Unit of measurement	Unidade de medida
 Unit price	Preço unitário
 Unknown cable {}	Cabo desconhecido {}

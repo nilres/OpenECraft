@@ -122,6 +122,7 @@ Auxiliary function: NO contact, on-delay	Funcție auxiliară: contact ND, tempor
 Auxiliary function: changeover	Funcție auxiliară: comutator
 Auxiliary function: main contact	Funcție auxiliară: contact principal
 Auxiliary relay coil R (JIS)	Bobină de releu auxiliar R (JIS)
+Axis of imported 3D models that points up	Axa modelelor 3D importate orientată în sus
 B10d	B10d
 Ball valve	Robinet cu bilă
 Bar	Bar
@@ -144,6 +145,7 @@ Black box 2 + 2 connections	Cutie neagră 2 + 2 conexiuni
 Black box 4 + 4 connections	Cutie neagră 4 + 4 conexiuni
 Black boxes	Cutii negre
 Black boxes / PLC boxes	Cutii negre / cutii PLC
+Bodies kept of imported 3D models with several	Corpurile păstrate ale modelelor 3D importate cu mai multe corpuri
 Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legătură echipotențială {} face referire la punctul de legătură echipotențială necunoscut {}
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
@@ -231,7 +233,6 @@ Capacitor, polarized	Condensator, polarizat
 Category tree of the part browser	Arborele de categorii al browserului de piese
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturile celulelor: {} °C (U max.), {} °C (U medie), {} °C (U min.)
-Centimetre	Centimetru
 Centre horizontally	Centrare pe orizontală
 Centre vertically	Centrare pe verticală
 Centrifugal pump	Pompă centrifugă
@@ -832,7 +833,6 @@ In engineering	În proiectare
 In production	În producție
 In the ceiling, along the walls	În tavan, de-a lungul pereților
 In the floor, along the walls	În pardoseală, de-a lungul pereților
-Inch	Țol
 Incoming supply	Alimentare
 Indicator lamp	Lampă de semnalizare
 Indicator lamp HL (GB)	Lampă de semnalizare HL (GB)
@@ -1049,11 +1049,9 @@ Message levels	Niveluri de mesaj
 Metal cable carrier	Suport metalic de cabluri
 Meter	Contor
 Meters, current transformers and drives in the main circuit	Aparate de măsură, transformatoare de curent și acționări în circuitul principal
-Metre	Metru
 Metric horsepower	Cal-putere (metric)
 Milliampere	Miliamper
 Millibar	Milibar
-Millimetre	Milimetru
 Millisecond	Milisecundă
 Millivolt	Milivolt
 Minimum ambient temperature	Temperatură ambiantă minimă
@@ -1932,6 +1930,7 @@ Terminal strip overview	Prezentare șiruri de borne
 Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
 Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
+Tessellation quality of imported 3D models	Calitatea teselării modelelor 3D importate
 Text file	Fișier text
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro 3D {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
@@ -2153,6 +2152,7 @@ UV resistant	Rezistent la UV
 Unbalance {} %	Dezechilibru {} %
 Undervoltage relay	Releu de subtensiune
 Unexpected {}	Neașteptat: {}
+Unit of length of imported 3D models that name none	Unitatea de lungime a modelelor 3D importate care nu indică niciuna
 Unit of measurement	Unitate de măsură
 Unit price	Preț unitar
 Unknown cable {}	Cablu necunoscut {}

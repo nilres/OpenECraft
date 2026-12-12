@@ -173,6 +173,7 @@ Align	Вирівняти
 Aligned	Вирівняний
 Alignment	Вирівнювання
 All	Усі
+All bodies	Усі тіла
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
 All devices are numbered already.	Усі пристрої вже пронумеровано.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Усі пристрої між цими висотами (11.2.1); 0 … 0 вимикає перевірку
@@ -486,6 +487,7 @@ Closed {} on the project server	{} закрито на сервері проєк
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
 Closes the project, asking to save unsaved changes, and shows the start page	Закриває проєкт, пропонуючи зберегти незбережені зміни, і показує початкову сторінку
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Грубе
 Codes of the classes	Коди класів
 Codes of the structure management	Коди керування структурою
 Collaboration	Співпраця
@@ -969,6 +971,7 @@ Find and replace in the whole project	Знайти й замінити в усь
 Find results	Результати пошуку
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Знаходить елементи Vault для виробів проєкту за номером елемента або властивістю Part Number і показує зміни ідентифікатора позиції, ревізії та стану життєвого циклу для перегляду
 Find…	Знайти…
+Fine	Точне
 Finish a wire, polyline, polygon or wall	Завершити провід, полілінію, багатокутник або стіну
 Finish or cancel the drawing, then back to selecting	Завершити або скасувати малювання й повернутися до вибору
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Завершені зміни проєкту, відкритого із сервера проєктів, зберігаються на ньому самі; незавершене введення зберігається після його завершення. Блокування залишаються. Зберегти (Ctrl+S) і далі зберігає одразу.
@@ -1166,6 +1169,7 @@ Import favorites…	Імпорт вибраного…
 Import into the parts database	Імпортувати в базу даних виробів
 Import library…	Імпортувати бібліотеку…
 Import macros…	Імпортувати макроси…
+Import of 3D data	Імпорт 3D-даних
 Import page templates…	Імпорт шаблонів сторінок…
 Import parts (CSV / JSON)…	Імпортувати вироби (CSV / JSON)…
 Import parts…	Імпорт виробів…
@@ -1637,6 +1641,7 @@ No voltage: no source reaches this wire	Немає напруги: жодне д
 Node	Вузол
 None – draw it with the redline / greenline tools of the toolbar.	Немає – малюйте її інструментами червоної / зеленої розмітки на панелі інструментів.
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
+Normal	Звичайне
 Not a page template file: {}	Не файл шаблонів сторінок: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Не точка: введіть x y, @dx dy, @довжина<кут або !x y
 Not a symbol library: {}	Не бібліотека символів: {}
@@ -1698,6 +1703,7 @@ Only messages of the current page	Лише повідомлення поточн
 Only on pages of these types (none ticked: on all)	Лише на сторінках цих типів (нічого не позначено: на всіх)
 Only parts whose function template provides the device's main function	Лише вироби, шаблон функцій яких надає головну функцію пристрою
 Only rows that pass all filters are shown	Показано лише рядки, що відповідають усім фільтрам
+Only the largest body	Лише найбільше тіло
 Only when filled	Лише якщо заповнено
 Open a specific project	Відкрити певний проєкт
 Open and save shared projects, lock pages	Відкривати та зберігати спільні проєкти, блокувати сторінки
@@ -3038,7 +3044,9 @@ Wrap width (mm)	Ширина перенесення (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записати файл для іншої системи; подальші імпорти виявлятимуть конфлікти щодо цього експорту
 Writes the program into the project; a running simulation starts at rest with it	Записує програму в проєкт; запущена симуляція починається з нею заново зі стану спокою
 Writing…	Пише…
+X axis	Вісь X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Вісь Y
 YYYY-MM-DD	РРРР-ММ-ДД
 You may only view this project.	Ви можете лише переглядати цей проєкт.
 You may only view {}: nothing can be copied into it.	Ви можете лише переглядати {}: до нього нічого не можна скопіювати.
@@ -3048,6 +3056,7 @@ Your unsaved changes of it are taken back	Ваші незбережені змі
 Your version of {}	Ваша версія від {}
 Your version taken over: {}. Save to store it on the project server.	Вашу версію перейнято: {}. Збережіть, щоб записати її на сервер проєктів.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Ваші версії змін, замінених версією із сервера проєктів. Вони залишаються тут, доки ви їх не відкинете.
+Z axis	Вісь Z
 Zoom	Масштаб
 Zoom in in the 3D view (held)	Наблизити 3D-вигляд (утримувати)
 Zoom out in the 3D view (held)	Віддалити 3D-вигляд (утримувати)

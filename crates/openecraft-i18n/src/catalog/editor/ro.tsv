@@ -173,6 +173,7 @@ Align	Aliniere
 Aligned	Aliniat
 Alignment	Aliniere
 All	Toate
+All bodies	Toate corpurile
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Toate dispozitivele între aceste înălțimi (11.2.1); 0 … 0 dezactivează verificarea
@@ -486,6 +487,7 @@ Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
 Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Grosieră
 Codes of the classes	Codurile claselor
 Codes of the structure management	Codurile gestionării structurii
 Collaboration	Colaborare
@@ -970,6 +972,7 @@ Find and replace in the whole project	Găsire și înlocuire în întregul proie
 Find results	Rezultatele căutării
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Găsește elementele Vault ale articolelor proiectului după numărul elementului sau proprietatea Part Number și afișează modificările ID-ului de articol, reviziei și stării ciclului de viață pentru examinare
 Find…	Găsire…
+Fine	Fină
 Finish a wire, polyline, polygon or wall	Terminarea unui fir, unei polilinii, unui poligon sau unui perete
 Finish or cancel the drawing, then back to selecting	Terminarea sau anularea desenului, apoi înapoi la selectare
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Modificările încheiate ale unui proiect deschis de pe serverul de proiecte sunt salvate acolo de la sine; o introducere în curs este salvată după ce se încheie. Blocările se păstrează. Salvare (Ctrl+S) salvează în continuare imediat.
@@ -1167,6 +1170,7 @@ Import favorites…	Import favorite…
 Import into the parts database	Import în baza de date de articole
 Import library…	Import bibliotecă…
 Import macros…	Import macro-uri…
+Import of 3D data	Import de date 3D
 Import page templates…	Import șabloane de pagină…
 Import parts (CSV / JSON)…	Import articole (CSV / JSON)…
 Import parts…	Import articole…
@@ -1638,6 +1642,7 @@ No voltage: no source reaches this wire	Fără tensiune: nicio sursă nu ajunge 
 Node	Nod
 None – draw it with the redline / greenline tools of the toolbar.	Niciuna – desenați-le cu instrumentele redline / greenline din bara de instrumente.
 None – editing a page or the project data locks it.	Niciuna – editarea unei pagini sau a datelor proiectului le blochează.
+Normal	Normală
 Not a page template file: {}	Nu este un fișier de șabloane de pagină: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Nu este un punct: tastați x y, @dx dy, @lungime<unghi sau !x y
 Not a symbol library: {}	Nu este o bibliotecă de simboluri: {}
@@ -1699,6 +1704,7 @@ Only messages of the current page	Numai mesajele paginii curente
 Only on pages of these types (none ticked: on all)	Doar pe paginile acestor tipuri (niciunul bifat: pe toate)
 Only parts whose function template provides the device's main function	Doar articolele al căror șablon de funcție oferă funcția principală a dispozitivului
 Only rows that pass all filters are shown	Se afișează doar rândurile care trec de toate filtrele
+Only the largest body	Doar cel mai mare corp
 Only when filled	Doar dacă este completat
 Open a specific project	Deschide un anumit proiect
 Open and save shared projects, lock pages	Deschiderea și salvarea proiectelor partajate, blocarea paginilor
@@ -3038,7 +3044,9 @@ Wrap width (mm)	Lățime de rupere a rândurilor (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrieți fișierul pentru celălalt sistem; importurile ulterioare detectează conflictele față de acest export
 Writes the program into the project; a running simulation starts at rest with it	Scrie programul în proiect; o simulare în curs pornește din nou din repaus cu el
 Writing…	Se scrie…
+X axis	Axa X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Axa Y
 YYYY-MM-DD	AAAA-LL-ZZ
 You may only view this project.	Puteți doar vizualiza acest proiect.
 You may only view {}: nothing can be copied into it.	Puteți doar vizualiza {}: nu se poate copia nimic în el.
@@ -3048,6 +3056,7 @@ Your unsaved changes of it are taken back	Modificările dvs. nesalvate ale acest
 Your version of {}	Versiunea dvs. din {}
 Your version taken over: {}. Save to store it on the project server.	Versiunea dvs. preluată: {}. Salvați pentru a o stoca pe serverul de proiecte.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Versiunile dvs. ale modificărilor înlocuite cu versiunea de pe serverul de proiecte. Rămân aici până le eliminați.
+Z axis	Axa Z
 Zoom	Zoom
 Zoom in in the 3D view (held)	Mărire în vederea 3D (ținut apăsat)
 Zoom out in the 3D view (held)	Micșorare în vederea 3D (ținut apăsat)

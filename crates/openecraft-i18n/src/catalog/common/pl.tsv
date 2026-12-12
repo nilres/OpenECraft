@@ -70,6 +70,7 @@ Catalog	Katalog
 Catalog id	Identyfikator katalogu
 Category	Kategoria
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategoria; \" / \" oddziela jej poziomy, np. Silniki / Gwiazda-trójkąt
+Centimetre	Centymetr
 Centre point	Środek
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
@@ -276,6 +277,7 @@ Identifying letter	Litera kodu
 Image	Obraz
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje konfigurację sprzętową PLC z AutomationML (np. wyeksportowaną z TIA Portal): stacje, moduły, adresy, podsieci, połączenia portów i komentarze zmiennych
+Inch	Cal
 Incomplete	Niekompletne
 Input	Wejście
 Insert after this page (default: at the end)	Wstaw po tej stronie (domyślnie: na końcu)
@@ -362,6 +364,8 @@ Material	Materiał
 Measured at the origin	Zmierzone w złączu
 Medium	Medium
 Metal carriers meeting at a node are connected	Metalowe nośniki kabli stykające się w węźle są połączone
+Metre	Metr
+Millimetre	Milimetr
 Minimum digits of the counter (leading zeros)	Minimalna liczba cyfr licznika (zera wiodące)
 Missing parameter: {}	Brak parametru: {}
 Missing value for --{}	Brak wartości dla --{}

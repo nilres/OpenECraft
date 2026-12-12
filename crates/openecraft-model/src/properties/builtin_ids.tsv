@@ -494,3 +494,7 @@
 494	project.libraries_folder
 495	project.part_categories
 496	project.auto_backup
+497	project.import_tessellation
+498	project.import_unit
+499	project.import_bodies
+500	project.import_up_axis

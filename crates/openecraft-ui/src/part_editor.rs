@@ -58,17 +58,25 @@ impl FileKind for ModelKind {
     }
 }
 
-/// Reads a 3D model by file name extension.
+/// Reads a 3D model by file name extension, with the import settings of 3D data of the
+/// user (roadmap F27B.9).
 pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<Mesh3d, String> {
+    parse_model_3d_with(file, bytes, &openecraft_step::import_options())
+}
+
+/// Reads a 3D model by file name extension with `options`: STL and OBJ files, which name
+/// no unit, are read in the unit of the options.
+pub fn parse_model_3d_with(file: &str, bytes: &[u8], options: &openecraft_step::ImportOptions) -> Result<Mesh3d, String> {
     let lower = file.to_lowercase();
     let ext = lower.rsplit('.').next().unwrap_or_default();
     match ext {
-        "step" | "stp" => openecraft_step::parse_step(bytes),
-        "igs" | "iges" => openecraft_step::parse_iges(bytes),
-        "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid(bytes),
-        "jt" => openecraft_jt::parse_jt(bytes),
-        "sc" => openecraft_step::parse_solidcraft(bytes),
-        _ => parse_mesh(file, bytes),
+        "step" | "stp" => openecraft_step::parse_step_with(bytes, &|_| false, options),
+        "igs" | "iges" => openecraft_step::parse_iges_with(bytes, options),
+        "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid_with(bytes, options),
+        "jt" => openecraft_jt::parse_jt(bytes).map(|mesh| options.finish(mesh)),
+        "sc" => openecraft_step::parse_solidcraft_with(bytes, options),
+        "stl" | "obj" => parse_mesh(file, bytes).map(|mesh| options.finish(options.unitless(mesh))),
+        _ => parse_mesh(file, bytes).map(|mesh| options.finish(mesh)),
     }
 }
 

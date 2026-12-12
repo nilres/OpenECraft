@@ -292,9 +292,10 @@ const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
 /// ([`IDENTITY`]: a project file must not sign for its users; [`REOPEN_PROJECT`],
 /// [`REOPEN_PAGE`] and [`RECENT_PROJECTS`]: asked before a project is open; the settings
 /// of the environment ([`ENVIRONMENT`]): how this computer shows every project; the paths,
-/// the category tree and the backup ([`PATHS`]): the folders and files of this computer).
+/// the category tree and the backup ([`PATHS`]): the folders and files of this computer; the
+/// import of 3D data ([`IMPORT`]): read into the parts of this computer, before a project).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS) || ENVIRONMENT.contains(&key) || PATHS.contains(&key)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS) || ENVIRONMENT.contains(&key) || PATHS.contains(&key) || IMPORT.contains(&key)
 }
 
 /// The size of the grips of a selected item in the flat views and of the control points
@@ -399,6 +400,33 @@ pub fn part_categories() -> String {
 /// Whether saving a project file keeps the older file as a backup ([`AUTO_BACKUP`]).
 pub fn auto_backup() -> bool {
     outer(AUTO_BACKUP).is_some_and(|(v, _)| v == "true")
+}
+
+/// How finely the B-rep of an imported STEP, IGES, Parasolid or SolidCraft model is
+/// tessellated (roadmap F27B.9, import of 3D data, E-27-448); none: normal.
+pub const IMPORT_TESSELLATION: &str = "project.import_tessellation";
+/// The unit of length of an imported 3D model whose file names none (STEP without a length
+/// unit, STL, OBJ); none: millimetres.
+pub const IMPORT_UNIT: &str = "project.import_unit";
+/// The bodies kept of an imported 3D model with several: all or the largest; none: all.
+pub const IMPORT_BODIES: &str = "project.import_bodies";
+/// The axis of an imported 3D model's file that points up, turned to Z; none: Z.
+pub const IMPORT_UP_AXIS: &str = "project.import_up_axis";
+
+/// The import settings of 3D data of the user (roadmap F27B.9), in the order the settings
+/// dialog shows them.
+pub const IMPORT: [&str; 4] = [IMPORT_TESSELLATION, IMPORT_UNIT, IMPORT_BODIES, IMPORT_UP_AXIS];
+
+/// The import settings of 3D data of the levels of this computer ([`IMPORT`]).
+pub fn import_options() -> openecraft_parts::import3d::ImportOptions {
+    use openecraft_parts::import3d::{Bodies, ImportOptions, ModelUnit, Tessellation, UpAxis};
+    let value = |key: &str| outer(key).map(|(v, _)| v).unwrap_or_default();
+    ImportOptions {
+        tessellation: Tessellation::parse(&value(IMPORT_TESSELLATION)),
+        unit: ModelUnit::parse(&value(IMPORT_UNIT)),
+        bodies: Bodies::parse(&value(IMPORT_BODIES)),
+        up: UpAxis::parse(&value(IMPORT_UP_AXIS)),
+    }
 }
 
 /// A whole number of a setting of the levels of this computer within its range.

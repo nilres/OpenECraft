@@ -6,6 +6,7 @@ use cadmpeg_ir::math::{Point3 as IrPoint, Vector3 as IrVector};
 use cadmpeg_ir::CadIr;
 use monstertruck_io::cadmpeg::{to_bodies, ImportedBody, ImportedSheet};
 use monstertruck_meshing::prelude::*;
+use openecraft_parts::import3d::ImportOptions;
 use openecraft_parts::Mesh3d;
 use std::collections::{HashMap, HashSet};
 
@@ -270,7 +271,7 @@ fn fill_arc_ranges(ir: &mut CadIr) {
 
 /// Reads a STEP file into a mesh in mm without the products whose name `skip` accepts
 /// (and everything they are assembled from), e.g. the keep-out bodies of an enclosure.
-pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, String> {
+pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool, options: &ImportOptions) -> Result<Mesh3d, String> {
     let mut ir = monstertruck_io::cadmpeg::step::decode_to_ir(&mut std::io::Cursor::new(bytes))
         .map_err(|e| format!("not a readable STEP file: {e}"))?;
     ir.model.bodies.retain(|b| matches!(b.kind, BodyKind::Solid | BodyKind::Sheet));
@@ -288,7 +289,10 @@ pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, 
     }
     // cadmpeg converts lengths to millimetres while decoding.
     let links = representation_links(&entities);
-    mesh_shells(&placed_shells(&ir, &links, skip)?, 1.0)
+    let mesh = mesh_shells(&placed_shells(&ir, &links, skip)?, 1.0, options.tessellation.factor())?;
+    // A file without a length unit is read in millimetres: in the unit of the settings.
+    let unitless = !String::from_utf8_lossy(bytes).contains("LENGTH_UNIT");
+    Ok(if unitless { options.unitless(mesh) } else { mesh })
 }
 
 

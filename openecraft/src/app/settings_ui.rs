@@ -60,6 +60,7 @@ impl App {
                     Node::General => self.general_settings(ui),
                     Node::Environment => self.environment_settings(ui),
                     Node::Paths => self.paths_settings(ui),
+                    Node::Import => self.import_settings(ui),
                 });
             });
         });
@@ -987,6 +988,55 @@ impl App {
         }
     }
 
+    /// The import of 3D data of the user (roadmap F27B.9): how finely STEP, IGES, Parasolid
+    /// and SolidCraft models are tessellated, the unit of files that name none, the bodies
+    /// kept and the axis that points up; kept in the user's settings file. The browser has
+    /// none.
+    fn import_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, IMPORT, IMPORT_BODIES, IMPORT_TESSELLATION, IMPORT_UNIT};
+        let can = openecraft_ui::io::has_file_system();
+        ui.weak(tr("Kept in the settings file of the user and used by every project."));
+        if !can {
+            ui.weak(tr("The browser keeps no settings file: the import keeps the program default."));
+        }
+        ui.add_space(4.0);
+        let options = settings::import_options();
+        let current = |key: &str| match key {
+            IMPORT_TESSELLATION => options.tessellation.key(),
+            IMPORT_UNIT => options.unit.key(),
+            IMPORT_BODIES => options.bodies.key(),
+            _ => options.up.key(),
+        };
+        let mut write: Option<(&str, String)> = None;
+        egui::Grid::new("import_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+            for key in IMPORT {
+                let Some(def) = settings::def(key) else { continue };
+                ui.label(tr(def.name.as_str()));
+                let shown = current(key);
+                ui.add_enabled_ui(can, |ui| {
+                    egui::ComboBox::from_id_salt(("import_settings", key)).selected_text(import_choice_text(shown)).show_ui(ui, |ui| {
+                        for choice in &def.choices {
+                            if ui.selectable_label(choice == shown, import_choice_text(choice)).clicked() && choice != shown {
+                                write = Some((key, choice.clone()));
+                            }
+                        }
+                    });
+                });
+                let level = settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
+                ui.weak(origin_text(level));
+                if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                    write = Some((key, String::new()));
+                }
+                ui.end_row();
+            }
+        });
+        ui.add_space(4.0);
+        ui.weak(tr("The tessellation quality sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models are divided into triangles; a model that would get too many is divided more coarsely. The unit is that of STEP files without a length unit and of STL and OBJ files. Only the largest body leaves out the parts of a model that do not touch its largest one. The up axis turns a model whose file points another axis up so that it stands on Z. They apply to the 3D models of parts and EDZ archives read from now on."));
+        if let Some((key, value)) = write {
+            self.write_user_setting(ui.ctx(), key, &value);
+        }
+    }
+
     /// Writes a setting of the user's file and applies it at once.
     fn write_user_setting(&mut self, ctx: &egui::Context, key: &str, value: &str) {
         match (self.settings.writer)(key, value) {
@@ -1078,6 +1128,25 @@ impl App {
 /// The level a setting's value comes from, as a [`App::setting_row`] names it.
 pub(super) fn origin_text(level: openecraft_core::settings::SettingLevel) -> String {
     tr_fmt!("From: {}", tr(level.title()))
+}
+
+/// The text of a choice of the import of 3D data (the keys of `openecraft_parts::import3d`).
+pub(super) fn import_choice_text(choice: &str) -> &'static str {
+    match choice {
+        "coarse" => tr("Coarse"),
+        "normal" => tr("Normal"),
+        "fine" => tr("Fine"),
+        "mm" => tr("Millimetre"),
+        "cm" => tr("Centimetre"),
+        "m" => tr("Metre"),
+        "in" => tr("Inch"),
+        "all" => tr("All bodies"),
+        "largest" => tr("Only the largest body"),
+        "z" => tr("Z axis"),
+        "y" => tr("Y axis"),
+        "x" => tr("X axis"),
+        _ => "",
+    }
 }
 
 #[cfg(test)]

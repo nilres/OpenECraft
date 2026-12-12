@@ -377,3 +377,21 @@ fn a_click_on_another_control_of_the_paths_page_keeps_the_text_typed() {
         assert!(written.iter().any(|(k, _)| k == AUTO_BACKUP), "{written:?}");
     });
 }
+
+#[test]
+fn the_import_page_shows_the_settings_of_3d_data_with_a_text_for_every_choice() {
+    use openecraft_core::settings::{def, with_levels, IMPORT, IMPORT_UP_AXIS};
+    for key in IMPORT {
+        for choice in &def(key).unwrap().choices {
+            assert!(!import_choice_text(choice).is_empty(), "{key}: {choice}");
+        }
+    }
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    WRITTEN.with(|w| w.borrow_mut().clear());
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Import);
+    with_levels(user_levels(&[(IMPORT_UP_AXIS, "y")]), || ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas());
+    assert_eq!(app.settings.node, Node::Import);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()), "showing the page writes nothing");
+}

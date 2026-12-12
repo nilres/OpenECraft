@@ -465,3 +465,19 @@ fn the_paths_the_category_tree_and_the_backup_resolve_from_the_levels_of_this_co
     }
     assert_eq!(set_in(&mut Values::new(), "part_categories", "Mechanics"), Ok(PART_CATEGORIES));
 }
+
+#[test]
+fn the_import_of_3d_data_resolves_from_the_levels_of_this_computer_and_takes_its_choices() {
+    use openecraft_parts::import3d::{Bodies, ImportOptions, ModelUnit, Tessellation, UpAxis};
+    assert_eq!(import_options(), ImportOptions::default());
+    let levels = Levels { company: values(&[(IMPORT_UNIT, "in")]), ..user(&[(IMPORT_TESSELLATION, "fine"), (IMPORT_BODIES, "largest"), (IMPORT_UP_AXIS, "y")]) };
+    let options = with_levels(levels, import_options);
+    assert_eq!(options, ImportOptions { tessellation: Tessellation::Fine, unit: ModelUnit::Inch, bodies: Bodies::Largest, up: UpAxis::Y });
+    let mut prj = Project::default();
+    for key in IMPORT {
+        assert!(machine_only(key), "{key}");
+        assert!(set(&mut prj, key, def(key).unwrap().choices[0].as_str()).is_err(), "{key} is refused for the project");
+    }
+    assert_eq!(set_in(&mut Values::new(), "import_tessellation", "FINE"), Ok(IMPORT_TESSELLATION));
+    assert!(set_in(&mut Values::new(), IMPORT_UNIT, "ft").is_err(), "a unit that is no choice");
+}

@@ -122,6 +122,7 @@ Auxiliary function: NO contact, on-delay	Hjælpefunktion: sluttekontakt, tiltræ
 Auxiliary function: changeover	Hjælpefunktion: skiftekontakt
 Auxiliary function: main contact	Hjælpefunktion: hovedkontakt
 Auxiliary relay coil R (JIS)	Hjælperelæspole R (JIS)
+Axis of imported 3D models that points up	Akse i importerede 3D-modeller, der peger opad
 B10d	B10d
 Ball valve	Kugleventil
 Bar	Bar
@@ -144,6 +145,7 @@ Black box 2 + 2 connections	Black box 2 + 2 tilslutninger
 Black box 4 + 4 connections	Black box 4 + 4 tilslutninger
 Black boxes	Black boxes
 Black boxes / PLC boxes	Black boxes / PLC-bokse
+Bodies kept of imported 3D models with several	Bevarede legemer i importerede 3D-modeller med flere
 Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} henviser til det ukendte udligningspunkt {}
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
@@ -231,7 +233,6 @@ Capacitor, polarized	Kondensator, polariseret
 Category tree of the part browser	Kategoritræ i artikelbrowseren
 Ceiling	Loft
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celletemperaturer: {} °C (U maks.), {} °C (U middel), {} °C (U min.)
-Centimetre	Centimeter
 Centre horizontally	Centrer vandret
 Centre vertically	Centrer lodret
 Centrifugal pump	Centrifugalpumpe
@@ -832,7 +833,6 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
-Inch	Tomme
 Incoming supply	Indgående forsyning
 Indicator lamp	Signallampe
 Indicator lamp HL (GB)	Signallampe HL (GB)
@@ -1049,11 +1049,9 @@ Message levels	Meddelelsesniveauer
 Metal cable carrier	Metallisk kabelbærer
 Meter	Måler
 Meters, current transformers and drives in the main circuit	Målere, strømtransformere og drev i hovedkredsen
-Metre	Meter
 Metric horsepower	Hestekraft (metrisk)
 Milliampere	Milliampere
 Millibar	Millibar
-Millimetre	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
 Minimum ambient temperature	Minimal omgivelsestemperatur
@@ -1932,6 +1930,7 @@ Terminal strip overview	Klemrækkeoversigt
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
+Tessellation quality of imported 3D models	Tesselleringskvalitet for importerede 3D-modeller
 Text file	Tekstfil
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
@@ -2152,6 +2151,7 @@ UV resistant	UV-bestandig
 Unbalance {} %	Ubalance {} %
 Undervoltage relay	Underspændingsrelæ
 Unexpected {}	Uventet: {}
+Unit of length of imported 3D models that name none	Længdeenhed for importerede 3D-modeller, der ikke angiver nogen
 Unit of measurement	Måleenhed
 Unit price	Stykpris
 Unknown cable {}	Ukendt kabel {}
