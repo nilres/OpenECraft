@@ -756,6 +756,7 @@ Start page	Pagina iniziale
 Started	Avviato
 State	Stato
 Status	Stato
+Step {} of the batch ({}) failed, the batch was taken back: {}	Il passo {} del lotto ({}) non è riuscito, il lotto è stato annullato: {}
 Stop	Arresto
 String	Stringa
 Strip	Morsettiera

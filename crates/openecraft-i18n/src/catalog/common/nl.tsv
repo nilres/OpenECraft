@@ -756,6 +756,7 @@ Start page	Startpagina
 Started	Gestart
 State	Status
 Status	Status
+Step {} of the batch ({}) failed, the batch was taken back: {}	Stap {} van de batch ({}) is mislukt, de batch is teruggedraaid: {}
 Stop	Stop
 String	String
 Strip	Klemmenstrook

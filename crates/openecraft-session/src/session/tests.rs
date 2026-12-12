@@ -2984,3 +2984,32 @@ fn an_edit_taken_back_tells_of_no_device_kept_out_of_a_structure_box() {
     assert!(!s.history.can_undo());
     assert_eq!(json(&s.prj), opened);
 }
+
+#[test]
+fn a_batch_is_one_undo_step_analysed_once_and_a_failing_one_changes_nothing() {
+    use openecraft_core::engine::Origin;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.threaded = false;
+    s.wait_opened(&plugins);
+    assert!(s.analysis_current());
+    let page = s.prj.pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).expect("a schematic page").name.clone();
+    let text = |i: usize| serde_json::json!({ "command": "add_text", "args": { "page": page, "x": 20 + (i % 90) * 4, "y": 20 + (i / 90) * 4, "text": format!("T{i}") } });
+    let (before, steps) = (s.prj.project.clone(), s.history.undo_steps());
+    let batch = plugins.batch(&(0..1000).map(text).collect::<Vec<_>>()).unwrap();
+    assert_eq!(s.run_batch(&plugins, &batch, Origin::Mcp).unwrap().len(), 1000);
+    assert_eq!(s.history.undo_steps(), steps + 1);
+    let n = analyses();
+    s.refresh_analysis(&plugins);
+    s.refresh_analysis(&plugins);
+    assert_eq!(analyses() - n, 1, "the batch is analysed once");
+    assert!(s.analysis_current());
+    s.undo();
+    assert_eq!(s.prj, before);
+    let mut steps = (0..5).map(text).collect::<Vec<_>>();
+    steps[3]["args"]["page"] = "no such page".into();
+    let e = s.run_batch(&plugins, &plugins.batch(&steps).unwrap(), Origin::Mcp).unwrap_err();
+    assert!(e.contains("Step 3 "), "{e}");
+    assert_eq!(s.prj, before);
+    assert!(!s.history.can_redo(), "the batch taken back is not to be redone");
+}

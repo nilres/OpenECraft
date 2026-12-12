@@ -37,7 +37,10 @@ command's name and the front end), a command that fails changes nothing, and the
 fixups that follow it (devices following structure boxes and regions, cable glands) are part of
 the same step. An external plugin's returned project is recorded as the difference to
 the project it was given. A change that cannot be made one undo step (it does not fit the
-project as last committed) is refused: the command fails and the project stays as it was.
+project as last committed) is refused: the command fails and the project stays as it was. Commands of any plugin can
+run as a batch (the tool `batch`, `Plugins::run_batch`): one step for all of them, with the analysis,
+the report pages that follow and the writing of a project folder once at the end; when one fails
+the whole batch is taken back and the error names its step, counted from 0.
 
 A Rust plugin can register a command with `reg.command_ctx(name, help, params, body)`
 instead of `reg.command(…)`: the body gets a `Ctx` (`project`, `set`, `create`,
@@ -70,7 +73,7 @@ blocks, project management). An area lists its commands in a `CTX_COMMANDS` tabl
 `CtxSpec`s (`builtin/<area>.rs`), bodies that run through a `Ctx`; the command line and the MCP server offer them as tools
 next to the session tools of `cli/`. The tools a front end with an open
 project runs itself, since they need its undo history, its file or the machine (`undo`, `redo`,
-`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`), are defined once in
+`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), are defined once in
 `openecraft_api::output::HOSTED`, and what they change in the project is shared; the MCP server
 and the AI assistant of the editor run them on the open project, each change one undo step there, and its
 `find_tools` and `describe_tool` name the tools of the headless server it leaves out, with why. The project checks themselves are registry
@@ -269,7 +272,8 @@ project; using a separate updated CLI does not give an older editor these featur
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "the request for the model"}` – only asked of a prompt of `describe` |
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
-(list of `[x, y]` in mm), `object` (JSON object). `required` defaults to `true`.
+(list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it
+does not know it). `required` defaults to `true`.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,

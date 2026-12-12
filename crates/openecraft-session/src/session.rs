@@ -884,6 +884,19 @@ impl Session {
         Ok(value)
     }
 
+    /// Runs the commands of `batch` as one transaction (see `Plugins::run_batch`): one undo step, written to the
+    /// project's store once and analysed once, at the next refresh. When a command fails the project is as it was and
+    /// the error names the step. Gives the answer of every command.
+    pub fn run_batch(&mut self, plugins: &Plugins, batch: &openecraft_api::Batch, origin: openecraft_core::engine::Origin) -> Result<Vec<serde_json::Value>, String> {
+        self.commit(true);
+        let known = self.prj.open.is_empty();
+        self.prj.changed();
+        let (values, kept) = plugins.run_batch(batch, &mut self.history, &mut self.prj.project, origin, true, known)?;
+        self.structure_kept.extend(kept);
+        self.flush_store();
+        Ok(values)
+    }
+
     /// The warnings to show once: devices kept out of structure boxes, edits taken back ([`Session::refused`]).
     pub fn take_notes(&mut self) -> Vec<String> {
         let mut notes = std::mem::take(&mut self.structure_kept);
@@ -1894,10 +1907,20 @@ pub fn search_routing(project: &str, lang: &str, prebuilt: &str) -> Result<Strin
     cache.routing_searched().ok_or_else(|| openecraft_i18n::tr("Loading…").to_string())
 }
 
+thread_local! {
+    static ANALYSES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// How many analyses [`analyse`] built on this thread: the tests count them to show that a batch analyses once.
+pub fn analyses() -> u64 {
+    ANALYSES.with(std::cell::Cell::get)
+}
+
 /// The analysis of `prj` with the reports and the issues `check` finds, telling
 /// `progress` each step; with `before`, the 3D routing is not searched
 /// ([`QueryDb::analyse_kept`]).
 pub fn analyse(prj: &Project, cache: &mut QueryDb, before: Option<&openecraft_core::routing3d::Routing>, reports: impl IntoIterator<Item = Report>, check: impl Fn(&Project, &Analysis, &mut openecraft_core::ext::CheckQueries) -> Vec<Issue>, progress: &(dyn Fn(Progress) + Sync)) -> Analysis {
+    ANALYSES.with(|n| n.set(n.get() + 1));
     let mut an = match before {
         Some(before) => cache.analyse_kept_progress(prj, before, progress),
         None => cache.analyse_progress(prj, progress),

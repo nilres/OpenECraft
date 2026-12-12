@@ -38,8 +38,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // `import_into` reads a file on disk with the mergers of the plugins; 119:
     // `import_photometry` reads the LDT or IES file of a luminaire (its text goes to the
     // plugin command `set_part_photometry` otherwise); 120: `import_weather` reads the
-    // weather file of a place (its text goes to the plugin command `set_weather` otherwise).
-    assert!(all().count() <= 120, "the project commands are plugin commands: {}", all().count());
+    // weather file of a place (its text goes to the plugin command `set_weather` otherwise); 121:
+    // `batch` runs plugin commands as one step of the session's undo history.
+    assert!(all().count() <= 121, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

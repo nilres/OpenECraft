@@ -34,6 +34,10 @@ impl Workspace for Tools<'_> {
         self.0.run_command(plugins, command, openecraft_core::engine::Origin::Mcp, args)
     }
 
+    fn run_batch(&mut self, plugins: &Plugins, batch: &openecraft_api::Batch) -> Result<Vec<Value>, String> {
+        self.0.run_batch(plugins, batch, openecraft_core::engine::Origin::Mcp)
+    }
+
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
         let mut value = Value::Null;
         super::edit_copy_as(self.0, openecraft_core::engine::Origin::Mcp, name, |prj| {

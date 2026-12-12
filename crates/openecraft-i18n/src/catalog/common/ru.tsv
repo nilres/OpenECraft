@@ -756,6 +756,7 @@ Start page	Начальная страница
 Started	Начато
 State	Состояние
 Status	Состояние
+Step {} of the batch ({}) failed, the batch was taken back: {}	Шаг {} пакета ({}) не выполнен, пакет отменён: {}
 Stop	Стоп
 String	Цепочка
 Strip	Клеммник

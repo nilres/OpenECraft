@@ -759,6 +759,7 @@ Start page	Kezdőlap
 Started	Elkezdve
 State	Állapot
 Status	Állapot
+Step {} of the batch ({}) failed, the batch was taken back: {}	A köteg {}. lépése ({}) sikertelen, a köteg vissza lett vonva: {}
 Stop	Leállítás
 String	String
 Strip	Sorkapocs
