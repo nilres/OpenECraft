@@ -91,6 +91,28 @@ fn a_frame_without_input_neither_copies_nor_compares_the_project() {
     assert_eq!(stats::counts().projects_cloned, 1);
 }
 
+/// A menu, context menu or combo box of a view is drawn beyond its rectangle: a click on one of its entries there may
+/// edit the view, so the views compare while a popup is open (else the edit stayed on the copy and was lost at the next
+/// write elsewhere).
+#[test]
+fn a_click_in_an_open_popup_outside_the_views_compares_them() {
+    use openecraft_core::engine::stats;
+    let (ctx, mut app) = app();
+    draw(&ctx, &mut app, Vec::new(), all_views);
+    let at = egui::pos2(1250., 300.);
+    let button = |pressed| egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    // No popup open: a click over no view compares nothing.
+    stats::reset();
+    draw(&ctx, &mut app, vec![egui::Event::PointerMoved(at), button(true)], all_views);
+    draw(&ctx, &mut app, vec![button(false)], all_views);
+    assert_eq!(stats::counts().pages_compared, 0);
+    // The same click with a popup open (an entry of a menu that reaches past the view): the views compare.
+    egui::Popup::open_id(&ctx, egui::Id::new("a menu of a view"));
+    stats::reset();
+    draw(&ctx, &mut app, vec![button(true)], all_views);
+    assert!(stats::counts().pages_compared >= app.session.prj.pages.len(), "{:?}", stats::counts());
+}
+
 #[test]
 fn a_change_of_a_view_stays_open_and_is_one_step_when_the_gesture_ends() {
     let (_, mut app) = app();

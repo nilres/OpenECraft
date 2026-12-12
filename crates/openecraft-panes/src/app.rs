@@ -415,9 +415,12 @@ pub fn frame_may_edit(ctx: &egui::Context) -> bool {
 
 /// [`frame_may_edit`] for a view drawn in `rect`: the pointer is over it or was pressed in it (also in the frame that
 /// releases it, wherever the drag ends), a key goes to a widget of it or a file is dragged. Moving the pointer over
-/// another view, or clicking there, changes nothing in this one.
+/// another view, or clicking there, changes nothing in this one. While a popup is open (a menu, a context menu, a combo
+/// box) any input counts: it is drawn beyond the view's rectangle, and a click on one of its entries may edit the view.
 pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
     let focused = ctx.memory(|m| m.focused()).and_then(|id| ctx.read_response(id)).is_some_and(|r| rect.intersects(r.rect));
+    // Read before the view draws: the popup an entry was clicked in this frame still counts as open.
+    let popup = egui::Popup::is_any_open(ctx);
     // Where the last press began: the frame that releases the button no longer knows it.
     let pressed_at = egui::Id::unique("view_may_edit_press");
     if let Some(origin) = ctx.input(|i| i.pointer.press_origin()) {
@@ -429,7 +432,8 @@ pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
         let keys = i.events.iter().any(|e| matches!(e, egui::Event::Key { .. } | egui::Event::Text(_) | egui::Event::Paste(_) | egui::Event::Copy | egui::Event::Cut));
         let pointer = at(i.pointer.latest_pos()) && (!i.events.is_empty() || i.pointer.any_down());
         let released = i.pointer.any_released() && at(pressed);
-        pointer || at(i.pointer.press_origin()) || released || (keys && focused) || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty()
+        let in_popup = popup && (!i.events.is_empty() || i.pointer.any_down());
+        pointer || at(i.pointer.press_origin()) || released || in_popup || (keys && focused) || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty()
     })
 }
 
