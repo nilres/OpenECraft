@@ -430,13 +430,14 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "terminal_strips_and_plc" => check_strips_and_plc(prj, &an.netlist),
         "letter_codes" => openecraft_core::letter_codes::problems(prj),
         "plc_hardware" => openecraft_core::plc_hw::problems(prj),
+        "readability" => check_readability(prj, &an.index, &an.netlist, &an.open),
         _ => unreachable!("{name}"),
     }
 }
 
 /// The demo with what no example has: twin ferrules chosen at a terminal with two wires, wires and cables too thin
 /// and too long, an identifier of the structure management that is not defined, a PCT loop without an instrument, a
-/// wire that ends open in the middle of a page whose frame is of the project, a cable defined twice, a jumper on a
+/// wire that ends open in the middle of a page whose frame is of the project, two notes on each other, a cable defined twice, a jumper on a
 /// terminal that is not placed, a device of a letter-code class that does not exist and a PLC station on a bus system
 /// that does not exist (so the PLC cards on the pages are not assigned to a station).
 fn odd_demo() -> Project {
@@ -466,6 +467,10 @@ fn odd_demo() -> Project {
     let strip = openecraft_core::strips::strip_tags(&odd).into_iter().next().expect("a terminal strip");
     odd.strips.entry(strip).or_default().jumpers.insert("999".into(), 1);
     odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network: "NO-SUCH-BUS".into(), ..Default::default() });
+    for dx in [0.0, 4.0] {
+        let id = odd.new_id();
+        odd.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::P { x: 150.0 + dx, y: 240.0 }, text: "Overlapping note".into(), ..Default::default() });
+    }
     odd
 }
 
@@ -674,4 +679,35 @@ fn a_foreign_key_of_a_deleted_object_is_reported() {
     let issues = check_foreign_keys(&keys);
     assert_eq!(issues.len(), 1);
     assert!(issues[0].message().contains("P9"));
+}
+
+#[test]
+fn the_examples_and_the_demo_are_readable() {
+    let mut all: Vec<(String, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
+    all.push(("demo".into(), demo_project()));
+    let mut problems = Vec::new();
+    for (key, prj) in all {
+        let an = Analysis::build(&prj);
+        for i in check_readability(&prj, &an.index, &an.netlist, &an.open) {
+            problems.push(format!("{key} page {}: {}", i.target.map_or(0, |t| t.0 + 1), i.message()));
+        }
+    }
+    assert!(problems.is_empty(), "{} findings:\n{}", problems.len(), problems.join("\n"));
+}
+
+#[test]
+fn readability_finds_on_the_parts_it_declares_what_it_finds_on_the_whole_project() {
+    // The examples with the texts of their interruption points in their automatic places
+    // beside them, not along the conductor: names and cross references run into the next point.
+    let check = builtin().into_iter().find(|c| c.name == "readability").unwrap();
+    let mut found = 0;
+    for e in openecraft_core::sample::EXAMPLES.iter().take(14) {
+        let mut prj = (e.build)();
+        prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).filter(|s| s.sym == "intr").for_each(|s| (s.text_along, s.label_place, s.xref_place) = (false, None, None));
+        let an = Analysis::build(&prj);
+        let whole = check_readability(&prj, &an.index, &an.netlist, &an.open);
+        assert_eq!((check.run)(&prj, &an).unwrap(), whole, "{}", e.key);
+        found += whole.len();
+    }
+    assert!(found > 0);
 }

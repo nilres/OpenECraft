@@ -272,7 +272,7 @@ Die Texte können aufrecht stehen, wie auf Zeichnungen, in denen die Punkte an d
 senkrechter Leiter entlang des Leiters beschriftet sind. *An senkrechtem Leiter entlang
 drehen* in den Eigenschaften macht das bei einem senkrechten Punkt (bei waagerechten
 Punkten ist das Feld abgeschaltet, ihre Texte laufen schon entlang des Leiters): Name und
-Querverweis in einer Zeile links des Leiters, von unten nach oben gelesen und vom
+Querverweis in einer Zeile rechts des Leiters, von unten nach oben gelesen und vom
 Anschlusspunkt aus zurücklaufend. Das Drehen stellt die Lage auf automatisch und verwirft
 von Hand platzierte Texte; wer danach eine andere Lage wählt, nimmt die Drehung zurück.
 Ein von Hand platzierter Text hat einen eigenen Winkel in Grad, gegen den Uhrzeigersinn

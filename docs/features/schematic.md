@@ -239,7 +239,7 @@ Command: `place_interruption_texts`.
 The texts can stand upright, as on drawings where the points at the ends of vertical
 conductors are lettered along the conductor. *Turn along a vertical conductor* in the
 properties does that for a vertical point (the box is off for horizontal points, whose
-texts already run along the conductor): the name and the cross reference in one line left
+texts already run along the conductor): the name and the cross reference in one line right
 of the conductor, reading from bottom to top and running back from the connection point.
 Turning puts the side on automatic and drops the texts placed by hand; choosing another
 side afterwards takes the turn back. A text placed by hand has an angle of its own in

@@ -272,7 +272,7 @@ Les textes peuvent être debout, comme sur les schémas où les points aux extr�
 conducteurs verticaux sont libellés le long du conducteur. *Tourner le long d'un
 conducteur vertical* dans les propriétés le fait pour un point vertical (la case est
 désactivée pour les points horizontaux, dont les textes suivent déjà le conducteur) : le
-nom et le renvoi sur une ligne à gauche du conducteur, lus de bas en haut et partant du
+nom et le renvoi sur une ligne à droite du conducteur, lus de bas en haut et partant du
 point de connexion. Tourner met le côté sur automatique et supprime les textes placés
 manuellement ; choisir ensuite un autre côté annule la rotation. Un texte placé
 manuellement a son propre angle en degrés, dans le sens anti-horaire sur la page (90 : de

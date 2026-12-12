@@ -273,7 +273,7 @@ Los textos pueden quedar de pie, como en los esquemas donde los puntos en los ex
 conductores verticales se rotulan a lo largo del conductor. *Girar a lo largo de un
 conductor vertical* en las propiedades lo hace para un punto vertical (la casilla está
 desactivada en los puntos horizontales, cuyos textos ya siguen el conductor): el nombre y
-la referencia cruzada en una línea a la izquierda del conductor, leídos de abajo arriba y
+la referencia cruzada en una línea a la derecha del conductor, leídos de abajo arriba y
 partiendo del punto de conexión. Girar pone el lado en automático y descarta los textos
 colocados a mano; elegir después otro lado deshace el giro. Un texto colocado a mano
 tiene su propio ángulo en grados, en sentido antihorario en la página (90: de abajo

@@ -96,6 +96,10 @@ pub fn builtin() -> Vec<Check> {
         entry("translations", tr_const!("Project languages"), |prj, _| check_translations(prj)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
         reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)),
+        reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
+            check_readability(prj, rd.index(), rd.netlist(), rd.open())
+        })
+        .local(),
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
@@ -123,6 +127,52 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
 /// standard holding it is the one it comes from.
 fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str, String)> {
     (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string())).collect()
+}
+
+/// Texts that cannot be read on the pages of the items (schematics, overviews, graphics), one
+/// page at a time: a text of one item on a text of another, or on a wire, a line or the
+/// graphics of another symbol ([`openecraft_core::render::readability`]). Warnings only, one
+/// per item and the item it runs into.
+fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist) -> Vec<Issue> {
+    use openecraft_core::issue;
+    use openecraft_core::geom::P;
+    use openecraft_core::render::readability::{drawn, findings, Clash};
+    let mut v: Vec<Issue> = Vec::new();
+    for (page_i, page) in prj.pages.iter().enumerate().filter(|(_, pg)| matches!(pg.kind, PageKind::Schematic | PageKind::Overview | PageKind::Graphic)) {
+        let d = drawn(prj, idx, nets, open, page_i);
+        // A symbol by its tag (an interruption point by its name), a wire by its number, any
+        // other item by the text it draws; one without any by where the text is.
+        let name = |owner: u64, text: Option<usize>, at: P| {
+            let symbol = page.symbols.iter().find(|s| s.id == owner).map(|s| if s.tag.is_empty() { s.label.clone() } else { s.tag.clone() });
+            let number = page.wires.iter().find(|w| w.id == owner).map(|w| w.number.clone());
+            let drawn_text = text.or_else(|| d.texts.iter().position(|t| t.owner == owner)).map(|i| quoted(&d.texts[i].text));
+            symbol.into_iter().chain(number).chain(drawn_text).find(|n| !n.is_empty()).unwrap_or_else(|| openecraft_core::frame::reference(prj, page_i, at))
+        };
+        for f in findings(&d) {
+            let (at, t) = (Some((page_i, f.item)), &d.texts[f.text]);
+            let this = name(f.item, Some(f.text), t.at);
+            let other = name(f.other, f.other_text, t.at);
+            let i = match f.clash {
+                Clash::Text => issue!(Severity::Warning, at, "A text of {} overlaps a text of {}", this, other),
+                Clash::Line | Clash::Symbol => issue!(Severity::Warning, at, "A text of {} lies on {}", this, other),
+            };
+            if !v.iter().any(|o| o.target == i.target && o.text == i.text) {
+                v.push(i);
+            }
+        }
+    }
+    v
+}
+
+/// The first line of a text in quotes, shortened.
+fn quoted(text: &str) -> String {
+    const MAX: usize = 24;
+    let line = text.lines().next().unwrap_or_default().trim();
+    if line.chars().count() > MAX {
+        format!("\"{}...\"", line.chars().take(MAX).collect::<String>())
+    } else {
+        format!("\"{line}\"")
+    }
 }
 
 /// Library items the project uses (`used`) taken from a standard further down the list than
