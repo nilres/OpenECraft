@@ -734,6 +734,7 @@ Only list the new tags, change nothing	新しいタグを一覧表示するだ�
 Only schematic, overview and graphics pages keep a grid size	グリッドサイズを保持するのは回路図ページ、概要ページ、図形ページのみです
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
+Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only the items whose number starts with these segments, e.g. 1.10	番号がこれらのセグメントで始まる項目のみ。例: 1.10
 Only the pages of this work area (list_structure)	この作業領域のページのみ (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	このレベルからの設定のみ: default、company、workstation、user または project

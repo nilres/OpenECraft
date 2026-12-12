@@ -734,6 +734,7 @@ Only list the new tags, change nothing	새 태그만 나열하고 아무것도 �
 Only schematic, overview and graphics pages keep a grid size	회로도, 개요 및 그래픽 페이지만 그리드 크기를 유지합니다
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
 Only shows what would change	변경될 내용만 표시
+Only the items of this kind, e.g. part, symbol or title_block	이 종류의 항목만 (예: part, symbol 또는 title_block)
 Only the items whose number starts with these segments, e.g. 1.10	번호가 이 세그먼트로 시작하는 항목만, 예: 1.10
 Only the pages of this work area (list_structure)	이 작업 영역의 페이지만(list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	이 수준에서 온 설정만: default, company, workstation, user 또는 project

@@ -742,6 +742,7 @@ Only list the new tags, change nothing	Numai listează noii identificatori, nu m
 Only schematic, overview and graphics pages keep a grid size	Doar paginile de schemă, de ansamblu și grafice păstrează o dimensiune a grilei
 Only shows the package, no job is recorded	Afișează numai pachetul, nu se înregistrează nicio comandă de lucru
 Only shows what would change	Afișează numai ce s-ar modifica
+Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only the items whose number starts with these segments, e.g. 1.10	Doar elementele al căror număr începe cu aceste segmente, de ex. 1.10
 Only the pages of this work area (list_structure)	Doar paginile acestei zone de lucru (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Doar setările care provin de la acest nivel: default, company, workstation, user sau project

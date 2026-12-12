@@ -575,8 +575,13 @@ impl Session {
     /// The history of the library items of the open project folder, read now; none for a
     /// project that is not in a folder.
     pub fn library_history(&self) -> Option<openecraft_core::store::history::LibraryHistory> {
+        Some(openecraft_core::store::history::library(&openecraft_core::fsys::Native, &self.folder()?))
+    }
+
+    /// The project folder of the open project; none for a project that is not in one.
+    pub fn folder(&self) -> Option<PathBuf> {
         let manifest = self.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file())?;
-        Some(openecraft_core::store::history::library(&openecraft_core::fsys::Native, manifest.parent()?))
+        manifest.parent().map(Path::to_path_buf)
     }
 
     /// What the check of the history of the open project folder finds

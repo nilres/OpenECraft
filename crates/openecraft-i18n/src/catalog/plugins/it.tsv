@@ -742,6 +742,7 @@ Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificar
 Only schematic, overview and graphics pages keep a grid size	Solo le pagine di schema, di panoramica e grafiche mantengono una dimensione della griglia
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
 Only shows what would change	Mostra solo cosa cambierebbe
+Only the items of this kind, e.g. part, symbol or title_block	Solo gli elementi di questo tipo, ad es. part, symbol o title_block
 Only the items whose number starts with these segments, e.g. 1.10	Solo gli elementi il cui numero inizia con questi segmenti, ad es. 1.10
 Only the pages of this work area (list_structure)	Solo le pagine di questa area di lavoro (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Solo le impostazioni che provengono da questo livello: default, company, workstation, user o project

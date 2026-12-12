@@ -743,6 +743,7 @@ Only list the new tags, change nothing	Tylko wyświetl nowe oznaczenia, niczego 
 Only schematic, overview and graphics pages keep a grid size	Tylko strony schematu, przeglądowe i graficzne zachowują rozmiar siatki
 Only shows the package, no job is recorded	Tylko pokazuje pakiet, zlecenie nie jest rejestrowane
 Only shows what would change	Tylko pokazuje, co zostałoby zmienione
+Only the items of this kind, e.g. part, symbol or title_block	Tylko elementy tego rodzaju, np. part, symbol lub title_block
 Only the items whose number starts with these segments, e.g. 1.10	Tylko elementy, których numer zaczyna się od tych segmentów, np. 1.10
 Only the pages of this work area (list_structure)	Tylko strony tego obszaru roboczego (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Tylko ustawienia pochodzące z tego poziomu: default, company, workstation, user lub project

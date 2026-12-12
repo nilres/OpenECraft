@@ -7,8 +7,12 @@
 use openecraft_api::output::{self, NoFiles};
 use openecraft_api::params::{self, optional, param, Args, Kind, Param};
 use openecraft_api::{Command, Effect, Origin, Plugins};
+use openecraft_api::builtin::library::{self as library_tools, FolderTool};
+use openecraft_core::fsys::Fs;
 use openecraft_core::model::Project;
+use openecraft_core::store::history::{self, Synced};
 use serde_json::{json, Map, Value};
+use std::path::PathBuf;
 
 /// What the tools of a project draw and how: the same for every host.
 macro_rules! drawing {
@@ -235,6 +239,16 @@ pub trait Workspace {
 
     /// Runs the tool `name`, no command, that changes the project by `f`; when it fails nothing changed.
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
+
+    /// The project folder of the open project and its file system, for the tools on the folder
+    /// (`library_history`, `sync_library`); none for a project that is not in one.
+    fn folder(&self) -> Option<(Fs, PathBuf)> {
+        None
+    }
+
+    /// Leaves the notes of a library sync on the writer of the revision lines of the open project
+    /// (`Writer::note_sync`) before the take is made: the save of the take records them.
+    fn note_sync(&mut self, _notes: Vec<Synced>) {}
 }
 
 impl Workspace for Project {
@@ -341,9 +355,18 @@ const EDITOR_TOOLS: [(&str, &str, &[Param]); 2] = [
     ),
 ];
 
+/// Tools of the editor on the project folder, offered when the open project is in one.
+const FOLDER_TOOLS: [&FolderTool; 2] = [&library_tools::HISTORY, &library_tools::SYNC];
+
 /// The tools offered by the assistant of the editor.
 pub fn editor_offer() -> Offer {
-    Offer::new(["core", "get_selection", "show_items"].map(String::from).to_vec())
+    Offer::new(["core", "get_selection", "show_items", library_tools::HISTORY.name, library_tools::SYNC.name].map(String::from).to_vec())
+}
+
+/// A tool on the project folder as a host offers it.
+fn folder_info(t: &FolderTool) -> ToolInfo {
+    let effect = if t.name == library_tools::SYNC.name { Effect::Change } else { Effect::Read };
+    ToolInfo { name: t.name.to_string(), help: t.help.to_string(), params: t.params.to_vec(), effect, open_world: false }
 }
 
 /// The tools of the open project in the editor: those of [`ProjectHost`] and what the
@@ -371,8 +394,12 @@ pub fn editor_tools(plugins: &Plugins) -> Vec<ToolInfo> {
 
 /// What a call of a tool of [`editor_tools`] does; it needs no project.
 pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-    if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) {
+    if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) || name == library_tools::HISTORY.name {
         return Some(Effect::Read);
+    }
+    if name == library_tools::SYNC.name {
+        let dry = args.get("dry_run").is_some_and(|v| v.as_bool() == Some(true) || v.as_str() == Some("true"));
+        return Some(if dry { Effect::Read } else { Effect::Change });
     }
     project_effect(plugins, name, args)
 }
@@ -394,7 +421,11 @@ pub fn selection_json(prj: &Project, page: usize, ids: &[u64]) -> Value {
 
 impl Host for EditorHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        editor_tools(self.project.plugins)
+        let mut tools = editor_tools(self.project.plugins);
+        if self.project.work.folder().is_some() {
+            tools.extend(FOLDER_TOOLS.iter().map(|t| folder_info(t)));
+        }
+        tools
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
@@ -402,6 +433,30 @@ impl Host for EditorHost<'_> {
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
+        if let Some(tool) = FOLDER_TOOLS.iter().find(|t| t.name == name) {
+            let Some((fs, dir)) = self.project.work.folder() else { return Err(format!("unknown tool: {name}")) };
+            params::check(tool.params, args)?;
+            let a = Args(args);
+            let work = &mut *self.project.work;
+            if tool.name == library_tools::HISTORY.name {
+                return library_tools::history(work.project(), Some(&history::library(&*fs, &dir)), &a);
+            }
+            let outcome = library_tools::sync(&*fs, work.project(), Some(&dir), &a)?;
+            if let Some((next, notes)) = outcome.taken {
+                // The notes before the take: the editor writes its folder with the edit.
+                work.note_sync(notes);
+                let made = work.change(library_tools::SYNC.name, &mut |prj| {
+                    *prj = next.clone();
+                    Ok(Value::Null)
+                });
+                if let Err(e) = made {
+                    work.note_sync(Vec::new());
+                    return Err(e);
+                }
+                self.project.changed = true;
+            }
+            return Ok(outcome.answer);
+        }
         match name {
             "get_selection" => Ok(selection_json(self.project.work.project(), self.page, &self.selection)),
             "show_items" => {

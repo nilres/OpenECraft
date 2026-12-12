@@ -742,6 +742,7 @@ Only list the new tags, change nothing	Luettele vain uudet tunnukset, älä muut
 Only schematic, overview and graphics pages keep a grid size	Vain piirikaavio-, yleiskatsaus- ja grafiikkasivut säilyttävät ruudukon koon
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
+Only the items of this kind, e.g. part, symbol or title_block	Vain tämän lajin kohteet, esim. part, symbol tai title_block
 Only the items whose number starts with these segments, e.g. 1.10	Vain nimikkeet, joiden numero alkaa näillä segmenteillä, esim. 1.10
 Only the pages of this work area (list_structure)	Vain tämän työalueen sivut (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Vain tältä tasolta tulevat asetukset: default, company, workstation, user tai project

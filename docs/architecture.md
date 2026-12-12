@@ -294,7 +294,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `history/<client>/<date>-<copy>-<session>.jsonl` under `journal/history.lock`, the working copy's
    ID and number kept in the computer's record (`working_copy::Computer::copies`); `history::library` reads
    the entries back on demand, each item's in the order of their hash chain, with its changed date and
-   whether it was changed outside the history),
+   whether it was changed outside the history; `store/library_sync` is the rule of a library sync from another
+   folder, roadmap 3.13 PR 4: the items matched by ID, else by kind and key, compared by the chains of
+   both histories, so that an older copy or an item one side removed is reported, not taken; a take goes
+   through the library files (`storage::library::with_files`) and leaves its notes on the writer),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:

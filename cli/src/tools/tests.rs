@@ -36,8 +36,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 116: `check_files` reads the files of a project on disk too; 117: `reorganize_project`
     // rewrites the files of a project folder after copying it beside the folder; 118:
     // `import_into` reads a file on disk with the mergers of the plugins; 119:
-    // `library_history` reads the history segments of a project folder on disk.
-    assert!(all().count() <= 119, "the project commands are plugin commands: {}", all().count());
+    // `library_history` reads the history segments of a project folder on disk. 120: `sync_library`
+    // reads another folder's library files and history.
+    assert!(all().count() <= 120, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

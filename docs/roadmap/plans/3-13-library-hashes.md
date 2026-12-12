@@ -383,6 +383,25 @@ line and through `EditorHost`; done-when 2 for the MCP endpoint. Tests:
 - `EditorHost` lists `library_history` and `sync_library` with a folder and not without, and answers as the
   command line does for the same folder.
 
+As built: the rule is `store::library_sync` (`plan`, `apply`, `sync`, `sync_json`); a side is the library files below
+a folder (`side_of`: a project folder or any folder with `library/`, its items by `library::items_of` of those files)
+with the folder's history, the project's own items taken from the open project. Where each hash is in the other's
+chain the side whose history holds every revision of the other's (by `copy` and `seq`) is the newer one, so that an
+undo of a take, whose source revisions were copied, is "older in the source" as the tests ask; otherwise it is both
+changed. An item without revisions on either side is dated by its file's time only (git's date of the file follows
+with 3.29). A take goes through `storage::library::with_files`: the library kinds of the project (without its pages)
+split into their files, the source's envelope put in place (with the project's ID for an item matched by key) and read
+back with `restore` and `join`, of which only the kinds touched are put into a copy of the project; the front end makes
+it one undo step of typed ops (`engine::diff`: the command line's `edit_typed`, the editor's `edit_copy_as` through
+`Workspace::change`). The notes are `history::Synced`, left with `Writer::note_sync` before the edit (the editor
+writes its folder within the edit); the copied lines are pending lines of their own, and the take's entry follows the
+source's head too for a decided take (`prev` = [the project's hash, the source's hash]). `take` is a string of
+`<kind>:<key>` names separated by commas (the parameters know no list of texts); an unknown name is refused, and
+`dry_run` lists what would be taken. Name, help and parameters of both tools are `openecraft_api::builtin::library`'s
+`HISTORY` and `SYNC` with the functions both hosts call; the editor's host reaches the folder and the writer through
+`Workspace::folder` and `Workspace::note_sync` rather than fields of `EditorHost`, since the session it works on owns
+both.
+
 **PR 5 (M). Synchronize in the editor.** The command and dialog of section 6 on top of PR 4, desktop only (the
 browser's folders follow 3.30's OPFS); a row *Master data › Synchronize library…* in `docs/user-interface.md` and
 its three translations. Done-when 1 in the editor. Tests: the dialog's model (no UI code) shows the cases of a
