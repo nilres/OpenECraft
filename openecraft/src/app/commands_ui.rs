@@ -67,6 +67,8 @@ impl App {
             Cmd::MovePageUp => page > 0 && openecraft_core::sections::of_page(&self.session.prj, page - 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::MovePageDown => page + 1 < pages && openecraft_core::sections::of_page(&self.session.prj, page + 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::DeletePage => self.session.may_delete_page(page, self.page_held_by_other(page)),
+            Cmd::DuplicatePage | Cmd::CopyPages => !self.chosen_pages().is_empty(),
+            Cmd::PastePages => self.page_clip.is_some(),
             Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy(),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
@@ -471,6 +473,9 @@ impl App {
             Cmd::NewSection => self.new_section(ctx),
             Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
+            Cmd::DuplicatePage => self.duplicate_pages(ctx),
+            Cmd::CopyPages => self.copy_pages(ctx),
+            Cmd::PastePages => self.paste_pages(ctx),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
                 // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
@@ -1351,8 +1356,34 @@ impl App {
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
         self.lighting.view.keys_active = self.active_doc == Pane::LightingView && self.backstage.is_none();
         self.shortcut_commands(ctx, page_active);
+        if self.page_list_worked_in() && !ctx.text_edit_focused() {
+            self.page_list_clipboard(ctx);
+        }
         if self.backstage.is_some() && ctx.input(|i| i.key_pressed(Key::Escape)) {
             self.backstage = None;
+        }
+    }
+
+    /// The page list is the pane clicked last and is shown in the main window (docked or
+    /// floating there).
+    fn page_list_worked_in(&self) -> bool {
+        let list = Pane::Navigator(LeftTab::Pages);
+        self.active_pane == Some(list) && self.backstage.is_none() && (crate::dock::find(&self.dock, list).is_some() || self.floating.contains(&list))
+    }
+
+    /// Ctrl+C and Ctrl+V while the page list is worked in copy and paste its pages. A
+    /// Ctrl+V pastes pages only when the clipboard still holds what Copy pages put there;
+    /// otherwise it stays with the page (objects copied since).
+    fn page_list_clipboard(&mut self, ctx: &egui::Context) {
+        let events = ctx.input(|i| i.events.clone());
+        let copy = events.iter().any(|e| matches!(e, egui::Event::Copy));
+        let paste = events.iter().any(|e| matches!(e, egui::Event::Paste(t) if self.pastes_pages(t)));
+        ctx.input_mut(|i| i.events.retain(|e| !(matches!(e, egui::Event::Copy) || matches!(e, egui::Event::Paste(t) if self.pastes_pages(t)))));
+        if copy {
+            self.run(ctx, Cmd::CopyPages);
+        }
+        if paste {
+            self.run(ctx, Cmd::PastePages);
         }
     }
 

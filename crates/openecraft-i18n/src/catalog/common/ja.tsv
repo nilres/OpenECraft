@@ -790,6 +790,7 @@ Text	テキスト
 Text to find	検索するテキスト
 Texts	テキスト
 The PLC plugin is switched off	PLCのプラグインがオフになっています
+The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The doors shown closed (otherwise they are left out and the inside shows)	扉を閉じた状態で表示（そうでない場合は省略され内部が見えます）
 The freestanding PV array {} stands outside the plot boundary	野立てPVアレイ {} は敷地境界の外にあります
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	グレアは想定した席で評価されます: グリッド上で、座位で、部屋の両軸方向を向いて

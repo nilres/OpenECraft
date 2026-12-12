@@ -257,23 +257,6 @@ fn figures(prj: &Project, an: &Analysis) -> Vec<(&'static str, &'static str, usi
     ]
 }
 
-/// A built-in command: the data of one `Registry::command` call, so that an area lists
-/// its commands in a table (`COMMANDS`) like the tools of the command line.
-pub struct Spec {
-    pub name: &'static str,
-    pub help: &'static str,
-    pub params: &'static [Param],
-    pub run: fn(&mut Project, &Args) -> Result<Value, String>,
-}
-
-/// Registers the commands of a table.
-pub fn add_commands(reg: &mut Registry, specs: &[Spec]) -> Result<(), String> {
-    for s in specs {
-        reg.command(s.name, s.help, s.params.to_vec(), s.run);
-    }
-    Ok(())
-}
-
 /// A built-in command whose body works through a [`Ctx`] and so makes typed ops only
 /// (listed in [`TYPED`]): the data of one `Registry::command_ctx` call.
 pub struct CtxSpec {
@@ -294,14 +277,14 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 /// The built-in commands converted to typed operations, one line per area: each is a
 /// [`CtxSpec`] of its area, and a step it makes in a history never sets the pages, device rows
 /// or parts whole (debug and test builds panic; `Plugins::add` refuses a listed command without
-/// a context body). An area moves its commands from its `Spec` table to a `CtxSpec` table,
-/// changes the project through the `Ctx` and adds their names here (docs/architecture.md).
+/// a context body). A new command is a `CtxSpec` entry of its area: it changes the project
+/// through the `Ctx`, and its name is added here (docs/architecture.md).
 /// Commands that only read ([`effect`] `Read`) are listed too: they run through a context and
 /// make no step.
 pub const TYPED: &[&str] = &[
     // pages
     "list_pages", "get_page", "list_cross_references", "list_sections",
-    "delete_page", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
+    "delete_page", "duplicate_pages", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
     "add_device_part", "set_device_part_quantity", "add_accessory",
     // structure

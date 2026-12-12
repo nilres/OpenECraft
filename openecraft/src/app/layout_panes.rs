@@ -78,7 +78,10 @@ impl App {
 
     /// After the panes: the requests of the panel layout and the assistants.
     pub(super) fn layout_requests(&mut self, ctx: &egui::Context, idx: &Index) {
-        self.panel_ui.dialogs(ctx, self.session.prj.legacy_mut(), &self.parts_db);
+        // Closed, the dialogs change nothing: the project is not handed out (a drag on the page keeps its copy).
+        if self.panel_ui.dialog_open() {
+            self.panel_ui.dialogs(ctx, self.session.prj.legacy_mut(), &self.parts_db);
+        }
         if let Some(drop) = self.panel_ui.fetch_part.take() {
             self.fetch_enclosure(ctx, drop);
         }

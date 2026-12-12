@@ -310,7 +310,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text de înlocuit
 Text to search for	Text de căutat
 The catalog needs a name	Catalogul necesită un nume
-The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
 The part number must not be empty	Numărul de articol nu poate fi gol
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare

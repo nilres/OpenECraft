@@ -45,6 +45,8 @@ pub struct Studio {
     pub session: Session,
     pub plugins: Plugins,
     pub editor: Editor,
+    /// The copy of the project a drag on the page writes, kept between its frames.
+    pub page_copy: openecraft_session::session::HeldCopy,
     pub panel: PanelUi,
     pub parts: PartsDb,
     /// Key of the example that is open.
@@ -73,6 +75,7 @@ impl Default for Studio {
             session: Session::new((example.build)(), None),
             plugins: Plugins::new(Vec::<String>::new()),
             editor: Editor::default(),
+            page_copy: Default::default(),
             panel,
             parts: PartsDb::default(),
             example: example.key,

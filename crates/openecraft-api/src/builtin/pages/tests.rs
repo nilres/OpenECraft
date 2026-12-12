@@ -248,6 +248,30 @@ fn a_typed_command_after_a_pending_edit_is_still_one_undo_step() {
     assert_eq!(work, prj);
 }
 
+/// Issue #851: pages copied within the project in one typed step, after the page named;
+/// the copies' devices get new tags of their own.
+#[test]
+fn duplicate_pages_copies_pages_with_new_names_and_tags_in_one_step() {
+    let (p, prj) = setup();
+    let i = prj.pages.iter().position(|pg| pg.kind == PageKind::Schematic && pg.symbols.iter().any(|s| !s.tag.is_empty())).unwrap();
+    let name = structure::page_full_name(&prj.pages[i]);
+    let after = step(&p, &prj, "duplicate_pages", json!({ "pages": name, "after": name }), true, &[]);
+    assert_eq!(after.pages.len(), prj.pages.len() + 1);
+    let copy = &after.pages[i + 1];
+    assert_ne!(copy.name, prj.pages[i].name);
+    let tags = |pg: &Page| pg.symbols.iter().filter(|s| !s.tag.is_empty()).map(|s| s.tag.clone()).collect::<std::collections::BTreeSet<_>>();
+    assert!(tags(copy).is_disjoint(&tags(&prj.pages[i])), "{:?}", tags(copy));
+    // Without `after` the copies go after the last of the pages.
+    let mut work = prj.clone();
+    let out = p.run(p.command("duplicate_pages").unwrap(), &mut work, json!({ "pages": name }).as_object().unwrap()).unwrap();
+    assert_eq!(out["pages"].as_array().unwrap().len(), 1);
+    assert_eq!(work.pages.len(), prj.pages.len() + 1);
+    assert_eq!(work.pages[i + 1].description, prj.pages[i].description);
+    assert!(!out["renamed"].as_array().unwrap().is_empty());
+    assert!(p.run(p.command("duplicate_pages").unwrap(), &mut work, json!({ "pages": "no such page" }).as_object().unwrap()).is_err());
+    assert!(p.run(p.command("duplicate_pages").unwrap(), &mut work, json!({ "pages": "" }).as_object().unwrap()).is_err());
+}
+
 /// #830: sections A, B, C, F, E (added out of order) with one page each.
 fn sections_added_out_of_order() -> crate::builtin::step_testing::Chain {
     let mut c = crate::builtin::step_testing::Chain::new(Project::default());
