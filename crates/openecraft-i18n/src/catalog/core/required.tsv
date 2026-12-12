@@ -147,6 +147,7 @@ Approval date	Freigabedatum	Date d'approbation	Fecha de aprobación
 Approvals	Zulassungen	Homologations	Homologaciones
 Approved by	Freigegeben von	Approuvé par	Aprobado por
 Arc fault detection device	Brandschutzschalter (AFDD)	Détecteur d'arc électrique (DDA)	Detector de arco eléctrico (AFDD)
+Areas filled with a colour of their own are filled in the colour of their line.	Flächen mit einer eigenen Füllfarbe werden in der Farbe ihrer Linie gefüllt.	Les surfaces remplies d'une couleur propre sont remplies de la couleur de leur ligne.	Las áreas rellenas con un color propio se rellenan con el color de su línea.
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
 Assembly	Schaltgerätekombination	Ensemble	Conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
@@ -1142,6 +1143,7 @@ Line left open at {} after its device moved	Linie offen bei {}, nachdem ihr Ger�
 Line reactor	Netzdrossel	Inductance de ligne	Reactancia de red
 Linear motor 3-phase	Linearmotor 3-phasig	Moteur linéaire triphasé	Motor lineal trifásico
 Lines left by a move	Durch Verschieben zurückgelassene Linien	Lignes laissées par un déplacement	Líneas dejadas por un movimiento
+Lines of the type {} are drawn dashed.	Linien vom Typ {} werden gestrichelt gezeichnet.	Les lignes de type {} sont dessinées en tirets.	Las líneas del tipo {} se dibujan discontinuas.
 Link {} joins two building entries of the same room	Verbindung {} verbindet zwei Gebäudeeinführungen desselben Raums	La liaison {} relie deux entrées de bâtiment de la même pièce	El enlace {} une dos entradas de edificio de la misma sala
 Link {}: a building entry it joins no longer exists	Verbindung {}: eine verbundene Gebäudeeinführung existiert nicht mehr	Liaison {} : une entrée de bâtiment qu'elle relie n'existe plus	Enlace {}: una entrada de edificio que une ya no existe
 Liquid level	Füllstand	Niveau	Nivel

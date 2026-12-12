@@ -100,6 +100,7 @@ Applied directives	適用指令
 Approval date	承認日
 Approvals	認証
 Approved by	承認者
+Areas filled with a colour of their own are filled in the colour of their line.	独自の色で塗りつぶされた領域は、線の色で塗りつぶされます。
 Arms {} and {}	側{}と{}
 Asset number	資産番号
 Assumed	推定
@@ -925,6 +926,7 @@ Limit switch NC (NFPA)	リミットスイッチ b接点 (NFPA)
 Limit switch NO (NFPA)	リミットスイッチ a接点 (NFPA)
 Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
+Lines of the type {} are drawn dashed.	種類 {} の線は破線で描かれます。
 Literal braces	波かっこ (リテラル)
 Litre per minute	リットル/分
 Litre per second	リットル/秒

@@ -105,6 +105,7 @@ Applied directives	Použité směrnice
 Approval date	Datum schválení
 Approvals	Certifikace
 Approved by	Schválil
+Areas filled with a colour of their own are filled in the colour of their line.	Plochy vyplněné vlastní barvou se vyplní barvou své čáry.
 Arms {} and {}	Ramena {} a {}
 Asset number	Inventární číslo
 Assumed	Předpokládáno
@@ -951,6 +952,7 @@ Limit switch NC (NFPA)	Koncový spínač rozpínací (NFPA)
 Limit switch NO (NFPA)	Koncový spínač spínací (NFPA)
 Line reactor	Síťová tlumivka
 Linear motor 3-phase	Lineární motor 3fázový
+Lines of the type {} are drawn dashed.	Čáry typu {} se kreslí čárkovaně.
 Literal braces	Složené závorky (doslovně)
 Litre per minute	Litr za minutu
 Litre per second	Litr za sekundu

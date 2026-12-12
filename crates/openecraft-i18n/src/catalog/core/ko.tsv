@@ -100,6 +100,7 @@ Applied directives	적용된 지침
 Approval date	승인 날짜
 Approvals	인증
 Approved by	승인자
+Areas filled with a colour of their own are filled in the colour of their line.	자체 색으로 채워진 영역은 선의 색으로 채워집니다.
 Arms {} and {}	가지 {}과(와) {}
 Asset number	자산 번호
 Assumed	가정됨
@@ -910,6 +911,7 @@ Limit switch NC (NFPA)	리밋 스위치 b접점(NFPA)
 Limit switch NO (NFPA)	리밋 스위치 a접점(NFPA)
 Line reactor	라인 리액터
 Linear motor 3-phase	3상 리니어 모터
+Lines of the type {} are drawn dashed.	{} 유형의 선은 파선으로 그려집니다.
 Literal braces	중괄호(리터럴)
 Litre per minute	분당 리터
 Litre per second	초당 리터

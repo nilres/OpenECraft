@@ -105,6 +105,7 @@ Applied directives	Застосовані директиви
 Approval date	Дата затвердження
 Approvals	Допуски
 Approved by	Затвердив
+Areas filled with a colour of their own are filled in the colour of their line.	Області, залиті власним кольором, заливаються кольором своєї лінії.
 Arms {} and {}	Плечі {} і {}
 Asset number	Інвентарний номер
 Assumed	Прийнято
@@ -951,6 +952,7 @@ Limit switch NC (NFPA)	Кінцевий вимикач, розмикальний
 Limit switch NO (NFPA)	Кінцевий вимикач, замикальний (NFPA)
 Line reactor	Мережевий дросель
 Linear motor 3-phase	Лінійний двигун трифазний
+Lines of the type {} are drawn dashed.	Лінії типу {} малюються штриховими.
 Literal braces	Фігурні дужки (буквально)
 Litre per minute	Літр за хвилину
 Litre per second	Літр за секунду

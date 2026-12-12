@@ -105,6 +105,7 @@ Applied directives	Anvendte direktiver
 Approval date	Godkendelsesdato
 Approvals	Godkendelser
 Approved by	Godkendt af
+Areas filled with a colour of their own are filled in the colour of their line.	Flader udfyldt med deres egen farve udfyldes med farven på deres linje.
 Arms {} and {}	Arme {} og {}
 Asset number	Aktivnummer
 Assumed	Antaget
@@ -951,6 +952,7 @@ Limit switch NC (NFPA)	Endestopkontakt brydekontakt (NFPA)
 Limit switch NO (NFPA)	Endestopkontakt sluttekontakt (NFPA)
 Line reactor	Netdrossel
 Linear motor 3-phase	Lineærmotor 3-faset
+Lines of the type {} are drawn dashed.	Linjer af typen {} tegnes stiplede.
 Literal braces	Krøllede parenteser (bogstaveligt)
 Litre per minute	Liter pr. minut
 Litre per second	Liter pr. sekund

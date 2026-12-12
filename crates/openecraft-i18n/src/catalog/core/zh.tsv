@@ -99,6 +99,7 @@ Applied directives	适用的指令
 Approval date	批准日期
 Approvals	认证
 Approved by	批准人
+Areas filled with a colour of their own are filled in the colour of their line.	以自身颜色填充的区域将以其线条颜色填充。
 Arms {} and {}	分支{}和{}
 Asset number	资产编号
 Assumed	假定
@@ -908,6 +909,7 @@ Limit switch NC (NFPA)	限位开关 常闭触点 (NFPA)
 Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
+Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
 Literal braces	大括号（原义）
 Litre per minute	升每分
 Litre per second	升每秒
