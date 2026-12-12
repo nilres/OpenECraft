@@ -1686,6 +1686,7 @@ On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: s
 On a touch screen; trackpads leave three-finger gestures to the system.	Sul touch screen; i trackpad lasciano i gesti a tre dita al sistema.
 On startup	All'avvio
 On the roof, joined to the air-termination conductors; move it to its place	Sul tetto, collegata ai conduttori di captazione; spostarla al suo posto
+One category a line, shown first in this order	Una categoria per riga, mostrate per prime in quest'ordine
 One leaf	Un'anta
 One level down	Un livello più in basso
 One level up	Un livello più in alto
@@ -1877,6 +1878,7 @@ Parts: {}	Articoli: {}
 Paste	Incolla
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Percorso per cavi, tubi o conduttori sopra la piastra: fai clic sugli angoli, doppio clic o Enter per terminare
 Path function text	Testo di funzione del percorso
+Paths, categories and backup	Percorsi, categorie e backup
 Pattern	Matrice
 Pattern…	Matrice…
 Pause	Pausa

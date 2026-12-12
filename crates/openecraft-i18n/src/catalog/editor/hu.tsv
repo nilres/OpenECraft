@@ -1686,6 +1686,7 @@ On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: s
 On a touch screen; trackpads leave three-finger gestures to the system.	Érintőképernyőn; az érintőpadok a háromujjas kézmozdulatokat a rendszerre hagyják.
 On startup	Indításkor
 On the roof, joined to the air-termination conductors; move it to its place	A tetőn, a felfogó vezetőkhöz kötve; helyezze a helyére
+One category a line, shown first in this order	Soronként egy kategória, elsőként ebben a sorrendben
 One leaf	Egy szárny
 One level down	Egy szinttel lejjebb
 One level up	Egy szinttel feljebb
@@ -1877,6 +1878,7 @@ Parts: {}	Alkatrészek: {}
 Paste	Beillesztés
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Út kábelek, csövek vagy vezetékek számára a lap fölött: kattintson a sarokpontokra, a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Path function text	Áramút-funkciószöveg
+Paths, categories and backup	Elérési utak, kategóriák és biztonsági másolat
 Pattern	Minta
 Pattern…	Minta…
 Pause	Szünet

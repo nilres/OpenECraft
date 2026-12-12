@@ -228,6 +228,7 @@ Capacitive sensor, 2-wire	Kapasitiivinen anturi, 2-johtiminen
 Capacitive sensor, 3-wire	Kapasitiivinen anturi, 3-johtiminen
 Capacitor	Kondensaattori
 Capacitor, polarized	Kondensaattori, polarisoitu
+Category tree of the part browser	Osaselaimen luokkapuu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
 Centimetre	Senttimetri
@@ -423,6 +424,9 @@ Data outlet	Datarasia
 Data sheet	Tietolehti
 Date of the approval of the last revision	Viimeisimmän revision hyväksymispäivä
 Date of the last revision	Viimeisimmän revision päivämäärä
+Default folder of libraries	Kirjastojen oletuskansio
+Default folder of projects	Projektien oletuskansio
+Default folder of templates	Mallien oletuskansio
 Default {} ({})	Oletus {} ({})
 Definition	Määritelmä
 Degree	Aste
@@ -894,6 +898,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Sillat
 Junction box	Jakorasia
+Keep a backup of a project file when it is saved	Säilytä projektitiedoston varmuuskopio tallennettaessa
 Keep free	Pidä vapaana
 Kelvin	Kelvin
 Key switch NC	Avainkytkin, avautuva

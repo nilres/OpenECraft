@@ -228,6 +228,7 @@ Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
+Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
 Centimetre	Centiméter
@@ -423,6 +424,9 @@ Data outlet	Adataljzat
 Data sheet	Adatlap
 Date of the approval of the last revision	Az utolsó revízió jóváhagyásának dátuma
 Date of the last revision	Az utolsó revízió dátuma
+Default folder of libraries	A könyvtárak alapértelmezett mappája
+Default folder of projects	A projektek alapértelmezett mappája
+Default folder of templates	A sablonok alapértelmezett mappája
 Default {} ({})	Alapértelmezés {} ({})
 Definition	Definíció
 Degree	Fok
@@ -894,6 +898,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
 Junction box	Kötődoboz
+Keep a backup of a project file when it is saved	Mentéskor a projektfájl biztonsági másolatának megtartása
 Keep free	Szabadon tartás
 Kelvin	Kelvin
 Key switch NC	Kulcsos kapcsoló, nyitóérintkező

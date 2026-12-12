@@ -59,6 +59,7 @@ impl App {
                     Node::Updates => self.update_settings(ui),
                     Node::General => self.general_settings(ui),
                     Node::Environment => self.environment_settings(ui),
+                    Node::Paths => self.paths_settings(ui),
                 });
             });
         });
@@ -916,6 +917,74 @@ impl App {
         }
     }
 
+    /// Paths, the category tree and the backup of the user (roadmap F27B.9): the folders
+    /// the dialogs of projects, templates and libraries start in, the categories the part
+    /// browser shows first and whether saving a project file keeps the older one; kept in
+    /// the user's settings file. The browser has none.
+    fn paths_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, AUTO_BACKUP, FOLDERS, PART_CATEGORIES};
+        let can = openecraft_ui::io::has_file_system();
+        ui.weak(tr("Kept in the settings file of the user and used by every project."));
+        if !can {
+            ui.weak(tr("The browser keeps no settings file: the paths, the category tree and the backup keep the program default."));
+        }
+        ui.add_space(4.0);
+        let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
+        let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
+        let mut write: Option<(&str, String)> = None;
+        egui::Grid::new("paths_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+            for key in FOLDERS.into_iter().chain([PART_CATEGORIES]) {
+                ui.label(name(key));
+                // Applied when the field loses the focus, as the name of the General page.
+                let mut text = self.settings.typing.clone().filter(|(k, _)| *k == key).map_or_else(|| settings::outer(key).map(|(v, _)| v).unwrap_or_default(), |(_, t)| t);
+                ui.horizontal(|ui| {
+                    let r = if key == PART_CATEGORIES {
+                        ui.add_enabled(can, egui::TextEdit::multiline(&mut text).desired_width(320.0).desired_rows(4).hint_text(tr("One category a line, shown first in this order")))
+                    } else {
+                        ui.add_enabled(can, egui::TextEdit::singleline(&mut text).desired_width(260.0))
+                    };
+                    if r.changed() {
+                        self.settings.typing = Some((key, text.clone()));
+                    }
+                    if r.lost_focus() {
+                        if let Some((k, t)) = self.settings.typing.take_if(|(k, _)| *k == key) {
+                            write = Some((k, t.trim().to_string()));
+                        }
+                    }
+                    if key != PART_CATEGORIES && ui.add_enabled(can, egui::Button::new(tr("Choose"))).clicked() {
+                        if let Some(folder) = openecraft_ui::io::pick_folder() {
+                            self.settings.typing = None;
+                            write = Some((key, folder));
+                        }
+                    }
+                });
+                let level = outer_level(key);
+                ui.weak(origin_text(level));
+                if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                    self.settings.typing = None;
+                    write = Some((key, String::new()));
+                }
+                ui.end_row();
+            }
+            ui.label(name(AUTO_BACKUP));
+            let mut backup = settings::auto_backup();
+            if ui.add_enabled(can, egui::Checkbox::without_text(&mut backup)).changed() {
+                write = Some((AUTO_BACKUP, backup.to_string()));
+            }
+            let level = outer_level(AUTO_BACKUP);
+            ui.weak(origin_text(level));
+            if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                write = Some((AUTO_BACKUP, String::new()));
+            }
+            ui.end_row();
+        });
+        ui.add_space(4.0);
+        ui.weak(tr("Opening and saving projects starts in the folder of projects; project, page and structure templates and title blocks in the folder of templates; parts, macros, symbols, rule sets and property libraries in the folder of libraries. The category tree names top groups, manufacturers, suppliers, product groups or subgroups: the part browser shows them first, in this order. The backup keeps a project file as <file>.bak before it is saved over; project folders and split projects are kept by version control."));
+        if let Some((key, value)) = write {
+            self.write_user_setting(ui.ctx(), key, &value);
+        }
+    }
+
     /// Writes a setting of the user's file and applies it at once.
     fn write_user_setting(&mut self, ctx: &egui::Context, key: &str, value: &str) {
         match (self.settings.writer)(key, value) {
@@ -924,14 +993,16 @@ impl App {
         }
     }
 
-    /// A name typed on the General page, a number being dragged and a colour being chosen,
-    /// not written yet, are written when their page is left (`shown`: the page shown) or
-    /// the dialog closes (`None`).
+    /// A name typed on the General page, a number being dragged, a colour being chosen and a
+    /// folder or the category tree being typed, not
+    /// written yet, are written when their page is left (`shown`: the page shown) or the
+    /// dialog closes (`None`).
     fn flush_general(&mut self, ctx: &egui::Context, shown: Option<Node>) {
-        use openecraft_core::settings::{ENVIRONMENT, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
+        use openecraft_core::settings::{ENVIRONMENT, IDENTITY, PATHS, RECENT_PROJECTS, UNDO_STEPS};
         let on_page = |key: &str| match shown {
             Some(Node::General) => [IDENTITY, UNDO_STEPS, RECENT_PROJECTS].contains(&key),
             Some(Node::Environment) => ENVIRONMENT.contains(&key),
+            Some(Node::Paths) => PATHS.contains(&key),
             _ => false,
         };
         if let Some(t) = self.settings.identity.take_if(|_| !on_page(IDENTITY)) {
@@ -939,6 +1010,9 @@ impl App {
         }
         if let Some((key, rgb)) = self.settings.coloring.take_if(|(k, _)| !on_page(k)) {
             self.write_user_setting(ctx, key, &openecraft_core::settings::color_text(rgb));
+        }
+        if let Some((key, t)) = self.settings.typing.take_if(|(k, _)| !on_page(k)) {
+            self.write_user_setting(ctx, key, t.trim());
         }
         if let Some((key, n)) = self.settings.counting.take_if(|(k, _)| !on_page(k)) {
             self.write_user_setting(ctx, key, &n.to_string());

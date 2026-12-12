@@ -228,6 +228,7 @@ Capacitive sensor, 2-wire	Kapacitiv givare, 2-tråds
 Capacitive sensor, 3-wire	Kapacitiv givare, 3-tråds
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariserad
+Category tree of the part browser	Kategoriträd för artikelbläddraren
 Ceiling	Tak
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celltemperaturer: {} °C (U max), {} °C (U medel), {} °C (U min)
 Centimetre	Centimeter
@@ -423,6 +424,9 @@ Data outlet	Datauttag
 Data sheet	Datablad
 Date of the approval of the last revision	Datum för godkännandet av den senaste revisionen
 Date of the last revision	Datum för den senaste revisionen
+Default folder of libraries	Standardmapp för bibliotek
+Default folder of projects	Standardmapp för projekt
+Default folder of templates	Standardmapp för mallar
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Degree	Grad
@@ -894,6 +898,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Byglar
 Junction box	Kopplingsdosa
+Keep a backup of a project file when it is saved	Behåll en säkerhetskopia av projektfilen när den sparas
 Keep free	Håll fritt
 Kelvin	Kelvin
 Key switch NC	Nyckelbrytare, brytande

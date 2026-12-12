@@ -303,3 +303,25 @@ fn the_environment_page_shows_the_settings_and_writes_what_waits_when_it_is_left
     let written = WRITTEN.with(|w| w.borrow().clone());
     assert_eq!(written[1..], [(NEW_OBJECT_COLOR.to_string(), "#010203".to_string())]);
 }
+
+#[test]
+fn the_paths_page_shows_the_settings_and_writes_a_typed_folder_when_it_is_left() {
+    use openecraft_core::settings::{with_levels, AUTO_BACKUP, PART_CATEGORIES, PROJECTS_FOLDER};
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    WRITTEN.with(|w| w.borrow_mut().clear());
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Paths);
+    let frame = |app: &mut App| ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+    with_levels(user_levels(&[(PART_CATEGORIES, "Mechanics"), (AUTO_BACKUP, "true")]), || frame(&mut app));
+    assert_eq!(app.settings.node, Node::Paths);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()), "showing the page writes nothing");
+    // A folder being typed stays while the page is shown and is written when it is left.
+    app.settings.typing = Some((PROJECTS_FOLDER, " C:/Projects ".into()));
+    frame(&mut app);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()));
+    app.settings.node = Node::Appearance;
+    frame(&mut app);
+    assert_eq!(WRITTEN.with(|w| w.borrow().clone()), [(PROJECTS_FOLDER.to_string(), "C:/Projects".to_string())]);
+    assert_eq!(app.settings.typing, None);
+}

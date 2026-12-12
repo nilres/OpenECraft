@@ -113,6 +113,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   this computer, like `project.recent_projects`: `set_setting_level --level user --key
   handle_size --value 12` keeps one, and *Settings › 2D and 3D environment* of the editor
   writes the same file.
+- **Paths, category tree and backup of the user**: `project.projects_folder`,
+  `project.templates_folder` and `project.libraries_folder` are the folders the editor's
+  dialogs start in: projects (open, Save as, compare, subprojects), templates (project,
+  page and structure templates, title blocks) and libraries (parts, macros, symbols, rule
+  sets, property libraries). `project.part_categories` is the category tree of the part
+  browser: top groups, manufacturers, suppliers, product groups or subgroups, one a line
+  or separated by `;`, that the part trees show first, in this order.
+  `project.auto_backup` keeps a project file as `<file>.bak` before Save writes over it
+  (not project folders or split projects). They are settings of this computer:
+  `set_setting_level --level user --key auto_backup --value true` keeps one, and
+  *Settings › Paths, categories and backup* of the editor writes the same file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),

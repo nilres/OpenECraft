@@ -583,4 +583,9 @@ pub(super) const ROWS: &[Row] = &[
     r("project.highlight_color", tr_const!("Colour of highlighted objects"), Project, General, Text, "").setting(),
     r("project.new_object_color", tr_const!("Colour of new objects being placed"), Project, General, Text, "").setting(),
     r("project.hide_axis_triad", tr_const!("Hide the axis triad of the 3D view"), Project, General, Bool, "").setting(),
+    r("project.projects_folder", tr_const!("Default folder of projects"), Project, General, Text, "").setting(),
+    r("project.templates_folder", tr_const!("Default folder of templates"), Project, General, Text, "").setting(),
+    r("project.libraries_folder", tr_const!("Default folder of libraries"), Project, General, Text, "").setting(),
+    r("project.part_categories", tr_const!("Category tree of the part browser"), Project, General, Text, "").setting(),
+    r("project.auto_backup", tr_const!("Keep a backup of a project file when it is saved"), Project, General, Bool, "").setting(),
 ];

@@ -291,9 +291,10 @@ const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
 /// A setting of this computer alone: the project level neither takes nor gives a value
 /// ([`IDENTITY`]: a project file must not sign for its users; [`REOPEN_PROJECT`],
 /// [`REOPEN_PAGE`] and [`RECENT_PROJECTS`]: asked before a project is open; the settings
-/// of the environment ([`ENVIRONMENT`]): how this computer shows every project).
+/// of the environment ([`ENVIRONMENT`]): how this computer shows every project; the paths,
+/// the category tree and the backup ([`PATHS`]): the folders and files of this computer).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS) || ENVIRONMENT.contains(&key)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS) || ENVIRONMENT.contains(&key) || PATHS.contains(&key)
 }
 
 /// The size of the grips of a selected item in the flat views and of the control points
@@ -361,6 +362,43 @@ pub fn parse_color(text: &str) -> Option<[u8; 3]> {
 /// The text of a colour: `#rrggbb`.
 pub fn color_text([r, g, b]: [u8; 3]) -> String {
     format!("#{r:02x}{g:02x}{b:02x}")
+}
+
+/// The folder the dialogs open and save projects in (roadmap F27B.9, default paths,
+/// E-27-445); none: where the system's dialog starts.
+pub const PROJECTS_FOLDER: &str = "project.projects_folder";
+/// The folder the dialogs open project, page and structure templates and title blocks in.
+pub const TEMPLATES_FOLDER: &str = "project.templates_folder";
+/// The folder the dialogs open parts, macros, symbols, rule sets and property libraries in.
+pub const LIBRARIES_FOLDER: &str = "project.libraries_folder";
+/// The category tree of the part browser (E-27-446): the categories it shows first, in
+/// this order, one a line or separated by `;` (`openecraft_parts::CategoryOrder`).
+pub const PART_CATEGORIES: &str = "project.part_categories";
+/// Saving a project file over an older one keeps the older one as `<file>.bak` first
+/// (auto backup); none: no backup.
+pub const AUTO_BACKUP: &str = "project.auto_backup";
+
+/// The default folders.
+pub const FOLDERS: [&str; 3] = [PROJECTS_FOLDER, TEMPLATES_FOLDER, LIBRARIES_FOLDER];
+
+/// The settings of paths, the category tree and the backup of the user (roadmap F27B.9),
+/// in the order the settings dialog shows them.
+pub const PATHS: [&str; 5] = [PROJECTS_FOLDER, TEMPLATES_FOLDER, LIBRARIES_FOLDER, PART_CATEGORIES, AUTO_BACKUP];
+
+/// The default folder of `key` (one of [`FOLDERS`]) of the levels of this computer, if one
+/// is set.
+pub fn folder(key: &str) -> Option<String> {
+    outer(key).map(|(v, _)| v.trim().to_string()).filter(|v| !v.is_empty())
+}
+
+/// The category tree of the part browser ([`PART_CATEGORIES`]), "" for none.
+pub fn part_categories() -> String {
+    outer(PART_CATEGORIES).map(|(v, _)| v).unwrap_or_default()
+}
+
+/// Whether saving a project file keeps the older file as a backup ([`AUTO_BACKUP`]).
+pub fn auto_backup() -> bool {
+    outer(AUTO_BACKUP).is_some_and(|(v, _)| v == "true")
 }
 
 /// A whole number of a setting of the levels of this computer within its range.

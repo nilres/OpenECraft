@@ -1685,6 +1685,7 @@ On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: s
 On a touch screen; trackpads leave three-finger gestures to the system.	На сенсорном экране; тачпады оставляют жесты тремя пальцами системе.
 On startup	При запуске
 On the roof, joined to the air-termination conductors; move it to its place	На крыше, соединён с молниеприёмными проводниками; переместите его на место
+One category a line, shown first in this order	Одна категория на строку, показываются первыми в этом порядке
 One leaf	Одна створка
 One level down	На уровень ниже
 One level up	На уровень выше
@@ -1876,6 +1877,7 @@ Parts: {}	Изделия: {}
 Paste	Вставить из буфера
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Путь для кабелей, трубок или проводов над панелью: щёлкайте углы, двойной щелчок или Enter – завершить
 Path function text	Текст функции пути
+Paths, categories and backup	Пути, категории и резервная копия
 Pattern	Массив
 Pattern…	Массив…
 Pause	Пауза

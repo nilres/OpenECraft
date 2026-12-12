@@ -309,6 +309,7 @@ Capacitive sensor, 2-wire	Kapazitiver Sensor, 2-Leiter	Capteur capacitif, 2 fils
 Capacitive sensor, 3-wire	Kapazitiver Sensor, 3-Leiter	Capteur capacitif, 3 fils	Sensor capacitivo, 3 hilos
 Capacitor	Kondensator	Condensateur	Condensador
 Capacitor, polarized	Kondensator, gepolt	Condensateur polarisé	Condensador polarizado
+Category tree of the part browser	Kategoriebaum der Artikelauswahl	Arborescence des catégories de l'explorateur d'articles	Árbol de categorías del explorador de artículos
 Ceiling	Decke	Plafond	Techo
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Zelltemperaturen: {} °C (U max), {} °C (U mittel), {} °C (U min)	Températures de cellule : {} °C (U max), {} °C (U moy.), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U media), {} °C (U mín.)
 Cellar sockets	Steckdosen Keller	Prises de la cave	Enchufes del sótano
@@ -528,6 +529,9 @@ Data sheet	Datenblatt	Fiche technique	Hoja de datos
 Date and time	Datum und Uhrzeit	Date et heure	Fecha y hora
 Date of the approval of the last revision	Datum der Freigabe der letzten Revision	Date de l'approbation de la dernière révision	Fecha de la aprobación de la última revisión
 Date of the last revision	Datum der letzten Revision	Date de la dernière révision	Fecha de la última revisión
+Default folder of libraries	Standardordner der Bibliotheken	Dossier par défaut des bibliothèques	Carpeta predeterminada de las bibliotecas
+Default folder of projects	Standardordner der Projekte	Dossier par défaut des projets	Carpeta predeterminada de los proyectos
+Default folder of templates	Standardordner der Vorlagen	Dossier par défaut des modèles	Carpeta predeterminada de las plantillas
 Default {} ({})	Vorgabe {} ({})	Par défaut {} ({})	Por defecto {} ({})
 Definition	Definition	Définition	Definición
 Degree	Grad	Degré	Grado
@@ -1081,6 +1085,7 @@ Jumper kind	Brückenart	Type de pont	Tipo de puente
 Jumpers	Brücken	Ponts	Puentes
 Junction	Verbindungsknoten	Jonction	Nodo de conexión
 Junction box	Abzweigdose	Boîte de dérivation	Caja de derivación
+Keep a backup of a project file when it is saved	Beim Speichern eine Sicherung der Projektdatei behalten	Conserver une sauvegarde du fichier de projet à l'enregistrement	Conservar una copia de seguridad del archivo de proyecto al guardarlo
 Keep free	Freihalten	Garder libre	Mantener libre
 Kelvin	Kelvin	Kelvin	Kelvin
 Key switch NC	Schlüsselschalter Öffner	Commutateur à clé NF	Interruptor de llave NC

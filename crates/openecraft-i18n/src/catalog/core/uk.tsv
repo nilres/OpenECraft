@@ -228,6 +228,7 @@ Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярний
+Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
 Centimetre	Сантиметр
@@ -423,6 +424,9 @@ Data outlet	Розетка передачі даних
 Data sheet	Технічний паспорт
 Date of the approval of the last revision	Дата затвердження останньої зміни
 Date of the last revision	Дата останньої ревізії
+Default folder of libraries	Тека бібліотек за замовчуванням
+Default folder of projects	Тека проєктів за замовчуванням
+Default folder of templates	Тека шаблонів за замовчуванням
 Default {} ({})	Типово {} ({})
 Definition	Визначення
 Degree	Градус
@@ -894,6 +898,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін
 Key switch NC	Перемикач із ключем, розмикальний

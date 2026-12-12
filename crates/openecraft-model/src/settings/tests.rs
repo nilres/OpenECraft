@@ -444,3 +444,24 @@ fn the_environment_takes_colours_and_numbers_in_range_and_no_project_value() {
         assert!(set(&mut prj, key, valid).is_err(), "{key} is refused for the project");
     }
 }
+
+#[test]
+fn the_paths_the_category_tree_and_the_backup_resolve_from_the_levels_of_this_computer() {
+    assert_eq!((folder(PROJECTS_FOLDER), part_categories(), auto_backup()), (None, String::new(), false));
+    let levels = Levels { company: values(&[(LIBRARIES_FOLDER, "//server/libraries")]), ..user(&[(PROJECTS_FOLDER, " C:/Projects "), (TEMPLATES_FOLDER, " "), (PART_CATEGORIES, "Mechanics;Relays"), (AUTO_BACKUP, "true")]) };
+    with_levels(levels, || {
+        assert_eq!(folder(PROJECTS_FOLDER).as_deref(), Some("C:/Projects"));
+        assert_eq!(folder(TEMPLATES_FOLDER), None, "a blank folder is none");
+        assert_eq!(folder(LIBRARIES_FOLDER).as_deref(), Some("//server/libraries"), "a company folder");
+        assert_eq!(part_categories(), "Mechanics;Relays");
+        assert!(auto_backup());
+    });
+    let mut prj = Project::default();
+    for key in PATHS {
+        assert!(machine_only(key), "{key}");
+        let valid = if key == AUTO_BACKUP { "true" } else { "x" };
+        assert!(set_in(&mut Values::new(), key, valid).is_ok(), "{key}");
+        assert!(set(&mut prj, key, valid).is_err(), "{key} is refused for the project");
+    }
+    assert_eq!(set_in(&mut Values::new(), "part_categories", "Mechanics"), Ok(PART_CATEGORIES));
+}

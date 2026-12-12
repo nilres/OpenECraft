@@ -1703,6 +1703,7 @@ On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: s
 On a touch screen; trackpads leave three-finger gestures to the system.	Kosketusnäytöllä; kosketuslevyt jättävät kolmen sormen eleet järjestelmälle.
 On startup	Käynnistettäessä
 On the roof, joined to the air-termination conductors; move it to its place	Katolla, yhdistetty sieppausjohtimiin; siirrä se paikalleen
+One category a line, shown first in this order	Yksi luokka riviä kohti, näytetään ensin tässä järjestyksessä
 One leaf	Yksi lehti
 One level down	Taso alemmas
 One level up	Taso ylemmäs
@@ -1897,6 +1898,7 @@ Parts: {}	Osat: {}
 Paste	Liitä
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Polku kaapeleille, putkille tai johdoille levyn yllä: napsauta kulmia, lopeta kaksoisnapsautuksella tai Enterillä
 Path function text	Polun toimintoteksti
+Paths, categories and backup	Polut, luokat ja varmuuskopio
 Pattern	Kuvio
 Pattern…	Kuvio…
 Pause	Tauko

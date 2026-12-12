@@ -228,6 +228,7 @@ Capacitive sensor, 2-wire	Senzor capacitiv, 2 fire
 Capacitive sensor, 3-wire	Senzor capacitiv, 3 fire
 Capacitor	Condensator
 Capacitor, polarized	Condensator, polarizat
+Category tree of the part browser	Arborele de categorii al browserului de piese
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturile celulelor: {} °C (U max.), {} °C (U medie), {} °C (U min.)
 Centimetre	Centimetru
@@ -423,6 +424,9 @@ Data outlet	Priză de date
 Data sheet	Fișă tehnică
 Date of the approval of the last revision	Data aprobării ultimei revizii
 Date of the last revision	Data ultimei revizii
+Default folder of libraries	Folderul implicit al bibliotecilor
+Default folder of projects	Folderul implicit al proiectelor
+Default folder of templates	Folderul implicit al șabloanelor
 Default {} ({})	Implicit {} ({})
 Definition	Definiție
 Degree	Grad
@@ -894,6 +898,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Punți
 Junction box	Doză de derivație
+Keep a backup of a project file when it is saved	Păstrează o copie de rezervă a fișierului de proiect la salvare
 Keep free	Păstrare liber
 Kelvin	Kelvin
 Key switch NC	Comutator cu cheie NÎ

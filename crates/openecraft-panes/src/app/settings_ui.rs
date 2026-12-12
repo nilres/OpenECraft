@@ -49,11 +49,12 @@ pub enum Node {
     Updates,
     General,
     Environment,
+    Paths,
 }
 
 impl Node {
     pub const PROJECT: [Node; 7] = [Node::WireNumbering, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Scheme, Node::ProjectTools];
-    pub const USER: [Node; 9] = [Node::General, Node::Environment, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
+    pub const USER: [Node; 10] = [Node::General, Node::Environment, Node::Paths, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
 
     /// The node shown: the settings of the project wait for one (greyed out while none
     /// is open), the dialog shows the appearance instead.
@@ -79,6 +80,7 @@ impl Node {
             Node::Updates => tr("Updates"),
             Node::General => tr("General"),
             Node::Environment => tr("2D and 3D environment"),
+            Node::Paths => tr("Paths, categories and backup"),
         }
     }
 }
@@ -106,6 +108,9 @@ pub struct SettingsUi {
     /// A number of the General or the environment page being dragged, written when the
     /// drag ends.
     pub counting: Option<(&'static str, usize)>,
+    /// A folder or the category tree of the paths page being typed, written when the field
+    /// loses the focus, the page is left or the dialog closes.
+    pub typing: Option<(&'static str, String)>,
     /// A colour of the environment page being chosen, written when its picker closes.
     pub coloring: Option<(&'static str, [u8; 3])>,
     /// Writes a setting to the user's settings file (tests put their own in place).
@@ -151,6 +156,7 @@ impl Default for SettingsUi {
             identity: None,
             counting: None,
             coloring: None,
+            typing: None,
             writer: crate::io::set_user_setting,
         }
     }

@@ -1686,6 +1686,7 @@ On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: s
 On a touch screen; trackpads leave three-finger gestures to the system.	På berøringsskærm; pegefelter overlader bevægelser med tre fingre til systemet.
 On startup	Ved start
 On the roof, joined to the air-termination conductors; move it to its place	På taget, forbundet med fanglederne; flyt den på plads
+One category a line, shown first in this order	Én kategori pr. linje, vist først i denne rækkefølge
 One leaf	Én fløj
 One level down	Ét niveau ned
 One level up	Ét niveau op
@@ -1877,6 +1878,7 @@ Parts: {}	Artikler: {}
 Paste	Sæt ind
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Vej for kabler, slanger eller ledninger over pladen: Klik på hjørnerne, dobbeltklik eller tryk på Enter for at afslutte
 Path function text	Strømvejsfunktionstekst
+Paths, categories and backup	Stier, kategorier og sikkerhedskopi
 Pattern	Mønster
 Pattern…	Mønster…
 Pause	Pause

@@ -228,6 +228,7 @@ Capacitive sensor, 2-wire	Sensore capacitivo, 2 fili
 Capacitive sensor, 3-wire	Sensore capacitivo, 3 fili
 Capacitor	Condensatore
 Capacitor, polarized	Condensatore, polarizzato
+Category tree of the part browser	Albero delle categorie del browser degli articoli
 Ceiling	Soffitto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperature di cella: {} °C (U max), {} °C (U media), {} °C (U min)
 Centimetre	Centimetro
@@ -423,6 +424,9 @@ Data outlet	Presa dati
 Data sheet	Scheda tecnica
 Date of the approval of the last revision	Data dell'approvazione dell'ultima revisione
 Date of the last revision	Data dell'ultima revisione
+Default folder of libraries	Cartella predefinita delle librerie
+Default folder of projects	Cartella predefinita dei progetti
+Default folder of templates	Cartella predefinita dei modelli
 Default {} ({})	Predefinito {} ({})
 Definition	Definizione
 Degree	Grado
@@ -894,6 +898,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Ponticelli
 Junction box	Scatola di derivazione
+Keep a backup of a project file when it is saved	Conserva una copia di backup del file di progetto al salvataggio
 Keep free	Mantieni libero
 Kelvin	Kelvin
 Key switch NC	Selettore a chiave NC

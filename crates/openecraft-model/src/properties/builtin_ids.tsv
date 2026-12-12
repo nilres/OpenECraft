@@ -489,3 +489,8 @@
 489	project.highlight_color
 490	project.new_object_color
 491	project.hide_axis_triad
+492	project.projects_folder
+493	project.templates_folder
+494	project.libraries_folder
+495	project.part_categories
+496	project.auto_backup

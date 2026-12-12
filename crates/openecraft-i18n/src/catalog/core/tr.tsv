@@ -228,6 +228,7 @@ Capacitive sensor, 2-wire	Kapasitif sensör, 2 telli
 Capacitive sensor, 3-wire	Kapasitif sensör, 3 telli
 Capacitor	Kondansatör
 Capacitor, polarized	Kondansatör, polarize
+Category tree of the part browser	Parça tarayıcısının kategori ağacı
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Hücre sıcaklıkları: {} °C (U maks.), {} °C (U ort.), {} °C (U min.)
 Centimetre	Santimetre
@@ -423,6 +424,9 @@ Data outlet	Veri prizi
 Data sheet	Veri sayfası
 Date of the approval of the last revision	Son revizyonun onay tarihi
 Date of the last revision	Son revizyonun tarihi
+Default folder of libraries	Kütüphanelerin varsayılan klasörü
+Default folder of projects	Projelerin varsayılan klasörü
+Default folder of templates	Şablonların varsayılan klasörü
 Default {} ({})	Varsayılan {} ({})
 Definition	Tanım
 Degree	Derece
@@ -894,6 +898,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Köprüler
 Junction box	Buat
+Keep a backup of a project file when it is saved	Kaydederken proje dosyasının yedeğini sakla
 Keep free	Boş tut
 Kelvin	Kelvin
 Key switch NC	Anahtarlı şalter NK

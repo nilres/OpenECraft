@@ -1686,6 +1686,7 @@ On a touch screen and a trackpad. Pan only: pinching does not zoom; zoom only: s
 On a touch screen; trackpads leave three-finger gestures to the system.	På pekskärm; styrplattor lämnar gester med tre fingrar åt systemet.
 On startup	Vid start
 On the roof, joined to the air-termination conductors; move it to its place	På taket, förbunden med uppfångningsledarna; flytta den till sin plats
+One category a line, shown first in this order	En kategori per rad, visas först i denna ordning
 One leaf	Ett blad
 One level down	En nivå ned
 One level up	En nivå upp
@@ -1877,6 +1878,7 @@ Parts: {}	Artiklar: {}
 Paste	Klistra in
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
 Path function text	Strömvägens funktionstext
+Paths, categories and backup	Sökvägar, kategorier och säkerhetskopia
 Pattern	Mönster
 Pattern…	Mönster…
 Pause	Paus
