@@ -504,6 +504,7 @@ Page {} of {}	Pagina {} di {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagine
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagine: nomi e intervalli, ad es. 1-3, 5 (predefinito: tutte le pagine)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Coppie di punti di connessione attraversati dalla corrente, ad es. 1:2 3:4 5:6 N:N' (un contatore di energia diretto); vuoto: nessuna
 Panel layout	Layout del quadro
 Parameter {} has the wrong type	Il parametro {} ha il tipo errato
 Part	Articolo
@@ -768,6 +769,7 @@ The project changed: the simulation starts at rest again	Il progetto è cambiato
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
 The project name is empty	Il nome del progetto è vuoto
 The reference drawing {} has no linked file	Il disegno di riferimento {} non ha un file collegato
+The scheme names columns the report does not have: {}	Lo schema indica colonne che il report non ha: {}
 The scheme needs a name	Lo schema richiede un nome
 The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}
@@ -800,6 +802,7 @@ Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
 Unknown language: {}	Lingua sconosciuta: {}
+Unknown macro box	Riquadro macro sconosciuto
 Unknown node: {}	Nodo sconosciuto: {}
 Unknown option {}	Opzione sconosciuta {}
 Unknown parameter: {}	Parametro sconosciuto: {}

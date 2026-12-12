@@ -298,6 +298,7 @@ Bend radius cables	Радиус изгиба кабелей
 Bend radius in drag chains	Радиус изгиба в кабельных цепях
 Bend radius tubes	Радиус изгиба трубок
 Bend radius wires	Радиус изгиба проводов
+Between section and page number	Между разделом и номером листа
 Block {}	Блок {}
 Blocked	Заблокирован
 Bonding conductor	Проводник уравнивания потенциалов
@@ -608,6 +609,7 @@ Crossed wires	Пересекаемые провода
 Ctrl + click on the text opens it as well	Ctrl + щелчок по тексту также открывает его
 Ctrl+A	Ctrl+A
 Current at maximum power	Ток при максимальной мощности
+Current passes through	Ток проходит через
 Current-carrying capacity: {} × IEC 60204-1, table 6	Допустимый ток: {} × IEC 60204-1, таблица 6
 Current: {} A	Ток: {} A
 Customer rule sets	Наборы правил заказчика
@@ -991,6 +993,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Для изделий без Stock length; более длинные профили требуют стыковки
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для импорта в управление изделиями EPLAN (атрибуты P_ARTICLE_*, тексты на en_US)
+For the pages of all sections: . gives C.1, nothing C1	Для листов всех разделов: . даёт C.1, ничего даёт C1
 Form	Форма
 Format of cross references, structure of the target page, interruption points, contact images	Формат перекрёстных ссылок, структура целевого листа, точки разрыва, зеркала контактов
 Format…	Формат…
@@ -2698,6 +2701,7 @@ The name is empty or used by another report block	Имя пустое или з�
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Имя на сервере состоит из букв, цифр, пробелов, - _ . (до 64 символов).
 The name {} is used twice: rename one of them	Имя {} используется дважды: переименуйте одно из них
 The names of its pages follow	Имена его листов меняются вместе с ним
+The names of the pages follow	Имена листов меняются вместе с этим
 The new features of every version of OpenECraft, one page per version	Новые функции каждой версии OpenECraft, по странице на версию
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Следующий щелчок или введённая точка становится базовой точкой этой страницы: строка состояния показывает координаты относительно неё, введённые x y отсчитываются от неё; !x y вводит точку страницы
 The object has changed in the meantime	Объект тем временем изменился
@@ -3091,6 +3095,7 @@ inherited	наследуется
 inherited from region {}	унаследовано от области {}
 inherited from structure box {}	унаследовано от рамки структуры {}
 inherited from the page	унаследовано от листа
+inherited from the symbol	наследуется от символа
 inherited: {}	наследуется: {}
 kW	kW
 known	известна

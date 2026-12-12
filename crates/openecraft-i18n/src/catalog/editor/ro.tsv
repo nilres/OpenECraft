@@ -298,6 +298,7 @@ Bend radius cables	Rază de curbură cabluri
 Bend radius in drag chains	Raza de curbură în lanțurile portcablu
 Bend radius tubes	Rază de curbură tuburi
 Bend radius wires	Rază de curbură conductoare
+Between section and page number	Între secțiune și numărul paginii
 Block {}	Bloc {}
 Blocked	Blocat
 Bonding conductor	Conductor de legătură echipotențială
@@ -609,6 +610,7 @@ Crossed wires	Conductoare intersectate
 Ctrl + click on the text opens it as well	Ctrl + clic pe text îl deschide de asemenea
 Ctrl+A	Ctrl+A
 Current at maximum power	Curent la putere maximă
+Current passes through	Curent de trecere
 Current-carrying capacity: {} × IEC 60204-1, table 6	Capacitate de curent: {} × IEC 60204-1, tabelul 6
 Current: {} A	Curent: {} A
 Customer rule sets	Seturi de reguli ale clienților
@@ -992,6 +994,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pentru articole fără Stock length; profilele mai lungi trebuie îmbinate
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pentru articole fără date de temperatură (Max temperature, Operating temperature); 0: neverificat
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pentru importul în administrarea articolelor EPLAN (atribute P_ARTICLE_*, texte în en_US)
+For the pages of all sections: . gives C.1, nothing C1	Pentru paginile tuturor secțiunilor: . dă C.1, nimic dă C1
 Form	Formă
 Format of cross references, structure of the target page, interruption points, contact images	Formatul referințelor încrucișate, structura paginii țintă, puncte de întrerupere, imagini ale contactelor
 Format…	Format…
@@ -2699,6 +2702,7 @@ The name is empty or used by another report block	Numele este gol sau este folos
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Numele de pe server este format din litere, cifre, spații, - _ . (cel mult 64 de caractere).
 The name {} is used twice: rename one of them	Numele {} este folosit de două ori: redenumiți unul dintre ele
 The names of its pages follow	Numele paginilor ei se schimbă odată cu ea
+The names of the pages follow	Numele paginilor se schimbă odată cu el
 The new features of every version of OpenECraft, one page per version	Funcțiile noi ale fiecărei versiuni OpenECraft, câte o pagină pe versiune
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Următorul clic sau punct tastat devine punctul de bază al acestei pagini: bara de stare arată coordonatele față de el, iar x y tastate pornesc de la el; !x y tastează un punct al paginii
 The object has changed in the meantime	Obiectul s-a schimbat între timp
@@ -3091,6 +3095,7 @@ inherited	moștenit
 inherited from region {}	moștenit de la regiunea {}
 inherited from structure box {}	moștenit de la caseta de structură {}
 inherited from the page	moștenit de la pagină
+inherited from the symbol	moștenit de la simbol
 inherited: {}	moștenit: {}
 kW	kW
 known	cunoscută

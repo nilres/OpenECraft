@@ -128,7 +128,7 @@ fn move_report_column(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         } else {
             &mut prj.forms.schemes.iter_mut().find(|s| s.kind == id && s.name == scheme).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", scheme))?.form
         };
-        forms::move_report_column(form, &table.headers, a.req("column").trim(), before)?;
+        forms::move_report_column(form, &table, a.req("column").trim(), before)?;
         let columns = form.columns.clone();
         if scheme.is_empty() && prj.forms.reports.get(&id) == Some(&forms::ReportForm::default()) {
             prj.forms.reports.remove(&id);

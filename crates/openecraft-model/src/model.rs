@@ -469,6 +469,11 @@ impl Default for Project {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ProjectInfo {
+    /// The permanent ID of the project (a UUID, given when it is created; empty in older
+    /// files): with the id of an object it makes the GUID of the object in exchange files
+    /// ([`crate::objectid::guid`]).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub id: String,
     pub name: String,
     pub description: String,
     pub company: String,
@@ -502,6 +507,7 @@ pub struct CoverLogo {
 impl Default for ProjectInfo {
     fn default() -> Self {
         ProjectInfo {
+            id: String::new(),
             name: "New project".into(),
             description: String::new(),
             company: String::new(),

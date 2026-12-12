@@ -1,4 +1,5 @@
 # English<TAB>日本語 – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	.（既定）、なしは空欄、または - などの別の文字
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1：左 / 上側から直接他方の側へ、次に軸へ · 2：右 / 下側から同様に · 3：軸から左 / 上側へ、次に他方へ · 4：軸からまず右 / 下側へ（既定 3）
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1：線の上 / 左端は横方向に右 / 下の側へ · 2：左 / 上の側へ（既定 2）
 A cable definition needs a start and an end point	ケーブル定義には始点と終点が必要です
@@ -732,6 +733,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	このライブラリ項目の種類のみ (例: plot_frame)。general だけなら General のみ、空の順序ならプロジェクトのリストに戻ります
 Only lines without a translation into this language	この言語への翻訳がない行のみ
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
+Only meters and generic functions declare pairs of connection points the current passes through	電流が通過する接続ポイントのペアを指定できるのは計測器と汎用機能のみです
 Only schematic, overview and graphics pages keep a grid size	グリッドサイズを保持するのは回路図ページ、概要ページ、図形ページのみです
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
@@ -1009,6 +1011,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	表題欄を選んでいないすべてのページ、またはある種類のページの表題欄を設定します
 Sets the translation of a line of the project texts (empty removes it)	プロジェクトテキストの行の翻訳を設定します (空の場合は削除)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	電位が定義されていないネットの電線色と断面積を設定します (空 = なし)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	ページ名でセクションとページ番号の間に置く文字を設定します（C.1、C1、C-1）。ページの名前も変わります
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	盤から出て空いているグランドが見つからないケーブルが、そのサイズのグランドを得るかどうかを設定します：室内の機器には天井面、フィールドまたは壁掛けの盤には底面（既定でオン）
 Settings levels	設定レベル
 Settings of the project resolved through the program default, company, workstation, user and project levels	プログラムの既定値、会社、ワークステーション、ユーザー、プロジェクトの各レベルで決まるプロジェクトの設定
@@ -1099,6 +1102,7 @@ Switches the project options with a condition by the configurator options	条件
 Symbol id	シンボル ID
 Symbol ids	シンボル ID
 Symbol key from list_symbols	list_symbols のシンボルキー
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	配置するシンボル: 部品のインポート済み EPLAN バリアント、または部品の機能の接続点を持つプロジェクトのシンボル
 Symbol {} draws no contact image	シンボル {} は接点イメージを描画しません
 Symbol {} has no connection point {}	シンボル {} に接続ポイント {} はありません
 Symbols, wires, texts, cable and connection definitions on schematic pages	回路図ページ上のシンボル、電線、テキスト、ケーブル定義と接続定義
@@ -1137,6 +1141,7 @@ The cable has an overall shield	ケーブルに一括シールドがある
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	回路のシミュレーション: 押しボタン、リレー、ランプ、モーターとその電圧・電流、期待値付きのシナリオ
 The classes may overlap (no collision)	クラスの重なりを許可 (干渉なし)
 The configuration (JSON)	構成 (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	シンボル {} の接続点 ({}) は部品 {} のどの機能の接続点とも一致しません ({})
 The copies would leave the page	コピーがページの外に出てしまいます
 The counting step must be at least 1	カウントの増分は 1 以上である必要があります
 The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 から 10000 ms の範囲である必要があります
@@ -1388,6 +1393,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is a room: use mount_on_wall	{} は部屋です：mount_on_wall を使用してください
 {} is ambiguous: use #id:pin	{} があいまいです: #id:pin を使用してください
 {} is an enclosure already	{} は既にエンクロージャーです
+{} is no EPLAN variant of part {} and no symbol of the project	{} は部品 {} の EPLAN バリアントでもプロジェクトのシンボルでもありません
 {} is not a connection point (TAG:PIN)	{} は接続ポイントではありません (TAG:PIN)
 {} is not a language of the project	{} はプロジェクトの言語ではありません
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} は check が表示するメッセージコードではありません (例: wires.3f9a1c)

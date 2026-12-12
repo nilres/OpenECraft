@@ -255,7 +255,7 @@ recommençant par structure et en gardant les sous-pages (`3.a` ; *Accueil › N
 pages contiennent des pages et des sous-sections comme des répertoires (*Accueil ›
 Nouvelle section*, faites glisser des pages dessus dans le navigateur *Pages*) ; les noms
 des pages portent les numéros de section (`2.3.1`), suivent quand une section est
-renumérotée ou déplacée, et la renumérotation compte par section. La numérotation des
+renumérotée ou déplacée, et la renumérotation compte par section. *Propriétés de la section* définit ce qui sépare la section et le numéro de page dans les noms de toutes les sections : `.` (`C.1`, par défaut), rien (`C1`) ou un autre caractère (`C-1`) ; une page déplacée dans une autre section garde son numéro (`C3` devient `D3` ; `set_section_separator`). La numérotation des
 fils reçoit un schéma *Format* avec des espaces réservés (`{page}`, `{column}`, `{row}`,
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, compteur `{n}` compté par
 valeur du reste), le nombre de chiffres du compteur et le pas, et les types de potentiel

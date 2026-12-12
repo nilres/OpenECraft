@@ -19,6 +19,10 @@ las funciones de los aparatos y los datos de sus artículos. No hay nada que pre
   marcha directa o inversa, las bobinas de válvula conmutan. Un motor toma su
   corriente de arranque hasta que alcanza su velocidad. Los diodos y los LED solo
   conducen en un sentido.
+- **Instrumentos de medida y funciones genéricas**: la corriente atraviesa un
+  instrumento de medida o una función genérica por los pares de puntos de conexión que
+  declara su definición de función (un contador de energía directo: 1:2 3:4 5:6 N:N');
+  así se alimentan también los aparatos que hay detrás.
 - **Cables**: un conductor de un cable con longitud y sección pierde tensión: lo que
   alimenta recibe menos que lo que lo alimenta
   ([cables, motores y contactos](#cables-motores-y-contactos)).

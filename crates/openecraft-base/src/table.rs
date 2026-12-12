@@ -24,6 +24,9 @@ pub struct Table {
     /// row it depends on (`depth`, one per row; empty: no tree).
     pub tree_column: Option<usize>,
     pub depth: Vec<u8>,
+    /// Columns the report has only because a form names them (the part data of the bill of
+    /// materials): a form that chooses no columns does not show them.
+    pub on_demand: Vec<usize>,
 }
 
 impl Table {
@@ -57,7 +60,7 @@ impl Table {
 
     /// The table without rows, with its tag and tree columns (for tables built from it).
     pub fn clone_layout(&self) -> Table {
-        Table { tag_columns: self.tag_columns.clone(), tree_column: self.tree_column, ..Default::default() }
+        Table { tag_columns: self.tag_columns.clone(), tree_column: self.tree_column, on_demand: self.on_demand.clone(), ..Default::default() }
     }
 
     /// The headers in the current language.

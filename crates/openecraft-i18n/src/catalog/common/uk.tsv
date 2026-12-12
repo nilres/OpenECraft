@@ -504,6 +504,7 @@ Page {} of {}	Сторінка {} з {}
 Page {}: {}	Сторінка {}: {}
 Pages	Сторінки
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Сторінки: назви та діапазони, напр. 1-3, 5 (за замовчуванням: усі сторінки)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Пари точок підключення, через які проходить струм, напр. 1:2 3:4 5:6 N:N' (лічильник прямого ввімкнення); порожньо: немає
 Panel layout	Компонування шафи
 Parameter {} has the wrong type	Параметр {} має неправильний тип
 Part	Виріб
@@ -768,6 +769,7 @@ The project changed: the simulation starts at rest again	Проєкт зміне
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
 The project name is empty	Назва проєкту порожня
 The reference drawing {} has no linked file	В опорного креслення {} немає пов’язаного файлу
+The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
 The scheme needs a name	Схемі потрібна назва
 The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
@@ -800,6 +802,7 @@ Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
 Unknown function definition: {}	Невідоме визначення функції: {}
 Unknown language: {}	Невідома мова: {}
+Unknown macro box	Невідома рамка макросу
 Unknown node: {}	Невідомий вузол: {}
 Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
