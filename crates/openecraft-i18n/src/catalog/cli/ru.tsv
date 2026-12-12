@@ -61,7 +61,7 @@ Creates or replaces a report scheme	Создаёт или заменяет сх�
 Creator	Создатель
 DWG file	Файл DWG
 DXF file	Файл DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro или Other (по умолчанию: по имени файла)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro или Other (по умолчанию: по имени файла)
 Date for the exchange log	Дата для журнала обмена
 Date of the project	Дата проекта
 Defines, changes or deletes a role of the parts server (administrators only)	Определяет, изменяет или удаляет роль сервера изделий (только администраторы)
@@ -113,7 +113,9 @@ Give a device tag	Укажите обозначение устройства
 Give either template or path	Укажите либо template, либо path
 Give the folder the copies go into	Укажите папку, в которую помещаются копии
 Give the project (path) or its files (files)	Укажите проект (path) или его файлы (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Назначает изделию проекта светораспределение его изготовителя из файла EULUMDAT (.ldt) или IES (.ies); расчёт освещения использует его для каждого светильника с этим изделием
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Назначает пользователю или группе роль для производителя (области) сервера изделий, с deny отнимает её права, с revoke удаляет назначения (только администраторы)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Задаёт участку год погоды из файла погоды (EPW) для дневного света помещений за год (calculate_daylight_year); задаёт дневной свет участка, как это делает set_weather
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Height in mm; the image keeps its aspect ratio inside	Высота в мм; изображение сохраняет внутри свои пропорции
 History entries kept per part (default: the setting of the server)	Число записей истории, сохраняемых для изделия (по умолчанию: настройка сервера)
@@ -134,6 +136,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Вставл
 Invalid form: {}	Недопустимая форма: {}
 Keep the file checked out after the check-in	Оставить файл извлечённым после возврата
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Тип сервера: OpenECraft (сервер изделий) или Eplan (EPLAN Data Portal: только поиск и чтение, маркер – персональный маркер доступа учётной записи EPLAN)
+LDT or IES file	Файл LDT или IES
 Language of the export (a project language)	Язык экспорта (язык проекта)
 Left edge in mm from the left of the title block area	Левый край в мм от левой границы области основной надписи
 Library file	Файл библиотеки

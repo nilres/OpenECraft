@@ -35,8 +35,12 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // another project file; 115: `copy_project` reads and writes project files on disk;
     // 116: `check_files` reads the files of a project on disk too; 117: `reorganize_project`
     // rewrites the files of a project folder after copying it beside the folder; 118:
-    // `import_into` reads a file on disk with the mergers of the plugins; 119: `batch` runs other tools in the session.
-    assert!(all().count() <= 119, "the project commands are plugin commands: {}", all().count());
+    // `import_into` reads a file on disk with the mergers of the plugins; 119:
+    // `import_photometry` reads the LDT or IES file of a luminaire (its text goes to the
+    // plugin command `set_part_photometry` otherwise); 120: `import_weather` reads the
+    // weather file of a place (its text goes to the plugin command `set_weather` otherwise); 121: `batch` runs
+    // other tools in the session.
+    assert!(all().count() <= 121, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

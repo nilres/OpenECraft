@@ -61,7 +61,7 @@ Creates or replaces a report scheme	Opretter eller erstatter et rapportskema
 Creator	Opretter
 DWG file	DWG-fil
 DXF file	DXF-fil
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro eller Other (standard: efter filnavn)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro eller Other (standard: efter filnavn)
 Date for the exchange log	Dato til udvekslingsloggen
 Date of the project	Projektets dato
 Defines, changes or deletes a role of the parts server (administrators only)	Definerer, ændrer eller sletter en rolle på artikelserveren (kun administratorer)
@@ -113,7 +113,9 @@ Give a device tag	Angiv en enhedsmærkning
 Give either template or path	Angiv enten template eller path
 Give the folder the copies go into	Angiv den mappe, som kopierne lægges i
 Give the project (path) or its files (files)	Angiv projektet (path) eller dets filer (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Giver en artikel i projektet producentens lysfordeling fra en EULUMDAT-fil (.ldt) eller IES-fil (.ies); belysningsberegningen bruger den for hver armatur med denne artikel
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Giver en bruger eller gruppe en rolle for en producent (område) på artikelserveren, fratager med deny dens rettigheder, fjerner med revoke tildelinger (kun administratorer)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Giver grunden vejråret fra en vejrfil (EPW) til rummenes dagslys over et år (calculate_daylight_year); giver grundens dagslys, som set_weather gør
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper, der skal genereres, jokertegn tilladt (-X*, -W1); tom: alle
 Height in mm; the image keeps its aspect ratio inside	Højde i mm; billedet bevarer sit billedformat indeni
 History entries kept per part (default: the setting of the server)	Historikposter, der beholdes pr. artikel (standard: serverens indstilling)
@@ -134,6 +136,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Indsætter e
 Invalid form: {}	Ugyldig formular: {}
 Keep the file checked out after the check-in	Behold filen tjekket ud efter indtjekningen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Servertype: OpenECraft (artikelserver) eller Eplan (EPLAN Data Portal: kun søgning og læsning, tokenet er EPLAN-kontoens personlige adgangstoken)
+LDT or IES file	LDT- eller IES-fil
 Language of the export (a project language)	Eksportens sprog (et projektsprog)
 Left edge in mm from the left of the title block area	Venstre kant i mm fra tegningshovedets venstre side
 Library file	Biblioteksfil

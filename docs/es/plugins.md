@@ -67,7 +67,7 @@ informes y exportaciones de proyecto de `openecraft-core`, estadísticas del pro
 comprobaciones del diseño del armario, fabricación del armario, ciclo de vida de los
 artículos, y un plugin por área de comandos de proyecto (páginas, hojas, dibujo, cajas de
 dispositivo, dispositivos, conectores, PLC, potenciales, ingeniería de procesos, esquemas
-unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, bastidores de 19 pulgadas, tendido, cableado
+unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, iluminación, bastidores de 19 pulgadas, tendido, cableado
 de campo, cableado, mazos, integración, idiomas, elementos de biblioteca, estructura, regiones, propiedades, configurador,
 bloques de informes, gestión del proyecto). Un área lista sus comandos en una tabla
 `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), cuerpos que pasan por un `Ctx`; la línea de comandos y el servidor MCP los

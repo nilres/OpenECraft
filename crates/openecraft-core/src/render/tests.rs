@@ -496,6 +496,35 @@ fn transformed_imported_labels_stay_upright_at_their_pin() {
     }
 }
 
+/// Issue #818: the name of a potential turned on its side runs away from the symbol
+/// instead of across its triangle and conductor.
+#[test]
+fn the_name_of_a_turned_potential_keeps_clear_of_its_graphics() {
+    let prj = Project::default();
+    let def = prj.symbol("pot_24").unwrap();
+    for mirror in [false, true] {
+        for (rot, anchor) in [(0, Anchor::Center), (1, Anchor::Left), (2, Anchor::Center), (3, Anchor::Right)] {
+            let s = SymbolInst { pos: p(50., 50.), rot, mirror, label: "+24V".into(), ..Default::default() };
+            let mut draw = Rec::default();
+            draw_prims(&mut draw, &def.prims, &s, Ink::Line);
+            let (pos, text, size, h) = draw.texts.iter().find(|t| t.1 == "+24V").unwrap();
+            assert_eq!(*h, anchor, "rot {rot}, mirror {mirror}");
+            let w = text_width(text, *size);
+            let x0 = match h { Anchor::Left => pos.x, Anchor::Center => pos.x - w / 2., Anchor::Right => pos.x - w };
+            let area = R::from_points(p(x0, pos.y - size / 2.), p(x0 + w, pos.y + size / 2.));
+            let graphics = def.world_bounds(s.pos, rot, mirror).expand(-0.5);
+            let apart = area.max.x <= graphics.min.x || area.min.x >= graphics.max.x || area.max.y <= graphics.min.y || area.min.y >= graphics.max.y;
+            assert!(apart, "rot {rot}, mirror {mirror}: {area:?} on {graphics:?}");
+        }
+    }
+    // A centred text inside the graphics stays centred.
+    let ai = prj.symbol("plc_ai").unwrap();
+    let s = SymbolInst { rot: 1, label: "IW64".into(), ..Default::default() };
+    let mut draw = Rec::default();
+    draw_prims(&mut draw, &ai.prims, &s, Ink::Line);
+    assert_eq!(draw.texts.iter().find(|t| t.1 == "IW64").unwrap().3, Anchor::Center);
+}
+
 #[test]
 fn free_texts_are_drawn_with_style_background_and_link() {
     let mut prj = Project::default();
@@ -1918,4 +1947,34 @@ fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
     // an outline) each edge is one solid stroke.
     assert!(count(1.0e5) <= 4 * 2 * 20_000);
     assert_eq!(count(2.0e8), 4);
+}
+
+/// A device tag the wrapping of a cell broke or cut short links nowhere: a piece of it may
+/// be the tag of another device (`-K10` of a cut `-K100`).
+#[test]
+fn a_device_tag_broken_by_the_wrapping_links_nowhere() {
+    struct Links(Vec<usize>);
+    impl Draw for Links {
+        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+        fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+        fn link_at(&mut self, _: P, _: P, page: usize, _: P) {
+            self.0.push(page);
+        }
+    }
+    let t = crate::report_blocks::PageTable { mains: [("-K1".to_string(), (1, p(10.0, 20.0))), ("-K10".to_string(), (2, p(30.0, 40.0)))].into_iter().collect(), ..Default::default() };
+    // `-K100` cut after four letters (no syllable break), behind `-K1`.
+    let cell = "-K1, -K100";
+    let lines = vec!["-K1, -K10".to_string(), "0".to_string()];
+    assert_eq!(broken_ends(cell, &lines), [(false, true), (true, false)]);
+    let mut d = Links(Vec::new());
+    assert!(device_tag_links(&mut d, &t, cell, &lines, 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
+    assert_eq!(d.0, [1], "-K1, not -K10");
+    // Broken with a hyphen, then cut short; whole words at the ends of the lines.
+    assert_eq!(broken_ends("-K10 Motor", &["-K1-".to_string(), "0 Mo…".to_string()]), [(false, true), (true, true)]);
+    assert_eq!(broken_ends("-K1, -K10", &["-K1,".to_string(), "-K10".to_string()]), [(false, false), (false, false)]);
+    let mut d = Links(Vec::new());
+    assert!(device_tag_links(&mut d, &t, "-K1, -K10", &["-K1,".to_string(), "-K10".to_string()], 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
+    assert_eq!(d.0, [1, 2]);
 }
