@@ -155,6 +155,7 @@ Adds new parts and updates existing ones in the local parts database	Új alkatr�
 Adds parts that only exist in the project to the database	A csak a projektben létező alkatrészeket hozzáadja az adatbázishoz
 Adds the identifiers used on pages and in device tags	Hozzáadja az oldalakon és a készülékazonosítókban használt azonosítókat
 Adds the project files and archives of a folder and its subfolders	Hozzáadja egy mappa és almappái projektfájljait és archívumait
+Adds up the prices per currency in the total row below the last row of the report	Pénznemenként összeadja az árakat az összesítő sorban a jelentés utolsó sora alatt
 Adds user defined properties, function definitions and schemes of a property library file	Egy tulajdonságkönyvtár-fájl felhasználói tulajdonságait, funkciódefinícióit és sémáit adja hozzá
 Affected pages ({})	Érintett oldalak ({})
 Agent	Ügynök
@@ -2333,6 +2334,7 @@ Second page below	Második oldal alul
 Second page in new window	Második oldal új ablakban
 Second page on the right	Második oldal jobbra
 Seconds from a change to its automatic save (10 to 600)	Másodpercek egy módosítástól az automatikus mentéséig (10 és 600 között)
+Section of its first page	Az első oldal szakasza
 Section properties	Szakasz tulajdonságai
 Section properties…	Szakasz tulajdonságai…
 Section {} is now section {}	A(z) {} szakasz most a(z) {} szakasz
@@ -2553,6 +2555,7 @@ Subproject {} inserted: {} pages replaced by {}	A(z) {} alprojekt beillesztve: {
 Subprojects	Alprojektek
 Subsystem {}	{} alrendszer
 Suggested texts	Javasolt szövegek
+Sum of the prices	Árak összege
 Sums the column in a row below the last row of the report	Összegzi az oszlopot a jelentés utolsó sora alatti sorban
 Supply and conditions	Betáplálás és feltételek
 Surge protection	Túlfeszültség-védelem

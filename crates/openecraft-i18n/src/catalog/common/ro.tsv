@@ -757,6 +757,7 @@ Text	Text
 Text to find	Text de căutat
 Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
+The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The identifier must not be empty	Identificatorul nu poate fi gol

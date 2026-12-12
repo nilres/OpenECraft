@@ -6,8 +6,11 @@ A cable definition needs a start and an end point	电缆定义需要起点和终
 A copper bar needs at least one segment	铜排至少需要一个段
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
+A new page type needs the built-in type it is based on: {}	新的页类型需要它所基于的内置类型：{}
 A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
+A page type key is lower case letters, digits and _: {}	页类型的键由小写字母、数字和 _ 组成：{}
+A page type that connects automatically must be analysed	自动连接的页类型必须被分析
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
@@ -43,6 +46,7 @@ Adds an equipotential bonding conductor between two bonding points (main earthin
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	为每个有房间且还没有页的楼层添加安装平面图页；页由房间绘制，在页上拖动的内容会在布局空间中移动
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	添加、更改或删除项目的标记方案，或选择用于标记导出的方案
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	添加或更改项目的机器（替换相同 ID 的内置机器）或将其删除
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	添加或更改项目中基于内置类型的页类型；键与内置类型相同的类型取代它
 Adds the devices of a template to a segment	将模板中的设备添加到规划段
 Adds the outline of a machine, building or area to the plant layout	向工厂布局添加机器、建筑物或区域的轮廓
 Adds, replaces or removes a profile: a connector with the column names the other system uses	添加、替换或删除配置文件：使用其他系统列名的接口
@@ -161,7 +165,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	用网线连接两个站的端口；这些端口上已有的连接将被替换
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	将库项复制到 General 以外的标准中，取项目当前解析到的版本或另一标准中的版本
 Copies function texts between the single-line diagram and the schematic where one side is empty	在单线图和原理图之间复制功能文本（仅当一侧为空时）
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	以固定距离多次复制元素；设备获得新标识符，端子获得新编号
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	以固定距离多次复制元素及其设备的数据（部件、电缆、端子排、PLC 卡）；设备获得新标识符，端子获得新编号
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	将元素连同安装在其上的元素复制到某个面的 x / y 处，也可复制到其他机柜；设备会被省略（设备只放置一次）
 Copper bar cutting list	铜排下料清单
 Core designation	芯线标识
@@ -336,6 +340,7 @@ First row with the column names	包含列名的第一行
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	安装一个机柜或每个机柜的区域网格中所有面板的塑料盖板，或将其全部拆下
 Fix the errors	修复错误
 Fixes the errors of the project check one after the other	逐个修复项目检查的错误
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	以逗号分隔的标志：analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
 Forgets the manual order of the pins of a plug: they follow their designations	清除插头引脚的手动顺序：引脚按其标识排列
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	设备名称格式：{letter}、{n}（计数器）、{page}、{column}、{row}；默认 {letter}{n}
@@ -375,6 +380,7 @@ Give a device tag or a part number	请给出设备标识或部件号
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
 Give x and y or a symbol	请给出 x 和 y 或一个符号
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	为建筑物设置或更改防雷系统：类别、引下线数量和导体部件；屋脊和斜脊上的接闪导体（平屋顶上为网格），带测试接头通往接地极的引下线；或将其删除
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	为页指定基于其类型的内置类型的页类型；含有功能的页不接受图形类型
 Greatest distance of the conductor holders, mm (default 1000)	导体支架的最大间距，mm（默认 1000）
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器在此页上捕捉到它（仅原理图页、概览页和图形页）；0：无自身栅格，使用用户的栅格大小
@@ -449,8 +455,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
+Key of the built-in type whose pages may take it (list_page_types)	其页可以使用该类型的内置类型的键 (list_page_types)
 Key of the item: its name; project for the plot style table	项的键：其名称；打印样式表用 project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	已布线项目的键：电缆标识，管子为 hose:起点|终点，导线为 起点|终点
+Key of the type	类型的键
+Key of the type (list_page_types)	类型的键 (list_page_types)
 Key, e.g. user.coupling_relay	键，例如 user.coupling_relay
 Key, e.g. user.customer_code	键，例如 user.customer_code
 Keys of the routes, comma separated (all if missing)	布线的键，以逗号分隔（未指定时为全部）
@@ -525,6 +534,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	列出库条目的编号方案：类型、分段和树的层级
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
+Lists the page types: the built-in ones and those of the project, with their flags	列出页类型：内置的和项目的，以及它们的标志
 Lists the pages of the project	列出项目的页
 Lists the placement schemes with their properties and the number of symbols using them	列出放置方案及其属性和使用它们的符号数
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	列出图框（纸张格式、方向、列和行）以及项目默认值
@@ -614,7 +624,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	移动导线的一端：该端离开原来连接的对象，并连接到所接触的对象；导线保持直角
 Moves symbols, wires and texts; connected wire ends follow	移动符号、导线和文本；所连接的导线端会跟随移动
 Moves the page before this page of its section (or of the section given)	将页移到其分节（或指定分节）中此页之前
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	将分节移到其上级分节（或指定上级）中此分节之前；编号按顺序继续
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	将分节移到其上级分节（或指定上级）中此分节之前；分节保留其编号，除非该编号在那里已被占用（重新编号用 renumber_pages sections）
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	线束的钉板布局：从公共节点到各连接器的分支（含长度、方向、线束直径和插针）以及图纸比例
 Name (default E1, E2, …)	名称（默认 E1、E2、…）
 Name (default F1, F2, …)	名称（默认 F1、F2、…）
@@ -659,6 +669,7 @@ New value	新值
 No PCT loop {}	没有 PCT 回路 {}
 No air-termination rod {} on building {}	建筑物 {1} 上没有接闪杆 {0}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	没有名为 {} 的内置检查：该设置适用于同名插件的检查 (list_checks)
+No built-in page type {}	没有内置页类型 {}
 No bus system {}	没有总线系统 {}
 No connection point {} on this page	此页上没有连接点 {}
 No connection symbol with id {}	没有 id 为 {} 的连接符号
@@ -675,6 +686,7 @@ No identifier {} in the project	项目中没有标识符 {}
 No item {}	没有元素 {}
 No motion named {}	没有名为 {} 的运动
 No page template named {}	没有名为 {} 的页模板
+No page type {}	没有页类型 {}
 No panel item with id {}	不存在 ID 为 {} 的布局元件
 No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
@@ -778,6 +790,8 @@ Page macro that generates its schematic	生成其原理图的页宏
 Page name (default: all pages)	页面名称（默认：所有页面）
 Page name (default: next number)	页名（默认：下一个编号）
 Page template (list_page_templates) instead of kind	页模板 (list_page_templates)，代替 kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
+Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
 Page {} is generated and cannot be edited	页 {} 是生成的页，无法编辑
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	带后缀的页 (3.a) 保持为前一页的子页（默认 true）
 Panel layout checks	安装板布局检查
@@ -910,6 +924,7 @@ Remove the earth electrode	删除接地极
 Remove the entry of upstream and downstream	删除 upstream 和 downstream 的条目
 Remove the profile	删除配置文件
 Remove the scheme from the project	从项目中删除该方案
+Remove the type: its pages take the built-in type of their kind	删除类型：其页使用其类型的内置类型
 Remove unused definitions (default: false)	移除未使用的定义（默认：false）
 Removes a control point of the route of a wire, cable or tube, or all of them	删除导线、电缆或管子布线的一个或所有控制点
 Removes a copper bar	删除铜排
@@ -1256,6 +1271,7 @@ Unknown method {}	未知方法 {}
 Unknown numbering scheme: {}	未知编号方案：{}
 Unknown object class: {}	未知对象类别：{}
 Unknown order: {}	未知顺序：{}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	未知的页类型标志 {}（请使用 analysed, autoconnect, report, graphic, planning, topology）
 Unknown page type: {}	未知的页类型：{}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	未知页面类型：{}（schematic、overview、graphic、cover、installation_plan 或 list_reports 中的报表）
 Unknown paper format: {}	未知纸张格式：{}

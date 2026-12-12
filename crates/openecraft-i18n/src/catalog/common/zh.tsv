@@ -751,6 +751,7 @@ Text	文本
 Text to find	要查找的文本
 Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
+The change could not be made an undo step and was not made	无法将此更改记录为撤销步骤，因此未执行
 The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The identifier must not be empty	标识符不能为空

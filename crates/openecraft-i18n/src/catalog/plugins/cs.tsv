@@ -6,8 +6,11 @@ A cable definition needs a start and an end point	Definice kabelu vyžaduje poč
 A copper bar needs at least one segment	Měděná přípojnice potřebuje alespoň jeden úsek
 A mounting plane cannot be parallel to {}	Montážní rovina nemůže být rovnoběžná s {}
 A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
+A new page type needs the built-in type it is based on: {}	Nový typ stránky potřebuje vestavěný typ, ze kterého vychází: {}
 A page named {} already exists	Stránka s názvem {} již existuje
 A page needs a name	Stránka musí mít název
+A page type key is lower case letters, digits and _: {}	Klíč typu stránky tvoří malá písmena, číslice a _: {}
+A page type that connects automatically must be analysed	Typ stránky, který spojuje automaticky, musí být vyhodnocován
 A segment cannot be moved below itself	Segment nelze přesunout pod sebe sama
 A segment needs two different nodes	Úsek potřebuje dva různé uzly
 A standard cannot hold {} yet: only {}	Norma zatím nemůže obsahovat {}: pouze {}
@@ -45,6 +48,7 @@ Adds an equipotential bonding conductor between two bonding points (main earthin
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Přidá stránku instalačního plánu pro každé podlaží s místnostmi, které ji ještě nemá; stránky se kreslí z místností a to, co se na nich táhne, se přesouvá v montážním prostoru
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Přidá nebo změní schéma popisování projektu, odebere jej nebo vybere schéma použité pro export popisování
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Přidá nebo změní stroj projektu (vestavěný stroj se stejným ID se nahradí) nebo jej odebere
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Přidá nebo změní typ stránky projektu založený na vestavěném; typ s klíčem vestavěného zaujme jeho místo
 Adds the devices of a template to a segment	Přidá přístroje šablony do segmentu
 Adds the outline of a machine, building or area to the plant layout	Přidá obrys stroje, budovy nebo oblasti do dispozice zařízení
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Přidá symboly knihovny symbolů KiCad k symbolům projektu; dříve načtené symboly se nahradí
@@ -164,7 +168,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Spojí dva porty stanic síťovým kabelem; stávající spojení na těchto portech se nahradí
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Zkopíruje položku knihovny do jiné normy než General, jak ji projekt nyní řeší, nebo z jiné normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Zkopíruje texty funkcí mezi jednopólovým schématem a schématem zapojení tam, kde je jedna strana prázdná
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti; přístroje dostanou nová označení, svorky nová čísla
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti s daty jejich přístrojů (díly, kabely, svorkovnice, karty PLC); přístroje dostanou nová označení, svorky nová čísla
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Zkopíruje prvky s prvky na nich namontovanými na x / y na ploše, i jiné skříně; přístroje se vynechají (přístroj se umisťuje jen jednou)
 Copper bar cutting list	Seznam dělení měděných přípojnic
 Core designation	Označení žíly
@@ -339,6 +343,7 @@ First row with the column names	První řádek s názvy sloupců
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Nasadí plastové kryty všech polí mřížky polí skříně nebo každé skříně, nebo je všechny sejme
 Fix the errors	Opravit chyby
 Fixes the errors of the project check one after the other	Opraví chyby kontroly projektu jednu po druhé
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Příznaky oddělené čárkami: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Ploché střechy a pozemní pole: směr, kterým moduly hledí, ve stupních, proti směru hodinových ručiček při pohledu shora (0: směrem k +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Zapomene ruční pořadí pinů konektoru: řídí se jejich označením
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Formát názvu přístroje: {letter}, {n} (čítač), {page}, {column}, {row}; výchozí {letter}{n}
@@ -378,6 +383,7 @@ Give a device tag or a part number	Zadejte označení přístroje nebo číslo d
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
 Give x and y or a symbol	Zadejte x a y nebo symbol
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá budově ochranu před bleskem nebo ji změní: třídu, počet svodů a díl vodičů; jímací vedení na hřebenech a nárožích (mřížová soustava na plochých střechách), svody se zkušebními svorkami k zemničům; nebo ji odstraní
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Přidělí stránce typ založený na vestavěném typu jejího druhu; grafický typ je pro stránku s funkcemi odmítnut
 Greatest distance of the conductor holders, mm (default 1000)	Největší vzdálenost podpěr vedení, mm (výchozí 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor na ní přichytává (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, platí velikost mřížky uživatele
@@ -453,8 +459,11 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
 Key figures of the project and a list of its device tags	Klíčové ukazatele projektu a seznam jeho označení přístrojů
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Klíčové ukazatele projektu: stránky, symboly, vodiče, přístroje, artikly, kabely a výsledky kontrol
+Key of the built-in type whose pages may take it (list_page_types)	Klíč vestavěného typu, jehož stránky ho mohou převzít (list_page_types)
 Key of the item: its name; project for the plot style table	Klíč položky: její název; project pro tabulku stylů tisku
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Klíč vedeného prvku: označení kabelu, hose:od|do trubky, od|do vodiče
+Key of the type	Klíč typu
+Key of the type (list_page_types)	Klíč typu (list_page_types)
 Key, e.g. user.coupling_relay	Klíč, např. user.coupling_relay
 Key, e.g. user.customer_code	Klíč, např. user.customer_code
 Keys of the routes, comma separated (all if missing)	Klíče tras oddělené čárkou (všechny, pokud chybí)
@@ -533,6 +542,7 @@ Lists the library items of the project with kind, key, ID and content hash; the 
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Vypíše schémata číslování položek knihovny: druh, segmenty a úrovně stromu
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
+Lists the page types: the built-in ones and those of the project, with their flags	Vypíše typy stránek: vestavěné a typy projektu, s jejich příznaky
 Lists the pages of the project	Vypíše stránky projektu
 Lists the placement schemes with their properties and the number of symbols using them	Vypíše schémata umístění s jejich vlastnostmi a počtem symbolů, které je používají
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Vypíše rámečky výkresů (formát papíru, orientace, sloupce a řádky) a výchozí nastavení projektu
@@ -622,7 +632,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Přesune jeden konec vodiče: odpojí se od toho, k čemu je připojen, a připojí se k tomu, na co narazí; vodič zůstane pravoúhlý
 Moves symbols, wires and texts; connected wire ends follow	Přesune symboly, vodiče a texty; připojené konce vodičů se posunou s nimi
 Moves the page before this page of its section (or of the section given)	Přesune stránku před tuto stránku jejího oddílu (nebo zadaného oddílu)
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	Přesune oddíl před tento oddíl jeho nadřazeného oddílu (nebo zadaného); čísla pokračují v pořadí
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Přesune oddíl před tento oddíl jeho nadřazeného oddílu (nebo zadaného); oddíl si ponechá své číslo, pokud tam není obsazené (přečíslování pomocí renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Rozvržení formovací desky kabelového svazku: větve od společného uzlu ke konektorům s délkou, směrem, průměrem svazku a kolíky a měřítko výkresu
 Name (default E1, E2, …)	Název (výchozí E1, E2, …)
 Name (default F1, F2, …)	Název (výchozí F1, F2, …)
@@ -667,6 +677,7 @@ New value	Nová hodnota
 No PCT loop {}	Žádná smyčka MaR {}
 No air-termination rod {} on building {}	Žádná jímací tyč {} na budově {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Žádná vestavěná kontrola se nejmenuje {}: nastavení platí pro kontrolu pluginu s tímto názvem (list_checks)
+No built-in page type {}	Žádný vestavěný typ stránky {}
 No bus system {}	Žádný sběrnicový systém {}
 No connection point {} on this page	Na této stránce není přípojný bod {}
 No connection symbol with id {}	Žádný symbol spojení s id {}
@@ -683,6 +694,7 @@ No identifier {} in the project	V projektu není identifikátor {}
 No item {}	Žádný prvek {}
 No motion named {}	Žádný pohyb s názvem {}
 No page template named {}	Žádná šablona stránky s názvem {}
+No page type {}	Žádný typ stránky {}
 No panel item with id {}	Žádný prvek rozváděče s ID {}
 No plot frame named {}	Žádný rámeček výkresu s názvem {}
 No potential definition {}	Žádná definice potenciálu {}
@@ -787,6 +799,8 @@ Page name (default: all pages)	Název strany (výchozí: všechny strany)
 Page name (default: next number)	Název stránky (výchozí: další číslo)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Stránka cíle: full (výchozí) nebo local (číslo v oddílu, pokud jsou obě stránky ve stejném oddílu)
 Page template (list_page_templates) instead of kind	Šablona stránky (list_page_templates) místo kind
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Stránka {} nemůže převzít typ stránky {}: není založen na typu jejího druhu ({})
+Page {} holds functions, which a graphic page type does not take: {}	Stránka {} obsahuje funkce, které grafický typ stránky nepřijímá: {}
 Page {} is generated and cannot be edited	Stránka {} je generovaná a nelze ji upravit
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Stránky s příponou (3.a) zůstanou podstránkami předchozí stránky (výchozí true)
 Panel layout checks	Kontroly rozvržení rozváděče
@@ -919,6 +933,7 @@ Remove the earth electrode	Odstranit zemnič
 Remove the entry of upstream and downstream	Odebrat položku upstream a downstream
 Remove the profile	Odebrat profil
 Remove the scheme from the project	Odebrat schéma z projektu
+Remove the type: its pages take the built-in type of their kind	Odebrat typ: jeho stránky dostanou vestavěný typ svého druhu
 Remove unused definitions (default: false)	Odebrat nepoužívané definice (výchozí: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Odstraní průchozí bod trasy vodiče, kabelu nebo trubky, nebo všechny
 Removes a copper bar	Odebere měděnou přípojnici
@@ -1271,6 +1286,7 @@ Unknown method {}	Neznámá metoda {}
 Unknown numbering scheme: {}	Neznámé schéma číslování: {}
 Unknown object class: {}	Neznámá třída objektu: {}
 Unknown order: {}	Neznámé pořadí: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Neznámý příznak typu stránky {} (použijte analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Neznámý typ stránky: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Neznámý typ stránky: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan nebo výkaz z list_reports)
 Unknown paper format: {}	Neznámý formát papíru: {}

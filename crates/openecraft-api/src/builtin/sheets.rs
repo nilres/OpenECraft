@@ -542,15 +542,6 @@ fn set_cover_logo(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn hex_color(s: &str) -> Result<[u8; 3], String> {
-    let h = s.trim().trim_start_matches('#');
-    let byte = |i: usize| h.get(i..i + 2).and_then(|b| u8::from_str_radix(b, 16).ok());
-    match (h.len(), byte(0), byte(2), byte(4)) {
-        (6, Some(r), Some(g), Some(b)) => Ok([r, g, b]),
-        _ => Err(tr_fmt!("Not a colour (#RRGGBB): {}", s)),
-    }
-}
-
 fn set_stamp(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let color = a.str("color").map(hex_color).transpose()?;
