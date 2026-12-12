@@ -373,9 +373,10 @@ impl<'a> ProjectHost<'a> {
         };
         let result = match tool.name {
             "undo" | "redo" => {
-                let result = if tool.name == "undo" { self.work.undo() } else { self.work.redo() };
-                self.undone |= result.is_ok();
-                result
+                // Also a refused step may drop an edit still open: the front end refreshes in any case.
+                self.undone = true;
+                self.changed = true;
+                return if tool.name == "undo" { self.work.undo() } else { self.work.redo() };
             }
             "project_info" => return Ok(self.project_info()),
             "set_project_info" => {

@@ -66,7 +66,8 @@ impl Tools<'_> {
     /// The answer of `undo` or `redo`: whether there was a step (`done`), or why the history refused it.
     fn moved(&mut self, done: &str, can: bool, refused: usize) -> Result<Value, String> {
         if self.0.refused.len() > refused {
-            return Err(self.0.refused.split_off(refused).join("\n"));
+            // The refusal stays in the session too, which shows it as for the editor's own undo.
+            return Err(self.0.refused[refused..].join("\n"));
         }
         Ok(json!({ done: can, "can_undo": self.0.can_undo(), "can_redo": self.0.history.can_redo() }))
     }
