@@ -443,3 +443,19 @@ fn a_device_whose_tag_has_spaces_is_renamed() {
     one_step(&mut session, "rename_device", |s| run(s, Step::RenameDevice(format!("{old} "), new.clone())));
     assert!(session.prj.all_tags().contains(&new));
 }
+
+#[test]
+fn the_line_type_table_is_one_step_when_the_gesture_ends() {
+    let mut session = session();
+    let start = project(&session);
+    let mut rows = vec![graphics::LineTypeDef { name: "Long".into(), pattern: vec![3.0, -1.0], ..Default::default() }];
+    run(&mut session, Step::OpenLineTypes(rows.clone()));
+    rows[0].length = 8.0;
+    run(&mut session, Step::OpenLineTypes(rows.clone()));
+    let rev = session.history.rev;
+    session.commit(true);
+    assert_eq!(session.history.rev, rev + 1);
+    assert_eq!(session.prj.line_types, rows);
+    session.undo();
+    assert_eq!(project(&session), start);
+}

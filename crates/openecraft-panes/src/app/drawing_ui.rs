@@ -172,6 +172,27 @@ pub fn box_line_title(l: structure::BoxLine) -> &'static str {
     }
 }
 
+/// The name of a line type: a built-in one translated, one of the table as it is named.
+pub fn line_type_title(name: &str) -> String {
+    match name {
+        "solid" => tr("Solid"),
+        "dashed" => tr("Dashed"),
+        "dash_dot" => tr("Dash-dot"),
+        "dotted" => tr("Dotted"),
+        "dash_dot_dot" => tr("Dash-dot-dot"),
+        _ => name,
+    }
+    .to_string()
+}
+
+/// The name of a projection of a line type.
+pub fn projection_title(p: graphics::Projection) -> &'static str {
+    match p {
+        graphics::Projection::Segment => tr("Anew at every corner"),
+        graphics::Projection::Continuous => tr("Continuous"),
+    }
+}
+
 /// The name of an arrow head at the end of a shape; an end of a later version by its
 /// stored name.
 pub fn arrow_title(e: LineEnd) -> &'static str {

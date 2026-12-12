@@ -180,7 +180,9 @@ fn lineweight(mm: f32) -> i32 {
 fn layer_attributes(l: &crate::graphics::Layer) -> String {
     use crate::graphics::LineType;
     let mut out = String::new();
+    // A line type of the table is drawn as its strokes, which the layer must not dash again.
     let _ = write!(out, "6\n{}\n", match l.line_type {
+        _ if !l.line_type_name.is_empty() => "CONTINUOUS",
         LineType::Solid => "CONTINUOUS",
         LineType::Dashed => "DASHED",
         LineType::DashDot => "DASHDOT",

@@ -47,3 +47,14 @@ fn arrow_heads_are_written_as_polygons_beside_the_line() {
     assert_eq!(filled.len(), 2, "the fill and the outline: {svg}");
     assert!(svg.contains("<line x1=\"20.00\" y1=\"20.00\" x2=\"57.50\" y2=\"20.00\""), "{svg}");
 }
+
+#[test]
+fn a_line_type_of_the_table_is_written_as_its_strokes() {
+    let mut prj = Project::default();
+    prj.line_types.push(crate::graphics::LineTypeDef { name: "Long".into(), pattern: vec![3.0, -1.0], ..Default::default() });
+    let id = prj.new_id();
+    prj.pages[0].shapes.push(Shape { id, a: p(20.0, 20.0), b: p(60.0, 20.0), line_type: "Long".into(), dashed: true, ..Default::default() });
+    let svg = page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0);
+    assert!(svg.contains("<polyline points=\"20.00,20.00 23.00,20.00\""), "{svg}");
+    assert!(svg.contains("<polyline points=\"56.00,20.00 59.00,20.00\""), "{svg}");
+}

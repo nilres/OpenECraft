@@ -425,6 +425,19 @@ Breite breiterer Linien), folgt einer Kurve und wird auf dem Bildschirm und im P
 und DXF- / DWG-Export gleich gezeichnet; die Linie endet an der Basis einer geschlossenen
 oder gefüllten Spitze.
 
+**Linientypen:** neben den eingebauten durchgezogenen, gestrichelten, Strichpunkt-,
+punktierten und Strich-Punkt-Punkt-Linien hat ein Projekt eine **Linientyptabelle**
+(Fenster Ebenen, *Linientypen*; Kommandozeile / MCP: `list_line_types`, `set_line_type`,
+`remove_line_type`). Ein Eintrag hat ein Muster in mm (über 0 ein Strich, unter 0 eine
+Lücke, 0 ein Punkt, z. B. `6 -1.2 0.4 -1.2`), eine Musterlänge, die es streckt, einen
+Farbindex (AutoCAD-Farbe 1 bis 255) für die Linien ohne eigene Farbe und eine Projektion:
+an jeder Ecke neu oder durchlaufend über den ganzen Umriss (Kurven laufen immer durch).
+Eine Form erhält einen Linientyp und ihre eigene Musterlänge in ihren Eigenschaften
+(*Linientyp*, *Musterlänge*; `set_shape_line_type`), eine Ebene im Fenster Ebenen
+(`set_layer_line_type`). Die Muster werden als Striche gezeichnet, auf dem Bildschirm und im
+PDF-, SVG- und DXF- / DWG-Export gleich. Projekte ohne die Tabelle werden wie bisher
+geschrieben; ältere Versionen zeichnen eine solche Linie gestrichelt.
+
 Ein ausgewähltes Element zeigt **Griffe**, die beim Ziehen seine Größe oder Form ändern,
 im Raster: die Ecken und Kantenmitten von Rechtecken, Ellipsen, Strukturkästen und
 Geräteboxen, die Ecken von Bildern (das Seitenverhältnis bleibt), die Enden und Eckpunkte

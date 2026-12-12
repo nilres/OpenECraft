@@ -1581,3 +1581,39 @@ fn the_layer_commands_answer_with_the_layers_only_items_use() {
     let out = crate::builtin::testing::run(&mut s, "move_layer", json!({ "layer": "Notes", "before": "A" })).unwrap();
     assert_eq!(out["layers"], json!(["Notes", "A", "C"]));
 }
+
+#[test]
+fn line_types_are_defined_and_set_on_shapes_and_layers() {
+    let mut s = new_session();
+    let r = run(&mut s, "list_line_types", json!({})).unwrap();
+    let names: Vec<&str> = r["line_types"].as_array().unwrap().iter().filter_map(|t| t["name"].as_str()).collect();
+    assert_eq!(names, ["solid", "dashed", "dash_dot", "dotted", "dash_dot_dot"]);
+    let r = run(&mut s, "set_line_type", json!({ "name": "Phantom", "pattern": "10 -2 2 -2", "color_index": 5, "projection": "Continuous" })).unwrap();
+    assert_eq!((r["pattern"].as_str(), r["length"].as_f64(), r["color_index"].as_u64(), r["projection"].as_str()), (Some("10 -2 2 -2"), Some(16.0), Some(5), Some("continuous")));
+    run(&mut s, "set_line_type", json!({ "name": "Phantom", "length": 8 })).unwrap();
+    let t = s.project().unwrap().line_types[0].clone();
+    assert_eq!((t.length, t.pattern.len(), t.color_index), (8.0, 4, 5), "only the given values change");
+    assert!(run(&mut s, "set_line_type", json!({ "name": "dashed" })).unwrap_err().contains("built in"));
+    assert!(run(&mut s, "set_line_type", json!({ "name": "X", "pattern": "1 y" })).is_err());
+    assert!(run(&mut s, "set_line_type", json!({ "name": "X", "color_index": 300 })).is_err());
+    assert!(run(&mut s, "set_line_type", json!({ "name": "X", "projection": "sideways" })).is_err());
+
+    s.project_mut().unwrap().pages[0].graphics_mut().shapes_mut().push(Shape { id: 9001, b: p(40.0, 0.0), ..Default::default() });
+    let r = run(&mut s, "set_shape_line_type", json!({ "page": "1", "id": 9001, "line_type": "Phantom", "pattern_length": 20 })).unwrap();
+    assert_eq!((r["line_type"].as_str(), r["pattern_length"].as_f64()), (Some("Phantom"), Some(20.0)));
+    let shape = |s: &crate::builtin::testing::Session| s.project().unwrap().pages[0].graphics().shapes().iter().find(|x| x.id == 9001).cloned().unwrap();
+    assert!(shape(&s).dashed, "dashed for older versions");
+    assert!(run(&mut s, "set_shape_line_type", json!({ "page": "1", "id": 9001, "line_type": "Nope" })).unwrap_err().contains("Nope"));
+    assert!(run(&mut s, "set_shape_line_type", json!({ "page": "1", "id": 9001, "pattern_length": -1 })).is_err());
+    assert_eq!(shape(&s).line_type, "Phantom", "a refused call changes nothing");
+
+    s.project_mut().unwrap().layers.push(graphics::Layer::new("Hidden"));
+    let r = run(&mut s, "set_layer_line_type", json!({ "layer": "Hidden", "line_type": "Phantom" })).unwrap();
+    assert_eq!(r["line_type"].as_str(), Some("Phantom"));
+    assert!(run(&mut s, "set_layer_line_type", json!({ "layer": "Nowhere", "line_type": "dashed" })).is_err());
+
+    let r = run(&mut s, "remove_line_type", json!({ "name": "Phantom" })).unwrap();
+    assert_eq!(r["users"].as_u64(), Some(2));
+    assert!(shape(&s).line_type.is_empty() && shape(&s).dashed);
+    assert!(s.project().unwrap().layers[0].line_type_name.is_empty());
+}

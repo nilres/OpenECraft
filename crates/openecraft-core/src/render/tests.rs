@@ -2061,3 +2061,94 @@ fn a_dashed_spline_with_a_filled_head_keeps_its_dashes_up_to_the_head() {
         .fold(0.0, f32::max);
     assert!((longest - 6.0).abs() < 1e-3, "{longest}");
 }
+
+/// The lengths of the strokes a recorder took as polylines.
+fn stroke_lengths(draw: &Rec) -> Vec<f32> {
+    draw.polys.iter().map(|(q, _, _)| q.windows(2).map(|w| w[0].dist(w[1])).sum::<f32>()).collect()
+}
+
+#[test]
+fn a_line_type_of_the_table_draws_its_pattern_at_the_pattern_length() {
+    let mut prj = Project::default();
+    prj.line_types.push(graphics::LineTypeDef { name: "Hidden 2".into(), pattern: vec![3.0, -1.0], ..Default::default() });
+    let line = Shape { a: p(0.0, 0.0), b: p(40.0, 0.0), line_type: "Hidden 2".into(), dashed: true, ..Default::default() };
+    let mut draw = Rec::default();
+    draw_shape_on_layer(&mut draw, &line, Ink::Line, graphics::Look::of(&prj, ""));
+    // Ten patterns of a 3 mm stroke and a 1 mm gap, as single strokes (not the dashes of the back ends).
+    assert!(draw.lines.is_empty());
+    let strokes = stroke_lengths(&draw);
+    assert_eq!(strokes.len(), 10);
+    assert!(strokes.iter().all(|l| (l - 3.0).abs() < 1e-3), "{strokes:?}");
+    // The pattern length of the shape stretches the pattern: 8 mm = a 6 mm stroke and a 2 mm gap.
+    let mut long = Rec::default();
+    draw_shape_on_layer(&mut long, &Shape { pattern_length: 8.0, ..line.clone() }, Ink::Line, graphics::Look::of(&prj, ""));
+    let strokes = stroke_lengths(&long);
+    assert_eq!(strokes.len(), 5);
+    assert!(strokes.iter().all(|l| (l - 6.0).abs() < 1e-3), "{strokes:?}");
+    // The length of the line type itself, when the shape has none.
+    prj.line_types[0].length = 20.0;
+    let mut table = Rec::default();
+    draw_shape_on_layer(&mut table, &line, Ink::Line, graphics::Look::of(&prj, ""));
+    assert_eq!(stroke_lengths(&table).len(), 2);
+}
+
+#[test]
+fn a_shape_without_the_table_falls_back_to_its_dashed_flag() {
+    // A name the project does not define: dashed as older versions draw it.
+    let line = Shape { a: p(0.0, 0.0), b: p(40.0, 0.0), line_type: "Gone".into(), dashed: true, ..Default::default() };
+    let mut draw = Rec::default();
+    draw_shape(&mut draw, &line, Ink::Line);
+    assert_eq!(draw.lines.len(), 1);
+    assert!(draw.polys.is_empty());
+    // An own solid line type wins over the dashed one of the layer.
+    let mut prj = Project::default();
+    prj.layers.push(graphics::Layer { line_type: graphics::LineType::DashDot, ..graphics::Layer::new("Hidden") });
+    let solid = Shape { line_type: "solid".into(), dashed: false, layer: "Hidden".into(), ..line };
+    let mut draw = Rec::default();
+    draw_shape_on_layer(&mut draw, &solid, Ink::Line, graphics::Look::of(&prj, "Hidden"));
+    assert_eq!(draw.lines.len(), 1);
+}
+
+#[test]
+fn the_projection_decides_whether_the_pattern_starts_anew_at_a_corner() {
+    let mut prj = Project::default();
+    prj.line_types.push(graphics::LineTypeDef { name: "Long".into(), pattern: vec![3.0, -2.0], ..Default::default() });
+    // Two legs of 4 mm: anew at the corner each starts with a 3 mm stroke and ends in 1 mm of the gap.
+    let corner = Shape { kind: ShapeKind::Polyline, pts: vec![p(0.0, 0.0), p(4.0, 0.0), p(4.0, 4.0)], line_type: "Long".into(), ..Default::default() };
+    let mut draw = Rec::default();
+    draw_shape_on_layer(&mut draw, &corner, Ink::Line, graphics::Look::of(&prj, ""));
+    let strokes = stroke_lengths(&draw);
+    assert_eq!(strokes.len(), 2);
+    assert!(strokes.iter().all(|l| (l - 3.0).abs() < 1e-3), "{strokes:?}");
+    // Continuous: the 8 mm run on across the corner, a stroke at 0 and one at 5 to 8 mm.
+    prj.line_types[0].projection = graphics::Projection::Continuous;
+    let mut draw = Rec::default();
+    draw_shape_on_layer(&mut draw, &corner, Ink::Line, graphics::Look::of(&prj, ""));
+    let strokes = stroke_lengths(&draw);
+    assert_eq!(strokes.len(), 2);
+    assert!(draw.polys[1].0[0].same(p(4.0, 1.0)), "{:?}", draw.polys);
+}
+
+#[test]
+fn a_layer_line_type_of_the_table_draws_its_dots_and_its_colour_index() {
+    let mut prj = Project::default();
+    prj.line_types.push(graphics::LineTypeDef { name: "Signal".into(), pattern: vec![0.0, -2.0], color_index: 1, ..Default::default() });
+    let mut layer = graphics::Layer::new("Signals");
+    layer.set_line_type("Signal", &prj.line_types);
+    assert_eq!(layer.line_type, graphics::LineType::Dashed, "the nearest look for older versions");
+    prj.layers.push(layer);
+    let id = prj.new_id();
+    prj.pages[0].shapes.push(Shape { id, a: p(10.0, 10.0), b: p(30.0, 10.0), layer: "Signals".into(), ..Default::default() });
+    let mut draw = Rec::default();
+    let an = Analysis::build(&prj);
+    draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
+    let dots: Vec<_> = draw.polys.iter().filter(|(q, _, _)| q[0].y == 10.0 && q.len() == 2).collect();
+    assert_eq!(dots.len(), 10, "{:?}", draw.polys);
+    assert!(dots.iter().all(|(q, ink, _)| q[0].dist(q[1]) <= SYMBOL_W + 1e-3 && *ink == Ink::Color([255, 0, 0])));
+    // A colour of its own wins over the colour index.
+    prj.pages[0].shapes[0].color = Some([0, 0, 255]);
+    let mut draw = Rec::default();
+    let an = Analysis::build(&prj);
+    draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
+    assert!(draw.polys.iter().filter(|(q, _, _)| q[0].y == 10.0).all(|(_, ink, _)| *ink == Ink::Color([0, 0, 255])));
+}

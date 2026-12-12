@@ -25,6 +25,8 @@ pub(in crate::app) enum Step {
     OpenCables(Vec<Cable>),
     /// The layers (the ones only items name defined) after the edit.
     OpenLayers(Vec<Layer>),
+    /// The line-type table after the edit.
+    OpenLineTypes(Vec<graphics::LineTypeDef>),
     /// The layers new items go onto.
     OpenDefaultLayers(DefaultLayers),
     /// An object replaced by a click, under the name of the click.
@@ -172,6 +174,10 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
                 open(session, vec![op])?;
             }
             Ok(Done::Nothing)
+        }
+        Step::OpenLineTypes(after) => {
+            let op = TypedOp::set_field(FieldValue::line_types(session.prj.line_types.clone()), FieldValue::line_types(after));
+            open(session, vec![op]).map(|_| Done::Nothing)
         }
         Step::OpenDefaultLayers(after) => {
             if !same(&session.prj.default_layers, &after) {

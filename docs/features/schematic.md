@@ -375,6 +375,18 @@ the line width (2.5 mm long, ten times the width of wider lines), follows a curv
 drawn alike on screen and in the PDF, SVG and DXF / DWG export; the line stops at the base
 of a closed or filled head.
 
+**Line types:** besides the built-in solid, dashed, dash-dot, dotted and dash-dot-dot
+lines a project has a **line-type table** (Layers pane, *Line types*; command line / MCP:
+`list_line_types`, `set_line_type`, `remove_line_type`). An entry has a pattern in mm
+(above 0 a stroke, below 0 a gap, 0 a dot, e.g. `6 -1.2 0.4 -1.2`), a pattern length that
+stretches it, a colour index (AutoCAD colour 1 to 255) for the lines without a colour of
+their own, and a projection: anew at every corner or continuous along the whole outline
+(curves always run on). A shape takes a line type and its own pattern length in its
+properties (*Line type*, *Pattern length*; `set_shape_line_type`), a layer in the Layers
+pane (`set_layer_line_type`). The patterns are drawn as strokes, alike on screen and in the
+PDF, SVG and DXF / DWG export. Projects without the table are written as before; older
+versions draw such a line dashed.
+
 A selected item shows **grips** that change its size or shape while dragged, on the
 grid: the corners and edge middles of rectangles, ellipses, structure boxes and device
 boxes, the corners of images (the aspect ratio is kept), the ends and corner points of
