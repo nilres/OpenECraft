@@ -26,9 +26,11 @@ pub const PREFIX: &str = "index/";
 /// The files of a project folder an index is derived from: a change of one rebuilds it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Feeds {
-    /// The engineering files of the pages (`pages/<id>.json`, their graphics files) and the
+    /// The engineering files of the pages (`pages/<id>.json`, their graphics files), the
     /// index of the folder, which holds the order of the pages and which of them it lists
-    /// (`storage::page_order`).
+    /// (`storage::page_order`), and what a page in its file names and its read resolves:
+    /// the rows of `data/` (the levels of the structure by id, `structure_refs::resolve_parts`)
+    /// and the embedded files (`documents/`).
     Pages,
     /// The files but the pages: the index, `data/`, the library, the embedded files.
     Rest,
@@ -45,7 +47,7 @@ impl Feeds {
     pub fn fed_by(self, rel: &str) -> bool {
         let page = rel.starts_with("pages/");
         match self {
-            Feeds::Pages => page || rel == FOLDER_INDEX,
+            Feeds::Pages => page || rel == FOLDER_INDEX || rel.starts_with("data/") || rel.starts_with("documents/"),
             Feeds::Rest => !page,
             Feeds::All => true,
         }
@@ -59,7 +61,7 @@ pub struct Index {
     pub feeds: Feeds,
     /// The index of a project whose sections the cache holds; none when the project gives
     /// none (the open then derives it again).
-    build: fn(&Project) -> Option<Vec<u8>>,
+    pub(crate) build: fn(&Project) -> Option<Vec<u8>>,
 }
 
 impl Index {
@@ -80,9 +82,32 @@ pub const NORMALISED: Index = Index { name: "normalised", version: 1, feeds: Fee
 /// The indexes this build keeps in the open cache.
 pub const INDEXES: &[Index] = &[NORMALISED];
 
+/// [`INDEXES`], and in a test those it adds ([`with_indexes`]).
+fn known() -> impl Iterator<Item = &'static Index> {
+    #[cfg(test)]
+    let added = ADDED.with(std::cell::Cell::get);
+    #[cfg(not(test))]
+    let added: &'static [Index] = &[];
+    INDEXES.iter().chain(added)
+}
+
+#[cfg(test)]
+thread_local! {
+    static ADDED: std::cell::Cell<&'static [Index]> = const { std::cell::Cell::new(&[]) };
+}
+
+/// Runs `f` with the indexes `added` kept in the open cache beside [`INDEXES`], on this thread.
+#[cfg(test)]
+pub(crate) fn with_indexes<R>(added: &'static [Index], f: impl FnOnce() -> R) -> R {
+    let before = ADDED.with(|a| a.replace(added));
+    let result = f();
+    ADDED.with(|a| a.set(before));
+    result
+}
+
 /// The indexes of `prj`, the project whose sections the cache holds, as parts of the cache.
 pub fn build(prj: &Project) -> Vec<(String, Vec<u8>)> {
-    crate::phases::time("indexes", || INDEXES.iter().filter_map(|index| Some((index.part(), index.build(prj)?))).collect())
+    crate::phases::time("indexes", || known().filter_map(|index| Some((index.part(), index.build(prj)?))).collect())
 }
 
 /// The part of `index` among the `parts` of a cache, at its version.
@@ -94,7 +119,7 @@ pub fn find<'a>(parts: &[(&str, &'a [u8])], index: &Index) -> Option<&'a [u8]> {
 /// The `parts` of a cache that still hold after the files `changed` changed: those of the
 /// indexes this build knows, at their version, that none of the files feeds.
 pub fn kept<'a, 'b>(parts: impl IntoIterator<Item = (&'a str, &'b [u8])>, changed: &BTreeSet<String>) -> Vec<(&'a str, &'b [u8])> {
-    let holds = |part: &str| INDEXES.iter().any(|index| index.part() == part && !changed.iter().any(|rel| index.feeds.fed_by(rel)));
+    let holds = |part: &str| known().any(|index| index.part() == part && !changed.iter().any(|rel| index.feeds.fed_by(rel)));
     parts.into_iter().filter(|(part, _)| holds(part)).collect()
 }
 
@@ -103,8 +128,9 @@ pub fn kept<'a, 'b>(parts: impl IntoIterator<Item = (&'a str, &'b [u8])>, change
 /// tells the sections are the ones it was made with. Built only when normalising the project
 /// as its sections give it changes nothing but the counter (one changed since its open, or
 /// saved without its ids in sync, has none: its open normalises), and only when taking it into
-/// the project as its sections give it, whose references to devices and cables are not
-/// written, binds them as normalising does (the references take no part in `==`).
+/// the project as its sections give it, whose references to devices and cables and the ids
+/// of whose device table rows are not written, binds them and keeps the rows as normalising
+/// does (neither takes part in `==`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Normalised {
     pub next_id: u64,
@@ -135,13 +161,14 @@ impl Normalised {
         }
         let bytes = serde_json::to_vec(&Normalised::of(&normalised)).ok()?;
         read.unbind_devices();
-        (Normalised::take(&bytes, &mut read) && read == normalised && read.bound_ids() == normalised.bound_ids()).then_some(bytes)
+        (Normalised::take(&bytes, &mut read) && read == normalised && read.bound_ids() == normalised.bound_ids() && read.device_tables_agree()).then_some(bytes)
     }
 
     /// Takes the index `bytes` into `prj`, decoded and resolved from the sections it was built
-    /// with, and binds its devices and cables ([`Project::bind_devices`]: what normalising
-    /// derives that the sections do not hold); whether it fits: otherwise `prj` is to be
-    /// normalised.
+    /// with, keeps the rows of its device tables under the ids of their devices
+    /// ([`Project::adopt_device_ids`]) and binds its devices and cables
+    /// ([`Project::bind_devices`]): what normalising derives that the sections do not hold;
+    /// whether it fits: otherwise `prj` is to be normalised.
     pub fn take(bytes: &[u8], prj: &mut Project) -> bool {
         crate::phases::time("normalised", || {
             let Ok(index) = serde_json::from_slice::<Normalised>(bytes) else { return false };
@@ -149,6 +176,7 @@ impl Normalised {
             if Normalised::of(prj) != index {
                 return false;
             }
+            prj.adopt_device_ids();
             prj.bind_devices();
             true
         })

@@ -1027,6 +1027,9 @@ fn bound_alike(opened: &Project, files: &Project, what: &str) {
     let (mut opened, mut files) = (opened.clone(), files.clone());
     assert_eq!(opened.refs_agree(), (true, true, true, true), "{what}: the references agree with their texts");
     assert_eq!(opened.bound_ids(), files.bound_ids(), "{what}: bound as from the files");
+    // Nor do the ids the rows of the device tables are kept under.
+    assert!(files.device_tables_agree(), "{what}: the files keep the rows under the ids of their devices");
+    assert!(opened.device_tables_agree(), "{what}: the rows of the device tables are kept under the ids of their devices");
 }
 
 #[test]
@@ -1102,6 +1105,55 @@ fn a_changed_file_rebuilds_the_indexes_it_feeds() {
     assert!(phases.get("normalise").is_none(), "{phases}");
     assert!(saved.project == files);
     bound_alike(&saved.project, &files, "saved");
+}
+
+/// Indexes of the pages and of the rest, added to those of the build (`indexes::with_indexes`).
+static ADDED: [indexes::Index; 2] = [
+    indexes::Index { name: "of_pages", version: 1, feeds: indexes::Feeds::Pages, build: |prj| Some(prj.pages.iter().map(|pg| pg.function.as_str()).collect::<Vec<_>>().join(",").into_bytes()) },
+    indexes::Index { name: "of_rest", version: 1, feeds: indexes::Feeds::Rest, build: |prj| Some(prj.info.name.clone().into_bytes()) },
+];
+
+/// The names of the open-time indexes in the cache of the folder.
+fn cached_names(fs: &Fs) -> Vec<String> {
+    cached_indexes(fs).into_iter().map(|(name, _)| name).collect()
+}
+
+#[test]
+fn an_open_with_changed_files_keeps_the_indexes_they_do_not_feed() {
+    indexes::with_indexes(&ADDED, || {
+        let fs: Fs = MemoryFs::shared();
+        let mut prj = demo_project();
+        for pg in &mut prj.pages {
+            pg.function = "FX".into();
+        }
+        let folder = folder_at(&fs, MANIFEST, &prj);
+        let mut prj = folder.load().unwrap().project;
+        let all = cached_indexes(&fs);
+        assert_eq!(cached_names(&fs), [indexes::NORMALISED.part(), ADDED[0].part(), ADDED[1].part()]);
+        clean(&folder, &fs);
+        // A page changed: the index of the rest is written again after the sections, and the
+        // next open finds it there.
+        prj.pages[1].name.push_str(" (checked out)");
+        checkout(&folder, &prj);
+        assert_eq!(folder.open_project(true).unwrap().1, Opened::Patched);
+        assert_eq!(cached_indexes(&fs), [all[2].clone()]);
+        let (again, opened) = folder.open_project(true).unwrap();
+        assert_eq!(opened, Opened::Cache);
+        assert!(again.project == from_files(&folder));
+        assert_eq!(cached_indexes(&fs), [all[2].clone()]);
+        // A row of the structure renamed in its file alone: the pages name it by id, so it
+        // feeds the index of the pages as well as that of the rest.
+        folder.save(&again.project).unwrap();
+        assert_eq!(cached_names(&fs).len(), 3);
+        clean(&folder, &fs);
+        let rows = dir().join("data/structures.json");
+        let text = String::from_utf8(fs.read(&rows).unwrap()).unwrap();
+        fs.write(&rows, text.replace("\"FX\"", "\"FY\"").as_bytes()).unwrap();
+        let (loaded, opened) = folder.open_project(true).unwrap();
+        assert_eq!(opened, Opened::Patched);
+        assert!(loaded.project.pages.iter().all(|pg| pg.function == "FY"));
+        assert_eq!(cached_names(&fs), Vec::<String>::new(), "no index holds: {:?}", cached_names(&fs));
+    });
 }
 
 #[test]

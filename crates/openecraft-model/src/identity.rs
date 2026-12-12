@@ -389,9 +389,14 @@ impl Project {
         );
     }
 
-    /// Unbinds every holder: the references as a project read from its written form has them,
-    /// before [`Project::bind_devices`].
+    /// Unbinds every holder and keeps the rows of the four device tables under pending ids:
+    /// the references and the tables as a project read from its written form has them, before
+    /// [`Project::adopt_device_ids`] and [`Project::bind_devices`].
     pub fn unbind_devices(&mut self) {
+        self.devices.forget_ids();
+        self.strips.forget_ids();
+        self.plugs.forget_ids();
+        self.plc_cards.forget_ids();
         self.each_ref_mut(
             None,
             |_, _, crate::model::SymbolInst { device, cable_ref, .. }| {

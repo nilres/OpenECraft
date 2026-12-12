@@ -184,9 +184,12 @@ the rest is reading, listing and checking). The indexes are parts of the cache a
 changed files keeps only the indexes none of them feeds. The first, `normalised`, holds the counter of ids and what
 tells its sections (pages, device IDs); it is written only when normalising the project changes nothing, and an open
 from the cache that takes it does not normalise. The references to devices and cables (`DeviceRef`, `CableRef`) are
-not in the sections and take no part in `==`: taking the index binds them (`Project::bind_devices`), and the index
-is written only when that binds them as normalising does (`Project::bound_ids`); the tests compare the bound ids of
-the cached open with those of the files. `Feeds::Pages` includes `project.json`, which holds the order of the pages.
+not in the sections and take no part in `==`, nor do the ids the rows of the device tables are kept under: taking the
+index keeps the rows under the ids of their devices (`Project::adopt_device_ids`) and binds the references
+(`Project::bind_devices`), and the index is written only when that gives them as normalising does
+(`Project::bound_ids`, `Project::device_tables_agree`); the tests compare both for the cached open and the files.
+`Feeds::Pages` includes `project.json`, which holds the order of the pages, and `data/` and `documents/`, whose rows
+(the levels of the structure, by id) and files a page names and its read resolves.
 Every file feeds it: a patched cache has none until it is written
 whole again (a save, or PR 4's background write). The symbol table measured 0 ms (built from the user symbols only
 when used, and no longer at an open from the cache), so it has no index; neither do the session's indexes, which

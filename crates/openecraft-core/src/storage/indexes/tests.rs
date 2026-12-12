@@ -11,7 +11,7 @@ fn normalised() -> Project {
 #[test]
 fn an_index_is_fed_by_its_files() {
     let (page, drawing, data, library) = ("pages/17.json", "pages/17.graphics.json", "data/cables.json", "library/symbol/a.json");
-    assert!(Feeds::Pages.fed_by(page) && Feeds::Pages.fed_by(drawing) && !Feeds::Pages.fed_by(data) && !Feeds::Pages.fed_by(library));
+    assert!(Feeds::Pages.fed_by(page) && Feeds::Pages.fed_by(drawing) && Feeds::Pages.fed_by(data) && !Feeds::Pages.fed_by(library));
     assert!(!Feeds::Rest.fed_by(page) && Feeds::Rest.fed_by(data) && Feeds::Rest.fed_by("project.json") && Feeds::Rest.fed_by(library));
     assert!([page, drawing, data, library].iter().all(|rel| Feeds::All.fed_by(rel)));
 }
@@ -89,16 +89,45 @@ fn a_taken_index_binds_the_devices_as_normalising_does() {
     let mut decoded = prj.clone();
     decoded.unbind_devices();
     assert!(decoded.bound_ids().iter().all(|id| *id == 0));
+    // Nor the ids of the rows of the device tables: reading them keeps them under pending ids.
+    assert!(!decoded.device_tables_agree(), "the demo has rows in its device tables");
     assert!(Normalised::take(&built, &mut decoded));
     assert_eq!(decoded.refs_agree(), (true, true, true, true));
     assert_eq!(decoded.bound_ids(), prj.bound_ids());
     assert!(prj.bound_ids().iter().any(|id| *id != 0), "the demo has bound devices");
+    assert!(decoded.device_tables_agree(), "the rows are kept under the ids of their devices");
 }
 
+/// Indexes a test adds ([`with_indexes`]): one of the pages, one of the rest.
+static ADDED: [Index; 2] = [
+    Index { name: "of_pages", version: 1, feeds: Feeds::Pages, build: |prj| Some(prj.pages.len().to_string().into_bytes()) },
+    Index { name: "of_rest", version: 1, feeds: Feeds::Rest, build: |prj| Some(prj.info.name.clone().into_bytes()) },
+];
+
+#[test]
+fn a_changed_file_keeps_the_indexes_it_does_not_feed() {
+    with_indexes(&ADDED, || {
+        let (pages, rest) = (ADDED[0].part(), ADDED[1].part());
+        let parts: Vec<(&str, &[u8])> = vec![(pages.as_str(), b"a"), (rest.as_str(), b"b")];
+        let kept_after = |rel: &str| kept(parts.clone(), &BTreeSet::from([rel.to_string()])).into_iter().map(|(part, _)| part).collect::<Vec<_>>();
+        assert_eq!(kept_after("pages/3.json"), [rest.as_str()]);
+        assert_eq!(kept_after("library/symbol/a.json"), [pages.as_str()]);
+        assert_eq!(kept_after("data/structures.json"), Vec::<&str>::new(), "the pages name the rows of the structure by id");
+        assert_eq!(build(&normalised()).len(), 3);
+    });
+    assert_eq!(build(&normalised()).len(), 1, "only within");
+}
+
+#[test]
+fn the_rows_and_files_the_pages_name_feed_the_indexes_of_the_pages() {
+    // A page in its file names the rows of the structure by id and its embedded files by name.
+    assert!(Feeds::Pages.fed_by("data/structures.json") && Feeds::Pages.fed_by("documents/0a1b.pdf"));
+    assert!(!Feeds::Pages.fed_by("library/symbol/a.json"));
+}
 
 #[test]
 fn the_index_of_the_folder_feeds_the_indexes_of_the_pages() {
     // It holds the order of the pages and which of them it lists.
     assert!(Feeds::Pages.fed_by("project.json") && Feeds::Rest.fed_by("project.json"));
-    assert!(!Feeds::Pages.fed_by("data/project.json"));
+    assert!(!Feeds::Pages.fed_by("library/project.json"));
 }
