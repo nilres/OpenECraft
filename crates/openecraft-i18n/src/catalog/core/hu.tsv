@@ -1282,6 +1282,7 @@ Not a valid JSON file: {}	Nem érvényes JSON-fájl: {}
 Not a valid KiCad file (line {})	Nem érvényes KiCad-fájl ({}. sor)
 Not a valid project file: {}	Nem érvényes projektfájl: {}
 Not a valid property library: {}	Nem érvényes tulajdonságkönyvtár: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Nem érszínkód: {} (egy–hat betű, pl. LBU)
 Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
 Not connected	Nincs bekötve
@@ -2582,6 +2583,7 @@ yellow	sárga
 {} is a built-in property	{} beépített tulajdonság
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
+{} is a colour code of IEC 60757	A(z) {} az IEC 60757 színkódja
 {} is a name the file system keeps for a device	{} olyan név, amelyet a fájlrendszer egy eszköznek tart fenn
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: a Beállítások › Indításkor helyen vagy a set_setting_level paranccsal állítható be
 {} is above the last step	A(z) {} az utolsó lépcső fölött van

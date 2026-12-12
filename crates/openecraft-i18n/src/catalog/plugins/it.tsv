@@ -157,6 +157,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Codice
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Codice di un aspetto di pagina: inserirlo prima di questo codice (l'ordine dei codici è l'ordine delle pagine); predefinito: alla fine
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Classe di collisione: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, una classe propria o * per qualsiasi
 Colour as #RRGGBB	Colore come #RRGGBB
+Colour code	Codice colore
+Colour code, one to six letters, e.g. LBU	Codice colore, da una a sei lettere, ad es. LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	Colore in cui è disegnato, #RRGGBB (necessario per un nuovo codice)
 Column and row strips	Bande di colonne e righe
 Column mapping {field code: column name}	Mappatura delle colonne {codice campo: nome colonna}
 Column name, e.g. Description	Nome colonna, ad es. Description
@@ -206,6 +209,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Crea o modifica una definizione di potenziale; i suoi conduttori ne prendono colore e sezione, se non impostati sul conduttore
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Crea o modifica uno scenario di simulazione: passi che azionano dispositivi, lasciano passare il tempo e dicono che cosa è atteso; la verifica del progetto esegue gli scenari e segnala ciò che non si aspettavano
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Crea o modifica un cartiglio del progetto (quelli integrati vengono copiati con un nuovo nome)
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Crea o modifica un codice colore del conduttore del progetto oltre a quelli della IEC 60757, ad es. LBU azzurro; accettato ovunque si indichi un colore del conduttore
 Creates or changes a work area: only the pages and devices of its structure are shown	Crea o modifica un'area di lavoro: vengono mostrati solo le pagine e i dispositivi della sua struttura
 Cross reference placed by hand: X offset from the insertion point in mm	Riferimento incrociato posizionato manualmente: scostamento X dal punto di inserimento in mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Riferimento incrociato posizionato manualmente: scostamento Y dal punto di inserimento in mm
@@ -253,6 +257,7 @@ Deletes a potential definition	Elimina una definizione di potenziale
 Deletes a region; the devices in it take the structure of the place around	Elimina una regione; i dispositivi al suo interno prendono la struttura del luogo circostante
 Deletes a simulation scenario	Elimina uno scenario di simulazione
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Elimina un cartiglio del progetto; le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto ricevono quello predefinito
+Deletes a wire colour code of the project that no wire or potential uses	Elimina un codice colore del conduttore del progetto non usato da alcun conduttore o potenziale
 Deletes a work area	Elimina un'area di lavoro
 Deletes symbols, wires, texts and shapes	Elimina simboli, conduttori, testi e forme
 Depth in mm	Profondità in mm
@@ -725,6 +730,7 @@ Name of the work area	Nome dell'area di lavoro
 Name or id; the tag for places	Nome o ID; per i posizionamenti la sigla
 Name placed by hand: X offset from the insertion point in mm	Nome posizionato manualmente: scostamento X dal punto di inserimento in mm
 Name placed by hand: Y offset from the insertion point in mm	Nome posizionato manualmente: scostamento Y dal punto di inserimento in mm
+Name, e.g. light blue	Nome, ad es. azzurro
 Name, e.g. the location +M1	Nome, ad es. il luogo +M1
 Name, parameters, formulas and page conditions of a project template	Nome, parametri, formule e condizioni di pagina di un modello di progetto
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nome: rotazione in gradi in senso antiorario (90 si legge dal basso in alto); senza scostamenti, 90 o 270 su un punto verticale lo dispone lungo il conduttore, un altro angolo lo ruota attorno al suo ancoraggio
@@ -775,6 +781,7 @@ No text with id {}	Nessun testo con ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	In {} / {} mm non si incontrano tre conduttori: indicare la direzione del gambo
 No transformer: set {} first	Nessun trasformatore: imposta prima {}
 No wire at {} / {} mm	Nessun conduttore a {} / {} mm
+No wire colour code {} in the project	Nessun codice colore del conduttore {} nel progetto
 No work area named {}	Nessuna area di lavoro denominata {}
 No {} {} is pinned	Nessun {} {} è fissato
 Node name or id	Nome o ID del nodo
@@ -1301,8 +1308,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Il lotto non ha un anno meteorologico (set_weather)
 The plugin program did not answer within {} s and was stopped	Il programma del plugin non ha risposto entro {} s ed è stato interrotto
 The plugin program failed: {}	Il programma del plugin non è riuscito: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Il potenziale prosegue attraverso i poli (da 1 a 2, da 3 a 4, da N a N'): i conduttori successivi ne prendono colore e sezione; senza indicazione, come prevede il modello di funzione
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	I punti del suo asse nella pianta del locale (x, z in mm), dalla partenza all'uscita; senza: dal centro del locale alla sua porta
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Il potenziale prosegue attraverso i poli (da 1 a 2, da 3 a 4, da N a N'): i conduttori successivi ne prendono colore e sezione; senza indicazione, come prevede il modello di funzione
 The program as Structured Text	Il programma come testo strutturato
 The project has no letter codes: choose a scheme or set the codes of the classes	Il progetto non ha codici letterali: scegliere uno schema o impostare i codici delle classi
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Il progetto della base di merge, come JSON di un file di progetto (nessuno: nulla era condiviso)
@@ -1422,6 +1429,7 @@ Unknown value for per: {} (connection or wire)	Valore sconosciuto per per: {} (c
 Unknown vertical anchor: {}	Ancoraggio verticale sconosciuto: {}
 Unknown way of opening: {}	Modo di apertura sconosciuto: {}
 Unknown wire colour {} (IEC 60757: {})	Colore del conduttore sconosciuto {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	Colore del conduttore sconosciuto {} (IEC 60757: {}; progetto: {})
 Unknown wire end: {} (from or to)	Estremità del conduttore sconosciuta: {} (from o to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Uso del locale: una chiave di list_lighting_uses (office, corridor, living, …); vuoto: nessuno
 Use this scheme for the marking export	Usa questo schema per l'esportazione della marcatura

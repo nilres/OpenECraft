@@ -894,6 +894,7 @@ Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük ol
 Width in mm	mm cinsinden genişlik
 Window	Pencere
 Wire	Tel
+Wire colour code {} is used {} times (wires, potentials, wire default)	{} tel renk kodu {} kez kullanılıyor (teller, potansiyeller, varsayılan)
 Wire colours	Tel renkleri
 Wire number	Tel numarası
 Wire numbering	Tel numaralandırma

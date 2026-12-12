@@ -322,6 +322,7 @@ Bend radius in drag chains	Taivutussäde kaapelinvetoketjuissa
 Bend radius tubes	Taivutussäde putket
 Bend radius wires	Taivutussäde johdot
 Bends without an emergency luminaire within {} m: {}	Mutkat ilman turvavalaisinta {} m:n sisällä: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757:n koodien lisäksi, esim. LBU vaaleansininen ja DBU tummansininen; hyväksytään kaikkialla, missä johtoväri annetaan.
 Between section and page number	Osion ja sivunumeron välissä
 Blinds	Kaihtimet
 Blinds as set	Kaihtimet asetetulla tavalla
@@ -528,6 +529,7 @@ Collaboration	Yhteistyö
 Collect texts from the project	Kerää tekstit projektista
 Collision classes	Törmäysluokat
 Colour / cross-section	Väri / poikkipinta-ala
+Colour codes of the project	Projektin värikoodit
 Colour of the items without their own	Niiden kohteiden väri, joilla ei ole omaa väriä
 Colour the cable ducts by their fill level	Väritä johtokourut täyttöasteen mukaan
 Colours	Värit
@@ -1627,6 +1629,7 @@ New building	Uusi rakennus
 New cable	Uusi kaapeli
 New change request	Uusi muutospyyntö
 New chat	Uusi keskustelu
+New colour code	Uusi värikoodi
 New cover sheet	Uusi kansilehti
 New devices get the letters of the scheme; the check compares the tags with it	Uudet laitteet saavat skeeman kirjaimet; tarkistus vertaa tunnuksia siihen
 New document page…	Uusi dokumenttisivu…
@@ -3354,6 +3357,7 @@ e.g. CAB1, FIELD	esim. CAB1, FIELD
 e.g. EFS	esim. EFS
 e.g. HALL1, PLANT2	esim. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	esim. IEC 61355-1 (DCC)
+e.g. LBU	esim. LBU
 e.g. Motors / Star-delta	esim. Moottorit / Tähti-kolmio
 e.g. NAME=Pump; POWER={POWER}	esim. NAME=Pumppu; POWER={POWER}
 e.g. PRD, UTIL	esim. PRD, UTIL
@@ -3365,6 +3369,7 @@ e.g. corp:Engineering	esim. corp:Engineering
 e.g. customer, ERP, PLM	esim. asiakas, ERP, PLM
 e.g. cutout too small, part missing	esim. aukko liian pieni, osa puuttuu
 e.g. de, fr, it	esim. de, fr, it
+e.g. light blue	esim. vaaleansininen
 e.g. round(POWER_KW * 2, 1)	esim. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	esim. johto liian lyhyt, riviliitin puuttuu
 empty	tyhjä
@@ -3423,6 +3428,7 @@ the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, 
 then	niin
 unknown	tuntematon
 unsaved	tallentamaton
+used {} times	käytetty {} kertaa
 value set…	arvojoukko…
 vertical	pystysuora
 with bus cables	väyläkaapeleineen

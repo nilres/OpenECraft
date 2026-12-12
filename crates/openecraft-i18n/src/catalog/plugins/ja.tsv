@@ -154,6 +154,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	ペー
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	ページアスペクトのコード: このコードの前に配置します (コードの順序がページの順序になります)。既定: 末尾
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	干渉クラス: power、drive、control、signal、terminal、rail、duct、busbar、cutout、accessory、独自のクラス、またはすべての場合は *
 Colour as #RRGGBB	色（#RRGGBB）
+Colour code	色コード
+Colour code, one to six letters, e.g. LBU	色コード、1～6 文字の英字、例: LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	描画色、#RRGGBB (新しいコードには必須)
 Column and row strips	列と行の区域帯
 Column mapping {field code: column name}	列マッピング {フィールドコード: 列名}
 Column name, e.g. Description	列名 (例: Description)
@@ -203,6 +206,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	電位定義を作成または変更します。電線に設定がない限り、その電線は色と断面積を引き継ぎます
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	シミュレーションのシナリオを作成または変更します: デバイスを操作し、時間を進め、期待する結果を指定するステップ。プロジェクトチェックはシナリオを実行し、期待と異なる結果を報告します
 Creates or changes a title block of the project (built-in ones are copied under a new name)	プロジェクトの表題欄を作成または変更します（組み込みのものは新しい名前でコピーされます）
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	IEC 60757 のコードに加えてプロジェクトの電線色コードを作成または変更します。例: LBU 水色。電線色を指定できる箇所すべてで使えます
 Creates or changes a work area: only the pages and devices of its structure are shown	作業領域を作成または変更します: その構造のページとデバイスのみが表示されます
 Cross reference placed by hand: X offset from the insertion point in mm	手動で配置した相互参照：挿入点からの X オフセット（mm）
 Cross reference placed by hand: Y offset from the insertion point in mm	手動で配置した相互参照：挿入点からの Y オフセット（mm）
@@ -250,6 +254,7 @@ Deletes a potential definition	電位定義を削除します
 Deletes a region; the devices in it take the structure of the place around	領域を削除します。中のデバイスは周囲の場所の構造を受け取ります
 Deletes a simulation scenario	シミュレーションのシナリオを削除します
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	プロジェクトの表題欄を削除します。それを選んだページ、ページテンプレート、図枠、ページタイプは既定を使います
+Deletes a wire colour code of the project that no wire or potential uses	どの電線や電位にも使われていないプロジェクトの電線色コードを削除します
 Deletes a work area	作業領域を削除します
 Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、図形を削除します
 Depth in mm	奥行き (mm)
@@ -717,6 +722,7 @@ Name of the work area	作業領域の名前
 Name or id; the tag for places	名前または ID (配置の場合はタグ)
 Name placed by hand: X offset from the insertion point in mm	手動で配置した名前：挿入点からの X オフセット（mm）
 Name placed by hand: Y offset from the insertion point in mm	手動で配置した名前：挿入点からの Y オフセット（mm）
+Name, e.g. light blue	名前、例: 水色
 Name, e.g. the location +M1	名前 (例: 取付場所 +M1)
 Name, parameters, formulas and page conditions of a project template	プロジェクトテンプレートの名前、パラメーター、数式、ページ条件
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名前: 反時計回りの回転角度。90 は下から上へ読む。オフセットなしで垂直な点に 90 または 270 を指定すると導体に沿って配置し、他の角度はアンカーを中心に回転
@@ -767,6 +773,7 @@ No text with id {}	ID {} のテキストがありません
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm に3本の接続線が交わっていません：軸の方向を指定してください
 No transformer: set {} first	変圧器がありません: 先に {} を設定してください
 No wire at {} / {} mm	{} / {} mm に電線はありません
+No wire colour code {} in the project	プロジェクトに電線色コード {} はありません
 No work area named {}	{} という名前の作業領域はありません
 No {} {} is pinned	{} {} は固定されていません
 Node name or id	ノード名または ID
@@ -1288,8 +1295,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	敷地に年間気象がありません(set_weather)
 The plugin program did not answer within {} s and was stopped	プラグインプログラムが {} 秒以内に応答しなかったため停止しました
 The plugin program failed: {}	プラグインプログラムが失敗しました: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	電位は極を通過します（1 から 2、3 から 4、N から N'）：その後の電線は色と断面積を引き継ぎます。指定しない場合は機能テンプレートに従います
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	部屋の平面図(x、z、mm)での中心線の点、始点から出口まで。省略時: 部屋の中央からその扉まで
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	電位は極を通過します（1 から 2、3 から 4、N から N'）：その後の電線は色と断面積を引き継ぎます。指定しない場合は機能テンプレートに従います
 The program as Structured Text	ストラクチャードテキストのプログラム
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
 The reference drawing {} has no layer {}	参照図面 {} にレイヤー {} はありません
@@ -1407,6 +1414,7 @@ Unknown value for per: {} (connection or wire)	per の値が不明です: {}（c
 Unknown vertical anchor: {}	不明な垂直アンカー: {}
 Unknown way of opening: {}	不明な開き方：{}
 Unknown wire colour {} (IEC 60757: {})	不明な電線色 {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	不明な電線色 {} (IEC 60757: {}; プロジェクト: {})
 Unknown wire end: {} (from or to)	不明な電線端: {} (from または to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	部屋の用途: list_lighting_uses のキー(office、corridor、living など)。空: なし
 Use this scheme for the marking export	このスキームをマーキングのエクスポートに使用

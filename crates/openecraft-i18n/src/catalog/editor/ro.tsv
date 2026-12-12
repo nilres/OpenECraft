@@ -322,6 +322,7 @@ Bend radius in drag chains	Raza de curbură în lanțurile portcablu
 Bend radius tubes	Rază de curbură tuburi
 Bend radius wires	Rază de curbură conductoare
 Bends without an emergency luminaire within {} m: {}	Coturi fără corp de iluminat de siguranță pe o rază de {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Pe lângă cele din IEC 60757, de ex. LBU albastru deschis și DBU albastru închis; acceptate oriunde se indică o culoare de conductor.
 Between section and page number	Între secțiune și numărul paginii
 Blinds	Jaluzele
 Blinds as set	Jaluzele așa cum sunt setate
@@ -524,6 +525,7 @@ Collaboration	Colaborare
 Collect texts from the project	Colectare texte din proiect
 Collision classes	Clase de coliziune
 Colour / cross-section	Culoare / secțiune
+Colour codes of the project	Codurile de culoare ale proiectului
 Colour of the items without their own	Culoarea elementelor fără culoare proprie
 Colour the cable ducts by their fill level	Colorare canale de cablu după gradul de umplere
 Colours	Culori
@@ -1614,6 +1616,7 @@ New building	Clădire nouă
 New cable	Cablu nou
 New change request	Cerere de modificare nouă
 New chat	Discuție nouă
+New colour code	Cod de culoare nou
 New cover sheet	Pagină de copertă nouă
 New devices get the letters of the scheme; the check compares the tags with it	Dispozitivele noi primesc literele schemei; verificarea compară identificatorii cu ea
 New document page…	Pagină de document nouă…
@@ -3310,6 +3313,7 @@ e.g. CAB1, FIELD	de ex. CAB1, FIELD
 e.g. EFS	de ex. EFS
 e.g. HALL1, PLANT2	de ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	de ex. IEC 61355-1 (DCC)
+e.g. LBU	de ex. LBU
 e.g. Motors / Star-delta	de ex. Motoare / Stea-triunghi
 e.g. NAME=Pump; POWER={POWER}	de ex. NAME=Pompă; POWER={POWER}
 e.g. PRD, UTIL	de ex. PRD, UTIL
@@ -3321,6 +3325,7 @@ e.g. corp:Engineering	de ex. corp:Inginerie
 e.g. customer, ERP, PLM	de ex. client, ERP, PLM
 e.g. cutout too small, part missing	de ex. decupaj prea mic, articol lipsă
 e.g. de, fr, it	de ex. de, fr, it
+e.g. light blue	de ex. albastru deschis
 e.g. round(POWER_KW * 2, 1)	de ex. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	de ex. conductor prea scurt, bornă lipsă
 empty	goală
@@ -3379,6 +3384,7 @@ the project data (page list, devices, settings)	datele proiectului (lista de pag
 then	atunci
 unknown	necunoscută
 unsaved	nesalvat
+used {} times	folosit de {} ori
 value set…	set de valori…
 vertical	vertical
 with bus cables	cu cabluri de magistrală

@@ -322,6 +322,7 @@ Bend radius in drag chains	Радиус изгиба в кабельных це�
 Bend radius tubes	Радиус изгиба трубок
 Bend radius wires	Радиус изгиба проводов
 Bends without an emergency luminaire within {} m: {}	Изгибы без аварийного светильника в пределах {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Помимо кодов IEC 60757, например LBU голубой и DBU тёмно-синий; принимаются везде, где указывается цвет провода.
 Between section and page number	Между разделом и номером листа
 Blinds	Жалюзи
 Blinds as set	Жалюзи как заданы
@@ -524,6 +525,7 @@ Collaboration	Совместная работа
 Collect texts from the project	Собрать тексты из проекта
 Collision classes	Классы коллизий
 Colour / cross-section	Цвет / сечение
+Colour codes of the project	Коды цветов проекта
 Colour of the items without their own	Цвет объектов без собственного цвета
 Colour the cable ducts by their fill level	Окрашивать кабельные каналы по степени заполнения
 Colours	Цвета
@@ -1613,6 +1615,7 @@ New building	Новое здание
 New cable	Новый кабель
 New change request	Новый запрос на изменение
 New chat	Новый чат
+New colour code	Новый код цвета
 New cover sheet	Новый титульный лист
 New devices get the letters of the scheme; the check compares the tags with it	Новые устройства получают буквы системы; проверка сравнивает с ней обозначения
 New document page…	Новый лист документа…
@@ -3310,6 +3313,7 @@ e.g. CAB1, FIELD	например, CAB1, FIELD
 e.g. EFS	например EFS
 e.g. HALL1, PLANT2	например, HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	например IEC 61355-1 (DCC)
+e.g. LBU	например LBU
 e.g. Motors / Star-delta	например, Двигатели / Звезда-треугольник
 e.g. NAME=Pump; POWER={POWER}	например, NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	например PRD, UTIL
@@ -3321,6 +3325,7 @@ e.g. corp:Engineering	например, corp:Проектирование
 e.g. customer, ERP, PLM	например, заказчик, ERP, PLM
 e.g. cutout too small, part missing	например, вырез слишком мал, нет изделия
 e.g. de, fr, it	например, de, fr, it
+e.g. light blue	например голубой
 e.g. round(POWER_KW * 2, 1)	например round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	например, провод слишком короткий, нет клеммы
 empty	пусто
@@ -3379,6 +3384,7 @@ the project data (page list, devices, settings)	данные проекта (с�
 then	то
 unknown	неизвестна
 unsaved	не сохранён
+used {} times	используется {} раз
 value set…	набор значений…
 vertical	вертикально
 with bus cables	с шинными кабелями
