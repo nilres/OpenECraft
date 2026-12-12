@@ -269,7 +269,7 @@ Device tag of the end (both ends if missing)	A kábelvég készülékazonosító
 Device tag of the fluid device, e.g. -QM1	A fluidkészülék készülékazonosítója, pl. -QM1
 Device tag of the group, e.g. -KH1	A csoport készülékazonosítója, pl. -KH1
 Device tag within the segment, e.g. -M1	Készülékazonosító a szegmensen belül, pl. -M1
-Device tag, e.g. -K1	Készülékazonosító, pl. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Készülékazonosító, pl. -K1; a hiányzó struktúraazonosítókat az oldal vagy a pontnál lévő struktúrakeret adja (a +MP oldalon a -K1 +MP-K1 lesz)
 Device tag: the accessories that can still be added to its parts	Készülékjel: a cikkeihez még hozzáadható tartozékok
 Device tags (text)	Készülékazonosítók (szöveg)
 Device tags of the members in slot order, separated by commas or blanks	A tagok készülékazonosítói helysorrendben, vesszővel vagy szóközzel elválasztva

@@ -269,7 +269,7 @@ Device tag of the end (both ends if missing)	Pään laitetunnus (puuttuessa mole
 Device tag of the fluid device, e.g. -QM1	Fluidilaitteen laitetunnus, esim. -QM1
 Device tag of the group, e.g. -KH1	Ryhmän laitetunnus, esim. -KH1
 Device tag within the segment, e.g. -M1	Laitetunnus segmentissä, esim. -M1
-Device tag, e.g. -K1	Laitetunnus, esim. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Laitetunnus, esim. -K1; puuttuvat rakennetunnukset tulevat sivulta tai kohdan rakennelaatikosta (-K1 sivulla, jonka sijainti on +MP, on +MP-K1)
 Device tag: the accessories that can still be added to its parts	Laitetunnus: lisävarusteet, jotka voi vielä lisätä sen osiin
 Device tags (text)	Laitetunnukset (teksti)
 Device tags of the members in slot order, separated by commas or blanks	Jäsenten laitetunnukset paikkajärjestyksessä pilkuilla tai välilyönneillä erotettuina

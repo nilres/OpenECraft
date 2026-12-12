@@ -269,7 +269,7 @@ Device tag of the end (both ends if missing)	Oznaczenie urządzenia na końcu (b
 Device tag of the fluid device, e.g. -QM1	Oznaczenie urządzenia płynowego, np. -QM1
 Device tag of the group, e.g. -KH1	Oznaczenie urządzenia grupy, np. -KH1
 Device tag within the segment, e.g. -M1	Oznaczenie urządzenia w segmencie, np. -M1
-Device tag, e.g. -K1	Oznaczenie urządzenia, np. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Oznaczenie urządzenia, np. -K1; brakujące identyfikatory struktury pochodzą ze strony lub z ramki struktury w danym punkcie (-K1 na stronie z +MP to +MP-K1)
 Device tag: the accessories that can still be added to its parts	Oznaczenie urządzenia: akcesoria, które można jeszcze dodać do jego części
 Device tags (text)	Oznaczenia urządzeń (tekst)
 Device tags of the members in slot order, separated by commas or blanks	Oznaczenia urządzeń członków w kolejności miejsc, oddzielone przecinkami lub spacjami

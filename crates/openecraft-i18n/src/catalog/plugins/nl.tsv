@@ -269,7 +269,7 @@ Device tag of the end (both ends if missing)	Apparaataanduiding van het einde (z
 Device tag of the fluid device, e.g. -QM1	Apparaataanduiding van het vloeistoftechnische apparaat, bijv. -QM1
 Device tag of the group, e.g. -KH1	Apparaataanduiding van de groep, bijv. -KH1
 Device tag within the segment, e.g. -M1	Apparaataanduiding binnen het segment, bijv. -M1
-Device tag, e.g. -K1	Apparaataanduiding, bijv. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Apparaataanduiding, bijv. -K1; ontbrekende structuuraanduidingen komen van de pagina of een structuurkader op het punt (-K1 op een pagina met +MP is +MP-K1)
 Device tag: the accessories that can still be added to its parts	Apparaataanduiding: het toebehoren dat nog aan zijn artikelen kan worden toegevoegd
 Device tags (text)	Apparaataanduidingen (tekst)
 Device tags of the members in slot order, separated by commas or blanks	Apparaataanduidingen van de leden in plaatsvolgorde, gescheiden door komma's of spaties

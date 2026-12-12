@@ -269,7 +269,7 @@ Device tag of the end (both ends if missing)	Endens enhedsmærkning (begge ender
 Device tag of the fluid device, e.g. -QM1	Fluidenhedens enhedsmærkning, f.eks. -QM1
 Device tag of the group, e.g. -KH1	Gruppens enhedsmærkning, f.eks. -KH1
 Device tag within the segment, e.g. -M1	Enhedsmærkning inden for segmentet, f.eks. -M1
-Device tag, e.g. -K1	Enhedsmærkning, f.eks. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Enhedsmærkning, f.eks. -K1; manglende strukturbetegnelser kommer fra siden eller en strukturboks i punktet (-K1 på en side med +MP er +MP-K1)
 Device tag: the accessories that can still be added to its parts	Enhedsbetegnelse: tilbehør, der stadig kan tilføjes dens artikler
 Device tags (text)	Enhedsmærkninger (tekst)
 Device tags of the members in slot order, separated by commas or blanks	Medlemmernes enhedsmærkninger i pladsrækkefølge, adskilt af kommaer eller mellemrum

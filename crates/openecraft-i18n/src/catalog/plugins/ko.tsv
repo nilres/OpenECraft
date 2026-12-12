@@ -266,7 +266,7 @@ Device tag of the end (both ends if missing)	끝의 장치 태그(없으면 양�
 Device tag of the fluid device, e.g. -QM1	유체 장치의 장치 태그(예: -QM1)
 Device tag of the group, e.g. -KH1	그룹의 장치 태그(예: -KH1)
 Device tag within the segment, e.g. -M1	세그먼트 내 장치 태그(예: -M1)
-Device tag, e.g. -K1	장치 태그(예: -K1)
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	장치 태그(예: -K1). 없는 구조 식별자는 페이지나 그 위치의 구조 박스에서 가져옵니다(+MP 페이지에서 -K1은 +MP-K1)
 Device tag: the accessories that can still be added to its parts	장치 태그: 부품에 아직 추가할 수 있는 액세서리
 Device tags (text)	장치 태그(텍스트)
 Device tags of the members in slot order, separated by commas or blanks	쉼표나 공백으로 구분된 구성원의 장치 태그(자리 순서)

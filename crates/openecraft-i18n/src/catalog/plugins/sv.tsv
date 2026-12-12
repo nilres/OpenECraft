@@ -269,7 +269,7 @@ Device tag of the end (both ends if missing)	Apparatbeteckning för änden (båd
 Device tag of the fluid device, e.g. -QM1	Fluidapparatens apparatbeteckning, t.ex. -QM1
 Device tag of the group, e.g. -KH1	Gruppens apparatbeteckning, t.ex. -KH1
 Device tag within the segment, e.g. -M1	Apparatbeteckning inom segmentet, t.ex. -M1
-Device tag, e.g. -K1	Apparatbeteckning, t.ex. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Apparatbeteckning, t.ex. -K1; saknade strukturbeteckningar kommer från sidan eller en strukturruta vid punkten (-K1 på en sida med +MP är +MP-K1)
 Device tag: the accessories that can still be added to its parts	Enhetsbeteckning: tillbehör som fortfarande kan läggas till dess artiklar
 Device tags (text)	Apparatbeteckningar (text)
 Device tags of the members in slot order, separated by commas or blanks	Medlemmarnas apparatbeteckningar i platsordning, åtskilda med kommatecken eller blanksteg
