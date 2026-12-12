@@ -7,7 +7,8 @@ Cómo reciben las conexiones su cable, su color, su sección y su número, y có
 **Definiciones de potencial** (*Conexiones › Potenciales…*): tipo (L, N, PE, CC +/−,
 señal), tensión, color de hilo (códigos IEC 60757) y sección por potencial; los ajustes
 predefinidos IEC 60204-1 (maquinaria, proyectos nuevos) e IEC 60445 (colores de fase).
-Los hilos sin color / sección propios los toman del potencial de su conexión (también
+Los hilos sin color / sección propios los toman de un hilo dibujado unido a ellos (o
+continuado por un punto de interrupción), y si no del potencial de su conexión (también
 detrás de bornes), y si no del valor predeterminado del proyecto para conexiones sin
 potencial definido; los conductores de cable conservan los valores del cable. Las
 propiedades del hilo muestran el valor automático y de dónde viene; lo usan las listas

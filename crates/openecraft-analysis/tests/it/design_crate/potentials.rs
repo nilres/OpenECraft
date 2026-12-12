@@ -94,6 +94,45 @@ fn manual_values_win_per_field_and_connection() {
 }
 
 #[test]
+fn branches_of_one_potential_keep_their_own_values() {
+    // Issue #825: two feeds of L1 are one net, but a value set on one is not the other's.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    let w1 = wire(&mut prj, 100.0, 100.0, 100.0, 140.0);
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    let w2 = wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
+    let w3 = wire(&mut prj, 200.0, 140.0, 220.0, 140.0);
+    wire_mut(&mut prj, w1).cross_section = "50 mm²".into();
+    wire_mut(&mut prj, w1).color = "RD".into();
+    let p = props(&prj, w2);
+    assert_eq!(p.potential, "L1");
+    assert_eq!((p.cross_section.as_str(), p.cross_section_source), ("2.5 mm²", Source::Potential("L1".into())));
+    assert_eq!(p.color, "BK");
+    wire_mut(&mut prj, w3).cross_section = "6 mm²".into();
+    assert_eq!((props(&prj, w2).cross_section.as_str(), props(&prj, w2).cross_section_source), ("6 mm²", Source::Manual), "joined to w3");
+    assert_eq!(props(&prj, w1).cross_section, "50 mm²");
+    // The wire's own value wins over the one of a wire joined to it.
+    wire_mut(&mut prj, w2).cross_section = "10 mm²".into();
+    assert_eq!((props(&prj, w2).cross_section.as_str(), props(&prj, w3).cross_section.as_str()), ("10 mm²", "6 mm²"));
+    let colors = wire_colors(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+    assert_eq!([w1, w2, w3].map(|w| colors.get(&w).cloned().unwrap_or_default()), ["RD", "BK", "BK"]);
+}
+
+#[test]
+fn interruption_points_continue_the_wire() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "coil", 100.0, 100.0, "-K1", "");
+    let w1 = wire(&mut prj, 100.0, 96.0, 100.0, 60.0);
+    sym(&mut prj, "intr", 100.0, 60.0, "", "X");
+    sym(&mut prj, "intr", 200.0, 60.0, "", "X");
+    let w2 = wire(&mut prj, 200.0, 60.0, 200.0, 96.0);
+    sym(&mut prj, "coil", 200.0, 100.0, "-K2", "");
+    wire_mut(&mut prj, w1).cross_section = "1.5 mm²".into();
+    let p = props(&prj, w2);
+    assert_eq!((p.cross_section.as_str(), p.cross_section_source), ("1.5 mm²", Source::Manual));
+}
+
+#[test]
 fn nets_without_potential_take_the_project_default() {
     let mut prj = Project::new_default();
     sym(&mut prj, "coil", 100.0, 100.0, "-K1", "");
@@ -132,6 +171,34 @@ fn connections_carry_the_automatic_values() {
     let an = Analysis::build(&prj);
     let c = an.connections.iter().find(|c| c.net == "+24V").unwrap();
     assert_eq!((c.color.as_str(), c.cross_section.as_str()), ("BU", "0.75 mm²"));
+}
+
+#[test]
+fn connections_take_the_values_of_the_branch_at_their_ends() {
+    // L1 fed twice: -K1 from a red feed, -K2 and -K3 from a feed without values.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    let red = wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    sym(&mut prj, "coil", 100.0, 120.0, "-K1", "");
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    wire(&mut prj, 200.0, 100.0, 200.0, 116.0);
+    sym(&mut prj, "coil", 200.0, 120.0, "-K2", "");
+    wire(&mut prj, 200.0, 108.0, 240.0, 108.0);
+    wire(&mut prj, 240.0, 108.0, 240.0, 116.0);
+    sym(&mut prj, "coil", 240.0, 120.0, "-K3", "");
+    wire_mut(&mut prj, red).color = "RD".into();
+    wire_mut(&mut prj, red).cross_section = "50 mm²".into();
+    let an = Analysis::build(&prj);
+    let ends = |c: &openecraft_core::netlist::Connection| {
+        let mut v = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(&prj, p));
+        v.sort();
+        v.join(" ")
+    };
+    let of = |e: &str| an.connections.iter().find(|c| ends(c) == e).unwrap_or_else(|| panic!("{e} in {:?}", an.connections.iter().map(ends).collect::<Vec<_>>()));
+    let c = of("-K2:A1 -K3:A1");
+    assert_eq!((c.color.as_str(), c.cross_section.as_str()), ("BK", "2.5 mm²"), "the potential's, not the red feed's");
+    let c = an.connections.iter().find(|c| ends(c).contains("-K1:A1")).unwrap();
+    assert_eq!((c.color.as_str(), c.cross_section.as_str()), ("RD", "50 mm²"));
 }
 
 #[test]
