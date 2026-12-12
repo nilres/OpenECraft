@@ -410,5 +410,27 @@ pub fn sync_json(plan: &SyncPlan, source: &Path, dry_run: bool, chosen: &dyn Fn(
     })
 }
 
+/// The by-name imports of the front ends (3.13 PR 6: company forms, property libraries): the
+/// items of `incoming`, the project `prj` with an imported library merged into a copy of it,
+/// whose hash differs from that of the project's item of the same kind and key and is in that
+/// item's chain in the history of the folder `dir`: older revisions of items the project holds,
+/// which the import leaves out. As kind and key; an item the merge added or changed to a hash the
+/// history does not know is not older.
+pub fn older(fs: &dyn FileSystem, dir: &Path, prj: &Project, incoming: &Project) -> Result<BTreeSet<(String, String)>, String> {
+    let history = history::library(fs, dir);
+    if history.items.is_empty() {
+        return Ok(BTreeSet::new());
+    }
+    let ours = library::items(prj)?.items;
+    let by_key: BTreeMap<(&str, &str), &Item> = ours.iter().map(|i| ((i.kind.as_str(), i.key.as_str()), i)).collect();
+    let older = library::items(incoming)?
+        .items
+        .into_iter()
+        .filter(|t| by_key.get(&(t.kind.as_str(), t.key.as_str())).is_some_and(|o| o.hash != t.hash && history.chain(&o.kind, &o.id).contains(t.hash.as_str())))
+        .map(|t| (t.kind, t.key))
+        .collect();
+    Ok(older)
+}
+
 #[cfg(test)]
 mod tests;

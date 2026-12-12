@@ -11,7 +11,7 @@ use openecraft_core::storage::library;
 use openecraft_core::store::history::{self, LibraryHistory, Revision};
 use openecraft_core::store::layout;
 use openecraft_i18n::{tr, tr_fmt};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// One item of the list.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -89,8 +89,13 @@ impl Listing {
 
 /// The history of the folder of the session's project, read now; none when it is not in a folder.
 pub fn read_history(session: &Session) -> Option<LibraryHistory> {
+    Some(history::library(&openecraft_core::fsys::Native, &folder(session)?))
+}
+
+/// The project folder of the session's project; none when it is not in one.
+pub fn folder(session: &Session) -> Option<PathBuf> {
     let manifest = session.file_name.as_deref().map(Path::new).filter(|f| layout::is_manifest(f) && f.is_file())?;
-    Some(history::library(&openecraft_core::fsys::Native, manifest.parent()?))
+    manifest.parent().map(Path::to_path_buf)
 }
 
 /// A time of the history as shown: `YYYY-MM-DD HH:MM` in UTC, or as written when it does not read.

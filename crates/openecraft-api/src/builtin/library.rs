@@ -7,6 +7,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::fsys::FileSystem;
 use openecraft_core::storage::library;
+use openecraft_core::{forms::{self, FormLibrary}, properties};
 use openecraft_core::store::{self, history::LibraryHistory, library_sync};
 use std::path::Path;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -83,6 +84,65 @@ pub fn history(prj: &Project, folder: Option<&LibraryHistory>, a: &Args) -> Resu
 pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, a: &Args) -> Result<library_sync::Outcome, String> {
     let take: Vec<String> = a.str("take").unwrap_or_default().split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect();
     library_sync::sync(fs, prj, folder, Path::new(a.req("source")), a.flag("dry_run"), &take)
+}
+
+/// The by-name imports of the front ends (3.13 PR 6) keep the project's newer revisions: the
+/// items of `lib` merged into a copy of `prj` with `merge`, those of `kinds` (kind and the key of
+/// an entry of the library) that [`library_sync::older`] finds in the folder `folder` (none: the
+/// project is in none and has no history) are dropped by `drop`; gives their names
+/// (`<kind>:<key>`), sorted. The command line and the editor call the same functions, so their
+/// counts agree.
+fn without_older<L: Clone>(fs: &dyn FileSystem, folder: Option<&Path>, prj: &Project, lib: &mut L, merge: impl Fn(&mut Project, L), drop: impl Fn(&mut L, &dyn Fn(&str, &str) -> bool), kinds: &[&str]) -> Result<Vec<String>, String> {
+    let Some(dir) = folder else { return Ok(Vec::new()) };
+    let mut incoming = prj.clone();
+    merge(&mut incoming, lib.clone());
+    let older: std::collections::BTreeSet<(String, String)> = library_sync::older(fs, dir, prj, &incoming)?.into_iter().filter(|(kind, _)| kinds.contains(&kind.as_str())).collect();
+    if !older.is_empty() {
+        drop(lib, &|kind, key| older.contains(&(kind.to_string(), key.to_string())));
+    }
+    Ok(older.into_iter().map(|(kind, key)| format!("{kind}:{key}")).collect())
+}
+
+/// A form library (title blocks, report schemes, plot frames) without the items of which the
+/// project holds a newer revision, and their names: the company forms of the parts server and
+/// the editor's form library files.
+pub fn forms_without_older(fs: &dyn FileSystem, folder: Option<&Path>, prj: &Project, lib: &mut FormLibrary) -> Result<Vec<String>, String> {
+    without_older(
+        fs,
+        folder,
+        prj,
+        lib,
+        |prj, lib| {
+            forms::merge(prj, lib);
+        },
+        |lib, older| {
+            lib.title_blocks.retain(|f| !older("title_block", &f.name));
+            lib.schemes.retain(|s| !older("report_scheme", &s.name));
+            lib.frames.retain(|f| !older("plot_frame", &f.name));
+        },
+        &["title_block", "report_scheme", "plot_frame"],
+    )
+}
+
+/// A property library without the items of which the project holds a newer revision
+/// (definitions, function definitions, schemes, replacement tables), and their names.
+pub fn properties_without_older(fs: &dyn FileSystem, folder: Option<&Path>, prj: &Project, lib: &mut properties::Library) -> Result<Vec<String>, String> {
+    without_older(
+        fs,
+        folder,
+        prj,
+        lib,
+        |prj, lib| {
+            properties::merge_library(prj, lib);
+        },
+        |lib, older| {
+            lib.properties.retain(|d| !older("property", &d.key));
+            lib.functions.retain(|f| !older("function_definition", &f.key));
+            lib.schemes.retain(|s| !older("property_scheme", &s.name));
+            lib.replacements.retain(|t| !older("table", &t.name));
+        },
+        &["property", "function_definition", "property_scheme", "table"],
+    )
 }
 
 #[cfg(test)]
