@@ -17,7 +17,7 @@ use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSour
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 
-pub use crate::draw::{image_placeholder, Draw, Ink};
+pub use crate::draw::{baseline, image_placeholder, Draw, Ink, CAP_HEIGHT};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
 

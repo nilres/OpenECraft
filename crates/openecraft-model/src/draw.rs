@@ -7,6 +7,19 @@ use crate::model::{ImageItem, SymbolInst, VAnchor};
 use crate::symbols::{Anchor, SymbolDef};
 use crate::text::TextStyle;
 
+/// Height of capitals in sizes of a text, as the SVG and PDF exports draw them (Arial).
+pub const CAP_HEIGHT: f32 = 0.9;
+
+/// Offset of the baseline of a text below its anchor point, in sizes of the text, as
+/// the SVG and PDF exports draw it.
+pub const fn baseline(v: VAnchor) -> f32 {
+    match v {
+        VAnchor::Top => 0.95,
+        VAnchor::Middle => 0.35,
+        VAnchor::Bottom => -0.1,
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Ink {
     Line,

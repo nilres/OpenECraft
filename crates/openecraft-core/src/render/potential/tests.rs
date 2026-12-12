@@ -23,22 +23,16 @@ impl Draw for Rec {
 }
 
 /// The capitals of a text as the SVG and PDF exports draw them: the baseline below the
-/// anchor by their offset, 0.72 × size per letter.
+/// anchor by their offset, 0.72 × 1.25 × size per letter (Arial in the exports).
 fn glyph_box(q: P, text: &str, size: f32, h: Anchor, v: VAnchor) -> R {
-    let base = q.y
-        + size
-            * match v {
-                VAnchor::Top => 0.95,
-                VAnchor::Middle => 0.35,
-                VAnchor::Bottom => -0.1,
-            };
+    let base = q.y + size * baseline(v);
     let w = text.chars().count() as f32 * 0.72 * size * 1.25;
     let x0 = match h {
         Anchor::Left => q.x,
         Anchor::Center => q.x - w / 2.0,
         Anchor::Right => q.x - w,
     };
-    R::from_points(p(x0, base - CAP * size), p(x0 + w, base))
+    R::from_points(p(x0, base - CAP_HEIGHT * size), p(x0 + w, base))
 }
 
 fn gap(a: &R, b: &R) -> f32 {
@@ -92,6 +86,14 @@ fn upright_arrows_and_other_fields_keep_the_label_field() {
     }
     assert!(label_at(&left, &SymbolInst { rot: 1, ..Default::default() }).is_none());
     assert!(label_at(&prj.symbol("ground").unwrap(), &SymbolInst { rot: 2, ..Default::default() }).is_none());
+    // Without an arrow head the label field draws the name.
+    let mut headless = (*def).clone();
+    headless.prims.retain(|prim| !matches!(prim, Prim::Poly { closed: true, .. }));
+    let s = SymbolInst { sym: "pot_0v".into(), pos: p(40.0, 40.0), rot: 2, label: "0V".into(), ..Default::default() };
+    assert!(label_at(&headless, &s).is_none());
+    let mut rec = Rec::default();
+    draw_symbol(&mut rec, &headless, &s, Ink::Line);
+    assert_eq!(rec.texts.iter().map(|t| (t.0, t.1.as_str())).collect::<Vec<_>>(), [(p(40.0, 41.6), "0V")]);
 }
 
 #[test]
@@ -108,5 +110,32 @@ fn rail_names_at_the_left_edge_stay_inside_the_frame() {
         let name = glyph_box(*q, text, *size, *h, *v);
         assert!(name.min.x > 15.0, "{key}: {name:?}");
         assert!(name.max.y < s.pos.y, "{key} above the conductor: {name:?}");
+    }
+}
+
+#[test]
+fn names_of_sideways_rails_4_mm_apart_stay_clear_of_the_rail_above() {
+    let prj = Project::default();
+    for (rot, x, run) in [(3, 20.0, 40.0), (1, 400.0, -40.0)] {
+        let rail = |key: &str, label: &str, y: f32| {
+            let def = prj.symbol(key).unwrap();
+            let s = SymbolInst { id: 1, sym: key.into(), pos: p(x, y), rot, label: label.into(), ..Default::default() };
+            let mut rec = Rec::default();
+            draw_symbol(&mut rec, &def, &s, Ink::Line);
+            let [(q, text, size, h, v)] = &rec.texts[..] else { panic!("one name") };
+            let mut head = R::nothing();
+            for c in &rec.polys[0] {
+                head.extend(*c);
+            }
+            // The conductor runs from the connection point along the name.
+            let mut conductor = R::from_points(p(x, y), p(x + run, y));
+            conductor.extend(head.center());
+            (glyph_box(*q, text, *size, *h, *v), head, conductor)
+        };
+        let (upper_name, upper_head, upper_conductor) = rail("pot_l1", "L1", 24.0);
+        let (lower_name, lower_head, lower_conductor) = rail("pot_24", "+24V", 28.0);
+        for (name, other) in [(&lower_name, &upper_head), (&lower_name, &upper_conductor), (&upper_name, &lower_head), (&upper_name, &lower_conductor)] {
+            assert!(gap(name, other) > 0.5, "rot {rot}: {name:?} against {other:?}");
+        }
     }
 }

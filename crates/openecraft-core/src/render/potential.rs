@@ -2,18 +2,17 @@
 
 use super::*;
 
-/// Height of capitals in sizes of the text, as the SVG and PDF exports draw them.
-const CAP: f32 = 0.9;
-/// Offset of the baseline below the anchor of a text centred on it, in sizes of the text.
-const MIDDLE: f32 = 0.35;
-
-/// Where the name of a turned potential arrow goes, centred on the arrow head: below it
-/// when the arrow points up, above it when the arrow runs sideways (beyond the base it
-/// would run into the page frame at the edge of the page), as far from it as the
-/// baseline is when the arrow points down. None where the label field draws it: an
-/// arrow pointing down, a label field not centred above the connection point, a
-/// symbol without an arrow head.
-pub(super) fn label_at(def: &SymbolDef, s: &SymbolInst) -> Option<(P, f32)> {
+/// Where the name of a turned potential arrow goes and how it is anchored, as far from
+/// the arrow as the baseline is when the arrow points down:
+/// - arrow pointing up: centred below the arrow head;
+/// - arrow running sideways: above the conductor, starting beyond the tip of the
+///   arrow head and running along the conductor. Beyond the base it would run into
+///   the page frame at the edge of the page, and above the arrow head into a rail
+///   4 mm above; above the conductor it stays clear of a rail 4 mm away on either side.
+///
+/// None where the label field draws it: an arrow pointing down, a label field not
+/// centred above the connection point, a symbol without an arrow head.
+pub(super) fn label_at(def: &SymbolDef, s: &SymbolInst) -> Option<(P, Anchor, f32)> {
     if def.func != Func::Potential {
         return None;
     }
@@ -35,18 +34,22 @@ pub(super) fn label_at(def: &SymbolDef, s: &SymbolInst) -> Option<(P, f32)> {
         head.extend(*q);
         turned.extend(s.pos + q.transform(s.rot, s.mirror));
     }
-    let gap = head.min.y - pos.y - MIDDLE * size;
-    let y = if out.y > 0.5 { turned.max.y + gap + (CAP - MIDDLE) * size } else { turned.min.y - gap - MIDDLE * size };
-    Some((p(turned.center().x, y), size))
+    let middle = baseline(VAnchor::Middle) * size;
+    let gap = head.min.y - pos.y - middle;
+    if out.y > 0.5 {
+        return Some((p(turned.center().x, turned.max.y + gap + CAP_HEIGHT * size - middle), Anchor::Center, size));
+    }
+    let y = s.pos.y - gap - middle;
+    Some(if out.x > 0.0 { (p(turned.min.x - gap, y), Anchor::Right, size) } else { (p(turned.max.x + gap, y), Anchor::Left, size) })
 }
 
 /// The name, drawn with the symbol graphics in place of its label field.
-pub(super) fn draw_label(d: &mut dyn Draw, (at, size): (P, f32), s: &SymbolInst, ink: Ink) {
+pub(super) fn draw_label(d: &mut dyn Draw, (at, anchor, size): (P, Anchor, f32), s: &SymbolInst, ink: Ink) {
     if s.label.is_empty() {
         return;
     }
     let ink = if ink == Ink::Line { Ink::Text } else { ink };
-    with_field(d, &field_name(FieldKind::Label), |d| d.text(at, &s.label, size, Anchor::Center, VAnchor::Middle, ink));
+    with_field(d, &field_name(FieldKind::Label), |d| d.text(at, &s.label, size, anchor, VAnchor::Middle, ink));
 }
 
 #[cfg(test)]
