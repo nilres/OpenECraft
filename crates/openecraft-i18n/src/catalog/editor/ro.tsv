@@ -49,6 +49,7 @@
 1 project on the server	1 proiect pe server
 1 rail	1 șină
 1 reference drawing lost the link to its file: link it again.	1 desen de referință a pierdut legătura cu fișierul său: legați-l din nou.
+1 symbol of the plugins added to the project library	1 simbol al pluginurilor adăugat în biblioteca proiectului
 1 window	1 fereastră
 1. File › New creates a project (or open the demo from File › Start).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din Fișier › Start).
 3D macro	Macro 3D
@@ -133,6 +134,7 @@ Add group	Adăugare grup
 Add missing parts of the example catalog	Adăugare articole lipsă din catalogul exemplu
 Add pane	Adăugare panou
 Add part…	Adăugare articol…
+Add plugin symbols	Adaugă simbolurile pluginurilor
 Add profile for this connector	Adăugare profil pentru acest conector
 Add property	Adăugare proprietate
 Add rule	Adăugare regulă
@@ -566,6 +568,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Copiază proiectele selectate într-un dosar, fiecare stocat ca originalul său
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copiază selecția paginii sau, fără selecție, pagina curentă într-un alt proiect deschis, cu ID-uri noi, desenată după standardul acelui proiect; selecția ajunge pe pagina afișată în fereastra celuilalt proiect (o pagină de schemă, de prezentare generală sau grafică), în același loc ca pe pagina sa; o pagină poate fi trasă și din lista de pagini pe fereastra celuilalt proiect. Necesită un al doilea proiect într-o fereastră proprie (Vizualizare › Ferestre › Deschide proiectul într-o fereastră nouă…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Copiază selecția de mai multe ori; dispozitivele primesc identificatori noi, bornele numere noi.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copiază simbolurile pluginurilor în biblioteca proiectului, unde Centrul de inserare le oferă; proiectul le desenează apoi fără pluginuri
 Copies to {}	Copiază în {}
 Copper busbar system: click start and end point	Sistem de bare colectoare din cupru: faceți clic pe punctul de start și pe cel final
 Copy	Copiere
@@ -3360,6 +3363,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	{} identificatori de structură adăugați
 {} symbols added, {} replaced	{} simboluri adăugate, {} înlocuite
 {} symbols and {} wires generated on page {}	{} simboluri și {} conductoare generate pe pagina {}
+{} symbols of the plugins added to the project library	{} simboluri ale pluginurilor adăugate în biblioteca proiectului
 {} takes a number: set it in the PLC program pane	{} acceptă un număr: setați-l în panoul Program PLC
 {} texts changed	{} texte modificate
 {} translations imported	{} traduceri importate

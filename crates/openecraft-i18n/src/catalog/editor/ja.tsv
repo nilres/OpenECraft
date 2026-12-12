@@ -49,6 +49,7 @@
 1 project on the server	サーバー上のプロジェクト: 1 件
 1 rail	レール 1
 1 reference drawing lost the link to its file: link it again.	1 件の参照図面がファイルへのリンクを失いました。もう一度リンクしてください。
+1 symbol of the plugins added to the project library	プラグインのシンボル 1 個をプロジェクトライブラリに追加しました
 1 window	ウインドウ 1
 1. File › New creates a project (or open the demo from File › Start).	1. ファイル › 新規でプロジェクトを作成します（またはファイル › 開始からデモを開きます）。
 3D macro	3D マクロ
@@ -132,6 +133,7 @@ Add group	グループを追加
 Add missing parts of the example catalog	サンプルカタログの不足している部品を追加
 Add pane	ペインを追加
 Add part…	部品を追加…
+Add plugin symbols	プラグインのシンボルを追加
 Add profile for this connector	このコネクターのプロファイルを追加
 Add property	プロパティを追加
 Add rule	ルールを追加
@@ -559,6 +561,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	選択したプロジェクトをフォルダーにコピーし、それぞれを元と同じ形式で保存します
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	ページの選択範囲（選択がない場合は現在のページ）を新しい ID で別の開いているプロジェクトへコピーし、そのプロジェクトの規格で描画します。選択範囲は、別のプロジェクトのウィンドウに表示されているページ（回路図、概要、図形のいずれかのページ）の、元のページと同じ位置に置かれます。ページ一覧からページを別のプロジェクトのウィンドウへドラッグすることもできます。2 つ目のプロジェクトを専用のウィンドウで開いておく必要があります（表示 › ウィンドウ › 新しいウィンドウでプロジェクトを開く…）
 Copies the selection several times; devices get new tags, terminals new numbers.	選択内容を複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます。
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	プラグインのシンボルをプロジェクトライブラリにコピーし、挿入センターで提供します。以降、プロジェクトはプラグインなしで描画します
 Copies to {}	{} へコピーします
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
 Copy	コピー
@@ -3307,6 +3310,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	{} 個の構造識別子を追加しました
 {} symbols added, {} replaced	{} 個のシンボルを追加、{} 個を置換しました
 {} symbols and {} wires generated on page {}	ページ {2} にシンボル {0} 個と電線 {1} 本を生成しました
+{} symbols of the plugins added to the project library	プラグインのシンボル {} 個をプロジェクトライブラリに追加しました
 {} takes a number: set it in the PLC program pane	{} は数値を取ります: PLC プログラムのペインで設定してください
 {} texts changed	{} 件のテキストを変更しました
 {} translations imported	{} 件の翻訳をインポートしました

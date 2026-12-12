@@ -64,6 +64,8 @@ struct Description {
     ribbon: Vec<RibbonDesc>,
     /// Answered by `pane`, a table like a report's.
     panes: Vec<PaneDesc>,
+    /// Data only: user symbols as a project file stores them.
+    symbols: Vec<openecraft_core::model::symlib::UserSymbol>,
 }
 
 #[derive(Deserialize)]
@@ -533,6 +535,9 @@ impl Plugin for External {
         }
         for m in desc.device_models {
             reg.device_model(m.model()?);
+        }
+        for s in desc.symbols {
+            reg.symbol(s);
         }
         for p in desc.panes {
             let (t, name) = (self.transport.clone(), p.name.clone());

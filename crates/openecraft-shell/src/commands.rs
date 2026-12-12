@@ -265,6 +265,7 @@ pub enum Cmd {
     ManagePlugins,
     PluginCommands,
     PluginPanes,
+    AddPluginSymbols,
     Assistant,
     SimulationPane,
     SimulationTiming,
@@ -923,6 +924,8 @@ pub static ALL: &[Def] = &[
     d(C::PluginPanes, "plugin_panes", tr_const!("Plugin panes"), I::Plugin)
         .tool(ToolPane::PluginPanes)
         .tip(tr_const!("The tables the plugins show of the open project, up to date after every change")),
+    d(C::AddPluginSymbols, "add_plugin_symbols", tr_const!("Add plugin symbols"), I::Plugin)
+        .tip(tr_const!("Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins")),
     d(C::Assistant, "ai_assistant", tr_const!("AI assistant"), I::Assistant)
         .tool(ToolPane::Assistant)
         .keys("Ctrl+Alt+I")

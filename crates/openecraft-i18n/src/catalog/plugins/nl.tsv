@@ -856,6 +856,7 @@ Plugin {} needs a newer OpenECraft (API {})	Plugin {} vereist een nieuwere versi
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plug-in {}: opdracht {} heeft geen project nodig maar kan het wijzigen; alleen een opdracht met het effect read kan zonder project worden uitgevoerd
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: de naam '{}' is ongeldig of al in gebruik
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plug-in {}: de lintknop {} start de opdracht {}, die de plug-in niet heeft
+Plugin {}: the symbol key '{}' must start with user: and be its own	Plug-in {}: de symboolsleutel '{}' moet met user: beginnen en eigen zijn
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stekkers en hun pinnen
 Points in between: [[x, y], …]	Tussenliggende punten: [[x, y], …]

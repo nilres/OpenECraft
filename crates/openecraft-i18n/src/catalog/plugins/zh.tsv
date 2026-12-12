@@ -847,6 +847,7 @@ Plugin {} needs a newer OpenECraft (API {})	插件 {} 需要更新版本的 Open
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	插件 {}：命令 {} 不需要项目，但可能会更改项目；只有效果为 read 的命令才能在没有项目时运行
 Plugin {}: the name '{}' is invalid or already taken	插件 {}：名称 '{}' 无效或已被占用
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	插件 {}：功能区按钮 {} 启动命令 {}，但该插件没有此命令
+Plugin {}: the symbol key '{}' must start with user: and be its own	插件 {}：符号键 '{}' 必须以 user: 开头且不能重复
 Plugin {}: {}	插件 {}：{}
 Plugs and their pins	插头及其插针
 Points in between: [[x, y], …]	中间点：[[x, y], …]

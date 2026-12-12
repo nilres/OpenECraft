@@ -417,6 +417,9 @@ pub struct Registry {
     /// Buttons in the ribbon that start commands of the plugin.
     pub ribbon: Vec<RibbonButton>,
     pub panes: Vec<PluginPane>,
+    /// Symbols of the plugin: user symbols (key `user:…`) that a project gets in its library when one is placed
+    /// (`place_symbol`) or when the editor adds them (Add plugin symbols), so that it draws them without the plugin.
+    pub symbols: Vec<crate::model::symlib::UserSymbol>,
 }
 
 impl Registry {
@@ -589,6 +592,12 @@ impl Registry {
     /// model registered last is asked first.
     pub fn device_model(&mut self, model: Model) -> &mut Self {
         self.device_models.push(model);
+        self
+    }
+
+    /// A symbol of the plugin; its key starts with `user:`.
+    pub fn symbol(&mut self, symbol: crate::model::symlib::UserSymbol) -> &mut Self {
+        self.symbols.push(symbol);
         self
     }
 

@@ -49,6 +49,7 @@
 1 project on the server	1 projekt a kiszolgálón
 1 rail	1 sín
 1 reference drawing lost the link to its file: link it again.	1 referenciarajz elvesztette a fájljára mutató hivatkozást: csatolja újra.
+1 symbol of the plugins added to the project library	A bővítmények 1 szimbóluma hozzáadva a projektkönyvtárhoz
 1 window	1 ablak
 1. File › New creates a project (or open the demo from File › Start).	1. A Fájl › Új létrehoz egy projektet (vagy nyissa meg a bemutatót a Fájl › Kezdés helyen).
 3D macro	3D-makró
@@ -133,6 +134,7 @@ Add group	Csoport hozzáadása
 Add missing parts of the example catalog	A példakatalógus hiányzó alkatrészeinek hozzáadása
 Add pane	Panel hozzáadása
 Add part…	Alkatrész hozzáadása…
+Add plugin symbols	Bővítményszimbólumok hozzáadása
 Add profile for this connector	Profil hozzáadása ehhez az összekötőhöz
 Add property	Tulajdonság hozzáadása
 Add rule	Szabály hozzáadása
@@ -566,6 +568,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	A kijelölt projekteket egy mappába másolja, mindegyiket az eredetijével azonos formában tárolva
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Az oldal kijelölését, kijelölés nélkül az aktuális oldalt új azonosítókkal egy másik megnyitott projektbe másolja, annak a projektnek a szabványa szerint rajzolva; a kijelölés a másik projekt ablakában látható oldalra kerül (kapcsolási rajz, áttekintő vagy grafikus oldalra), ugyanoda, ahol a saját oldalán volt; egy oldal az oldallistából a másik projekt ablakára is húzható. Ehhez egy második projektnek kell saját ablakban megnyitva lennie (Nézet › Ablakok › Projekt megnyitása új ablakban…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Többször lemásolja a kijelölést; a készülékek új azonosítót, a sorkapcsok új számot kapnak.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	A bővítmények szimbólumait a projektkönyvtárba másolja, ahol a Beszúrási központ felkínálja őket; a projekt ezután a bővítmények nélkül rajzolja őket
 Copies to {}	Átmásolja ide: {}
 Copper busbar system: click start and end point	Réz gyűjtősínrendszer: kattintson a kezdő- és a végpontra
 Copy	Másolás
@@ -3360,6 +3363,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	{} struktúraazonosító hozzáadva
 {} symbols added, {} replaced	{} szimbólum hozzáadva, {} lecserélve
 {} symbols and {} wires generated on page {}	{} szimbólum és {} vezeték generálva a(z) {} oldalon
+{} symbols of the plugins added to the project library	A bővítmények {} szimbóluma hozzáadva a projektkönyvtárhoz
 {} takes a number: set it in the PLC program pane	A(z) {} számot vár: állítsa be a PLC-program panelen
 {} texts changed	{} szöveg módosítva
 {} translations imported	{} fordítás importálva

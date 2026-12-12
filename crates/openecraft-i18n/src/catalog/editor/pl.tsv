@@ -49,6 +49,7 @@
 1 project on the server	1 projekt na serwerze
 1 rail	1 szyna
 1 reference drawing lost the link to its file: link it again.	1 rysunek referencyjny utracił połączenie ze swoim plikiem: połącz go ponownie.
+1 symbol of the plugins added to the project library	Dodano 1 symbol wtyczek do biblioteki projektu
 1 window	1 okno
 1. File › New creates a project (or open the demo from File › Start).	1. Plik › Nowy tworzy projekt (lub otwórz demo w Plik › Początek).
 3D macro	Makro 3D
@@ -133,6 +134,7 @@ Add group	Dodaj grupę
 Add missing parts of the example catalog	Dodaj brakujące artykuły katalogu przykładowego
 Add pane	Dodaj panel
 Add part…	Dodaj artykuł…
+Add plugin symbols	Dodaj symbole wtyczek
 Add profile for this connector	Dodaj profil dla tego konektora
 Add property	Dodaj właściwość
 Add rule	Dodaj regułę
@@ -566,6 +568,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Kopiuje zaznaczone projekty do folderu, każdy zapisany tak jak jego oryginał
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopiuje zaznaczenie strony, a bez zaznaczenia bieżącą stronę, do innego otwartego projektu z nowymi identyfikatorami, rysowane według normy tego projektu; zaznaczenie trafia na stronę wyświetlaną w oknie drugiego projektu (stronę schematu, przeglądu lub grafiki), w to samo miejsce co na swojej stronie; stronę można też przeciągnąć z listy stron na okno drugiego projektu. Wymaga drugiego projektu we własnym oknie (Widok › Okna › Otwórz projekt w nowym oknie…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopiuje zaznaczenie kilka razy; urządzenia otrzymują nowe oznaczenia, zaciski nowe numery.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopiuje symbole wtyczek do biblioteki projektu, gdzie oferuje je Centrum wstawiania; projekt rysuje je potem bez wtyczek
 Copies to {}	Kopiuje do {}
 Copper busbar system: click start and end point	Miedziany system szyn zbiorczych: kliknij punkt początkowy i końcowy
 Copy	Kopiuj
@@ -3366,6 +3369,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	Dodano identyfikatory struktury: {}
 {} symbols added, {} replaced	Dodano symbole: {}, zastąpiono: {}
 {} symbols and {} wires generated on page {}	Wygenerowano {} symboli i {} przewodów na stronie {}
+{} symbols of the plugins added to the project library	Dodano symbole wtyczek do biblioteki projektu: {}
 {} takes a number: set it in the PLC program pane	{} przyjmuje liczbę: ustaw ją w panelu Program PLC
 {} texts changed	Zmienione teksty: {}
 {} translations imported	Zaimportowano tłumaczenia: {}

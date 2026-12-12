@@ -136,5 +136,19 @@ pub fn plugin_panes(ui: &mut egui::Ui, st: &mut PluginsUi, plugins: &openecraft_
 }
 
 
+/// Add plugin symbols: the symbols of the enabled plugins that the project cannot draw yet go into its library, as one
+/// step. Answers how many.
+pub fn add_plugin_symbols(session: &mut crate::session::Session, plugins: &openecraft_api::Plugins) -> Result<usize, String> {
+    let symbols = plugins.symbols_to_add(&session.prj, None);
+    let n = symbols.len();
+    if n > 0 {
+        crate::app::edit_copy(session, "add_plugin_symbols", |prj| {
+            prj.symbols.extend(symbols);
+            Ok(())
+        })?;
+    }
+    Ok(n)
+}
+
 #[cfg(test)]
 mod tests;

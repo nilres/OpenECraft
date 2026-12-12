@@ -49,6 +49,7 @@
 1 project on the server	1 projekt na serveru
 1 rail	1 lišta
 1 reference drawing lost the link to its file: link it again.	1 referenční výkres ztratil odkaz na svůj soubor: propojte jej znovu.
+1 symbol of the plugins added to the project library	1 symbol pluginů přidán do knihovny projektu
 1 window	1 okno
 1. File › New creates a project (or open the demo from File › Start).	1. Soubor › Nový vytvoří projekt (nebo otevřete demo v Soubor › Začátek).
 3D macro	3D makro
@@ -133,6 +134,7 @@ Add group	Přidat skupinu
 Add missing parts of the example catalog	Přidat chybějící artikly ukázkového katalogu
 Add pane	Přidat panel
 Add part…	Přidat artikl…
+Add plugin symbols	Přidat symboly pluginů
 Add profile for this connector	Přidat profil pro tento konektor
 Add property	Přidat vlastnost
 Add rule	Přidat pravidlo
@@ -566,6 +568,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Zkopíruje vybrané projekty do složky, každý uložený jako jeho originál
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Zkopíruje výběr stránky, bez výběru aktuální stránku, do jiného otevřeného projektu s novými ID, vykreslený podle normy daného projektu; výběr se vloží na stránku zobrazenou v okně druhého projektu (stránku schématu, přehledu nebo grafiky), na stejné místo jako na své stránce; stránku lze také přetáhnout ze seznamu stránek na okno druhého projektu. Vyžaduje druhý projekt ve vlastním okně (Zobrazení › Okna › Otevřít projekt v novém okně…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Zkopíruje výběr několikrát; přístroje dostanou nová označení, svorky nová čísla.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Zkopíruje symboly pluginů do knihovny projektu, kde je nabízí Centrum vkládání; projekt je pak kreslí bez pluginů
 Copies to {}	Zkopíruje do {}
 Copper busbar system: click start and end point	Měděný přípojnicový systém: klikněte na počáteční a koncový bod
 Copy	Kopírovat
@@ -3361,6 +3364,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	Přidáno identifikátorů struktury: {}
 {} symbols added, {} replaced	Přidáno symbolů: {}, nahrazeno: {}
 {} symbols and {} wires generated on page {}	Na stránce {2} vygenerováno {0} symbolů a {1} vodičů
+{} symbols of the plugins added to the project library	Symboly pluginů přidané do knihovny projektu: {}
 {} takes a number: set it in the PLC program pane	{} přijímá číslo: nastavte je v panelu Program PLC
 {} texts changed	Změněno {} textů
 {} translations imported	Importováno překladů: {}

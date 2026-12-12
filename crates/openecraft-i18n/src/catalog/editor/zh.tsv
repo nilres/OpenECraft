@@ -49,6 +49,7 @@
 1 project on the server	服务器上有 1 个项目
 1 rail	1 根导轨
 1 reference drawing lost the link to its file: link it again.	1 个参考图纸丢失了与其文件的链接：请重新链接。
+1 symbol of the plugins added to the project library	已将 1 个插件符号添加到项目库
 1 window	1 扇窗
 1. File › New creates a project (or open the demo from File › Start).	1. 文件 › 新建创建一个项目（或从文件 › 开始打开演示项目）。
 3D macro	3D 宏
@@ -132,6 +133,7 @@ Add group	添加组
 Add missing parts of the example catalog	添加示例目录中缺少的部件
 Add pane	添加窗格
 Add part…	添加部件…
+Add plugin symbols	添加插件符号
 Add profile for this connector	为此接口添加配置文件
 Add property	添加属性
 Add rule	添加规则
@@ -559,6 +561,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	将所选项目复制到一个文件夹，每个项目按其原始形式存储
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	将页的选择（无选择时为当前页）以新 ID 复制到另一个已打开的项目，并按该项目的标准绘制；选择内容放到另一个项目窗口中显示的页（原理图页、概览页或图形页）上，位置与原页相同；也可以将页从页列表拖到另一个项目的窗口上。需要在单独的窗口中打开第二个项目（视图 › 窗口 › 在新窗口中打开项目…）
 Copies the selection several times; devices get new tags, terminals new numbers.	多次复制所选内容；设备获得新标识符，端子获得新编号。
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	将插件的符号复制到项目库中，由插入中心提供；之后项目无需插件即可绘制它们
 Copies to {}	复制到 {}
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
 Copy	复制
@@ -3306,6 +3309,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	已添加 {} 个结构标识符
 {} symbols added, {} replaced	已添加 {} 个符号，已替换 {} 个
 {} symbols and {} wires generated on page {}	已在页 {2} 上生成 {0} 个符号和 {1} 条导线
+{} symbols of the plugins added to the project library	已将 {} 个插件符号添加到项目库
 {} takes a number: set it in the PLC program pane	{} 需要一个数值：请在“PLC 程序”窗格中设置
 {} texts changed	已更改 {} 个文本
 {} translations imported	已导入 {} 条翻译

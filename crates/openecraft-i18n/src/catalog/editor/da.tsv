@@ -49,6 +49,7 @@
 1 project on the server	1 projekt på serveren
 1 rail	1 skinne
 1 reference drawing lost the link to its file: link it again.	1 referencetegning mistede linket til sin fil: link den igen.
+1 symbol of the plugins added to the project library	1 symbol fra plugins føjet til projektbiblioteket
 1 window	1 vindue
 1. File › New creates a project (or open the demo from File › Start).	1. Filer › Ny opretter et projekt (eller åbn demoen fra Filer › Start).
 3D macro	3D-makro
@@ -133,6 +134,7 @@ Add group	Tilføj gruppe
 Add missing parts of the example catalog	Tilføj manglende artikler fra eksempelkataloget
 Add pane	Tilføj panel
 Add part…	Tilføj artikel…
+Add plugin symbols	Tilføj plugin-symboler
 Add profile for this connector	Tilføj profil til denne connector
 Add property	Tilføj egenskab
 Add rule	Tilføj regel
@@ -566,6 +568,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Kopierer de valgte projekter til en mappe, hver gemt som sin original
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopierer sidens markering, eller uden markering den aktuelle side, til et andet åbent projekt med nye id'er, tegnet efter det projekts standard; markeringen placeres på den side, der vises i det andet projekts vindue (en diagram-, oversigts- eller grafikside), samme sted som på sin egen side; en side kan også trækkes fra sidelisten over på det andet projekts vindue. Kræver et andet projekt i sit eget vindue (Vis › Vinduer › Åbn projekt i nyt vindue…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopierer markeringen flere gange; enheder får nye betegnelser, klemmer nye numre.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopierer plugins' symboler til projektbiblioteket, hvor Indsætningscenter tilbyder dem; projektet tegner dem derefter uden plugins
 Copies to {}	Kopierer til {}
 Copper busbar system: click start and end point	Kobbersamleskinnesystem: Klik på start- og slutpunkt
 Copy	Kopiér
@@ -3361,6 +3364,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	{} strukturbetegnelser tilføjet
 {} symbols added, {} replaced	{} symboler tilføjet, {} erstattet
 {} symbols and {} wires generated on page {}	{} symboler og {} forbindelser genereret på side {}
+{} symbols of the plugins added to the project library	{} symboler fra plugins føjet til projektbiblioteket
 {} takes a number: set it in the PLC program pane	{} tager et tal: sæt det i panelet PLC-program
 {} texts changed	{} tekster ændret
 {} translations imported	{} oversættelser importeret

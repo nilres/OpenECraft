@@ -49,6 +49,7 @@
 1 project on the server	서버에 프로젝트 1개
 1 rail	레일 1개
 1 reference drawing lost the link to its file: link it again.	참조 도면 1개가 더 이상 파일에 연결되어 있지 않습니다. 다시 연결하세요.
+1 symbol of the plugins added to the project library	플러그인 심볼 1개를 프로젝트 라이브러리에 추가했습니다
 1 window	창 1개
 1. File › New creates a project (or open the demo from File › Start).	1. 파일 › 새로 만들기로 프로젝트를 만듭니다(또는 파일 › 시작에서 데모를 엽니다).
 3D macro	3D 매크로
@@ -132,6 +133,7 @@ Add group	그룹 추가
 Add missing parts of the example catalog	예제 카탈로그의 누락된 부품 추가
 Add pane	창 추가
 Add part…	부품 추가…
+Add plugin symbols	플러그인 심볼 추가
 Add profile for this connector	이 커넥터에 대한 프로필 추가
 Add property	속성 추가
 Add rule	규칙 추가
@@ -557,6 +559,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	선택한 프로젝트를 폴더에 복사하며, 각각 원본과 같은 형식으로 저장합니다
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	페이지의 선택 항목(선택 항목이 없으면 현재 페이지)을 새 ID로 다른 열린 프로젝트에 복사하고 해당 프로젝트의 표준으로 그립니다. 선택 항목은 다른 프로젝트의 창에 표시된 페이지(회로도, 개요 또는 그래픽 페이지)의 원래 페이지와 같은 위치에 놓입니다. 페이지 목록에서 페이지를 다른 프로젝트의 창으로 끌어 놓을 수도 있습니다. 두 번째 프로젝트를 별도의 창에서 열어 두어야 합니다(보기 › 창 › 새 창에서 프로젝트 열기…)
 Copies the selection several times; devices get new tags, terminals new numbers.	선택 항목을 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	플러그인의 심볼을 프로젝트 라이브러리에 복사하여 삽입 센터에서 제공합니다. 이후 프로젝트는 플러그인 없이 그립니다
 Copies to {}	{}(으)로 복사합니다
 Copper busbar system: click start and end point	구리 부스바 시스템: 시작점과 끝점을 클릭하세요
 Copy	복사
@@ -3302,6 +3305,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	구조 식별자 {}개 추가됨
 {} symbols added, {} replaced	심볼 {}개 추가됨, {}개 교체됨
 {} symbols and {} wires generated on page {}	심볼 {}개와 전선 {}개를 {} 페이지에 생성했습니다
+{} symbols of the plugins added to the project library	플러그인 심볼 {}개를 프로젝트 라이브러리에 추가했습니다
 {} takes a number: set it in the PLC program pane	{}은(는) 숫자를 받습니다: PLC 프로그램 창에서 설정하세요
 {} texts changed	텍스트 {}개를 변경했습니다
 {} translations imported	번역 {}개 가져옴

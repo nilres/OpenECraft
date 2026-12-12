@@ -856,6 +856,7 @@ Plugin {} needs a newer OpenECraft (API {})	Pluginul {} necesită un OpenECraft 
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: comanda {} nu are nevoie de proiect, dar îl poate modifica; fără proiect poate rula doar o comandă cu efectul read
 Plugin {}: the name '{}' is invalid or already taken	Pluginul {}: numele '{}' este nevalid sau deja folosit
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: butonul panglicii {} pornește comanda {}, pe care pluginul nu o are
+Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: cheia simbolului '{}' trebuie să înceapă cu user: și să fie proprie
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Conectori și pinii lor
 Points in between: [[x, y], …]	Puncte intermediare: [[x, y], …]

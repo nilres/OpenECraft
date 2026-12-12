@@ -49,6 +49,7 @@
 1 project on the server	1 projeto no servidor
 1 rail	1 trilho
 1 reference drawing lost the link to its file: link it again.	1 desenho de referência perdeu o vínculo com seu arquivo: vincule-o novamente.
+1 symbol of the plugins added to the project library	1 símbolo dos plug-ins adicionado à biblioteca do projeto
 1 window	1 janela
 1. File › New creates a project (or open the demo from File › Start).	1. Arquivo › Novo cria um projeto (ou abra a demonstração em Arquivo › Início).
 3D macro	Macro 3D
@@ -133,6 +134,7 @@ Add group	Adicionar grupo
 Add missing parts of the example catalog	Adicionar peças ausentes do catálogo de exemplo
 Add pane	Adicionar painel
 Add part…	Adicionar peça…
+Add plugin symbols	Adicionar símbolos de plug-ins
 Add profile for this connector	Adicionar perfil para este conector
 Add property	Adicionar propriedade
 Add rule	Adicionar regra
@@ -566,6 +568,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Copia os projetos selecionados para uma pasta, cada um armazenado como o seu original
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copia a seleção da página, ou sem seleção a página atual, para outro projeto aberto com novos IDs, desenhada no padrão desse projeto; a seleção vai para a página exibida na janela do outro projeto (uma página de esquema elétrico, visão geral ou gráficos), no mesmo lugar em que estava em sua página; uma página também pode ser arrastada da lista de páginas para a janela do outro projeto. Requer um segundo projeto em uma janela própria (Exibir › Janelas › Abrir projeto em nova janela…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Copia a seleção várias vezes; os dispositivos recebem novos identificadores, os bornes, novos números.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Copia os símbolos dos plug-ins para a biblioteca do projeto, onde a Central de inserção os oferece; o projeto passa a desenhá-los sem os plug-ins
 Copies to {}	Copia para {}
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
 Copy	Copiar
@@ -3361,6 +3364,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	{} identificadores de estrutura adicionados
 {} symbols added, {} replaced	{} símbolos adicionados, {} substituídos
 {} symbols and {} wires generated on page {}	{} símbolos e {} fios gerados na página {}
+{} symbols of the plugins added to the project library	{} símbolos dos plug-ins adicionados à biblioteca do projeto
 {} takes a number: set it in the PLC program pane	{} aceita um número: defina-o no painel Programa do CLP
 {} texts changed	{} textos alterados
 {} translations imported	{} traduções importadas

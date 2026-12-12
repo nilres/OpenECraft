@@ -49,6 +49,7 @@
 1 project on the server	Sunucuda 1 proje
 1 rail	1 ray
 1 reference drawing lost the link to its file: link it again.	1 referans çizimi dosyasıyla bağlantısını kaybetti: yeniden bağlayın.
+1 symbol of the plugins added to the project library	Eklentilerin 1 sembolü proje kitaplığına eklendi
 1 window	1 pencere
 1. File › New creates a project (or open the demo from File › Start).	1. Dosya › Yeni bir proje oluşturur (veya tanıtımı Dosya › Başlat bölümünden açın).
 3D macro	3D makro
@@ -133,6 +134,7 @@ Add group	Grup ekle
 Add missing parts of the example catalog	Örnek kataloğun eksik parçalarını ekle
 Add pane	Panel ekle
 Add part…	Parça ekle…
+Add plugin symbols	Eklenti sembolleri ekle
 Add profile for this connector	Bu bağlayıcı için profil ekle
 Add property	Özellik ekle
 Add rule	Kural ekle
@@ -566,6 +568,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Seçili projeleri bir klasöre kopyalar, her biri orijinali gibi saklanır
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Sayfanın seçimini, seçim yoksa geçerli sayfayı, yeni kimliklerle başka bir açık projeye o projenin standardında çizerek kopyalar; seçim, diğer projenin penceresinde gösterilen sayfaya (şema, genel bakış veya grafik sayfası) kendi sayfasındaki yerine konur; bir sayfa, sayfa listesinden diğer projenin penceresine de sürüklenebilir. Kendi penceresinde açık ikinci bir proje gerektirir (Görünüm › Pencereler › Projeyi yeni pencerede aç…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Seçimi birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Eklentilerin sembollerini, Ekleme merkezinin sunduğu proje kitaplığına kopyalar; proje bunları ardından eklentiler olmadan çizer
 Copies to {}	{} projesine kopyalar
 Copper busbar system: click start and end point	Bakır bara sistemi: başlangıç ve bitiş noktasına tıklayın
 Copy	Kopyala
@@ -3361,6 +3364,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	{} yapı tanımlayıcısı eklendi
 {} symbols added, {} replaced	{} sembol eklendi, {} değiştirildi
 {} symbols and {} wires generated on page {}	{2} sayfasında {0} sembol ve {1} tel oluşturuldu
+{} symbols of the plugins added to the project library	Eklentilerin {} sembolü proje kitaplığına eklendi
 {} takes a number: set it in the PLC program pane	{} bir sayı alır: PLC programı panelinde ayarlayın
 {} texts changed	{} metin değiştirildi
 {} translations imported	{} çeviri içe aktarıldı

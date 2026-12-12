@@ -53,6 +53,7 @@ fn the_panes_of_plugins_are_listed_and_read_by_plugin_pane() {
     let out = run(&mut s, "plugins", json!({})).unwrap();
     let p = out["plugins"].as_array().unwrap().iter().find(|p| p["id"] == "page_pane").unwrap();
     assert_eq!(p["panes"], json!([{ "name": "page_count", "title": "Pages", "help": "How many pages" }]));
+    assert_eq!(p["symbols"], json!([]));
     run(&mut s, "new_project", json!({ "demo": true, "discard": true })).unwrap();
     let pages = s.project().unwrap().pages.len().to_string();
     let t = run(&mut s, "plugin_pane", json!({ "name": "page_count" })).unwrap();

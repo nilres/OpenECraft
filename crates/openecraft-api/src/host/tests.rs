@@ -845,3 +845,43 @@ fn a_pane_of_a_plugin_shows_a_table_of_the_project_while_the_plugin_is_on() {
     p.set_enabled("page_pane", false);
     assert!(p.pane("page_count").is_none() && p.panes().next().is_none());
 }
+
+/// A plugin (id) with a user symbol of the key given.
+struct Lamp(&'static str, &'static str);
+
+impl Plugin for Lamp {
+    fn info(&self) -> Info {
+        Info { id: self.0.into(), name: Text::Borrowed("Lamp"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.symbol(openecraft_core::model::symlib::UserSymbol { key: self.1.into(), name: "Lamp".into(), library: "Plugin".into(), letter: "P".into(), ..Default::default() });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_symbol_of_a_plugin_goes_into_the_project_library_with_its_first_placement() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    assert!(p.add(&Lamp("bad", "lamp"), Origin::BuiltIn).unwrap_err().contains("lamp"), "a key without user:");
+    p.add(&Lamp("lamps", "user:plugin_lamp"), Origin::BuiltIn).unwrap();
+    assert!(p.add(&Lamp("more_lamps", "user:plugin_lamp"), Origin::BuiltIn).unwrap_err().contains("user:plugin_lamp"), "a key another plugin has");
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let before = prj.clone();
+    let place = |p: &Plugins, h: &mut History, prj: &mut Project| {
+        p.run_txn(p.command("place_symbol").unwrap(), h, prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": "user:plugin_lamp", "x": 40, "y": 40 })))
+    };
+    place(&p, &mut h, &mut prj).unwrap();
+    assert!(prj.symbols.iter().any(|s| s.key == "user:plugin_lamp") && h.undo_steps() == 1, "the definition and the symbol in one step");
+    assert!(p.symbols_to_add(&prj, None).is_empty());
+    place(&p, &mut h, &mut prj).unwrap();
+    assert_eq!(prj.symbols.iter().filter(|s| s.key == "user:plugin_lamp").count(), 1, "copied once");
+    h.undo(&mut prj);
+    h.undo(&mut prj);
+    assert_eq!(prj, before);
+    // Without the plugin the key is unknown again.
+    p.set_enabled("lamps", false);
+    assert!(place(&p, &mut h, &mut prj).is_err());
+}

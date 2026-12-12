@@ -49,6 +49,7 @@
 1 project on the server	1 проект на сервере
 1 rail	1 рейка
 1 reference drawing lost the link to its file: link it again.	1 опорный чертёж потерял связь со своим файлом: свяжите его снова.
+1 symbol of the plugins added to the project library	1 символ плагинов добавлен в библиотеку проекта
 1 window	1 окно
 1. File › New creates a project (or open the demo from File › Start).	1. Файл › Создать создаёт проект (или откройте демо в Файл › Начало).
 3D macro	3D-макрос
@@ -133,6 +134,7 @@ Add group	Добавить группу
 Add missing parts of the example catalog	Добавить недостающие изделия из примера каталога
 Add pane	Добавить панель
 Add part…	Добавить изделие…
+Add plugin symbols	Добавить символы плагинов
 Add profile for this connector	Добавить профиль для этого коннектора
 Add property	Добавить свойство
 Add rule	Добавить правило
@@ -565,6 +567,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Копирует выбранные проекты в папку, каждый в том виде, в каком хранится оригинал
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Копирует выделение листа, а без выделения — текущий лист, в другой открытый проект с новыми идентификаторами, отрисовывая его по стандарту этого проекта; выделение помещается на лист, показанный в окне другого проекта (лист схемы, обзора или графики), на то же место, что и на своём листе; лист также можно перетащить из списка листов в окно другого проекта. Требуется второй проект в отдельном окне (Вид › Окна › Открыть проект в новом окне…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Копирует выделенное несколько раз; устройства получают новые обозначения, клеммы – новые номера.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Копирует символы плагинов в библиотеку проекта, где их предлагает Центр вставки; затем проект рисует их без плагинов
 Copies to {}	Копирует в {}
 Copper busbar system: click start and end point	Система медных шин: щёлкните начальную и конечную точки
 Copy	Копировать
@@ -3360,6 +3363,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	Добавлено идентификаторов структуры: {}
 {} symbols added, {} replaced	Символов добавлено: {}, заменено: {}
 {} symbols and {} wires generated on page {}	На листе {2} создано символов: {0}, проводов: {1}
+{} symbols of the plugins added to the project library	Символов плагинов добавлено в библиотеку проекта: {}
 {} takes a number: set it in the PLC program pane	{} принимает число: задайте его на панели «Программа ПЛК»
 {} texts changed	Изменено текстов: {}
 {} translations imported	Импортировано переводов: {}

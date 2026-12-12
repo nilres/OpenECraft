@@ -49,6 +49,7 @@
 1 project on the server	1 projekti palvelimella
 1 rail	1 kisko
 1 reference drawing lost the link to its file: link it again.	1 viitepiirustus menetti linkin tiedostoonsa: linkitä se uudelleen.
+1 symbol of the plugins added to the project library	1 laajennusten symboli lisätty projektikirjastoon
 1 window	1 ikkuna
 1. File › New creates a project (or open the demo from File › Start).	1. Tiedosto › Uusi luo projektin (tai avaa esittely kohdasta Tiedosto › Aloitus).
 3D macro	3D-makro
@@ -133,6 +134,7 @@ Add group	Lisää ryhmä
 Add missing parts of the example catalog	Lisää esimerkkiluettelosta puuttuvat osat
 Add pane	Lisää ruutu
 Add part…	Lisää osa…
+Add plugin symbols	Lisää laajennusten symbolit
 Add profile for this connector	Lisää profiili tälle konnektorille
 Add property	Lisää ominaisuus
 Add rule	Lisää sääntö
@@ -574,6 +576,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Kopioi valitut projektit kansioon, kukin tallennettuna kuten alkuperäisensä
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopioi sivun valinnan, tai ilman valintaa nykyisen sivun, toiseen avoimeen projektiin uusin tunnistein ja piirtää sen kyseisen projektin standardin mukaan; valinta sijoitetaan toisen projektin ikkunassa näkyvälle sivulle (piirikaavio-, yleiskatsaus- tai grafiikkasivulle) samaan kohtaan kuin omalla sivullaan; sivun voi myös vetää sivuluettelosta toisen projektin ikkunaan. Edellyttää toista projektia omassa ikkunassaan (Näytä › Ikkunat › Avaa projekti uudessa ikkunassa…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopioi valinnan useita kertoja; laitteet saavat uudet tunnukset, riviliittimet uudet numerot.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Kopioi laajennusten symbolit projektikirjastoon, jossa Lisäyskeskus tarjoaa ne; projekti piirtää ne sitten ilman laajennuksia
 Copies to {}	Kopioi kohteeseen {}
 Copper busbar system: click start and end point	Kuparinen kokoojakiskojärjestelmä: napsauta alku- ja loppupistettä
 Copy	Kopioi
@@ -3405,6 +3408,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	{} rakennetunnusta lisätty
 {} symbols added, {} replaced	{} symbolia lisätty, {} korvattu
 {} symbols and {} wires generated on page {}	Sivulle {2} luotiin {0} symbolia ja {1} johtoa
+{} symbols of the plugins added to the project library	{} laajennusten symbolia lisätty projektikirjastoon
 {} takes a number: set it in the PLC program pane	{} ottaa luvun: aseta se PLC-ohjelma-ruudussa
 {} texts changed	{} tekstiä muutettiin
 {} translations imported	{} käännöstä tuotu

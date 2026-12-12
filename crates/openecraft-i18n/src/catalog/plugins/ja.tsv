@@ -847,6 +847,7 @@ Plugin {} needs a newer OpenECraft (API {})	プラグイン {} には新しい O
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	プラグイン {}: コマンド {} はプロジェクトを必要としませんが変更する可能性があります。プロジェクトなしで実行できるのは効果が read のコマンドだけです
 Plugin {}: the name '{}' is invalid or already taken	プラグイン {}: 名前「{}」は無効か、すでに使用されています
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	プラグイン {}：リボンのボタン {} はコマンド {} を開始しますが、プラグインにはそのコマンドがありません
+Plugin {}: the symbol key '{}' must start with user: and be its own	プラグイン {}：シンボルキー '{}' は user: で始まり、固有である必要があります
 Plugin {}: {}	プラグイン {}: {}
 Plugs and their pins	プラグとそのピン
 Points in between: [[x, y], …]	中間点: [[x, y], …]
