@@ -135,3 +135,6 @@ pub fn plugin_panes(ui: &mut egui::Ui, st: &mut PluginsUi, plugins: &openecraft_
     jump
 }
 
+
+#[cfg(test)]
+mod tests;
