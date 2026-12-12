@@ -346,6 +346,7 @@ pub const PROJECT_FEATURES: &[&str] = &[
     "function_cable_references",
     "cable_property_blocks",
     "placed_wire_labels",
+    "wire_cross_section_labels",
     "explicit_panel_rotations",
     "function_cross_references",
     "plot_frame_artwork",

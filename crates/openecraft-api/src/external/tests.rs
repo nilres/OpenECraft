@@ -701,3 +701,8 @@ fn symbols_are_read_from_describe() {
     let s: Vec<_> = p.symbols().collect();
     assert_eq!((s.len(), s[0].key.as_str(), s[0].library.as_str()), (1, "user:ext_lamp", "Ext"));
 }
+
+#[test]
+fn hosts_advertise_cross_section_wire_labels() {
+    assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
+}
