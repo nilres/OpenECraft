@@ -2058,6 +2058,8 @@ Shielded cable {} runs together with power conductors over {} mm	Geschirmtes Kab
 Shock resistance	Schockfestigkeit	Résistance aux chocs	Resistencia a impactos
 Short circuit and disconnection	Kurzschluss und Abschaltung	Court-circuit et coupure	Cortocircuito y desconexión
 Short circuit between potentials {}	Kurzschluss zwischen den Potenzialen {}	Court-circuit entre les potentiels {}	Cortocircuito entre los potenciales {}
+Short circuit between {} and {}	Kurzschluss zwischen {} und {}	Court-circuit entre {} et {}	Cortocircuito entre {} y {}
+Short circuit between {} and {} through {}	Kurzschluss zwischen {} und {} über {}	Court-circuit entre {} et {} par {}	Cortocircuito entre {} y {} a través de {}
 Shortest trip time of selective RCDs at 5 × IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei 5 × IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à 5 × IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a 5 × IΔn (ms)
 Shortest trip time of selective RCDs at IΔn (ms)	Kürzeste Auslösezeit selektiver RCDs bei IΔn (ms)	Temps de déclenchement minimal des DDR sélectifs à IΔn (ms)	Tiempo mínimo de disparo de diferenciales selectivos a IΔn (ms)
 Shut-off valve	Absperrventil	Vanne d'arrêt	Válvula de cierre
@@ -2967,6 +2969,8 @@ yellow	gelb	jaune	amarillo
 {} is placed at the missing node {}	{} ist am fehlenden Knoten {} platziert	{} est placé au nœud manquant {}	{} está colocado en el nodo inexistente {}
 {} is planned twice ({} and {})	{} ist doppelt geplant ({} und {})	{} est planifié deux fois ({} et {})	{} está planificado dos veces ({} y {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} ist zu {} nur bis {} A selektiv (Kurzschlussstrom {} A)	{} n'est sélectif avec {} que jusqu'à {} A (courant de court-circuit {} A)	{} es selectivo con {} solo hasta {} A (corriente de cortocircuito {} A)
+{} is short-circuited	{} ist kurzgeschlossen	{} est court-circuité	{} está cortocircuitado
+{} is short-circuited through {}	{} ist über {} kurzgeschlossen	{} est court-circuité par {}	{} está cortocircuitado a través de {}
 {} is too large for an address	{} ist für eine Adresse zu groß	{} est trop grand pour une adresse	{} es demasiado grande para una dirección
 {} is used already	{} ist schon vergeben	{} est déjà utilisé	{} ya está en uso
 {} is used before it is defined	{} wird verwendet, bevor es definiert ist	{} est utilisé avant d'être défini	{} se usa antes de definirse

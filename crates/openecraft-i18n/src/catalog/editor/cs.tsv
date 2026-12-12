@@ -155,6 +155,7 @@ Adds new parts and updates existing ones in the local parts database	Přidá nov
 Adds parts that only exist in the project to the database	Přidá do databáze artikly, které existují jen v projektu
 Adds the identifiers used on pages and in device tags	Přidá identifikátory použité na stránkách a v označeních přístrojů
 Adds the project files and archives of a folder and its subfolders	Přidá projektové soubory a archivy složky a jejích podsložek
+Adds up the prices per currency in the total row below the last row of the report	Sečte ceny podle měny v řádku součtu pod posledním řádkem sestavy
 Adds user defined properties, function definitions and schemes of a property library file	Přidá uživatelské vlastnosti, definice funkcí a schémata ze souboru knihovny vlastností
 Affected pages ({})	Dotčené stránky ({})
 Agent	Agent
@@ -2333,6 +2334,7 @@ Second page below	Druhá stránka dole
 Second page in new window	Druhá stránka v novém okně
 Second page on the right	Druhá stránka vpravo
 Seconds from a change to its automatic save (10 to 600)	Sekundy od změny do jejího automatického uložení (10 až 600)
+Section of its first page	Oddíl jeho první stránky
 Section properties	Vlastnosti oddílu
 Section properties…	Vlastnosti oddílu…
 Section {} is now section {}	Oddíl {} je nyní oddíl {}
@@ -2553,6 +2555,7 @@ Subproject {} inserted: {} pages replaced by {}	Podprojekt {} vložen: {} strán
 Subprojects	Podprojekty
 Subsystem {}	Subsystém {}
 Suggested texts	Navržené texty
+Sum of the prices	Součet cen
 Sums the column in a row below the last row of the report	Sečte sloupec v řádku pod posledním řádkem sestavy
 Supply and conditions	Napájení a podmínky
 Surge protection	Přepěťová ochrana

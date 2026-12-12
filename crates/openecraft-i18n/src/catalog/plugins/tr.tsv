@@ -164,7 +164,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	İstasyonların iki portunu bir ağ kablosuyla bağlar; bu portlardaki mevcut bağlantılar değiştirilir
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Bir kütüphane öğesini, projenin şu an çözdüğü haliyle veya başka bir standarttan, General dışındaki bir standarda kopyalar
 Copies function texts between the single-line diagram and the schematic where one side is empty	Bir tarafın boş olduğu yerlerde fonksiyon metinlerini tek hat şeması ile şema arasında kopyalar
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Öğeleri sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Öğeleri cihazlarının verileriyle (parçalar, kablolar, klemens blokları, PLC kartları) birlikte sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Öğeleri üzerlerine monte edilmiş öğelerle birlikte bir yüzeyde x / y konumuna, başka bir panoya da kopyalar; cihazlar atlanır (bir cihaz yalnızca bir kez yerleştirilir)
 Copper bar cutting list	Bakır bara kesim listesi
 Core designation	Damar tanımı
@@ -622,7 +622,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Bir telin bir ucunu taşır: bağlı olduğu yerden ayrılır ve karşılaştığı şeye bağlanır; tel dik açılı kalır
 Moves symbols, wires and texts; connected wire ends follow	Sembolleri, telleri ve metinleri taşır; bağlı tel uçları onları izler
 Moves the page before this page of its section (or of the section given)	Sayfayı bölümünün (veya verilen bölümün) bu sayfasının önüne taşır
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	Bölümü üst bölümünün (veya verilen üst bölümün) bu bölümünün önüne taşır; numaralar sırayla devam eder
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Bölümü üst bölümünün (veya verilen üst bölümün) bu bölümünün önüne taşır; bölüm, numarası orada kullanılmıyorsa numarasını korur (yeniden numaralandırma: renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Bir kablo demetinin çivili tahta yerleşimi: ortak düğümden konnektörlere uzunluk, yön, demet çapı ve pinlerle dallar ve çizim ölçeği
 Name (default E1, E2, …)	Ad (varsayılan E1, E2, …)
 Name (default F1, F2, …)	Ad (varsayılan F1, F2, …)

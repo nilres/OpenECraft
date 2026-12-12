@@ -211,11 +211,22 @@ fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
         }
         let t = openecraft_core::report_blocks::scheme_table(&table, form);
         let cols = openecraft_core::forms::report_columns(form, &t);
+        let mut rows: Vec<Vec<String>> = t.rows.iter().map(|r| cols.iter().map(|&c| r.get(c).cloned().unwrap_or_default()).collect()).collect();
+        let mut targets = t.targets.clone();
+        // The total row of the scheme in place of the report's own.
+        let summed = form.map(|f| openecraft_core::report_blocks::form_totals(&table, f)).unwrap_or_default();
+        let total = openecraft_core::report_blocks::total_row(&t, &(0..t.rows.len()).collect::<Vec<_>>(), &cols, &summed);
+        let sum_rows = usize::from(form.is_some() && !t.rows.is_empty() && total.iter().any(|c| !c.is_empty()));
+        if sum_rows > 0 {
+            rows.push(total);
+            targets.push(None);
+        }
         table = openecraft_core::table::Table {
             headers: cols.iter().map(|&c| t.headers[c].clone()).collect(),
             widths: cols.iter().map(|&c| t.widths[c]).collect(),
-            rows: t.rows.iter().map(|r| cols.iter().map(|&c| r.get(c).cloned().unwrap_or_default()).collect()).collect(),
-            targets: t.targets,
+            rows,
+            targets,
+            sum_rows,
             ..Default::default()
         };
     }

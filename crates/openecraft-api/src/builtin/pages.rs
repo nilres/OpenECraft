@@ -93,7 +93,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("description", Kind::Str, tr_const!("Description")),
             optional("parent", Kind::Str, tr_const!("Moves the section into this one (empty = top level)")),
             optional("move", Kind::Str, tr_const!("up or down: swaps place and number with the neighbouring section")),
-            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order")),
+            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)")),
         ],
         run: set_section,
     },
@@ -262,7 +262,7 @@ fn set_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 if parent_of(prj, b) != parent {
                     return Err(tr_fmt!("{} is not in that section", name));
                 }
-                sections::move_section_to(prj, id, parent, Some(b)).map_err(tr)?;
+                sections::place_section(prj, id, parent, Some(b)).map_err(tr)?;
             }
             (Some(p), None) => {
                 let parent = section_id(prj, p)?;
@@ -329,7 +329,15 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let mut v = page_json(pg);
     let symbols = prj.symbol_table();
-    v["symbols"] = pg.symbols.iter().map(|s| symbol_json(&symbols, s)).collect();
+    v["symbols"] = pg
+        .symbols
+        .iter()
+        .map(|s| {
+            let mut v = symbol_json(&symbols, s);
+            v["placed_properties"] = s.props.iter().map(|pp| json!({ "key": pp.key, "dx": pp.offset.x, "dy": pp.offset.y, "size": pp.size, "hidden": pp.text.hidden, "dock_to": pp.position.dock.as_ref().map(|d| d.to.as_str()) })).collect();
+            v
+        })
+        .collect();
     v["wires"] = pg
         .wires
         .iter()
