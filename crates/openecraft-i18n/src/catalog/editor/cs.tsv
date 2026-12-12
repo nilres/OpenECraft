@@ -2080,6 +2080,7 @@ Position: {} %	Poloha: {} %
 Positions are relative to the lower right corner of the symbol.	Polohy se vztahují k pravému dolnímu rohu symbolu.
 Post distance	Vzdálenost sloupků
 Posts	Sloupky
+Potential continues through the poles	Potenciál prochází póly
 Potential {}	Potenciál {}
 Potential: {}	Potenciál: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Výkon a proud spotřebičů sítě (motory, pohony, topení, napájecí zdroje, transformátory), zatížení každého ochranného přístroje, odběr se součinitelem soudobosti a bilance zatížení napájecích zdrojů.
@@ -3003,6 +3004,7 @@ The update failed	Aktualizace se nezdařila
 The vertical wire	Svislý vodič
 The web version is updated on its server.	Webová verze se aktualizuje na svém serveru.
 The wire tool routes around symbols and other wires	Nástroj pro vodiče vede vodiče kolem symbolů a jiných vodičů
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Vodiče za jeho póly (1 do 2, 3 do 4, N do N') přebírají potenciál před nimi, s jeho barvou a průřezem: vodič za jističem je stále L1
 The wires get the free cores of the cable in order (left to right)	Vodiče dostanou postupně (zleva doprava) volné žíly kabelu
 The wires of the connection take these values again	Vodiče spojení znovu převezmou tyto hodnoty
 The year of the room is calculated sky patch by sky patch	Rok místnosti se počítá pole oblohy po poli oblohy

@@ -1301,6 +1301,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	У участка нет года погоды (set_weather)
 The plugin program did not answer within {} s and was stopped	Программа плагина не ответила за {} с и была остановлена
 The plugin program failed: {}	Сбой программы плагина: {}
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The program as Structured Text	Программа в виде структурированного текста
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов

@@ -2081,6 +2081,7 @@ Position: {} %	Położenie: {} %
 Positions are relative to the lower right corner of the symbol.	Pozycje odnoszą się do prawego dolnego rogu symbolu.
 Post distance	Odstęp słupów
 Posts	Słupy
+Potential continues through the poles	Potencjał przechodzi przez bieguny
 Potential {}	Potencjał {}
 Potential: {}	Potencjał: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Moc i prąd odbiorników sieci (silniki, napędy, grzejniki, zasilacze, transformatory), obciążenie każdego urządzenia zabezpieczającego, zapotrzebowanie ze współczynnikiem jednoczesności i bilans obciążenia zasilaczy.
@@ -3004,6 +3005,7 @@ The update failed	Aktualizacja nie powiodła się
 The vertical wire	Przewód pionowy
 The web version is updated on its server.	Wersja internetowa jest aktualizowana na jej serwerze.
 The wire tool routes around symbols and other wires	Narzędzie przewodu prowadzi wokół symboli i innych przewodów
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Przewody za jego biegunami (1 do 2, 3 do 4, N do N') przejmują potencjał sprzed nich, z jego kolorem i przekrojem: przewód za wyłącznikiem nadprądowym nadal jest L1
 The wires get the free cores of the cable in order (left to right)	Przewody otrzymują kolejno (od lewej do prawej) wolne żyły kabla
 The wires of the connection take these values again	Przewody połączenia ponownie przejmują te wartości
 The year of the room is calculated sky patch by sky patch	Rok pomieszczenia jest obliczany pole nieba po polu nieba

@@ -2049,6 +2049,7 @@ Position: {} %	位置: {} %
 Positions are relative to the lower right corner of the symbol.	位置はシンボルの右下隅を基準とします。
 Post distance	杭の間隔
 Posts	杭
+Potential continues through the poles	電位は極を通過する
 Potential {}	電位 {}
 Potential: {}	電位: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	電源系統の負荷 (モーター、ドライブ、ヒーター、電源装置、変圧器) の電力と電流、各保護機器の負荷、分散率を考慮した需要、電源装置の負荷バジェット。
@@ -2959,6 +2960,7 @@ The update failed	更新に失敗しました
 The vertical wire	垂直の配線
 The web version is updated on its server.	Web 版はそのサーバー上で更新されます。
 The wire tool routes around symbols and other wires	電線ツールはシンボルや他の電線を回避してルートを決めます
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	極の後の電線（1 から 2、3 から 4、N から N'）は、その前の電位を色と断面積とともに引き継ぎます：遮断器の後の電線は L1 のままです
 The wires get the free cores of the cable in order (left to right)	電線にはケーブルの空き心線が順番に (左から右へ) 割り当てられます
 The wires of the connection take these values again	接続の電線がこれらの値を再び引き継ぎます
 The year of the room is calculated sky patch by sky patch	部屋の年は天空パッチごとに計算されます

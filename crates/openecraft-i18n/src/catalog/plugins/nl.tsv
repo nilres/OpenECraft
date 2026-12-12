@@ -1301,6 +1301,7 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Het perceel heeft geen weerjaar (set_weather)
 The plugin program did not answer within {} s and was stopped	Het pluginprogramma heeft niet binnen {} s geantwoord en is gestopt
 The plugin program failed: {}	Het pluginprogramma is mislukt: {}
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	De punten van zijn hartlijn in de plattegrond van de ruimte (x, z in mm), van het begin tot de uitgang; zonder: van het midden van de ruimte tot zijn deur
 The program as Structured Text	Het programma als gestructureerde tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in

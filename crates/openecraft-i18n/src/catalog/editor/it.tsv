@@ -2080,6 +2080,7 @@ Position: {} %	Posizione: {} %
 Positions are relative to the lower right corner of the symbol.	Le posizioni si riferiscono all'angolo inferiore destro del simbolo.
 Post distance	Distanza dei pali
 Posts	Pali
+Potential continues through the poles	Il potenziale prosegue attraverso i poli
 Potential {}	Potenziale {}
 Potential: {}	Potenziale: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Potenza e corrente delle utenze della rete (motori, azionamenti, riscaldatori, alimentatori, trasformatori), carico di ogni dispositivo di protezione, fabbisogno con il fattore di contemporaneità e bilancio dei carichi degli alimentatori.
@@ -3003,6 +3004,7 @@ The update failed	L'aggiornamento non è riuscito
 The vertical wire	Il filo verticale
 The web version is updated on its server.	La versione web viene aggiornata sul suo server.
 The wire tool routes around symbols and other wires	Lo strumento conduttore instrada attorno ai simboli e agli altri conduttori
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	I conduttori dopo i suoi poli (da 1 a 2, da 3 a 4, da N a N') prendono il potenziale precedente, con il suo colore e la sua sezione: il conduttore dopo un interruttore automatico resta L1
 The wires get the free cores of the cable in order (left to right)	I conduttori ricevono in ordine (da sinistra a destra) le anime libere del cavo
 The wires of the connection take these values again	I conduttori del collegamento assumono di nuovo questi valori
 The year of the room is calculated sky patch by sky patch	L'anno del locale viene calcolato porzione di cielo per porzione di cielo

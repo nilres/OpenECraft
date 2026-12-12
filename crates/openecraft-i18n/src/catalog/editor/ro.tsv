@@ -2080,6 +2080,7 @@ Position: {} %	Poziție: {} %
 Positions are relative to the lower right corner of the symbol.	Pozițiile sunt relative la colțul din dreapta jos al simbolului.
 Post distance	Distanța stâlpilor
 Posts	Stâlpi
+Potential continues through the poles	Potențialul trece prin poli
 Potential {}	Potențial {}
 Potential: {}	Potențial: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Puterea și curentul consumatorilor rețelei (motoare, acționări, încălzitoare, surse de alimentare, transformatoare), sarcina fiecărui dispozitiv de protecție, necesarul cu factorul de simultaneitate și bilanțul de sarcină al surselor de alimentare.
@@ -3002,6 +3003,7 @@ The update failed	Actualizarea a eșuat
 The vertical wire	Firul vertical
 The web version is updated on its server.	Versiunea web este actualizată pe serverul ei.
 The wire tool routes around symbols and other wires	Instrumentul de conductor ocolește simbolurile și alte conductoare
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Conductoarele de după polii săi (1 la 2, 3 la 4, N la N') preiau potențialul dinaintea lor, cu culoarea și secțiunea lui: conductorul de după un întrerupător automat rămâne L1
 The wires get the free cores of the cable in order (left to right)	Conductoarele primesc pe rând firele libere ale cablului (de la stânga la dreapta)
 The wires of the connection take these values again	Conductoarele conexiunii preiau din nou aceste valori
 The year of the room is calculated sky patch by sky patch	Anul încăperii se calculează porțiune de cer cu porțiune de cer

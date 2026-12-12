@@ -2080,6 +2080,7 @@ Position: {} %	Posição: {} %
 Positions are relative to the lower right corner of the symbol.	As posições são relativas ao canto inferior direito do símbolo.
 Post distance	Distância das estacas
 Posts	Estacas
+Potential continues through the poles	O potencial continua através dos polos
 Potential {}	Potencial {}
 Potential: {}	Potencial: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Potência e corrente das cargas da rede (motores, acionamentos, aquecedores, fontes de alimentação, transformadores), a carga de cada dispositivo de proteção, a demanda com o fator de simultaneidade e o balanço de carga das fontes de alimentação.
@@ -3003,6 +3004,7 @@ The update failed	A atualização falhou
 The vertical wire	O fio vertical
 The web version is updated on its server.	A versão web é atualizada no seu servidor.
 The wire tool routes around symbols and other wires	A ferramenta de fio roteia em torno de símbolos e outros fios
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Os fios após os seus polos (1 a 2, 3 a 4, N a N') recebem o potencial anterior, com a sua cor e seção transversal: o fio após um disjuntor continua sendo L1
 The wires get the free cores of the cable in order (left to right)	Os fios recebem as veias livres do cabo em ordem (da esquerda para a direita)
 The wires of the connection take these values again	Os fios da conexão recebem esses valores novamente
 The year of the room is calculated sky patch by sky patch	O ano da sala é calculado porção de céu por porção de céu
