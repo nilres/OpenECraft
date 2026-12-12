@@ -105,19 +105,15 @@ pub fn builtin() -> Vec<Check> {
     ]
 }
 
-/// Pages whose number another page before them has: with page numbers per section any page of the project, per
-/// designation a page of the same designation (as `structure::name_taken` decides). Cross references to the number
-/// cannot tell the pages apart.
+/// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross
+/// references and the pages a name finds cannot tell them apart. Pages of different designations may share a number.
 fn check_page_numbers(prj: &Project) -> Vec<Issue> {
-    use openecraft_core::model::structure::PageNumbers;
-    let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
-    let mut seen: BTreeSet<(String, &str)> = BTreeSet::new();
+    let mut seen: BTreeSet<String> = BTreeSet::new();
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        let designation = if per { openecraft_core::structure::page_designation(pg) } else { String::new() };
-        let shown = if designation.is_empty() { pg.name.clone() } else { format!("{designation}/{}", pg.name) };
-        if !seen.insert((designation, pg.name.as_str())) {
-            v.push(openecraft_core::issue!(Severity::Error, Some((pi, 0)), "Page {} exists more than once", shown));
+        let full = openecraft_core::structure::page_full_name(pg);
+        if !seen.insert(full.clone()) {
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page name {} is used more than once: cross references are ambiguous", full));
         }
     }
     v
@@ -125,9 +121,10 @@ fn check_page_numbers(prj: &Project) -> Vec<Issue> {
 
 /// Interruption points that run from page to page ([`InterruptionMode::Chain`]) against their direction: one set to
 /// incoming on the first page of its name or to outgoing on the last, and one whose next (or previous) page of the
-/// name has no point that comes in (goes out) there, so that it refers to points of its own direction.
+/// name has no point that comes in (goes out) there, so that it refers to points of its own direction
+/// ([`openecraft_core::index::chain_targets`]).
 fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
-    use openecraft_core::index::outgoing;
+    use openecraft_core::index::chain_targets;
     if prj.xref.interruptions != InterruptionMode::Chain {
         return Vec::new();
     }
@@ -135,35 +132,26 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
     for locs in idx.interruptions.values() {
         let mut all = locs.clone();
         all.sort_by_key(|l| l.order(prj));
-        let mut pages: Vec<usize> = all.iter().map(|l| l.page).collect();
-        pages.dedup();
-        if pages.len() < 2 {
+        let (first, last) = (all[0].page, all[all.len() - 1].page);
+        if first == last {
             continue;
         }
-        for l in &all {
+        for (at, l) in all.iter().enumerate() {
             let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { continue };
             let target = Some((l.page, l.sym_id));
-            let k = pages.iter().position(|p| *p == l.page).unwrap_or_default();
             let set = openecraft_core::references::chain_direction(s);
-            let forward = if k == 0 {
-                if set == Some(false) {
-                    v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to incoming, but no earlier page has a point of its name", s.label));
-                    continue;
-                }
-                true
-            } else if k + 1 == pages.len() {
-                if set == Some(true) {
-                    v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to outgoing, but no later page has a point of its name", s.label));
-                    continue;
-                }
-                false
-            } else {
-                outgoing(prj, l)
-            };
-            let there = if forward { pages[k + 1] } else { pages[k - 1] };
-            if !all.iter().any(|o| o.page == there && outgoing(prj, o) != forward) {
-                let page = &prj.pages[there].name;
-                v.push(if forward {
+            if l.page == first && set == Some(false) {
+                v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to incoming, but no earlier page has a point of its name", s.label));
+                continue;
+            }
+            if l.page == last && set == Some(true) {
+                v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to outgoing, but no later page has a point of its name", s.label));
+                continue;
+            }
+            let (there, other_way) = chain_targets(prj, &all, at);
+            if let Some(t) = there.first().filter(|_| !other_way) {
+                let page = &prj.pages[t.page].name;
+                v.push(if t.page > l.page {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' goes on at page {}, where no point of its name comes in", s.label, page)
                 } else {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' comes from page {}, where no point of its name goes out", s.label, page)

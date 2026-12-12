@@ -250,13 +250,15 @@ Prüfung ausgeblendet. Auf jeder Plattform zeigen die Prüfeinstellungen, solang
 oder nachdem sie abgebrochen wurde, nicht an, ob eine akzeptierte Meldung noch gemeldet wird.
 
 **Seitennummern und Unterbrechungspunkte.** Die Prüfung *Mehrfach vergebene Seitennummern*
-(`page_numbers`) meldet als Fehler eine Seite, deren Nummer eine frühere Seite hat: jede
-Seite, wenn die Nummern je Abschnitt zählen, eine Seite derselben Kennzeichnung, wenn sie je
-Kennzeichnung zählen; Querverweise auf die Nummer können die Seiten nicht unterscheiden. Die
+(`page_numbers`) warnt vor einer Seite, deren vollständigen Namen, Kennzeichnung und Nummer,
+eine frühere Seite hat: Querverweise können die Seiten nicht unterscheiden. Seiten
+verschiedener Kennzeichnungen dürfen eine Nummer teilen (`&EFS/1`, `&EMA/1`). Die
 Prüfung *Richtungen der Unterbrechungspunkte* (`interruption_directions`) warnt, wenn
 Unterbrechungspunkte von Seite zu Seite laufen, vor einem Punkt, der auf der ersten Seite
 seines Namens als eingehend oder auf der letzten als ausgehend gesetzt ist, und vor einem,
-dessen nächste (oder vorige) Seite des Namens keinen Punkt hat, der dort eingeht (ausgeht).
+dessen nächste (oder vorige) Seite des Namens keinen Punkt hat, der dort eingeht (ausgeht);
+die Punkte der ersten Seite gelten als ausgehend und die der letzten als eingehend, wie auch
+immer ihre Pfeile zeigen.
 Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
 *Geräte und Anschlüsse*.
 

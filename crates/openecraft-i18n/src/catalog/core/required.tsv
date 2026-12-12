@@ -1699,7 +1699,6 @@ Page numbers used more than once	Mehrfach vergebene Seitennummern	Numéros de pa
 Page order	Seitenreihenfolge	Ordre des pages	Orden de páginas
 Page property of the property database (by key)	Seiteneigenschaft der Eigenschaftsdatenbank (über den Schlüssel)	Propriété de page de la base de propriétés (par clé)	Propiedad de página de la base de propiedades (por clave)
 Page structure (=A1+CAB1)	Seitenstruktur (=A1+CAB1)	Structure de la page (=A1+CAB1)	Estructura de la página (=A1+CAB1)
-Page {} exists more than once	Seite {} ist mehrfach vorhanden	La page {} existe plusieurs fois	La página {} existe más de una vez
 Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page {} n'a pas de symboles unifilaires	La página {} no tiene símbolos unifilares
 Page {} has two PDM document links, the older one by its name is kept apart	Seite {} hat zwei PDM-Dokumentverknüpfungen, die ältere über ihren Namen wird getrennt aufbewahrt	La page {} a deux liens de document PDM, l'ancien par son nom est conservé à part	La página {} tiene dos vínculos de documento PDM, el antiguo por su nombre se guarda aparte
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada

@@ -27,7 +27,7 @@ fn part_numbers_that_differ_only_in_case_are_reported_once_per_group() {
     let issues = run(&prj);
     let messages: Vec<String> = issues.iter().map(|i| i.message()).collect();
     assert_eq!(issues.len(), 4, "{messages:?}");
-    assert!(!issues.is_empty() && issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_none()));
+    assert!(issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_none()));
     assert!(messages[0].contains("SIE.3RT2015, Sie.3rt2015") && !messages[0].contains("SIE.3RT2015, Sie.3rt2015, SIE"), "{}", messages[0]);
     assert!(messages[1].contains("PX.A-1, px.a-1") && !messages[1].contains("A-2"), "{}", messages[1]);
     assert!(messages[2].contains("Ü.1, ü.1"), "{}", messages[2]);
@@ -685,7 +685,7 @@ fn a_foreign_key_of_a_deleted_object_is_reported() {
 }
 
 #[test]
-fn a_page_number_used_twice_is_an_error_within_its_designation() {
+fn a_page_name_used_twice_is_reported_once_by_its_full_name() {
     use openecraft_core::model::structure::PageNumbers;
     let check = builtin().into_iter().find(|c| c.name == "page_numbers").expect("registered");
     let run = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap();
@@ -694,17 +694,24 @@ fn a_page_number_used_twice_is_an_error_within_its_designation() {
     prj.pages[2].name = prj.pages[1].name.clone();
     let issues = run(&prj);
     assert_eq!(issues.len(), 1, "{issues:?}");
-    assert_eq!((issues[0].severity, issues[0].target), (Severity::Error, Some((2, 0))));
+    assert_eq!((issues[0].severity, issues[0].target), (Severity::Warning, Some((2, 0))));
     assert!(issues[0].message().contains(&prj.pages[1].name), "{}", issues[0].message());
-    // Numbered per designation, pages of different designations may share a number.
-    prj.structures.page_numbers = PageNumbers::PerDesignation;
-    prj.pages[2].designation.insert("document".into(), "EFS".into());
-    prj.pages[1].designation.insert("document".into(), "EMA".into());
-    assert!(run(&prj).is_empty());
-    prj.pages[1].designation.insert("document".into(), "EFS".into());
-    let issues = run(&prj);
-    assert_eq!(issues.len(), 1, "{issues:?}");
-    assert!(issues[0].message().contains("&EFS/"), "{}", issues[0].message());
+    // Pages of different designations may share a number, whichever way the numbers count: cross references show
+    // the designation where it differs.
+    for numbers in [PageNumbers::PerSection, PageNumbers::PerDesignation] {
+        prj.structures.page_numbers = numbers;
+        prj.pages[2].designation.insert("document".into(), "EFS".into());
+        prj.pages[1].designation.insert("document".into(), "EMA".into());
+        assert!(run(&prj).is_empty(), "{numbers:?}");
+        prj.pages[1].designation.insert("document".into(), "EFS".into());
+        let issues = run(&prj);
+        assert_eq!(issues.len(), 1, "{numbers:?}: {issues:?}");
+        assert!(issues[0].message().contains("&EFS/"), "{}", issues[0].message());
+    }
+    // The verification leaves it to the check: one finding, and a project with it still passes.
+    let found = openecraft_core::verify::verify_data(&prj);
+    assert!(found.findings.iter().all(|f| !f.message.contains("used more than once")), "{:?}", found.findings);
+    assert!(found.passed(), "{:?}", found.findings);
 }
 
 /// Pages `1`, `2`, … each with interruption points `24V` set to the directions given (`true` outgoing), from page to
@@ -735,13 +742,22 @@ fn interruption_points_against_their_direction_are_reported_from_page_to_page_on
     let run = |prj: &Project| -> Vec<String> { (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(|i| i.message()).collect() };
     assert!(run(&chain(&[&[true], &[false, true], &[false]])).is_empty());
     let found = run(&chain(&[&[false], &[false]]));
-    assert_eq!(found.len(), 2, "{found:?}");
-    assert!(found[0].contains("set to incoming") && found[1].contains("comes from page 1"), "{found:?}");
+    assert_eq!(found, ["Interruption point '24V' is set to incoming, but no earlier page has a point of its name"]);
     let found = run(&chain(&[&[true], &[true, true], &[false]]));
     assert_eq!(found, ["Interruption point '24V' goes on at page 2, where no point of its name comes in"]);
+    let found = run(&chain(&[&[true], &[false, false], &[false]]));
+    assert_eq!(found, ["Interruption point '24V' comes from page 2, where no point of its name goes out"]);
     let found = run(&chain(&[&[true], &[true]]));
-    assert_eq!(found.len(), 2, "{found:?}");
-    assert!(found[0].contains("goes on at page 2") && found[1].contains("set to outgoing"), "{found:?}");
+    assert_eq!(found, ["Interruption point '24V' is set to outgoing, but no later page has a point of its name"]);
+    // The first page goes on and the last comes in whatever their arrows, also as the page a point refers to: a first
+    // point drawn incoming (its arrow to the left) without a direction set is no conflict for the next page.
+    let mut drawn = chain(&[&[true], &[false, true], &[false]]);
+    let first = &mut drawn.pages[0].symbols[0];
+    first.values.clear();
+    first.rot = 1;
+    let at = openecraft_core::index::Loc { page: 0, sym_id: first.id, pos: first.pos };
+    assert!(!openecraft_core::index::outgoing(&drawn, &at), "drawn incoming");
+    assert!(run(&drawn).is_empty());
     // The directions count only from page to page; on one page the points refer to each other.
     let mut all = chain(&[&[false], &[false]]);
     all.xref.interruptions = InterruptionMode::All;
@@ -750,7 +766,7 @@ fn interruption_points_against_their_direction_are_reported_from_page_to_page_on
     // The issues point at the interruption point.
     let prj = chain(&[&[false], &[false]]);
     let issues = (check.run)(&prj, &Analysis::build(&prj)).unwrap();
-    assert!(issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_some_and(|(p, id)| prj.pages[p].symbols.iter().any(|s| s.id == id))), "{issues:?}");
+    assert!(!issues.is_empty() && issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_some_and(|(p, id)| prj.pages[p].symbols.iter().any(|s| s.id == id))), "{issues:?}");
 }
 
 /// Roadmap F15.7, class 022: a placed symbol whose name resolves to no symbol is an error of the check `devices`.

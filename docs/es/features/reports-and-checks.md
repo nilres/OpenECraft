@@ -233,14 +233,15 @@ comprobación. En todas las plataformas, mientras se ejecuta una comprobación o
 cancelarla, los ajustes de comprobación no indican si un mensaje aceptado se sigue notificando.
 
 **Números de página y puntos de interrupción.** La comprobación *Números de página usados
-más de una vez* (`page_numbers`) notifica como error una página cuyo número tiene una página
-anterior: cualquier página cuando los números cuentan por sección, una página de la misma
-designación cuando cuentan por designación; las referencias cruzadas a ese número no pueden
-distinguir las páginas. La comprobación *Sentidos de los puntos de interrupción*
+más de una vez* (`page_numbers`) avisa de una página cuyo nombre completo, su designación y su
+número, tiene una página anterior: las referencias cruzadas no pueden distinguir las páginas.
+Páginas de designaciones distintas pueden compartir un número (`&EFS/1`, `&EMA/1`). La
+comprobación *Sentidos de los puntos de interrupción*
 (`interruption_directions`) avisa, cuando los puntos de interrupción van de página en página,
 de un punto definido como entrante en la primera página de su nombre o como saliente en la
 última, y de uno cuya página siguiente (o anterior) del nombre no tiene ningún punto que entre
-(salga) allí. Los puntos de interrupción sin contraparte y los símbolos no definidos los
+(salga) allí; los puntos de la primera página cuentan como salientes y los de la última como
+entrantes, sea cual sea su flecha. Los puntos de interrupción sin contraparte y los símbolos no definidos los
 notifica la comprobación *Dispositivos y puntos de conexión*.
 
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, macros 3D,
