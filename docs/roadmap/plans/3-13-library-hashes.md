@@ -393,7 +393,11 @@ with 3.29). A take goes through `storage::library::with_files`: the library kind
 split into their files, the source's envelope put in place (with the project's ID for an item matched by key) and read
 back with `restore` and `join`, of which only the kinds touched are put into a copy of the project; the front end makes
 it one undo step of typed ops (`engine::diff`: the command line's `edit_typed`, the editor's `edit_copy_as` through
-`Workspace::change`). The notes are `history::Synced`, left with `Writer::note_sync` before the edit (the editor
+`Workspace::change`). Every taken item is named in `library_ids`, also by an ID derived from its key, so that the
+front end's `follow_library_ids` keeps the source's ID instead of giving a new key a new one. A row whose key another
+item of the project holds (`held_by`: the source renamed an item to the key of one it removed, or of one the project
+added) is taken by default only when that item's row is, and refused when chosen without it: its file would
+overwrite that item's. The notes are `history::Synced`, left with `Writer::note_sync` before the edit (the editor
 writes its folder within the edit); the copied lines are pending lines of their own, and the take's entry follows the
 source's head too for a decided take (`prev` = [the project's hash, the source's hash]). `take` is a string of
 `<kind>:<key>` names separated by commas (the parameters know no list of texts); an unknown name is refused, and

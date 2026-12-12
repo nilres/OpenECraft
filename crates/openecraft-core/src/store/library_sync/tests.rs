@@ -137,6 +137,9 @@ fn sync_and_save(fs: &Fs, manifest: &Path, prj: &Project, source: &Path, take: &
     let out = sync(&**fs, prj, manifest.parent(), source, false, &take).unwrap();
     let next = match out.taken {
         Some((next, notes)) => {
+            let mut next = next;
+            // The fix-up of the IDs both front ends run after an edit.
+            next.follow_library_ids(prj);
             w.note_sync(notes);
             w.command = "sync_library".into();
             commit(fs, manifest, prj, &next, w);
@@ -313,4 +316,77 @@ fn an_item_matched_by_key_keeps_the_projects_id_and_a_new_item_comes_with_its_ow
     let out = sync(&*fs, &prj, ours_m.parent(), &lib_only, true, &[]).unwrap();
     assert_eq!(row(&out.answer, "user:new").unwrap()["case"], "new");
     assert!(sync(&*fs, &prj, ours_m.parent(), Path::new("/mem/key"), true, &[]).is_err());
+}
+
+#[test]
+fn a_take_never_overwrites_a_kept_item_that_holds_its_key() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let (original, copy) = (PathBuf::from("/mem/held/original/Plant.oecproj"), PathBuf::from("/mem/held/copy/Plant.oecproj"));
+    let (id_a, id_b) = ("0193a4c2-0000-7000-8000-00000000000a", "0193a4c2-0000-7000-8000-00000000000b");
+    let mut prj = demo_project();
+    for key in ["user:a", "user:b"] {
+        prj.symbols.push(UserSymbol { key: key.into(), name: key.into(), ..Default::default() });
+    }
+    let ids = prj.library_ids.entry("symbol".into()).or_default();
+    ids.insert("user:a".into(), id_a.into());
+    ids.insert("user:b".into(), id_b.into());
+    ProjectFolderStore::create_in(&fs, &original, &prj).unwrap();
+    copy_tree(&fs, &memory, original.parent().unwrap(), copy.parent().unwrap());
+    let prj = load(&fs, &original);
+    // The copy removes user:b and renames user:a to user:b.
+    let mut renamed = prj.clone();
+    renamed.symbols.retain(|s| s.key != "user:b");
+    renamed.symbols.iter_mut().find(|s| s.key == "user:a").unwrap().key = "user:b".into();
+    let ids = renamed.library_ids.get_mut("symbol").unwrap();
+    ids.remove("user:a");
+    ids.insert("user:b".into(), id_a.into());
+    let rec = Arc::default();
+    let mut wc = writer(&rec, || 1_000);
+    commit(&fs, &copy, &prj, &renamed, &mut wc);
+    let c_dir = copy.parent().unwrap().to_path_buf();
+
+    let mut wo = writer(&rec, || 2_000);
+    let out = sync(&*fs, &prj, original.parent(), &c_dir, true, &[]).unwrap();
+    let rows = out.answer["items"].as_array().unwrap();
+    let a = rows.iter().find(|r| r["project_id"] == id_a).unwrap();
+    assert_eq!((a["case"].as_str(), a["held_by"].as_str(), a["taken"].as_bool()), (Some("source_newer"), Some(id_b), Some(false)), "{}", out.answer);
+    let b = rows.iter().find(|r| r["project_id"] == id_b).unwrap();
+    assert_eq!((b["case"].as_str(), b["taken"].as_bool()), (Some("removed_in_source"), Some(false)), "{}", out.answer);
+    // A plain sync keeps both: the item removed in the source is not lost through the rename.
+    let (_, kept) = sync_and_save(&fs, &original, &prj, &c_dir, &[], &mut wo);
+    assert_eq!(kept, prj);
+    // Both rows taken: the rename and the removal.
+    let (_, taken) = sync_and_save(&fs, &original, &prj, &c_dir, &["symbol:user:b"], &mut wo);
+    let keys: Vec<(&str, &str)> = taken.symbols.iter().filter(|s| s.key.starts_with("user:")).map(|s| (s.key.as_str(), s.name.as_str())).collect();
+    assert_eq!(keys, vec![("user:b", "user:a")]);
+    assert_eq!(hash(&taken, "user:b").id, id_a);
+
+    // The project added its own user:b (no row of the source's): the rename is refused, not taken.
+    let mut own = prj.clone();
+    own.symbols.retain(|s| s.key != "user:b");
+    own.symbols.push(UserSymbol { key: "user:b".into(), name: "Own".into(), ..Default::default() });
+    own.library_ids.get_mut("symbol").unwrap().insert("user:b".into(), "0193a4c2-0000-7000-8000-0000000000ff".into());
+    let out = sync(&*fs, &own, None, &c_dir, false, &[]).unwrap();
+    assert!(out.taken.is_none(), "{}", out.answer);
+    assert!(sync(&*fs, &own, None, &c_dir, false, &["symbol:user:b".into()]).is_err());
+}
+
+#[test]
+fn a_new_item_with_the_id_derived_from_its_key_keeps_it_through_the_fix_up_of_the_ids() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let (ours_m, lib_m) = (PathBuf::from("/mem/derived/plant/Plant.oecproj"), PathBuf::from("/mem/derived/company/Company.oecproj"));
+    let prj = with_symbol();
+    ProjectFolderStore::create_in(&fs, &ours_m, &prj).unwrap();
+    let mut company = prj.clone();
+    company.symbols.push(UserSymbol { key: "user:new".into(), name: "New".into(), ..Default::default() });
+    ProjectFolderStore::create_in(&fs, &lib_m, &company).unwrap();
+    let prj = load(&fs, &ours_m);
+    let company = load(&fs, &lib_m);
+    assert_eq!(hash(&company, "user:new").id, Project::derived_library_id("symbol", "user:new"));
+    let (mut next, _) = sync(&*fs, &prj, ours_m.parent(), &lib_m, false, &[]).unwrap().taken.unwrap();
+    // What both front ends run after an edit.
+    next.follow_library_ids(&prj);
+    assert_eq!(hash(&next, "user:new").id, hash(&company, "user:new").id);
 }

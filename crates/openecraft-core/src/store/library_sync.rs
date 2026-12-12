@@ -6,7 +6,8 @@
 //! brings back an item the project removed.
 //!
 //! [`plan`] is the rule without files: the case of every item ([`Case`]); only the cases
-//! [`Case::taken_by_default`] are taken without a decision, the others are reported with both
+//! [`Case::taken_by_default`] are taken without a decision ([`Row::by_default`]: unless another item
+//! of the project holds the key and stays), the others are reported with both
 //! dates. [`apply`] gives the project with the items taken (through the library files, as an
 //! open reads them: `storage::library::with_files`) and what the save that writes the take
 //! records ([`history::Synced`]): the source's revisions of each item the project's history
@@ -113,6 +114,13 @@ pub struct Row {
     /// For a case the user decides: the side with the newer date (`source`, `project`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub proposed: Option<&'static str>,
+    /// The project's ID of another item that holds the source's key: the row is taken only
+    /// together with a row that removes or renames that item.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub held_by: Option<String>,
+    /// Taken without a decision: [`Case::taken_by_default`], unless the item that holds its key stays.
+    #[serde(skip)]
+    pub by_default: bool,
 }
 
 impl Row {
@@ -138,11 +146,14 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
     let by_id: BTreeMap<(&str, &str), &Item> = ours.items.iter().map(|i| ((i.kind.as_str(), i.id.as_str()), i)).collect();
     let by_key: BTreeMap<(&str, &str), &Item> = ours.items.iter().map(|i| ((i.kind.as_str(), i.key.as_str()), i)).collect();
     let current: BTreeSet<(&str, &str)> = by_id.keys().copied().collect();
+    // A project item the source holds by its ID is not matched by key with another.
+    let source_ids: BTreeSet<(&str, &str)> = theirs.items.iter().map(|t| (t.kind.as_str(), t.id.as_str())).collect();
     let mut matched = BTreeSet::new();
     let mut rows = Vec::new();
     for t in &theirs.items {
-        let o = by_id.get(&(t.kind.as_str(), t.id.as_str())).or_else(|| by_key.get(&(t.kind.as_str(), t.key.as_str()))).copied();
-        let mut row = Row { kind: t.kind.clone(), key: t.key.clone(), case: Case::New, project_id: None, source_id: Some(t.id.clone()), project_key: None, project_hash: None, source_hash: Some(t.hash.clone()), project_changed: None, source_changed: theirs.changed(t), proposed: None };
+        let o = by_id.get(&(t.kind.as_str(), t.id.as_str())).or_else(|| by_key.get(&(t.kind.as_str(), t.key.as_str())).filter(|o| !source_ids.contains(&(o.kind.as_str(), o.id.as_str())))).copied();
+        let mut row = Row { kind: t.kind.clone(), key: t.key.clone(), case: Case::New, project_id: None, source_id: Some(t.id.clone()), project_key: None, project_hash: None, source_hash: Some(t.hash.clone()), project_changed: None, source_changed: theirs.changed(t), proposed: None, held_by: None, by_default: false };
+        row.held_by = by_key.get(&(t.kind.as_str(), t.key.as_str())).map(|h| h.id.clone()).filter(|h| Some(h) != o.map(|o| &o.id));
         match o {
             Some(o) => {
                 matched.insert((o.kind.as_str(), o.id.as_str()));
@@ -186,8 +197,26 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
         let chain = ours.chain(o);
         let tombstone = theirs.removed(&o.kind).find(|(id, last)| (*id == o.id || last.key == o.key) && last.prev.iter().any(|p| chain.contains(p)));
         if let Some((id, last)) = tombstone {
-            rows.push(Row { kind: o.kind.clone(), key: o.key.clone(), case: Case::RemovedInSource, project_id: Some(o.id.clone()), source_id: Some(id.to_string()), project_key: None, project_hash: Some(o.hash.clone()), source_hash: None, project_changed: ours.changed(o), source_changed: Some(last.time.clone()), proposed: None });
+            rows.push(Row { kind: o.kind.clone(), key: o.key.clone(), case: Case::RemovedInSource, project_id: Some(o.id.clone()), source_id: Some(id.to_string()), project_key: None, project_hash: Some(o.hash.clone()), source_hash: None, project_changed: ours.changed(o), source_changed: Some(last.time.clone()), proposed: None, held_by: None, by_default: false });
         }
+    }
+    // A row whose key another item holds is taken by default only when that item's row is.
+    let mut taken: Vec<bool> = rows.iter().map(|r| r.case.taken_by_default()).collect();
+    loop {
+        let freed: BTreeSet<(String, String)> = rows.iter().zip(&taken).filter(|(_, t)| **t).filter_map(|(r, _)| Some((r.kind.clone(), r.project_id.clone()?))).collect();
+        let mut changed = false;
+        for (r, t) in rows.iter().zip(taken.iter_mut()) {
+            if *t && r.held_by.as_ref().is_some_and(|h| !freed.contains(&(r.kind.clone(), h.clone()))) {
+                *t = false;
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    for (r, t) in rows.iter_mut().zip(taken) {
+        r.by_default = t;
     }
     SyncPlan { rows }
 }
@@ -207,21 +236,26 @@ pub fn apply(prj: &Project, ours: &Side, theirs: &Side, plan: &SyncPlan, chosen:
             source.insert((item.kind, item.key), (rel, content));
         }
     }
+    // The file of an item that holds the key of a taken one would be overwritten: only when it goes too.
+    let freed: BTreeSet<(&str, &str)> = rows.iter().filter_map(|r| Some((r.kind.as_str(), r.project_id.as_deref()?))).collect();
+    if let Some(row) = rows.iter().find(|r| r.case != Case::RemovedInSource && r.held_by.as_deref().is_some_and(|h| !freed.contains(&(r.kind.as_str(), h)))) {
+        return Err(tr_fmt!("{} cannot be taken: another library item of the project has this key and is kept (take that item's row too, or rename it first)", row.name()));
+    }
     let kinds: BTreeSet<String> = rows.iter().map(|r| r.kind.clone()).collect();
-    let next = library::with_files(prj, &kinds, |files| {
+    let mut next = library::with_files(prj, &kinds, |files| {
         let mut own: BTreeMap<(String, String), String> = BTreeMap::new();
         for (rel, content) in files.iter() {
             if let Some(item) = library::item_of_file(rel, content) {
                 own.insert((item.kind, item.id), rel.clone());
             }
         }
+        // Every file taken away before any is written: a removed item's path may be that of a taken one.
         for row in &rows {
             if let Some(rel) = row.project_id.as_ref().and_then(|id| own.get(&(row.kind.clone(), id.clone()))) {
                 files.remove(rel);
             }
-            if row.case == Case::RemovedInSource {
-                continue;
-            }
+        }
+        for row in rows.iter().filter(|r| r.case != Case::RemovedInSource) {
             let (rel, content) = source.get(&(row.kind.clone(), row.key.clone())).ok_or_else(|| tr_fmt!("The source has no file of the library item {}", row.name()))?;
             let content = match &row.project_id {
                 Some(id) if row.source_id.as_ref() != Some(id) => {
@@ -235,6 +269,11 @@ pub fn apply(prj: &Project, ours: &Side, theirs: &Side, plan: &SyncPlan, chosen:
         }
         Ok(())
     })?;
+    // An ID derived from the key is no entry of `library_ids`: named there, the front end's fix-up
+    // of the IDs (`Project::follow_library_ids`) keeps it instead of giving the new key a new one.
+    for row in rows.iter().filter(|r| r.case != Case::RemovedInSource && !Project::ONE_ITEM_KINDS.contains(&r.kind.as_str())) {
+        next.library_ids.entry(row.kind.clone()).or_default().entry(row.key.clone()).or_insert_with(|| row.id().to_string());
+    }
     let notes = rows.iter().map(|row| synced(ours, theirs, row)).collect();
     Ok(Some((next, notes)))
 }
@@ -334,7 +373,7 @@ pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &
     if let Some(unknown) = named.iter().find(|n| !plan.rows.iter().any(|r| r.name() == **n && r.case != Case::Same)) {
         return Err(tr_fmt!("{} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)", unknown));
     }
-    let chosen = |r: &Row| r.case.taken_by_default() || named.contains(r.name().as_str());
+    let chosen = |r: &Row| r.by_default || named.contains(r.name().as_str());
     let taken = if dry_run { None } else { apply(prj, &ours, &theirs, &plan, chosen)? };
     let answer = sync_json(&plan, &source_dir, dry_run, &chosen);
     Ok(Outcome { answer, taken })

@@ -42,6 +42,10 @@ pub fn root_from_env() -> Option<PathBuf> {
 /// Parameters of the tools that name files or folders.
 const PATH_PARAMS: [&str; 12] = ["path", "output", "folder", "database", "target", "template", "macros", "logo", "base", "ours", "theirs", "board"];
 
+/// Parameters that name a file or folder in one tool only, where the name means something else in others
+/// (tool, parameter).
+const TOOL_PATHS: [(&str, &str); 1] = [("sync_library", "source")];
+
 /// Parameters of the tools that name several files, separated by `;`.
 const PATH_LIST_PARAMS: [&str; 1] = ["files"];
 
@@ -62,7 +66,7 @@ fn path_values<'a>(tool: &str, args: &'a Map<String, Value>) -> Vec<(&'a str, &'
         .filter_map(|(name, value)| Some((name.as_str(), value.as_str()?)))
         .flat_map(|(name, value)| {
             let list = PATH_LIST_PARAMS.contains(&name);
-            let values: Vec<&str> = if list { value.split(';').collect() } else if PATH_PARAMS.contains(&name) { vec![value] } else { Vec::new() };
+            let values: Vec<&str> = if list { value.split(';').collect() } else if PATH_PARAMS.contains(&name) || TOOL_PATHS.contains(&(tool, name)) { vec![value] } else { Vec::new() };
             values.into_iter().map(move |v| (name, v.trim()))
         })
         // Built-in templates are names, not files.
