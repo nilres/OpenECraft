@@ -71,7 +71,13 @@ unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edif
 de campo, cableado, mazos, integración, idiomas, elementos de biblioteca, estructura, regiones, propiedades, configurador,
 bloques de informes, gestión del proyecto). Un área lista sus comandos en una tabla
 `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), cuerpos que pasan por un `Ctx`; la línea de comandos y el servidor MCP los
-ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las propias
+ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las herramientas que una interfaz con
+un proyecto abierto ejecuta ella misma, porque necesitan su historial de deshacer, su archivo o el
+equipo (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
+`add_title_block_image`), se definen una sola vez en `openecraft_api::output::HOSTED`, y lo que
+cambian en el proyecto es compartido; el servidor MCP y el asistente de IA del editor las ejecutan en el proyecto
+abierto, cada cambio un paso de deshacer allí, y sus `find_tools` y `describe_tool` nombran las
+herramientas del servidor sin interfaz que deja fuera, con el motivo. Las propias
 comprobaciones del proyecto son entradas del registro de `openecraft_core::checks` (un
 `Check` por área, con un nombre en snake_case), y las clases del registro, los parámetros y
 las tablas se definen en
