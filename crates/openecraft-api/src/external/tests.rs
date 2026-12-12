@@ -727,3 +727,8 @@ fn events_are_sent_with_the_ids_of_what_changed_and_without_the_project() {
     let unknown = External::new(info, Arc::new(|_: &Value| Ok(json!({ "events": ["saved"] }))));
     assert!(Plugins::default().add(&unknown, Origin::External("events".into())).unwrap_err().contains("saved"));
 }
+
+#[test]
+fn hosts_advertise_cross_section_wire_labels() {
+    assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
+}
