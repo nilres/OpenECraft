@@ -1461,6 +1461,49 @@ mod tracked_changes {
         assert_eq!(stats::counts().projects_cloned, 0);
     }
 
+    /// What a one-symbol move made and committed costs the engine on the benchmark project of `pages` pages, after a
+    /// first move has synced the ids of the project just opened.
+    fn own_edit(pages: usize) -> stats::Counts {
+        let mut s = Session::new(openecraft_core::sample::bench_project(pages, 1), None);
+        let sym = s.prj.pages.iter().skip(10).find(|pg| !pg.symbols.is_empty()).unwrap().symbols[0].id;
+        stats::reset();
+        s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, 31.0)]).unwrap();
+        assert!(stats::counts().ids_synced > 0, "the first commit syncs the ids of the project");
+        let op = set_pos(&s, sym, 33.0);
+        stats::reset();
+        s.edit_ops(Origin::Editor, "move", vec![op]).unwrap();
+        stats::counts()
+    }
+
+    #[test]
+    fn an_own_edit_costs_the_same_on_a_project_four_times_as_large() {
+        let (small, large) = (own_edit(60), own_edit(240));
+        assert_eq!(small, large, "the pages and rows compared and copied follow the change, not the project");
+        assert_eq!((small.projects_cloned, small.ids_synced), (0, 0), "{small:?}");
+        assert!(small.pages_compared <= 2, "{small:?}");
+    }
+
+    #[test]
+    fn a_move_syncs_no_ids_but_a_new_tag_and_an_undo_do() {
+        let (mut s, _, _, sym) = large();
+        s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, 31.0)]).unwrap();
+        stats::reset();
+        s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, 32.0)]).unwrap();
+        assert_eq!(stats::counts().ids_synced, 0);
+        // A new tag gives a device: its id is synced in the same step.
+        let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolTag, Value::Text("-K9999".into())).unwrap());
+        stats::reset();
+        s.edit_ops(Origin::Editor, "tag", vec![op]).unwrap();
+        assert!(stats::counts().ids_synced > 0);
+        assert!(s.prj.names.contains_key("-K9999"), "the new device has its id");
+        // After an undo the next move syncs once again.
+        s.undo();
+        stats::reset();
+        s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, 34.0)]).unwrap();
+        assert!(stats::counts().ids_synced > 0);
+        assert!(!s.prj.names.contains_key("-K9999"));
+    }
+
     #[test]
     fn an_idle_frame_copies_and_compares_nothing() {
         let (mut s, plugins, _, _) = large();
@@ -2660,6 +2703,30 @@ fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_th
     assert_eq!(s.analysis.id, 0);
     assert!(!s.issues_current() && s.stale_accepted().is_none(), "the accepted message is not offered for removal");
     drop(queue);
+}
+
+#[test]
+fn report_blocks_that_still_fit_their_rows_cost_no_copy_of_the_project_after_an_edit() {
+    use openecraft_core::engine::stats;
+    use openecraft_core::model::ReportKind;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let at = s.prj.pages.len();
+    openecraft_core::ops::add_page(&mut s.prj.test_edit(), PageKind::Report(ReportKind::DeviceList.into()), at);
+    openecraft_core::report_blocks::continue_page(&mut s.prj.test_edit(), &s.analysis, at, true).unwrap();
+    s.commit(true);
+    s.refresh(&plugins, false);
+    s.commit(true);
+    assert!(s.prj.report_blocks.iter().any(|b| b.auto));
+    let pages = s.prj.pages.len();
+    rename(&mut s, "Renamed");
+    stats::reset();
+    s.refresh(&plugins, false);
+    assert!(s.analysis_current());
+    assert_eq!(stats::counts().projects_cloned, 0, "the blocks fit: nothing to copy");
+    assert_eq!(s.prj.pages.len(), pages);
 }
 
 #[test]

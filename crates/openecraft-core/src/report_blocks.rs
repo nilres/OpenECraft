@@ -710,19 +710,33 @@ pub fn follow(prj: &mut Project, an: &Analysis) -> usize {
     let mut n = 0;
     for i in 0..prj.report_blocks.len() {
         let b = prj.report_blocks[i].clone();
-        if !b.auto || an.report(prj, b.kind).is_none() {
-            continue;
-        }
-        let want = block_pages(prj, an, &b);
-        let mut have: Vec<(Option<String>, usize)> = prj.pages.iter().filter_map(|p| p.report.as_ref()).filter(|r| r.frozen.is_none() && r.block == b.name).map(|r| (r.group.clone(), r.first)).collect();
-        let mut sorted = want.clone();
-        sorted.sort();
-        have.sort();
-        if sorted != have && generate(prj, an, i).is_ok() {
+        if !fits(prj, an, &b) && generate(prj, an, i).is_ok() {
             n += 1;
         }
     }
     n
+}
+
+/// [`follow`] would generate a block again: one that follows the project no longer fits its rows. It only reads the
+/// project, so that a caller copies the project for [`follow`] only when there is something to do.
+pub fn outdated(prj: &Project, an: &Analysis) -> bool {
+    if !prj.report_blocks.iter().any(|b| b.auto) {
+        return false;
+    }
+    tables_first(prj, an, |b| b.auto);
+    prj.report_blocks.iter().any(|b| !fits(prj, an, b))
+}
+
+/// Block `b` needs no new pages: it does not follow the project, its report is not there, or its pages fit its rows.
+fn fits(prj: &Project, an: &Analysis, b: &ReportBlock) -> bool {
+    if !b.auto || an.report(prj, b.kind).is_none() {
+        return true;
+    }
+    let mut want = block_pages(prj, an, b);
+    let mut have: Vec<(Option<String>, usize)> = prj.pages.iter().filter_map(|p| p.report.as_ref()).filter(|r| r.frozen.is_none() && r.block == b.name).map(|r| (r.group.clone(), r.first)).collect();
+    want.sort();
+    have.sort();
+    want == have
 }
 
 /// Makes the tables of the blocks `which` takes before the first block changes the pages: a table is of the

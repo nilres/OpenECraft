@@ -1,7 +1,8 @@
 //! Speed budgets of `docs/architecture.md` ("Benchmarks"): measures opening (also of a project
 //! folder with the open cache), an edit with
 //! the analysis refresh, drawing and switching a page and the full checks on the benchmark projects of
-//! `sample::bench_project` and fails when one is over its budget.
+//! `sample::bench_project` and fails when one is over its budget; before them an own edit on 500 and
+//! 2,000 pages, whose cost follows the change, not the project.
 //!
 //!     cargo bench -p openecraft-analysis --bench speed               # 1,000 pages
 //!     cargo bench -p openecraft-analysis --bench speed -- all        # 1,000 and 5,000 pages
@@ -46,6 +47,7 @@ const EDIT_FRAME_WORKER: Budget = Budget { name: "edit frame, analysis on worker
 const EDIT_FRAME_INLINE: Budget = Budget { name: "edit frame, analysis inline", target_ms: None, limit_ms: [60_000.0, 400_000.0] };
 const SNAPSHOT: Budget = Budget { name: "snapshot (project + queries)", target_ms: Some(10.0), limit_ms: [5_000.0, 50_000.0] };
 const COMMIT: Budget = Budget { name: "commit one edit (tracked)", target_ms: Some(10.0), limit_ms: [1_000.0, 10_000.0] };
+const OWN_EDIT: Budget = Budget { name: "own edit (session commit)", target_ms: Some(10.0), limit_ms: [1_000.0, 1_000.0] };
 const COMMIT_WHOLE: Budget = Budget { name: "commit one edit (whole compare)", target_ms: None, limit_ms: [5_000.0, 50_000.0] };
 const PAGE: Budget = Budget { name: "page to Draw", target_ms: Some(16.0), limit_ms: [100.0, 100.0] };
 const SWITCH: Budget = Budget { name: "switch page (cold)", target_ms: Some(50.0), limit_ms: [250.0, 250.0] };
@@ -151,6 +153,31 @@ fn longest_frame(s: &mut Session, plugins: &Plugins, edits: usize, checks_on_wor
     longest
 }
 
+/// The sizes of [`own_edit_scaling`]: four times the pages.
+const SCALING_SIZES: [usize; 2] = [500, 2000];
+
+/// An own edit as the editor makes it (one symbol moved by a typed op and committed with its fixups by the session,
+/// without the analysis after it) on the benchmark projects of 500 and 2,000 pages: tracked changes (roadmap 1.2) make it
+/// cost about the same on both, where a comparison of the project would cost four times as much on the larger one.
+fn own_edit_scaling() -> bool {
+    let mut ok = true;
+    let mut ms = Vec::new();
+    for pages in SCALING_SIZES {
+        let mut s = Session::new(bench_project(pages, BENCH_SEED), None);
+        let sym = s.prj.pages[10..].iter().find(|pg| !pg.symbols.is_empty()).expect("a page with symbols").symbols[0].id;
+        let mut x = 0.0;
+        let t = median_ms(9, || {
+            x += 2.0;
+            let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolPos, Value::Pos(P { x, y: 7.0 })).expect("symbol"));
+            s.edit_ops(openecraft_core::engine::Origin::default(), "move", vec![op]).expect("op");
+        });
+        ok &= report(pages, 0, &OWN_EDIT, t);
+        ms.push(t);
+    }
+    println!("{}x the pages  own edit {:.2}x the time (1.0: in proportion to the change, {}.0: to the project)", SCALING_SIZES[1] / SCALING_SIZES[0], ms[1] / ms[0].max(1e-6), SCALING_SIZES[1] / SCALING_SIZES[0]);
+    ok
+}
+
 fn main() {
     let arg = std::env::args().skip(1).find(|a| !a.starts_with('-')).unwrap_or_default();
     let sizes: Vec<(usize, usize)> = BENCH_SIZES.iter().copied().enumerate().filter(|(_, n)| arg == "all" || arg.is_empty() && *n == BENCH_SIZES[0] || arg == n.to_string()).collect();
@@ -158,7 +185,7 @@ fn main() {
         eprintln!("unknown size '{arg}': all, {:?}", BENCH_SIZES);
         std::process::exit(2);
     }
-    let mut ok = true;
+    let mut ok = own_edit_scaling();
     for (size, pages) in sizes {
         // The large project takes minutes per run: one run each, the small ones a median.
         let runs = |n: usize| if pages > 2000 { 1 } else { n };
