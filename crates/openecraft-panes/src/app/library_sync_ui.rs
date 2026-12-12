@@ -99,13 +99,19 @@ impl SyncDialog {
         }
         let Some((next, notes)) = self.take(&session.prj)? else { return Ok(0) };
         let n = notes.len();
-        // The notes before the take: the editor writes its folder with the edit.
-        session.writer.note_sync(notes);
+        // The notes before the take: the editor writes its folder with the edit. Not in a folder:
+        // no history, and no notes left for a later save (Save as a folder).
+        let in_folder = self.folder.is_some();
+        if in_folder {
+            session.writer.note_sync(notes);
+        }
         if let Err(e) = super::edit_copy(session, openecraft_api::builtin::library::SYNC.name, |prj| {
             *prj = next;
             Ok(())
         }) {
-            session.writer.note_sync(Vec::new());
+            if in_folder {
+                session.writer.note_sync(Vec::new());
+            }
             return Err(e);
         }
         Ok(n)

@@ -152,3 +152,24 @@ fn a_folder_without_library_is_refused() {
     assert!(SyncDialog::read(openecraft_core::fsys::native(), &o, &dir).is_err());
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_project_outside_a_folder_takes_the_rows_but_leaves_no_notes_for_a_later_save() {
+    let (original, copy, dir) = pair("nofolder");
+    let mut c = open(&copy, || 1_000_000);
+    rename(&mut c, "user:x", "X 2");
+    drop(c);
+    // The project of the original, not in its folder (as opened from a file).
+    let mut o = Session::new(ProjectFolder::open(&original).unwrap().load().unwrap().project, None);
+    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &o, &copy).unwrap();
+    assert!(d.folder.is_none());
+    assert!(d.is_chosen(row(&d, "user:x")));
+    assert_eq!(d.apply(&mut o), Ok(1));
+    assert_eq!(name(&o.prj, "user:x"), Some("X 2".into()));
+    // Nothing left for a Save as a folder to record after an undo.
+    assert!(o.writer.synced().is_empty());
+    o.undo();
+    assert!(o.writer.synced().is_empty());
+    drop(o);
+    let _ = std::fs::remove_dir_all(dir);
+}
