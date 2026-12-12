@@ -3024,11 +3024,13 @@ fn the_first_job_of_a_project_opened_says_so_once() {
 }
 
 /// Ends the session as a kill would: its journal has its lines on the disk, the files wait
-/// for a fold that never comes (no fold on close).
+/// for a fold that never comes (no fold on close), and it no longer hosts the folder: a
+/// program that ends closes its socket and its lock.
 fn kill(mut s: Session) {
     let journal = s.journal.as_mut().unwrap();
     journal.flush().unwrap();
     journal.release_live();
+    s.host = None;
     std::mem::forget(s);
 }
 
@@ -3076,9 +3078,10 @@ fn a_kill_before_the_fold_of_a_replay_replays_the_same_again() {
     let _clock = test_clock(&mut s);
     rename_page(&mut s, 0, "Once");
     kill(s);
-    let s = open_folder_timed(&manifest);
+    let mut s = open_folder_timed(&manifest);
     let first = s.prj.clone();
     // Ended again before the fold of the replay.
+    s.host = None;
     std::mem::forget(s);
     let s = open_folder_timed(&manifest);
     assert!(s.prj.pages == first.pages && s.prj.pages[0].name == "Once");
