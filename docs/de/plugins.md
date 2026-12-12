@@ -257,7 +257,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 Eine Menüband-Schaltfläche von `ribbon` ist Daten: der `command` des Plugins, den sie startet
 (einer, den das Plugin beschreibt, sonst wird das Plugin nicht geladen), ihr `title`
 (Standard: der Name des Befehls) und ihre `group` (Standard: der Name des Plugins). Der Editor
-zeigt die Schaltflächen auf der Registerkarte Plugins des Menübands; `list_plugins` listet sie
+zeigt die Schaltflächen auf der Registerkarte Plugins des Menübands; `plugins` listet sie
 auf. Es folgt keine Anfrage.
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`

@@ -257,7 +257,7 @@ editor más antiguo.
 Un botón de la cinta de opciones de `ribbon` es un dato: el `command` del plugin que inicia (uno
 que el plugin describe; si no, el plugin no se carga), su `title` (por defecto: el nombre del
 comando) y su `group` (por defecto: el nombre del plugin). El editor muestra los botones en la
-pestaña Plugins de la cinta de opciones; `list_plugins` los lista. No sigue ninguna solicitud.
+pestaña Plugins de la cinta de opciones; `plugins` los lista. No sigue ninguna solicitud.
 
 Clases de parámetros: `str`, `int`, `num`, `bool`, `ids` (lista de identificadores de
 elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON). `required` es `true`

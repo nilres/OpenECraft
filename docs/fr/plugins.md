@@ -259,7 +259,7 @@ fonctionnalités à un éditeur plus ancien.
 Un bouton du ruban de `ribbon` est une donnée : la `command` du plugin qu'il lance (une
 commande que le plugin décrit, sinon le plugin n'est pas chargé), son `title` (par défaut : le
 nom de la commande) et son `group` (par défaut : le nom du plugin). L'éditeur montre les
-boutons dans l'onglet Plugins du ruban ; `list_plugins` les liste. Aucune requête ne suit.
+boutons dans l'onglet Plugins du ruban ; `plugins` les liste. Aucune requête ne suit.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON). `required` vaut `true` par défaut.

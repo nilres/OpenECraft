@@ -266,7 +266,7 @@ project; using a separate updated CLI does not give an older editor these featur
 A ribbon button of `ribbon` is data: the `command` of the plugin it starts (one the plugin
 describes, or the plugin is not loaded), its `title` (default: the name of the command) and
 its `group` (default: the name of the plugin). The editor shows the buttons in the Plugins
-tab of the ribbon; `list_plugins` lists them. No request follows.
+tab of the ribbon; `plugins` lists them. No request follows.
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object). `required` defaults to `true`.
