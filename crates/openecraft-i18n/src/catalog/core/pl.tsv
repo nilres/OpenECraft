@@ -119,6 +119,7 @@ Applied directives	Zastosowane dyrektywy
 Approval date	Data zatwierdzenia
 Approvals	Dopuszczenia
 Approved by	Zatwierdził
+Areas filled with a colour of their own are filled in the colour of their line.	Obszary wypełnione własnym kolorem są wypełniane kolorem swojej linii.
 Arms {} and {}	Ramiona {} i {}
 Asset number	Numer inwentarzowy
 Assumed	Przyjęte
@@ -1027,6 +1028,7 @@ Limit switch NC (NFPA)	Wyłącznik krańcowy NC (NFPA)
 Limit switch NO (NFPA)	Wyłącznik krańcowy NO (NFPA)
 Line reactor	Dławik sieciowy
 Linear motor 3-phase	Silnik liniowy 3-fazowy
+Lines of the type {} are drawn dashed.	Linie typu {} są rysowane jako kreskowe.
 Literal braces	Nawiasy klamrowe (dosłownie)
 Litre per minute	Litr na minutę
 Litre per second	Litr na sekundę

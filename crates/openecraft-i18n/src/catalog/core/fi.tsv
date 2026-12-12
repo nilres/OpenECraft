@@ -119,6 +119,7 @@ Applied directives	Sovelletut direktiivit
 Approval date	Hyväksymispäivä
 Approvals	Hyväksynnät
 Approved by	Hyväksynyt
+Areas filled with a colour of their own are filled in the colour of their line.	Omalla värillään täytetyt alueet täytetään viivansa värillä.
 Arms {} and {}	Haarat {} ja {}
 Asset number	Omaisuusnumero
 Assumed	Oletettu
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Rajakytkin avautuva (NFPA)
 Limit switch NO (NFPA)	Rajakytkin sulkeutuva (NFPA)
 Line reactor	Verkkokuristin
 Linear motor 3-phase	Lineaarimoottori, 3-vaiheinen
+Lines of the type {} are drawn dashed.	Tyypin {} viivat piirretään katkoviivoina.
 Literal braces	Aaltosulkeet (kirjaimellisesti)
 Litre per minute	Litra minuutissa
 Litre per second	Litra sekunnissa

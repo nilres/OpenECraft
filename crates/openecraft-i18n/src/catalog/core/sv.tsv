@@ -119,6 +119,7 @@ Applied directives	Tillämpade direktiv
 Approval date	Godkännandedatum
 Approvals	Godkännanden
 Approved by	Godkänd av
+Areas filled with a colour of their own are filled in the colour of their line.	Ytor fyllda med en egen färg fylls med färgen på sin linje.
 Arms {} and {}	Armar {} och {}
 Asset number	Inventarienummer
 Assumed	Antaget
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Gränslägesbrytare brytande (NFPA)
 Limit switch NO (NFPA)	Gränslägesbrytare slutande (NFPA)
 Line reactor	Nätreaktor
 Linear motor 3-phase	Linjärmotor 3-fas
+Lines of the type {} are drawn dashed.	Linjer av typen {} ritas streckade.
 Literal braces	Klammerparenteser (bokstavliga)
 Litre per minute	Liter per minut
 Litre per second	Liter per sekund

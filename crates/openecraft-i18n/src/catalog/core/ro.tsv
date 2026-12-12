@@ -119,6 +119,7 @@ Applied directives	Directive aplicate
 Approval date	Data aprobării
 Approvals	Omologări
 Approved by	Aprobat de
+Areas filled with a colour of their own are filled in the colour of their line.	Zonele umplute cu o culoare proprie sunt umplute cu culoarea liniei lor.
 Arms {} and {}	Brațe {} și {}
 Asset number	Număr de inventar
 Assumed	Presupus
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Limitator de cursă NÎ (NFPA)
 Limit switch NO (NFPA)	Limitator de cursă ND (NFPA)
 Line reactor	Bobină de rețea
 Linear motor 3-phase	Motor liniar trifazat
+Lines of the type {} are drawn dashed.	Liniile de tipul {} sunt desenate întrerupt.
 Literal braces	Acolade literale
 Litre per minute	Litru pe minut
 Litre per second	Litru pe secundă

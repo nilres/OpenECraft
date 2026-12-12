@@ -119,6 +119,7 @@ Applied directives	Применённые директивы
 Approval date	Дата утверждения
 Approvals	Сертификаты соответствия
 Approved by	Утвердил
+Areas filled with a colour of their own are filled in the colour of their line.	Области, залитые собственным цветом, заливаются цветом своей линии.
 Arms {} and {}	Плечи {} и {}
 Asset number	Инвентарный номер
 Assumed	Принято
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Концевой выключатель, размыкаю
 Limit switch NO (NFPA)	Концевой выключатель, замыкающий (NFPA)
 Line reactor	Сетевой дроссель
 Linear motor 3-phase	Линейный двигатель трёхфазный
+Lines of the type {} are drawn dashed.	Линии типа {} рисуются штриховыми.
 Literal braces	Фигурные скобки (буквально)
 Litre per minute	Литр в минуту
 Litre per second	Литр в секунду

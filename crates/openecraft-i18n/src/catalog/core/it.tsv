@@ -119,6 +119,7 @@ Applied directives	Direttive applicate
 Approval date	Data di approvazione
 Approvals	Omologazioni
 Approved by	Approvato da
+Areas filled with a colour of their own are filled in the colour of their line.	Le aree riempite con un colore proprio vengono riempite con il colore della loro linea.
 Arms {} and {}	Bracci {} e {}
 Asset number	Numero cespite
 Assumed	Ipotizzato
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Finecorsa NC (NFPA)
 Limit switch NO (NFPA)	Finecorsa NA (NFPA)
 Line reactor	Reattanza di rete
 Linear motor 3-phase	Motore lineare trifase
+Lines of the type {} are drawn dashed.	Le linee del tipo {} vengono disegnate tratteggiate.
 Literal braces	Parentesi graffe letterali
 Litre per minute	Litro al minuto
 Litre per second	Litro al secondo

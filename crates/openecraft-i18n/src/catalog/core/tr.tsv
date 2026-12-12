@@ -119,6 +119,7 @@ Applied directives	Uygulanan direktifler
 Approval date	Onay tarihi
 Approvals	Tip onayları
 Approved by	Onaylayan
+Areas filled with a colour of their own are filled in the colour of their line.	Kendi rengiyle doldurulmuş alanlar çizgilerinin rengiyle doldurulur.
 Arms {} and {}	Kollar {} ve {}
 Asset number	Demirbaş numarası
 Assumed	Varsayım
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Limit şalteri NK (NFPA)
 Limit switch NO (NFPA)	Limit şalteri NA (NFPA)
 Line reactor	Şebeke reaktörü
 Linear motor 3-phase	Lineer motor 3 fazlı
+Lines of the type {} are drawn dashed.	{} türündeki çizgiler kesikli çizilir.
 Literal braces	Süslü parantezler (değişmez)
 Litre per minute	Dakikada litre
 Litre per second	Saniyede litre

@@ -119,6 +119,7 @@ Applied directives	Alkalmazott irányelvek
 Approval date	Jóváhagyás dátuma
 Approvals	Engedélyek
 Approved by	Jóváhagyta
+Areas filled with a colour of their own are filled in the colour of their line.	A saját színnel kitöltött területek a vonaluk színével lesznek kitöltve.
 Arms {} and {}	Karok {} és {}
 Asset number	Eszköznyilvántartási szám
 Assumed	Feltételezett
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Végálláskapcsoló, nyitóérintkező (NFPA)
 Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
 Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
+Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
 Literal braces	Kapcsos zárójelek (szó szerint)
 Litre per minute	Liter percenként
 Litre per second	Liter másodpercenként

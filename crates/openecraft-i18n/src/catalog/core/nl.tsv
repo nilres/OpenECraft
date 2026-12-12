@@ -119,6 +119,7 @@ Applied directives	Toegepaste richtlijnen
 Approval date	Goedkeuringsdatum
 Approvals	Keuringen
 Approved by	Goedgekeurd door
+Areas filled with a colour of their own are filled in the colour of their line.	Vlakken met een eigen vulkleur worden gevuld in de kleur van hun lijn.
 Arms {} and {}	Armen {} en {}
 Asset number	Assetnummer
 Assumed	Aangenomen
@@ -1017,6 +1018,7 @@ Limit switch NC (NFPA)	Eindschakelaar verbreekcontact (NFPA)
 Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
+Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
 Literal braces	Accolades (letterlijk)
 Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
