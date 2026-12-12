@@ -81,15 +81,21 @@ pub fn words(text: &str) -> Vec<&str> {
     text.split(|c: char| c == ',' || c == ';' || c.is_whitespace()).filter(|w| !w.is_empty()).collect()
 }
 
-/// A wire colour of IEC 60757 (`BK`, also two colours such as `GNYE` or `WH/BU`);
-/// empty stays empty (the default).
-pub fn wire_color(v: &str) -> Result<String, String> {
+/// A wire colour of IEC 60757 or of the project (`BK`, `LBU`, also two colours such as
+/// `GNYE` or `WH/BU`); empty stays empty (the default).
+pub fn wire_color(prj: &Project, v: &str) -> Result<String, String> {
+    use openecraft_core::potentials::{normalize_color, Palette, COLORS};
     let v = v.trim();
-    if v.is_empty() || !openecraft_core::potentials::color_parts(v).is_empty() {
-        Ok(v.to_string())
+    let palette = Palette::of(prj);
+    if v.is_empty() || palette.knows(v) {
+        return Ok(v.to_string());
+    }
+    let iec: Vec<&str> = COLORS.iter().map(|c| c.0).collect();
+    let own: Vec<String> = palette.own().iter().filter(|c| !c.code.is_empty()).map(|c| normalize_color(&c.code)).collect();
+    if own.is_empty() {
+        Err(tr_fmt!("Unknown wire colour {} (IEC 60757: {})", v, iec.join(", ")))
     } else {
-        let codes: Vec<&str> = openecraft_core::potentials::COLORS.iter().map(|c| c.0).collect();
-        Err(tr_fmt!("Unknown wire colour {} (IEC 60757: {})", v, codes.join(", ")))
+        Err(tr_fmt!("Unknown wire colour {} (IEC 60757: {}; project: {})", v, iec.join(", "), own.join(", ")))
     }
 }
 

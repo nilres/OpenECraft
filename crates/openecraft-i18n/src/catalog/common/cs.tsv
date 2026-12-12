@@ -894,6 +894,7 @@ Width and height must be greater than 0	Šířka a výška musí být větší n
 Width in mm	Šířka v mm
 Window	Okno
 Wire	Vodič
+Wire colour code {} is used {} times (wires, potentials, wire default)	Kód barvy vodiče {} je použit {}krát (vodiče, potenciály, výchozí)
 Wire colours	Barvy vodičů
 Wire number	Číslo vodiče
 Wire numbering	Číslování vodičů

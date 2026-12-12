@@ -893,6 +893,7 @@ Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan
 Width in mm	Breedte in mm
 Window	Raam
 Wire	Draad
+Wire colour code {} is used {} times (wires, potentials, wire default)	Draadkleurcode {} wordt {} keer gebruikt (draden, potentialen, standaard)
 Wire colours	Draadkleuren
 Wire number	Draadnummer
 Wire numbering	Draadnummering

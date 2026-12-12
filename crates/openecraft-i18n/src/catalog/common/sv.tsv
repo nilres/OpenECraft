@@ -894,6 +894,7 @@ Width and height must be greater than 0	Bredd och höjd måste vara större än 
 Width in mm	Bredd i mm
 Window	Fönster
 Wire	Ledning
+Wire colour code {} is used {} times (wires, potentials, wire default)	Ledarfärgskoden {} används {} gånger (ledare, potentialer, standard)
 Wire colours	Ledarfärger
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnumrering

@@ -322,6 +322,7 @@ Bend radius in drag chains	Enerji zincirlerinde bükülme yarıçapı
 Bend radius tubes	Bükme yarıçapı tüpler
 Bend radius wires	Bükme yarıçapı teller
 Bends without an emergency luminaire within {} m: {}	{} m içinde acil armatürü olmayan dönemeçler: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757 kodlarının yanında, ör. LBU açık mavi ve DBU koyu mavi; tel renginin girildiği her yerde kabul edilir.
 Between section and page number	Bölüm ile sayfa numarası arasında
 Blinds	Güneşlikler
 Blinds as set	Güneşlikler ayarlandığı gibi
@@ -524,6 +525,7 @@ Collaboration	İş birliği
 Collect texts from the project	Projeden metinleri topla
 Collision classes	Çakışma sınıfları
 Colour / cross-section	Renk / kesit
+Colour codes of the project	Projenin renk kodları
 Colour of the items without their own	Kendi rengi olmayan öğelerin rengi
 Colour the cable ducts by their fill level	Kablo kanallarını doluluk oranına göre renklendir
 Colours	Renkler
@@ -1614,6 +1616,7 @@ New building	Yeni bina
 New cable	Yeni kablo
 New change request	Yeni değişiklik talebi
 New chat	Yeni sohbet
+New colour code	Yeni renk kodu
 New cover sheet	Yeni kapak sayfası
 New devices get the letters of the scheme; the check compares the tags with it	Yeni cihazlar düzenin harflerini alır; kontrol etiketleri onunla karşılaştırır
 New document page…	Yeni belge sayfası…
@@ -3313,6 +3316,7 @@ e.g. CAB1, FIELD	ör. CAB1, FIELD
 e.g. EFS	ör. EFS
 e.g. HALL1, PLANT2	ör. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ör. IEC 61355-1 (DCC)
+e.g. LBU	ör. LBU
 e.g. Motors / Star-delta	ör. Motorlar / Yıldız-üçgen
 e.g. NAME=Pump; POWER={POWER}	ör. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	ör. PRD, UTIL
@@ -3324,6 +3328,7 @@ e.g. corp:Engineering	ör. corp:Mühendislik
 e.g. customer, ERP, PLM	ör. müşteri, ERP, PLM
 e.g. cutout too small, part missing	ör. kesim çok küçük, parça eksik
 e.g. de, fr, it	ör. de, fr, it
+e.g. light blue	ör. açık mavi
 e.g. round(POWER_KW * 2, 1)	ör. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	ör. tel çok kısa, klemens eksik
 empty	boş
@@ -3382,6 +3387,7 @@ the project data (page list, devices, settings)	proje verileri (sayfa listesi, c
 then	ise
 unknown	bilinmiyor
 unsaved	kaydedilmedi
+used {} times	{} kez kullanıldı
 value set…	değer kümesi…
 vertical	dikey
 with bus cables	bus kablolarıyla

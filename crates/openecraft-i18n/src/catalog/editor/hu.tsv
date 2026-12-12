@@ -322,6 +322,7 @@ Bend radius in drag chains	Hajlítási sugár energialáncokban
 Bend radius tubes	Hajlítási sugár, csövek
 Bend radius wires	Hajlítási sugár, vezetékek
 Bends without an emergency luminaire within {} m: {}	Kanyarok biztonsági lámpatest nélkül {} m-en belül: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Az IEC 60757 kódjai mellett, pl. LBU világoskék és DBU sötétkék; mindenhol elfogadottak, ahol érszín adható meg.
 Between section and page number	A szakasz és az oldalszám között
 Blinds	Árnyékolók
 Blinds as set	Árnyékolók a beállítás szerint
@@ -524,6 +525,7 @@ Collaboration	Együttműködés
 Collect texts from the project	Szövegek gyűjtése a projektből
 Collision classes	Ütközési osztályok
 Colour / cross-section	Szín / keresztmetszet
+Colour codes of the project	A projekt színkódjai
 Colour of the items without their own	A saját színnel nem rendelkező elemek színe
 Colour the cable ducts by their fill level	Kábelcsatornák színezése töltöttség szerint
 Colours	Színek
@@ -1614,6 +1616,7 @@ New building	Új épület
 New cable	Új kábel
 New change request	Új módosítási kérelem
 New chat	Új csevegés
+New colour code	Új színkód
 New cover sheet	Új fedlap
 New devices get the letters of the scheme; the check compares the tags with it	Az új készülékek a séma betűit kapják; az ellenőrzés ezzel veti össze az azonosítókat
 New document page…	Új dokumentumoldal…
@@ -3312,6 +3315,7 @@ e.g. CAB1, FIELD	pl. CAB1, FIELD
 e.g. EFS	pl. EFS
 e.g. HALL1, PLANT2	pl. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	pl. IEC 61355-1 (DCC)
+e.g. LBU	pl. LBU
 e.g. Motors / Star-delta	pl. Motorok / Csillag-delta
 e.g. NAME=Pump; POWER={POWER}	pl. NAME=Szivattyú; POWER={POWER}
 e.g. PRD, UTIL	pl. PRD, UTIL
@@ -3323,6 +3327,7 @@ e.g. corp:Engineering	pl. corp:Engineering
 e.g. customer, ERP, PLM	pl. ügyfél, ERP, PLM
 e.g. cutout too small, part missing	pl. túl kicsi kivágás, hiányzó alkatrész
 e.g. de, fr, it	pl. de, fr, it
+e.g. light blue	pl. világoskék
 e.g. round(POWER_KW * 2, 1)	pl. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	pl. túl rövid a vezeték, hiányzik a sorkapocs
 empty	üres
@@ -3381,6 +3386,7 @@ the project data (page list, devices, settings)	a projektadatok (oldallista, ké
 then	akkor
 unknown	ismeretlen
 unsaved	nincs mentve
+used {} times	{} alkalommal használt
 value set…	értékkészlet…
 vertical	függőleges
 with bus cables	buszkábelekkel

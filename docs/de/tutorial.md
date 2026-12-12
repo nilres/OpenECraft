@@ -237,6 +237,11 @@ sich daran ausprobieren.
   DWG, SVG, die Fertigungs-Leitungsliste, Beschriftung (mit Beschriftungsschemata für
   Beschriftungsprogramme), Kabelbaum-KBL und Nagelbrett-Zeichnungen, SPS-Tabellen,
   AutomationML und 3D-Formate. Exporte mit Optionen fragen diese zuerst ab.
+- Jedes Betriebsmittelkennzeichen der Stückliste und der Betriebsmittelliste führt zur
+  Hauptfunktion seines Betriebsmittels: im PDF an ihre Stelle auf der Seite, im Editor
+  mit Strg + Klick oder einem Doppelklick auf das Kennzeichen zu ihrer Seite. Eine Zeile
+  der Betriebsmittelliste, deren Betriebsmittel keine Hauptfunktion hat, führt wie
+  bisher als Ganzes zu seiner Seite.
 - *Datei › Drucken* öffnet alle Seiten oder die aktuelle Seite im Browser mit dessen
   Druckdialog.
 - *Projektdaten › Als PDF in Sprache exportieren* schreibt das PDF in einer der

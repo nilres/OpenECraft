@@ -157,6 +157,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Kod f�
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Kod för en sidaspekt: placera den före denna kod (kodernas ordning är sidornas ordning); standard: sist
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Kollisionsklass: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, en egen klass eller * för valfri
 Colour as #RRGGBB	Färg som #RRGGBB
+Colour code	Färgkod
+Colour code, one to six letters, e.g. LBU	Färgkod, en till sex bokstäver, t.ex. LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	Färg den ritas i, #RRGGBB (krävs för en ny kod)
 Column and row strips	Kolumn- och radlister
 Column mapping {field code: column name}	Kolumnmappning {fältkod: kolumnnamn}
 Column name, e.g. Description	Kolumnnamn, t.ex. Description
@@ -206,6 +209,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Skapar eller ändrar en potentialdefinition; dess ledningar får färgen och tvärsnittet om inget anges på ledningen
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Skapar eller ändrar ett simuleringsscenario: steg som manövrerar apparater, låter tid gå och anger vad som förväntas; projektkontrollen spelar upp scenarierna och rapporterar det de inte förväntade sig
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Skapar eller ändrar en namnruta i projektet (inbyggda kopieras under ett nytt namn)
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Skapar eller ändrar en ledarfärgskod för projektet utöver koderna i IEC 60757, t.ex. LBU ljusblå; godtas överallt där en ledarfärg anges
 Creates or changes a work area: only the pages and devices of its structure are shown	Skapar eller ändrar ett arbetsområde: endast sidorna och apparaterna i dess struktur visas
 Cross reference placed by hand: X offset from the insertion point in mm	Korsreferens placerad manuellt: X-förskjutning från insättningspunkten i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Korsreferens placerad manuellt: Y-förskjutning från insättningspunkten i mm
@@ -253,6 +257,7 @@ Deletes a potential definition	Tar bort en potentialdefinition
 Deletes a region; the devices in it take the structure of the place around	Tar bort ett område; apparaterna i det får omgivningens struktur
 Deletes a simulation scenario	Tar bort ett simuleringsscenario
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Tar bort en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den får standarden
+Deletes a wire colour code of the project that no wire or potential uses	Tar bort en ledarfärgskod för projektet som ingen ledare eller potential använder
 Deletes a work area	Tar bort ett arbetsområde
 Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter och former
 Depth in mm	Djup i mm
@@ -725,6 +730,7 @@ Name of the work area	Arbetsområdets namn
 Name or id; the tag for places	Namn eller ID; beteckningen för placeringar
 Name placed by hand: X offset from the insertion point in mm	Namn placerat manuellt: X-förskjutning från insättningspunkten i mm
 Name placed by hand: Y offset from the insertion point in mm	Namn placerat manuellt: Y-förskjutning från insättningspunkten i mm
+Name, e.g. light blue	Namn, t.ex. ljusblå
 Name, e.g. the location +M1	Namn, t.ex. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Namn, parametrar, formler och sidvillkor för en projektmall
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Namn: vridning i grader moturs (90 läses nerifrån och upp); utan förskjutningar lägger 90 eller 270 på en lodrät punkt texten längs ledaren, en annan vinkel vrider den kring sitt ankare
@@ -775,6 +781,7 @@ No text with id {}	Ingen text med ID {}
 No three wires meet at {} / {} mm: give the direction of the stem	Inga tre ledare möts vid {} / {} mm: ange stammens riktning
 No transformer: set {} first	Ingen transformator: ange {} först
 No wire at {} / {} mm	Ingen ledning vid {} / {} mm
+No wire colour code {} in the project	Ingen ledarfärgskod {} i projektet
 No work area named {}	Inget arbetsområde med namnet {}
 No {} {} is pinned	Ingen {} {} är fäst
 Node name or id	Nodnamn eller ID
@@ -1422,6 +1429,7 @@ Unknown value for per: {} (connection or wire)	Okänt värde för per: {} (conne
 Unknown vertical anchor: {}	Okänd lodrät förankring: {}
 Unknown way of opening: {}	Okänt sätt att öppna: {}
 Unknown wire colour {} (IEC 60757: {})	Okänd ledarfärg {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	Okänd ledarfärg {} (IEC 60757: {}; projekt: {})
 Unknown wire end: {} (from or to)	Okänd ledningsände: {} (from eller to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Rummets användning: en nyckel från list_lighting_uses (office, corridor, living, …); tom: ingen
 Use this scheme for the marking export	Använd det här schemat för märkningsexporten

@@ -157,6 +157,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Kode f
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Kode for et sideaspekt: placér den før denne kode (kodernes rækkefølge er sidernes rækkefølge); standard: til sidst
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Kollisionsklasse: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, en egen klasse eller * for alle
 Colour as #RRGGBB	Farve som #RRGGBB
+Colour code	Farvekode
+Colour code, one to six letters, e.g. LBU	Farvekode, et til seks bogstaver, f.eks. LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	Farve, den tegnes i, #RRGGBB (kræves for en ny kode)
 Column and row strips	Kolonne- og rækkelister
 Column mapping {field code: column name}	Kolonnetilknytning {feltkode: kolonnenavn}
 Column name, e.g. Description	Kolonnenavn, f.eks. Description
@@ -206,6 +209,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Opretter eller ændrer en potentialedefinition; dens ledninger overtager farve og tværsnit, medmindre de er angivet på ledningen
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Opretter eller ændrer et simuleringsscenarie: trin, der betjener enheder, lader tiden gå og angiver, hvad der forventes; projektkontrollen afspiller scenarierne og melder det, de ikke forventede
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Opretter eller ændrer et tegningshoved i projektet (indbyggede kopieres under et nyt navn)
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Opretter eller ændrer en ledningsfarvekode for projektet ud over koderne i IEC 60757, f.eks. LBU lyseblå; accepteres overalt, hvor en ledningsfarve angives
 Creates or changes a work area: only the pages and devices of its structure are shown	Opretter eller ændrer et arbejdsområde: Kun siderne og enhederne i dets struktur vises
 Cross reference placed by hand: X offset from the insertion point in mm	Krydshenvisning placeret manuelt: X-forskydning fra indsætningspunktet i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Krydshenvisning placeret manuelt: Y-forskydning fra indsætningspunktet i mm
@@ -253,6 +257,7 @@ Deletes a potential definition	Sletter en potentialedefinition
 Deletes a region; the devices in it take the structure of the place around	Sletter et område; enhederne i det får omgivelsernes struktur
 Deletes a simulation scenario	Sletter et simuleringsscenarie
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Sletter et tegningshoved i projektet; sider, sideskabeloner, plotrammer og sidetyper, der valgte det, får standarden
+Deletes a wire colour code of the project that no wire or potential uses	Sletter en ledningsfarvekode for projektet, som ingen ledning eller potentiale bruger
 Deletes a work area	Sletter et arbejdsområde
 Deletes symbols, wires, texts and shapes	Sletter symboler, ledninger, tekster og figurer
 Depth in mm	Dybde i mm
@@ -725,6 +730,7 @@ Name of the work area	Arbejdsområdets navn
 Name or id; the tag for places	Navn eller id; betegnelsen for placeringer
 Name placed by hand: X offset from the insertion point in mm	Navn placeret manuelt: X-forskydning fra indsætningspunktet i mm
 Name placed by hand: Y offset from the insertion point in mm	Navn placeret manuelt: Y-forskydning fra indsætningspunktet i mm
+Name, e.g. light blue	Navn, f.eks. lyseblå
 Name, e.g. the location +M1	Navn, f.eks. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Navn, parametre, formler og sidebetingelser for en projektskabelon
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Navn: drejning i grader mod uret (90 læses nedefra og op); uden forskydninger lægger 90 eller 270 på et lodret punkt teksten langs lederen, en anden vinkel drejer den om dens anker
@@ -775,6 +781,7 @@ No text with id {}	Ingen tekst med id {}
 No three wires meet at {} / {} mm: give the direction of the stem	Ingen tre ledere mødes ved {} / {} mm: angiv stammens retning
 No transformer: set {} first	Ingen transformer: angiv først {}
 No wire at {} / {} mm	Ingen ledning ved {} / {} mm
+No wire colour code {} in the project	Ingen ledningsfarvekode {} i projektet
 No work area named {}	Intet arbejdsområde med navnet {}
 No {} {} is pinned	Ingen {} {} er fastgjort
 Node name or id	Knudenavn eller id
@@ -1422,6 +1429,7 @@ Unknown value for per: {} (connection or wire)	Ukendt værdi for per: {} (connec
 Unknown vertical anchor: {}	Ukendt lodret anker: {}
 Unknown way of opening: {}	Ukendt måde at åbne på: {}
 Unknown wire colour {} (IEC 60757: {})	Ukendt ledningsfarve {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	Ukendt ledningsfarve {} (IEC 60757: {}; projekt: {})
 Unknown wire end: {} (from or to)	Ukendt ledningsende: {} (from eller to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Rummets anvendelse: en nøgle fra list_lighting_uses (office, corridor, living, …); tom: ingen
 Use this scheme for the marking export	Brug dette skema til mærkningseksporten

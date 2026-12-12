@@ -894,6 +894,7 @@ Width and height must be greater than 0	Largura e altura devem ser maiores que 0
 Width in mm	Largura em mm
 Window	Janela
 Wire	Fio
+Wire colour code {} is used {} times (wires, potentials, wire default)	O código de cor de fio {} é usado {} vezes (fios, potenciais, padrão)
 Wire colours	Cores dos fios
 Wire number	Número do fio
 Wire numbering	Numeração de fios

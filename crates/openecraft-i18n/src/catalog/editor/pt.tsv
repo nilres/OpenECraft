@@ -322,6 +322,7 @@ Bend radius in drag chains	Raio de curvatura em esteiras porta-cabos
 Bend radius tubes	Raio de curvatura dos tubos
 Bend radius wires	Raio de curvatura dos fios
 Bends without an emergency luminaire within {} m: {}	Curvas sem luminária de emergência a menos de {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Além dos da IEC 60757, ex.: LBU azul-claro e DBU azul-escuro; aceitos onde quer que se indique uma cor de fio.
 Between section and page number	Entre seção e número da página
 Blinds	Persianas
 Blinds as set	Persianas como definido
@@ -524,6 +525,7 @@ Collaboration	Colaboração
 Collect texts from the project	Coletar textos do projeto
 Collision classes	Classes de colisão
 Colour / cross-section	Cor / seção transversal
+Colour codes of the project	Códigos de cor do projeto
 Colour of the items without their own	Cor dos itens sem cor própria
 Colour the cable ducts by their fill level	Colorir as canaletas conforme o grau de ocupação
 Colours	Cores
@@ -1614,6 +1616,7 @@ New building	Novo edifício
 New cable	Novo cabo
 New change request	Nova solicitação de alteração
 New chat	Novo chat
+New colour code	Novo código de cor
 New cover sheet	Nova folha de rosto
 New devices get the letters of the scheme; the check compares the tags with it	Novos dispositivos recebem as letras do esquema; a verificação compara os identificadores com ele
 New document page…	Nova página de documento…
@@ -3313,6 +3316,7 @@ e.g. CAB1, FIELD	ex.: CAB1, FIELD
 e.g. EFS	ex.: EFS
 e.g. HALL1, PLANT2	ex.: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ex.: IEC 61355-1 (DCC)
+e.g. LBU	ex.: LBU
 e.g. Motors / Star-delta	ex.: Motores / Estrela-triângulo
 e.g. NAME=Pump; POWER={POWER}	ex.: NAME=Bomba; POWER={POWER}
 e.g. PRD, UTIL	por exemplo, PRD, UTIL
@@ -3324,6 +3328,7 @@ e.g. corp:Engineering	ex.: corp:Engenharia
 e.g. customer, ERP, PLM	ex.: cliente, ERP, PLM
 e.g. cutout too small, part missing	ex.: recorte pequeno demais, peça ausente
 e.g. de, fr, it	ex.: de, fr, it
+e.g. light blue	ex.: azul-claro
 e.g. round(POWER_KW * 2, 1)	p. ex. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	ex.: fio curto demais, borne ausente
 empty	vazia
@@ -3382,6 +3387,7 @@ the project data (page list, devices, settings)	os dados do projeto (lista de p�
 then	então
 unknown	desconhecido
 unsaved	não salvo
+used {} times	usado {} vezes
 value set…	conjunto de valores…
 vertical	vertical
 with bus cables	com cabos de barramento

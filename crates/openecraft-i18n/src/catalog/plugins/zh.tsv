@@ -154,6 +154,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	页方
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	页方面的代码：放在此代码之前（代码的顺序即页的顺序）；默认：放在末尾
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	碰撞类别：power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory、自有类别或 * 表示任意
 Colour as #RRGGBB	颜色，格式 #RRGGBB
+Colour code	颜色代码
+Colour code, one to six letters, e.g. LBU	颜色代码，1 到 6 个字母，例如 LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	绘制颜色，#RRGGBB（新代码必填）
 Column and row strips	列和行条
 Column mapping {field code: column name}	列映射 {字段代码: 列名}
 Column name, e.g. Description	列名，例如 Description
@@ -203,6 +206,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	创建或更改电位定义；除非在导线上另行设置，其导线将采用该颜色和截面积
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	创建或更改仿真场景：操作设备、等待时间经过并说明预期结果的步骤；项目检查会运行这些场景并报告不符合预期的情况
 Creates or changes a title block of the project (built-in ones are copied under a new name)	创建或修改项目的标题栏（内置标题栏以新名称复制）
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	在 IEC 60757 代码之外创建或更改项目的导线颜色代码，例如 LBU 浅蓝色；凡可填写导线颜色之处均可使用
 Creates or changes a work area: only the pages and devices of its structure are shown	创建或更改工作区：只显示其结构中的页和设备
 Cross reference placed by hand: X offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 X 偏移（mm）
 Cross reference placed by hand: Y offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 Y 偏移（mm）
@@ -250,6 +254,7 @@ Deletes a potential definition	删除电位定义
 Deletes a region; the devices in it take the structure of the place around	删除区域；其中的设备获得周围位置的结构
 Deletes a simulation scenario	删除仿真场景
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	删除项目的标题栏；选择它的页、页模板、图框和页类型改用默认标题栏
+Deletes a wire colour code of the project that no wire or potential uses	删除未被任何导线或电位使用的项目导线颜色代码
 Deletes a work area	删除工作区
 Deletes symbols, wires, texts and shapes	删除符号、导线、文本和形状
 Depth in mm	深度 (mm)
@@ -717,6 +722,7 @@ Name of the work area	工作区名称
 Name or id; the tag for places	名称或 ID；放置则为标识符
 Name placed by hand: X offset from the insertion point in mm	手动放置的名称：相对于插入点的 X 偏移（mm）
 Name placed by hand: Y offset from the insertion point in mm	手动放置的名称：相对于插入点的 Y 偏移（mm）
+Name, e.g. light blue	名称，例如 浅蓝色
 Name, e.g. the location +M1	名称，例如位置 +M1
 Name, parameters, formulas and page conditions of a project template	项目模板的名称、参数、公式和页条件
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	名称：逆时针旋转角度。90 表示自下而上阅读。无偏移时，垂直点上的 90 或 270 使其沿导线放置，其他角度则绕锚点旋转
@@ -767,6 +773,7 @@ No text with id {}	不存在 ID 为 {} 的文本
 No three wires meet at {} / {} mm: give the direction of the stem	在 {} / {} mm 处没有三条连接线相交：请给出主干方向
 No transformer: set {} first	无变压器：请先设置 {}
 No wire at {} / {} mm	{} / {} mm 处没有导线
+No wire colour code {} in the project	项目中没有导线颜色代码 {}
 No work area named {}	没有名为 {} 的工作区
 No {} {} is pinned	没有固定的 {} {}
 Node name or id	节点名称或 ID
@@ -1407,6 +1414,7 @@ Unknown value for per: {} (connection or wire)	per 的未知值：{}（connectio
 Unknown vertical anchor: {}	未知垂直锚点：{}
 Unknown way of opening: {}	未知的开启方式：{}
 Unknown wire colour {} (IEC 60757: {})	未知导线颜色 {}（IEC 60757：{}）
+Unknown wire colour {} (IEC 60757: {}; project: {})	未知导线颜色 {}（IEC 60757：{}；项目：{}）
 Unknown wire end: {} (from or to)	未知的导线端：{}（from 或 to）
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	房间用途：list_lighting_uses 的键（office、corridor、living…）；空：无
 Use this scheme for the marking export	将此方案用于标记导出
