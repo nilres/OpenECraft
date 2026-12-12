@@ -481,7 +481,9 @@ de fils avec toutes ses lignes, renvois compris. Le repère d'une fonction situ�
 côté d'une fonction du même appareil dans la même rangée (comme des parafoudres dessinés
 pôle par pôle) est montré une seule fois, à la première d'entre elles, comme le repère de
 bornier d'une rangée de bornes et le repère de connecteur d'une rangée de broches et de
-douilles. Un bloc de repère placé à la main reste où il est.
+douilles ; de même pour les renvois que la première montre aussi (un contact principal à
+côté d'un contact auxiliaire garde les siens). Un bloc de repère placé à la main reste
+où il est.
 
 Les entrées et sorties API écrivent leur repère de carte et leur adresse dans des champs
 à elles ; leur bloc de repère contient leur texte de fonction et se place, se déplace et

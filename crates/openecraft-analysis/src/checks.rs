@@ -96,7 +96,7 @@ pub fn builtin() -> Vec<Check> {
         entry("translations", tr_const!("Project languages"), |prj, _| check_translations(prj)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
         reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)),
-        reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
+        reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
             check_readability(prj, rd.index(), rd.netlist(), rd.open())
         })
         .local(),
@@ -140,21 +140,27 @@ fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist)
     let mut v: Vec<Issue> = Vec::new();
     for (page_i, page) in prj.pages.iter().enumerate().filter(|(_, pg)| matches!(pg.kind, PageKind::Schematic | PageKind::Overview | PageKind::Graphic)) {
         let d = drawn(prj, idx, nets, open, page_i);
+        let wire = |(owner, symbol): (u64, bool)| page.wires.iter().find(|w| !symbol && w.id == owner);
         // A symbol by its tag (an interruption point by its name), a wire by its number, any
         // other item by the text it draws; one without any by where the text is.
-        let name = |owner: u64, text: Option<usize>, at: P| {
-            let symbol = page.symbols.iter().find(|s| s.id == owner).map(|s| if s.tag.is_empty() { s.label.clone() } else { s.tag.clone() });
-            let number = page.wires.iter().find(|w| w.id == owner).map(|w| w.number.clone());
-            let drawn_text = text.or_else(|| d.texts.iter().position(|t| t.owner == owner)).map(|i| quoted(&d.texts[i].text));
-            symbol.into_iter().chain(number).chain(drawn_text).find(|n| !n.is_empty()).unwrap_or_else(|| openecraft_core::frame::reference(prj, page_i, at))
+        let name = |(owner, symbol): (u64, bool), text: Option<usize>, at: P| {
+            let tag = page.symbols.iter().find(|s| symbol && s.id == owner).map(|s| if s.tag.is_empty() { s.label.clone() } else { s.tag.clone() });
+            let number = wire((owner, symbol)).map(|w| w.number.clone());
+            let drawn_text = text.or_else(|| d.texts.iter().position(|t| (t.owner, t.symbol) == (owner, symbol))).map(|i| quoted(&d.texts[i].text));
+            tag.into_iter().chain(number).chain(drawn_text).find(|n| !n.is_empty()).unwrap_or_else(|| openecraft_core::frame::reference(prj, page_i, at))
         };
         for f in findings(&d) {
-            let (at, t) = (Some((page_i, f.item)), &d.texts[f.text]);
+            let (at, t) = (Some((page_i, f.item.0)), &d.texts[f.text]);
             let this = name(f.item, Some(f.text), t.at);
-            let other = name(f.other, f.other_text, t.at);
+            let place = openecraft_core::frame::reference(prj, page_i, t.at);
             let i = match f.clash {
-                Clash::Text => issue!(Severity::Warning, at, "A text of {} overlaps a text of {}", this, other),
-                Clash::Line | Clash::Symbol => issue!(Severity::Warning, at, "A text of {} lies on {}", this, other),
+                Clash::Text => issue!(Severity::Warning, at, "A text of {} overlaps a text of {}", this, name(f.other, f.other_text, t.at)),
+                Clash::Symbol => issue!(Severity::Warning, at, "A text of {} lies on the symbol {}", this, name(f.other, None, t.at)),
+                Clash::Line => match wire(f.other).map(|w| w.number.as_str()) {
+                    Some("") => issue!(Severity::Warning, at, "A text of {} lies on a wire at {}", this, place),
+                    Some(number) => issue!(Severity::Warning, at, "A text of {} lies on wire {}", this, number),
+                    None => issue!(Severity::Warning, at, "A text of {} lies on a line at {}", this, place),
+                },
             };
             if !v.iter().any(|o| o.target == i.target && o.text == i.text) {
                 v.push(i);

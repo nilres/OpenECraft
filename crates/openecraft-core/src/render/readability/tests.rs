@@ -18,7 +18,7 @@ fn found(prj: &Project) -> Vec<Finding> {
 }
 
 fn clashes(prj: &Project) -> Vec<(Clash, u64, u64)> {
-    found(prj).iter().map(|f| (f.clash, f.item, f.other)).collect()
+    found(prj).iter().map(|f| (f.clash, f.item.0, f.other.0)).collect()
 }
 
 #[test]
@@ -27,7 +27,7 @@ fn texts_of_two_items_that_overlap_are_found_once_and_apart_they_are_not() {
     prj.pages[0].texts = vec![text(1, p(50., 50.), "Feed 24 V"), text(2, p(55., 51.), "Feed 24 V DC")];
     let f = found(&prj);
     assert_eq!(f.len(), 1, "one finding for the pair, not one per text: {f:?}");
-    assert_eq!((f[0].clash, f[0].item, f[0].other), (Clash::Text, 2, 1), "the text drawn later is the one found");
+    assert_eq!((f[0].clash, f[0].item.0, f[0].other.0), (Clash::Text, 2, 1), "the text drawn later is the one found");
     assert!(f[0].other_text.is_some());
     // Below each other with a line of space they are read.
     prj.pages[0].texts[1].pos = p(55., 55.);
@@ -82,8 +82,14 @@ fn the_texts_of_one_item_never_count_against_it() {
     assert!(findings(&d).is_empty());
     d.texts[1].owner = 7;
     d.lines[0].owner = 8;
-    let f: Vec<(Clash, u64, u64)> = findings(&d).iter().map(|f| (f.clash, f.item, f.other)).collect();
+    let f: Vec<(Clash, u64, u64)> = findings(&d).iter().map(|f| (f.clash, f.item.0, f.other.0)).collect();
     assert_eq!(f, [(Clash::Text, 7, 1), (Clash::Symbol, 1, 8), (Clash::Symbol, 7, 8)]);
+    // An item that is no symbol is another item than a symbol of the same id (ids of old files).
+    d.texts[1].owner = 1;
+    d.texts[1].symbol = false;
+    d.lines.clear();
+    let f: Vec<((u64, bool), (u64, bool))> = findings(&d).iter().map(|f| (f.item, f.other)).collect();
+    assert_eq!(f, [((1, false), (1, true))]);
     // A free text in a frame of its own, on lines that nearly touch.
     let mut prj = Project::default();
     prj.pages[0].texts = vec![TextItem { frame: true, ..text(1, p(50., 50.), "First line\nSecond line\nThird line") }];

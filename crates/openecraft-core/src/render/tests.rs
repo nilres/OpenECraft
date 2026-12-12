@@ -839,6 +839,22 @@ fn adjacent_functions_of_one_device_show_their_cross_references_once() {
 }
 
 #[test]
+fn a_main_function_beside_an_auxiliary_one_keeps_its_cross_references() {
+    // -Q1: an auxiliary contact left of its main function, two more contacts on page 2.
+    let mut prj = Project::default();
+    let at = |id, sym: &str, x| SymbolInst { id, sym: sym.into(), pos: p(x, 180.0), tag: "-Q1".into(), ..Default::default() };
+    prj.pages[0].symbols.extend([at(10, "no", 150.0), at(11, "cb1", 160.0)]);
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    prj.pages[1].symbols.extend([at(20, "no", 100.0), at(21, "no", 200.0)]);
+    let an = Analysis::build(&prj);
+    let mut d = Rec::default();
+    draw_page(&mut d, &prj, &an.index, &an, 0, &Opts::default());
+    let refs: Vec<&str> = d.texts.iter().filter(|t| t.1.starts_with("/2")).map(|t| t.1.as_str()).collect();
+    assert!(!refs.is_empty(), "the main function shows the contacts on page 2: {:?}", d.texts);
+}
+
+#[test]
 fn a_tag_block_moves_to_the_side_clear_of_neighbouring_symbols() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(spd(10, 100.0, "-F1", ""));

@@ -219,5 +219,5 @@ a line or the graphics of another symbol. The texts are measured with the widths
 the PDF export, from the baseline to the height of the capitals. The texts and lines of
 one item never count against each other: a symbol draws its connection point
 designations at its pins and its texts inside it by design. The message names the
-item (its tag or its text) and the symbol or text it runs into; a click selects the
-item.
+item (its tag or its text) and what it runs into: a text, a symbol, a wire by its
+number, or a line by where it is; a click selects the item.

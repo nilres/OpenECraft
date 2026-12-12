@@ -207,12 +207,13 @@ pub enum Clash {
     Symbol,
 }
 
-/// A text of `item` that runs into `other`; one per pair of items and kind of clash.
+/// A text of `item` that runs into `other`; one per pair of items and kind of clash. An item
+/// is its id with whether it is a placed symbol, as [`DrawnText`] has them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Finding {
     pub clash: Clash,
-    pub item: u64,
-    pub other: u64,
+    pub item: (u64, bool),
+    pub other: (u64, bool),
     /// The text of `item` (index into [`Drawn::texts`]).
     pub text: usize,
     /// The text of `other` it overlaps ([`Clash::Text`]).
@@ -248,8 +249,9 @@ pub fn findings(drawn: &Drawn) -> Vec<Finding> {
     for (j, b) in texts.iter().enumerate() {
         for i in near(b.bounds()).into_iter().take_while(|i| *i < j) {
             let a = &texts[i];
-            if a.owner != b.owner && b.overlaps(a) && seen.insert((Clash::Text as u8, b.owner.min(a.owner), b.owner.max(a.owner))) {
-                found.push(Finding { clash: Clash::Text, item: b.owner, other: a.owner, text: j, other_text: Some(i) });
+            let (ka, kb) = ((a.owner, a.symbol), (b.owner, b.symbol));
+            if ka != kb && b.overlaps(a) && seen.insert((Clash::Text as u8, ka.min(kb), ka.max(kb))) {
+                found.push(Finding { clash: Clash::Text, item: kb, other: ka, text: j, other_text: Some(i) });
             }
         }
     }
@@ -257,8 +259,9 @@ pub fn findings(drawn: &Drawn) -> Vec<Finding> {
         let clash = if l.symbol { Clash::Symbol } else { Clash::Line };
         for i in near(R::from_points(l.a, l.b)) {
             let t = &texts[i];
-            if t.owner != l.owner && t.crossed_by(l.a, l.b) && seen.insert((clash as u8, t.owner, l.owner)) {
-                found.push(Finding { clash, item: t.owner, other: l.owner, text: i, other_text: None });
+            let (kt, kl) = ((t.owner, t.symbol), (l.owner, l.symbol));
+            if kt != kl && t.crossed_by(l.a, l.b) && seen.insert((clash as u8, kt, kl)) {
+                found.push(Finding { clash, item: kt, other: kl, text: i, other_text: None });
             }
         }
     }

@@ -477,8 +477,10 @@ sus líneas, incluidas las referencias cruzadas. El identificador de
 una función situada justo al lado de otra del mismo dispositivo en la misma fila (como
 los descargadores de sobretensiones dibujados polo a polo) se muestra una vez, en la
 primera de ellas, como el identificador de regleta de una fila de bornes y el
-identificador de conector de una fila de clavijas y casquillos. Un bloque de
-identificador colocado a mano se queda donde está.
+identificador de conector de una fila de clavijas y casquillos; lo mismo las
+referencias cruzadas que la primera también muestra (un contacto principal junto a un
+contacto auxiliar conserva las suyas). Un bloque de identificador colocado a mano se
+queda donde está.
 
 Las entradas y salidas del PLC escriben el identificador de su tarjeta y su dirección en
 campos propios; su bloque de identificador contiene su texto de función y se coloca, se

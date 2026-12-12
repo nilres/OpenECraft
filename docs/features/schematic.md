@@ -425,8 +425,9 @@ other side, above or below, whichever is first clear of symbols and wires with a
 lines, the cross references included. The tag of
 a function right beside one of the same device in the same row (such as surge
 arresters drawn pole by pole) is shown once, at the first of them, like the strip tag
-of a row of terminals and the plug tag of a row of plug pins and sockets. A tag block
-placed by hand stays where it is.
+of a row of terminals and the plug tag of a row of plug pins and sockets; so are the
+cross references the first one shows too (a main contact beside an auxiliary contact
+keeps its own). A tag block placed by hand stays where it is.
 
 PLC inputs and outputs write their card tag and their address in fields of their own;
 their tag block holds their function text and is placed, dragged and set in *Property

@@ -248,5 +248,5 @@ símbolo. Los textos se miden con los anchos de la exportación PDF, de la líne
 altura de las mayúsculas. Los textos y las líneas de un mismo elemento nunca cuentan
 unos contra otros: un símbolo dibuja las designaciones de sus puntos de conexión junto a
 sus conexiones y sus textos dentro de él a propósito. El mensaje nombra el elemento (su
-identificador o su texto) y el símbolo o el texto con el que choca; un clic selecciona
-el elemento.
+identificador o su texto) y aquello con lo que choca: un texto, un símbolo, un cable
+por su número o una línea por su posición; un clic selecciona el elemento.

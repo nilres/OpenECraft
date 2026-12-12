@@ -483,7 +483,9 @@ einer Funktion direkt neben einer desselben Betriebsmittels in derselben Zeile (
 Überspannungsableiter, die Pol für Pol gezeichnet sind) wird einmal gezeigt, an der
 ersten von ihnen, wie das Leistenkennzeichen
 einer Reihe von Klemmen und das Steckerkennzeichen einer Reihe von Steckerstiften und
--buchsen. Ein von Hand platzierter Kennzeichenblock bleibt, wo er ist.
+-buchsen; ebenso die Querverweise, die die erste auch zeigt (ein Hauptkontakt neben
+einem Hilfskontakt behält seine eigenen). Ein von Hand platzierter Kennzeichenblock
+bleibt, wo er ist.
 
 SPS-Ein- und -Ausgänge schreiben ihr Kartenkennzeichen und ihre Adresse in eigene
 Felder; ihr Kennzeichenblock enthält ihren Funktionstext und wird wie der der anderen

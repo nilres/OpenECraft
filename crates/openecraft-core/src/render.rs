@@ -1473,11 +1473,11 @@ fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
 ///
 /// The tag of a function right beside one before it of the same device (same row
 /// and turn) is left out where it would run into that function, so that it is shown
-/// once at the first of them, like the strip tag of a row of terminals; so are its
-/// cross references. A block that
-/// runs into another symbol or a tag field of its own on its usual side goes on the
-/// first other side that is clear of them and of wires, else it stays. Blocks placed
-/// by hand stay where they are.
+/// once at the first of them, like the strip tag of a row of terminals; so are the
+/// cross references that function shows too. A block that runs into another symbol
+/// or a tag field of its own on its usual side goes on the first other side that is
+/// clear of them and of wires, else it stays. Blocks placed by hand stay where they
+/// are.
 fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
     let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { s.function_text.lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
     lines.extend(block_references(prj, idx, page_i, def, s).into_iter().map(|(text, page)| TagLine { text, size: 2.0, reference: true, page, field: None }));
@@ -1496,13 +1496,15 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
         lines.insert(0, tag);
         let r = place(&lines, usual);
         let is_terminal = |d: &SymbolDef| matches!(d.func, Func::Terminal);
-        let repeats = s.rot.is_multiple_of(2)
-            && !is_terminal(def)
-            && near.iter().any(|(o, od, ob)| o.tag == s.tag && o.rot == s.rot && (o.pos.y - s.pos.y).abs() < 0.1 && o.pos.x < s.pos.x && od.show_tag && !is_terminal(od) && r.overlaps(ob));
-        if repeats {
-            // Its cross references too: the first function shows the same.
+        let before = (s.rot.is_multiple_of(2) && !is_terminal(def))
+            .then(|| near.iter().find(|(o, od, ob)| o.tag == s.tag && o.rot == s.rot && (o.pos.y - s.pos.y).abs() < 0.1 && o.pos.x < s.pos.x && od.show_tag && !is_terminal(od) && r.overlaps(ob)))
+            .flatten();
+        if let Some((o, od, _)) = before {
             lines.remove(0);
-            lines.retain(|l| !l.reference);
+            // The cross references that function shows too; another kind of function
+            // (a main contact beside an auxiliary one) keeps its own.
+            let shown = block_references(prj, idx, page_i, od, o);
+            lines.retain(|l| !l.reference || !shown.iter().any(|(t, _)| *t == l.text));
         }
     }
     let fields = tag_field_boxes(def, s);

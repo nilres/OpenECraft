@@ -265,5 +265,6 @@ eines anderen Symbols liegt. Die Texte werden mit den Breiten des PDF-Exports ge
 von der Grundlinie bis zur Höhe der Großbuchstaben. Texte und Linien eines Elements
 zählen nie gegeneinander: Ein Symbol zeichnet seine Anschlussbezeichnungen an seinen
 Anschlüssen und seine Texte in sich mit Absicht. Die Meldung nennt das Element (sein
-Kennzeichen oder seinen Text) und das Symbol oder den Text, auf den es trifft; ein Klick
-wählt das Element aus.
+Kennzeichen oder seinen Text) und worauf es trifft: einen Text, ein Symbol, eine
+Verbindung mit ihrer Nummer oder eine Linie mit ihrer Lage; ein Klick wählt das Element
+aus.

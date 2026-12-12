@@ -231,9 +231,9 @@ pub(super) fn link(g: &mut Pg, x: f32, y: f32, name: &str) {
             w.core_offset = Some(p(-2.4 - 1.6 * w.core.chars().count() as f32, 0.0));
         }
     }
-    g.sym("intr", x, y, rot, "", name, "");
-    if let Some(s) = g.prj.pages[g.page].symbols.last_mut() {
-        s.text_along = rot == 0;
+    let point = g.sym("intr", x, y, rot, "", name, "");
+    if rot == 0 {
+        point.along();
     }
 }
 

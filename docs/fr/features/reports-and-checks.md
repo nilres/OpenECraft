@@ -247,5 +247,5 @@ d'un autre symbole. Les textes sont mesurés avec les largeurs de l'export PDF, 
 ligne de base à la hauteur des majuscules. Les textes et les lignes d'un même élément ne
 comptent jamais les uns contre les autres : un symbole dessine les désignations de ses
 points de connexion à ses connexions et ses textes en lui-même à dessein. Le message
-nomme l'élément (son repère ou son texte) et le symbole ou le texte qu'il rencontre ; un
-clic sélectionne l'élément.
+nomme l'élément (son repère ou son texte) et ce qu'il rencontre : un texte, un symbole,
+un fil par son numéro ou une ligne par son emplacement ; un clic sélectionne l'élément.
