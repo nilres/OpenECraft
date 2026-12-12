@@ -4,6 +4,7 @@
 //! hidden id, and sets the other fields of the project; [`diff`] finds the ops between two
 //! states. `Ctx` is what a command works on: its methods make typed ops.
 
+pub mod cow;
 pub mod ctx;
 pub mod journal;
 pub mod log;
@@ -17,6 +18,7 @@ use std::collections::BTreeMap;
 
 use crate::model::Project;
 
+pub use cow::CopyOnWrite;
 pub use ctx::{diff, diff_pages, project_ops, Ctx};
 pub use tables::table_ops;
 pub use object::{copy_objects, find, id_count, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};

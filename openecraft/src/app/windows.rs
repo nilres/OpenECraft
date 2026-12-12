@@ -468,9 +468,12 @@ impl App {
 
     /// The part selection and the small dialogs of the tools (they stay windows).
     pub(super) fn parts_management_and_part_selection_window(&mut self, ctx: &egui::Context) {
-        if let Some((tag, number)) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
-            if let Err(e) = assign_part(&mut self.session, &self.parts_db, &tag, &number) {
-                self.notify_error(ctx, e);
+        // Closed, the selection draws nothing; open, it only reads the project and the chosen part is a step.
+        if self.parts_ui.selector_open() {
+            if let Some((tag, number)) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
+                if let Err(e) = assign_part(&mut self.session, &self.parts_db, &tag, &number) {
+                    self.notify_error(ctx, e);
+                }
             }
         }
         self.rename_device_window(ctx);

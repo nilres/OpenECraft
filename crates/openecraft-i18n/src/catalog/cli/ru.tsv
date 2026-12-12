@@ -307,7 +307,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Заменяемый текст
 Text to search for	Искомый текст
 The catalog needs a name	Для каталога требуется имя
-The change could not be made an undo step and was not made	Изменение не удалось сделать шагом отмены, и оно не выполнено
 The open project has unsaved changes: save it first or pass discard	В открытом проекте есть несохранённые изменения: сначала сохраните его или укажите discard
 The part number must not be empty	Номер изделия не может быть пустым
 The parts server has no form library yet	На сервере изделий ещё нет библиотеки форм

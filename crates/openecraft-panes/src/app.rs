@@ -438,24 +438,24 @@ pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
 }
 
 /// A copy of the project for the views that write through `&mut Project` (panel layout, parts management), kept while
-/// the project's stamp (`Prj::stamp`) stays: it is cloned again only when the project changed.
+/// the project's generation (`Prj::generation`) stays: it is cloned again only when the project changed.
 /// A view that may edit in this frame makes what it changed on the copy an open edit ([`open_changes`]); the others
-/// compare nothing. The stamp is exact, so a copy is never compared once the project changed: no old data is written.
+/// compare nothing. The generation is exact, so a copy is never compared once the project changed: no old data is written.
 #[derive(Default)]
 pub struct ViewCopy {
-    /// The stamp of the project the copy is.
-    stamp: Option<u64>,
+    /// The generation of the project the copy is.
+    generation: Option<u64>,
     prj: Project,
 }
 
 impl ViewCopy {
     /// The copy to draw on, the project as it is now.
     pub fn get(&mut self, session: &Session) -> &mut Project {
-        let stamp = session.prj.stamp();
-        if self.stamp != Some(stamp) {
+        let generation = session.prj.generation();
+        if self.generation != Some(generation) {
             openecraft_core::engine::stats::cloned_project();
             self.prj = Project::clone(&session.prj);
-            self.stamp = Some(stamp);
+            self.generation = Some(generation);
         }
         &mut self.prj
     }
@@ -463,11 +463,11 @@ impl ViewCopy {
     /// After drawing on [`ViewCopy::get`]: what the view changed, when it `may_edit`, as an open edit. The copy is then
     /// the project again; a refused edit changes nothing and the next frame takes a fresh copy.
     pub fn finish(&mut self, session: &mut Session, may_edit: bool) -> Result<(), String> {
-        if !may_edit || self.stamp != Some(session.prj.stamp()) {
+        if !may_edit || self.generation != Some(session.prj.generation()) {
             return Ok(());
         }
         let done = open_changes(session, &self.prj);
-        self.stamp = done.is_ok().then(|| session.prj.stamp());
+        self.generation = done.is_ok().then(|| session.prj.generation());
         done
     }
 }

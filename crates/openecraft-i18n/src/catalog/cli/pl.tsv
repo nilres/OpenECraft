@@ -307,7 +307,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Tekst do zamiany
 Text to search for	Tekst do wyszukania
 The catalog needs a name	Katalog wymaga nazwy
-The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
 The open project has unsaved changes: save it first or pass discard	Otwarty projekt ma niezapisane zmiany: najpierw go zapisz lub podaj discard
 The part number must not be empty	Numer artykułu nie może być pusty
 The parts server has no form library yet	Serwer części nie ma jeszcze biblioteki formularzy

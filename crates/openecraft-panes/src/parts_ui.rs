@@ -463,6 +463,11 @@ impl PartsUi {
         actions
     }
 
+    /// Whether the part selection of [`PartsUi::selector`] is open: closed, it draws and changes nothing.
+    pub fn selector_open(&self) -> bool {
+        self.select.is_some()
+    }
+
     /// Part selection dialog for a device. Gives the device's tag and the part chosen to add to it.
     pub fn selector(&mut self, ctx: &egui::Context, db: &PartsDb, prj: &Project) -> Option<(String, String)> {
         let req = self.select.as_ref()?;

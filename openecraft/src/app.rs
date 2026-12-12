@@ -124,6 +124,8 @@ pub struct App {
     /// project (`replace_project`).
     opened: Option<openecraft_core::store::split_folder::Tracked>,
     editor: Editor,
+    /// The copy of the project a drag on the page writes, kept between its frames.
+    page_copy: crate::session::HeldCopy,
     io: FileIo,
     /// Arrangement of the panes of the current workspace.
     dock: egui_tiles::Tree<Pane>,
@@ -299,6 +301,12 @@ pub struct App {
     /// Wire numbering: also renumber / remove manually set numbers.
     numbering_overwrite: bool,
     page_props: Option<usize>,
+    /// The pages marked in the page list with the current one.
+    page_marks: navigator::PageMarks,
+    /// The pages of the page list in the order of its rows, as last drawn (Shift+click).
+    page_rows_shown: std::cell::RefCell<Vec<usize>>,
+    /// The pages copied in the page list (Ctrl+C there).
+    page_clip: Option<transfer_ui::PageClip>,
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
@@ -571,6 +579,7 @@ impl App {
                 editor.gestures = gestures;
                 editor
             },
+            page_copy: Default::default(),
             io: FileIo::default(),
             dock,
             docks,
@@ -681,6 +690,9 @@ impl App {
             wizard_ui: Default::default(),
             numbering_overwrite: false,
             page_props: None,
+            page_marks: Default::default(),
+            page_rows_shown: Default::default(),
+            page_clip: None,
             section_props: None,
             message: None,
             messages: Vec::new(),

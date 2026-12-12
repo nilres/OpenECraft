@@ -348,7 +348,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Zu ersetzender Text	Texte à remplacer	Texto a reemplazar
 Text to search for	Zu suchender Text	Texte à rechercher	Texto a buscar
 The catalog needs a name	Der Katalog braucht einen Namen	Le catalogue doit avoir un nom	El catálogo necesita un nombre
-The change could not be made an undo step and was not made	Die Änderung konnte nicht als Schritt zum Rückgängigmachen aufgezeichnet werden und wurde nicht ausgeführt	La modification n'a pas pu devenir une étape d'annulation et n'a pas été faite	El cambio no pudo convertirse en un paso para deshacer y no se hizo
 The file has {} pages	Die Datei hat {} Seiten	Le fichier a {} pages	El archivo tiene {} páginas
 The folder has no EPLAN window macros	Der Ordner enthält keine EPLAN-Fenstermakros	Le dossier ne contient aucune macro de fenêtre EPLAN	La carpeta no contiene macros de ventana EPLAN
 The open project has unsaved changes: save it first or pass discard	Das offene Projekt hat ungespeicherte Änderungen: zuerst speichern oder discard angeben	Le projet ouvert a des modifications non enregistrées : enregistrez-le d'abord ou indiquez discard	El proyecto abierto tiene cambios sin guardar: guárdelo primero o indique discard

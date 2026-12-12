@@ -170,6 +170,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_model_view,
     },
     CtxSpec {
+        name: "duplicate_pages",
+        help: tr_const!("Copies pages within the project: the copies get free page names and their devices, strips, plugs and cables new tags, so that their cross references stay among the copies"),
+        params: &[
+            param("pages", Kind::Str, tr_const!("The pages to copy (names separated by commas)")),
+            optional("after", Kind::Str, tr_const!("Inserts the copies after this page (default: after the last of the pages copied)")),
+        ],
+        run: duplicate_pages,
+    },
+    CtxSpec {
         name: "delete_page",
         help: tr_const!("Deletes a page"),
         params: &[PAGE],
@@ -753,6 +762,17 @@ fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         out["note"] = json!(tr_fmt!("Released pages keep their names: {}", kept.join(", ")));
     }
     Ok(out)
+}
+
+fn duplicate_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let pages = crate::builtin::devices::page_list(prj, a.str("pages"))?;
+    let at = a.str("after").map(str::trim).filter(|s| !s.is_empty()).map(|after| page_index(prj, after).map(|i| i + 1)).transpose()?;
+    let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages(p, &pages, at))?;
+    let prj = ctx.project();
+    let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(structure::page_full_name).collect();
+    let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
+    Ok(json!({ "pages": names, "renamed": renamed }))
 }
 
 fn delete_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

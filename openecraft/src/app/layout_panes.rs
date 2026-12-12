@@ -106,7 +106,7 @@ impl App {
 
     /// After the panes: the requests of the panel layout and the assistants.
     pub(super) fn layout_requests(&mut self, ctx: &egui::Context, idx: &Index) {
-        // Closed, the dialogs change nothing: no copy of the project.
+        // Closed, the dialogs change nothing: no copy of the project (a drag on the page keeps its copy).
         if self.panel_ui.dialog_open() {
             self.layout_view(ctx, None, |v, prj, _, db| v.dialogs(ctx, prj, db));
         }
