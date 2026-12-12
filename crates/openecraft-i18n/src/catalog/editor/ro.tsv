@@ -737,6 +737,7 @@ Digits	Cifre
 Dimension	Cotă
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Piesă T direcționată: unde se întâlnesc trei fire, indică aparatul de la care pornesc cele două fire ale conexiunii și ordinea țintelor lor
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Încrucișare direcționată: leagă cele două fire care se încrucișează acolo; fiecare capăt al liniei sale este cablat întâi drept înainte, apoi transversal
+Direction in a chain	Direcția în lanț
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Direcția nordului rețelei, în sens antiorar văzut de sus, de la spatele instalației (-z)
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Direcția spre care sunt orientate modulele, în sens antiorar văzut de sus (0: spre față)
 Discard draft	Renunțare la ciornă
@@ -1024,6 +1025,7 @@ From a region that contains it	Dintr-o regiune care îl conține
 From a template file…	Dintr-un fișier șablon…
 From row to row; 0: free of shade in winter	De la rând la rând; 0: fără umbrire iarna
 From the 3D routing	Din traseul 3D
+From the arrow	După săgeată
 From the function definition	Din definiția de funcție
 From the left end	De la capătul stâng
 From the part data	Din datele articolului
@@ -1189,6 +1191,7 @@ Imported {} title blocks and {} report schemes	S-au importat {} cartușe și {} 
 Imported {}. Not imported: {}	{} importat. Neimportat: {}
 Importing {} from the parts server…	Se importă {} de pe serverul de articole…
 Import…	Import…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	Într-un lanț, un punct de intrare trimite la pagina anterioară, unul de ieșire la următoarea. După săgeată: spre dreapta sau în jos înseamnă ieșire.
 In development: not released yet	În dezvoltare: încă nelansată
 In every section counting starts again after the section number (2.3.1).	În fiecare secțiune numărarea reîncepe după numărul secțiunii (2.3.1).
 In review	În verificare
@@ -1200,6 +1203,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	În proiect
 In the structure of the current page	În structura paginii curente
 Include manually set numbers	Includere numere setate manual
+Incoming point	Punct de intrare
 Increment	Increment
 Index	Index
 Indices	Indici
@@ -1779,6 +1783,7 @@ Other values ({})	Alte valori ({})
 Otherwise from the plant layout, or next to the other line-ups	Altfel din planul de amplasare a instalației sau lângă celelalte rânduri de carcase
 Out since {} (pages locked)	Extras de la {} (pagini blocate)
 Outer diameter (e.g. 8 mm) or DN	Diametru exterior (de ex. 8 mm) sau DN
+Outgoing point	Punct de ieșire
 Outlets	Prize
 Outlets, switches, heating	Prize, întrerupătoare, încălzire
 Outline	Contur

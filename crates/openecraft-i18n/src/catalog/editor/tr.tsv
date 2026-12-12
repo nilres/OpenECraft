@@ -737,6 +737,7 @@ Digits	Basamak
 Dimension	Ölçü
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Yönlü T parçası: üç telin birleştiği yerde bağlantının iki telinin çıktığı cihazı ve hedeflerinin sırasını belirler
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Yönlü kesişme: orada kesişen iki teli bağlar; çizgisinin her ucu önce düz, sonra enine bağlanır
+Direction in a chain	Zincirdeki yön
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Grid kuzeyinin yönü, üstten bakıldığında tesisin arkasından (-z) saat yönünün tersine
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Modüllerin baktığı yön, yukarıdan bakıldığında saat yönünün tersine (0: öne doğru)
 Discard draft	Taslağı at
@@ -1024,6 +1025,7 @@ From a region that contains it	Onu içeren bir bölgeden
 From a template file…	Bir şablon dosyasından…
 From row to row; 0: free of shade in winter	Sıradan sıraya; 0: kışın gölgesiz
 From the 3D routing	3D güzergâhtan
+From the arrow	Oka göre
 From the function definition	Fonksiyon tanımından
 From the left end	Sol uçtan
 From the part data	Parça verilerinden
@@ -1189,6 +1191,7 @@ Imported {} title blocks and {} report schemes	{} antet ve {} rapor düzeni içe
 Imported {}. Not imported: {}	{} içe aktarıldı. İçe aktarılmayan: {}
 Importing {} from the parts server…	{} parça sunucusundan içe aktarılıyor…
 Import…	İçe aktar…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	Bir zincirde gelen nokta önceki sayfaya, çıkan nokta sonraki sayfaya başvurur. Oka göre: sağa veya aşağı çıkan demektir.
 In development: not released yet	Geliştiriliyor: henüz yayınlanmadı
 In every section counting starts again after the section number (2.3.1).	Her bölümde sayım, bölüm numarasından sonra yeniden başlar (2.3.1).
 In review	İncelemede
@@ -1200,6 +1203,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Projede
 In the structure of the current page	Geçerli sayfanın yapısında
 Include manually set numbers	Manuel olarak ayarlanan numaraları dahil et
+Incoming point	Gelen nokta
 Increment	Artış
 Index	Dizin
 Indices	İndeksler
@@ -1779,6 +1783,7 @@ Other values ({})	Diğer değerler ({})
 Otherwise from the plant layout, or next to the other line-ups	Aksi halde tesis yerleşiminden veya diğer pano dizilerinin yanına
 Out since {} (pages locked)	{} tarihinden beri dışarıda (sayfalar kilitli)
 Outer diameter (e.g. 8 mm) or DN	Dış çap (ör. 8 mm) veya DN
+Outgoing point	Çıkan nokta
 Outlets	Prizler
 Outlets, switches, heating	Prizler, anahtarlar, ısıtma
 Outline	Dış hat

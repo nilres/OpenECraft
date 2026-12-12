@@ -737,6 +737,7 @@ Digits	Dígitos
 Dimension	Cota
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Peça em T direcionada: onde três fios se encontram, indica o dispositivo de onde partem os dois fios da conexão e a ordem dos seus destinos
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Cruzamento direcionado: liga os dois fios que ali se cruzam; cada extremidade da sua linha é cablada primeiro em linha reta e depois transversalmente
+Direction in a chain	Direção na cadeia
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Direção do norte da quadrícula, no sentido anti-horário visto de cima a partir do fundo da instalação (-z)
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Direção para a qual os módulos estão voltados, no sentido anti-horário visto de cima (0: para a frente)
 Discard draft	Descartar rascunho
@@ -1024,6 +1025,7 @@ From a region that contains it	De uma região que o contém
 From a template file…	A partir de um arquivo de modelo…
 From row to row; 0: free of shade in winter	De fileira a fileira; 0: sem sombra no inverno
 From the 3D routing	Do roteamento 3D
+From the arrow	Pela seta
 From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
 From the part data	Dos dados da peça
@@ -1189,6 +1191,7 @@ Imported {} title blocks and {} report schemes	{} selos e {} esquemas de relató
 Imported {}. Not imported: {}	{} importado. Não importado: {}
 Importing {} from the parts server…	Importando {} do servidor de peças…
 Import…	Importar…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	Em uma cadeia, um ponto de entrada remete à página anterior e um de saída à seguinte. Pela seta: para a direita ou para baixo é de saída.
 In development: not released yet	Em desenvolvimento: ainda não lançada
 In every section counting starts again after the section number (2.3.1).	Em cada seção a contagem recomeça após o número da seção (2.3.1).
 In review	Em revisão
@@ -1200,6 +1203,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	No projeto
 In the structure of the current page	Na estrutura da página atual
 Include manually set numbers	Incluir números definidos manualmente
+Incoming point	Ponto de entrada
 Increment	Incremento
 Index	Índice
 Indices	Índices
@@ -1779,6 +1783,7 @@ Other values ({})	Outros valores ({})
 Otherwise from the plant layout, or next to the other line-ups	Caso contrário, a partir do layout da planta ou ao lado das outras fileiras
 Out since {} (pages locked)	Retirado desde {} (páginas bloqueadas)
 Outer diameter (e.g. 8 mm) or DN	Diâmetro externo (por exemplo, 8 mm) ou DN
+Outgoing point	Ponto de saída
 Outlets	Tomadas
 Outlets, switches, heating	Tomadas, interruptores, aquecimento
 Outline	Contorno

@@ -737,6 +737,7 @@ Digits	Számjegyek
 Dimension	Méretezés
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Irányított T-elem: ahol három vezeték találkozik, megadja, melyik készülékből indul a kapcsolat két vezetéke, és a céljaik sorrendjét
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Irányított kereszteződés: összeköti az ott keresztező két vezetéket; vonalának mindkét vége először egyenesen, majd keresztben vezetékeződik
+Direction in a chain	Irány a láncban
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	A hálózati észak iránya, felülről nézve az óramutatóval ellentétesen a létesítmény hátuljától (-z)
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Az irány, amerre a modulok néznek, felülről nézve az óramutató járásával ellentétesen (0: előre)
 Discard draft	Piszkozat elvetése
@@ -1024,6 +1025,7 @@ From a region that contains it	Az őt tartalmazó tartományból
 From a template file…	Sablonfájlból…
 From row to row; 0: free of shade in winter	Sortól sorig; 0: télen árnyékmentes
 From the 3D routing	A 3D-nyomvonalból
+From the arrow	A nyíl szerint
 From the function definition	A funkciódefinícióból
 From the left end	A bal végtől
 From the part data	Az alkatrészadatokból
@@ -1189,6 +1191,7 @@ Imported {} title blocks and {} report schemes	{} szövegmező és {} kimutatás
 Imported {}. Not imported: {}	{} importálva. Nem importálva: {}
 Importing {} from the parts server…	{} importálása az alkatrészkiszolgálóról…
 Import…	Importálás…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	Láncban a bejövő pont az előző oldalra, a kimenő a következőre hivatkozik. A nyíl szerint: jobbra vagy lefelé kimenő.
 In development: not released yet	Fejlesztés alatt: még nem jelent meg
 In every section counting starts again after the section number (2.3.1).	Minden szakaszban a számozás újrakezdődik a szakasz száma után (2.3.1).
 In review	Ellenőrzés alatt
@@ -1200,6 +1203,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	A projektben
 In the structure of the current page	Az aktuális oldal struktúrájában
 Include manually set numbers	Kézzel megadott számok bevonása
+Incoming point	Bejövő pont
 Increment	Lépésköz
 Index	Index
 Indices	Indexek
@@ -1779,6 +1783,7 @@ Other values ({})	Egyéb értékek ({})
 Otherwise from the plant layout, or next to the other line-ups	Különben a létesítmény-elrendezésből, vagy a többi szekrénysor mellett
 Out since {} (pages locked)	Kiemelve {} óta (oldalak zárolva)
 Outer diameter (e.g. 8 mm) or DN	Külső átmérő (pl. 8 mm) vagy DN
+Outgoing point	Kimenő pont
 Outlets	Aljzatok
 Outlets, switches, heating	Aljzatok, kapcsolók, fűtés
 Outline	Körvonal

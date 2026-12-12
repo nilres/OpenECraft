@@ -2523,9 +2523,10 @@ pub enum InterruptionMode {
     Star,
     /// In schematic order, the 1st and 2nd, 3rd and 4th … refer to each other.
     Pairs,
-    /// From page to page: an outgoing point (arrow to the right or down) refers to the
-    /// incoming points of the next page with the name, an incoming point to the
-    /// outgoing points of the previous one (`+24V` running over many pages).
+    /// From page to page: an outgoing point (arrow to the right or down, or the property
+    /// `function.interruption_direction` `Outgoing`) refers to the incoming points of the
+    /// next page with the name, an incoming point to the outgoing points of the previous
+    /// one (`+24V` running over many pages).
     Chain,
 }
 
