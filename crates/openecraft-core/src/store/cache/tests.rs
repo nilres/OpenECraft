@@ -1021,6 +1021,14 @@ fn open_measured(folder: &ProjectFolder) -> (Loaded, Opened, crate::phases::Phas
     (loaded, opened, phases)
 }
 
+/// The project `opened` is bound to its devices and cables as `files`, that read from the
+/// files: references take no part in `==`.
+fn bound_alike(opened: &Project, files: &Project, what: &str) {
+    let (mut opened, mut files) = (opened.clone(), files.clone());
+    assert_eq!(opened.refs_agree(), (true, true, true, true), "{what}: the references agree with their texts");
+    assert_eq!(opened.bound_ids(), files.bound_ids(), "{what}: bound as from the files");
+}
+
 #[test]
 fn the_open_is_measured_in_phases() {
     let fs: Fs = MemoryFs::shared();
@@ -1054,6 +1062,7 @@ fn the_indexes_of_the_cache_equal_those_of_the_files() {
         assert!(phases.get("normalise").is_none(), "{}: {phases}", prj.info.name);
         assert!(cached.project == files, "{}: the project with the indexes of the cache differs from that of the files", prj.info.name);
         assert_eq!(cached.project.next_id, files.next_id, "{}", prj.info.name);
+        bound_alike(&cached.project, &files, &prj.info.name);
         // A save writes them again, equal to those of the files.
         folder.save(&cached.project).unwrap();
         assert_eq!(cached_indexes(&fs), built, "{}", prj.info.name);
@@ -1092,6 +1101,7 @@ fn a_changed_file_rebuilds_the_indexes_it_feeds() {
     assert_eq!(opened, Opened::Cache);
     assert!(phases.get("normalise").is_none(), "{phases}");
     assert!(saved.project == files);
+    bound_alike(&saved.project, &files, "saved");
 }
 
 #[test]
@@ -1154,4 +1164,5 @@ fn a_saved_working_copy_opens_with_the_index_as_from_its_files() {
     assert!(phases.get("normalise").is_none(), "{phases}");
     assert!(loaded.project == files);
     assert_eq!(loaded.project.next_id, files.next_id);
+    bound_alike(&loaded.project, &files, "working copy");
 }

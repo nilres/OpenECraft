@@ -80,3 +80,25 @@ fn the_counter_is_that_of_the_project_as_its_sections_give_it() {
     read.normalize();
     assert_eq!(index(NORMALISED.build(&copy)), Normalised::of(&read));
 }
+
+#[test]
+fn a_taken_index_binds_the_devices_as_normalising_does() {
+    let mut prj = normalised();
+    let built = NORMALISED.build(&prj).expect("an index");
+    // The sections do not hold the references to devices and cables.
+    let mut decoded = prj.clone();
+    decoded.unbind_devices();
+    assert!(decoded.bound_ids().iter().all(|id| *id == 0));
+    assert!(Normalised::take(&built, &mut decoded));
+    assert_eq!(decoded.refs_agree(), (true, true, true, true));
+    assert_eq!(decoded.bound_ids(), prj.bound_ids());
+    assert!(prj.bound_ids().iter().any(|id| *id != 0), "the demo has bound devices");
+}
+
+
+#[test]
+fn the_index_of_the_folder_feeds_the_indexes_of_the_pages() {
+    // It holds the order of the pages and which of them it lists.
+    assert!(Feeds::Pages.fed_by("project.json") && Feeds::Rest.fed_by("project.json"));
+    assert!(!Feeds::Pages.fed_by("data/project.json"));
+}

@@ -35,3 +35,19 @@ fn a_measurement_inside_another_counts_in_both() {
     assert_eq!(inner.names().collect::<Vec<_>>(), ["parse"]);
     assert_eq!(outer.names().collect::<Vec<_>>(), ["parse", "resolve"]);
 }
+
+
+#[test]
+fn a_phase_that_panics_leaves_the_measurements_as_they_were() {
+    let caught = std::panic::catch_unwind(|| measure(|| time("parse", || panic!("unreadable"))));
+    assert!(caught.is_err());
+    assert!(!measuring(), "the measurement ends with its closure");
+    let ((), phases) = measure(|| {
+        time("list", || ());
+        let _ = std::panic::catch_unwind(|| time("convert", || time("parse", || panic!("unreadable"))));
+        let _ = std::panic::catch_unwind(|| measure(|| panic!("unreadable")));
+        time("read", || ())
+    });
+    assert_eq!(phases.names().collect::<Vec<_>>(), ["list", "read"], "no phase is left open, the outer measurement goes on");
+    assert!(!measuring());
+}

@@ -26,7 +26,9 @@ pub const PREFIX: &str = "index/";
 /// The files of a project folder an index is derived from: a change of one rebuilds it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Feeds {
-    /// The engineering files of the pages (`pages/<id>.json`, their graphics files).
+    /// The engineering files of the pages (`pages/<id>.json`, their graphics files) and the
+    /// index of the folder, which holds the order of the pages and which of them it lists
+    /// (`storage::page_order`).
     Pages,
     /// The files but the pages: the index, `data/`, the library, the embedded files.
     Rest,
@@ -34,12 +36,16 @@ pub enum Feeds {
     All,
 }
 
+/// The index of a project folder (`store::layout`): the fields of the project and the order
+/// of its pages.
+const FOLDER_INDEX: &str = "project.json";
+
 impl Feeds {
     /// Whether the file `rel` (a path in the folder) feeds an index of these files.
     pub fn fed_by(self, rel: &str) -> bool {
         let page = rel.starts_with("pages/");
         match self {
-            Feeds::Pages => page,
+            Feeds::Pages => page || rel == FOLDER_INDEX,
             Feeds::Rest => !page,
             Feeds::All => true,
         }
@@ -96,7 +102,9 @@ pub fn kept<'a, 'b>(parts: impl IntoIterator<Item = (&'a str, &'b [u8])>, change
 /// from sections of a normalised project: the counter of ids and the file format, and what
 /// tells the sections are the ones it was made with. Built only when normalising the project
 /// as its sections give it changes nothing but the counter (one changed since its open, or
-/// saved without its ids in sync, has none: its open normalises).
+/// saved without its ids in sync, has none: its open normalises), and only when taking it into
+/// the project as its sections give it, whose references to devices and cables are not
+/// written, binds them as normalising does (the references take no part in `==`).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Normalised {
     pub next_id: u64,
@@ -122,16 +130,27 @@ impl Normalised {
         let mut normalised = read.clone();
         normalised.normalize();
         read.next_id = normalised.next_id;
-        (normalised == read).then(|| serde_json::to_vec(&Normalised::of(&normalised)).ok()).flatten()
+        if normalised != read {
+            return None;
+        }
+        let bytes = serde_json::to_vec(&Normalised::of(&normalised)).ok()?;
+        read.unbind_devices();
+        (Normalised::take(&bytes, &mut read) && read == normalised && read.bound_ids() == normalised.bound_ids()).then_some(bytes)
     }
 
     /// Takes the index `bytes` into `prj`, decoded and resolved from the sections it was built
-    /// with; whether it fits: otherwise `prj` is to be normalised.
+    /// with, and binds its devices and cables ([`Project::bind_devices`]: what normalising
+    /// derives that the sections do not hold); whether it fits: otherwise `prj` is to be
+    /// normalised.
     pub fn take(bytes: &[u8], prj: &mut Project) -> bool {
         crate::phases::time("normalised", || {
             let Ok(index) = serde_json::from_slice::<Normalised>(bytes) else { return false };
             prj.next_id = prj.next_id.max(index.next_id);
-            Normalised::of(prj) == index
+            if Normalised::of(prj) != index {
+                return false;
+            }
+            prj.bind_devices();
+            true
         })
     }
 }

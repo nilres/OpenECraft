@@ -183,11 +183,17 @@ the rest is reading, listing and checking). The indexes are parts of the cache a
 `index/<name>/<version>` (`storage::indexes`, cache format 2), each saying which files feed it (`Feeds`); an open with
 changed files keeps only the indexes none of them feeds. The first, `normalised`, holds the counter of ids and what
 tells its sections (pages, device IDs); it is written only when normalising the project changes nothing, and an open
-from the cache that takes it does not normalise. Every file feeds it: a patched cache has none until it is written
+from the cache that takes it does not normalise. The references to devices and cables (`DeviceRef`, `CableRef`) are
+not in the sections and take no part in `==`: taking the index binds them (`Project::bind_devices`), and the index
+is written only when that binds them as normalising does (`Project::bound_ids`); the tests compare the bound ids of
+the cached open with those of the files. `Feeds::Pages` includes `project.json`, which holds the order of the pages.
+Every file feeds it: a patched cache has none until it is written
 whole again (a save, or PR 4's background write). The symbol table measured 0 ms (built from the user symbols only
 when used, and no longer at an open from the cache), so it has no index; neither do the session's indexes, which
 the session builds lazily, or the analysis (2.11). The session normalises once more (`Session::new`, `replace`,
-about 45 ms): left for a follow-up that hands the session the store's normalised project. 3.14 and 3.15 have no
+about 45 ms): left for a follow-up that hands the session the store's normalised project; until then an open in the editor is
+no faster, so the changelog claims no speed. Building the index clones and normalises the project inside the cache
+write, which is synchronous until PR 4 moves it to the background with the rest of the write. 3.14 and 3.15 have no
 indexes on this branch yet; they join `storage::indexes::INDEXES`.
 
 ### 5. Writing the cache (3.27)

@@ -67,20 +67,29 @@ pub fn measuring() -> bool {
 
 /// Runs `f` as the phase `name`: its time is added to the [`measure`] that runs on this thread,
 /// under the name of the phase it runs in (`outer/name`). Without one only `f` runs. Work `f`
-/// hands to other threads counts in its time; phases those threads mark are not measured.
+/// hands to other threads counts in its time; phases those threads mark are not measured. A
+/// phase that panics is not counted and leaves the names of later ones as they were.
 pub fn time<R>(name: &'static str, f: impl FnOnce() -> R) -> R {
     if !measuring() {
         return f();
+    }
+    /// Ends the phase, also when `f` panics.
+    struct End;
+    impl Drop for End {
+        fn drop(&mut self) {
+            CURRENT.with(|c| c.borrow_mut().pop());
+        }
     }
     let full = CURRENT.with(|c| {
         let mut c = c.borrow_mut();
         c.push(name);
         c.join("/")
     });
+    let end = End;
     let at = Instant::now();
     let out = f();
     let took = at.elapsed();
-    CURRENT.with(|c| c.borrow_mut().pop());
+    drop(end);
     MEASURED.with(|m| {
         if let Some(phases) = m.borrow_mut().as_mut() {
             phases.add(&full, took);
@@ -90,13 +99,23 @@ pub fn time<R>(name: &'static str, f: impl FnOnce() -> R) -> R {
 }
 
 /// Runs `f` and gives the [`time`]s of the phases it ran on this thread. Inside another
-/// measurement the phases count in both.
+/// measurement the phases count in both. When `f` panics the measurement ends without a
+/// result and the outer one goes on.
 pub fn measure<R>(f: impl FnOnce() -> R) -> (R, Phases) {
+    /// Gives the thread back the outer measurement and its phase, also when `f` panics.
+    struct Restore(Option<Phases>, Vec<&'static str>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            CURRENT.with(|c| *c.borrow_mut() = std::mem::take(&mut self.1));
+            MEASURED.with(|m| *m.borrow_mut() = self.0.take());
+        }
+    }
     let outer = MEASURED.with(|m| m.borrow_mut().replace(Phases::default()));
     let depth = CURRENT.with(|c| std::mem::take(&mut *c.borrow_mut()));
+    let restore = Restore(outer, depth);
     let out = f();
-    CURRENT.with(|c| *c.borrow_mut() = depth);
-    let phases = MEASURED.with(|m| std::mem::replace(&mut *m.borrow_mut(), outer)).unwrap_or_default();
+    let phases = MEASURED.with(|m| m.borrow_mut().take()).unwrap_or_default();
+    drop(restore);
     MEASURED.with(|m| {
         if let Some(outer) = m.borrow_mut().as_mut() {
             for (name, time) in phases.iter() {

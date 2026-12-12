@@ -389,6 +389,34 @@ impl Project {
         );
     }
 
+    /// Unbinds every holder: the references as a project read from its written form has them,
+    /// before [`Project::bind_devices`].
+    pub fn unbind_devices(&mut self) {
+        self.each_ref_mut(
+            None,
+            |_, _, crate::model::SymbolInst { device, cable_ref, .. }| {
+                *device = Default::default();
+                *cable_ref = Default::default();
+            },
+            |_, _, r| *r = Default::default(),
+            |_, _, r| *r = Default::default(),
+        );
+    }
+
+    /// The ids every holder is bound to (0: unbound), in the order of the walk of
+    /// [`Project::bind_devices`]: references take no part in `==`, so two projects are bound
+    /// alike when these are equal.
+    pub fn bound_ids(&mut self) -> Vec<u64> {
+        let ids = std::cell::RefCell::new(Vec::new());
+        self.each_ref_mut(
+            None,
+            |_, _, s| ids.borrow_mut().extend([s.device.0, s.cable_ref.0]),
+            |_, _, r| ids.borrow_mut().push(r.0),
+            |_, _, r| ids.borrow_mut().push(r.0),
+        );
+        ids.into_inner()
+    }
+
     /// Binds every symbol of `symbols` (`None`: every symbol) that shows one of `tags` to the device the
     /// tag names now (unbound when none does): what a step renamed ([`Project::bind_step`]). No walk when there is none.
     pub(crate) fn bind_shown(&mut self, tags: &std::collections::HashSet<&str>, symbols: Option<&std::collections::HashSet<u64>>) {
