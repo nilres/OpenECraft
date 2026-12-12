@@ -1614,6 +1614,10 @@ pub struct SymbolInst {
     /// such as device connection points); None: beside the connection point.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pin_label: Option<PinLabel>,
+    /// Connection points that preset the end of their connections, by pin index; it
+    /// wins over [`WireSettings::source_by`].
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub pin_ends: BTreeMap<usize, ConnectionEnd>,
     /// What a device box does for the device of its tag (see [`crate::device_boxes`]).
     #[serde(skip_serializing_if = "DeviceBoxRole::is_device")]
     pub box_role: DeviceBoxRole,
@@ -1805,6 +1809,7 @@ impl Default for SymbolInst {
             plc_bindings: BTreeMap::new(),
             size: None,
             pin_label: None,
+            pin_ends: BTreeMap::new(),
             box_role: DeviceBoxRole::Device,
             extra: Default::default(),
         }
@@ -2711,6 +2716,28 @@ pub struct WireSettings {
     /// to review ([`crate::checks`]) instead of reconnecting them with corners.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub warn_moved: bool,
+    /// Which end of a connection is its source where neither a preset on a connection
+    /// point nor an exchange decides (`netlist::ends`).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub source_by: SourceBy,
+}
+
+/// How the source of a connection is chosen.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum SourceBy {
+    /// The end placed first (page, then left to right, top to bottom), as the
+    /// connections are chained.
+    #[default]
+    Placement,
+    /// The end whose device tag (with its structure identifiers) comes first.
+    TagOrder,
+}
+
+/// The end of a connection a connection point presets.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ConnectionEnd {
+    Source,
+    Target,
 }
 
 impl WireSettings {
@@ -2739,6 +2766,8 @@ macro_rules! keyed {
 keyed!(JumpStyle { None => "none", Arc => "arc", Bridge => "bridge", Gap => "gap" });
 keyed!(JumpWire { Vertical => "vertical", Horizontal => "horizontal" });
 keyed!(TeeStyle { Dot => "dot", LargeDot => "large_dot", None => "none" });
+keyed!(SourceBy { Placement => "placement", TagOrder => "tag_order" });
+keyed!(ConnectionEnd { Source => "source", Target => "target" });
 
 /// Settings of the automatic wire numbering.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

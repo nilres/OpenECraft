@@ -48,11 +48,12 @@ pub struct SymbolFields {
     pub function_text: String,
     pub pins: Vec<String>,
     pub pin_label: Option<PinLabel>,
+    pub pin_ends: std::collections::BTreeMap<usize, openecraft_core::model::ConnectionEnd>,
 }
 
 impl SymbolFields {
     pub fn of(s: &SymbolInst) -> SymbolFields {
-        SymbolFields { label: s.label.clone(), function_text: s.function_text.clone(), pins: s.pins.clone(), pin_label: s.pin_label }
+        SymbolFields { label: s.label.clone(), function_text: s.function_text.clone(), pins: s.pins.clone(), pin_label: s.pin_label, pin_ends: s.pin_ends.clone() }
     }
 
     /// Equal, the numbers compared by their bits (a number that is not a number equals itself).
@@ -60,6 +61,7 @@ impl SymbolFields {
         self.label == other.label
             && self.function_text == other.function_text
             && self.pins == other.pins
+            && self.pin_ends == other.pin_ends
             && match (self.pin_label, other.pin_label) {
                 (Some(a), Some(b)) => same_p(a.offset, b.offset) && a.anchor == b.anchor,
                 (None, None) => true,
@@ -72,6 +74,7 @@ impl SymbolFields {
         s.function_text = self.function_text;
         s.pins = self.pins;
         s.pin_label = self.pin_label;
+        s.pin_ends = self.pin_ends;
     }
 }
 

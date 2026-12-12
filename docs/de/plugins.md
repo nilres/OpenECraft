@@ -997,3 +997,27 @@ abwärtskompatibel; `API_VERSION` bleibt unverändert.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Quelle und Ziel von Verbindungen
+
+Hosts, die `connection_source_target` bekannt geben, geben jeder Verbindung von
+`list_connections` ihre Quelle als `from` und ihr Ziel als `to`. Die erste Regel, die
+entscheidet, gewinnt: ein Vertauschen der Enden (`layout.connection_sources`, Paare aus
+`source` und `target` als Anschlüsse wie `-K1:13`), eine Vorgabe an einem Anschluss einer
+platzierten Funktion (`pin_ends` des Symbols, Anschlussindex auf `Source` oder `Target`; zwei
+Enden mit derselben Vorgabe entscheiden nichts), die Quelle, die eine Zeichnung angibt
+(gerichtete T-Verbindungen, gezeichnete Leitungsziele, die Kabel einer Seite mit einem Kabel
+je Verbindung), danach die Projekteinstellung `wire_settings.source_by`: `Placement`
+(Standard, das zuerst platzierte Ende: Seite, dann von links nach rechts, von oben nach
+unten) oder `TagOrder` (das Ende, dessen BMK mit seinen Strukturkennzeichen zuerst kommt,
+danach der Anschluss; Enden ohne BMK behalten die Platzierung). `wire_settings` nimmt
+`source_by` (`placement` oder `tag_order`). `exchange_connection_ends` (Plugin `wiring`,
+`from`, `to`) vertauscht die Enden einer Verbindung als ein Schritt; Abschlüsse und die
+übrigen Daten jedes Endes werden je Anschluss gespeichert und wechseln so mit ihm die Rolle.
+`set_connection_point_end` (`id`, `pin`, `end`: `source`, `target` oder `none`) setzt die
+Vorgabe. Alte Dateien laden unverändert; die Erweiterungen sind abwärtskompatibel und
+`API_VERSION` bleibt unverändert.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
+```

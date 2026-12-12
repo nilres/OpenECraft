@@ -1445,6 +1445,7 @@ Next page number in section	Nächste Seitennummer im Abschnitt	Numéro de page s
 Nibbling	Nibbeln	Grignotage	Roedura
 No blind is \"{}\": {}	Kein Sonnenschutz ist \"{}\": {}	Aucun store n'est \"{}\" : {}	Ninguna persiana es \"{}\": {}
 No client number is left for this working copy	Für diese Arbeitskopie ist keine Clientnummer mehr frei	Aucun numéro de client ne reste libre pour cette copie de travail	No queda ningún número de cliente para esta copia de trabajo
+No connection between {} and {}	Keine Verbindung zwischen {} und {}	Aucune liaison entre {} et {}	Ninguna conexión entre {} y {}
 No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
 No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
 No device box with this id on the page	Keine Gerätebox mit dieser ID auf der Seite	Aucune boîte d'appareil avec cet ID sur la page	No hay ninguna caja de dispositivo con este ID en la página
@@ -2376,7 +2377,6 @@ Tap	Gewindebohrer	Taraud	Macho de roscar
 Tape	Band	Ruban	Cinta
 Tapped hole	Gewindebohrung	Trou taraudé	Agujero roscado
 Tapping	Gewindeschneiden	Taraudage	Roscado
-Target	Ziel	Cible	Destino
 Task area {}	Sehaufgabe {}	Zone de travail {}	Área de tarea {}
 Task areas	Sehaufgaben	Zones de travail	Áreas de tarea
 Task areas that do not reach their values: {}	Bereiche der Sehaufgabe, die ihre Werte nicht erreichen: {}	Zones de travail qui n'atteignent pas leurs valeurs : {}	Áreas de tarea que no alcanzan sus valores: {}

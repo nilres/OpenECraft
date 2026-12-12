@@ -1012,3 +1012,27 @@ versiones anteriores; `API_VERSION` no cambia.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Origen y destino de las conexiones
+
+Los anfitriones que anuncian `connection_source_target` dan a cada conexión de
+`list_connections` su origen como `from` y su destino como `to`. Gana la primera regla que
+decide: un intercambio de los extremos (`layout.connection_sources`, pares de `source` y
+`target` como puntos de conexión del tipo `-K1:13`), una preselección en un punto de conexión
+de una función colocada (`pin_ends` del símbolo, índice del punto a `Source` o `Target`; dos
+extremos con la misma preselección no deciden nada), el origen que indica un dibujo
+(uniones en T orientadas, destinos de hilos dibujados, los cables de una página con un cable
+por conexión) y después la opción del proyecto `wire_settings.source_by`: `Placement` (por
+defecto, el extremo colocado primero: página, luego de izquierda a derecha, de arriba abajo)
+o `TagOrder` (el extremo cuya identificación con sus identificadores de estructura va
+primero, después el punto de conexión; los extremos sin identificación conservan la
+colocación). `wire_settings` acepta `source_by` (`placement` o `tag_order`).
+`exchange_connection_ends` (plugin `wiring`, `from`, `to`) intercambia los extremos de una
+conexión en un solo paso; las terminaciones y los demás datos de cada extremo se guardan por
+punto de conexión, así que cambian de papel con él. `set_connection_point_end` (`id`, `pin`,
+`end`: `source`, `target` o `none`) fija la preselección. Los archivos antiguos se cargan sin
+cambios; las ampliaciones son compatibles con versiones anteriores y `API_VERSION` no cambia.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
+```

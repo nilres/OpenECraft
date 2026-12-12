@@ -735,6 +735,10 @@ impl App {
                 }
                 ui.separator();
             }
+            if self.cmd_enabled(Cmd::ExchangeConnectionEnds) {
+                self.cmd_button(ui, Cmd::ExchangeConnectionEnds);
+                ui.separator();
+            }
             for c in [Cmd::Cut, Cmd::Copy, Cmd::Delete, Cmd::Rotate, Cmd::Mirror].into_iter().filter(|c| shown(*c)) {
                 self.cmd_button(ui, c);
             }

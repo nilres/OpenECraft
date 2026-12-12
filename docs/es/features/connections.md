@@ -225,6 +225,29 @@ hilos hacia los puntos de conexión enfrentados, `update_connection_symbol`,
 `list_connection_symbols` (tipo, encaminamiento, vínculos y los hilos de cada uno).
 `autoconnect` admite también los identificadores de símbolos de conexión.
 
+## Origen y destino
+
+Cada conexión va de un origen a un destino: el *De* y el *A* de la lista de
+conexiones, la lista de hilos de fabricación con las terminaciones de ambos extremos y
+`list_connections`. Gana la primera regla que decide:
+
+1. **Intercambio:** *Intercambiar origen y destino* en un hilo (su menú contextual o
+   *Conexiones › Origen y destino*, `exchange_connection_ends --from -K1:13 --to -X1:3`)
+   invierte esa única conexión en un paso de deshacer. Las terminaciones y los demás datos
+   de cada extremo se quedan en su punto de conexión y cambian así de columna con él.
+2. **Preselección:** un punto de conexión de una función colocada puede fijarse como
+   *Origen* o *Destino* (*Origen o destino* en sus propiedades, `set_connection_point_end`);
+   dos extremos con la misma preselección dejan la decisión a la regla siguiente.
+3. **El dibujo:** las uniones en T orientadas, los destinos de hilos dibujados y los cables
+   de una página con un cable por conexión nombran su origen.
+4. **Opción del proyecto** (*Conexiones › Cruces de cables…*, *Origen y destino de las
+   conexiones*, `wire_settings --source_by`): *Por colocación* (por defecto, el extremo
+   colocado primero: página, luego de izquierda a derecha, de arriba abajo) o *Por orden de
+   identificación* (el extremo cuya identificación con sus identificadores de estructura va
+   primero, después el punto de conexión, de modo que dos funciones den el mismo origen
+   dondequiera y cuandoquiera que se dibujen). Los extremos sin identificación conservan la
+   colocación.
+
 ## Números de hilo
 
 Un número por conexión (todos sus segmentos de hilo; los dos lados de un

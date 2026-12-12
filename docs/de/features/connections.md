@@ -247,6 +247,28 @@ mit `autoconnect`, um die Leitungen zu zugewandten Anschlusspunkten zu zeichnen,
 `autoconnect`
 nimmt auch die IDs von Verbindungssymbolen.
 
+## Quelle und Ziel
+
+Jede Verbindung läuft von einer Quelle zu einem Ziel: das *Von* und *Nach* der
+Verbindungsliste, die Fertigungsleitungsliste mit den Abschlüssen beider Enden und
+`list_connections`. Die erste Regel, die entscheidet, gewinnt:
+
+1. **Vertauschen:** *Quelle und Ziel vertauschen* an einer Leitung (ihr Kontextmenü oder
+   *Verbindungen › Quelle und Ziel*, `exchange_connection_ends --from -K1:13 --to -X1:3`)
+   dreht diese eine Verbindung in einem Rückgängig-Schritt um. Die Abschlüsse und die
+   übrigen Daten jedes Endes bleiben an ihrem Anschluss und wechseln so mit ihm die Spalte.
+2. **Vorgabe:** ein Anschluss einer platzierten Funktion kann als *Quelle* oder *Ziel*
+   festgelegt werden (*Quelle oder Ziel* in ihren Eigenschaften, `set_connection_point_end`);
+   zwei Enden mit derselben Vorgabe überlassen die Entscheidung der nächsten Regel.
+3. **Die Zeichnung:** gerichtete T-Verbindungen, gezeichnete Leitungsziele und die Kabel
+   einer Seite mit einem Kabel je Verbindung nennen ihre Quelle.
+4. **Projekteinstellung** (*Verbindungen › Leitungskreuzungen…*, *Quelle und Ziel von
+   Verbindungen*, `wire_settings --source_by`): *Nach Platzierung* (der Standard, das zuerst
+   platzierte Ende: Seite, dann von links nach rechts, von oben nach unten) oder *Nach
+   BMK-Reihenfolge* (das Ende, dessen BMK mit seinen Strukturkennzeichen zuerst kommt, danach
+   der Anschluss, sodass zwei Funktionen dieselbe Quelle ergeben, wo und wann immer sie
+   gezeichnet werden). Enden ohne BMK behalten die Platzierung.
+
 ## Verbindungsnummern
 
 Eine Nummer je Verbindung (alle ihre Leitungsstücke; die beiden Seiten einer
