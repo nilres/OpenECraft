@@ -501,9 +501,11 @@ réseaux. Un fil se rapporte à une classe par son nom (`Wire.class`), un point 
 définition de liaison donne à sa liaison la classe qu'il porte (`ConnDef.class`) ; les deux
 sont vides et absents du fichier tant qu'aucune classe n'est utilisée. La couleur et la
 section d'un fil viennent de la valeur par défaut du projet, puis du potentiel, puis de la
-classe, puis de ce qui est défini sur le fil ou son point de définition, la plus proche
-l'emportant ; `get_page` (`resulting_color`, `resulting_cross_section`), la liste des
-fils et les repères de fils les lisent de la même façon, et `list_connections` prend le
+classe (la sienne, sinon celle d'un fil relié à lui), puis de ce qui est défini sur le
+fil, un fil relié à lui ou son point de définition, la plus proche l'emportant ; renommer
+ou supprimer une classe dont des fils se trouvent sur des pages publiées est refusé sans
+`start_revision` ; `get_page` (`resulting_color`, `resulting_cross_section`), la liste des
+fils et les couleurs des fils sur les pages les lisent de la même façon, et `list_connections` prend le
 `wire_type` de la classe là où le fil n'en a pas. Les conducteurs de câble gardent les
 valeurs de leur câble. `list_connection_classes` liste les classes avec leur nombre de
 fils, `set_connection_class` en crée ou en modifie une (`new_name` la renomme avec ses

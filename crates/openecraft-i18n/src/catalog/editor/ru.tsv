@@ -72,7 +72,6 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Изменённый код делает систему собственной системой проекта; шаблон проекта передаёт её дальше. Устройства сохраняют обозначения, пока их не переименуют.
-A connection class needs a name	Классу соединения нужно имя
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвейер: прямой пуск двигателя с цепью управления и входами и выходами ПЛК.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Копия с новым ID — отдельный проект; копия, сохранившая ID, продолжает тот же проект.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Вырез того же размера в том же месте боковой стенки соседа: вместе они образуют кабельный проход

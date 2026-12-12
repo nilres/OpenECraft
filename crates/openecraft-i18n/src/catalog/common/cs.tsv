@@ -8,6 +8,7 @@
 3D model	3D model
 3D routing	3D vedení
 3D view	3D pohled
+A connection class needs a name	Třída spojení potřebuje název
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Svítidlo se počítá pouze z jeho světelného toku: zadejte jeho artiklu rozložení svítivosti
 A motion named {} already exists	Pohyb s názvem {} již existuje
 A routing path needs {} points at least	Trasa vedení potřebuje alespoň {} bodů

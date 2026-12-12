@@ -499,8 +499,10 @@ Las clases de conexión (`Project.connection_classes`: `name`, `color`, `cross_s
 se refiere a una clase por su nombre (`Wire.class`), un punto de definición de conexión
 da a su conexión la clase que lleva (`ConnDef.class`); ambos están vacíos y no aparecen en
 el archivo mientras no se use ninguna clase. El color y la sección de un cable vienen del
-valor por defecto del proyecto, luego del potencial, luego de la clase y luego de lo
-definido en el cable o en su punto de definición, ganando el más cercano; `get_page`
+valor por defecto del proyecto, luego del potencial, luego de la clase (la suya, si no la
+de un cable unido a él) y luego de lo definido en el cable, en un cable unido a él o en
+su punto de definición, ganando el más cercano; renombrar o eliminar una clase cuyos
+cables están en páginas publicadas se rechaza sin `start_revision`; `get_page`
 (`resulting_color`, `resulting_cross_section`), la lista de cables y las etiquetas de los
 cables los leen igual, y `list_connections` toma el `wire_type` de la clase donde el cable
 no tiene ninguno. Los conductores de un cable mantienen los valores de su cable.

@@ -2408,6 +2408,7 @@ Wire list (panel routing)	Vezetéklista (szekrényen belüli nyomvonal)
 Wire marker	Vezetékjelölő
 Wire no.	Vezetékszám
 Wire number {} is used for {} different potentials	A(z) {} vezetékszámot {} különböző potenciálhoz használják
+Wire refers to unknown connection class {}	Az összeköttetés ismeretlen összeköttetési osztályra hivatkozik: {}
 Wire {} – {} changed after it was wired	A(z) {} – {} vezeték a bekötése után módosult
 Wires at connection points	Vezetékek a csatlakozási pontokon
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Vezetékek, kábelszimbólumok, összeköttetés-definíciók és kábeldefiníciók az azonosítójuk kábeléhez kötve

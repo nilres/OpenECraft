@@ -25,6 +25,24 @@ les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré 
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
 
+## Classes de liaison
+
+Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
+électriquement séparés mais qui suivent une même norme – commande 24 V, sécurité,
+signaux analogiques – une couleur, une section et un type de conducteur communs, sans
+relier leurs réseaux. Le volet liste les classes avec le nombre de fils de chacune ;
+une classe se renomme dans son champ (Échap garde l'ancien nom) et ses fils suivent.
+Un fil, plusieurs fils ou un point de définition de liaison choisissent leur classe
+dans le champ *Classe de liaison* des propriétés ; un point de définition donne sa
+classe aux fils de sa liaison. Un fil prend la couleur ou la section définie sur lui
+ou sur un fil dessiné relié à lui, sinon celle de sa classe ou de la classe d'un fil
+relié à lui, sinon celle de son potentiel, à défaut la valeur par défaut du projet :
+modifier une classe modifie chacun de ses fils sans valeur propre. Supprimer une classe
+rend à ses fils les valeurs de leur potentiel ; renommer ou supprimer une classe dont
+des fils se trouvent sur des pages publiées demande la révision suivante. Les pages
+copiées dans un autre projet apportent les classes qui manquent à la cible. La
+vérification signale les fils d'une classe que le projet n'a pas.
+
 ## Câbles
 
 Définitions de câble (repère, type, conducteurs, section, longueur, article du

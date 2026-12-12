@@ -8,7 +8,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::potentials::{ConnectionClass, PotentialDef, PotentialKind, Preset};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct Potentials;
@@ -207,8 +207,15 @@ fn set_connection_class(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let new = a.str("new_name").map(str::trim).filter(|n| *n != name);
         if let Some(new) = new {
-            if new.is_empty() || prj.connection_class(new).is_some() {
+            if new.is_empty() {
+                return Err(tr("A connection class needs a name").into());
+            }
+            if prj.connection_class(new).is_some() {
                 return Err(tr_fmt!("Connection class {} already exists", new));
+            }
+            let released = prj.class_released(&name);
+            if !released.is_empty() {
+                return Err(released.refuse());
             }
         }
         let color = a.str("color").map(wire_color).transpose()?;
@@ -244,8 +251,8 @@ fn remove_connection_class(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
         let i = prj.connection_classes.iter().position(|c| c.name == name).ok_or_else(|| tr_fmt!("No connection class {}", name))?;
+        let released = prj.move_class_references(name, "")?;
         prj.connection_classes.remove(i);
-        let released = prj.rename_class_references(name, "");
         let mut v = classes(prj);
         v["wires_released"] = json!(released);
         Ok(v)

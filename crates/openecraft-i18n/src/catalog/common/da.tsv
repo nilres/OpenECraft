@@ -8,6 +8,7 @@
 3D model	3D-model
 3D routing	3D-føring
 3D view	3D-visning
+A connection class needs a name	En forbindelsesklasse skal have et navn
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	En armatur beregnes kun ud fra sin lysstrøm: giv dens artikel en lysfordeling
 A motion named {} already exists	En bevægelse med navnet {} findes allerede
 A routing path needs {} points at least	En føringsvej kræver mindst {} punkter

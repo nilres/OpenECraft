@@ -8,6 +8,7 @@
 3D model	3D 모델
 3D routing	3D 배선 경로
 3D view	3D 보기
+A connection class needs a name	연결 클래스에는 이름이 필요합니다
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	조명기구는 광속만으로 계산됩니다. 해당 부품에 배광을 지정하세요
 A motion named {} already exists	이름이 {}인 모션이 이미 있습니다
 A routing path needs {} points at least	배선 경로에는 점이 {}개 이상 필요합니다

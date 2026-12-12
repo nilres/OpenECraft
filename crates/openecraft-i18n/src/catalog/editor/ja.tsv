@@ -71,7 +71,6 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	コードを変更すると、スキームはプロジェクト独自のものになります。プロジェクトテンプレートが引き継ぎます。機器は名前を変更するまでタグを保持します。
-A connection class needs a name	接続クラスには名前が必要です
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	コンベヤー：制御回路と PLC の入出力を持つモーターの直入れ始動。
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	新しい ID のコピーは独立したプロジェクトです。ID を保持したコピーは同じプロジェクトとして続きます。
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	隣のエンクロージャーの側板の同じ位置に同じサイズの切り欠きを追加します。両方でケーブル貫通口になります

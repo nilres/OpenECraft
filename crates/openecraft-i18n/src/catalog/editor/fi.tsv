@@ -72,7 +72,6 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Muutettu tunnus tekee skeemasta projektin oman; projektimalli välittää sen eteenpäin. Laitteet säilyttävät tunnuksensa, kunnes ne nimetään uudelleen.
-A connection class needs a name	Yhteysluokalla on oltava nimi
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Kuljetin: moottorin suora käynnistys ohjauspiirillä sekä logiikan tuloilla ja lähdöillä.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopio, jolla on uusi tunnus, on oma projektinsa; tunnuksen säilyttävä kopio jatkuu samana projektina.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Samankokoinen aukko samassa kohdassa naapurin sivuseinässä: yhdessä ne muodostavat kaapelin läpivientiaukon

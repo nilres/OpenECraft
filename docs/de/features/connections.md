@@ -26,6 +26,26 @@ und Potenziale ohne Definition. *Ansicht › Aderfarben* (mit dem Projekt gespei
 zeichnet die Leitungen im Schaltplan und im PDF- / SVG-Export in ihrer Farbe;
 zweifarbige Leitungen wie GNYE werden gestrichelt in ihrer zweiten Farbe gezeichnet.
 
+## Verbindungsklassen
+
+**Verbindungsklassen** (*Verbindungen › Verbindungsklassen*) geben Verbindungen, die
+elektrisch getrennt sind, aber einem Standard folgen – Steuerung 24 V, Sicherheit,
+Analogsignale –, eine gemeinsame Farbe, einen Querschnitt und einen Leitertyp, ohne
+ihre Netze zu verbinden. Der Bereich listet die Klassen mit der Zahl ihrer Verbindungen;
+eine Klasse wird in ihrem Feld umbenannt (Escape behält den alten Namen), und ihre
+Verbindungen folgen. Eine Verbindung, mehrere Verbindungen oder ein
+Verbindungsdefinitionspunkt wählen ihre Klasse im Feld *Verbindungsklasse* der
+Eigenschaften; ein Definitionspunkt gibt seine Klasse den Verbindungen seiner
+Verbindung. Eine Verbindung nimmt eine Farbe oder einen Querschnitt, die an ihr oder an
+einer mit ihr verbunden gezeichneten Verbindung gesetzt sind, sonst die ihrer Klasse
+oder der Klasse einer mit ihr verbundenen Verbindung, sonst die ihres Potenzials,
+andernfalls die Projektvorgabe: Eine geänderte Klasse ändert jede ihrer Verbindungen
+ohne eigenen Wert. Eine entfernte Klasse gibt ihren Verbindungen die Werte ihres
+Potenzials zurück; das Umbenennen oder Entfernen einer Klasse, deren Verbindungen auf
+freigegebenen Seiten liegen, fragt nach der nächsten Revision. In ein anderes Projekt
+kopierte Seiten bringen die Klassen mit, die dem Ziel fehlen. Die Prüfung nennt
+Verbindungen einer Klasse, die das Projekt nicht hat.
+
 ## Kabel
 
 Kabeldefinitionen (Kennzeichen, Typ, Adern, Querschnitt, Länge, Artikel aus der

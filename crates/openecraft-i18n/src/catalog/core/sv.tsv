@@ -2408,6 +2408,7 @@ Wire list (panel routing)	Ledningslista (skåpdragning)
 Wire marker	Ledningsmärkning
 Wire no.	Ledn.nr
 Wire number {} is used for {} different potentials	Ledningsnummer {} används för {} olika potentialer
+Wire refers to unknown connection class {}	Förbindelsen hänvisar till den okända förbindelseklassen {}
 Wire {} – {} changed after it was wired	Ledning {} – {} ändrades efter att den kopplats in
 Wires at connection points	Ledningar vid anslutningspunkter
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Ledningar, kabelsymboler, förbindelsedefinitioner och kabeldefinitioner bundna till kabeln för sin beteckning

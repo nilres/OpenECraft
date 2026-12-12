@@ -71,7 +71,6 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	코드를 변경하면 스키마가 프로젝트 고유의 스키마가 됩니다. 프로젝트 템플릿이 이를 전달합니다. 장치는 이름을 바꿀 때까지 태그를 유지합니다.
-A connection class needs a name	연결 클래스에는 이름이 필요합니다
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	컨베이어: 제어 회로와 PLC 입출력이 있는 모터 직입 기동.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	새 ID를 가진 복사본은 별도의 프로젝트이고, ID를 유지한 복사본은 같은 프로젝트로 이어집니다.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	인접 외함 측벽의 같은 위치에 있는 같은 크기의 컷아웃: 함께 케이블 통로를 이룹니다

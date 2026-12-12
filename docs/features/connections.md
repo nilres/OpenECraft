@@ -25,6 +25,23 @@ and potentials without definition. *View › Wire colours* (saved with the proje
 draws the wires in their colour on the schematic and in PDF / SVG export; two-colour
 wires such as GNYE are drawn dashed in their second colour.
 
+## Connection classes
+
+**Connection classes** (*Connections › Connection classes*) give wires that are
+electrically separate but follow one standard – control 24 V, safety, analog signals –
+a shared colour, cross-section and wire type, without joining their nets. The pane
+lists the classes with the number of wires of each; a class is renamed in its field
+(Escape keeps the old name) and its wires follow. A wire, several wires or a
+connection definition point pick their class in the field *Connection class* of the
+properties; a definition point gives its class to the wires of its connection.
+A wire takes a colour or cross-section set on it or on a wire drawn joined to it, else
+that of its class or of the class of a wire joined to it, else that of its potential,
+otherwise the project default: changing a class changes every wire of it that has no
+value of its own. Removing a class gives its wires the values of their potential back;
+renaming or removing a class whose wires lie on released pages asks for the next
+revision. Pages copied into another project bring the classes the target lacks. The
+check names wires of a class the project does not have.
+
 ## Cables
 
 Cable definitions (tag, type, cores, cross-section, length, part from the

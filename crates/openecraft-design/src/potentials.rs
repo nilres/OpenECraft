@@ -1,8 +1,8 @@
 //! Potential definitions: kind, voltage, wire colour and cross-section of a named
 //! potential (L1, N, PE, +24V …). Wires without their own colour / cross-section
 //! take them from the wires drawn joined to them, else from their connection class
-//! ([`ConnectionClass`]), else from the potential of their net, otherwise from the
-//! project default. A net without a potential of its own takes
+//! ([`ConnectionClass`]) or that of a wire joined to them, else from the potential of
+//! their net, otherwise from the project default. A net without a potential of its own takes
 //! the one before the poles of a device that passes it on ([`potential_partner`]: the
 //! wire after a circuit breaker is still L1).
 
@@ -311,18 +311,20 @@ fn core_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
 }
 
 /// The values of wire `w` of a connection (run) with the values `props`: a cable core
-/// as [`core_props`], another wire what is set on it, else those of its connection class,
-/// else those of the connection.
+/// as [`core_props`], another wire what is set on it, else what is set on a wire of the
+/// run, else those of its own connection class, else those of the connection. A value
+/// set on the run comes before any class, as in [`connection_props`], so that the wire
+/// and its connection show the same.
 fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
     if !w.cable.is_empty() {
         return core_props(prj, w, props);
     }
     let mut class = WireProps::default();
     class_props(prj, w, &mut class);
-    if !class.color.is_empty() {
+    if !class.color.is_empty() && props.color_source != Source::Manual {
         (props.color, props.color_source) = (class.color, class.color_source);
     }
-    if !class.cross_section.is_empty() {
+    if !class.cross_section.is_empty() && props.cross_section_source != Source::Manual {
         (props.cross_section, props.cross_section_source) = (class.cross_section, class.cross_section_source);
     }
     if !w.color.is_empty() {
@@ -334,8 +336,8 @@ fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
     props
 }
 
-/// Wire properties of a single wire (by id): what is set on the wire itself, else its
-/// connection class, else what is set on a wire of its run ([`runs`]), else the class of
+/// Wire properties of a single wire (by id): what is set on the wire itself, else what
+/// is set on a wire of its run ([`runs`]), else its connection class, else the class of
 /// a wire of its run, else from the potential or the project default; cable cores see
 /// [`core_props`].
 pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> WireProps {
@@ -373,8 +375,9 @@ pub fn props_at(prj: &Project, nl: &Netlist, net: &Net, ends: &[PinRef]) -> Wire
     }
 }
 
-/// The wire gives its run values: a colour, a cross-section or a connection class.
-fn sets_values(w: &Wire) -> bool {
+/// The wire gives its run values: a colour, a cross-section or a connection class. A
+/// connection with such a wire is split into its runs ([`runs`]).
+pub fn sets_values(w: &Wire) -> bool {
     !w.color.is_empty() || !w.cross_section.is_empty() || !w.class.is_empty()
 }
 

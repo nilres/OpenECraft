@@ -209,8 +209,10 @@ impl App {
                     ui.end_row();
                     potentials_ui::class_field(ui, &mut class, &self.session.prj.connection_classes);
                 });
-                if color != first.color || cs != first.cross_section || wire_type != first.wire_type || class != first.class {
-                    out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section: cs, wire_type, class });
+                let changed = |now: String, was: &String| (now != *was).then_some(now);
+                let (color, cross_section, wire_type, class) = (changed(color, &first.color), changed(cs, &first.cross_section), changed(wire_type, &first.wire_type), changed(class, &first.class));
+                if color.is_some() || cross_section.is_some() || wire_type.is_some() || class.is_some() {
+                    out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section, wire_type, class });
                 }
                 let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
                 let mut assign = None;

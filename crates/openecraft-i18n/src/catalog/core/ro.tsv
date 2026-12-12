@@ -2408,6 +2408,7 @@ Wire list (panel routing)	Listă de conductoare (pozare în tablou)
 Wire marker	Marcaj de conductor
 Wire no.	Nr. conductor
 Wire number {} is used for {} different potentials	Numărul de conductor {} este folosit pentru {} potențiale diferite
+Wire refers to unknown connection class {}	Conexiunea se referă la clasa de conexiune necunoscută {}
 Wire {} – {} changed after it was wired	Conductorul {} – {} a fost modificat după cablare
 Wires at connection points	Conductoare la punctele de conexiune
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Conductoare, simboluri de cablu, definiții de conexiune și definiții de cablu legate de cablul identificatorului lor

@@ -72,7 +72,6 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Kablosu olmayan her bağlantı için bus tipinde bir kablo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Bir panodan çıkan ve boş rakor bulamayan kablo kendi boyutunda bir rakor alır: odadaki bir cihaz için tavana, saha veya duvara asılı bir pano için tabana
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Değiştirilen bir kod, düzeni projenin kendi düzeni yapar; bir proje şablonu onu aktarır. Cihazlar yeniden adlandırılana kadar etiketlerini korur.
-A connection class needs a name	Bir bağlantı sınıfının adı olmalıdır
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Bir konveyör: kumanda devresi ve PLC giriş ve çıkışlarıyla doğrudan yol vermeli motor.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Yeni kimlikli bir kopya ayrı bir projedir; kimliği koruyan bir kopya aynı proje olarak devam eder.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Komşunun yan duvarında aynı yerde aynı boyutta bir kesim: birlikte bir kablo geçişi oluştururlar

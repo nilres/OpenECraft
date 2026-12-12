@@ -72,7 +72,6 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Um código alterado torna o esquema o próprio do projeto; um modelo de projeto o transmite. Os dispositivos mantêm a sua identificação até serem renomeados.
-A connection class needs a name	Uma classe de conexão precisa de um nome
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Uma esteira transportadora: partida direta de um motor com circuito de comando e entradas e saídas de CLP.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Uma cópia com novo ID é um projeto próprio; uma que mantém o ID continua como o mesmo projeto.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Um recorte do mesmo tamanho no mesmo lugar na parede lateral do vizinho: juntos formam uma passagem de cabos

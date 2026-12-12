@@ -72,3 +72,37 @@ fn a_class_edit_is_one_undo_step_and_keeps_the_names() {
     s.undo();
     assert_eq!(project(&s), before);
 }
+
+#[test]
+fn a_name_field_renames_its_own_class_when_left_and_escape_keeps_the_name() {
+    assert_eq!(rename_step(1, "Safety", " Safety SIL2 ", true, false), Some(Step::Rename(1, "Safety".into(), "Safety SIL2".into())));
+    assert_eq!(rename_step(1, "Safety", "Safety SIL2", true, true), None, "Escape");
+    assert_eq!(rename_step(1, "Safety", "Safety SIL2", false, false), None, "still typing");
+    assert_eq!(rename_step(1, "Safety", "Safety", true, false), None, "unchanged");
+    // The rows changed while the name was typed: the row holds another class now.
+    let mut s = session();
+    one_step(&mut s, Step::Add);
+    s.prj.legacy_mut().connection_classes.swap(0, 1);
+    s.commit(true);
+    let step = rename_step(0, "Safety", "Renamed", true, false).unwrap();
+    assert_eq!(classes_step(&mut s, step).unwrap_err(), stale_list());
+    assert!(s.prj.connection_class("Safety").is_some());
+}
+
+#[test]
+fn renaming_or_removing_a_class_of_a_released_page_asks_for_the_next_revision() {
+    let mut s = session();
+    s.prj.legacy_mut().pages.iter_mut().for_each(|pg| pg.locked = true);
+    s.commit(true);
+    let (before, rev) = (project(&s), s.history.rev);
+    for step in [Step::Rename(0, "Safety".into(), "Safety SIL2".into()), Step::Remove(0, "Safety".into())] {
+        let e = classes_step(&mut s, step.clone()).unwrap_err();
+        let refusal = released::take(&e).unwrap_or_else(|| panic!("{step:?}: {e}"));
+        assert!(!refusal.pages.is_empty());
+        assert_eq!((project(&s), s.history.rev), (before.clone(), rev));
+        // What the next revision runs once the pages are unlocked.
+        let mut unlocked = project(&s);
+        unlocked.pages.iter_mut().for_each(|pg| pg.locked = false);
+        apply_step(&mut unlocked, &step).unwrap();
+    }
+}

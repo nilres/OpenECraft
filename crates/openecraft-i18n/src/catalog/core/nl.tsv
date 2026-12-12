@@ -2409,6 +2409,7 @@ Wire list (panel routing)	Draadlijst (routering in de kast)
 Wire marker	Draadmarkering
 Wire no.	Draadnr.
 Wire number {} is used for {} different potentials	Draadnummer {} wordt gebruikt voor {} verschillende potentialen
+Wire refers to unknown connection class {}	Verbinding verwijst naar de onbekende verbindingsklasse {}
 Wire {} – {} changed after it was wired	Draad {} – {} is gewijzigd nadat deze is bedraad
 Wires at connection points	Draden op aansluitpunten
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Draden, kabelsymbolen, verbindingsdefinities en kabeldefinities gekoppeld aan de kabel van hun aanduiding

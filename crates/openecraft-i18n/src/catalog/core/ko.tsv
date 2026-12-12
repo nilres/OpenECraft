@@ -2330,6 +2330,7 @@ Wire list (panel routing)	전선 목록(패널 배선 경로)
 Wire marker	전선 마커
 Wire no.	전선 번호
 Wire number {} is used for {} different potentials	전선 번호 {}이(가) 서로 다른 전위 {}개에 사용됨
+Wire refers to unknown connection class {}	연결이 알 수 없는 연결 클래스 {}을(를) 참조합니다
 Wire {} – {} changed after it was wired	전선 {} – {}이(가) 배선 후 변경되었습니다
 Wires at connection points	연결 지점의 전선
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	전선, 케이블 심볼, 연결 정의, 케이블 정의를 태그의 케이블에 연결했습니다

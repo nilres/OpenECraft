@@ -2870,6 +2870,7 @@ Wire processing list for Komax machines (CSV)	Leitungsfertigungsliste für Komax
 Wire processing list for Rittal Wire Terminal (CSV)	Leitungsfertigungsliste für Rittal Wire Terminal (CSV)	Liste de fabrication des fils pour Rittal Wire Terminal (CSV)	Lista de procesado de cables para Rittal Wire Terminal (CSV)
 Wire processing list for Schleuniger machines (XML)	Leitungsfertigungsliste für Schleuniger-Maschinen (XML)	Liste de fabrication des fils pour machines Schleuniger (XML)	Lista de procesado de cables para máquinas Schleuniger (XML)
 Wire processing list for cutting and crimping machines (CSV)	Leitungsfertigungsliste für Schneide- und Crimpautomaten (CSV)	Liste de fabrication des fils pour machines de coupe et de sertissage (CSV)	Lista de procesado de cables para máquinas de corte y crimpado (CSV)
+Wire refers to unknown connection class {}	Verbindung verweist auf die unbekannte Verbindungsklasse {}	Le fil fait référence à la classe de liaison inconnue {}	El cable hace referencia a la clase de conexión desconocida {}
 Wire {} – {} changed after it was wired	Draht {} – {} wurde nach dem Verdrahten geändert	Le fil {} – {} a été modifié après le câblage	El cable {} – {} se modificó después de cablearlo
 Wires at connection points	Leiter an Anschlüssen	Fils aux points de connexion	Cables en los puntos de conexión
 Wires at terminal clamps	Leiter an Klemmstellen	Conducteurs aux points de serrage des bornes	Conductores en los bornes

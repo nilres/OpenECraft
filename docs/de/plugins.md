@@ -496,9 +496,12 @@ verbinden. Eine Verbindung bezieht sich über den Namen auf eine Klasse (`Wire.c
 Verbindungsdefinitionspunkt gibt seiner Verbindung die Klasse, die er trägt
 (`ConnDef.class`); beide sind leer und fehlen in der Datei, solange keine Klasse verwendet
 wird. Farbe und Querschnitt einer Verbindung kommen aus der Projektvorgabe, dann dem
-Potenzial, dann der Klasse, dann dem, was an der Verbindung oder ihrem
-Definitionspunkt gesetzt ist; das Nächste gewinnt. `get_page` (`resulting_color`,
-`resulting_cross_section`), die Verbindungsliste und die Verbindungsbeschriftungen lesen
+Potenzial, dann der Klasse (der eigenen, sonst der einer mit ihr verbundenen
+Verbindung), dann dem, was an der Verbindung, einer mit ihr verbundenen Verbindung oder
+ihrem Definitionspunkt gesetzt ist; das Nächste gewinnt. Das Umbenennen oder Entfernen
+einer Klasse, deren Verbindungen auf freigegebenen Seiten liegen, wird ohne
+`start_revision` abgelehnt. `get_page` (`resulting_color`,
+`resulting_cross_section`), die Verbindungsliste und die Verbindungsfarben auf den Seiten lesen
 sie ebenso, und `list_connections` nimmt den `wire_type` der Klasse, wo die Verbindung
 keinen hat. Kabeladern behalten die Werte ihres Kabels. `list_connection_classes` listet
 die Klassen mit der Zahl ihrer Verbindungen auf, `set_connection_class` legt eine an oder

@@ -8,6 +8,7 @@
 3D model	Modello 3D
 3D routing	Instradamento 3D
 3D view	Vista 3D
+A connection class needs a name	Una classe di collegamento deve avere un nome
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Un apparecchio di illuminazione è calcolato solo in base al suo flusso luminoso: assegnare una distribuzione luminosa al suo articolo
 A motion named {} already exists	Esiste già un movimento denominato {}
 A routing path needs {} points at least	Un percorso di instradamento richiede almeno {} punti

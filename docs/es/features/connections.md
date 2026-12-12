@@ -26,6 +26,24 @@ definición. *Ver › Colores de los hilos* (se guarda con el proyecto) dibuja l
 su color en el esquema y en la exportación PDF / SVG; los hilos bicolores como GNYE se
 dibujan discontinuos en su segundo color.
 
+## Clases de conexión
+
+Las **clases de conexión** (*Conexiones › Clases de conexión*) dan a los cables que
+están separados eléctricamente pero siguen un mismo estándar – mando 24 V, seguridad,
+señales analógicas – un color, una sección y un tipo de conductor comunes, sin unir sus
+redes. El panel lista las clases con el número de cables de cada una; una clase se
+renombra en su campo (Escape conserva el nombre anterior) y sus cables la siguen. Un
+cable, varios cables o un punto de definición de conexión eligen su clase en el campo
+*Clase de conexión* de las propiedades; un punto de definición da su clase a los cables
+de su conexión. Un cable toma el color o la sección definidos en él o en un cable
+dibujado unido a él, si no los de su clase o de la clase de un cable unido a él, si no
+los de su potencial y, en último caso, el valor por defecto del proyecto: cambiar una
+clase cambia todos sus cables sin valor propio. Eliminar una clase devuelve a sus
+cables los valores de su potencial; renombrar o eliminar una clase cuyos cables están
+en páginas publicadas pide la siguiente revisión. Las páginas copiadas a otro proyecto
+traen las clases que le faltan al destino. La comprobación señala los cables de una
+clase que el proyecto no tiene.
+
 ## Cables
 
 Definiciones de cable (identificador, tipo, conductores, sección, longitud, artículo del

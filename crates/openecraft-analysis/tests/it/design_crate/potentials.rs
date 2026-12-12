@@ -454,9 +454,35 @@ fn a_class_on_one_branch_stays_on_its_branch() {
     assert_eq!(props(&prj, other).color_source, Source::Potential("L1".into()));
     let colors = wire_colors(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
     assert_eq!([w1, joined, other].map(|w| colors[&w].clone()), ["BN", "BN", "BK"]);
-    // A value set on a joined wire beats the class of its neighbour, not the wire's own class.
+    // A value set on a joined wire comes before any class of the run, the same for the
+    // wire (canvas, properties) and for its connection (wire list, checks).
     wire_mut(&mut prj, joined).color = "RD".into();
-    assert_eq!((props(&prj, w1).color.as_str(), props(&prj, joined).color.as_str()), ("BN", "RD"));
+    assert_eq!((props(&prj, w1).color.as_str(), props(&prj, joined).color.as_str()), ("RD", "RD"));
+    assert_eq!(props(&prj, w1).color_source, Source::Manual);
+    assert_eq!(props(&prj, w1).cross_section_source, Source::Class("Power".into()));
+}
+
+#[test]
+fn the_wire_and_its_connection_agree_on_a_run_with_a_class_and_a_set_value() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "coil", 100.0, 100.0, "-K1", "");
+    sym(&mut prj, "coil", 200.0, 100.0, "-K2", "");
+    let a = wire(&mut prj, 100.0, 104.0, 100.0, 140.0);
+    let b = wire(&mut prj, 100.0, 140.0, 200.0, 140.0);
+    let c = wire(&mut prj, 200.0, 140.0, 200.0, 104.0);
+    class(&mut prj, "Power", "BN", "4 mm²");
+    wire_mut(&mut prj, a).class = "Power".into();
+    wire_mut(&mut prj, b).color = "RD".into();
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let conns = openecraft_core::netlist::connections(&prj, &nl, &open);
+    let conn = conns.iter().find(|x| x.wires.iter().any(|(_, id)| *id == a)).unwrap();
+    let colors = wire_colors(&prj, &nl, &open);
+    for w in [a, b, c] {
+        let p = props(&prj, w);
+        assert_eq!((p.color.as_str(), p.cross_section.as_str()), (conn.color.as_str(), conn.cross_section.as_str()), "wire {w}");
+        assert_eq!(colors[&w], conn.color);
+    }
+    assert_eq!((conn.color.as_str(), conn.cross_section.as_str()), ("RD", "4 mm²"));
 }
 
 #[test]

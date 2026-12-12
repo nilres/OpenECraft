@@ -482,7 +482,13 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
         }
         Item::Part(k) => take_keyed(&mut to.parts, &from.parts, |p| p.number == *k),
         Item::Potential(k) => take_keyed(&mut to.potentials, &from.potentials, |p| p.name == *k),
-        Item::ConnectionClass(k) => take_keyed(&mut to.connection_classes, &from.connection_classes, |c| c.name == *k),
+        Item::ConnectionClass(k) => {
+            take_keyed(&mut to.connection_classes, &from.connection_classes, |c| c.name == *k);
+            // A class taken away leaves no wire referring to it.
+            if to.connection_class(k).is_none() {
+                to.rename_class_references(k, "");
+            }
+        }
         Item::Cable(id) => {
             to.property_rows.remove_where(|o| o == *id);
             take_keyed(&mut to.cables, &crate::properties::cables_with_rows(from), |c| c.id == *id);

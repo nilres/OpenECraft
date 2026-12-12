@@ -8,6 +8,7 @@
 3D model	3D-модель
 3D routing	3D-прокладка
 3D view	3D-вид
+A connection class needs a name	Классу соединения нужно имя
 A luminaire is calculated from its luminous flux alone: give its part a light distribution	Светильник рассчитывается только по световому потоку: задайте его изделию светораспределение
 A motion named {} already exists	Движение с именем {} уже существует
 A routing path needs {} points at least	Пути прокладки нужно не менее {} точек

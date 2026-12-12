@@ -216,3 +216,40 @@ fn the_connection_class_commands_make_typed_steps_that_undo() {
     let prj = step(p, &prj, "set_connection_class", json!({ "name": "Safety", "new_name": "Safety SIL2" }), true, &[page]);
     step(p, &prj, "remove_connection_class", json!({ "name": "Safety SIL2" }), true, &[page]);
 }
+
+#[test]
+fn a_class_on_released_pages_is_renamed_or_removed_only_in_the_next_revision() {
+    use openecraft_core::engine::Origin;
+    use openecraft_core::history::History;
+    let mut s = new_session();
+    let (a, _) = two_control_wires(&mut s);
+    run(&mut s, "set_connection_class", json!({ "name": "Safety", "color": "RD" })).unwrap();
+    run(&mut s, "set_connection_class", json!({ "name": "Unused", "color": "WH" })).unwrap();
+    run(&mut s, "update_wire", json!({ "page": "1", "id": a, "class": "Safety" })).unwrap();
+    openecraft_core::revision::create(s.project_mut().unwrap(), "A", "2026-12-01", "T. Tester", "First release", true);
+    assert!(s.project().unwrap().pages[0].locked);
+    let before = s.project().unwrap().clone();
+    for (name, args) in [("set_connection_class", json!({ "name": "Safety", "new_name": "Safety SIL2" })), ("remove_connection_class", json!({ "name": "Safety" }))] {
+        let e = run(&mut s, name, args).unwrap_err();
+        assert!(e.contains("released pages 1") && e.contains("start_revision"), "{name}: {e}");
+        assert_eq!(s.project().unwrap(), &before, "{name} changed nothing");
+    }
+    // A class no wire of a released page uses, and its values, change freely.
+    run(&mut s, "set_connection_class", json!({ "name": "Safety", "color": "OG" })).unwrap();
+    run(&mut s, "remove_connection_class", json!({ "name": "Unused" })).unwrap();
+    // Yes: the next revision unlocks the page and the wire follows the class.
+    let p = &s.plugins;
+    let mut prj = s.project().unwrap().clone();
+    let mut h = History::new(&prj);
+    let args = json!({ "name": "Safety", "new_name": "Safety SIL2", "start_revision": true });
+    p.run_txn(p.command("set_connection_class").unwrap(), &mut h, &mut prj, Origin::Mcp, true, args.as_object().unwrap()).unwrap();
+    assert_eq!(prj.pages[0].wires.iter().find(|w| w.id == a).unwrap().class, "Safety SIL2");
+    assert!(!prj.pages[0].locked);
+}
+
+#[test]
+fn a_class_needs_a_name() {
+    let mut s = new_session();
+    run(&mut s, "set_connection_class", json!({ "name": "Safety" })).unwrap();
+    assert_eq!(run(&mut s, "set_connection_class", json!({ "name": "Safety", "new_name": " " })).unwrap_err(), "A connection class needs a name");
+}

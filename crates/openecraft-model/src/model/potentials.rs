@@ -149,8 +149,26 @@ impl Project {
         (!name.is_empty()).then(|| self.connection_classes.iter().find(|c| c.name == name)).flatten()
     }
 
+    /// The locked pages whose wires or connection definition points refer to the class `name`:
+    /// renaming or removing it would change them.
+    pub fn class_released(&self, name: &str) -> super::released::Refusal {
+        let uses = |pg: &&super::Page| pg.wires.iter().any(|w| w.class == name) || pg.conn_defs.iter().any(|c| c.class == name);
+        super::released::Refusal::of(self, self.pages.iter().filter(uses).map(|pg| pg.id))
+    }
+
     /// Gives the wires and connection definition points of class `from` the class `to`
-    /// (none for an empty `to`). Returns the number of wires changed.
+    /// (none for an empty `to`), refused when that would change a released page
+    /// ([`Project::class_released`]). Returns the number of wires changed.
+    pub fn move_class_references(&mut self, from: &str, to: &str) -> Result<usize, String> {
+        let released = self.class_released(from);
+        if !released.is_empty() {
+            return Err(released.refuse());
+        }
+        Ok(self.rename_class_references(from, to))
+    }
+
+    /// Gives the wires and connection definition points of class `from` the class `to`
+    /// (none for an empty `to`), locked pages too. Returns the number of wires changed.
     pub fn rename_class_references(&mut self, from: &str, to: &str) -> usize {
         let mut n = 0;
         for pg in &mut self.pages {

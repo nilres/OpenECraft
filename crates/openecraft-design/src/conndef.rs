@@ -1,7 +1,7 @@
 //! Connection definition points: placed on a wire, they define the number, colour,
-//! cross-section and connection class of the whole connection (the number of the wire alone when the
-//! project numbers every wire) and the cable core of that wire. The
-//! wires take the values when a point is placed, changed or applied again.
+//! cross-section and connection class of the whole connection (the number of the wire
+//! alone when the project numbers every wire) and the cable core of that wire. The wires
+//! take the values when a point is placed, changed or applied again.
 
 use crate::geom::P;
 use crate::model::*;
