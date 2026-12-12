@@ -112,8 +112,7 @@ impl Session {
     /// nor when the program that holds the lock does not say where it listens within
     /// [`ANNOUNCE_TRIES`]: a program that took the lock writes its session file a moment later.
     pub(super) fn host_or_join(&mut self, manifest: &Path, resend: Vec<(u64, Txn)>) -> Option<Joined> {
-        self.requests.clear();
-        self.host = None;
+        self.leave_host();
         let dir = manifest.parent()?;
         for _ in 0..ANNOUNCE_TRIES {
             let journal = self.journal.as_ref()?;
@@ -404,11 +403,24 @@ impl Session {
         changed
     }
 
+    /// Every way a session gives up its host (close, another project, another folder) goes
+    /// through here: it answers the guests of this program first ([`Session::answer_last_requests`])
+    /// and folds what they sent into the folder they edit, then drops the host and the requests
+    /// it holds (a guest of another program asks its next host again).
+    pub(super) fn leave_host(&mut self) {
+        if self.host.is_some() {
+            self.answer_last_requests();
+            self.fold_now();
+        }
+        self.requests.clear();
+        self.host = None;
+    }
+
     /// Before a host closes: answers what guests of this program sent it that it has not
     /// answered yet ([`local::Awaited`]), up to [`LAST_ANSWERS`]. Such a guest does not wait
     /// for its host when it closes (the host answers on the same thread), so a window closed
     /// in the same frame as the host's, or just before, would lose its last steps.
-    pub(super) fn answer_last_requests(&mut self) {
+    fn answer_last_requests(&mut self) {
         let deadline = std::time::Instant::now() + LAST_ANSWERS;
         while self.host.as_ref().is_some_and(|h| h.awaited() > 0) && std::time::Instant::now() < deadline {
             // An open gesture is the last step of this session.

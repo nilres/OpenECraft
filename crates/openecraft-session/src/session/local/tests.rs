@@ -390,3 +390,48 @@ fn a_host_that_closes_right_after_a_guest_of_the_same_program_takes_its_last_edi
     drop(first);
     assert_eq!(stored_page_name(&manifest), "Quit at once");
 }
+
+/// The guest `second` of `first` renames the first page and closes; `first` takes the request
+/// and holds it (an edit is open), as a window does while the user types in a field.
+fn guest_closes_with_a_held_rename(first: &mut Session, second: Session, name: &str) {
+    let mut second = second;
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = name.into());
+    drop(second);
+    let start = std::time::Instant::now();
+    while first.requests.is_empty() && start.elapsed() < std::time::Duration::from_secs(10) {
+        first.serve_clients(false);
+        std::thread::sleep(std::time::Duration::from_millis(2));
+    }
+    assert_eq!(first.requests.len(), 1, "held for the end of the edit");
+}
+
+#[test]
+fn a_host_that_opens_another_project_takes_the_last_edit_of_a_closed_guest_first() {
+    let (_dir, manifest) = project_folder("replaced");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    guest_closes_with_a_held_rename(&mut first, second, "Before the next project");
+    // File > Open, Close project, a recent project: the session holds another project.
+    first.replace(Project::default(), None, None);
+    assert!(!first.is_host());
+    assert_eq!(stored_page_name(&manifest), "Before the next project");
+}
+
+#[test]
+fn a_host_saved_as_another_folder_takes_the_last_edit_of_a_closed_guest_first() {
+    let (dir, manifest) = project_folder("savedas");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    guest_closes_with_a_held_rename(&mut first, second, "Before Save as");
+    // Save as: the files of the new folder are written, then the session takes it.
+    ProjectFolder::create(&dir.join("copy"), &first.prj).unwrap();
+    let copy = std::fs::read_dir(dir.join("copy")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    first.file_name = Some(copy.display().to_string());
+    first.attach_store();
+    assert_eq!(stored_page_name(&manifest), "Before Save as", "the folder the guest edited has it");
+    assert_eq!(first.prj.pages[0].name, "Before Save as");
+    first.fold_now();
+    assert_eq!(stored_page_name(&copy), "Before Save as", "the new folder gets what the session shows");
+}

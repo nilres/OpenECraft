@@ -283,7 +283,7 @@ impl Drop for Session {
     /// Closing the project folds what its folder lacks, after the transactions guests of
     /// this program sent that it has not taken yet.
     fn drop(&mut self) {
-        self.answer_last_requests();
+        self.leave_host();
         self.fold_now();
     }
 }
@@ -494,7 +494,8 @@ impl Session {
     /// A project folder replays the transactions of its journal that its files lack
     /// ([`replay`]): the next fold writes them.
     pub fn replace(&mut self, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
-        // What the folder of the project before lacks goes there first.
+        // What the folder of the project before lacks goes there first, with the last steps of its guests.
+        self.leave_host();
         self.fold_now();
         let replayed = replay_journal(file_name.as_deref(), &mut prj);
         self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1 };
@@ -666,23 +667,28 @@ impl Session {
     /// The journal of the folder starts a new editing session; what the folder before lacked
     /// is not written to it ([`Session::fold_now`] first, as Save and [`Session::replace`] do).
     pub fn attach_store(&mut self) {
-        let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && f.is_file());
-        self.stored = folder.map(|_| {
-            let mut base = self.prj.clone();
+        let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && f.is_file()).map(std::path::Path::to_path_buf);
+        // The folder holds the project as it is now, without the last steps of the guests
+        // of the host before: the next fold writes them.
+        let mut base = folder.as_ref().map(|_| self.prj.clone());
+        let rev = self.history.rev;
+        self.leave_host();
+        if let (Some(base), Some((_, true))) = (&mut base, &self.working) {
             // The client number registered on opening is not in the folder yet.
-            if let Some((_, true)) = self.working {
-                base.clients.0.retain(|c| c.number != base.client);
-            }
-            base
-        });
-        self.attach_journal(folder.map(std::path::Path::to_path_buf));
+            base.clients.0.retain(|c| c.number != base.client);
+        }
+        self.stored = base;
+        self.attach_journal(folder);
+        if self.stored.is_some() && self.history.rev != rev {
+            self.unfolded_since = Some(0);
+        }
     }
 
     /// The folder of `manifest` (none: no folder) takes the committed changes from now on,
     /// through a journal of its own.
     fn attach_journal(&mut self, manifest: Option<std::path::PathBuf>) {
         // The journal before writes what waits before the new one counts on.
-        self.host = None;
+        self.leave_host();
         self.guest = None;
         self.journal = None;
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| Journal::open(openecraft_core::fsys::native(), dir, self.prj.client).ok());
@@ -704,6 +710,7 @@ impl Session {
     /// is the folder as it is on disk; the project and its unsaved state stay, so that the
     /// next commit writes the recovered changes.
     pub fn attach_store_to(&mut self, base: Project) {
+        self.leave_host();
         self.stored = Some(base);
         let folder = self.file_name.as_deref().map(std::path::PathBuf::from).filter(|f| layout::is_manifest(f));
         self.attach_journal(folder);
