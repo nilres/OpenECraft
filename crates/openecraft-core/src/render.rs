@@ -693,6 +693,8 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
     let tf = |q: P| s.pos + q.transform(s.rot, s.mirror);
     let text_ink = if ink == Ink::Line { Ink::Text } else { ink };
     let own = |color: &Option<[u8; 3]>, base: Ink| if matches!(ink, Ink::Line | Ink::Frame) { color.map(Ink::Color).unwrap_or(base) } else { base };
+    let bounds = std::cell::OnceCell::new();
+    let graphics = || *bounds.get_or_init(|| crate::symbols::bounds_of(prims, std::iter::empty()));
     for prim in prims {
         match prim {
             Prim::PropertyBlock(block) => draw_property_block(d, block, s, ink, property, refs),
@@ -728,7 +730,7 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
             }
             Prim::Text { pos, text, size, anchor, angle, color } => {
                 let text_ink = own(color, text_ink);
-                draw_symbol_text(d, s, *pos, text, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink);
+                draw_symbol_text(d, s, *pos, text, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink, &graphics);
             }
             Prim::Field { kind, pos, size, anchor, angle } => {
                 let name = match kind {
@@ -754,13 +756,13 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
                 if !t.is_empty() {
                     with_field(d, &field_name(*kind), |d| {
                         if *kind == FieldKind::FunctionText {
-                            draw_symbol_text(d, s, *pos, t, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink);
+                            draw_symbol_text(d, s, *pos, t, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink, &graphics);
                         } else if let Some(angle) = angle {
                             let mut style = TextStyle::plain(*size, *anchor, VAnchor::Middle);
                             style.angle = (if s.mirror { 180. - angle } else { *angle }) - 90. * s.rot as f32;
                             d.styled_text(tf(*pos), t, &style, text_ink);
                         } else {
-                            d.text(tf(*pos), t, *size, rotated_anchor(*anchor, s), VAnchor::Middle, text_ink);
+                            d.text(tf(*pos), t, *size, rotated_anchor(*anchor, s, *pos, &graphics), VAnchor::Middle, text_ink);
                         }
                     });
                 }
@@ -790,7 +792,7 @@ fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, 
     for (i, (line, target, field)) in lines.iter().enumerate() {
         let pos = block.row_pos(i, lines.len());
         d.field(field.as_deref());
-        draw_symbol_text(d, s, pos, line, &style, Some(block.angle), pen);
+        draw_symbol_text(d, s, pos, line, &style, Some(block.angle), pen, &R::nothing);
         d.field(None);
         if let Some(page) = target {
             let actual = symbol_text_style(s, style, block.angle);
@@ -812,7 +814,8 @@ fn symbol_text_style(s: &SymbolInst, mut style: TextStyle, angle: f32) -> TextSt
     style
 }
 
-fn draw_symbol_text(d: &mut dyn Draw, s: &SymbolInst, pos: P, text: &str, plain: &TextStyle, angle: Option<f32>, ink: Ink) {
+#[allow(clippy::too_many_arguments)]
+fn draw_symbol_text(d: &mut dyn Draw, s: &SymbolInst, pos: P, text: &str, plain: &TextStyle, angle: Option<f32>, ink: Ink, graphics: &dyn Fn() -> R) {
     let tf = |q: P| s.pos + q.transform(s.rot, s.mirror);
     if let Some(angle) = angle {
         let style = symbol_text_style(s, *plain, angle);
@@ -822,15 +825,29 @@ fn draw_symbol_text(d: &mut dyn Draw, s: &SymbolInst, pos: P, text: &str, plain:
             d.styled_text(tf(pos + offset), line, &style, ink);
         }
     } else {
-        d.text(tf(pos), text, plain.size, rotated_anchor(plain.h, s), VAnchor::Middle, ink);
+        d.text(tf(pos), text, plain.size, rotated_anchor(plain.h, s, pos, graphics), VAnchor::Middle, ink);
     }
 }
 
 /// Text stays horizontal when a symbol is rotated, so left/right anchors follow the
-/// side the text ends up on.
-fn rotated_anchor(a: Anchor, s: &SymbolInst) -> Anchor {
-    if a == Anchor::Center || (s.rot.is_multiple_of(4) && !s.mirror) {
-        return a;
+/// side the text ends up on. A centred text above or below the graphics (`graphics`, the
+/// symbol's own bounds) ends up beside them when the symbol is turned by 90°: it then
+/// runs away from them instead of across them, like the name of a potential.
+fn rotated_anchor(a: Anchor, s: &SymbolInst, pos: P, graphics: &dyn Fn() -> R) -> Anchor {
+    if s.rot.is_multiple_of(2) {
+        if a == Anchor::Center || (s.rot.is_multiple_of(4) && !s.mirror) {
+            return a;
+        }
+    } else if a == Anchor::Center {
+        let b = graphics();
+        let dir = if pos.y < b.min.y && pos.x >= b.min.x && pos.x <= b.max.x {
+            p(0.0, -1.0)
+        } else if pos.y > b.max.y && pos.x >= b.min.x && pos.x <= b.max.x {
+            p(0.0, 1.0)
+        } else {
+            return a;
+        };
+        return if dir.transform(s.rot, s.mirror).x > 0.0 { Anchor::Left } else { Anchor::Right };
     }
     let dir = if a == Anchor::Left { p(1.0, 0.0) } else { p(-1.0, 0.0) };
     let w = dir.transform(s.rot, s.mirror);
@@ -1432,7 +1449,7 @@ fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
         .iter()
         .filter_map(|prim| match prim {
             Prim::Field { kind: FieldKind::Tag, pos, size, anchor, angle: None } => {
-                Some(pin_labels::text_box(s.pos + pos.transform(s.rot, s.mirror), &s.tag, *size, rotated_anchor(*anchor, s), VAnchor::Middle))
+                Some(pin_labels::text_box(s.pos + pos.transform(s.rot, s.mirror), &s.tag, *size, rotated_anchor(*anchor, s, *pos, &|| def.bounds), VAnchor::Middle))
             }
             _ => None,
         })
