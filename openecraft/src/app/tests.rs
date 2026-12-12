@@ -926,3 +926,113 @@ fn closing_with_unsaved_changes_while_a_folder_is_read_asks_at_once() {
     }
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Draws a frame of the main window.
+fn draw_frame(app: &mut App, ctx: &egui::Context) {
+    let mut frame = eframe::Frame::_new_kittest();
+    let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() };
+    ctx.run_ui(input, |ui| eframe::App::ui(app, ui, &mut frame)).drop_without_applying_deltas();
+}
+
+#[test]
+fn an_agent_changes_nothing_while_a_folder_is_read_to_replace_the_project() {
+    use openecraft_assistant::agent::{Agent, Mode};
+    use openecraft_assistant::provider::{Kind, Provider};
+    let (dir, manifest) = demo_folder("reading-agent", "Being read");
+    let (mut app, ctx) = demo_app();
+    let pages = app.session.prj.pages.len();
+    // The project was unchanged when the open began: nothing asked about it.
+    assert!(!app.session.dirty());
+    // The assistant follows the open project first: a frame.
+    draw_frame(&mut app, &ctx);
+    let release = app.read_folder_held(&ctx, manifest.clone(), files::AfterReading::Loaded { handle: None, bytes: Vec::new(), new_window: false, target: None });
+    // The answer of the agent adds a page, every change allowed.
+    app.assistant.settings.approvals.everything = true;
+    let mut agent = Agent::new(Mode::Agent);
+    agent.ask(None, "Add a page".into());
+    agent.request(&Provider::new(Kind::Anthropic, "a"), "key", "sys", &[]).expect("a request is due");
+    let call = serde_json::json!({ "type": "content_block_start", "index": 0, "content_block": { "type": "tool_use", "id": "t1", "name": "add_page", "input": {} } });
+    let input = serde_json::json!({ "type": "content_block_delta", "index": 0, "delta": { "type": "input_json_delta", "partial_json": "{\"name\": \"99\"}" } });
+    let stop = serde_json::json!({ "type": "message_delta", "delta": { "stop_reason": "tool_use" } });
+    for e in [serde_json::json!({ "type": "message_start", "message": {} }), call, input, serde_json::json!({ "type": "content_block_stop", "index": 0 }), stop, serde_json::json!({ "type": "message_stop" })] {
+        agent.feed(format!("event: {}\ndata: {e}\n\n", e["type"].as_str().unwrap()).as_bytes());
+    }
+    agent.end();
+    app.assistant.agent = agent;
+    draw_frame(&mut app, &ctx);
+    assert!(!app.session.dirty(), "no change of the project the read replaces without a question");
+    assert_eq!(app.session.prj.pages.len(), pages);
+    release.send(()).unwrap();
+    app.finish_reading(&ctx);
+    assert_eq!(app.session.prj.info.name, "Being read");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_file_given_at_the_start_does_not_wait_for_the_folder_of_the_last_session() {
+    let (dir, manifest) = demo_folder("reopen-file", "Last session");
+    let mut chosen = openecraft_core::sample::demo_project();
+    chosen.info.name = "Chosen".into();
+    let file = dir.join("chosen.oec");
+    std::fs::write(&file, chosen.to_json()).unwrap();
+    let (mut app, ctx) = demo_app();
+    app.session.file_name = Some(manifest.clone());
+    // A share that stopped answering: the read of the last session's folder never ends.
+    let _held = app.read_folder_held(&ctx, manifest.clone(), files::AfterReading::Reopened { unsaved: false });
+    app.open_first(Some(file.display().to_string()), false);
+    assert!(app.reading.is_none(), "the start's choice does not wait for the read");
+    app.take_opens(&ctx, Vec::new());
+    assert_eq!(app.session.prj.info.name, "Chosen");
+    assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_close_cancelled_reads_the_folder_of_the_last_session_again() {
+    let (dir, manifest) = demo_folder("reading-cancel-close", "Being read");
+    let (mut app, ctx) = demo_app();
+    app.session.prj.legacy_mut().info.company = "Unsaved".into();
+    app.session.commit(true);
+    app.session.file_name = Some(manifest.clone());
+    let _held = app.read_folder_held(&ctx, manifest.clone(), files::AfterReading::Reopened { unsaved: true });
+    let errors = app.messages.len();
+    app.request_replace(&ctx, Replace::Close { restart: false });
+    assert!(app.reading.is_none());
+    // Cancel: the folder is the project's again and read again, nothing told as failed.
+    app.discard_cancelled(&ctx);
+    assert_eq!(app.session.file_name.as_deref(), Some(manifest.as_str()));
+    assert_eq!(app.messages.len(), errors, "no read failed");
+    app.finish_reading(&ctx);
+    assert_eq!(app.session.prj.info.company, "Unsaved");
+    assert_eq!(app.session.file_name.as_deref(), Some(manifest.as_str()));
+    // Discard: the next start reads the folder again, it keeps it.
+    let (mut app, ctx) = demo_app();
+    app.session.prj.legacy_mut().info.company = "Unsaved".into();
+    app.session.commit(true);
+    app.session.file_name = Some(manifest.clone());
+    let _held = app.read_folder_held(&ctx, manifest.clone(), files::AfterReading::Reopened { unsaved: true });
+    app.request_replace(&ctx, Replace::Close { restart: false });
+    let r = app.discard.discard().expect("the close");
+    app.perform(&ctx, r);
+    assert_eq!(app.session.file_name.as_deref(), Some(manifest.as_str()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn cancel_in_the_window_of_a_read_keeps_the_open_project() {
+    let (dir, manifest) = demo_folder("reading-cancel", "Being read");
+    let (mut app, ctx) = demo_app();
+    let _held = app.read_folder_held(&ctx, manifest.clone(), files::AfterReading::Loaded { handle: None, bytes: Vec::new(), new_window: false, target: None });
+    app.cancel_reading(&ctx);
+    assert!(app.reading.is_none());
+    assert_ne!(app.session.prj.info.name, "Being read");
+    // The folder of the last session: let go of, Save asks for a new place.
+    let (mut app, ctx) = demo_app();
+    app.session.file_name = Some(manifest.clone());
+    let _held = app.read_folder_held(&ctx, manifest.clone(), files::AfterReading::Reopened { unsaved: false });
+    app.cancel_reading(&ctx);
+    assert!(app.reading.is_none());
+    assert_eq!(app.session.file_name, None);
+    assert!(app.messages.last().is_some_and(|m| m.text.contains("was not read again")));
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -259,6 +259,9 @@ pub struct App {
     jobs: Vec<crate::jobs::Job<files::Done>>,
     /// A project folder being read beside the window (its files or its open cache).
     reading: Option<files::Reading>,
+    /// The folder of the last session whose read again a close stopped, and whether the
+    /// project has unsaved changes ([`App::stop_reading`]).
+    stopped_reopen: Option<(String, bool)>,
     /// Frame time and frames per second for the title bar.
     frame_stats: crate::frame_stats::FrameStats,
     /// Export whose parameters are being entered: exporter, language, text per parameter.
@@ -667,6 +670,7 @@ impl App {
             deferred: Vec::new(),
             jobs: Vec::new(),
             reading: None,
+            stopped_reopen: None,
             frame_stats: crate::frame_stats::FrameStats::default(),
             export_form: None,
             import_form: None,
@@ -1013,6 +1017,9 @@ impl App {
         match target {
             crate::startup::Target::File(path) => {
                 if let Some(Replace::Path(path)) = self.discard.request(self.session.dirty(), Replace::Path(path)) {
+                    // The start's choice does not wait for the folder of the last session
+                    // read again, which a share that stopped answering holds up for ever.
+                    self.let_go_reopen();
                     // As before the frame: a file that cannot be read is logged.
                     if let Err(e) = self.io.open_path(&path, Purpose::Project) {
                         log::error!("Could not read {path}: {e}");
@@ -1192,6 +1199,7 @@ impl App {
             Replace::Close { restart } => {
                 self.activate(crate::projects::MAIN);
                 self.updater.restart = restart;
+                self.keep_reopen_folder();
                 if self.shutdown.is_none() {
                     // Unsaved changes here were discarded in the dialog.
                     self.shell.discarded = self.session.dirty();
@@ -1805,7 +1813,11 @@ impl eframe::App for App {
         let dropped = ctx.input(|i| i.raw.dropped_files.clone());
         self.take_opens(&ctx, dropped);
         self.poll_written(&ctx);
-        self.poll_jobs(&ctx);
+        // While a project folder is read nothing changes the project it is to replace: the
+        // question about unsaved changes was asked before the read. Jobs and agents wait.
+        if self.reading.is_none() {
+            self.poll_jobs(&ctx);
+        }
         self.poll_reading(&ctx);
         self.with_main(|app| {
             app.poll_remote(&ctx);
@@ -1816,7 +1828,9 @@ impl eframe::App for App {
         self.tell_refused_copy(&ctx);
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
-        self.assistant_frame(&ctx);
+        if self.reading.is_none() {
+            self.assistant_frame(&ctx);
+        }
 
         // The device index follows every committed change; while an edit may be in
         // progress (mouse down, text field focused, drag) it is rebuilt every frame.

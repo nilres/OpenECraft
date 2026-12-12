@@ -1144,17 +1144,79 @@ impl App {
         }
     }
 
+    /// The folder of the last session is no longer read again: the copy restored from it
+    /// is detached (Save asks for a new place), so that nothing writes it over the folder
+    /// it was not compared with. Returns the folder and whether the copy has unsaved changes.
+    fn drop_reopen(&mut self) -> Option<(String, bool)> {
+        if !self.reading.as_ref().is_some_and(|r| matches!(r.then, AfterReading::Reopened { .. })) {
+            return None;
+        }
+        let Some(Reading { name, then: AfterReading::Reopened { unsaved }, .. }) = self.reading.take() else { return None };
+        self.session.file_name = None;
+        self.session.attach_store();
+        Some((name, unsaved))
+    }
+
+    /// The start opens another project ([`App::open_at_start`]): it does not wait for the
+    /// folder of the last session read again ([`App::drop_reopen`]).
+    pub(super) fn let_go_reopen(&mut self) {
+        self.drop_reopen();
+    }
+
     /// Stops waiting for the project folder being read (the window is to close and asks
     /// first, which a read on a share that stopped answering would hold up for ever): its
-    /// result is not taken. The folder of the last session is let go of as one that could
-    /// not be read, so that Save asks for a new place.
+    /// result is not taken. The folder of the last session is let go of until the question
+    /// is answered: a Cancel reads it again ([`App::resume_reopen`]), a close keeps it as the
+    /// folder of the project for the next start ([`App::keep_reopen_folder`]).
     pub(super) fn stop_reading(&mut self, ctx: &egui::Context) {
-        let Some(Reading { name, then, .. }) = self.reading.take() else { return };
-        match then {
-            AfterReading::Reopened { unsaved } => self.reopened_folder(ctx, name, unsaved, Err(tr("The read was stopped to close the window.").to_string())),
-            // Told, so that a close cancelled in the question leaves no open silently undone.
-            AfterReading::Loaded { .. } => self.notify_warning(ctx, tr_fmt!("{} was not opened: the read was stopped to close the window.", io::short_name(&name))),
+        if let Some(reopen) = self.drop_reopen() {
+            self.stopped_reopen = Some(reopen);
+            return;
         }
+        let Some(Reading { name, .. }) = self.reading.take() else { return };
+        // Told, so that a close cancelled in the question leaves no open silently undone.
+        self.notify_warning(ctx, tr_fmt!("{} was not opened: the read was stopped to close the window.", io::short_name(&name)));
+    }
+
+    /// The close that stopped reading the folder of the last session again was cancelled:
+    /// it is read again.
+    pub(super) fn resume_reopen(&mut self, ctx: &egui::Context) {
+        let Some((path, unsaved)) = self.stopped_reopen.take() else { return };
+        if self.session.file_name.is_none() {
+            self.session.file_name = Some(path.clone());
+            self.reopen_folder(ctx, path, unsaved);
+        }
+    }
+
+    /// The window closes after reading the folder of the last session again was stopped:
+    /// the project keeps the folder, so that the next start reads it again.
+    pub(super) fn keep_reopen_folder(&mut self) {
+        let Some((path, _)) = self.stopped_reopen.take() else { return };
+        if self.session.file_name.is_none() {
+            self.session.file_name = Some(path);
+        }
+    }
+
+    /// Cancel in the window of the read: the open project stays. The folder of the last
+    /// session read again is let go of, Save asks for a new place.
+    pub(super) fn cancel_reading(&mut self, ctx: &egui::Context) {
+        if let Some((path, _)) = self.drop_reopen() {
+            self.notify_warning(ctx, tr_fmt!("{} was not read again; Save asks where to keep the project.", io::short_name(&path)));
+        }
+        self.reading = None;
+    }
+
+    /// As [`App::read_folder`], the read held until the sender returned sends (tests).
+    #[cfg(test)]
+    pub(super) fn read_folder_held(&mut self, ctx: &egui::Context, name: String, then: AfterReading) -> std::sync::mpsc::Sender<()> {
+        let (release, held) = std::sync::mpsc::channel::<()>();
+        let path = name.clone();
+        let job = Job::start("held".to_string(), ctx, move || {
+            let _ = held.recv();
+            io::open_project(&path, &[])
+        });
+        self.reading = Some(Reading { job, name, then });
+        release
     }
 
     /// Waits for the project folder being read and goes on with it (tests).
