@@ -1741,6 +1741,8 @@ Shielded cable {} runs together with power conductors over {} mm	Stíněný kabe
 Shock resistance	Odolnost proti rázům
 Short circuit and disconnection	Zkrat a odpojení
 Short circuit between potentials {}	Zkrat mezi potenciály {}
+Short circuit between {} and {}	Zkrat mezi {} a {}
+Short circuit between {} and {} through {}	Zkrat mezi {} a {} přes {}
 Shut-off valve	Uzavírací ventil
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signál
@@ -2429,6 +2431,8 @@ yellow	žlutá
 {} is placed at the missing node {}	{} je umístěno v chybějícím uzlu {}
 {} is planned twice ({} and {})	{} je plánováno dvakrát ({} a {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} je selektivní vůči {} jen do {} A (zkratový proud {} A)
+{} is short-circuited	{}: zkrat
+{} is short-circuited through {}	{}: zkrat přes {}
 {} is used already	{} je již použito
 {} is used before it is defined	{} se používá dříve, než je definováno
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} si ponechává svou strukturu: jeho hlavní funkce leží v různých rámečcích struktury nebo oblastech ({})
