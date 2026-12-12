@@ -320,7 +320,15 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let mut v = page_json(pg);
     let symbols = prj.symbol_table();
-    v["symbols"] = pg.symbols.iter().map(|s| symbol_json(&symbols, s)).collect();
+    v["symbols"] = pg
+        .symbols
+        .iter()
+        .map(|s| {
+            let mut v = symbol_json(&symbols, s);
+            v["placed_properties"] = s.props.iter().map(|pp| json!({ "key": pp.key, "dx": pp.offset.x, "dy": pp.offset.y, "size": pp.size, "hidden": pp.text.hidden, "dock_to": pp.position.dock.as_ref().map(|d| d.to.as_str()) })).collect();
+            v
+        })
+        .collect();
     v["wires"] = pg
         .wires
         .iter()
