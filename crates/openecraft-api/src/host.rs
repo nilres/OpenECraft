@@ -97,6 +97,15 @@ impl Plugins {
             }
             seen.push((kind, name));
         }
+        for s in &registry.symbols {
+            let taken = registry.symbols.iter().filter(|o| o.key == s.key).count() > 1 || self.loaded.iter().any(|l| l.registry.symbols.iter().any(|o| o.key == s.key));
+            if s.key.len() <= openecraft_core::symlib::PREFIX.len() || !s.key.starts_with(openecraft_core::symlib::PREFIX) || taken {
+                return Err(tr_fmt!("Plugin {}: the symbol key '{}' must start with user: and be its own", info.id, s.key));
+            }
+        }
+        if let Some(b) = registry.ribbon.iter().find(|b| !registry.commands.iter().any(|c| c.name == b.command)) {
+            return Err(tr_fmt!("Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have", info.id, crate::params::text(&b.title), b.command));
+        }
         let params = registry.commands.iter().flat_map(|c| &c.params).chain(registry.prompts.iter().flat_map(|p| &p.params));
         for p in params {
             if !is_snake_case(&p.name) {
@@ -186,6 +195,25 @@ impl Plugins {
 
     pub fn report(&self, name: &str) -> Option<&Report> {
         self.reports().find(|r| r.name == name)
+    }
+
+    /// The symbols of the enabled plugins.
+    pub fn symbols(&self) -> impl Iterator<Item = &openecraft_core::model::symlib::UserSymbol> {
+        self.enabled().flat_map(|r| &r.symbols)
+    }
+
+    /// The symbols of the enabled plugins that the project cannot draw yet; with `keys`, only those of them.
+    pub fn symbols_to_add(&self, prj: &Project, keys: Option<&[&str]>) -> Vec<openecraft_core::model::symlib::UserSymbol> {
+        self.symbols().filter(|s| keys.is_none_or(|k| k.contains(&s.key.as_str())) && prj.symbol(&s.key).is_none()).cloned().collect()
+    }
+
+    /// The panes of the enabled plugins.
+    pub fn panes(&self) -> impl Iterator<Item = &crate::PluginPane> {
+        self.enabled().flat_map(|r| &r.panes)
+    }
+
+    pub fn pane(&self, name: &str) -> Option<&crate::PluginPane> {
+        self.panes().find(|p| p.name == name)
     }
 
     pub fn exporters(&self) -> impl Iterator<Item = &Exporter> {
@@ -288,19 +316,23 @@ impl Plugins {
         params::check(&command.params, &args)?;
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
         let again = args.get(START_REVISION).and_then(Value::as_bool).unwrap_or(false);
+        // A symbol of a plugin that the command names goes into the project's library in the same step.
+        // A scaled key (`…@2`) names the symbol it scales.
+        let named: Vec<&str> = args.get("symbol").and_then(Value::as_str).filter(|_| command.effect == crate::Effect::Change).map(|k| openecraft_core::symlib::scale_of(k).0).into_iter().collect();
+        let symbols = if named.is_empty() { Vec::new() } else { self.symbols_to_add(prj, Some(&named)) };
         let before = (command.ctx.is_none() || again).then(|| {
             openecraft_core::engine::stats::cloned_project();
             prj.clone()
         });
         history.set_typed(crate::builtin::TYPED);
         openecraft_core::model::released::clear();
-        let mut run = Self::attempt(command, history, prj, sync_ids, &args, None);
+        let mut run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, None);
         // An edit of released pages: with `start_revision` the next revision is started in the same step and the command runs again.
         if let (Err(e), true, Some(before)) = (&run.0, again, &before) {
             if let Some(refusal) = openecraft_core::model::released::take(e).filter(|r| r.can_start_revision()) {
                 *prj = before.clone();
                 let date = self.today.map(|f| f()).unwrap_or_default();
-                run = Self::attempt(command, history, prj, sync_ids, &args, Some((&refusal.pages, &date)));
+                run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, Some((&refusal.pages, &date)));
             }
         }
         let (result, ops, fixups) = run;
@@ -380,7 +412,7 @@ impl Plugins {
     /// One run of `command` on `prj`, with the next revision started for the released pages `start` first. Gives its
     /// result, the ops of a command with a context body and the fixups that followed it.
     #[allow(clippy::type_complexity)]
-    fn attempt(command: &Command, history: &History, prj: &mut Project, sync_ids: bool, args: &Map<String, Value>, start: Option<(&[u64], &str)>) -> (Result<Value, String>, Option<Vec<openecraft_core::engine::Op>>, Option<(Vec<String>, openecraft_core::routing3d::glands::Glands)>) {
+    fn attempt(command: &Command, history: &History, prj: &mut Project, sync_ids: bool, args: &Map<String, Value>, symbols: &[openecraft_core::model::symlib::UserSymbol], start: Option<(&[u64], &str)>) -> (Result<Value, String>, Option<Vec<openecraft_core::engine::Op>>, Option<(Vec<String>, openecraft_core::routing3d::glands::Glands)>) {
         let mut fixups = None;
         let (result, ops) = match &command.ctx {
             Some(body) => {
@@ -390,12 +422,20 @@ impl Plugins {
                     openecraft_core::revision::start_next(p, pages, date, &author).map(|_| ())
                 };
                 // A command that is no typed one (an external plugin's) starts the revision where old files repeat ids too.
-                let mut result = match start {
-                    Some(start) if crate::builtin::TYPED.contains(&command.name.as_str()) => ctx.edit(|p| start_next(p, start)),
-                    Some(start) => edit_copy(&mut ctx, |p| start_next(p, start)),
-                    None => Ok(()),
-                }
-                .and_then(|()| body(&mut ctx, &Args(args)));
+                let added = match symbols {
+                    [] => Ok(()),
+                    _ => ctx.edit(|p| {
+                        p.symbols.extend(symbols.iter().cloned());
+                        Ok(())
+                    }),
+                };
+                let mut result = added
+                    .and_then(|()| match start {
+                        Some(start) if crate::builtin::TYPED.contains(&command.name.as_str()) => ctx.edit(|p| start_next(p, start)),
+                        Some(start) => edit_copy(&mut ctx, |p| start_next(p, start)),
+                        None => Ok(()),
+                    })
+                    .and_then(|()| body(&mut ctx, &Args(args)));
                 // The ids of new devices are part of the step (`names`), not a leftover of it; they change the fields beside the pages only.
                 if sync_ids {
                     result = result.and_then(|v| ctx.beside_pages().edit(|p| { p.sync_device_ids(); Ok(()) }).map(|_| v));
@@ -436,6 +476,7 @@ impl Plugins {
                 (result, Some(ctx.into_ops()))
             }
             None => {
+                prj.symbols.extend(symbols.iter().cloned());
                 let started = match start {
                     Some((pages, date)) => {
                         let author = prj.info.creator.clone();
