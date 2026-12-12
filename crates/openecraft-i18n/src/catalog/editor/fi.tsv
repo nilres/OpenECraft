@@ -786,6 +786,7 @@ Digits	Numeroita
 Dimension	Mitoitus
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Suunnattu T-haara: kohdassa, jossa kolme johdinta kohtaa, se määrää laitteen, josta liitoksen kaksi johdinta lähtevät, ja kohteiden järjestyksen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Suunnattu risteys: yhdistää siinä risteävät kaksi johdinta; linjan kumpikin pää johdotetaan ensin suoraan ja sitten poikittain
+Direction in a chain	Suunta ketjussa
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Karttapohjoisen suunta vastapäivään ylhäältä katsottuna laitoksen takaosasta (-z)
 Direction of view	Katselusuunta
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Suunta, johon moduulit osoittavat, vastapäivään ylhäältä katsottuna (0: eteenpäin)
@@ -1087,6 +1088,7 @@ From a region that contains it	Sen sisältävältä alueelta
 From a template file…	Mallitiedostosta…
 From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvella
 From the 3D routing	3D-reitityksestä
+From the arrow	Nuolen mukaan
 From the function definition	Toimintomäärittelystä
 From the left end	Vasemmasta päästä
 From the light the surfaces of the room reflect to the eyes	Valosta, jonka tilan pinnat heijastavat silmiin
@@ -1272,6 +1274,7 @@ Imported {} title blocks and {} report schemes	Tuotu {} nimiötä ja {} raportti
 Imported {}. Not imported: {}	{} tuotu. Ei tuotu: {}
 Importing {} from the parts server…	Tuodaan {} osapalvelimelta…
 Import…	Tuo…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	Ketjussa tuleva piste viittaa edelliseen sivuun, lähtevä seuraavaan. Nuolen mukaan: oikealle tai alas on lähtevä.
 In development: not released yet	Kehitteillä: ei vielä julkaistu
 In emergency operation	Hätäkäytössä
 In every section counting starts again after the section number (2.3.1).	Jokaisessa osiossa laskenta alkaa alusta osion numeron jälkeen (2.3.1).
@@ -1285,6 +1288,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
 Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
+Incoming point	Tuleva piste
 Increment	Askel
 Index	Indeksi
 Indices	Indeksit
@@ -1910,6 +1914,7 @@ Otherwise from the plant layout, or next to the other line-ups	Muuten laitoksen 
 Out since {} (pages locked)	Irrotettu {} alkaen (sivut lukittu)
 Outer diameter (e.g. 8 mm) or DN	Ulkohalkaisija (esim. 8 mm) tai DN
 Outer walls	Ulkoseinät
+Outgoing point	Lähtevä piste
 Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
 Outline	Ääriviiva

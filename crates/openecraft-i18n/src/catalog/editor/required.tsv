@@ -987,6 +987,7 @@ Digits	Stellen	Chiffres	Dígitos
 Dimension	Bemaßung	Cotation	Cota
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Gerichtetes T-Stück: wo drei Verbindungslinien zusammentreffen, benennt es das Gerät, von dem die beiden Drähte der Verbindung ausgehen, und die Reihenfolge ihrer Ziele	Pièce en T dirigée : là où trois fils se rejoignent, elle nomme l'appareil d'où partent les deux fils de la liaison et l'ordre de leurs cibles	Pieza en T dirigida: donde se unen tres cables, indica el dispositivo del que parten los dos hilos de la conexión y el orden de sus destinos
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Gerichtete Kreuzung: verbindet die beiden sich dort kreuzenden Verbindungslinien; jedes Ende ihrer Linie wird zuerst geradeaus und dann quer verdrahtet	Croisement dirigé : relie les deux fils qui s'y croisent ; chaque extrémité de sa ligne est câblée tout droit d'abord, puis en travers	Cruce dirigido: conecta los dos cables que se cruzan allí; cada extremo de su línea se cablea primero en línea recta y después transversalmente
+Direction in a chain	Richtung in der Kette	Sens dans la chaîne	Dirección en la cadena
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Richtung von Gitternord, von oben gesehen gegen den Uhrzeigersinn ab der Rückseite der Anlage (-z)	Direction du nord du quadrillage, dans le sens antihoraire vu de dessus depuis l'arrière de l'installation (-z)	Dirección del norte de cuadrícula, en sentido antihorario visto desde arriba desde la parte trasera de la instalación (-z)
 Direction of view	Blickrichtung	Direction du regard	Dirección de la mirada
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Richtung, in die die Module zeigen, von oben gesehen gegen den Uhrzeigersinn (0: nach vorn)	Direction vers laquelle les modules sont orientés, dans le sens antihoraire vu de dessus (0 : vers l'avant)	Dirección hacia la que miran los módulos, en sentido antihorario visto desde arriba (0: hacia delante)
@@ -1359,6 +1360,7 @@ From image…	Aus Bild…	Depuis une image…	Desde imagen…
 From page	Von der Seite	Selon la page	Según la página
 From row to row; 0: free of shade in winter	Von Reihe zu Reihe; 0: im Winter verschattungsfrei	D'une rangée à l'autre ; 0 : sans ombrage en hiver	De fila a fila; 0: sin sombras en invierno
 From the 3D routing	Aus der 3D-Verlegung	Du tracé 3D	Del trazado 3D
+From the arrow	Nach dem Pfeil	Selon la flèche	Según la flecha
 From the function definition	Aus der Funktionsdefinition	De la définition de fonction	De la definición de función
 From the left end	Vom linken Ende	Depuis l'extrémité gauche	Desde el extremo izquierdo
 From the light the surfaces of the room reflect to the eyes	Aus dem Licht, das die Flächen des Raums zu den Augen reflektieren	D'après la lumière que les surfaces de la salle réfléchissent vers les yeux	A partir de la luz que las superficies de la sala reflejan hacia los ojos
@@ -1586,6 +1588,7 @@ Importing {} from the parts server…	{} wird vom Artikelserver übernommen…	I
 Imports the file into the open project as one step that can be undone	Importiert die Datei als einen Schritt, der sich rückgängig machen lässt, in das offene Projekt	Importe le fichier dans le projet ouvert en une étape annulable	Importa el archivo en el proyecto abierto como un paso que se puede deshacer
 Imports the ticked rows into the open project as one step that can be undone	Importiert die angehakten Zeilen in das offene Projekt, als ein Schritt, der sich rückgängig machen lässt	Importe les lignes cochées dans le projet ouvert en une seule étape annulable	Importa las filas marcadas en el proyecto abierto en un solo paso que se puede deshacer
 Import…	Importieren…	Importer…	Importar…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	In einer Kette verweist ein ankommender Punkt auf die vorige Seite, ein abgehender auf die nächste. Nach dem Pfeil: nach rechts oder unten ist abgehend.	Dans une chaîne, un point entrant renvoie à la page précédente, un point sortant à la suivante. Selon la flèche : vers la droite ou vers le bas est sortant.	En una cadena, un punto entrante remite a la página anterior y uno saliente a la siguiente. Según la flecha: hacia la derecha o hacia abajo es saliente.
 In development: not released yet	In Entwicklung: noch nicht veröffentlicht	En développement : pas encore publiée	En desarrollo: aún no publicada
 In emergency operation	Im Notbetrieb	En fonctionnement de secours	En funcionamiento de emergencia
 In every section counting starts again after the section number (2.3.1).	In jedem Abschnitt beginnt die Zählung nach der Abschnittsnummer neu (2.3.1).	Dans chaque section, le comptage recommence après le numéro de la section (2.3.1).	En cada sección, la numeración vuelve a empezar tras el número de la sección (2.3.1).
@@ -1600,6 +1603,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Im Projekt	Dans le projet	En el proyecto
 In the structure of the current page	In der Struktur der aktuellen Seite	Dans la structure de la page actuelle	En la estructura de la página actual
 Include manually set numbers	Manuell gesetzte Nummern einbeziehen	Inclure les numéros définis manuellement	Incluir los números definidos manualmente
+Incoming point	Ankommender Punkt	Point entrant	Punto entrante
 Increment	Schrittweite	Incrément	Incremento
 Index	Index	Indice	Índice
 Indices	Indizes	Indices	Índices
@@ -2324,6 +2328,7 @@ Otherwise from the plant layout, or next to the other line-ups	Sonst aus dem Anl
 Out since {} (pages locked)	Ausgelagert seit {} (Seiten gesperrt)	Extrait depuis le {} (pages verrouillées)	Extraído desde {} (páginas bloqueadas)
 Outer diameter (e.g. 8 mm) or DN	Außendurchmesser (z. B. 8 mm) oder DN	Diamètre extérieur (p. ex. 8 mm) ou DN	Diámetro exterior (p. ej. 8 mm) o DN
 Outer walls	Außenwände	Murs extérieurs	Paredes exteriores
+Outgoing point	Abgehender Punkt	Point sortant	Punto saliente
 Outlets	Dosen	Prises	Tomas
 Outlets, switches, heating	Dosen, Schalter, Heizung	Prises, interrupteurs, chauffage	Tomas, interruptores, calefacción
 Outline	Kontur	Contour	Contorno

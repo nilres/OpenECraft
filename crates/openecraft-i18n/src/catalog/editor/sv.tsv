@@ -777,6 +777,7 @@ Digits	Siffror
 Dimension	Måttsättning
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Riktat T-stycke: där tre ledare möts anger det den apparat som förbindelsens två ledare utgår från och ordningen på deras mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Riktad korsning: förbinder de två ledare som korsar varandra där; varje ände av dess linje kopplas först rakt fram och sedan tvärs över
+Direction in a chain	Riktning i kedjan
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gridnorrs riktning, moturs sett ovanifrån från anläggningens baksida (-z)
 Direction of view	Blickriktning
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Riktning som modulerna vetter mot, moturs sett ovanifrån (0: framåt)
@@ -1076,6 +1077,7 @@ From a region that contains it	Från ett område som innehåller det
 From a template file…	Från en mallfil…
 From row to row; 0: free of shade in winter	Från rad till rad; 0: skuggfritt på vintern
 From the 3D routing	Från 3D-dragningen
+From the arrow	Enligt pilen
 From the function definition	Från funktionsdefinitionen
 From the left end	Från vänster ände
 From the light the surfaces of the room reflect to the eyes	Utifrån det ljus som rummets ytor reflekterar till ögonen
@@ -1261,6 +1263,7 @@ Imported {} title blocks and {} report schemes	{} namnrutor och {} rapportschema
 Imported {}. Not imported: {}	{} importerad. Inte importerat: {}
 Importing {} from the parts server…	Importerar {} från artikelservern…
 Import…	Importera…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	I en kedja hänvisar en inkommande punkt till föregående sida, en utgående till nästa. Enligt pilen: åt höger eller nedåt är utgående.
 In development: not released yet	Under utveckling: inte släppt ännu
 In emergency operation	Vid nöddrift
 In every section counting starts again after the section number (2.3.1).	I varje avsnitt börjar räkningen om efter avsnittsnumret (2.3.1).
@@ -1274,6 +1277,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	I projektet
 In the structure of the current page	I den aktuella sidans struktur
 Include manually set numbers	Inkludera manuellt angivna nummer
+Incoming point	Inkommande punkt
 Increment	Steglängd
 Index	Index
 Indices	Index
@@ -1891,6 +1895,7 @@ Otherwise from the plant layout, or next to the other line-ups	Annars från anl�
 Out since {} (pages locked)	Utlyft sedan {} (sidorna är låsta)
 Outer diameter (e.g. 8 mm) or DN	Ytterdiameter (t.ex. 8 mm) eller DN
 Outer walls	Ytterväggar
+Outgoing point	Utgående punkt
 Outlets	Uttag
 Outlets, switches, heating	Uttag, brytare, värme
 Outline	Kontur

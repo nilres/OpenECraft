@@ -128,7 +128,9 @@ sich daran ausprobieren.
   definierte Potenziale, die noch auf keiner Seite stehen.
 - Unterbrechungspunkte (*Einfügen › Unterbrechungspunkt*) führen ein Netz über Seiten
   hinweg; ihre Querverweise werden in *Verbindungen › Querverweise…* eingestellt (Stern
-  oder Kette).
+  oder Kette). In einer Kette geht ein Punkt, dessen Pfeil nach rechts oder unten zeigt,
+  auf die nächste Seite weiter; *Richtung in der Kette* in seinen Eigenschaften macht ihn
+  unabhängig vom Pfeil ankommend oder abgehend.
 - *Verbindungen › Leitungsnummerierung…* nummeriert die Verbindungen (je Potenzial, je
   Seite, Formate wie `{page}.{n}`); eine Nummer, die in die Eigenschaften einer Leitung
   eingetragen wurde, bleibt erhalten. *Eine Nummer je Leitung* gibt stattdessen jeder
