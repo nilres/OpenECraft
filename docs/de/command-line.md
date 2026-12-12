@@ -453,6 +453,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   eine und schaltet ihre Layer. `export --format dxf --options "reference=ground"`
   schreibt die Seite in den Koordinaten dieser Zeichnung
   ([Referenzzeichnungen](features/data-exchange.md#ausgabe--datenaustausch)).
+- **Auswertungsblöcke nach Strukturebene**: `list_report_tree` zeigt die
+  Auswertungsblöcke als Baum nach Funktion und Ort mit ihren Seiten, feste Seiten aus
+  einem anderen Projekt als `frozen` markiert; `update_report_level --function A1`
+  erzeugt die Seiten der Blöcke auf `=A1` und darunter (`=A1.P2`, nicht `=A10`) neu,
+  `--location CAB1` grenzt die Ebene ein, und die anderen Blöcke und festen Seiten
+  bleiben, wie sie sind; `delete_report_level` löscht die Blöcke einer Ebene mit den
+  Seiten, die sie erzeugt haben. Jeder Befehl ist ein Rückgängig-Schritt.
 
 Der MCP-Server ist `openecraft-cli` der Pakete: unter Windows die Setup-Komponente
 *Kommandozeile und MCP-Server* (Installationsart *Vollständige Installation*, nicht Teil

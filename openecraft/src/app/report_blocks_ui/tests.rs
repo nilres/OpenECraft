@@ -304,3 +304,54 @@ fn generating_after_typing_keeps_the_typing_as_a_step_of_its_own() {
     assert_eq!(app.session.prj.report_blocks[0].groups, "-K*");
     assert!(report_blocks::report_pages(&app.session.prj, Some("Devices")).is_empty());
 }
+
+/// The demo with a device list block at =A1 and a strip block at =B1.
+fn with_blocks_at_levels() -> Session {
+    let mut session = with_two_blocks();
+    session.edit(Origin::Editor, "levels", |prj| {
+        prj.report_blocks[0].function = "A1".into();
+        prj.report_blocks[1].function = "B1".into();
+    });
+    generate_all(&mut session).unwrap();
+    session
+}
+
+#[test]
+fn generating_a_level_is_one_named_step_and_leaves_the_other_levels_alone() {
+    let mut session = with_blocks_at_levels();
+    session.edit(Origin::Editor, "delete", |prj| prj.pages.retain(|p| p.report.as_ref().is_none_or(|r| r.block.is_empty())));
+    let analysis = openecraft_analysis::checked_analysis(&session.prj);
+    let level = report_blocks::BlockLevel::new("=A1", "");
+    let done = blocks_named_step(&mut session, "update_report_level", |s| generate_level(s, &analysis, &level).unwrap());
+    assert_eq!(done.blocks.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>(), ["Devices"]);
+    assert!(!report_blocks::report_pages(&session.prj, Some("Devices")).is_empty());
+    assert!(report_blocks::report_pages(&session.prj, Some("Strips")).is_empty());
+}
+
+#[test]
+fn deleting_a_level_takes_its_pages_in_one_named_step() {
+    let mut session = with_blocks_at_levels();
+    let strips = report_blocks::report_pages(&session.prj, Some("Strips")).len();
+    let before = session.prj.pages.len();
+    one_step(&mut session, "delete_report_level", |s| report_blocks_step(s, Step::DeleteLevel(report_blocks::BlockLevel::new("B1", "")))).unwrap();
+    assert_eq!(names(&session), ["Devices"]);
+    assert_eq!(session.prj.pages.len(), before - strips);
+}
+
+#[test]
+fn the_pane_draws_the_tree_of_levels_without_writing() {
+    let mut session = with_blocks_at_levels();
+    let rev = session.history.rev;
+    let mut st = ReportBlocksUi::default();
+    let ctx = egui::Context::default();
+    for _ in 0..2 {
+        let mut out = ReportBlocksOut::default();
+        ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() }, |ui| {
+            out = report_blocks_pane(&mut session, &mut st, &[], ui);
+        })
+        .drop_without_applying_deltas();
+        assert!(out.notice.is_none() && out.generate_level.is_none());
+    }
+    session.commit(true);
+    assert_eq!(session.history.rev, rev);
+}

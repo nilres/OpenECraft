@@ -449,7 +449,7 @@ impl App {
                 let reports = self.report_list("");
                 let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, ui);
                 let ctx = ui.ctx().clone();
-                let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i)));
+                let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i))).or_else(|| out.generate_level.as_ref().map(|l| self.generate_report_level(l)));
                 match notice {
                     Some(Ok(msg)) => self.notify(&ctx, msg),
                     Some(Err(e)) => self.notify_error(&ctx, e),

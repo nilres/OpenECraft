@@ -444,6 +444,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   sus capas. `export --format dxf --options "reference=ground"` escribe la página en las
   coordenadas de ese dibujo
   ([dibujos de referencia](features/data-exchange.md#salida--intercambio-de-datos)).
+- **Bloques de informes por nivel de estructura**: `list_report_tree` muestra los
+  bloques de informes como árbol por función y ubicación con sus páginas, las páginas
+  fijas de otro proyecto marcadas `frozen`; `update_report_level --function A1` genera
+  de nuevo las páginas de los bloques de `=A1` y de los niveles inferiores (`=A1.P2`,
+  no `=A10`), `--location CAB1` acota el nivel, y los demás bloques y las páginas
+  fijas se quedan como están; `delete_report_level` elimina los bloques de un nivel con
+  las páginas que generaron. Cada uno es un paso de deshacer.
 
 El servidor MCP es el `openecraft-cli` de los paquetes: en Windows el componente del
 instalador *Línea de comandos y servidor MCP para agentes de IA* (tipo de instalación

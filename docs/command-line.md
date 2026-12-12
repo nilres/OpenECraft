@@ -405,6 +405,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_reference_drawing` moves, scales and turns one and switches its layers. `export
   --format dxf --options "reference=ground"` writes the page in the coordinates of that
   drawing ([reference drawings](features/data-exchange.md#output--data-exchange)).
+- **Report blocks by structure level**: `list_report_tree` shows the report blocks as a
+  tree by function and location with their pages, fixed pages output from another
+  project marked `frozen`; `update_report_level --function A1` generates the pages of
+  the blocks at `=A1` and below it (`=A1.P2`, not `=A10`) again, `--location CAB1`
+  narrows the level, and the other blocks and fixed pages stay as they are;
+  `delete_report_level` deletes the blocks of a level with the pages they generated.
+  Each is one undo step.
 
 The MCP server is `openecraft-cli` of the packages: on Windows the setup component
 *Command line and MCP server* (installation type *Full*, not part of *Editor*), in

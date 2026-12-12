@@ -451,6 +451,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   un et bascule ses calques. `export --format dxf --options "reference=ground"` écrit la
   page dans les coordonnées de ce dessin
   ([dessins de référence](features/data-exchange.md#sorties--échange-de-données)).
+- **Blocs de rapports par niveau de structure** : `list_report_tree` montre les blocs
+  de rapports en arbre par fonction et emplacement avec leurs pages, les pages fixes
+  issues d'un autre projet marquées `frozen` ; `update_report_level --function A1`
+  génère à nouveau les pages des blocs de `=A1` et des niveaux inférieurs (`=A1.P2`,
+  pas `=A10`), `--location CAB1` restreint le niveau, et les autres blocs et les pages
+  fixes restent tels quels ; `delete_report_level` supprime les blocs d'un niveau avec
+  les pages qu'ils ont générées. Chacune est une étape d'annulation.
 
 Le serveur MCP est le `openecraft-cli` des paquets : sous Windows le composant d'installation
 *Ligne de commande et serveur MCP pour les agents IA* (type d'installation *Installation
