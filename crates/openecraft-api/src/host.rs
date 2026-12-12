@@ -317,7 +317,8 @@ impl Plugins {
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
         let again = args.get(START_REVISION).and_then(Value::as_bool).unwrap_or(false);
         // A symbol of a plugin that the command names goes into the project's library in the same step.
-        let named: Vec<&str> = args.get("symbol").and_then(Value::as_str).into_iter().collect();
+        // A scaled key (`…@2`) names the symbol it scales.
+        let named: Vec<&str> = args.get("symbol").and_then(Value::as_str).filter(|_| command.effect == crate::Effect::Change).map(|k| openecraft_core::symlib::scale_of(k).0).into_iter().collect();
         let symbols = if named.is_empty() { Vec::new() } else { self.symbols_to_add(prj, Some(&named)) };
         let before = (command.ctx.is_none() || again).then(|| {
             openecraft_core::engine::stats::cloned_project();

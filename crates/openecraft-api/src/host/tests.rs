@@ -885,3 +885,16 @@ fn a_symbol_of_a_plugin_goes_into_the_project_library_with_its_first_placement()
     p.set_enabled("lamps", false);
     assert!(place(&p, &mut h, &mut prj).is_err());
 }
+
+#[test]
+fn a_scaled_key_of_a_plugin_symbol_copies_the_symbol_it_scales() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Lamp("lamps", "user:plugin_lamp"), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let key = openecraft_core::symlib::scaled_key("user:plugin_lamp", 2.0);
+    assert_ne!(key, "user:plugin_lamp");
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": key, "x": 40, "y": 40 }))).unwrap();
+    assert!(prj.symbols.iter().any(|s| s.key == "user:plugin_lamp") && prj.symbol(&key).is_some());
+}
