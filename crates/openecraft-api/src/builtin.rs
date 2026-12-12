@@ -256,23 +256,6 @@ fn figures(prj: &Project, an: &Analysis) -> Vec<(&'static str, &'static str, usi
     ]
 }
 
-/// A built-in command: the data of one `Registry::command` call, so that an area lists
-/// its commands in a table (`COMMANDS`) like the tools of the command line.
-pub struct Spec {
-    pub name: &'static str,
-    pub help: &'static str,
-    pub params: &'static [Param],
-    pub run: fn(&mut Project, &Args) -> Result<Value, String>,
-}
-
-/// Registers the commands of a table.
-pub fn add_commands(reg: &mut Registry, specs: &[Spec]) -> Result<(), String> {
-    for s in specs {
-        reg.command(s.name, s.help, s.params.to_vec(), s.run);
-    }
-    Ok(())
-}
-
 /// A built-in command whose body works through a [`Ctx`] and so makes typed ops only
 /// (listed in [`TYPED`]): the data of one `Registry::command_ctx` call.
 pub struct CtxSpec {
@@ -293,14 +276,14 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 /// The built-in commands converted to typed operations, one line per area: each is a
 /// [`CtxSpec`] of its area, and a step it makes in a history never sets the pages, device rows
 /// or parts whole (debug and test builds panic; `Plugins::add` refuses a listed command without
-/// a context body). An area moves its commands from its `Spec` table to a `CtxSpec` table,
-/// changes the project through the `Ctx` and adds their names here (docs/architecture.md).
+/// a context body). A new command is a `CtxSpec` entry of its area: it changes the project
+/// through the `Ctx`, and its name is added here (docs/architecture.md).
 /// Commands that only read ([`effect`] `Read`) are listed too: they run through a context and
 /// make no step.
 pub const TYPED: &[&str] = &[
     // pages
     "list_pages", "get_page", "list_cross_references", "list_sections",
-    "delete_page", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
+    "delete_page", "duplicate_pages", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
     "add_device_part", "set_device_part_quantity", "add_accessory",
     // structure
@@ -310,7 +293,7 @@ pub const TYPED: &[&str] = &[
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "insert_macro", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "list_symbols", "place_symbol", "place_part", "update_symbol", "place_pin_label", "place_contact_image", "add_wire", "connect", "update_wire",
-    "add_text", "update_text", "move_layer", "move_symbol", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
+    "add_text", "update_text", "add_shape", "update_shape", "move_layer", "move_symbol", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "place_interruption_texts", "copy_items", "delete_items",
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
     "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
@@ -386,7 +369,7 @@ pub const TYPED: &[&str] = &[
     "rename_cable", "define_property", "define_replacement_table", "remove_replacement_table", "rename_property", "remove_property_definition",
     "set_properties", "reset_property", "freeze_property", "set_protection", "set_project_defaults", "define_function", "remove_function_definition",
     "assign_function_definition", "save_property_scheme", "apply_property_scheme", "edit_property_schemes", "arrange_symbol_text",
-    "set_default_property_scheme", "place_property",
+    "set_default_property_scheme", "place_property", "remove_placed_property",
     // structure, tables, wiring
     "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "rename_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrules",

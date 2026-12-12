@@ -164,7 +164,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Verbindt twee poorten van stations met een netwerkkabel; bestaande verbindingen op deze poorten worden vervangen
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopieert een bibliotheekitem naar een andere norm dan General, zoals het project het nu oplost of uit een andere norm
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopieert functieteksten tussen het eenlijnschema en het schema waar één kant leeg is
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopieert elementen meerdere keren op een vaste afstand; apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopieert elementen meerdere keren op een vaste afstand met de gegevens van hun apparaten (artikelen, kabels, klemmenstroken, PLC-kaarten); apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopieert elementen met de daarop gemonteerde elementen naar x / y op een vlak, ook van een andere behuizing; apparaten worden weggelaten (een apparaat wordt maar één keer geplaatst)
 Copper bar cutting list	Zaaglijst koperrails
 Core designation	Aanduiding van de ader
@@ -624,7 +624,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Verplaatst één uiteinde van een draad: het laat los waar het op aangesloten is en verbindt met wat het raakt; de draad blijft haaks
 Moves symbols, wires and texts; connected wire ends follow	Verplaatst symbolen, draden en teksten; aangesloten draadeinden volgen
 Moves the page before this page of its section (or of the section given)	Verplaatst de pagina vóór deze pagina van haar sectie (of van de opgegeven sectie)
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	Verplaatst de sectie vóór deze sectie van de bovenliggende sectie (of van de opgegeven); de nummers lopen door in volgorde
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Verplaatst de sectie vóór deze sectie van de bovenliggende sectie (of van de opgegeven); de sectie houdt haar nummer, tenzij dat daar al bezet is (hernummeren met renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Spijkerbordindeling van een kabelboom: de aftakkingen van het gemeenschappelijke knooppunt naar de connectors met lengte, richting, bundeldiameter en pinnen, en de tekenschaal
 Name (default E1, E2, …)	Naam (standaard E1, E2, …)
 Name (default F1, F2, …)	Naam (standaard F1, F2, …)

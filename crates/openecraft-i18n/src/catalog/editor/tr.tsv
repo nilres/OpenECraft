@@ -155,6 +155,7 @@ Adds new parts and updates existing ones in the local parts database	Yerel parç
 Adds parts that only exist in the project to the database	Yalnızca projede bulunan parçaları veritabanına ekler
 Adds the identifiers used on pages and in device tags	Sayfalarda ve cihaz etiketlerinde kullanılan tanımlayıcıları ekler
 Adds the project files and archives of a folder and its subfolders	Bir klasörün ve alt klasörlerinin proje dosyalarını ve arşivlerini ekler
+Adds up the prices per currency in the total row below the last row of the report	Fiyatları para birimine göre raporun son satırının altındaki toplam satırında toplar
 Adds user defined properties, function definitions and schemes of a property library file	Bir özellik kütüphanesi dosyasının kullanıcı tanımlı özelliklerini, fonksiyon tanımlarını ve şemalarını ekler
 Affected pages ({})	Etkilenen sayfalar ({})
 Agent	Ajan
@@ -2333,6 +2334,7 @@ Second page below	Altta ikinci sayfa
 Second page in new window	Yeni pencerede ikinci sayfa
 Second page on the right	Sağda ikinci sayfa
 Seconds from a change to its automatic save (10 to 600)	Bir değişiklikten otomatik kaydına kadar geçen saniye (10 ile 600 arası)
+Section of its first page	İlk sayfanın bölümü
 Section properties	Bölüm özellikleri
 Section properties…	Bölüm özellikleri…
 Section {} is now section {}	{} bölümü artık {} bölümü
@@ -2553,6 +2555,7 @@ Subproject {} inserted: {} pages replaced by {}	{} alt projesi eklendi: {} sayfa
 Subprojects	Alt projeler
 Subsystem {}	Alt sistem {}
 Suggested texts	Önerilen metinler
+Sum of the prices	Fiyatların toplamı
 Sums the column in a row below the last row of the report	Sütunu raporun son satırının altındaki bir satırda toplar
 Supply and conditions	Besleme ve koşullar
 Surge protection	Aşırı gerilim koruması

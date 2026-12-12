@@ -757,6 +757,7 @@ Text	Testo
 Text to find	Testo da trovare
 Texts	Testi
 The PLC plugin is switched off	Il plugin PLC è disattivato
+The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The identifier must not be empty	L'identificatore non può essere vuoto

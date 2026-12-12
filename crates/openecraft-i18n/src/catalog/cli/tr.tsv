@@ -101,7 +101,7 @@ Folder id (default root)	Klasör kimliği (varsayılan root)
 Folder the copies go into	Kopyaların gideceği klasör
 Folder with project files	Proje dosyalarını içeren klasör
 Folder with project files (instead of a database; default: the current folder)	Proje dosyalarını içeren klasör (veritabanı yerine; varsayılan: geçerli klasör)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Oluşturulan sayfaların fonksiyonu (=)
 Further parameters of the export as name=value, separated by commas	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış
 GSDML or ESI file	GSDML veya ESI dosyası
@@ -307,7 +307,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Değiştirilecek metin
 Text to search for	Aranacak metin
 The catalog needs a name	Katalog için bir ad gerekli
-The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
 The open project has unsaved changes: save it first or pass discard	Açık projede kaydedilmemiş değişiklikler var: önce kaydedin veya discard verin
 The part number must not be empty	Parça numarası boş olamaz
 The parts server has no form library yet	Parça sunucusunda henüz form kütüphanesi yok

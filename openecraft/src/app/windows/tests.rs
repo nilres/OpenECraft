@@ -468,3 +468,36 @@ fn the_grid_size_of_the_page_is_one_step_and_goes_with_a_type_that_is_no_drawing
     session.undo();
     assert_eq!(session.prj.pages[i].own_grid(), Some(8.0));
 }
+
+#[test]
+fn a_part_chosen_in_the_part_selection_is_the_step_assign_part() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let db = openecraft_core::parts::PartsDb { parts: openecraft_core::parts::default_catalog() };
+    let tag = session.prj.all_tags().into_iter().next().unwrap();
+    let number = db.parts[0].number.clone();
+    let had = session.prj.devices.get(&tag).map_or(0, |d| d.parts.len());
+    one_step(&mut session, "assign_part", |s| assign_part(s, &db, &tag, &number));
+    assert_eq!(session.prj.devices[&tag].parts.len(), had + 1);
+    assert!(session.prj.devices[&tag].parts.iter().any(|r| r.number == number));
+    // The device is gone by the time of the choice: nothing changes.
+    let e = refused(&mut session, |s| assign_part(s, &db, "-GONE", &number));
+    assert!(e.contains("-GONE"), "{e}");
+}
+
+#[test]
+fn drawing_the_part_selection_and_the_parts_pane_writes_nothing() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    let tag = app.session.prj.all_tags().into_iter().next().unwrap();
+    app.parts_ui.select_for(&tag);
+    let (before, rev, writes) = (project(&app.session), app.session.history.rev, app.session.prj.writes());
+    for _ in 0..2 {
+        ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() }, |ui| {
+            app.parts_management_and_part_selection_window(ui.ctx());
+            app.parts_pane(ui);
+        })
+        .drop_without_applying_deltas();
+    }
+    assert_eq!((app.session.history.rev, app.session.prj.writes()), (rev, writes));
+    assert!(!app.session.has_open_ops());
+    assert_eq!(project(&app.session), before);
+}

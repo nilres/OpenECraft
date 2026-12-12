@@ -1619,3 +1619,217 @@ fn project_symbols_keep_the_order_they_are_moved_to_in_their_library() {
         assert!(e.contains(error), "{e}");
     }
 }
+
+/// The shape of id `id` on the first page.
+fn shape_of(prj: &Project, id: &Value) -> Shape {
+    prj.pages[0].graphics().shapes().iter().find(|s| Some(s.id) == id.as_u64()).cloned().unwrap()
+}
+
+/// #860: every kind of shape is drawn by one typed step (exact undo and redo) with its
+/// points snapped to the grid, answers with its id and is listed by `get_page`.
+#[test]
+fn shapes_of_every_kind_are_drawn_by_typed_steps() {
+    let pl = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let (page, pg) = (prj.pages[0].id, prj.pages[0].name.clone());
+    let kinds = [
+        ("line", json!([[20, 20], [61, 20]])),
+        ("rectangle", json!([[20, 40], [60, 80]])),
+        ("circle", json!([[100, 100]])),
+        ("ellipse", json!([[120, 40], [160, 60]])),
+        ("arc", json!([[200, 100], [220, 100]])),
+        ("sector", json!([[200, 160], [220, 160]])),
+        ("polyline", json!([[20, 200], [40, 200], [40, 200], [40, 220]])),
+        ("polygon", json!([[100, 200], [140, 200], [120, 240]])),
+    ];
+    let mut ids = Vec::new();
+    for (kind, points) in kinds {
+        let mut args = json!({ "page": pg, "kind": kind, "points": points });
+        match kind {
+            "circle" => args["radius"] = json!(10),
+            "arc" | "sector" => args["sweep"] = json!(90),
+            _ => {}
+        }
+        prj = step(&pl, &prj, "add_shape", args.clone(), true, &[page]);
+        let out = pl.run(pl.command("get_page").unwrap(), &mut prj.clone(), json!({ "page": pg }).as_object().unwrap()).unwrap();
+        let s = prj.pages[0].graphics().shapes().last().unwrap().clone();
+        assert!(out["shapes"].as_array().unwrap().iter().any(|x| x["id"] == s.id), "{kind}: get_page lists it");
+        let mut again = prj.clone();
+        let answer = pl.run(pl.command("add_shape").unwrap(), &mut again, args.as_object().unwrap()).unwrap();
+        assert_eq!(answer["id"], again.pages[0].graphics().shapes().last().unwrap().id, "{kind}: the answer has the id");
+        ids.push((kind, s));
+    }
+    let [line, rect, circle, ellipse, arc, sector, polyline, polygon] = ids.try_into().map(|v: [(&str, Shape); 8]| v.map(|x| x.1)).unwrap();
+    assert_eq!((line.kind, line.a, line.b), (ShapeKind::Line, p(20.0, 20.0), p(60.0, 20.0)), "snapped to the grid");
+    assert_eq!((rect.kind, rect.b), (ShapeKind::Rect, p(60.0, 80.0)));
+    assert_eq!((circle.kind, circle.a, circle.b), (ShapeKind::Circle, p(100.0, 100.0), p(110.0, 100.0)), "the radius is kept as given");
+    assert_eq!(ellipse.kind, ShapeKind::Ellipse);
+    assert_eq!((arc.kind, arc.sweep, arc.pie), (ShapeKind::Arc, 90.0, false));
+    assert_eq!((sector.kind, sector.pie), (ShapeKind::Arc, true));
+    assert_eq!((polyline.kind, polyline.pts.len()), (ShapeKind::Polyline, 3), "repeated points dropped");
+    assert_eq!((polygon.kind, polygon.pts.len()), (ShapeKind::Polygon, 3));
+    assert!([&line, &rect, &circle, &polygon].iter().all(|s| !s.dashed && s.width == 0.0 && s.color.is_none() && s.layer.is_empty()), "the pen of the editor's tools");
+}
+
+/// #860: the pen of a new shape: line type, width, colour, fill and layer; without them the
+/// default layer of shapes, as the editor's tools.
+#[test]
+fn shapes_take_a_pen_and_land_on_the_default_layer() {
+    let mut prj = Project::new_default();
+    prj.layers.push(graphics::Layer::new("Frames"));
+    prj.layers.push(graphics::Layer::new("Links"));
+    prj.default_layers.shape = "Frames".into();
+    let mut s = crate::builtin::testing::with_project(prj);
+    let pg = s.project().unwrap().pages[0].name.clone();
+    let run = crate::builtin::testing::run;
+    let plain = run(&mut s, "add_shape", json!({ "page": pg, "kind": "line", "points": [[20, 20], [40, 20]] })).unwrap();
+    let link = run(&mut s, "add_shape", json!({ "page": pg, "kind": "rectangle", "points": [[20, 40], [60, 80]], "line_type": "dashed", "width": 0.5, "color": "#FF8000", "fill": true, "layer": "Links", "angle": 30 })).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(shape_of(prj, &plain["id"]).layer, "Frames");
+    let r = shape_of(prj, &link["id"]);
+    assert_eq!((r.dashed, r.width, r.color, r.fill, r.layer.as_str(), r.angle), (true, 0.5, Some([255, 128, 0]), true, "Links", 30.0));
+    assert_eq!(link["dashed"], true, "the answer is the shape as get_page lists it");
+}
+
+/// #860: `update_shape` changes points and pen by a typed step and keeps what is not given.
+#[test]
+fn shapes_are_updated_by_typed_steps() {
+    let pl = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    prj.layers.push(graphics::Layer::new("Links"));
+    let (page, pg) = (prj.pages[0].id, prj.pages[0].name.clone());
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "line", "points": [[20, 20], [40, 20]], "color": "#00FF00" }), true, &[page]);
+    let line = prj.pages[0].graphics().shapes()[0].id;
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": line, "points": [[20, 40], [80, 40]], "line_type": "dashed", "width": 1, "layer": "Links" }), true, &[page]);
+    let s = &prj.pages[0].graphics().shapes()[0];
+    assert_eq!((s.a, s.b, s.dashed, s.width, s.color, s.layer.as_str()), (p(20.0, 40.0), p(80.0, 40.0), true, 1.0, Some([0, 255, 0]), "Links"));
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": line, "line_type": "solid", "color": "", "layer": "" }), true, &[page]);
+    let s = &prj.pages[0].graphics().shapes()[0];
+    assert_eq!((s.dashed, s.color, s.layer.as_str(), s.a), (false, None, "", p(20.0, 40.0)));
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "arc", "points": [[100, 100], [120, 100]], "sweep": 90 }), true, &[page]);
+    let arc = prj.pages[0].graphics().shapes()[1].id;
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": arc, "points": [[200, 100]], "radius": 8, "sweep": -45 }), true, &[page]);
+    let s = &prj.pages[0].graphics().shapes()[1];
+    assert_eq!((s.a, s.b, s.sweep), (p(200.0, 100.0), p(208.0, 100.0), -45.0), "the centre moves, the start keeps its direction");
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "polygon", "points": [[20, 200], [60, 200], [40, 240]] }), true, &[page]);
+    let poly = prj.pages[0].graphics().shapes()[2].id;
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": poly, "points": [[20, 200], [60, 200], [60, 240], [20, 240]], "fill": true }), true, &[page]);
+    let s = &prj.pages[0].graphics().shapes()[2];
+    assert_eq!((s.pts.len(), s.fill), (4, true));
+    // A shape of no size (read from an old or imported file) still takes a new pen.
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id, kind: ShapeKind::Arc, ..Default::default() });
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": id, "width": 0.7 }), true, &[page]);
+    assert_eq!(prj.pages[0].graphics().shapes()[3].width, 0.7);
+}
+
+/// #860: what a shape cannot take is refused with no change and no step.
+#[test]
+fn shape_commands_refuse_invalid_input_without_a_change() {
+    use crate::builtin::step_testing::refused;
+    let pl = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let pg = prj.pages[0].name.clone();
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "line", "points": [[20, 20], [40, 20]] }), true, &[]);
+    let line = prj.pages[0].graphics().shapes()[0].id;
+    let add = |extra: Value| {
+        let mut a = json!({ "page": pg, "kind": "rectangle", "points": [[20, 40], [60, 80]] });
+        a.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
+        a
+    };
+    let cases = [
+        ("add_shape", add(json!({ "kind": "spline" })), "Unknown shape kind: spline"),
+        ("add_shape", add(json!({ "page": "99" })), "No page named 99"),
+        ("add_shape", add(json!({ "points": [] })), "Two points needed"),
+        ("add_shape", add(json!({ "points": [[20, 40]] })), "Two points needed"),
+        ("add_shape", add(json!({ "points": [[20, 40], [21, 41]] })), "no size"),
+        ("add_shape", add(json!({ "points": [[20, 40], [1e39, 80]] })), "outside the page"),
+        ("add_shape", add(json!({ "points": [[20, 40], [500, 80]] })), "outside the page"),
+        ("add_shape", add(json!({ "kind": "polyline", "points": [[20, 40], [20, 40]] })), "at least two points"),
+        ("add_shape", add(json!({ "kind": "polygon", "points": [[20, 40], [40, 40]] })), "at least three points"),
+        ("add_shape", add(json!({ "kind": "circle", "points": [[100, 100]] })), "centre and a radius"),
+        ("add_shape", add(json!({ "kind": "circle", "points": [[100, 100]], "radius": 0 })), "no size"),
+        ("add_shape", add(json!({ "kind": "circle", "points": [[100, 100]], "radius": 1e39 })), "too large"),
+        ("add_shape", add(json!({ "kind": "circle", "points": [[400, 100]], "radius": 40 })), "would leave the page"),
+        ("add_shape", add(json!({ "kind": "circle", "points": [[12, 100], [12, 120]] })), "would leave the page"),
+        ("add_shape", add(json!({ "points": [[4, 4], [100, 40]], "angle": 45 })), "would leave the page"),
+        ("add_shape", add(json!({ "points": [[20, 40], [60, 41]] })), "no size"),
+        ("add_shape", add(json!({ "kind": "ellipse", "points": [[20, 40], [20, 80]] })), "no size"),
+        ("add_shape", add(json!({ "kind": "polygon", "points": [[20, 40], [60, 40], [20, 40]] })), "at least three points"),
+        ("add_shape", add(json!({ "layer": " Links" })), "No layer  Links"),
+        ("add_shape", add(json!({ "kind": "arc", "points": [[100, 100], [120, 100]] })), "sweep other than 0"),
+        ("add_shape", add(json!({ "kind": "arc", "points": [[100, 100], [120, 100]], "sweep": 400 })), "sweep"),
+        ("add_shape", add(json!({ "radius": 5 })), "radius does not apply"),
+        ("add_shape", add(json!({ "sweep": 5 })), "sweep does not apply"),
+        ("add_shape", add(json!({ "kind": "line", "angle": 5 })), "angle does not apply"),
+        ("add_shape", add(json!({ "line_type": "dash_dot" })), "layer with the line type dash-dot"),
+        ("add_shape", add(json!({ "line_type": "wavy" })), "Unknown line style: wavy"),
+        ("add_shape", add(json!({ "width": 6 })), "width"),
+        ("add_shape", add(json!({ "width": -1 })), "width"),
+        ("add_shape", add(json!({ "color": "orange" })), "Not a colour"),
+        ("add_shape", add(json!({ "layer": "Nowhere" })), "No layer Nowhere"),
+        ("add_shape", add(json!({ "kind": "line", "fill": true })), "Only closed shapes can be filled"),
+        ("update_shape", json!({ "page": pg, "id": 4242, "width": 1 }), "No shape with id 4242"),
+        ("update_shape", json!({ "page": "99", "id": line, "width": 1 }), "No page named 99"),
+        ("update_shape", json!({ "page": pg, "id": line, "points": [[20, 20], [40, 20], [60, 20]] }), "Two points needed"),
+        ("update_shape", json!({ "page": pg, "id": line, "radius": 3 }), "radius does not apply"),
+        ("update_shape", json!({ "page": pg, "id": line, "points": [[20, 20], [500, 20]] }), "outside the page"),
+        ("update_shape", json!({ "page": pg, "id": line, "width": 1, "color": "#12" }), "Not a colour"),
+    ];
+    for (name, args, error) in cases {
+        let err = refused(&pl, &prj, name, args.clone());
+        assert!(err.contains(error), "{name} {args}: {err}");
+    }
+}
+
+/// #860: an old project whose pages repeat an id gets no refusal of `add_shape` and
+/// `update_shape` that `add_text` and `update_text` do not have.
+#[test]
+fn shape_commands_treat_repeated_page_ids_as_the_text_commands_do() {
+    use crate::builtin::step_testing::attempt;
+    let pl = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let pg = prj.pages[0].name.clone();
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "line", "points": [[20, 20], [40, 20]] }), true, &[]);
+    prj = step(&pl, &prj, "add_text", json!({ "page": pg, "x": 20, "y": 60, "text": "x" }), true, &[]);
+    let (shape, text) = (prj.pages[0].graphics().shapes()[0].id, prj.pages[0].texts[0].id);
+    let mut second = prj.pages[0].clone();
+    second.name = "2".into();
+    prj.pages.push(second);
+    let ok = |name: &str, args: Value| attempt(&pl, &prj, name, args).0.is_ok();
+    assert_eq!(
+        ok("add_shape", json!({ "page": pg, "kind": "line", "points": [[20, 100], [40, 100]] })),
+        ok("add_text", json!({ "page": pg, "x": 20, "y": 100, "text": "y" }))
+    );
+    assert_eq!(ok("update_shape", json!({ "page": pg, "id": shape, "width": 1 })), ok("update_text", json!({ "page": pg, "id": text, "bold": true })));
+}
+
+/// #875 review: the kind names of `get_page` and of the answer are taken back, a closing
+/// point of a polygon is dropped, and an empty layer is the default layer while a named one
+/// is looked up as given.
+#[test]
+fn shapes_take_back_their_listed_kinds_closing_points_and_layers() {
+    let mut prj = Project::new_default();
+    prj.layers.push(graphics::Layer::new("Links"));
+    prj.default_layers.shape = "Links".into();
+    let mut s = crate::builtin::testing::with_project(prj);
+    let pg = s.project().unwrap().pages[0].name.clone();
+    let run = crate::builtin::testing::run;
+    let rect = run(&mut s, "add_shape", json!({ "page": pg, "kind": "rectangle", "points": [[20, 40], [60, 80]] })).unwrap();
+    let again = run(&mut s, "add_shape", json!({ "page": pg, "kind": rect["kind"], "points": [[20, 40], [60, 80]], "layer": "" })).unwrap();
+    assert_eq!((again["kind"].as_str(), again.get("layer")), (Some("Rect"), None), "Rect is taken back; empty: the default layer");
+    for kind in ["Line", "Circle", "Ellipse", "Arc", "Polyline", "Polygon"] {
+        let points = match kind {
+            "Polygon" => json!([[100, 100], [140, 100], [120, 140]]),
+            _ => json!([[100, 100], [120, 120]]),
+        };
+        let sweep = if kind == "Arc" { json!(90) } else { Value::Null };
+        let out = run(&mut s, "add_shape", json!({ "page": pg, "kind": kind, "points": points, "sweep": sweep })).unwrap();
+        assert_eq!(out["kind"], kind);
+    }
+    let closed = run(&mut s, "add_shape", json!({ "page": pg, "kind": "polygon", "points": [[20, 200], [60, 200], [40, 240], [20, 200]] })).unwrap();
+    assert_eq!(shape_of(s.project().unwrap(), &closed["id"]).pts.len(), 3, "the closing point is dropped");
+    assert_eq!(shape_of(s.project().unwrap(), &rect["id"]).layer, "Links");
+    let blank = run(&mut s, "update_shape", json!({ "page": pg, "id": rect["id"], "layer": " " })).unwrap();
+    assert_eq!(blank.get("layer"), None, "blank: the default layer");
+}
