@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Aggiunge un dispersore a un edificio: un dispersore di fondazione nella platea del suo livello più basso lungo i muri esterni a maglie, un dispersore ad anello nel terreno attorno ai muri o un picchetto; il suo materiale va nella distinta base
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Aggiunge un armadio: di un sistema in una delle sue dimensioni (o in una dimensione personalizzata) oppure da un articolo armadio
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Aggiunge un conduttore equipotenziale tra due punti di collegamento equipotenziale (collettore principale di terra, armadi, contorni conduttivi, supporti portacavi metallici)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Aggiunge un'immagine (ad es. il logo dell'azienda) a un cartiglio del progetto; senza file mostra il logo del progetto
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Aggiunge una via di fuga al livello di un locale per l'illuminazione di emergenza: il suo asse dalla partenza all'uscita, attraverso locali e porte; calculate_emergency_lighting fornisce la sua luce in funzionamento di emergenza
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Aggiunge un'immagine (ad es. il logo dell'azienda) a un cartiglio del progetto; senza file mostra il logo del progetto
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Aggiunge una pagina del piano di installazione per ogni livello con locali che non ne ha ancora; le pagine sono disegnate dai locali, e ciò che vi si trascina si sposta nello spazio di montaggio
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Aggiunge o modifica uno schema di marcatura del progetto, lo rimuove o seleziona lo schema usato per l'esportazione della marcatura
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Aggiunge o modifica una macchina del progetto (una macchina predefinita con lo stesso ID viene sostituita) o la rimuove
@@ -347,6 +347,7 @@ End brackets and end plates from the tech data of the terminal parts	Fermi termi
 End holes from the bar end as a multiple of the width	Fori di estremità dall'estremità della barra come multiplo della larghezza
 End: device tag and connection point, e.g. -S1:14	Fine: sigla dispositivo e punto di connessione, ad es. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Via di fuga: il suo id come lo mostra calculate_emergency_lighting
+Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Scambia origine e destinazione di una connessione in un solo passo; le terminazioni e gli altri dati di ogni estremità restano al suo punto di connessione
 Explain a page	Spiega una pagina
 Explains the circuits and devices of a page	Spiega i circuiti e i dispositivi di una pagina
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Esporta il progetto in un formato di list_exports; i formati binari (dwg, jt) richiedono un file di output
@@ -824,6 +825,7 @@ Offset from the symbol position in mm (default: below the symbol)	Distanza dalla
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Spostamento della sigla del cavo mostrata sul filo dalla posizione automatica, un punto [dx, dy] in mm (nessun punto = automatico)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Spostamento della designazione dell'anima dalla posizione automatica, un punto [dx, dy] in mm (nessun punto = automatico)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	Su una pagina di un modello di progetto: OPTION=valore, OPTION!=valore, OPTION=a|b uniti da & (parametri e formule di get_template); un progetto avviato dal modello esclude la pagina quando la condizione non è soddisfatta. Vuoto: sempre
+One end of the connection, e.g. -K1:13	Un'estremità della connessione, ad es. -K1:13
 One end, e.g. -K1:A1	Un'estremità, ad es. -K1:A1
 One row per printed label instead of a count	Una riga per ogni etichetta stampata invece di un conteggio
 Only devices on these pages (names separated by commas)	Solo i dispositivi su queste pagine (nomi separati da virgole)
@@ -969,6 +971,7 @@ Potential name, e.g. L1 or +24V	Nome potenziale, ad es. L1 o +24V
 Potential {} already exists	Il potenziale {} esiste già
 Pre-planning (CSV)	Preprogettazione (CSV)
 Pre-planning (Excel)	Preprogettazione (Excel)
+Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Imposta un punto di connessione di una funzione posizionata come origine o destinazione delle sue connessioni; prevale sull'opzione del progetto
 Product (-) the region gives; empty = inherited	Prodotto (-) dato dalla regione; vuoto = ereditato
 Product filter (-)	Filtro prodotto (-)
 Production status	Stato della produzione
@@ -996,9 +999,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Posiziona un disegno di un altro settore, fornito come testo DXF, sotto una pagina o un piano come disegno di riferimento (lo strumento add_reference_drawing lo legge da un file DXF o DWG)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Colloca un arredo in un locale per il calcolo dell'illuminazione: un parallelepipedo che scherma la luce e la riflette (desk, shelf, partition, machine), con le dimensioni del suo tipo se non ne vengono indicate altre; list_lighting mostra gli arredi di un locale
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Mette una presa, un interruttore, una lampada, un elemento riscaldante, una scatola di derivazione o una scatola di collegamento apparecchio per un dispositivo di protezione in un locale in un punto dell'impianto (una plafoniera lì sul soffitto, tutto il resto sulla parete più vicina alla sua altezza di montaggio; fuori dal locale sul lato esterno della sua parete più vicina) e nello schema: un nuovo apparecchio sulla pagina d'installazione del circuito con un cavo dall'apparecchio precedente o dall'apparecchio indicato; senza dispositivo di protezione solo nel locale (prese dati e d'antenna, rilevatori di fumo)
-Quantity (default 1)	Quantità (predefinito 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Colloca un osservatore in un locale: una persona il cui abbagliamento dagli apparecchi di illuminazione viene valutato (UGR), in un punto, con l'altezza degli occhi e una direzione dello sguardo; un locale senza osservatori viene valutato in posti a sedere ipotizzati su una griglia, rivolti lungo entrambi gli assi del locale
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Colloca sul soffitto di un locale il più piccolo campo regolare di apparecchi di illuminazione di un articolo che raggiunge l'illuminamento richiesto (vedere estimate_luminaires), al posto degli apparecchi di illuminazione che vi sono installati; fornisce il campo e gli elementi collocati
+Quantity (default 1)	Quantità (predefinito 1)
 Quantity per end (default 1)	Quantità per estremità (predefinito 1)
 R/X ratio of the supply impedance	Rapporto R/X dell'impedenza di rete
 Rack number	Numero rack
@@ -1209,6 +1212,7 @@ Smallest room kept, m² (default 1; kept with the floor plan)	Locale più piccol
 Smallest web at cutouts	Nervatura minima alle forature
 Smallest web between holes	Nervatura minima tra i fori
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Ordina le pagine per designazione all'interno delle sezioni: per i livelli dell'albero delle pagine (senza di essi per tutti gli aspetti), per i codici di un aspetto di pagina nell'ordine della loro definizione, poi per numero di pagina
+Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Origine di una connessione: placement (l'estremità posizionata per prima) o tag_order (l'estremità la cui sigla viene prima)
 Spare terminals at the end of the strip	Morsetti di riserva alla fine della morsettiera
 Springback in percent of the angle	Ritorno elastico in percentuale dell'angolo
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Norme separate da virgole, vince la prima corrispondenza, ad es. acme, nfpa; vuoto: solo General; i nomi sono scritti in minuscolo e contengono solo lettere, cifre, _ - .
@@ -1315,6 +1319,7 @@ The name of that file	Il nome di quel file
 The number of copies must be between 1 and 100	Il numero di copie deve essere compreso tra 1 e 100
 The number of cores must be from 1 to 60	Il numero di anime deve essere da 1 a 60
 The ordered standards of the project that library items are looked up in, first match down to General	Le norme ordinate del progetto in cui si cercano gli elementi di libreria, dalla prima corrispondenza fino a General
+The other end, e.g. -X1:3	L'altra estremità, ad es. -X1:3
 The page is released	La pagina è rilasciata
 The plinth height must not be negative	L'altezza dello zoccolo non deve essere negativa
 The plot frame {} is in use	La cornice di stampa {} è in uso
@@ -1392,6 +1397,7 @@ Unknown bus system: {}	Sistema bus sconosciuto: {}
 Unknown cable: {}	Cavo sconosciuto: {}
 Unknown check: {}	Verifica sconosciuta: {}
 Unknown class: {}	Classe sconosciuta: {}
+Unknown connection end: {}	Estremità di connessione sconosciuta: {}
 Unknown data type: {}	Tipo di dati sconosciuto: {}
 Unknown direction {}: left, right, up or down	Direzione sconosciuta {}: left, right, up o down
 Unknown door hinge: {}	Lato cerniere sconosciuto: {}
@@ -1439,6 +1445,7 @@ Unknown shield ends: {}	Estremità dello schermo sconosciute: {}
 Unknown side of a rack: {} (front or rear)	Lato del rack sconosciuto: {} (front o rear)
 Unknown side {} (socket or pin)	Lato sconosciuto {} (socket o pin)
 Unknown side: {}	Lato sconosciuto: {}
+Unknown source rule: {}	Regola di origine sconosciuta: {}
 Unknown state: {}	Stato sconosciuto: {}
 Unknown station kind: {}	Tipo di stazione sconosciuto: {}
 Unknown table: {}	Tabella sconosciuta: {}
@@ -1555,6 +1562,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc o xlpe
 sequential, page_column, potential or format	sequential, page_column, potential o format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium o plastic
+source, target or none	source (origine), target (destinazione) o none (nessuna)
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link o quantity (predefinito text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt o it
 too long	troppo lungo

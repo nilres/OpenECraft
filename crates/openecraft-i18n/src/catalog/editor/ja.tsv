@@ -71,6 +71,8 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	コードを変更すると、スキームはプロジェクト独自のものになります。プロジェクトテンプレートが引き継ぎます。機器は名前を変更するまでタグを保持します。
+A connection point set as source or target is that end of each of its connections, whatever the project option says	ソースまたはターゲットに設定した接続点は、プロジェクトのオプションに関係なく、その各接続のその端になります
+A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	ソースまたはターゲットに設定した接続点が優先されます。ワイヤーでソースとターゲットを入れ替えると、1つの接続が反転します。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	コンベヤー：制御回路と PLC の入出力を持つモーターの直入れ始動。
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	新しい ID のコピーは独立したプロジェクトです。ID を保持したコピーは同じプロジェクトとして続きます。
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	隣のエンクロージャーの側板の同じ位置に同じサイズの切り欠きを追加します。両方でケーブル貫通口になります
@@ -251,6 +253,7 @@ As a click on the page: a switch changes over, a push button is pressed for a mo
 As defined by the check	チェックの定義どおり
 As set all year	年間を通して設定どおり
 As set for the project	プロジェクトの設定どおり
+As the project sets	プロジェクトの設定どおり
 As the rules say ({})	規則に従う ({})
 Ask	質問
 Ask again before this change	この変更の前に再度確認
@@ -354,6 +357,8 @@ Bus system	バスシステム
 Bus systems	バスシステム
 Bus topology	バストポロジー
 Busbar systems in the duct and rail totals	ダクトとレールの合計にブスバーシステムを含める
+By placement: the end placed first	配置順：先に配置された端
+By tag order: the end whose device tag comes first	タグ順：機器タグが先に来る端
 Byte order mark	バイトオーダーマーク
 CCF	CCF
 CSV or Excel	CSV または Excel
@@ -944,6 +949,7 @@ Example projects	サンプルプロジェクト
 Example: {}	例: {}
 Exchange log	交換ログ
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	グローバル部品データベース (openecraft-parts-server) と部品を交換するか、EPLAN Data Portal を読み取ります
+Exchange source and target	ソースとターゲットを入れ替え
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP、PDM、PLM、ECAD、MCAD、調達、電線加工機とのデータ交換
 Explain the selected items and how they are connected.	選択した項目と、それらの接続方法を説明してください。
 Explain this message of the project check and how to fix it: {}	プロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
@@ -2610,7 +2616,10 @@ Sort by designation	名称で並べ替え
 Sort order	並べ替え順
 Sort pages by designation	ページを識別子順に並べ替え
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	セクション内でページを識別子順に並べ替えます: ページツリーのレベルと文書種別の順序 (構造管理)
+Source and target	ソースとターゲット
+Source and target of connections	接続のソースとターゲット
 Source language	ソース言語
+Source or target	ソースまたはターゲット
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	扉の裏側でデバイスが空けておく必要がある空間 (扉取付機器、ハンドル)
 Space kept free of routes, or for one class only: click two corners	ルートを通さない、または 1 つのクラス専用の空間: 2 つのコーナーをクリック
@@ -2777,6 +2786,7 @@ The check warns about cable ducts filled above this level	この充填率を超�
 The checks keep the distances between classes and let classes overlap as set in Layout checks	チェックでは、レイアウトチェックの設定に従ってクラス間の距離を確保し、クラスの重なりを許可します
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	すべてのプラグインのコマンドをプラグインごとに検索付きで表示します。星を付けるとコマンドがプラグインタブに固定されます
 The comment or markup is no longer in the project	コメントまたはマークアップはもうプロジェクトにありません
+The connection runs from {} to {} now	接続は {} から {} になりました
 The coordinates start from the page origin again	座標は再びページの原点から始まります
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	コピーはプロジェクトサーバーに保存されている状態から作成されます。他のユーザーがまだ保存していない変更は含まれません。セッション、ロック、アクセス権はコピーされません。元のプロジェクトはそのままです。
 The crossed wires get free cores of the cable in order	横切った電線にケーブルの空き心線が順番に割り当てられます
@@ -3030,6 +3040,7 @@ Turn on when the window has a black edge and clicks land beside the mouse pointe
 Turn the 3D view to the point	3D ビューをその点に向ける
 Turns forward	正転中
 Turns in reverse	逆転中
+Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	選択したワイヤーの接続を反転します。ソースがターゲットになり、端末処理は接続点に残ります
 Twin ferrules where two wires share a connection point	2本の電線が接続ポイントを共有する場合はツインフェルール
 Two fingers	2 本指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	2 枚の扉板、それぞれ外側の端にヒンジ。扉上の機器は中心の下にある扉板と一緒に動きます

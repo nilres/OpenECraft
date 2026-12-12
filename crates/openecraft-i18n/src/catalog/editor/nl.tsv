@@ -72,6 +72,8 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Een gewijzigde code maakt het schema tot het eigen schema van het project; een projectsjabloon geeft het door. Apparaten behouden hun aanduiding tot ze worden hernoemd.
+A connection point set as source or target is that end of each of its connections, whatever the project option says	Een aansluitpunt dat als bron of doel is ingesteld, is dat uiteinde van elk van zijn verbindingen, wat de projectoptie ook zegt
+A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Een aansluitpunt dat als bron of doel is ingesteld wint; Bron en doel verwisselen op een draad keert één verbinding om.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Een kopie met een nieuwe ID is een eigen project; een kopie die de ID behoudt, gaat verder als hetzelfde project.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Een uitsparing van dezelfde grootte op dezelfde plaats in de zijwand van de buur: samen vormen ze een kabeldoorvoer
@@ -253,6 +255,7 @@ As a click on the page: a switch changes over, a push button is pressed for a mo
 As defined by the check	Zoals gedefinieerd door de controle
 As set all year	Zoals het hele jaar ingesteld
 As set for the project	Zoals ingesteld voor het project
+As the project sets	Zoals het project instelt
 As the rules say ({})	Volgens de regels ({})
 Ask	Vragen
 Ask again before this change	Vóór deze wijziging opnieuw vragen
@@ -357,6 +360,8 @@ Bus system	Bussysteem
 Bus systems	Bussystemen
 Bus topology	Bustopologie
 Busbar systems in the duct and rail totals	Stroomrailsystemen in de totalen van goten en rails
+By placement: the end placed first	Op plaatsing: het eerst geplaatste uiteinde
+By tag order: the end whose device tag comes first	Op volgorde van codes: het uiteinde waarvan de apparaatcode eerst komt
 Byte order mark	Bytevolgordemarkering (BOM)
 CCF	CCF
 CSV or Excel	CSV of Excel
@@ -956,6 +961,7 @@ Example projects	Voorbeeldprojecten
 Example: {}	Voorbeeld: {}
 Exchange log	Uitwisselingslogboek
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Artikelen uitwisselen met een globale artikeldatabase (openecraft-parts-server) of het EPLAN Data Portal lezen
+Exchange source and target	Bron en doel verwisselen
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Uitwisseling met ERP, PDM, PLM, ECAD, MCAD, inkoop en draadbewerkingsmachines
 Explain the selected items and how they are connected.	Leg de geselecteerde elementen uit en hoe ze verbonden zijn.
 Explain this message of the project check and how to fix it: {}	Leg deze melding van de projectcontrole uit en hoe ze te verhelpen is: {}
@@ -2652,7 +2658,10 @@ Sort by designation	Sorteren op benaming
 Sort order	Sorteervolgorde
 Sort pages by designation	Pagina's sorteren op aanduiding
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorteert de pagina's binnen hun secties op hun aanduiding: de niveaus van de paginaboom en de volgorde van de documentsoorten (structuurbeheer)
+Source and target	Bron en doel
+Source and target of connections	Bron en doel van verbindingen
 Source language	Brontaal
+Source or target	Bron of doel
 Space	Spatiebalk
 Space behind the door that devices must keep free (door-mounted devices, handles)	Ruimte achter de deur die apparaten vrij moeten houden (deurinbouwapparaten, handgrepen)
 Space kept free of routes, or for one class only: click two corners	Ruimte die vrij blijft van routes, of alleen voor één klasse is: klik op twee hoeken
@@ -2820,6 +2829,7 @@ The check warns about cable ducts filled above this level	De controle waarschuwt
 The checks keep the distances between classes and let classes overlap as set in Layout checks	De controles houden de afstanden tussen klassen aan en laten klassen overlappen zoals ingesteld in Lay-outcontroles
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	De opdrachten van alle plugins per plugin, met zoeken; de ster zet een opdracht vast op het tabblad Plugins
 The comment or markup is no longer in the project	De opmerking of markering staat niet meer in het project
+The connection runs from {} to {} now	De verbinding loopt nu van {} naar {}
 The coordinates start from the page origin again	De coördinaten beginnen weer bij de oorsprong van de pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	De kopie wordt gemaakt van de toestand die op de projectserver is opgeslagen. Wijzigingen die andere gebruikers nog niet hebben opgeslagen, horen er niet bij. Sessies, vergrendelingen en toegangsrechten worden niet gekopieerd; het origineel blijft zoals het is.
 The crossed wires get free cores of the cable in order	De gekruiste draden krijgen op volgorde vrije aders van de kabel
@@ -3074,6 +3084,7 @@ Turn on when the window has a black edge and clicks land beside the mouse pointe
 Turn the 3D view to the point	De 3D-weergave naar het punt draaien
 Turns forward	Draait rechtsom
 Turns in reverse	Draait linksom
+Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Keert de verbinding van de gekozen draad om: de bron wordt het doel; de afwerkingen blijven bij hun aansluitpunten
 Twin ferrules where two wires share a connection point	Dubbele adereindhulzen waar twee draden een aansluitpunt delen
 Two fingers	Twee vingers
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Twee vleugels, elk aan de buitenrand scharnierend; apparaten op de deur gaan mee met de vleugel onder hun midden

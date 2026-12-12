@@ -1227,6 +1227,7 @@ New own item of the visual inspection	A szemrevételezés új saját pontja
 Nibbling	Nibbelés
 No blind is \"{}\": {}	Nincs ilyen árnyékoló: \"{}\": {}
 No client number is left for this working copy	Ennek a munkapéldánynak nem maradt szabad kliensszám
+No connection between {} and {}	Nincs kapcsolat {} és {} között
 No connection {}	Nincs {} összeköttetés
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék

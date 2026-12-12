@@ -72,6 +72,8 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Et kabel af bustypen til hver forbindelse uden kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	En ændret kode gør skemaet til projektets eget; en projektskabelon giver det videre. Komponenter beholder deres mærkning, indtil de omdøbes.
+A connection point set as source or target is that end of each of its connections, whatever the project option says	Et tilslutningspunkt, der er sat som kilde eller mål, er den ende af hver af sine forbindelser, uanset projektets indstilling
+A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Et tilslutningspunkt, der er sat som kilde eller mål, vinder; Byt kilde og mål på en leder vender én forbindelse.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Et transportbånd: direkte start af en motor med styrekreds og PLC-ind- og udgange.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	En kopi med nyt ID er et selvstændigt projekt; en kopi, der beholder ID'et, fortsætter som samme projekt.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	En udskæring af samme størrelse på samme sted i naboens sidevæg: Sammen udgør de en kabelgennemføring
@@ -253,6 +255,7 @@ As a click on the page: a switch changes over, a push button is pressed for a mo
 As defined by the check	Som defineret af kontrollen
 As set all year	Som indstillet hele året
 As set for the project	Som angivet for projektet
+As the project sets	Som projektet angiver
 As the rules say ({})	Efter reglerne ({})
 Ask	Spørg
 Ask again before this change	Spørg igen før denne ændring
@@ -357,6 +360,8 @@ Bus system	Bussystem
 Bus systems	Bussystemer
 Bus topology	Bustopologi
 Busbar systems in the duct and rail totals	Samleskinnesystemer i summerne for kanaler og skinner
+By placement: the end placed first	Efter placering: den ende, der blev placeret først
+By tag order: the end whose device tag comes first	Efter betegnelsesrækkefølge: den ende, hvis apparatbetegnelse kommer først
 Byte order mark	Byte order mark
 CCF	CCF
 CSV or Excel	CSV eller Excel
@@ -956,6 +961,7 @@ Example projects	Eksempelprojekter
 Example: {}	Eksempel: {}
 Exchange log	Udvekslingslog
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Udveksl artikler med en global artikeldatabase (openecraft-parts-server), eller læs EPLAN Data Portal
+Exchange source and target	Byt kilde og mål
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Udveksling med ERP, PDM, PLM, ECAD, MCAD, indkøb og ledningsbearbejdningsmaskiner
 Explain the selected items and how they are connected.	Forklar de markerede elementer, og hvordan de er forbundet.
 Explain this message of the project check and how to fix it: {}	Forklar denne meddelelse fra projektkontrollen, og hvordan den rettes: {}
@@ -2652,7 +2658,10 @@ Sort by designation	Sortér efter betegnelse
 Sort order	Sorteringsrækkefølge
 Sort pages by designation	Sortér sider efter betegnelse
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sorterer siderne inden for deres afsnit efter betegnelse: sidetræets niveauer og dokumenttypernes rækkefølge (strukturstyring)
+Source and target	Kilde og mål
+Source and target of connections	Kilde og mål for forbindelser
 Source language	Kildesprog
+Source or target	Kilde eller mål
 Space	Mellemrum
 Space behind the door that devices must keep free (door-mounted devices, handles)	Plads bag døren, som enheder skal holde fri (dørmonterede enheder, greb)
 Space kept free of routes, or for one class only: click two corners	Plads, der holdes fri for føringer eller kun til én klasse: Klik på to hjørner
@@ -2820,6 +2829,7 @@ The check warns about cable ducts filled above this level	Kontrollen advarer om 
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerne overholder afstandene mellem klasser og lader klasser overlappe som angivet i Layoutkontroller
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kommandoerne fra alle plugins efter plugin, med søgning; stjernen fastgør en kommando til fanen Plugins
 The comment or markup is no longer in the project	Kommentaren eller markeringen er ikke længere i projektet
+The connection runs from {} to {} now	Forbindelsen går nu fra {} til {}
 The coordinates start from the page origin again	Koordinaterne regnes igen fra sidens origo
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopien oprettes ud fra den tilstand, der er gemt på projektserveren. Ændringer, som andre brugere endnu ikke har gemt, er ikke med. Sessioner, låse og adgangsrettigheder kopieres ikke; originalen forbliver, som den er.
 The crossed wires get free cores of the cable in order	De krydsede ledninger får kablets ledige ledere i rækkefølge
@@ -3074,6 +3084,7 @@ Turn on when the window has a black edge and clicks land beside the mouse pointe
 Turn the 3D view to the point	Vend 3D-visningen mod punktet
 Turns forward	Drejer forlæns
 Turns in reverse	Drejer baglæns
+Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Vender forbindelsen for den valgte leder: dens kilde bliver målet; afslutningerne bliver ved deres tilslutningspunkter
 Twin ferrules where two wires share a connection point	Dobbelte terminalrør hvor to ledere deler et tilslutningspunkt
 Two fingers	To fingre
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	To fløje, hver hængslet i sin yderkant; udstyr på døren følger fløjen under dets midte

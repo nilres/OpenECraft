@@ -72,6 +72,8 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Изменённый код делает систему собственной системой проекта; шаблон проекта передаёт её дальше. Устройства сохраняют обозначения, пока их не переименуют.
+A connection point set as source or target is that end of each of its connections, whatever the project option says	Точка подключения, заданная как источник или цель, является этим концом каждого из своих соединений независимо от параметра проекта
+A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Точка подключения, заданная как источник или цель, имеет приоритет; Поменять источник и цель на проводе разворачивает одно соединение.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвейер: прямой пуск двигателя с цепью управления и входами и выходами ПЛК.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Копия с новым ID — отдельный проект; копия, сохранившая ID, продолжает тот же проект.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Вырез того же размера в том же месте боковой стенки соседа: вместе они образуют кабельный проход
@@ -253,6 +255,7 @@ As a click on the page: a switch changes over, a push button is pressed for a mo
 As defined by the check	Как задано проверкой
 As set all year	Как задано, весь год
 As set for the project	Как задано для проекта
+As the project sets	Как задано в проекте
 As the rules say ({})	По правилам ({})
 Ask	Спросить
 Ask again before this change	Снова спрашивать перед этим изменением
@@ -357,6 +360,8 @@ Bus system	Шинная система
 Bus systems	Шинные системы
 Bus topology	Топология шины
 Busbar systems in the duct and rail totals	Системы сборных шин в итогах по каналам и рейкам
+By placement: the end placed first	По размещению: конец, размещённый первым
+By tag order: the end whose device tag comes first	По порядку обозначений: конец, обозначение устройства которого идёт первым
 Byte order mark	Метка порядка байтов (BOM)
 CCF	CCF
 CSV or Excel	CSV или Excel
@@ -955,6 +960,7 @@ Example projects	Примеры проектов
 Example: {}	Пример: {}
 Exchange log	Журнал обмена
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Обмен изделиями с глобальной базой данных изделий (openecraft-parts-server) или чтение EPLAN Data Portal
+Exchange source and target	Поменять источник и цель
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Обмен с ERP, PDM, PLM, ECAD, MCAD, закупками и автоматами обработки проводов
 Explain the selected items and how they are connected.	Объясни выделенные элементы и то, как они соединены.
 Explain this message of the project check and how to fix it: {}	Объясни это сообщение проверки проекта и как его устранить: {}
@@ -2651,7 +2657,10 @@ Sort by designation	Сортировать по обозначению
 Sort order	Порядок сортировки
 Sort pages by designation	Сортировать листы по обозначению
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Сортирует листы внутри их разделов по обозначению: уровни дерева листов и порядок видов документов (управление структурой)
+Source and target	Источник и цель
+Source and target of connections	Источник и цель соединений
 Source language	Исходный язык
+Source or target	Источник или цель
 Space	Пробел
 Space behind the door that devices must keep free (door-mounted devices, handles)	Пространство за дверью, которое устройства должны оставлять свободным (устройства на двери, ручки)
 Space kept free of routes, or for one class only: click two corners	Пространство, свободное от трасс или только для одного класса: щёлкните два угла
@@ -2819,6 +2828,7 @@ The check warns about cable ducts filled above this level	Проверка пр�
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Проверки соблюдают расстояния между классами и допускают перекрытие классов, как задано в «Проверках компоновки»
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команды всех плагинов по плагинам, с поиском; звёздочка закрепляет команду на вкладке «Плагины»
 The comment or markup is no longer in the project	Комментария или пометки больше нет в проекте
+The connection runs from {} to {} now	Соединение теперь идёт от {} к {}
 The coordinates start from the page origin again	Координаты снова отсчитываются от начала страницы
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копия создаётся из состояния, сохранённого на сервере проектов. Изменения, которые другие пользователи ещё не сохранили, в неё не входят. Сеансы, блокировки и права доступа не копируются; оригинал остаётся как есть.
 The crossed wires get free cores of the cable in order	Пересекаемые провода по порядку получают свободные жилы кабеля
@@ -3073,6 +3083,7 @@ Turn on when the window has a black edge and clicks land beside the mouse pointe
 Turn the 3D view to the point	Повернуть 3D-вид к точке
 Turns forward	Вращается в прямом направлении
 Turns in reverse	Вращается в обратном направлении
+Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Разворачивает соединение выбранного провода: его источник становится целью; оконцевания остаются у своих точек подключения
 Twin ferrules where two wires share a connection point	Двойные наконечники там, где два провода подключены к одной точке
 Two fingers	Два пальца
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Две створки, каждая на петлях у своей внешней кромки; приборы на двери движутся со створкой под их серединой

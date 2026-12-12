@@ -1227,6 +1227,7 @@ New own item of the visual inspection	Uusi oma silmämääräisen tarkastuksen k
 Nibbling	Nakerrus
 No blind is \"{}\": {}	Ei ole kaihdinta \"{}\": {}
 No client number is left for this working copy	Tälle työkopiolle ei ole jäljellä asiakasnumeroa
+No connection between {} and {}	Ei liitäntää välillä {} ja {}
 No connection {}	Ei yhteyttä {}
 No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No devices to add to the single-line diagram	Ei laitteita lisättäväksi yksinapaiseen kaavioon

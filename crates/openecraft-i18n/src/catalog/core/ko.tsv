@@ -1182,6 +1182,7 @@ Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	중성선은 하늘�
 New own item of the visual inspection	외관 검사의 새 자체 항목
 Nibbling	니블링
 No blind is \"{}\": {}	\"{}\"은(는) 블라인드가 아닙니다: {}
+No connection between {} and {}	{}와 {} 사이에 연결이 없습니다
 No connection {}	연결 {} 없음
 No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
