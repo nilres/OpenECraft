@@ -1182,6 +1182,7 @@ The plot frame {} is in use	Chenarul {} este în uz
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Chenarul {} este folosit de paginile {}: după această modificare niciun standard al proiectului nu l-ar avea
 The plugin program did not answer within {} s and was stopped	Programul pluginului nu a răspuns în {} s și a fost oprit
 The plugin program failed: {}	Programul pluginului a eșuat: {}
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potențialul trece prin poli (1 la 2, 3 la 4, N la N'): conductoarele de după ei preiau culoarea și secțiunea lui; fără indicație, ca în șablonul de funcție
 The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Proiectul bazei de îmbinare, ca JSON al unui fișier de proiect (niciunul: nimic nu a fost comun)

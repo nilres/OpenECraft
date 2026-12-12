@@ -1928,6 +1928,7 @@ Position: {} %	위치: {} %
 Positions are relative to the lower right corner of the symbol.	위치는 심볼의 오른쪽 아래 모서리를 기준으로 합니다.
 Post distance	말뚝 간격
 Posts	말뚝
+Potential continues through the poles	전위가 극을 통과함
 Potential {}	전위 {}
 Potential: {}	전위: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	전원 부하(모터, 드라이브, 히터, 전원 공급 장치, 변압기)의 전력 및 전류, 각 보호 장치의 부하, 부등률을 적용한 수요 및 전원 공급 장치의 부하 예산.
@@ -2748,6 +2749,7 @@ The timing diagram follows this value now	이제 타임 차트에서 이 값을 
 The update failed	업데이트에 실패했습니다
 The vertical wire	세로 전선
 The web version is updated on its server.	웹 버전은 해당 서버에서 업데이트됩니다.
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	극 뒤의 전선(1에서 2, 3에서 4, N에서 N')은 앞의 전위를 색상 및 단면적과 함께 이어받습니다: 차단기 뒤의 전선은 여전히 L1입니다
 The wires get the free cores of the cable in order (left to right)	전선은 케이블의 빈 심선을 순서대로(왼쪽에서 오른쪽) 받습니다
 The wires of the connection take these values again	연결의 전선이 이 값을 다시 받습니다
 Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 및 부스바는 건물 창에서 설정합니다.

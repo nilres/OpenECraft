@@ -1983,6 +1983,7 @@ Position: {} %	Asema: {} %
 Positions are relative to the lower right corner of the symbol.	Sijainnit ovat suhteessa symbolin oikeaan alakulmaan.
 Post distance	Paaluväli
 Posts	Paalut
+Potential continues through the poles	Potentiaali jatkuu napojen läpi
 Potential {}	Potentiaali {}
 Potential: {}	Potentiaali: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Verkon kuormien (moottorit, käytöt, lämmittimet, virtalähteet, muuntajat) teho ja virta, kunkin suojalaitteen kuorma, tarve samanaikaisuuskertoimella ja virtalähteiden kuormitustase.
@@ -2835,6 +2836,7 @@ The update failed	Päivitys epäonnistui
 The vertical wire	Pystysuora johdin
 The web version is updated on its server.	Verkkoversio päivitetään sen palvelimella.
 The wire tool routes around symbols and other wires	Johtotyökalu reitittää symbolien ja muiden johtojen ympäri
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Napojen jälkeiset johdot (1 ja 2, 3 ja 4, N ja N') saavat niitä edeltävän potentiaalin värineen ja poikkipinta-aloineen: johdonsuojakatkaisijan jälkeinen johto on edelleen L1
 The wires get the free cores of the cable in order (left to right)	Johdot saavat kaapelin vapaat johtimet järjestyksessä (vasemmalta oikealle)
 The wires of the connection take these values again	Yhteyden johdot saavat nämä arvot uudelleen
 Their places, sizes and busbars are set in the Buildings pane.	Niiden paikat, mitat ja kiskot asetetaan Rakennukset-paneelissa.

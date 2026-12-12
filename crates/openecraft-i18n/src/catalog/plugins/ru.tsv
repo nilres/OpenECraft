@@ -1182,6 +1182,7 @@ The plot frame {} is in use	Рамка листа {} используется
 The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Рамка листа {} используется листами {}: после этого изменения её не было бы ни в одном стандарте проекта
 The plugin program did not answer within {} s and was stopped	Программа плагина не ответила за {} с и была остановлена
 The plugin program failed: {}	Сбой программы плагина: {}
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проект базы слияния в виде JSON файла проекта (нет: ничего общего не было)

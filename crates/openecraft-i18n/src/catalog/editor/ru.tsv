@@ -1961,6 +1961,7 @@ Position: {} %	Положение: {} %
 Positions are relative to the lower right corner of the symbol.	Положения отсчитываются от правого нижнего угла символа.
 Post distance	Шаг стоек
 Posts	Стойки
+Potential continues through the poles	Потенциал проходит через полюсы
 Potential {}	Потенциал {}
 Potential: {}	Потенциал: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	Мощность и ток нагрузок сети (двигатели, приводы, нагреватели, блоки питания, трансформаторы), нагрузка каждого защитного устройства, расчётная нагрузка с коэффициентом одновременности и баланс нагрузки блоков питания.
@@ -2795,6 +2796,7 @@ The update failed	Не удалось выполнить обновление
 The vertical wire	Вертикальный провод
 The web version is updated on its server.	Веб-версия обновляется на своём сервере.
 The wire tool routes around symbols and other wires	Инструмент «Провод» обходит символы и другие провода
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	Провода после его полюсов (1 к 2, 3 к 4, N к N') получают потенциал перед ними, с его цветом и сечением: провод после автоматического выключателя остаётся L1
 The wires get the free cores of the cable in order (left to right)	Провода по порядку (слева направо) получают свободные жилы кабеля
 The wires of the connection take these values again	Провода соединения снова получают эти значения
 Their places, sizes and busbars are set in the Buildings pane.	Их места, размеры и шины задаются на панели «Здания».

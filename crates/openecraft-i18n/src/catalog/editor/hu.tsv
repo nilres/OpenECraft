@@ -1962,6 +1962,7 @@ Position: {} %	Pozíció: {} %
 Positions are relative to the lower right corner of the symbol.	A pozíciók a szimbólum jobb alsó sarkához viszonyítottak.
 Post distance	Oszloptávolság
 Posts	Oszlopok
+Potential continues through the poles	A potenciál átmegy a pólusokon
 Potential {}	Potenciál: {}
 Potential: {}	Potenciál: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	A hálózat fogyasztóinak (motorok, hajtások, fűtések, tápegységek, transzformátorok) teljesítménye és árama, az egyes védőkészülékek terhelése, az igény az egyidejűségi tényezővel és a tápegységek terhelési mérlege.
@@ -2795,6 +2796,7 @@ The update failed	A frissítés nem sikerült
 The vertical wire	A függőleges vezeték
 The web version is updated on its server.	A webes verzió a saját szerverén frissül.
 The wire tool routes around symbols and other wires	A vezetékeszköz kikerüli a szimbólumokat és más vezetékeket
+The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1	A pólusai utáni vezetékek (1-ből 2, 3-ból 4, N-ből N') az előttük lévő potenciált kapják a színével és keresztmetszetével: a kismegszakító utáni vezeték továbbra is L1
 The wires get the free cores of the cable in order (left to right)	A vezetékek sorrendben (balról jobbra) megkapják a kábel szabad ereit
 The wires of the connection take these values again	Az összeköttetés vezetékei ismét átveszik ezeket az értékeket
 Their places, sizes and busbars are set in the Buildings pane.	Helyük, méreteik és sínjeik az Épületek panelen állíthatók be.
