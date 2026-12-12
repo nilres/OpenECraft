@@ -468,11 +468,7 @@ impl Draw for PdfDraw {
             Anchor::Center => -w / 2.0,
             Anchor::Right => -w,
         };
-        let dy = match st.v {
-            VAnchor::Top => st.size * 0.95,
-            VAnchor::Middle => st.size * 0.35,
-            VAnchor::Bottom => -st.size * 0.1,
-        };
+        let dy = st.size * openecraft_core::render::baseline(st.v);
         self.enter(Some(ink));
         // Start of the baseline, turned with the text around its anchor.
         let start = pos + openecraft_core::text::rotate(p(dx, dy), st.angle);

@@ -17,7 +17,7 @@ use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSour
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 
-pub use crate::draw::{image_placeholder, Draw, Ink};
+pub use crate::draw::{baseline, image_placeholder, Draw, Ink, CAP_HEIGHT};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
 
@@ -71,6 +71,7 @@ mod interruption;
 pub mod jumps;
 mod part_picture;
 mod pin_labels;
+mod potential;
 pub mod bar_drawing;
 mod report_graphics;
 
@@ -649,8 +650,9 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
         }
         return;
     }
-    // The name of interruption points has a place of its own.
-    let labels = def.func != Func::Interruption;
+    // The name of interruption points and of turned potential arrows has a place of its own.
+    let potential = potential::label_at(def, s);
+    let labels = def.func != Func::Interruption && potential.is_none();
     if s.pins.len() < def.pins.len() {
         let mut preview = s.clone();
         for pin in def.pins.iter().skip(preview.pins.len()) {
@@ -660,7 +662,9 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
     } else {
         draw_prims_resolved(d, &def.prims, s, ink, (property, refs, pictures), labels);
     }
-    if !labels {
+    if let Some(place) = potential {
+        potential::draw_label(d, place, s, ink);
+    } else if !labels {
         interruption::draw_label(d, def, s, ink);
     }
 }
