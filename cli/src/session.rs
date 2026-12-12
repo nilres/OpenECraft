@@ -13,7 +13,7 @@ use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{history as folder_history, journal, layout, replay, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{history as folder_history, journal, layout, local, replay, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
@@ -76,6 +76,14 @@ pub struct Session {
     /// The segments of the journal of the project folder replayed on opening and the highest
     /// number replayed: they go once the folder holds the replayed changes.
     replayed: Option<(Vec<String>, u64)>,
+    /// The program that hosts the project folder on this computer, which this run joined
+    /// (`store::local`): it folds before the run reads the files, and takes the run's steps
+    /// instead of the files; an error: it does not answer, and the folder is not written.
+    host: Option<Result<local::Client, String>>,
+    /// The number of the last step of the log of `history` the host took.
+    sent: u64,
+    /// Why the host refused the last steps, for the answer of the tool ([`Session::commit`]).
+    refused: Option<String>,
     pub server: Server,
     pub vault: Vault,
     /// Built-in plugins; the command line adds the external ones (see `main`).
@@ -120,6 +128,9 @@ impl Session {
             changed: Vec::new(),
             warnings: Vec::new(),
             replayed: None,
+            host: None,
+            sent: 0,
+            refused: None,
             server,
             vault,
             plugins,
@@ -245,6 +256,8 @@ impl Session {
         self.rows_checked = false;
         self.older = None;
         self.replayed = None;
+        self.host = None;
+        self.refused = None;
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
             (key, registered)
@@ -287,10 +300,19 @@ impl Session {
             self.replace_tracked(prj, Some(file.clone()), Some(tracked));
             (conv, false)
         } else if layout::is_manifest(&file) {
+            // A program that has the folder open folds first: the files then hold its changes.
+            let host = join_host(&file)?;
             let Loaded { mut project, conversion: conv, changed } = ProjectFolderStore::open(&file)?.load()?;
-            let replayed = replay_journal(&file, &mut project);
+            let replayed = if host.is_some() { None } else { replay_journal(&file, &mut project) };
             self.replace(project, Some(file.clone()));
             self.changed = changed;
+            if let Some(host) = host {
+                if let Err(why) = &host {
+                    self.warnings.push(why.clone());
+                }
+                self.host = Some(host);
+                self.sent = self.last_step();
+            }
             if let Some((base, replayed)) = replayed {
                 // The folder lacks the replayed changes: the next write puts them there.
                 if base.is_some() {
@@ -368,6 +390,16 @@ impl Session {
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
         self.forget_parts_index();
+        if self.host.is_some() {
+            let own = self.path.clone().ok_or_else(no_project)?;
+            // The folder the host writes: the host takes the steps.
+            if path.is_none_or(|p| same_file(Path::new(p), &own)) {
+                self.forward()?;
+                return Ok(own);
+            }
+            // Saved elsewhere: the run works on that project alone from now on.
+            self.host = None;
+        }
         // Devices placed in any way get their hidden id in the file: on a copy, which becomes the project once it is
         // written. A project whose devices all have their ids is written as it is.
         let synced = match self.project()?.complete() {
@@ -466,6 +498,12 @@ impl Session {
     /// the last write go into the folder. A failed write leaves the project unsaved,
     /// so that `write_back` tries again with a full save and reports the error.
     fn write_folder(&mut self) {
+        if self.host.is_some() {
+            if let Err(e) = self.forward() {
+                self.refused = Some(e);
+            }
+            return;
+        }
         let (Some(path), Some(prj), Some(saved)) = (self.path.as_ref().filter(|p| layout::is_manifest(p) && p.is_file()), &self.project, &self.saved) else { return };
         if prj == saved {
             return;
@@ -512,6 +550,50 @@ impl Session {
         }
     }
 
+    /// Sends the steps the host of the project folder does not have yet (undo and redo as
+    /// such) to it, which applies and journals them: the run writes no file of the folder.
+    /// When the host refuses one (a value it changed meanwhile), the project is read again
+    /// from the folder after its fold, so the next tool works on what the host has; when
+    /// it does not answer, the steps stay unsaved.
+    fn forward(&mut self) -> Result<(), String> {
+        let client = match &self.host {
+            None => return Ok(()),
+            Some(Err(why)) => return Err(why.clone()),
+            Some(Ok(client)) => client,
+        };
+        let Some(h) = &self.history else { return Ok(()) };
+        let entries = h.log().entries();
+        // The log starts anew with a replacement.
+        let after = if entries.last().map_or(0, |e| e.seq) < self.sent { 0 } else { self.sent };
+        let steps: Vec<(u64, engine::Txn)> = entries.iter().filter(|e| e.seq > after).map(|e| (e.seq, step_txn(e))).collect();
+        let mut sent = after;
+        let mut refused = None;
+        for (seq, txn) in &steps {
+            match client.apply(txn) {
+                Ok(_) => sent = *seq,
+                Err(e) => {
+                    refused = Some(e);
+                    break;
+                }
+            }
+        }
+        self.sent = sent;
+        let Some(e) = refused else {
+            self.saved = self.project.clone();
+            return Ok(());
+        };
+        // Not answered: nothing taken, tried again with the next write. Refused: the host has the steps before it, and its own changes.
+        let (e, path) = match (e, self.path.clone()) {
+            (local::Failed::Unanswered(why), _) if sent == after => return Err(why),
+            (e, None) => return Err(e.to_string()),
+            (e, Some(path)) => (e.to_string(), path),
+        };
+        match self.open(&path.to_string_lossy()) {
+            Ok(_) => Err(tr_fmt!("{}: the project was read again from the program that has it open", e)),
+            Err(again) => Err(format!("{e}\n{again}")),
+        }
+    }
+
     /// The number of the last step of the log of the undo history; 0 without one.
     fn last_step(&self) -> u64 {
         self.history.as_ref().and_then(|h| h.log().entries().last().map(|e| e.seq)).unwrap_or(0)
@@ -532,11 +614,7 @@ impl Session {
         let txns: Vec<engine::Txn> = entries
             .iter()
             .filter(|e| e.seq > self.historied)
-            .map(|e| match e.kind {
-                engine::Kind::Do => e.txn.clone(),
-                engine::Kind::Undo => engine::Txn { command: "undo".into(), ..e.txn.clone() },
-                engine::Kind::Redo => engine::Txn { command: "redo".into(), ..e.txn.clone() },
-            })
+            .map(step_txn)
             .collect();
         let fs = openecraft_core::fsys::Native;
         let session = folder_history::run_session(folder_history::git_branch(&fs, dir).as_deref());
@@ -656,6 +734,9 @@ impl Session {
     /// The command line has no session: changes are written back to the project file
     /// at once. An archive is not rewritten, the changes are refused instead.
     pub fn write_back(&mut self) -> Result<(), String> {
+        if let Some(e) = self.refused.take() {
+            return Err(e);
+        }
         if !self.unsaved() {
             return Ok(());
         }
@@ -728,7 +809,12 @@ impl Session {
             }
         }
         self.write_folder();
-        result
+        result.and(self.host_refused())
+    }
+
+    /// Why the host of the project folder refused the steps of the last write, once ([`Session::forward`]).
+    fn host_refused(&mut self) -> Result<(), String> {
+        self.refused.take().map_or(Ok(()), Err)
     }
 
     pub fn can_undo(&self) -> bool {
@@ -745,7 +831,7 @@ impl Session {
         let can = h.can_undo();
         let refused = h.undo(prj);
         self.write_folder();
-        refused.map_or(Ok(can), Err)
+        refused.map_or(Ok(can), Err).and_then(|can| self.host_refused().map(|()| can))
     }
 
     pub fn redo(&mut self) -> Result<bool, String> {
@@ -753,7 +839,7 @@ impl Session {
         let can = h.can_redo();
         let refused = h.redo(prj);
         self.write_folder();
-        refused.map_or(Ok(can), Err)
+        refused.map_or(Ok(can), Err).and_then(|can| self.host_refused().map(|()| can))
     }
 }
 
@@ -819,6 +905,30 @@ fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>
     let base = prj.clone();
     let replayed = pending.replay(prj, foreign);
     Some((replayed.report.changed().then_some(base), replayed))
+}
+
+/// The transaction of a step of the log: an undo or redo with the command `undo` or `redo`.
+fn step_txn(e: &engine::log::Entry) -> engine::Txn {
+    match e.kind {
+        engine::Kind::Do => e.txn.clone(),
+        engine::Kind::Undo => engine::Txn { command: "undo".into(), ..e.txn.clone() },
+        engine::Kind::Redo => engine::Txn { command: "redo".into(), ..e.txn.clone() },
+    }
+}
+
+/// The program that hosts the project folder of `manifest` on this computer, which has
+/// folded its journal into the files (`store::local`); none when no program hosts it. One
+/// that does not answer gives why: the run reads the files and writes nothing. An error
+/// when its session file cannot be read.
+fn join_host(manifest: &Path) -> Result<Option<Result<local::Client, String>>, String> {
+    let Some(dir) = manifest.parent() else { return Ok(None) };
+    match local::Client::join(&openecraft_core::fsys::Native, dir)? {
+        local::Join::Alone => Ok(None),
+        local::Join::Joined(client) => Ok(Some(match client.fold() {
+            Ok(_) => Ok(client),
+            Err(e) => Err(tr_fmt!("{}: the project is read as its files are, and its changes are not written", e)),
+        })),
+    }
 }
 
 /// The folder `dir` holds the replayed changes up to `seq`: the number is recorded as folded

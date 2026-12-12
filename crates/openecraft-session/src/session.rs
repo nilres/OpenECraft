@@ -155,6 +155,15 @@ pub struct Session {
     /// After a failed fold: when it is tried again (0: at the next commit, a new transaction
     /// came) and how many failed in a row. The error is shown once per transaction.
     fold_retry: Option<(u64, u32)>,
+    /// The host of the folder for the other programs on this computer that open it
+    /// ([`local`]): their requests are answered by [`Session::serve_clients`].
+    host: Option<openecraft_core::store::local::Host>,
+    /// Requests of other programs waiting for the end of an edit.
+    requests: Vec<openecraft_core::store::local::Incoming>,
+    /// Wakes the front end for a request of another program ([`Session::set_wake`]).
+    wake: Arc<Mutex<Option<openecraft_core::store::local::Wake>>>,
+    /// The window had the focus in the last frame ([`Session::window_focused`]).
+    focused: bool,
     /// Milliseconds since 1970 (`openecraft_core::uuid::now_ms`; tests set their own).
     clock: Box<dyn Fn() -> u64 + Send + Sync>,
     save_error: Option<String>,
@@ -428,6 +437,10 @@ impl Session {
             last_edit: 0,
             fold_times: FoldTimes::default(),
             fold_retry: None,
+            host: None,
+            requests: Vec::new(),
+            wake: Arc::default(),
+            focused: false,
             clock: Box::new(openecraft_core::uuid::now_ms),
             stored_checked: false,
             save_error: None,
@@ -663,8 +676,10 @@ impl Session {
     /// through a journal of its own.
     fn attach_journal(&mut self, manifest: Option<std::path::PathBuf>) {
         // The journal before writes what waits before the new one counts on.
+        self.host = None;
         self.journal = None;
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| Journal::open(openecraft_core::fsys::native(), dir, self.prj.client).ok());
+        self.host = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| self.start_host(dir));
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.folded_rev = None;
@@ -2228,6 +2243,8 @@ impl<A> Guard<A> {
 fn first_schematic(prj: &Project) -> usize {
     prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap_or(0)
 }
+
+mod local;
 
 #[cfg(test)]
 mod tests;

@@ -1247,6 +1247,18 @@ impl App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
+        // Another program on this computer that joined the project folder (a command line run, an agent).
+        if !self.session.has_wake() {
+            let ctx = ctx.clone();
+            self.session.set_wake(std::sync::Arc::new(move || ctx.request_repaint()));
+        }
+        if self.session.serve_clients(can_commit) {
+            self.editor.cancel();
+            self.session.refresh_analysis(&self.plugins);
+            ctx.request_repaint();
+        }
+        // In the background the system may end the app without notice: the journal is flushed and folded.
+        self.session.window_focused(ctx.input(|i| i.focused));
         // The journal's transactions are folded into the project folder when it is time.
         if let Some(wait) = self.session.fold_due_in() {
             ctx.request_repaint_after(wait);

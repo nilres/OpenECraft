@@ -26,7 +26,8 @@
 //! Limit: one writer per folder is assumed. Two programs that open one folder at once (the
 //! editor and the command line, two editors) each count from the same number; [`segments`]
 //! keeps the lines of both and lists the numbers of more than one session
-//! ([`Segments::shared`]). Local clients that join the first program are plan 3.26 PR 5.
+//! ([`Segments::shared`]). A command line run that finds an editor hosting the folder
+//! joins it and writes no journal ([`crate::store::local`]); a second editor does not yet.
 //! A session of [`Journal::open`] holds the lock of the operating system on its file
 //! `<client>-<session>.live` in `journal/` while it runs ([`is_live`]): a replay by another
 //! program leaves its lines to it.

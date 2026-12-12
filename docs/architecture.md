@@ -294,7 +294,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    writing `journal/seq.json` with them, roadmap 3.26 PR 2; `store/replay` replays the lines
    the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3; `store/history` keeps
    the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
-   segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4),
+   segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4; `store/local`
+   lets the other programs of the computer join the program that hosts a project folder
+   (`.lock`, `.session/local.json`, requests to fold and to apply a transaction over
+   127.0.0.1) and refuses a commit of git while journal lines wait, roadmap 3.26 PR 5),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:

@@ -22,6 +22,7 @@ pub mod history;
 pub mod integrity;
 pub mod journal;
 pub mod layout;
+pub mod local;
 pub mod parts_index;
 pub mod replay;
 
