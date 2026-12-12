@@ -55,8 +55,8 @@ impl<'a> CopyOnWrite<'a> {
     }
 
     /// The project to write the page of index `page` in, and the fields beside the pages: its ops are
-    /// found by comparing that page alone ([`diff_pages`]). A write of another page is a mistake that
-    /// fails an assertion in debug and test builds.
+    /// found by comparing that page alone ([`diff_pages`]). A write of another page is a mistake: its
+    /// ops miss it, which the assertion of [`diff_pages`] reports in debug and test builds only.
     pub fn write_page(&mut self, page: usize) -> &mut Project {
         self.written = match self.written {
             Written::Nothing => Written::Page(page),

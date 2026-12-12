@@ -3132,6 +3132,11 @@ impl PanelUi {
 
     // ------------------------------------------------------------------ dialogs
 
+    /// Whether one of the dialogs of [`PanelUi::dialogs`] is open: closed, they draw and change nothing.
+    pub fn dialog_open(&self) -> bool {
+        self.pattern.is_some() || self.save_macro.is_some() || self.new_enclosure.is_some()
+    }
+
     pub fn dialogs(&mut self, ctx: &egui::Context, prj: &mut Project, db: &PartsDb) {
         self.pattern_dialog(ctx, prj);
         self.save_macro_dialog(ctx, prj);

@@ -721,6 +721,8 @@ pub struct Editor {
     /// radius of a symbol on the page, and whether it is selected.
     plan_marks: Vec<(Vec<P>, f32, bool)>,
     canvas_size: Vec2,
+    /// Where the page was drawn last ([`Editor::to_screen`]).
+    screen: Rect,
     /// Plot frame of the page shown.
     frame: PlotFrame,
     textures: Textures,
@@ -874,6 +876,7 @@ impl Default for Editor {
             plan_selected: None,
             plan_marks: Vec::new(),
             canvas_size: vec2(800.0, 600.0),
+            screen: Rect::NOTHING,
             frame: PlotFrame::default(),
             textures: HashMap::new(),
             route_cache: None,
@@ -1175,6 +1178,11 @@ impl Editor {
 
     fn w2s(&self, rect: Rect, q: P) -> Pos2 {
         pos2(rect.min.x + self.offset.x + q.x * self.zoom, rect.min.y + self.offset.y + q.y * self.zoom)
+    }
+
+    /// Where the point `q` of the page was on the screen in the last frame.
+    pub fn to_screen(&self, q: P) -> Pos2 {
+        self.w2s(self.screen, q)
     }
 
     pub fn fit(&mut self, size: Vec2) {
@@ -1605,6 +1613,7 @@ impl Editor {
         take_keys(ui, &resp);
         let rect = resp.rect;
         self.canvas_size = rect.size();
+        self.screen = rect;
         let frame = openecraft_core::frame::of_page(prj, page_i);
         if frame.size() != self.frame.size() {
             self.fit_pending = true;

@@ -209,7 +209,8 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Opt
 /// Whether `a` and `b` are the same symbol, a measure that is not a number too (`==` never finds such a
 /// value equal to itself, so that a symbol holding one would be written every frame).
 pub fn same_symbol(a: &UserSymbol, b: &UserSymbol) -> bool {
-    a == b || matches!((serde_json::to_value(a), serde_json::to_value(b)), (Ok(x), Ok(y)) if x == y)
+    // Debug writes every float as its own text (NaN, inf, -inf, -0 apart): one that is not a number equals itself there.
+    a == b || format!("{a:?}") == format!("{b:?}")
 }
 
 /// The symbol at `index` with the key of `after` becomes `after`, as an edit that stays open while the user

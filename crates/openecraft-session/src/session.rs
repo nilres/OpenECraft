@@ -35,6 +35,10 @@ pub struct Prj {
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
+fn next_generation() -> u64 {
+    GENERATION.fetch_add(1, Ordering::Relaxed) + 1
+}
+
 impl std::ops::Deref for Prj {
     type Target = Project;
     fn deref(&self) -> &Project {
@@ -78,7 +82,7 @@ impl Prj {
     }
 
     fn changed(&mut self) {
-        self.generation = GENERATION.fetch_add(1, Ordering::Relaxed) + 1;
+        self.generation = next_generation();
     }
 
     /// How many times the project was handed out for writing ([`Prj::legacy_mut`], typed ops).
@@ -349,7 +353,7 @@ impl Session {
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
-            prj: Prj { project: prj, writes: 0, legacy_writes: 0, generation: GENERATION.fetch_add(1, Ordering::Relaxed) + 1 },
+            prj: Prj { project: prj, writes: 0, legacy_writes: 0, generation: next_generation() },
             page,
             history,
             open: Vec::new(),
@@ -416,8 +420,8 @@ impl Session {
     /// `tracked`: the files of a split project as it was read (none: they are looked
     /// at now).
     pub fn replace(&mut self, prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
+        // The write of the normalisation gives the new project its generation.
         self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1, generation: 0 };
-        self.prj.changed();
         self.prj.legacy_mut().normalize();
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = read.or_else(|| track(file_name.as_deref()));
