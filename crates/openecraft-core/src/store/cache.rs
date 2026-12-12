@@ -35,7 +35,15 @@
 //!   embedded file of another name) reads every file. A file below `pages/` or `data/`
 //!   that is not `.json` (`.DS_Store`, the `*.orig` of a merge tool) is never read.
 //!
-//! shortcut: written synchronously after an open from files and after a save; in the background at most once a minute is PR 4
+//! - Written as the files were saved, never a later edit (plan 3.27, section 5): an open or
+//!   save hands a [`Write`] of the project it read or wrote, with the stamps of those files,
+//!   to the [`Writer`] of the process ([`write_in_background`]: the editor's jobs, a job per
+//!   folder) or, without one, writes it at once on its own thread (the command line). The
+//!   write takes the time of the file system and stamps the files again when it runs, so a
+//!   file changed meanwhile keeps the stamp of the save and is read by the next open. It
+//!   writes section by section into its temporary file and stops at the next section when
+//!   it is cancelled or a newer write of the folder was handed out, removing its temporary
+//!   file: the cache before stays as it was. Only the newest write of a folder renames.
 //!
 //! shortcut: the rest of the project is one section: a changed record or library file reads all of them (never the pages); a section per file is left for later
 
@@ -45,10 +53,13 @@ use crate::storage::sections::{self, Codec};
 use crate::storage::stamps::{self, Table};
 use crate::storage::{self, graphics};
 use crate::working_copy;
+use openecraft_jobs::{Runner, Slots};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 
 /// The folder of the caches in a project folder.
@@ -262,24 +273,20 @@ impl Cached {
     }
 
     /// Writes this cache again with the files `files` (stamps taken anew, the same hashes) and
-    /// the same sections.
-    pub fn restamp(&self, fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, files: Files) -> Result<(), String> {
+    /// the same sections; `stop` as for [`write`].
+    pub fn restamp(&self, fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, files: Files, stop: &dyn Fn() -> bool) -> Result<(), String> {
         let files = Files { documents: self.files.documents.clone(), ..files };
-        write_parts(fs, dir, ctx, folder_layout, self.codec, &files, &self.sections().collect::<Vec<_>>())
-    }
-
-    /// Writes the cache anew with the sections `sections` of the files `files`, in the codec
-    /// of this cache: this one with the files changed since applied (plan 3.27, section 3).
-    pub fn rewrite(&self, fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, files: &Files, sections: &[(&str, &[u8])]) -> Result<(), String> {
-        write_parts(fs, dir, ctx, folder_layout, self.codec, files, sections)
+        write_parts(fs, dir, ctx, folder_layout, self.codec, &files, &self.sections().collect::<Vec<_>>(), stop)
     }
 }
 
 /// Writes the cache of `prj`, read from the files `files` of the folder `dir` (stamps and
 /// SHA-256 hashes; the embedded files are added), through a temporary file and a rename.
 /// Returns whether it was written: a project whose pages share an id has none, nor one with
-/// an embedded file the files hold under another name than its content gives.
-pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files) -> Result<bool, String> {
+/// an embedded file the files hold under another name than its content gives. Once `stop`
+/// says so (checked before every section and before the rename), the write ends with
+/// [`STOPPED`] and the cache before stays.
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
     let Some(encoded) = sections::encode(prj, CODEC)? else { return Ok(false) };
     // A document read from a file of another name than its content gives
     // (`storage::embedded_path`), which the cache would look for: none.
@@ -289,35 +296,216 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32,
     }
     let files = Files { documents: encoded.documents, ..files };
     let sections: Vec<(&str, &[u8])> = encoded.sections.iter().map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
-    write_parts(fs, dir, ctx, folder_layout, CODEC, &files, &sections)?;
+    write_parts(fs, dir, ctx, folder_layout, CODEC, &files, &sections, stop)?;
     Ok(true)
 }
 
+/// Writes the cache of the files `files` and the sections `sections` in `codec`: this one
+/// with the files changed since applied (plan 3.27, section 3); `stop` as for [`write`].
+#[allow(clippy::too_many_arguments)]
+pub fn write_sections(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, codec: Codec, files: &Files, sections: &[(String, Vec<u8>)], stop: &dyn Fn() -> bool) -> Result<(), String> {
+    let sections: Vec<(&str, &[u8])> = sections.iter().map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
+    write_parts(fs, dir, ctx, folder_layout, codec, files, &sections, stop)
+}
+
 /// Writes the cache of the files `files` and the sections `sections` in `codec`.
-fn write_parts(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, codec: Codec, files: &Files, sections: &[(&str, &[u8])]) -> Result<(), String> {
+#[allow(clippy::too_many_arguments)]
+fn write_parts(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, codec: Codec, files: &Files, sections: &[(&str, &[u8])], stop: &dyn Fn() -> bool) -> Result<(), String> {
     let files = codec.encode(files)?;
     let mut parts: Vec<(&str, &[u8])> = vec![(FILES_PART, &files)];
     parts.extend_from_slice(sections);
     let header = Header { codec, parts: parts.iter().map(|(name, bytes)| (name.to_string(), bytes.len() as u64)).collect(), ..header_of(fs, dir, ctx, folder_layout) };
     let header = serde_json::to_vec(&header).map_err(|e| e.to_string())?;
-    let mut body = Vec::with_capacity(4 + header.len() + parts.iter().map(|(_, b)| b.len()).sum::<usize>());
-    body.extend_from_slice(&u32::try_from(header.len()).map_err(|e| e.to_string())?.to_le_bytes());
-    body.extend_from_slice(&header);
+    let len = u32::try_from(header.len()).map_err(|e| e.to_string())?.to_le_bytes();
+    // The hash of everything after it, taken before the first byte is written.
+    let mut hash = blake3::Hasher::new_keyed(&ctx.key);
+    hash.update(&len);
+    hash.update(&header);
     for (_, bytes) in &parts {
-        body.extend_from_slice(bytes);
+        hash.update(bytes);
     }
-    let mut out = Vec::with_capacity(MAGIC.len() + HASH_LEN + body.len());
-    out.extend_from_slice(MAGIC);
-    out.extend_from_slice(blake3::keyed_hash(&ctx.key, &body).as_bytes());
-    out.extend_from_slice(&body);
+    let mut head = Vec::with_capacity(MAGIC.len() + HASH_LEN + len.len() + header.len());
+    head.extend_from_slice(MAGIC);
+    head.extend_from_slice(hash.finalize().as_bytes());
+    head.extend_from_slice(&len);
+    head.extend_from_slice(&header);
+    if stop() {
+        return Err(STOPPED.into());
+    }
     make_dir(fs, dir)?;
     let ignore = Path::new(DIR).join(".gitignore");
     if !fs.is_file(&dir.join(&ignore)) {
-        put(fs, dir, &ignore, IGNORE_ALL)?;
+        put(fs, dir, &ignore, &[IGNORE_ALL], &|| false)?;
     }
-    put(fs, dir, Path::new(&ctx.file()), &out)?;
+    let mut chunks = vec![head.as_slice()];
+    chunks.extend(parts.iter().map(|(_, bytes)| *bytes));
+    put(fs, dir, Path::new(&ctx.file()), &chunks, stop)?;
     prune(fs, dir, &ctx.file());
     Ok(())
+}
+
+/// The error of a write of the cache that stopped: it was cancelled, or a newer write of the
+/// folder was handed out. The cache before stays as it was.
+pub const STOPPED: &str = "stopped: cancelled, or a newer write of the folder";
+
+/// A folder of a file system, as the caches of the process key it.
+type Key = (u64, PathBuf);
+
+/// The newest write handed out for each folder ([`Write::new`]): an older one stops.
+static LATEST: Mutex<BTreeMap<Key, u64>> = Mutex::new(BTreeMap::new());
+/// The number of the last write handed out.
+static GENERATION: AtomicU64 = AtomicU64::new(0);
+/// Held from the last check of a write to its rename, so that a write that stopped never
+/// renames over a newer one.
+static RENAME: Mutex<()> = Mutex::new(());
+
+/// What a write does: given the question whether to stop, whether it wrote the cache.
+type Work = Box<dyn FnOnce(&dyn Fn() -> bool) -> Result<bool, String> + Send>;
+
+/// A write of the open cache of a folder, handed out by an open or save with what the files
+/// held then, to run now or later on another thread ([`submit`]).
+pub struct Write {
+    key: Key,
+    generation: u64,
+    work: Work,
+}
+
+impl fmt::Debug for Write {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Write").field("folder", &self.key.1).field("generation", &self.generation).finish_non_exhaustive()
+    }
+}
+
+impl Write {
+    /// The write `work` of the cache of the folder `dir`: the newest of the folder, so that
+    /// the writes handed out before stop.
+    pub(crate) fn new(fs: &dyn FileSystem, dir: &Path, work: impl FnOnce(&dyn Fn() -> bool) -> Result<bool, String> + Send + 'static) -> Write {
+        let key = (fs.id(), dir.to_path_buf());
+        let generation = GENERATION.fetch_add(1, Ordering::Relaxed) + 1;
+        if let Ok(mut latest) = LATEST.lock() {
+            latest.insert(key.clone(), generation);
+        }
+        Write { key, generation, work: Box::new(work) }
+    }
+
+    /// The folder whose cache this writes.
+    pub fn folder(&self) -> &Path {
+        &self.key.1
+    }
+
+    /// Writes the cache; stops (with [`STOPPED`]) once `cancelled` says so or a newer write
+    /// of the folder was handed out. Whether the cache was written.
+    pub fn run(self, cancelled: &dyn Fn() -> bool) -> Result<bool, String> {
+        let Write { key, generation, work } = self;
+        let newer = || LATEST.lock().ok().and_then(|latest| latest.get(&key).copied()).is_some_and(|newest| newest != generation);
+        work(&|| cancelled() || newer())
+    }
+}
+
+/// Where the writes of the open cache run.
+#[derive(Clone)]
+pub struct Writer(Arc<Mode>);
+
+enum Mode {
+    /// A job of the runner per folder; a newer write of a folder cancels the older one.
+    Jobs(Runner, Mutex<Slots<Key, Result<bool, String>>>),
+    /// Kept until the caller takes them ([`Writer::take_held`]).
+    Held(Mutex<Vec<Write>>),
+    /// At once, on the thread that hands the write over.
+    Inline,
+}
+
+impl fmt::Debug for Writer {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(match &*self.0 {
+            Mode::Jobs(..) => "Writer::Jobs",
+            Mode::Held(_) => "Writer::Held",
+            Mode::Inline => "Writer::Inline",
+        })
+    }
+}
+
+impl Writer {
+    /// Writes as jobs of `runner` (the editor's: on another thread).
+    pub fn jobs(runner: Runner) -> Writer {
+        Writer(Arc::new(Mode::Jobs(runner, Mutex::new(Slots::default()))))
+    }
+
+    /// Writes at once, on the thread that hands the write over, as without a writer.
+    pub fn inline() -> Writer {
+        Writer(Arc::new(Mode::Inline))
+    }
+
+    /// Keeps the writes for the caller (tests): [`Writer::take_held`].
+    pub fn held() -> Writer {
+        Writer(Arc::new(Mode::Held(Mutex::new(Vec::new()))))
+    }
+
+    /// The writes kept by a [`Writer::held`], in the order they were handed over.
+    pub fn take_held(&self) -> Vec<Write> {
+        match &*self.0 {
+            Mode::Held(held) => held.lock().map(|mut held| std::mem::take(&mut *held)).unwrap_or_default(),
+            Mode::Jobs(..) | Mode::Inline => Vec::new(),
+        }
+    }
+
+    /// Whether a write handed over is not over yet.
+    pub fn busy(&self) -> bool {
+        match &*self.0 {
+            Mode::Jobs(_, slots) => slots.lock().is_ok_and(|mut slots| {
+                slots.finished();
+                !slots.is_empty()
+            }),
+            Mode::Held(held) => held.lock().is_ok_and(|held| !held.is_empty()),
+            Mode::Inline => false,
+        }
+    }
+
+    /// Hands `write` over; its result when it ran at once.
+    fn submit(&self, write: Write) -> Option<Result<bool, String>> {
+        match &*self.0 {
+            Mode::Jobs(runner, slots) => {
+                if let Ok(mut slots) = slots.lock() {
+                    slots.finished();
+                    let key = write.key.clone();
+                    slots.start(runner, key, "open cache", move |job| write.run(&|| job.cancelled()));
+                }
+                None
+            }
+            Mode::Held(held) => {
+                if let Ok(mut held) = held.lock() {
+                    held.push(write);
+                }
+                None
+            }
+            Mode::Inline => Some(write.run(&|| false)),
+        }
+    }
+}
+
+/// The writer of the process: none writes at once.
+static BACKGROUND: Mutex<Option<Writer>> = Mutex::new(None);
+
+/// Has `writer` write the open caches of the process (the editor: its jobs, beside the
+/// window); none writes each on the thread of the open or save that hands it over.
+pub fn write_in_background(writer: Option<Writer>) {
+    if let Ok(mut background) = BACKGROUND.lock() {
+        *background = writer;
+    }
+}
+
+/// Hands `write` to the writer of the process ([`write_in_background`]); without one it
+/// runs at once, and its result is given.
+pub fn submit(write: Write) -> Option<Result<bool, String>> {
+    submit_to(None, write)
+}
+
+/// [`submit`] to `writer` when there is one.
+pub(crate) fn submit_to(writer: Option<&Writer>, write: Write) -> Option<Result<bool, String>> {
+    match writer.cloned().or_else(|| BACKGROUND.lock().ok().and_then(|b| b.clone())) {
+        Some(writer) => writer.submit(write),
+        None => Some(write.run(&|| false)),
+    }
 }
 
 /// Removes the files of `.cache/` in the folder `dir` beside `own`, the cache just written,
@@ -352,17 +540,46 @@ fn make_dir(fs: &dyn FileSystem, dir: &Path) -> Result<bool, String> {
 /// Writes the file `rel` of the folder `dir` through a temporary file of this write, made
 /// anew (`create_new`: never through a link at its name; another program writing the same
 /// file has its own), and a rename, which replaces a link at `rel` instead of writing
-/// through it.
-fn put(fs: &dyn FileSystem, dir: &Path, rel: &Path, bytes: &[u8]) -> Result<(), String> {
+/// through it. The content is `chunks` one after the other, appended to the temporary file
+/// in pieces of at least [`PIECE`] bytes; before each chunk and before the rename `stop` is
+/// asked, and once it says so the temporary file is removed and the write ends with
+/// [`STOPPED`].
+fn put(fs: &dyn FileSystem, dir: &Path, rel: &Path, chunks: &[&[u8]], stop: &dyn Fn() -> bool) -> Result<(), String> {
     let path = dir.join(rel);
     let mut tmp = path.clone().into_os_string();
     tmp.push(format!(".{:016x}.tmp", fs.nonce()));
-    let tmp = std::path::PathBuf::from(tmp);
-    fs.create_new(&tmp, bytes).and_then(|()| fs.rename(&tmp, &path)).map_err(|e| {
+    let tmp = PathBuf::from(tmp);
+    let failed = |e: String| {
         let _ = fs.remove_file(&tmp);
-        e.to_string()
-    })
+        e
+    };
+    let mut made = false;
+    let mut piece: Vec<u8> = Vec::new();
+    for (at, chunk) in chunks.iter().enumerate() {
+        if stop() {
+            return Err(failed(STOPPED.into()));
+        }
+        piece.extend_from_slice(chunk);
+        if piece.len() >= PIECE || at + 1 == chunks.len() {
+            let written = if made { fs.append(&tmp, &piece) } else { fs.create_new(&tmp, &piece) };
+            written.map_err(|e| failed(e.to_string()))?;
+            made = true;
+            piece.clear();
+        }
+    }
+    if !made {
+        fs.create_new(&tmp, &[]).map_err(|e| failed(e.to_string()))?;
+    }
+    let _renaming = RENAME.lock();
+    if stop() {
+        return Err(failed(STOPPED.into()));
+    }
+    fs.rename(&tmp, &path).map_err(|e| failed(e.to_string()))
 }
+
+/// The bytes [`put`] collects before it appends them to its temporary file.
+/// In the tests every chunk is a piece, so that a write can stop between them.
+const PIECE: usize = if cfg!(test) { 1 } else { 1 << 20 };
 
 /// The time of the file system now in the folder `dir` (`stamps::now` in `.cache/`, which
 /// git ignores): taken before the files are listed (an open) or after they were written (a

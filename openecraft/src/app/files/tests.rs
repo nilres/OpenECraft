@@ -257,6 +257,8 @@ fn a_project_file_or_folder_dropped_onto_the_window_opens() {
     // A dropped folder opens the project folder in it.
     app.open_dropped(&ctx, vec![dropped(dir.join("folder"))], None);
     app.poll_loaded(&ctx);
+    assert!(app.reading.is_some(), "a project folder is read beside the window");
+    app.finish_reading(&ctx);
     assert_eq!(app.session.prj.info.name, "Dropped folder");
     assert_eq!(app.session.file_name.as_deref(), Some(manifest.display().to_string().as_str()));
 

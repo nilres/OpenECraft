@@ -24,6 +24,22 @@ pub(super) struct Upgrade {
     pub(super) decline: fn(&mut App),
 }
 
+/// A project folder being read beside the window ([`App::read_folder`]).
+pub(super) struct Reading {
+    job: Job<Result<io::Opened, String>>,
+    /// The manifest.
+    pub(super) name: String,
+    then: AfterReading,
+}
+
+/// What follows the read of a project folder.
+pub(super) enum AfterReading {
+    /// Opened by the user (a file chosen or dropped): as [`App::open_loaded_project`] goes on.
+    Loaded { handle: Option<openecraft_ui::io::Handle>, bytes: Vec<u8>, new_window: bool, target: Option<u32> },
+    /// Read again at the start ([`App::reopen_folder`]).
+    Reopened { unsaved: bool },
+}
+
 use super::edit_step as step;
 
 impl App {
@@ -1070,18 +1086,63 @@ impl App {
             self.pick_folder = Some((loaded.name.clone(), loaded.handle));
             return;
         }
-        match io::open_project(&loaded.name, &loaded.bytes) {
+        let then = AfterReading::Loaded { handle: loaded.handle, bytes: std::mem::take(&mut loaded.bytes), new_window, target };
+        // A project folder is read beside the window: its files or its open cache.
+        if io::reads_beside(&loaded.name) {
+            return self.read_folder(ctx, loaded.name.clone(), then);
+        }
+        let AfterReading::Loaded { bytes, .. } = &then else { return };
+        let result = io::open_project(&loaded.name, bytes);
+        self.opened_project(ctx, loaded.name.clone(), then, result);
+    }
+
+    /// Reads the project folder of the manifest `name` beside the window (plan 3.27): the
+    /// window shows that it is being read ([`App::reading_window`]) until
+    /// [`App::poll_reading`] goes on as `then` says.
+    pub(super) fn read_folder(&mut self, ctx: &egui::Context, name: String, then: AfterReading) {
+        let path = name.clone();
+        let job = Job::start(tr("Reading the project folder").to_string(), ctx, move || io::open_project(&path, &[]));
+        self.reading = Some(Reading { job, name, then });
+    }
+
+    /// The project folder read beside the window, once it is read.
+    pub(super) fn poll_reading(&mut self, ctx: &egui::Context) {
+        let Some(result) = self.reading.as_ref().and_then(|reading| reading.job.take()) else { return };
+        let Some(Reading { name, then, .. }) = self.reading.take() else { return };
+        let result = result.and_then(|opened| opened);
+        match then {
+            AfterReading::Reopened { unsaved } => self.reopened_folder(ctx, name, unsaved, result),
+            then => self.opened_project(ctx, name, then, result),
+        }
+    }
+
+    /// Waits for the project folder being read and goes on with it (tests).
+    #[cfg(test)]
+    pub(super) fn finish_reading(&mut self, ctx: &egui::Context) {
+        let end = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        while self.reading.is_some() {
+            assert!(std::time::Instant::now() < end, "the project folder is not read");
+            std::thread::sleep(std::time::Duration::from_millis(2));
+            self.poll_reading(ctx);
+        }
+    }
+
+    /// The project `name` was read (`result`) to open as `then` ([`AfterReading::Loaded`]) says.
+    fn opened_project(&mut self, ctx: &egui::Context, name: String, then: AfterReading, result: Result<io::Opened, String>) {
+        let AfterReading::Loaded { handle, bytes, new_window, target } = then else { return };
+        let loaded_name = name;
+        match result {
             Ok(io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }) => {
                 let merged = io::changed_note(&prj, &changed);
-                let keep = match loaded.handle {
+                let keep = match handle {
                     Some(_) => Keep::Overwrites,
                     None if is_archive || !openecraft_ui::io::has_file_system() => Keep::Stays,
-                    None => Keep::Backup(loaded.name.clone(), std::mem::take(&mut loaded.bytes)),
+                    None => Keep::Backup(loaded_name.clone(), bytes),
                 };
                 // An archive is opened like a new project: saving writes a project file.
                 // Opened in the browser with a handle, saving writes it back.
-                let file = (!is_archive).then(|| loaded.name.clone());
-                let (name, handle) = (loaded.name.clone(), loaded.handle);
+                let file = (!is_archive).then(|| loaded_name.clone());
+                let name = loaded_name.clone();
                 let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
                     if let Some(p) = target {
                         app.bring_to_front(p);
@@ -1100,10 +1161,10 @@ impl App {
                         app.notify_warning(ctx, merged);
                     }
                 });
-                let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded.name)));
-                self.ask_upgrade(ctx, Upgrade { name: loaded.name.clone(), conv, keep, question: String::new(), note, handle, open, decline: |_| {} });
+                let note = Some(tr_fmt!("Opened {}", io::short_name(&loaded_name)));
+                self.ask_upgrade(ctx, Upgrade { name: loaded_name.clone(), conv, keep, question: String::new(), note, handle, open, decline: |_| {} });
             }
-            Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
+            Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded_name)), e),
         }
     }
 

@@ -4,7 +4,7 @@
 
 use openecraft_core::store::split_folder::Tracked;
 use openecraft_core::store::parts_index::{Narrowing, PartsIndex};
-use openecraft_core::store::{layout, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{cache, layout, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
@@ -169,6 +169,11 @@ pub struct Session {
     save_error: Option<String>,
     /// Files of the folder another program changed that a write would have replaced.
     store_foreign: usize,
+    /// When the open cache of the folder was last handed over (milliseconds of
+    /// `uuid::now_ms`): after a commit at most once a minute.
+    cache_written: Option<u64>,
+    /// A commit wrote the folder since its open cache was last handed over.
+    cache_due: bool,
     /// The project is new to the session (at its start or replaced) and has no analysis
     /// yet: the next one is built in the background (`opening`).
     replaced: bool,
@@ -316,6 +321,9 @@ type Routed = Arc<Mutex<Option<Result<QueryDb, ()>>>>;
 /// Where a build in the background starts.
 const STARTED: Progress = Progress { step: Step::Netlists, done: 0, total: 0 };
 
+/// Milliseconds between two writes of the open cache of a project folder after commits.
+const CACHE_EVERY: u64 = 60_000;
+
 struct Built {
     progress: Progress,
     result: Option<Result<(Analysis, QueryDb), ()>>,
@@ -379,6 +387,8 @@ impl Session {
             stored_checked: false,
             save_error: None,
             store_foreign: 0,
+            cache_written: None,
+            cache_due: false,
             replaced: true,
             opening: None,
             waiting: None,
@@ -587,6 +597,8 @@ impl Session {
         });
         self.stored_checked = false;
         self.store_failed = None;
+        self.cache_written = None;
+        self.cache_due = false;
     }
 
     /// Like [`Session::attach_store`] for a project restored with unsaved changes: `base`
@@ -596,6 +608,37 @@ impl Session {
         self.stored = Some(base);
         self.stored_checked = false;
         self.store_failed = None;
+        self.cache_written = None;
+        self.cache_due = false;
+    }
+
+    /// Hands the write of the open cache of the folder (`store::cache`) to the writer of the
+    /// process: the folder as the commits left it, never an edit not written
+    /// (`ProjectFolder::refresh_cache`), at most once a minute ([`CACHE_EVERY`]); a commit
+    /// within the minute is written by a later one or at the close
+    /// ([`Session::closing_cache_write`]).
+    fn write_open_cache(&mut self, store: &ProjectFolderStore) {
+        let now = openecraft_core::uuid::now_ms();
+        self.cache_due = true;
+        if self.cache_written.is_some_and(|at| now.saturating_sub(at) < CACHE_EVERY) {
+            return;
+        }
+        if let Some(write) = store.cache_write() {
+            cache::submit(write);
+        }
+        self.cache_written = Some(now);
+        self.cache_due = false;
+    }
+
+    /// The write of the open cache of the folder at the close of the project, when a commit
+    /// wrote the folder since its cache was last handed over; none without a folder. Run it
+    /// at once ([`cache::Write::run`]): it is the last, and stops the writes before it.
+    pub fn closing_cache_write(&self) -> Option<cache::Write> {
+        if !self.cache_due {
+            return None;
+        }
+        let store = ProjectFolderStore::open(std::path::Path::new(self.file_name.as_deref()?)).ok()?;
+        store.cache_write()
     }
 
     /// The project is saved per operation: it has a folder.
@@ -628,10 +671,10 @@ impl Session {
         let write = |mut store: ProjectFolderStore| {
             let stale = !checked && store.pages_stale(base)?;
             let changes = store.changes(Some(base), &self.prj, stale)?;
-            store.commit_counted(&changes)
+            store.commit_counted(&changes).map(|saved| (store, saved))
         };
         match folder.and_then(write) {
-            Ok(saved) => {
+            Ok((store, saved)) => {
                 self.stored = Some(self.prj.clone());
                 self.stored_checked = true;
                 if let Some((_, registered)) = &mut self.working {
@@ -640,6 +683,7 @@ impl Session {
                 self.store_failed = None;
                 self.store_foreign += saved.foreign;
                 self.mark_saved();
+                self.write_open_cache(&store);
             }
             Err(e) => {
                 self.store_failed = Some(self.history.state());

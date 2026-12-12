@@ -1,6 +1,7 @@
 use super::*;
 // uses of the module
 use eframe::Storage as _;
+use openecraft_core::store::ProjectStore as _;
 
 #[test]
 fn page_tabs_follow_the_order_of_the_pages() {
@@ -368,6 +369,7 @@ fn a_folder_that_fails_to_open_at_the_start_is_detached() {
         let (mut app, ctx) = demo_app();
         app.session.file_name = Some(manifest.display().to_string());
         app.reopen_folder(&ctx, manifest.display().to_string(), unsaved);
+        app.finish_reading(&ctx);
         assert_eq!(app.session.file_name, None, "Save asks for a new place");
         assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
     }
@@ -496,6 +498,7 @@ fn a_folder_of_an_older_format_reopened_at_the_start_asks_first() {
     let (mut app, ctx) = demo_app();
     app.session.file_name = Some(current.clone());
     app.reopen_folder(&ctx, current.clone(), false);
+    app.finish_reading(&ctx);
     assert!(app.upgrade.pending().is_none() && app.messages.is_empty(), "{:?}", app.messages.iter().map(|m| &m.text).collect::<Vec<_>>());
     assert_eq!(app.session.file_name.as_deref(), Some(current.as_str()));
     for unsaved in [false, true] {
@@ -503,6 +506,7 @@ fn a_folder_of_an_older_format_reopened_at_the_start_asks_first() {
         let (mut app, ctx) = demo_app();
         app.session.file_name = Some(manifest.clone());
         app.reopen_folder(&ctx, manifest.clone(), unsaved);
+        app.finish_reading(&ctx);
         let up = app.upgrade.discard().expect("the question waits");
         (up.decline)(&mut app);
         assert_eq!(app.session.file_name, None, "Save asks for a new place");
@@ -512,6 +516,7 @@ fn a_folder_of_an_older_format_reopened_at_the_start_asks_first() {
         // Upgrade: the folder is kept beside it first.
         app.session.file_name = Some(manifest.clone());
         app.reopen_folder(&ctx, manifest.clone(), unsaved);
+        app.finish_reading(&ctx);
         let up = app.upgrade.discard().unwrap();
         app.agree_upgrade(&ctx, up);
         assert_eq!(app.session.file_name.as_deref(), Some(manifest.as_str()));

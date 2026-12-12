@@ -1,4 +1,5 @@
-//! Prepare the last autosave without blocking the closing window.
+//! Prepare the last autosave and write the cache of a project folder without blocking the
+//! closing window.
 
 use crate::{autosave::Autosave, jobs::Job, session::Session};
 use openecraft_core::macros::MacroLibrary;
@@ -7,11 +8,12 @@ use openecraft_parts::PartsDb;
 use std::collections::HashMap;
 use std::sync::{Arc, atomic::{AtomicUsize, Ordering}};
 
-pub const STEPS: [&str; 4] = [
+pub const STEPS: [&str; 5] = [
     tr_const!("Waiting for the previous autosave"),
     tr_const!("Saving the recovery project"),
     tr_const!("Saving the parts database"),
     tr_const!("Preparing the macro library"),
+    tr_const!("Writing the cache of the project folder"),
 ];
 
 pub struct Shutdown {
@@ -29,6 +31,8 @@ impl Shutdown {
         let project = (!autosave.keeps_stored(session)).then(|| session.prj.clone());
         let (previous, store, ready) = autosave.closing();
         let (parts, macros) = (parts.clone(), macros.clone());
+        // The open cache of a project folder as its last commit left it (`Session::closing_cache_write`).
+        let cache = session.closing_cache_write();
         let job = Job::start(String::new(), ctx, move || {
             if let Some(previous) = previous {
                 let _ = previous.join();
@@ -54,6 +58,11 @@ impl Shutdown {
             }
             progress.store(3, Ordering::Relaxed);
             prepared.set_string("macros", macros.to_json());
+            progress.store(4, Ordering::Relaxed);
+            // The last write of the cache: at once, as the window closes after it.
+            if let Some(cache) = cache {
+                let _ = cache.run(&|| false);
+            }
             prepared
         });
         Self { job, step, prepared: None, error: None }

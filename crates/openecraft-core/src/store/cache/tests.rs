@@ -1007,3 +1007,315 @@ fn page_files_the_index_does_not_list_take_the_same_place_as_in_a_full_open() {
     let last: BTreeSet<String> = opened.pages[opened.pages.len() - 2..].iter().map(|pg| pg.id.to_string()).collect();
     assert_eq!(last, BTreeSet::from([first.as_str().unwrap().to_string(), third.as_str().unwrap().to_string()]), "the unlisted pages come last");
 }
+
+/// A file system in memory on a slow share: every call in `.cache/` sleeps, and waits while
+/// the share is shut ([`Slow::shut`]).
+#[derive(Debug, Default)]
+struct Slow {
+    inner: Arc<MemoryFs>,
+    shut: Mutex<bool>,
+    opened: std::sync::Condvar,
+}
+
+impl Slow {
+    fn pass(&self, path: &Path) {
+        if !path.components().any(|c| c.as_os_str() == DIR) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(2));
+        let mut shut = self.shut.lock().unwrap();
+        while *shut {
+            shut = self.opened.wait(shut).unwrap();
+        }
+    }
+
+    fn shut(&self, shut: bool) {
+        *self.shut.lock().unwrap() = shut;
+        self.opened.notify_all();
+    }
+}
+
+impl FileSystem for Slow {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.pass(path);
+        self.inner.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.pass(path);
+        self.inner.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.pass(path);
+        self.inner.create_new(path, bytes)
+    }
+    fn append(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.pass(path);
+        self.inner.append(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.pass(to);
+        self.inner.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.pass(path);
+        self.inner.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.pass(path);
+        self.inner.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.pass(path);
+        self.inner.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<Entry>> {
+        self.pass(dir);
+        self.inner.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<Stat> {
+        self.pass(path);
+        self.inner.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.inner.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.inner.canonicalize(path)
+    }
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        self.inner.link_target(path)
+    }
+    fn id(&self) -> u64 {
+        self.inner.id()
+    }
+}
+
+/// The writer of jobs on threads of their own, as the editor's.
+fn on_threads() -> Writer {
+    Writer::jobs(Runner::new(|work| drop(std::thread::spawn(work)), || {}))
+}
+
+/// Waits until the writes `writer` was handed are over.
+fn finish(writer: &Writer) {
+    let end = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    while writer.busy() {
+        assert!(std::time::Instant::now() < end, "the writes of the cache do not end");
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+}
+
+/// `folder` with its cache written by `writer`.
+fn written_by(folder: &ProjectFolder, writer: &Writer) -> ProjectFolder {
+    let mut folder = folder.clone();
+    folder.writer = Some(writer.clone());
+    folder
+}
+
+/// Runs the writes `writer` holds, in their order; their results.
+fn run_held(writer: &Writer) -> Vec<Result<bool, String>> {
+    writer.take_held().into_iter().map(|write| write.run(&|| false)).collect()
+}
+
+#[test]
+fn the_window_never_waits_for_the_cache_on_a_slow_file_system() {
+    let slow = Arc::new(Slow::default());
+    let fs: Fs = slow.clone();
+    let writer = on_threads();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &demo_project()), &writer);
+    let mut prj = folder.load().unwrap().project;
+    finish(&writer);
+    let before = slow.inner.read(&cache_path()).unwrap();
+    // The share stops answering for `.cache/`: the save of the window returns all the same.
+    slow.shut(true);
+    prj.pages[0].name.push_str(" (edited)");
+    let (done, saved) = std::sync::mpsc::channel();
+    let saving = folder.clone();
+    std::thread::spawn(move || done.send(saving.save(&prj).map(|_| prj)).unwrap());
+    let prj = saved.recv_timeout(std::time::Duration::from_secs(30)).expect("the save waited for the cache").unwrap();
+    assert!(writer.busy(), "the cache is written beside the window");
+    assert!(slow.inner.read(&cache_path()).unwrap() == before, "the cache before stays until the write is over");
+    slow.shut(false);
+    finish(&writer);
+    let (cached, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Cache);
+    assert!(cached.project == from_files(&folder));
+    assert!(cached.project.pages[0].name == prj.pages[0].name);
+}
+
+#[test]
+fn a_write_cancelled_halfway_leaves_the_old_cache_valid() {
+    let fs: Fs = MemoryFs::shared();
+    let writer = Writer::held();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &with_document()), &writer);
+    let mut prj = folder.load().unwrap().project;
+    assert_eq!(run_held(&writer), [Ok(true)]);
+    let before = fs.read(&cache_path()).unwrap();
+    prj.pages[0].name.push_str(" (edited)");
+    folder.save(&prj).unwrap();
+    let mut held = writer.take_held();
+    assert_eq!(held.len(), 1);
+    // Cancelled after some of the sections went into the temporary file.
+    let (asked, begun) = (std::cell::Cell::new(0), std::cell::Cell::new(false));
+    let cancel = || {
+        asked.set(asked.get() + 1);
+        let temporary = fs.list(&dir().join(DIR)).unwrap().iter().any(|e| e.name.ends_with(".tmp"));
+        begun.set(begun.get() || temporary);
+        asked.get() > 3
+    };
+    assert_eq!(held.remove(0).run(&cancel), Err(STOPPED.to_string()));
+    assert!(begun.get(), "the write had begun");
+    assert!(fs.read(&cache_path()).unwrap() == before, "the cache before is as it was");
+    let left: Vec<String> = fs.list(&dir().join(DIR)).unwrap().into_iter().map(|e| e.name).filter(|name| name.ends_with(".tmp")).collect();
+    assert!(left.is_empty(), "temporary files left: {left:?}");
+    // The old cache is read with the files the save changed.
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    assert!(loaded.project == from_files(&folder));
+}
+
+#[test]
+fn a_newer_write_of_a_folder_stops_the_older_one() {
+    let fs: Fs = MemoryFs::shared();
+    let writer = Writer::held();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &demo_project()), &writer);
+    let mut prj = folder.load().unwrap().project;
+    run_held(&writer);
+    prj.pages[0].name.push_str(" (first)");
+    folder.save(&prj).unwrap();
+    prj.pages[1].name.push_str(" (second)");
+    folder.save(&prj).unwrap();
+    let mut held = writer.take_held();
+    assert_eq!(held.len(), 2);
+    let older = held.remove(0);
+    assert_eq!(held.remove(0).run(&|| false), Ok(true));
+    let newest = fs.read(&cache_path()).unwrap();
+    assert_eq!(older.run(&|| false), Err(STOPPED.to_string()), "the older write never renames over the newer");
+    assert!(fs.read(&cache_path()).unwrap() == newest);
+    let (cached, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Cache);
+    assert!(cached.project.pages[1].name.ends_with(" (second)"));
+}
+
+#[test]
+fn a_read_only_client_never_writes_the_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let writer = Writer::held();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &demo_project()), &writer);
+    // Reading a folder writes no cache, also when its files changed since a cache was written.
+    let prj = folder.peek().unwrap().project;
+    assert!(writer.take_held().is_empty() && !fs.exists(&dir().join(DIR)));
+    folder.load().unwrap();
+    run_held(&writer);
+    let mut changed = prj.clone();
+    changed.pages[0].name.push_str(" (checked out)");
+    checkout(&folder, &changed);
+    tick(&fs);
+    let before = fs.read(&cache_path()).unwrap();
+    assert!(folder.peek().unwrap().project == from_files(&folder));
+    assert!(writer.take_held().is_empty() && fs.read(&cache_path()).unwrap() == before);
+    // A folder this process only read has no saved state to write.
+    let copy = Path::new("/mem/copy/plant/Plant.oecproj");
+    copy_dir(&fs, dir(), copy.parent().unwrap());
+    let reader = written_by(&with_cache(&ProjectFolder::open_in(&fs, copy).unwrap(), Some(ctx())), &writer);
+    let read = reader.peek().unwrap().project;
+    assert!(read == from_files(&reader) && reader.refresh_cache().is_none());
+    // Nor does a folder without a cache.
+    let without = written_by(&with_cache(&folder, None), &writer);
+    without.save(&changed).unwrap();
+    assert!(without.refresh_cache().is_none() && writer.take_held().is_empty());
+}
+
+#[test]
+fn an_edit_after_a_save_then_a_cache_write_and_a_kill_reopens_with_the_files_project() {
+    let fs: Fs = MemoryFs::shared();
+    let writer = Writer::held();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &demo_project()), &writer);
+    let read = folder.load().unwrap().project;
+    run_held(&writer);
+    let mut saved = read.clone();
+    saved.pages[0].name.push_str(" (saved)");
+    folder.save(&saved).unwrap();
+    // An edit committed after the save, before the write of the save's cache runs.
+    let mut edited = saved.clone();
+    edited.pages[1].name.push_str(" (committed)");
+    folder.commit(&crate::store::Changeset::between(Some(&saved), &edited).unwrap()).unwrap();
+    assert_eq!(run_held(&writer), [Ok(true)], "the save's state is written");
+    // An edit that never reached the files.
+    let mut unsaved = edited.clone();
+    unsaved.pages[2].name.push_str(" (not saved)");
+    // The program is killed: a new one reopens the folder.
+    drop(unsaved);
+    let reopened = with_cache(&ProjectFolder::open_in(&fs, Path::new(MANIFEST)).unwrap(), Some(ctx()));
+    let (loaded, opened) = reopened.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched, "the cache of the save with the file the commit changed");
+    assert!(loaded.project == from_files(&folder));
+    assert!(loaded.project.pages[1].name.ends_with(" (committed)") && !loaded.project.pages[2].name.ends_with(" (not saved)"));
+    // The reopen kept the patched cache: a refresh from the files finds nothing to write.
+    let commit = folder.refresh_cache().unwrap();
+    assert_eq!(commit.run(&|| false), Ok(false));
+    let (loaded, opened) = reopened.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Cache);
+    assert!(loaded.project == from_files(&folder));
+}
+
+#[test]
+fn a_save_followed_by_an_open_reads_no_file() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let writer = Writer::held();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &demo_project()), &writer);
+    let mut prj = folder.load().unwrap().project;
+    run_held(&writer);
+    prj.pages[0].name.push_str(" (edited)");
+    folder.save(&prj).unwrap();
+    // The write of the save's cache runs a moment later, beside the window.
+    tick(&fs);
+    assert_eq!(run_held(&writer), [Ok(true)]);
+    watched.reads.lock().unwrap().clear();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    let reads = watched.reads.lock().unwrap().clone();
+    assert_eq!(opened, Opened::Cache);
+    assert!(loaded.project == from_files(&folder));
+    let project_files: Vec<String> = reads
+        .iter()
+        .map(|path| path.strip_prefix(dir()).unwrap_or(path).to_string_lossy().replace('\\', "/"))
+        // The cache, the record of the hashes and the drawings (read with the sections until
+        // pages are loaded on demand, plan 3.27 section 6).
+        .filter(|rel| !rel.starts_with(&format!("{DIR}/")) && !rel.starts_with("journal/") && !rel.ends_with(graphics::EXT))
+        .collect();
+    assert!(project_files.is_empty(), "files read: {project_files:?}");
+    assert!(writer.take_held().is_empty(), "nothing to write again");
+}
+
+#[test]
+fn the_cache_after_a_commit_is_read_from_the_files_it_wrote() {
+    let fs: Fs = MemoryFs::shared();
+    let writer = Writer::held();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &demo_project()), &writer);
+    let read = folder.load().unwrap().project;
+    run_held(&writer);
+    tick(&fs);
+    let mut edited = read.clone();
+    edited.pages[0].name.push_str(" (committed)");
+    edited.pages[1].name.push_str(" (committed)");
+    // Another program changed a file the commit would write: it is kept.
+    let page = dir().join(sections::page_section(read.pages[0].id));
+    let text = String::from_utf8(fs.read(&page).unwrap()).unwrap().replacen("\"name\": \"", "\"name\": \"Theirs ", 1);
+    fs.write(&page, text.as_bytes()).unwrap();
+    let saved = folder.commit(&crate::store::Changeset::between(Some(&read), &edited).unwrap()).unwrap();
+    assert_eq!(saved.foreign, 1);
+    assert!(writer.take_held().is_empty(), "a commit hands over no write of its own");
+    // The folder holds their page and the committed one, not the project in memory.
+    assert_eq!(folder.refresh_cache().unwrap().run(&|| false), Ok(true));
+    let (cached, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Cache);
+    assert!(cached.project == from_files(&folder));
+    assert!(cached.project.pages[0].name.starts_with("Theirs ") && cached.project.pages[1].name.ends_with(" (committed)"));
+    // Nothing changed since: the refresh writes nothing.
+    tick(&fs);
+    folder.open_project(true).unwrap();
+    run_held(&writer);
+    let before = fs.read(&cache_path()).unwrap();
+    assert_eq!(folder.refresh_cache().unwrap().run(&|| false), Ok(false));
+    assert!(fs.read(&cache_path()).unwrap() == before);
+}

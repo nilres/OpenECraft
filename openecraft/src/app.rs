@@ -1,4 +1,3 @@
-use openecraft_core::store::ProjectStore as _;
 use openecraft_i18n::{tr, tr_fmt};
 use crate::commands::Cmd;
 use crate::editor::{symbol_icon, Editor, Tool};
@@ -258,6 +257,8 @@ pub struct App {
     deferred: Vec<Deferred>,
     /// Exports and imports running on another thread.
     jobs: Vec<crate::jobs::Job<files::Done>>,
+    /// A project folder being read beside the window (its files or its open cache).
+    reading: Option<files::Reading>,
     /// Frame time and frames per second for the title bar.
     frame_stats: crate::frame_stats::FrameStats,
     /// Export whose parameters are being entered: exporter, language, text per parameter.
@@ -657,6 +658,7 @@ impl App {
             ribbon_window: false,
             deferred: Vec::new(),
             jobs: Vec::new(),
+            reading: None,
             frame_stats: crate::frame_stats::FrameStats::default(),
             export_form: None,
             import_form: None,
@@ -754,6 +756,8 @@ impl App {
         app.panel_ui.prefs_3d = app.shell.view_3d;
         crate::style::apply(&cc.egui_ctx);
         app.remote.attach(&cc.egui_ctx);
+        // The open caches of project folders are written beside the window (plan 3.27).
+        openecraft_core::store::cache::write_in_background(Some(openecraft_core::store::cache::Writer::jobs(crate::jobs::runner(&cc.egui_ctx))));
         // A split project: its files as the last run read them tell what another
         // program changed while the app was closed (a `git pull`). Without unsaved
         // changes the project is read again, so that it shows them.
@@ -1053,8 +1057,14 @@ impl App {
     /// fails to open (a damaged or half-merged file) is named and the project is detached
     /// from it: it holds the folder as it was before, so a Save would write the stale copy
     /// over what the merge brought; Save asks for a new place.
+    /// Read beside the window ([`App::read_folder`]), then [`App::reopened_folder`].
     fn reopen_folder(&mut self, ctx: &egui::Context, path: String, unsaved: bool) {
-        match openecraft_core::store::ProjectFolderStore::open(std::path::Path::new(&path)).and_then(|f| f.load()) {
+        self.read_folder(ctx, path, files::AfterReading::Reopened { unsaved });
+    }
+
+    /// The project folder `path` of [`App::reopen_folder`] was read: `result`.
+    pub(super) fn reopened_folder(&mut self, ctx: &egui::Context, path: String, unsaved: bool, result: Result<io::Opened, String>) {
+        match result {
             Ok(loaded) => {
                 let merged = io::changed_note(&loaded.project, &loaded.changed);
                 let (conv, project, name, keep) = (loaded.conversion, loaded.project, path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
@@ -1786,6 +1796,7 @@ impl eframe::App for App {
         self.poll_loaded(&ctx);
         self.poll_written(&ctx);
         self.poll_jobs(&ctx);
+        self.poll_reading(&ctx);
         self.with_main(|app| {
             app.poll_remote(&ctx);
             app.poll_vault(&ctx);
@@ -1806,6 +1817,11 @@ impl eframe::App for App {
         // being done.
         if let Some(progress) = self.session.opening() {
             self.opening_window(ui, progress);
+            return;
+        }
+        // A project folder being read: no edit of the project it replaces meanwhile.
+        if let Some(name) = self.reading.as_ref().map(|r| r.name.clone()) {
+            self.reading_window(ui, &name);
             return;
         }
         self.finish_part_drop(&ctx);

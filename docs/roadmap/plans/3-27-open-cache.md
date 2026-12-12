@@ -283,6 +283,25 @@ cancellation; the editor's open of a folder moves to a job too. Tests: the UI th
 system (a `MemoryFs` that sleeps), a write cancelled halfway leaves the old cache valid, a read-only client never
 writes the cache, an edit after a save then a cache write and a kill reopens with the files' project (with 3.26: the
 operation applied once), a save followed by an open reads no file.
+*As built:* an open or save hands a `cache::Write` of what the files held (the project and the stamps it read or
+wrote) to the writer of the process (`cache::write_in_background`; the editor installs one on its jobs runner, a
+`Slots` entry per folder; without one, the command line, the write runs at once). The save's write takes the time of
+the file system and stamps the files again when it runs, so a file changed in between keeps the save's stamp. A write
+appends section by section to its temporary file and stops at the next section when cancelled or when a newer write
+of the folder was handed out (a number per folder, checked again under a lock before the rename), removing its
+temporary file. Deviation: the editor's commits write only the files that changed, and the project in memory is not
+always what they leave (a normalised open, a file of another program kept, a group file merged), so the cache after
+commits is not encoded from the project but refreshed from the files (`ProjectFolder::refresh_cache`: the files changed
+since the cache are read into their sections as section 3 reads them), at most once a minute after a commit and as a
+step of the closing window; a full save still hands over the project it wrote. The writer of the folder is the process
+that read it to edit (`load`); a read (`peek`) never hands a write over. The editor reads a project folder as a job and
+shows that it reads it instead of the project until it is read. Tests: a `MemoryFs` on a share that sleeps and stops
+for `.cache/` (the save returns, the old cache stays until the write ends), a write cancelled after its temporary file
+was begun, an older write stopped by a newer one, a read-only client, a save, a commit, its write and a kill, a save
+followed by an open that reads no project file, a commit that kept a file of another program, and in the session one
+cache write per minute and the last at the close. With 3.26 (not on this branch): the cache records the folded
+sequence number and the journal is replayed after it, so the operation after the save is applied once; here the
+commit's files give it.
 
 **PR 5 (M). Open-time indexes.** The open measured in phases; `normalize`'s results and the symbol table first, as
 named and versioned sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the cache

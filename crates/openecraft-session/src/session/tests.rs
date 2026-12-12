@@ -2951,3 +2951,45 @@ fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
         assert!(held.take(&s.prj).is_none());
     }
 }
+
+#[test]
+fn commits_write_the_open_cache_at_most_once_a_minute_and_the_close_the_last() {
+    use openecraft_core::store::cache::Context;
+    let ctx = Context::new(b"the session's user", "session build");
+    let cache = ctx.file();
+    let (dir, manifest) = project_folder("open-cache");
+    let cache = dir.join("plant").join(cache);
+    layout::with_open_cache(ctx, || {
+        let mut s = open_folder(&manifest);
+        assert!(cache.is_file(), "the open of the files wrote the cache");
+        let page = s.page;
+        s.prj.legacy_mut().pages[page].name.push_str(" (first)");
+        s.commit(true);
+        let first = std::fs::read(&cache).unwrap();
+        assert!(String::from_utf8_lossy(&first).contains(" (first)"), "the first commit writes the cache");
+        s.prj.legacy_mut().pages[page].name.push_str(" (second)");
+        s.commit(true);
+        assert_eq!(std::fs::read(&cache).unwrap(), first, "within the minute the cache is not written again");
+        // The close writes what the last commit left in the folder, not an edit since.
+        s.prj.legacy_mut().pages[page].name.push_str(" (not written)");
+        let last = s.closing_cache_write().expect("a commit is not in the cache");
+        assert_eq!(last.run(&|| false), Ok(true));
+        let closed = String::from_utf8_lossy(&std::fs::read(&cache).unwrap()).into_owned();
+        assert!(closed.contains(" (first) (second)") && !closed.contains("(not written)"));
+        let reopened = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+        assert!(reopened.pages[page].name.ends_with(" (first) (second)"));
+    });
+    // Read without the cache, the files give the same project.
+    let files = ProjectFolder::open(&manifest).unwrap().peek().unwrap().project;
+    let cached = layout::with_open_cache(Context::new(b"the session's user", "session build"), || ProjectFolder::open(&manifest).unwrap().peek().unwrap().project);
+    assert!(files == cached);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_session_without_a_commit_writes_no_cache_at_the_close() {
+    let (dir, manifest) = project_folder("no-commit-cache");
+    let s = open_folder(&manifest);
+    assert!(s.closing_cache_write().is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}

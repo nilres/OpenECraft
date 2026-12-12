@@ -91,6 +91,25 @@ impl App {
         ctx.request_repaint_after(std::time::Duration::from_millis(50));
     }
 
+    /// Shown while the project folder `name` is read beside the window
+    /// ([`App::read_folder`]): the window stays responsive.
+    pub(super) fn reading_window(&mut self, ui: &mut egui::Ui, name: &str) {
+        let ctx = ui.ctx().clone();
+        self.bare_title_bar(ui);
+        egui::CentralPanel::default().show(ui, |_| {});
+        egui::Area::new(egui::Id::unique("reading_project_folder")).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).order(egui::Order::Foreground).show(&ctx, |ui| {
+            egui::Frame::popup(ui.style()).show(ui, |ui| {
+                ui.set_width(420.0);
+                ui.heading(tr("Opening the project"));
+                ui.weak(openecraft_ui::io::short_name(name));
+                ui.add_space(8.0);
+                ui.label(tr("Reading the project folder"));
+                ui.add(egui::ProgressBar::new(0.0).animate(true));
+            })
+        });
+        ctx.request_repaint_after(std::time::Duration::from_millis(50));
+    }
+
     /// Asks before a new or opened project replaces one with unsaved changes or the
     /// window closes. After Save the action runs once the project is saved.
     fn discard_window(&mut self, ctx: &egui::Context) {
