@@ -234,6 +234,11 @@ pasos siguientes se pueden probar en él.
   producción, el marcado (con esquemas de marcado para programas de marcado), KBL de
   mazos y planos de clavos, tablas de PLC, AutomationML y formatos 3D. Las exportaciones
   con opciones las piden primero.
+- Cada identificación de dispositivo de la Lista de materiales y de la Lista de
+  dispositivos lleva a la Función principal de su dispositivo: en el PDF a su lugar en
+  la página, en el editor con Ctrl + clic o un doble clic en la identificación a su
+  página. Una fila de la Lista de dispositivos cuyo dispositivo no tiene Función
+  principal lleva, como antes, a su página en conjunto.
 - *Archivo › Imprimir* abre todas las páginas o la página actual en el navegador con su
   diálogo de impresión.
 - *Datos de proyecto › Exportar como PDF en idioma* escribe el PDF en uno de los idiomas

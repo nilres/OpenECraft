@@ -895,6 +895,7 @@ Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempi
 Width in mm	Leveys millimetreinä
 Window	Ikkuna
 Wire	Johto
+Wire colour code {} is used {} times (wires, potentials, wire default)	Johtimen värikoodia {} käytetään {} kertaa (johtimet, potentiaalit, oletus)
 Wire colours	Johtovärit
 Wire number	Johtonumero
 Wire numbering	Johtojen numerointi

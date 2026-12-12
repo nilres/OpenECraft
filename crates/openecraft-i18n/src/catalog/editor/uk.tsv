@@ -322,6 +322,7 @@ Bend radius in drag chains	Радіус згину в кабельних лан�
 Bend radius tubes	Радіус згину шлангів
 Bend radius wires	Радіус згину проводів
 Bends without an emergency luminaire within {} m: {}	Вигини без аварійного світильника в межах {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Окрім кодів IEC 60757, напр. LBU блакитний і DBU темно-синій; приймаються скрізь, де вказується колір проводу.
 Between section and page number	Між розділом і номером сторінки
 Blinds	Сонцезахист
 Blinds as set	Сонцезахист як задано
@@ -524,6 +525,7 @@ Collaboration	Співпраця
 Collect texts from the project	Зібрати тексти з проєкту
 Collision classes	Класи колізій
 Colour / cross-section	Колір / переріз
+Colour codes of the project	Коди кольорів проєкту
 Colour of the items without their own	Колір об’єктів без власного кольору
 Colour the cable ducts by their fill level	Розфарбовувати кабельні канали за ступенем заповнення
 Colours	Кольори
@@ -1613,6 +1615,7 @@ New building	Нова будівля
 New cable	Новий кабель
 New change request	Новий запит на зміну
 New chat	Новий чат
+New colour code	Новий код кольору
 New cover sheet	Новий титульний аркуш
 New devices get the letters of the scheme; the check compares the tags with it	Нові пристрої отримують літери системи; перевірка порівнює з нею позначення
 New document page…	Нова сторінка документа…
@@ -3310,6 +3313,7 @@ e.g. CAB1, FIELD	напр. CAB1, FIELD
 e.g. EFS	напр. EFS
 e.g. HALL1, PLANT2	напр. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	напр. IEC 61355-1 (DCC)
+e.g. LBU	напр. LBU
 e.g. Motors / Star-delta	напр. Двигуни / Зірка-трикутник
 e.g. NAME=Pump; POWER={POWER}	напр. NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	напр. PRD, UTIL
@@ -3321,6 +3325,7 @@ e.g. corp:Engineering	напр. corp:Engineering
 e.g. customer, ERP, PLM	напр. замовник, ERP, PLM
 e.g. cutout too small, part missing	напр. виріз замалий, бракує виробу
 e.g. de, fr, it	напр. de, fr, it
+e.g. light blue	напр. блакитний
 e.g. round(POWER_KW * 2, 1)	наприклад round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	напр. провід закороткий, бракує клеми
 empty	порожньо
@@ -3379,6 +3384,7 @@ the project data (page list, devices, settings)	дані проєкту (спи�
 then	то
 unknown	невідома
 unsaved	не збережено
+used {} times	використано {} разів
 value set…	набір значень…
 vertical	вертикально
 with bus cables	із шинними кабелями

@@ -322,6 +322,7 @@ Bend radius in drag chains	Poloměr ohybu v energetických řetězech
 Bend radius tubes	Poloměr ohybu trubek
 Bend radius wires	Poloměr ohybu vodičů
 Bends without an emergency luminaire within {} m: {}	Zalomení bez nouzového svítidla do {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Vedle kódů IEC 60757, např. LBU světle modrá a DBU tmavě modrá; platí všude, kde se zadává barva vodiče.
 Between section and page number	Mezi oddílem a číslem stránky
 Blinds	Stínění
 Blinds as set	Stínění podle nastavení
@@ -524,6 +525,7 @@ Collaboration	Spolupráce
 Collect texts from the project	Shromáždit texty z projektu
 Collision classes	Třídy kolizí
 Colour / cross-section	Barva / průřez
+Colour codes of the project	Barevné kódy projektu
 Colour of the items without their own	Barva objektů bez vlastní barvy
 Colour the cable ducts by their fill level	Obarvit kabelové kanály podle zaplnění
 Colours	Barvy
@@ -1614,6 +1616,7 @@ New building	Nová budova
 New cable	Nový kabel
 New change request	Nový požadavek na změnu
 New chat	Nový chat
+New colour code	Nový kód barvy
 New cover sheet	Nový titulní list
 New devices get the letters of the scheme; the check compares the tags with it	Nové přístroje dostanou písmena systému; kontrola s ním porovnává označení
 New document page…	Nová stránka dokumentu…
@@ -3311,6 +3314,7 @@ e.g. CAB1, FIELD	např. CAB1, FIELD
 e.g. EFS	např. EFS
 e.g. HALL1, PLANT2	např. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	např. IEC 61355-1 (DCC)
+e.g. LBU	např. LBU
 e.g. Motors / Star-delta	např. Motory / Hvězda-trojúhelník
 e.g. NAME=Pump; POWER={POWER}	např. NAME=Čerpadlo; POWER={POWER}
 e.g. PRD, UTIL	např. PRD, UTIL
@@ -3322,6 +3326,7 @@ e.g. corp:Engineering	např. corp:Konstrukce
 e.g. customer, ERP, PLM	např. zákazník, ERP, PLM
 e.g. cutout too small, part missing	např. výřez je příliš malý, chybí artikl
 e.g. de, fr, it	např. de, fr, it
+e.g. light blue	např. světle modrá
 e.g. round(POWER_KW * 2, 1)	např. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	např. vodič je příliš krátký, chybí svorka
 empty	prázdná
@@ -3380,6 +3385,7 @@ the project data (page list, devices, settings)	data projektu (seznam stránek, 
 then	pak
 unknown	neznámá
 unsaved	neuloženo
+used {} times	použito {}krát
 value set…	sada hodnot…
 vertical	svisle
 with bus cables	se sběrnicovými kabely

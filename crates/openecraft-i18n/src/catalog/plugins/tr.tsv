@@ -157,6 +157,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Bir sa
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Bir sayfa yönünün kodu: bu kodun önüne koy (kodların sırası sayfaların sırasıdır); varsayılan: sona
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Çakışma sınıfı: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, kendi sınıfınız veya herhangi biri için *
 Colour as #RRGGBB	#RRGGBB biçiminde renk
+Colour code	Renk kodu
+Colour code, one to six letters, e.g. LBU	Renk kodu, bir ila altı harf, ör. LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	Çizildiği renk, #RRGGBB (yeni bir kod için gerekli)
 Column and row strips	Sütun ve satır şeritleri
 Column mapping {field code: column name}	Sütun eşlemesi {alan kodu: sütun adı}
 Column name, e.g. Description	Sütun adı, ör. Description
@@ -206,6 +209,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Bir potansiyel tanımı oluşturur veya değiştirir; telde ayarlanmadıkça telleri rengi ve kesiti bu tanımdan alır
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Bir simülasyon senaryosu oluşturur veya değiştirir: cihazlara kumanda eden, zamanın geçmesini sağlayan ve ne beklendiğini belirten adımlar; proje kontrolü senaryoları oynatır ve beklentilere uymayanları bildirir
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Projenin bir antedini oluşturur veya değiştirir (yerleşik olanlar yeni bir adla kopyalanır)
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	IEC 60757 kodlarının yanında projeye ait bir tel renk kodu oluşturur veya değiştirir, ör. LBU açık mavi; tel renginin girildiği her yerde kabul edilir
 Creates or changes a work area: only the pages and devices of its structure are shown	Bir çalışma alanı oluşturur veya değiştirir: yalnızca yapısına ait sayfalar ve cihazlar gösterilir
 Cross reference placed by hand: X offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden X uzaklığı
 Cross reference placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden Y uzaklığı
@@ -253,6 +257,7 @@ Deletes a potential definition	Bir potansiyel tanımını siler
 Deletes a region; the devices in it take the structure of the place around	Bir bölgeyi siler; içindeki cihazlar çevresindeki yerin yapısını alır
 Deletes a simulation scenario	Bir simülasyon senaryosunu siler
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Projenin bir antedini siler; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri varsayılanı alır
+Deletes a wire colour code of the project that no wire or potential uses	Hiçbir telin veya potansiyelin kullanmadığı bir proje tel renk kodunu siler
 Deletes a work area	Bir çalışma alanını siler
 Deletes symbols, wires, texts and shapes	Sembolleri, telleri, metinleri ve şekilleri siler
 Depth in mm	mm cinsinden derinlik
@@ -725,6 +730,7 @@ Name of the work area	Çalışma alanının adı
 Name or id; the tag for places	Ad veya kimlik; yerleşimler için etiket
 Name placed by hand: X offset from the insertion point in mm	Elle yerleştirilen ad: ekleme noktasından mm cinsinden X uzaklığı
 Name placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen ad: ekleme noktasından mm cinsinden Y uzaklığı
+Name, e.g. light blue	Ad, ör. açık mavi
 Name, e.g. the location +M1	Ad, ör. +M1 konumu
 Name, parameters, formulas and page conditions of a project template	Bir proje şablonunun adı, parametreleri, formülleri ve sayfa koşulları
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ad: saatin tersi yönde derece cinsinden dönüş (90 aşağıdan yukarı okunur); kaydırma olmadan dikey bir noktada 90 veya 270 metni iletken boyunca yerleştirir, başka bir açı onu çapası etrafında döndürür
@@ -775,6 +781,7 @@ No text with id {}	{} kimlikli metin yok
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm'de üç tel birleşmiyor: gövdenin yönünü belirtin
 No transformer: set {} first	Transformatör yok: önce {} ayarlayın
 No wire at {} / {} mm	{} / {} mm konumunda tel yok
+No wire colour code {} in the project	Projede {} tel renk kodu yok
 No work area named {}	{} adlı çalışma alanı yok
 No {} {} is pinned	Sabitlenmiş {} {} yok
 Node name or id	Düğüm adı veya kimliği
@@ -1301,8 +1308,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Arsanın hava durumu yılı yok (set_weather)
 The plugin program did not answer within {} s and was stopped	Eklenti programı {} sn içinde yanıt vermedi ve durduruldu
 The plugin program failed: {}	Eklenti programı başarısız oldu: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Orta çizgisinin odanın kat planındaki noktaları (x, z mm cinsinden), başlangıçtan çıkışa; verilmezse: odanın ortasından kapısına
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The program as Structured Text	Yapılandırılmış Metin olarak program
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)
@@ -1422,6 +1429,7 @@ Unknown value for per: {} (connection or wire)	per için bilinmeyen değer: {} (
 Unknown vertical anchor: {}	Bilinmeyen dikey bağlama noktası: {}
 Unknown way of opening: {}	Bilinmeyen açılış şekli: {}
 Unknown wire colour {} (IEC 60757: {})	Bilinmeyen tel rengi {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	Bilinmeyen tel rengi {} (IEC 60757: {}; proje: {})
 Unknown wire end: {} (from or to)	Bilinmeyen tel ucu: {} (from veya to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Odanın kullanımı: list_lighting_uses anahtarı (office, corridor, living, …); boş: yok
 Use this scheme for the marking export	Etiketleme dışa aktarımı için bu şemayı kullan

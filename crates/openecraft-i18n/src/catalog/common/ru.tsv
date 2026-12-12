@@ -894,6 +894,7 @@ Width and height must be greater than 0	Ширина и высота должн�
 Width in mm	Ширина в мм
 Window	Окно
 Wire	Провод
+Wire colour code {} is used {} times (wires, potentials, wire default)	Код цвета провода {} используется {} раз (провода, потенциалы, по умолчанию)
 Wire colours	Цвета проводов
 Wire number	Номер провода
 Wire numbering	Нумерация проводов

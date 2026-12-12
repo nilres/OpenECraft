@@ -898,6 +898,7 @@ Width and height must be greater than 0	Szerokość i wysokość muszą być wi�
 Width in mm	Szerokość w mm
 Window	Okno
 Wire	Przewód
+Wire colour code {} is used {} times (wires, potentials, wire default)	Kod koloru przewodu {} jest użyty {} razy (przewody, potencjały, domyślny)
 Wire colours	Kolory przewodów
 Wire number	Numer przewodu
 Wire numbering	Numeracja przewodów

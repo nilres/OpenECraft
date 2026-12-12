@@ -1948,3 +1948,73 @@ fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
     assert!(count(1.0e5) <= 4 * 2 * 20_000);
     assert_eq!(count(2.0e8), 4);
 }
+
+#[test]
+fn resulting_labels_fall_back_to_the_values_of_the_wire() {
+    use crate::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj = Project::default();
+    // Built before the wire exists, so that the wire has no net and no resulting values.
+    let an = Analysis::build(&prj);
+    let labels = [
+        WireLabelKind::Color,
+        WireLabelKind::CrossSection,
+        WireLabelKind::Unknown,
+    ]
+    .map(|kind| WireLabel {
+        kind,
+        ..Default::default()
+    })
+    .to_vec();
+    prj.pages[0].wires.push(Wire {
+        id: 10,
+        a: p(40., 40.),
+        b: p(80., 40.),
+        color: "RD".into(),
+        cross_section: "1.5 mm²".into(),
+        labels,
+        ..Default::default()
+    });
+    assert!(an.open.net_of_wire(10).is_none());
+    let mut draw = Rec::default();
+    draw_wire_labels(
+        &mut draw,
+        &prj,
+        &an,
+        0,
+        &core_labels_with_index(&prj, &an.index, 0),
+    );
+    assert_eq!(
+        draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(),
+        ["RD", "1.5 mm²"]
+    );
+}
+
+/// A device tag the wrapping of a cell broke or cut short links nowhere: a piece of it may
+/// be the tag of another device (`-K10` of a cut `-K100`).
+#[test]
+fn a_device_tag_broken_by_the_wrapping_links_nowhere() {
+    struct Links(Vec<usize>);
+    impl Draw for Links {
+        fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
+        fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
+        fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
+        fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
+        fn link_at(&mut self, _: P, _: P, page: usize, _: P) {
+            self.0.push(page);
+        }
+    }
+    let t = crate::report_blocks::PageTable { mains: [("-K1".to_string(), (1, p(10.0, 20.0))), ("-K10".to_string(), (2, p(30.0, 40.0)))].into_iter().collect(), ..Default::default() };
+    // `-K100` cut after four letters (no syllable break), behind `-K1`.
+    let cell = "-K1, -K100";
+    let lines = vec!["-K1, -K10".to_string(), "0".to_string()];
+    assert_eq!(broken_ends(cell, &lines), [(false, true), (true, false)]);
+    let mut d = Links(Vec::new());
+    assert!(device_tag_links(&mut d, &t, cell, &lines, 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
+    assert_eq!(d.0, [1], "-K1, not -K10");
+    // Broken with a hyphen, then cut short; whole words at the ends of the lines.
+    assert_eq!(broken_ends("-K10 Motor", &["-K1-".to_string(), "0 Mo…".to_string()]), [(false, true), (true, true)]);
+    assert_eq!(broken_ends("-K1, -K10", &["-K1,".to_string(), "-K10".to_string()]), [(false, false), (false, false)]);
+    let mut d = Links(Vec::new());
+    assert!(device_tag_links(&mut d, &t, "-K1, -K10", &["-K1,".to_string(), "-K10".to_string()], 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
+    assert_eq!(d.0, [1, 2]);
+}
