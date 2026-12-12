@@ -1246,6 +1246,7 @@ Not a terminal key: {} (the level after @ is 2 to 9)	端子のキーではあり
 Not a valid JSON file: {}	有効な JSON ファイルではありません: {}
 Not a valid project file: {}	有効なプロジェクトファイルではありません: {}
 Not a valid property library: {}	有効なプロパティライブラリではありません: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	電線色コードではありません: {} (1～6 文字の英字、例: LBU)
 Not actuated	非操作
 Not an Excel workbook (.xlsx)	Excel ブック (.xlsx) ではありません
 Not connected	未接続
@@ -2520,6 +2521,7 @@ yellow	黄
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
+{} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} はこのコンピューターの設定です。設定 › 起動時 または set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています

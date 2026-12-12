@@ -322,6 +322,7 @@ Bend radius in drag chains	Bøjningsradius i slæbekæder
 Bend radius tubes	Bøjningsradius slanger
 Bend radius wires	Bøjningsradius ledninger
 Bends without an emergency luminaire within {} m: {}	Knæk uden nødarmatur inden for {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Ud over koderne i IEC 60757, f.eks. LBU lyseblå og DBU mørkeblå; accepteres overalt, hvor en ledningsfarve angives.
 Between section and page number	Mellem afsnit og sidenummer
 Blinds	Solafskærmning
 Blinds as set	Solafskærmning som indstillet
@@ -524,6 +525,7 @@ Collaboration	Samarbejde
 Collect texts from the project	Indsaml tekster fra projektet
 Collision classes	Kollisionsklasser
 Colour / cross-section	Farve / tværsnit
+Colour codes of the project	Projektets farvekoder
 Colour of the items without their own	Farve på elementer uden egen farve
 Colour the cable ducts by their fill level	Farv kabelkanalerne efter deres fyldningsgrad
 Colours	Farver
@@ -1614,6 +1616,7 @@ New building	Ny bygning
 New cable	Nyt kabel
 New change request	Ny ændringsanmodning
 New chat	Ny chat
+New colour code	Ny farvekode
 New cover sheet	Ny forside
 New devices get the letters of the scheme; the check compares the tags with it	Nye enheder får skemaets bogstaver; kontrollen sammenligner mærkningerne med det
 New document page…	Ny dokumentside…
@@ -3311,6 +3314,7 @@ e.g. CAB1, FIELD	f.eks. CAB1, FIELD
 e.g. EFS	f.eks. EFS
 e.g. HALL1, PLANT2	f.eks. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	f.eks. IEC 61355-1 (DCC)
+e.g. LBU	f.eks. LBU
 e.g. Motors / Star-delta	f.eks. Motorer / Stjerne-trekant
 e.g. NAME=Pump; POWER={POWER}	f.eks. NAME=Pumpe; POWER={POWER}
 e.g. PRD, UTIL	f.eks. PRD, UTIL
@@ -3322,6 +3326,7 @@ e.g. corp:Engineering	f.eks. corp:Engineering
 e.g. customer, ERP, PLM	f.eks. kunde, ERP, PLM
 e.g. cutout too small, part missing	f.eks. udskæring for lille, artikel mangler
 e.g. de, fr, it	f.eks. de, fr, it
+e.g. light blue	f.eks. lyseblå
 e.g. round(POWER_KW * 2, 1)	f.eks. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	f.eks. ledning for kort, klemme mangler
 empty	tom
@@ -3380,6 +3385,7 @@ the project data (page list, devices, settings)	projektdataene (sideliste, enhed
 then	så
 unknown	ukendt
 unsaved	ikke gemt
+used {} times	brugt {} gange
 value set…	værdisæt…
 vertical	lodret
 with bus cables	med buskabler

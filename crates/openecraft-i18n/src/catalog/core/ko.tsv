@@ -1231,6 +1231,7 @@ Not a terminal key: {} (the level after @ is 2 to 9)	단자 키가 아닙니다:
 Not a valid JSON file: {}	유효한 JSON 파일이 아닙니다: {}
 Not a valid project file: {}	유효한 프로젝트 파일이 아님: {}
 Not a valid property library: {}	유효한 속성 라이브러리가 아닙니다: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	전선 색상 코드가 아닙니다: {} (1~6개 문자, 예: LBU)
 Not actuated	작동 안 됨
 Not an Excel workbook (.xlsx)	Excel 통합 문서(.xlsx)가 아닙니다
 Not connected	연결되지 않음
@@ -2500,6 +2501,7 @@ yellow	노랑
 {} is a built-in property	{}은(는) 기본 제공 속성입니다
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
+{} is a colour code of IEC 60757	{}은(는) IEC 60757의 색상 코드입니다
 {} is a name the file system keeps for a device	{}은(는) 파일 시스템이 장치용으로 예약한 이름입니다
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{}은(는) 이 컴퓨터의 설정입니다. 설정 › 시작할 때 또는 set_setting_level로 설정하십시오
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다

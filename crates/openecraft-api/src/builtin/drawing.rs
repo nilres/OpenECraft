@@ -1318,6 +1318,8 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
             _ => return Err(tr("Invalid Bézier offsets").into()),
         })
     } else { None };
+    let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
+    let cross = a.str("cross_section").map(cross_section).transpose()?;
     let w = prj.pages[i].wires.iter_mut().find(|w| w.id == id).ok_or_else(|| tr_fmt!("No wire with id {}", id))?;
     if let Some(bend) = bend { w.bend = bend; }
     if let Some(policy)=policy {w.explicit_junctions=policy;}
@@ -1331,11 +1333,10 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(layout) = a.value("labels") {
         let labels: Vec<openecraft_core::model::wiring::WireLabel> = layout.get("items").cloned()
             .and_then(|items| serde_json::from_value(items).ok()).ok_or_else(|| tr("Invalid wire label layout").to_string())?;
-        if labels.iter().any(|label| !label.is_valid()) {return Err(tr("Invalid wire label layout").into());}
+        // A kind this version does not know loads from a file as `Unknown`; a command refuses it.
+        if labels.iter().any(|label| !label.is_valid() || label.kind == openecraft_core::model::wiring::WireLabelKind::Unknown) {return Err(tr("Invalid wire label layout").into());}
         w.labels = labels;
     }
-    let color = a.str("color").map(wire_color).transpose()?;
-    let cross = a.str("cross_section").map(cross_section).transpose()?;
     if let Some(v) = a.str("cable") {
         w.set_cable(v);
     }
@@ -1894,7 +1895,7 @@ fn add_connection_definition(prj: &mut Project, a: &Args) -> Result<Value, Strin
     if conndef::wire_at(&prj.pages[i], pos).is_none() {
         return Err(tr_fmt!("No wire at {} / {} mm", mm(x), mm(y)));
     }
-    a.str("color").map(wire_color).transpose()?;
+    a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
     let mut cd = conndef::adopt(prj, &open, i, pos);
