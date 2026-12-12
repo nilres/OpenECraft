@@ -29,6 +29,8 @@ pub enum TabId {
     Wiring,
     /// Context tab of the simulation.
     Simulation,
+    /// Context tab of the lighting calculation.
+    Lighting,
 }
 
 /// An entry of a group.
@@ -93,7 +95,7 @@ pub static TABS: &[Tab] = &[
             g(
                 "page",
                 tr_const!("Page"),
-                &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
+                &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DuplicatePage), S(C::CopyPages), S(C::PastePages), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
             ),
             g("edit", tr_const!("Edit"), &[L(C::SelectTool), S(C::Undo), S(C::Redo), S(C::Delete), S(C::DeleteCompletely), S(C::Rotate), S(C::Mirror), S(C::Align), S(C::Distribute), S(C::MoveBy)]),
             g("find", tr_const!("Find"), &[L(C::Find), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll)]),
@@ -171,7 +173,7 @@ pub static TABS: &[Tab] = &[
                     S(C::SaveWorkspace),
                 ],
             ),
-            g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon)]),
+            g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon), S(C::TextContrast)]),
             // Last, so that the key tips of the groups before stay as they were.
             g("history", tr_const!("History"), &[S(C::ViewBack), S(C::ViewForward)]),
         ],
@@ -185,7 +187,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("navigators", tr_const!("Navigators"), &[S(C::DevicesPane), S(C::StripsPane), S(C::PlcPane)]),
             g("numbering", tr_const!("Numbering"), &[L(C::DeviceNumbering), S(C::RenameDevice)]),
-            g("terminals", tr_const!("Terminals"), &[L(C::TerminalStrips)]),
+            g("terminals", tr_const!("Terminals"), &[L(C::TerminalStrips), S(C::NewTerminalStrip)]),
             g("plugs", tr_const!("Plugs"), &[L(C::Plugs)]),
             g("plc", tr_const!("PLC"), &[L(C::PlcOverview), S(C::PlcHardware)]),
             g("parts", tr_const!("Parts"), &[L(C::PartSelection)]),
@@ -219,7 +221,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'P',
         context: false,
         groups: &[
-            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings)]),
+            g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings), S(C::CheckAgain)]),
             g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks)]),
             g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
@@ -242,6 +244,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("calculations", tr_const!("Calculations"), &[L(C::Electrical), L(C::Inspection)]),
             g("simulation", tr_const!("Simulation"), &[L(C::WorkspaceSimulation)]),
+            g("lighting", tr_const!("Lighting"), &[L(C::WorkspaceLighting)]),
             g("fluid", tr_const!("Fluid and process"), &[L(C::Process)]),
             g("integration", tr_const!("Integration"), &[L(C::Integration)]),
             g("collaboration", tr_const!("Collaboration"), &[L(C::ProjectServer), S(C::Vault), S(C::CheckInVault)]),
@@ -325,6 +328,25 @@ pub static TABS: &[Tab] = &[
             g("run", tr_const!("Run"), &[L(C::SimulationRun), S(C::SimulationPause), S(C::SimulationStep), S(C::SimulationReset), S(C::SimulationSpeed)]),
             g("panes", tr_const!("Panes"), &[S(C::SimulationPane), S(C::SimulationTiming), S(C::SimulationPlc)]),
             g("output", tr_const!("Export"), &[L(C::SimulationExport)]),
+        ],
+    },
+    Tab {
+        id: TabId::Lighting,
+        key: "lighting",
+        title: tr_const!("Lighting"),
+        // L is the layout space.
+        key_tip: 'U',
+        context: true,
+        groups: &[
+            g("calculation", tr_const!("Calculation"), &[L(C::LightingCalculate)]),
+            g("luminaires", tr_const!("Luminaires"), &[L(C::LightingArrange)]),
+            g("furniture", tr_const!("Furniture"), &[L(C::LightingFurniture), L(C::LightingTaskArea), L(C::LightingObserver)]),
+            g("emergency", tr_const!("Emergency lighting"), &[L(C::LightingEscapeRoute), L(C::LightingEmergency)]),
+            g("daylight", tr_const!("Daylight"), &[L(C::LightingDaylight), L(C::LightingWithDaylight), L(C::LightingMoment), S(C::LightingMomentSet), S(C::LightingBlinds)]),
+            g("year", tr_const!("Year"), &[L(C::LightingAutonomy), L(C::LightingSunHours), S(C::LightingWeather), S(C::LightingYear)]),
+            g("view", tr_const!("View"), &[L(C::LightingLevel), S(C::LightingFit), S(C::Lighting3d)]),
+            g("show", tr_const!("Show"), &[S(C::LightingColours), S(C::LightingIsolines), S(C::LightingValues), S(C::LightingGlare)]).icon(openecraft_ui::icons::Icon::Eye),
+            g("panes", tr_const!("Panes"), &[S(C::LightingView), S(C::LightingPane), S(C::LightingResults)]),
         ],
     },
 ];

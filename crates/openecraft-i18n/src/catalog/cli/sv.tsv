@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Skapar eller ersätter ett rapportschema
 Creator	Skapare
 DWG file	DWG-fil
 DXF file	DXF-fil
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro eller Other (standard: efter filnamn)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro eller Other (standard: efter filnamn)
 Date for the exchange log	Datum för utbytesloggen
 Date of the project	Projektets datum
 Defines, changes or deletes a role of the parts server (administrators only)	Definierar, ändrar eller tar bort en roll på artikelservern (endast administratörer)
@@ -101,7 +101,7 @@ Folder id (default root)	Mapp-ID (standard root)
 Folder the copies go into	Mapp som kopiorna hamnar i
 Folder with project files	Mapp med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mapp med projektfiler (i stället för en databas; standard: aktuell mapp)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Funktion (=) för de genererade sidorna
 Further parameters of the export as name=value, separated by commas	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade
 GSDML or ESI file	GSDML- eller ESI-fil
@@ -112,7 +112,9 @@ Give a device tag	Ange en apparatbeteckning
 Give either template or path	Ange antingen template eller path
 Give the folder the copies go into	Ange mappen som kopiorna hamnar i
 Give the project (path) or its files (files)	Ange projektet (path) eller dess filer (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Ger en artikel i projektet tillverkarens ljusfördelning från en EULUMDAT-fil (.ldt) eller IES-fil (.ies); belysningsberäkningen använder den för varje armatur med denna artikel
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Ger en användare eller grupp en roll för en tillverkare (omfång) på artikelservern, tar med deny bort dess behörigheter, tar med revoke bort tilldelningar (endast administratörer)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Ger tomten väderåret i en väderfil (EPW) för rummens dagsljus över ett år (calculate_daylight_year); ger tomtens dagsljus som set_weather gör
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Height in mm; the image keeps its aspect ratio inside	Höjd i mm; bilden behåller sitt bildförhållande inuti
 History entries kept per part (default: the setting of the server)	Historikposter som behålls per artikel (standard: serverns inställning)
@@ -133,6 +135,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Infogar ett 
 Invalid form: {}	Ogiltigt formulär: {}
 Keep the file checked out after the check-in	Behåll filen utcheckad efter incheckningen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Typ av server: OpenECraft (artikelserver) eller Eplan (EPLAN Data Portal: endast sökning och läsning, token är EPLAN-kontots personliga åtkomsttoken)
+LDT or IES file	LDT- eller IES-fil
 Language of the export (a project language)	Språk för exporten (ett projektspråk)
 Left edge in mm from the left of the title block area	Vänsterkant i mm från namnrutans vänstra kant
 Library file	Biblioteksfil
@@ -307,7 +310,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text som ska ersättas
 Text to search for	Text att söka efter
 The catalog needs a name	Katalogen behöver ett namn
-The change could not be made an undo step and was not made	Ändringen kunde inte bli ett ångra-steg och gjordes inte
 The open project has unsaved changes: save it first or pass discard	Det öppna projektet har osparade ändringar: spara det först eller ange discard
 The part number must not be empty	Artikelnumret får inte vara tomt
 The parts server has no form library yet	Artikelservern har inget formulärbibliotek än

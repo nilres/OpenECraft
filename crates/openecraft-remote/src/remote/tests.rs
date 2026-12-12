@@ -1253,3 +1253,74 @@ fn a_project_of_a_newer_format_is_a_refusal_the_connection_does_not_follow() {
     assert!(matches!(&replies[..], [Reply::Opened(_, Err(e))] if e.contains("newer version")));
     assert_eq!((r.rights.clone(), r.link), (rights, Link::Refused));
 }
+
+/// The newest entry of the log of `session`: its command.
+fn last_command(session: &crate::session::Session) -> String {
+    session.history.log().entries().last().unwrap().txn.command.clone()
+}
+
+/// Anna changes page 1 and saves; Ben, on the revision both opened, takes the newer state.
+fn foreign_change() -> (Server, Remote, crate::session::Session) {
+    let mut server = Server::new();
+    let (mut anna, mut a) = server.open("anna");
+    let (ben, b) = server.open("ben");
+    edit(&mut a, 0, "Anna");
+    save(&mut server, &mut anna, &mut a, &[Target::Page(1)]);
+    (server, ben, b)
+}
+
+#[test]
+fn a_taken_snapshot_is_logged_as_a_rebase_and_is_no_undo_step() {
+    let (server, mut ben, mut b) = foreign_change();
+    let (writes, steps) = (b.prj.legacy_writes(), b.history.undo_steps());
+    ben.take_snapshot(&mut b, server.snapshot(), None, "now".into());
+    assert_eq!(b.prj.pages[0].description, "Anna");
+    assert_eq!(last_command(&b), "rebase");
+    assert_eq!(b.prj.legacy_writes(), writes, "the change of others is no write the next commit compares");
+    assert!(!b.commit(true), "an idle frame after it commits nothing");
+    assert_eq!(b.history.undo_steps(), steps);
+    assert!(!b.dirty());
+}
+
+#[test]
+fn undo_after_a_taken_snapshot_takes_back_the_local_edit_only() {
+    let (server, mut ben, mut b) = foreign_change();
+    edit(&mut b, 1, "Ben 2");
+    // Kept by the merge while its lock is requested.
+    ben.lock(vec![Target::Page(b.prj.pages[1].id)]);
+    ben.take_snapshot(&mut b, server.snapshot(), None, "now".into());
+    assert_eq!((b.prj.pages[0].description.as_str(), b.prj.pages[1].description.as_str()), ("Anna", "Ben 2"));
+    b.undo();
+    assert_eq!((b.prj.pages[0].description.as_str(), b.prj.pages[1].description.as_str()), ("Anna", "Motors"));
+    b.redo();
+    assert_eq!((b.prj.pages[0].description.as_str(), b.prj.pages[1].description.as_str()), ("Anna", "Ben 2"));
+}
+
+#[test]
+fn an_edit_open_while_a_snapshot_is_taken_commits_as_one_step() {
+    let (server, mut ben, mut b) = foreign_change();
+    let mut next = Project::clone(&b.prj);
+    next.pages[1].description = "Ben 2".into();
+    let ops = openecraft_core::engine::diff(&b.prj, &next).into_iter().map(openecraft_core::engine::Op::Typed).collect();
+    b.apply_ops(ops).unwrap();
+    ben.lock(vec![Target::Page(b.prj.pages[1].id)]);
+    ben.take_snapshot(&mut b, server.snapshot(), None, "now".into());
+    let steps = b.history.undo_steps();
+    assert!(b.commit(true));
+    assert_eq!(b.history.undo_steps(), steps + 1);
+    assert_eq!((b.prj.pages[0].description.as_str(), b.prj.pages[1].description.as_str()), ("Anna", "Ben 2"));
+    b.undo();
+    assert_eq!((b.prj.pages[0].description.as_str(), b.prj.pages[1].description.as_str()), ("Anna", "Motors"));
+}
+
+#[test]
+fn a_reopened_session_is_logged_as_a_rebase_and_is_no_undo_step() {
+    let (mut server, mut ben, mut b) = restarted();
+    let (writes, steps) = (b.prj.legacy_writes(), b.history.undo_steps());
+    let opened = server.reopen(&ben, Vec::new());
+    ben.take_reopened(&mut b, opened, "now".into());
+    assert_eq!(last_command(&b), "rebase");
+    assert_eq!(b.prj.legacy_writes(), writes);
+    assert!(!b.commit(true));
+    assert_eq!(b.history.undo_steps(), steps, "the local edits stay undoable, the new session adds no step");
+}

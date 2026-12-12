@@ -7,10 +7,18 @@ Wie Verbindungen zu Kabel, Farbe, Querschnitt und Nummer kommen und wie Betriebs
 **Potentialdefinitionen** (*Verbindungen › Potenziale…*): Art (L, N, PE, DC +/−, Signal),
 Spannung, Aderfarbe (Codes nach IEC 60757) und Querschnitt je Potenzial; Voreinstellungen
 IEC 60204-1 (Maschinen, neue Projekte) und IEC 60445 (Phasenfarben). Leitungen ohne
-eigene Farbe / eigenen Querschnitt übernehmen sie vom Potenzial ihrer Verbindung
-(auch hinter Klemmen), sonst aus der Projektvorgabe für Verbindungen ohne
-definiertes Potenzial; Kabeladern behalten die Werte des Kabels. Die
-Leitungseigenschaften zeigen den automatischen Wert und woher er kommt; die
+eigene Farbe / eigenen Querschnitt übernehmen sie von einer mit ihnen verbundenen
+Leitung (oder über eine Unterbrechungsstelle fortgesetzten), sonst vom Potenzial ihrer
+Verbindung (auch hinter Klemmen), sonst aus der Projektvorgabe für Verbindungen ohne
+definiertes Potenzial; Kabeladern behalten die Werte des Kabels.
+Eine Verbindung ohne eigenes Potenzial übernimmt das vor den Polen eines Geräts (nie einen Schutzleiter), dessen
+Funktionsdefinition es weiterführt (*Potenzial wird durch die Pole weitergeführt*:
+standardmäßig Leitungsschutzschalter, Sicherungen, Fehlerstromschutzschalter,
+Motorschutzschalter, Überlastrelais, Hauptschalter und Hauptkontakte, ein Zähler über die
+Anschlusspaare, durch die der Strom fließt), sodass die Leitung hinter einem
+Leitungsschutzschalter weiterhin L1 ist; dort von Hand gesetzte Werte gehören dem Abzweig
+und werden nicht als Abweichung gemeldet.
+Die Leitungseigenschaften zeigen den automatischen Wert und woher er kommt; die
 Leitungslisten, die Schaltschrankverdrahtung, die Kanalfüllung, die Aderendhülsen, die
 Kabelbäume und die Beschriftung verwenden ihn. Die Prüfung meldet GNYE außerhalb von
 Schutzleitern und PE in anderen Farben, manuelle Werte, die von der Definition abweichen,
@@ -280,7 +288,7 @@ enthalten Seiten
 und Unterabschnitte wie Verzeichnisse (*Start › Neuer Abschnitt*, Seiten im Navigator
 *Seiten* darauf ziehen); die Seitennamen tragen die Abschnittsnummern (`2.3.1`), folgen,
 wenn ein
-Abschnitt neu nummeriert oder verschoben wird, und das Neunummerieren zählt je Abschnitt.
+Abschnitt neu nummeriert oder verschoben wird, und das Neunummerieren zählt je Abschnitt. *Abschnittseigenschaften* legt fest, was in den Namen aller Abschnitte zwischen Abschnitt und Seitennummer steht: `.` (`C.1`, der Standard), nichts (`C1`) oder ein anderes Zeichen (`C-1`); eine Seite, die in einen anderen Abschnitt verschoben wird, behält ihre Nummer (`C3` wird `D3`; `set_section_separator`).
 Die Leitungsnummerierung
 erhält ein Schema *Format* mit Platzhaltern (`{page}`, `{column}`, `{row}`,
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, Zähler `{n}`, gezählt je

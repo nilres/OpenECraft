@@ -108,6 +108,11 @@ impl Func {
         !matches!(self, Func::Potential | Func::Interruption | Func::Junction | Func::Graphic)
     }
 
+    /// Interruption points: the wire continues at the points of the same name.
+    pub fn is_interruption(self) -> bool {
+        matches!(self, Func::Interruption)
+    }
+
     /// Terminals and plug pins: their sides are separate connections that the
     /// potential passes through.
     pub fn is_feedthrough(self) -> bool {
@@ -740,7 +745,7 @@ fn def(key: &'static str, name: &'static str, category: Category, letter: &'stat
         label: "",
         auto_number: false,
         show_tag: func.has_tag(),
-        show_pin_labels: matches!(func, Func::Main { .. } | Func::Aux(_) | Func::Connection),
+        show_pin_labels: matches!(func, Func::Main { .. } | Func::Aux(_) | Func::Connection | Func::Terminal),
         bridges: Vec::new(),
     }
 }

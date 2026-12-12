@@ -18,9 +18,9 @@ fn tabs_and_groups_have_unique_keys_and_tips() {
 }
 
 #[test]
-fn context_tabs_are_the_layout_space_the_wiring_and_the_simulation() {
+fn context_tabs_are_the_layout_space_the_wiring_the_simulation_and_the_lighting() {
     let ctx: Vec<TabId> = TABS.iter().filter(|t| t.context).map(|t| t.id).collect();
-    assert_eq!(ctx, vec![TabId::LayoutSpace, TabId::Wiring, TabId::Simulation]);
+    assert_eq!(ctx, vec![TabId::LayoutSpace, TabId::Wiring, TabId::Simulation, TabId::Lighting]);
 }
 
 #[test]
@@ -118,6 +118,8 @@ fn a_command_has_one_place_in_the_ribbon() {
         assert!(places(c).contains(&"view/zoom".to_string()), "{c:?}");
     }
     assert!(places(Cmd::DevicesPane).contains(&"devices/navigators".to_string()));
+    // The status bar and the Messages pane offer it after a cancelled check too (1.6).
+    assert!(places(Cmd::CheckAgain).contains(&"project_data/check".to_string()));
 }
 
 #[test]
@@ -145,8 +147,8 @@ fn arrow_keys_reach_every_tab_and_wrap() {
     assert_eq!(step_tab(&[], TabId::Home, 1), None);
 }
 
-/// The key tips of the View tab before View back and View forward came, in tab order
-/// (English titles).
+/// The key tips of the View tab before View back, View forward and Text contrast came, in
+/// tab order (English titles).
 const VIEW_TIPS: &str = "FZOMPNECSDARGITVBWHJXUKLQY1234567890000000000000000";
 
 #[test]
@@ -157,7 +159,7 @@ fn view_back_and_forward_leave_the_key_tips_of_the_view_tab_as_they_were() {
     assert_eq!(last.items.iter().map(|i| i.cmd()).collect::<Vec<_>>(), [Cmd::ViewBack, Cmd::ViewForward]);
     let titles: Vec<String> = view.groups.iter().flat_map(|g| g.items.iter().map(|i| commands::def(i.cmd()).title.to_string())).collect();
     let tips: String = key_tips(&titles, &[]).into_iter().collect();
-    assert_eq!(tips.len(), VIEW_TIPS.len() + 2);
+    assert_eq!(tips.len(), VIEW_TIPS.len() + 3);
     assert_eq!(&tips[..VIEW_TIPS.len()], VIEW_TIPS);
-    assert_eq!(&tips[VIEW_TIPS.len()..], "00", "no letter or digit is left for them");
+    assert_eq!(&tips[VIEW_TIPS.len()..], "000", "no letter or digit is left for them");
 }

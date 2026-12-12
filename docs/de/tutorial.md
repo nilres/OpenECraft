@@ -128,7 +128,9 @@ sich daran ausprobieren.
   definierte Potenziale, die noch auf keiner Seite stehen.
 - Unterbrechungspunkte (*Einfügen › Unterbrechungspunkt*) führen ein Netz über Seiten
   hinweg; ihre Querverweise werden in *Verbindungen › Querverweise…* eingestellt (Stern
-  oder Kette).
+  oder Kette). In einer Kette geht ein Punkt, dessen Pfeil nach rechts oder unten zeigt,
+  auf die nächste Seite weiter; *Richtung in der Kette* in seinen Eigenschaften macht ihn
+  unabhängig vom Pfeil ankommend oder abgehend.
 - *Verbindungen › Leitungsnummerierung…* nummeriert die Verbindungen (je Potenzial, je
   Seite, Formate wie `{page}.{n}`); eine Nummer, die in die Eigenschaften einer Leitung
   eingetragen wurde, bleibt erhalten. *Eine Nummer je Leitung* gibt stattdessen jeder
@@ -205,7 +207,10 @@ sich daran ausprobieren.
   grafische Form um.
 - Die Stückliste summiert alle Artikel der Betriebsmittel, Klemmen, Kabel, Kabelbäume,
   des Materials des Schaltschrankaufbaus, der Aderendhülsen und des
-  Beschriftungsmaterials; Baugruppen listen ihre Komponenten.
+  Beschriftungsmaterials; Baugruppen listen ihre Komponenten. Ihr Formular unter
+  *Stammdaten › Formulare* bietet auch die Daten der Artikel als Spalten an
+  (Kennbuchstabe, Bestellnummer, Lieferant, Gewicht, …): ein Formular, das eine davon
+  ankreuzt, zeigt sie, das Standardformular behält die Spalten des Berichts.
 - *Projektdaten › In Tabelle bearbeiten* ändert Betriebsmittel, Verbindungen, Klemmen,
   Kabel, Steckerpins, SPS-Punkte, Seiten und Artikel in großer Zahl (Filtern, Füllen,
   Suchen und Ersetzen, CSV); die Navigatoren öffnen es für ihre Zeilen.

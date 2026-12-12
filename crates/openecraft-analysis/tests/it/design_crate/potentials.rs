@@ -1,9 +1,9 @@
 #![allow(unused_imports)]
 use openecraft_core::potentials::*;
 // uses of the module
-use openecraft_i18n::{tr_const, tr_fmt};
-use openecraft_core::model::*;
-use openecraft_core::netlist::{Net, Netlist};
+use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_core::model::*;
+use openecraft_core::netlist::{Net, Netlist};
 use openecraft_core::model::potentials::{PotentialDef, PotentialKind, Preset, WireDefaults};
 use openecraft_core::geom::p;
 use openecraft_core::analysis::Analysis;
@@ -94,6 +94,45 @@ fn manual_values_win_per_field_and_connection() {
 }
 
 #[test]
+fn branches_of_one_potential_keep_their_own_values() {
+    // Issue #825: two feeds of L1 are one net, but a value set on one is not the other's.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    let w1 = wire(&mut prj, 100.0, 100.0, 100.0, 140.0);
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    let w2 = wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
+    let w3 = wire(&mut prj, 200.0, 140.0, 220.0, 140.0);
+    wire_mut(&mut prj, w1).cross_section = "50 mm²".into();
+    wire_mut(&mut prj, w1).color = "RD".into();
+    let p = props(&prj, w2);
+    assert_eq!(p.potential, "L1");
+    assert_eq!((p.cross_section.as_str(), p.cross_section_source), ("2.5 mm²", Source::Potential("L1".into())));
+    assert_eq!(p.color, "BK");
+    wire_mut(&mut prj, w3).cross_section = "6 mm²".into();
+    assert_eq!((props(&prj, w2).cross_section.as_str(), props(&prj, w2).cross_section_source), ("6 mm²", Source::Manual), "joined to w3");
+    assert_eq!(props(&prj, w1).cross_section, "50 mm²");
+    // The wire's own value wins over the one of a wire joined to it.
+    wire_mut(&mut prj, w2).cross_section = "10 mm²".into();
+    assert_eq!((props(&prj, w2).cross_section.as_str(), props(&prj, w3).cross_section.as_str()), ("10 mm²", "6 mm²"));
+    let colors = wire_colors(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+    assert_eq!([w1, w2, w3].map(|w| colors.get(&w).cloned().unwrap_or_default()), ["RD", "BK", "BK"]);
+}
+
+#[test]
+fn interruption_points_continue_the_wire() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "coil", 100.0, 100.0, "-K1", "");
+    let w1 = wire(&mut prj, 100.0, 96.0, 100.0, 60.0);
+    sym(&mut prj, "intr", 100.0, 60.0, "", "X");
+    sym(&mut prj, "intr", 200.0, 60.0, "", "X");
+    let w2 = wire(&mut prj, 200.0, 60.0, 200.0, 96.0);
+    sym(&mut prj, "coil", 200.0, 100.0, "-K2", "");
+    wire_mut(&mut prj, w1).cross_section = "1.5 mm²".into();
+    let p = props(&prj, w2);
+    assert_eq!((p.cross_section.as_str(), p.cross_section_source), ("1.5 mm²", Source::Manual));
+}
+
+#[test]
 fn nets_without_potential_take_the_project_default() {
     let mut prj = Project::new_default();
     sym(&mut prj, "coil", 100.0, 100.0, "-K1", "");
@@ -104,12 +143,57 @@ fn nets_without_potential_take_the_project_default() {
     assert_eq!(props(&prj, w), WireProps::default());
 }
 
+fn core(prj: &mut Project, wire: u64, cable: &str, cores: &str, core: &str) {
+    if prj.cable(cable).is_none() {
+        prj.cables.push(Cable { tag: cable.into(), cores: cores.into(), ..Default::default() });
+    }
+    let w = wire_mut(prj, wire);
+    w.cable = cable.into();
+    w.core = core.into();
+}
+
 #[test]
-fn cable_cores_and_short_circuits_get_nothing_automatic() {
+fn cable_cores_without_colours_keep_the_potential() {
+    let mut prj = Project::new_default();
+    let (w1, w2) = feed(&mut prj, "pot_l1", "L1");
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    let other = wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
+    core(&mut prj, w1, "-W1", "1 2 3", "1");
+    let p = props(&prj, w1);
+    assert_eq!((p.color.as_str(), p.cross_section.as_str()), ("BK", "2.5 mm²"));
+    assert_eq!(p.color_source, Source::Potential("L1".into()));
+    // The other wires of the potential are no cores and keep their values.
+    for w in [w2, other] {
+        assert_eq!((props(&prj, w).color.as_str(), props(&prj, w).cross_section.as_str()), ("BK", "2.5 mm²"));
+    }
+    let colors = wire_colors(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+    assert_eq!(colors.get(&w1).map(String::as_str), Some("BK"));
+    assert_eq!(colors.get(&other).map(String::as_str), Some("BK"));
+}
+
+#[test]
+fn cable_cores_take_the_colour_of_their_core_and_the_cross_section_of_their_cable() {
     let mut prj = Project::new_default();
     let (w1, _) = feed(&mut prj, "pot_l1", "L1");
-    wire_mut(&mut prj, w1).cable = "-W1".into();
-    assert_eq!(props(&prj, w1).color, "");
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    let other = wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
+    core(&mut prj, w1, "-W1", "BN BU GNYE", "BN");
+    prj.cables[0].cross_section = "1.5 mm²".into();
+    let p = props(&prj, w1);
+    assert!(WireProps::hint(&p.color, &p.color_source).contains("-W1"));
+    assert_eq!((p.color.as_str(), p.color_source), ("BN", Source::Cable("-W1".into())));
+    assert_eq!((p.cross_section.as_str(), p.cross_section_source), ("1.5 mm²", Source::Cable("-W1".into())));
+    // What is set on the core wins; the other wires keep the potential.
+    wire_mut(&mut prj, w1).color = "BK".into();
+    assert_eq!((props(&prj, w1).color.as_str(), props(&prj, w1).color_source), ("BK", Source::Manual));
+    assert_eq!((props(&prj, other).color.as_str(), props(&prj, other).cross_section.as_str()), ("BK", "2.5 mm²"));
+    // A colour set on a core is the core's own, not one of the other wires.
+    wire_mut(&mut prj, w1).color = "RD".into();
+    assert_eq!(props(&prj, other).color, "BK");
+}
+
+#[test]
+fn short_circuits_get_no_potential() {
     let mut prj = Project::new_default();
     let (w1, _) = feed(&mut prj, "pot_l1", "L1");
     sym(&mut prj, "pot_l2", 120.0, 96.0, "", "L2");
@@ -132,6 +216,34 @@ fn connections_carry_the_automatic_values() {
     let an = Analysis::build(&prj);
     let c = an.connections.iter().find(|c| c.net == "+24V").unwrap();
     assert_eq!((c.color.as_str(), c.cross_section.as_str()), ("BU", "0.75 mm²"));
+}
+
+#[test]
+fn connections_take_the_values_of_the_branch_at_their_ends() {
+    // L1 fed twice: -K1 from a red feed, -K2 and -K3 from a feed without values.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    let red = wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    sym(&mut prj, "coil", 100.0, 120.0, "-K1", "");
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    wire(&mut prj, 200.0, 100.0, 200.0, 116.0);
+    sym(&mut prj, "coil", 200.0, 120.0, "-K2", "");
+    wire(&mut prj, 200.0, 108.0, 240.0, 108.0);
+    wire(&mut prj, 240.0, 108.0, 240.0, 116.0);
+    sym(&mut prj, "coil", 240.0, 120.0, "-K3", "");
+    wire_mut(&mut prj, red).color = "RD".into();
+    wire_mut(&mut prj, red).cross_section = "50 mm²".into();
+    let an = Analysis::build(&prj);
+    let ends = |c: &openecraft_core::netlist::Connection| {
+        let mut v = [c.a, c.b].map(|p| openecraft_core::netlist::pin_designation(&prj, p));
+        v.sort();
+        v.join(" ")
+    };
+    let of = |e: &str| an.connections.iter().find(|c| ends(c) == e).unwrap_or_else(|| panic!("{e} in {:?}", an.connections.iter().map(ends).collect::<Vec<_>>()));
+    let c = of("-K2:A1 -K3:A1");
+    assert_eq!((c.color.as_str(), c.cross_section.as_str()), ("BK", "2.5 mm²"), "the potential's, not the red feed's");
+    let c = an.connections.iter().find(|c| ends(c).contains("-K1:A1")).unwrap();
+    assert_eq!((c.color.as_str(), c.cross_section.as_str()), ("RD", "50 mm²"));
 }
 
 #[test]
@@ -181,4 +293,96 @@ fn hints_name_the_source() {
     assert!(WireProps::hint("BU", &Source::Potential("N".into())).contains("N"));
     assert!(WireProps::hint("BU", &Source::Manual).starts_with("BU"));
     assert!(WireProps::hint("", &Source::None).is_empty());
+}
+
+/// L1 at (100, 100), a wire down to a 1-pole circuit breaker -F3 (1 at (100, 116), 2 at
+/// (100, 124)) and a wire from it on to (100, 140); returns (wire to it, wire behind it).
+fn branch(prj: &mut Project, breaker: &str) -> (u64, u64) {
+    sym(prj, "pot_l1", 100.0, 96.0, "", "L1");
+    let w1 = wire(prj, 100.0, 100.0, 100.0, 116.0);
+    sym(prj, breaker, 100.0, 120.0, "-F3", "");
+    let w2 = wire(prj, 100.0, 124.0, 100.0, 140.0);
+    (w1, w2)
+}
+
+#[test]
+fn the_potential_continues_through_the_poles_of_protective_devices() {
+    // Issue #822: the wire after the circuit breaker is still L1, BK 2.5 mm².
+    for breaker in ["cb1", "fuse"] {
+        let mut prj = Project::new_default();
+        let (w1, w2) = branch(&mut prj, breaker);
+        assert!(!props(&prj, w1).passed);
+        let p = props(&prj, w2);
+        assert_eq!((p.potential.as_str(), p.passed), ("L1", true), "{breaker}");
+        assert_eq!((p.color.as_str(), p.color_source), ("BK", Source::Potential("L1".into())));
+        assert_eq!(p.cross_section, "2.5 mm²");
+        let colors = wire_colors(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+        assert_eq!(colors.get(&w2).map(String::as_str), Some("BK"));
+    }
+}
+
+#[test]
+fn the_potential_continues_through_several_poles_and_main_contacts() {
+    let mut prj = Project::new_default();
+    for (x, name) in [(100.0, "L1"), (108.0, "L2"), (116.0, "L3")] {
+        sym(&mut prj, &format!("pot_{}", name.to_lowercase()), x, 96.0, "", name);
+        wire(&mut prj, x, 100.0, x, 116.0);
+    }
+    sym(&mut prj, "cb3", 100.0, 120.0, "-Q1", "");
+    for x in [100.0, 108.0, 116.0] {
+        wire(&mut prj, x, 124.0, x, 156.0);
+    }
+    sym(&mut prj, "main3", 100.0, 160.0, "-K1", "");
+    let behind: Vec<u64> = [100.0, 108.0, 116.0].iter().map(|&x| wire(&mut prj, x, 164.0, x, 180.0)).collect();
+    let names: Vec<String> = behind.iter().map(|&w| props(&prj, w).potential).collect();
+    assert_eq!(names, ["L1", "L2", "L3"]);
+}
+
+#[test]
+fn auxiliary_contacts_and_definitions_that_say_so_do_not_pass_the_potential() {
+    let mut prj = Project::new_default();
+    let (_, w2) = branch(&mut prj, "no");
+    let p = props(&prj, w2);
+    assert_eq!((p.potential.as_str(), p.passed, p.color_source), ("", false, Source::Default));
+    // A definition of the breaker that keeps its potential.
+    let mut prj = Project::new_default();
+    let (_, w2) = branch(&mut prj, "cb1");
+    let mut own = openecraft_core::functions::derive(&prj, openecraft_core::functions::builtin_def("fn.cb1").unwrap());
+    assert!(own.passes_potential());
+    own.pass_potential = Some(false);
+    prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F3").unwrap().function_def = own.key.clone();
+    prj.property_db.functions.push(own);
+    assert_eq!((props(&prj, w2).color.as_str(), props(&prj, w2).cross_section.as_str()), ("BU", "0.75 mm²"));
+}
+
+#[test]
+fn a_potential_of_its_own_wins_and_equally_near_ones_cancel() {
+    // The wire behind the breaker ends at a potential of its own.
+    let mut prj = Project::new_default();
+    let (_, w2) = branch(&mut prj, "cb1");
+    sym(&mut prj, "pot", 100.0, 136.0, "", "L1F");
+    let p = props(&prj, w2);
+    assert_eq!((p.potential.as_str(), p.passed), ("L1F", false));
+    // A connection between the poles of two breakers, one fed by L1, the other by L2.
+    let mut prj = Project::new_default();
+    let (_, middle) = branch(&mut prj, "cb1");
+    sym(&mut prj, "cb1", 100.0, 144.0, "-F4", "");
+    wire(&mut prj, 100.0, 148.0, 100.0, 172.0);
+    sym(&mut prj, "pot_l2", 100.0, 168.0, "", "L2");
+    let p = props(&prj, middle);
+    assert_eq!((p.potential.as_str(), p.passed), ("", false));
+}
+
+#[test]
+fn a_protective_conductor_is_not_passed_on() {
+    // The N bar bonded to the PEN feeds the N pole of a residual current device: its N'
+    // is no PEN.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_pe", 124.0, 96.0, "", "PEN");
+    wire(&mut prj, 124.0, 100.0, 124.0, 116.0);
+    sym(&mut prj, "rcd4", 100.0, 120.0, "-F25", "");
+    let behind = wire(&mut prj, 124.0, 124.0, 124.0, 140.0);
+    let p = props(&prj, behind);
+    assert_eq!((p.potential.as_str(), p.passed), ("", false));
+    assert_eq!(p.color, "BU");
 }

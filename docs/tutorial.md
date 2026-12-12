@@ -105,7 +105,9 @@ panel layout. Most steps below can be tried on it.
   colour and cross-section. The *Unplaced* navigator lists defined potentials not on
   any page yet.
 - Interruption points (*Insert › Interruption point*) carry a net across pages; their
-  cross references are set in *Connections › Cross references…* (star or chain).
+  cross references are set in *Connections › Cross references…* (star or chain). In a
+  chain a point whose arrow points right or down goes on to the next page; *Direction
+  in a chain* in its properties makes it incoming or outgoing whatever its arrow.
 - *Connections › Wire numbering…* numbers the connections (per potential, per page,
   formats such as `{page}.{n}`); a number typed into a wire's properties is kept.
   *One number per wire* gives every wire between two connection points its own
@@ -174,7 +176,9 @@ panel layout. Most steps below can be tried on it.
   diagrams and the PLC assignment to their graphical form.
 - The bill of materials sums all parts of the devices, terminals, cables, harnesses,
   panel layout material, ferrules and marker material; assemblies list their
-  components.
+  components. Its form in *Master data › Forms* also offers the data of the parts as
+  columns (identifying letter, order number, supplier, weight, …): a form that ticks
+  one shows it, the standard form keeps the columns of the report.
 - *Project data › Edit in table* changes devices, connections, terminals, cables, plug
   pins, PLC points, pages and parts in bulk (filter, fill, find and replace, CSV); the
   navigators open it for their rows.

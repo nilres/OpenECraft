@@ -183,6 +183,11 @@ impl App {
             Pane::Project(_) => self.page_pane(ui, idx),
             Pane::LayoutView => self.layout_view_pane(ui),
             Pane::WiringWorkbench => self.wiring_workbench_pane(ui),
+            Pane::LightingView => {
+                if let Some(e) = super::lighting_ui::lighting_view_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
             pane => {
                 egui::Frame::new().inner_margin(4).show(ui, |ui| {
                     ui.set_min_size(ui.available_size());
@@ -196,7 +201,7 @@ impl App {
                         Pane::LayoutProperties => self.layout_properties_pane(ui),
                         Pane::WiringChecklist => self.wiring_checklist_pane(ui),
                         Pane::Tool(t) => self.tool_pane(ui, t),
-                        Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench => {}
+                        Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench | Pane::LightingView => {}
                     }
                 });
             }
@@ -467,6 +472,20 @@ impl App {
             T::Simulation => self.simulation_pane(ui),
             T::Timing => self.simulation_timing_pane(ui),
             T::PlcProgram => self.simulation_plc_pane(ui),
+            T::Lighting => {
+                if let Some(e) = super::lighting_ui::lighting_data_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
+            T::LightingResults => {
+                if super::lighting_ui::lighting_results_pane(&mut self.session, &mut self.lighting, ui) {
+                    self.show_pane(Pane::LightingView);
+                }
+            }
+            T::LightingYear => {
+                let ask = super::lighting_ui::lighting_year_pane(&mut self.session, &self.plugins, &mut self.lighting, ui);
+                self.lighting_year_asked(ui.ctx(), ask);
+            }
         }
     }
 
@@ -488,7 +507,11 @@ impl App {
             Pane::Properties => tr("Properties").into(),
             Pane::Navigator(LeftTab::Check) => {
                 let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
-                if n > 0 {
+                // After a cancelled check the count is of an earlier state.
+                if self.session.issues_outdated() {
+                    let title = if n > 0 { tr_fmt!("Messages ({})", n) } else { tr("Messages").to_string() };
+                    RichText::new(format!("{title} ?")).weak().into()
+                } else if n > 0 {
                     RichText::new(tr_fmt!("Messages ({})", n)).color(crate::style::colors(self.dark).error).into()
                 } else {
                     tr("Messages").into()
@@ -523,7 +546,17 @@ impl App {
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.simulation_on_page(page);
-        let out = self.editor.ui(ui, self.session.prj.legacy_mut(), page, idx, &self.session.analysis);
+        // The page is read where it lies; a frame that writes it gives its change as ops, an edit
+        // that stays open until the gesture ends (the commit after it makes it one undo step).
+        // A drag keeps the copy between its frames, so that a frame of it copies nothing.
+        let mut prj = openecraft_core::engine::CopyOnWrite::with_copy(&self.session.prj, self.page_copy.take(&self.session.prj));
+        let out = self.editor.ui(ui, &mut prj, page, idx, &self.session.analysis);
+        let ops = prj.ops();
+        let copy = prj.into_copy().filter(|_| self.editor.busy());
+        match self.session.apply_typed(ops) {
+            Ok(()) => self.page_copy.keep(&self.session.prj, copy),
+            Err(e) => self.notify_failure(&ctx, tr("The change could not be made an undo step and was not made"), e.to_string()),
+        }
         if out.open_properties && matches!(self.editor.tool, Tool::Junction(_)) {
             self.show_symbol_tool_properties();
         } else if out.open_properties && !(out.double_clicked && self.double_click_shows_layout(&ctx)) {
@@ -592,7 +625,8 @@ impl App {
         }
     }
 
-    /// Tabs of the pages opened lately; a click shows the page, the cross closes the tab.
+    /// Tabs of the pages opened lately, in the order of the pages; a click shows the page,
+    /// the cross closes the tab.
     fn page_tabs_bar(&mut self, ui: &mut egui::Ui) {
         let current = self.session.prj.pages.get(self.session.page).map(|p| p.id);
         let mut goto = None;
@@ -602,7 +636,7 @@ impl App {
         let (frozen, own_windows) = (self.page_frozen(), self.own_windows);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
-            for &id in &self.page_tabs {
+            for id in self.ordered_page_tabs() {
                 let Some((i, pg)) = self.session.prj.pages.iter().enumerate().find(|(_, p)| p.id == id) else { continue };
                 let name = structure::page_full_name(pg);
                 let full = if pg.description.is_empty() { name } else { format!("{name}  {}", pg.description) };
@@ -914,3 +948,6 @@ impl Docked<'_> {
         tiles.tiles().filter(|t| matches!(t, egui_tiles::Tile::Pane(_))).count()
     }
 }
+
+#[cfg(test)]
+mod tests;

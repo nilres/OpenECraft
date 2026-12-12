@@ -532,7 +532,7 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
 
 /// Potential definitions and the colours / cross-sections of the connections.
 fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
-    use openecraft_core::potentials::{is_protective, normalize_color, props_of, Source};
+    use openecraft_core::potentials::{is_protective, normalize_color, props_of, runs, Source};
     let mut v = Vec::new();
     let mut names: HashMap<&str, usize> = HashMap::new();
     for d in &prj.potentials {
@@ -555,11 +555,24 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
             v.push(openecraft_core::issue!(Severity::Info, Some(at), "Potential {} has no definition (Connections › Potentials)", name));
         }
     }
-    for net in open.nets.iter().filter(|n| !n.fluid) {
-        let Some(&(pi, wid)) = net.wires.first() else { continue };
+    // Each run of a connection: a value set on a wire reaches only the wires joined to it.
+    let mut parts = Vec::new();
+    for net in open.nets.iter().filter(|n| !n.fluid && !n.wires.is_empty()) {
+        let wires = openecraft_core::wirenum::wires_of(prj, net);
+        if wires.iter().any(|w| !w.cable.is_empty()) {
+            continue;
+        }
+        if wires.iter().any(|w| !w.color.is_empty() || !w.cross_section.is_empty()) {
+            parts.extend(runs(prj, net).into_iter().map(|run| (net, std::borrow::Cow::Owned(run))));
+        } else {
+            parts.push((net, std::borrow::Cow::Borrowed(net)));
+        }
+    }
+    for (net, run) in &parts {
+        let Some(&(pi, wid)) = run.wires.first() else { continue };
         let at = Some((pi, wid));
-        let p = props_of(prj, nl, net);
-        if p.potential.contains(" / ") || openecraft_core::wirenum::wires_of(prj, net).iter().any(|w| !w.cable.is_empty()) {
+        let p = props_of(prj, nl, run);
+        if p.potential.contains(" / ") {
             continue;
         }
         let color = normalize_color(&p.color);
@@ -571,7 +584,9 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
             let name = if p.potential.is_empty() { net.name.clone() } else { p.potential.clone() };
             v.push(openecraft_core::issue!(Severity::Error, at, "Wire colour GNYE is reserved for protective conductors ({})", name));
         }
-        let Some(def) = prj.potential(&p.potential) else { continue };
+        // Behind the poles of a device (a branch after its circuit breaker) a value of its
+        // own is chosen for the branch, not a deviation from the potential.
+        let Some(def) = prj.potential(&p.potential).filter(|_| !p.passed) else { continue };
         if p.color_source == Source::Manual && !def.color.is_empty() && color != normalize_color(&def.color) {
             v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire colour {} differs from the potential definition ({})", def.name, p.color, def.color));
         }

@@ -28,6 +28,7 @@ impl App {
         std::mem::swap(&mut self.editor, &mut p.editor);
         std::mem::swap(&mut self.review_ui, &mut p.review_ui);
         p.project = std::mem::replace(&mut self.current, project);
+        self.lighting.follow_project();
         // Keys and gestures are settings of the user, not of a project: they go along.
         self.editor.shortcuts = p.editor.shortcuts.clone();
         self.editor.gestures = p.editor.gestures.clone();
@@ -135,7 +136,7 @@ impl App {
         if open {
             self.io.open(ctx, Purpose::ProjectInWindow);
         } else {
-            self.open_project_window(Project::new_default(), None);
+            self.open_project_window(Project::new_with_id(), None);
         }
     }
 
@@ -151,6 +152,8 @@ impl App {
         self.activate(want);
         let busy = self.input_busy(&ctx);
         self.checks_beside(&ctx);
+        // The worker of the page checks the project in front only.
+        self.session.check_elsewhere(false);
         self.session.refresh(&self.plugins, busy);
         if let Some(progress) = self.session.opening() {
             ui.spinner();
