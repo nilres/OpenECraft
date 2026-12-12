@@ -15,13 +15,22 @@ fn draw(ctx: &egui::Context, app: &mut App, events: Vec<egui::Event>, f: impl Fn
         .drop_without_applying_deltas();
 }
 
+/// The column of the screen view `i` of [`all_views`] is drawn in, 300 wide.
+fn column(i: usize) -> egui::Rect {
+    egui::Rect::from_min_size(egui::pos2(300. * i as f32, 0.), egui::vec2(300., 900.))
+}
+
+/// Spaces, properties, the 2D / 3D view and the parts pane side by side, then the dialogs.
 fn all_views(app: &mut App, ui: &mut egui::Ui) {
-    app.layout_spaces_pane(ui);
-    app.layout_properties_pane(ui);
-    app.layout_view_pane(ui);
-    app.parts_pane(ui);
-    let ctx = ui.ctx().clone();
-    app.layout_view(&ctx, |v, prj, _, db| v.dialogs(&ctx, prj, db));
+    let views: [fn(&mut App, &mut egui::Ui); 4] = [App::layout_spaces_pane, App::layout_properties_pane, App::layout_view_pane, App::parts_pane];
+    for (i, view) in views.into_iter().enumerate() {
+        ui.scope_builder(egui::UiBuilder::new().max_rect(column(i)), |ui| view(app, ui));
+    }
+    // As `layout_requests` draws them: only while one is open.
+    if app.panel_ui.dialog_open() {
+        let ctx = ui.ctx().clone();
+        app.layout_view(&ctx, None, |v, prj, _, db| v.dialogs(&ctx, prj, db));
+    }
 }
 
 #[test]
@@ -51,6 +60,29 @@ fn a_frame_without_input_neither_copies_nor_compares_the_project() {
     assert_eq!((counts.projects_cloned, counts.pages_compared), (0, 0), "{counts:?}");
     // The dialogs of the panel layout are closed: `layout_requests` draws them on no copy, even in a frame with input.
     assert!(!app.panel_ui.dialog_open());
+    // The pointer moves over the 2D / 3D view: it alone compares, on the copy kept; no view clones.
+    stats::reset();
+    draw(&ctx, &mut app, vec![egui::Event::PointerMoved(column(2).center())], all_views);
+    let counts = stats::counts();
+    assert_eq!((counts.projects_cloned, counts.pages_compared), (0, app.session.prj.pages.len()), "{counts:?}");
+    // A drag begun in the 2D / 3D view and released over the parts pane: the 2D / 3D view alone compares.
+    let button = |pressed| egui::Event::PointerButton { pos: column(2).center(), button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    draw(&ctx, &mut app, vec![button(true)], all_views);
+    stats::reset();
+    let end = column(3).center();
+    let release = egui::Event::PointerButton { pos: end, button: egui::PointerButton::Primary, pressed: false, modifiers: Default::default() };
+    draw(&ctx, &mut app, vec![egui::Event::PointerMoved(end), release], all_views);
+    assert_eq!(stats::counts().pages_compared, 2 * app.session.prj.pages.len(), "the view of the press and the one under the pointer");
+    // Over no view: nothing is compared.
+    stats::reset();
+    draw(&ctx, &mut app, vec![egui::Event::PointerMoved(egui::pos2(1250., 300.))], all_views);
+    assert_eq!(stats::counts().pages_compared, 0);
+    // A key with the pointer over no view: the active 2D / 3D view takes it, it alone compares.
+    assert!(app.panel_ui.keys_active);
+    stats::reset();
+    let key = egui::Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Default::default() };
+    draw(&ctx, &mut app, vec![key], all_views);
+    assert_eq!(stats::counts().pages_compared, app.session.prj.pages.len());
     // A change of the project in between: the next frame draws on a new copy.
     app.layout_view_as(true, |v, prj, _, _| v.new_room(prj));
     app.session.commit(true);
@@ -69,6 +101,11 @@ fn a_change_of_a_view_stays_open_and_is_one_step_when_the_gesture_ends() {
     assert!(app.session.has_open_ops(), "an open edit");
     assert_eq!(app.session.history.rev, rev, "still open");
     assert_eq!(app.session.prj.layout.enclosures.len(), rooms + 1);
+    // The copy kept, not cloned again, is the project after the open edit: no later comparison writes old values back.
+    openecraft_core::engine::stats::reset();
+    let kept = app.view_copy.get(&app.session).clone();
+    assert_eq!(openecraft_core::engine::stats::counts().projects_cloned, 0, "the copy is kept");
+    assert!(openecraft_core::engine::diff(&app.session.prj, &kept).is_empty(), "the copy is the project");
     app.session.commit(true);
     assert_eq!(app.session.history.rev, rev + 1, "one undo step");
     let after = project(&app.session);
@@ -114,3 +151,4 @@ fn a_nan_in_the_project_is_no_change_and_edits_still_go_in() {
     assert!(app.session.has_open_ops(), "the edit went in: {}", app.panel_ui.status);
     assert_eq!(app.session.prj.layout.enclosures.len(), rooms + 1);
 }
+

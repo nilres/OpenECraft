@@ -413,40 +413,57 @@ pub fn frame_may_edit(ctx: &egui::Context) -> bool {
     ctx.input(|i| !i.events.is_empty() || i.pointer.any_down() || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty())
 }
 
-/// A copy of the project for the views that write through `&mut Project` (panel layout, parts management). A frame that
-/// may edit draws on a fresh copy and makes what changed an open edit ([`open_changes`]); a frame that cannot draws on
-/// the copy kept, cloned again only when the project changed since, and compares nothing.
+/// [`frame_may_edit`] for a view drawn in `rect`: the pointer is over it or was pressed in it (also in the frame that
+/// releases it, wherever the drag ends), a key goes to a widget of it or a file is dragged. Moving the pointer over
+/// another view, or clicking there, changes nothing in this one.
+pub fn view_may_edit(ctx: &egui::Context, rect: egui::Rect) -> bool {
+    let focused = ctx.memory(|m| m.focused()).and_then(|id| ctx.read_response(id)).is_some_and(|r| rect.intersects(r.rect));
+    // Where the last press began: the frame that releases the button no longer knows it.
+    let pressed_at = egui::Id::unique("view_may_edit_press");
+    if let Some(origin) = ctx.input(|i| i.pointer.press_origin()) {
+        ctx.data_mut(|d| d.insert_temp(pressed_at, origin));
+    }
+    let pressed = ctx.data(|d| d.get_temp::<egui::Pos2>(pressed_at));
+    ctx.input(|i| {
+        let at = |p: Option<egui::Pos2>| p.is_some_and(|p| rect.contains(p));
+        let keys = i.events.iter().any(|e| matches!(e, egui::Event::Key { .. } | egui::Event::Text(_) | egui::Event::Paste(_) | egui::Event::Copy | egui::Event::Cut));
+        let pointer = at(i.pointer.latest_pos()) && (!i.events.is_empty() || i.pointer.any_down());
+        let released = i.pointer.any_released() && at(pressed);
+        pointer || at(i.pointer.press_origin()) || released || (keys && focused) || !i.raw.dropped_files.is_empty() || !i.raw.hovered_files.is_empty()
+    })
+}
+
+/// A copy of the project for the views that write through `&mut Project` (panel layout, parts management), kept while
+/// the project's stamp (`Prj::stamp`) stays: it is cloned again only when the project changed.
+/// A view that may edit in this frame makes what it changed on the copy an open edit ([`open_changes`]); the others
+/// compare nothing. The stamp is exact, so a copy is never compared once the project changed: no old data is written.
 #[derive(Default)]
 pub struct ViewCopy {
-    /// What the copy was taken of: the committed state, the writes and the size of the project.
-    key: Option<(u64, u64, u64, usize, u64)>,
+    /// The stamp of the project the copy is.
+    stamp: Option<u64>,
     prj: Project,
 }
 
 impl ViewCopy {
-    fn key(session: &Session) -> (u64, u64, u64, usize, u64) {
-        (session.history.state(), session.prj.writes(), session.prj.legacy_writes(), session.prj.pages.len(), session.prj.next_id)
-    }
-
-    /// The copy to draw on; fresh when the frame `may_edit` (a stale copy is never compared).
-    pub fn get(&mut self, session: &Session, may_edit: bool) -> &mut Project {
-        let key = Self::key(session);
-        if may_edit || self.key != Some(key) {
+    /// The copy to draw on, the project as it is now.
+    pub fn get(&mut self, session: &Session) -> &mut Project {
+        let stamp = session.prj.stamp();
+        if self.stamp != Some(stamp) {
             openecraft_core::engine::stats::cloned_project();
             self.prj = Project::clone(&session.prj);
-            self.key = Some(key);
+            self.stamp = Some(stamp);
         }
         &mut self.prj
     }
 
-    /// After drawing on [`ViewCopy::get`]: what the view changed in a frame that `may_edit`, as an open edit. A refused
-    /// edit changes nothing and the next frame takes a fresh copy.
+    /// After drawing on [`ViewCopy::get`]: what the view changed, when it `may_edit`, as an open edit. The copy is then
+    /// the project again; a refused edit changes nothing and the next frame takes a fresh copy.
     pub fn finish(&mut self, session: &mut Session, may_edit: bool) -> Result<(), String> {
-        if !may_edit {
+        if !may_edit || self.stamp != Some(session.prj.stamp()) {
             return Ok(());
         }
         let done = open_changes(session, &self.prj);
-        self.key = done.is_ok().then(|| Self::key(session));
+        self.stamp = done.is_ok().then(|| session.prj.stamp());
         done
     }
 }
