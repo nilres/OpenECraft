@@ -65,7 +65,6 @@ impl Prj {
         Prj { project, writes, open: Vec::new(), generation: next_generation() }
     }
 
-
     /// A number that changes with every change of the project, by any route (edits, undo, redo, the
     /// states of a server, another project): a view that keeps a copy of the project between frames
     /// knows by it that the copy is still the project.
@@ -132,7 +131,6 @@ impl Prj {
         open.push(op);
     }
 }
-
 
 /// The copy of the project a view drawn every frame keeps while a gesture goes on
 /// (`engine::CopyOnWrite::with_copy`), so that a frame of a drag copies nothing: it is given back only
@@ -285,7 +283,8 @@ pub struct Session {
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
-    /// Edits taken back because they changed a protected object or device (roadmap 2.36), to be shown once.
+    /// Edits taken back, with their reason, to be shown once: they changed a protected object or device (roadmap 2.36),
+    /// or their ops did not fit the committed project.
     pub refused: Vec<String>,
     /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
     pub probe: openecraft_core::cross_select::probe::Probe,
@@ -885,7 +884,7 @@ impl Session {
         Ok(value)
     }
 
-    /// The warnings to show once: devices kept out of structure boxes, edits of protected objects taken back.
+    /// The warnings to show once: devices kept out of structure boxes, edits taken back ([`Session::refused`]).
     pub fn take_notes(&mut self) -> Vec<String> {
         let mut notes = std::mem::take(&mut self.structure_kept);
         notes.append(&mut self.refused);
@@ -908,8 +907,8 @@ impl Session {
         })
     }
 
-    /// Commits as [`Session::commit`]; an edit of a protected object or device (roadmap 2.36) is taken
-    /// back and its reason given.
+    /// Commits as [`Session::commit`]; an edit of a protected object or device (roadmap 2.36), or one whose ops do
+    /// not fit the committed project, is taken back with its fixups and its reason given.
     fn commit_checked(&mut self, can_commit: bool, command: &str) -> Result<bool, String> {
         // Nothing written since the last commit: no comparison of the project (an idle frame).
         if !can_commit {
@@ -959,14 +958,13 @@ impl Session {
         self.structure_kept.extend(kept);
         let ops = std::mem::take(&mut self.prj.open);
         self.history.set_known(named.is_some());
-        let changed = self.history.try_track_ops(&self.prj, ops, command);
-        self.committed_writes = self.prj.writes();
-        let Ok(changed) = changed else {
-            // The ops do not fit the committed project (a value that is not equal to itself, a NaN, makes every op
-            // on it stale): the edit stays in the project without a step, and the user is told.
-            self.prj.open.clear();
-            return Err(openecraft_i18n::tr("The change could not be made an undo step").to_string());
+        let Ok(changed) = self.history.try_track_ops(&self.prj, ops, command) else {
+            // The ops do not fit the committed project (a value that is not equal to itself, a NaN, makes every op on
+            // it stale): an edit kept without a step would be lost by the next undo and never saved, so it is taken back.
+            self.drop_open();
+            return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };
+        self.committed_writes = self.prj.writes();
         self.flush_store();
         Ok(changed)
     }
@@ -1355,8 +1353,11 @@ impl Session {
         if self.prj.project.apply_step(&ops).is_err() {
             return;
         }
-        if self.history.track_ops(&self.prj, ops, "follow_report_blocks") {
-            self.history.join_last();
+        match self.history.try_track_ops(&self.prj, ops, "follow_report_blocks") {
+            Ok(true) => self.history.join_last(),
+            Ok(false) => {}
+            // No step holds the pages: they are taken back, the project stays as committed.
+            Err(_) => self.history.drop_uncommitted(&mut self.prj.project),
         }
     }
 
@@ -1799,9 +1800,7 @@ impl Session {
     /// inside the project: the panes drawn later in the frame read it (a page added by the step is gone).
     pub fn undo(&mut self) {
         if !self.prj.open.is_empty() && !self.history.can_undo() {
-            self.prj.open.clear();
-            self.prj.changed();
-            self.history.drop_uncommitted(&mut self.prj.project);
+            self.drop_open();
         } else {
             self.prj.open.clear();
             // The history applies the step: not a write to compare at the next commit.

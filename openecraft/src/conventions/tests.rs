@@ -848,7 +848,7 @@ fn listed_writes(list: &str, file: &str) -> BTreeMap<String, usize> {
 }
 
 /// What differs between the sites found and the list: new sites, and counts that fell.
-fn legacy_write_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
+fn ratchet_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
     let mut problems = Vec::new();
     for (path, &n) in found {
         match listed.get(path) {
@@ -900,7 +900,7 @@ fn the_write_guard_counts_every_command_without_a_context_body() {
 }
 
 #[test]
-fn the_write_guard_fails_a_new_site_and_a_stale_count() {
+fn the_write_guard_counts_every_bypass() {
     // Parameters, `Ctx::edit`, typed ops and lookups are no bypass.
     let plumbing = "fn a(p: &mut Project) {}\nfn e<'a>(p: &'a mut Project) {}\nctx.edit(|p| f(p, 1))?;\nctx.edit(core_fn)?;\nctx.edit(|p| {\nc.on_pages(&x).edit(move |p| g(p))?;\nsession.edit_ops(Origin::Editor, \"x\", ops)?;\npub static CTX: &[CtxSpec] = &[CtxSpec { name: \"x\" }];\nlet c = plugins.command(name);\nh.track_ops(prj, ops, \"x\");";
     assert_eq!(write_sites(plumbing), 0);
@@ -925,15 +925,20 @@ fn the_write_guard_fails_a_new_site_and_a_stale_count() {
         "// s.legacy_mut()",
     ];
     assert_eq!(bypasses.map(write_sites), [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]);
-    let listed = listed_writes("# comment\na.rs 2\nb.rs 1\n", "legacy_writes.txt");
+}
+
+/// The ratchets of the text writes below fail a site off their list and a count that fell.
+#[test]
+fn a_ratchet_fails_a_new_site_and_a_stale_count() {
+    let listed = listed_writes("# comment\na.rs 2\nb.rs 1\n", "structure_text.txt");
     let found = BTreeMap::from([("a.rs".to_string(), 3), ("b.rs".to_string(), 1), ("new.rs".to_string(), 1)]);
-    let problems = legacy_write_problems(&found, &listed);
+    let problems = ratchet_problems(&found, &listed);
     assert_eq!(problems.len(), 2, "{problems:?}");
     assert!(problems[0].starts_with("a.rs") && problems[1].starts_with("new.rs"));
-    let fallen = legacy_write_problems(&BTreeMap::from([("a.rs".to_string(), 1)]), &listed);
+    let fallen = ratchet_problems(&BTreeMap::from([("a.rs".to_string(), 1)]), &listed);
     assert_eq!(fallen.len(), 2, "{fallen:?}");
     assert!(fallen[0].contains("lower the count") && fallen[1].starts_with("b.rs"));
-    assert!(legacy_write_problems(&BTreeMap::from([("a.rs".to_string(), 2), ("b.rs".to_string(), 1)]), &listed).is_empty());
+    assert!(ratchet_problems(&BTreeMap::from([("a.rs".to_string(), 2), ("b.rs".to_string(), 1)]), &listed).is_empty());
 }
 
 /// The ratchet of the tag texts (`structure_text.txt`, plan 2.2 decision 6): the text of a
@@ -1002,7 +1007,7 @@ fn tag_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         .map(|p| (display(&p), tag_text_writes(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(TAG_TEXT_WRITES, "structure_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(TAG_TEXT_WRITES, "structure_text.txt"));
     assert!(problems.is_empty(), "tag text guard (openecraft/src/conventions/structure_text.txt): set a symbol's tag with `set_tag`, other holders count down as they get setters:\n{}", problems.join("\n"));
 }
 
@@ -1026,7 +1031,7 @@ fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES, "cable_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(CABLE_TEXT_WRITES, "cable_text.txt"));
     assert!(problems.is_empty(), "cable text guard (openecraft/src/conventions/cable_text.txt): set the cable of a wire, connection or cable definition with `set_cable`, other holders count down as they get setters:\n{}", problems.join("\n"));
 }
 
@@ -1054,7 +1059,7 @@ fn layout_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         })
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES, "layout_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES, "layout_text.txt"));
     assert!(problems.is_empty(), "layout text guard (openecraft/src/conventions/layout_text.txt): set the device and owner of an enclosure or panel item with `set_device_tag` / `set_owner_device`:\n{}", problems.join("\n"));
 }
 
@@ -1102,7 +1107,7 @@ fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         })
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES, "harness_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(HARNESS_TEXT_WRITES, "harness_text.txt"));
     assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:\n{}", problems.join("\n"));
 }
 

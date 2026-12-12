@@ -21,8 +21,9 @@ remaining writer of derived state is placed (the "Hidden derived state" risk bel
   (`History::join_last`) when nothing is pending, else kept open for the next commit.
 - An open edit that a rebase lands under (changes of others, `Session::sync` and `take_over`) is made again of the
   ops between the new committed project and the project, so it still fits. Ops that still do not fit at a commit (a
-  value that is not equal to itself, a NaN, makes every op on it stale) are not compared whole any more: the user is
-  told that the change could not be made an undo step, and it stays in the project without one, as before.
+  value that is not equal to itself, a NaN, makes every op on it stale) are not compared whole any more: the change
+  and its fixups are taken back and the user is told, as on the command line. An object holding a NaN therefore
+  cannot be edited until the value is a number again; project files cannot hold one (JSON has no NaN).
 
 Tests set up a project before the session is made, write through ops, or use `Prj::test_edit()` and `Session::edit`
 (feature `test-support` of `openecraft-session`, module `session/test_support.rs`, enabled only by dev-dependencies): a guard that records what it

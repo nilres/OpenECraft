@@ -2930,3 +2930,29 @@ fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
         assert!(held.take(&s.prj).is_none());
     }
 }
+
+#[test]
+fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    // A symbol at no finite place (an import before numbers were checked): every op on its page finds the page changed,
+    // as NaN is not equal to itself. Compared as JSON for the same reason.
+    let json = |p: &Project| serde_json::to_value(p).unwrap();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| p.symbols.len() > 1).unwrap();
+    prj.pages[page].symbols[0].pos.x = f32::NAN;
+    let opened = json(&prj);
+    let mut s = Session::new(prj, None);
+    s.mark_saved();
+    let other = s.prj.pages[page].symbols[1].id;
+    let op = TypedOp::set(&s.prj, other, PropRef::SymbolPos, Value::Pos(openecraft_core::geom::p(5.0, 7.0))).unwrap();
+    s.apply_ops(vec![Op::Typed(op)]).unwrap();
+    assert!(s.commit(true), "the refusal is shown");
+    assert!(s.take_notes().iter().any(|n| n.contains("was not made")), "the user is told");
+    assert!(!s.has_open_ops());
+    assert!(!s.history.can_undo(), "no step");
+    assert_eq!(json(&s.prj), json(s.history.committed()), "the edit and its fixups are taken back");
+    assert_eq!(json(&s.prj), opened);
+    assert!(!s.dirty(), "nothing changed, nothing to save");
+    s.undo();
+    assert_eq!(json(&s.prj), opened, "undo loses nothing");
+}
