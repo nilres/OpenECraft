@@ -154,6 +154,7 @@ Adds new parts and updates existing ones in the local parts database	新しい�
 Adds parts that only exist in the project to the database	プロジェクトにのみ存在する部品をデータベースに追加します
 Adds the identifiers used on pages and in device tags	ページとデバイスタグで使用されている識別子を追加します
 Adds the project files and archives of a folder and its subfolders	フォルダーとそのサブフォルダーのプロジェクトファイルとアーカイブを追加します
+Adds up the prices per currency in the total row below the last row of the report	レポートの最終行の下の合計行に通貨ごとの価格の合計を表示します
 Adds user defined properties, function definitions and schemes of a property library file	プロパティライブラリファイルのユーザー定義プロパティ、機能定義、スキームを追加します
 Affected pages ({})	影響を受けるページ ({})
 Agent	エージェント
@@ -2512,6 +2513,7 @@ Subproject {} inserted: {} pages replaced by {}	サブプロジェクト {} を�
 Subprojects	サブプロジェクト
 Subsystem {}	サブシステム {}
 Suggested texts	推奨テキスト
+Sum of the prices	価格の合計
 Sums the column in a row below the last row of the report	レポートの最終行の下の行で列を合計します
 Supply and conditions	電源供給と条件
 Surge protection	サージ保護

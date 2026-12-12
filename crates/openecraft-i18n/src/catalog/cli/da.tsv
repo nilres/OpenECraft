@@ -101,7 +101,7 @@ Folder id (default root)	Mappe-id (standard root)
 Folder the copies go into	Mappe, som kopierne lægges i
 Folder with project files	Mappe med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mappe med projektfiler (i stedet for en database; standard: den aktuelle mappe)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Funktion (=) for de genererede sider
 Further parameters of the export as name=value, separated by commas	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer
 GSDML or ESI file	GSDML- eller ESI-fil

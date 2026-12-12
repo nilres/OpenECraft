@@ -172,6 +172,38 @@ fn report_tables_get_totals_shading_and_alignment() {
 }
 
 #[test]
+fn the_sum_of_the_parts_list_follows_the_totals_of_its_form() {
+    // The parts list's own sum rows give way to the total row of a form.
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Report(ReportKind::BillOfMaterials.into())).unwrap();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let table = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    assert_eq!(table.sum_rows, 1);
+    let (description, total) = (column(&table, "Description").unwrap(), column(&table, "Total").unwrap());
+    let own = table.rows.last().unwrap()[total].clone();
+    assert_eq!(table.rows.last().unwrap()[description], "Sum");
+    let mut with = |totals: &[&str], hide_sums: bool| {
+        let form = ReportForm { totals: totals.iter().map(|t| t.to_string()).collect(), hide_sums, rows: 500, ..Default::default() };
+        prj.forms.reports.insert(ReportKind::BillOfMaterials.into(), form);
+        let t = page_table(&prj, &an, page).unwrap();
+        assert!(!t.rows.iter().any(|r| r[description] == "Sum"), "{totals:?}");
+        assert_eq!(t.rows.len(), table.rows.len() - 1);
+        t.totals
+    };
+    // A form sums the prices in its total row, with the columns it sums itself.
+    let sums = with(&[], false);
+    assert_eq!((sums[0].as_str(), sums[total].as_str()), ("Total", own.as_str()));
+    let qty = column(&table, "Qty").unwrap();
+    let both = with(&["Qty"], false);
+    assert!(!both[qty].is_empty());
+    assert_eq!(both[total], own);
+    // Issue #833: with the sum of the prices switched off, no total row but that of the form.
+    assert!(with(&[], true).is_empty());
+    let only = with(&["Qty"], true);
+    assert_eq!((only[0].as_str(), only[qty].as_str(), only[total].as_str()), ("Total", both[qty].as_str(), ""));
+}
+
+#[test]
 fn schemes_filter_and_sort_the_rows() {
     let prj = demo_project();
     let an = openecraft_analysis::checked_analysis(&prj);

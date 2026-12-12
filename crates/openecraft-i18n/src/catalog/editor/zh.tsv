@@ -154,6 +154,7 @@ Adds new parts and updates existing ones in the local parts database	在本地�
 Adds parts that only exist in the project to the database	将仅存在于项目中的部件添加到数据库
 Adds the identifiers used on pages and in device tags	添加页和设备标识符中使用的标识符
 Adds the project files and archives of a folder and its subfolders	添加文件夹及其子文件夹中的项目文件和归档
+Adds up the prices per currency in the total row below the last row of the report	在报表最后一行下方的合计行中按币种汇总价格
 Adds user defined properties, function definitions and schemes of a property library file	添加属性库文件中的用户定义属性、功能定义和方案
 Affected pages ({})	受影响的页（{}）
 Agent	智能体
@@ -2512,6 +2513,7 @@ Subproject {} inserted: {} pages replaced by {}	已插入子项目 {}：{} 页�
 Subprojects	子项目
 Subsystem {}	子系统 {}
 Suggested texts	建议文字
+Sum of the prices	价格合计
 Sums the column in a row below the last row of the report	在报表最后一行下方的一行中对该列求和
 Supply and conditions	电源进线和条件
 Surge protection	浪涌保护

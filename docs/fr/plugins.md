@@ -903,7 +903,9 @@ Les hôtes qui annoncent `form_customization` acceptent ces champs supplémentai
   espaces réservés `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` et
   `{rev.N.approved_by|approved_date}` donnent l'état et qui a approuvé une révision.
 - Les formulaires de rapport prennent `totals` (colonnes additionnées sous la dernière
-  ligne), `shade_rows` et `align` (`{column: "Left" | "Center" | "Right"}`) ; les pages de
+  ligne), `hide_sums` (omet les sommes que le rapport calcule lui-même, les prix de la
+  nomenclature par devise ; sinon un formulaire les reprend dans sa ligne de total à la
+  place des lignes de somme du rapport), `shade_rows` et `align` (`{column: "Left" | "Center" | "Right"}`) ; les pages de
   rapport figées les gardent dans `totals`, `shade_rows` et `align` de leur tableau.
 
 Commandes : `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`

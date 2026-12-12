@@ -899,7 +899,9 @@ Hosts, die `form_customization` bekannt geben, nehmen diese weiteren Felder von
   `{rev.N.approved_by|approved_date}` geben den Zustand an und wer eine Revision
   freigegeben hat.
 - Auswertungsformulare nehmen `totals` (unter der letzten Zeile summierte Spalten),
-  `shade_rows` und `align` (`{column: "Left" | "Center" | "Right"}`) an; eingefrorene
+  `hide_sums` (lässt die Summen weg, die die Auswertung selbst bildet, die Preise der
+  Stückliste je Währung; sonst nimmt ein Formular sie anstelle der eigenen Summenzeilen
+  der Auswertung in seine Summenzeile auf), `shade_rows` und `align` (`{column: "Left" | "Center" | "Right"}`) an; eingefrorene
   Berichtsseiten behalten sie in `totals`, `shade_rows` und `align` ihrer Tabelle.
 
 Befehle: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`

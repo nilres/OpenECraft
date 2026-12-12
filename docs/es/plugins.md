@@ -912,7 +912,9 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
   marcadores de posición `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` y
   `{rev.N.approved_by|approved_date}` dan el estado y quién aprobó una revisión.
 - Los formularios de informe admiten `totals` (columnas sumadas debajo de la última fila),
-  `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
+  `hide_sums` (omite las sumas que el informe calcula por sí mismo, los precios de la
+  lista de materiales por moneda; si no, un formulario las incluye en su fila de total en
+  lugar de las filas de suma propias del informe), `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
   congeladas los mantienen en `totals`, `shade_rows` y `align` de su tabla.
 
 Comandos: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
