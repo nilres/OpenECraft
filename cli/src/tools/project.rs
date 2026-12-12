@@ -447,7 +447,8 @@ fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut calls = Vec::new();
     for (i, step) in steps.iter().enumerate() {
         let name = step.get("tool").and_then(Value::as_str).unwrap_or_default();
-        let entry = super::lookup(s, name).filter(|e| name != "batch" && e.needs_project()).ok_or_else(|| tr_fmt!("Step {} of the batch: {} is no tool on the open project", i + 1, name))?;
+        // Undo and redo would take back steps before the batch; a server or an external plugin is no step of the project.
+        let entry = super::lookup(s, name).filter(|e| !["batch", "undo", "redo"].contains(&name) && e.needs_project() && !e.open_world(s)).ok_or_else(|| tr_fmt!("Step {} of the batch: {} is no tool on the open project", i + 1, name))?;
         let Some(args) = step.get("args").map_or(Some(serde_json::Map::new()), |v| v.as_object().cloned()) else {
             return Err(tr_fmt!("Step {} of the batch: args must be a JSON object", i + 1));
         };
@@ -456,9 +457,11 @@ fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
     if !s.start_batch() {
         return Err(tr("A batch cannot run inside another").to_string());
     }
-    let undo_steps = s.undo_steps();
     let mut results = Vec::new();
+    // The batch has its undo step: every later one joins it, so that a full undo list drops none of it.
+    let mut stepped = false;
     for (i, (entry, args)) in calls.into_iter().enumerate() {
+        let (state, steps) = (s.state(), s.undo_steps());
         match super::call(s, entry.clone(), &args) {
             Ok(v) => results.push(v),
             Err(e) => {
@@ -467,9 +470,17 @@ fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
                 return Err(tr_fmt!("Step {} of the batch ({}) failed: {}", i + 1, entry.name(), e));
             }
         }
-        s.join_batch(undo_steps);
+        if s.state() != state {
+            // shortcut: on a full undo list a tool that made two steps counts as one, its first stays apart; tools in a
+            // batch make one step each (report blocks follow at the end).
+            let made = s.undo_steps().saturating_sub(steps).max(1);
+            for _ in 0..made - 1 + usize::from(stepped) {
+                s.join_last();
+            }
+            stepped = true;
+        }
     }
-    s.end_batch(undo_steps);
+    s.end_batch(stepped);
     Ok(json!({ "steps": results.len(), "results": results }))
 }
 

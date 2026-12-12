@@ -664,14 +664,9 @@ impl Session {
         !std::mem::replace(&mut self.batch, true)
     }
 
-    /// The undo steps the batch made from `steps` on (the number of undo steps when it started, see
-    /// [`Session::undo_steps`]) become one, the newest. Called after every tool of the batch, so that the undo list never
-    /// holds more than one step of it.
-    pub fn join_batch(&mut self, steps: usize) {
-        let Some(h) = &mut self.history else { return };
-        // A full undo list dropped its oldest step for the batch's first.
-        let first = (steps + 1).min(openecraft_core::history::MAX_STEPS);
-        while h.undo_steps() > first {
+    /// Joins the newest undo step into the one before it ([`History::join_last`]).
+    pub fn join_last(&mut self) {
+        if let Some(h) = &mut self.history {
             h.join_last();
         }
     }
@@ -681,15 +676,15 @@ impl Session {
         self.batch = false;
     }
 
-    /// Ends a batch begun with `steps` undo steps: report blocks follow what it changed, in its step.
-    pub fn end_batch(&mut self, steps: usize) {
+    /// Ends a batch: report blocks follow what it changed, in its undo step when it made one (`stepped`).
+    pub fn end_batch(&mut self, stepped: bool) {
         self.batch = false;
         let before = self.state();
         if let Err(e) = self.follow_report_blocks() {
             self.warnings.push(e);
         }
-        if self.state() != before {
-            self.join_batch(steps);
+        if stepped && self.state() != before {
+            self.join_last();
         }
     }
 

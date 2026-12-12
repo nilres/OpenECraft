@@ -121,6 +121,14 @@ fn files_stay_in_the_root_folder() {
         assert!(r["content"][0]["text"].as_str().unwrap().contains("OPENECRAFT_MCP_ROOT"));
         assert!(!outside.exists());
     }
+    // The steps of a batch too.
+    let outside = std::env::temp_dir().join("oec-batch-elsewhere.oec");
+    let step = |path: &str| json!({ "steps": [{ "tool": "save_project", "args": { "path": path } }] });
+    let r = call_tool(&mut s, "batch", step(&outside.display().to_string()));
+    assert_eq!(r["isError"], true, "{r}");
+    assert!(!outside.exists());
+    assert_eq!(call_tool(&mut s, "batch", step("batch.oec"))["isError"], false);
+    assert!(root.join("batch.oec").exists(), "a relative path is in the root folder");
     let r = call_tool(&mut s, "new_project", json!({ "template": std::env::temp_dir().join("t.oec").display().to_string() }));
     assert_eq!(r["isError"], true);
     let _ = std::fs::remove_dir_all(&root);

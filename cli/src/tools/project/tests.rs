@@ -531,13 +531,29 @@ fn a_batch_that_fails_changes_nothing() {
     assert!(e.contains("Step 3"), "{e}");
     assert!(s.project().unwrap() == &before);
     assert_eq!(s.undo_steps(), steps);
-    for steps in [json!([{ "tool": "batch", "args": { "steps": [] } }]), json!([{ "tool": "nope" }]), json!([{ "tool": "new_project" }]), json!([{ "tool": "add_text", "args": 1 }])] {
+    for steps in [json!([{ "tool": "batch", "args": { "steps": [] } }]), json!([{ "tool": "undo" }]), json!([{ "tool": "parts_search", "args": {} }]), json!([{ "tool": "nope" }]), json!([{ "tool": "new_project" }]), json!([{ "tool": "add_text", "args": 1 }])] {
         assert!(run(&mut s, "batch", json!({ "steps": steps })).is_err(), "{steps}");
     }
     assert!(s.project().unwrap() == &before);
     // Afterwards a tool works on its own again.
     run(&mut s, "add_text", ok["args"].clone()).unwrap();
     assert_eq!(s.undo_steps(), steps + 1);
+}
+
+#[test]
+fn a_batch_on_a_full_undo_list_is_still_one_step() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let page = schematic(&s);
+    let text = |i: usize| json!({ "tool": "add_text", "args": { "page": page, "x": 10, "y": 10 + i % 100, "text": format!("T{i}") } });
+    for i in 0..205 {
+        run(&mut s, "add_text", text(i)["args"].clone()).unwrap();
+    }
+    let before = s.project().unwrap().clone();
+    assert_eq!(s.undo_steps(), openecraft_core::history::MAX_STEPS, "the undo list is full");
+    run(&mut s, "batch", json!({ "steps": (0..10).map(text).collect::<Vec<_>>() })).unwrap();
+    run(&mut s, "undo", json!({})).unwrap();
+    assert!(s.project().unwrap() == &before, "one undo takes the whole batch back");
 }
 
 /// The name of the first schematic page of the open project.
