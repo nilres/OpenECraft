@@ -43,8 +43,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	建物に接地極を追加します。最下階の基礎スラブ内に外壁に沿って網目状に敷設する基礎接地極、壁の周囲の土中の環状接地極、または接地棒です。その材料は部品表に入ります
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	エンクロージャーを追加します: システムのいずれかのサイズ (またはカスタムサイズ)、またはエンクロージャー部品から
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	2 つのボンディング点 (主接地端子、エンクロージャー、導電性の輪郭、金属製支持材) の間に等電位ボンディング導体を追加します
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	プロジェクトの表題欄に画像（例: 会社のロゴ）を追加します。ファイルがない場合はプロジェクトのロゴを表示します
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	非常用照明のため、部屋のレベルに避難経路を追加します: 部屋と扉を通り、始点から出口までの中心線です。calculate_emergency_lighting が非常時の光を返します
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	プロジェクトの表題欄に画像（例: 会社のロゴ）を追加します。ファイルがない場合はプロジェクトのロゴを表示します
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	部屋があり、まだページがないレベルごとに設置図ページを追加します。ページは部屋から作図され、ページ上でドラッグしたものはレイアウト空間で移動します
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	プロジェクトのラベリングスキームを追加、変更、または削除するか、マーキングのエクスポートに使用するスキームを選択します
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	プロジェクトの機械を追加または変更 (同じ ID の組み込み機械は置き換えられます)、または削除します
@@ -185,6 +185,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	単線結線図と回路図の間で、一方が空の機能テキストをコピーします
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	アイテムをデバイスのデータ（部品、ケーブル、端子台、PLC カード）とともに一定の間隔で複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	要素をその上に取り付けられた要素と一緒に面上の x / y へコピーします (別のエンクロージャーにも可)。デバイスは除外されます (デバイスは一度だけ配置されます)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	システム辞書の翻訳を、ターゲット言語で不足している行についてプロジェクト辞書にコピーします
 Copper bar cutting list	銅バー切断リスト
 Core designation	心線の名称
 Core designation to put it before; without it: at the end	その前に置く心線の名称。省略時: 末尾
@@ -591,6 +592,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	マーキングプログラム用のラベリングスキーム (組み込みおよびプロジェクト) と選択中のスキームを一覧表示します
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは、項目が名前を持つ場合は名前の変更を含め、項目が変更されるたびに変わります
+Lists the lines of the project texts without a translation, for each target language, with the places they are used	プロジェクトテキストのうち翻訳のない行を、ターゲット言語ごとに使用箇所とともに一覧表示します
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	ライブラリ項目の番号体系を一覧表示します: 種類、セグメント、ツリーのレベル
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
@@ -987,9 +989,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	他の工種の図面を DXF テキストで渡し、ページまたはレベルの下に参照図面として置きます（ツール add_reference_drawing は DXF または DWG ファイルから読み込みます）
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	照明計算のため部屋に家具を置きます: 光を遮り反射する箱(机、棚、間仕切り、機械)で、別の指定がなければその種類の大きさになります。list_lighting が部屋の家具を返します
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	保護機器用のコンセント、スイッチ、照明、ヒーター素子、ジャンクションボックスまたは機器接続ボックスを設備の一点で部屋に配置し（天井灯はその天井に、その他は取付高さで最も近い壁に。部屋の外では最も近い壁の外側に）、回路図にも追加します：回路の設備ページに新しい機器を作り、前の機器または指定した機器からケーブルを引きます。保護機器なしでは部屋にのみ配置します（情報・アンテナコンセント、煙感知器）
-Quantity (default 1)	数量 (既定値 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	部屋に観測者を置きます: ある場所で、目の高さと視線の向きを持ち、照明器具のグレア(UGR)が評価される人。観測者のいない部屋は、部屋の両軸方向を向くグリッド上の想定した席で評価されます
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	求められた照度に達する部品の最小の規則的な照明器具フィールド(estimate_luminaires 参照)を、そこにある照明器具の代わりに部屋の天井に置きます。フィールドと置かれた項目を返します
+Quantity (default 1)	数量 (既定値 1)
 Quantity per end (default 1)	端ごとの数量 (既定 1)
 R/X ratio of the supply impedance	電源インピーダンスの R/X 比
 Rack number	ラック番号
@@ -1331,6 +1333,7 @@ The two arms of a corner, vertical and horizontal, e.g. down left (default: from
 The value must be a number	値は数値である必要があります
 The value of {} must be a text, a number or true/false	{} の値はテキスト、数値、または true/false である必要があります
 The value; empty removes the project's value	値。空にするとプロジェクトの値を削除します
+The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	値はソース言語のテキストです：辞書が翻訳し、missing_words が一覧表示します（テキストプロパティのみ。省略すると再定義でフラグが保持されます）
 The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でなければなりません
 The wire has no length	接続に長さがありません
 The wire that jumps: vertical or horizontal	ジャンプする配線: vertical または horizontal
@@ -1553,6 +1556,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} and {} are needed together	{} と {} は同時に指定する必要があります
 {} cannot be bayed to itself	{} は自分自身に連結できません
 {} cannot be mounted on the {}	{} は {} に取り付けできません
+{} cannot be translated: only the values of text properties can	{} は翻訳できません：翻訳できるのはテキストプロパティの値だけです
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} は領域の値を受け取れません: 受け取れるのは、書式がなくオブジェクトごとの値を許すデバイス、機能、端子、PLC 接続点のプロパティだけです
 {} exists already: pass merge to make both one identifier	{} は既に存在します: 両方を 1 つの識別子にまとめるには merge を指定してください
 {} has no enclosure bayed to its right side	{} の右側に連結されたエンクロージャーはありません

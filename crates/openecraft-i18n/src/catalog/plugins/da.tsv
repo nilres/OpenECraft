@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Tilføjer en jordelektrode til en bygning: en fundamentjord i bundpladen på det laveste niveau langs ydervæggene i masker, en ringjord i jorden rundt om væggene eller et jordspyd; materialet kommer i styklisten
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Tilføjer en kapsling: fra et system i en af dets størrelser (eller en brugerdefineret størrelse) eller fra en kapslingsartikel
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Tilføjer en udligningsleder mellem to udligningspunkter (hovedjordskinne, kapslinger, ledende omrids, metalliske kabelbærere)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Føjer et billede (f.eks. firmalogoet) til et tegningshoved i projektet; uden fil vises projektets logo
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Tilføjer en flugtvej til et rums niveau for nødbelysningen: dens midterlinje fra start til udgang, gennem rum og døre; calculate_emergency_lighting giver dens lys i nøddrift
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Føjer et billede (f.eks. firmalogoet) til et tegningshoved i projektet; uden fil vises projektets logo
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Tilføjer en installationsplanside for hver etage med rum, der endnu ikke har en; siderne tegnes ud fra rummene, og det, der trækkes på dem, flyttes i monteringsrummet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Tilføjer eller ændrer et mærkningsskema i projektet, fjerner det eller vælger det skema, der bruges til mærkningseksporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Tilføjer eller ændrer en maskine i projektet (en indbygget maskine med samme id erstattes) eller fjerner den
@@ -188,6 +188,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierer funktionstekster mellem enstregsdiagrammet og diagrammet, hvor den ene side er tom
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopierer elementer flere gange med en fast afstand med dataene for deres enheder (artikler, kabler, klemrækker, PLC-kort); enheder får nye betegnelser, klemmer nye numre
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierer elementer med de elementer, der er monteret på dem, til x / y på en flade, også i en anden kapsling; enheder udelades (en enhed placeres kun én gang)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Kopierer oversættelserne fra systemordbogen til projektets ordbog for de linjer, der mangler på et målsprog
 Copper bar cutting list	Tilskæringsliste for kobberskinner
 Core designation	Lederens betegnelse
 Core designation to put it before; without it: at the end	Betegnelse på lederen, den skal placeres foran; uden: til sidst
@@ -599,6 +600,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Viser mærkningsskemaerne til mærkningsprogrammer (indbyggede og projektets) og det valgte
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Viser bogstavkodeklasserne med deres symbolers bogstaver og deres kode i projektets skema
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Viser projektets bibliotekselementer med type, nøgle, ID og indholdshash; hashen ændres ved hver ændring af elementet, også ved omdøbning, hvor elementet indeholder sit navn
+Lists the lines of the project texts without a translation, for each target language, with the places they are used	Viser linjerne i projektteksterne uden oversættelse for hvert målsprog med de steder, hvor de bruges
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Viser skabenes monteringsplaner med deres flader, plader og afstandsbolte
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Viser nummereringsskemaerne for bibliotekselementerne: type, segmenter og træets niveauer
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
@@ -996,9 +998,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lægger en tegning fra et andet fag, angivet som DXF-tekst, under en side eller en etage som referencetegning (værktøjet add_reference_drawing læser den fra en DXF- eller DWG-fil)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Placerer et møbel i et rum til belysningsberegningen: en kasse, der skygger for lyset og reflekterer det (desk, shelf, partition, machine), med størrelsen for dets type, medmindre en anden angives; list_lighting viser et rums møbler
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Sætter en stikkontakt, en afbryder, en lampe, et varmelegeme, en samledåse eller en apparattilslutningsdåse til en beskyttelsesenhed i et rum ved et punkt i anlægget (en loftslampe i loftet der, alt andet på den nærmeste væg i dens monteringshøjde; uden for rummet på ydersiden af dens nærmeste væg) og i diagrammet: en ny enhed på gruppens installationsside med et kabel fra enheden før eller fra den angivne enhed; uden beskyttelsesenhed kun i rummet (data- og antennestik, røgalarmer)
-Quantity (default 1)	Antal (standard 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Placerer en observatør i et rum: en person, hvis blænding fra armaturerne vurderes (UGR), på et sted, med øjenhøjde og synsretning; et rum uden observatører vurderes på antagne siddepladser i et gitter, der ser langs rummets to akser
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Placerer det mindste regelmæssige felt af armaturer af en artikel, der når den krævede belysningsstyrke (se estimate_luminaires), på et rums loft i stedet for de armaturer, der hænger der; giver feltet og de placerede elementer
+Quantity (default 1)	Antal (standard 1)
 Quantity per end (default 1)	Antal pr. ende (standard 1)
 R/X ratio of the supply impedance	R/X-forhold for netimpedansen
 Rack number	Racknummer
@@ -1346,6 +1348,7 @@ The two arms of a corner, vertical and horizontal, e.g. down left (default: from
 The value must be a number	Værdien skal være et tal
 The value of {} must be a text, a number or true/false	Værdien af {} skal være en tekst, et tal eller true/false
 The value; empty removes the project's value	Værdien; tom fjerner projektets værdi
+The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Værdierne er tekster på kildesproget: ordbogen oversætter dem, og missing_words viser dem (kun tekstegenskaber; udeladt beholder en omdefinering markeringen)
 The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
 The wire has no length	Forbindelsen har ingen længde
 The wire that jumps: vertical or horizontal	Ledningen, der springer: vertical eller horizontal
@@ -1568,6 +1571,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} and {} are needed together	{} og {} skal angives sammen
 {} cannot be bayed to itself	{} kan ikke sammenbygges med sig selv
 {} cannot be mounted on the {}	{} kan ikke monteres på {}
+{} cannot be translated: only the values of text properties can	{} kan ikke oversættes: kun værdierne af tekstegenskaber kan
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} kan ikke få et områdes værdi: det kan kun egenskaber for enheder, funktioner, klemmer og PLC-tilslutningspunkter uden format, der tillader en værdi pr. objekt
 {} exists already: pass merge to make both one identifier	{} findes allerede: angiv merge for at samle begge til én betegnelse
 {} has no enclosure bayed to its right side	{} har ingen kapsling sammenbygget på sin højre side

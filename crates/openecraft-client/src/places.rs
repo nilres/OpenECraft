@@ -52,6 +52,43 @@ fn templates_dir_from(var: Option<PathBuf>, data: Option<PathBuf>) -> Option<Pat
     var.or_else(|| data.map(|d| d.join("templates")))
 }
 
+/// Environment variable naming the file of the system dictionary (a company's, shared).
+pub const DICTIONARY_VAR: &str = "OPENECRAFT_DICTIONARY";
+
+/// The file of the system dictionary shared by all projects (`openecraft_core::translation::Dictionary`, the CSV
+/// of `dictionary_to_csv`): [`DICTIONARY_VAR`], otherwise `dictionary.csv` in the data folder of the editor.
+pub fn dictionary_file() -> Option<PathBuf> {
+    env(DICTIONARY_VAR).or_else(|| data_dir("OpenECraft").map(|d| d.join("dictionary.csv")))
+}
+
+/// Reads the system dictionary from its file; none while the file is missing.
+pub fn read_system_dictionary() -> Result<openecraft_core::translation::Dictionary, String> {
+    dictionary_file().map_or(Ok(Default::default()), |path| read_dictionary(&path))
+}
+
+/// Reads a dictionary file (the CSV of `dictionary_to_csv`); none while the file is missing.
+pub fn read_dictionary(path: &Path) -> Result<openecraft_core::translation::Dictionary, String> {
+    match std::fs::read_to_string(path) {
+        Ok(text) => openecraft_core::translation::dictionary_from_csv(&text).map_err(|e| tr_fmt!("{}: {}", path.display(), e)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Default::default()),
+        Err(e) => Err(tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))),
+    }
+}
+
+/// Writes a dictionary file, with its folder.
+pub fn write_dictionary(path: &Path, dict: &openecraft_core::translation::Dictionary) -> Result<(), String> {
+    let failed = |e: std::io::Error| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e));
+    if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
+        std::fs::create_dir_all(dir).map_err(failed)?;
+    }
+    std::fs::write(path, openecraft_core::translation::dictionary_to_csv(dict, "source")).map_err(failed)
+}
+
+/// The file of the system dictionary, or an error that says how to name one.
+pub fn system_dictionary_file() -> Result<PathBuf, String> {
+    dictionary_file().ok_or_else(|| tr_fmt!("No file for the system dictionary: set {}", DICTIONARY_VAR))
+}
+
 /// The settings file of a level of this computer (`openecraft_core::settings`): the user's
 /// in the data folder, the workstation's in the local data folder, the company's named by
 /// [`settings::COMPANY_VAR`]; `None` for the other levels and without a folder.
@@ -67,7 +104,8 @@ pub fn settings_file(level: SettingLevel) -> Option<PathBuf> {
 /// Reads the settings files of this computer and puts their levels in place. A file of
 /// the user or the workstation that is missing gives no values; a missing company file, one
 /// that cannot be read, and values it holds that are no setting give a note each and are
-/// left out.
+/// left out. The system dictionary is put in place too ([`dictionary_file`]); one that cannot be
+/// read gives a note.
 pub fn install_settings() -> Vec<String> {
     let (mut levels, mut notes) = (Levels::default(), Vec::new());
     for level in SettingLevel::OUTER {
@@ -77,6 +115,10 @@ pub fn install_settings() -> Vec<String> {
         }
     }
     settings::install(levels);
+    match read_system_dictionary() {
+        Ok(dict) => openecraft_core::translation::install_system(dict),
+        Err(e) => notes.push(e),
+    }
     notes
 }
 
