@@ -26,6 +26,7 @@ A let line is a variable, not an element	let 行は変数であり、要素で�
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
+A pair the current passes through joins connection point {} to itself	電流が通過するペアが接続ポイント {} を同じ接続ポイントにつないでいます
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
@@ -131,6 +132,7 @@ Baying kit	連結キット
 Beacon, rotating	回転灯
 Belongs to	所属先
 Bends	曲げ
+Between section and page number: nothing or one character that is no letter, digit, blank or /	セクションとページ番号の間：なし、または英字、数字、空白、/ 以外の 1 文字
 Bimetal switch NC	バイメタルスイッチ b接点
 Bimetal switch NO	バイメタルスイッチ a接点
 Black box	ブラックボックス
@@ -295,6 +297,7 @@ Connection definition point on page {} is not on a wire	ページ {} の接続�
 Connection definitions	接続定義
 Connection list	接続リスト
 Connection point descriptions	接続ポイントの説明
+Connection point {} is in more than one pair the current passes through	接続ポイント {} は電流が通過する複数のペアにあります
 Connection point {} is not on the {} mm grid.	接続ポイント {} が {} mm グリッド上にありません。
 Connection point {} lies on another one.	接続ポイント {} が別の接続ポイントと重なっています。
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	ページ {} の接続シンボルがその接続をループ状に配線しています：接続のシンボルが機器に必要な数より多い電線を与えています
@@ -562,6 +565,11 @@ End sleeve	棒端子
 End treatment	端末処理
 Energy	エネルギー
 Energy limitation class	エネルギー制限クラス
+Energy meter	電力量計
+Energy meter (single-line)	電力量計 (単線)
+Energy meter 3-phase	三相電力量計
+Energy meter 3-phase, transformer-operated	三相電力量計、変流器形
+Energy meter, transformer-operated	電力量計、変流器形
 Engineered	設計済み
 Engineering unit	工学単位
 Entire project	プロジェクト全体
@@ -1692,6 +1700,8 @@ Shielded cable {} runs together with power conductors over {} mm	シールドケ
 Shock resistance	耐衝撃性
 Short circuit and disconnection	短絡と遮断
 Short circuit between potentials {}	電位 {} の間で短絡しています
+Short circuit between {} and {}	{} と {} の間が短絡しています
+Short circuit between {} and {} through {}	{} と {} の間が {} を経て短絡しています
 Shut-off valve	遮断弁
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	信号
@@ -1936,6 +1946,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	ページ {} は {} に属します
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手で描いたページとそのデバイス。レポートページ、穴あけパターン、モデルビューなし
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
+The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
 The plot boundary crosses itself	敷地境界が自己交差しています
@@ -2066,6 +2077,7 @@ Twin ferrule {} mm² {}	ツインフェルール {} mm² {}
 Twin ferrules	ツインフェルール
 Two connection points are named {}.	2 つの接続ポイントの名前が {} です。
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
+Two pages would get the same name	2 つのページが同じ名前になります
 Two-way switch (installation)	3 路スイッチ (屋内配線)
 Type designation (%)	タイプ指定 (%)
 Type numbers	型番
@@ -2087,7 +2099,6 @@ Unknown function {} in the formula	数式に不明な関数 {} があります
 Unknown job {}	不明なジョブ {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown macro	不明なマクロ
-Unknown macro box	不明なマクロボックス
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown object: {}	不明なオブジェクト: {}
 Unknown revision	不明なリビジョン
@@ -2188,6 +2199,7 @@ Within a suite, wall mounted, roof covered	列盤の中間、壁掛け型、天�
 Word document	Word 文書
 Working line	作動ライン
 Workstation	ワークステーション
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	電流が通過する接続ポイントの各ペアは 1:2 の形式で、ペアはスペースで区切って入力してください
 Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年
@@ -2196,6 +2208,7 @@ Zener diode	ツェナーダイオード
 above	上
 accepted	受理
 added	追加
+auto: {} (cable {})	自動: {} (ケーブル {})
 auto: {} (potential {})	自動: {} (電位 {})
 auto: {} (project default)	自動: {} (プロジェクトの既定値)
 back-up {}	バックアップ {}
@@ -2356,6 +2369,8 @@ yellow	黄
 {} is placed at the missing node {}	{} は存在しないノード {} に配置されています
 {} is planned twice ({} and {})	{} が二重に計画されています ({} と {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)
+{} is short-circuited	{} が短絡しています
+{} is short-circuited through {}	{} が {} を経て短絡しています
 {} is used already	{} は既に使用されています
 {} is used before it is defined	{} は定義される前に使用されています
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} は構造を保持します: 主機能が異なる構造ボックスまたは領域にあります ({})
@@ -2524,6 +2539,7 @@ yellow	黄
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 電流が通過するペアが機能定義の接続ポイントに合わないため、計算はそこで止まります
 {}: the station has no port {}	{}: ステーションにポート {} がありません
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：PVアレイ {} のストリングは {} 枚のモジュールを接続していますが、アレイには {} 枚です
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) は {} の加工範囲より大きいです

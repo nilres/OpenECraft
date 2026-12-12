@@ -499,6 +499,7 @@ Page {} of {}	{} / {} ページ
 Page {}: {}	ページ {}: {}
 Pages	ページ
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	ページ: 名前と範囲 (例: 1-3, 5) (既定: すべてのページ)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	電流が通過する接続ポイントのペア。例: 1:2 3:4 5:6 N:N' (直接接続の電力量計)。空欄: なし
 Panel layout	盤レイアウト
 Parameter {} has the wrong type	パラメーター {} の型が正しくありません
 Part	部品
@@ -795,6 +796,7 @@ Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
 Unknown language: {}	不明な言語: {}
+Unknown macro box	不明なマクロボックス
 Unknown node: {}	不明なノード: {}
 Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}

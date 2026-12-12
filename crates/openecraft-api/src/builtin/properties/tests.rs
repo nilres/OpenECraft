@@ -221,8 +221,49 @@ fn function_definitions_are_defined_and_assigned() {
     .unwrap();
     assert_eq!(d["defaults"]["device.rated_power"], "7.5");
     assert_eq!(d["letter"], "M");
+    let e = run(&mut s, "define_function", json!({ "key": "user.pump_motor", "through": "1:2" })).unwrap_err();
+    assert!(e.contains("Only meters"), "{e}");
     assert!(run(&mut s, "define_function", json!({ "key": "user.x", "scheme": "Nope" })).is_err());
     assert!(run(&mut s, "define_function", json!({ "key": "user.x", "defaults": { "device.ip": "IP99" } })).is_err());
+    let m = run(&mut s, "define_function", json!({ "key": "user.meter", "from": "fn.energy_meter", "through": "1:2, 3:4;N:N'" })).unwrap();
+    assert_eq!(m["through"], "1:2 3:4 N:N'");
+    assert!(run(&mut s, "define_function", json!({ "key": "user.meter", "through": "1:2:3" })).is_err());
+    // Another symbol without pairs passed: those of its built-in definition it has, stored as its own.
+    let sl = run(&mut s, "define_function", json!({ "key": "user.sl", "from": "fn.energy_meter", "symbol": "sl_meter" })).unwrap();
+    assert_eq!((sl["through"].as_str(), sl["through_inherited"].as_bool()), (Some(""), Some(false)), "{sl}");
+    let wh = run(&mut s, "define_function", json!({ "key": "user.wh", "from": "fn.energy_meter", "symbol": "wh_meter" })).unwrap();
+    assert_eq!((wh["through"].as_str(), wh["through_inherited"].as_bool()), (Some("1:2"), Some(false)), "{wh}");
+    let wh = run(&mut s, "define_function", json!({ "key": "user.wh_generic", "name": "Watt-hour meter", "symbol": "wh_meter" })).unwrap();
+    assert_eq!((wh["through"].as_str(), wh["through_inherited"].as_bool()), (Some("1:2"), Some(true)), "{wh}");
+    let ct = run(&mut s, "define_function", json!({ "key": "user.ct", "from": "fn.energy_meter", "symbol": "kwh3_ct" })).unwrap();
+    assert_eq!((ct["through"].as_str(), ct["through_inherited"].as_bool()), (Some(""), Some(false)), "{ct}");
+    assert!(run(&mut s, "define_function", json!({ "key": "user.ct", "through": "1:2" })).is_err(), "kwh3_ct has no 1 and 2");
+    // A new definition without a base inherits those of the symbol it is placed on.
+    let fresh = run(&mut s, "define_function", json!({ "key": "user.fresh", "name": "Fresh" })).unwrap();
+    assert_eq!((fresh["through"].as_str(), fresh["through_inherited"].as_bool()), (Some(""), Some(true)), "{fresh}");
+    // Pairs of a project definition stay with another symbol: none too, refused where they no longer fit.
+    run(&mut s, "define_function", json!({ "key": "user.none", "from": "fn.energy_meter", "through": "" })).unwrap();
+    let none = run(&mut s, "define_function", json!({ "key": "user.none", "symbol": "kwh3_ct" })).unwrap();
+    assert_eq!((none["through"].as_str(), none["through_inherited"].as_bool()), (Some(""), Some(false)), "{none}");
+    // Pairs that stop fitting another symbol or other connection points are dropped; pairs
+    // given that do not fit are refused.
+    let moved = run(&mut s, "define_function", json!({ "key": "user.moved", "from": "user.meter", "symbol": "kwh3_ct" })).unwrap();
+    assert_eq!(moved["through"], "", "{moved}");
+    let e = run(&mut s, "define_function", json!({ "key": "user.moved", "symbol": "kwh3", "through": "1:9" })).unwrap_err();
+    assert!(e.contains("passes through") && e.contains("connection point 9"), "{e}");
+    let em = run(&mut s, "define_function", json!({ "key": "user.em", "from": "fn.energy_meter", "pins": "L1 L1' N N'" })).unwrap();
+    assert_eq!(em["through"], "", "{em}");
+    let prj = s.project_mut().unwrap();
+    let mut lamp = openecraft_core::symlib::from_def(&prj.symbol("lamp").unwrap(), &prj.symbols);
+    lamp.key = "user:my_meter".into();
+    prj.symbols.push(lamp);
+    let em = run(&mut s, "define_function", json!({ "key": "user.em2", "from": "fn.energy_meter", "symbol": "user:my_meter" })).unwrap();
+    assert_eq!(em["through"], "", "{em}");
+    // Pairs stored before that no longer fit stay through other edits and a copy.
+    s.project_mut().unwrap().property_db.functions.iter_mut().find(|d| d.key == "user.meter").unwrap().pins = "L1 L1' N N'".into();
+    run(&mut s, "define_function", json!({ "key": "user.meter", "description": "x" })).unwrap();
+    let copy = run(&mut s, "define_function", json!({ "key": "user.meter_copy", "from": "user.meter" })).unwrap();
+    assert_eq!(copy["through"], "1:2 3:4 N:N'");
 
     let a = run(&mut s, "assign_function_definition", json!({ "id": id, "function": "user.pump_motor" })).unwrap();
     assert_eq!((a["function"].as_str(), a["scheme"].as_str()), (Some("user.pump_motor"), Some("Motor data")));

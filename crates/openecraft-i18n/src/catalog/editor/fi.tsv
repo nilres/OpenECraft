@@ -299,6 +299,7 @@ Bend radius cables	Taivutussäde kaapelit
 Bend radius in drag chains	Taivutussäde kaapelinvetoketjuissa
 Bend radius tubes	Taivutussäde putket
 Bend radius wires	Taivutussäde johdot
+Between section and page number	Osion ja sivunumeron välissä
 Block {}	Lohko {}
 Blocked	Jumissa
 Bonding conductor	Potentiaalintasausjohdin
@@ -619,6 +620,7 @@ Crossed wires	Ristityt johdot
 Ctrl + click on the text opens it as well	Ctrl + napsautus tekstiin avaa sen myös
 Ctrl+A	Ctrl+A
 Current at maximum power	Virta maksimiteholla
+Current passes through	Virta kulkee läpi
 Current-carrying capacity: {} × IEC 60204-1, table 6	Virrankestoisuus: {} × IEC 60204-1, taulukko 6
 Current: {} A	Virta: {} A
 Customer rule sets	Asiakkaiden sääntökokoelmat
@@ -1004,6 +1006,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Osille, joilla ei ole arvoa Stock length; pidemmät profiilit on jatkettava
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Osille, joilla ei ole lämpötilatietoja (Max temperature, Operating temperature); 0: ei tarkisteta
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Tuontiin EPLANin osien hallintaan (P_ARTICLE_*-attribuutit, tekstit kielellä en_US)
+For the pages of all sections: . gives C.1, nothing C1	Kaikkien osioiden sivuille: . antaa C.1, tyhjä antaa C1
 Form	Muoto
 Format of cross references, structure of the target page, interruption points, contact images	Ristiviittausten muoto, kohdesivun rakenne, katkoskohdat, kosketinkuviot
 Format…	Muoto…
@@ -2355,6 +2358,7 @@ Second page below	Toinen sivu alle
 Second page in new window	Toinen sivu uuteen ikkunaan
 Second page on the right	Toinen sivu oikealle
 Seconds from a change to its automatic save (10 to 600)	Sekunnit muutoksesta sen automaattiseen tallennukseen (10–600)
+Section of its first page	Ensimmäisen sivun osio
 Section properties	Osion ominaisuudet
 Section properties…	Osion ominaisuudet…
 Section {} is now section {}	Osio {} on nyt osio {}
@@ -2730,6 +2734,7 @@ The name is empty or used by another report block	Nimi on tyhjä tai toinen rapo
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Nimessä palvelimella saa olla kirjaimia, numeroita, välilyöntejä, - _ . (enintään 64 merkkiä).
 The name {} is used twice: rename one of them	Nimi {} on käytössä kahdesti: nimeä toinen uudelleen
 The names of its pages follow	Sen sivujen nimet muuttuvat mukana
+The names of the pages follow	Sivujen nimet muuttuvat mukana
 The new features of every version of OpenECraft, one page per version	OpenECraftin kunkin version uudet ominaisuudet, yksi sivu versiota kohti
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Seuraava napsautus tai kirjoitettu piste on tämän sivun peruspiste: tilarivi näyttää koordinaatit siitä ja kirjoitetut x y alkavat siitä; !x y antaa sivun pisteen
 The object has changed in the meantime	Kohde on muuttunut sillä välin
@@ -3136,6 +3141,7 @@ inherited	peritty
 inherited from region {}	peritty alueelta {}
 inherited from structure box {}	peritty rakennelaatikosta {}
 inherited from the page	peritty sivulta
+inherited from the symbol	peritty symbolista
 inherited: {}	peritty: {}
 kW	kW
 known	tunnettu

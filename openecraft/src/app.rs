@@ -1164,7 +1164,7 @@ impl App {
 
     /// An empty project with the user's defaults for new projects.
     fn new_project(&self) -> Project {
-        let mut prj = Project::new_default();
+        let mut prj = Project::new_with_id();
         prj.xref.page = self.shell.xref_page;
         prj
     }

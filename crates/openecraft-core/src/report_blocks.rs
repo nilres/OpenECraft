@@ -8,6 +8,7 @@ use crate::forms::{self, ReportForm};
 use crate::model::*;
 use crate::table::Table;
 use crate::analysis::Analysis;
+use crate::sections;
 use std::collections::VecDeque;
 pub use crate::model::report_blocks::{LineupBox, PageTable, ReportBlock, ReportPart};
 
@@ -566,11 +567,22 @@ fn take_pages(prj: &mut Project, mine: impl Fn(&Page) -> bool) -> Result<(usize,
     Ok((at, names))
 }
 
+/// The groups of the report of a block in the order of its rows (none: the report is
+/// not there).
+fn block_groups(prj: &Project, an: &Analysis, b: &ReportBlock) -> Vec<String> {
+    let Some(table) = an.report(prj, b.kind) else { return Vec::new() };
+    let form = forms::report_form(prj, b.kind, &b.scheme);
+    let table = scheme_table(&table, form);
+    groups(&table, group_column(&table, form))
+}
+
 /// Generates the pages of a report block: the pages it generated before stay where they
-/// are (also after the user moved them, e.g. into another section) with their names and
-/// views, pages no longer needed go, new ones come after the page before them in the
-/// block (of the same group first), with the view of a page of their group. Returns the
-/// number of pages.
+/// are in their section (also after the user moved them) with their names and views,
+/// pages no longer needed go, new ones come after the page before them in the block (of
+/// the same group first), with the view of a page of their group. The pages of a block
+/// are kept in one section: the block's [`ReportBlock::section`], else the section of
+/// its first page (a first page moved into another section takes the others with it).
+/// Returns the number of pages.
 pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize, String> {
     let b = prj.report_blocks.get(block).cloned().ok_or_else(|| tr_fmt!("No report block {}", block + 1))?;
     let mine = |p: &Page| p.report.as_ref().is_some_and(|r| r.frozen.is_none() && r.block == b.name);
@@ -589,25 +601,37 @@ pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize,
         Some(g) if !g.is_empty() => format!("{title} {g}"),
         _ => title.clone(),
     };
-    // Pages no longer wanted take the place of the wanted ones that have none (in order,
-    // keeping their names and places); the rest go.
     let key_of = |p: &Page| p.report.as_ref().map(|r| (r.group.clone(), r.first));
+    // The order of the pages in the block: by the groups of the report, then by row.
+    let order = if prj.pages.iter().any(mine) { block_groups(prj, an, &b) } else { Vec::new() };
+    let rank = |p: &Page| key_of(p).map(|(g, first)| (g.map_or(0, |g| order.iter().position(|o| *o == g).unwrap_or(order.len())), first));
+    let first_page = (0..prj.pages.len()).filter(|&i| mine(&prj.pages[i])).min_by_key(|&i| (rank(&prj.pages[i]), i));
+    let section = match sections::get(prj, b.section) {
+        Some(s) => Some(s.id),
+        None => first_page.map(|i| sections::of_page(prj, i)),
+    };
+    // Pages no longer wanted take the place of the wanted ones that have none (in the
+    // order of the block, those in its section first, keeping their names and places);
+    // the rest go.
     let have: Vec<(Option<String>, usize)> = prj.pages.iter().filter(|p| mine(p)).filter_map(key_of).collect();
     let mut missing = want.iter().filter(|w| !have.contains(w));
+    let mut spare: Vec<usize> = (0..prj.pages.len()).filter(|&i| mine(&prj.pages[i]) && !key_of(&prj.pages[i]).is_some_and(|k| want.contains(&k))).collect();
+    spare.sort_by_key(|&i| (section.is_some_and(|s| sections::of_page(prj, i) != s), rank(&prj.pages[i]), i));
     let mut gone = Vec::new();
-    for (i, p) in prj.pages.iter_mut().enumerate() {
-        if !mine(p) || key_of(p).is_some_and(|k| want.contains(&k)) {
-            continue;
-        }
-        match (missing.next(), p.report.as_mut()) {
-            (Some((group, first)), Some(r)) => {
-                r.group = group.clone();
-                r.first = *first;
+    for i in spare {
+        match missing.next() {
+            Some((group, first)) => {
+                let p = &mut prj.pages[i];
+                if let Some(r) = p.report.as_mut() {
+                    r.group = group.clone();
+                    r.first = *first;
+                }
                 p.description = describe(group);
             }
-            _ => gone.push(i),
+            None => gone.push(i),
         }
     }
+    gone.sort_unstable();
     for i in gone.into_iter().rev() {
         prj.pages.remove(i);
     }
@@ -616,13 +640,24 @@ pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize,
         if find(prj, key).is_some() {
             continue;
         }
-        // After the page before it in the block, else where the block's pages were.
-        let at = want[..k].iter().rev().find_map(|w| find(prj, w)).map(|i| i + 1).unwrap_or(at_first.min(prj.pages.len()));
+        // After the page before it in the block, else where the block's pages were (at the
+        // end of the block's section when that is elsewhere).
+        let before = want[..k].iter().rev().find_map(|w| find(prj, w));
+        let at = match (before, section) {
+            (Some(i), _) => i + 1,
+            (None, Some(s)) if sections::section_at(prj, at_first.min(prj.pages.len())) != s => {
+                (0..prj.pages.len()).rev().find(|&i| sections::of_page(prj, i) == s).map_or(at_first.min(prj.pages.len()), |i| i + 1)
+            }
+            _ => at_first.min(prj.pages.len()),
+        };
         let view = prj.pages.iter().filter(|p| mine(p)).filter_map(|p| p.report.as_ref()).find(|r| r.group == key.0).map(|r| r.view.clone()).unwrap_or_else(|| b.view.clone());
         // A page after the first of the block is named after it: S3, S3.1, S3.2 …
         let name = match want[..k].iter().find_map(|w| find(prj, w)).map(|i| prj.pages[i].name.clone()) {
             Some(base) => (k..).map(|n| format!("{base}.{n}")).find(|n| !prj.pages.iter().any(|p| &p.name == n)).unwrap_or(base),
-            None => crate::ops::next_page_name(prj, at),
+            None => match section {
+                Some(s) => sections::next_page_name(prj, s),
+                None => crate::ops::next_page_name(prj, at),
+            },
         };
         let description = describe(&key.0);
         let id = prj.new_id();
@@ -630,7 +665,20 @@ pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize,
         page.function = b.function.clone();
         page.location = b.location.clone();
         page.report = Some(ReportPart { block: b.name.clone(), scheme: b.scheme.clone(), group: key.0.clone(), first: key.1, view, groups: if b.per_group { String::new() } else { b.groups.clone() }, ..Default::default() });
-        crate::ops::insert_page(prj, at, page);
+        let i = crate::ops::insert_page(prj, at, page);
+        // The first page of the block in a section that has no pages yet.
+        if let Some(s) = section.filter(|&s| before.is_none() && sections::of_page(prj, i) != s) {
+            prj.pages[i].section = s;
+            sections::sort_pages(prj);
+        }
+    }
+    // Pages of the block in another section join it, after the page before them.
+    if let Some(s) = section {
+        for (k, key) in want.iter().enumerate() {
+            let Some(i) = find(prj, key).filter(|&i| sections::of_page(prj, i) != s) else { continue };
+            let before = want[..k].iter().rev().find_map(|w| find(prj, w)).filter(|&j| sections::of_page(prj, j) == s).map(|j| j + 1);
+            sections::move_page_to(prj, i, s, before).map_err(|e| tr(e).to_string())?;
+        }
     }
     // The kept pages take the block's scheme and groups.
     for r in prj.pages.iter_mut().filter_map(|p| p.report.as_mut()).filter(|r| r.frozen.is_none() && r.block == b.name) {
@@ -726,6 +774,7 @@ pub fn continue_page(prj: &mut Project, an: &Analysis, page_i: usize, per_group:
         groups,
         function: pg.function.clone(),
         location: pg.location.clone(),
+        section: 0,
         view: part.view.clone(),
         auto: true,
     };

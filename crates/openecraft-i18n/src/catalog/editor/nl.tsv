@@ -299,6 +299,7 @@ Bend radius cables	Buigradius kabels
 Bend radius in drag chains	Buigradius in sleepkettingen
 Bend radius tubes	Buigradius slangen
 Bend radius wires	Buigradius draden
+Between section and page number	Tussen sectie en paginanummer
 Block {}	Blok {}
 Blocked	Geblokkeerd
 Bonding conductor	Vereffeningsleider
@@ -610,6 +611,7 @@ Crossed wires	Gekruiste draden
 Ctrl + click on the text opens it as well	Ctrl + klik op de tekst opent deze ook
 Ctrl+A	Ctrl+A
 Current at maximum power	Stroom bij maximaal vermogen
+Current passes through	Stroom loopt door
 Current-carrying capacity: {} × IEC 60204-1, table 6	Stroombelastbaarheid: {} × IEC 60204-1, tabel 6
 Current: {} A	Stroom: {} A
 Customer rule sets	Klantspecifieke regelsets
@@ -993,6 +995,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Voor artikelen zonder Stock length; langere profielen moeten worden samengevoegd
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Voor artikelen zonder temperatuurgegevens (Max temperature, Operating temperature); 0: niet gecontroleerd
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Voor de import in het EPLAN-artikelbeheer (P_ARTICLE_*-attributen, teksten in en_US)
+For the pages of all sections: . gives C.1, nothing C1	Voor de pagina's van alle secties: . geeft C.1, niets geeft C1
 Form	Vorm
 Format of cross references, structure of the target page, interruption points, contact images	Indeling van kruisverwijzingen, structuur van de doelpagina, onderbrekingspunten, contactspiegels
 Format…	Indeling…
@@ -2331,6 +2334,7 @@ Second page below	Tweede pagina onder
 Second page in new window	Tweede pagina in nieuw venster
 Second page on the right	Tweede pagina rechts
 Seconds from a change to its automatic save (10 to 600)	Seconden van een wijziging tot de automatische opslag ervan (10 tot 600)
+Section of its first page	Sectie van de eerste pagina
 Section properties	Sectie-eigenschappen
 Section properties…	Sectie-eigenschappen…
 Section {} is now section {}	Sectie {} is nu sectie {}
@@ -2700,6 +2704,7 @@ The name is empty or used by another report block	De naam is leeg of wordt door 
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	De naam op de server bestaat uit letters, cijfers, spaties, - _ . (maximaal 64 tekens).
 The name {} is used twice: rename one of them	De naam {} wordt twee keer gebruikt: hernoem een van beide
 The names of its pages follow	De namen van de pagina's veranderen mee
+The names of the pages follow	De namen van de pagina's veranderen mee
 The new features of every version of OpenECraft, one page per version	De nieuwe functies van elke versie van OpenECraft, één pagina per versie
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	De volgende klik of het getypte punt wordt het basispunt van deze pagina: de statusbalk toont de coördinaten ten opzichte daarvan en getypte x y beginnen daar; !x y typt een punt van de pagina
 The object has changed in the meantime	Het object is intussen gewijzigd
@@ -3093,6 +3098,7 @@ inherited	geërfd
 inherited from region {}	geërfd van gebied {}
 inherited from structure box {}	geërfd van structuurkader {}
 inherited from the page	geërfd van de pagina
+inherited from the symbol	geërfd van het symbool
 inherited: {}	geërfd: {}
 kW	kW
 known	bekend

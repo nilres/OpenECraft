@@ -299,6 +299,7 @@ Bend radius cables	Böjradie kablar
 Bend radius in drag chains	Böjradie i släpkedjor
 Bend radius tubes	Böjradie slangar
 Bend radius wires	Böjradie ledningar
+Between section and page number	Mellan avsnitt och sidnummer
 Block {}	Block {}
 Blocked	Blockerad
 Bonding conductor	Potentialutjämningsledare
@@ -610,6 +611,7 @@ Crossed wires	Korsade ledningar
 Ctrl + click on the text opens it as well	Ctrl + klick på texten öppnar den också
 Ctrl+A	Ctrl+A
 Current at maximum power	Ström vid maximal effekt
+Current passes through	Ström går igenom
 Current-carrying capacity: {} × IEC 60204-1, table 6	Strömbelastningsförmåga: {} × IEC 60204-1, tabell 6
 Current: {} A	Ström: {} A
 Customer rule sets	Kundregelverk
@@ -993,6 +995,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	För artiklar utan Stock length; längre profiler måste skarvas
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	För artiklar utan temperaturdata (Max temperature, Operating temperature); 0: kontrolleras inte
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	För import i EPLAN-artikelhanteringen (P_ARTICLE_*-attribut, texter på en_US)
+For the pages of all sections: . gives C.1, nothing C1	För sidorna i alla avsnitt: . ger C.1, inget ger C1
 Form	Form
 Format of cross references, structure of the target page, interruption points, contact images	Format för korsreferenser, målsidans struktur, avbrottspunkter, kontaktavbildningar
 Format…	Format…
@@ -2331,6 +2334,7 @@ Second page below	Andra sida nedanför
 Second page in new window	Andra sida i nytt fönster
 Second page on the right	Andra sida till höger
 Seconds from a change to its automatic save (10 to 600)	Sekunder från en ändring till dess automatiska sparning (10 till 600)
+Section of its first page	Avsnittet för den första sidan
 Section properties	Avsnittsegenskaper
 Section properties…	Avsnittsegenskaper…
 Section {} is now section {}	Avsnitt {} är nu avsnitt {}
@@ -2700,6 +2704,7 @@ The name is empty or used by another report block	Namnet är tomt eller används
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Namnet på servern består av bokstäver, siffror, blanksteg, - _ . (högst 64 tecken).
 The name {} is used twice: rename one of them	Namnet {} används två gånger: byt namn på det ena
 The names of its pages follow	Namnen på dess sidor följer med
+The names of the pages follow	Sidornas namn följer med
 The new features of every version of OpenECraft, one page per version	De nya funktionerna i varje version av OpenECraft, en sida per version
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Nästa klick eller inskrivna punkt blir baspunkt för denna sida: statusfältet visar koordinaterna i förhållande till den och inskrivna x y utgår från den; !x y anger en punkt på sidan
 The object has changed in the meantime	Objektet har ändrats under tiden
@@ -3093,6 +3098,7 @@ inherited	ärvs
 inherited from region {}	ärvt från området {}
 inherited from structure box {}	ärvt från strukturrutan {}
 inherited from the page	ärvt från sidan
+inherited from the symbol	ärvs från symbolen
 inherited: {}	ärvs: {}
 kW	kW
 known	känd

@@ -299,6 +299,7 @@ Bend radius cables	Raio de curvatura dos cabos
 Bend radius in drag chains	Raio de curvatura em esteiras porta-cabos
 Bend radius tubes	Raio de curvatura dos tubos
 Bend radius wires	Raio de curvatura dos fios
+Between section and page number	Entre seção e número da página
 Block {}	Bloco {}
 Blocked	Bloqueado
 Bonding conductor	Condutor de equipotencialização
@@ -610,6 +611,7 @@ Crossed wires	Fios cruzados
 Ctrl + click on the text opens it as well	Ctrl + clique no texto também o abre
 Ctrl+A	Ctrl+A
 Current at maximum power	Corrente na potência máxima
+Current passes through	Corrente passante
 Current-carrying capacity: {} × IEC 60204-1, table 6	Capacidade de condução de corrente: {} × IEC 60204-1, tabela 6
 Current: {} A	Corrente: {} A
 Customer rule sets	Conjuntos de regras de clientes
@@ -993,6 +995,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Para peças sem Stock length; perfis mais longos precisam ser emendados
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Para peças sem dados de temperatura (Max temperature, Operating temperature); 0: não verificado
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Para a importação no gerenciamento de peças do EPLAN (atributos P_ARTICLE_*, textos em en_US)
+For the pages of all sections: . gives C.1, nothing C1	Para as páginas de todas as seções: . gera C.1, nada gera C1
 Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Formato das referências cruzadas, estrutura da página de destino, pontos de interrupção, espelhos de contatos
 Format…	Formato…
@@ -2331,6 +2334,7 @@ Second page below	Segunda página abaixo
 Second page in new window	Segunda página em nova janela
 Second page on the right	Segunda página à direita
 Seconds from a change to its automatic save (10 to 600)	Segundos entre uma alteração e o seu salvamento automático (10 a 600)
+Section of its first page	Seção da primeira página
 Section properties	Propriedades da seção
 Section properties…	Propriedades da seção…
 Section {} is now section {}	A seção {} agora é a seção {}
@@ -2700,6 +2704,7 @@ The name is empty or used by another report block	O nome está vazio ou é usado
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	O nome no servidor precisa de letras, dígitos, espaços, - _ . (até 64 caracteres).
 The name {} is used twice: rename one of them	O nome {} é usado duas vezes: renomeie um deles
 The names of its pages follow	Os nomes de suas páginas acompanham
+The names of the pages follow	Os nomes das páginas acompanham
 The new features of every version of OpenECraft, one page per version	Os novos recursos de cada versão do OpenECraft, uma página por versão
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	O próximo clique ou ponto digitado torna-se o ponto base desta página: a barra de status mostra as coordenadas relativas a ele e os x y digitados partem dele; !x y digita um ponto da página
 The object has changed in the meantime	O objeto foi alterado entretanto
@@ -3093,6 +3098,7 @@ inherited	herdado
 inherited from region {}	herdado da região {}
 inherited from structure box {}	herdado da caixa de estrutura {}
 inherited from the page	herdado da página
+inherited from the symbol	herdado do símbolo
 inherited: {}	herdado: {}
 kW	kW
 known	conhecida

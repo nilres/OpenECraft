@@ -296,6 +296,7 @@ Bend radius cables	케이블 굽힘 반경
 Bend radius in drag chains	케이블 체인 내 굽힘 반경
 Bend radius tubes	튜브 굽힘 반경
 Bend radius wires	전선 굽힘 반경
+Between section and page number	구역과 페이지 번호 사이
 Block {}	블록 {}
 Blocked	구속
 Bonding conductor	본딩 도체
@@ -601,6 +602,7 @@ Crossed wires	교차된 전선
 Ctrl + click on the text opens it as well	텍스트를 Ctrl + 클릭해도 열립니다
 Ctrl+A	Ctrl+A
 Current at maximum power	최대 전력 시 전류
+Current passes through	전류 통과
 Current-carrying capacity: {} × IEC 60204-1, table 6	허용 전류: {} × IEC 60204-1, 표 6
 Current: {} A	전류: {} A
 Customer rule sets	고객 규칙 세트
@@ -977,6 +979,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 부품 관리로 가져오기용(P_ARTICLE_* 특성, en_US 텍스트)
+For the pages of all sections: . gives C.1, nothing C1	모든 구역의 페이지에 적용: .은 C.1, 없음은 C1
 Form	형식
 Format of cross references, structure of the target page, interruption points, contact images	상호 참조 형식, 대상 페이지의 구조, 중단점, 접점 이미지
 Format…	형식…
@@ -2291,6 +2294,7 @@ Second page below	아래에 두 번째 페이지
 Second page in new window	새 창에 두 번째 페이지
 Second page on the right	오른쪽에 두 번째 페이지
 Seconds from a change to its automatic save (10 to 600)	변경부터 자동 저장까지의 초 (10 ~ 600)
+Section of its first page	첫 페이지의 구역
 Section properties	구역 속성
 Section properties…	구역 속성…
 Section {} is now section {}	구역 {}은(는) 이제 구역 {}입니다
@@ -2654,6 +2658,7 @@ The name is empty or used by another report block	이름이 비어 있거나 다
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	서버의 이름에는 문자, 숫자, 공백, - _ . 을 사용합니다(최대 64자).
 The name {} is used twice: rename one of them	{} 이름이 두 번 사용되었습니다. 하나의 이름을 변경하세요
 The names of its pages follow	페이지 이름도 함께 변경됩니다
+The names of the pages follow	페이지 이름도 함께 변경됩니다
 The new features of every version of OpenECraft, one page per version	OpenECraft 각 버전의 새 기능, 버전마다 한 페이지
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	다음 클릭이나 입력한 점이 이 페이지의 기준점이 됩니다: 상태 표시줄은 그 점에 대한 좌표를 표시하고 입력한 x y 는 그 점에서 시작합니다; !x y 는 페이지의 점을 입력합니다
 The object has changed in the meantime	그 사이에 개체가 변경되었습니다
@@ -3042,6 +3047,7 @@ inherited	상속됨
 inherited from region {}	영역 {}에서 상속됨
 inherited from structure box {}	구조 박스 {}에서 상속됨
 inherited from the page	페이지에서 상속됨
+inherited from the symbol	심볼에서 상속됨
 inherited: {}	상속됨: {}
 kW	kW
 known	알려짐
