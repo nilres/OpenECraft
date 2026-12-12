@@ -748,3 +748,24 @@ fn duplicated_pages_keep_the_links_of_their_reference_drawings() {
     assert!(r.unlinked.is_empty());
     assert_eq!(prj.pages[1].graphics().ref_drawings()[0].path, "plans/floor.dxf");
 }
+
+/// Fixed wire numbers the project uses already are not duplicated: they would name two
+/// potentials (as with pasted objects); into a project without them they stay.
+#[test]
+fn duplicated_pages_drop_the_fixed_wire_numbers_the_project_uses() {
+    let (mut prj, _) = across_pages();
+    let w = &mut prj.pages[0].wires[0];
+    (w.number, w.number_fixed) = ("W7".into(), true);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, pos: p(60.0, 40.0), number: "W7".into(), ..Default::default() });
+    let source = prj.clone();
+    duplicate_pages(&mut prj, &[0], None).unwrap();
+    let copy = &prj.pages[1];
+    assert_eq!((copy.wires[0].number.as_str(), copy.wires[0].number_fixed), ("", false));
+    assert_eq!(copy.conn_defs[0].number, "");
+    assert_eq!((prj.pages[0].wires[0].number.as_str(), prj.pages[0].conn_defs[0].number.as_str()), ("W7", "W7"));
+    let mut to = Project::new_default();
+    let r = copy_pages(&source, &[source.pages[0].id], &mut to, 1).unwrap();
+    let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert_eq!((pg.wires[0].number.as_str(), pg.wires[0].number_fixed, pg.conn_defs[0].number.as_str()), ("W7", true, "W7"));
+}

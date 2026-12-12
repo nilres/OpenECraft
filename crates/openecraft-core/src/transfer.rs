@@ -467,6 +467,8 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     copy_properties(&stage, to, values, &mut copied);
     copy_library(&stage, to, &stage.pages, &parts, &mut copied);
     let mut at = at.min(to.pages.len());
+    let numbers: BTreeSet<String> = to.pages.iter().flat_map(|p| p.wires.iter().map(|w| &w.number).chain(p.conn_defs.iter().map(|c| &c.number)))
+        .filter(|n| !n.is_empty()).cloned().collect();
     // The new ids of each copied page by the old ones (a page chosen twice is copied twice).
     let mut new = BTreeMap::new();
     for (pg, &i) in stage.pages.iter().zip(chosen) {
@@ -491,8 +493,14 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         page.moved_lines.retain_mut(|l| new.get(&l.wire).map(|w| l.wire = *w).is_some());
         page.locked = false;
         page.generated = false;
-        for w in page.wires.iter_mut().filter(|w| !w.number_fixed) {
+        // A fixed number the target uses already (a copy within the project) would name two
+        // potentials: it goes, as with pasted objects.
+        for w in page.wires.iter_mut().filter(|w| !w.number_fixed || numbers.contains(&w.number)) {
             w.number.clear();
+            w.number_fixed = false;
+        }
+        for c in page.conn_defs.iter_mut().filter(|c| numbers.contains(&c.number)) {
+            c.number.clear();
         }
         // A path relative to the source's folder would name another file in the target's.
         for r in page.graphics_mut().ref_drawings_mut().iter_mut() {
