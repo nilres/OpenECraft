@@ -1253,6 +1253,7 @@ No subproject {}	Aliprojektia {} ei ole
 No such page or level	Sellaista sivua tai kerrosta ei ole
 No such reference drawing on the page	Sivulla ei ole sellaista viitepiirustusta
 No surge protective device at the supply (IEC 60364-4-44)	Syötössä ei ole ylijännitesuojaa (IEC 60364-4-44)
+No symbol {} in the project	Projektissa ei ole symbolia {}
 No template of the user is named {}	Käyttäjän malleista mikään ei ole nimeltään {}
 No terminal {}	Ei riviliitintä {}
 No window {}	Ei ikkunaa {}
@@ -2609,6 +2610,7 @@ yellow	keltainen
 {} is not a variable for whole numbers	{} ei ole kokonaislukumuuttuja
 {} is not an approver of this project	{} ei ole tämän projektin hyväksyjä
 {} is not connected to the mains: place it without a protective device	{} ei liity verkkoon: sijoita se ilman suojalaitetta
+{} is not in the library {} of {}	{0} ei ole symbolin {2} kirjastossa {1}
 {} is not on the same level as {}	{} ei ole samalla tasolla kuin {}
 {} is not placed in the plant layout	{} ei ole sijoitettu laitoksen sijoituskuvaan
 {} is on page {}, which is released: renaming it would change the page	{} on vapautetulla sivulla {}: uudelleennimeäminen muuttaisi sivua

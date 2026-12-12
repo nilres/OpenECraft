@@ -1618,6 +1618,32 @@ fn the_layer_commands_answer_with_the_layers_only_items_use() {
     assert_eq!(out["layers"], json!(["Notes", "A", "C"]));
 }
 
+#[test]
+fn project_symbols_keep_the_order_they_are_moved_to_in_their_library() {
+    let (p, _) = setup();
+    let mut prj = openecraft_core::sample::demo_project();
+    for (key, name, library) in [("user:k1", "K1", "Mine"), ("user:k2", "K2", "Mine"), ("user:k3", "K3", "Mine"), ("user:o", "O", "Other")] {
+        prj.symbols.push(openecraft_core::symlib::UserSymbol { key: key.into(), name: name.into(), library: library.into(), ..Default::default() });
+    }
+    let order = |prj: &Project| prj.symbols.library_order("Mine").into_iter().map(|i| prj.symbols[i].key.clone()).collect::<Vec<_>>();
+    let moved = step(&p, &prj, "move_symbol", json!({ "symbol": "user:k3", "before": "user:k1" }), true, &[]);
+    assert_eq!(order(&moved), ["user:k3", "user:k1", "user:k2"]);
+    let moved = step(&p, &moved, "move_symbol", json!({ "symbol": "user:k1" }), true, &[]);
+    assert_eq!(order(&moved), ["user:k3", "user:k2", "user:k1"]);
+    // Save and reload keep the place.
+    let back = openecraft_core::archive::unpack(&openecraft_core::archive::pack(&moved)).unwrap();
+    assert_eq!(order(&back), ["user:k3", "user:k2", "user:k1"]);
+    let folder = openecraft_core::storage::join(&openecraft_core::storage::split(&moved).unwrap()).unwrap().0;
+    assert_eq!(order(&folder), ["user:k3", "user:k2", "user:k1"]);
+    let mut s = crate::builtin::testing::with_project(prj);
+    let out = crate::builtin::testing::run(&mut s, "move_symbol", json!({ "symbol": "user:k2", "before": "user:k1" })).unwrap();
+    assert_eq!(out["symbols"], json!(["user:k2", "user:k1", "user:k3"]));
+    for (args, error) in [(json!({ "symbol": "user:none" }), "No symbol user:none"), (json!({ "symbol": "user:k1", "before": "user:o" }), "is not in the library")] {
+        let e = crate::builtin::testing::run(&mut s, "move_symbol", args).unwrap_err();
+        assert!(e.contains(error), "{e}");
+    }
+}
+
 fn wires_of(prj: &Project) -> Vec<(i64, i64, i64, i64)> {
     let mut w: Vec<_> = prj.pages[0].wires.iter().map(|w| {
         let (a, b) = if (w.a.x, w.a.y) <= (w.b.x, w.b.y) { (w.a, w.b) } else { (w.b, w.a) };

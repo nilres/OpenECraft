@@ -515,6 +515,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Säilytä kotelointiluokka: lämmönsiirrin tai jäähdytyslaite suodatinpuhaltimien sijaan
 Key figures of the project and a list of its device tags	Projektin tunnusluvut ja luettelo sen laitetunnuksista
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektin tunnusluvut: sivut, symbolit, johdot, laitteet, osat, kaapelit ja tarkistusten tulokset
+Key of a project symbol (list_symbols)	Projektisymbolin avain (list_symbols)
 Key of the item: its name; project for the plot style table	Kohteen avain: sen nimi; piirtotyylitaulukolle project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Reititetyn kohteen avain: kaapelin tunnus, putken hose:mistä|mihin, johdon mistä|mihin
 Key, e.g. user.coupling_relay	Avain, esim. user.coupling_relay
@@ -695,6 +696,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Siirtää pistoliittimen nastan toisen nastan eteen; mitään ei numeroida uudelleen
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Siirtää raporttilomakkeen näytetyn sarakkeen toisen näytetyn sarakkeen eteen; piilotetut sarakkeet pysyvät piilossa
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Siirtää rakennetunnusta oman tasonsa tunnusten kesken tai sivuaspektin koodia koodien kesken; mitään ei numeroida uudelleen
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Siirtää projektikirjaston symbolin saman kirjaston toisen symbolin eteen lisäyskeskuksessa; vain lajitteluavaimet muuttuvat
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Siirtää riviliittimen saman riman toisen riviliittimen eteen; rimassa, jonka symboleilla on kerroksia, koko lohko siirtyy; mitään ei numeroida uudelleen
 Moves an air-termination rod, changes its height, renames or removes it	Siirtää ukkosenjohdatintankoa, muuttaa sen korkeutta, nimeää sen uudelleen tai poistaa sen
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Siirtää koteloa tai tilaa kotelo- ja tilapuun järjestyksessä: toisen eteen tai taakse (rivitetyn kotelon rivityksensä sisällä uudelleen rivitettynä tai koko rivityksen; tilan tilojen kesken toisen tilan kerrokseen)
@@ -1239,6 +1241,7 @@ Symbol id	Symbolin ID
 Symbol ids	Symbolien ID:t
 Symbol key from list_symbols	Symbolin avain list_symbols-luettelosta
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Sijoitettava symboli: osan tuotu EPLAN-variantti tai projektin symboli, jolla on osan jonkin toiminnon liitäntäpisteet
+Symbol to put it before; without it: at the end of its library	Symboli, jonka eteen se siirretään; ilman: kirjastonsa loppuun
 Symbol {} draws no contact image	Symboli {} ei piirrä kosketinkuviota
 Symbol {} has no connection point {}	Symbolilla {} ei ole liitäntäpistettä {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbolit, johdot, tekstit, kaapeli- ja yhteysmäärittelyt piirikaaviosivuilla

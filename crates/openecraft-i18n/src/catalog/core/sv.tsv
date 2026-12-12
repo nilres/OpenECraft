@@ -1253,6 +1253,7 @@ No subproject {}	Inget delprojekt {}
 No such page or level	Ingen sådan sida eller våning
 No such reference drawing on the page	Ingen sådan referensritning på sidan
 No surge protective device at the supply (IEC 60364-4-44)	Inget överspänningsskydd vid matningen (IEC 60364-4-44)
+No symbol {} in the project	Ingen symbol {} i projektet
 No template of the user is named {}	Ingen av användarens mallar heter {}
 No terminal {}	Ingen plint {}
 No window {}	Inget fönster {}
@@ -2607,6 +2608,7 @@ yellow	gul
 {} is not a variable for whole numbers	{} är ingen variabel för heltal
 {} is not an approver of this project	{} är inte godkännare för det här projektet
 {} is not connected to the mains: place it without a protective device	{} ansluts inte till nätet: placera den utan skyddsdon
+{} is not in the library {} of {}	{} finns inte i biblioteket {} för {}
 {} is not on the same level as {}	{} är inte på samma nivå som {}
 {} is not placed in the plant layout	{} är inte placerad i anläggningslayouten
 {} is on page {}, which is released: renaming it would change the page	{} finns på sidan {}, som är frisläppt: att byta namn skulle ändra sidan

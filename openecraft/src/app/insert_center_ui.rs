@@ -169,6 +169,9 @@ impl App {
             Some(Pick::MoveFavorite(key, before)) => {
                 self.insert_center.move_favorite(&key, before.as_deref());
             }
+            Some(Pick::MoveSymbol(key, before)) => {
+                self.named_step(&ui.ctx().clone(), "move_symbol", super::plugins_ui::move_args(serde_json::json!({ "symbol": key }), before));
+            }
             Some(Pick::Variant(number,key)) => self.arm_part(ui.ctx(), &number, Some(&key)),
             Some(Pick::Unplaced(u)) => {
                 self.set_tool(Tool::Place(u.symbol));
@@ -291,6 +294,26 @@ impl App {
                     if ui.button(if fav { tr("Remove from favorites") } else { tr("Add to favorites") }).clicked() {
                         *pick = Some(Pick::Favorite(e.clone()));
                         ui.close();
+                    }
+                    // A symbol of the project library moves among the symbols of its library shown here.
+                    let prj = &self.session.prj;
+                    let library = |e: &Entry| match e {
+                        Entry::Symbol(k) => prj.symbols.iter().find(|s| s.key == *k).map(|s| s.library.as_str()),
+                        _ => None,
+                    };
+                    if let Some(lib) = library(e) {
+                        let keys: Vec<String> = (0..len).map(|i| entry(i).0).filter(|x| library(x) == Some(lib)).filter_map(|x| match x {
+                            Entry::Symbol(k) => Some(k.clone()),
+                            _ => None,
+                        }).collect();
+                        let at = keys.iter().position(|k| matches!(e, Entry::Symbol(x) if x == k)).unwrap_or_default();
+                        for (up, title) in [(true, tr("Move up")), (false, tr("Move down"))] {
+                            let step = openecraft_core::model::list_step(&keys, at, up);
+                            if ui.add_enabled(step.is_some(), egui::Button::new(title)).clicked() {
+                                *pick = step.map(|(key, before)| Pick::MoveSymbol(key, before));
+                                ui.close();
+                            }
+                        }
                     }
                 });
             });

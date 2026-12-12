@@ -511,6 +511,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	보호 등급 유지: 필터 팬 대신 열교환기 또는 냉각 장치
 Key figures of the project and a list of its device tags	프로젝트의 주요 지표 및 장치 태그 목록
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	프로젝트의 주요 지표: 페이지, 심볼, 전선, 장치, 부품, 케이블 및 검사 결과
+Key of a project symbol (list_symbols)	프로젝트 심볼의 키 (list_symbols)
 Key of the item: its name; project for the plot style table	항목의 키: 이름. 플롯 스타일 테이블은 project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	배선된 항목의 키: 케이블 표시, 튜브는 hose:시작|끝, 전선은 시작|끝
 Key, e.g. user.coupling_relay	키(예: user.coupling_relay)
@@ -687,6 +688,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	플러그의 핀을 다른 핀 앞으로 옮깁니다. 번호는 다시 매기지 않습니다
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	보고서 양식의 표시된 열을 다른 표시된 열 앞으로 옮깁니다. 숨겨진 열은 계속 숨겨집니다
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	구조 식별자를 같은 레벨의 식별자 사이에서, 또는 페이지 측면의 코드를 코드 사이에서 이동합니다. 번호는 다시 매기지 않습니다
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	삽입 센터에서 프로젝트 라이브러리의 심볼을 같은 라이브러리의 다른 심볼 앞으로 옮깁니다. 정렬 키만 바뀝니다
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	단자를 단자대의 다른 단자 앞으로 옮깁니다. 심볼에 단이 있는 단자대에서는 블록 전체가 옮겨집니다. 번호는 다시 매기지 않습니다
 Moves an air-termination rod, changes its height, renames or removes it	피뢰침을 이동하고 높이를 변경하며 이름을 바꾸거나 삭제합니다
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	외함 또는 방을 외함과 방 트리의 순서에서 다른 항목의 앞이나 뒤로 이동합니다(결합된 외함은 열 배치 안에서 다시 결합되거나 열 배치와 함께, 방은 방들 사이에서 다른 방의 층으로)
@@ -1229,6 +1231,7 @@ Symbol id	심볼 ID
 Symbol ids	심볼 ID
 Symbol key from list_symbols	list_symbols의 심볼 키
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	배치할 기호: 부품의 가져온 EPLAN 변형 또는 부품 기능의 연결점을 가진 프로젝트 기호
+Symbol to put it before; without it: at the end of its library	앞에 둘 심볼. 없으면: 라이브러리 끝
 Symbol {} draws no contact image	심볼 {}은(는) 접점 이미지를 그리지 않습니다
 Symbol {} has no connection point {}	심볼 {}에 연결 지점 {}이(가) 없습니다
 Symbols, wires, texts, cable and connection definitions on schematic pages	회로도 페이지의 심볼, 전선, 텍스트, 케이블 및 연결 정의

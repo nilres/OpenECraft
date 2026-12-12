@@ -511,6 +511,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
+Key of a project symbol (list_symbols)	项目符号的键 (list_symbols)
 Key of the item: its name; project for the plot style table	项的键：其名称；打印样式表用 project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	已布线项目的键：电缆标识，管子为 hose:起点|终点，导线为 起点|终点
 Key, e.g. user.coupling_relay	键，例如 user.coupling_relay
@@ -687,6 +688,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	将插头的一个引脚移到另一个引脚之前；不重新编号
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	将报表表单中显示的一列移到另一显示列之前；隐藏的列保持隐藏
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	在其层级的标识符之间移动结构标识符，或在代码之间移动页方面的代码；不重新编号
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	在插入中心将项目库的一个符号移到其库中另一个符号之前；只改变排序键
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	将端子移到其端子排中另一个端子之前；在符号上带有层的端子排中整个块一起移动；不重新编号
 Moves an air-termination rod, changes its height, renames or removes it	移动接闪杆，更改其高度，重命名或删除
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	在机柜和房间树的顺序中，将机柜或房间移到另一个之前或之后（并柜的机柜在其并柜排列内重新排列，或随排列一起移动；房间在房间之间移动，并放到另一个房间的楼层）
@@ -1229,6 +1231,7 @@ Symbol id	符号 ID
 Symbol ids	符号 ID
 Symbol key from list_symbols	来自 list_symbols 的符号键
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	要放置的符号：部件的已导入 EPLAN 变体，或具有部件某个功能连接点的项目符号
+Symbol to put it before; without it: at the end of its library	放在其前面的符号；不指定时：放在其库的末尾
 Symbol {} draws no contact image	符号 {} 不绘制触点映像
 Symbol {} has no connection point {}	符号 {} 没有连接点 {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	原理图页上的符号、导线、文本、电缆定义和连接定义

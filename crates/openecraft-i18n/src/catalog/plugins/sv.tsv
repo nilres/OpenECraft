@@ -515,6 +515,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Behåll kapslingsklassen: värmeväxlare eller kylaggregat i stället för filterfläktar
 Key figures of the project and a list of its device tags	Projektets nyckeltal och en lista över dess apparatbeteckningar
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nyckeltal: sidor, symboler, ledningar, apparater, artiklar, kablar och kontrollresultat
+Key of a project symbol (list_symbols)	Nyckel för en projektsymbol (list_symbols)
 Key of the item: its name; project for the plot style table	Objektets nyckel: dess namn; project för plotstilstabellen
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Nyckel för det dragna elementet: kabelns beteckning, hose:från|till för ett rör, från|till för en ledning
 Key, e.g. user.coupling_relay	Nyckel, t.ex. user.coupling_relay
@@ -695,6 +696,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Flyttar ett stift i ett kontaktdon före ett annat stift; inget numreras om
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Flyttar en visad kolumn i ett rapportformulär före en annan visad kolumn; dolda kolumner förblir dolda
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Flyttar en strukturbeteckning bland beteckningarna på dess nivå eller en kod för en sidaspekt bland koderna; inget numreras om
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Flyttar en symbol i projektbiblioteket före en annan symbol i dess bibliotek i infogningscentret; bara sorteringsnycklar ändras
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flyttar en plint före en annan plint på dess plintrad; på en plintrad med våningar på symbolerna flyttas hela blocket; inget numreras om
 Moves an air-termination rod, changes its height, renames or removes it	Flyttar en spetsledare, ändrar dess höjd, byter namn på den eller tar bort den
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Flyttar en kapsling eller ett rum i ordningen i trädet av kapslingar och rum: före eller efter en annan (en sammanbyggd kapsling inom sin skåprad, sammanbyggd på nytt, eller med sin skåprad; ett rum bland rummen, till den andras våning)
@@ -1239,6 +1241,7 @@ Symbol id	Symbol-ID
 Symbol ids	Symbol-ID:n
 Symbol key from list_symbols	Symbolnyckel från list_symbols
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Symbol att placera: en importerad EPLAN-variant av artikeln eller en symbol i projektet med anslutningspunkterna för en funktion hos artikeln
+Symbol to put it before; without it: at the end of its library	Symbol att placera den före; utan: sist i dess bibliotek
 Symbol {} draws no contact image	Symbolen {} ritar ingen kontaktavbildning
 Symbol {} has no connection point {}	Symbolen {} har ingen anslutningspunkt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboler, ledningar, texter, kabel- och förbindelsedefinitioner på schemasidor

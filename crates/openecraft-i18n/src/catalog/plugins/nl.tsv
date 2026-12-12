@@ -515,6 +515,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Beschermingsgraad behouden: warmtewisselaar of koelaggregaat in plaats van filterventilatoren
 Key figures of the project and a list of its device tags	Kengetallen van het project en een lijst van de apparaataanduidingen
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Kengetallen van het project: pagina's, symbolen, draden, apparaten, artikelen, kabels en controleresultaten
+Key of a project symbol (list_symbols)	Sleutel van een projectsymbool (list_symbols)
 Key of the item: its name; project for the plot style table	Sleutel van het item: de naam; project voor de plotstijltabel
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Sleutel van het gerouteerde element: de kabelaanduiding, hose:van|naar van een buis, van|naar van een draad
 Key, e.g. user.coupling_relay	Sleutel, bijv. user.coupling_relay
@@ -695,6 +696,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Verplaatst een pin van een stekker vóór een andere pin; er wordt niets hernummerd
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Verplaatst een getoonde kolom van een rapportformulier vóór een andere getoonde kolom; verborgen kolommen blijven verborgen
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Verplaatst een structuuraanduiding tussen de aanduidingen van zijn niveau, of een code van een pagina-aspect tussen de codes; er wordt niets hernummerd
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Verplaatst een symbool van de projectbibliotheek vóór een ander symbool van zijn bibliotheek in het invoegcentrum; alleen sorteersleutels veranderen
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Verplaatst een klem vóór een andere klem van zijn strook; in een strook met etages op de symbolen gaat het hele blok mee; er wordt niets hernummerd
 Moves an air-termination rod, changes its height, renames or removes it	Verplaatst een opvangstaaf, wijzigt de hoogte, hernoemt of verwijdert hem
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Verplaatst een behuizing of een ruimte in de volgorde van de boom van behuizingen en ruimten: voor of na een andere (een gekoppelde behuizing binnen haar koppeling, opnieuw gekoppeld, of met haar koppeling; een ruimte tussen de ruimten, op de verdieping van de andere)
@@ -1239,6 +1241,7 @@ Symbol id	Symbool-ID
 Symbol ids	Symbool-ID's
 Symbol key from list_symbols	Symboolsleutel uit list_symbols
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Te plaatsen symbool: een geïmporteerde EPLAN-variant van het artikel of een symbool van het project met de aansluitpunten van een functie van het artikel
+Symbol to put it before; without it: at the end of its library	Symbool waarvoor het komt; zonder: aan het einde van zijn bibliotheek
 Symbol {} draws no contact image	Symbool {} tekent geen contactspiegel
 Symbol {} has no connection point {}	Symbool {} heeft geen aansluitpunt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbolen, draden, teksten, kabel- en verbindingsdefinities op schemapagina's

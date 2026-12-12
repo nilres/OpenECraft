@@ -511,6 +511,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
 Key figures of the project and a list of its device tags	プロジェクトの主要指標とデバイスタグの一覧
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	プロジェクトの主要指標: ページ、シンボル、電線、デバイス、部品、ケーブル、チェック結果
+Key of a project symbol (list_symbols)	プロジェクトシンボルのキー (list_symbols)
 Key of the item: its name; project for the plot style table	項目のキー: その名前。印刷スタイルテーブルは project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	配線済み項目のキー: ケーブルの記号、チューブは hose:始点|終点、電線は 始点|終点
 Key, e.g. user.coupling_relay	キー (例: user.coupling_relay)
@@ -687,6 +688,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	プラグのピンを別のピンの前に移動します。番号は振り直しません
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	レポートフォームの表示されている列を別の表示されている列の前に移動します。非表示の列は非表示のままです
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	構造識別子を同じレベルの識別子の間で、またはページアスペクトのコードをコードの間で移動します。番号は振り直しません
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	挿入センターでプロジェクトライブラリのシンボルを同じライブラリの別のシンボルの前に移動します。変わるのは並べ替えキーだけです
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	端子を端子台の別の端子の前に移動します。シンボルに段がある端子台ではブロック全体が移動します。番号は振り直しません
 Moves an air-termination rod, changes its height, renames or removes it	突針を移動し、高さを変更し、名前を変更または削除します
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	エンクロージャーまたは部屋を、エンクロージャーと部屋のツリーの順序で別のものの前か後ろに移動します (連結されたエンクロージャーは列盤内で連結し直すか列盤ごと、部屋は部屋の間で相手のフロアへ)
@@ -1229,6 +1231,7 @@ Symbol id	シンボル ID
 Symbol ids	シンボル ID
 Symbol key from list_symbols	list_symbols のシンボルキー
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	配置するシンボル: 部品のインポート済み EPLAN バリアント、または部品の機能の接続点を持つプロジェクトのシンボル
+Symbol to put it before; without it: at the end of its library	前に置くシンボル。省略時：ライブラリの末尾
 Symbol {} draws no contact image	シンボル {} は接点イメージを描画しません
 Symbol {} has no connection point {}	シンボル {} に接続ポイント {} はありません
 Symbols, wires, texts, cable and connection definitions on schematic pages	回路図ページ上のシンボル、電線、テキスト、ケーブル定義と接続定義
