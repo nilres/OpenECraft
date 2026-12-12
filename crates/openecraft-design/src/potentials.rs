@@ -1,10 +1,12 @@
 //! Potential definitions: kind, voltage, wire colour and cross-section of a named
 //! potential (L1, N, PE, +24V …). Wires without their own colour / cross-section
-//! take them from the potential of their net, otherwise from the project default.
+//! take them from the wires drawn joined to them, else from the potential of their
+//! net, otherwise from the project default.
 
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
-use crate::netlist::{Net, Netlist};
+use crate::netlist::{Net, Netlist, PinRef};
+use std::collections::{HashMap, HashSet};
 pub use crate::model::potentials::{PotentialDef, PotentialKind, Preset, WireDefaults};
 
 /// Wire colour codes of IEC 60757 with a display colour.
@@ -51,15 +53,19 @@ pub fn color_parts(code: &str) -> Vec<[u8; 3]> {
 }
 
 /// Wire colour code per wire id, for drawing wires in their colour.
-pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist) -> std::collections::HashMap<u64, String> {
-    let mut v = std::collections::HashMap::new();
+pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist) -> HashMap<u64, String> {
+    let mut v = HashMap::new();
     for net in open.nets.iter().filter(|n| !n.wires.is_empty()) {
-        let wires = crate::wirenum::wires_of(prj, net);
-        let base = connection_props(prj, nl, net, &wires);
-        for w in wires {
-            let color = core_props(prj, w, base.clone()).color;
-            if !color.is_empty() {
-                v.insert(w.id, color);
+        let all = crate::wirenum::wires_of(prj, net);
+        let runs = if all.iter().any(|w| !w.color.is_empty()) { runs(prj, net) } else { vec![net.clone()] };
+        for run in &runs {
+            let wires = crate::wirenum::wires_of(prj, run);
+            let base = connection_props(prj, nl, run, &wires);
+            for w in wires {
+                let color = own_props(prj, w, base.clone()).color;
+                if !color.is_empty() {
+                    v.insert(w.id, color);
+                }
             }
         }
     }
@@ -189,15 +195,119 @@ fn core_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
     props
 }
 
-/// Wire properties of a single wire (by id), see [`props_of`] and [`core_props`].
+/// The values of wire `w` of a connection (run) with the values `props`: a cable core
+/// as [`core_props`], another wire what is set on it, else those of the connection.
+fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
+    if !w.cable.is_empty() {
+        return core_props(prj, w, props);
+    }
+    if !w.color.is_empty() {
+        (props.color, props.color_source) = (w.color.clone(), Source::Manual);
+    }
+    if !w.cross_section.is_empty() {
+        (props.cross_section, props.cross_section_source) = (w.cross_section.clone(), Source::Manual);
+    }
+    props
+}
+
+/// Wire properties of a single wire (by id): what is set on the wire itself, else what
+/// is set on a wire of its run ([`runs`]), else from the potential or the project
+/// default; cable cores see [`core_props`].
 pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> WireProps {
     let Some(net) = open.net_of_wire(wire) else { return WireProps::default() };
-    let wires = crate::wirenum::wires_of(prj, net);
-    let props = connection_props(prj, nl, net, &wires);
+    let all = crate::wirenum::wires_of(prj, net);
+    let set = all.iter().any(|w| w.id != wire && (!w.color.is_empty() || !w.cross_section.is_empty()));
+    let run = set.then(|| runs(prj, net).into_iter().find(|r| r.wires.iter().any(|(_, id)| *id == wire))).flatten();
+    let run = run.as_ref().unwrap_or(net);
+    let wires = crate::wirenum::wires_of(prj, run);
+    let props = connection_props(prj, nl, run, &wires);
     match wires.iter().find(|w| w.id == wire) {
-        Some(w) => core_props(prj, w, props),
+        Some(w) => own_props(prj, w, props),
         None => props,
     }
+}
+
+/// Colour and cross-section of the connection between the connection points `ends` of
+/// `net`: from the run ([`runs`]) at the first end that has one, so that a value set
+/// on a wire elsewhere in the net (another branch of a potential, another page) is
+/// not taken; else the net's ([`props_of`]). Nets with cable cores keep the net's.
+pub fn props_at(prj: &Project, nl: &Netlist, net: &Net, ends: &[PinRef]) -> WireProps {
+    let wires = crate::wirenum::wires_of(prj, net);
+    if wires.iter().all(|w| w.color.is_empty() && w.cross_section.is_empty()) || wires.iter().any(|w| !w.cable.is_empty()) {
+        return props_of(prj, nl, net);
+    }
+    let runs = runs(prj, net);
+    let at = |p: &PinRef| {
+        let s = &prj.pages[p.page].symbols[p.sym];
+        let q = prj.symbol(&s.sym)?.pin_world(p.pin, s.pos, s.rot, s.mirror);
+        runs.iter().find(|r| r.wires.iter().any(|&(pi, id)| pi == p.page && wires.iter().any(|w| w.id == id && (w.a.same(q) || w.b.same(q) || w.contact_inside(q)))))
+    };
+    match ends.iter().find_map(at) {
+        Some(run) => props_of(prj, nl, run),
+        None => props_of(prj, nl, net),
+    }
+}
+
+/// The wires of a connection (`open` net) split into runs, the wires a colour or a
+/// cross-section set on one of them applies to: wires on one page that meet at an end,
+/// at an end on another wire or at a crossing or bridge, and wires continued through
+/// interruption points. Potentials of the same name elsewhere (another branch, another
+/// page) join the net but not the runs.
+pub fn runs(prj: &Project, net: &Net) -> Vec<Net> {
+    let wires: Vec<(usize, &Wire)> =
+        net.wires.iter().filter_map(|&(pi, id)| prj.pages[pi].wires.iter().find(|w| w.id == id).map(|w| (pi, w))).collect();
+    let mut parent: Vec<usize> = (0..wires.len()).collect();
+    fn root(parent: &mut [usize], mut i: usize) -> usize {
+        while parent[i] != i {
+            parent[i] = parent[parent[i]];
+            i = parent[i];
+        }
+        i
+    }
+    let join = |parent: &mut Vec<usize>, of: &[usize]| {
+        for w in of.windows(2) {
+            let (a, b) = (root(parent, w[0]), root(parent, w[1]));
+            parent[a] = b;
+        }
+    };
+    let touches = |w: &Wire, q| w.a.same(q) || w.b.same(q) || w.contact_inside(q);
+    let mut points: Vec<(usize, _)> = wires.iter().flat_map(|(pi, w)| [(*pi, w.a), (*pi, w.b)]).collect();
+    for pi in wires.iter().map(|w| w.0).collect::<HashSet<_>>() {
+        points.extend(prj.pages[pi].junctions.iter().filter(|j| j.connects()).map(|j| (pi, j.pos)));
+    }
+    let mut seen = HashSet::new();
+    for (pi, q) in points {
+        if seen.insert((pi, q.key())) {
+            let at: Vec<usize> = (0..wires.len()).filter(|&i| wires[i].0 == pi && touches(wires[i].1, q)).collect();
+            join(&mut parent, &at);
+        }
+    }
+    let interruptions: Vec<(usize, _)> = net
+        .pins
+        .iter()
+        .filter_map(|p| {
+            let s = &prj.pages[p.page].symbols[p.sym];
+            prj.symbol(&s.sym).filter(|d| d.func.is_interruption()).map(|d| (p.page, d.pin_world(p.pin, s.pos, s.rot, s.mirror)))
+        })
+        .collect();
+    let continued: Vec<usize> = (0..wires.len()).filter(|&i| interruptions.iter().any(|&(pi, q)| pi == wires[i].0 && touches(wires[i].1, q))).collect();
+    join(&mut parent, &continued);
+    let mut groups: Vec<(usize, Net)> = Vec::new();
+    for (i, &(pi, w)) in wires.iter().enumerate() {
+        let r = root(&mut parent, i);
+        let g = match groups.iter().position(|g| g.0 == r) {
+            Some(g) => g,
+            None => {
+                groups.push((r, Net { name: net.name.clone(), named: net.named, fluid: net.fluid, mixed: net.mixed, ..Default::default() }));
+                groups.len() - 1
+            }
+        };
+        groups[g].1.wires.push((pi, w.id));
+    }
+    if groups.is_empty() {
+        return vec![net.clone()];
+    }
+    groups.into_iter().map(|g| g.1).collect()
 }
 
 fn is_pe_name(name: &str) -> bool {

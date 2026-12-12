@@ -1,4 +1,4 @@
-//! Drawing commands: symbols, wires, texts; moving and deleting items. Positions are in
+//! Drawing commands: symbols, wires, texts, shapes; moving and deleting items. Positions are in
 //! mm on the A3 page (420 x 297, y downwards) and snap to the 4 mm grid like in the
 //! editor.
 
@@ -36,6 +36,15 @@ macro_rules! on_its_page {
     }};
 }
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
+const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
+const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
+const SHAPE_SWEEP: Param = optional("sweep", Kind::Num, tr_const!("Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)"));
+const SHAPE_ANGLE: Param = optional("angle", Kind::Num, tr_const!("Rectangles and ellipses: rotation about their middle in degrees, counter-clockwise"));
+const SHAPE_LINE_TYPE: Param = optional("line_type", Kind::Str, tr_const!("Line type: solid or dashed; a shape draws dash-dot on a layer of that line type"));
+const SHAPE_WIDTH: Param = optional("width", Kind::Num, tr_const!("Line width in mm, 0 … 5 (0: the normal line)"));
+const SHAPE_COLOR: Param = optional("color", Kind::Str, tr_const!("Colour #RRGGBB (empty: the normal line colour)"));
+const SHAPE_FILL: Param = optional("fill", Kind::Bool, tr_const!("Closed shapes: filled"));
+const SHAPE_LAYER: Param = optional("layer", Kind::Str, tr_const!("Layer name, as listed (empty: the default layer); without it a new shape lands on the layer for new shapes and a changed one keeps its layer"));
 /// The symbols to read from an EPLAN project export (shared with the file tool of the
 /// command line).
 pub const EPLAN_SYMBOLS: Param = optional("symbols", Kind::Str, tr_const!("Symbols to read from the project export, separated by commas: library/number/variant, or library/number for all its variants; without it the masters its parts' macros could not map that the project has no definition of"));
@@ -320,6 +329,42 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| update_text(p, a)),
     },
     CtxSpec {
+        name: "add_shape",
+        help: tr_const!("Draws a shape on a page: a line, rectangle, circle, ellipse, arc, sector, polyline or polygon; returns the shape with its id"),
+        params: &[
+            PAGE,
+            param("kind", Kind::Str, tr_const!("Kind of shape: line, rectangle, circle, ellipse, arc, sector, polyline or polygon")),
+            param("points", Kind::Points, SHAPE_POINTS),
+            SHAPE_RADIUS,
+            SHAPE_SWEEP,
+            SHAPE_ANGLE,
+            SHAPE_LINE_TYPE,
+            SHAPE_WIDTH,
+            SHAPE_COLOR,
+            SHAPE_FILL,
+            SHAPE_LAYER,
+        ],
+        run: |c, a| on_its_page!(c, a, add_shape),
+    },
+    CtxSpec {
+        name: "update_shape",
+        help: tr_const!("Changes the points and the pen of a shape (only the given properties); the kind stays"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Item id")),
+            optional("points", Kind::Points, SHAPE_POINTS),
+            SHAPE_RADIUS,
+            SHAPE_SWEEP,
+            SHAPE_ANGLE,
+            SHAPE_LINE_TYPE,
+            SHAPE_WIDTH,
+            SHAPE_COLOR,
+            SHAPE_FILL,
+            SHAPE_LAYER,
+        ],
+        run: |c, a| on_its_page!(c, a, update_shape),
+    },
+    CtxSpec {
         name: "move_layer",
         help: tr_const!("Moves a layer before another layer; the order is the one of the layer list"),
         params: &[
@@ -424,7 +469,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "copy_items",
-        help: tr_const!("Copies items several times at a fixed distance; devices get new tags, terminals new numbers"),
+        help: tr_const!("Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers"),
         params: &[
             PAGE,
             param("ids", Kind::Ids, tr_const!("Item ids")),
@@ -649,10 +694,15 @@ fn mm(v: f64) -> String {
 
 /// The position `x` / `y` as given (mm) on the paper of the page, snapped to the grid.
 fn on_page(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
+    on_paper(prj, page, x, y).map(|q| q.snap(GRID))
+}
+
+/// The position `x` / `y` as given (mm) on the paper of the page.
+fn on_paper(prj: &Project, page: usize, x: f64, y: f64) -> Result<P, String> {
     let (w, h) = openecraft_core::frame::of_page(prj, page).size();
     let inside = |v: f64, max: f32| v.is_finite() && (0.0..=f64::from(max)).contains(&v);
     if inside(x, w) && inside(y, h) {
-        Ok(snapped(x as f32, y as f32))
+        Ok(p(x as f32, y as f32))
     } else {
         Err(tr_fmt!("Position {} / {} mm lies outside the page ({} x {} mm)", mm(x), mm(y), w, h))
     }
@@ -1417,6 +1467,160 @@ fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     t.pos = pos;
     text_style_args(t, a)?;
     Ok(text_json(t))
+}
+
+/// The kinds of shapes by their names in the commands.
+const SHAPE_KINDS: [(&str, ShapeKind); 9] = [
+    ("line", ShapeKind::Line),
+    ("rectangle", ShapeKind::Rect),
+    // The name `get_page` lists.
+    ("rect", ShapeKind::Rect),
+    ("circle", ShapeKind::Circle),
+    ("ellipse", ShapeKind::Ellipse),
+    ("arc", ShapeKind::Arc),
+    ("sector", ShapeKind::Arc),
+    ("polyline", ShapeKind::Polyline),
+    ("polygon", ShapeKind::Polygon),
+];
+
+fn add_shape(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let name = a.req("kind").trim().to_ascii_lowercase();
+    let kind = SHAPE_KINDS.iter().find(|(k, _)| *k == name).map(|(_, kind)| *kind).ok_or_else(|| tr_fmt!("Unknown shape kind: {} (line, rectangle, circle, ellipse, arc, sector, polyline or polygon)", a.req("kind")))?;
+    let layer = graphics::new_item_layer(prj, "", graphics::GraphicKind::Shape);
+    let mut s = Shape { kind, pie: name == "sector", layer, ..Default::default() };
+    shape_args(prj, i, &mut s, a, true)?;
+    s.id = prj.new_id();
+    let out = serde_json::to_value(&s).unwrap_or_default();
+    prj.pages[i].graphics_mut().shapes_mut().push(s);
+    Ok(out)
+}
+
+fn update_shape(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    let no_shape = || tr_fmt!("No shape with id {}", id);
+    let mut s = prj.pages[i].graphics().shapes().iter().find(|s| s.id == id).cloned().ok_or_else(no_shape)?;
+    shape_args(prj, i, &mut s, a, false)?;
+    let out = serde_json::to_value(&s).unwrap_or_default();
+    *prj.pages[i].graphics_mut().shapes_mut().iter_mut().find(|x| x.id == id).ok_or_else(no_shape)? = s;
+    Ok(out)
+}
+
+/// Sets the points and the pen of the shape `s` on page `i` from the arguments (a new
+/// shape: `new`, which needs its points); refuses what the kind cannot take.
+fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Result<(), String> {
+    let pts = match a.value("points") {
+        Some(_) => Some(raw_points(a, "points").into_iter().map(|[x, y]| on_page(prj, i, x, y)).collect::<Result<Vec<P>, String>>()?),
+        None => None,
+    };
+    let radius = num_in(a, "radius", 0.0, NO_MAX)?;
+    let sweep = num_in(a, "sweep", -360.0, 360.0)?;
+    let angle = num_in(a, "angle", -360.0, 360.0)?;
+    // Only a change of the outline is checked: an imported shape keeps taking a new pen.
+    let reshaped = new || pts.is_some() || radius.is_some() || sweep.is_some();
+    let not_for = |name: &str| tr_fmt!("{} does not apply to this kind of shape", name);
+    let round = matches!(s.kind, ShapeKind::Circle | ShapeKind::Arc);
+    if radius.is_some() && !round {
+        return Err(not_for("radius"));
+    }
+    if sweep.is_some() && s.kind != ShapeKind::Arc {
+        return Err(not_for("sweep"));
+    }
+    if angle.is_some() && !matches!(s.kind, ShapeKind::Rect | ShapeKind::Ellipse) {
+        return Err(not_for("angle"));
+    }
+    match s.kind {
+        ShapeKind::Line | ShapeKind::Rect | ShapeKind::Ellipse => {
+            if let Some(v) = &pts {
+                let [from, to] = v[..] else { return Err(tr("Two points needed: the ends or the corners").to_string()) };
+                (s.a, s.b) = (from, to);
+            }
+        }
+        ShapeKind::Circle | ShapeKind::Arc => {
+            let offset = s.b - s.a;
+            match pts.as_deref() {
+                Some([centre]) => (s.a, s.b) = (*centre, *centre + offset),
+                Some([centre, on]) => (s.a, s.b) = (*centre, *on),
+                Some(_) => return Err(tr("A circle, arc or sector needs its centre and a point on it, or its centre and a radius").to_string()),
+                None => {}
+            }
+            if let Some(r) = radius {
+                let towards = s.b - s.a;
+                let dir = if towards.len() > 0.0 { towards * (1.0 / towards.len()) } else { p(1.0, 0.0) };
+                s.b = s.a + dir * r;
+            } else if new && matches!(pts.as_deref(), Some([_])) {
+                return Err(tr("A circle, arc or sector needs its centre and a point on it, or its centre and a radius").to_string());
+            }
+        }
+        ShapeKind::Polyline | ShapeKind::Polygon => {
+            if let Some(mut v) = pts {
+                v.dedup_by(|x, y| x.same(*y));
+                if s.kind == ShapeKind::Polygon && v.len() > 1 && v[0].same(v[v.len() - 1]) {
+                    v.pop();
+                }
+                match s.kind {
+                    ShapeKind::Polygon if v.len() < 3 => return Err(tr("A polygon needs at least three points").to_string()),
+                    _ if v.len() < 2 => return Err(tr("A polyline needs at least two points").to_string()),
+                    _ => s.pts = v,
+                }
+            }
+        }
+    }
+    if let Some(v) = sweep {
+        s.sweep = v;
+    }
+    if reshaped {
+        let flat = matches!(s.kind, ShapeKind::Rect | ShapeKind::Ellipse) && ((s.a.x - s.b.x).abs() < 1e-3 || (s.a.y - s.b.y).abs() < 1e-3);
+        if flat || (matches!(s.kind, ShapeKind::Line | ShapeKind::Circle | ShapeKind::Arc) && s.a.same(s.b)) {
+            return Err(tr("The shape has no size").to_string());
+        }
+        if s.kind == ShapeKind::Arc && s.sweep == 0.0 {
+            return Err(tr("Arcs and sectors need a sweep other than 0").to_string());
+        }
+    }
+    if let Some(v) = angle {
+        s.angle = v;
+    }
+    if reshaped || angle.is_some() {
+        let (w, h) = openecraft_core::frame::of_page(prj, i).size();
+        let r = graphics::shape_bounds(s);
+        let ok = |v: f32, max: f32| v.is_finite() && (-1e-3..=max + 1e-3).contains(&v);
+        if !(ok(r.min.x, w) && ok(r.max.x, w) && ok(r.min.y, h) && ok(r.max.y, h)) {
+            return Err(tr("The shape would leave the page").to_string());
+        }
+    }
+    if let Some(t) = a.str("line_type") {
+        s.dashed = match t.trim().to_ascii_lowercase().as_str() {
+            "solid" => false,
+            "dashed" => true,
+            "dash_dot" | "dash-dot" | "dashdot" => return Err(tr("A shape draws dash-dot through its layer: put it on a layer with the line type dash-dot").to_string()),
+            _ => return Err(tr_fmt!("Unknown line style: {}", t)),
+        };
+    }
+    if let Some(v) = num_in(a, "width", 0.0, 5.0)? {
+        s.width = v;
+    }
+    if let Some(c) = a.str("color") {
+        s.color = if c.trim().is_empty() { None } else { Some(hex_color(c)?) };
+    }
+    if let Some(f) = a.value("fill").and_then(Value::as_bool) {
+        if f && !graphics::shape_closed(s) {
+            return Err(tr("Only closed shapes can be filled").to_string());
+        }
+        s.fill = f;
+    }
+    if let Some(l) = a.str("layer") {
+        if l.trim().is_empty() {
+            s.layer.clear();
+        } else {
+            if let Some(problem) = graphics::layer_problem(prj, l) {
+                return Err(problem);
+            }
+            s.layer = l.to_string();
+        }
+    }
+    Ok(())
 }
 
 fn move_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
