@@ -2295,7 +2295,7 @@ impl Editor {
         // Copy works on read only pages too.
         for ev in &events {
             if matches!(ev, egui::Event::Copy) && !self.selection.is_empty() {
-                let clip = ops::copy(&prj.pages[page_i], &self.items(prj, page_i));
+                let clip = ops::copy_with_data(prj, page_i, &self.items(prj, page_i));
                 let text = clip.to_text();
                 ui.ctx().copy_text(text.clone());
                 self.copied(clip, text, prj.pages[page_i].id);
@@ -2359,10 +2359,10 @@ impl Editor {
             match ev {
                 egui::Event::Cut if !self.selection.is_empty() => {
                     let items = self.items(prj, page_i);
-                    let page = &mut prj.pages[page_i];
-                    let clip = ops::copy(page, &items);
+                    let clip = ops::copy_with_data(prj, page_i, &items);
                     let text = clip.to_text();
                     ui.ctx().copy_text(text.clone());
+                    let page = &mut prj.pages[page_i];
                     self.copied(clip, text, page.id);
                     ops::delete(page, &items);
                     self.selection.clear();

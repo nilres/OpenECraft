@@ -504,6 +504,7 @@ Page {} of {}	Sivu {} / {}
 Page {}: {}	Sivu {}: {}
 Pages	Sivut
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sivut: nimet ja alueet, esim. 1-3, 5 (oletus: kaikki sivut)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Liitäntäpisteparit, joiden läpi virta kulkee, esim. 1:2 3:4 5:6 N:N' (suora energiamittari); tyhjä: ei yhtään
 Panel layout	Kaappiasennus
 Parameter {} has the wrong type	Parametrin {} tyyppi on väärä
 Part	Osa
@@ -769,6 +770,7 @@ The project changed: the simulation starts at rest again	Projekti muuttui: simul
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
 The project name is empty	Projektin nimi on tyhjä
 The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkitettyä tiedostoa
+The scheme names columns the report does not have: {}	Malli nimeää sarakkeita, joita raportissa ei ole: {}
 The scheme needs a name	Skeema tarvitsee nimen
 The sign-in was cancelled	Kirjautuminen peruttiin
 The template has no parameter {}	Mallissa ei ole parametria {}
@@ -802,6 +804,7 @@ Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
 Unknown language: {}	Tuntematon kieli: {}
+Unknown macro box	Tuntematon makrolaatikko
 Unknown node: {}	Tuntematon solmu: {}
 Unknown option {}	Tuntematon vaihtoehto {}
 Unknown parameter: {}	Tuntematon parametri: {}

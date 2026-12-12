@@ -65,6 +65,9 @@ pub enum Cmd {
     MovePageUp,
     MovePageDown,
     DeletePage,
+    DuplicatePage,
+    CopyPages,
+    PastePages,
     SavePageAsTemplate,
     Undo,
     Redo,
@@ -623,6 +626,11 @@ pub static ALL: &[Def] = &[
     d(C::MovePageUp, "move_page_up", tr_const!("Move page up"), I::ChevronUp),
     d(C::MovePageDown, "move_page_down", tr_const!("Move page down"), I::ChevronDown),
     d(C::DeletePage, "delete_page", tr_const!("Delete page"), I::Delete),
+    d(C::DuplicatePage, "duplicate_page", tr_const!("Duplicate page"), I::Copy)
+        .tip(tr_const!("Copies the selected pages of the page list after them: the copies get free page names and their devices new tags (Ctrl+click and Shift+click select several pages)")),
+    d(C::CopyPages, "copy_pages", tr_const!("Copy pages"), I::Copy).tip(tr_const!("Copies the selected pages of the page list (Ctrl+C there)")),
+    d(C::PastePages, "paste_pages", tr_const!("Paste pages"), I::Paste)
+        .tip(tr_const!("Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags")),
     d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),

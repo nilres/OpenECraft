@@ -29,6 +29,7 @@ A let line is a variable, not an element	Bir let satırı bir değişkendir, ö�
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
+A pair the current passes through joins connection point {} to itself	Akımın geçtiği bir çift, {} bağlantı noktasını kendisine bağlıyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
@@ -137,6 +138,7 @@ Baying kit	Yan yana bağlama kiti
 Beacon, rotating	Döner ikaz lambası
 Belongs to	Ait olduğu öğe
 Bends	Bükümler
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Bölüm ile sayfa numarası arasında: hiçbir şey veya harf, rakam, boşluk ya da / olmayan tek bir karakter
 Bimetal switch NC	Bimetal şalter NK
 Bimetal switch NO	Bimetal şalter NA
 Black box	Kara kutu
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	{} sayfasındaki bağlan
 Connection definitions	Bağlantı tanımları
 Connection list	Bağlantı listesi
 Connection point descriptions	Bağlantı noktası açıklamaları
+Connection point {} is in more than one pair the current passes through	{} bağlantı noktası, akımın geçtiği birden fazla çiftte yer alıyor
 Connection point {} is not on the {} mm grid.	Bağlantı noktası {}, {} mm ızgarasında değil.
 Connection point {} lies on another one.	Bağlantı noktası {} başka bir noktanın üzerinde.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Sayfa {} üzerindeki bağlantı sembolü bağlantısını döngü halinde bağlıyor: bağlantının sembolleri ona cihazlarının gerektirdiğinden fazla tel veriyor
@@ -576,6 +579,11 @@ End sleeve	Kablo yüksüğü
 End treatment	Uç işlemi
 Energy	Enerji
 Energy limitation class	Enerji sınırlama sınıfı
+Energy meter	Enerji sayacı
+Energy meter (single-line)	Enerji sayacı (tek hat)
+Energy meter 3-phase	Enerji sayacı, 3 fazlı
+Energy meter 3-phase, transformer-operated	Enerji sayacı, 3 fazlı, akım trafolu
+Energy meter, transformer-operated	Enerji sayacı, akım trafolu
 Engineered	Projelendirildi
 Engineering unit	Fiziksel birim
 Entire project	Projenin tamamı
@@ -1733,6 +1741,8 @@ Shielded cable {} runs together with power conductors over {} mm	Ekranlı kablo 
 Shock resistance	Şok dayanımı
 Short circuit and disconnection	Kısa devre ve açma
 Short circuit between potentials {}	{} potansiyelleri arasında kısa devre
+Short circuit between {} and {}	{} ile {} arasında kısa devre
+Short circuit between {} and {} through {}	{} ile {} arasında {} üzerinden kısa devre
 Shut-off valve	Kesme vanası
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Sinyal
@@ -1988,6 +1998,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	{} sayfası {} dosyasına aittir
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Elle çizilen sayfalar ve cihazları; rapor sayfaları, delik desenleri veya model görünümleri yok
 The pages were changed after the submission; submit the revision again	Sayfalar gönderimden sonra değiştirildi; revizyonu yeniden gönderin
+The pairs the current passes through name connection point {}, which the definition does not have	Akımın geçtiği çiftler, tanımda olmayan {} bağlantı noktasını içeriyor
 The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
 The part {} belongs in {}	{} parçası {} dosyasına aittir
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
@@ -2123,6 +2134,7 @@ Twin ferrule {} mm² {}	İkiz yüksük {} mm² {}
 Twin ferrules	İkiz yüksükler
 Two connection points are named {}.	İki bağlantı noktasının adı {}.
 Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki bağlantı sembolü aynı noktada
+Two pages would get the same name	İki sayfa aynı adı alırdı
 Two-way switch (installation)	Vaviyen anahtar (tesisat)
 Type designation (%)	Tip tanımı (%)
 Type numbers	Tip numaraları
@@ -2144,7 +2156,6 @@ Unknown function {} in the formula	Formülde bilinmeyen fonksiyon {}
 Unknown job {}	Bilinmeyen iş emri {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown macro	Bilinmeyen makro
-Unknown macro box	Bilinmeyen makro kutusu
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
 Unknown revision	Bilinmeyen revizyon
@@ -2245,6 +2256,7 @@ Within a suite, wall mounted, roof covered	Dizi içinde, duvara monte, üstü ka
 Word document	Word belgesi
 Working line	Çalışma hattı
 Workstation	İş istasyonu
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Akımın geçtiği her bağlantı noktası çiftini 1:2 biçiminde, çiftleri boşlukla ayırarak yazın
 Wrong number of values for {}	{} için yanlış sayıda değer
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı
@@ -2253,6 +2265,7 @@ Zener diode	Zener diyot
 above	üstte
 accepted	kabul edildi
 added	eklendi
+auto: {} (cable {})	otomatik: {} (kablo {})
 auto: {} (potential {})	otomatik: {} (potansiyel {})
 auto: {} (project default)	otomatik: {} (proje varsayılanı)
 back-up {}	yedek koruma {}
@@ -2417,6 +2430,8 @@ yellow	sarı
 {} is placed at the missing node {}	{}, mevcut olmayan {} düğümüne yerleştirilmiş
 {} is planned twice ({} and {})	{} iki kez planlanmış ({} ve {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)
+{} is short-circuited	{} kısa devre
+{} is short-circuited through {}	{}, {} üzerinden kısa devre
 {} is used already	{} zaten kullanılıyor
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında veya bölgelerde ({})
@@ -2591,6 +2606,7 @@ yellow	sarı
 {}: the lightning protection has no earth electrode	{}: yıldırımdan korunmanın topraklama elektrodu yok
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
 {}: the module {} of PV array {} has no electrical data	{0}: PV dizisi {2} içindeki {1} modülünün elektrik verisi yok
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: akımın geçtiği çiftler fonksiyon tanımının bağlantı noktalarına uymuyor, hesaplamalar orada durur
 {}: the station has no port {}	{}: istasyonda {} portu yok
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: PV dizisi {} içindeki diziler {} modül bağlıyor, dizide {} var
 {}: the {} ({} x {} mm) is larger than the working area of {}	{0}: {1} ({2} x {3} mm), {4} çalışma alanından büyük

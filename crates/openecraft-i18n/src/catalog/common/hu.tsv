@@ -506,6 +506,7 @@ Page {} of {}	{}. oldal (összesen: {})
 Page {}: {}	{} oldal: {}
 Pages	Oldalak
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Oldalak: nevek és tartományok, pl. 1-3, 5 (alapértelmezés: minden oldal)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Csatlakozási pontok párjai, amelyeken az áram áthalad, pl. 1:2 3:4 5:6 N:N' (közvetlen fogyasztásmérő); üres: nincs
 Panel layout	Szekrényelrendezés
 Parameter {} has the wrong type	A(z) {} paraméter típusa hibás
 Part	Alkatrész
@@ -772,6 +773,7 @@ The project changed: the simulation starts at rest again	A projekt megváltozott
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
 The project name is empty	A projekt neve üres
 The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
+The scheme names columns the report does not have: {}	A séma olyan oszlopokat nevez meg, amelyek nincsenek a kimutatásban: {}
 The scheme needs a name	A sémához név szükséges
 The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
@@ -804,6 +806,7 @@ Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
 Unknown language: {}	Ismeretlen nyelv: {}
+Unknown macro box	Ismeretlen makródoboz
 Unknown node: {}	Ismeretlen csomópont: {}
 Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}

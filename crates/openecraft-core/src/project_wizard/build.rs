@@ -25,7 +25,7 @@ pub fn tag(function: &str, name: &str) -> String {
 }
 
 fn page(prj: &mut Project, section: u64, n: usize, desc: &str, kind: PageKind, function: &str) -> usize {
-    let name = format!("{}.{n}", crate::sections::full_number(prj, section));
+    let name = format!("{}{n}", crate::sections::prefix(prj, section));
     let i = add_page(prj, &name, desc, kind);
     let pg = &mut prj.pages[i];
     pg.section = section;

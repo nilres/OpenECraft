@@ -155,6 +155,7 @@ Adds new parts and updates existing ones in the local parts database	Dodaje nowe
 Adds parts that only exist in the project to the database	Dodaje do bazy danych artykuły, które istnieją tylko w projekcie
 Adds the identifiers used on pages and in device tags	Dodaje identyfikatory używane na stronach i w oznaczeniach urządzeń
 Adds the project files and archives of a folder and its subfolders	Dodaje pliki projektów i archiwa z folderu i jego podfolderów
+Adds up the prices per currency in the total row below the last row of the report	Sumuje ceny według waluty w wierszu sumy pod ostatnim wierszem raportu
 Adds user defined properties, function definitions and schemes of a property library file	Dodaje właściwości zdefiniowane przez użytkownika, definicje funkcji i schematy z pliku biblioteki właściwości
 Affected pages ({})	Strony, których dotyczy ({})
 Agent	Agent
@@ -298,6 +299,7 @@ Bend radius cables	Promień gięcia kabli
 Bend radius in drag chains	Promień gięcia w prowadnikach kablowych
 Bend radius tubes	Promień gięcia węży
 Bend radius wires	Promień gięcia przewodów
+Between section and page number	Między sekcją a numerem strony
 Block {}	Blok {}
 Blocked	Zablokowany
 Bonding conductor	Przewód wyrównawczy
@@ -609,6 +611,7 @@ Crossed wires	Przecięte przewody
 Ctrl + click on the text opens it as well	Ctrl + kliknięcie tekstu również go otwiera
 Ctrl+A	Ctrl+A
 Current at maximum power	Prąd przy mocy maksymalnej
+Current passes through	Prąd przepływa przez
 Current-carrying capacity: {} × IEC 60204-1, table 6	Obciążalność prądowa: {} × IEC 60204-1, tabela 6
 Current: {} A	Prąd: {} A
 Customer rule sets	Zestawy reguł klienta
@@ -992,6 +995,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Dla artykułów bez Stock length; dłuższe profile muszą być łączone
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Dla artykułów bez danych temperaturowych (Max temperature, Operating temperature); 0: nie sprawdzane
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Do importu do zarządzania artykułami EPLAN (atrybuty P_ARTICLE_*, teksty w en_US)
+For the pages of all sections: . gives C.1, nothing C1	Dla stron wszystkich sekcji: . daje C.1, nic daje C1
 Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Format odsyłaczy, struktura strony docelowej, punkty przerwania, obrazy styków
 Format…	Format…
@@ -2331,6 +2335,7 @@ Second page below	Druga strona poniżej
 Second page in new window	Druga strona w nowym oknie
 Second page on the right	Druga strona po prawej
 Seconds from a change to its automatic save (10 to 600)	Sekundy od zmiany do jej automatycznego zapisu (od 10 do 600)
+Section of its first page	Sekcja pierwszej strony
 Section properties	Właściwości sekcji
 Section properties…	Właściwości sekcji…
 Section {} is now section {}	Sekcja {} jest teraz sekcją {}
@@ -2551,6 +2556,7 @@ Subproject {} inserted: {} pages replaced by {}	Wstawiono podprojekt {}: {} stro
 Subprojects	Podprojekty
 Subsystem {}	Podsystem {}
 Suggested texts	Proponowane teksty
+Sum of the prices	Suma cen
 Sums the column in a row below the last row of the report	Sumuje kolumnę w wierszu pod ostatnim wierszem raportu
 Supply and conditions	Zasilanie i warunki
 Surge protection	Ochrona przeciwprzepięciowa
@@ -2699,6 +2705,7 @@ The name is empty or used by another report block	Nazwa jest pusta lub używa je
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Nazwa na serwerze składa się z liter, cyfr, spacji, - _ . (do 64 znaków).
 The name {} is used twice: rename one of them	Nazwa {} jest użyta dwa razy: zmień nazwę jednej z nich
 The names of its pages follow	Nazwy jej stron zmieniają się wraz z nią
+The names of the pages follow	Nazwy stron zmieniają się wraz z tym
 The new features of every version of OpenECraft, one page per version	Nowe funkcje każdej wersji OpenECraft, jedna strona na wersję
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Następne kliknięcie lub wpisany punkt staje się punktem bazowym tej strony: pasek stanu pokazuje współrzędne względem niego, a wpisane x y zaczynają się od niego; !x y wpisuje punkt strony
 The object has changed in the meantime	Obiekt został w międzyczasie zmieniony
@@ -3093,6 +3100,7 @@ inherited	dziedziczone
 inherited from region {}	dziedziczone z obszaru {}
 inherited from structure box {}	dziedziczone z ramki struktury {}
 inherited from the page	dziedziczone ze strony
+inherited from the symbol	dziedziczone z symbolu
 inherited: {}	dziedziczone: {}
 kW	kW
 known	znana

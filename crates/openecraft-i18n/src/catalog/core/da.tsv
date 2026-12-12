@@ -29,6 +29,7 @@ A let line is a variable, not an element	En let-linje er en variabel, ikke et el
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
 A name expected at the end of the program	Der forventes et navn i slutningen af programmet
 A name expected instead of {}	Der forventes et navn i stedet for {}
+A pair the current passes through joins connection point {} to itself	Et par, som strømmen løber igennem, forbinder tilslutningspunktet {} med sig selv
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
@@ -137,6 +138,7 @@ Baying kit	Sammenbygningssæt
 Beacon, rotating	Roterende advarselslys
 Belongs to	Hører til
 Bends	Bøjninger
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Mellem afsnit og sidenummer: intet eller ét tegn, der ikke er bogstav, ciffer, mellemrum eller /
 Bimetal switch NC	Bimetalafbryder, bryde
 Bimetal switch NO	Bimetalafbryder, slutte
 Black box	Black box
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	Forbindelsesdefinitionsp
 Connection definitions	Forbindelsesdefinitioner
 Connection list	Forbindelsesliste
 Connection point descriptions	Beskrivelser af tilslutningspunkter
+Connection point {} is in more than one pair the current passes through	Tilslutningspunktet {} indgår i mere end ét par, som strømmen løber igennem
 Connection point {} is not on the {} mm grid.	Tilslutningspunkt {} ligger ikke på {} mm-gitteret.
 Connection point {} lies on another one.	Tilslutningspunkt {} ligger oven på et andet.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Forbindelsessymbolet på side {} forbinder sin forbindelse i en løkke: forbindelsens symboler giver den flere ledere, end dens enheder behøver
@@ -576,6 +579,11 @@ End sleeve	Terminalrør
 End treatment	Endebehandling
 Energy	Energi
 Energy limitation class	Energibegrænsningsklasse
+Energy meter	Elmåler
+Energy meter (single-line)	Elmåler (enstreget)
+Energy meter 3-phase	Elmåler 3-faset
+Energy meter 3-phase, transformer-operated	Elmåler 3-faset, transformermåling
+Energy meter, transformer-operated	Elmåler, transformermåling
 Engineered	Projekteret
 Engineering unit	Fysisk enhed
 Entire project	Hele projektet
@@ -1733,6 +1741,8 @@ Shielded cable {} runs together with power conductors over {} mm	Det skærmede k
 Shock resistance	Stødfasthed
 Short circuit and disconnection	Kortslutning og udkobling
 Short circuit between potentials {}	Kortslutning mellem potentialerne {}
+Short circuit between {} and {}	Kortslutning mellem {} og {}
+Short circuit between {} and {} through {}	Kortslutning mellem {} og {} via {}
 Shut-off valve	Afspærringsventil
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Signal
@@ -1989,6 +1999,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Siden {} hører til i {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De håndtegnede sider med deres enheder; ingen rapportsider, boremønstre eller modelvisninger
 The pages were changed after the submission; submit the revision again	Siderne blev ændret efter indsendelsen; send revisionen igen
+The pairs the current passes through name connection point {}, which the definition does not have	Parrene, som strømmen løber igennem, nævner tilslutningspunktet {}, som definitionen ikke har
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The part {} belongs in {}	Artiklen {} hører til i {}
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
@@ -2123,6 +2134,7 @@ Twin ferrule {} mm² {}	Dobbelt terminalrør {} mm² {}
 Twin ferrules	Dobbelte terminalrør
 Two connection points are named {}.	To tilslutningspunkter hedder {}.
 Two connection symbols on page {} lie on the same point	To forbindelsessymboler på side {} ligger i samme punkt
+Two pages would get the same name	To sider ville få samme navn
 Two-way switch (installation)	Korrespondanceafbryder (installation)
 Type designation (%)	Typebetegnelse (%)
 Type numbers	Typenumre
@@ -2144,7 +2156,6 @@ Unknown function {} in the formula	Ukendt funktion {} i formlen
 Unknown job {}	Ukendt ordre {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
-Unknown macro box	Ukendt makroboks
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
 Unknown revision	Ukendt revision
@@ -2245,6 +2256,7 @@ Within a suite, wall mounted, roof covered	Inde i en række, vægmonteret, tag t
 Word document	Word-dokument
 Working line	Arbejdsledning
 Workstation	Arbejdsstation
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Skriv hvert par af tilslutningspunkter, som strømmen går igennem, som 1:2, parrene adskilt af mellemrum
 Wrong number of values for {}	Forkert antal værdier for {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår
@@ -2253,6 +2265,7 @@ Zener diode	Zenerdiode
 above	oven
 accepted	accepteret
 added	tilføjet
+auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (potential {})	auto: {} (potentiale {})
 auto: {} (project default)	auto: {} (projektstandard)
 back-up {}	backup {}
@@ -2417,6 +2430,8 @@ yellow	gul
 {} is placed at the missing node {}	{} er placeret ved den manglende knude {}
 {} is planned twice ({} and {})	{} er planlagt to gange ({} og {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} er kun selektiv over for {} op til {} A (kortslutningsstrøm {} A)
+{} is short-circuited	{} er kortsluttet
+{} is short-circuited through {}	{} er kortsluttet via {}
 {} is used already	{} er allerede i brug
 {} is used before it is defined	{} bruges, før det er defineret
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} beholder sin struktur: dens hovedfunktioner ligger i forskellige strukturbokse eller områder ({})
@@ -2591,6 +2606,7 @@ yellow	gul
 {}: the lightning protection has no earth electrode	{}: lynbeskyttelsen har ingen jordelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parrene, som strømmen løber igennem, passer ikke til tilslutningspunkterne i dens funktionsdefinition, beregningerne stopper der
 {}: the station has no port {}	{}: Stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strengene i solcelleanlæg {} forbinder {} moduler, anlægget har {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) er større end arbejdsområdet for {}
