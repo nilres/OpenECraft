@@ -1282,6 +1282,7 @@ Not a valid JSON file: {}	Geçerli bir JSON dosyası değil: {}
 Not a valid KiCad file (line {})	Geçerli bir KiCad dosyası değil (satır {})
 Not a valid project file: {}	Geçerli bir proje dosyası değil: {}
 Not a valid property library: {}	Geçerli bir özellik kütüphanesi değil: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Tel renk kodu değil: {} (bir ila altı harf, ör. LBU)
 Not actuated	Tahrik edilmemiş
 Not an Excel workbook (.xlsx)	Excel çalışma kitabı (.xlsx) değil
 Not connected	Bağlı değil
@@ -2580,6 +2581,7 @@ yellow	sarı
 {} is a built-in property	{} yerleşik bir özelliktir
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
+{} is a colour code of IEC 60757	{} bir IEC 60757 renk kodudur
 {} is a name the file system keeps for a device	{}, dosya sisteminin bir aygıt için ayırdığı bir addır
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} bu bilgisayarın bir ayarıdır: Ayarlar › Başlangıçta bölümünde veya set_setting_level ile ayarlayın
 {} is above the last step	{} son kademenin üzerinde

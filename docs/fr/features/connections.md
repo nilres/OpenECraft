@@ -24,6 +24,13 @@ et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la déf
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
+complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
+dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits
+de commande DC ; ils sont acceptés partout où une couleur de fil l'est (fils, potentiels,
+valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, les
+repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
+par des fils ou des potentiels ne peut pas être supprimé.
 
 ## Câbles
 

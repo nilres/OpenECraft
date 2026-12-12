@@ -1224,6 +1224,7 @@ Not a terminal key: {} (the level after @ is 2 to 9)	不是端子键：{}（@ �
 Not a valid JSON file: {}	不是有效的 JSON 文件：{}
 Not a valid project file: {}	不是有效的项目文件：{}
 Not a valid property library: {}	不是有效的属性库：{}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	不是导线颜色代码：{}（1 到 6 个字母，例如 LBU）
 Not actuated	未动作
 Not an Excel workbook (.xlsx)	不是 Excel 工作簿 (.xlsx)
 Not connected	未连接
@@ -2490,6 +2491,7 @@ yellow	黄色
 {} is a built-in property	{} 是内置属性
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
+{} is a colour code of IEC 60757	{} 是 IEC 60757 的颜色代码
 {} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} 是此计算机的设置：请在 设置 › 启动时 中或用 set_setting_level 设置
 {} is above the last step	{} 超出最后一级

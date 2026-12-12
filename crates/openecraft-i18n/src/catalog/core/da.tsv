@@ -1282,6 +1282,7 @@ Not a valid JSON file: {}	Ikke en gyldig JSON-fil: {}
 Not a valid KiCad file (line {})	Ikke en gyldig KiCad-fil (linje {})
 Not a valid project file: {}	Ikke en gyldig projektfil: {}
 Not a valid property library: {}	Ikke et gyldigt egenskabsbibliotek: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Ikke en ledningsfarvekode: {} (et til seks bogstaver, f.eks. LBU)
 Not actuated	Ikke aktiveret
 Not an Excel workbook (.xlsx)	Ikke en Excel-projektmappe (.xlsx)
 Not connected	Ikke tilsluttet
@@ -2580,6 +2581,7 @@ yellow	gul
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
+{} is a colour code of IEC 60757	{} er en farvekode i IEC 60757
 {} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} er en indstilling for denne computer: angiv den under Indstillinger › Ved start eller med set_setting_level
 {} is above the last step	{} ligger over det sidste trin
