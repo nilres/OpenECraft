@@ -104,6 +104,11 @@ impl Tools<'_> {
     }
 }
 
+/// The chat field of the assistant: typing there is no edit of the project (`viewport_busy`).
+pub(super) fn chat_input() -> egui::Id {
+    egui::Id::unique("assistant_input")
+}
+
 /// What the tools of a host did: changed the project, moved in its undo history.
 #[derive(Clone, Copy)]
 struct Changed {
@@ -620,7 +625,7 @@ impl App {
     fn assistant_input(&mut self, ui: &mut egui::Ui) {
         self.context_chips(ui);
         let busy = self.assistant.agent.busy();
-        let id = egui::Id::unique("assistant_input");
+        let id = chat_input();
         let enter = ui.input(|i| i.key_pressed(egui::Key::Enter) && !i.modifiers.shift);
         let r = ui.add(
             egui::TextEdit::multiline(&mut self.assistant.input)

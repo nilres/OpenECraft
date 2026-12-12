@@ -253,6 +253,28 @@ fn a_tool_of_the_headless_server_only_says_why_it_is_not_here() {
     assert_eq!((project(&session), marks(&session)), (before, marked));
 }
 
+#[test]
+fn typing_to_the_assistant_does_not_keep_its_undo_waiting() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    app.session = Session::new(demo_project(), None);
+    let ctx = egui::Context::default();
+    // Enter sent the request: the chat field keeps the focus while the assistant works.
+    ctx.memory_mut(|m| m.request_focus(chat_input()));
+    let busy = app.input_busy(&ctx);
+    assert!(!busy, "typing to the assistant is no edit of the project");
+    let (result, ..) = mcp_call(&mut app.session, &plugins, "set_page", json!({ "page": "1", "description": "Changed by the assistant" }));
+    assert!(result["isError"] == false, "{result}");
+    app.session.commit(true);
+    let page = app.session.page;
+    let mut work = Tools(&mut app.session, busy);
+    let undone = EditorHost::new(&plugins, &mut work, page, Vec::new()).call("undo", &Map::new()).unwrap();
+    assert_eq!(undone["undone"], json!(true));
+    // A field of the project typed in is an edit.
+    ctx.memory_mut(|m| m.request_focus(egui::Id::unique("a property field")));
+    assert!(app.input_busy(&ctx));
+}
+
 /// The editor on the demo project with a symbol at a coordinate that is no number.
 fn app_with_nan() -> App {
     let mut prj = demo_project();
