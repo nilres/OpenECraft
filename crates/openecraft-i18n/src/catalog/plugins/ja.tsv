@@ -246,7 +246,7 @@ Device tag of the end (both ends if missing)	端のデバイスタグ (省略時
 Device tag of the fluid device, e.g. -QM1	流体デバイスのデバイスタグ (例: -QM1)
 Device tag of the group, e.g. -KH1	グループのデバイスタグ (例: -KH1)
 Device tag within the segment, e.g. -M1	セグメント内のデバイスタグ (例: -M1)
-Device tag, e.g. -K1	デバイスタグ (例: -K1)
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	デバイスタグ (例: -K1)。ない構造識別子はページまたはその位置の構造ボックスから取られます (+MP のページでは -K1 は +MP-K1)
 Device tag: the accessories that can still be added to its parts	機器記号: その部品にまだ追加できるアクセサリ
 Device tags (text)	デバイスタグ (テキスト)
 Device tags of the members in slot order, separated by commas or blanks	メンバーのデバイスタグ (位置順、カンマまたはスペース区切り)

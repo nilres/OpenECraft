@@ -249,7 +249,7 @@ Device tag of the end (both ends if missing)	Označení přístroje na konci (po
 Device tag of the fluid device, e.g. -QM1	Označení tekutinového přístroje, např. -QM1
 Device tag of the group, e.g. -KH1	Označení přístroje skupiny, např. -KH1
 Device tag within the segment, e.g. -M1	Označení přístroje v segmentu, např. -M1
-Device tag, e.g. -K1	Označení přístroje, např. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Označení přístroje, např. -K1; chybějící identifikátory struktury doplní stránka nebo rámeček struktury v daném bodě (-K1 na stránce s +MP je +MP-K1)
 Device tag: the accessories that can still be added to its parts	Označení přístroje: příslušenství, které lze ještě přidat k jeho dílům
 Device tags (text)	Označení přístrojů (text)
 Device tags of the members in slot order, separated by commas or blanks	Označení přístrojů členů v pořadí míst, oddělená čárkami nebo mezerami

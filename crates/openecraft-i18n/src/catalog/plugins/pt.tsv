@@ -249,7 +249,7 @@ Device tag of the end (both ends if missing)	Identificador de dispositivo da ext
 Device tag of the fluid device, e.g. -QM1	Identificador de dispositivo do dispositivo de fluido, por exemplo, -QM1
 Device tag of the group, e.g. -KH1	Identificador de dispositivo do grupo, por exemplo, -KH1
 Device tag within the segment, e.g. -M1	Identificador de dispositivo dentro do segmento, por exemplo, -M1
-Device tag, e.g. -K1	Identificador de dispositivo, por exemplo, -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Identificador de dispositivo, por exemplo, -K1; os identificadores de estrutura que faltam vêm da página ou de uma caixa de estrutura no ponto (-K1 em uma página em +MP é +MP-K1)
 Device tag: the accessories that can still be added to its parts	Identificação do dispositivo: os acessórios que ainda podem ser adicionados às suas peças
 Device tags (text)	Identificadores de dispositivo (texto)
 Device tags of the members in slot order, separated by commas or blanks	Identificadores de dispositivo dos membros na ordem das posições, separados por vírgulas ou espaços

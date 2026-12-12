@@ -246,7 +246,7 @@ Device tag of the end (both ends if missing)	端部的设备标识符（缺省�
 Device tag of the fluid device, e.g. -QM1	流体设备的设备标识符，例如 -QM1
 Device tag of the group, e.g. -KH1	组的设备标识符，例如 -KH1
 Device tag within the segment, e.g. -M1	规划段内的设备标识符，例如 -M1
-Device tag, e.g. -K1	设备标识符，例如 -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	设备标识符，例如 -K1；缺少的结构标识符取自页或该点的结构框（+MP 页上的 -K1 为 +MP-K1）
 Device tag: the accessories that can still be added to its parts	设备标识：仍可添加到其部件的附件
 Device tags (text)	设备标识符（文本）
 Device tags of the members in slot order, separated by commas or blanks	成员的设备标识符，按位置顺序，以逗号或空格分隔

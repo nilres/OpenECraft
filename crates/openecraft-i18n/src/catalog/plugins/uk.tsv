@@ -249,7 +249,7 @@ Device tag of the end (both ends if missing)	Позначення пристро
 Device tag of the fluid device, e.g. -QM1	Позначення гідропневматичного пристрою, напр. -QM1
 Device tag of the group, e.g. -KH1	Позначення пристрою групи, напр. -KH1
 Device tag within the segment, e.g. -M1	Позначення пристрою в сегменті, напр. -M1
-Device tag, e.g. -K1	Позначення пристрою, напр. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Позначення пристрою, напр. -K1; відсутні структурні позначення беруться зі сторінки або з рамки структури в цій точці (-K1 на сторінці з +MP стає +MP-K1)
 Device tag: the accessories that can still be added to its parts	Позначення пристрою: приладдя, яке ще можна додати до його виробів
 Device tags (text)	Позначення пристроїв (текст)
 Device tags of the members in slot order, separated by commas or blanks	Позначення пристроїв членів у порядку місць, розділені комами або пробілами

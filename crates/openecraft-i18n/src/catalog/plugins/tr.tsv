@@ -249,7 +249,7 @@ Device tag of the end (both ends if missing)	Ucun cihaz etiketi (belirtilmezse h
 Device tag of the fluid device, e.g. -QM1	Akışkan cihazının cihaz etiketi, ör. -QM1
 Device tag of the group, e.g. -KH1	Grubun cihaz etiketi, ör. -KH1
 Device tag within the segment, e.g. -M1	Segment içindeki cihaz etiketi, ör. -M1
-Device tag, e.g. -K1	Cihaz etiketi, ör. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Cihaz etiketi, ör. -K1; eksik yapı tanımlayıcıları sayfadan veya noktadaki yapı kutusundan alınır (+MP sayfasında -K1, +MP-K1 olur)
 Device tag: the accessories that can still be added to its parts	Cihaz etiketi: parçalarına hâlâ eklenebilecek aksesuarlar
 Device tags (text)	Cihaz etiketleri (metin)
 Device tags of the members in slot order, separated by commas or blanks	Yer sırasına göre, virgül veya boşlukla ayrılmış üyelerin cihaz etiketleri

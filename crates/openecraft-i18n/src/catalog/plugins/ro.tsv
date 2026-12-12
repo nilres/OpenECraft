@@ -249,7 +249,7 @@ Device tag of the end (both ends if missing)	Identificatorul de dispozitiv al ca
 Device tag of the fluid device, e.g. -QM1	Identificatorul de dispozitiv al dispozitivului de fluid, de ex. -QM1
 Device tag of the group, e.g. -KH1	Identificatorul de dispozitiv al grupului, de ex. -KH1
 Device tag within the segment, e.g. -M1	Identificatorul de dispozitiv în cadrul segmentului, de ex. -M1
-Device tag, e.g. -K1	Identificator de dispozitiv, de ex. -K1
+Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)	Identificator de dispozitiv, de ex. -K1; identificatorii de structură lipsă vin de la pagină sau de la o casetă de structură din punct (-K1 pe o pagină cu +MP este +MP-K1)
 Device tag: the accessories that can still be added to its parts	Identificarea aparatului: accesoriile care se mai pot adăuga articolelor sale
 Device tags (text)	Identificatori de dispozitiv (text)
 Device tags of the members in slot order, separated by commas or blanks	Identificatorii de dispozitiv ai membrilor în ordinea locurilor, separați prin virgule sau spații
