@@ -13,9 +13,7 @@ pub static TOOLS: &[Tool] = &[Tool { name: ASSIGN_PART.name, help: ASSIGN_PART.h
 fn assign_part(s: &mut Session, a: &Args) -> Result<Value, String> {
     let number = a.req("number");
     let prj = s.project()?;
-    if !prj.all_tags().iter().any(|t| t == a.req("tag")) {
-        return Err(openecraft_i18n::tr_fmt!("No device {}", a.req("tag")));
-    }
+    devices::check_tag(prj, a.req("tag"))?;
     let part = match devices::find_part(prj, number) {
         Some(p) => p,
         None => match s.server.get(number) {

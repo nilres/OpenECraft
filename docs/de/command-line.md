@@ -479,7 +479,9 @@ Anfragen mit seinem Token; die Einstellungen zeigen die Zeilen unten mit eingese
 Adresse und Token). Änderungen des Agenten warten im Bereich *KI-Assistent*, bis Sie sie
 erlauben, außer *Änderungen von Agenten ohne Rückfrage ausführen* ist eingeschaltet; jede
 ist ein Rückgängig-Schritt. Der Editor bietet die Werkzeuge des
-Projekts, auch `undo` und `redo` in seiner eigenen Historie, `assign_part` (Artikel des Projekts
+Projekts, hier und seinem eingebauten *KI-Assistenten*, auch `undo` und `redo` der eigenen Schritte
+des Agenten in der Historie des Editors (nie über einen Schritt des Benutzers oder eine noch offene
+Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
 `add_title_block_image`; er liest und schreibt für den Agenten keine Dateien. Die Werkzeuge, die
 er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, `save_project`, die

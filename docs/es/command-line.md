@@ -470,7 +470,9 @@ abierto* inicia un punto de acceso MCP del editor en este equipo
 líneas de abajo con la dirección y el token ya puestos). Los cambios del agente esperan
 en el panel *Asistente de IA* hasta que usted los permita, salvo que *Ejecutar los cambios
 de los agentes sin preguntar* esté activado; cada uno es un paso de deshacer. El editor ofrece las
-herramientas del proyecto, también `undo` y `redo` en su propio historial, `assign_part` (artículos
+herramientas del proyecto, aquí y a su *Asistente de IA* integrado, también `undo` y `redo` de los
+propios pasos del agente en el historial del editor (nunca por encima de un paso del usuario o de una
+edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
 `add_title_block_image`; no lee ni escribe archivos para el agente. Las herramientas que deja al
 servidor sobre un archivo de proyecto (`new_project`, `open_project`, `save_project`, las

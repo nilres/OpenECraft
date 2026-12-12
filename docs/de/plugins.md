@@ -78,7 +78,7 @@ neben den Sitzungswerkzeugen von `cli/` an. Die Werkzeuge, die eine Oberfläche 
 offenem Projekt selbst ausführt, weil sie ihre Rückgängig-Historie, ihre Datei oder den Computer
 brauchen (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
 `add_title_block_image`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
-Projekt ändern, ist gemeinsam; der MCP-Server des Editors führt sie am geöffneten Projekt aus,
+Projekt ändern, ist gemeinsam; der MCP-Server und der KI-Assistent des Editors führen sie am geöffneten Projekt aus,
 jede Änderung dort ein Rückgängig-Schritt, und seine `find_tools` und `describe_tool` nennen die
 Werkzeuge des Servers ohne Oberfläche, die er auslässt, mit dem Grund. Die Projektprüfungen selbst sind
 Registry-Einträge von `openecraft_core::checks` (ein `Check` je Bereich, mit einem

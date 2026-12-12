@@ -366,34 +366,24 @@ impl<'a> ProjectHost<'a> {
     fn hosted(&mut self, tool: &Hosted, args: &Map<String, Value>) -> Result<Value, String> {
         params::check(tool.params, args)?;
         let a = Args(args);
-        // Files of the computer are the headless server's: an agent cannot reach them through the editor.
-        let no_file = |key: &str| match a.str(key).filter(|p| !p.trim().is_empty()) {
-            Some(_) => Err(format!("{} reads no files here: leave out {key} or use the headless MCP server (openecraft-cli mcp)", tool.name)),
-            None => Ok(()),
-        };
         let result = match tool.name {
             "undo" | "redo" => {
-                // Also a refused step may drop an edit still open: the front end refreshes in any case.
-                self.undone = true;
-                self.changed = true;
-                return if tool.name == "undo" { self.work.undo() } else { self.work.redo() };
+                let result = if tool.name == "undo" { self.work.undo() } else { self.work.redo() };
+                self.undone |= result.is_ok();
+                result
             }
             "project_info" => return Ok(self.project_info()),
             "set_project_info" => {
-                no_file("logo")?;
                 let logo = a.str("logo").map(|_| None);
                 self.work.change(tool.name, &mut |prj| output::set_project_info(prj, &a, logo.clone()).map(|_| Value::Null)).map(|_| self.project_info())
             }
             "assign_part" => {
                 let (prj, number) = (self.work.project(), a.req("number"));
-                if !prj.all_tags().iter().any(|t| t == a.req("tag")) {
-                    return Err(format!("No device {}", a.req("tag")));
-                }
+                devices::check_tag(prj, a.req("tag"))?;
                 let part = devices::find_part(prj, number).ok_or_else(|| devices::unknown_part(Some(prj), number, None))?;
                 self.work.change(tool.name, &mut |prj| devices::assign_part(prj, part.clone(), &a))
             }
             "add_title_block_image" => {
-                no_file("path")?;
                 self.work.change(tool.name, &mut |prj| openecraft_api::builtin::sheets::add_title_block_image(prj, &a, None))
             }
             other => Err(format!("unknown tool: {other}")),
@@ -415,8 +405,8 @@ impl<'a> ProjectHost<'a> {
 /// The tools of a project with the commands of `plugins` ([`ProjectHost`]).
 pub fn project_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     let external: Vec<&str> = plugins.list().iter().filter(|l| l.origin != Origin::BuiltIn).flat_map(|l| l.registry.commands.iter().map(|c| c.name.as_str())).collect();
-    let outputs = output::TOOLS.iter().map(|t| ToolInfo { name: t.name.into(), help: t.help.into(), params: t.params.to_vec(), effect: t.effect, open_world: false });
-    let hosted = output::HOSTED.iter().map(|t| ToolInfo { name: t.name.into(), help: hosted_help(t).into(), params: t.params.to_vec(), effect: t.effect, open_world: false });
+    let outputs = output::TOOLS.iter().map(|t| ToolInfo { name: t.name.into(), help: t.help.into(), params: host_params(t.name, t.params), effect: t.effect, open_world: false });
+    let hosted = output::HOSTED.iter().map(|t| ToolInfo { name: t.name.into(), help: hosted_help(t).into(), params: host_params(t.name, t.params), effect: t.effect, open_world: false });
     let commands = plugins.commands().map(|c| ToolInfo { name: c.name.clone(), help: c.help.to_string(), params: c.params.clone(), effect: c.effect, open_world: external.contains(&c.name.as_str()) });
     outputs.chain(hosted).chain(commands).collect()
 }
@@ -425,12 +415,39 @@ pub fn project_tools(plugins: &Plugins) -> Vec<ToolInfo> {
 fn hosted_help(tool: &Hosted) -> &'static str {
     match tool.name {
         "assign_part" => "Assigns a part to a device (from the project or the built-in catalog)",
+        "add_title_block_image" => "Adds the project logo to a title block of the project (files are read by the headless server only)",
         _ => tool.help,
+    }
+}
+
+/// The parameters of a tool as this host runs it: it reads and writes no files.
+fn host_params(tool: &str, params: &[Param]) -> Vec<Param> {
+    let help = |name: &str| match (tool, name) {
+        ("set_project_info", "logo") => Some("Only empty, which removes the project logo: files are read by the headless server only"),
+        ("add_title_block_image", "path") => Some("Leave out: the image is the project logo (files are read by the headless server only)"),
+        (_, "path") if output::find(tool).is_some() => Some("Leave out: files are written by the headless server only"),
+        _ => None,
+    };
+    params.iter().map(|p| Param { help: help(&p.name).map_or_else(|| p.help.clone(), Into::into), ..p.clone() }).collect()
+}
+
+/// A call that names a file, which a host without files refuses (and so changes nothing): the `path` of a tool of
+/// [`output::TOOLS`] that writes it, a picture of a tool of [`output::HOSTED`]. An empty logo removes the logo.
+pub fn names_file(name: &str, args: &Map<String, Value>) -> bool {
+    let given = |key: &str| args.get(key).and_then(Value::as_str).is_some_and(|v| !v.is_empty());
+    match name {
+        "set_project_info" => given("logo"),
+        "add_title_block_image" => given("path"),
+        _ => output::find(name).is_some_and(|t| t.params.iter().any(|p| p.name == "path")) && given("path"),
     }
 }
 
 /// What a call of a tool of [`project_tools`] does.
 pub fn project_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
+    // Refused at once without changing anything: nothing for the user to allow.
+    if names_file(name, args) {
+        return Some(Effect::Read);
+    }
     match output::find(name) {
         Some(t) => Some(output::effect_of(t, args)),
         None => output::HOSTED.iter().find(|t| t.name == name).map(|t| t.effect).or_else(|| plugins.command(name).map(|c| c.effect)),
@@ -448,6 +465,10 @@ impl Host for ProjectHost<'_> {
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
         let plugins = self.plugins;
+        // Files of the computer are the headless server's: an agent cannot reach them through the editor.
+        if names_file(name, args) {
+            return Err(format!("{name} reads and writes no files here: leave out the file or use the headless MCP server (openecraft-cli mcp)"));
+        }
         if let Some(t) = output::find(name) {
             params::check(t.params, args)?;
             let mut run = |prj: &mut Project| (t.run)(plugins, Some(prj), &Args(args), &mut NoFiles);

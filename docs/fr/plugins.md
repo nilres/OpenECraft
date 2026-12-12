@@ -78,7 +78,7 @@ commande et le serveur MCP les proposent comme outils à côté des outils de se
 elle-même, parce qu'ils ont besoin de son historique d'annulation, de son fichier ou de l'ordinateur
 (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`), sont
 définis une seule fois dans `openecraft_api::output::HOSTED`, et ce qu'ils changent dans le projet
-est partagé ; le serveur MCP de l'éditeur les exécute sur le projet ouvert, chaque modification y
+est partagé ; le serveur MCP et l'assistant IA de l'éditeur les exécutent sur le projet ouvert, chaque modification y
 étant une étape d'annulation, et ses `find_tools` et `describe_tool` nomment les outils du serveur
 sans interface qu'il laisse de côté, avec la raison. Les contrôles de projet eux-mêmes sont des entrées de registre de
 `openecraft_core::checks` (un `Check` par domaine, avec un nom en snake_case), et les types

@@ -165,6 +165,16 @@ impl Engine {
         self.redo.get(&client).is_some_and(|s| !s.is_empty())
     }
 
+    /// The step [`Engine::undo`] of `client` takes back next.
+    pub fn next_undo(&self, client: ClientId) -> Option<&Txn> {
+        self.undo.get(&client).and_then(|s| s.last())
+    }
+
+    /// The step [`Engine::redo`] of `client` applies next.
+    pub fn next_redo(&self, client: ClientId) -> Option<&Txn> {
+        self.redo.get(&client).and_then(|s| s.last())
+    }
+
     /// Takes back the last transaction of `client`; `Ok(None)` when there is none.
     /// Fails, leaving everything as it was, when another client changed what it touched.
     /// The step then stays on top of the stack (and so blocks the older ones of this

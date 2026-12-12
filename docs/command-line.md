@@ -430,7 +430,8 @@ on this computer (`http://127.0.0.1:8767/mcp`, only for requests with its token;
 settings show the lines below with the address and the token filled in). Changes of the
 agent wait in the *AI assistant* pane until you allow them, unless *Changes of agents
 run without asking* is on; each is one undo step. The editor offers the tools
-of the project, also `undo` and `redo` in its own history, `assign_part` (parts of the project
+of the project, here and to its built-in *AI assistant*, also `undo` and `redo` of the agent's
+own steps in the editor's history (never over a step of the user or an edit still open), `assign_part` (parts of the project
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
 `add_title_block_image`; it reads and writes no files for the agent. The tools it leaves to the
 server on a project file (`new_project`, `open_project`, `save_project`, the `parts_…` and

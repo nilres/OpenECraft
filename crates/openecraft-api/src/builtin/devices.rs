@@ -312,18 +312,25 @@ pub fn unknown_part(prj: Option<&Project>, number: &str, server: Option<String>)
     }
 }
 
+/// That `tag` is a device of the project: `assign_part` asks before it looks for the part.
+pub fn check_tag(prj: &Project, tag: &str) -> Result<(), String> {
+    match prj.all_tags().iter().any(|t| t == tag) {
+        true => Ok(()),
+        false => Err(tr_fmt!("No device {}", tag)),
+    }
+}
+
 /// `assign_part` of the device `tag` in `a` with `part`, found by the front end.
 pub fn assign_part(prj: &mut Project, part: parts::Part, a: &Args) -> Result<Value, String> {
     let (tag, number) = (a.req("tag"), a.req("number"));
-    if !prj.all_tags().iter().any(|t| t == tag) {
-        return Err(tr_fmt!("No device {}", tag));
-    }
+    check_tag(prj, tag)?;
+    let count = u32::try_from(a.int("count").unwrap_or(1).max(1)).map_err(|_| crate::builtin::common::too_large("count", a.value("count")))?;
     let mut db = PartsDb::default();
     db.upsert(part);
     if a.flag("replace") {
         prj.devices.entry(tag.to_string()).or_default().parts.clear();
     }
-    parts::add_to_device(prj, &db, tag, number, a.int("count").unwrap_or(1).max(1) as u32);
+    parts::add_to_device(prj, &db, tag, number, count);
     let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
     let designated = parts::apply_designations(prj, Some(&db), tag);
     Ok(json!({ "tag": tag, "parts": assigned, "designations_applied": designated }))

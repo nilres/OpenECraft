@@ -476,7 +476,9 @@ pour les requêtes avec son jeton ; les paramètres affichent les lignes ci-dess
 l'adresse et le jeton renseignés). Les modifications de l'agent attendent dans le volet
 *Assistant IA* que vous les autorisiez, sauf si *Exécuter les modifications des agents
 sans demander* est activé ; chacune est une étape d'annulation. L'éditeur propose
-les outils du projet, aussi `undo` et `redo` dans son propre historique, `assign_part` (articles du
+les outils du projet, ici et à son *Assistant IA* intégré, aussi `undo` et `redo` des propres étapes
+de l'agent dans l'historique de l'éditeur (jamais par-dessus une étape de l'utilisateur ou une
+modification encore ouverte), `assign_part` (articles du
 projet et du catalogue intégré), `table_get`, `project_info`, `set_project_info` et
 `add_title_block_image` ; il ne lit et n'écrit aucun fichier pour l'agent. Les outils qu'il laisse
 au serveur sur un fichier de projet (`new_project`, `open_project`, `save_project`, les outils
