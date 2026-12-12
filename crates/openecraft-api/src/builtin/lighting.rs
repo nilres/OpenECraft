@@ -308,7 +308,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "calculate_daylight_at_moment",
-        help: tr_const!("Calculates the daylight of a room or of every room at the moment of the plot (set_daylight): the illuminance on the working plane in lx under the sun where it stands then and the sky of that hour, clear, partly cloudy or overcast, through the windows and reflected by the room, the luminaires off. For every room the average, the value half of the working plane reaches, the darkest and the brightest point, how many patches of sunlight lie on its floor and walls and how many hours the sun shines into it on that day. The plot needs the latitude and the longitude of its reference point"),
+        help: tr_const!("Calculates the daylight of a room or of every room at the moment of the plot (set_daylight): the illuminance on the working plane in lx under the sun where it stands then and the sky of that hour, clear, partly cloudy or overcast, through the windows and reflected by the room, the luminaires off. For every room the average, the value half of the working plane reaches, the darkest and the brightest point, how many patches of sunlight lie on its floor and walls and how many hours the sun shines into it on that day, and the glare from the windows at the observers or, without any, at assumed seats: the daylight glare probability (DGP) at the seat with the most and its class, imperceptible, perceptible, disturbing or intolerable. The plot needs the latitude and the longitude of its reference point"),
         params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("Also give the illuminance at every point of the grid"))],
         run: |ctx, a| calculate_at_moment(ctx.project(), a),
     },
@@ -327,7 +327,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "calculate_daylight_year",
-        help: tr_const!("Calculates the daylight of a room or of every room over the year of weather of the plot (set_weather), the luminaires off: the daylight autonomy – the share of the hours of use in which daylight alone gives the illuminance the room asks for – on average over the working plane and the share of the plane where it is at least half, the shares of the hours of use in which the plane is too dark (below 100 lx), lit of use and too bright (above 3000 lx), the hours in which the sun shines on the plane through the bare windows, the hours of use with the blinds lowered and the illuminance on average in the hours of use of each month. The blinds of a room are lowered as they are set in the hours in which the sun shines on its working plane, or stay so all year (set_room_lighting, blinds_fixed). The hours of use follow the use of the room. A room takes some seconds"),
+        help: tr_const!("Calculates the daylight of a room or of every room over the year of weather of the plot (set_weather), the luminaires off: the daylight autonomy – the share of the hours of use in which daylight alone gives the illuminance the room asks for – on average over the working plane and the share of the plane where it is at least half, the shares of the hours of use in which the plane is too dark (below 100 lx), lit of use and too bright (above 3000 lx), the hours in which the sun shines on the plane through the bare windows, the hours of use with the blinds lowered, the illuminance on average in the hours of use of each month and the share of the hours of use with disturbing glare from the windows (a daylight glare probability above 0.40) at the observers or at assumed seats. The blinds of a room are lowered as they are set in the hours in which the sun shines on its working plane, or stay so all year (set_room_lighting, blinds_fixed). The hours of use follow the use of the room. A room takes some seconds"),
         params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("Also give the daylight autonomy and the hours of sun at every point of the grid"))],
         run: |ctx, a| calculate_year(ctx.project(), a),
     },
@@ -455,6 +455,54 @@ fn glare_json(g: &glare::Glare) -> Value {
         "reached": g.meets(),
         "not_rated": g.unrated.map(|u| u.key()),
         "reason": g.unrated.map(|u| tr(u.text())),
+        "assumed_seats": g.assumed,
+        "seats": g.seats.len(),
+        "worst": g.worst().map(seat),
+        "observers": if g.assumed { Vec::new() } else { g.seats.iter().map(seat).collect::<Vec<_>>() },
+    })
+}
+
+/// The glare from the windows of a room at a moment: the daylight glare probability
+/// and its class at the seat with the most and at every observer.
+fn window_glare_json(g: &lighting::window_glare::WindowGlare) -> Value {
+    let seat = |s: &lighting::window_glare::SeatGlare| {
+        json!({
+            "id": Some(s.id).filter(|id| *id != 0),
+            "name": Some(&s.name).filter(|n| !n.is_empty()),
+            "x": rounded(f64::from(s.at[0]) * 1000.0, 0),
+            "z": rounded(f64::from(s.at[1]) * 1000.0, 0),
+            "eye": rounded(f64::from(s.at[2]) * 1000.0, 0),
+            "angle": rounded(f64::from(s.view[1]).atan2(f64::from(s.view[0])).to_degrees().rem_euclid(360.0), 1),
+            "dgp": rounded(s.dgp, 2),
+            "class": s.class().key(),
+            "eye_illuminance": rounded(s.eye, 0),
+            "sun_seen": s.sun,
+        })
+    };
+    json!({
+        "dgp": g.worst().map(|s| rounded(s.dgp, 2)),
+        "class": g.worst().map(|s| s.class().key()),
+        "assumed_seats": g.assumed,
+        "seats": g.seats.len(),
+        "worst": g.worst().map(seat),
+        "observers": if g.assumed { Vec::new() } else { g.seats.iter().map(seat).collect::<Vec<_>>() },
+    })
+}
+
+/// The glare from the windows of a room over a year: the share of the hours of use
+/// with glare that disturbs at the seat with the most and at every observer, percent.
+fn glare_year_json(g: &lighting::window_glare::GlareYear) -> Value {
+    let seat = |s: &lighting::window_glare::SeatShare| {
+        json!({
+            "id": Some(s.id).filter(|id| *id != 0),
+            "name": Some(&s.name).filter(|n| !n.is_empty()),
+            "x": rounded(f64::from(s.at[0]) * 1000.0, 0),
+            "z": rounded(f64::from(s.at[1]) * 1000.0, 0),
+            "hours_with_glare": rounded(100.0 * s.share, 1),
+        })
+    };
+    json!({
+        "hours_with_glare": g.worst().map(|s| rounded(100.0 * s.share, 1)),
         "assumed_seats": g.assumed,
         "seats": g.seats.len(),
         "worst": g.worst().map(seat),
@@ -859,6 +907,7 @@ pub fn year_json(prj: &Project, ri: usize, y: &year::Year, points: bool) -> Valu
         "blinds": y.lowered.map(|hours| json!({ "rule": if e.lighting.blinds_fixed { "fixed" } else { "sun" }, "hours_lowered": hours })),
         "months": y.months().map(|lux| rounded(lux, 0)),
         "points": autonomy.grid.points().len(),
+        "glare": glare_year_json(&y.glare),
     });
     if points {
         out["values"] = Value::Array(
@@ -952,6 +1001,9 @@ pub fn at_moment_json(prj: &Project, ri: usize, points: bool) -> Value {
         "blinds": c.blinds.len(),
         "points": c.grid.points().len(),
     });
+    if let Some(g) = &c.window_glare {
+        out["glare"] = window_glare_json(g);
+    }
     if points {
         out["values"] = Value::Array(c.grid.points().into_iter().map(|i| { let q = c.grid.point(i); json!({ "x": (q[0] * 1000.0).round(), "z": (q[1] * 1000.0).round(), "lux": rounded(f64::from(c.values[i]), 1) }) }).collect());
     }

@@ -178,3 +178,12 @@
   use of the room. A year is calculated in the background and kept until the room by
   day or the weather change. From the command line: `import_weather`, `set_weather`,
   `calculate_daylight_year`. The example *Office lighting* has a year of typical days.
+- **Lighting, glare from the windows:** the daylight glare probability (DGP) at the
+  observers of a room, or at assumed seats, for the daylight at a moment – from the light
+  at the eyes and the windows, the blinds and the sun seen from there – with its class,
+  imperceptible, perceptible, disturbing or intolerable, in *Lighting data*, in the
+  lighting view below each observer and on the sheet of the room in the report. Over a
+  year of weather each seat gets the share of its hours of use with disturbing glare, in
+  the pane *Daylight over the year* and in *Lighting data*. Lowered blinds lower it. From
+  the command line: `glare` in the answers of `calculate_daylight_at_moment` and
+  `calculate_daylight_year`.

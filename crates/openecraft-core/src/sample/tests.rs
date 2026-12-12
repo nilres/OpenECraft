@@ -589,6 +589,9 @@ fn office_lighting_example_has_daylight_over_a_year() {
     let [autonomy, sun] = &y.maps;
     assert!(autonomy.kind == SceneKind::Autonomy && sun.kind == SceneKind::SunHours && autonomy.maximum > 2.0 * autonomy.minimum && autonomy.maximum <= 100.0);
     assert!((autonomy.average - y.autonomy).abs() < 1e-3);
+    // Its window glares at the assumed seats nearest to it, in some of the hours of use.
+    let worst = y.glare.worst().unwrap();
+    assert!(y.glare.assumed && y.glare.seats.len() > 4 && worst.share > 0.02 && worst.share < 0.4 && y.glare.seats.iter().any(|s| s.share < worst.share), "{:?}", y.glare);
     // Noon in June is brighter than noon in December, and the nights are dark.
     assert!(y.at(172, 12) > 2.0 * y.at(355, 12) && y.at(355, 12) > 0.0 && y.at(172, 1) == 0.0);
     // The office to the south has blinds: its year knows the hours they are lowered in.
@@ -626,9 +629,16 @@ fn office_lighting_example_has_the_sun_of_a_morning_in_march() {
     bare.layout.enclosures[room("+OF1")].blinds.clear();
     let open = daylight::calculate_at_moment(&bare, room("+OF1")).unwrap();
     assert!(open.average > 1.2 * office.average && open.blinds.is_empty() && !open.sunlit.is_empty(), "{} lx without, {} lx with", open.average, office.average);
+    // The glare from the windows at the desks: the blinds keep it below what is noticed.
+    let (with, without) = (office.window_glare.as_ref().unwrap(), open.window_glare.as_ref().unwrap());
+    let desks = prj.layout.enclosures[room("+OF1")].observers.len();
+    assert!(!with.assumed && with.seats.len() == desks && desks > 0 && meeting.window_glare.as_ref().is_some_and(|g| g.assumed && !g.seats.is_empty()));
+    let (worst, bare_worst) = (with.worst().unwrap(), without.worst().unwrap());
+    assert!(worst.class() == crate::lighting::window_glare::Class::Imperceptible && bare_worst.dgp > worst.dgp, "{worst:?} {bare_worst:?}");
     // The sheet of the office says so.
     let notes = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || crate::lighting::report::moment_notes(&prj, room("+OF1")));
-    assert!(notes.len() == 2 && notes[0].starts_with("Daylight on 03-21 at 10:00, Clear sky: ") && notes[0].contains(" h"), "{notes:?}");
+    assert!(notes.len() == 3 && notes[0].starts_with("Daylight on 03-21 at 10:00, Clear sky: ") && notes[0].contains(" h"), "{notes:?}");
     assert_eq!(notes[1], "Blinds are lowered at 3 of the 4 windows to the sky");
-    assert_eq!(crate::lighting::report::moment_notes(&prj, room("+MR1")).len(), 1);
+    assert!(notes[2].starts_with("The glare from the windows at the seat with the most: DGP 0.") && notes[2].ends_with(", imperceptible"), "{notes:?}");
+    assert_eq!(crate::lighting::report::moment_notes(&prj, room("+MR1")).len(), 2);
 }

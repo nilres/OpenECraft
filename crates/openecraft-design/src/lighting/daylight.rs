@@ -275,7 +275,7 @@ fn lobes(w: &Window, p: V3, n: V3, quad: [V3; 4], glow: [f64; 2], depth: usize) 
 
 /// What window `w` gives a small area at `p` that faces `n` (length 1), percent – at a
 /// moment, lux. `glow` is what its blind scatters into the room ([`glow`]).
-fn through(around: &Outside, w: &Window, p: V3, n: V3, glow: [f64; 2]) -> f64 {
+pub(super) fn through(around: &Outside, w: &Window, p: V3, n: V3, glow: [f64; 2]) -> f64 {
     // From behind the glass, or in its plane, nothing is seen of it.
     let before = dot(w.normal, sub(p, w.corners[0]));
     if !w.open || w.passes <= 0.0 || before <= 1e-6 {
@@ -364,10 +364,15 @@ fn patches_seen(around: &Outside, w: &Window, at: (V3, V3), quad: [V3; 4], cover
 /// scene when that patch is as bright as [`Sky::Patch`]: the sky cut finer than the
 /// patches are, so the edge of a window or of a house outside falls where it is.
 pub fn sky_seen(scene: &Scene, grid: &Grid) -> Vec<Vec<f32>> {
+    let places: Vec<(V3, V3)> = grid.points().into_iter().map(|i| grid.point(i)).map(|q| ([q[0], q[1], scene.plane], [0.0, 0.0, 1.0])).collect();
+    sky_seen_at(scene, &places)
+}
+
+/// [`sky_seen`] for small areas at `places` that face their normals (length 1): the
+/// eyes of someone who looks one way.
+pub fn sky_seen_at(scene: &Scene, places: &[(V3, V3)]) -> Vec<Vec<f32>> {
     let around = Outside::new(scene, Sky::Even);
-    crate::parallel::par_map(&grid.points(), |&i| {
-        let q = grid.point(i);
-        let at = ([q[0], q[1], scene.plane], [0.0, 0.0, 1.0]);
+    crate::parallel::par_map(places, |&at| {
         let mut seen = vec![0.0; super::dome::PATCHES];
         for w in scene.windows.iter().filter(|w| w.open && w.passes > 0.0 && dot(w.normal, sub(at.0, w.corners[0])) > 1e-6) {
             pieces(w, at.0, |quad, covered| patches_seen(&around, w, at, quad, covered, 0, &mut seen));
@@ -385,18 +390,76 @@ pub fn beside_the_sky(scene: &Scene, sky: Sky, grid: &Grid) -> Vec<f64> {
 
 /// [`beside_the_sky`] with the outside of the scene under its sky at hand.
 pub fn beside_the_sky_in(around: &mut Outside, grid: &Grid) -> Vec<f64> {
+    let plane = around.scene.plane;
+    let places: Vec<(V3, V3)> = grid.points().into_iter().map(|i| grid.point(i)).map(|q| ([q[0], q[1], plane], [0.0, 0.0, 1.0])).collect();
+    beside_the_sky_at(around, &places)
+}
+
+/// [`beside_the_sky_in`] for small areas at `places` that face their normals (length 1).
+pub fn beside_the_sky_at(around: &mut Outside, places: &[(V3, V3)]) -> Vec<f64> {
     let scene = around.scene;
     let glows: Vec<[f64; 2]> = scene.windows.iter().map(|w| glow(around, w)).collect();
     around.dark_sky = true;
     let around = &*around;
-    crate::parallel::par_map(&grid.points(), |&i| {
-        let q = grid.point(i);
-        scene.windows.iter().zip(&glows).map(|(w, glow)| through(around, w, [q[0], q[1], scene.plane], [0.0, 0.0, 1.0], *glow)).sum()
-    })
+    crate::parallel::par_map(places, |&(p, n)| scene.windows.iter().zip(&glows).map(|(w, glow)| through(around, w, p, n, *glow)).sum())
 }
 
 /// What the line of sight from `p` through point `on` of window `w` ends at, and what
 /// comes back along it, as [`Sky::radiance`].
+/// The pieces of window `w` someone at `p` sees, none larger than the solid angle
+/// `largest`: `each` gets the direction towards each (length 1), the solid angle it is
+/// seen under, sr, and what it sends to `p`, as [`Sky::radiance`] – the sky, the ground
+/// or what stands outside behind it, less what the glass and the blind take, and what
+/// the blind scatters (`glow`, [`glow`]).
+pub(super) fn window_pieces(around: &Outside, w: &Window, p: V3, glow: [f64; 2], largest: f64, each: &mut dyn FnMut(V3, f64, f64)) {
+    if !w.open || w.passes <= 0.0 || dot(w.normal, sub(p, w.corners[0])) <= 1e-6 {
+        return;
+    }
+    pieces(w, p, |quad, covered| window_piece(around, w, (p, glow), quad, covered, (largest, 0), each));
+}
+
+fn window_piece(around: &Outside, w: &Window, at: (V3, [f64; 2]), quad: [V3; 4], covered: bool, cuts: (f64, usize), each: &mut dyn FnMut(V3, f64, f64)) {
+    let (p, glow) = at;
+    let (largest, depth) = cuts;
+    let corners = quad.map(|c| sub(c, p));
+    let angle = solid_angle(corners[0], corners[1], corners[2]) + solid_angle(corners[0], corners[2], corners[3]);
+    if angle <= 0.0 {
+        return;
+    }
+    if angle > largest && depth < DEPTH {
+        return quarters(quad).into_iter().for_each(|q| window_piece(around, w, at, q, covered, (largest, depth + 1), each));
+    }
+    let middle = middle(&quad);
+    let far = len(sub(middle, p));
+    if far <= 0.0 {
+        return;
+    }
+    let toward = sub(middle, p).map(|k| k / far);
+    // The blind hangs before the inner end of the opening: what it scatters is seen
+    // even where the opening hides what lies behind it.
+    let (what, shine) = along(around, w, p, middle);
+    let shine = if what == Seen::Nothing { 0.0 } else { shine };
+    let (straight, scattered) = match w.screen.filter(|_| covered) {
+        // Half of the directions into the room carry each share of what the blind
+        // scatters: twice as bright there ([`lobes`]).
+        Some(screen) => (screen.straight(w, toward.map(|k| -k)), 2.0 * if dot(sub(p, middle), sub(w.corners[3], w.corners[0])) > 0.0 { glow[0] } else { glow[1] }),
+        None => (1.0, 0.0),
+    };
+    let sent = shine * straight * w.passes + scattered;
+    if sent > 0.0 {
+        each(toward, angle, sent);
+    }
+}
+
+/// The solid angle of the triangle with the corners `a`, `b` and `c` seen from where
+/// they are measured from, sr (Van Oosterom and Strackee).
+pub fn solid_angle(a: V3, b: V3, c: V3) -> f64 {
+    let (la, lb, lc) = (len(a), len(b), len(c));
+    let triple = dot(a, super::indirect::cross(b, c)).abs();
+    let below = la * lb * lc + dot(a, b) * lc + dot(a, c) * lb + dot(b, c) * la;
+    2.0 * triple.atan2(below)
+}
+
 fn along(around: &Outside, w: &Window, p: V3, on: V3) -> (Seen, f64) {
     match seen_along(around, w, p, on) {
         (Seen::Sky, _) if around.dark_sky => (Seen::Sky, 0.0),

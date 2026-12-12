@@ -243,6 +243,9 @@ pub fn moment_notes(prj: &Project, ri: usize) -> Vec<String> {
     if !c.blinds.is_empty() {
         notes.push(tr_fmt!("Blinds are lowered at {} of the {} windows to the sky", c.blinds.len(), daylight::panes(prj, ri).iter().filter(|p| p.open).count()));
     }
+    if let Some(seat) = c.window_glare.as_ref().and_then(|g| g.worst()) {
+        notes.push(tr_fmt!("The glare from the windows at the seat with the most: DGP {}, {}", format!("{:.2}", seat.dgp), tr(seat.class().name())));
+    }
     notes
 }
 

@@ -289,6 +289,30 @@ the windows without them. A blind is taken as lying in the inner side of its win
 whatever side of the glass it is on, and curved or perforated slats are not told apart
 from flat ones.
 
+**Glare from the windows** is rated at the moment of the plot and over the year, at the
+observers of a room or, without any, at its assumed seats – these look along both axes
+of the room, both ways – and the worst direction of view counts. The measure is the
+daylight glare probability (DGP) of Wienold and Christoffersen: the share of people
+the view disturbs, from the illuminance at the eyes and from the luminance, the size
+and the place in the field of view of every glare source – the pieces of the windows
+with the sky, the ground and what stands outside behind them, a blind that covers
+them, and the sun where it is seen.
+
+- *Lighting data* gives the probability at the worst seat of the room at the moment,
+  and that of an observer, with how it is felt: *imperceptible* up to 0.35,
+  *perceptible* up to 0.40, *disturbing* up to 0.45, *intolerable* above. The lighting
+  view writes it below each observer, and the sheet of the room in the report has a
+  note of it.
+- Over the year the share of the hours of use with disturbing glare – a probability
+  above 0.40 – counts at each seat. The probability of an hour comes from the
+  illuminance at the eyes alone (the simplified form of the same authors), or, where
+  the sun is seen, with the sun as a glare source.
+- A lowered blind lowers it: no sun is seen through a fabric without openings, and less
+  light reaches the eyes.
+
+As for the luminaires, the windows are as new, without the dirt on the glass; the
+surfaces of the room count in the light at the eyes but are no glare sources.
+
 A **year of weather** tells what the daylight gives a room over all its hours of use.
 *Lighting › Weather* and the pane *Daylight over the year* read a weather file (EPW)
 of the place – the radiation of the sun and of the sky in each of the 8760 hours of a
@@ -317,6 +341,8 @@ of the year reach becomes the *Median illuminance outside* of the plot.
 - The pane *Daylight over the year* lists the rooms with these figures and shows every
   hour of the year of the room picked: the days from left to right, the hours of each
   from the bottom up, in the colours of the illuminance.
+- *Glare* in that pane and *Hours with glare from the windows* in *Lighting data* give
+  the share of the hours of use with disturbing glare at the seat with the most.
 
 The year of a room takes some seconds. It is calculated in the background – in the
 browser step by step, with its progress in the pane and in the status bar – and stays
@@ -496,7 +522,9 @@ together, with `--outside` at another illuminance outside.
 `--zone_of_longitude`) sets the moment of the plot. `sun_position` tells where the sun
 stands then – or at a typed place, date and time – with sunrise and sunset, and
 `calculate_daylight_at_moment` gives the rooms in lux under the sun and the sky of the
-moment, with their patches of sunlight and the hours of sun of that day.
+moment, with their patches of sunlight, the hours of sun of that day and the glare from the
+windows (`glare`: the daylight glare probability and its class at the worst seat and
+at every observer).
 
 `set_blind` gives a window – by `--id` – or every window of a room that looks to the
 sky – by `--room` – a blind: a common one by `--preset` (`screen`, `roller_blind`,
@@ -510,7 +538,8 @@ sky – by `--room` – a blind: a common one by `--preset` (`screen`, `roller_b
 at `--latitude` and `--longitude`, or at the place of the plot – or takes the year away
 with `--remove`. `calculate_daylight_year` gives the daylight autonomy, the shares of
 the hours too dark, useful and too bright, the hours of sun, the hours with the blinds
-lowered and the average of each month of a room or of every room, with `--points` at
+lowered, the average of each month and the share of the hours with glare from the
+windows (`glare`) of a room or of every room, with `--points` at
 every point of the grid; `set_room_lighting` with `--blinds_fixed` keeps the blinds of
 a room as they are set all year.
 
@@ -549,3 +578,8 @@ The plot has a year made up of typical days at its place. Over it the daylight a
 gives the office the 500 lx it asks for in about 60 % of its hours of use, its blinds
 down in the hours in which the sun shines on the desks; the meeting room on the north
 side reaches them in about 40 %, and the sun hardly gets into it.
+
+At the moment of the plot the glare from the windows stays imperceptible at the desks
+of the office, the blinds half down. Over the year it disturbs at the worst desk in
+about 4 % of the hours of use, the blinds down in the hours of sun; in the meeting room,
+which has none, the assumed seat nearest the window looking at it has it in about 16 %.

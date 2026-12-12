@@ -309,6 +309,32 @@ considéré comme situé dans la face intérieure de sa fenêtre, de quelque cô
 vitrage qu'il soit, et les lames bombées ou perforées ne sont pas distinguées des
 lames plates.
 
+L'**éblouissement par les fenêtres** est évalué au moment du terrain et sur l'année, aux
+observateurs d'une salle ou, sans eux, à ses places supposées – celles-ci regardent le
+long des deux axes de la salle, dans les deux sens – et la direction de vue la plus
+défavorable compte. La mesure est la probabilité d'éblouissement par la lumière du jour
+(DGP) de Wienold et Christoffersen : la part des personnes que la vue gêne, à partir
+de l'éclairement aux yeux et de la luminance, de la taille et de la place dans le
+champ visuel de chaque source d'éblouissement – les morceaux des fenêtres avec le
+ciel, le sol et ce qui se trouve dehors derrière eux, un store qui les couvre, et le
+soleil là où il est vu.
+
+- *Données d'éclairage* donne la probabilité à la place la plus défavorable de la salle
+  au moment, et celle d'un observateur, avec la façon dont elle est ressentie :
+  *imperceptible* jusqu'à 0,35, *perceptible* jusqu'à 0,40, *gênant* jusqu'à 0,45,
+  *intolérable* au-delà. La vue d'éclairage l'écrit sous chaque observateur, et la
+  feuille de la salle dans le rapport en porte une note.
+- Sur l'année compte, à chaque place, la part des heures d'utilisation avec un
+  éblouissement gênant – une probabilité au-dessus de 0,40. La probabilité d'une heure
+  vient de l'éclairement aux yeux seul (la forme simplifiée des mêmes auteurs) ou, là où
+  le soleil est vu, avec le soleil comme source d'éblouissement.
+- Un store descendu la réduit : aucun soleil n'est vu à travers un tissu sans
+  ouvertures, et moins de lumière atteint les yeux.
+
+Comme pour les luminaires, les fenêtres sont neuves, sans la saleté sur le vitrage ;
+les surfaces de la salle comptent dans la lumière aux yeux mais ne sont pas des
+sources d'éblouissement.
+
 Une **année météorologique** dit ce que la lumière du jour donne à une salle sur
 toutes ses heures d'utilisation. *Éclairage › Météo* et le volet *Lumière du jour sur
 l'année* lisent un fichier météo (EPW) du lieu – le rayonnement du soleil et du ciel
@@ -338,6 +364,9 @@ devient la *Médiane de l'éclairement extérieur* du terrain.
 - Le volet *Lumière du jour sur l'année* liste les salles avec ces valeurs et affiche
   chaque heure de l'année de la salle choisie : les jours de gauche à droite, les
   heures de chacun de bas en haut, dans les couleurs de l'éclairement.
+- *Éblouissement* dans ce volet et *Heures d'éblouissement par les fenêtres* dans
+  *Données d'éclairage* donnent la part des heures d'utilisation avec un éblouissement
+  gênant à la place où elle est la plus grande.
 
 L'année d'une salle prend quelques secondes. Elle est calculée en arrière-plan – dans
 le navigateur pas à pas, avec sa progression dans le volet et dans la barre d'état –
@@ -528,8 +557,10 @@ avec leurs luminaires et la lumière du jour ensemble, avec `--outside` pour un 
 `--zone_of_longitude`) définit le moment du terrain. `sun_position` indique où se
 trouve alors le soleil – ou en un lieu, à une date et à une heure indiqués –, avec son
 lever et son coucher, et `calculate_daylight_at_moment` donne les salles en lux sous
-le soleil et le ciel du moment, avec leurs taches de soleil et les heures de soleil de
-ce jour.
+le soleil et le ciel du moment, avec leurs taches de soleil, les heures de soleil de
+ce jour et l'éblouissement par les fenêtres (`glare` : la probabilité d'éblouissement
+par la lumière du jour et sa classe à la place la plus défavorable et à chaque
+observateur).
 
 `set_blind` donne à une fenêtre – avec `--id` – ou à chaque fenêtre d'une salle
 donnant sur le ciel – avec `--room` – un store : un store courant avec `--preset`
@@ -544,8 +575,8 @@ chaque fenêtre.
 `--synthetic` – à `--latitude` et `--longitude`, ou au lieu du terrain – ou enlève
 l'année avec `--remove`. `calculate_daylight_year` donne l'autonomie en lumière du
 jour, les parts des heures trop sombres, utiles et trop claires, les heures de soleil,
-les heures avec les stores descendus et la moyenne de chaque mois d'une salle ou de
-chaque salle, avec `--points` en chaque point de la grille ; `set_room_lighting` avec
+les heures avec les stores descendus, la moyenne de chaque mois et la part des heures
+d'éblouissement par les fenêtres (`glare`) d'une salle ou de chaque salle, avec `--points` en chaque point de la grille ; `set_room_lighting` avec
 `--blinds_fixed` laisse les stores d'une salle comme réglés toute l'année.
 
 ## L'exemple
@@ -586,3 +617,9 @@ lumière du jour seule donne au bureau les 500 lx qu'il demande pendant environ 
 ses heures d'utilisation, ses stores descendus aux heures où le soleil éclaire les
 tables ; la salle de réunion du côté nord les atteint pendant environ 40 %, et le
 soleil n'y entre presque pas.
+
+Au moment du terrain, l'éblouissement par les fenêtres reste imperceptible aux tables du
+bureau, les stores à moitié descendus. Sur l'année, il gêne à la table la plus
+défavorable pendant environ 4 % des heures d'utilisation, les stores descendus aux
+heures de soleil ; dans la salle de réunion, qui n'en a pas, la place supposée la plus
+proche de la fenêtre, tournée vers elle, l'a pendant environ 16 %.

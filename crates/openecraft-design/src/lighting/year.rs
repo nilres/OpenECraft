@@ -20,6 +20,12 @@
 //! the sun shines on the working plane ([`super::weather::SUNSHINE`]) and raised in the
 //! others (`RoomLighting::blinds_fixed`).
 //!
+//! Glare from the windows: the eyes of the seats ([`super::glare::seats`]) are
+//! calculated under the patches as the points of the working plane are, each way they
+//! look, and the glare of each hour is the simplified daylight glare probability from
+//! the light at the eyes, or with the sun as a glare source where it is seen
+//! ([`super::window_glare::of_hour`]).
+//!
 //! The work comes in steps ([`Run`]): one for each patch of the sky, so that it shows
 //! how far it is and can be stopped, also where no second thread does it.
 
@@ -33,6 +39,7 @@ use super::scene::{self, Kind, Scene};
 use super::sun::{self, Place};
 use super::visibility::V3;
 use super::weather::{self, Hour, HOURS, SUNSHINE};
+use super::window_glare::{self, GlareYear, SeatShare, PERCEPTIBLE};
 use crate::model::Project;
 use std::f64::consts::PI;
 
@@ -127,9 +134,9 @@ pub fn light(input: &Input, h: usize) -> Option<Light> {
     Some(Light { patches, sun, beam: sky.beam, patch, spread: PI * sky.beam / dome::solid_angle(patch) })
 }
 
-/// What the patches of the sky give the points of the working plane of a room, for
-/// each point (in the order of [`Grid::points`]) and each patch as bright as
-/// [`Sky::Patch`], lx.
+/// What the patches of the sky give the points of the working plane of a room and the
+/// eyes of its seats ([`Eyes`]), for each point (in the order of [`Grid::points`], then
+/// the eyes) and each patch as bright as [`Sky::Patch`], lx.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Basis {
     /// Straight through the windows.
@@ -158,9 +165,12 @@ impl Basis {
 /// The sun of an hour in a room.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Sunlight {
-    /// For each point of the working plane, the share of the light of the sun (on a
-    /// plane that faces it) that reaches it straight.
+    /// For each point of the working plane and each eye, the share of the light of the
+    /// sun (on a plane that faces it) that reaches it straight.
     pub at: Vec<f64>,
+    /// For each eye, the share of the light of the sun that reaches it straight through
+    /// the windows: the sun is seen ([`window_glare::sun_at_eye`]).
+    pub seen: Vec<f64>,
     /// What the glass lets through of the sun at its angle ([`daylight::glass_for_sun`]).
     pub glass: f64,
 }
@@ -181,6 +191,32 @@ pub struct Sums {
     pub lowered: u32,
     /// The illuminance on average over the points in each hour of the year, lx.
     pub table: Vec<f32>,
+    /// For each seat, the hours of use with glare from the windows above
+    /// [`PERCEPTIBLE`].
+    pub glare: Vec<u32>,
+}
+
+/// The eyes of the seats of a room, each way they look: where they are, the normal of
+/// the eyes and a direction to the side, and the seat they belong to.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Eyes {
+    pub views: Vec<(V3, V3, V3)>,
+    pub seat: Vec<usize>,
+    pub seats: usize,
+}
+
+impl Eyes {
+    /// The eyes of `seats`.
+    pub fn of(seats: &[super::glare::Seat]) -> Eyes {
+        let mut eyes = Eyes { seats: seats.len(), ..Eyes::default() };
+        for (k, s) in seats.iter().enumerate() {
+            for (n, side) in window_glare::views(s) {
+                eyes.views.push((s.at, n, side));
+                eyes.seat.push(k);
+            }
+        }
+        eyes
+    }
 }
 
 /// The hours of one day.
@@ -191,17 +227,19 @@ struct Day {
     used: u32,
     lowered: u32,
     mean: [f32; 24],
+    glare: Vec<u16>,
 }
 
-/// Sums up the year at `points` points from what the patches of the sky give them:
-/// `bases` of the room with its windows bare and, if it has blinds, with them as they
-/// are set. `sun(state, towards)` gives the light of a sun towards `towards` (in the
-/// axes of the room) in the room with its windows bare (0) or with the blinds (1).
-/// `None` once cancelled.
-pub fn sums(input: &Input, bases: &[Basis], points: usize, sun: &(dyn Fn(usize, V3) -> Sunlight + Sync), cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Sums> {
+/// Sums up the year at `points` points of the working plane and at `eyes` from what the
+/// patches of the sky give them: `bases` of the room with its windows bare and, if it
+/// has blinds, with them as they are set. `sun(state, towards)` gives the light of a sun
+/// towards `towards` (in the axes of the room) in the room with its windows bare (0) or
+/// with the blinds (1). `None` once cancelled.
+pub fn sums(input: &Input, bases: &[Basis], points: usize, eyes: &Eyes, sun: &(dyn Fn(usize, V3) -> Sunlight + Sync), cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Sums> {
     let days: Vec<u32> = (1..=(HOURS / 24) as u32).collect();
+    let all = points + eyes.views.len();
     let of_days = crate::parallel::par_map(&days, |&day| {
-        let mut out = Day { reached: vec![0; points], sun: vec![0; points], bands: [0; 3], used: 0, lowered: 0, mean: [0.0; 24] };
+        let mut out = Day { reached: vec![0; points], sun: vec![0; points], bands: [0; 3], used: 0, lowered: 0, mean: [0.0; 24], glare: vec![0; eyes.seats] };
         for hour in 0..24 {
             if cancelled() {
                 break;
@@ -214,11 +252,11 @@ pub fn sums(input: &Input, bases: &[Basis], points: usize, sun: &(dyn Fn(usize, 
                 out.lowered += u32::from(used && bases.len() > 1 && input.fixed);
                 continue;
             };
-            let dark = || Sunlight { at: vec![0.0; points], glass: 1.0 };
+            let dark = || Sunlight { at: vec![0.0; all], seen: vec![0.0; eyes.views.len()], glass: 1.0 };
             let bare = if light.beam > 0.0 { sun(0, light.sun) } else { dark() };
             let shining = light.beam > 0.0 && input.hours[h].direct >= SUNSHINE;
             // The blinds: as they are set, or lowered against the sun on the working plane.
-            let state = usize::from(bases.len() > 1 && (input.fixed || (shining && bare.at.iter().any(|s| *s > 0.0))));
+            let state = usize::from(bases.len() > 1 && (input.fixed || (shining && bare.at[..points].iter().any(|s| *s > 0.0))));
             let behind = if state == 1 && light.beam > 0.0 { sun(1, light.sun) } else { dark() };
             let shines = if state == 1 { &behind } else { &bare };
             let mut sum = 0.0;
@@ -233,14 +271,25 @@ pub fn sums(input: &Input, bases: &[Basis], points: usize, sun: &(dyn Fn(usize, 
             }
             out.mean[hour] = if points > 0 { (sum / points as f64) as f32 } else { 0.0 };
             out.lowered += u32::from(used && state == 1);
+            if used {
+                let mut worst = vec![0.0f64; eyes.seats];
+                for (v, view) in eyes.views.iter().enumerate() {
+                    let lux = bases[state].at(points + v, &light, shines.at[points + v], shines.glass);
+                    let sun = window_glare::sun_source(light.sun, (view.1, view.2), light.beam * shines.seen[v]);
+                    let seat = eyes.seat[v];
+                    worst[seat] = worst[seat].max(window_glare::of_hour(lux, sun));
+                }
+                out.glare.iter_mut().zip(worst).for_each(|(n, dgp)| *n += u16::from(dgp > PERCEPTIBLE));
+            }
         }
         out
     });
     if cancelled() {
         return None;
     }
-    let mut all = Sums { reached: vec![0; points], sun: vec![0; points], table: Vec::with_capacity(HOURS), ..Sums::default() };
+    let mut all = Sums { reached: vec![0; points], sun: vec![0; points], table: Vec::with_capacity(HOURS), glare: vec![0; eyes.seats], ..Sums::default() };
     for day in of_days {
+        all.glare.iter_mut().zip(&day.glare).for_each(|(sum, n)| *sum += u32::from(*n));
         all.reached.iter_mut().zip(&day.reached).for_each(|(sum, n)| *sum += u32::from(*n));
         all.sun.iter_mut().zip(&day.sun).for_each(|(sum, n)| *sum += u32::from(*n));
         (0..3).for_each(|k| all.bands[k] += u64::from(day.bands[k]));
@@ -277,6 +326,8 @@ pub struct Year {
     pub table: Vec<f32>,
     /// The maps: the daylight autonomy of each point, percent, and its hours of sun.
     pub maps: [Calculation; 2],
+    /// The glare from the windows at the seats.
+    pub glare: GlareYear,
 }
 
 impl Year {
@@ -311,6 +362,11 @@ pub struct Run {
     /// The room with its windows bare and, if it has blinds, with them as they are set.
     scenes: Vec<Scene>,
     grid: Grid,
+    /// The seats and their eyes.
+    seats: (Vec<super::glare::Seat>, bool),
+    eyes: Eyes,
+    /// The points of the working plane, then the eyes: where they are and their normals.
+    places: Vec<(V3, V3)>,
     room: Radiosity,
     /// What each point of the working plane gets of what each patch of the room sends on.
     gather: Vec<Box<[f32]>>,
@@ -335,7 +391,12 @@ impl Run {
     /// blinds, with them as they are set – and what else it is calculated from.
     pub fn of(scenes: Vec<Scene>, input: Input) -> Run {
         let (grid, room) = (grid::grid(&scenes[0]), Radiosity::unlit(&scenes[0]));
-        Run { input, scenes, grid, room, gather: Vec::new(), bases: Vec::new(), done: 0, year: None }
+        let seats = super::glare::seats(&scenes[0]);
+        let eyes = Eyes::of(&seats.0);
+        let plane = scenes[0].plane;
+        let mut places: Vec<(V3, V3)> = grid.points().into_iter().map(|i| grid.point(i)).map(|q| ([q[0], q[1], plane], [0.0, 0.0, 1.0])).collect();
+        places.extend(eyes.views.iter().map(|v| (v.0, v.1)));
+        Run { input, scenes, grid, seats, eyes, places, room, gather: Vec::new(), bases: Vec::new(), done: 0, year: None }
     }
 
     /// A number that changes with all the year is calculated from: the room by day,
@@ -368,8 +429,7 @@ impl Run {
     /// Does the next step. `false` once `cancelled` says so; it is asked many times
     /// in a step.
     pub fn advance(&mut self, cancelled: &(dyn Fn() -> bool + Sync)) -> bool {
-        let on = self.grid.points();
-        let places: Vec<V3> = on.iter().map(|&i| self.grid.point(i)).map(|q| [q[0], q[1], self.scenes[0].plane]).collect();
+        let (points, all) = (self.grid.points().len(), self.places.len());
         if self.done == 0 {
             // What the room is to itself, whatever shines: once for all patches of the
             // sky. A room without a window to the outside stays dark without it.
@@ -377,9 +437,9 @@ impl Run {
                 if !self.room.connect(&self.scenes[0], cancelled) {
                     return false;
                 }
-                self.gather = self.room.gather(&self.scenes[0], &places, cancelled);
+                self.gather = self.room.gather_at(&self.scenes[0], &self.places, cancelled);
             }
-            self.bases = self.scenes.iter().map(|s| Basis { seen: daylight::sky_seen(s, &self.grid), rest: vec![vec![0.0; PATCHES]; on.len()], straight: vec![0.0; PATCHES] }).collect();
+            self.bases = self.scenes.iter().map(|s| Basis { seen: daylight::sky_seen_at(s, &self.places), rest: vec![vec![0.0; PATCHES]; all], straight: vec![0.0; PATCHES] }).collect();
         } else if self.done <= self.scenes.len() * PATCHES {
             let (state, patch) = ((self.done - 1) / PATCHES, (self.done - 1) % PATCHES);
             let sky = Sky::Patch(patch as u8);
@@ -387,7 +447,7 @@ impl Run {
             let scene = &self.scenes[state];
             // The outside of the room under this patch, once for both.
             let mut around = super::outside::Outside::new(scene, sky);
-            let direct = daylight::beside_the_sky_in(&mut around, &self.grid);
+            let direct = daylight::beside_the_sky_at(&mut around, &self.places);
             around.dark_sky = false;
             let (first, straight) = daylight::first_light_in(&around, &self.room.patches);
             self.room.relight(first);
@@ -402,7 +462,7 @@ impl Run {
             }
         } else if self.year.is_none() {
             let sun = |state: usize, towards: V3| self.sunlight(&self.scenes[state.min(self.scenes.len() - 1)], towards);
-            let Some(sums) = sums(&self.input, &self.bases, on.len(), &sun, cancelled) else { return false };
+            let Some(sums) = sums(&self.input, &self.bases, points, &self.eyes, &sun, cancelled) else { return false };
             self.year = Some(self.sum_up(&sums));
         }
         if cancelled() {
@@ -421,18 +481,22 @@ impl Run {
         if self.done <= self.scenes.len() * PATCHES {
             return None;
         }
-        let shines = if light.beam > 0.0 { self.sunlight(scene, light.sun) } else { Sunlight { at: vec![0.0; basis.rest.len()], glass: 1.0 } };
-        Some((0..basis.rest.len()).map(|n| basis.at(n, &light, shines.at[n], shines.glass)).collect())
+        let shines = if light.beam > 0.0 { self.sunlight(scene, light.sun) } else { Sunlight { at: vec![0.0; basis.rest.len()], seen: Vec::new(), glass: 1.0 } };
+        Some((0..self.grid.points().len()).map(|n| basis.at(n, &light, shines.at[n], shines.glass)).collect())
     }
 
-    /// The light of a sun towards `towards` at the points of the working plane of `scene`.
+    /// The light of a sun towards `towards` at the points of the working plane of `scene`
+    /// and at the eyes of its seats.
     fn sunlight(&self, scene: &Scene, towards: V3) -> Sunlight {
         let sides = [[self.grid.step[0], 0.0, 0.0], [0.0, self.grid.step[1], 0.0]];
         let at = |i: usize| {
             let q = self.grid.point(i);
             scene.windows.iter().map(|w| daylight::sun_share(scene, towards, w, ([q[0], q[1], scene.plane], [0.0, 0.0, 1.0]), sides, daylight::SUN_PLACES)).sum::<f64>()
         };
-        Sunlight { at: self.grid.points().into_iter().map(at).collect(), glass: daylight::glass_for_sun(scene, towards) }
+        let mut out: Vec<f64> = self.grid.points().into_iter().map(at).collect();
+        let seen: Vec<f64> = self.eyes.views.iter().map(|v| window_glare::sun_at_eye(scene, towards, v.0, v.1)).collect();
+        out.extend(self.eyes.views.iter().zip(&seen).map(|(v, s)| s * super::indirect::dot(v.1, towards).max(0.0)));
+        Sunlight { at: out, seen, glass: daylight::glass_for_sun(scene, towards) }
     }
 
     /// The result, once the calculation has come to its end.
@@ -460,6 +524,10 @@ impl Run {
             lowered: (self.scenes.len() > 1).then_some(sums.lowered),
             table: sums.table.clone(),
             maps: [result::map(shown, &self.grid, &autonomy, Kind::Autonomy, surfaces()), result::map(shown, &self.grid, &hours, Kind::SunHours, surfaces())],
+            glare: GlareYear {
+                seats: self.seats.0.iter().zip(&sums.glare).map(|(s, n)| SeatShare { id: s.id, name: s.name.clone(), at: s.at.map(|v| v as f32), share: f64::from(*n) / used }).collect(),
+                assumed: self.seats.1,
+            },
         }
     }
 }

@@ -1,7 +1,8 @@
 use super::*;
 use crate::lighting::blind::Screen;
 use crate::lighting::perez;
-use crate::lighting::scene::Window;
+use crate::lighting::outside::Outside;
+use crate::lighting::scene::{Eye, Window};
 use crate::lighting::RoomLighting;
 use crate::model::lighting::{Blind, BlindKind};
 use crate::panel::buildings as bld;
@@ -77,8 +78,8 @@ fn a_point_in_the_open_reaches_the_hours_the_weather_gives() {
     // A point that sees all of the sky gets from each patch its share, and all of the sun.
     let open = Basis { seen: vec![(0..PATCHES).map(|k| dome::share(k) as f32).collect()], rest: vec![vec![0.0; PATCHES]], straight: vec![1.0; PATCHES] };
     let input = input(20_000.0);
-    let sun = |_: usize, towards: V3| Sunlight { at: vec![towards[2]], glass: 1.0 };
-    let sums = sums(&input, std::slice::from_ref(&open), 1, &sun, &|| false).unwrap();
+    let sun = |_: usize, towards: V3| Sunlight { at: vec![towards[2]], seen: Vec::new(), glass: 1.0 };
+    let sums = sums(&input, std::slice::from_ref(&open), 1, &Eyes::default(), &sun, &|| false).unwrap();
     // By hand from the hours of the weather: the light of the sky and of the sun on the ground.
     let (mut reached, mut sunny, mut bands) = (0, 0, [0u64; 3]);
     for (h, hour) in input.hours.iter().enumerate() {
@@ -97,7 +98,7 @@ fn a_point_in_the_open_reaches_the_hours_the_weather_gives() {
     assert_eq!((sums.reached[0], sums.sun[0], sums.bands, sums.used, sums.lowered), (reached, sunny, bands, 8760, 0));
     assert!(reached > 1500 && reached < 3500 && sunny > 1200, "{reached} {sunny}");
     // Cancelled, there is no sum.
-    assert!(super::sums(&input, &[open], 1, &sun, &|| true).is_none());
+    assert!(super::sums(&input, &[open], 1, &Eyes::default(), &sun, &|| true).is_none());
 }
 
 #[test]
@@ -216,4 +217,51 @@ fn the_year_of_a_room_is_that_of_its_plot() {
     assert!(calculate_with(&prj, ri, &|| false, &mut |done, of| steps.push((done, of))).is_some());
     assert_eq!((steps.len(), steps[0], steps[steps.len() - 1]), (PATCHES + 2, (1, PATCHES + 2), (PATCHES + 2, PATCHES + 2)));
     assert!(calculate_with(&prj, ri, &|| true, &mut |_, _| {}).is_none());
+}
+
+/// The glare at the desk of [`desk`] in hour `h`, calculated at that hour: from the sky
+/// of the hour through the window and the sun.
+fn glare_at_hour(scene: &Scene, input: &Input, h: usize) -> f64 {
+    let Some(l) = light(input, h) else { return 0.0 };
+    let (hour, (day, _)) = (input.hours[h], weather::day_and_hour(h));
+    let sky = Sky::Hour(Perez::new(l.sun, day, f64::from(hour.direct), f64::from(hour.diffuse), f64::from(hour.dew)).unwrap());
+    let mut scene = scene.clone();
+    scene.sky = Some(sky);
+    let around = Outside::new(&scene, sky);
+    let e = &scene.eyes[0];
+    let (n, side) = ([e.view[0], e.view[1], 0.0], [-e.view[1], e.view[0], 0.0]);
+    let sky_lux: f64 = scene.windows.iter().map(|w| daylight::through(&around, w, e.at, n, daylight::glow(&around, w))).sum();
+    let seen = window_glare::sun_at_eye(&scene, l.sun, e.at, n);
+    let lux = sky_lux + l.beam * seen * super::super::indirect::dot(n, l.sun).max(0.0);
+    window_glare::of_hour(lux, window_glare::sun_source(l.sun, (n, side), l.beam * seen))
+}
+
+/// The room of [`room`], black, with a desk 1.5 m from the window that looks at it.
+fn desk(blind: Option<Blind>) -> Scene {
+    let mut s = room(blind);
+    s.reflectances = [0.0; 3];
+    s.eyes.push(Eye { id: 3, name: "Desk".into(), at: [2.0, 1.5, 1.2], view: [0.0, -1.0] });
+    s
+}
+
+#[test]
+fn the_hours_of_glare_at_a_seat_are_those_counted_hour_by_hour() {
+    // In use at noon every day: 365 hours.
+    let input = Input { times: Times { from: 12, to: 13, days: 7 }, ..input(300.0) };
+    let fabric = Blind { kind: BlindKind::Fabric, transmittance: 0.05, openness: 0.0, lowered: 1.0, ..Blind::USUAL };
+    let mut run = Run::of(vec![desk(None), desk(Some(fabric))], Input { fixed: true, ..input.clone() });
+    let mut bare = Run::of(vec![desk(None)], input.clone());
+    for r in [&mut run, &mut bare] {
+        while !r.finished() {
+            assert!(r.advance(&|| false));
+        }
+    }
+    let (behind, open) = (run.year().unwrap().glare, bare.year().unwrap().glare);
+    assert!(!open.assumed && open.seats.len() == 1 && open.seats[0].id == 3 && open.seats[0].name == "Desk" && open.seats[0].at == [2.0, 1.5, 1.2]);
+    let counted = (0..HOURS).filter(|h| input.times.holds((h / 24 + 1) as u32, h % 24)).filter(|h| glare_at_hour(&desk(None), &input, *h) > PERCEPTIBLE).count();
+    let got = open.seats[0].share * 365.0;
+    // The low sun of the winter is seen from the desk.
+    assert!(counted > 30 && (got - counted as f64).abs() <= (0.1 * counted as f64).max(5.0), "{got} hours for {counted}");
+    // A blind that lets the sun through nowhere and is never raised takes the glare.
+    assert!(behind.worst().unwrap().share < 0.2 * open.worst().unwrap().share, "{:?} {:?}", behind.worst(), open.worst());
 }

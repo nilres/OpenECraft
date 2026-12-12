@@ -114,6 +114,10 @@ pub struct Calculation {
     /// The glare of the luminaires; `None` in a result that is not the last one of
     /// its calculation, and in emergency operation.
     pub glare: Option<Glare>,
+    /// The glare of the windows at the seats at a moment ([`super::window_glare`]);
+    /// `None` in a result that is not the last one of its calculation, and without the
+    /// sky of a moment.
+    pub window_glare: Option<super::window_glare::WindowGlare>,
     /// Where the sun of a moment lands on the floor and the walls: the outlines of the
     /// patches, x and z of the floor plan and the height, m.
     pub sunlit: Vec<Vec<V3>>,
@@ -207,6 +211,8 @@ pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), part
     let mut done = result(&room)?;
     if scene.sky.is_none() {
         done.glare = Some(glare::rate(scene, &room, cancelled)?);
+    } else if scene.kind() == Kind::Moment {
+        done.window_glare = Some(super::window_glare::rate(scene, &room, cancelled)?);
     }
     Some(done)
 }
@@ -248,6 +254,7 @@ pub fn with_daylight(normal: &Calculation, day: &Calculation, outside: f64) -> O
         bands: Vec::new(),
         tasks: Vec::new(),
         glare: None,
+        window_glare: None,
         sunlit: Vec::new(),
         blinds: Vec::new(),
         kind: Kind::WithDaylight,
@@ -284,6 +291,7 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         estimated: scene.lights.iter().any(|l| l.estimated),
         tasks: Vec::new(),
         glare: None,
+        window_glare: None,
         sunlit: super::sun::patches(scene),
         blinds: scene.windows.iter().filter_map(super::blind::covered).collect(),
         kind: scene.kind(),
@@ -320,6 +328,7 @@ pub fn map(scene: &Scene, grid: &Grid, values: &[f64], kind: Kind, patches: Vec<
         estimated: false,
         tasks: Vec::new(),
         glare: None,
+        window_glare: None,
         sunlit: Vec::new(),
         blinds: scene.windows.iter().filter_map(super::blind::covered).collect(),
         kind,

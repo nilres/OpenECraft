@@ -301,6 +301,32 @@ de sol son los de las ventanas sin ellas. Una persiana se toma como situada en l
 interior de su ventana, esté del lado del vidrio que esté, y las lamas curvadas o
 perforadas no se distinguen de las planas.
 
+El **deslumbramiento de las ventanas** se evalúa en el momento de la parcela y a lo largo
+del año, en los observadores de una sala o, sin ellos, en sus puestos supuestos – estos
+miran a lo largo de los dos ejes de la sala, en ambos sentidos – y cuenta la dirección
+de vista más desfavorable. La medida es la probabilidad de deslumbramiento por luz
+diurna (DGP) de Wienold y Christoffersen: la parte de las personas a las que la vista
+molesta, a partir de la iluminancia en los ojos y de la luminancia, el tamaño y el
+lugar en el campo visual de cada fuente de deslumbramiento – los trozos de las ventanas
+con el cielo, el suelo y lo que hay fuera detrás de ellos, una persiana que los cubre,
+y el sol donde se ve.
+
+- *Datos de iluminación* da la probabilidad en el puesto más desfavorable de la sala en
+  el momento, y la de un observador, con cómo se percibe: *imperceptible* hasta 0,35,
+  *perceptible* hasta 0,40, *molesto* hasta 0,45, *intolerable* por encima. La vista de
+  iluminación la escribe bajo cada observador, y la hoja de la sala en el informe tiene
+  una nota de ella.
+- A lo largo del año cuenta, en cada puesto, la parte de las horas de uso con
+  deslumbramiento molesto – una probabilidad por encima de 0,40. La probabilidad de una
+  hora viene de la iluminancia en los ojos sola (la forma simplificada de los mismos
+  autores) o, donde se ve el sol, con el sol como fuente de deslumbramiento.
+- Una persiana bajada la reduce: a través de un tejido sin aberturas no se ve el sol, y
+  llega menos luz a los ojos.
+
+Como para las luminarias, las ventanas están nuevas, sin la suciedad del vidrio; las
+superficies de la sala cuentan en la luz en los ojos pero no son fuentes de
+deslumbramiento.
+
 Un **año meteorológico** dice lo que la luz diurna da a una sala en todas sus horas de
 uso. *Iluminación › Tiempo* y el panel *Luz diurna a lo largo del año* leen un archivo
 meteorológico (EPW) del lugar – la radiación del sol y del cielo en cada una de las
@@ -330,6 +356,9 @@ la iluminancia exterior* de la parcela.
 - El panel *Luz diurna a lo largo del año* lista las salas con estos valores y muestra
   cada hora del año de la sala elegida: los días de izquierda a derecha, las horas de
   cada uno de abajo arriba, en los colores de la iluminancia.
+- *Deslumbramiento* en ese panel y *Horas con deslumbramiento de las ventanas* en *Datos
+  de iluminación* dan la parte de las horas de uso con deslumbramiento molesto en el
+  puesto con la mayor.
 
 El año de una sala tarda unos segundos. Se calcula en segundo plano – en el navegador
 paso a paso, con su progreso en el panel y en la barra de estado – y se queda hasta
@@ -516,7 +545,9 @@ diurna juntas, con `--outside` con otra iluminancia exterior.
 `--zone_of_longitude`) define el momento de la parcela. `sun_position` dice dónde está
 entonces el sol – o en un lugar, una fecha y una hora indicados –, con su salida y su
 puesta, y `calculate_daylight_at_moment` da las salas en lux bajo el sol y el cielo
-del momento, con sus manchas de sol y las horas de sol de ese día.
+del momento, con sus manchas de sol, las horas de sol de ese día y el deslumbramiento de las
+ventanas (`glare`: la probabilidad de deslumbramiento por luz diurna y su clase en el
+puesto más desfavorable y en cada observador).
 
 `set_blind` da a una ventana – con `--id` – o a cada ventana de una sala que da al
 cielo – con `--room` – una persiana: una habitual con `--preset` (`screen`,
@@ -530,8 +561,8 @@ parcela; `set_weather` toma su texto (`--content`, `--file`), compone un año co
 `--synthetic` – en `--latitude` y `--longitude`, o en el lugar de la parcela – o quita
 el año con `--remove`. `calculate_daylight_year` da la autonomía de luz diurna, las
 partes de las horas demasiado oscuras, útiles y demasiado claras, las horas de sol,
-las horas con las persianas bajadas y la media de cada mes de una sala o de todas las
-salas, con `--points` en cada punto de la cuadrícula; `set_room_lighting` con
+las horas con las persianas bajadas, la media de cada mes y la parte de las horas con
+deslumbramiento de las ventanas (`glare`) de una sala o de todas las salas, con `--points` en cada punto de la cuadrícula; `set_room_lighting` con
 `--blinds_fixed` deja las persianas de una sala como ajustadas todo el año.
 
 ## El ejemplo
@@ -573,3 +604,10 @@ diurna sola da a la oficina los 500 lx que pide en aproximadamente el 60 % de su
 horas de uso, con las persianas bajadas en las horas en que el sol da en las mesas; la
 sala de reuniones del lado norte los alcanza en aproximadamente el 40 %, y el sol
 apenas entra en ella.
+
+En el momento de la parcela el deslumbramiento de las ventanas sigue imperceptible en
+las mesas de la oficina, con las persianas a media altura. A lo largo del año molesta
+en la mesa más desfavorable en aproximadamente el 4 % de las horas de uso, con las
+persianas bajadas en las horas de sol; en la sala de reuniones, que no tiene, el puesto
+supuesto más cercano a la ventana, mirando hacia ella, lo tiene en aproximadamente el
+16 %.

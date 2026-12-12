@@ -43,6 +43,7 @@ pub mod blind;
 pub mod dome;
 pub mod perez;
 pub mod weather;
+pub mod window_glare;
 pub mod year;
 pub mod daylight;
 pub mod direct;

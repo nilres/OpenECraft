@@ -19,7 +19,7 @@ use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::report::{self, EmergencyRow, Verdict};
 use openecraft_core::lighting::year::Year;
-use openecraft_core::lighting::{self, blind, isolines, sky, sun, weather, Calculation, RoomLighting, SceneKind, Source};
+use openecraft_core::lighting::{self, blind, isolines, sky, sun, weather, window_glare, Calculation, RoomLighting, SceneKind, Source};
 use openecraft_core::model::lighting::{Blind, BlindKind, Daylight, Moment};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -640,7 +640,29 @@ fn room_moment(ui: &mut egui::Ui, prj: &Project, shown: Option<Shown>, hours: Op
         if let Some(hours) = hours {
             row(ui, tr("Sun in the room on this day"), tr_fmt!("{} h", format!("{hours:.1}")));
         }
+        if let Some(seat) = c.window_glare.as_ref().and_then(|g| g.worst()) {
+            ui.label(tr("Glare from the windows")).on_hover_text(tr("The daylight glare probability (DGP) at the seat where the windows glare most, and how it is felt"));
+            ui.label(RichText::new(tr_fmt!("DGP {}, {}", format!("{:.2}", seat.dgp), tr(seat.class().name()))).color(glare_colour(seat.class())));
+            ui.end_row();
+        }
     });
+    if let Some(g) = c.window_glare.as_ref().filter(|g| !g.seats.is_empty()) {
+        if g.worst().is_some_and(|s| s.sun) {
+            ui.label(RichText::new(tr("The sun is seen from a seat")).color(crate::style::warning()));
+        }
+        if g.assumed {
+            ui.label(RichText::new(tr("The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room")).weak());
+        }
+    }
+}
+
+/// The colour of a class of the glare from the windows: none above perceptible glare.
+fn glare_colour(class: window_glare::Class) -> egui::Color32 {
+    match class {
+        window_glare::Class::Imperceptible | window_glare::Class::Perceptible => crate::style::ok(),
+        window_glare::Class::Disturbing => crate::style::warning(),
+        window_glare::Class::Intolerable => crate::style::error(),
+    }
 }
 
 /// The daylight of a room over the year of weather of the plot below its figures, once
@@ -663,8 +685,15 @@ fn room_year(ui: &mut egui::Ui, shown: Option<YearShown>) {
         if let Some(hours) = y.lowered {
             row(ui, tr("Blinds as set"), tr_fmt!("{} h", hours));
         }
+        if let Some(seat) = y.glare.worst() {
+            ui.label(tr("Hours with glare from the windows")).on_hover_text(tr(GLARE_TIP));
+            ui.label(tr_fmt!("{} % of the hours of use", format!("{:.0}", seat.share * 100.0)));
+            ui.end_row();
+        }
     });
 }
+
+const GLARE_TIP: &str = tr_const!("The share of the hours of use with disturbing glare from the windows – a daylight glare probability above 0.40 – at the seat with the most");
 
 /// What the pane of the year or the menu of the weather asks of the window.
 #[derive(Clone, Debug, PartialEq)]
@@ -804,7 +833,7 @@ pub fn lighting_year_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
     let picked = st.view.picked.and_then(Picked::room);
     let mut chosen = None;
     egui::ScrollArea::both().id_salt("lighting_year").auto_shrink([false, false]).show(ui, |ui| {
-        egui::Grid::new("lighting_year").striped(true).num_columns(10).spacing([14.0, 4.0]).show(ui, |ui| {
+        egui::Grid::new("lighting_year").striped(true).num_columns(11).spacing([14.0, 4.0]).show(ui, |ui| {
             let titles = [
                 (tr("Room"), ""),
                 (tr("Required"), ""),
@@ -815,6 +844,7 @@ pub fn lighting_year_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
                 (tr("Too bright"), tr_const!("The share of the hours of use with more than 3000 lx of daylight, over all points of the working plane")),
                 (tr("Sun"), tr_const!("The hours of a year the sun shines on the working plane through the bare windows: on average over its points, and at the point with the most")),
                 (tr("Blinds"), tr_const!("The hours of use with the blinds as they are set")),
+                (tr("Glare"), GLARE_TIP),
                 (tr("Result"), ""),
             ];
             for (title, tip) in titles {
@@ -840,8 +870,9 @@ pub fn lighting_year_pane(session: &mut Session, plugins: &Plugins, st: &mut Lig
                         ui.label(tr_fmt!("{} %", format!("{:.0}", y.bands[2] * 100.0)));
                         ui.label(tr_fmt!("{} h, at most {} h", format!("{:.0}", y.sun[0]), format!("{:.0}", y.sun[1])));
                         ui.label(y.lowered.map_or(String::new(), |hours| tr_fmt!("{} h", hours)));
+                        ui.label(y.glare.worst().map_or(String::new(), |s| tr_fmt!("{} %", format!("{:.0}", s.share * 100.0))));
                     }
-                    None => (0..8).for_each(|_| {
+                    None => (0..9).for_each(|_| {
                         ui.label("");
                     }),
                 }
@@ -1717,6 +1748,28 @@ fn observer_args(now: &Observer, o: &Observer) -> Value {
     Value::Object(args)
 }
 
+/// The glare from the windows at an observer: at the moment of the plot while the view
+/// shows it, and over the year once that was calculated.
+fn observer_daylight(ui: &mut egui::Ui, moment: Option<Shown>, year: Option<YearShown>, id: u64) {
+    let now = moment.filter(|s| s.current).and_then(|s| s.result.window_glare.as_ref().and_then(|g| g.of(id)).cloned());
+    let share = year.and_then(|y| y.year.glare.seats.iter().find(|s| s.id == id).map(|s| s.share));
+    if now.is_none() && share.is_none() {
+        return;
+    }
+    egui::Grid::new("lighting_observer_daylight").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        if let Some(seat) = now {
+            ui.label(tr("Glare from the windows")).on_hover_text(tr("The daylight glare probability (DGP) of the windows the observer sees, and how it is felt"));
+            ui.label(RichText::new(tr_fmt!("DGP {}, {}", format!("{:.2}", seat.dgp), tr(seat.class().name()))).color(glare_colour(seat.class())));
+            ui.end_row();
+        }
+        if let Some(share) = share {
+            ui.label(tr("Hours with glare from the windows")).on_hover_text(tr(GLARE_TIP));
+            ui.label(tr_fmt!("{} % of the hours of use", format!("{:.0}", share * 100.0)));
+            ui.end_row();
+        }
+    });
+}
+
 /// The glare of an observer below its form.
 fn observer_result(ui: &mut egui::Ui, shown: Option<Shown>, id: u64) {
     let Some(g) = shown.as_ref().filter(|s| s.current).and_then(|s| s.result.glare.as_ref()) else {
@@ -1760,6 +1813,7 @@ fn observer_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPane
     let typing = observer_form(ui, &mut o, e.height);
     ui.separator();
     observer_result(ui, st.results.get(room), id);
+    observer_daylight(ui, st.moment.get(room), st.years.get(room), id);
     ui.separator();
     let delete = ui.button(tr("Delete")).clicked();
     st.edit = (o != now).then(|| Edit::Observer(id, o.clone()));

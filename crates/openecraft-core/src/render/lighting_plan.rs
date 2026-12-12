@@ -229,14 +229,20 @@ fn draw_seat(d: &mut dyn Draw, at: P, toward: P, text: Option<String>, ink: Ink)
 /// `assumed` the seats a room without observers is rated at, each looking its worst way.
 fn draw_observers(d: &mut dyn Draw, e: &panel::Enclosure, on: &dyn Fn([f32; 2]) -> P, result: Option<&Calculation>, assumed: bool, picked: Option<u64>) {
     let glare = result.and_then(|c| c.glare.as_ref());
+    let windows = result.and_then(|c| c.window_glare.as_ref());
     for o in &e.observers {
         let (s, c) = o.angle.to_radians().sin_cos();
-        let text = glare.and_then(|g| g.of(o.id)).map(|s| tr_fmt!("UGR {}", glare::written(s.ugr)));
+        let of_windows = || windows.and_then(|g| g.of(o.id)).map(|s| tr_fmt!("DGP {}", format!("{:.2}", s.dgp)));
+        let text = glare.and_then(|g| g.of(o.id)).map(|s| tr_fmt!("UGR {}", glare::written(s.ugr))).or_else(of_windows);
         draw_seat(d, on([o.x, o.z]), on([o.x + 1000.0 * c, o.z + 1000.0 * s]), text, if picked == Some(o.id) { Ink::Selected } else { Ink::Line });
     }
     for s in glare.filter(|g| assumed && g.assumed).map_or(&[][..], |g| &g.seats) {
         let at = [s.at[0] * 1000.0, s.at[1] * 1000.0];
         draw_seat(d, on(at), on([at[0] + 1000.0 * s.view[0], at[1] + 1000.0 * s.view[1]]), Some(glare::written(s.ugr)), Ink::Line);
+    }
+    for s in windows.filter(|g| assumed && g.assumed).map_or(&[][..], |g| &g.seats) {
+        let at = [s.at[0] * 1000.0, s.at[1] * 1000.0];
+        draw_seat(d, on(at), on([at[0] + 1000.0 * s.view[0], at[1] + 1000.0 * s.view[1]]), Some(format!("{:.2}", s.dgp)), Ink::Line);
     }
 }
 

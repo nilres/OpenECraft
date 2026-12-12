@@ -312,6 +312,31 @@ Sonnenstunden sind die der Fenster ohne ihn. Ein Sonnenschutz gilt als in der
 Innenseite seines Fensters liegend, auf welcher Seite des Glases er auch ist, und
 gewölbte oder gelochte Lamellen werden nicht von flachen unterschieden.
 
+Die **Blendung durch die Fenster** wird zum Zeitpunkt des Grundstücks und über das Jahr
+bewertet, an den Beobachtern eines Raums oder, ohne solche, an seinen angenommenen
+Sitzplätzen – diese blicken entlang beider Achsen des Raums, in beide Richtungen –, und
+die ungünstigste Blickrichtung zählt. Das Maß ist die
+Tageslicht-Blendungswahrscheinlichkeit (DGP) nach Wienold und Christoffersen: der Anteil der Menschen, die der Blick
+stört, aus der Beleuchtungsstärke an den Augen und aus der Leuchtdichte, der Größe und
+der Lage im Gesichtsfeld jeder Blendquelle – der Stücke der Fenster mit dem Himmel, dem
+Boden und dem, was draußen dahinter steht, eines Sonnenschutzes, der sie bedeckt, und
+der Sonne, wo sie zu sehen ist.
+
+- *Beleuchtungsdaten* zeigt die Wahrscheinlichkeit am ungünstigsten Sitzplatz des Raums
+  zum Zeitpunkt und die eines Beobachters, mit ihrer Empfindung: *nicht wahrnehmbar*
+  bis 0,35, *wahrnehmbar* bis 0,40, *störend* bis 0,45, *unerträglich* darüber. Die
+  Beleuchtungsansicht schreibt sie unter jeden Beobachter, und das Blatt des Raums im
+  Bericht hat einen Hinweis darauf.
+- Über das Jahr zählt an jedem Sitzplatz der Anteil der Nutzungsstunden mit störender
+  Blendung – einer Wahrscheinlichkeit über 0,40. Die Wahrscheinlichkeit einer Stunde
+  kommt aus der Beleuchtungsstärke an den Augen allein (der vereinfachten Form derselben
+  Autoren) oder, wo die Sonne zu sehen ist, mit der Sonne als Blendquelle.
+- Ein heruntergelassener Sonnenschutz senkt sie: Durch ein Gewebe ohne Öffnungen ist
+  keine Sonne zu sehen, und weniger Licht erreicht die Augen.
+
+Wie bei den Leuchten sind die Fenster neu, ohne den Schmutz auf dem Glas; die Flächen
+des Raums zählen im Licht an den Augen, sind aber keine Blendquellen.
+
 Ein **Wetterjahr** sagt, was das Tageslicht einem Raum über alle seine Nutzungsstunden
 gibt. *Beleuchtung › Wetter* und der Bereich *Tageslicht über das Jahr* lesen eine
 Wetterdatei (EPW) des Ortes – die Strahlung der Sonne und des Himmels in jeder der
@@ -343,6 +368,9 @@ Jahres erreicht, wird der *Median der Beleuchtungsstärke im Freien* des Grundst
 - Der Bereich *Tageslicht über das Jahr* listet die Räume mit diesen Werten und zeigt
   jede Stunde des Jahres des gewählten Raums: die Tage von links nach rechts, die
   Stunden jedes Tages von unten nach oben, in den Farben der Beleuchtungsstärke.
+- *Blendung* in diesem Bereich und *Stunden mit Blendung durch die Fenster* in
+  *Beleuchtungsdaten* geben den Anteil der Nutzungsstunden mit störender Blendung am
+  Sitzplatz mit dem größten.
 
 Das Jahr eines Raums dauert einige Sekunden. Es wird im Hintergrund berechnet – im
 Browser Schritt für Schritt, mit dem Fortschritt im Bereich und in der Statusleiste –
@@ -531,8 +559,10 @@ einer anderen Beleuchtungsstärke im Freien.
 `--zone_of_longitude`) den Zeitpunkt des Grundstücks fest. `sun_position` sagt, wo die
 Sonne dann steht – oder an einem angegebenen Ort, Datum und einer Uhrzeit –, mit
 Sonnenaufgang und Sonnenuntergang, und `calculate_daylight_at_moment` liefert die
-Räume in Lux unter der Sonne und dem Himmel des Zeitpunkts, mit ihren Sonnenflecken
-und den Sonnenstunden dieses Tags.
+Räume in Lux unter der Sonne und dem Himmel des Zeitpunkts, mit ihren Sonnenflecken,
+den Sonnenstunden dieses Tags und der Blendung durch die Fenster (`glare`: die
+Tageslicht-Blendungswahrscheinlichkeit und ihre Klasse am ungünstigsten Sitzplatz und
+an jedem Beobachter).
 
 `set_blind` gibt einem Fenster – mit `--id` – oder jedem Fenster eines Raums zum
 Himmel – mit `--room` – einen Sonnenschutz: einen üblichen mit `--preset` (`screen`,
@@ -547,8 +577,9 @@ Sonnenschutz jedes Fensters.
 zusammen – bei `--latitude` und `--longitude` oder am Ort des Grundstücks – oder
 entfernt das Jahr mit `--remove`. `calculate_daylight_year` liefert die
 Tageslichtautonomie, die Anteile der zu dunklen, nutzbaren und zu hellen Stunden, die
-Sonnenstunden, die Stunden mit heruntergelassenem Sonnenschutz und das Mittel jedes
-Monats eines Raums oder jedes Raums, mit `--points` an jedem Punkt des Rasters;
+Sonnenstunden, die Stunden mit heruntergelassenem Sonnenschutz, das Mittel jedes
+Monats und den Anteil der Stunden mit Blendung durch die Fenster (`glare`) eines Raums
+oder jedes Raums, mit `--points` an jedem Punkt des Rasters;
 `set_room_lighting` mit `--blinds_fixed` lässt den Sonnenschutz eines Raums das ganze
 Jahr wie eingestellt.
 
@@ -591,3 +622,9 @@ das Tageslicht allein dem Büro die geforderten 500 lx in etwa 60 % seiner
 Nutzungsstunden, mit dem Sonnenschutz unten in den Stunden, in denen die Sonne auf die
 Tische scheint; der Besprechungsraum auf der Nordseite erreicht sie in etwa 40 %, und
 die Sonne kommt kaum hinein.
+
+Zum Zeitpunkt des Grundstücks bleibt die Blendung durch die Fenster an den Tischen des
+Büros nicht wahrnehmbar, der Sonnenschutz halb unten. Über das Jahr stört sie am
+ungünstigsten Tisch in etwa 4 % der Nutzungsstunden, der Sonnenschutz unten in den
+Sonnenstunden; im Besprechungsraum, der keinen hat, stört sie am angenommenen Sitzplatz
+nächst dem Fenster, der zu ihm blickt, in etwa 16 %.

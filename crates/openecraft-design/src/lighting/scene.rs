@@ -443,7 +443,19 @@ pub fn year(prj: &Project, ri: usize, blinds: bool) -> Option<Scene> {
         scene.windows = daylight::windows(prj, ri, true);
     }
     scene.sky = Some(Sky::Patch(0));
+    // The year rates the glare of its windows at the observers.
+    scene.eyes = eyes(prj.layout.enclosures.get(ri)?);
     Some(scene)
+}
+
+/// The observers of a room as eyes.
+fn eyes(e: &crate::model::panel::Enclosure) -> Vec<Eye> {
+    let eye = |(i, o): (usize, &crate::model::lighting::Observer)| {
+        let [x, z] = m([o.x, o.z]);
+        let a = f64::from(o.angle).to_radians();
+        Eye { id: o.id, name: glare::observer_name(o, i), at: [x, z, f64::from(o.eye) * MM], view: [a.cos(), a.sin()] }
+    };
+    e.observers.iter().enumerate().map(eye).collect()
 }
 
 /// Room `ri` in emergency operation: the luminaires that shine then, with the light
@@ -482,9 +494,8 @@ fn build(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
         let target = if failed { emergency::task_target(&e.lighting, t) } else { furniture::task_target(&e.lighting, t) };
         scene.tasks.push(Task { id: t.id, name: furniture::task_name(t, i), centre: m([t.x, t.z]), along: turned(t.angle), size: m([t.width, t.depth]), height: f64::from(t.height) * MM, target });
     }
-    for (i, o) in e.observers.iter().enumerate().filter(|_| !failed) {
-        let [x, z] = m([o.x, o.z]);
-        scene.eyes.push(Eye { id: o.id, name: glare::observer_name(o, i), at: [x, z, f64::from(o.eye) * MM], view: turned(o.angle) });
+    if !failed {
+        scene.eyes = eyes(e);
     }
     for l in luminaires(prj, ri) {
         // An emergency luminaire is dark while the mains are there, the others when they fail.
@@ -531,7 +542,10 @@ fn build(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
         scene.maintenance = 1.0;
         scene.glare_limit = 0.0;
         scene.tasks.clear();
-        scene.eyes.clear();
+        // A moment rates the glare of its windows at the observers.
+        if kind != Kind::Moment {
+            scene.eyes.clear();
+        }
         scene.lights.clear();
         scene.dark = 0;
     }

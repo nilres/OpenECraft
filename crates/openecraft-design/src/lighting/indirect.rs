@@ -387,17 +387,24 @@ impl Radiosity {
     /// lm/m² that each patch sends on: for [`Radiosity::gathered`]. Empty rows once
     /// cancelled.
     pub fn gather(&self, scene: &Scene, points: &[V3], cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<Box<[f32]>> {
-        crate::parallel::par_map(points, |&p| {
+        let places: Vec<(V3, V3)> = points.iter().map(|p| (*p, [0.0, 0.0, 1.0])).collect();
+        self.gather_at(scene, &places, cancelled)
+    }
+
+    /// [`Radiosity::gather`] for small areas at `places` that face their normals
+    /// (length 1).
+    pub fn gather_at(&self, scene: &Scene, places: &[(V3, V3)], cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<Box<[f32]>> {
+        crate::parallel::par_map(places, |&(p, n)| {
             if cancelled() {
                 return Box::default();
             }
             self.patches
                 .iter()
                 .map(|patch| {
-                    if !patch.corners.iter().any(|c| c[2] > p[2] + 1e-9) {
+                    if !patch.corners.iter().any(|c| dot(sub(*c, p), n) > 1e-9) {
                         return 0.0;
                     }
-                    let share = seen(p, [0.0, 0.0, 1.0], patch);
+                    let share = seen(p, n, patch);
                     if share > 0.0 && (self.open || sees(scene, p, patch.eye())) { share as f32 } else { 0.0 }
                 })
                 .collect()

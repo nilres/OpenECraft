@@ -778,6 +778,10 @@ fn a_window_takes_a_blind_for_the_daylight_at_a_moment() {
     assert_eq!(run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap()[0]["windows"][0]["blind"], *b);
     let screened = at_moment(&mut s);
     assert!(of(&screened, "average") < 0.2 * of(&bare, "average") && of(&screened, "average") > 0.0 && screened["blinds"].as_u64() == Some(1), "{screened} after {bare}");
+    // The glare from the window at the assumed seats: the blind lowers it.
+    let (g, behind) = (&bare["glare"], &screened["glare"]);
+    assert!(g["assumed_seats"].as_bool() == Some(true) && g["seats"].as_u64() > Some(0) && g["worst"]["class"] == g["class"] && g["worst"]["eye_illuminance"].as_f64() > Some(0.0), "{g}");
+    assert!(of(behind, "dgp") < of(g, "dgp") && ["imperceptible", "perceptible", "disturbing", "intolerable"].contains(&g["class"].as_str().unwrap()), "{behind} after {g}");
     // The daylight factor is that of the window without it.
     let with = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap();
     assert_eq!((&with[0]["average"], &with[0]["minimum"], &with[0]["maximum"]), (&factor[0]["average"], &factor[0]["minimum"], &factor[0]["maximum"]));
@@ -791,7 +795,8 @@ fn a_window_takes_a_blind_for_the_daylight_at_a_moment() {
     assert!(of(&half, "average") > of(&screened, "average") && of(&half, "average") < of(&bare, "average"), "{half}");
     // A blackout blind takes all of it; pulled up it is as without.
     run(&mut s, "set_blind", json!({ "id": window, "preset": "blackout", "lowered": 1 })).unwrap();
-    assert_eq!(of(&at_moment(&mut s), "maximum"), 0.0);
+    let black = at_moment(&mut s);
+    assert_eq!((of(&black, "maximum"), of(&black["glare"], "dgp")), (0.0, 0.0));
     run(&mut s, "set_blind", json!({ "id": window, "lowered": 0 })).unwrap();
     let up = at_moment(&mut s);
     assert_eq!((of(&up, "average"), up["blinds"].as_u64()), (of(&bare, "average"), Some(0)));
@@ -870,6 +875,8 @@ fn the_plot_takes_a_year_of_weather_and_the_rooms_their_daylight_over_it() {
     let values = year["values"].as_array().unwrap();
     assert_eq!((values.len() as u64, year["months"].as_array().map(Vec::len)), (year["points"].as_u64().unwrap(), Some(12)));
     assert!(values.iter().all(|v| (0.0..=100.0).contains(&of(v, "autonomy")) && of(v, "hours_of_sun") <= 365.0 * 6.0));
+    let glare = &year["glare"];
+    assert!(glare["assumed_seats"].as_bool() == Some(true) && glare["seats"].as_u64() > Some(0) && (0.0..=100.0).contains(&of(glare, "hours_with_glare")), "{glare}");
     // Blinds that stay down all year: darker, and lowered in every hour of use.
     let window = listed[0]["windows"][0]["id"].as_u64().unwrap();
     run(&mut s, "set_blind", json!({ "id": window, "preset": "blackout", "lowered": 1 })).unwrap();
@@ -878,6 +885,7 @@ fn the_plot_takes_a_year_of_weather_and_the_rooms_their_daylight_over_it() {
     let dark = run(&mut s, "calculate_daylight_year", json!({})).unwrap();
     let of_room = dark.as_array().unwrap().iter().find(|r| r["room"] == "+R1").unwrap();
     assert_eq!((of(of_room, "daylight_autonomy"), of_room["blinds"]["rule"].as_str(), of_room["blinds"]["hours_lowered"].as_u64(), of_room["values"].is_null()), (0.0, Some("fixed"), Some(2610), true), "{dark}");
+    assert_eq!(of(&of_room["glare"], "hours_with_glare"), 0.0, "{dark}");
     assert_eq!(of(of_room, "hours_of_sun"), of(&year, "hours_of_sun"));
     // The year goes away again; what the plot took from it stays.
     let gone = run(&mut s, "set_weather", json!({ "remove": true })).unwrap();

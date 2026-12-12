@@ -543,6 +543,7 @@ DC -	DC -	CC -	CC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-Steuerstromkreise sollten blau sein (IEC 60204-1, 13.2.4)	Les circuits de commande en courant continu devraient être bleus (IEC 60204-1, 13.2.4)	Los circuitos de mando de CC deberían ser azules (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	DC-Steuerstromkreise sollten blau sein (NFPA 79, 13.2.4)	Les circuits de commande en courant continu devraient être bleus (NFPA 79, 13.2.4)	Los circuitos de mando de CC deberían ser azules (NFPA 79, 13.2.4)
 DC/DC converter	Gleichspannungswandler DC/DC	Convertisseur DC/DC	Convertidor DC/DC
+DGP {}	DGP {}	DGP {}	DGP {}
 DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (ältere Schaltpläne)	DIN 40719-2 / IEC 61346-2 (schémas plus anciens)	DIN 40719-2 / IEC 61346-2 (esquemas antiguos)
 DIN 46228-4 / UL 486F	DIN 46228-4 / UL 486F	DIN 46228-4 / UL 486F	DIN 46228-4 / UL 486F
 DWG export failed: {}	DWG-Export fehlgeschlagen: {}	Échec de l'export DWG : {}	Error al exportar el DWG: {}
@@ -2493,6 +2494,7 @@ The formula is nested too deeply	Die Formel ist zu tief verschachtelt	La formule
 The frame takes 0 to less than 1 of a window	Der Rahmen nimmt 0 bis unter 1 eines Fensters ein	Le cadre prend de 0 à moins de 1 d'une fenêtre	El marco ocupa de 0 a menos de 1 de una ventana
 The function definition needs a key and a name	Die Funktionsdefinition braucht einen Schlüssel und einen Namen	La définition de fonction a besoin d'une clé et d'un nom	La definición de función necesita una clave y un nombre
 The function test is OK or Not OK, not {}	Die Funktionsprüfung ist OK oder Nicht OK, nicht {}	L'essai de fonctionnement est OK ou Non conforme, pas {}	La prueba de funcionamiento es OK o No conforme, no {}
+The glare from the windows at the seat with the most: DGP {}, {}	Die Blendung durch die Fenster am Sitzplatz mit der stärksten: DGP {}, {}	L'éblouissement par les fenêtres à la place où il est le plus fort : DGP {}, {}	El deslumbramiento de las ventanas en el puesto donde es mayor: DGP {}, {}
 The grid operator does not allow {}: {} instead	Der Netzbetreiber lässt {} nicht zu: stattdessen {}	Le gestionnaire de réseau n'autorise pas {} : {} à la place	La distribuidora no permite {}: en su lugar {}
 The harness tag {} cannot be built from its structure and name; it is kept as written	Das Kabelbaumkennzeichen {} lässt sich nicht aus Struktur und Name aufbauen; es bleibt wie geschrieben erhalten	Le repère de faisceau {} ne peut pas être construit à partir de sa structure et de son nom ; il est conservé tel quel	La designación de mazo {} no se puede construir con su estructura y nombre; se conserva tal como está escrita
 The illuminance outside is above 0	Die Beleuchtungsstärke im Freien liegt über 0	L'éclairement extérieur est supérieur à 0	La iluminancia exterior es superior a 0
@@ -2916,6 +2918,7 @@ contains	enthält	contient	contiene
 cooling unit {} W	Kühlgerät {} W	climatiseur {} W	refrigerador {} W
 cut from {} to {} poles	von {} auf {} Pole gekürzt	coupé de {} à {} pôles	cortado de {} a {} polos
 direct (no ducts)	direkt (keine Kanäle)	direct (sans goulottes)	directo (sin canaletas)
+disturbing	störend	gênant	molesto
 does not contain	enthält nicht	ne contient pas	no contiene
 does not equal	ist nicht gleich	n'est pas égal à	no es igual a
 draft	Entwurf	brouillon	borrador
@@ -2938,6 +2941,7 @@ hidden ids added to {} devices	Versteckte IDs wurden {} Geräten hinzugefügt	id
 hidden ids added to {} structure identifiers	Versteckte IDs wurden {} Strukturkennzeichen hinzugefügt	identifiants cachés ajoutés à {} identifiants de structure	identificadores ocultos añadidos a {} identificadores de estructura
 hidden ids added to {} user properties	Versteckte IDs wurden {} benutzerdefinierten Eigenschaften hinzugefügt	identifiants cachés ajoutés à {} propriétés personnalisées	identificadores ocultos añadidos a {} propiedades definidas por el usuario
 high	hoch	haute	alta
+imperceptible	nicht wahrnehmbar	imperceptible	imperceptible
 implemented	umgesetzt	réalisée	implementada
 in progress	in Arbeit	en cours	en curso
 in review	in Prüfung	en vérification	en revisión
@@ -2948,6 +2952,7 @@ in {}	in {}	dans {}	en {}
 in-line	Durchgang	en ligne	en línea
 incl.	inkl.	incl.	incl.
 instead of {}	statt {}	au lieu de {}	en lugar de {}
+intolerable	unerträglich	intolérable	intolerable
 ip (kA)	ip (kA)	ip (kA)	ip (kA)
 is	ist	est	es
 is at least	ist mindestens	est au moins	es al menos
@@ -2983,6 +2988,7 @@ orange	orange	orange	naranja
 over the door hinge, direct	über das Türscharnier, direkt	par la charnière de porte, direct	por la bisagra de la puerta, directo
 over the door hinge, via cable ducts	über das Türscharnier, durch Kabelkanäle	par la charnière de porte, via les goulottes	por la bisagra de la puerta, por canaletas
 page properties	Seiteneigenschaften	propriétés de la page	propiedades de la página
+perceptible	wahrnehmbar	perceptible	perceptible
 pigtail {} mm	Pigtail {} mm	queue de cochon {} mm	coleta {} mm
 pilot	Steuer	pilotage	pilotaje
 pink	rosa	rose	rosa

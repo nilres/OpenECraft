@@ -974,6 +974,50 @@ the year pane and the report; blinds lower it. Tests: one window and one seat ca
 seat that turns its back to the window, the sun in the field of view is intolerable, a lowered blind takes the
 class down, the yearly share of a seat against a count over the hours of a small weather file.
 
+**As built.** `lighting::window_glare` rates the daylight glare probability of Wienold and Christoffersen at the
+seats of `glare::seats` – the observers, or the assumed seats looking along both axes both ways – and the worst
+direction of view of each counts. Its constants are those of `evalglare` 3.06, the program of Radiance their
+author keeps (`5.87e-5 · Ev + 0.092 · log10(1 + Σ L²ω / (Ev^1.87 P²)) + 0.159`, at most 1; Guth's position index
+above the line of sight, Iwata's below, at most 16; the correction for little light left out, as it is by
+default there). The classes are those of Wienold 2009: imperceptible up to 0.35, perceptible up to 0.40,
+disturbing up to 0.45, intolerable above. The glare sources are the pieces of the windows seen from the eyes –
+cut to at most 0.005 sr, each as bright as what lies behind it (sky, ground, outside surfaces) through the glass
+and the blind, plus what the blind scatters (`daylight::window_pieces`) – and the sun where it is seen, as a
+disc of 0.27° radius. Ev is what the windows, the sun and the reflected light of the room (`Radiosity::facing`)
+give the eyes, as new. A calculation of a moment carries it (`Calculation::window_glare`); a moment scene now
+keeps the observers of its room.
+
+Over the year the eyes of the seats join the points of the working plane under the 145 patches of the sky
+(`daylight::sky_seen_at`, `beside_the_sky_at`, `Radiosity::gather_at`), so the light at the eyes of every hour
+comes from the same sum as that of the plane, with the blinds of that hour. The probability of an hour is the
+simplified one of the same paper, `6.22e-5 · Ev + 0.184`, or – where the sun is seen through the windows from
+the eyes – the full one with the sun as its only glare source, whichever is larger (`window_glare::of_hour`).
+`Year::glare` gives each seat the share of its hours of use above 0.40. Shown: the figures of the moment and
+of the year of a room and of an observer in *Lighting data*, a column *Glare* in the pane of the year, the
+probability below each observer (and at the assumed seats) in the lighting view at the moment, a note on the
+sheet of the room in the report, and `glare` in the answers of `calculate_daylight_at_moment` and
+`calculate_daylight_year`.
+
+**Differs from the plan.**
+- No map *Glare* over the working plane: the glare is a matter of eyes that look somewhere, so it is rated at
+  the seats, as the UGR of the luminaires is; the lighting view writes it at them.
+- The year uses the simplified probability, which holds only while no sun is seen; where the sun is seen the
+  full one with the sun alone. The pieces of the windows of a sky of an hour are not glare sources of their
+  own over the year: their share is in Ev, as the simplified form takes it.
+- The share over the year counts the worst direction of each seat in every hour, as the moment does.
+- The report has no rows of the year (as with commit 18); the moment has a note.
+
+**Measured** (release build): the moment of the office of the example (four observers) 0.4 s with the glare,
+of the meeting room (nine assumed seats) 0.2 s; the year of the office 12.5 s, of the meeting room 5.8 s. At
+the moment (21 March, 10:00, clear, blinds half down) the worst desk of the office has DGP 0.31,
+imperceptible; over the year the worst desk has disturbing glare in 4 % of the hours of use, the assumed seat
+of the meeting room nearest its window and looking at it in 16 %. A test counts the hours of a desk hour by
+hour from the sky of each hour: 231 against 229 from the patches.
+
+**Not in this commit.** The correction of `evalglare` for little light at the eyes, glare from specular
+reflections, a probability that holds the view outside as worth something, and the choice of a direction of
+view by a person who turns away from the window; the 16 further languages with the last stage.
+
 Order and dependencies: 1 to 4 need no view; 13 needs only 4 and 5; 12 and 14 need 6 and are better after 11;
 16 needs 14; 17 needs 16; 18 needs 16 and 17; 19 needs 12 (seats) and 18.
 
