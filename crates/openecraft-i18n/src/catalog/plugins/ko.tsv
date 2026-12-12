@@ -1288,8 +1288,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	부지에 연간 기상(set_weather)이 없습니다
 The plugin program did not answer within {} s and was stopped	플러그인 프로그램이 {}초 안에 응답하지 않아 중지되었습니다
 The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	전위가 극을 통과합니다(1에서 2, 3에서 4, N에서 N'): 그 뒤의 전선은 색상과 단면적을 이어받습니다. 지정하지 않으면 기능 템플릿을 따릅니다
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	방 평면도에서 중심선의 점(x, z, mm), 시작점부터 출구까지; 없으면: 방 중앙에서 도어까지
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	전위가 극을 통과합니다(1에서 2, 3에서 4, N에서 N'): 그 뒤의 전선은 색상과 단면적을 이어받습니다. 지정하지 않으면 기능 템플릿을 따릅니다
 The program as Structured Text	구조화 텍스트로 작성한 프로그램
 The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
 The reference drawing {} has no layer {}	참조 도면 {}에 레이어 {}이(가) 없습니다
