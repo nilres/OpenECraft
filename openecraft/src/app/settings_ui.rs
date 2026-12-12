@@ -776,7 +776,7 @@ impl App {
         ui.add_space(4.0);
         let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
         let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
-        let mut write: Option<(&str, String)> = None;
+        let mut write: Vec<(&str, String)> = Vec::new();
         egui::Grid::new("general_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
             ui.label(name(IDENTITY));
             let mut text = self.settings.identity.clone().unwrap_or_else(|| settings::identity().unwrap_or_default());
@@ -786,14 +786,14 @@ impl App {
             }
             if r.lost_focus() {
                 if let Some(t) = self.settings.identity.take() {
-                    write = Some((IDENTITY, t.trim().to_string()));
+                    write.push((IDENTITY, t.trim().to_string()));
                 }
             }
             let level = outer_level(IDENTITY);
             ui.weak(origin_text(level));
             if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
                 self.settings.identity = None;
-                write = Some((IDENTITY, String::new()));
+                write.push((IDENTITY, String::new()));
             }
             ui.end_row();
             // The values of this computer: the open project may keep its own undo steps.
@@ -812,13 +812,13 @@ impl App {
                 }
                 if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
                     if let Some((k, n)) = self.settings.counting.take_if(|(k, _)| *k == key) {
-                        write = Some((k, n.to_string()));
+                        write.push((k, n.to_string()));
                     }
                 }
                 let level = outer_level(key);
                 ui.weak(origin_text(level));
                 if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
-                    write = Some((key, String::new()));
+                    write.push((key, String::new()));
                 }
                 ui.end_row();
             }
@@ -828,7 +828,7 @@ impl App {
         }
         ui.add_space(4.0);
         ui.weak(tr("A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator."));
-        if let Some((key, value)) = write {
+        for (key, value) in write {
             self.write_user_setting(ui.ctx(), key, &value);
         }
     }
@@ -847,7 +847,7 @@ impl App {
         ui.add_space(4.0);
         let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
         let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
-        let mut write: Option<(&str, String)> = None;
+        let mut write: Vec<(&str, String)> = Vec::new();
         egui::Grid::new("environment_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
             let counts = [
                 (HANDLE_SIZE, settings::handle_size() as usize, 3..=30, " px"),
@@ -865,13 +865,13 @@ impl App {
                 }
                 if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
                     if let Some((k, n)) = self.settings.counting.take_if(|(k, _)| *k == key) {
-                        write = Some((k, n.to_string()));
+                        write.push((k, n.to_string()));
                     }
                 }
                 let level = outer_level(key);
                 ui.weak(origin_text(level));
                 if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
-                    write = Some((key, String::new()));
+                    write.push((key, String::new()));
                 }
                 ui.end_row();
             }
@@ -887,32 +887,32 @@ impl App {
                 });
                 if !egui::Popup::is_any_open(ui.ctx()) {
                     if let Some((k, c)) = self.settings.coloring.take_if(|(k, _)| *k == key) {
-                        write = Some((k, settings::color_text(c)));
+                        write.push((k, settings::color_text(c)));
                     }
                 }
                 let level = outer_level(key);
                 ui.weak(origin_text(level));
                 if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
-                    self.settings.coloring = None;
-                    write = Some((key, String::new()));
+                    self.settings.coloring.take_if(|(k, _)| *k == key);
+                    write.push((key, String::new()));
                 }
                 ui.end_row();
             }
             ui.label(name(HIDE_AXIS_TRIAD));
             let mut hide = !settings::axis_triad();
             if ui.add_enabled(can, egui::Checkbox::without_text(&mut hide)).changed() {
-                write = Some((HIDE_AXIS_TRIAD, hide.to_string()));
+                write.push((HIDE_AXIS_TRIAD, hide.to_string()));
             }
             let level = outer_level(HIDE_AXIS_TRIAD);
             ui.weak(origin_text(level));
             if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
-                write = Some((HIDE_AXIS_TRIAD, String::new()));
+                write.push((HIDE_AXIS_TRIAD, String::new()));
             }
             ui.end_row();
         });
         ui.add_space(4.0);
         ui.weak(tr("The grips are those of a selected item in the flat views and the control points of the 3D view; a key point is a point the object snap pulls the pointer onto. The colours paint the page editor, the panel layout and the 3D view; a new object is the preview of what is placed."));
-        if let Some((key, value)) = write {
+        for (key, value) in write {
             self.write_user_setting(ui.ctx(), key, &value);
         }
     }
@@ -931,7 +931,9 @@ impl App {
         ui.add_space(4.0);
         let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
         let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
-        let mut write: Option<(&str, String)> = None;
+        // A click on another control takes the focus from a field in the same frame: the
+        // field's text and the click are both written.
+        let mut write: Vec<(&str, String)> = Vec::new();
         egui::Grid::new("paths_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
             for key in FOLDERS.into_iter().chain([PART_CATEGORIES]) {
                 ui.label(name(key));
@@ -948,39 +950,39 @@ impl App {
                     }
                     if r.lost_focus() {
                         if let Some((k, t)) = self.settings.typing.take_if(|(k, _)| *k == key) {
-                            write = Some((k, t.trim().to_string()));
+                            write.push((k, t.trim().to_string()));
                         }
                     }
                     if key != PART_CATEGORIES && ui.add_enabled(can, egui::Button::new(tr("Choose"))).clicked() {
                         if let Some(folder) = openecraft_ui::io::pick_folder() {
-                            self.settings.typing = None;
-                            write = Some((key, folder));
+                            self.settings.typing.take_if(|(k, _)| *k == key);
+                            write.push((key, folder));
                         }
                     }
                 });
                 let level = outer_level(key);
                 ui.weak(origin_text(level));
                 if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
-                    self.settings.typing = None;
-                    write = Some((key, String::new()));
+                    self.settings.typing.take_if(|(k, _)| *k == key);
+                    write.push((key, String::new()));
                 }
                 ui.end_row();
             }
             ui.label(name(AUTO_BACKUP));
             let mut backup = settings::auto_backup();
             if ui.add_enabled(can, egui::Checkbox::without_text(&mut backup)).changed() {
-                write = Some((AUTO_BACKUP, backup.to_string()));
+                write.push((AUTO_BACKUP, backup.to_string()));
             }
             let level = outer_level(AUTO_BACKUP);
             ui.weak(origin_text(level));
             if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
-                write = Some((AUTO_BACKUP, String::new()));
+                write.push((AUTO_BACKUP, String::new()));
             }
             ui.end_row();
         });
         ui.add_space(4.0);
         ui.weak(tr("Opening and saving projects starts in the folder of projects; project, page and structure templates and title blocks in the folder of templates; parts, macros, symbols, rule sets and property libraries in the folder of libraries. The category tree names top groups, manufacturers, suppliers, product groups or subgroups: the part browser shows them first, in this order. The backup keeps a project file as <file>.bak before it is saved over; project folders and split projects are kept by version control."));
-        if let Some((key, value)) = write {
+        for (key, value) in write {
             self.write_user_setting(ui.ctx(), key, &value);
         }
     }

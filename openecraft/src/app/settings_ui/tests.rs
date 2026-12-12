@@ -325,3 +325,55 @@ fn the_paths_page_shows_the_settings_and_writes_a_typed_folder_when_it_is_left()
     assert_eq!(WRITTEN.with(|w| w.borrow().clone()), [(PROJECTS_FOLDER.to_string(), "C:/Projects".to_string())]);
     assert_eq!(app.settings.typing, None);
 }
+
+/// A frame of the settings dialog with `events`; the widgets it showed (accesskit): role
+/// and centre.
+fn accessible_frame(app: &mut App, ctx: &Context, events: Vec<egui::Event>) -> Vec<(egui::Role, Pos2)> {
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(1280.0, 1000.0))), events, ..Default::default() };
+    let mut out = ctx.run_ui(input, |ui| app.settings_window(ui.ctx()));
+    out.textures_delta.clear();
+    out.platform_output.accesskit_update.iter().flat_map(|u| u.nodes.iter()).filter_map(|(_, n)| n.bounds().map(|b| (n.role(), Pos2::new(((b.x0 + b.x1) / 2.0) as f32, ((b.y0 + b.y1) / 2.0) as f32)))).collect()
+}
+
+/// The `n`th widget of `role` on the settings dialog as it settled, top to bottom.
+fn locate(app: &mut App, ctx: &Context, role: egui::Role, n: usize) -> Pos2 {
+    for _ in 0..6 {
+        accessible_frame(app, ctx, Vec::new());
+    }
+    let nodes = accessible_frame(app, ctx, Vec::new());
+    let mut nodes: Vec<_> = nodes.into_iter().filter(|(r, _)| *r == role).map(|(_, p)| p).collect();
+    nodes.sort_by(|a, b| a.y.total_cmp(&b.y));
+    *nodes.get(n).unwrap_or_else(|| panic!("{role:?} {n} on the page"))
+}
+
+/// A click of the primary button at `pos`, pressed and released in two frames.
+fn click(app: &mut App, ctx: &Context, pos: Pos2) {
+    for pressed in [true, false] {
+        accessible_frame(app, ctx, vec![egui::Event::PointerMoved(pos), egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }]);
+    }
+}
+
+#[test]
+fn a_click_on_another_control_of_the_paths_page_keeps_the_text_typed() {
+    use openecraft_core::settings::{with_levels, AUTO_BACKUP, PART_CATEGORIES};
+    use egui::Role;
+    let ctx = Context::default();
+    ctx.enable_accesskit();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Paths);
+    with_levels(user_levels(&[]), || {
+        // The category tree typed, then the backup clicked without leaving the field: the
+        // click takes the focus in the same frame.
+        WRITTEN.with(|w| w.borrow_mut().clear());
+        let categories = locate(&mut app, &ctx, Role::MultilineTextInput, 0);
+        click(&mut app, &ctx, categories);
+        accessible_frame(&mut app, &ctx, vec![egui::Event::Text("Mechanics".into())]);
+        assert_eq!(app.settings.typing, Some((PART_CATEGORIES, "Mechanics".to_string())));
+        let checkbox = locate(&mut app, &ctx, Role::CheckBox, 0);
+        click(&mut app, &ctx, checkbox);
+        let written = WRITTEN.with(|w| w.borrow().clone());
+        assert!(written.contains(&(PART_CATEGORIES.to_string(), "Mechanics".to_string())), "{written:?}");
+        assert!(written.iter().any(|(k, _)| k == AUTO_BACKUP), "{written:?}");
+    });
+}
