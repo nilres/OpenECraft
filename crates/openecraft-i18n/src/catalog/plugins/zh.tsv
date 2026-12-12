@@ -177,7 +177,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	用网线连接两个站的端口；这些端口上已有的连接将被替换
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	将库项复制到 General 以外的标准中，取项目当前解析到的版本或另一标准中的版本
 Copies function texts between the single-line diagram and the schematic where one side is empty	在单线图和原理图之间复制功能文本（仅当一侧为空时）
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	以固定距离多次复制元素；设备获得新标识符，端子获得新编号
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	以固定距离多次复制元素及其设备的数据（部件、电缆、端子排、PLC 卡）；设备获得新标识符，端子获得新编号
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	将元素连同安装在其上的元素复制到某个面的 x / y 处，也可复制到其他机柜；设备会被省略（设备只放置一次）
 Copper bar cutting list	铜排下料清单
 Core designation	芯线标识
@@ -686,6 +686,7 @@ Moves the page before this page of its section (or of the section given)	将页�
 Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	将分节移到其上级分节（或指定上级）中此分节之前；编号按顺序继续
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	移动、旋转或调整房间中家具的大小，将其抬离地面（墙上的搁板），或更改其名称或反射率
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	移动、旋转或调整房间任务区的大小，或更改其名称、高度、用途或须达到的数值
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	将分节移到其上级分节（或指定上级）中此分节之前；分节保留其编号，除非该编号在那里已被占用（重新编号用 renumber_pages sections）
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	线束的钉板布局：从公共节点到各连接器的分支（含长度、方向、线束直径和插针）以及图纸比例
 Name (default E1, E2, …)	名称（默认 E1、E2、…）
 Name (default F1, F2, …)	名称（默认 F1、F2、…）

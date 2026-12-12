@@ -440,7 +440,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
-    ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "strips", "symbols", "table"]),
+    ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "sections", "strips", "symbols", "table"]),
     ("item_numbers", &["forms", "frame", "functions", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry

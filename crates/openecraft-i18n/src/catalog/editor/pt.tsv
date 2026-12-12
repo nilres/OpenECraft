@@ -171,6 +171,7 @@ Adds new parts and updates existing ones in the local parts database	Adiciona no
 Adds parts that only exist in the project to the database	Adiciona ao banco de dados as peças que existem apenas no projeto
 Adds the identifiers used on pages and in device tags	Adiciona os identificadores usados nas páginas e nos identificadores de dispositivo
 Adds the project files and archives of a folder and its subfolders	Adiciona os arquivos de projeto e arquivos compactados de uma pasta e de suas subpastas
+Adds up the prices per currency in the total row below the last row of the report	Soma os preços por moeda na linha de total abaixo da última linha do relatório
 Adds user defined properties, function definitions and schemes of a property library file	Adiciona propriedades definidas pelo usuário, definições de função e esquemas de um arquivo de biblioteca de propriedades
 Affected pages ({})	Páginas afetadas ({})
 Agent	Agente
@@ -2461,6 +2462,7 @@ Second page below	Segunda página abaixo
 Second page in new window	Segunda página em nova janela
 Second page on the right	Segunda página à direita
 Seconds from a change to its automatic save (10 to 600)	Segundos entre uma alteração e o seu salvamento automático (10 a 600)
+Section of its first page	Seção da primeira página
 Section properties	Propriedades da seção
 Section properties…	Propriedades da seção…
 Section {} is now section {}	A seção {} agora é a seção {}
@@ -2707,6 +2709,7 @@ Subproject {} inserted: {} pages replaced by {}	Subprojeto {} inserido: {} pági
 Subprojects	Subprojetos
 Subsystem {}	Subsistema {}
 Suggested texts	Textos sugeridos
+Sum of the prices	Soma dos preços
 Sums the column in a row below the last row of the report	Soma a coluna em uma linha abaixo da última linha do relatório
 Sun	Sol
 Sun in the room on this day	Sol na sala neste dia

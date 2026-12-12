@@ -92,7 +92,7 @@ Folder id (default root)	文件夹 ID（默认 root）
 Folder the copies go into	副本所在的文件夹
 Folder with project files	包含项目文件的文件夹
 Folder with project files (instead of a database; default: the current folder)	包含项目文件的文件夹（代替数据库；默认：当前文件夹）
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	生成页的功能 (=)
 Further parameters of the export as name=value, separated by commas	导出的其他参数，格式为 name=value，以逗号分隔
 GSDML or ESI file	GSDML 或 ESI 文件

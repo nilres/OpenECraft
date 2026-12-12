@@ -180,7 +180,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Conecta duas portas de estações com um cabo de rede; as conexões já existentes nessas portas são substituídas
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Copia um item de biblioteca para uma norma diferente de General, como o projeto o resolve agora ou a partir de outra norma
 Copies function texts between the single-line diagram and the schematic where one side is empty	Copia textos de função entre o diagrama unifilar e o esquema elétrico onde um dos lados está vazio
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Copia itens várias vezes a uma distância fixa; os dispositivos recebem novos identificadores, os bornes, novos números
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Copia itens várias vezes a uma distância fixa com os dados dos seus dispositivos (peças, cabos, réguas de bornes, cartões PLC); os dispositivos recebem novos identificadores, os bornes, novos números
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Copia elementos com os elementos montados neles para x / y numa face, também de outro gabinete; os dispositivos são omitidos (um dispositivo é posicionado uma única vez)
 Copper bar cutting list	Lista de corte de barras de cobre
 Core designation	Designação da veia
@@ -694,6 +694,7 @@ Moves the page before this page of its section (or of the section given)	Move a 
 Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	Move a seção para antes desta seção da seção superior (ou da indicada); os números continuam em ordem
 Moves, turns or resizes a piece of furniture of a room, lifts it off the floor (a shelf on a wall) or changes its name or its reflectance	Move, gira ou redimensiona uma mobília de uma sala, a levanta do piso (uma prateleira em uma parede) ou altera seu nome ou sua refletância
 Moves, turns or resizes a task area of a room, or changes its name, its height, its use or the values it has to reach	Move, gira ou redimensiona uma área de tarefa de uma sala, ou altera seu nome, sua altura, seu uso ou os valores que ela precisa atingir
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Move a seção para antes desta seção da seção superior (ou da indicada); ela mantém seu número, a menos que ele já esteja ocupado ali (renumerar com renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Layout do gabarito de montagem de um chicote: as derivações do nó comum até os conectores com comprimento, direção, diâmetro do feixe e pinos, e a escala do desenho
 Name (default E1, E2, …)	Nome (padrão E1, E2, …)
 Name (default F1, F2, …)	Nome (padrão F1, F2, …)

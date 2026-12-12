@@ -171,6 +171,7 @@ Adds new parts and updates existing ones in the local parts database	Lägger til
 Adds parts that only exist in the project to the database	Lägger till artiklar som bara finns i projektet i databasen
 Adds the identifiers used on pages and in device tags	Lägger till de beteckningar som används på sidor och i apparatbeteckningar
 Adds the project files and archives of a folder and its subfolders	Lägger till projektfilerna och arkiven i en mapp och dess undermappar
+Adds up the prices per currency in the total row below the last row of the report	Summerar priserna per valuta i summaraden under rapportens sista rad
 Adds user defined properties, function definitions and schemes of a property library file	Lägger till användardefinierade egenskaper, funktionsdefinitioner och scheman från en egenskapsbiblioteksfil
 Affected pages ({})	Berörda sidor ({})
 Agent	Agent
@@ -2461,6 +2462,7 @@ Second page below	Andra sida nedanför
 Second page in new window	Andra sida i nytt fönster
 Second page on the right	Andra sida till höger
 Seconds from a change to its automatic save (10 to 600)	Sekunder från en ändring till dess automatiska sparning (10 till 600)
+Section of its first page	Avsnittet för den första sidan
 Section properties	Avsnittsegenskaper
 Section properties…	Avsnittsegenskaper…
 Section {} is now section {}	Avsnitt {} är nu avsnitt {}
@@ -2707,6 +2709,7 @@ Subproject {} inserted: {} pages replaced by {}	Delprojekt {} infogat: {} sidor 
 Subprojects	Delprojekt
 Subsystem {}	Delsystem {}
 Suggested texts	Föreslagna texter
+Sum of the prices	Summa av priserna
 Sums the column in a row below the last row of the report	Summerar kolumnen i en rad under rapportens sista rad
 Sun	Sol
 Sun in the room on this day	Sol i rummet den här dagen

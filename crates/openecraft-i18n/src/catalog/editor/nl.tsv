@@ -171,6 +171,7 @@ Adds new parts and updates existing ones in the local parts database	Voegt nieuw
 Adds parts that only exist in the project to the database	Voegt artikelen die alleen in het project bestaan toe aan de database
 Adds the identifiers used on pages and in device tags	Voegt de aanduidingen toe die op pagina's en in apparaataanduidingen worden gebruikt
 Adds the project files and archives of a folder and its subfolders	Voegt de projectbestanden en archieven van een map en de submappen ervan toe
+Adds up the prices per currency in the total row below the last row of the report	Telt de prijzen per valuta op in de totaalregel onder de laatste regel van het rapport
 Adds user defined properties, function definitions and schemes of a property library file	Voegt door de gebruiker gedefinieerde eigenschappen, functiedefinities en schema's van een eigenschappenbibliotheekbestand toe
 Affected pages ({})	Betrokken pagina's ({})
 Agent	Agent
@@ -2461,6 +2462,7 @@ Second page below	Tweede pagina onder
 Second page in new window	Tweede pagina in nieuw venster
 Second page on the right	Tweede pagina rechts
 Seconds from a change to its automatic save (10 to 600)	Seconden van een wijziging tot de automatische opslag ervan (10 tot 600)
+Section of its first page	Sectie van de eerste pagina
 Section properties	Sectie-eigenschappen
 Section properties…	Sectie-eigenschappen…
 Section {} is now section {}	Sectie {} is nu sectie {}
@@ -2707,6 +2709,7 @@ Subproject {} inserted: {} pages replaced by {}	Deelproject {} ingevoegd: {} pag
 Subprojects	Deelprojecten
 Subsystem {}	Subsysteem {}
 Suggested texts	Voorgestelde teksten
+Sum of the prices	Som van de prijzen
 Sums the column in a row below the last row of the report	Telt de kolom op in een rij onder de laatste rij van het rapport
 Sun	Zon
 Sun in the room on this day	Zon in de ruimte op deze dag

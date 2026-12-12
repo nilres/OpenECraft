@@ -833,7 +833,8 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         let unknown = unknown_lengths.contains(part);
         if total != 0.0 || unknown {
             let s = sums.entry(pd.currency.clone()).or_default();
-            s.0 += total;
+            // The totals as the lines show them, so that the column adds up to the sum.
+            s.0 += (total * 100.0).round() / 100.0;
             s.1 |= unknown;
         }
         let uncertain = |value: String, zero: bool| if !unknown { value } else if zero { "?".into() } else { format!("{value} + ?") };
@@ -908,8 +909,11 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
             last[6] = tr("Sum").into();
             last[9] = if mixed { format!("{} {currency}", text(sum, unknown)) } else { text(sum, unknown) };
             t.push(last, None);
+            t.sum_rows += 1;
         }
     }
+    // The totals of a report form add up the prices per currency of the unit price.
+    t.units = vec![(9, 8)];
     t
 }
 

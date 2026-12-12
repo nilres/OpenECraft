@@ -171,6 +171,7 @@ Adds new parts and updates existing ones in the local parts database	Добав�
 Adds parts that only exist in the project to the database	Добавляет в базу данных изделия, которые есть только в проекте
 Adds the identifiers used on pages and in device tags	Добавляет идентификаторы, используемые на листах и в обозначениях устройств
 Adds the project files and archives of a folder and its subfolders	Добавляет файлы проектов и архивы папки и её вложенных папок
+Adds up the prices per currency in the total row below the last row of the report	Суммирует цены по валютам в итоговой строке под последней строкой отчёта
 Adds user defined properties, function definitions and schemes of a property library file	Добавляет пользовательские свойства, определения функций и схемы из файла библиотеки свойств
 Affected pages ({})	Затронутые листы ({})
 Agent	Агент
@@ -2460,6 +2461,7 @@ Second page below	Второй лист снизу
 Second page in new window	Второй лист в новом окне
 Second page on the right	Второй лист справа
 Seconds from a change to its automatic save (10 to 600)	Секунды от изменения до его автоматического сохранения (от 10 до 600)
+Section of its first page	Раздел первой страницы
 Section properties	Свойства раздела
 Section properties…	Свойства раздела…
 Section {} is now section {}	Раздел {} теперь раздел {}
@@ -2706,6 +2708,7 @@ Subproject {} inserted: {} pages replaced by {}	Подпроект {0} вста�
 Subprojects	Подпроекты
 Subsystem {}	Подсистема {}
 Suggested texts	Предлагаемые тексты
+Sum of the prices	Сумма цен
 Sums the column in a row below the last row of the report	Суммирует столбец в строке под последней строкой отчёта
 Sun	Солнце
 Sun in the room on this day	Солнце в помещении в этот день

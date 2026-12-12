@@ -1863,6 +1863,8 @@ Shielded cable {} runs together with power conductors over {} mm	Екранов�
 Shock resistance	Ударостійкість
 Short circuit and disconnection	Коротке замикання та вимкнення
 Short circuit between potentials {}	Коротке замикання між потенціалами {}
+Short circuit between {} and {}	Коротке замикання між {} і {}
+Short circuit between {} and {} through {}	Коротке замикання між {} і {} через {}
 Shut-off valve	Запірний клапан
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
@@ -2606,6 +2608,8 @@ yellow	жовтий
 {} is placed at the missing node {}	{} розміщено у відсутньому вузлі {}
 {} is planned twice ({} and {})	{} заплановано двічі ({} і {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)
+{} is short-circuited	{}: коротке замикання
+{} is short-circuited through {}	{}: коротке замикання через {}
 {} is used already	{} уже використовується
 {} is used before it is defined	{} використовується до визначення
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури або областях ({})

@@ -171,6 +171,7 @@ Adds new parts and updates existing ones in the local parts database	Додає 
 Adds parts that only exist in the project to the database	Додає до бази даних вироби, які є лише в проєкті
 Adds the identifiers used on pages and in device tags	Додає позначення, використані на сторінках і в позначеннях пристроїв
 Adds the project files and archives of a folder and its subfolders	Додає файли й архіви проєктів із папки та її вкладених папок
+Adds up the prices per currency in the total row below the last row of the report	Підсумовує ціни за валютами в рядку підсумку під останнім рядком звіту
 Adds user defined properties, function definitions and schemes of a property library file	Додає користувацькі властивості, визначення функцій і схеми з файлу бібліотеки властивостей
 Affected pages ({})	Сторінки, яких це стосується ({})
 Agent	Агент
@@ -2460,6 +2461,7 @@ Second page below	Друга сторінка знизу
 Second page in new window	Друга сторінка в новому вікні
 Second page on the right	Друга сторінка праворуч
 Seconds from a change to its automatic save (10 to 600)	Секунди від зміни до її автоматичного збереження (від 10 до 600)
+Section of its first page	Розділ першої сторінки
 Section properties	Властивості розділу
 Section properties…	Властивості розділу…
 Section {} is now section {}	Розділ {} тепер розділ {}
@@ -2706,6 +2708,7 @@ Subproject {} inserted: {} pages replaced by {}	Підпроєкт {} встав
 Subprojects	Підпроєкти
 Subsystem {}	Підсистема {}
 Suggested texts	Запропоновані тексти
+Sum of the prices	Сума цін
 Sums the column in a row below the last row of the report	Підсумовує стовпець у рядку під останнім рядком звіту
 Sun	Сонце
 Sun in the room on this day	Сонце в приміщенні цього дня
