@@ -320,6 +320,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| update_text(p, a)),
     },
     CtxSpec {
+        name: "set_shape_arrows",
+        help: tr_const!("Sets the arrow heads at the start and the end of a line, arc, polyline or open spline (only the given ends)"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            optional("start", Kind::Str, tr_const!("Arrow at the start: none, open, closed or filled")),
+            optional("end", Kind::Str, tr_const!("Arrow at the end: none, open, closed or filled")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_shape_arrows),
+    },
+    CtxSpec {
         name: "move_layer",
         help: tr_const!("Moves a layer before another layer; the order is the one of the layer list"),
         params: &[
@@ -1417,6 +1428,28 @@ fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
     t.pos = pos;
     text_style_args(t, a)?;
     Ok(text_json(t))
+}
+
+fn set_shape_arrows(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    let end = |key: &str| -> Result<Option<LineEnd>, String> {
+        let Some(v) = a.str(key) else { return Ok(None) };
+        let v = v.trim().to_ascii_lowercase();
+        LineEnd::KNOWN.into_iter().find(|e| e.name() == v).map(Some).ok_or_else(|| tr_fmt!("Unknown arrow: {} (none, open, closed or filled)", v))
+    };
+    let (start, end) = (end("start")?, end("end")?);
+    let s = prj.pages[i].graphics_mut().shapes_mut().iter_mut().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))?;
+    if !graphics::takes_arrows(s) {
+        return Err(tr("Only lines, arcs, polylines and open splines take arrows").to_string());
+    }
+    if let Some(e) = start {
+        s.start_arrow = e;
+    }
+    if let Some(e) = end {
+        s.end_arrow = e;
+    }
+    Ok(json!({ "id": s.id, "start": s.start_arrow.name(), "end": s.end_arrow.name() }))
 }
 
 fn move_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
