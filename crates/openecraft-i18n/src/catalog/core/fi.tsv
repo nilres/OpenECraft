@@ -2366,7 +2366,6 @@ yellow	keltainen
 {} cannot be removed	Kohdetta {} ei voi poistaa
 {} cannot be renamed	Kohdetta {} ei voi nimetä uudelleen
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Toimintolokin muutoksia on ristiriidassa tiedostoihin sillä välin tehtyjen muutosten kanssa: {}; tiedostot säilyttävät arvonsa
-{} changes of the operation journal were not in the files yet: they were replayed	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen: {}
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen tiedostoihin, joita toinen ohjelma on sillä välin muuttanut: {}
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Toimintolokin kokonaisten kenttien muutoksia ei voi soveltaa uudelleen, koska loki ei sisällä niiden arvoja: {}
 {} differences taken over	{} eroa otettu käyttöön

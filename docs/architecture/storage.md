@@ -677,8 +677,18 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   windows of their own included. The
   pre-commit hook calls `fold_journal` (`local::fold_before_commit`), which refuses the commit while journal lines
   wait unfolded. The session flushes and folds when the window loses the focus (`Session::window_focused`).
-  Limits: only the editor hosts (a second editor journals beside the first; no client takes over when the host
-  closes), and the hook is not installed for the user yet (3.29).
+  Built (3.26 PR 5b): a second editor that opens the folder follows the first as a guest
+  (`local::guest::Guest`, two threads, so its window never waits): it sends its transactions and takes those the
+  host publishes (`Host::publish`, on the disk before a guest sees them; `Request::Since`, answered by the
+  listener with a wait of up to a second) as changes no undo takes back (`History::rebase`); a refused one, or a
+  gap (another epoch, a change of whole fields, more than 4,096 behind), reads the files again after a fold.
+  When the host goes the guest takes over (`Session::take_over_host`): it hosts the folder, replays the lines
+  the old host left, numbers its lines after every number it saw (`Journal::go_on_after`) and journals what
+  the old host never confirmed; a run of the command line whose host was killed replays those lines too before
+  it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
+  exclusive create, heartbeat, the fences `.save/<n>/`), not used yet.
+  Limits: only the editor hosts (a long-lived MCP server or command line run joins, never hosts); the guests on
+  a network share, the hook installed for the user (3.29) and the browser's tabs come later.
 
 ## Speed of the storage layer
 

@@ -2363,7 +2363,6 @@ yellow	sarı
 {} cannot be removed	{} kaldırılamaz
 {} cannot be renamed	{} yeniden adlandırılamaz
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	İşlem günlüğünün {} değişikliği, bu arada dosyalarda yapılan değişikliklerle çakışıyor: dosyalar kendi değerlerini koruyor
-{} changes of the operation journal were not in the files yet: they were replayed	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği yeniden uygulandı
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	İşlem günlüğünün dosyalarda henüz olmayan {} değişikliği, başka bir programın bu arada değiştirdiği dosyalara yeniden uygulandı
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	İşlem günlüğündeki tüm alanlara ait {} değişiklik yeniden uygulanamıyor: günlük değerlerini içermiyor
 {} differences taken over	{} fark aktarıldı

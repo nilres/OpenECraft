@@ -2364,7 +2364,6 @@ yellow	amarelo
 {} cannot be removed	{} não pode ser removido
 {} cannot be renamed	{} não pode ser renomeado
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} alterações do diário de operações entram em conflito com alterações feitas entretanto aos ficheiros: os ficheiros mantêm os seus valores
-{} changes of the operation journal were not in the files yet: they were replayed	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo
 {} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo sobre os ficheiros que outro programa alterou entretanto
 {} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} alterações de campos inteiros no diário de operações não podem ser aplicadas de novo: o diário não guarda os seus valores
 {} differences taken over	{} diferenças aplicadas

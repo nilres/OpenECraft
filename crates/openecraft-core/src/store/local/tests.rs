@@ -11,7 +11,7 @@ fn folder(tag: &str) -> PathBuf {
 }
 
 fn host(dir: &Path) -> Host {
-    Host::start(crate::fsys::native(), dir, 3, "a1b2", "editor", Arc::new(|| {})).unwrap().expect("nobody hosts it")
+    Host::start(crate::fsys::native(), dir, 3, "a1b2", 0, "editor", Arc::new(|| {})).unwrap().expect("nobody hosts it")
 }
 
 /// Answers the requests of `host` on another thread by `answer`, until `n` are answered.
@@ -36,7 +36,7 @@ fn the_first_program_hosts_and_the_next_joins_it() {
     assert!(matches!(Client::join(&Native, &dir), Ok(Join::Alone)), "nobody hosts it yet");
     let first = host(&dir);
     assert!(is_hosted(&Native, &dir));
-    assert!(Host::start(crate::fsys::native(), &dir, 4, "c3d4", "editor", Arc::new(|| {})).unwrap().is_none(), "a second program does not host");
+    assert!(Host::start(crate::fsys::native(), &dir, 4, "c3d4", 0, "editor", Arc::new(|| {})).unwrap().is_none(), "a second program does not host");
     let Ok(Join::Joined(client)) = Client::join(&Native, &dir) else { panic!("joins the host") };
     assert_eq!((client.host.port, client.host.client, client.host.session.as_str()), (first.port(), 3, "a1b2"));
     let txn = Txn::new(ClientId(3), Origin::Cli, "rename_page", 7, Vec::new());
@@ -44,6 +44,7 @@ fn the_first_program_hosts_and_the_next_joins_it() {
         Request::Fold => Answer::Folded { seq: 41 },
         Request::Apply(t) if t.command == "rename_page" => Answer::Applied { seq: 42 },
         Request::Apply(_) => Answer::Refused("stale".into()),
+        Request::Since { .. } => unreachable!("answered by the listener"),
     });
     assert_eq!(client.fold(), Ok(41));
     assert_eq!(client.apply(&txn), Ok(42));
@@ -104,7 +105,7 @@ fn a_commit_waits_for_the_fold_of_the_host_and_is_refused_while_transactions_wai
 fn a_request_not_taken_in_time_is_withdrawn_and_one_taken_is_answered_however_long_it_takes() {
     let dir = folder("withdrawn");
     let wait = Duration::from_millis(200);
-    let first = Host::start_waiting(crate::fsys::native(), &dir, 3, "a1b2", "editor", Arc::new(|| {}), wait).unwrap().unwrap();
+    let first = Host::start_waiting(crate::fsys::native(), &dir, 3, "a1b2", 0, "editor", Arc::new(|| {}), wait).unwrap().unwrap();
     let Ok(Join::Joined(client)) = Client::join(&Native, &dir) else { panic!("joins the host") };
     // Nobody takes it: the client hears that the host does not answer, and the host must not do it.
     assert!(matches!(client.fold(), Err(Failed::Unanswered(_))));

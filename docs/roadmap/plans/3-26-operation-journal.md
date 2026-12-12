@@ -180,7 +180,9 @@ are left to 3.15 (`history::check` and `history::read` are there for it).
   exclusive lock of the operating system; a second program (an agent through the command line or MCP, another
   editor) joins it as a client through `.session` and never journals, and takes over when the host closes
   ([collaboration.md](../../architecture/collaboration.md#several-programs-on-one-computer)). Amended with PR 5a:
-  the editor hosts and a command line or MCP run joins it; the takeover and other hosts are PR 5b.
+  the editor hosts and a command line or MCP run joins it. Amended with PR 5b: a second editor joins as a guest
+  and takes over when the host closes or is killed; a long-lived MCP server or command line run that hosts is
+  left for later.
 - **Git:** the pre-commit hook asks a running editor, through `.session`, to fold before the commit; if no editor
   answers and `journal/` holds unfolded transactions, the commit is refused with a message. A `git pull` or branch
   switch is a replay over changed files.
@@ -240,6 +242,30 @@ when the editor closes: the takeover by a client); the hook is not installed in 
 editor); the browser (OPFS through a worker, host and client tabs through a channel of the browser, the takeover, tests
 in the web build); the share (the host-only journal flushed per transaction, the takeover by sequence numbers, the
 test of a host that lost power before a flush).
+Amended with PR 5b (this one): **other hosts and the takeover.** A second editor that opens a folder another
+editor hosts follows it as a guest instead of journaling beside it (`store::local::guest`): it sends its
+transactions on a thread of its own, and the host publishes every line it journaled (`Host::publish`, flushed
+first while a guest follows, decision 1), which the listener gives to the guests without the host's thread
+(`Request::Since`, a long poll of a second); the guest applies them by the rule of the final values as changes
+no undo takes back. A gap (another epoch: a change of whole fields, a line the journal refused; a guest more than
+4,096 lines behind) and a refused transaction make the guest read the files after a fold. When the host goes the
+guest takes over (`Session::take_over_host`): it holds `.lock`, replays what the old host's journal holds,
+continues the numbers after every number it saw (`Journal::go_on_after`: the takeover by sequence numbers; the
+new host keeps whichever is further, the old journal or what it received) and journals the transactions the old
+host never confirmed; when another program took over first it follows that one and sends them there. A command
+line run whose host was killed replays the host's lines before it writes alone. **Shares:** `store::lease` holds
+the lease of ADR 0008 (`.session/<n>.json` by exclusive create, heartbeat, takeover after the lease, the fences
+`.save/<n>/` moved to `.save/stale/`, the check before a write), tested on the file system in memory; nothing uses
+it yet. The command-line docs show the one-line pre-commit hook. Tests: a second editor follows the host (one
+journal, the host's change no undo of the guest's), the guest takes over when the host closes, a takeover after
+the host lost power before a flush keeps the guests' transactions (the lines the share lost, numbers after the
+ones the guest saw), a run whose host was killed replays its lines, the lease (takeover after it, two at once,
+hand-over, fencing). Left for later: a long-lived MCP server or command line run as the host (it needs a journal
+of its own and to answer between tool calls); the guests on a network share (the connection over the network, its
+certificate and the host-only journal flushed to the share per transaction through the lease; 5.11 tests it on
+the servers and NAS of ADR 0008); the saves staged in `.save/<n>/`; the hook installed by the editor (3.29); the
+browser (OPFS through a worker, host and client tabs through a channel of the browser, tests in the web build);
+the dialog per property for a refused or conflicting transaction.
 
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.

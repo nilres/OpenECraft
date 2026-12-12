@@ -612,6 +612,7 @@ impl Session {
             Ok(local::Join::Alone) => {
                 self.host = None;
                 self.historied = self.sent;
+                self.take_over_folder();
                 Ok(())
             }
             Ok(local::Join::Joined(client)) if client.host != before.host => {
@@ -620,6 +621,31 @@ impl Session {
             }
             _ => Err(why),
         }
+    }
+
+    /// The host went and the run writes the project folder alone: the files are the base of
+    /// its next write, and what they lack of the host's journal (a host killed before its
+    /// fold) is replayed over the project first, as a change no undo takes back; the next
+    /// write puts it into the files with the run's steps and drops the replayed segments.
+    fn take_over_folder(&mut self) {
+        let Some(path) = self.path.clone() else { return };
+        let Ok(Loaded { project: mut disk, .. }) = ProjectFolderStore::open(&path).and_then(|store| store.load()) else { return };
+        disk.normalize();
+        let pending = path.parent().and_then(|dir| replay::pending(&openecraft_core::fsys::Native, dir).ok()).filter(|p| !p.is_empty() || !p.segments().is_empty());
+        if let (Some(pending), Some(h), Some(prj)) = (pending, &mut self.history, &mut self.project) {
+            let report = pending.replay_over(&mut prj.clone());
+            if report.changed() {
+                h.rebase(prj, |p| {
+                    let mut p = p.clone();
+                    pending.replay_over(&mut p);
+                    p
+                });
+                self.warnings.push(tr_fmt!("{} changes of the operation journal were not in the files yet: they were replayed", report.applied + report.merged));
+            }
+            self.replayed = Some((pending.segments().to_vec(), pending.max_seq()));
+        }
+        self.saved = Some(disk);
+        self.rows_checked = false;
     }
 
     /// The number of the last step of the log of the undo history; 0 without one.

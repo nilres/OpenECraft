@@ -42,6 +42,7 @@ fn ask(s: &mut Session, request: Request) -> Answer {
         match request {
             Request::Fold => client.fold().map(|seq| Answer::Folded { seq }),
             Request::Apply(txn) => client.apply(&txn).map(|seq| Answer::Applied { seq }),
+            Request::Since { after, epoch } => client.since(after, epoch),
         }
         .unwrap_or_else(|e| Answer::Refused(e.to_string()))
     });
@@ -143,4 +144,100 @@ fn an_edit_not_committed_yet_is_a_step_of_its_own_before_the_transaction_of_anot
     let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
     s.undo();
     assert_eq!((s.prj.pages[0].name.as_str(), s.prj.info.name.as_str()), (name.as_str(), "Typed here"), "the step of the other program alone is taken back");
+}
+
+/// Serves `sessions` in turn, as the programs that have them open would, until `done` holds (at most 30 s).
+fn serve_until(sessions: &mut [&mut Session], done: impl Fn(&[&mut Session]) -> bool) {
+    let start = std::time::Instant::now();
+    while !done(sessions) {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain: {:?}", sessions.iter().map(|s| (s.prj.pages[0].name.clone(), s.dirty(), s.guest.as_ref().map(|j| (j.unconfirmed.len(), j.received)))).collect::<Vec<_>>());
+        for s in sessions.iter_mut() {
+            s.serve_clients(true);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+}
+
+/// The sessions of the lines of the journal of the folder of `manifest`.
+fn journal_sessions(manifest: &Path) -> Vec<String> {
+    let segments = openecraft_core::store::journal::segments(&openecraft_core::fsys::Native, manifest.parent().unwrap()).unwrap();
+    segments.segments.iter().flat_map(|s| &s.lines).map(|l| l.session.clone()).collect()
+}
+
+/// Ends `s` as a lost power would: no fold, the lock of its journal let go.
+fn kill(mut s: Session) {
+    if let Some(journal) = &mut s.journal {
+        journal.release_live();
+    }
+    s.host = None;
+    s.stored = None;
+}
+
+#[test]
+fn a_second_editor_follows_the_host_instead_of_journaling_beside_it() {
+    let (_dir, manifest) = project_folder("guest");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    assert!(first.is_host() && second.follows_host() && !second.is_host());
+    assert!(second.journal.is_none(), "one journal per folder");
+    // The guest's edit goes to the host, which shows it, makes it a step and journals it.
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the second".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "From the second" && !s[1].dirty());
+    // The host's edit reaches the guest as a change no undo takes back.
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the first".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages[0].name == "From the first");
+    let host_session = first.journal.as_ref().unwrap().session().to_string();
+    let sessions = journal_sessions(&manifest);
+    assert!(sessions.len() == 2 && sessions.iter().all(|s| *s == host_session), "only the host journals: {sessions:?}");
+    second.undo();
+    assert_eq!(second.prj.pages[0].name, "From the first", "the guest's undo does not take back the host's change");
+}
+
+#[test]
+fn the_guest_takes_over_when_the_host_closes() {
+    let (_dir, manifest) = project_folder("takeover");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Before the close".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == "Before the close" && !s[1].dirty());
+    drop(first);
+    assert_eq!(stored_page_name(&manifest), "Before the close", "the host folds on close");
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    assert!(!second.follows_host() && second.journal.is_some());
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "After the close".into());
+    second.fold_now();
+    assert_eq!(stored_page_name(&manifest), "After the close", "the new host writes the folder");
+    // A program that opens the folder now follows the new host.
+    let third = open_folder(&manifest);
+    assert!(third.follows_host());
+}
+
+#[test]
+fn a_takeover_after_the_host_lost_power_keeps_the_guests_transactions() {
+    let (_dir, manifest) = project_folder("power");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    let dir = manifest.parent().unwrap().to_path_buf();
+    // A change of the host the guest received: on the disk before the guest saw it.
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Seen by the guest".into());
+    serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages[0].name == "Seen by the guest");
+    let seen = first.journal.as_ref().unwrap().seq();
+    // The guest's change the host never confirmed: it loses power first.
+    second.edit(Origin::Editor, "rename", |p| p.pages[1].name = "Never confirmed".into());
+    std::thread::sleep(std::time::Duration::from_millis(100));
+    let host_session = first.journal.as_ref().unwrap().session().to_string();
+    kill(first);
+    // The share lost the lines the old host wrote last.
+    for entry in std::fs::read_dir(dir.join(openecraft_core::store::journal::DIR)).unwrap().flatten() {
+        if entry.file_name().to_string_lossy().contains(&host_session) {
+            std::fs::remove_file(entry.path()).unwrap();
+        }
+    }
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    assert_eq!((second.prj.pages[0].name.as_str(), second.prj.pages[1].name.as_str()), ("Seen by the guest", "Never confirmed"));
+    let journal = second.journal.as_ref().unwrap();
+    assert!(journal.seq() > seen, "the new host numbers its lines after every number the guest saw: {} after {seen}", journal.seq());
+    second.fold_now();
+    let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!((stored.pages[0].name.as_str(), stored.pages[1].name.as_str()), ("Seen by the guest", "Never confirmed"));
 }

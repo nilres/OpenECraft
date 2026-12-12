@@ -302,7 +302,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `source_data`), ni là où un type d'objet a des textes comme ID (vérifications, règles).
   Un problème n'a pas de colonne : dans un fichier écrit sur une ligne, tous les problèmes
   sont à la ligne 1, et le même problème deux fois sur une ligne est nommé une fois. La vérification des fichiers par
-  rapport à leurs schémas et un hook de pré-commit viendront plus tard.
+  rapport à leurs schémas viendra plus tard ; le hook pre-commit de git appelle
+  `fold_journal` (ci-dessous).
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -321,13 +322,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   commande échoue et l'exécution relit le projet depuis l'éditeur. Quand l'éditeur ne
   répond pas, l'exécution lit les fichiers tels qu'ils sont et n'écrit rien.
   Quand l'éditeur se ferme, l'exécution écrit ensuite seule les fichiers ; quand il rouvre
-  le dossier, l'exécution le rejoint.
+  le dossier, l'exécution le rejoint. Quand l'éditeur s'est arrêté avant d'écrire son
+  journal dans les fichiers (un plantage, une coupure de courant), l'exécution rejoue
+  d'abord ce que contient le journal. Un second éditeur qui ouvre le dossier rejoint le
+  premier de la même façon et affiche ses modifications ; quand le premier se ferme, le
+  second reprend le dossier et son journal.
   `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son
   journal dans les fichiers et échoue tant que des modifications du journal ne sont pas
-  dans les fichiers, de sorte que le commit est refusé ; un hook d'une ligne l'appelle :
+  dans les fichiers, de sorte que le commit est refusé. L'éditeur n'installe pas encore le
+  hook ; enregistré comme `.git/hooks/pre-commit`, il tient en une ligne :
 
   ```bash
-  openecraft-cli fold_journal --path plant
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
   ```
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné

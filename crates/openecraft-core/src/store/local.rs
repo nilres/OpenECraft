@@ -13,9 +13,15 @@
 //! project answers them on its own thread, so a request waits while the program is busy; one
 //! the program does not take in time ([`Reply::take`]) is withdrawn and never done.
 //! Not in the browser: it has no sockets (its tabs meet through a channel of the browser).
+//!
+//! A program that stays (a second editor) follows the host ([`guest::Guest`]): the host
+//! publishes every transaction it journaled ([`Host::publish`]), on the disk before a guest
+//! sees it, and the listener answers [`Request::Since`] itself, waiting a moment for the
+//! next one. When the host goes, a guest takes over: it hosts the folder, replays what the
+//! old host's journal holds and journals the transactions the old host never confirmed.
 
 use super::{journal, replay};
-use crate::engine::Txn;
+use crate::engine::{Op, Txn};
 use crate::fsys::{FileSystem, Fs};
 use crate::uuid;
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -25,9 +31,12 @@ use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
-use std::sync::Arc;
+use std::collections::VecDeque;
+use std::sync::{Arc, Condvar, Mutex};
 use std::thread::JoinHandle;
-use std::time::Duration;
+use std::time::{Duration, Instant};
+
+pub mod guest;
 
 /// The file the host holds locked, in the project folder.
 pub const LOCK_FILE: &str = ".lock";
@@ -48,6 +57,12 @@ const ANSWER_TIMEOUT: Duration = Duration::from_secs(60);
 const CLIENT_TIMEOUT: Duration = Duration::from_secs(600);
 /// The longest request (a transaction that sets whole fields).
 const MAX_REQUEST: u64 = 512 << 20;
+/// How long the listener waits for a transaction to publish before it answers [`Request::Since`] with none.
+const SINCE_WAIT: Duration = Duration::from_secs(1);
+/// How long after its last [`Request::Since`] a guest counts as following ([`Host::has_guests`]).
+const GUEST_SEEN: Duration = Duration::from_secs(5);
+/// The transactions the host keeps for its guests; a guest further behind reads the files again.
+const KEPT: usize = 4096;
 
 /// Called by the listener for every request: the owner of the host answers it on its thread (a repaint).
 pub type Wake = Arc<dyn Fn() + Send + Sync>;
@@ -75,6 +90,9 @@ pub enum Request {
     Fold,
     /// Apply this transaction of the client as the next one of the project and journal it.
     Apply(Txn),
+    /// The transactions the host journaled after the number `after` in its `epoch`
+    /// ([`Host::publish`]); answered by the listener, which waits a moment for one.
+    Since { after: u64, epoch: u64 },
 }
 
 /// The host's answer.
@@ -87,6 +105,46 @@ pub enum Answer {
     Applied { seq: u64 },
     /// Not done, and why (a value changed by the host meanwhile, a fold that failed), in the host's language.
     Refused(String),
+    /// The transactions after the number asked, in order, each on the disk already.
+    Since { epoch: u64, txns: Vec<(u64, Txn)> },
+    /// The host cannot give the transactions asked (another epoch, kept no longer, a change of
+    /// whole fields): the guest reads the files after a fold, and goes on after `floor` in `epoch`.
+    Gap { epoch: u64, floor: u64 },
+}
+
+/// The transactions a host published for its guests ([`Host::publish`]).
+struct Published {
+    /// Raised when the host cannot give a transaction as ops: guests of an older epoch read the files again.
+    epoch: u64,
+    /// The guests read the files for the transactions up to this number.
+    floor: u64,
+    txns: VecDeque<(u64, Txn)>,
+    /// The last [`Request::Since`] of a guest.
+    seen: Option<Instant>,
+}
+
+type Shared = Arc<(Mutex<Published>, Condvar)>;
+
+/// Answers [`Request::Since`] from what the host published, waiting up to `wait` for a transaction after `after`.
+fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
+    let (lock, published) = &**shared;
+    let Ok(mut p) = lock.lock() else { return Answer::Refused(String::new()) };
+    p.seen = Some(Instant::now());
+    let deadline = Instant::now() + wait;
+    loop {
+        if p.epoch != epoch || after < p.floor {
+            return Answer::Gap { epoch: p.epoch, floor: p.floor };
+        }
+        let txns: Vec<(u64, Txn)> = p.txns.iter().filter(|(seq, _)| *seq > after).cloned().collect();
+        let left = deadline.saturating_duration_since(Instant::now());
+        if !txns.is_empty() || left.is_zero() {
+            return Answer::Since { epoch, txns };
+        }
+        p = match published.wait_timeout(p, left) {
+            Ok((p, _)) => p,
+            Err(_) => return Answer::Refused(String::new()),
+        };
+    }
 }
 
 #[derive(Serialize, Deserialize)]
@@ -149,17 +207,20 @@ pub struct Host {
     fs: Fs,
     file: PathBuf,
     lock: Option<Box<dyn Send>>,
+    published: Shared,
 }
 
 impl Host {
-    /// Hosts the project folder `project_dir` for the journal of `client` and `session`;
-    /// none when another program hosts it (holds [`LOCK_FILE`]). `wake` is called for every request.
-    pub fn start(fs: Fs, project_dir: &Path, client: u16, session: &str, app: &str, wake: Wake) -> io::Result<Option<Host>> {
-        Host::start_waiting(fs, project_dir, client, session, app, wake, ANSWER_TIMEOUT)
+    /// Hosts the project folder `project_dir` for the journal of `client` and `session`,
+    /// whose last line has the number `seq`; none when another program hosts it (holds
+    /// [`LOCK_FILE`]). `wake` is called for every request but [`Request::Since`].
+    pub fn start(fs: Fs, project_dir: &Path, client: u16, session: &str, seq: u64, app: &str, wake: Wake) -> io::Result<Option<Host>> {
+        Host::start_waiting(fs, project_dir, client, session, seq, app, wake, ANSWER_TIMEOUT)
     }
 
     /// [`Host::start`] where a request not taken within `wait` is withdrawn.
-    fn start_waiting(fs: Fs, project_dir: &Path, client: u16, session: &str, app: &str, wake: Wake, wait: Duration) -> io::Result<Option<Host>> {
+    #[allow(clippy::too_many_arguments)]
+    fn start_waiting(fs: Fs, project_dir: &Path, client: u16, session: &str, seq: u64, app: &str, wake: Wake, wait: Duration) -> io::Result<Option<Host>> {
         if !fs.stat(project_dir)?.is_dir {
             return Err(io::Error::new(io::ErrorKind::NotADirectory, project_dir.display().to_string()));
         }
@@ -175,13 +236,56 @@ impl Host {
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
-        let thread = std::thread::Builder::new().name("local-host".into()).spawn(move || listen(&listener, &key, &tx, &wake, &stopped, wait))?;
-        Ok(Some(Host { incoming, port, stop, thread: Some(thread), fs, file, lock: Some(lock) }))
+        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None }), Condvar::new()));
+        let shared = Arc::clone(&published);
+        let thread = std::thread::Builder::new().name("local-host".into()).spawn(move || listen(&listener, &key, &tx, &wake, &stopped, &shared, wait))?;
+        Ok(Some(Host { incoming, port, stop, thread: Some(thread), fs, file, lock: Some(lock), published }))
     }
 
     /// The requests that arrived, oldest first.
     pub fn poll(&self) -> Vec<Incoming> {
         self.incoming.try_iter().collect()
+    }
+
+    /// Gives the guests the transaction `txn` the journal holds under `seq`, on the disk
+    /// already. One that sets whole fields, whose values the journal does not hold, makes
+    /// them read the files again ([`Host::reset`]).
+    pub fn publish(&self, seq: u64, txn: &Txn) {
+        if txn.ops.iter().any(|op| !matches!(op, Op::Typed(t) if !t.is_whole_objects())) {
+            return self.reset(seq);
+        }
+        self.change(|p| {
+            p.txns.push_back((seq, txn.clone()));
+            while p.txns.len() > KEPT {
+                if let Some((dropped, _)) = p.txns.pop_front() {
+                    p.floor = dropped;
+                }
+            }
+        });
+    }
+
+    /// The guests read the files again for what the host has up to `seq` (a change the
+    /// journal holds no values of, a line it could not take, a replay).
+    pub fn reset(&self, seq: u64) {
+        self.change(|p| {
+            p.epoch += 1;
+            p.floor = seq;
+            p.txns.clear();
+        });
+    }
+
+    fn change(&self, f: impl FnOnce(&mut Published)) {
+        let (lock, published) = &*self.published;
+        if let Ok(mut p) = lock.lock() {
+            f(&mut p);
+        }
+        published.notify_all();
+    }
+
+    /// Whether a guest follows the host now: its transactions then reach the disk before it
+    /// publishes them, since the guests act on them.
+    pub fn has_guests(&self) -> bool {
+        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| at.elapsed() < GUEST_SEEN))
     }
 
     pub fn port(&self) -> u16 {
@@ -203,19 +307,19 @@ impl Drop for Host {
 }
 
 /// The listener: one thread per connection, each passing its requests on.
-fn listen(listener: &TcpListener, key: &str, tx: &Sender<Incoming>, wake: &Wake, stop: &AtomicBool, wait: Duration) {
+fn listen(listener: &TcpListener, key: &str, tx: &Sender<Incoming>, wake: &Wake, stop: &AtomicBool, published: &Shared, wait: Duration) {
     for stream in listener.incoming() {
         if stop.load(Ordering::SeqCst) {
             return;
         }
         let Ok(stream) = stream else { continue };
-        let (key, tx, wake) = (key.to_string(), tx.clone(), Arc::clone(wake));
-        _ = std::thread::Builder::new().name("local-client".into()).spawn(move || serve(stream, &key, &tx, &wake, wait));
+        let (key, tx, wake, published) = (key.to_string(), tx.clone(), Arc::clone(wake), Arc::clone(published));
+        _ = std::thread::Builder::new().name("local-client".into()).spawn(move || serve(stream, &key, &tx, &wake, &published, wait));
     }
 }
 
 /// Answers the requests of one connection, a line each, until it closes.
-fn serve(stream: TcpStream, key: &str, tx: &Sender<Incoming>, wake: &Wake, wait: Duration) {
+fn serve(stream: TcpStream, key: &str, tx: &Sender<Incoming>, wake: &Wake, published: &Shared, wait: Duration) {
     let Ok(mut out) = stream.try_clone() else { return };
     let mut lines = BufReader::new(stream.take(MAX_REQUEST));
     loop {
@@ -227,6 +331,7 @@ fn serve(stream: TcpStream, key: &str, tx: &Sender<Incoming>, wake: &Wake, wait:
         let answer = match serde_json::from_str::<Envelope>(&line) {
             Ok(e) if e.key != key => Answer::Refused(tr("The request does not carry the key of the session file").to_string()),
             Ok(e) if e.v > VERSION => Answer::Refused(tr_fmt!("The request is of version {}, newer than this program reads ({})", e.v, VERSION)),
+            Ok(Envelope { request: Request::Since { after, epoch }, .. }) => since(published, after, epoch, SINCE_WAIT),
             Ok(e) => {
                 let (reply, answered) = mpsc::channel();
                 let state = Arc::new(AtomicU8::new(WAITING));
@@ -271,6 +376,7 @@ pub enum Join {
 }
 
 /// A program that joined the host of a project folder.
+#[derive(Clone)]
 pub struct Client {
     pub host: Announcement,
 }
@@ -302,6 +408,15 @@ impl Client {
     pub fn apply(&self, txn: &Txn) -> Result<u64, Failed> {
         match self.ask(Request::Apply(txn.clone()))? {
             Answer::Applied { seq } => Ok(seq),
+            other => Err(refused(other)),
+        }
+    }
+
+    /// The transactions the host journaled after `after` in `epoch`: [`Answer::Since`] or [`Answer::Gap`].
+    pub fn since(&self, after: u64, epoch: u64) -> Result<Answer, Failed> {
+        match self.ask(Request::Since { after, epoch })? {
+            Answer::Refused(why) => Err(refused(Answer::Refused(why))),
+            answer @ (Answer::Since { .. } | Answer::Gap { .. }) => Ok(answer),
             other => Err(refused(other)),
         }
     }

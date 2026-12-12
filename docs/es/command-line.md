@@ -299,7 +299,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ni donde un tipo de objeto tiene textos como ID (comprobaciones, reglas). Un problema no
   tiene columna: en un archivo escrito en una línea todos los problemas están en la línea
   1, y el mismo problema dos veces en una línea se nombra una vez. La comprobación de los
-  archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
+  archivos frente a sus esquemas vendrá más adelante; el hook pre-commit de git llama a
+  `fold_journal` (abajo).
 
   ```bash
   openecraft-cli fmt --path plant --check
@@ -318,12 +319,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   entretanto), el comando falla y la ejecución vuelve a leer el proyecto del editor.
   Cuando el editor no responde, la ejecución lee los archivos tal como están y no escribe
   nada. Cuando el editor se cierra, la ejecución escribe sola los archivos desde entonces;
-  cuando vuelve a abrir la carpeta, la ejecución se une a él de nuevo. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
+  cuando vuelve a abrir la carpeta, la ejecución se une a él de nuevo. Cuando el editor
+  terminó antes de escribir su diario en los archivos (un fallo, un corte de corriente),
+  la ejecución reproduce primero lo que contiene el diario. Un segundo editor que abre la
+  carpeta se une al primero de la misma manera y muestra sus cambios; cuando el primero se
+  cierra, el segundo toma la carpeta y su diario. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
   diario en los archivos y falla mientras haya cambios del diario que no estén en los
-  archivos, de modo que se rechaza el commit; un hook de una línea lo llama:
+  archivos, de modo que se rechaza el commit. El editor aún no instala el hook; guardado
+  como `.git/hooks/pre-commit`, es una línea:
 
   ```bash
-  openecraft-cli fold_journal --path plant
+  #!/bin/sh
+  exec openecraft-cli fold_journal --path plant
   ```
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido

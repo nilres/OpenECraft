@@ -27,7 +27,8 @@
 //! editor and the command line, two editors) each count from the same number; [`segments`]
 //! keeps the lines of both and lists the numbers of more than one session
 //! ([`Segments::shared`]). A command line run that finds an editor hosting the folder
-//! joins it and writes no journal ([`crate::store::local`]); a second editor does not yet.
+//! joins it and writes no journal ([`crate::store::local`]), and so does a second editor,
+//! which takes over the journal when the host goes ([`Journal::go_on_after`]).
 //! A session of [`Journal::open`] holds the lock of the operating system on its file
 //! `<client>-<session>.live` in `journal/` while it runs ([`is_live`]): a replay by another
 //! program leaves its lines to it.
@@ -799,6 +800,12 @@ impl Journal {
     /// Lines could not be written or flushed: the editor takes no edits until they are.
     pub fn is_read_only(&self) -> bool {
         self.error().is_some()
+    }
+
+    /// Numbers the lines that follow after `seq` too (a takeover: the guests saw numbers of
+    /// the old host up to `seq`, which its journal may have lost). Numbers are skipped, never reused.
+    pub fn go_on_after(&mut self, seq: u64) {
+        self.seq = self.seq.max(seq);
     }
 
     /// The sequence number of the last line recorded.

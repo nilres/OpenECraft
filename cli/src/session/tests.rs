@@ -574,7 +574,7 @@ fn a_run_writes_nothing_while_the_editor_that_has_the_folder_open_does_not_answe
     let file = demo_folder(&dir);
     let plant = dir.join("plant");
     // A host that never answers: its requests are dropped.
-    let host = local::Host::start(openecraft_core::fsys::native(), &plant, 0, "mute", "editor", std::sync::Arc::new(|| {})).unwrap().unwrap();
+    let host = local::Host::start(openecraft_core::fsys::native(), &plant, 0, "mute", 0, "editor", std::sync::Arc::new(|| {})).unwrap().unwrap();
     let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
     let dropping = std::thread::spawn({
         let stop = std::sync::Arc::clone(&stop);
@@ -661,4 +661,50 @@ fn a_run_that_joined_an_editor_joins_the_one_that_opens_the_folder_again_and_wri
         .map(|l| l.command.clone())
         .collect();
     assert_eq!(from_run, ["rename", "rename", "rename"], "each step once");
+}
+
+#[test]
+fn a_run_whose_host_was_killed_replays_what_the_host_left_in_its_journal_and_writes_alone() {
+    use openecraft_core::engine::object::{PropRef, Value};
+    use openecraft_core::engine::{ClientId, Op, Origin, Txn, TypedOp, PROJECT};
+    let dir = temp_dir("session-killed-host");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let page = ProjectFolder::open(&file).unwrap().load().unwrap().project.pages[0].clone();
+    // The editor's own change waits in its journal when it is killed: no fold, no lock of its session.
+    let op = TypedOp::SetProp { object: page.id, page: PROJECT, prop: PropRef::PageName, before: Value::Text(page.name.clone()), after: Value::Text("From the killed editor".into()) };
+    let txn = Txn::new(ClientId(1), Origin::Editor, "rename_page", 0, vec![Op::Typed(op)]);
+    std::fs::create_dir_all(plant.join(journal::DIR)).unwrap();
+    std::fs::write(plant.join(journal::DIR).join("1-2026-12-03-dead.jsonl"), openecraft_core::engine::journal::Line::at(1, 1, "dead", &txn, 0).to_json()).unwrap();
+    let host = local::Host::start(openecraft_core::fsys::native(), &plant, 1, "dead", 1, "editor", std::sync::Arc::new(|| {})).unwrap().unwrap();
+    let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let answering = std::thread::spawn({
+        let stop = std::sync::Arc::clone(&stop);
+        move || {
+            while !stop.load(std::sync::atomic::Ordering::SeqCst) {
+                for incoming in host.poll() {
+                    let answer = match incoming.request {
+                        local::Request::Fold => local::Answer::Folded { seq: 0 },
+                        _ => local::Answer::Applied { seq: 2 },
+                    };
+                    incoming.answer(answer);
+                }
+                std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+        }
+    });
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    rename_in_run(&mut s, "To the host").unwrap();
+    assert_eq!(s.project().unwrap().pages[0].name, page.name, "the host's change is not in the files the run read");
+    // The editor is killed.
+    stop.store(true, std::sync::atomic::Ordering::SeqCst);
+    answering.join().unwrap();
+    rename_in_run(&mut s, "Alone").unwrap();
+    assert!(!s.unsaved());
+    assert!(s.take_warnings().iter().any(|w| w.contains("replayed")));
+    let stored = ProjectFolder::open(&file).unwrap().load().unwrap().project;
+    assert_eq!((stored.pages[0].name.as_str(), stored.info.name.as_str()), ("From the killed editor", "Alone"), "the host's change and the run's");
+    let left = journal::segments(&openecraft_core::fsys::Native, &plant).unwrap();
+    assert!(left.segments.is_empty(), "the replayed segment goes once the files hold it");
 }

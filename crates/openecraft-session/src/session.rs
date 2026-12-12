@@ -160,6 +160,9 @@ pub struct Session {
     host: Option<openecraft_core::store::local::Host>,
     /// Requests of other programs waiting for the end of an edit.
     requests: Vec<openecraft_core::store::local::Incoming>,
+    /// The host this session follows when another program hosts its folder ([`local`]): it
+    /// sends its transactions there instead of journaling them.
+    guest: Option<local::Joined>,
     /// Wakes the front end for a request of another program ([`Session::set_wake`]).
     wake: Arc<Mutex<Option<openecraft_core::store::local::Wake>>>,
     /// The window had the focus in the last frame ([`Session::window_focused`]).
@@ -439,6 +442,7 @@ impl Session {
             fold_retry: None,
             host: None,
             requests: Vec::new(),
+            guest: None,
             wake: Arc::default(),
             focused: false,
             clock: Box::new(openecraft_core::uuid::now_ms),
@@ -677,9 +681,17 @@ impl Session {
     fn attach_journal(&mut self, manifest: Option<std::path::PathBuf>) {
         // The journal before writes what waits before the new one counts on.
         self.host = None;
+        self.guest = None;
         self.journal = None;
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| Journal::open(openecraft_core::fsys::native(), dir, self.prj.client).ok());
         self.host = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| self.start_host(dir));
+        // Another program hosts the folder: this session follows it instead of journaling beside it.
+        if self.host.is_none() && self.journal.is_some() {
+            self.guest = manifest.as_deref().and_then(|m| self.join_host(m, Vec::new()));
+            if self.guest.is_some() {
+                self.journal = None;
+            }
+        }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.folded_rev = None;
@@ -734,28 +746,29 @@ impl Session {
         if last < self.journaled {
             self.journaled = 0;
         }
-        let fresh: Vec<&openecraft_core::engine::log::Entry> = entries.iter().filter(|e| e.seq > self.journaled).collect();
+        let fresh: Vec<(u64, openecraft_core::engine::Txn)> = entries.iter().filter(|e| e.seq > self.journaled).map(|e| (e.seq, local::step_txn(e))).collect();
         if fresh.is_empty() {
             return;
         }
+        self.journaled = last;
+        // A session that follows a host sends them there: one journal per folder.
+        if self.guest.is_some() {
+            return self.send_to_host(&fresh);
+        }
+        let (mut recorded, mut refused) = (Vec::new(), false);
         if let Some(journal) = &mut self.journal {
-            for entry in fresh {
-                let command = match entry.kind {
-                    openecraft_core::engine::log::Kind::Do => None,
-                    openecraft_core::engine::log::Kind::Undo => Some("undo"),
-                    openecraft_core::engine::log::Kind::Redo => Some("redo"),
-                };
-                let recorded = match command {
-                    None => journal.record(&entry.txn),
-                    Some(command) => journal.record(&openecraft_core::engine::Txn { command: command.into(), ..entry.txn.clone() }),
-                };
-                // A line the journal refuses (a number that is no finite number) is kept by a fold at once.
-                if recorded.is_err() {
-                    self.unfolded_since = Some(0);
+            for (_, txn) in fresh {
+                match journal.record(&txn) {
+                    Ok(seq) => recorded.push((seq, txn)),
+                    // A line the journal refuses (a number that is no finite number) is kept by a fold at once.
+                    Err(_) => {
+                        self.unfolded_since = Some(0);
+                        refused = true;
+                    }
                 }
             }
         }
-        self.journaled = last;
+        self.publish(recorded, refused);
         let now = (self.clock)();
         self.unfolded_since.get_or_insert(now);
         self.last_edit = now;
@@ -767,8 +780,9 @@ impl Session {
 
     /// Whether the folder lacks something of the project: changes not folded, or changes the
     /// journal does not have (a project restored with unsaved changes, a client number registered).
+    /// Never while the session follows a host, which folds.
     fn unfolded(&self) -> bool {
-        self.stored.is_some() && (self.dirty() || self.unfolded_since.is_some())
+        self.stored.is_some() && self.guest.is_none() && (self.dirty() || self.unfolded_since.is_some())
     }
 
     /// Whether a fold is due at `now`: after the idle time or the longest time of
