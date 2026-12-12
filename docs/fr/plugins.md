@@ -69,7 +69,7 @@ rapports et exports de projet de `openecraft-core`, les statistiques du projet, 
 de l'implantation d'armoire, la fabrication d'armoires, le cycle de vie des articles, et un
 plugin par domaine de commandes de projet (pages, feuilles, dessin, boîtes d'appareil,
 appareils, connecteurs, automates, potentiels, génie des procédés, schémas unifilaires,
-tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, baies
+tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, éclairage, baies
 19 pouces, cheminement, câblage de terrain, câblage, faisceaux, intégration, langues,
 éléments de bibliothèque, structure, régions, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
 liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), des corps qui passent par un `Ctx` ; la ligne de

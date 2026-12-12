@@ -344,6 +344,12 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         .filter(|f| !f.align.is_empty())
         .map(|f| cols.iter().map(|&c| forms::header_value(&f.align, &table.headers[c]).copied().unwrap_or(crate::symbols::Anchor::Left)).collect())
         .unwrap_or_default();
+    // The device tags of a table form link to their main functions.
+    let device_links: Vec<usize> = if !graphic && layout.is_none() {
+        table.device_link_columns.iter().filter_map(|dc| cols.iter().position(|c| c == dc)).collect()
+    } else {
+        Vec::new()
+    };
     Some(PageTable {
         title,
         // A column the graphic leaves out has no header either.
@@ -370,6 +376,8 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         jumper_numbers: !part.view.hide_jumper_numbers,
         link_column: table.tag_columns.iter().find_map(|tc| cols.iter().position(|&c| c == *tc)).filter(|_| !graphic),
         tag_pages: if graphic { tag_pages(prj, part.view.tag_parts.filter(|t| !t.is_all())) } else { Default::default() },
+        mains: if device_links.is_empty() { Default::default() } else { an.index.devices.iter().filter_map(|(tag, d)| d.mains.first().map(|l| (tag.clone(), (l.page, l.pos)))).collect() },
+        device_links,
     })
 }
 
@@ -837,6 +845,9 @@ pub fn output_to_project(src: &Project, an: &Analysis, pages: &[usize], target: 
         // The rows of another project lead nowhere here.
         table.targets.clear();
         table.links.clear();
+        table.device_links.clear();
+        table.mains.clear();
+        table.tag_pages.clear();
         table.continued = table.continued || table.more > 0;
         let sp = &src.pages[pi];
         let name = names.pop_front().unwrap_or_else(|| crate::ops::next_page_name(target, at + n));
