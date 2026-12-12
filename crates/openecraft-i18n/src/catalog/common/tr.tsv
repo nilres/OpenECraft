@@ -116,6 +116,8 @@ Configurator	Yapılandırıcı
 Connect	Bağlan
 Connected to	Şuna bağlı
 Connecting…	Bağlanıyor…
+Connection class	Bağlantı sınıfı
+Connection class {} already exists	{} bağlantı sınıfı zaten var
 Connection point	Bağlantı noktası
 Connection points	Bağlantı noktaları
 Connections	Bağlantılar

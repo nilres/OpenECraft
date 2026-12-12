@@ -2437,6 +2437,7 @@ added	eklendi
 and {} more parts	ve {} parça daha
 and {} more task areas	ve {} görev alanı daha
 auto: {} (cable {})	otomatik: {} (kablo {})
+auto: {} (connection class {})	otomatik: {} (bağlantı sınıfı {})
 auto: {} (potential {})	otomatik: {} (potansiyel {})
 auto: {} (project default)	otomatik: {} (proje varsayılanı)
 back-up {}	yedek koruma {}

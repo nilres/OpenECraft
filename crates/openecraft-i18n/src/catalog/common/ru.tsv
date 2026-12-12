@@ -116,6 +116,8 @@ Configurator	Конфигуратор
 Connect	Подключиться
 Connected to	Соединено с
 Connecting…	Подключение…
+Connection class	Класс соединения
+Connection class {} already exists	Класс соединения {} уже существует
 Connection point	Точка подключения
 Connection points	Точки подключения
 Connections	Соединения

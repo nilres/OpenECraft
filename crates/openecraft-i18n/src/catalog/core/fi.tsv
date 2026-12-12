@@ -2440,6 +2440,7 @@ added	lisätty
 and {} more parts	ja {} osaa lisää
 and {} more task areas	ja {} tehtäväaluetta lisää
 auto: {} (cable {})	auto: {} (kaapeli {})
+auto: {} (connection class {})	auto: {} (yhteysluokka {})
 auto: {} (potential {})	auto: {} (potentiaali {})
 auto: {} (project default)	auto: {} (projektin oletus)
 back-up {}	varasuoja {}

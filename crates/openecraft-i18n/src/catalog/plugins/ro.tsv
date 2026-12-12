@@ -150,6 +150,8 @@ Checks the project (errors, warnings, hints)	Verifică proiectul (erori, avertis
 Checks the project and explains its errors and warnings	Verifică proiectul și explică erorile și avertismentele sale
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Alege cum se termină capetele conductoarelor: dezizolate, cu manșon sau papuc sertizat; la un punct de conectare, la toate punctele de conectare ale unui echipament sau doar pentru un conductor
 Chosen value	Valoare aleasă
+Class name	Numele clasei
+Class name, e.g. Control 24 V	Numele clasei, de ex. Comandă 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Clasa protecției contra trăsnetului, 1 … 4 (I … IV; implicit III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Distanțe, spațiu de service, înălțimi, clase de coliziune, simulare termică și fabricabilitatea amplasării în tablou
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Climatizarea carcaselor (IEC/TR 60890): putere disipată, temperatură interioară, ventilator sau unitate de răcire și încălzire necesare; opțional modifică setările uneia dintre ele
@@ -170,6 +172,7 @@ Conductive frame that needs equipotential bonding	Cadru conductor care necesită
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Configurația unei carcase pentru configuratorul producătorului de carcase: sistem, mărime, componente, accesorii și prelucrare
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Condiție de configurator, de ex. ÎNCĂLZIRE=da (gol: comutată manual)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	Configurează un furtun / tub / conductă: tip de conductă, articol, racorduri de capăt, presiune nominală, rază de curbură, mediu, dimensiune, culoare și lungime
+Connection class (empty = none): colour, cross-section and wire type where none is set	Clasă de conexiune (gol = niciuna): culoare, secțiune și tip de conductor acolo unde nu este setat nimic
 Connection point TAG:PIN, e.g. -K1:A1	Punct de conexiune IDENTIFICATOR:PIN, de ex. -K1:A1
 Connection point designation or number (1, 2, …)	Denumirea punctului de conexiune sau număr (1, 2, …)
 Connection point designations separated by commas or blanks	Denumiri ale punctelor de conexiune separate prin virgule sau spații
@@ -198,6 +201,7 @@ Creates or changes a PCT loop of the pre-planning	Creează sau modifică o bucl�
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Creează sau modifică o stație PLC (controler, I/O descentralizate, acționare, HMI). Schimbarea schemei de adresare convertește adresele punctelor sale
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Creează sau modifică un sistem de magistrală (PROFINET, EtherCAT, …)
 Creates or changes a configurator option	Creează sau modifică o opțiune de configurator
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	Creează sau modifică o clasă de conexiune; conductoarele ei preiau culoarea, secțiunea și tipul de conductor, dacă acestea nu sunt setate pe conductor sau pe punctul său de definire a conexiunii
 Creates or changes a fluid device group	Creează sau modifică un grup de dispozitive de fluid
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Creează sau modifică o formulă a șablonului: o valoare calculată din parametri și din formulele dinaintea ei, care completează {NAME}
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Creează sau modifică o mișcare a simulării: ceva ce circuitul mișcă (un cilindru, o sanie, o piesă pe un transportor, un nivel), dispozitivele care îl mișcă și limitatoarele de cursă acționate pe o parte a cursei; o mișcare cu identificatorul unui cilindru o înlocuiește pe cea creată pentru el
@@ -570,6 +574,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Listează piesele T, colțurile, încrucișările și punțile cu traseul lor și firele conexiunii lor
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Listează accesoriile care se potrivesc cu un articol sau cu articolele unui aparat și articolele cu care se potrivește un accesoriu (articole ale proiectului, cataloage integrate și incluse)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Listează verificările din verificarea proiectului (integrate și ale pluginurilor) și dacă rulează
+Lists the connection classes with the number of wires that refer to each	Listează clasele de conexiune cu numărul de conductoare care se referă la fiecare
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Listează barele de cupru desfășurate: lungime, îndoiri în ordinea lor, găuri, probleme și debitarea din lungimile de stoc
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Listează descrierile de dispozitiv ale hardware-ului PLC: cele importate, cele din articolele proiectului și cele generice integrate
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Listează dispozitivele după tip (%, aspectul de tip din IEC 81346-1): tipul setat pentru ele (proprietatea device.type_designation), altfel numărul de tip al articolului lor
@@ -732,6 +737,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	Macro 
 New corners of the outline in mm	Colțurile noi ale conturului în mm
 New device tag	Identificator de dispozitiv nou
 New identifier	Identificator nou
+New name (the wires of the class keep it)	Nume nou (conductoarele clasei o păstrează)
 New name of the title block	Numele nou al cartușului
 New page name	Nume de pagină nou
 New parent segment (empty: top level)	Segment părinte nou (gol: nivelul superior)
@@ -740,6 +746,7 @@ No PCT loop {}	Nicio buclă AMC {}
 No air-termination rod {} on building {}	Nicio tijă de captare {} pe clădirea {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nicio verificare integrată nu se numește {}: setarea se aplică unei verificări a unui plugin cu acest nume (list_checks)
 No bus system {}	Niciun sistem de magistrală {}
+No connection class {}	Nu există clasa de conexiune {}
 No connection point {} on this page	Niciun punct de conexiune {} pe această pagină
 No connection symbol with id {}	Niciun simbol de conexiune cu id {}
 No control point {}	Niciun punct de trecere {}
@@ -906,6 +913,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Pla
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori de substituenți KEY=valoare; KEY2=valoare (poate folosi {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Plasează un card PLC (modul I/O) într-o stație: rack, slot, adrese de start și descriere de dispozitiv; readresează punctele sale
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Plasează o punte unde se întâlnesc patru fire: conexiunea intră pe o latură și merge spre celelalte trei, întâi spre cea opusă, apoi spre cea stângă / superioară, apoi spre cea dreaptă / inferioară
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Plasează un punct de definire a conexiunii pe un conductor; conexiunea preia numărul, culoarea, secțiunea și clasa de conexiune ale acestuia
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Plasează un colț: acolo două fire se întâlnesc în unghi drept, iar punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plasează o piesă T direcționată unde se întâlnesc trei fire: indică aparatul de la care pornesc cele două fire ale conexiunii (sursa) și ordinea țintelor lor, în locul ordinii din schemă
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plasează o încrucișare direcționată unde două fire se încrucișează: le leagă, iar fiecare capăt al liniei sale este cablat întâi drept înainte, apoi spre un braț transversal
@@ -1007,6 +1015,7 @@ Remove the entry of upstream and downstream	Eliminarea intrării pentru upstream
 Remove the profile	Eliminarea profilului
 Remove the scheme from the project	Eliminarea schemei din proiect
 Remove unused definitions (default: false)	Eliminare definiții neutilizate (implicit: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Elimină o clasă de conexiune; conductoarele și punctele de definire a conexiunii ei pierd clasa și preiau din nou valorile de la potențial sau de la valoarea implicită a proiectului
 Removes a control point of the route of a wire, cable or tube, or all of them	Elimină un punct de trecere al traseului unui conductor, cablu sau tub, sau pe toate
 Removes a copper bar	Elimină o bară de cupru
 Removes a layer; its items move to the default layer	Elimină un strat; elementele sale se mută pe stratul implicit
@@ -1466,6 +1475,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	Culoare conductor, 
 Wire ends get ferrules	Capetele de conductor primesc manșoane de capăt
 Wire number (kept when renumbering)	Număr de conductor (se păstrează la renumerotare)
 Wire numbering and wiring marks	Numerotarea conductoarelor și marcaje de cablare
+Wire type, e.g. H07V-K	Tip de conductor, de ex. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Fire care se încrucișează fără conexiune: none, arc, bridge sau gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Conductoare prea subțiri pentru dispozitivul lor de protecție și căderea de tensiune a cablurilor (IEC 60204-1)
 With the daylight factor of every point of the grid	Cu factorul de lumină naturală al fiecărui punct al grilei

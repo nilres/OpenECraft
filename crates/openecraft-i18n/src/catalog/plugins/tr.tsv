@@ -150,6 +150,8 @@ Checks the project (errors, warnings, hints)	Projeyi kontrol eder (hatalar, uyar
 Checks the project and explains its errors and warnings	Projeyi kontrol eder ve hatalarını ve uyarılarını açıklar
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Tel uçlarının nasıl sonlandırılacağını seçer: çıplak, yüksüklü veya sıkma pabuçlu; bir bağlantı noktasında, bir cihazın tüm bağlantı noktalarında veya yalnızca bir tel için
 Chosen value	Seçilen değer
+Class name	Sınıf adı
+Class name, e.g. Control 24 V	Sınıf adı, ör. Kumanda 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Yıldırımdan korunma sisteminin sınıfı, 1 … 4 (I … IV; varsayılan III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Pano yerleşiminin mesafeleri, servis alanı, yükseklikleri, çakışma sınıfları, termik simülasyonu ve üretilebilirliği
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Panoların iklimlendirmesi (IEC/TR 60890): güç kaybı, iç sıcaklık, gereken fan veya soğutma ünitesi ve ısıtma; isteğe bağlı olarak bir panonun ayarlarını değiştirir
@@ -170,6 +172,7 @@ Conductive frame that needs equipotential bonding	Eş potansiyel kuşaklama gere
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Pano üreticisinin yapılandırıcısı için bir pano yapılandırması: sistem, boyut, bileşenler, aksesuarlar ve işleme
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Yapılandırıcı koşulu, ör. HEATER=yes (boş: elle değiştirilir)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	Bir hortumu / tüpü / boruyu yapılandırır: hat tipi, parça, uç rakorları, basınç sınıfı, bükme yarıçapı, ortam, boyut, renk ve uzunluk
+Connection class (empty = none): colour, cross-section and wire type where none is set	Bağlantı sınıfı (boş = yok): hiçbir şey ayarlanmamışsa renk, kesit ve tel tipi
 Connection point TAG:PIN, e.g. -K1:A1	Bağlantı noktası ETİKET:PIN, ör. -K1:A1
 Connection point designation or number (1, 2, …)	Bağlantı noktası tanımı veya numarası (1, 2, …)
 Connection point designations separated by commas or blanks	Virgül veya boşlukla ayrılmış bağlantı noktası tanımları
@@ -198,6 +201,7 @@ Creates or changes a PCT loop of the pre-planning	Ön planlamanın bir PCT döng
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Bir PLC istasyonu (kontrolör, uzak I/O, sürücü, HMI) oluşturur veya değiştirir. Adres şemasının değiştirilmesi noktalarının adreslerini dönüştürür
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Bir bus sistemi (PROFINET, EtherCAT, …) oluşturur veya değiştirir
 Creates or changes a configurator option	Bir yapılandırıcı seçeneği oluşturur veya değiştirir
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	Bir bağlantı sınıfı oluşturur veya değiştirir; telleri, telde veya bağlantı tanım noktasında ayarlanmamışsa rengi, kesiti ve tel tipini alır
 Creates or changes a fluid device group	Bir akışkan cihaz grubu oluşturur veya değiştirir
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Şablonun bir formülünü oluşturur veya değiştirir: parametrelerden ve önceki formüllerden hesaplanan ve {NAME} yer tutucusunu dolduran bir değer
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Simülasyonun bir hareketini oluşturur veya değiştirir: devrenin hareket ettirdiği bir şey (bir silindir, bir kızak, konveyördeki bir iş parçası, bir seviye), onu hareket ettiren cihazlar ve yolun bir bölümünde tahrik edilen konum şalterleri; bir silindirin etiketini taşıyan hareket, o silindir için oluşturulmuş olanın yerini alır
@@ -570,6 +574,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	T parçalarını, köşeleri, kesişmeleri ve köprüleri yönlendirmeleri ve bağlantılarının telleriyle listeler
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Bir parçaya veya bir cihazın parçalarına uyan aksesuarları ve bir aksesuarın uyduğu parçaları listeler (proje parçaları, yerleşik ve birlikte gelen kataloglar)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Proje kontrolünün kontrollerini (yerleşik ve eklentilere ait) ve çalışıp çalışmadıklarını listeler
+Lists the connection classes with the number of wires that refer to each	Bağlantı sınıflarını, her birine başvuran tel sayısıyla listeler
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Açınımı yapılmış bakır baraları listeler: uzunluk, sırasıyla bükümler, delikler, sorunlar ve stok uzunluklarından kesim
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC donanımının cihaz tanımlarını listeler: içe aktarılanlar, proje parçalarından gelenler ve yerleşik genel tanımlar
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Cihazları tiplerine göre listeler (%, IEC 81346-1'in tip yönü): onlar için ayarlanan tip (device.type_designation özelliği), yoksa parçalarının tip numarası
@@ -732,6 +737,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	JSON b
 New corners of the outline in mm	Dış hattın mm cinsinden yeni köşeleri
 New device tag	Yeni cihaz etiketi
 New identifier	Yeni tanımlayıcı
+New name (the wires of the class keep it)	Yeni ad (sınıfın telleri onu korur)
 New name of the title block	Antedin yeni adı
 New page name	Yeni sayfa adı
 New parent segment (empty: top level)	Yeni üst segment (boş: en üst düzey)
@@ -740,6 +746,7 @@ No PCT loop {}	{} PCT döngüsü yok
 No air-termination rod {} on building {}	{1} binasında {0} paratoner çubuğu yok
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	{} adlı yerleşik bir kontrol yok: ayar, bu adı taşıyan bir eklenti kontrolü için geçerlidir (list_checks)
 No bus system {}	{} bus sistemi yok
+No connection class {}	{} bağlantı sınıfı yok
 No connection point {} on this page	Bu sayfada {} bağlantı noktası yok
 No connection symbol with id {}	{} kimlikli bağlantı sembolü yok
 No control point {}	Ara nokta yok: {}
@@ -906,6 +913,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Ell
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Yer tutucu değerleri KEY=değer; KEY2=değer ({OPTION} kullanılabilir)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Bir PLC kartını (I/O modülü) bir istasyona yerleştirir: raf, slot, başlangıç adresleri ve cihaz tanımı; noktalarını yeniden adresler
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Dört telin birleştiği yere bir köprü yerleştirir: bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa, sonra sol / üst, sonra sağ / alt tarafa
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Bir tele bağlantı tanım noktası yerleştirir; bağlantı onun numarasını, rengini, kesitini ve bağlantı sınıfını alır
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Bir köşe yerleştirir: orada iki tel dik açıyla birleşir ve kollarına bakan bağlantı noktaları ona bağlanır
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Üç telin birleştiği yere yönlü bir T parçası yerleştirir: şema sırası yerine bağlantının iki telinin çıktığı cihazı (kaynak) ve hedeflerinin sırasını belirler
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	İki telin kesiştiği yere yönlü bir kesişme yerleştirir: onları bağlar ve çizgisinin her ucu önce düz, sonra enine bir kola bağlanır
@@ -1007,6 +1015,7 @@ Remove the entry of upstream and downstream	upstream ve downstream girişini kal
 Remove the profile	Profili kaldır
 Remove the scheme from the project	Şemayı projeden kaldır
 Remove unused definitions (default: false)	Kullanılmayan tanımları kaldır (varsayılan: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Bir bağlantı sınıfını kaldırır; telleri ve bağlantı tanım noktaları sınıfı kaybeder ve değerlerini yeniden potansiyelden veya proje varsayılanından alır
 Removes a control point of the route of a wire, cable or tube, or all of them	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı ya da tümünü kaldırır
 Removes a copper bar	Bir bakır barayı kaldırır
 Removes a layer; its items move to the default layer	Bir katmanı kaldırır; öğeleri varsayılan katmana taşınır
@@ -1466,6 +1475,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	Tel rengi, ör. BU 
 Wire ends get ferrules	Tel uçlarına kablo yüksüğü takılır
 Wire number (kept when renumbering)	Tel numarası (yeniden numaralandırmada korunur)
 Wire numbering and wiring marks	Tel numaralandırma ve kablolama işaretleri
+Wire type, e.g. H07V-K	Tel tipi, ör. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Bağlantısız kesişen teller: none, arc, bridge veya gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Koruma cihazlarına göre fazla ince teller ve kabloların gerilim düşümü (IEC 60204-1)
 With the daylight factor of every point of the grid	Izgaranın her noktasının gün ışığı faktörüyle

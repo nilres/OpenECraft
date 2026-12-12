@@ -2439,6 +2439,7 @@ added	toegevoegd
 and {} more parts	en nog {} artikelen
 and {} more task areas	en nog {} taakgebieden
 auto: {} (cable {})	auto: {} (kabel {})
+auto: {} (connection class {})	auto: {} (verbindingsklasse {})
 auto: {} (potential {})	auto: {} (potentiaal {})
 auto: {} (project default)	auto: {} (projectstandaard)
 back-up {}	back-up {}

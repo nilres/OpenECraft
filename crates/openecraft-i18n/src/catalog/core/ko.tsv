@@ -2360,6 +2360,7 @@ added	추가됨
 and {} more parts	외 부품 {}개
 and {} more task areas	외 작업 영역 {}개
 auto: {} (cable {})	자동: {}(케이블 {})
+auto: {} (connection class {})	자동: {} (연결 클래스 {})
 auto: {} (potential {})	자동: {}(전위 {})
 auto: {} (project default)	자동: {}(프로젝트 기본값)
 back-up {}	백업 {}

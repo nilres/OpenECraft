@@ -72,6 +72,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Um código alterado torna o esquema o próprio do projeto; um modelo de projeto o transmite. Os dispositivos mantêm a sua identificação até serem renomeados.
+A connection class needs a name	Uma classe de conexão precisa de um nome
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Uma esteira transportadora: partida direta de um motor com circuito de comando e entradas e saídas de CLP.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Uma cópia com novo ID é um projeto próprio; uma que mantém o ID continua como o mesmo projeto.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Um recorte do mesmo tamanho no mesmo lugar na parede lateral do vizinho: juntos formam uma passagem de cabos
@@ -526,6 +527,8 @@ Collision classes	Classes de colisão
 Colour / cross-section	Cor / seção transversal
 Colour of the items without their own	Cor dos itens sem cor própria
 Colour the cable ducts by their fill level	Colorir as canaletas conforme o grau de ocupação
+Colour, cross-section and wire type that wires take by class, without joining their nets	Cor, seção transversal e tipo de condutor que os fios recebem por classe, sem unir suas redes
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Cor, seção transversal e tipo de condutor onde o fio não tiver (Conexões › Classes de conexão)
 Colours	Cores
 Column	Coluna
 Column / row strips	Faixas de colunas / linhas
@@ -562,6 +565,7 @@ Connect an AI service…	Conectar um serviço de IA…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Conecte o serviço de IA de sua escolha: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, um modelo neste computador (Ollama, LM Studio) ou qualquer serviço com a interface da OpenAI.
 Connected devices	Dispositivos conectados
 Connected to:	Conectado a:
+Connection classes	Classes de conexão
 Connection definition point	Ponto de definição de conexão
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Ponto de definição de conexão: define o número, a cor, a seção transversal e a veia de cabo de uma conexão
 Connection point designations	Designações dos pontos de conexão
@@ -1333,6 +1337,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Seu centro na planta baixa da sala
 Its pages and subsections go to the section above	Suas páginas e subseções vão para a seção superior
 Its pages replace the pages taken out	Suas páginas substituem as páginas retiradas
+Its wires take their values from the potential or the project default again	Seus fios voltam a receber seus valores do potencial ou do padrão do projeto
 Join collinear wires	Unir fios colineares
 Joins	Liga
 Joins wire pieces in a line where nothing else connects (current page)	Une trechos de fio em linha onde nada mais se conecta (página atual)
@@ -1614,6 +1619,7 @@ New building	Novo edifício
 New cable	Novo cabo
 New change request	Nova solicitação de alteração
 New chat	Novo chat
+New connection class	Nova classe de conexão
 New cover sheet	Nova folha de rosto
 New devices get the letters of the scheme; the check compares the tags with it	Novos dispositivos recebem as letras do esquema; a verificação compara os identificadores com ele
 New document page…	Nova página de documento…
@@ -3240,6 +3246,7 @@ Wires and potentials	Fios e potenciais
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Os fios entre as portas de símbolos de tecnologia de fluidos e de P&ID são mangueiras / tubulações: redes próprias, numeradas com a numeração de fios, listadas na lista de mangueiras.
 Wires crossing without connection	Fios que se cruzam sem conexão
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Aqui devem sair fios nas quatro direções. Até então a conexão é encadeada na ordem do esquema.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Os fios de uma classe recebem sua cor, seção transversal e tipo de condutor, a menos que estejam definidos no fio ou em seu ponto de definição de conexão; a classe nunca os conecta.
 Wires of the connection	Fios da conexão
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Os fios também seguem as rotas 3D que evitam obstáculos, em vez de apenas as canaletas da placa
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Os fios sem cor ou seção transversal próprias as obtêm do potencial de sua conexão; as veias de cabo mantêm os valores do cabo.
@@ -3309,6 +3316,7 @@ e.g. A1, PUMP.2	ex.: A1, PUMP.2
 e.g. BU, BK, GNYE	ex.: BU, BK, GNYE
 e.g. CAB1, FIELD	ex.: CAB1, FIELD
 e.g. EFS	ex.: EFS
+e.g. H07V-K	p. ex. H07V-K
 e.g. HALL1, PLANT2	ex.: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ex.: IEC 61355-1 (DCC)
 e.g. Motors / Star-delta	ex.: Motores / Estrela-triângulo

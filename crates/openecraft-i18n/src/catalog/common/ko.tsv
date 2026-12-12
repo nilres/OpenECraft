@@ -113,6 +113,8 @@ Configurator	컨피규레이터
 Connect	연결
 Connected to	연결 대상
 Connecting…	연결 중…
+Connection class	연결 클래스
+Connection class {} already exists	연결 클래스 {}이(가) 이미 있습니다
 Connection point	연결 지점
 Connection points	연결 지점
 Connections	연결

@@ -2438,6 +2438,7 @@ added	adicionado
 and {} more parts	e mais {} peças
 and {} more task areas	e mais {} áreas de tarefa
 auto: {} (cable {})	auto: {} (cabo {})
+auto: {} (connection class {})	auto: {} (classe de conexão {})
 auto: {} (potential {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (padrão do projeto)
 back-up {}	back-up {}

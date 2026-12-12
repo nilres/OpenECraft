@@ -2438,6 +2438,7 @@ added	přidáno
 and {} more parts	a {} dalších artiklů
 and {} more task areas	a {} dalších oblastí zrakového úkolu
 auto: {} (cable {})	auto: {} (kabel {})
+auto: {} (connection class {})	auto: {} (třída spojení {})
 auto: {} (potential {})	auto: {} (potenciál {})
 auto: {} (project default)	auto: {} (výchozí nastavení projektu)
 back-up {}	záložní {}

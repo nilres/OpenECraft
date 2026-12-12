@@ -150,6 +150,8 @@ Checks the project (errors, warnings, hints)	Verifica o projeto (erros, avisos, 
 Checks the project and explains its errors and warnings	Verifica o projeto e explica seus erros e avisos
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Escolhe como as pontas dos fios são terminadas: desencapadas, com terminal tubular ou terminal crimpado; num ponto de conexão, em todos os pontos de conexão de um dispositivo ou só para um fio
 Chosen value	Valor escolhido
+Class name	Nome da classe
+Class name, e.g. Control 24 V	Nome da classe, p. ex. Comando 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Classe do SPDA, 1 … 4 (I … IV; padrão III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Distâncias, espaço de serviço, alturas, classes de colisão, simulação térmica e fabricabilidade do layout do painel
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Climatização dos gabinetes (IEC/TR 60890): perda de potência, temperatura interna, ventilador ou unidade de refrigeração e aquecimento necessários; opcionalmente altera as configurações de um gabinete
@@ -170,6 +172,7 @@ Conductive frame that needs equipotential bonding	Estrutura condutora que precis
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Configuração de um gabinete para o configurador do fabricante de gabinetes: sistema, tamanho, componentes, acessórios e usinagem
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Condição do configurador, por exemplo, HEATER=yes (vazio: comutada manualmente)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	Configura uma mangueira / um tubo / uma tubulação: tipo de linha, peça, engates das extremidades, pressão nominal, raio de curvatura, meio, tamanho, cor e comprimento
+Connection class (empty = none): colour, cross-section and wire type where none is set	Classe de conexão (vazio = nenhuma): cor, seção transversal e tipo de condutor onde nada estiver definido
 Connection point TAG:PIN, e.g. -K1:A1	Ponto de conexão TAG:PIN, por exemplo, -K1:A1
 Connection point designation or number (1, 2, …)	Designação do ponto de conexão ou número (1, 2, …)
 Connection point designations separated by commas or blanks	Designações dos pontos de conexão separadas por vírgulas ou espaços
@@ -198,6 +201,7 @@ Creates or changes a PCT loop of the pre-planning	Cria ou altera uma malha de in
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Cria ou altera uma estação de CLP (controlador, E/S remota, acionamento, IHM). Alterar o esquema de endereçamento converte os endereços de seus pontos
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Cria ou altera um sistema de barramento (PROFINET, EtherCAT, …)
 Creates or changes a configurator option	Cria ou altera uma opção do configurador
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	Cria ou altera uma classe de conexão; seus fios recebem a cor, a seção transversal e o tipo de condutor, a menos que estejam definidos no fio ou em seu ponto de definição de conexão
 Creates or changes a fluid device group	Cria ou altera um grupo de dispositivos de fluido
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Cria ou altera uma fórmula do modelo: um valor calculado a partir dos parâmetros e das fórmulas anteriores, que preenche {NAME}
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Cria ou altera um movimento da simulação: algo que o circuito move (um cilindro, um carro, uma peça em um transportador, um nível), os dispositivos que o movem e as chaves de posição acionadas em uma parte do curso; um movimento com o identificador de um cilindro substitui o criado para ele
@@ -570,6 +574,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Lista as peças em T, cantos, cruzamentos e pontes com o seu encaminhamento e os fios da sua conexão
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Lista os acessórios que servem numa peça ou nas peças de um dispositivo e as peças em que um acessório serve (peças do projeto, catálogos integrados e incluídos)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Lista as verificações da verificação do projeto (integradas e de plug-ins) e se elas são executadas
+Lists the connection classes with the number of wires that refer to each	Lista as classes de conexão com o número de fios que se referem a cada uma
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Lista as barras de cobre planificadas: comprimento, dobras em sua ordem, furos, problemas e o corte a partir dos comprimentos em estoque
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Lista as descrições de dispositivo do hardware de CLP: as importadas, as das peças do projeto e as genéricas integradas
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Lista os dispositivos pelo tipo (%, o aspeto de tipo da IEC 81346-1): o tipo definido para eles (propriedade device.type_designation), senão o número de tipo do seu artigo
@@ -732,6 +737,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	Macro 
 New corners of the outline in mm	Novos cantos do contorno em mm
 New device tag	Novo identificador de dispositivo
 New identifier	Novo identificador
+New name (the wires of the class keep it)	Novo nome (os fios da classe a mantêm)
 New name of the title block	Novo nome do selo
 New page name	Novo nome de página
 New parent segment (empty: top level)	Novo segmento pai (vazio: nível superior)
@@ -740,6 +746,7 @@ No PCT loop {}	Nenhuma malha de instrumentação {}
 No air-termination rod {} on building {}	Nenhum captor tipo haste {} no edifício {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nenhuma verificação integrada se chama {}: a configuração vale para uma verificação de um plugin com esse nome (list_checks)
 No bus system {}	Nenhum sistema de barramento {}
+No connection class {}	Nenhuma classe de conexão {}
 No connection point {} on this page	Nenhum ponto de conexão {} nesta página
 No connection symbol with id {}	Nenhum símbolo de conexão com id {}
 No control point {}	Nenhum ponto de passagem {}
@@ -906,6 +913,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Pos
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valores de espaços reservados KEY=valor; KEY2=valor (pode usar {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Insere um cartão de CLP (módulo de E/S) em uma estação: rack, slot, endereços iniciais e descrição de dispositivo; reendereça seus pontos
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Coloca uma ponte onde quatro fios se encontram: a conexão entra por um lado e vai para os outros três, primeiro para o oposto, depois para o esquerdo / superior, depois para o direito / inferior
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Posiciona um ponto de definição de conexão em um fio; a conexão recebe seu número, cor, seção transversal e classe de conexão
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Coloca um canto: ali dois fios se encontram em ângulo reto, e os pontos de conexão voltados para os seus braços são ligados a ele
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Coloca uma peça em T direcionada onde três fios se encontram: indica o dispositivo de onde partem os dois fios da conexão (a origem) e a ordem dos seus destinos, em vez da ordem do esquema
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Coloca um cruzamento direcionado onde dois fios se cruzam: liga-os, e cada extremidade da sua linha é cablada primeiro em linha reta e depois a um braço transversal
@@ -1007,6 +1015,7 @@ Remove the entry of upstream and downstream	Remover a entrada de upstream e down
 Remove the profile	Remover o perfil
 Remove the scheme from the project	Remover o esquema do projeto
 Remove unused definitions (default: false)	Remover definições não usadas (padrão: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Remove uma classe de conexão; seus fios e pontos de definição de conexão perdem a classe e voltam a receber seus valores do potencial ou do padrão do projeto
 Removes a control point of the route of a wire, cable or tube, or all of them	Remove um ponto de passagem da rota de um fio, cabo ou tubo, ou todos
 Removes a copper bar	Remove uma barra de cobre
 Removes a layer; its items move to the default layer	Remove uma camada; seus itens passam para a camada padrão
@@ -1466,6 +1475,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	Cor do fio, por exe
 Wire ends get ferrules	As extremidades de fio recebem ponteiras
 Wire number (kept when renumbering)	Número do fio (mantido ao renumerar)
 Wire numbering and wiring marks	Numeração de fios e marcas de fiação
+Wire type, e.g. H07V-K	Tipo de condutor, p. ex. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Fios que se cruzam sem conexão: none, arc, bridge ou gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Fios finos demais para seu dispositivo de proteção e a queda de tensão dos cabos (IEC 60204-1)
 With the daylight factor of every point of the grid	Com o fator de luz do dia de cada ponto da grade

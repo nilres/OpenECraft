@@ -150,6 +150,8 @@ Checks the project (errors, warnings, hints)	Zkontroluje projekt (chyby, upozorn
 Checks the project and explains its errors and warnings	Zkontroluje projekt a vysvětlí jeho chyby a varování
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Volí zakončení konců vodičů: odizolované, s dutinkou nebo lisovaným okem; v připojovacím bodě, ve všech připojovacích bodech zařízení nebo jen pro jeden vodič
 Chosen value	Zvolená hodnota
+Class name	Název třídy
+Class name, e.g. Control 24 V	Název třídy, např. Řízení 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Třída ochrany před bleskem, 1 … 4 (I … IV; výchozí III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Odstupy, servisní prostor, výšky, třídy kolizí, tepelná simulace a vyrobitelnost rozvržení rozváděče
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Klimatizace skříní (IEC/TR 60890): ztrátový výkon, vnitřní teplota, potřebný ventilátor nebo chladicí jednotka a topení; na přání změní nastavení jedné skříně
@@ -170,6 +172,7 @@ Conductive frame that needs equipotential bonding	Vodivý rám, který vyžaduje
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Konfigurace skříně pro konfigurátor výrobce skříní: systém, velikost, komponenty, příslušenství a obrábění
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Podmínka konfigurátoru, např. HEATER=yes (prázdné: přepíná se ručně)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	Nakonfiguruje hadici / trubku / potrubí: typ vedení, artikl, koncová šroubení, tlaková třída, poloměr ohybu, médium, světlost, barva a délka
+Connection class (empty = none): colour, cross-section and wire type where none is set	Třída spojení (prázdné = žádná): barva, průřez a typ vodiče tam, kde nic není nastaveno
 Connection point TAG:PIN, e.g. -K1:A1	Přípojný bod TAG:PIN, např. -K1:A1
 Connection point designation or number (1, 2, …)	Označení přípojného bodu nebo číslo (1, 2, …)
 Connection point designations separated by commas or blanks	Označení přípojných bodů oddělená čárkami nebo mezerami
@@ -198,6 +201,7 @@ Creates or changes a PCT loop of the pre-planning	Vytvoří nebo změní smyčku
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Vytvoří nebo změní stanici PLC (řídicí systém, decentrální periferie, pohon, HMI). Změna schématu adresování převede adresy jejích bodů
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Vytvoří nebo změní sběrnicový systém (PROFINET, EtherCAT, …)
 Creates or changes a configurator option	Vytvoří nebo změní volbu konfigurátoru
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	Vytvoří nebo změní třídu spojení; její vodiče převezmou barvu, průřez a typ vodiče, pokud nejsou nastaveny na vodiči nebo jeho bodu definice spojení
 Creates or changes a fluid device group	Vytvoří nebo změní skupinu tekutinových přístrojů
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Vytvoří nebo změní vzorec šablony: hodnotu vypočítanou z parametrů a předchozích vzorců, která vyplní {NAME}
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Vytvoří nebo změní pohyb simulace: něco, čím obvod pohybuje (válec, saně, díl na dopravníku, hladina), přístroje, které tím pohybují, a polohové spínače aktivované na části dráhy; pohyb s označením válce nahradí pohyb vytvořený pro něj
@@ -570,6 +574,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Vypíše T-kusy, rohy, křížení a mosty s jejich vedením a vodiči jejich spojení
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Vypisuje příslušenství hodící se k dílu nebo dílům přístroje a díly, ke kterým se příslušenství hodí (díly projektu, vestavěné a dodané katalogy)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Vypíše kontroly kontroly projektu (vestavěné a z pluginů) a zda se spouštějí
+Lists the connection classes with the number of wires that refer to each	Vypíše třídy spojení s počtem vodičů, které na ně odkazují
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Vypíše rozvinuté měděné přípojnice: délku, ohyby v pořadí, otvory, problémy a dělení ze skladových délek
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Vypíše popisy zařízení hardwaru PLC: importované, z artiklů projektu a vestavěné obecné
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Vypíše přístroje podle typu (%, typový aspekt IEC 81346-1): typ nastavený pro ně (vlastnost device.type_designation), jinak typové číslo jejich artiklu
@@ -732,6 +737,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	Nativn
 New corners of the outline in mm	Nové rohy obrysu v mm
 New device tag	Nové označení přístroje
 New identifier	Nový identifikátor
+New name (the wires of the class keep it)	Nový název (vodiče třídy si ji ponechají)
 New name of the title block	Nový název rohového razítka
 New page name	Nový název stránky
 New parent segment (empty: top level)	Nový nadřazený segment (prázdné: nejvyšší úroveň)
@@ -740,6 +746,7 @@ No PCT loop {}	Žádná smyčka MaR {}
 No air-termination rod {} on building {}	Žádná jímací tyč {} na budově {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Žádná vestavěná kontrola se nejmenuje {}: nastavení platí pro kontrolu pluginu s tímto názvem (list_checks)
 No bus system {}	Žádný sběrnicový systém {}
+No connection class {}	Žádná třída spojení {}
 No connection point {} on this page	Na této stránce není přípojný bod {}
 No connection symbol with id {}	Žádný symbol spojení s id {}
 No control point {}	Žádný průchozí bod {}
@@ -906,6 +913,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Um�
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Hodnoty zástupných symbolů KEY=hodnota; KEY2=hodnota (může používat {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Zasune kartu PLC (modul V/V) do stanice: nosný rám, slot, počáteční adresy a popis zařízení; přeadresuje její body
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Umístí most, kde se stýkají čtyři vodiče: spojení přichází z jedné strany a jde ke třem ostatním, nejprve k protilehlé, pak k levé / horní, pak k pravé / dolní
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Umístí bod definice spojení na vodič; spojení převezme jeho číslo, barvu, průřez a třídu spojení
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Umístí roh: stýkají se tam dva vodiče v pravém úhlu a připojovací body naproti jeho ramenům se k němu připojí
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Umístí směrovaný T-kus, kde se stýkají tři vodiče: určuje přístroj, od něhož vycházejí dva vodiče spojení (zdroj), a pořadí jejich cílů namísto pořadí ve schématu
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Umístí směrované křížení, kde se kříží dva vodiče: spojí je a každý konec jeho čáry je zapojen nejprve rovně a pak k jednomu rameni napříč
@@ -1007,6 +1015,7 @@ Remove the entry of upstream and downstream	Odebrat položku upstream a downstre
 Remove the profile	Odebrat profil
 Remove the scheme from the project	Odebrat schéma z projektu
 Remove unused definitions (default: false)	Odebrat nepoužívané definice (výchozí: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Odstraní třídu spojení; její vodiče a body definice spojení třídu ztratí a převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
 Removes a control point of the route of a wire, cable or tube, or all of them	Odstraní průchozí bod trasy vodiče, kabelu nebo trubky, nebo všechny
 Removes a copper bar	Odebere měděnou přípojnici
 Removes a layer; its items move to the default layer	Odstraní vrstvu; její objekty se přesunou do výchozí vrstvy
@@ -1466,6 +1475,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	Barva vodiče, nap�
 Wire ends get ferrules	Konce vodičů dostanou dutinky
 Wire number (kept when renumbering)	Číslo vodiče (zachová se při přečíslování)
 Wire numbering and wiring marks	Číslování vodičů a značky zapojení
+Wire type, e.g. H07V-K	Typ vodiče, např. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Vodiče křížící se bez spojení: none, arc, bridge nebo gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Vodiče příliš tenké pro svůj ochranný přístroj a úbytek napětí kabelů (IEC 60204-1)
 With the daylight factor of every point of the grid	S činitelem denní osvětlenosti každého bodu mřížky

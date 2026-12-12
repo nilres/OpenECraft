@@ -150,6 +150,8 @@ Checks the project (errors, warnings, hints)	Ellenőrzi a projektet (hibák, fig
 Checks the project and explains its errors and warnings	Ellenőrzi a projektet, és elmagyarázza a hibáit és figyelmeztetéseit
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Kiválasztja a vezetékvégek lezárását: csupaszon, érvéghüvellyel vagy krimpelt sarúval; egy csatlakozási ponton, egy eszköz összes csatlakozási pontján vagy csak egy vezetékhez
 Chosen value	Választott érték
+Class name	Osztálynév
+Class name, e.g. Control 24 V	Osztálynév, pl. Vezérlés 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	A villámvédelem osztálya, 1 … 4 (I … IV; alapértelmezés III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	A szekrényelrendezés szabad terei, szervizterülete, magasságai, ütközési osztályai, termikus szimulációja és gyárthatósága
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	A szekrények klimatizálása (IEC/TR 60890): veszteségi teljesítmény, belső hőmérséklet, szükséges ventilátor vagy hűtőegység és fűtés; igény szerint módosítja egy szekrény beállításait
@@ -170,6 +172,7 @@ Conductive frame that needs equipotential bonding	Vezetőképes váz, amelyet be
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Egy szekrény konfigurációja a szekrénygyártó konfigurátorához: rendszer, méret, komponensek, tartozékok és megmunkálás
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Konfigurátorfeltétel, pl. HEATER=yes (üres: kézi kapcsolás)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	Tömlőt / csövet / csővezetéket konfigurál: vezetékfajta, alkatrész, csatlakozószerelvények, névleges nyomás, hajlítási sugár, közeg, méret, szín és hossz
+Connection class (empty = none): colour, cross-section and wire type where none is set	Összeköttetési osztály (üres = nincs): szín, keresztmetszet és vezetéktípus, ahol nincs beállítva
 Connection point TAG:PIN, e.g. -K1:A1	Csatlakozási pont AZONOSÍTÓ:TŰ, pl. -K1:A1
 Connection point designation or number (1, 2, …)	Csatlakozásmegnevezés vagy szám (1, 2, …)
 Connection point designations separated by commas or blanks	Csatlakozásmegnevezések vesszővel vagy szóközzel elválasztva
@@ -198,6 +201,7 @@ Creates or changes a PCT loop of the pre-planning	Létrehozza vagy módosítja a
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	PLC-állomást (vezérlő, decentralizált periféria, hajtás, HMI) hoz létre vagy módosít. A címséma módosítása átalakítja a pontjai címeit
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Buszrendszert (PROFINET, EtherCAT, …) hoz létre vagy módosít
 Creates or changes a configurator option	Konfigurátoropciót hoz létre vagy módosít
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	Összeköttetési osztályt hoz létre vagy módosít; vezetékei átveszik a színét, keresztmetszetét és vezetéktípusát, ha ezek nincsenek beállítva a vezetéken vagy az összeköttetés-definíciós pontján
 Creates or changes a fluid device group	Fluid-készülékcsoportot hoz létre vagy módosít
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Létrehozza vagy módosítja a sablon egy képletét: a paraméterekből és az előtte álló képletekből kiszámított érték, amely kitölti a {NAME} helyőrzőt
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Létrehozza vagy módosítja a szimuláció egy mozgását: valami, amit az áramkör mozgat (henger, szán, munkadarab egy szállítószalagon, szint), az azt mozgató készülékek és az út egy szakaszán működtetett helyzetkapcsolók; egy henger azonosítóját viselő mozgás felváltja a hengerhez létrehozottat
@@ -570,6 +574,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Felsorolja a T-elemeket, sarkokat, kereszteződéseket és hidakat az útvonalukkal és a kapcsolatuk vezetékeivel
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Felsorolja a cikkhez vagy egy készülék cikkeihez illeszkedő tartozékokat, és azokat a cikkeket, amelyekhez egy tartozék illeszkedik (projektcikkek, beépített és mellékelt katalógusok)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Felsorolja a projektellenőrzés ellenőrzéseit (beépítetteket és a bővítményekét), és hogy futnak-e
+Lists the connection classes with the number of wires that refer to each	Felsorolja az összeköttetési osztályokat a rájuk hivatkozó vezetékek számával
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Felsorolja a kiterített rézsíneket: hossz, hajlítások sorrendben, furatok, problémák és a szabás szálhosszakból
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Felsorolja a PLC-hardver eszközleírásait: az importáltakat, a projektalkatrészekből származókat és a beépített általánosakat
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Típus szerint listázza a készülékeket (%, az IEC 81346-1 típusaspektusa): a számukra beállított típus (device.type_designation tulajdonság), különben az alkatrészük típusszáma
@@ -732,6 +737,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	Natív
 New corners of the outline in mm	A körvonal új sarkai mm-ben
 New device tag	Új készülékazonosító
 New identifier	Új azonosító
+New name (the wires of the class keep it)	Új név (az osztály vezetékei megtartják)
 New name of the title block	A szövegmező új neve
 New page name	Új oldalnév
 New parent segment (empty: top level)	Új szülőszegmens (üres: legfelső szint)
@@ -740,6 +746,7 @@ No PCT loop {}	Nincs {} PCT-kör
 No air-termination rod {} on building {}	Nincs {} felfogórúd a(z) {} épületen
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nincs {} nevű beépített ellenőrzés: a beállítás egy ilyen nevű bővítmény ellenőrzésére vonatkozik (list_checks)
 No bus system {}	Nincs {} buszrendszer
+No connection class {}	Nincs {} összeköttetési osztály
 No connection point {} on this page	Nincs {} csatlakozási pont ezen az oldalon
 No connection symbol with id {}	Nincs {} azonosítójú kapcsolati szimbólum
 No control point {}	Nincs támpont: {}
@@ -906,6 +913,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Ké
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Helyőrzőértékek KEY=érték; KEY2=érték ({OPTION} használható)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	PLC-kártyát (I/O-modult) helyez egy állomásba: modultartó, slot, kezdőcímek és eszközleírás; újracímzi a pontjait
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Hidat helyez el, ahol négy vezeték találkozik: a kapcsolat egy oldalon érkezik, és a három másikhoz megy, először a szemköztihez, majd a balhoz / felsőhöz, majd a jobbhoz / alsóhoz
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Összeköttetés-definíciós pontot helyez el egy vezetéken; az összeköttetés átveszi a számát, színét, keresztmetszetét és összeköttetési osztályát
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Sarkot helyez el: ott két vezeték derékszögben találkozik, és a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Irányított T-elemet helyez el, ahol három vezeték találkozik: megadja, melyik készülékből indul a kapcsolat két vezetéke (a forrás), és a céljaik sorrendjét a kapcsolási rajz sorrendje helyett
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Irányított kereszteződést helyez el, ahol két vezeték keresztezi egymást: összeköti őket, és vonalának mindkét vége először egyenesen, majd egy keresztágba vezetékeződik
@@ -1007,6 +1015,7 @@ Remove the entry of upstream and downstream	Az upstream és downstream bejegyzé
 Remove the profile	A profil eltávolítása
 Remove the scheme from the project	A séma eltávolítása a projektből
 Remove unused definitions (default: false)	A nem használt definíciók eltávolítása (alapértelmezés: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Eltávolít egy összeköttetési osztályt; vezetékei és összeköttetés-definíciós pontjai elveszítik az osztályt, és értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Removes a control point of the route of a wire, cable or tube, or all of them	Eltávolítja egy vezeték, kábel vagy cső nyomvonalának egy vagy összes támpontját
 Removes a copper bar	Eltávolít egy rézsínt
 Removes a layer; its items move to the default layer	Eltávolít egy réteget; elemei az alapértelmezett rétegre kerülnek
@@ -1466,6 +1475,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	Érszín, pl. BU (�
 Wire ends get ferrules	A vezetékvégek érvéghüvelyt kapnak
 Wire number (kept when renumbering)	Vezetékszám (újraszámozáskor megmarad)
 Wire numbering and wiring marks	Vezetékszámozás és huzalozási jelölések
+Wire type, e.g. H07V-K	Vezetéktípus, pl. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Csatlakozás nélkül keresztező vezetékek: none, arc, bridge vagy gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	A védőkészülékükhöz túl vékony vezetékek és a kábelek feszültségesése (IEC 60204-1)
 With the daylight factor of every point of the grid	A rács minden pontjának nappali fénytényezőjével

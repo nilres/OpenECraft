@@ -2351,6 +2351,7 @@ added	已添加
 and {} more parts	以及另外 {} 个部件
 and {} more task areas	以及另外 {} 个任务区
 auto: {} (cable {})	自动：{}（电缆 {}）
+auto: {} (connection class {})	自动：{}（连接类别 {}）
 auto: {} (potential {})	自动：{}（电位 {}）
 auto: {} (project default)	自动：{}（项目默认值）
 back-up {}	后备 {}

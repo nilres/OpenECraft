@@ -147,6 +147,8 @@ Checks the project (errors, warnings, hints)	プロジェクトをチェック�
 Checks the project and explains its errors and warnings	プロジェクトをチェックし、エラーと警告を説明します
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	電線端末の処理を選びます：被覆除去のみ、フェルール、圧着端子。接続点ごと、機器の全接続点、または1本の電線のみ
 Chosen value	選択した値
+Class name	クラス名
+Class name, e.g. Control 24 V	クラス名 (例: 制御 24 V)
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	雷保護システムのクラス、1 … 4 (I … IV、既定 III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	盤レイアウトのクリアランス、サービススペース、高さ、干渉クラス、熱シミュレーション、製造性
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	エンクロージャーの温度管理 (IEC/TR 60890): 損失電力、内部温度、必要なファンまたはクーラーとヒーター。必要に応じてエンクロージャーの設定を変更します
@@ -167,6 +169,7 @@ Conductive frame that needs equipotential bonding	等電位ボンディングが
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	エンクロージャーメーカーのコンフィギュレーター用のエンクロージャー構成: システム、サイズ、コンポーネント、付属品、加工
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	コンフィギュレーターの条件 (例: HEATER=yes) (空欄: 手動で切り替え)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	ホース / チューブ / 配管を構成します: ラインタイプ、部品、端部継手、定格圧力、曲げ半径、媒体、サイズ、色、長さ
+Connection class (empty = none): colour, cross-section and wire type where none is set	接続クラス (空 = なし): 何も設定されていない場合の色、断面積、電線タイプ
 Connection point TAG:PIN, e.g. -K1:A1	接続ポイント TAG:PIN (例: -K1:A1)
 Connection point designation or number (1, 2, …)	接続ポイントの名称または番号 (1, 2, …)
 Connection point designations separated by commas or blanks	接続ポイントの名称 (カンマまたはスペース区切り)
@@ -195,6 +198,7 @@ Creates or changes a PCT loop of the pre-planning	事前計画の計装ループ
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	PLC ステーション (コントローラー、リモート I/O、ドライブ、HMI) を作成または変更します。アドレス方式を変更すると、そのポイントのアドレスが変換されます
 Creates or changes a bus system (PROFINET, EtherCAT, …)	バスシステム (PROFINET、EtherCAT、…) を作成または変更します
 Creates or changes a configurator option	コンフィギュレーターオプションを作成または変更します
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	接続クラスを作成または変更します。その電線は、電線または接続定義ポイントで設定されていない限り、色、断面積、電線タイプを引き継ぎます
 Creates or changes a fluid device group	流体デバイスグループを作成または変更します
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	テンプレートの数式を作成または変更します: パラメーターとそれより前の数式から計算され、{NAME} を置き換える値
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	シミュレーションのモーションを作成または変更します: 回路が動かすもの (シリンダー、スライド、コンベヤー上のワーク、充填レベル)、それを動かすデバイス、行程の一部で操作される位置スイッチ。シリンダーのタグを持つモーションは、そのシリンダー用に作成されたモーションを置き換えます
@@ -562,6 +566,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	T分岐、コーナー、交差、ブリッジをその経路と接続の電線とともに一覧表示します
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	部品または機器の部品に適合するアクセサリと、アクセサリが適合する部品を一覧表示します（プロジェクト部品、内蔵および同梱カタログ）
 Lists the checks of the project check (built-in and of plugins) and whether they run	プロジェクトチェックのチェック (組み込みおよびプラグイン) と、その実行有無を一覧表示します
+Lists the connection classes with the number of wires that refer to each	接続クラスと、それぞれを参照する電線の数を一覧表示します
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	展開した銅バーを一覧表示します: 長さ、順序どおりの曲げ、穴、問題、定尺材からの切断
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC ハードウェアのデバイス記述を一覧表示します: インポートしたもの、プロジェクト部品からのもの、組み込みの汎用のもの
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	デバイスをタイプ別に一覧表示します（%、IEC 81346-1 のタイプアスペクト）：設定されたタイプ（プロパティ device.type_designation）、なければ部品の型番
@@ -724,6 +729,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	ネイ
 New corners of the outline in mm	輪郭の新しい角 (mm)
 New device tag	新しいデバイスタグ
 New identifier	新しい識別子
+New name (the wires of the class keep it)	新しい名前 (クラスの電線はクラスを保持します)
 New name of the title block	表題欄の新しい名前
 New page name	新しいページ名
 New parent segment (empty: top level)	新しい親セグメント (空欄: 最上位)
@@ -732,6 +738,7 @@ No PCT loop {}	計装ループ {} はありません
 No air-termination rod {} on building {}	建物 {1} に突針 {0} はありません
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	{} という名前の組み込みチェックはありません: 設定は同じ名前のプラグインのチェックに適用されます (list_checks)
 No bus system {}	バスシステム {} はありません
+No connection class {}	接続クラス {} はありません
 No connection point {} on this page	このページに接続ポイント {} はありません
 No connection symbol with id {}	id {} の接続シンボルはありません
 No control point {}	経由点 {} はありません
@@ -897,6 +904,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	手
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	プレースホルダーの値 KEY=値; KEY2=値 ({OPTION} を使用可能)
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	PLC カード (I/O モジュール) をステーションに装着します: ラック、スロット、開始アドレス、デバイス記述。ポイントのアドレスを再設定します
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	4本の接続線が交わる点にブリッジを置きます。接続は一方の側から入り、他の3方向へ、まず反対側、次に左 / 上、次に右 / 下へ向かいます
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	電線に接続定義ポイントを配置します。接続はその番号、色、断面積、接続クラスを引き継ぎます
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	コーナーを置きます。そこで2本の接続線が直角に交わり、その側に向き合う接続点がここへ配線されます
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	3本の接続線が交わる点に方向付きT分岐を置きます。回路図の順序ではなく、接続の2本の線がどの機器から出るか（源）と目標の順序を指定します
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	2本の接続線が交わる点に方向付き交差を置きます。両者を接続し、線の各端はまず直進、次に横方向の一つの側へ配線されます
@@ -998,6 +1006,7 @@ Remove the entry of upstream and downstream	upstream と downstream のエント
 Remove the profile	プロファイルを削除
 Remove the scheme from the project	スキームをプロジェクトから削除
 Remove unused definitions (default: false)	未使用の定義を削除する (既定: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	接続クラスを削除します。その電線と接続定義ポイントはクラスを失い、再び電位またはプロジェクトの既定値から値を引き継ぎます
 Removes a control point of the route of a wire, cable or tube, or all of them	電線、ケーブル、チューブのルートの経由点を 1 つまたはすべて削除します
 Removes a copper bar	銅バーを削除します
 Removes a layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移ります
@@ -1451,6 +1460,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	電線色 (例: BU�
 Wire ends get ferrules	電線端にフェルールを付ける
 Wire number (kept when renumbering)	電線番号 (番号の振り直し時も保持されます)
 Wire numbering and wiring marks	電線番号付けと配線マーク
+Wire type, e.g. H07V-K	電線タイプ (例: H07V-K)
 Wires crossing without connection: none, arc, bridge or gap	接続なしで交差する配線: none、arc、bridge または gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	保護機器に対して細すぎる電線とケーブルの電圧降下 (IEC 60204-1)
 With the daylight factor of every point of the grid	グリッドの各点の昼光率とともに

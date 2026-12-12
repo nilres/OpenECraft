@@ -2380,6 +2380,7 @@ added	追加
 and {} more parts	ほか {} 個の部品
 and {} more task areas	ほか {} 個の作業領域
 auto: {} (cable {})	自動: {} (ケーブル {})
+auto: {} (connection class {})	自動: {} (接続クラス {})
 auto: {} (potential {})	自動: {} (電位 {})
 auto: {} (project default)	自動: {} (プロジェクトの既定値)
 back-up {}	バックアップ {}

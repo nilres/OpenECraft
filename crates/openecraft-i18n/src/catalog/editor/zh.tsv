@@ -71,6 +71,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	为每个没有电缆的连接创建一根总线类型的电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	更改代码后，方案成为项目自己的方案；项目模板会将其传递下去。设备在重命名之前保留其标签。
+A connection class needs a name	连接类别需要名称
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	一条输送带：带控制电路和 PLC 输入输出的电机直接启动。
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	具有新 ID 的副本是独立的项目；保留 ID 的副本作为同一项目继续。
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	在相邻机柜侧板的相同位置开一个相同大小的孔：两者共同构成电缆过孔
@@ -520,6 +521,8 @@ Collision classes	碰撞类别
 Colour / cross-section	颜色 / 截面积
 Colour of the items without their own	没有自身颜色的元素的颜色
 Colour the cable ducts by their fill level	按填充率为线槽着色
+Colour, cross-section and wire type that wires take by class, without joining their nets	导线按类别采用的颜色、截面积和导线类型，不会连接它们的网络
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	导线没有设置时的颜色、截面积和导线类型（连接 › 连接类别列表）
 Colours	颜色
 Column	列
 Column / row strips	列 / 行条
@@ -555,6 +558,7 @@ Connect an AI service…	连接 AI 服务…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	连接您选择的 AI 服务：Anthropic（Claude）、OpenAI、Google Gemini、Mistral、OpenRouter、此计算机上的模型（Ollama、LM Studio）或任何具有 OpenAI 接口的服务。
 Connected devices	已连接的设备
 Connected to:	连接到：
+Connection classes	连接类别列表
 Connection definition point	连接定义点
 Connection definition point: defines number, colour, cross-section and cable core of a connection	连接定义点：定义连接的编号、颜色、截面积和电缆芯线
 Connection point designations	连接点标识
@@ -1317,6 +1321,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	其在房间平面图中的中心
 Its pages and subsections go to the section above	其页和子分节移到上级分节
 Its pages replace the pages taken out	其页替换已移出的页
+Its wires take their values from the potential or the project default again	其导线重新从电位或项目默认值中获取其值
 Join collinear wires	合并共线导线
 Joins wire pieces in a line where nothing else connects (current page)	合并一条直线上没有其他连接的导线段（当前页）
 Jumper {}	跳线 {}
@@ -1589,6 +1594,7 @@ New block	新建块
 New cable	新建电缆
 New change request	新建变更请求
 New chat	新对话
+New connection class	新建连接类别
 New cover sheet	新建封面
 New devices get the letters of the scheme; the check compares the tags with it	新设备采用方案的字母；检查将标识符与方案比较
 New document page…	新建文档页…
@@ -3193,6 +3199,7 @@ Wires and potentials	导线和电位
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	流体技术符号和 P&ID 符号的接口之间的导线是软管 / 管道：它们有自己的网络，使用导线编号进行编号，并列在软管列表中。
 Wires crossing without connection	无连接交叉的导线
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	此处必须有连接线通往四个方向。在此之前连接按原理图顺序串接。
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	除非在导线或其连接定义点上已设置，否则类别的导线采用其颜色、截面积和导线类型；类别从不连接它们。
 Wires of the connection	连接的导线
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	导线也采用避障的 3D 路径，而不是仅使用安装板上的线槽
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	没有自身颜色或截面积的导线从其连接的电位获取；电缆芯线保留电缆的值。
@@ -3262,6 +3269,7 @@ e.g. A1, PUMP.2	例如 A1、PUMP.2
 e.g. BU, BK, GNYE	例如 BU、BK、GNYE
 e.g. CAB1, FIELD	例如 CAB1、FIELD
 e.g. EFS	例如 EFS
+e.g. H07V-K	例如 H07V-K
 e.g. HALL1, PLANT2	例如 HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例如 IEC 61355-1 (DCC)
 e.g. Motors / Star-delta	例如 电机 / 星三角

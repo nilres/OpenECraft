@@ -116,6 +116,8 @@ Configurator	Konfigurator
 Connect	Forbind
 Connected to	Forbundet med
 Connecting…	Opretter forbindelse…
+Connection class	Forbindelsesklasse
+Connection class {} already exists	Forbindelsesklassen {} findes allerede
 Connection point	Tilslutningspunkt
 Connection points	Tilslutningspunkter
 Connections	Forbindelser

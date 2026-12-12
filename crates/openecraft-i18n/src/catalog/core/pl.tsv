@@ -2456,6 +2456,7 @@ added	dodano
 and {} more parts	i {} kolejnych artykułów
 and {} more task areas	i {} kolejnych obszarów zadania wzrokowego
 auto: {} (cable {})	auto: {} (kabel {})
+auto: {} (connection class {})	auto: {} (klasa połączenia {})
 auto: {} (potential {})	auto: {} (potencjał {})
 auto: {} (project default)	auto: {} (domyślne projektu)
 back-up {}	ochrona wsteczna {}

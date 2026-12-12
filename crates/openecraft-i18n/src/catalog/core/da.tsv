@@ -2437,6 +2437,7 @@ added	tilføjet
 and {} more parts	og {} flere artikler
 and {} more task areas	og {} flere synsopgaveområder
 auto: {} (cable {})	auto: {} (kabel {})
+auto: {} (connection class {})	auto: {} (forbindelsesklasse {})
 auto: {} (potential {})	auto: {} (potentiale {})
 auto: {} (project default)	auto: {} (projektstandard)
 back-up {}	backup {}

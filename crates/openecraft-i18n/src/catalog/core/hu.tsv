@@ -2438,6 +2438,7 @@ added	hozzáadva
 and {} more parts	és még {} alkatrész
 and {} more task areas	és még {} látási feladat területe
 auto: {} (cable {})	auto: {} ({} kábel)
+auto: {} (connection class {})	auto: {} ({} összeköttetési osztály)
 auto: {} (potential {})	auto: {} ({} potenciál)
 auto: {} (project default)	auto: {} (projekt alapértelmezése)
 back-up {}	tartalékvédelem: {}

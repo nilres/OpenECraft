@@ -113,6 +113,8 @@ Configurator	コンフィギュレーター
 Connect	接続
 Connected to	接続先
 Connecting…	接続中…
+Connection class	接続クラス
+Connection class {} already exists	接続クラス {} は既に存在します
 Connection point	接続ポイント
 Connection points	接続ポイント
 Connections	接続

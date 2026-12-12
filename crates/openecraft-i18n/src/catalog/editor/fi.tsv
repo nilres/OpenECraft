@@ -72,6 +72,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Muutettu tunnus tekee skeemasta projektin oman; projektimalli välittää sen eteenpäin. Laitteet säilyttävät tunnuksensa, kunnes ne nimetään uudelleen.
+A connection class needs a name	Yhteysluokalla on oltava nimi
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Kuljetin: moottorin suora käynnistys ohjauspiirillä sekä logiikan tuloilla ja lähdöillä.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopio, jolla on uusi tunnus, on oma projektinsa; tunnuksen säilyttävä kopio jatkuu samana projektina.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Samankokoinen aukko samassa kohdassa naapurin sivuseinässä: yhdessä ne muodostavat kaapelin läpivientiaukon
@@ -530,6 +531,8 @@ Collision classes	Törmäysluokat
 Colour / cross-section	Väri / poikkipinta-ala
 Colour of the items without their own	Niiden kohteiden väri, joilla ei ole omaa väriä
 Colour the cable ducts by their fill level	Väritä johtokourut täyttöasteen mukaan
+Colour, cross-section and wire type that wires take by class, without joining their nets	Väri, poikkipinta-ala ja johdintyyppi, jotka johdot saavat luokan mukaan yhdistämättä niiden verkkoja
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Väri, poikkipinta-ala ja johdintyyppi, kun johdolla ei ole omaa (Yhteydet › Yhteysluokat)
 Colours	Värit
 Column	Sarake
 Column / row strips	Sarake- / rivinauhat
@@ -567,6 +570,7 @@ Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini
 Connected devices	Liitetyt laitteet
 Connected to the project server	Yhdistetty projektipalvelimeen
 Connected to:	Yhdistetty kohteeseen:
+Connection classes	Yhteysluokat
 Connection definition point	Yhteyden määrityspiste
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Yhteyden määrityspiste: määrittää yhteyden numeron, värin, poikkipinta-alan ja kaapelin johtimen
 Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Yhteys katkesi: palvelin ei vastaa. Yhteyttä yritetään uudelleen 15 s välein; muutoksesi säilyvät täällä.
@@ -1344,6 +1348,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Sen keskikohta tilan pohjapiirroksessa
 Its pages and subsections go to the section above	Sen sivut ja alaosiot siirtyvät yläosioon
 Its pages replace the pages taken out	Sen sivut korvaavat irrotetut sivut
+Its wires take their values from the potential or the project default again	Sen johdot saavat arvonsa jälleen potentiaalista tai projektin oletuksesta
 Join collinear wires	Yhdistä samalla suoralla olevat johdot
 Joins	Yhdistää
 Joins wire pieces in a line where nothing else connects (current page)	Yhdistää johdonpalat linjassa, jossa mitään muuta ei liity (nykyinen sivu)
@@ -1627,6 +1632,7 @@ New building	Uusi rakennus
 New cable	Uusi kaapeli
 New change request	Uusi muutospyyntö
 New chat	Uusi keskustelu
+New connection class	Uusi yhteysluokka
 New cover sheet	Uusi kansilehti
 New devices get the letters of the scheme; the check compares the tags with it	Uudet laitteet saavat skeeman kirjaimet; tarkistus vertaa tunnuksia siihen
 New document page…	Uusi dokumenttisivu…
@@ -3282,6 +3288,7 @@ Wires and potentials	Johtimet ja potentiaalit
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Fluidivoima- ja PI-symbolien porttien väliset johdot ovat letkuja / putkia: omat verkkonsa, numeroidaan johtojen numeroinnilla, luetellaan letkuluettelossa.
 Wires crossing without connection	Ilman liitosta risteävät johtimet
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Tästä on lähdettävä johtimia kaikkiin neljään suuntaan. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Luokan johdot saavat sen värin, poikkipinta-alan ja johdintyypin, ellei niitä ole asetettu johdolle tai sen yhteyden määrityspisteeseen; luokka ei koskaan yhdistä niitä.
 Wires of the connection	Liitoksen johtimet
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Myös johdot käyttävät esteet huomioivia 3D-reittejä pelkkien levyn johtokourujen sijaan
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Johdot, joilla ei ole omaa väriä tai poikkipinta-alaa, saavat ne yhteytensä potentiaalista; kaapelin johtimet säilyttävät kaapelin arvot.
@@ -3352,6 +3359,7 @@ e.g. A1, PUMP.2	esim. A1, PUMP.2
 e.g. BU, BK, GNYE	esim. BU, BK, GNYE
 e.g. CAB1, FIELD	esim. CAB1, FIELD
 e.g. EFS	esim. EFS
+e.g. H07V-K	esim. H07V-K
 e.g. HALL1, PLANT2	esim. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	esim. IEC 61355-1 (DCC)
 e.g. Motors / Star-delta	esim. Moottorit / Tähti-kolmio

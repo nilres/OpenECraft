@@ -2438,6 +2438,7 @@ added	adăugat
 and {} more parts	și încă {} articole
 and {} more task areas	și încă {} zone de lucru
 auto: {} (cable {})	auto: {} (cablu {})
+auto: {} (connection class {})	auto: {} (clasa de conexiune {})
 auto: {} (potential {})	auto: {} (potențial {})
 auto: {} (project default)	auto: {} (implicit proiect)
 back-up {}	protecție de rezervă {}
