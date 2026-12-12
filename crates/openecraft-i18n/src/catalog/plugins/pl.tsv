@@ -780,7 +780,6 @@ No potential definition {}	Brak definicji potencjału {}
 No project function definition {}	Brak definicji funkcji projektu {}
 No reference drawing {}	Brak rysunku referencyjnego {}
 No region with id {}	Brak obszaru o id {}
-No report block at or below {}	Brak bloku raportów na poziomie {} lub poniżej
 No routed item {}	Brak poprowadzonego elementu {}
 No routing path or reservation {}	Brak ścieżki prowadzenia lub rezerwacji {}
 No rule for {} and {}	Brak reguły dla {} i {}
@@ -1333,7 +1332,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potencjał przechodzi przez bieguny (1 do 2, 3 do 4, N do N'): przewody za nimi przejmują jego kolor i przekrój; bez podania tak, jak ma szablon funkcji
 The program as Structured Text	Program jako tekst strukturalny
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas
-The project has no report blocks	Projekt nie ma bloków raportów
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt bazy scalania jako JSON pliku projektu (brak: nic nie było wspólne)
 The project of the other side, as the JSON of a project file	Projekt drugiej strony jako JSON pliku projektu
 The reference drawing {} has no layer {}	Rysunek referencyjny {} nie ma warstwy {}

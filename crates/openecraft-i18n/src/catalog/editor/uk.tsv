@@ -2287,6 +2287,7 @@ Report a bug	Повідомити про помилку
 Report a bug…	Повідомити про помилку…
 Report block {}: {} pages generated	Блок звітів {}: згенеровано сторінок: {}
 Report blocks at {}: {} pages generated	Блоки звітів на {}: створено сторінок: {}
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	Блоки звітів на {}: створено сторінок: {}; {} зберегли свої сторінки, їхній звіт недоступний
 Report blocks start new pages for every value of this column	Блоки звітів починають нові сторінки для кожного значення цього стовпця
 Report blocks updated: {} pages	Блоки звітів оновлено: сторінок – {}
 Report blocks…	Блоки звітів…

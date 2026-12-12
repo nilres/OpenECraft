@@ -2288,6 +2288,7 @@ Report a bug	Rapportér en fejl
 Report a bug…	Rapportér en fejl…
 Report block {}: {} pages generated	Rapportblok {}: {} sider genereret
 Report blocks at {}: {} pages generated	Rapportblokke på {}: {} sider genereret
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	Rapportblokke på {}: {} sider genereret; {} beholdt deres sider, deres rapport er ikke tilgængelig
 Report blocks start new pages for every value of this column	Rapportblokke starter nye sider for hver værdi i denne kolonne
 Report blocks updated: {} pages	Rapportblokke opdateret: {} sider
 Report blocks…	Rapportblokke…

@@ -1481,6 +1481,7 @@ No plugs	Keine Stecker	Aucun connecteur	Sin conectores
 No profile of the grid operator {} is known	Kein Profil des Netzbetreibers {} ist bekannt	Aucun profil du gestionnaire de réseau {} n'est connu	No se conoce ningún perfil de la distribuidora {}
 No reference drawing {} on the page	Keine Referenzzeichnung {} auf der Seite	Aucun dessin de référence {} sur la page	Ningún dibujo de referencia {} en la página
 No replacement table {}	Keine Ersetzungstabelle {}	Aucune table de remplacement {}	Ninguna tabla de sustitución {}
+No report block at or below {}	Kein Auswertungsblock auf oder unter {}	Aucun bloc de rapports à ou sous {}	Ningún bloque de informes en o bajo {}
 No room has luminaires or asks for light	Kein Raum hat Leuchten oder fordert Licht	Aucune salle n'a de luminaires ni ne demande de lumière	Ninguna sala tiene luminarias ni pide luz
 No rooms found in the floor plan	Keine Räume im Grundriss erkannt	Aucune pièce détectée dans le plan	No se detectaron salas en el plano
 No rooms on this level	Keine Räume auf dieser Ebene	Aucune salle à ce niveau	No hay salas en este nivel
@@ -2576,6 +2577,7 @@ The project folder holds a backup of {}: {}	Der Projektordner enthält eine Sich
 The project folder is too large for the daily backup (more than {} MB)	Der Projektordner ist für die tägliche Sicherung zu groß (mehr als {} MB)	Le dossier du projet est trop volumineux pour la sauvegarde quotidienne (plus de {} Mo)	La carpeta del proyecto es demasiado grande para la copia de seguridad diaria (más de {} MB)
 The project has no harnesses	Das Projekt hat keine Kabelbäume	Le projet n'a aucun faisceau	El proyecto no tiene mazos
 The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le projet n'a pas d'implantation d'armoire	El proyecto no tiene diseño de armario
+The project has no report blocks	Das Projekt hat keine Auswertungsblöcke	Le projet n'a aucun bloc de rapports	El proyecto no tiene bloques de informes
 The project has several harnesses: {}	Das Projekt hat mehrere Kabelbäume: {}	Le projet a plusieurs faisceaux : {}	El proyecto tiene varios mazos: {}
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Das Projekt liegt im Dateiformat {} vor, geschrieben von einer neueren Version von OpenECraft; diese Version ({}) öffnet Dateiformate bis {}. Aktualisieren Sie OpenECraft, um es zu öffnen.	Le projet est au format de fichier {}, écrit par une version plus récente d'OpenECraft ; cette version ({}) ouvre les formats de fichier jusqu'à {}. Mettez OpenECraft à jour pour l'ouvrir.	El proyecto está en el formato de archivo {}, escrito por una versión más reciente de OpenECraft; esta versión ({}) abre formatos de archivo hasta el {}. Actualice OpenECraft para abrirlo.
 The project is in the older file format {}: upgrade it first	Das Projekt liegt im älteren Dateiformat {} vor: konvertieren Sie es zuerst	Le projet est dans l'ancien format de fichier {} : convertissez-le d'abord	El proyecto está en el formato de archivo anterior {}: conviértalo primero

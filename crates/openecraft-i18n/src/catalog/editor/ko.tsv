@@ -2250,6 +2250,7 @@ Report a bug	버그 신고
 Report a bug…	버그 신고…
 Report block {}: {} pages generated	보고서 블록 {}: 페이지 {}개 생성됨
 Report blocks at {}: {} pages generated	{}의 보고서 블록: {}페이지 생성됨
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	{}의 보고서 블록: {}페이지 생성됨. {}은(는) 페이지를 유지했습니다. 보고서를 사용할 수 없습니다
 Report blocks start new pages for every value of this column	보고서 블록은 이 열의 각 값마다 새 페이지를 시작합니다
 Report blocks updated: {} pages	보고서 블록 업데이트됨: 페이지 {}개
 Report blocks…	보고서 블록…

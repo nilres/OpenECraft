@@ -2289,6 +2289,7 @@ Report a bug	Zgłoś błąd
 Report a bug…	Zgłoś błąd…
 Report block {}: {} pages generated	Blok raportu {}: wygenerowano strony: {}
 Report blocks at {}: {} pages generated	Bloki raportów na {}: wygenerowano stron: {}
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	Bloki raportów na {}: wygenerowano stron: {}; {} zachowały swoje strony, ich raport jest niedostępny
 Report blocks start new pages for every value of this column	Bloki raportów rozpoczynają nowe strony dla każdej wartości tej kolumny
 Report blocks updated: {} pages	Zaktualizowano bloki raportów: strony: {}
 Report blocks…	Bloki raportów…

@@ -2254,6 +2254,7 @@ Report a bug	报告错误
 Report a bug…	报告错误…
 Report block {}: {} pages generated	报表块 {}：已生成 {} 页
 Report blocks at {}: {} pages generated	{} 的报表块：已生成 {} 页
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	{} 的报表块：已生成 {} 页；{} 保留了其页面，其报表不可用
 Report blocks start new pages for every value of this column	报表块为此列的每个值开始新页
 Report blocks updated: {} pages	已更新报表块：{} 页
 Report blocks…	报表块…

@@ -771,7 +771,6 @@ No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
 No reference drawing {}	没有参考图纸 {}
 No region with id {}	没有 id 为 {} 的区域
-No report block at or below {}	{} 及其下层没有报表块
 No routed item {}	没有已布线的元素 {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No rule for {} and {}	没有 {} 和 {} 的规则
@@ -1319,7 +1318,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
-The project has no report blocks	项目中没有报表块
 The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The reference point of the plot has no latitude and longitude: give both	场地的参考点没有纬度和经度：请同时给出两者
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	包含某点或某符号的区域（最内层在前）以及那里有效的结构

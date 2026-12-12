@@ -779,7 +779,6 @@ No potential definition {}	Немає визначення потенціалу 
 No project function definition {}	Немає визначення функції проєкту {}
 No reference drawing {}	Немає опорного креслення {}
 No region with id {}	Немає області з id {}
-No report block at or below {}	Немає блоку звітів на рівні {} або нижче
 No routed item {}	Немає прокладеного елемента {}
 No routing path or reservation {}	Немає траси прокладання або резервування {}
 No rule for {} and {}	Немає правила для {} і {}
@@ -1332,7 +1331,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The program as Structured Text	Програма у вигляді структурованого тексту
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
-The project has no report blocks	У проєкті немає блоків звітів
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
 The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту
 The reference drawing {} has no layer {}	В опорного креслення {} немає шару {}

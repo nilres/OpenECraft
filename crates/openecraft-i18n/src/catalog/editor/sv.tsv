@@ -2288,6 +2288,7 @@ Report a bug	Rapportera ett fel
 Report a bug…	Rapportera ett fel…
 Report block {}: {} pages generated	Rapportblock {}: {} sidor genererade
 Report blocks at {}: {} pages generated	Rapportblock på {}: {} sidor genererade
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	Rapportblock på {}: {} sidor genererade; {} behöll sina sidor, deras rapport är inte tillgänglig
 Report blocks start new pages for every value of this column	Rapportblock börjar nya sidor för varje värde i den här kolumnen
 Report blocks updated: {} pages	Rapportblock uppdaterade: {} sidor
 Report blocks…	Rapportblock…

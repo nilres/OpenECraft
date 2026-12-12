@@ -779,7 +779,6 @@ No potential definition {}	Ingen potentialedefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referencetegning {}
 No region with id {}	Intet område med id {}
-No report block at or below {}	Ingen rapportblok på eller under {}
 No routed item {}	Intet ført element {}
 No routing path or reservation {}	Ingen føringsvej eller reservation {}
 No rule for {} and {}	Ingen regel for {} og {}
@@ -1332,7 +1331,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
-The project has no report blocks	Projektet har ingen rapportblokke
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Fletningsbasens projekt som JSON for en projektfil (intet: intet blev delt)
 The project of the other side, as the JSON of a project file	Den anden sides projekt som JSON for en projektfil
 The reference drawing {} has no layer {}	Referencetegningen {} har intet lag {}

@@ -1246,6 +1246,7 @@ No page or page item with id {}	Ingen sida och inget sidobjekt med ID {}
 No pin {} on plug {}	Inget stift {} i kontaktdonet {}
 No plugs	Inga kontakter
 No reference drawing {} on the page	Ingen referensritning {} på sidan
+No report block at or below {}	Inget rapportblock på eller under {}
 No room has luminaires or asks for light	Inget rum har armaturer eller kräver ljus
 No routed wire, cable or tube {}	Ingen dragen ledning, kabel eller rör {}
 No segment template named {}	Ingen segmentmall med namnet {}
@@ -2164,6 +2165,7 @@ The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
 The project has no panel layout	Projektet har ingen skåplayout
+The project has no report blocks	Projektet har inga rapportblock
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.
 The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
 The project name must not contain these characters: {}	Projektnamnet får inte innehålla dessa tecken: {}

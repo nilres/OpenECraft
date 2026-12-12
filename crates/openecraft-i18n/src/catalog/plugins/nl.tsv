@@ -779,7 +779,6 @@ No potential definition {}	Geen potentiaaldefinitie {}
 No project function definition {}	Geen projectfunctiedefinitie {}
 No reference drawing {}	Geen referentietekening {}
 No region with id {}	Geen gebied met id {}
-No report block at or below {}	Geen rapportblok op of onder {}
 No routed item {}	Geen gerouteerd element {}
 No routing path or reservation {}	Geen routeringspad of reservering {}
 No rule for {} and {}	Geen regel voor {} en {}
@@ -1332,7 +1331,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
-The project has no report blocks	Het project heeft geen rapportblokken
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Het project van de mergebasis, als de JSON van een projectbestand (geen: er werd niets gedeeld)
 The project of the other side, as the JSON of a project file	Het project van de andere kant, als de JSON van een projectbestand
 The reference drawing {} has no layer {}	De referentietekening {} heeft geen laag {}

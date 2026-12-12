@@ -264,7 +264,7 @@ Deletes a title block of the project; the pages, page templates, plot frames and
 Deletes a wire colour code of the project that no wire or potential uses	Odstraní kód barvy vodiče projektu, který nepoužívá žádný vodič ani potenciál
 Deletes a work area	Odstraní pracovní oblast
 Deletes symbols, wires, texts and shapes	Odstraní symboly, vodiče, texty a grafiku
-Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Odstraní bloky sestav na úrovni struktury a pod ní se stránkami, které vygenerovaly; pevné stránky z jiného projektu zůstanou
+Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Odstraní bloky výkazů na úrovni struktury a pod ní se stránkami, které vygenerovaly; pevné stránky z jiného projektu zůstanou
 Depth in mm	Hloubka v mm
 Device boxes	Boxy zařízení
 Device description id (empty: from the parts)	ID popisu zařízení (prázdné: z artiklů)
@@ -412,7 +412,7 @@ Generates a report as table	Vytvoří výkaz jako tabulku
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Vygeneruje program CNC plochy pro její stroj (ISO G-kód, Heidenhain, kód pro děrování nebo CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Vygeneruje vícepólové schéma zapojení (silové symboly, vodiče, cívky stykačů) pro jednopólové symboly stránky na nové stránce za ní
-Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Znovu vygeneruje stránky bloků sestav na úrovni struktury a pod ní; ostatní bloky a pevné stránky zůstanou beze změny
+Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Znovu vygeneruje stránky bloků výkazů na úrovni struktury a pod ní; ostatní bloky a pevné stránky zůstanou beze změny
 Generates the program of the busbar machine: cuts, punched holes and bends	Vygeneruje program stroje na zpracování přípojnic: řezy, děrované otvory a ohyby
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
@@ -616,7 +616,7 @@ Lists the properties of an object with their values and where they come from	Vyp
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Vypíše definice vlastností (vestavěné a uživatelem definované) s třídou objektu, skupinou, typem a jednotkou
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Vypíše referenční výkresy (DXF / DWG jiných profesí) stránek a hladin s jejich umístěním a vrstvami
 Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Vypíše oblasti stránky (nebo všech stránek) s jejich obrysem, tím, co dávají, a přístroji, které to přebírají
-Lists the report blocks as a tree by structure level (function, then location) with their pages; fixed pages output from another project are marked frozen	Vypíše bloky sestav jako strom podle úrovně struktury (funkce, potom umístění) s jejich stránkami; pevné stránky z jiného projektu jsou označeny jako zmrazené
+Lists the report blocks as a tree by structure level (function, then location) with their pages; fixed pages output from another project are marked frozen	Vypíše bloky výkazů jako strom podle úrovně struktury (funkce, potom umístění) s jejich stránkami; pevné stránky z jiného projektu jsou označeny jako zmrazené
 Lists the report blocks with their report, scheme, groups and generated pages	Vypíše bloky výkazů s jejich výkazem, schématem, skupinami a vytvořenými stránkami
 Lists the report schemes (named report forms) with their settings	Vypíše schémata výkazů (pojmenované formuláře výkazů) s jejich nastavením
 Lists the reports (built-in and of plugins): name for report and title	Vypíše výkazy (vestavěné a z pluginů): název pro report a titulek
@@ -779,7 +779,6 @@ No potential definition {}	Žádná definice potenciálu {}
 No project function definition {}	Žádná projektová definice funkce {}
 No reference drawing {}	Žádný referenční výkres {}
 No region with id {}	Žádná oblast s id {}
-No report block at or below {}	Žádný blok sestav na úrovni {} ani pod ní
 No routed item {}	Žádný vedený prvek {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
 No rule for {} and {}	Žádné pravidlo pro {} a {}
@@ -1332,7 +1331,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
-The project has no report blocks	Projekt nemá žádné bloky sestav
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
 The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu
 The reference drawing {} has no layer {}	Referenční výkres {} nemá vrstvu {}

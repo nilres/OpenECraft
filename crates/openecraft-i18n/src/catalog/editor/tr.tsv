@@ -2288,6 +2288,7 @@ Report a bug	Hata bildir
 Report a bug…	Hata bildir…
 Report block {}: {} pages generated	Rapor bloğu {}: {} sayfa oluşturuldu
 Report blocks at {}: {} pages generated	{} seviyesindeki rapor blokları: {} sayfa oluşturuldu
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	{} seviyesindeki rapor blokları: {} sayfa oluşturuldu; {} sayfalarını korudu, raporları kullanılamıyor
 Report blocks start new pages for every value of this column	Rapor blokları bu sütunun her değeri için yeni sayfa başlatır
 Report blocks updated: {} pages	Rapor blokları güncellendi: {} sayfa
 Report blocks…	Rapor blokları…

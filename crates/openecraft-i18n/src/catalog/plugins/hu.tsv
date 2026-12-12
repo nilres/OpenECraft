@@ -264,7 +264,7 @@ Deletes a title block of the project; the pages, page templates, plot frames and
 Deletes a wire colour code of the project that no wire or potential uses	Törli a projekt egy érszínkódját, amelyet egyetlen vezeték vagy potenciál sem használ
 Deletes a work area	Töröl egy munkaterületet
 Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegeket és alakzatokat töröl
-Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Törli a jelentésblokkokat egy struktúraszinten és alatta az általuk létrehozott oldalakkal együtt; a másik projektből származó rögzített oldalak megmaradnak
+Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Törli a kimutatásblokkokat egy struktúraszinten és alatta az általuk létrehozott oldalakkal együtt; a másik projektből származó rögzített oldalak megmaradnak
 Depth in mm	Mélység mm-ben
 Device boxes	Eszközdobozok
 Device description id (empty: from the parts)	Eszközleírás-azonosító (üres: az alkatrészekből)
@@ -412,7 +412,7 @@ Generates a report as table	Kimutatást készít táblázatként
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generálja a kapcsolási rajz azon erősáramú készülékeinek egyvonalas rajzát, amelyeknek még nincs, egy adott oldal utáni új áttekintő oldalon
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Generálja egy felület CNC-programját a gépe számára (ISO G-kód, Heidenhain, lyukasztókód vagy CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Generálja a többvonalas kapcsolási rajzot (erősáramú szimbólumok, vezetők, mágneskapcsoló-tekercsek) egy oldal egyvonalas szimbólumaihoz, egy utána következő új oldalon
-Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Újra létrehozza a jelentésblokkok oldalait egy struktúraszinten és alatta; a többi blokk és a rögzített oldalak változatlanok maradnak
+Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Újra létrehozza a kimutatásblokkok oldalait egy struktúraszinten és alatta; a többi blokk és a rögzített oldalak változatlanok maradnak
 Generates the program of the busbar machine: cuts, punched holes and bends	Generálja a sínmegmunkáló gép programját: vágások, lyukasztott furatok és hajlítások
 Give a device tag or a part number	Adjon meg készülékjelet vagy cikkszámot
 Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy épületet és egy szintet
@@ -616,7 +616,7 @@ Lists the properties of an object with their values and where they come from	Fel
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Felsorolja a tulajdonságdefiníciókat (beépített és felhasználó által definiált) objektumosztállyal, csoporttal, típussal és mértékegységgel
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Felsorolja az oldalak és a szintek referenciarajzait (más szakágak DXF / DWG fájljai) az elhelyezésükkel és rétegeikkel
 Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Felsorolja egy oldal (vagy az összes oldal) tartományait a körvonalukkal, azzal, amit adnak, és az azt kapó készülékekkel
-Lists the report blocks as a tree by structure level (function, then location) with their pages; fixed pages output from another project are marked frozen	Felsorolja a jelentésblokkokat struktúraszint szerinti faként (funkció, majd hely) az oldalaikkal; a másik projektből származó rögzített oldalak befagyasztottként vannak jelölve
+Lists the report blocks as a tree by structure level (function, then location) with their pages; fixed pages output from another project are marked frozen	Felsorolja a kimutatásblokkokat struktúraszint szerinti faként (funkció, majd hely) az oldalaikkal; a másik projektből származó rögzített oldalak befagyasztottként vannak jelölve
 Lists the report blocks with their report, scheme, groups and generated pages	Felsorolja a kimutatásblokkokat a kimutatásukkal, sémájukkal, csoportjaikkal és generált oldalaikkal
 Lists the report schemes (named report forms) with their settings	Felsorolja a kimutatássémákat (elnevezett kimutatás-űrlapok) a beállításaikkal
 Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
@@ -779,7 +779,6 @@ No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
 No reference drawing {}	Nincs {} referenciarajz
 No region with id {}	Nincs tartomány ezzel az azonosítóval: {}
-No report block at or below {}	Nincs jelentésblokk a(z) {} szinten vagy alatta
 No routed item {}	Nincs {} fektetett elem
 No routing path or reservation {}	Nincs {} fektetési út vagy foglalás
 No rule for {} and {}	Nincs szabály ehhez: {} és {}
@@ -1332,7 +1331,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The program as Structured Text	A program strukturált szövegként
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
-The project has no report blocks	A projektnek nincsenek jelentésblokkjai
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
 The project of the other side, as the JSON of a project file	A másik oldal projektje egy projektfájl JSON-jaként
 The reference drawing {} has no layer {}	A(z) {} referenciarajznak nincs {} rétege

@@ -8,7 +8,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::report_blocks::{self, BlockLevel, ReportBlock};
 use openecraft_core::structure::Aspect;
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct ReportBlocks;
@@ -82,7 +82,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are"),
         params: &[LEVEL_FUNCTION, LEVEL_LOCATION],
         run: |c, a| {
-            let level = block_level(c.project(), a)?;
+            let level = block_level(a);
             c.edit(|prj| update_report_level(prj, &level))
         },
     },
@@ -91,7 +91,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay"),
         params: &[LEVEL_FUNCTION, LEVEL_LOCATION],
         run: |c, a| {
-            let level = block_level(c.project(), a)?;
+            let level = block_level(a);
             c.edit(|prj| delete_report_level(prj, &level))
         },
     },
@@ -140,14 +140,9 @@ fn remove_report_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 const LEVEL_FUNCTION: crate::params::Param = optional("function", Kind::Str, tr_const!("Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any"));
 const LEVEL_LOCATION: crate::params::Param = optional("location", Kind::Str, tr_const!("Location (+) of the level, e.g. CAB1; empty: any"));
 
-/// The level the arguments name; one without any report block is refused.
-fn block_level(prj: &Project, a: &Args) -> Result<BlockLevel, String> {
-    let level = BlockLevel::new(a.str("function").unwrap_or_default(), a.str("location").unwrap_or_default());
-    if report_blocks::blocks_at(prj, &level).is_empty() {
-        let d = level.designation();
-        return Err(if d.is_empty() { tr("The project has no report blocks").to_string() } else { tr_fmt!("No report block at or below {}", d) });
-    }
-    Ok(level)
+/// The level the arguments name (an omitted aspect: any).
+fn block_level(a: &Args) -> BlockLevel {
+    BlockLevel::new(a.str("function").unwrap_or_default(), a.str("location").unwrap_or_default())
 }
 
 fn node_json(prj: &Project, node: &report_blocks::BlockNode) -> Value {
@@ -178,8 +173,7 @@ fn node_json(prj: &Project, node: &report_blocks::BlockNode) -> Value {
 }
 
 fn list_report_tree(prj: &Project, a: &Args) -> Result<Value, String> {
-    let level = BlockLevel::new(a.str("function").unwrap_or_default(), a.str("location").unwrap_or_default());
-    Ok(node_json(prj, &report_blocks::block_tree(prj, &level)))
+    Ok(node_json(prj, &report_blocks::block_tree(prj, &block_level(a))))
 }
 
 fn update_report_level(prj: &mut Project, level: &BlockLevel) -> Result<Value, String> {

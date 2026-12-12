@@ -140,3 +140,30 @@ fn deleting_a_level_keeps_fixed_pages_and_refuses_to_leave_no_page() {
     assert_eq!(prj.pages.iter().map(|p| p.id).collect::<Vec<_>>(), [3]);
     assert!(prj.report_blocks.is_empty());
 }
+
+#[test]
+fn stored_identifiers_with_signs_or_spaces_are_found() {
+    let b = ReportBlock { name: "B".into(), function: " =A1.P2".into(), location: "+CAB1 ".into(), ..Default::default() };
+    assert!(BlockLevel::new("A1", "").holds(&b) && BlockLevel::new("=A1.P2", "+CAB1").holds(&b));
+    let mut prj = Project::default();
+    prj.report_blocks.push(b);
+    let tree = block_tree(&prj, &BlockLevel::default());
+    assert_eq!(tree.children[0].level.designation(), "=A1");
+    assert_eq!(tree.children[0].children[0].children[0].level.designation(), "=A1.P2+CAB1");
+    assert_eq!(tree.subtree(), [0]);
+}
+
+#[test]
+fn a_node_shows_only_the_blocks_of_its_own_level_and_below() {
+    let mut prj = Project::default();
+    for (name, function, location) in [("P", "", "CAB1"), ("Q", "A1", "CAB1"), ("R", "A1.P2", "CAB1")] {
+        prj.report_blocks.push(ReportBlock { name: name.into(), function: function.into(), location: location.into(), ..Default::default() });
+    }
+    let tree = block_tree(&prj, &BlockLevel::default());
+    let by: Vec<(String, Vec<usize>)> = flatten_nodes(&tree).into_iter().map(|n| (n.level.designation(), n.subtree())).collect();
+    assert_eq!(by, [("".into(), vec![2, 1, 0]), ("=A1".into(), vec![2, 1]), ("=A1.P2".into(), vec![2]), ("=A1.P2+CAB1".into(), vec![2]), ("=A1+CAB1".into(), vec![1]), ("+CAB1".into(), vec![0])]);
+}
+
+fn flatten_nodes(node: &BlockNode) -> Vec<&BlockNode> {
+    std::iter::once(node).chain(node.children.iter().flat_map(flatten_nodes)).collect()
+}

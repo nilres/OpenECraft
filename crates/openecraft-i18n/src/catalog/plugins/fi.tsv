@@ -779,7 +779,6 @@ No potential definition {}	Ei potentiaalin määritystä {}
 No project function definition {}	Projektin toimintomäärittelyä {} ei ole
 No reference drawing {}	Ei viitepiirustusta {}
 No region with id {}	Ei aluetta tunnuksella {}
-No report block at or below {}	Ei raporttilohkoa tasolla {} tai sen alapuolella
 No routed item {}	Ei reititettyä kohdetta {}
 No routing path or reservation {}	Ei reitityspolkua tai varausta {}
 No rule for {} and {}	Ei sääntöä luokille {} ja {}
@@ -1332,7 +1331,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentiaali jatkuu napojen läpi (1 ja 2, 3 ja 4, N ja N'): niiden jälkeiset johdot saavat sen värin ja poikkipinta-alan; ilman arvoa kuten toimintomallissa
 The program as Structured Text	Ohjelma rakenteisena tekstinä
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektilla ei ole kirjaintunnuksia: valitse skeema tai aseta luokkien tunnukset
-The project has no report blocks	Projektissa ei ole raporttilohkoja
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Yhdistämiskannan projekti projektitiedoston JSON-muodossa (ei mitään: mitään ei jaettu)
 The project of the other side, as the JSON of a project file	Toisen puolen projekti projektitiedoston JSON-muodossa
 The reference drawing {} has no layer {}	Viitepiirustuksella {} ei ole tasoa {}

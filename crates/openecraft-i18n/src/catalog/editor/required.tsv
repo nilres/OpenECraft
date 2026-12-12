@@ -2805,6 +2805,7 @@ Report a bug	Fehler melden	Signaler un bogue	Informar de un error
 Report a bug…	Fehler melden…	Signaler un bogue…	Informar de un error…
 Report block {}: {} pages generated	Auswertungsblock {}: {} Seiten erzeugt	Bloc de rapports {} : {} pages générées	Bloque de informes {}: {} páginas generadas
 Report blocks at {}: {} pages generated	Auswertungsblöcke auf {}: {} Seiten erzeugt	Blocs de rapports de {} : {} pages générées	Bloques de informes en {}: {} páginas generadas
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	Auswertungsblöcke auf {}: {} Seiten erzeugt; {} behalten ihre Seiten, ihre Auswertung ist nicht verfügbar	Blocs de rapports de {} : {} pages générées ; {} gardent leurs pages, leur rapport n'est pas disponible	Bloques de informes en {}: {} páginas generadas; {} conservan sus páginas, su informe no está disponible
 Report blocks start new pages for every value of this column	Auswertungsblöcke beginnen für jeden Wert dieser Spalte neue Seiten	Les blocs de rapports commencent de nouvelles pages pour chaque valeur de cette colonne	Los bloques de informes empiezan páginas nuevas para cada valor de esta columna
 Report blocks updated: {} pages	Auswertungsblöcke aktualisiert: {} Seiten	Blocs de rapports mis à jour : {} pages	Bloques de informes actualizados: {} páginas
 Report blocks…	Auswertungsblöcke…	Blocs de rapports…	Bloques de informes…

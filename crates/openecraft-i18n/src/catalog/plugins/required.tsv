@@ -1180,7 +1180,6 @@ No potential definition {}	Keine Potenzialdefinition {}	Aucune définition de po
 No project function definition {}	Keine Projekt-Funktionsdefinition {}	Aucune définition de fonction de projet {}	No hay definición de función de proyecto {}
 No reference drawing {}	Keine Referenzzeichnung {}	Aucun dessin de référence {}	Ningún dibujo de referencia {}
 No region with id {}	Keine Region mit der Id {}	Aucune région avec l'id {}	Ninguna región con el id {}
-No report block at or below {}	Kein Auswertungsblock auf oder unter {}	Aucun bloc de rapports à ou sous {}	Ningún bloque de informes en o bajo {}
 No roof {} in {}	Kein Dach {} in {}	Pas de toit {} dans {}	No hay cubierta {} en {}
 No room named {} on the level of the page	Kein Raum namens {} auf der Ebene der Seite	Aucune pièce nommée {} au niveau de la page	Ninguna sala llamada {} en el nivel de la página
 No routed item {}	Kein verlegtes Element {}	Aucun élément routé {}	Ningún elemento tendido {}
@@ -1975,7 +1974,6 @@ The profiles as JSON text	Die Profile als JSON-Text	Les profils en texte JSON	Lo
 The program as Structured Text	Das Programm als Strukturierter Text	Le programme en texte structuré	El programa como texto estructurado
 The project has no country: set it with {}	Das Projekt hat kein Land: mit {} festlegen	Le projet n'a pas de pays : définissez-le avec {}	El proyecto no tiene país: establézcalo con {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Das Projekt hat keine Kennbuchstaben: ein Schema wählen oder die Kennbuchstaben der Klassen festlegen	Le projet n'a pas de codes lettres : choisissez un schéma ou définissez les codes des classes	El proyecto no tiene códigos de letras: elija un esquema o defina los códigos de las clases
-The project has no report blocks	Das Projekt hat keine Auswertungsblöcke	Le projet n'a aucun bloc de rapports	El proyecto no tiene bloques de informes
 The project has no unresolved EPLAN symbols: give the symbols to read, or refresh to read its definitions again	Das Projekt hat keine nicht aufgelösten EPLAN-Symbole: Geben Sie die zu lesenden Symbole an oder refresh, um seine Definitionen erneut zu lesen	Le projet n'a aucun symbole EPLAN non résolu : indiquez les symboles à lire, ou refresh pour relire ses définitions	El proyecto no tiene símbolos de EPLAN sin resolver: indique los símbolos que se leerán, o refresh para volver a leer sus definiciones
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Das Projekt der Merge-Basis, als JSON einer Projektdatei (keines: nichts war gemeinsam)	Le projet de la base de fusion, en JSON d'un fichier de projet (aucun : rien n'était partagé)	El proyecto de la base de la fusión, como JSON de un archivo de proyecto (ninguno: nada era compartido)
 The project of the other side, as the JSON of a project file	Das Projekt der anderen Seite, als JSON einer Projektdatei	Le projet de l'autre côté, en JSON d'un fichier de projet	El proyecto del otro lado, como JSON de un archivo de proyecto

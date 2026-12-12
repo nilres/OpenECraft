@@ -771,7 +771,6 @@ No potential definition {}	電位定義 {} はありません
 No project function definition {}	プロジェクト機能定義 {} がありません
 No reference drawing {}	参照図面 {} はありません
 No region with id {}	id {} の領域はありません
-No report block at or below {}	{} 以下にレポートブロックがありません
 No routed item {}	配線済みのアイテム {} はありません
 No routing path or reservation {}	配線経路または予約領域 {} はありません
 No rule for {} and {}	{} と {} のルールがありません
@@ -1319,7 +1318,6 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	電位は極を通過します（1 から 2、3 から 4、N から N'）：その後の電線は色と断面積を引き継ぎます。指定しない場合は機能テンプレートに従います
 The program as Structured Text	ストラクチャードテキストのプログラム
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
-The project has no report blocks	プロジェクトにレポートブロックがありません
 The reference drawing {} has no layer {}	参照図面 {} にレイヤー {} はありません
 The reference point of the plot has no latitude and longitude: give both	敷地の基準点に緯度と経度がありません: 両方を指定してください
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	点またはシンボルを含む領域 (内側から順) と、そこで有効な構造

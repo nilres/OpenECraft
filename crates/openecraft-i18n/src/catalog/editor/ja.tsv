@@ -2253,6 +2253,7 @@ Report a bug	不具合を報告
 Report a bug…	不具合を報告…
 Report block {}: {} pages generated	レポートブロック {}: {} ページを生成しました
 Report blocks at {}: {} pages generated	{} のレポートブロック: {} ページを生成しました
+Report blocks at {}: {} pages generated; {} kept their pages, their report is not available	{} のレポートブロック: {} ページを生成しました。{} はページをそのまま残しました。レポートを使用できません
 Report blocks start new pages for every value of this column	レポートブロックは、この列の値ごとに新しいページを開始します
 Report blocks updated: {} pages	レポートブロックを更新しました: {} ページ
 Report blocks…	レポートブロック…

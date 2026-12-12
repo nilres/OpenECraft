@@ -873,8 +873,9 @@ pub fn output_to_file(src: &Project, an: &Analysis, pages: &[usize], target: &st
 }
 
 /// A structure level of the report blocks: a function (`=`) and a location (`+`)
-/// identifier, the aspects a block gives its pages; an empty one: any. Both empty: the
-/// whole project.
+/// identifier, the aspects a block gives its pages; an empty one: any (a node of
+/// [`block_tree`] acts on the blocks it shows instead, [`BlockNode::subtree`]). Both empty:
+/// the whole project.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct BlockLevel {
     pub function: String,
@@ -884,7 +885,7 @@ pub struct BlockLevel {
 impl BlockLevel {
     /// The level of `function` and `location`, with or without their signs (`=A1`, `+CAB1`).
     pub fn new(function: &str, location: &str) -> BlockLevel {
-        BlockLevel { function: function.trim().trim_start_matches('=').to_string(), location: location.trim().trim_start_matches('+').to_string() }
+        BlockLevel { function: stored(function, '=').to_string(), location: stored(location, '+').to_string() }
     }
 
     /// Whether the block `b` lies at this level or below it (`=A1.P2` lies below `=A1`, `=A10` does not).
@@ -894,6 +895,7 @@ impl BlockLevel {
 
     fn holds_ids(&self, function: &str, location: &str) -> bool {
         use crate::model::structure_levels::at_or_below;
+        let (function, location) = (stored(function, '='), stored(location, '+'));
         (self.function.is_empty() || at_or_below(Aspect::Function, function, &self.function)) && (self.location.is_empty() || at_or_below(Aspect::Location, location, &self.location))
     }
 
@@ -901,6 +903,11 @@ impl BlockLevel {
     pub fn designation(&self) -> String {
         crate::model::structure::Dt { function: self.function.clone(), location: self.location.clone(), ..Default::default() }.structure()
     }
+}
+
+/// An identifier as a block or page may hold it, without spaces and its sign (` =A1` is `A1`).
+fn stored(id: &str, sign: char) -> &str {
+    id.trim().trim_start_matches(sign).trim()
 }
 
 /// The report blocks at and below `level` (indices).
@@ -917,30 +924,52 @@ pub struct Generated {
     pub skipped: Vec<String>,
 }
 
+/// The names of the report blocks at and below `level`; a level without any is refused.
+fn names_at(prj: &Project, level: &BlockLevel) -> Result<Vec<String>, String> {
+    let names: Vec<String> = blocks_at(prj, level).into_iter().map(|i| prj.report_blocks[i].name.clone()).collect();
+    if names.is_empty() {
+        let d = level.designation();
+        return Err(if d.is_empty() { tr("The project has no report blocks").to_string() } else { tr_fmt!("No report block at or below {}", d) });
+    }
+    Ok(names)
+}
+
 /// Generates the pages of the report blocks at and below `level` again ([`generate`]); the
-/// other blocks and the fixed pages output from another project stay as they are.
+/// other blocks and the fixed pages output from another project stay as they are. A level
+/// without blocks is refused.
 pub fn generate_at(prj: &mut Project, an: &Analysis, level: &BlockLevel) -> Result<Generated, String> {
-    let at = blocks_at(prj, level);
-    tables_first(prj, an, |b| level.holds(b));
+    let names = names_at(prj, level)?;
+    generate_blocks(prj, an, &names)
+}
+
+/// Generates the pages of the report blocks named `names` again (as [`generate_at`]).
+pub fn generate_blocks(prj: &mut Project, an: &Analysis, names: &[String]) -> Result<Generated, String> {
+    tables_first(prj, an, |b| names.contains(&b.name));
     let mut out = Generated::default();
-    for i in at {
-        let name = prj.report_blocks[i].name.clone();
+    for name in names {
+        let Some(i) = prj.report_blocks.iter().position(|b| &b.name == name) else { continue };
         if an.report(prj, prj.report_blocks[i].kind).is_none() {
-            out.skipped.push(name);
+            out.skipped.push(name.clone());
             continue;
         }
         let n = generate(prj, an, i)?;
-        out.blocks.push((name, n));
+        out.blocks.push((name.clone(), n));
     }
     Ok(out)
 }
 
 /// Deletes the report blocks at and below `level` with the pages they generated; fixed
-/// pages output from another project stay. Fails, changing nothing, for a locked or
-/// protected page and when no page would be left. Returns the names of the blocks and of
-/// the pages deleted.
+/// pages output from another project stay. Fails, changing nothing, for a level without
+/// blocks, a locked or protected page and when no page would be left. Returns the names
+/// of the blocks and of the pages deleted.
 pub fn delete_at(prj: &mut Project, level: &BlockLevel) -> Result<(Vec<String>, Vec<String>), String> {
-    let names: Vec<String> = blocks_at(prj, level).into_iter().map(|i| prj.report_blocks[i].name.clone()).collect();
+    let names = names_at(prj, level)?;
+    delete_blocks(prj, &names)
+}
+
+/// Deletes the report blocks named `names` with the pages they generated (as [`delete_at`]).
+pub fn delete_blocks(prj: &mut Project, names: &[String]) -> Result<(Vec<String>, Vec<String>), String> {
+    let names: Vec<String> = names.iter().filter(|n| prj.report_blocks.iter().any(|b| &b.name == *n)).cloned().collect();
     let mine = |p: &Page| p.report.as_ref().is_some_and(|r| r.frozen.is_none() && !r.block.is_empty() && names.contains(&r.block));
     if !prj.pages.is_empty() && prj.pages.iter().all(mine) {
         return Err(tr("The last page cannot be deleted").into());
@@ -964,6 +993,13 @@ pub struct BlockNode {
     pub children: Vec<BlockNode>,
 }
 
+impl BlockNode {
+    /// The blocks the node shows: its own and those of the levels below it (indices).
+    pub fn subtree(&self) -> Vec<usize> {
+        self.blocks.iter().copied().chain(self.children.iter().flat_map(BlockNode::subtree)).collect()
+    }
+}
+
 /// The levels from the top down to `id` (`A1`, `A1.P2`).
 fn level_chain(aspect: Aspect, id: &str) -> Vec<String> {
     let mut out = vec![id.to_string()];
@@ -978,6 +1014,7 @@ fn level_chain(aspect: Aspect, id: &str) -> Vec<String> {
 
 /// The node of the level `function` / `location` below `root`, made with the levels above it when missing.
 fn node_mut<'a>(root: &'a mut BlockNode, function: &str, location: &str) -> &'a mut BlockNode {
+    let (function, location) = (stored(function, '='), stored(location, '+'));
     let mut steps = Vec::new();
     if !function.is_empty() {
         steps.extend(level_chain(Aspect::Function, function).into_iter().map(|f| BlockLevel { function: f, location: String::new() }));

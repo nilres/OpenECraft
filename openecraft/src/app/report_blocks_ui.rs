@@ -21,7 +21,7 @@ impl App {
     }
 
     /// Generates the pages of the report blocks at and below `level` from the analysis of the project as it is now.
-    pub(super) fn generate_report_level(&mut self, level: &report_blocks::BlockLevel) -> Result<String, String> {
+    pub(super) fn generate_report_level(&mut self, level: &LevelBlocks) -> Result<String, String> {
         if self.session.has_open_ops() {
             self.session.commit(true);
         }
@@ -30,7 +30,7 @@ impl App {
         let result = generate_level(&mut self.session, &analysis, level);
         self.session.analysis = analysis;
         self.session.page = self.session.page.min(self.session.prj.pages.len() - 1);
-        result.map(|done| tr_fmt!("Report blocks at {}: {} pages generated", level.designation(), done.blocks.iter().map(|(_, n)| n).sum::<usize>()))
+        result.map(|done| level_notice(&level.designation, &done))
     }
 
     pub(super) fn generate_report_blocks(&mut self, ctx: &egui::Context) {
