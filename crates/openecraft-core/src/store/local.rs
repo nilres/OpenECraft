@@ -10,7 +10,8 @@
 //!
 //! A request is one line of JSON with the key of the host, its answer one line back.
 //! The listener only passes the requests on ([`Host::poll`]): the program that owns the
-//! project answers them on its own thread, so a request waits while the program is busy.
+//! project answers them on its own thread, so a request waits while the program is busy; one
+//! the program does not take in time ([`Reply::take`]) is withdrawn and never done.
 //! Not in the browser: it has no sockets (its tabs meet through a channel of the browser).
 
 use super::{journal, replay};
@@ -22,8 +23,8 @@ use serde::{Deserialize, Serialize};
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{self, Receiver, Sender};
+use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
+use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::sync::Arc;
 use std::thread::JoinHandle;
 use std::time::Duration;
@@ -39,9 +40,12 @@ pub const VERSION: u32 = 1;
 
 /// How long a client waits for the host to connect.
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(2);
-/// How long a client waits for an answer: the host answers on its own thread, after a
-/// fold of its journal, and may be busy.
+/// How long a request waits for the host to take it ([`Reply::take`]): the host answers on
+/// its own thread and may be busy. Not taken by then, it is withdrawn and never done.
 const ANSWER_TIMEOUT: Duration = Duration::from_secs(60);
+/// How long a client waits for an answer: a request the host took is answered after its
+/// work (a fold of its journal), however long the wait for it was.
+const CLIENT_TIMEOUT: Duration = Duration::from_secs(600);
 /// The longest request (a transaction that sets whole fields).
 const MAX_REQUEST: u64 = 512 << 20;
 
@@ -105,11 +109,33 @@ impl Incoming {
 }
 
 /// Where the answer to a request goes; dropped without one, the client hears that the host does not answer.
-pub struct Reply(Sender<Answer>);
+pub struct Reply {
+    tx: Sender<Answer>,
+    state: Arc<AtomicU8>,
+}
+
+/// The states of a request: waiting for the host, taken by it, withdrawn by the listener.
+const WAITING: u8 = 0;
+const TAKEN: u8 = 1;
+const WITHDRAWN: u8 = 2;
 
 impl Reply {
+    /// Takes the request before it is done; false when it waited too long and was withdrawn
+    /// (the client heard that the host does not answer): it must not be done then.
+    pub fn take(&self) -> bool {
+        match self.state.compare_exchange(WAITING, TAKEN, Ordering::SeqCst, Ordering::SeqCst) {
+            Ok(_) => true,
+            Err(state) => state == TAKEN,
+        }
+    }
+
+    /// Whether the request was withdrawn ([`Reply::take`]).
+    pub fn withdrawn(&self) -> bool {
+        self.state.load(Ordering::SeqCst) == WITHDRAWN
+    }
+
     pub fn answer(self, answer: Answer) {
-        _ = self.0.send(answer);
+        _ = self.tx.send(answer);
     }
 }
 
@@ -129,6 +155,11 @@ impl Host {
     /// Hosts the project folder `project_dir` for the journal of `client` and `session`;
     /// none when another program hosts it (holds [`LOCK_FILE`]). `wake` is called for every request.
     pub fn start(fs: Fs, project_dir: &Path, client: u16, session: &str, app: &str, wake: Wake) -> io::Result<Option<Host>> {
+        Host::start_waiting(fs, project_dir, client, session, app, wake, ANSWER_TIMEOUT)
+    }
+
+    /// [`Host::start`] where a request not taken within `wait` is withdrawn.
+    fn start_waiting(fs: Fs, project_dir: &Path, client: u16, session: &str, app: &str, wake: Wake, wait: Duration) -> io::Result<Option<Host>> {
         if !fs.stat(project_dir)?.is_dir {
             return Err(io::Error::new(io::ErrorKind::NotADirectory, project_dir.display().to_string()));
         }
@@ -144,7 +175,7 @@ impl Host {
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
-        let thread = std::thread::Builder::new().name("local-host".into()).spawn(move || listen(&listener, &key, &tx, &wake, &stopped))?;
+        let thread = std::thread::Builder::new().name("local-host".into()).spawn(move || listen(&listener, &key, &tx, &wake, &stopped, wait))?;
         Ok(Some(Host { incoming, port, stop, thread: Some(thread), fs, file, lock: Some(lock) }))
     }
 
@@ -172,19 +203,19 @@ impl Drop for Host {
 }
 
 /// The listener: one thread per connection, each passing its requests on.
-fn listen(listener: &TcpListener, key: &str, tx: &Sender<Incoming>, wake: &Wake, stop: &AtomicBool) {
+fn listen(listener: &TcpListener, key: &str, tx: &Sender<Incoming>, wake: &Wake, stop: &AtomicBool, wait: Duration) {
     for stream in listener.incoming() {
         if stop.load(Ordering::SeqCst) {
             return;
         }
         let Ok(stream) = stream else { continue };
         let (key, tx, wake) = (key.to_string(), tx.clone(), Arc::clone(wake));
-        _ = std::thread::Builder::new().name("local-client".into()).spawn(move || serve(stream, &key, &tx, &wake));
+        _ = std::thread::Builder::new().name("local-client".into()).spawn(move || serve(stream, &key, &tx, &wake, wait));
     }
 }
 
 /// Answers the requests of one connection, a line each, until it closes.
-fn serve(stream: TcpStream, key: &str, tx: &Sender<Incoming>, wake: &Wake) {
+fn serve(stream: TcpStream, key: &str, tx: &Sender<Incoming>, wake: &Wake, wait: Duration) {
     let Ok(mut out) = stream.try_clone() else { return };
     let mut lines = BufReader::new(stream.take(MAX_REQUEST));
     loop {
@@ -198,14 +229,22 @@ fn serve(stream: TcpStream, key: &str, tx: &Sender<Incoming>, wake: &Wake) {
             Ok(e) if e.v > VERSION => Answer::Refused(tr_fmt!("The request is of version {}, newer than this program reads ({})", e.v, VERSION)),
             Ok(e) => {
                 let (reply, answered) = mpsc::channel();
-                if tx.send(Incoming { request: e.request, reply: Reply(reply) }).is_err() {
+                let state = Arc::new(AtomicU8::new(WAITING));
+                if tx.send(Incoming { request: e.request, reply: Reply { tx: reply, state: Arc::clone(&state) } }).is_err() {
                     return;
                 }
                 wake();
-                match answered.recv_timeout(ANSWER_TIMEOUT) {
+                match answered.recv_timeout(wait) {
                     Ok(answer) => answer,
+                    // Not taken in time: withdrawn, so that the host never does what the client heard it did not.
+                    Err(RecvTimeoutError::Timeout) if state.compare_exchange(WAITING, WITHDRAWN, Ordering::SeqCst, Ordering::SeqCst).is_ok() => return,
+                    // Taken: answered after its work.
+                    Err(RecvTimeoutError::Timeout) => match answered.recv() {
+                        Ok(answer) => answer,
+                        Err(_) => return,
+                    },
                     // The host went without an answer.
-                    Err(_) => return,
+                    Err(RecvTimeoutError::Disconnected) => return,
                 }
             }
             Err(e) => Answer::Refused(e.to_string()),
@@ -270,7 +309,7 @@ impl Client {
     fn ask(&self, request: Request) -> Result<Answer, Failed> {
         let no_answer = |e: io::Error| Failed::Unanswered(tr_fmt!("The program that has the project open does not answer ({}): {}", self.host.app, io_error(&e)));
         let mut stream = TcpStream::connect_timeout(&SocketAddr::from((Ipv4Addr::LOCALHOST, self.host.port)), CONNECT_TIMEOUT).map_err(no_answer)?;
-        stream.set_read_timeout(Some(ANSWER_TIMEOUT)).map_err(no_answer)?;
+        stream.set_read_timeout(Some(CLIENT_TIMEOUT)).map_err(no_answer)?;
         let mut bytes = serde_json::to_vec(&Envelope { v: VERSION, key: self.host.key.clone(), request }).map_err(|e| Failed::Refused(e.to_string()))?;
         bytes.push(b'\n');
         stream.write_all(&bytes).and_then(|()| stream.flush()).map_err(no_answer)?;
@@ -286,7 +325,8 @@ impl Client {
 /// Why a request of a [`Client`] failed, in the language of the moment.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Failed {
-    /// The host did not answer: it may not have done it.
+    /// The host did not answer: it did not take the request in time (withdrawn, not done), or it
+    /// cannot be reached; only when it took the request and went before the answer may it have done it.
     Unanswered(String),
     /// The host answered that it did not do it.
     Refused(String),

@@ -597,3 +597,68 @@ fn a_run_writes_nothing_while_the_editor_that_has_the_folder_open_does_not_answe
     stop.store(true, std::sync::atomic::Ordering::SeqCst);
     drop(dropping.join().unwrap());
 }
+
+#[test]
+fn a_run_that_joined_an_editor_joins_the_one_that_opens_the_folder_again_and_writes_alone_once_none_has_it() {
+    use std::sync::mpsc::channel;
+    let dir = temp_dir("session-rejoin");
+    let file = demo_folder(&dir);
+    let open_editor = || {
+        let mut editor = openecraft_session::session::Session::new(Project::default(), None);
+        editor.replace(ProjectFolder::open(&file).unwrap().load().unwrap().project, Some(file.display().to_string()), None);
+        assert!(editor.is_host());
+        editor
+    };
+    // Serves the editor until the run says it is done.
+    let serve = |editor: &mut openecraft_session::session::Session, heard: &std::sync::mpsc::Receiver<()>| {
+        while heard.try_recv().is_err() {
+            editor.serve_clients(true);
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+    };
+    let mut editor = open_editor();
+    let (said, heard) = channel::<()>();
+    let (go, wait) = channel::<()>();
+    let manifest = file.clone();
+    let run = std::thread::spawn(move || {
+        let mut s = session();
+        s.open(manifest.to_str().unwrap()).unwrap();
+        rename_in_run(&mut s, "To the editor").unwrap();
+        said.send(()).unwrap();
+        // The editor closed and opened the folder again (another port and key): the run joins it.
+        wait.recv().unwrap();
+        rename_in_run(&mut s, "To the editor again").unwrap();
+        assert!(!s.unsaved());
+        said.send(()).unwrap();
+        // The editor closed: the run writes the folder alone.
+        wait.recv().unwrap();
+        rename_in_run(&mut s, "Alone").unwrap();
+        assert!(!s.unsaved());
+        said.send(()).unwrap();
+    });
+    serve(&mut editor, &heard);
+    assert_eq!(editor.prj.info.name, "To the editor");
+    drop(editor);
+    let mut editor = open_editor();
+    go.send(()).unwrap();
+    serve(&mut editor, &heard);
+    assert_eq!(editor.prj.info.name, "To the editor again", "the step went to the editor that opened the folder again");
+    drop(editor);
+    go.send(()).unwrap();
+    heard.recv().unwrap();
+    run.join().unwrap();
+    assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.info.name, "Alone", "written by the run");
+    // Every step once in the history of the folder: the run kept only the one it wrote alone.
+    let plant = dir.join("plant");
+    let segments = journal::segments(&openecraft_core::fsys::Native, &plant).unwrap();
+    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, &plant);
+    let from_run: Vec<String> = segments
+        .segments
+        .iter()
+        .flat_map(|s| &s.lines)
+        .chain(history.iter().flat_map(|s| &s.lines))
+        .filter(|l| l.front_end == openecraft_core::engine::Origin::Cli)
+        .map(|l| l.command.clone())
+        .collect();
+    assert_eq!(from_run, ["rename", "rename", "rename"], "each step once");
+}

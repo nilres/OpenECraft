@@ -320,6 +320,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   journal. Quand l'éditeur refuse une étape (il a modifié la même valeur entre-temps), la
   commande échoue et l'exécution relit le projet depuis l'éditeur. Quand l'éditeur ne
   répond pas, l'exécution lit les fichiers tels qu'ils sont et n'écrit rien.
+  Quand l'éditeur se ferme, l'exécution écrit ensuite seule les fichiers ; quand il rouvre
+  le dossier, l'exécution le rejoint.
   `fold_journal` sert au hook pre-commit de git : il demande à l'éditeur d'écrire son
   journal dans les fichiers et échoue tant que des modifications du journal ne sont pas
   dans les fichiers, de sorte que le commit est refusé ; un hook d'une ligne l'appelle :

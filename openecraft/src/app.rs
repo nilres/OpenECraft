@@ -1247,16 +1247,8 @@ impl App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
-        // Another program on this computer that joined the project folder (a command line run, an agent).
-        if !self.session.has_wake() {
-            let ctx = ctx.clone();
-            self.session.set_wake(std::sync::Arc::new(move || ctx.request_repaint()));
-        }
-        if self.session.serve_clients(can_commit) {
-            self.editor.cancel();
-            self.session.refresh_analysis(&self.plugins);
-            ctx.request_repaint();
-        }
+        // Requests that waited for the end of an edit; also from `logic`.
+        self.serve_other_programs(ctx);
         // In the background the system may end the app without notice: the journal is flushed and folded.
         self.session.window_focused(ctx.input(|i| i.focused));
         // The journal's transactions are folded into the project folder when it is time.
@@ -1758,6 +1750,7 @@ impl eframe::App for App {
     /// Runs also while the main window is minimized, `ui` does not.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.main_window.watch(ctx);
+        self.serve_other_programs(ctx);
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {

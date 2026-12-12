@@ -322,7 +322,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   aufnimmt und in sein Journal schreibt, sodass der Ordner ein Journal hat. Lehnt der
   Editor einen Schritt ab (er hat denselben Wert inzwischen geändert), schlägt der Befehl
   fehl und der Lauf liest das Projekt erneut vom Editor. Antwortet der Editor nicht, liest
-  der Lauf die Dateien, wie sie sind, und schreibt nichts. `fold_journal` ist für den
+  der Lauf die Dateien, wie sie sind, und schreibt nichts. Schließt der Editor, schreibt der Lauf die Dateien von da an allein;
+  öffnet er den Ordner erneut, tritt der Lauf ihm wieder bei. `fold_journal` ist für den
   Pre-commit-Hook von git: Es bittet den Editor, sein Journal in die Dateien zu schreiben,
   und schlägt fehl, solange Änderungen des Journals nicht in den Dateien sind, sodass der
   Commit abgelehnt wird; ein Hook aus einer Zeile ruft es auf:

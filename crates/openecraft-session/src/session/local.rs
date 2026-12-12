@@ -38,6 +38,11 @@ impl Session {
         self.wake.lock().is_ok_and(|w| w.is_some())
     }
 
+    /// Whether requests of other programs wait for the end of an edit ([`Session::serve_clients`]).
+    pub fn has_requests(&self) -> bool {
+        !self.requests.is_empty()
+    }
+
     /// Whether this session hosts its folder for other programs on this computer.
     pub fn is_host(&self) -> bool {
         self.host.is_some()
@@ -46,16 +51,23 @@ impl Session {
     /// Answers the requests of the other programs that joined this session's folder: a fold
     /// now, or a transaction applied as a step of the history (coming from the program's
     /// origin) and written to the journal before the answer. While an edit is open
-    /// (`can_commit` false, or ops of a gesture) they wait. Returns whether the project changed.
+    /// (`can_commit` false, or ops of a gesture) they wait; one that waits too long is
+    /// withdrawn and not done. Returns whether the project changed.
     pub fn serve_clients(&mut self, can_commit: bool) -> bool {
         if let Some(host) = &self.host {
             self.requests.extend(host.poll());
         }
+        // The other program heard that a withdrawn request is not done.
+        self.requests.retain(|r| !r.reply.withdrawn());
         if self.requests.is_empty() || !can_commit || self.has_open_ops() {
             return false;
         }
-        let mut changed = false;
+        // The edits of this program before them are a step of their own.
+        let mut changed = self.commit(true);
         for local::Incoming { request, reply } in std::mem::take(&mut self.requests) {
+            if !reply.take() {
+                continue;
+            }
             let answer = match request {
                 local::Request::Fold => self.fold_for_client(),
                 local::Request::Apply(txn) => self.apply_for_client(txn),

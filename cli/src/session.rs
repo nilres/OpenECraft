@@ -395,10 +395,14 @@ impl Session {
             // The folder the host writes: the host takes the steps.
             if path.is_none_or(|p| same_file(Path::new(p), &own)) {
                 self.forward()?;
-                return Ok(own);
+                // Unless the host went: the run writes the folder alone then.
+                if self.host.is_some() {
+                    return Ok(own);
+                }
+            } else {
+                // Saved elsewhere: the run works on that project alone from now on.
+                self.host = None;
             }
-            // Saved elsewhere: the run works on that project alone from now on.
-            self.host = None;
         }
         // Devices placed in any way get their hidden id in the file: on a copy, which becomes the project once it is
         // written. A project whose devices all have their ids is written as it is.
@@ -502,7 +506,10 @@ impl Session {
             if let Err(e) = self.forward() {
                 self.refused = Some(e);
             }
-            return;
+            // Unless the host went: the run writes the folder alone then.
+            if self.host.is_some() {
+                return;
+            }
         }
         let (Some(path), Some(prj), Some(saved)) = (self.path.as_ref().filter(|p| layout::is_manifest(p) && p.is_file()), &self.project, &self.saved) else { return };
         if prj == saved {
@@ -584,13 +591,34 @@ impl Session {
         };
         // Not answered: nothing taken, tried again with the next write. Refused: the host has the steps before it, and its own changes.
         let (e, path) = match (e, self.path.clone()) {
-            (local::Failed::Unanswered(why), _) if sent == after => return Err(why),
+            (local::Failed::Unanswered(why), _) if sent == after => return self.rejoin(why),
             (e, None) => return Err(e.to_string()),
             (e, Some(path)) => (e.to_string(), path),
         };
         match self.open(&path.to_string_lossy()) {
             Ok(_) => Err(tr_fmt!("{}: the project was read again from the program that has it open", e)),
             Err(again) => Err(format!("{e}\n{again}")),
+        }
+    }
+
+    /// The host took none of the steps (`why`): a host that went (the editor closed) leaves the
+    /// folder to the run, which writes it alone from now on (the host has the steps it took in
+    /// its history); a program that hosts it anew (the editor opened it again) is joined and
+    /// takes the steps. A host still there that does not answer keeps them unsaved.
+    fn rejoin(&mut self, why: String) -> Result<(), String> {
+        let Some(Ok(before)) = &self.host else { return Err(why) };
+        let Some(dir) = self.path.as_deref().and_then(Path::parent) else { return Err(why) };
+        match local::Client::join(&openecraft_core::fsys::Native, dir) {
+            Ok(local::Join::Alone) => {
+                self.host = None;
+                self.historied = self.sent;
+                Ok(())
+            }
+            Ok(local::Join::Joined(client)) if client.host != before.host => {
+                self.host = Some(Ok(client));
+                self.forward()
+            }
+            _ => Err(why),
         }
     }
 

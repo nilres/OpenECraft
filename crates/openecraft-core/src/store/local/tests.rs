@@ -99,3 +99,32 @@ fn a_commit_waits_for_the_fold_of_the_host_and_is_refused_while_transactions_wai
     drop(serving.join().unwrap());
     _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_request_not_taken_in_time_is_withdrawn_and_one_taken_is_answered_however_long_it_takes() {
+    let dir = folder("withdrawn");
+    let wait = Duration::from_millis(200);
+    let first = Host::start_waiting(crate::fsys::native(), &dir, 3, "a1b2", "editor", Arc::new(|| {}), wait).unwrap().unwrap();
+    let Ok(Join::Joined(client)) = Client::join(&Native, &dir) else { panic!("joins the host") };
+    // Nobody takes it: the client hears that the host does not answer, and the host must not do it.
+    assert!(matches!(client.fold(), Err(Failed::Unanswered(_))));
+    let late = first.poll();
+    assert_eq!(late.len(), 1);
+    assert!(late[0].reply.withdrawn() && !late[0].reply.take(), "withdrawn: never done");
+    drop(late);
+    // Taken in time and answered after the wait: the client gets the answer.
+    let txn = Txn::new(ClientId(3), Origin::Cli, "rename_page", 7, Vec::new());
+    let serving = std::thread::spawn(move || loop {
+        if let Some(incoming) = first.poll().pop() {
+            assert!(incoming.reply.take());
+            std::thread::sleep(wait * 3);
+            assert!(!incoming.reply.withdrawn());
+            incoming.answer(Answer::Applied { seq: 9 });
+            return first;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    });
+    assert_eq!(client.apply(&txn), Ok(9));
+    drop(serving.join().unwrap());
+    _ = std::fs::remove_dir_all(dir);
+}

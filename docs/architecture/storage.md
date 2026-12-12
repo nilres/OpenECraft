@@ -670,7 +670,11 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   of the command line or MCP that opens the folder asks for the fold, reads the files, and sends each step instead
   of writing them; the editor applies it as a step of its history from the run's origin and flushes its journal
   before it answers, so the folder has one journal and the run writes no history of its own. A step the editor
-  refuses makes the run read the project again; a host that does not answer leaves the run without writes. The
+  refuses makes the run read the project again; a host that does not answer leaves the run without writes, and a
+  request it does not take within a minute (`Reply::take`) is withdrawn and never done. A run whose host went
+  writes the folder alone from then on, one whose host opened the folder again joins it anew (another port and
+  key). The editor answers from `App::logic` too (also minimised) and for every session, those of the projects in
+  windows of their own included. The
   pre-commit hook calls `fold_journal` (`local::fold_before_commit`), which refuses the commit while journal lines
   wait unfolded. The session flushes and folds when the window loses the focus (`Session::window_focused`).
   Limits: only the editor hosts (a second editor journals beside the first; no client takes over when the host

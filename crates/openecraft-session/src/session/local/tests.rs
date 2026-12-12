@@ -131,3 +131,16 @@ fn the_window_going_to_the_background_folds() {
     assert_eq!(stored_page_name(&manifest), "Before the switch", "folded when the focus went");
     assert!(!s.dirty());
 }
+
+#[test]
+fn an_edit_not_committed_yet_is_a_step_of_its_own_before_the_transaction_of_another_program() {
+    let (_dir, manifest) = project_folder("before");
+    let mut s = open_folder(&manifest);
+    let name = s.prj.pages[0].name.clone();
+    // Served from `logic` before the frame committed the user's edit.
+    s.prj.legacy_mut().info.name = "Typed here".into();
+    let txn = rename_page(&s.prj, &name, "From the command line");
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
+    s.undo();
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.info.name.as_str()), (name.as_str(), "Typed here"), "the step of the other program alone is taken back");
+}

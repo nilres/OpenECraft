@@ -317,7 +317,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   carpeta tiene un solo diario. Cuando el editor rechaza un paso (cambió el mismo valor
   entretanto), el comando falla y la ejecución vuelve a leer el proyecto del editor.
   Cuando el editor no responde, la ejecución lee los archivos tal como están y no escribe
-  nada. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
+  nada. Cuando el editor se cierra, la ejecución escribe sola los archivos desde entonces;
+  cuando vuelve a abrir la carpeta, la ejecución se une a él de nuevo. `fold_journal` es para el hook pre-commit de git: pide al editor que escriba su
   diario en los archivos y falla mientras haya cambios del diario que no estén en los
   archivos, de modo que se rechaza el commit; un hook de una línea lo llama:
 
