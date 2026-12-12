@@ -514,6 +514,7 @@ Page {} of {}	Strona {} z {}
 Page {}: {}	Strona {}: {}
 Pages	Strony
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Strony: nazwy i zakresy, np. 1-3, 5 (domyślnie: wszystkie strony)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	Pary punktów połączeń, przez które przepływa prąd, np. 1:2 3:4 5:6 N:N' (licznik energii bezpośredni); puste: brak
 Panel layout	Zabudowa szafy
 Parameter {} has the wrong type	Parametr {} ma nieprawidłowy typ
 Part	Artykuł
@@ -780,6 +781,7 @@ The project changed: the simulation starts at rest again	Projekt się zmienił: 
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
 The project name is empty	Nazwa projektu jest pusta
 The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powiązanego pliku
+The scheme names columns the report does not have: {}	Wzorzec wymienia kolumny, których raport nie ma: {}
 The scheme needs a name	Schemat wymaga nazwy
 The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
@@ -812,6 +814,7 @@ Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
 Unknown language: {}	Nieznany język: {}
+Unknown macro box	Nieznana ramka makra
 Unknown node: {}	Nieznany węzeł: {}
 Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}

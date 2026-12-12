@@ -1,4 +1,5 @@
 # English<TAB>Русский – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	. (по умолчанию), пусто для отсутствия или другой символ, например -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: от левого / верхнего плеча прямо к другому плечу, затем к ножке · 2: то же от правого / нижнего плеча · 3: от ножки к левому / верхнему плечу, затем к другому · 4: от ножки сначала к правому / нижнему плечу (по умолчанию 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: верхний / левый конец линии идёт поперёк к правому / нижнему плечу · 2: к левому / верхнему плечу (по умолчанию 2)
 A cable definition needs a start and an end point	Определению кабеля нужны начальная и конечная точки
@@ -739,6 +740,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Только для этого вида элементов библиотеки (напр. plot_frame): только general даёт ему только General, пустой порядок возвращает его к списку проекта
 Only lines without a translation into this language	Только строки без перевода на этот язык
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
+Only meters and generic functions declare pairs of connection points the current passes through	Только измерительные приборы и общие функции задают пары точек подключения, через которые проходит ток
 Only schematic, overview and graphics pages keep a grid size	Шаг сетки сохраняют только листы схем, обзорные и графические листы
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
@@ -1018,6 +1020,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Задаёт основную надпись всех листов, которые не выбирают свою, или листов одного типа
 Sets the translation of a line of the project texts (empty removes it)	Задаёт перевод строки текстов проекта (пустое значение удаляет его)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Задаёт цвет и сечение проводов цепей без определённого потенциала (пусто = нет)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Задаёт, что стоит в именах листов между разделом и номером листа (C.1, C1, C-1); имена листов меняются вместе с этим
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Задаёт, получает ли кабель, выходящий из шкафа и не находящий свободного ввода, ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене (по умолчанию включено)
 Settings levels	Уровни настроек
 Settings of the project resolved through the program default, company, workstation, user and project levels	Настройки проекта, определяемые уровнями: значение программы по умолчанию, компания, рабочее место, пользователь и проект
@@ -1108,6 +1111,7 @@ Switches the project options with a condition by the configurator options	Пер
 Symbol id	Идентификатор символа
 Symbol ids	Идентификаторы символов
 Symbol key from list_symbols	Ключ символа из list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Символ для размещения: импортированный вариант EPLAN изделия или символ проекта с точками подключения функции изделия
 Symbol {} draws no contact image	Символ {} не рисует зеркало контактов
 Symbol {} has no connection point {}	У символа {} нет точки подключения {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Символы, провода, тексты, определения кабелей и соединений на листах схем
@@ -1147,6 +1151,7 @@ The cable has an overall shield	У кабеля общий экран
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Симуляция цепей: кнопки, реле, лампы и двигатели с их напряжениями и токами, сценарии с ожиданиями
 The classes may overlap (no collision)	Классы могут перекрываться (нет коллизии)
 The configuration (JSON)	Конфигурация (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	Точки подключения символа {} ({}) не совпадают с точками ни одной функции изделия {} ({})
 The copies would leave the page	Копии вышли бы за пределы листа
 The counters this computer kept for the project, by client number	Счётчики, которые этот компьютер сохранил для проекта, по номерам клиентов
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
@@ -1402,6 +1407,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is a room: use mount_on_wall	{} — помещение: используйте mount_on_wall
 {} is ambiguous: use #id:pin	{} неоднозначно: используйте #id:pin
 {} is an enclosure already	{} уже является корпусом
+{} is no EPLAN variant of part {} and no symbol of the project	{} не является ни вариантом EPLAN изделия {}, ни символом проекта
 {} is not a connection point (TAG:PIN)	{} не является точкой подключения (TAG:PIN)
 {} is not a language of the project	{} не является языком проекта
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} не является кодом сообщения, как его показывает check (например wires.3f9a1c)

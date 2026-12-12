@@ -32,6 +32,7 @@ mod cross;
 pub(crate) mod faces3d;
 mod gpu3d;
 mod grips_ui;
+mod menu_write;
 mod nav3d;
 mod new_enclosure;
 mod plan;
@@ -41,6 +42,7 @@ mod scene3d;
 pub mod site_plan;
 mod site_tools;
 mod terminations;
+pub use menu_write::MenuWrite;
 pub use new_enclosure::PartDrop;
 pub use site_tools::SiteTool;
 
@@ -1289,15 +1291,28 @@ impl PanelUi {
     /// Cuts the selected items (Ctrl+X): copied as by Copy, then removed with the
     /// items mounted on them; the devices go back to the devices to place.
     pub fn cut_selection(&mut self, ctx: &egui::Context, prj: &mut Project) {
-        let ei = self.enclosure;
-        let Some(e) = prj.layout.enclosures.get_mut(ei) else { return };
+        if let Some(cut) = self.cut_items(prj) {
+            self.cut_done(ctx, cut);
+        }
+    }
+
+    /// Removes the selected items with the items mounted on them from `prj` (the write of a cut); what was cut, none
+    /// when nothing is selected.
+    pub fn cut_items(&self, prj: &mut Project) -> Option<Cut> {
+        let e = prj.layout.enclosures.get_mut(self.enclosure)?;
         let ids = panel::mounted_items(e, &self.selection.iter().copied().collect::<Vec<_>>());
         if ids.is_empty() {
-            return;
+            return None;
         }
         let clip = panel::copy_items(e, &ids);
         let devices = e.items.iter().filter(|i| ids.contains(&i.id) && i.kind == ItemKind::Device).count();
         panel::remove_items(e, &ids);
+        Some(Cut { clip, devices })
+    }
+
+    /// After [`PanelUi::cut_items`]: the selection cleared, what was cut on the clipboard and said in the status.
+    pub fn cut_done(&mut self, ctx: &egui::Context, cut: Cut) {
+        let Cut { clip, devices } = cut;
         self.selection.clear();
         self.status = match (clip.items.len(), devices) {
             (0, d) => tr_fmt!("Devices back to the devices to place: {}", d),
@@ -3473,15 +3488,23 @@ impl PanelUi {
     /// Adds a room and shows its rear wall.
     /// A new room, on the level selected in the navigator if there is one.
     pub fn new_room(&mut self, prj: &mut Project) {
+        match self.add_new_room(prj) {
+            Ok(ri) => self.room_added(prj, ri),
+            Err(e) => self.status = e,
+        }
+    }
+
+    /// Adds a new room to `prj` on the level selected in the navigator if it still exists (the write of
+    /// [`PanelUi::new_room`]); its index.
+    pub fn add_new_room(&self, prj: &mut Project) -> Result<usize, String> {
         let name = panel::free_name(&prj.layout, "+ROOM");
+        let level = self.nav_level.filter(|&l| panel::buildings::level_by_id(&prj.layout, l).is_some());
+        panel::buildings::add_room(prj, &name, level)
+    }
+
+    /// After [`PanelUi::add_new_room`]: room `ri` shown with its rear wall.
+    pub fn room_added(&mut self, prj: &Project, ri: usize) {
         self.nav_level = self.nav_level.filter(|&l| panel::buildings::level_by_id(&prj.layout, l).is_some());
-        let ri = match panel::buildings::add_room(prj, &name, self.nav_level) {
-            Ok(ri) => ri,
-            Err(e) => {
-                self.status = e;
-                return;
-            }
-        };
         self.enclosure = ri;
         self.in_room = true;
         self.selection.clear();
@@ -3930,10 +3953,10 @@ impl PanelUi {
     /// shipped catalog comes into the project, then a click on the wall places it at its
     /// mounting height.
     #[allow(clippy::too_many_lines)]
-    pub fn installation_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, db: &PartsDb) {
+    pub fn installation_menu(&mut self, ui: &mut egui::Ui, prj: &Project, db: &PartsDb) -> Option<MenuWrite> {
         if !self.in_room {
             ui.weak(tr("Choose a room first: outlets, switches and heating circuit manifolds go on its walls."));
-            return;
+            return None;
         }
         // Not justified like the other menus and of a fixed width, so that it does not
         // grow with what it shows.
@@ -3944,30 +3967,9 @@ impl PanelUi {
                 self.installation_picker(ui, prj, db)
             })
             .inner;
-        let Some(p) = chosen else { return };
+        let p = chosen?;
         ui.close();
-        if db.get(&p.number).is_some() {
-            parts::ensure_in_project(prj, db, &p.number);
-        }
-        let known = |prj: &Project, n: &str| prj.parts.iter().any(|x| x.number == n) || db.get(n).is_some() || parts::catalog().iter().any(|x| x.number == n);
-        if !known(prj, &p.number) {
-            // From a shipped catalog: into the project with its accessories.
-            for a in &p.accessories {
-                if !known(prj, a) {
-                    if let Some(acc) = bundled_parts().iter().find(|x| &x.number == a) {
-                        prj.parts.push(acc.clone());
-                    }
-                }
-            }
-            prj.parts.push(p.clone());
-        }
-        self.set_tool(Tool::Accessory(p.number));
-        self.status = if self.view == View::ThreeD {
-            tr("Click on a wall or the ceiling of the room in the 3D view: the part goes there (on a wall at its mounting height) · Esc: stop").to_string()
-        } else {
-            self.view = View::Front;
-            tr("Click on the wall: the part goes there at its mounting height").to_string()
-        };
+        Some(MenuWrite::Installation(Box::new(p)))
     }
 
     /// The protective device of the schematic the socket outlets, switches, lights and
@@ -4231,10 +4233,10 @@ impl PanelUi {
     /// delete, its lightning protection with its class and the air-termination rods
     /// clicked onto its roofs.
     #[allow(clippy::too_many_lines)]
-    pub fn earthing_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project) {
+    pub fn earthing_menu(&mut self, ui: &mut egui::Ui, prj: &Project) -> Option<MenuWrite> {
         if prj.layout.buildings.is_empty() {
             ui.weak(tr("No building yet: create one with New building, then put rooms on its levels."));
-            return;
+            return None;
         }
         let target = self.earthing_building(prj);
         ui.set_min_width(360.0);
@@ -4248,17 +4250,15 @@ impl PanelUi {
         });
         let Some(bi) = self.earthing_building(prj) else {
             ui.weak(tr("Choose the building."));
-            return;
+            return None;
         };
+        let mut write = None;
         ui.separator();
         ui.label(RichText::new(tr("Earth electrodes")).strong());
         ui.horizontal_wrapped(|ui| {
             for kind in [panel::ElectrodeKind::Foundation, panel::ElectrodeKind::Ring] {
                 if icons::text_button(ui, Icon::Plus, tr(kind.title())).clicked() {
-                    match panel::earthing::add_electrode(prj, bi, kind, None) {
-                        Ok(_) => self.status = tr_fmt!("{} added to building {}", tr(kind.title()), prj.layout.buildings[bi].name),
-                        Err(e) => self.status = e,
-                    }
+                    write = Some(MenuWrite::AddElectrode { building: bi, kind });
                 }
             }
             if icons::text_button(ui, Icon::Pin, tr(panel::ElectrodeKind::Rod.title())).on_hover_text(tr("Click where the earth rods go in the site plan")).clicked() {
@@ -4267,7 +4267,6 @@ impl PanelUi {
                 ui.close();
             }
         });
-        let mut gone = None;
         for (k, e) in prj.layout.buildings[bi].electrodes.iter().enumerate() {
             ui.horizontal(|ui| {
                 ui.label(format!("{}  {}", e.name, tr(e.kind.title())));
@@ -4275,24 +4274,21 @@ impl PanelUi {
                     ui.weak(e.busbar.as_str());
                 }
                 if icons::button(ui, Icon::Delete, tr("Delete earth electrode")).clicked() {
-                    gone = Some(k);
+                    write = Some(MenuWrite::RemoveElectrode { building: bi, index: k });
                 }
             });
         }
-        if let Some(k) = gone {
-            prj.layout.buildings[bi].electrodes.remove(k);
-        }
         ui.separator();
-        let b = &mut prj.layout.buildings[bi];
+        let b = &prj.layout.buildings[bi];
         let mut on = b.lightning.is_some();
         if ui.checkbox(&mut on, RichText::new(tr("Lightning protection")).strong()).on_hover_text(tr("Air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors along the outer walls with test joints, ending on the earth electrodes")).changed() {
-            b.lightning = on.then(panel::Lightning::default);
+            write = Some(MenuWrite::Lightning { building: bi, lightning: on.then(panel::Lightning::default) });
         }
-        if let Some(lp) = b.lightning.as_mut() {
+        if let Some(lp) = b.lightning.as_ref() {
             ui.horizontal(|ui| {
                 for c in 1..=4u8 {
-                    if ui.add(egui::Button::selectable(lp.class == c, tr_fmt!("Class {}", panel::lightning::class_name(c)))).clicked() {
-                        lp.class = c;
+                    if ui.add(egui::Button::selectable(lp.class == c, tr_fmt!("Class {}", panel::lightning::class_name(c)))).clicked() && lp.class != c {
+                        write = Some(MenuWrite::Lightning { building: bi, lightning: Some(panel::Lightning { class: c, ..lp.clone() }) });
                     }
                 }
             });
@@ -4314,14 +4310,15 @@ impl PanelUi {
         }
         ui.separator();
         ui.weak(tr("Their places, sizes and busbars are set in the Buildings pane."));
+        write
     }
 
     /// 19-inch parts (technical data `Rack units`) of the parts database, the project
     /// and the catalog, mounted in the highest free units of the rack shown.
-    pub fn rack_part_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, db: &PartsDb) {
+    pub fn rack_part_menu(&mut self, ui: &mut egui::Ui, prj: &Project, db: &PartsDb) -> Option<MenuWrite> {
         let Some(ei) = self.enclosure_index(prj).filter(|&i| panel::is_rack(&prj.layout.enclosures[i])) else {
             ui.weak(tr("Choose a 19-inch rack first: 19-inch parts go on its rails."));
-            return;
+            return None;
         };
         let mut list: Vec<parts::Part> = Vec::new();
         for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
@@ -4334,27 +4331,19 @@ impl PanelUi {
         let used: u32 = panel::rack::occupied(e).iter().map(|o| o.1).sum();
         let total = panel::rack_units(e);
         ui.weak(tr_fmt!("{} of {} rack units free; a part goes into the highest free units", total.saturating_sub(used), total));
+        // From the side of the rack that is shown: its rear, otherwise its front.
+        let face = if self.face == Face::Rear && self.view == View::Front { Face::Rear } else { Face::Plate };
+        let mut write = None;
         egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
             for p in &list {
                 let units = p.tech_value("Rack units").unwrap_or_default().to_string();
                 if ui.button(format!("{} U  {} – {}", units, p.number, p.description)).clicked() {
-                    if db.get(&p.number).is_some() {
-                        parts::ensure_in_project(prj, db, &p.number);
-                    }
-                    // From the side of the rack that is shown: its rear, otherwise its front.
-                    let face = if self.face == Face::Rear && self.view == View::Front { Face::Rear } else { Face::Plate };
-                    match panel::mount_in_rack_on(prj, ei, &p.number, None, face) {
-                        Ok(id) => {
-                            self.front_face(face, false);
-                            self.select_item(id);
-                            self.status = tr_fmt!("{} mounted in the rack", p.number);
-                        }
-                        Err(e) => self.status = e,
-                    }
+                    write = Some(MenuWrite::MountInRack { rack: ei, number: p.number.clone(), face });
                     ui.close();
                 }
             }
         });
+        write
     }
 
     /// Fans, filters, cable glands, lights and handles for the face shown.
@@ -4375,7 +4364,7 @@ impl PanelUi {
     }
 
     /// The 3D macros: built-in and the project's own (which can be deleted).
-    pub fn macro_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project) {
+    pub fn macro_menu(&mut self, ui: &mut egui::Ui, prj: &Project) -> Option<MenuWrite> {
         let macros = panel::all_macros(prj);
         let mut remove = None;
         for m in &macros {
@@ -4392,11 +4381,7 @@ impl PanelUi {
                 }
             });
         }
-        if let Some(name) = remove {
-            if let Err(e) = panel::remove_macro(prj, &name) {
-                self.status = e;
-            }
-        }
+        remove.map(MenuWrite::RemoveMacro)
     }
 
     /// Shows a face in the front view.
@@ -5277,6 +5262,13 @@ fn face_summary(items: &[&PanelItem]) -> String {
     .map(|(n, one, many)| if n == 1 { one.to_string() } else { many })
     .collect();
     if parts.is_empty() { tr("empty").to_string() } else { parts.join(", ") }
+}
+
+/// What a cut took from the panel layout ([`PanelUi::cut_items`]).
+pub struct Cut {
+    pub clip: panel::PanelClip,
+    /// The devices among the items cut: back to the devices to place.
+    pub devices: usize,
 }
 
 #[cfg(test)]

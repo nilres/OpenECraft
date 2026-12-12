@@ -1,4 +1,5 @@
 # English<TAB>Română – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	. (implicit), gol pentru nimic sau alt caracter, de exemplu -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: de la brațul stâng / superior drept la celălalt braț, apoi la tijă · 2: la fel de la brațul drept / inferior · 3: de la tijă la brațul stâng / superior, apoi la celălalt · 4: de la tijă întâi la brațul drept / inferior (implicit 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: capătul superior / stâng al liniei merge transversal spre brațul drept / inferior · 2: spre brațul stâng / superior (implicit 2)
 A cable definition needs a start and an end point	O definire de cablu necesită un punct de start și unul final
@@ -739,6 +740,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Doar pentru acest tip de element de bibliotecă (de ex. plot_frame): general singur îi dă doar General, o ordine goală îl readuce la lista proiectului
 Only lines without a translation into this language	Doar rândurile fără traducere în această limbă
 Only list the new tags, change nothing	Numai listează noii identificatori, nu modifică nimic
+Only meters and generic functions declare pairs of connection points the current passes through	Doar aparatele de măsură și funcțiile generice declară perechi de puncte de conexiune prin care trece curentul
 Only schematic, overview and graphics pages keep a grid size	Doar paginile de schemă, de ansamblu și grafice păstrează o dimensiune a grilei
 Only shows the package, no job is recorded	Afișează numai pachetul, nu se înregistrează nicio comandă de lucru
 Only shows what would change	Afișează numai ce s-ar modifica
@@ -1018,6 +1020,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Stabilește cartușul tuturor paginilor care nu aleg unul sau al paginilor unui tip
 Sets the translation of a line of the project texts (empty removes it)	Setează traducerea unui rând al textelor proiectului (gol o elimină)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Setează culoarea și secțiunea conductoarelor pentru rețelele fără potențial definit (gol = niciuna)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Stabilește ce stă în numele paginilor între secțiune și numărul paginii (C.1, C1, C-1); numele paginilor se schimbă odată cu el
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stabilește dacă un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete (activat implicit)
 Settings levels	Niveluri de setări
 Settings of the project resolved through the program default, company, workstation, user and project levels	Setările proiectului, stabilite prin nivelurile implicit al programului, companie, stație de lucru, utilizator și proiect
@@ -1108,6 +1111,7 @@ Switches the project options with a condition by the configurator options	Comut�
 Symbol id	ID simbol
 Symbol ids	ID-uri simbol
 Symbol key from list_symbols	Cheie de simbol din list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Simbol de plasat: o variantă EPLAN importată a articolului sau un simbol al proiectului cu punctele de conexiune ale unei funcții a articolului
 Symbol {} draws no contact image	Simbolul {} nu desenează imaginea contactelor
 Symbol {} has no connection point {}	Simbolul {} nu are punctul de conexiune {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Simboluri, conductoare, texte, definiții de cablu și de conexiune pe paginile de schemă
@@ -1147,6 +1151,7 @@ The cable has an overall shield	Cablul are un ecran general
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Circuitele simulate: butoane, relee, lămpi și motoare cu tensiunile și curenții lor, scenarii cu așteptări
 The classes may overlap (no collision)	Clasele se pot suprapune (fără coliziune)
 The configuration (JSON)	Configurația (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punctele de conexiune ale simbolului {} ({}) nu sunt cele ale unei funcții a articolului {} ({})
 The copies would leave the page	Copiile ar ieși din pagină
 The counters this computer kept for the project, by client number	Contoarele păstrate de acest calculator pentru proiect, după numărul de client
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
@@ -1402,6 +1407,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} is a room: use mount_on_wall	{} este o încăpere: folosiți mount_on_wall
 {} is ambiguous: use #id:pin	{} este ambiguu: folosiți #id:pin
 {} is an enclosure already	{} este deja o carcasă
+{} is no EPLAN variant of part {} and no symbol of the project	{} nu este nici o variantă EPLAN a articolului {}, nici un simbol al proiectului
 {} is not a connection point (TAG:PIN)	{} nu este un punct de conexiune (IDENTIFICATOR:PIN)
 {} is not a language of the project	{} nu este o limbă a proiectului
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} nu este un cod de mesaj așa cum îl afișează check (de ex. wires.3f9a1c)

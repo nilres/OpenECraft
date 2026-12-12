@@ -26,6 +26,7 @@ A let line is a variable, not an element	let 줄은 요소가 아니라 변수�
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
+A pair the current passes through joins connection point {} to itself	전류가 통과하는 쌍이 연결 지점 {}을(를) 자기 자신과 연결합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
@@ -131,6 +132,7 @@ Baying kit	결합 키트
 Beacon, rotating	회전 경광등
 Belongs to	소속
 Bends	굽힘
+Between section and page number: nothing or one character that is no letter, digit, blank or /	구역과 페이지 번호 사이: 없음 또는 문자, 숫자, 공백, /가 아닌 한 글자
 Bimetal switch NC	바이메탈 스위치 b접점
 Bimetal switch NO	바이메탈 스위치 a접점
 Black box	블랙박스
@@ -295,6 +297,7 @@ Connection definition point on page {} is not on a wire	페이지 {}의 연결 �
 Connection definitions	연결 정의
 Connection list	연결 목록
 Connection point descriptions	연결 지점 설명
+Connection point {} is in more than one pair the current passes through	연결 지점 {}이(가) 전류가 통과하는 둘 이상의 쌍에 있습니다
 Connection point {} is not on the {} mm grid.	연결 지점 {0}이(가) {1}mm 그리드에 있지 않습니다.
 Connection point {} lies on another one.	연결 지점 {}이(가) 다른 연결 지점과 겹칩니다.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	페이지 {}의 연결 기호가 연결을 고리 모양으로 배선합니다: 연결의 기호가 장치에 필요한 것보다 많은 전선을 만듭니다
@@ -558,6 +561,11 @@ End sleeve	엔드 슬리브
 End treatment	끝단 처리
 Energy	에너지
 Energy limitation class	에너지 제한 등급
+Energy meter	전력량계
+Energy meter (single-line)	전력량계(단선)
+Energy meter 3-phase	3상 전력량계
+Energy meter 3-phase, transformer-operated	3상 전력량계, 변류기형
+Energy meter, transformer-operated	전력량계, 변류기형
 Engineered	설계 완료
 Engineering unit	공학 단위
 Entire project	전체 프로젝트
@@ -1915,6 +1923,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	페이지 {}은(는) {}에 있어야 합니다
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	직접 그린 페이지와 해당 장치. 보고서 페이지, 드릴 패턴, 모델 뷰 없음
 The pages were changed after the submission; submit the revision again	제출 후 페이지가 변경되었습니다. 개정을 다시 제출하세요
+The pairs the current passes through name connection point {}, which the definition does not have	전류가 통과하는 쌍에 정의에 없는 연결 지점 {}이(가) 있습니다
 The part numbers {} differ only in case	부품 번호 {}은(는) 대소문자만 다릅니다
 The part {} belongs in {}	부품 {}은(는) {}에 있어야 합니다
 The plot boundary crosses itself	부지 경계가 자기 자신과 교차합니다
@@ -2045,6 +2054,7 @@ Twin ferrule {} mm² {}	이중 페룰 {} mm² {}
 Twin ferrules	이중 페룰
 Two connection points are named {}.	두 연결 지점의 이름이 {}입니다.
 Two connection symbols on page {} lie on the same point	페이지 {}의 두 연결 기호가 같은 지점에 있습니다
+Two pages would get the same name	두 페이지가 같은 이름을 갖게 됩니다
 Two-way switch (installation)	3로 스위치(옥내 배선)
 Type designation (%)	유형 지정(%)
 Type numbers	유형 번호
@@ -2066,7 +2076,6 @@ Unknown function {} in the formula	수식에 알 수 없는 함수 {}이(가) �
 Unknown job {}	알 수 없는 작업 {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown macro	알 수 없는 매크로
-Unknown macro box	알 수 없는 매크로 박스
 Unknown name {} in the formula	수식에 알 수 없는 이름 {}이(가) 있습니다
 Unknown object: {}	알 수 없는 개체: {}
 Unknown revision	알 수 없는 개정
@@ -2167,6 +2176,7 @@ Within a suite, wall mounted, roof covered	열 중간, 벽면 장착, 지붕 덮
 Word document	Word 문서
 Working line	작동 라인
 Workstation	워크스테이션
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	전류가 통과하는 연결 지점 쌍은 각각 1:2 형식으로, 쌍은 공백으로 구분해 입력하십시오
 Wrong number of values for {}	{}의 값 개수가 잘못되었습니다
 XLPE / EPR (90 °C)	XLPE / EPR(90 °C)
 Year of construction	제작 연도
@@ -2175,6 +2185,7 @@ Zener diode	제너 다이오드
 above	위쪽
 accepted	수락됨
 added	추가됨
+auto: {} (cable {})	자동: {}(케이블 {})
 auto: {} (potential {})	자동: {}(전위 {})
 auto: {} (project default)	자동: {}(프로젝트 기본값)
 back-up {}	백업 {}
@@ -2503,6 +2514,7 @@ yellow	노랑
 {}: the lightning protection has no earth electrode	{}: 피뢰에 접지극이 없습니다
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: 피뢰가 따라갈 벽이 없습니다: 건물에 방이나 지붕이 없습니다
 {}: the module {} of PV array {} has no electrical data	{0}: 태양광 어레이 {2}의 모듈 {1}에 전기 데이터가 없습니다
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 전류가 통과하는 쌍이 기능 정의의 연결 지점과 맞지 않아 계산이 그곳에서 중단됩니다
 {}: the station has no port {}	{0}: 스테이션에 포트 {1}이(가) 없습니다
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: 태양광 어레이 {}의 스트링이 모듈 {}개를 연결하지만 어레이에는 {}개가 있습니다
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {}({} x {} mm)이(가) {}의 작업 영역보다 큽니다

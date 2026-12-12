@@ -18,6 +18,10 @@ the functions of the devices and the data of their parts. Nothing has to be prep
 - **Loads**: lamps light, motors run and show whether they turn forward or in
   reverse, valve coils switch. A motor takes its starting current until it has come
   to its speed. Diodes and LEDs conduct in one direction only.
+- **Meters and generic functions**: the current passes a meter or a generic
+  function through the pairs of connection points its function definition declares
+  (a direct energy meter: 1:2 3:4 5:6 N:N'); so the devices behind it are fed
+  too.
 - **Cables**: a core of a cable with a length and a cross-section loses voltage: what
   it feeds gets less than what feeds it
   ([cables, motors and contacts](#cables-motors-and-contacts)).

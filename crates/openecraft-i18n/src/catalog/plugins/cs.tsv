@@ -1,4 +1,5 @@
 # English<TAB>Čeština – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	. (výchozí), prázdné pro nic nebo jiný znak, např. -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: z levého / horního ramene rovně k druhému rameni, pak ke stopce · 2: totéž z pravého / dolního ramene · 3: od stopky k levému / hornímu rameni, pak k druhému · 4: od stopky nejprve k pravému / dolnímu rameni (výchozí 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: horní / levý konec čáry jde napříč k pravému / dolnímu rameni · 2: k levému / hornímu rameni (výchozí 2)
 A cable definition needs a start and an end point	Definice kabelu vyžaduje počáteční a koncový bod
@@ -739,6 +740,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Jen pro tento druh položky knihovny (např. plot_frame): samotné general mu dá jen General, prázdné pořadí jej vrátí k seznamu projektu
 Only lines without a translation into this language	Jen řádky bez překladu do tohoto jazyka
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
+Only meters and generic functions declare pairs of connection points the current passes through	Pouze měřicí přístroje a obecné funkce deklarují páry přípojných bodů, kterými prochází proud
 Only schematic, overview and graphics pages keep a grid size	Velikost mřížky si ponechávají jen stránky schématu, přehledu a grafiky
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo
@@ -1018,6 +1020,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Nastaví razítko všech stránek, které žádné nevybírají, nebo stránek jednoho typu
 Sets the translation of a line of the project texts (empty removes it)	Nastaví překlad řádku textů projektu (prázdný jej odebere)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Nastaví barvu a průřez vodičů pro sítě bez definovaného potenciálu (prázdné = žádné)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Určuje, co stojí v názvech stránek mezi oddílem a číslem stránky (C.1, C1, C-1); názvy stránek se změní s tím
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Nastaví, zda kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně (výchozí zapnuto)
 Settings levels	Úrovně nastavení
 Settings of the project resolved through the program default, company, workstation, user and project levels	Nastavení projektu určená úrovněmi výchozí hodnota programu, firma, pracovní stanice, uživatel a projekt
@@ -1108,6 +1111,7 @@ Switches the project options with a condition by the configurator options	Přepn
 Symbol id	ID symbolu
 Symbol ids	ID symbolů
 Symbol key from list_symbols	Klíč symbolu z list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Symbol k umístění: importovaná varianta EPLAN artiklu nebo symbol projektu s připojovacími body funkce artiklu
 Symbol {} draws no contact image	Symbol {} nekreslí zrcadlo kontaktů
 Symbol {} has no connection point {}	Symbol {} nemá přípojný bod {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboly, vodiče, texty, definice kabelů a spojení na stránkách schémat
@@ -1147,6 +1151,7 @@ The cable has an overall shield	Kabel má celkové stínění
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Simulované obvody: tlačítka, relé, kontrolky a motory s jejich napětími a proudy, scénáře s očekáváními
 The classes may overlap (no collision)	Třídy se smějí překrývat (žádná kolize)
 The configuration (JSON)	Konfigurace (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	Připojovací body symbolu {} ({}) nejsou body žádné funkce artiklu {} ({})
 The copies would leave the page	Kopie by opustily stránku
 The counters this computer kept for the project, by client number	Čítače, které si tento počítač pro projekt uchoval, podle čísla klienta
 The counting step must be at least 1	Krok číslování musí být alespoň 1
@@ -1402,6 +1407,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is a room: use mount_on_wall	{} je místnost: použijte mount_on_wall
 {} is ambiguous: use #id:pin	{} je nejednoznačné: použijte #id:pin
 {} is an enclosure already	{} je již skříň
+{} is no EPLAN variant of part {} and no symbol of the project	{} není variantou EPLAN artiklu {} ani symbolem projektu
 {} is not a connection point (TAG:PIN)	{} není přípojný bod (TAG:PIN)
 {} is not a language of the project	{} není jazykem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} není kód hlášení, jak jej zobrazuje check (např. wires.3f9a1c)

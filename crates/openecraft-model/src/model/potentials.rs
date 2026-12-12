@@ -141,4 +141,16 @@ impl Project {
         prj.apply_preset(Preset::Iec60204);
         prj
     }
+
+    /// A new project of a user: [`Project::new_default`] with an ID of its own.
+    pub fn new_with_id() -> Project {
+        let mut prj = Project::new_default();
+        prj.info.id = crate::uuid::v7();
+        prj
+    }
+
+    /// The GUID of the object `id` in exchange files ([`crate::objectid::guid`]).
+    pub fn guid(&self, id: u64) -> String {
+        crate::objectid::guid(&self.info.id, id)
+    }
 }

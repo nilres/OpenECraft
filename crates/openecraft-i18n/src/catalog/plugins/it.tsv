@@ -1,4 +1,5 @@
 # English<TAB>Italiano – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	. (predefinito), vuoto per nessuno o un altro carattere come -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: dal braccio sinistro / superiore dritto all'altro braccio, poi al gambo · 2: lo stesso dal braccio destro / inferiore · 3: dal gambo al braccio sinistro / superiore, poi all'altro · 4: dal gambo prima al braccio destro / inferiore (predefinito 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: l'estremità superiore / sinistra della linea va trasversalmente al braccio destro / inferiore · 2: al braccio sinistro / superiore (predefinito 2)
 A cable definition needs a start and an end point	Una definizione cavo richiede un punto iniziale e un punto finale
@@ -739,6 +740,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Solo per questo tipo di elemento di libreria (ad es. plot_frame): general da solo gli dà solo General, un ordine vuoto lo riporta all'elenco del progetto
 Only lines without a translation into this language	Solo righe senza traduzione in questa lingua
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
+Only meters and generic functions declare pairs of connection points the current passes through	Solo gli strumenti di misura e le funzioni generiche dichiarano coppie di punti di connessione attraversati dalla corrente
 Only schematic, overview and graphics pages keep a grid size	Solo le pagine di schema, di panoramica e grafiche mantengono una dimensione della griglia
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
 Only shows what would change	Mostra solo cosa cambierebbe
@@ -1018,6 +1020,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Imposta il cartiglio di tutte le pagine che non ne scelgono uno, o delle pagine di un tipo
 Sets the translation of a line of the project texts (empty removes it)	Imposta la traduzione di una riga dei testi del progetto (vuoto la rimuove)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Imposta colore e sezione dei conduttori per le reti senza potenziale definito (vuoto = nessuno)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Imposta cosa sta tra la sezione e il numero di pagina nei nomi delle pagine (C.1, C1, C-1); i nomi delle pagine si adeguano
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Imposta se un cavo che esce da un armadio e non trova un pressacavo libero ne riceve uno della sua misura: sul tetto per un dispositivo nel locale, sul fondo per il campo o un armadio appeso alla parete (attivo per impostazione predefinita)
 Settings levels	Livelli di impostazioni
 Settings of the project resolved through the program default, company, workstation, user and project levels	Impostazioni del progetto risolte attraverso i livelli predefinito del programma, azienda, postazione di lavoro, utente e progetto
@@ -1108,6 +1111,7 @@ Switches the project options with a condition by the configurator options	Commut
 Symbol id	ID simbolo
 Symbol ids	ID simboli
 Symbol key from list_symbols	Chiave del simbolo da list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Simbolo da posizionare: una variante EPLAN importata dell'articolo o un simbolo del progetto con i punti di connessione di una funzione dell'articolo
 Symbol {} draws no contact image	Il simbolo {} non disegna un'immagine dei contatti
 Symbol {} has no connection point {}	Il simbolo {} non ha il punto di connessione {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Simboli, conduttori, testi, definizioni di cavo e di collegamento sulle pagine di schema
@@ -1147,6 +1151,7 @@ The cable has an overall shield	Il cavo ha uno schermo complessivo
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	I circuiti simulati: pulsanti, relè, lampade e motori con le loro tensioni e correnti, scenari con attese
 The classes may overlap (no collision)	Le classi possono sovrapporsi (nessuna collisione)
 The configuration (JSON)	La configurazione (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	I punti di connessione del simbolo {} ({}) non sono quelli di una funzione dell'articolo {} ({})
 The copies would leave the page	Le copie uscirebbero dalla pagina
 The counters this computer kept for the project, by client number	I contatori che questo computer ha conservato per il progetto, per numero client
 The counting step must be at least 1	Il passo di conteggio deve essere almeno 1
@@ -1402,6 +1407,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is a room: use mount_on_wall	{} è un locale: usare mount_on_wall
 {} is ambiguous: use #id:pin	{} è ambiguo: usa #id:pin
 {} is an enclosure already	{} è già un armadio
+{} is no EPLAN variant of part {} and no symbol of the project	{} non è una variante EPLAN dell'articolo {} né un simbolo del progetto
 {} is not a connection point (TAG:PIN)	{} non è un punto di connessione (SIGLA:PIN)
 {} is not a language of the project	{} non è una lingua del progetto
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} non è un codice messaggio come mostrato da check (ad es. wires.3f9a1c)

@@ -29,6 +29,7 @@ A let line is a variable, not an element	Een let-regel is een variabele, geen el
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
+A pair the current passes through joins connection point {} to itself	Een paar waar de stroom doorheen gaat verbindt aansluitpunt {} met zichzelf
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
@@ -137,6 +138,7 @@ Baying kit	Koppelset
 Beacon, rotating	Zwaailamp
 Belongs to	Hoort bij
 Bends	Bochten
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Tussen sectie en paginanummer: niets of één teken dat geen letter, cijfer, spatie of / is
 Bimetal switch NC	Bimetaalschakelaar verbreekcontact
 Bimetal switch NO	Bimetaalschakelaar maakcontact
 Black box	Black box
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	Verbindingsdefinitiepunt
 Connection definitions	Verbindingsdefinities
 Connection list	Verbindingslijst
 Connection point descriptions	Beschrijvingen van aansluitpunten
+Connection point {} is in more than one pair the current passes through	Aansluitpunt {} staat in meer dan één paar waar de stroom doorheen gaat
 Connection point {} is not on the {} mm grid.	Aansluitpunt {} ligt niet op het raster van {} mm.
 Connection point {} lies on another one.	Aansluitpunt {} ligt op een ander aansluitpunt.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Het verbindingssymbool op pagina {} bedraadt zijn verbinding in een lus: de symbolen van de verbinding geven haar meer draden dan haar apparaten nodig hebben
@@ -576,6 +579,11 @@ End sleeve	Adereindhuls
 End treatment	Eindbehandeling
 Energy	Energie
 Energy limitation class	Energiebegrenzingsklasse
+Energy meter	Energiemeter
+Energy meter (single-line)	Energiemeter (eenlijns)
+Energy meter 3-phase	Energiemeter 3-fase
+Energy meter 3-phase, transformer-operated	Energiemeter 3-fase, met stroomtransformatoren
+Energy meter, transformer-operated	Energiemeter, met stroomtransformatoren
 Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
 Entire project	Volledig project
@@ -1989,6 +1997,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	De pagina {} hoort in {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
+The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
@@ -2124,6 +2133,7 @@ Twin ferrule {} mm² {}	Dubbele adereindhuls {} mm² {}
 Twin ferrules	Dubbele adereindhulzen
 Two connection points are named {}.	Twee aansluitpunten heten {}.
 Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen op pagina {} liggen op hetzelfde punt
+Two pages would get the same name	Twee pagina's zouden dezelfde naam krijgen
 Two-way switch (installation)	Wisselschakelaar (installatie)
 Type designation (%)	Typeaanduiding (%)
 Type numbers	Typenummers
@@ -2145,7 +2155,6 @@ Unknown function {} in the formula	Onbekende functie {} in de formule
 Unknown job {}	Onbekende opdracht {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown macro	Onbekende macro
-Unknown macro box	Onbekend macrokader
 Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown object: {}	Onbekend object: {}
 Unknown revision	Onbekende revisie
@@ -2246,6 +2255,7 @@ Within a suite, wall mounted, roof covered	Binnen een rij, wandmontage, dak afge
 Word document	Word-document
 Working line	Werkleiding
 Workstation	Werkplek
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Schrijf elk paar aansluitpunten waar de stroom doorheen loopt als 1:2, de paren gescheiden door spaties
 Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar
@@ -2254,6 +2264,7 @@ Zener diode	Zenerdiode
 above	boven
 accepted	geaccepteerd
 added	toegevoegd
+auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (potential {})	auto: {} (potentiaal {})
 auto: {} (project default)	auto: {} (projectstandaard)
 back-up {}	back-up {}
@@ -2592,6 +2603,7 @@ yellow	geel
 {}: the lightning protection has no earth electrode	{}: de bliksembeveiliging heeft geen aardelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: the module {} of PV array {} has no electrical data	{}: de module {} van PV-veld {} heeft geen elektrische gegevens
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: de paren waar de stroom doorheen gaat passen niet bij de aansluitpunten van zijn functiedefinitie, de berekeningen stoppen daar
 {}: the station has no port {}	{}: het station heeft geen poort {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: de strings van PV-veld {} verbinden {} modules, het veld heeft er {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) is groter dan het werkbereik van {}

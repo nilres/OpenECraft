@@ -29,6 +29,7 @@ A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
+A pair the current passes through joins connection point {} to itself	Pár, kterým prochází proud, spojuje přípojný bod {} se sebou samým
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
@@ -137,6 +138,7 @@ Baying kit	Spojovací sada
 Beacon, rotating	Rotační maják
 Belongs to	Patří k
 Bends	Ohyby
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Mezi oddílem a číslem stránky: nic nebo jeden znak, který není písmeno, číslice, mezera ani /
 Bimetal switch NC	Bimetalový spínač, rozpínací
 Bimetal switch NO	Bimetalový spínač, spínací
 Black box	Black box
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	Bod definice spojení na
 Connection definitions	Definice spojení
 Connection list	Seznam spojení
 Connection point descriptions	Popisy přípojných bodů
+Connection point {} is in more than one pair the current passes through	Přípojný bod {} je ve více než jednom páru, kterým prochází proud
 Connection point {} is not on the {} mm grid.	Přípojný bod {} neleží na rastru {} mm.
 Connection point {} lies on another one.	Přípojný bod {} leží na jiném.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol spojení na straně {} zapojuje své spojení ve smyčce: symboly spojení mu dávají více vodičů, než jeho přístroje potřebují
@@ -576,6 +579,11 @@ End sleeve	Dutinka
 End treatment	Úprava konců
 Energy	Energie
 Energy limitation class	Třída omezení energie
+Energy meter	Elektroměr
+Energy meter (single-line)	Elektroměr (jednopólové zobrazení)
+Energy meter 3-phase	Elektroměr 3fázový
+Energy meter 3-phase, transformer-operated	Elektroměr 3fázový, nepřímé měření
+Energy meter, transformer-operated	Elektroměr, nepřímé měření
 Engineered	Projektováno
 Engineering unit	Fyzikální jednotka
 Entire project	Celý projekt
@@ -1035,7 +1043,7 @@ Megawatt	Megawatt
 Megawatt-hour	Megawatthodina
 Message levels	Úrovně hlášení
 Metal cable carrier	Kovová kabelová nosná konstrukce
-Meter	Elektroměr
+Meter	Měřidlo
 Meters, current transformers and drives in the main circuit	Měřicí přístroje, transformátory proudu a pohony v silovém obvodu
 Metre	Metr
 Metric horsepower	Koňská síla (metrická)
@@ -1988,6 +1996,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Stránka {} patří do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Stránky kreslené ručně s jejich přístroji; žádné stránky výkazů, vrtací obrazce ani pohledy modelu
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
+The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
@@ -2123,6 +2132,7 @@ Twin ferrule {} mm² {}	Dvojitá dutinka {} mm² {}
 Twin ferrules	Dvojité dutinky
 Two connection points are named {}.	Dva přípojné body se jmenují {}.
 Two connection symbols on page {} lie on the same point	Dva symboly spojení na straně {} leží v tomtéž bodě
+Two pages would get the same name	Dvě stránky by dostaly stejný název
 Two-way switch (installation)	Střídavý přepínač (instalace)
 Type designation (%)	Typové označení (%)
 Type numbers	Typová čísla
@@ -2144,7 +2154,6 @@ Unknown function {} in the formula	Neznámá funkce {} ve vzorci
 Unknown job {}	Neznámá zakázka {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown macro	Neznámé makro
-Unknown macro box	Neznámý rámeček makra
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown object: {}	Neznámý objekt: {}
 Unknown revision	Neznámá revize
@@ -2245,6 +2254,7 @@ Within a suite, wall mounted, roof covered	Uvnitř řady, montáž na stěnu, za
 Word document	Dokument Word
 Working line	Pracovní vedení
 Workstation	Pracovní stanice
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Každý pár přípojných bodů, kterými prochází proud, zapište jako 1:2, páry oddělte mezerami
 Wrong number of values for {}	Nesprávný počet hodnot pro {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok výroby
@@ -2253,6 +2263,7 @@ Zener diode	Zenerova dioda
 above	nahoře
 accepted	přijatý
 added	přidáno
+auto: {} (cable {})	auto: {} (kabel {})
 auto: {} (potential {})	auto: {} (potenciál {})
 auto: {} (project default)	auto: {} (výchozí nastavení projektu)
 back-up {}	záložní {}
@@ -2591,6 +2602,7 @@ yellow	žlutá
 {}: the lightning protection has no earth electrode	{}: ochrana před bleskem nemá zemnič
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrana před bleskem nemá zdi, podél kterých by vedla: budova nemá místnosti ani střechy
 {}: the module {} of PV array {} has no electrical data	{}: modul {} FV pole {} nemá elektrická data
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: páry, kterými prochází proud, neodpovídají přípojným bodům jeho definice funkce, výpočty tam končí
 {}: the station has no port {}	{}: stanice nemá port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: stringy FV pole {} spojují {} modulů, pole má {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) je větší než pracovní prostor {}

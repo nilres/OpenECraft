@@ -29,6 +29,7 @@ A let line is a variable, not an element	Una riga let è una variabile, non un e
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
 A name expected at the end of the program	È atteso un nome alla fine del programma
 A name expected instead of {}	È atteso un nome al posto di {}
+A pair the current passes through joins connection point {} to itself	Una coppia attraversata dalla corrente collega il punto di connessione {} a se stesso
 A pipe run turns at right angles	Un percorso tubazioni gira ad angolo retto
 A plot boundary has at least three corners	Un confine del lotto ha almeno tre vertici
 A port cannot be connected to itself	Una porta non può essere collegata a se stessa
@@ -137,6 +138,7 @@ Baying kit	Kit di affiancamento
 Beacon, rotating	Lampeggiante rotante
 Belongs to	Appartiene a
 Bends	Curve
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Tra sezione e numero di pagina: niente o un carattere che non sia lettera, cifra, spazio o /
 Bimetal switch NC	Interruttore bimetallico NC
 Bimetal switch NO	Interruttore bimetallico NA
 Black box	Black box
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	Il punto di definizione 
 Connection definitions	Definizioni di collegamento
 Connection list	Lista collegamenti
 Connection point descriptions	Descrizioni dei punti di connessione
+Connection point {} is in more than one pair the current passes through	Il punto di connessione {} compare in più di una coppia attraversata dalla corrente
 Connection point {} is not on the {} mm grid.	Il punto di connessione {} non è sulla griglia da {} mm.
 Connection point {} lies on another one.	Il punto di connessione {} si trova su un altro.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Il simbolo di collegamento a pagina {} cabla il suo collegamento ad anello: i simboli del collegamento gli danno più fili di quanti ne servano ai suoi dispositivi
@@ -576,6 +579,11 @@ End sleeve	Manicotto terminale
 End treatment	Trattamento estremità
 Energy	Energia
 Energy limitation class	Classe di limitazione energetica
+Energy meter	Contatore di energia
+Energy meter (single-line)	Contatore di energia (unifilare)
+Energy meter 3-phase	Contatore di energia trifase
+Energy meter 3-phase, transformer-operated	Contatore di energia trifase, inserzione indiretta
+Energy meter, transformer-operated	Contatore di energia, inserzione indiretta
 Engineered	Progettato
 Engineering unit	Unità fisica
 Entire project	Progetto intero
@@ -1988,6 +1996,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	La pagina {} va in {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Le pagine disegnate a mano con i loro dispositivi; nessuna pagina di report, schema di foratura o vista del modello
 The pages were changed after the submission; submit the revision again	Le pagine sono state modificate dopo l'invio; invia di nuovo la revisione
+The pairs the current passes through name connection point {}, which the definition does not have	Le coppie attraversate dalla corrente nominano il punto di connessione {}, che la definizione non ha
 The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The part {} belongs in {}	L'articolo {} va in {}
 The plot boundary crosses itself	Il confine del lotto si interseca
@@ -2123,6 +2132,7 @@ Twin ferrule {} mm² {}	Puntalino doppio {} mm² {}
 Twin ferrules	Puntalini doppi
 Two connection points are named {}.	Due punti di connessione si chiamano {}.
 Two connection symbols on page {} lie on the same point	Due simboli di collegamento a pagina {} si trovano nello stesso punto
+Two pages would get the same name	Due pagine avrebbero lo stesso nome
 Two-way switch (installation)	Deviatore (installazione)
 Type designation (%)	Designazione del tipo (%)
 Type numbers	Numeri di tipo
@@ -2144,7 +2154,6 @@ Unknown function {} in the formula	Funzione {} sconosciuta nella formula
 Unknown job {}	Commessa sconosciuta {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown macro	Macro sconosciuta
-Unknown macro box	Riquadro macro sconosciuto
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown object: {}	Oggetto sconosciuto: {}
 Unknown revision	Revisione sconosciuta
@@ -2245,6 +2254,7 @@ Within a suite, wall mounted, roof covered	All'interno di una fila, montaggio a 
 Word document	Documento Word
 Working line	Linea di lavoro
 Workstation	Postazione di lavoro
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Scrivere ogni coppia di punti di connessione attraversati dalla corrente come 1:2, le coppie separate da spazi
 Wrong number of values for {}	Numero di valori errato per {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Anno di costruzione
@@ -2253,6 +2263,7 @@ Zener diode	Diodo Zener
 above	sopra
 accepted	accettato
 added	aggiunto
+auto: {} (cable {})	auto: {} (cavo {})
 auto: {} (potential {})	auto: {} (potenziale {})
 auto: {} (project default)	auto: {} (predefinito del progetto)
 back-up {}	back-up {}
@@ -2591,6 +2602,7 @@ yellow	giallo
 {}: the lightning protection has no earth electrode	{}: la protezione contro i fulmini non ha dispersore
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: la protezione contro i fulmini non ha muri da seguire: l'edificio non ha locali né tetti
 {}: the module {} of PV array {} has no electrical data	{}: il modulo {} del campo fotovoltaico {} non ha dati elettrici
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: le coppie attraversate dalla corrente non corrispondono ai punti di connessione della sua definizione di funzione, i calcoli si fermano lì
 {}: the station has no port {}	{}: la stazione non ha la porta {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: le stringhe del campo fotovoltaico {} collegano {} moduli, il campo ne ha {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) è più grande dell'area di lavoro di {}

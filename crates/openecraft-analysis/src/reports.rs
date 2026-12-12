@@ -737,6 +737,23 @@ fn device_material(prj:&Project,idx:&Index)->BTreeMap<String,(f32,Vec<String>)> 
     groups
 }
 
+/// The part data the forms of the bill of materials name (its standard form and its schemes)
+/// that are not columns of its own, in the order they are named.
+fn bom_part_columns(prj: &Project, own: &[Text]) -> Vec<&'static openecraft_core::properties::PropDef> {
+    use openecraft_core::forms;
+    let id = ReportId::from(ReportKind::BillOfMaterials);
+    let named = prj.forms.reports.get(&id).into_iter().chain(prj.forms.schemes.iter().filter(|s| s.kind == id).map(|s| &s.form)).flat_map(forms::named_columns);
+    let mut out: Vec<&'static openecraft_core::properties::PropDef> = Vec::new();
+    for d in named.filter(|n| !own.iter().any(|h| openecraft_core::table::header_matches(h, n))).filter_map(forms::part_column) {
+        if !out.iter().any(|o| o.key == d.key) {
+            out.push(d);
+        }
+    }
+    out
+}
+
+/// The bill of materials; besides its own columns the part data its forms name (identifier,
+/// order number, supplier, weight …), shown only by the forms that choose them.
 fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Pos"), 0.5),
@@ -750,6 +767,13 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         (tr_const!("Unit price"), 0.9),
         (tr_const!("Total"), 0.9),
     ]);
+    let extra = bom_part_columns(prj, &t.headers);
+    for d in &extra {
+        t.on_demand.push(t.headers.len());
+        t.headers.push(Text::Borrowed(d.name.as_str()));
+        t.widths.push(1.2);
+    }
+    let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
     let mut groups=device_material(prj,idx);
     // Finished harnesses per piece.
     for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
@@ -814,8 +838,9 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         }
         let uncertain = |value: String, zero: bool| if !unknown { value } else if zero { "?".into() } else { format!("{value} + ?") };
         let unit_price = if pd.price_unit > 1 { format!("{:.2}/{}", pd.price, pd.price_unit) } else { format!("{:.2}", pd.price) };
+        let cells = part_cells(&pd);
         t.push(
-            vec![
+            [vec![
                 (i + 1).to_string(),
                 uncertain(if qty.fract() == 0.0 { format!("{qty:.0}") } else { format!("{qty:.2}") }, *qty == 0.0),
                 pd.quantity_unit.clone(),
@@ -826,7 +851,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
                 tags.join(", "),
                 format!("{unit_price} {}", pd.currency),
                 uncertain(format!("{total:.2}"), *qty == 0.0),
-            ],
+            ], cells].concat(),
             None,
         );
         // Components of an assembly below it, included in its price.
@@ -834,8 +859,9 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         let first_cut = components.len() + 1;
         for (k, (sub, n)) in components.into_iter().enumerate() {
             let sd = prj.parts.iter().chain(catalog.iter()).find(|p| p.number == sub).cloned().unwrap_or_default();
+            let cells = part_cells(&sd);
             t.push(
-                vec![
+                [vec![
                     format!("{}.{}", i + 1, k + 1),
                     uncertain(if n.fract() == 0.0 { format!("{n:.0}") } else { format!("{n:.2}") }, *qty == 0.0),
                     sd.quantity_unit.clone(),
@@ -846,7 +872,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
                     tr_fmt!("in {}", part),
                     String::new(),
                     tr("incl.").to_string(),
-                ],
+                ], cells].concat(),
                 None,
             );
         }
@@ -854,7 +880,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         // number: the material is the row above).
         for (k, (_, enclosure, length, n)) in cuts.iter().filter(|c| &c.0 == part).enumerate() {
             t.push(
-                vec![
+                [vec![
                     format!("{}.{}", i + 1, first_cut + k),
                     n.to_string(),
                     tr("pcs").to_string(),
@@ -865,7 +891,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
                     enclosure.clone(),
                     String::new(),
                     tr("incl.").to_string(),
-                ],
+                ], vec![String::new(); extra.len()]].concat(),
                 None,
             );
         }
@@ -878,7 +904,7 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         }
         // One sum per currency, each naming its currency, when the lines are priced in several.
         for (currency, (sum, unknown)) in sums {
-            let mut last = vec![String::new(); 10];
+            let mut last = vec![String::new(); 10 + extra.len()];
             last[6] = tr("Sum").into();
             last[9] = if mixed { format!("{} {currency}", text(sum, unknown)) } else { text(sum, unknown) };
             t.push(last, None);

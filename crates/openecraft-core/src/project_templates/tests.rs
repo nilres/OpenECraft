@@ -23,7 +23,9 @@ fn templates_drop_what_belongs_to_one_project() {
     prj.wiring_marks.push(Default::default());
     prj.check_settings.accepted.push(Default::default());
     prj.check_settings.disabled.push("emc".into());
+    prj.info.id = "0190c5d2-1111-7000-8000-000000000001".into();
     let t = as_template(&prj);
+    assert!(t.info.id.is_empty(), "the ID belongs to the project");
     assert!(t.wiring_marks.is_empty() && t.check_settings.accepted.is_empty() && t.revisions.is_empty());
     assert_eq!(t.check_settings.disabled, ["emc"], "settings stay");
     assert!(t.pages.iter().all(|p| !p.locked));
@@ -31,6 +33,10 @@ fn templates_drop_what_belongs_to_one_project() {
     assert_eq!((new.info.name.as_str(), new.info.date.as_str()), ("Line 2", "2026-10-25"));
     assert_eq!(new.pages.len(), prj.pages.len());
     assert_eq!(new.potentials, prj.potentials);
+    let again = from_template(&t, "Line 3", "2026-10-25");
+    assert!(new.info.id.len() == 36 && again.info.id.len() == 36 && new.info.id != again.info.id, "each project its own ID");
+    let filled = instantiate(&t, "Line 4", "2026-10-25", &BTreeMap::new()).unwrap();
+    assert_eq!(filled.info.id.len(), 36);
 }
 
 fn given(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {

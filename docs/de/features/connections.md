@@ -280,7 +280,7 @@ enthalten Seiten
 und Unterabschnitte wie Verzeichnisse (*Start › Neuer Abschnitt*, Seiten im Navigator
 *Seiten* darauf ziehen); die Seitennamen tragen die Abschnittsnummern (`2.3.1`), folgen,
 wenn ein
-Abschnitt neu nummeriert oder verschoben wird, und das Neunummerieren zählt je Abschnitt.
+Abschnitt neu nummeriert oder verschoben wird, und das Neunummerieren zählt je Abschnitt. *Abschnittseigenschaften* legt fest, was in den Namen aller Abschnitte zwischen Abschnitt und Seitennummer steht: `.` (`C.1`, der Standard), nichts (`C1`) oder ein anderes Zeichen (`C-1`); eine Seite, die in einen anderen Abschnitt verschoben wird, behält ihre Nummer (`C3` wird `D3`; `set_section_separator`).
 Die Leitungsnummerierung
 erhält ein Schema *Format* mit Platzhaltern (`{page}`, `{column}`, `{row}`,
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, Zähler `{n}`, gezählt je
