@@ -601,8 +601,9 @@ prints and has no limits, and CI does not run it. Results and what follows from 
   with `Arc` so that comparison and cloning stay cheap.
   The write guard (`conventions/tests.rs`, `conventions/legacy_writes.txt`) counts per file
   the real bypasses, writes to the open project that only a comparison of the whole project
-  finds: `legacy_mut()`, `Session::edit` and `edit_in_next_revision`, `plugins_and_project()`
-  of the command line, commands without a context body (`Spec` entries, `Registry::command`)
+  finds: the editor's `prj.legacy_mut()`, `Session::edit` and `edit_in_next_revision`, `plugins_and_project()`
+  of the command line, commands without a context body (`Registry::command`; every built-in
+  command is a `CtxSpec` entry)
   and the comparisons (`track`, `track_as`, `amend`). `&mut Project` parameters and
   `Ctx::edit` are not counted ([D-R3](roadmap/decisions.md#d-r3)). The session's project
   (`Session.prj`, `Prj`) is read through `Deref`; new writes go through typed ops

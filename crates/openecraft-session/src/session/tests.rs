@@ -2305,6 +2305,22 @@ fn a_command_commits_the_open_edit_first_as_a_step_of_its_own() {
 }
 
 #[test]
+fn a_command_commits_a_write_not_committed_yet_first_as_a_step_of_its_own() {
+    use openecraft_core::engine::Origin;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.prj.legacy_mut().info.name = "Written".into();
+    let rev = s.history.rev;
+    let command = plugins.command("add_segment").expect("built in").clone();
+    let args = serde_json::json!({ "name": "Plant" });
+    s.run_command(&plugins, &command, Origin::Editor, args.as_object().unwrap()).unwrap();
+    assert_eq!(s.history.rev, rev + 2, "the write and the command are a step each");
+    s.undo();
+    assert!(s.prj.preplanning.segments.is_empty());
+    assert_eq!(s.prj.info.name, "Written");
+}
+
+#[test]
 fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
     use openecraft_core::engine::Origin;
     let (dir, manifest) = project_folder("library-ids");
