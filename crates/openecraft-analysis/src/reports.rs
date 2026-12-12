@@ -79,6 +79,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::RackElevation => rack_elevation(prj),
         ReportKind::PvStrings => pv_strings(prj),
         ReportKind::InstallationCircuits => installation_circuits(prj, an),
+        ReportKind::Lighting => openecraft_core::lighting::report::table(prj),
         ReportKind::StructureOverview => structure_overview::structure_overview(prj),
         ReportKind::CableTotals => totals::cable_totals(prj),
         ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
@@ -124,6 +125,7 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
     match k {
         ReportKind::RackElevation => layout_and_parts(rack_elevation),
         ReportKind::PvStrings => layout_and_parts(pv_strings),
+        ReportKind::Lighting => layout_and_parts(openecraft_core::lighting::report::table),
         ReportKind::TerminalDiagram => Some((vec![Pages, Rest, Netlist, Open, Connections], Arc::new(move |rd: &Reader| Ok(terminal_diagram(&rd.view(&project), rd.netlist(), rd.open(), rd.connections()))))),
         ReportKind::TerminalStripOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(diagrams::strip_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
         ReportKind::DeviceConnections => Some((vec![Pages, Rest, Index, Connections], Arc::new(move |rd: &Reader| Ok(diagrams::device_connections(&rd.view(&project), rd.index(), rd.connections()))))),
@@ -169,6 +171,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
         K::DuctsRailsTotals => &["Wiring duct", "Mounting rail", "Cut list", "Kabelkanal", "Tragschiene"],
         K::AssemblyRatings => &["IEC 61439-1", "IEC 61439-2", "DIN EN 61439", "Rating plate", "Typenschild", "InA", "Icw", "Icc", "Rated diversity factor"],
         K::CopperBars => &["Busbar", "Flat pattern", "Copper unfolding", "Kupferschiene", "Abwicklung"],
+        K::Lighting => &["Illuminance", "Lux", "Uniformity", "Luminaires", "EN 12464-1", "DIN EN 12464-1", "Beleuchtungsstärke", "Lichtberechnung", "Leuchten"],
         _ => &[],
     }
 }
@@ -830,7 +833,8 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         let unknown = unknown_lengths.contains(part);
         if total != 0.0 || unknown {
             let s = sums.entry(pd.currency.clone()).or_default();
-            s.0 += total;
+            // The totals as the lines show them, so that the column adds up to the sum.
+            s.0 += (total * 100.0).round() / 100.0;
             s.1 |= unknown;
         }
         let uncertain = |value: String, zero: bool| if !unknown { value } else if zero { "?".into() } else { format!("{value} + ?") };
@@ -905,8 +909,11 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
             last[6] = tr("Sum").into();
             last[9] = if mixed { format!("{} {currency}", text(sum, unknown)) } else { text(sum, unknown) };
             t.push(last, None);
+            t.sum_rows += 1;
         }
     }
+    // The totals of a report form add up the prices per currency of the unit price.
+    t.units = vec![(9, 8)];
     t
 }
 
