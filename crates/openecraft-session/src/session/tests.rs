@@ -2931,6 +2931,37 @@ fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
     }
 }
 
+struct Recorder(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+
+impl openecraft_api::Plugin for Recorder {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "recorder".into(), name: openecraft_api::Text::Borrowed("Recorder"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let seen = self.0.clone();
+        reg.on_change("record", move |_, _| {
+            seen.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            Ok(())
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn the_plugins_are_told_of_a_change_once_by_the_refresh_after_it() {
+    let seen = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let mut plugins = Plugins::default();
+    plugins.add(&Recorder(seen.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+    s.refresh(&plugins, false);
+    assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 0, "opening is no change");
+    s.edit(openecraft_core::engine::Origin::Editor, "rename_project", |p| p.info.name = "Renamed".into());
+    s.refresh(&plugins, false);
+    s.refresh(&plugins, false);
+    assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 1);
+}
+
 #[test]
 fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() {
     use openecraft_core::engine::{Op, PropRef, TypedOp, Value};

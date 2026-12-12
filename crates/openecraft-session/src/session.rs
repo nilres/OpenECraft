@@ -173,6 +173,8 @@ pub struct Session {
     index_db: openecraft_core::index::IndexDb,
     /// The revision and the count of writes the index was built at.
     index_rev: u64,
+    /// The revision the event handlers of the plugins were last told of.
+    event_rev: u64,
     index_writes: Option<u64>,
     /// The count of writes at the last commit: a commit without a write since compares nothing.
     committed_writes: u64,
@@ -390,6 +392,7 @@ impl Session {
         let history = History::new(&prj);
         let saved = Some(history.state());
         let page = first_schematic(&prj);
+        let event_rev = history.rev;
         Session {
             prj: Prj::new(prj, 0),
             page,
@@ -403,6 +406,7 @@ impl Session {
             index: Index::default(),
             index_db: Default::default(),
             index_rev: 0,
+            event_rev,
             index_writes: None,
             committed_writes: 0,
             saved,
@@ -988,6 +992,11 @@ impl Session {
     /// again with it).
     pub fn refresh(&mut self, plugins: &Plugins, editing: bool) {
         self.refresh_analysis(plugins);
+        if self.history.rev != self.event_rev {
+            let errors = plugins.project_changed(&self.prj.project, &self.history, self.event_rev);
+            self.event_rev = self.history.rev;
+            self.refused.extend(errors);
+        }
         let writes = self.prj.writes();
         // Writes not committed yet reach the index while `editing` only (a drag shows its devices as it goes).
         if self.index_rev == self.history.rev && (!editing || self.index_writes == Some(writes)) {

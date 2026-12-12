@@ -252,15 +252,45 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
+| `{"method": "pane", "name", "project"}` | comme `report` : le tableau que le panneau affiche |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything"}` | toute réponse ; une `error` est affichée, la modification reste |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texte ; `changed` facultatif : les noms que le plugin a modifiés parce que la cible ne les accepte pas, comme le déclare `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`) ; les interfaces les affichent ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier ; `charset`, les caractères d'un profil d'exportation, à un exportateur avec `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – demandé seulement à un importateur décrit avec `"notes": true` : ce qu'il faut savoir du fichier avant de l'importer, en phrases ; une phrase peut être suivie de lignes de détails (après `\n`), que l'éditeur liste en dessous |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – demandé seulement à un merger listé sous `mergers` ; `source` (facultatif) : les colonnes de l'enregistrement telles que le fichier les nomme, lues par un schéma d'importation ; `left_out` (facultatif) comme pour `import` |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "la requête pour le modèle"}` – demandé seulement pour une invite de `describe` |
+
+Un bouton du ruban de `ribbon` est une donnée : la `command` du plugin qu'il lance (une
+commande que le plugin décrit, sinon le plugin n'est pas chargé), son `title` (par défaut : le
+nom de la commande) et son `group` (par défaut : le nom du plugin). L'éditeur montre les
+boutons dans l'onglet Plugins du ruban ; `plugins` les liste. Aucune requête ne suit.
+
+Un panneau de `panes` est un tableau du projet ouvert : son `name`, son `title` (par défaut :
+le nom) et son `help` (ce qu'il montre). L'éditeur le montre dans Affichage › Panneaux ›
+Panneaux de plugin et le redemande après chaque modification du projet (`pane`, répondu comme
+`report`) ; `plugin_pane` le lit en ligne de commande et dans MCP. Un plugin intégré en ajoute
+un avec `reg.pane(name, title, help, |prj| …)`.
+
+Un symbole de `symbols` est un symbole utilisateur tel qu'un fichier de projet le stocke
+(`UserSymbol` : `key`, `name`, `library`, `letter`, `prims`, …) ; sa clé commence par `user:`
+et aucun autre plugin ne l'a. Une commande qui le nomme comme `symbol` (`place_symbol`) met la
+définition dans la bibliothèque du projet dans la même étape, et Ajouter les symboles des
+plugins dans l'onglet Plugins les ajoute tous, de sorte que le projet les dessine sans le
+plugin. `plugins` liste leurs clés. Un plugin intégré en ajoute un avec `reg.symbol(…)`.
+
+Un événement de `events` signale au plugin que le projet a changé : `changed` est le seul pour
+l'instant (un autre nom empêche de charger le plugin). Il arrive une fois la modification
+validée, un pour une étape, un lot ou une annulation, depuis l'éditeur, la ligne de commande et
+MCP de la même façon, et un projet ouvert n'est pas une modification. Il nomme ce qui a changé,
+jamais les valeurs : les identifiants cachés des `pages` et des `enclosures`, les autres `areas`
+(`pages`, `layout` ou un champ du projet), ou `everything`. Il ne porte pas de projet, pour qu'un
+événement coûte peu ; le plugin lit le projet avec sa commande suivante. Une erreur que le
+plugin répond est affichée et la modification reste. Un plugin intégré ajoute un gestionnaire
+avec `reg.on_change(name, |prj, event| …)`, qui lit le projet et ne peut pas le modifier.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON). `required` vaut `true` par défaut.

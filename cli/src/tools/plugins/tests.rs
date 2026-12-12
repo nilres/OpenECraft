@@ -28,3 +28,71 @@ fn plugin_commands_reports_and_exports_are_tools() {
     let tags = run(&mut s, "export", json!({ "format": "device_tags" })).unwrap();
     assert!(tags.as_str().unwrap().lines().count() > 1);
 }
+
+struct PagePane;
+
+impl openecraft_api::Plugin for PagePane {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "page_pane".into(), name: openecraft_api::Text::Borrowed("Page pane"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        reg.pane("page_count", "Pages", "How many pages", |prj| {
+            let mut t = openecraft_api::Table::new(["Pages"]);
+            t.push(vec![prj.pages.len().to_string()], None);
+            Ok(t)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn the_panes_of_plugins_are_listed_and_read_by_plugin_pane() {
+    let mut s = new_session();
+    s.plugins.add(&PagePane, openecraft_api::Origin::BuiltIn).unwrap();
+    let out = run(&mut s, "plugins", json!({})).unwrap();
+    let p = out["plugins"].as_array().unwrap().iter().find(|p| p["id"] == "page_pane").unwrap();
+    assert_eq!(p["panes"], json!([{ "name": "page_count", "title": "Pages", "help": "How many pages" }]));
+    assert_eq!(p["symbols"], json!([]));
+    run(&mut s, "new_project", json!({ "demo": true, "discard": true })).unwrap();
+    let pages = s.project().unwrap().pages.len().to_string();
+    let t = run(&mut s, "plugin_pane", json!({ "name": "page_count" })).unwrap();
+    assert_eq!((t["headers"].clone(), t["rows"].clone()), (json!(["Pages"]), json!([[pages]])));
+    assert!(run(&mut s, "plugin_pane", json!({ "name": "nothing" })).is_err());
+}
+
+struct Recorder(std::sync::Arc<std::sync::Mutex<Vec<openecraft_api::ProjectEvent>>>);
+
+impl openecraft_api::Plugin for Recorder {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "recorder".into(), name: openecraft_api::Text::Borrowed("Recorder"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let seen = self.0.clone();
+        reg.on_change("record", move |_, e| {
+            seen.lock().unwrap().push(e.clone());
+            Ok(())
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_change_and_its_undo_are_one_event_each_and_a_read_is_none() {
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut s = new_session();
+    run(&mut s, "new_project", json!({ "demo": true, "discard": true })).unwrap();
+    s.plugins.add(&Recorder(seen.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let out = run(&mut s, "plugins", json!({})).unwrap();
+    assert_eq!(out["plugins"].as_array().unwrap().iter().find(|p| p["id"] == "recorder").unwrap()["events"], json!(["record"]));
+    let opened = seen.lock().unwrap().len();
+    run(&mut s, "new_project", json!({ "demo": true, "discard": true })).unwrap();
+    assert_eq!(seen.lock().unwrap().len(), opened, "another project is no change");
+    run(&mut s, "set_project_info", json!({ "company": "ACME" })).unwrap();
+    assert_eq!(seen.lock().unwrap().len(), opened + 1);
+    run(&mut s, "project_info", json!({})).unwrap();
+    assert_eq!(seen.lock().unwrap().len(), opened + 1, "a read changes nothing");
+    run(&mut s, "undo", json!({})).unwrap();
+    assert_eq!(seen.lock().unwrap().len(), opened + 2);
+}

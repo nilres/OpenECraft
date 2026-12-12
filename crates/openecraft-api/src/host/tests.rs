@@ -814,3 +814,180 @@ fn a_command_whose_ops_do_not_fit_the_committed_project_is_taken_back() {
     assert!(e.contains("undo step"), "{e}");
     assert!(prj == pending && h.undo_steps() == 0, "the command is taken back, no step");
 }
+
+/// A plugin with a ribbon button for its command, or for `command` when it has none of that name.
+struct Buttons(&'static str);
+
+impl Plugin for Buttons {
+    fn info(&self) -> Info {
+        Info { id: "buttons".into(), name: Text::Borrowed("Buttons"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.command("tidy_names", "Tidies the names", vec![], |_, _| Ok(json!(null))).ribbon_button(self.0, "Tidy", "Names");
+        Ok(())
+    }
+}
+
+#[test]
+fn a_ribbon_button_starts_a_command_of_its_own_plugin() {
+    let mut p = Plugins::default();
+    let e = p.add(&Buttons("rename"), Origin::BuiltIn).unwrap_err();
+    assert!(e.contains("rename"), "a button for a command the plugin does not have: {e}");
+    p.add(&Buttons("tidy_names"), Origin::BuiltIn).unwrap();
+    let b = &p.list()[0].registry.ribbon[0];
+    assert_eq!((b.command.as_str(), crate::params::text(&b.title), crate::params::text(&b.group)), ("tidy_names", "Tidy", "Names"));
+}
+
+/// A plugin with a pane that counts the pages.
+struct PagePane;
+
+impl Plugin for PagePane {
+    fn info(&self) -> Info {
+        Info { id: "page_pane".into(), name: Text::Borrowed("Page pane"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.pane("page_count", "Pages", "How many pages", |prj| {
+            let mut t = Table::new(["Pages"]);
+            t.push(vec![prj.pages.len().to_string()], None);
+            Ok(t)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_pane_of_a_plugin_shows_a_table_of_the_project_while_the_plugin_is_on() {
+    let mut p = Plugins::default();
+    p.add(&PagePane, Origin::BuiltIn).unwrap();
+    let prj = openecraft_core::sample::demo_project();
+    let t = (p.pane("page_count").unwrap().run)(&prj).unwrap();
+    assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
+    p.set_enabled("page_pane", false);
+    assert!(p.pane("page_count").is_none() && p.panes().next().is_none());
+}
+
+/// A plugin (id) with a user symbol of the key given.
+struct Lamp(&'static str, &'static str);
+
+impl Plugin for Lamp {
+    fn info(&self) -> Info {
+        Info { id: self.0.into(), name: Text::Borrowed("Lamp"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.symbol(openecraft_core::model::symlib::UserSymbol { key: self.1.into(), name: "Lamp".into(), library: "Plugin".into(), letter: "P".into(), ..Default::default() });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_symbol_of_a_plugin_goes_into_the_project_library_with_its_first_placement() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    assert!(p.add(&Lamp("bad", "lamp"), Origin::BuiltIn).unwrap_err().contains("lamp"), "a key without user:");
+    p.add(&Lamp("lamps", "user:plugin_lamp"), Origin::BuiltIn).unwrap();
+    assert!(p.add(&Lamp("more_lamps", "user:plugin_lamp"), Origin::BuiltIn).unwrap_err().contains("user:plugin_lamp"), "a key another plugin has");
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let before = prj.clone();
+    let place = |p: &Plugins, h: &mut History, prj: &mut Project| {
+        p.run_txn(p.command("place_symbol").unwrap(), h, prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": "user:plugin_lamp", "x": 40, "y": 40 })))
+    };
+    place(&p, &mut h, &mut prj).unwrap();
+    assert!(prj.symbols.iter().any(|s| s.key == "user:plugin_lamp") && h.undo_steps() == 1, "the definition and the symbol in one step");
+    assert!(p.symbols_to_add(&prj, None).is_empty());
+    place(&p, &mut h, &mut prj).unwrap();
+    assert_eq!(prj.symbols.iter().filter(|s| s.key == "user:plugin_lamp").count(), 1, "copied once");
+    h.undo(&mut prj);
+    h.undo(&mut prj);
+    assert_eq!(prj, before);
+    // Without the plugin the key is unknown again.
+    p.set_enabled("lamps", false);
+    assert!(place(&p, &mut h, &mut prj).is_err());
+}
+
+#[test]
+fn a_scaled_key_of_a_plugin_symbol_copies_the_symbol_it_scales() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Lamp("lamps", "user:plugin_lamp"), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let key = openecraft_core::symlib::scaled_key("user:plugin_lamp", 2.0);
+    assert_ne!(key, "user:plugin_lamp");
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": key, "x": 40, "y": 40 }))).unwrap();
+    assert!(prj.symbols.iter().any(|s| s.key == "user:plugin_lamp") && prj.symbol(&key).is_some());
+}
+
+/// A plugin that records the events it is told of (and fails each with `fail`), with a symbol, a pane and a ribbon
+/// button: the four extension points of roadmap 2.12 in one plugin.
+struct Everything(std::sync::Arc<std::sync::Mutex<Vec<crate::ProjectEvent>>>, bool);
+
+impl Plugin for Everything {
+    fn info(&self) -> Info {
+        Info { id: "everything".into(), name: Text::Borrowed("Everything"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        let (seen, fail) = (self.0.clone(), self.1);
+        reg.on_change("record", move |_, e| {
+            seen.lock().unwrap().push(e.clone());
+            if fail { Err("full".into()) } else { Ok(()) }
+        });
+        reg.symbol(openecraft_core::model::symlib::UserSymbol { key: "user:everything_lamp".into(), name: "Lamp".into(), library: "Everything".into(), letter: "P".into(), ..Default::default() });
+        reg.pane("page_count", "Pages", "How many pages", |prj| {
+            let mut t = Table::new(["Pages"]);
+            t.push(vec![prj.pages.len().to_string()], None);
+            Ok(t)
+        });
+        reg.command("count_pages", "Counts the pages", vec![], |prj, _| Ok(json!(prj.pages.len()))).ribbon_button("count_pages", "Count", "Pages");
+        Ok(())
+    }
+}
+
+#[test]
+fn a_plugin_adds_an_event_handler_a_symbol_a_pane_and_a_ribbon_button() {
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Everything(seen.clone(), false), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
+    let (name, id) = (page.name.clone(), page.id);
+    let mut h = History::new(&prj);
+    assert!(p.project_changed(&prj, &h, h.rev).is_empty() && seen.lock().unwrap().is_empty(), "nothing changed, no event");
+    let since = h.rev;
+    // The symbol goes into the project with its placement, and the change is one event naming the page.
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
+    assert!(prj.symbol("user:everything_lamp").is_some());
+    assert!(p.project_changed(&prj, &h, since).is_empty());
+    let events = seen.lock().unwrap().clone();
+    assert_eq!(events.len(), 1);
+    assert!(events[0].revision == h.rev && events[0].pages.contains(&id) && !events[0].everything, "{events:?}");
+    // The pane and the ribbon button.
+    let t = (p.pane("page_count").unwrap().run)(&prj).unwrap();
+    assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
+    assert_eq!(p.list().iter().find(|l| l.info.id == "everything").unwrap().registry.ribbon[0].command, "count_pages");
+    // A disabled plugin is told nothing.
+    p.set_enabled("everything", false);
+    h.undo(&mut prj);
+    assert!(p.project_changed(&prj, &h, since + 1).is_empty());
+    assert_eq!(seen.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn an_error_of_an_event_handler_names_the_plugin_and_keeps_the_change() {
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Everything(seen, true), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let name = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let since = h.rev;
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
+    let after = prj.clone();
+    let errors = p.project_changed(&prj, &h, since);
+    assert!(errors.len() == 1 && errors[0].contains("everything") && errors[0].contains("full"), "{errors:?}");
+    assert!(prj == after && h.can_undo(), "the change stays");
+}

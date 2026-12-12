@@ -54,6 +54,7 @@
 1 project on the server	1 проєкт на сервері
 1 rail	1 рейка
 1 reference drawing lost the link to its file: link it again.	1 опорне креслення втратило зв’язок зі своїм файлом: зв’яжіть його знову.
+1 symbol of the plugins added to the project library	1 символ плагінів додано до бібліотеки проєкту
 1 window	1 вікно
 1. File › New creates a project (or open the demo from File › Start).	1. Файл › Створити створює проєкт (або відкрийте демо у Файл › Пуск).
 3D macro	3D-макрос
@@ -143,6 +144,7 @@ Add missing parts of the example catalog	Додати відсутні виро�
 Add observer	Додати спостерігача
 Add pane	Додати панель
 Add part…	Додати виріб…
+Add plugin symbols	Додати символи плагінів
 Add point	Додати точку
 Add profile for this connector	Додати профіль для цього конектора
 Add property	Додати властивість
@@ -600,6 +602,7 @@ Copies the report pages as fixed pages into another project file; pages output f
 Copies the selected projects into a folder, each stored as its original	Копіює вибрані проєкти до папки, кожен у тому вигляді, у якому зберігається оригінал
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Копіює виділення сторінки, а без виділення — поточну сторінку, до іншого відкритого проєкту з новими ідентифікаторами, відображаючи її за стандартом цього проєкту; виділення потрапляє на сторінку, показану у вікні іншого проєкту (сторінку схеми, огляду або графіки), на те саме місце, що й на своїй сторінці; сторінку також можна перетягнути зі списку сторінок у вікно іншого проєкту. Потрібен другий проєкт в окремому вікні (Вигляд › Вікна › Відкрити проєкт у новому вікні…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Копіює вибране кілька разів; пристрої отримують нові позначення, клеми – нові номери.
+Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins	Копіює символи плагінів до бібліотеки проєкту, де їх пропонує Центр вставлення; потім проєкт малює їх без плагінів
 Copies to {}	Копіює до {}
 Copper busbar system: click start and end point	Система мідних збірних шин: клацніть початкову й кінцеву точки
 Copy	Копіювати
@@ -1722,6 +1725,7 @@ No parts of the product group Cables in the parts database.	У базі дани
 No parts of the product group Marking in the parts database.	У базі даних виробів немає виробів групи продуктів Marking.
 No parts: assign the housings in the properties of a pin (parts with the function Plug pin give the pin count).	Немає виробів: призначте корпуси у властивостях штиря (вироби з функцією «Штир штекера» задають кількість полюсів).
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	У технічних даних виробу немає розташування контактів: контакти показано в ряд (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
+No plugin adds a pane.	Жоден плагін не додає панель.
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Немає штекерів: спочатку розмістіть штирі штекерів (група символів «Штекери») на схемі.
 No problems found	Проблем не знайдено
 No program: the outputs are what is set by hand.	Програми немає: виходи набувають значень, заданих вручну.
@@ -2064,6 +2068,7 @@ Plot frames	Рамки аркушів
 Plot, {}	Ділянка, {}
 Plug in card	Встановити плату
 Plugin commands	Команди плагінів
+Plugin panes	Панелі плагінів
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Плагіни додають команди, перевірки, звіти та експорти. Зовнішні плагіни завантажуються з папок у змінній середовища {} (одна вкладена папка з plugin.json для кожного плагіна).
 Plus and minus leads from the modules to the inverter	Плюсовий і мінусовий кабелі від модулів до інвертора
 Points	Точки
@@ -3000,6 +3005,7 @@ The sun is seen from a seat	Сонце видно з місця
 The symbol is no longer in the library	Символу більше немає в бібліотеці
 The symbol is placed in the project	Символ використовується в проєкті
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Система не повідомляє, де розташовані вікна: скопіюйте сторінку через її контекстне меню › Копіювати до проєкту.
+The tables the plugins show of the open project, up to date after every change	Таблиці, які плагіни показують для відкритого проєкту, актуальні після кожної зміни
 The target languages changed meanwhile	Цільові мови тим часом змінилися
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Вироби клем не вказують кінцевих фіксаторів або кінцевих кришок (технічні дані End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	У тексті помилка: виправте її на вкладці «Текст», щоб змінити його елементи.
@@ -3609,6 +3615,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} structure identifiers added	Додано структурних позначень: {}
 {} symbols added, {} replaced	Символів додано: {}, замінено: {}
 {} symbols and {} wires generated on page {}	{} символів і {} проводів згенеровано на сторінці {}
+{} symbols of the plugins added to the project library	Символів плагінів додано до бібліотеки проєкту: {}
 {} takes a number: set it in the PLC program pane	{} приймає число: задайте його на панелі «Програма ПЛК»
 {} texts changed	Змінено текстів: {}
 {} to {} o'clock, {} h a year	З {} до {} год, {} h на рік

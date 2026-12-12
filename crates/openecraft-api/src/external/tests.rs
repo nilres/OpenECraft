@@ -656,6 +656,79 @@ fn a_command_of_an_external_plugin_is_one_step_with_exact_undo_also_where_page_i
 }
 
 #[test]
+fn ribbon_buttons_are_read_from_describe() {
+    let info = Info { id: "ribbon".into(), name: Text::Owned("Ribbon".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let describe = |ribbon: Value| {
+        External::new(info.clone(), Arc::new(move |_: &Value| Ok(json!({ "commands": [{ "name": "count_pages" }], "ribbon": ribbon }))))
+    };
+    let mut p = Plugins::default();
+    p.add(&describe(json!([{ "command": "count_pages", "title": "Count", "group": "Pages" }, { "command": "count_pages" }])), Origin::External("ribbon".into())).unwrap();
+    let ribbon = &p.list()[0].registry.ribbon;
+    assert_eq!(ribbon.len(), 2);
+    assert_eq!((crate::params::text(&ribbon[0].title), crate::params::text(&ribbon[0].group)), ("Count", "Pages"));
+    assert_eq!((crate::params::text(&ribbon[1].title), crate::params::text(&ribbon[1].group)), ("count_pages", ""), "the title defaults to the command");
+    // A button for a command the plugin does not describe is refused with the plugin.
+    let mut p = Plugins::default();
+    assert!(p.add(&describe(json!([{ "command": "other" }])), Origin::External("ribbon".into())).is_err());
+}
+
+#[test]
+fn panes_are_read_from_describe_and_answered_by_pane() {
+    let info = Info { id: "panes".into(), name: Text::Owned("Panes".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "panes": [{ "name": "page_count", "title": "Pages", "help": "How many pages" }] })),
+        Some("pane") => {
+            assert_eq!(req["name"], "page_count");
+            Ok(json!({ "headers": ["Pages"], "rows": [[req["project"]["pages"].as_array().unwrap().len().to_string()]] }))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("panes".into())).unwrap();
+    let pane = p.pane("page_count").unwrap();
+    assert_eq!((crate::params::text(&pane.title), crate::params::text(&pane.help)), ("Pages", "How many pages"));
+    let prj = openecraft_core::sample::demo_project();
+    let t = (pane.run)(&prj).unwrap();
+    assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
+}
+
+#[test]
+fn symbols_are_read_from_describe() {
+    let info = Info { id: "symbols".into(), name: Text::Owned("Symbols".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|_: &Value| Ok(json!({ "symbols": [{ "key": "user:ext_lamp", "name": "Lamp", "library": "Ext", "letter": "P" }] }))));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("symbols".into())).unwrap();
+    let s: Vec<_> = p.symbols().collect();
+    assert_eq!((s.len(), s[0].key.as_str(), s[0].library.as_str()), (1, "user:ext_lamp", "Ext"));
+}
+
+#[test]
+fn events_are_sent_with_the_ids_of_what_changed_and_without_the_project() {
+    let info = Info { id: "events".into(), name: Text::Owned("Events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let sent = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let plugin = External::new(info.clone(), Arc::new(move |req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "events": ["changed"] })),
+        Some("event") => {
+            log.lock().unwrap().push(req.clone());
+            Ok(json!({}))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("events".into())).unwrap();
+    let handler = &p.list()[0].registry.events[0];
+    let event = crate::ProjectEvent { revision: 3, pages: vec![7], areas: vec!["layout".into()], ..Default::default() };
+    (handler.run)(&openecraft_core::sample::demo_project(), &event).unwrap();
+    let req = sent.lock().unwrap()[0].clone();
+    assert_eq!((req["event"].clone(), req["revision"].clone(), req["pages"].clone(), req["areas"].clone()), (json!("changed"), json!(3), json!([7]), json!(["layout"])));
+    assert!(req.get("project").is_none());
+    // An event the host does not know refuses the plugin.
+    let unknown = External::new(info, Arc::new(|_: &Value| Ok(json!({ "events": ["saved"] }))));
+    assert!(Plugins::default().add(&unknown, Origin::External("events".into())).unwrap_err().contains("saved"));
+}
+
+#[test]
 fn hosts_advertise_cross_section_wire_labels() {
     assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
 }
