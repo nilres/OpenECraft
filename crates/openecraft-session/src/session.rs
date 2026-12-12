@@ -176,6 +176,8 @@ pub struct Session {
     index_writes: Option<u64>,
     /// The count of writes at the last commit: a commit without a write since compares nothing.
     committed_writes: u64,
+    /// The revision a commit left with the ids of the devices synced: a move of symbols after it syncs nothing.
+    ids_synced_rev: Option<u64>,
     /// History state of the last save; none: the project differs from every file.
     saved: Option<u64>,
     /// File the project was opened from or saved to.
@@ -405,6 +407,7 @@ impl Session {
             index_rev: 0,
             index_writes: None,
             committed_writes: 0,
+            ids_synced_rev: None,
             saved,
             file_name,
             tracked,
@@ -932,22 +935,32 @@ impl Session {
         // it back with them.
         // Ops beside the pages (a layer, a part) may add, remove or rename library items.
         let beside = !self.prj.open.iter().all(openecraft_core::engine::op::on_page);
+        // Symbols moved, turned or mirrored on a project whose ids are synced give no device, name or level: the walk of the
+        // whole project that syncs the ids is left out (roadmap 1.2). Undo, redo and a rebase change the revision. Named
+        // pages mean no structure boxes or regions that give identifiers, which would rename devices by their place.
+        let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(moves_symbols);
         let kept = {
             // Devices placed in any way get their hidden id now, so it stays the same in every save.
             let committed = self.history.committed();
             self.prj.writes += 1;
             self.prj.changed();
             let (prj, pages) = (&mut self.prj.project, named.as_deref());
-            prj.sync_device_ids();
+            // Read only, by what the sync writes: a comparison of the project would fail on a value that is no number.
+            debug_assert!(!ids_kept || prj.device_ids_current(), "a move of symbols left device ids to sync");
+            if !ids_kept {
+                sync_ids(prj);
+            }
             // Library items added, removed or renamed get and keep their ids; ops on what pages hold touch none.
             if pages.is_none() || beside {
                 prj.follow_library_ids(committed);
             }
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
             // New cables leaving an enclosure get their cable glands.
-            openecraft_core::routing3d::glands::follow(prj, committed, pages);
+            let glands = openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
-            prj.sync_device_ids();
+            if !ids_kept || !glands.added.is_empty() {
+                sync_ids(prj);
+            }
             kept
         };
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command) {
@@ -962,6 +975,7 @@ impl Session {
             self.drop_open();
             return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };
+        self.ids_synced_rev = Some(self.history.rev);
         // Devices kept out of their structure box are shown for a step that stands only.
         self.structure_kept.extend(kept);
         self.committed_writes = self.prj.writes();
@@ -1332,9 +1346,11 @@ impl Session {
     /// The pages are typed ops (the ops of what `report_blocks::follow` did to a copy): joined to the last step when no
     /// edit is pending, otherwise kept open for the commit of that edit.
     fn follow_report_blocks(&mut self) {
-        if !self.prj.report_blocks.iter().any(|b| b.auto) {
+        // Read first: the project is copied only when a block gets pages, not after every edit (roadmap 1.2).
+        if !openecraft_core::report_blocks::outdated(&self.prj, &self.analysis) {
             return;
         }
+        openecraft_core::engine::stats::cloned_project();
         let mut next = Project::clone(&self.prj);
         // A write is counted only for pages added or removed: one that changes nothing would hold back
         // the checks in a worker until a commit ([`Session::check_request`]).
@@ -1987,6 +2003,18 @@ impl<A> Guard<A> {
 
 fn first_schematic(prj: &Project) -> usize {
     prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap_or(0)
+}
+
+/// Syncs the ids of the devices of the whole project ([`Project::sync_device_ids`]), counted.
+fn sync_ids(prj: &mut Project) {
+    openecraft_core::engine::stats::synced_ids();
+    prj.sync_device_ids();
+}
+
+/// `op` moves, turns or mirrors a symbol: it gives no device, name or structure level and takes none away.
+fn moves_symbols(op: &Op) -> bool {
+    use openecraft_core::engine::PropRef;
+    matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
 }
 
 #[cfg(any(test, feature = "test-support"))]

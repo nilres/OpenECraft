@@ -613,7 +613,12 @@ impl Session {
             return Ok(());
         }
         let an = self.analysis()?;
+        // Read first: the project is copied and compared only when a block gets pages, not after every command.
+        if !openecraft_core::report_blocks::outdated(self.project()?, &an) {
+            return Ok(());
+        }
         self.edit_typed("follow_report_blocks", |prj| {
+            engine::stats::cloned_project();
             let mut next = prj.clone();
             openecraft_core::report_blocks::follow(&mut next, &an);
             Ok((next, ()))
