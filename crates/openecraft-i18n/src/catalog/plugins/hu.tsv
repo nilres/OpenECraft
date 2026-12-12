@@ -188,6 +188,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra a készülékeik adataival (cikkek, kábelek, sorkapocslécek, PLC-kártyák); a készülékek új azonosítót, a sorkapcsok új számot kapnak
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Elemeket másol a rájuk szerelt elemekkel együtt egy felület x / y pontjára, másik szekrénybe is; a készülékek kimaradnak (egy készüléket csak egyszer lehet elhelyezni)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Átmásolja a rendszerszótár fordításait a projektszótárba azokhoz a sorokhoz, amelyek egy célnyelven hiányoznak
 Copper bar cutting list	Rézsínek szabási listája
 Core designation	Ér megnevezése
 Core designation to put it before; without it: at the end	Annak az érnek a megnevezése, amely elé kerül; nélküle: a végére

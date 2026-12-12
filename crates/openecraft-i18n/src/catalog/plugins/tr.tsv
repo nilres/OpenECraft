@@ -188,6 +188,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	Bir tarafın boş olduğu yerlerde fonksiyon metinlerini tek hat şeması ile şema arasında kopyalar
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Öğeleri cihazlarının verileriyle (parçalar, kablolar, klemens blokları, PLC kartları) birlikte sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Öğeleri üzerlerine monte edilmiş öğelerle birlikte bir yüzeyde x / y konumuna, başka bir panoya da kopyalar; cihazlar atlanır (bir cihaz yalnızca bir kez yerleştirilir)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Sistem sözlüğündeki çevirileri, bir hedef dilde eksik olan satırlar için proje sözlüğüne kopyalar
 Copper bar cutting list	Bakır bara kesim listesi
 Core designation	Damar tanımı
 Core designation to put it before; without it: at the end	Önüne konacağı damarın tanımı; olmadan: sona

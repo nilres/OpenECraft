@@ -188,6 +188,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierer funktionstekster mellem enstregsdiagrammet og diagrammet, hvor den ene side er tom
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopierer elementer flere gange med en fast afstand med dataene for deres enheder (artikler, kabler, klemrækker, PLC-kort); enheder får nye betegnelser, klemmer nye numre
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierer elementer med de elementer, der er monteret på dem, til x / y på en flade, også i en anden kapsling; enheder udelades (en enhed placeres kun én gang)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Kopierer oversættelserne fra systemordbogen til projektets ordbog for de linjer, der mangler på et målsprog
 Copper bar cutting list	Tilskæringsliste for kobberskinner
 Core designation	Lederens betegnelse
 Core designation to put it before; without it: at the end	Betegnelse på lederen, den skal placeres foran; uden: til sidst

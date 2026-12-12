@@ -185,6 +185,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	한쪽이 비어 있는 경우 단선도와 회로도 간에 기능 텍스트를 복사합니다
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	항목을 장치 데이터(부품, 케이블, 단자대, PLC 카드)와 함께 일정한 간격으로 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	요소를 그 위에 장착된 요소와 함께 면의 x / y 위치로 복사합니다(다른 외함으로도 가능). 장치는 제외됩니다(장치는 한 번만 배치됩니다)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	대상 언어에서 누락된 줄에 대해 시스템 사전의 번역을 프로젝트 사전으로 복사합니다
 Copper bar cutting list	동바 절단 목록
 Core designation	심선 명칭
 Core designation to put it before; without it: at the end	그 앞에 둘 심선의 명칭, 생략 시: 끝에

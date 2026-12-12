@@ -188,6 +188,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копіює тексти функцій між однолінійною схемою та схемою там, де одна сторона порожня
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Копіює елементи кілька разів із фіксованою відстанню разом із даними їхніх пристроїв (вироби, кабелі, клемники, плати ПЛК); пристрої отримують нові позначення, клеми – нові номери
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копіює елементи разом із встановленими на них елементами в x / y на грані, також іншого корпусу; пристрої пропускаються (пристрій розміщується лише один раз)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Копіює переклади із системного словника до словника проєкту для рядків, яких бракує в цільовій мові
 Copper bar cutting list	Карта розкрою мідних шин
 Core designation	Позначення жили
 Core designation to put it before; without it: at the end	Позначення жили, перед якою її поставити; без нього: в кінець

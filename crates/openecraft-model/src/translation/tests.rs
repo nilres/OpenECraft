@@ -46,3 +46,19 @@ fn a_value_with_the_translate_flag_is_put_out_in_the_language() {
     assert_eq!(translated(&prj, "de").pages[0].symbols[0].values["user.note"], "Trocken halten");
     assert_eq!(translated(&prj, "de").pages[0].symbols[0].values["user.code"], "AB");
 }
+
+#[test]
+fn the_missing_words_name_what_the_system_dictionary_has_and_take_system_copies_it() {
+    let system = dictionary_from_csv("en\tde_DE\tfr_FR\nPump 1\tPumpe 1\t\nKeep dry\t\tGarder au sec\n").unwrap();
+    assert_eq!(system["Pump 1"]["de-de"], "Pumpe 1", "codes with a region are read as such");
+    let mut prj = project();
+    with_system_dictionary(system.clone(), || {
+        let de = missing_words(&prj, "de");
+        assert_eq!(de.iter().map(|m| (m.text.as_str(), m.system.as_deref())).collect::<Vec<_>>(), [("Keep dry", None), ("Pump 1", Some("Pumpe 1"))], "a line stays missing until the project has it");
+        assert_eq!(take_system(&mut prj), 2, "Pump 1 into German, Keep dry into French");
+        assert_eq!(missing(&prj, "de"), ["Keep dry"]);
+        assert_eq!(prj.languages.lookup("Keep dry", "fr"), Some("Garder au sec"));
+    });
+    assert!(missing_words(&prj, "de")[0].system.is_none(), "without the dictionary installed there is none");
+    assert_eq!(dictionary_from_csv(&dictionary_to_csv(&system, "en")).unwrap(), system);
+}

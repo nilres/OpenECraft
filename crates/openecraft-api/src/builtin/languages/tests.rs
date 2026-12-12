@@ -59,3 +59,19 @@ fn missing_words_lists_the_untranslated_texts_of_each_language_and_follows_an_ed
     run(&mut s, "set_properties", json!({ "object": "project", "values": { "user.note": "Keep cool" } })).unwrap();
     assert!(words(&mut s, "de").iter().any(|w| w["text"] == "Keep cool"));
 }
+
+#[test]
+fn the_system_dictionary_is_named_by_missing_words_and_taken_in_one_step() {
+    let mut s = demo();
+    run(&mut s, "set_project_languages", json!({ "source": "en", "targets": "de" })).unwrap();
+    let system = translation::dictionary_from_csv("en;de_DE\nPower supply conveyor motor;Einspeisung Förderbandmotor\n").unwrap();
+    translation::with_system_dictionary(system, || {
+        let v = run(&mut s, "missing_words", json!({ "language": "de" })).unwrap();
+        let line = v[0]["words"].as_array().unwrap().iter().find(|w| w["text"] == "Power supply conveyor motor").unwrap().clone();
+        assert_eq!(line["system"], "Einspeisung Förderbandmotor");
+        let before = translation::missing(s.project().unwrap(), "de").len();
+        assert_eq!(run(&mut s, "take_system_translations", json!({})).unwrap()["taken"], 1);
+        assert_eq!(translation::missing(s.project().unwrap(), "de").len(), before - 1);
+        assert_eq!(s.project().unwrap().languages.lookup("Power supply conveyor motor", "de"), Some("Einspeisung Förderbandmotor"));
+    });
+}

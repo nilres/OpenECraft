@@ -9,7 +9,9 @@
 use openecraft_i18n::{tr, Lang};
 use crate::model::prop_value::PropValue;
 use crate::model::Project;
+use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::RwLock;
 pub use crate::model::translation::Languages;
 
 impl Default for Languages {
@@ -183,11 +185,13 @@ pub fn source_lines(prj: &Project) -> BTreeSet<String> {
     out
 }
 
-/// A line of the project texts without a translation into a language, with the places it is used.
+/// A line of the project texts without a translation into a language, with the places it is used
+/// and the translation the system dictionary has for it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct MissingWord {
     pub text: String,
     pub places: Vec<Place>,
+    pub system: Option<String>,
 }
 
 /// The missing-word query: the distinct lines of the project texts that have no translation into `lang`,
@@ -202,7 +206,7 @@ pub fn missing_words(prj: &Project, lang: &str) -> Vec<MissingWord> {
             out.entry(l.to_string()).or_default().push(at.clone());
         }
     });
-    out.into_iter().map(|(text, places)| MissingWord { text, places }).collect()
+    with_system(|dict| out.into_iter().map(|(text, places)| MissingWord { system: suggestion(dict, &text, lang), text, places }).collect())
 }
 
 /// The project with its texts in `lang`.
@@ -231,6 +235,97 @@ pub fn missing(prj: &Project, lang: &str) -> Vec<String> {
         return Vec::new();
     }
     source_lines(prj).into_iter().filter(|l| prj.languages.lookup(l, lang).is_none()).collect()
+}
+
+/// Source line → language code → translation.
+pub type Dictionary = BTreeMap<String, BTreeMap<String, String>>;
+
+/// The dictionary shared by all projects of this computer (roadmap 3.11): read by the front end from its file
+/// (`openecraft_client::places`), consulted by [`missing_words`]. It never changes the output of a project by
+/// itself; [`take_system`] copies its translations into the project.
+static SYSTEM: RwLock<Dictionary> = RwLock::new(BTreeMap::new());
+
+thread_local! {
+    /// The dictionary of [`with_system_dictionary`], which wins over the installed one on this thread.
+    static SYSTEM_OVERRIDE: RefCell<Option<Dictionary>> = const { RefCell::new(None) };
+}
+
+/// Puts the system dictionary in place for every project of the program.
+pub fn install_system(dict: Dictionary) {
+    *SYSTEM.write().unwrap_or_else(|e| e.into_inner()) = dict;
+}
+
+/// Runs `f` with the system dictionary in place.
+pub fn with_system<R>(f: impl FnOnce(&Dictionary) -> R) -> R {
+    SYSTEM_OVERRIDE.with(|o| match &*o.borrow() {
+        Some(d) => f(d),
+        None => f(&SYSTEM.read().unwrap_or_else(|e| e.into_inner())),
+    })
+}
+
+/// Runs `f` with `dict` as the system dictionary on this thread alone (tests: the installed one is shared by
+/// every thread).
+#[doc(hidden)]
+pub fn with_system_dictionary<R>(dict: Dictionary, f: impl FnOnce() -> R) -> R {
+    let before = SYSTEM_OVERRIDE.with(|o| o.replace(Some(dict)));
+    let out = f();
+    SYSTEM_OVERRIDE.with(|o| *o.borrow_mut() = before);
+    out
+}
+
+/// The translation of `line` into `lang` a dictionary has: of that code, else of a code of the same language
+/// (`de` finds `de-de` and the reverse).
+pub fn suggestion(dict: &Dictionary, line: &str, lang: &str) -> Option<String> {
+    let entry = dict.get(line.trim())?;
+    let primary = |c: &str| c.split('-').next().unwrap_or(c).to_string();
+    let usable = |t: &&String| !t.trim().is_empty();
+    entry.get(lang).filter(usable).or_else(|| entry.iter().find(|(c, t)| primary(c) == primary(lang) && usable(t)).map(|(_, t)| t)).cloned()
+}
+
+/// Copies the translations of the system dictionary into the project dictionary for the lines of the project
+/// texts that miss one in a target language. Returns how many.
+pub fn take_system(prj: &mut Project) -> usize {
+    let mut found = Vec::new();
+    for lang in prj.languages.targets.clone() {
+        found.extend(missing_words(prj, &lang).into_iter().filter_map(|m| Some((m.text, lang.clone(), m.system?))));
+    }
+    for (line, lang, t) in &found {
+        set(prj, line, lang, t);
+    }
+    found.len()
+}
+
+/// Puts the non-empty translations of `other` into `dict` (they win). Returns how many.
+pub fn merge(dict: &mut Dictionary, other: Dictionary) -> usize {
+    let mut n = 0;
+    for (line, tr) in other {
+        let entry = dict.entry(line.trim().to_string()).or_default();
+        for (code, t) in tr.into_iter().filter(|(_, t)| !t.trim().is_empty()) {
+            entry.insert(code, t.trim().to_string());
+            n += 1;
+        }
+    }
+    n
+}
+
+/// A dictionary read from the CSV of [`from_csv`] (the first column the source line, one column per language
+/// code; semicolons or tabs): the file of the system dictionary and the dictionaries imported into it.
+pub fn dictionary_from_csv(text: &str) -> Result<Dictionary, String> {
+    let mut prj = Project { pages: Vec::new(), ..Project::default() };
+    prj.languages.source = String::new();
+    from_csv(&mut prj, text)?;
+    Ok(prj.languages.dictionary)
+}
+
+/// A dictionary as the CSV of [`to_csv`], its languages in the order of their codes; the first column is headed
+/// by `source`.
+pub fn dictionary_to_csv(dict: &Dictionary, source: &str) -> String {
+    let codes: BTreeSet<&String> = dict.values().flat_map(|t| t.keys()).filter(|c| *c != source).collect();
+    let mut prj = Project { pages: Vec::new(), ..Project::default() };
+    prj.languages.source = source.to_string();
+    prj.languages.targets = codes.into_iter().cloned().collect();
+    prj.languages.dictionary = dict.clone();
+    to_csv(&prj)
 }
 
 /// Adds the lines of the project texts to the dictionary. Returns how many are new.

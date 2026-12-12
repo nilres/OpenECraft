@@ -46,6 +46,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| missing_words(c.project(), a),
     },
     CtxSpec {
+        name: "take_system_translations",
+        help: tr_const!("Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language"),
+        params: &[],
+        run: |c, _| c.edit(|prj| {
+            let taken = translation::take_system(prj);
+            let mut v = list(prj)?;
+            v["taken"] = taken.into();
+            Ok(v)
+        }),
+    },
+    CtxSpec {
         name: "set_project_languages",
         help: tr_const!("Sets the source language of the project texts and the target languages (ISO 639-1 codes)"),
         params: &[
@@ -133,7 +144,7 @@ fn missing_words(prj: &Project, a: &Args) -> Result<Value, String> {
             .map(|l| {
                 let words: Vec<Value> = translation::missing_words(prj, l)
                     .into_iter()
-                    .map(|m| json!({ "text": m.text, "places": m.places.iter().map(|p| json!({ "kind": p.kind, "page": p.page, "object": p.object, "field": p.field })).collect::<Vec<_>>() }))
+                    .map(|m| json!({ "text": m.text, "system": m.system, "places": m.places.iter().map(|p| json!({ "kind": p.kind, "page": p.page, "object": p.object, "field": p.field })).collect::<Vec<_>>() }))
                     .collect();
                 json!({ "language": l, "words": words })
             })
