@@ -212,6 +212,24 @@ fn pages_a_report_block_follows_a_command_with_are_in_its_undo_step() {
 }
 
 #[test]
+fn report_blocks_that_still_fit_their_rows_cost_a_command_no_copy_of_the_project() {
+    use crate::testing::run;
+    use openecraft_core::engine::stats;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "per_group": false })).unwrap();
+    run(&mut s, "generate_report_blocks", json!({})).unwrap();
+    let first = run(&mut s, "list_report_blocks", json!({})).unwrap()[0]["pages"][0].clone();
+    run(&mut s, "set_report_page", json!({ "page": first, "follow": true })).unwrap();
+    let pg = s.project().unwrap().pages.iter().find(|pg| !pg.symbols.is_empty()).unwrap();
+    let (page, sym, pages) = (pg.name.clone(), pg.symbols[0].id, s.project().unwrap().pages.len());
+    stats::reset();
+    run(&mut s, "move_items", json!({ "page": page, "ids": [sym], "dx": 5.0, "dy": 0.0 })).unwrap();
+    assert_eq!(stats::counts().projects_cloned, 0, "the block fits: nothing to copy");
+    assert_eq!(s.project().unwrap().pages.len(), pages);
+}
+
+#[test]
 fn a_report_whose_file_was_written_stands_when_its_step_cannot_be_recorded() {
     use crate::testing::{run, temp_dir};
     let mut prj = openecraft_core::sample::demo_project();

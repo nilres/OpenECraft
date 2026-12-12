@@ -936,7 +936,8 @@ impl Session {
         // Ops beside the pages (a layer, a part) may add, remove or rename library items.
         let beside = !self.prj.open.iter().all(openecraft_core::engine::op::on_page);
         // Symbols moved, turned or mirrored on a project whose ids are synced give no device, name or level: the walk of the
-        // whole project that syncs the ids is left out (roadmap 1.2). Undo, redo and a rebase change the revision.
+        // whole project that syncs the ids is left out (roadmap 1.2). Undo, redo and a rebase change the revision. Named
+        // pages mean no structure boxes or regions that give identifiers, which would rename devices by their place.
         let ids_kept = named.is_some() && self.ids_synced_rev == Some(self.history.rev) && self.prj.open.iter().all(moves_symbols);
         let kept = {
             // Devices placed in any way get their hidden id now, so it stays the same in every save.
@@ -944,14 +945,9 @@ impl Session {
             self.prj.writes += 1;
             self.prj.changed();
             let (prj, pages) = (&mut self.prj.project, named.as_deref());
-            if ids_kept {
-                #[cfg(debug_assertions)]
-                {
-                    let mut synced = prj.clone();
-                    synced.sync_device_ids();
-                    debug_assert!(synced == *prj, "a move of symbols changed the ids of devices");
-                }
-            } else {
+            // Read only, by what the sync writes: a comparison of the project would fail on a value that is no number.
+            debug_assert!(!ids_kept || prj.device_ids_current(), "a move of symbols left device ids to sync");
+            if !ids_kept {
                 sync_ids(prj);
             }
             // Library items added, removed or renamed get and keep their ids; ops on what pages hold touch none.
@@ -962,7 +958,7 @@ impl Session {
             // New cables leaving an enclosure get their cable glands.
             let glands = openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
-            if !ids_kept || !kept.is_empty() || !glands.added.is_empty() {
+            if !ids_kept || !glands.added.is_empty() {
                 sync_ids(prj);
             }
             kept

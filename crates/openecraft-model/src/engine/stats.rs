@@ -1,6 +1,6 @@
 //! Counters of what a step costs the engine: pages and device rows compared, projects cloned, ids of the
-//! devices synced over the whole project. The
-//! tests count them (not time them) to show that a step costs in proportion to its change.
+//! devices synced over the whole project. The tests count them (not time them) to show that a step costs
+//! in proportion to its change.
 
 use std::cell::Cell;
 

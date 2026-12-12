@@ -1505,6 +1505,18 @@ mod tracked_changes {
     }
 
     #[test]
+    fn moves_on_a_project_holding_a_value_that_is_no_number_commit_without_a_panic() {
+        let mut prj = openecraft_core::sample::bench_project(20, 1);
+        prj.forms.frames.push(openecraft_core::frame::PlotFrame { name: "NaN".into(), margin: f32::NAN, ..Default::default() });
+        let mut s = Session::new(prj, None);
+        let sym = s.prj.pages.iter().find(|pg| !pg.symbols.is_empty()).unwrap().symbols[0].id;
+        for x in [31.0, 32.0, 33.0] {
+            s.edit_ops(Origin::Editor, "move", vec![set_pos(&s, sym, x)]).unwrap();
+        }
+        assert_eq!(s.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|x| x.id == sym).unwrap().pos.x, 33.0);
+    }
+
+    #[test]
     fn an_idle_frame_copies_and_compares_nothing() {
         let (mut s, plugins, _, _) = large();
         stats::reset();
