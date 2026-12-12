@@ -301,3 +301,37 @@ fn a_line_type_of_the_table_is_written_as_its_strokes_on_a_continuous_layer() {
     let strokes = pairs.windows(2).filter(|w| w[0] == (0, "POLYLINE") && w[1].0 == 8 && w[1].1.starts_with("USER_LONG")).count();
     assert_eq!(strokes, 10, "{dxf}");
 }
+
+/// #768 review: a shape whose own line type is solid or of the table, on a layer of the DASHED type, is not dashed
+/// again by its layer; a shape of the layer's line type stays dashed.
+#[test]
+fn a_shape_with_its_own_line_type_is_not_dashed_by_a_dashed_layer() {
+    let mut prj = crate::model::Project::default();
+    prj.line_types.push(crate::graphics::LineTypeDef { name: "Long".into(), pattern: vec![3.0, -1.0], ..Default::default() });
+    let mut layer = crate::graphics::Layer::new("Hidden");
+    layer.line_type = crate::graphics::LineType::Dashed;
+    prj.layers.push(layer);
+    for (y, line_type) in [(20.0, "solid"), (40.0, "Long"), (60.0, "")] {
+        let id = prj.new_id();
+        let mut s = crate::model::Shape { id, a: P { x: 20.0, y }, b: P { x: 60.0, y }, layer: "Hidden".into(), ..Default::default() };
+        crate::graphics::set_shape_line_type(&mut s, line_type, &prj.line_types);
+        prj.pages[0].shapes.push(s);
+    }
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
+    let pairs = pairs(&dxf);
+    // The line type of each LINE and POLYLINE on the layer (None: by layer).
+    let mut types: Vec<(&str, Option<&str>)> = Vec::new();
+    for (i, w) in pairs.windows(2).enumerate() {
+        if w[0].0 == 0 && matches!(w[0].1, "LINE" | "POLYLINE") && w[1] == (8, "USER_HIDDEN") {
+            let own = pairs[i + 2..].iter().take_while(|x| x.0 != 0).find(|x| x.0 == 6).map(|x| x.1);
+            types.push((w[0].1, own));
+        }
+    }
+    assert_eq!(types.iter().filter(|t| **t == ("LINE", Some("CONTINUOUS"))).count(), 1, "{types:?}");
+    assert_eq!(types.iter().filter(|t| **t == ("POLYLINE", Some("CONTINUOUS"))).count(), 10, "{types:?}");
+    assert_eq!(types.iter().filter(|t| **t == ("LINE", Some("DASHED"))).count(), 1, "{types:?}");
+    assert!(types.iter().all(|t| t.1.is_some()), "{types:?}");
+    // The layer keeps its line type.
+    let table = &dxf[dxf.find("USER_HIDDEN").unwrap()..];
+    assert!(table[..table.find("\n0\nENDTAB").unwrap()].contains("6\nDASHED"), "{dxf}");
+}
