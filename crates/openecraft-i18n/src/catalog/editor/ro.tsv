@@ -559,6 +559,7 @@ Control points: {}	Puncte de trecere: {}
 Cooling estimate (IEC 60890)	Estimarea răcirii (IEC 60890)
 Coordinate reference system	Sistem de coordonate de referință
 Coordinates	Coordonate
+Coordinates from the base point of the page	Coordonate de la punctul de bază al paginii
 Coordinates in grid units	Coordonate în unități de grilă
 Copied project folder	Dosar de proiect copiat
 Copied the project to {}	Proiectul a fost copiat în {}
@@ -585,6 +586,7 @@ Copy…	Copiere…
 Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
+Corner {}	Colțul {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Colț: două fire în unghi drept; cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el
 Correct the element in its field, or switch to the Text tab to drop it.	Corectați elementul în câmpul său sau treceți la fila Text pentru a-l abandona.
 Counter-clockwise, e.g. 90 for texts running upwards	În sens antiorar, de ex. 90 pentru texte orientate în sus
@@ -887,7 +889,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Carca
 Enclosures and rooms	Carcase și încăperi
 Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat și dispozitive plasate
 End	Sfârșit
+End angle	Unghi de sfârșit
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Opritoare de capăt și plăci de capăt din datele tehnice ale articolelor de bornă (End bracket, End plate)
+End of the arc	Sfârșitul arcului
+End point	Punct de sfârșit
 Enter a user name: other users see it on your locks.	Introduceți un nume de utilizator: ceilalți utilizatori îl văd la blocările dvs.
 Enter coordinates	Introduceți coordonate
 Enter coordinates…	Introduceți coordonate…
@@ -1220,6 +1225,7 @@ Insert page	Inserare pagină
 Insert placeholder…	Inserare substituent…
 Insert with	Inserare cu
 Inserted {}	Inserat {}
+Inserts a point in the middle of the segment	Inserează un punct la mijlocul segmentului
 Inside temperature	Temperatură interioară
 Inside without cooling	Interior fără răcire
 Install OpenECraft {}	Instalează OpenECraft {}
@@ -1946,6 +1952,8 @@ Plug in card	Inserare card
 Plugin commands	Comenzi plugin
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Pluginurile adaugă comenzi, verificări, rapoarte și exporturi. Pluginurile externe sunt încărcate din folderele din variabila de mediu {} (câte un subfolder cu un plugin.json pentru fiecare plugin).
 Plus and minus leads from the modules to the inverter	Cablurile plus și minus de la module la invertor
+Point	Punct
+Point {}	Punctul {}
 Points	Puncte
 Polygon	Poligon
 Polyline	Polilinie
@@ -2120,6 +2128,7 @@ Remove {} old marks	Eliminare {} marcaje vechi
 Removes the definitions no page or device uses	Elimină definițiile pe care nu le folosește nicio pagină și niciun dispozitiv
 Removes the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
+Removes the point	Elimină punctul
 Rename	Redenumire
 Rename device	Redenumire dispozitiv
 Rename devices	Redenumire dispozitive
@@ -2346,6 +2355,7 @@ Section, exploded view and dimensions below belong to view 1.	Secțiunea, vedere
 Sector	Sector
 See-through PV modules	Module PV transparente
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Văzut pe fețele de cuplare; culorile sunt cele ale firelor și conductorilor de cablu la pini.
+Segment table	Tabelul segmentelor
 Segment {}	Segmentul {}
 Segment {} shares its id with another segment and cannot be changed here	Segmentul {} are același ID ca alt segment și nu poate fi modificat aici
 Segments	Segmente
@@ -2520,9 +2530,12 @@ Standoff height	Înălțime distanțier
 Star a command in Plugin commands to pin it here	Marcați o comandă cu steaua în Comenzi plugin pentru a o fixa aici
 Star: the first point refers to all, the others to it	Stea: primul punct face referire la toate, celelalte la el
 Start again when the page structure changes	Reîncepere când se schimbă structura paginii
+Start angle	Unghi de început
 Start at	Început la
 Start byte	Octet de start
 Start of a move: Keep connections the other way round	Începutul unei mutări: Păstrează conexiunile invers
+Start of the arc	Începutul arcului
+Start point	Punct de început
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Pornește simularea proiectului din repaus, iar la o nouă apăsare o încheie; cât timp rulează, paginile nu pot fi editate
 Station	Stație
 Stations and racks	Stații și rack-uri

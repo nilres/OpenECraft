@@ -567,6 +567,7 @@ Control points: {}	Ohjauspisteet: {}
 Cooling estimate (IEC 60890)	Jäähdytysarvio (IEC 60890)
 Coordinate reference system	Koordinaattijärjestelmä
 Coordinates	Koordinaatit
+Coordinates from the base point of the page	Koordinaatit sivun peruspisteestä
 Coordinates in grid units	Koordinaatit ruudukon yksiköissä
 Copied project folder	Kopioitu projektikansio
 Copied the project to {}	Projekti kopioitiin kohteeseen {}
@@ -593,6 +594,7 @@ Copy…	Kopioi…
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
+Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Correct the element in its field, or switch to the Text tab to drop it.	Korjaa elementti sen kentässä tai hylkää se siirtymällä Teksti-välilehdelle.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
@@ -896,7 +898,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kotel
 Enclosures and rooms	Kotelot ja tilat
 Enclosures, devices to place and placed devices	Kaapit, sijoitettavat ja sijoitetut laitteet
 End	Loppu
+End angle	Loppukulma
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Päätypidikkeet ja päätylevyt riviliitinosien teknisistä tiedoista (End bracket, End plate)
+End of the arc	Kaaren loppu
+End point	Loppupiste
 Ends the shared session; the project with your changes stays open as a local recovery copy, Save saves it to a file	Päättää jaetun istunnon; projekti muutoksineen jää auki paikallisena palautuskopiona, Tallenna tallentaa sen tiedostoon
 Enter a user name and a valid HTTP or HTTPS server address to remember this sign-in.	Anna käyttäjänimi ja kelvollinen HTTP- tai HTTPS-palvelinosoite, jotta kirjautuminen voidaan muistaa.
 Enter a user name: other users see it on your locks.	Kirjoita käyttäjänimi: muut käyttäjät näkevät sen lukituksissasi.
@@ -1231,6 +1236,7 @@ Insert page	Lisää sivu
 Insert placeholder…	Lisää paikkamerkki…
 Insert with	Lisää käyttäen
 Inserted {}	Liitetty {}
+Inserts a point in the middle of the segment	Lisää pisteen segmentin keskelle
 Inside temperature	Sisälämpötila
 Inside without cooling	Sisällä ilman jäähdytystä
 Install OpenECraft {}	Asenna OpenECraft {}
@@ -1967,6 +1973,8 @@ Plug in card	Asenna kortti
 Plugin commands	Laajennusten komennot
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Laajennukset lisäävät komentoja, tarkistuksia, raportteja ja vientejä. Ulkoiset laajennukset ladataan ympäristömuuttujan {} kansioista (yksi alikansio, jossa plugin.json, kutakin laajennusta kohden).
 Plus and minus leads from the modules to the inverter	Plus- ja miinusjohtimet moduuleilta vaihtosuuntaajalle
+Point	Piste
+Point {}	Piste {}
 Points	Pisteet
 Polygon	Monikulmio
 Polyline	Murtoviiva
@@ -2142,6 +2150,7 @@ Remove {} old marks	Poista {} vanhaa merkintää
 Removes the definitions no page or device uses	Poistaa määritykset, joita mikään sivu tai laite ei käytä
 Removes the mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
+Removes the point	Poistaa pisteen
 Removing the saved sign-in…	Poistetaan tallennettua kirjautumista…
 Rename	Nimeä uudelleen
 Rename device	Nimeä laite uudelleen
@@ -2370,6 +2379,7 @@ Section, exploded view and dimensions below belong to view 1.	Alla oleva leikkau
 Sector	Sektori
 See-through PV modules	Läpinäkyvät aurinkopaneelit
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Nähtynä liitinpinnoilta; värit ovat nastojen johtimien ja kaapelijohtimien värit.
+Segment table	Segmenttitaulukko
 Segment {}	Segmentti {}
 Segment {} shares its id with another segment and cannot be changed here	Segmentillä {} on sama tunnus kuin toisella segmentillä, eikä sitä voi muuttaa tässä
 Segments	Osuudet
@@ -2549,9 +2559,12 @@ Standoff height	Välikekorkeus
 Star a command in Plugin commands to pin it here	Kiinnitä komento tähän tähdellä kohdassa Laajennusten komennot
 Star: the first point refers to all, the others to it	Tähti: ensimmäinen kohta viittaa kaikkiin, muut siihen
 Start again when the page structure changes	Aloita alusta, kun sivun rakenne muuttuu
+Start angle	Alkukulma
 Start at	Aloita kohdasta
 Start byte	Aloitustavu
 Start of a move: Keep connections the other way round	Siirron alku: Säilytä liitännät päinvastoin
+Start of the arc	Kaaren alku
+Start point	Alkupiste
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Käynnistää projektin simulaation lepotilasta, uudelleen valittuna lopettaa sen; kun se on käynnissä, sivuja ei voi muokata
 Station	Asema
 Stations and racks	Asemat ja telineet

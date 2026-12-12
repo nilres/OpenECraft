@@ -559,6 +559,7 @@ Control points: {}	Støttepunkter: {}
 Cooling estimate (IEC 60890)	Overslag over køling (IEC 60890)
 Coordinate reference system	Koordinatreferencesystem
 Coordinates	Koordinater
+Coordinates from the base point of the page	Koordinater fra sidens basispunkt
 Coordinates in grid units	Koordinater i gitterenheder
 Copied project folder	Kopieret projektmappe
 Copied the project to {}	Projektet blev kopieret til {}
@@ -585,6 +586,7 @@ Copy…	Kopiér…
 Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
+Corner {}	Hjørne {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hjørne: to ledere i ret vinkel; med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det
 Correct the element in its field, or switch to the Text tab to drop it.	Ret elementet i dets felt, eller skift til fanen Tekst for at kassere det.
 Counter-clockwise, e.g. 90 for texts running upwards	Mod uret, f.eks. 90 for tekster, der løber opad
@@ -887,7 +889,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kapsl
 Enclosures and rooms	Kabinetter og rum
 Enclosures, devices to place and placed devices	Skabe, enheder der skal placeres og placerede enheder
 End	Slut
+End angle	Slutvinkel
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Endeholdere og endeplader fra de tekniske data for klemmeartiklerne (End bracket, End plate)
+End of the arc	Buens slutning
+End point	Slutpunkt
 Enter a user name: other users see it on your locks.	Angiv et brugernavn: Andre brugere ser det på dine låse.
 Enter coordinates	Indtast koordinater
 Enter coordinates…	Indtast koordinater…
@@ -1220,6 +1225,7 @@ Insert page	Indsæt side
 Insert placeholder…	Indsæt pladsholder…
 Insert with	Indsæt med
 Inserted {}	Indsat {}
+Inserts a point in the middle of the segment	Indsætter et punkt midt på segmentet
 Inside temperature	Indvendig temperatur
 Inside without cooling	Indvendig uden køling
 Install OpenECraft {}	Installer OpenECraft {}
@@ -1946,6 +1952,8 @@ Plug in card	Isæt kort
 Plugin commands	Plugin-kommandoer
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins tilføjer kommandoer, kontroller, rapporter og eksporter. Eksterne plugins indlæses fra mapperne i miljøvariablen {} (én undermappe med en plugin.json pr. plugin).
 Plus and minus leads from the modules to the inverter	Plus- og minusledninger fra modulerne til inverteren
+Point	Punkt
+Point {}	Punkt {}
 Points	Punkter
 Polygon	Polygon
 Polyline	Polylinje
@@ -2120,6 +2128,7 @@ Remove {} old marks	Fjern {} gamle markeringer
 Removes the definitions no page or device uses	Fjerner de definitioner, som ingen side eller enhed bruger
 Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
+Removes the point	Fjerner punktet
 Rename	Omdøb
 Rename device	Omdøb enhed
 Rename devices	Omdøb enheder
@@ -2346,6 +2355,7 @@ Section, exploded view and dimensions below belong to view 1.	Snit, sprængt vis
 Sector	Cirkeludsnit
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
+Segment table	Segmenttabel
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} har samme id som et andet segment og kan ikke ændres her
 Segments	Afsnit
@@ -2520,9 +2530,12 @@ Standoff height	Afstandshøjde
 Star a command in Plugin commands to pin it here	Marker en kommando med stjernen i Plugin-kommandoer for at fastgøre den her
 Star: the first point refers to all, the others to it	Stjerne: det første punkt henviser til alle, de andre til det
 Start again when the page structure changes	Start forfra, når sidestrukturen ændres
+Start angle	Startvinkel
 Start at	Start ved
 Start byte	Startbyte
 Start of a move: Keep connections the other way round	Start af en flytning: Bevar forbindelser omvendt
+Start of the arc	Buens start
+Start point	Startpunkt
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Starter simuleringen af projektet i hvile, en gang til afslutter den; mens den kører, kan siderne ikke redigeres
 Station	Station
 Stations and racks	Stationer og racks

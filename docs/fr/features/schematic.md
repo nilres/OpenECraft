@@ -438,6 +438,18 @@ trait*, *Longueur du motif* ; `set_shape_line_type`), un calque dans le volet Ca
 dans l'export PDF, SVG et DXF / DWG. Les projets sans la table s'écrivent comme avant ; les
 versions antérieures dessinent un tel trait en pointillé.
 
+**Tableau des segments :** les propriétés d'une ligne, polyligne, d'un polygone, d'une
+spline, d'un rectangle, cercle, d'une ellipse, d'un arc ou d'un secteur listent ses points
+avec leurs coordonnées (à partir du point de base de la page s'il y en a un) et les tronçons
+droits entre eux avec leur longueur et leur angle, tous saisissables : une longueur ou un
+angle saisi déplace le point d'arrivée de son tronçon, le centre déplace toute la forme, un
+coin d'un rectangle garde le coin opposé. Les points des polylignes, polygones et splines
+s'insèrent au milieu d'un tronçon et s'y suppriment. Les arcs et les secteurs prennent un
+*Angle de départ* et un *Angle d'arrivée* saisis ; les angles se comptent dans le sens
+antihoraire à partir de 0 vers la droite. Ligne de commande / MCP : `get_shape_segments`,
+`set_shape_point`, `set_shape_segment`, `set_arc_angles`, `insert_shape_point` et
+`remove_shape_point`.
+
 Un élément sélectionné montre des **poignées** qui changent sa taille ou sa forme quand on
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
 cadres de structure et boîtes d'appareil, les coins des images (le rapport d'aspect est

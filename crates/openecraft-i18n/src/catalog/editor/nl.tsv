@@ -559,6 +559,7 @@ Control points: {}	Steunpunten: {}
 Cooling estimate (IEC 60890)	Koelingsschatting (IEC 60890)
 Coordinate reference system	Coördinatenreferentiesysteem
 Coordinates	Coördinaten
+Coordinates from the base point of the page	Coördinaten vanaf het basispunt van de pagina
 Coordinates in grid units	Coördinaten in rastereenheden
 Copied project folder	Gekopieerde projectmap
 Copied the project to {}	Project gekopieerd naar {}
@@ -585,6 +586,7 @@ Copy…	Kopiëren…
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
+Corner {}	Hoek {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Hoek: twee draden in een rechte hoek; met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden
 Correct the element in its field, or switch to the Text tab to drop it.	Corrigeer het element in zijn veld of ga naar het tabblad Tekst om het te verwerpen.
 Counter-clockwise, e.g. 90 for texts running upwards	Tegen de klok in, bijv. 90 voor teksten die omhoog lopen
@@ -887,7 +889,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Behui
 Enclosures and rooms	Behuizingen en ruimten
 Enclosures, devices to place and placed devices	Kasten, te plaatsen en geplaatste apparaten
 End	Einde
+End angle	Eindhoek
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Eindsteunen en afdekplaten uit de technische gegevens van de klemartikelen (End bracket, End plate)
+End of the arc	Einde van de boog
+End point	Eindpunt
 Enter a user name: other users see it on your locks.	Voer een gebruikersnaam in: andere gebruikers zien deze bij je vergrendelingen.
 Enter coordinates	Coördinaten invoeren
 Enter coordinates…	Coördinaten invoeren…
@@ -1220,6 +1225,7 @@ Insert page	Pagina invoegen
 Insert placeholder…	Tijdelijke aanduiding invoegen…
 Insert with	Invoegen met
 Inserted {}	Ingevoegd {}
+Inserts a point in the middle of the segment	Voegt een punt in het midden van het segment in
 Inside temperature	Binnentemperatuur
 Inside without cooling	Binnen zonder koeling
 Install OpenECraft {}	OpenECraft {} installeren
@@ -1946,6 +1952,8 @@ Plug in card	Kaart plaatsen
 Plugin commands	Pluginopdrachten
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins voegen opdrachten, controles, rapporten en exports toe. Externe plugins worden geladen uit de mappen in de omgevingsvariabele {} (één submap met een plugin.json per plugin).
 Plus and minus leads from the modules to the inverter	Plus- en minkabel van de modules naar de omvormer
+Point	Punt
+Point {}	Punt {}
 Points	Punten
 Polygon	Veelhoek
 Polyline	Polylijn
@@ -2120,6 +2128,7 @@ Remove {} old marks	{} oude markeringen verwijderen
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
+Removes the point	Verwijdert het punt
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
 Rename devices	Apparaten hernoemen
@@ -2346,6 +2355,7 @@ Section, exploded view and dimensions below belong to view 1.	Doorsnede, opengew
 Sector	Sector
 See-through PV modules	Doorzichtige PV-modules
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Gezien op de steekzijden; de kleuren zijn die van de draden en kabeladers aan de pinnen.
+Segment table	Segmenttabel
 Segment {}	Segment {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} heeft dezelfde id als een ander segment en kan hier niet worden gewijzigd
 Segments	Segmenten
@@ -2520,9 +2530,12 @@ Standoff height	Afstandshoogte
 Star a command in Plugin commands to pin it here	Markeer een opdracht met de ster in Pluginopdrachten om hem hier vast te zetten
 Star: the first point refers to all, the others to it	Ster: het eerste punt verwijst naar alle, de andere naar dit punt
 Start again when the page structure changes	Opnieuw beginnen wanneer de paginastructuur verandert
+Start angle	Beginhoek
 Start at	Beginnen bij
 Start byte	Startbyte
 Start of a move: Keep connections the other way round	Begin van een verplaatsing: Verbindingen behouden omgekeerd
+Start of the arc	Begin van de boog
+Start point	Beginpunt
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Start de simulatie van het project in rust, nogmaals beëindigt deze; zolang de simulatie loopt, kunnen de pagina's niet worden bewerkt
 Station	Station
 Stations and racks	Stations en racks

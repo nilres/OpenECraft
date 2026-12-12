@@ -735,6 +735,7 @@ Conversion, e.g. trim|prefix:-	Umrechnung, z. B. trim|prefix:-	Conversion, par e
 Cooling estimate (IEC 60890)	Kühlungsabschätzung (IEC 60890)	Estimation du refroidissement (CEI 60890)	Estimación de la refrigeración (IEC 60890)
 Coordinate reference system	Koordinatenreferenzsystem	Système de coordonnées de référence	Sistema de referencia de coordenadas
 Coordinates	Koordinaten	Coordonnées	Coordenadas
+Coordinates from the base point of the page	Koordinaten vom Basispunkt der Seite	Coordonnées à partir du point de base de la page	Coordenadas desde el punto base de la página
 Coordinates in grid units	Koordinaten in Rastereinheiten	Coordonnées en unités de grille	Coordenadas en unidades de rejilla
 Copied project folder	Kopierter Projektordner	Dossier de projet copié	Carpeta de proyecto copiada
 Copied the project to {}	Projekt nach {} kopiert	Projet copié vers {}	Proyecto copiado en {}
@@ -763,6 +764,7 @@ Copy…	Kopieren…	Copier…	Copiar…
 Core designations separated by blanks	Aderbezeichnungen, durch Leerzeichen getrennt	Désignations des âmes, séparées par des espaces	Designaciones de núcleos separadas por espacios
 Core labels placed by hand	Aderbeschriftung von Hand platziert	Repères d'âmes placés manuellement	Rótulos de conductores colocados a mano
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Adern 1, 2, 3 … für die gekreuzten Verbindungen, dazu GNYE	Conducteurs 1, 2, 3 … pour les fils croisés, plus GNYE	Conductores 1, 2, 3 … para los cables cruzados, más GNYE
+Corner {}	Ecke {}	Coin {}	Esquina {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Ecke: zwei Verbindungslinien im rechten Winkel; bei eingeschaltetem Auto-Connect werden Anschlusspunkte, die ihren Armen gegenüberliegen, mit ihr verdrahtet	Coin : deux fils à angle droit ; avec l'auto-connexion activée, les points de connexion face à ses bras y sont reliés	Esquina: dos cables en ángulo recto; con la autoconexión activada, los puntos de conexión enfrentados a sus brazos se cablean a ella
 Correct the element in its field, or switch to the Text tab to drop it.	Korrigieren Sie das Element in seinem Feld oder wechseln Sie zur Registerkarte Text, um es zu verwerfen.	Corrigez l'élément dans son champ ou passez à l'onglet Texte pour l'abandonner.	Corrija el elemento en su campo o cambie a la pestaña Texto para descartarlo.
 Could not acquire all locks. The cable was not renamed.	Nicht alle Sperren konnten übernommen werden. Das Kabel wurde nicht umbenannt.	Impossible d'obtenir tous les verrous. Le câble n'a pas été renommé.	No se pudieron obtener todos los bloqueos. El cable no se ha renombrado.
@@ -1126,7 +1128,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Schal
 Enclosures and rooms	Gehäuse und Räume	Enveloppes et salles	Envolventes y salas
 Enclosures, devices to place and placed devices	Gehäuse, zu platzierende und platzierte Betriebsmittel	Armoires, appareils à placer et appareils placés	Envolventes, dispositivos por colocar y colocados
 End	Ende	Fin	Fin
+End angle	Endwinkel	Angle d'arrivée	Ángulo final
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Endhalter und Abschlussdeckel aus den technischen Daten der Klemmenartikel (End bracket, End plate)	Butées d'arrêt et flasques d'extrémité d'après les données techniques des articles de bornes (End bracket, End plate)	Soportes finales y tapas finales según los datos técnicos de los artículos de bornas (End bracket, End plate)
+End of the arc	Bogenende	Fin de l'arc	Fin del arco
+End point	Endpunkt	Point d'arrivée	Punto final
 End treatment of the connectors	Leitungsenden an den Steckverbindern	Traitement des extrémités aux connecteurs	Tratamiento de los extremos en los conectores
 Ends the shared session; the project with your changes stays open as a local recovery copy, Save saves it to a file	Beendet die gemeinsame Sitzung; das Projekt bleibt mit Ihren Änderungen als lokale Wiederherstellungskopie geöffnet, Speichern speichert es in eine Datei	Termine la session partagée ; le projet reste ouvert avec vos modifications en copie de récupération locale, Enregistrer l'enregistre dans un fichier	Termina la sesión compartida; el proyecto sigue abierto con sus cambios como copia de recuperación local, Guardar lo guarda en un archivo
 Enter a device tag – an empty tag is not applied.	BMK eingeben – ein leeres BMK wird nicht übernommen.	Saisissez un repère – un repère vide n'est pas appliqué.	Introduzca una identificación – una identificación vacía no se aplica.
@@ -1550,6 +1555,7 @@ Insert with	Einfügen mit	Insérer avec	Insertar con
 Insert without	Ohne einfügen	Insérer sans	Insertar sin
 Inserted {}	Eingefügt {}	Inséré le {}	Insertado el {}
 Insertion point	Einfügepunkt	Point d'insertion	Punto de inserción
+Inserts a point in the middle of the segment	Fügt in der Mitte des Abschnitts einen Punkt ein	Insère un point au milieu du tronçon	Inserta un punto en el centro del tramo
 Inside temperature	Innentemperatur	Température intérieure	Temperatura interior
 Inside without cooling	Innen ohne Kühlung	Intérieur sans refroidissement	Interior sin refrigeración
 Install OpenECraft {}	OpenECraft {} installieren	Installer OpenECraft {}	Instalar OpenECraft {}
@@ -2410,6 +2416,8 @@ Plugin commands	Plugin-Befehle	Commandes de plugin	Comandos de plugin
 Plugin folder	Plugin-Ordner	Dossier des plugins	Carpeta de plugins
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins fügen Befehle, Prüfungen, Berichte und Exporte hinzu. Externe Plugins werden aus den Ordnern der Umgebungsvariable {} geladen (ein Unterordner mit einer plugin.json je Plugin).	Les plugins ajoutent des commandes, des vérifications, des rapports et des exports. Les plugins externes sont chargés depuis les dossiers de la variable d'environnement {} (un sous-dossier avec un plugin.json par plugin).	Los plugins añaden comandos, comprobaciones, informes y exportaciones. Los plugins externos se cargan desde las carpetas de la variable de entorno {} (una subcarpeta con un plugin.json por plugin).
 Plus and minus leads from the modules to the inverter	Plus- und Minusleitung von den Modulen zum Wechselrichter	Câbles plus et moins des modules à l'onduleur	Cables positivo y negativo de los módulos al inversor
+Point	Punkt	Point	Punto
+Point {}	Punkt {}	Point {}	Punto {}
 Points	Punkte	Points	Puntos
 Polygon	Polygon	Polygone	Polígono
 Polyline	Polylinie	Polyligne	Polilínea
@@ -2636,6 +2644,7 @@ Remove {} old marks	{} alte Markierungen entfernen	Supprimer {} anciennes marque
 Removes the definitions no page or device uses	Entfernt die Definitionen, die keine Seite und kein Betriebsmittel verwendet	Supprime les définitions qu'aucune page ni aucun appareil n'utilise	Elimina las definiciones que ninguna página ni dispositivo usa
 Removes the mounting plane with everything mounted on it	Entfernt die Montageebene mit allem, was darauf montiert ist	Retire le plan de montage avec tout ce qui y est monté	Quita el plano de montaje con todo lo montado sobre él
 Removes the option; its content stays in the project	Entfernt die Option; ihr Inhalt bleibt im Projekt	Supprime l'option ; son contenu reste dans le projet	Quita la opción; su contenido permanece en el proyecto
+Removes the point	Entfernt den Punkt	Supprime le point	Elimina el punto
 Removes what the project no longer uses and the accepted check messages no finding matches any more	Entfernt, was das Projekt nicht mehr verwendet, und die akzeptierten Prüfmeldungen, zu denen es keinen Befund mehr gibt	Supprime ce que le projet n'utilise plus et les messages de contrôle acceptés auxquels plus aucun résultat ne correspond	Elimina lo que el proyecto ya no usa y los mensajes de comprobación aceptados a los que ya no corresponde ningún hallazgo
 Removing the saved sign-in…	Gespeicherte Anmeldung wird entfernt…	Suppression de la connexion enregistrée…	Eliminando la sesión guardada…
 Rename	Umbenennen	Renommer	Renombrar
@@ -2895,6 +2904,7 @@ See through the walls and floors of the rooms in the 3D view: the flush-mounted 
 See-through PV modules	PV-Module durchsichtig	Modules photovoltaïques transparents	Módulos fotovoltaicos transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Ansicht auf die Steckseiten; die Farben sind die der Adern und Kabeladern an den Pins.	Vue sur les faces d'accouplement ; les couleurs sont celles des fils et des conducteurs de câble aux broches.	Vista de las caras de acoplamiento; los colores son los de los cables y conductores en los pines.
 Segment ids of a derived topology may change: store the topology before placing parts on single segments.	Segment-IDs einer abgeleiteten Topologie können sich ändern: Topologie speichern, bevor Teile auf einzelne Segmente gesetzt werden.	Les identifiants de segment d'une topologie déduite peuvent changer : enregistrer la topologie avant de placer des éléments sur des segments.	Los ID de segmento de una topología derivada pueden cambiar: guarde la topología antes de colocar piezas en segmentos concretos.
+Segment table	Segmenttabelle	Tableau des segments	Tabla de segmentos
 Segment {}	Segment {}	Segment {}	Segmento {}
 Segment {} shares its id with another segment and cannot be changed here	Segment {} hat dieselbe ID wie ein anderes Segment und kann hier nicht geändert werden	Le segment {} a le même identifiant qu'un autre segment et ne peut pas être modifié ici	El segmento {} tiene el mismo identificador que otro segmento y no se puede cambiar aquí
 Segments	Abschnitte	Tronçons	Tramos
@@ -3113,9 +3123,12 @@ Standoff height	Abstandshöhe	Hauteur d'entretoise	Altura del distanciador
 Star a command in Plugin commands to pin it here	Einen Befehl in Plugin-Befehle mit dem Stern markieren, um ihn hier anzuheften	Marquez une commande d'une étoile dans Commandes de plugin pour l'épingler ici	Marque un comando con la estrella en Comandos de plugin para fijarlo aquí
 Star: the first point refers to all, the others to it	Stern: der erste Punkt verweist auf alle, die anderen auf ihn	Étoile : le premier point renvoie à tous, les autres à lui	Estrella: el primer punto remite a todos, los demás a él
 Start again when the page structure changes	Neu beginnen, wenn sich die Seitenstruktur ändert	Recommencer quand la structure de page change	Empezar de nuevo cuando cambia la estructura de página
+Start angle	Startwinkel	Angle de départ	Ángulo inicial
 Start at	Beginnen bei	Commencer à	Empezar en
 Start byte	Startbyte	Octet de départ	Byte inicial
 Start of a move: Keep connections the other way round	Beginn einer Verschiebung: Verbindungen halten umgekehrt	Début d'un déplacement : Conserver les connexions inversé	Inicio de un movimiento: Mantener conexiones al revés
+Start of the arc	Bogenanfang	Début de l'arc	Inicio del arco
+Start point	Startpunkt	Point de départ	Punto inicial
 Start revision {}	Revision {} starten	Démarrer la révision {}	Iniciar la revisión {}
 Starts a project in a window of its own beside the open ones; the panes follow the window in front	Beginnt ein Projekt in einem eigenen Fenster neben den offenen; die Bereiche folgen dem vorderen Fenster	Démarre un projet dans sa propre fenêtre à côté de ceux qui sont ouverts ; les volets suivent la fenêtre au premier plan	Inicia un proyecto en una ventana propia junto a los abiertos; los paneles siguen a la ventana en primer plano
 Starts the program to see that it is installed	Startet das Programm, um zu prüfen, ob es installiert ist	Lance le programme pour vérifier qu'il est installé	Inicia el programa para comprobar que está instalado

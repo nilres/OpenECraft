@@ -594,6 +594,40 @@ fn arrow_heads_are_set_at_the_ends_of_open_shapes() {
     run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "none", "end": "none" })).unwrap();
     assert_eq!((shape(&s).start_arrow, shape(&s).end_arrow), (LineEnd::None, LineEnd::None));
 }
+#[test]
+fn the_segment_table_of_a_shape_is_read_and_typed() {
+    let mut s = new_session();
+    let page = &mut s.project_mut().unwrap().pages[0];
+    let poly = Shape { id: 9001, kind: ShapeKind::Polyline, pts: vec![p(10.0, 10.0), p(40.0, 10.0), p(40.0, 30.0)], ..Default::default() };
+    let arc = Shape { id: 9002, kind: ShapeKind::Arc, a: p(100.0, 100.0), b: p(110.0, 100.0), sweep: 90.0, ..Default::default() };
+    let rect = Shape { id: 9003, kind: ShapeKind::Rect, a: p(200.0, 100.0), b: p(240.0, 120.0), ..Default::default() };
+    page.graphics_mut().shapes_mut().extend([poly, arc, rect]);
+    let t = run(&mut s, "get_shape_segments", json!({ "page": "1", "id": 9001 })).unwrap();
+    assert_eq!(t["points"].as_array().unwrap().len(), 3);
+    assert_eq!((t["segments"][1]["length"].as_f64(), t["segments"][1]["angle"].as_f64()), (Some(20.0), Some(270.0)));
+    let t = run(&mut s, "set_shape_segment", json!({ "page": "1", "id": 9001, "segment": 1, "length": 20, "angle": 90 })).unwrap();
+    assert_eq!((t["points"][1]["x"].as_f64(), t["points"][1]["y"].as_f64()), (Some(10.0), Some(-10.0)));
+    let t = run(&mut s, "set_shape_point", json!({ "page": "1", "id": 9001, "point": 3, "x": 50, "y": 50 })).unwrap();
+    assert_eq!(t["points"][2]["x"].as_f64(), Some(50.0));
+    let t = run(&mut s, "insert_shape_point", json!({ "page": "1", "id": 9001, "segment": 1 })).unwrap();
+    assert_eq!(t["points"].as_array().unwrap().len(), 4);
+    let t = run(&mut s, "remove_shape_point", json!({ "page": "1", "id": 9001, "point": 2 })).unwrap();
+    assert_eq!(t["points"].as_array().unwrap().len(), 3);
+    assert_eq!(run(&mut s, "set_shape_point", json!({ "page": "1", "id": 9001, "point": 4, "x": 0, "y": 0 })).unwrap_err(), "No point 4 (1 to 3)");
+    assert_eq!(run(&mut s, "insert_shape_point", json!({ "page": "1", "id": 9001, "segment": 0 })).unwrap_err(), "No segment 0 (1 to 2)");
+    run(&mut s, "remove_shape_point", json!({ "page": "1", "id": 9001, "point": 1 })).unwrap();
+    assert!(run(&mut s, "remove_shape_point", json!({ "page": "1", "id": 9001, "point": 1 })).is_err(), "two points stay");
+    // Arcs take their angles.
+    let t = run(&mut s, "set_arc_angles", json!({ "page": "1", "id": 9002, "start": 90, "end": 180 })).unwrap();
+    assert_eq!((t["start_angle"].as_f64(), t["end_angle"].as_f64(), t["sweep"].as_f64()), (Some(90.0), Some(180.0), Some(90.0)));
+    assert!(run(&mut s, "set_arc_angles", json!({ "page": "1", "id": 9001, "start": 0 })).is_err());
+    // The sides of a rectangle follow its corners.
+    assert!(run(&mut s, "set_shape_segment", json!({ "page": "1", "id": 9003, "segment": 1, "length": 10 })).is_err());
+    let t = run(&mut s, "set_shape_point", json!({ "page": "1", "id": 9003, "point": 1, "x": 0, "y": 0 })).unwrap();
+    assert_eq!((t["points"][1]["x"].as_f64(), t["points"][1]["y"].as_f64()), (Some(-20.0), Some(-10.0)));
+    assert_eq!(run(&mut s, "get_shape_segments", json!({ "page": "1", "id": 999 })).unwrap_err(), "No shape with id 999");
+}
+
 
 #[test]
 fn align_distribute_and_copy() {

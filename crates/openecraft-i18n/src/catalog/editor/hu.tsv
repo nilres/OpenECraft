@@ -559,6 +559,7 @@ Control points: {}	Támpontok: {}
 Cooling estimate (IEC 60890)	Hűtési becslés (IEC 60890)
 Coordinate reference system	Koordináta-rendszer
 Coordinates	Koordináták
+Coordinates from the base point of the page	Koordináták a lap bázispontjától
 Coordinates in grid units	Koordináták rácsegységben
 Copied project folder	Másolt projektmappa
 Copied the project to {}	A projekt átmásolva ide: {}
@@ -585,6 +586,7 @@ Copy…	Másolás…
 Core designations separated by blanks	Érmegnevezések szóközzel elválasztva
 Core labels placed by hand	Kézzel elhelyezett érfeliratok
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a keresztezett vezetékekhez, továbbá GNYE
+Corner {}	{}. sarok
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Sarok: két vezeték derékszögben; bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek
 Correct the element in its field, or switch to the Text tab to drop it.	Javítsa az elemet a mezőjében, vagy váltson a Szöveg lapra az elvetéséhez.
 Counter-clockwise, e.g. 90 for texts running upwards	Az óramutató járásával ellentétesen, pl. 90 a felfelé futó szövegekhez
@@ -887,7 +889,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Szekr
 Enclosures and rooms	Szekrények és helyiségek
 Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és elhelyezett készülékek
 End	Vég
+End angle	Végszög
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Végbakok és zárófedelek a sorkapocs-alkatrészek műszaki adataiból (End bracket, End plate)
+End of the arc	Az ív vége
+End point	Végpont
 Enter a user name: other users see it on your locks.	Adjon meg egy felhasználónevet: a többi felhasználó ezt látja az Ön zárolásain.
 Enter coordinates	Koordináták megadása
 Enter coordinates…	Koordináták megadása…
@@ -1220,6 +1225,7 @@ Insert page	Oldal beszúrása
 Insert placeholder…	Helyőrző beszúrása…
 Insert with	Beszúrás ezzel
 Inserted {}	Beillesztve: {}
+Inserts a point in the middle of the segment	Pontot szúr be a szakasz közepére
 Inside temperature	Belső hőmérséklet
 Inside without cooling	Belül hűtés nélkül
 Install OpenECraft {}	OpenECraft {} telepítése
@@ -1946,6 +1952,8 @@ Plug in card	Kártya behelyezése
 Plugin commands	Bővítményparancsok
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	A bővítmények parancsokat, ellenőrzéseket, kimutatásokat és exportokat adnak hozzá. A külső bővítmények betöltése a(z) {} környezeti változóban megadott mappákból történik (bővítményenként egy almappa egy plugin.json fájllal).
 Plus and minus leads from the modules to the inverter	Plusz és mínusz vezeték a moduloktól az inverterig
+Point	Pont
+Point {}	{}. pont
 Points	Pontok
 Polygon	Sokszög
 Polyline	Vonallánc
@@ -2120,6 +2128,7 @@ Remove {} old marks	{} régi jelölés eltávolítása
 Removes the definitions no page or device uses	Eltávolítja azokat a definíciókat, amelyeket egyetlen oldal vagy készülék sem használ
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
+Removes the point	Eltávolítja a pontot
 Rename	Átnevezés
 Rename device	Készülék átnevezése
 Rename devices	Készülékek átnevezése
@@ -2346,6 +2355,7 @@ Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet
 Sector	Körcikk
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
+Segment table	Szakasztáblázat
 Segment {}	{} szegmens
 Segment {} shares its id with another segment and cannot be changed here	A(z) {} szegmens azonosítója megegyezik egy másik szegmensével, ezért itt nem módosítható
 Segments	Szakaszok
@@ -2520,9 +2530,12 @@ Standoff height	Távtartó magassága
 Star a command in Plugin commands to pin it here	Jelöljön meg egy parancsot csillaggal a Bővítményparancsok ablakban, hogy ide kerüljön
 Star: the first point refers to all, the others to it	Csillag: az első pont mindegyikre hivatkozik, a többi rá
 Start again when the page structure changes	Újrakezdés, ha az oldalstruktúra megváltozik
+Start angle	Kezdőszög
 Start at	Kezdőérték
 Start byte	Kezdőbájt
 Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsolatok megtartása fordítva
+Start of the arc	Az ív kezdete
+Start point	Kezdőpont
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
 Station	Állomás
 Stations and racks	Állomások és modultartók

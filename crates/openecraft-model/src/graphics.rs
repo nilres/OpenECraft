@@ -5,6 +5,8 @@ use crate::geom::{dist_to_segment, p, P, R};
 use crate::model::*;
 pub use crate::model::graphics::{DefaultLayers, Layer, LineType, LineTypeDef, Projection};
 
+pub mod segments;
+
 impl Default for Layer {
     fn default() -> Self {
         Layer { name: String::new(), visible: true, locked: false, print: true, color: None, line_type: LineType::Solid, line_type_name: String::new(), weight: 0.0, text_size: 0.0, text_bold: false, text_italic: false, transparency: 0, plot_style: String::new() }

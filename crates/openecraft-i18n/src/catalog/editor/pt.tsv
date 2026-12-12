@@ -559,6 +559,7 @@ Control points: {}	Pontos de passagem: {}
 Cooling estimate (IEC 60890)	Estimativa de refrigeração (IEC 60890)
 Coordinate reference system	Sistema de referência de coordenadas
 Coordinates	Coordenadas
+Coordinates from the base point of the page	Coordenadas a partir do ponto base da página
 Coordinates in grid units	Coordenadas em unidades de grade
 Copied project folder	Pasta de projeto copiada
 Copied the project to {}	Projeto copiado para {}
@@ -585,6 +586,7 @@ Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
+Corner {}	Canto {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Canto: dois fios em ângulo reto; com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele
 Correct the element in its field, or switch to the Text tab to drop it.	Corrija o elemento no seu campo ou mude para a guia Texto para descartá-lo.
 Counter-clockwise, e.g. 90 for texts running upwards	Sentido anti-horário, p. ex. 90 para textos que sobem
@@ -887,7 +889,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Gabin
 Enclosures and rooms	Gabinetes e salas
 Enclosures, devices to place and placed devices	Invólucros, dispositivos a posicionar e dispositivos posicionados
 End	Fim
+End angle	Ângulo final
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Suportes finais e tampas finais a partir dos dados técnicos das peças de borne (End bracket, End plate)
+End of the arc	Fim do arco
+End point	Ponto final
 Enter a user name: other users see it on your locks.	Digite um nome de usuário: os outros usuários o veem em seus bloqueios.
 Enter coordinates	Inserir coordenadas
 Enter coordinates…	Inserir coordenadas…
@@ -1220,6 +1225,7 @@ Insert page	Inserir página
 Insert placeholder…	Inserir espaço reservado…
 Insert with	Inserir com
 Inserted {}	Inserido {}
+Inserts a point in the middle of the segment	Insere um ponto no meio do segmento
 Inside temperature	Temperatura interna
 Inside without cooling	Interna sem refrigeração
 Install OpenECraft {}	Instalar o OpenECraft {}
@@ -1946,6 +1952,8 @@ Plug in card	Inserir cartão
 Plugin commands	Comandos de plug-in
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Os plug-ins adicionam comandos, verificações, relatórios e exportações. Plug-ins externos são carregados das pastas da variável de ambiente {} (uma subpasta com um plugin.json por plug-in).
 Plus and minus leads from the modules to the inverter	Cabos positivo e negativo dos módulos ao inversor
+Point	Ponto
+Point {}	Ponto {}
 Points	Pontos
 Polygon	Polígono
 Polyline	Polilinha
@@ -2120,6 +2128,7 @@ Remove {} old marks	Remover {} marcas antigas
 Removes the definitions no page or device uses	Remove as definições que nenhuma página ou dispositivo usa
 Removes the mounting plane with everything mounted on it	Remove o plano de montagem com tudo o que está montado nele
 Removes the option; its content stays in the project	Remove a opção; seu conteúdo permanece no projeto
+Removes the point	Remove o ponto
 Rename	Renomear
 Rename device	Renomear dispositivo
 Rename devices	Renomear dispositivos
@@ -2346,6 +2355,7 @@ Section, exploded view and dimensions below belong to view 1.	Corte, vista explo
 Sector	Setor
 See-through PV modules	Módulos FV transparentes
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista das faces de acoplamento; as cores são as dos fios e condutores de cabo nos pinos.
+Segment table	Tabela de segmentos
 Segment {}	Segmento {}
 Segment {} shares its id with another segment and cannot be changed here	O segmento {} tem o mesmo ID de outro segmento e não pode ser alterado aqui
 Segments	Trechos
@@ -2520,9 +2530,12 @@ Standoff height	Altura do espaçador
 Star a command in Plugin commands to pin it here	Marque um comando com a estrela em Comandos de plug-in para fixá-lo aqui
 Star: the first point refers to all, the others to it	Estrela: o primeiro ponto refere-se a todos, os outros a ele
 Start again when the page structure changes	Recomeçar quando a estrutura da página mudar
+Start angle	Ângulo inicial
 Start at	Começar em
 Start byte	Byte inicial
 Start of a move: Keep connections the other way round	Início de um movimento: Manter conexões ao contrário
+Start of the arc	Início do arco
+Start point	Ponto inicial
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Inicia a simulação do projeto em repouso; acionado de novo, encerra-a; enquanto ela está em andamento, as páginas não podem ser editadas
 Station	Estação
 Stations and racks	Estações e racks

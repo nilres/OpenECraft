@@ -342,6 +342,71 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| on_its_page!(c, a, set_shape_line_type),
     },
     CtxSpec {
+        name: "get_shape_segments",
+        help: tr_const!("Lists the segment table of a shape: its points with their coordinates, the straight segments between them with length and angle, and the start and end angle of an arc or a sector"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Id of the shape"))],
+        run: |c, a| {
+            let i = page_index(c.project(), a.req("page"))?;
+            let s = shape_of(&c.project().pages[i], a)?;
+            Ok(segments_json(s))
+        },
+    },
+    CtxSpec {
+        name: "set_shape_point",
+        help: tr_const!("Moves a point of the segment table of a shape: an end of a line or a point of a polyline alone; the centre moves the whole shape, a corner of a rectangle keeps the opposite corner, the arc ends of an arc set its radius and angles"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("point", Kind::Int, tr_const!("Number of the point as get_shape_segments lists it, from 1")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_shape_point),
+    },
+    CtxSpec {
+        name: "set_shape_segment",
+        help: tr_const!("Gives a straight segment of a line, polyline, polygon or spline a length and an angle (only the given values) by moving its end point"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("segment", Kind::Int, tr_const!("Number of the segment as get_shape_segments lists it, from 1")),
+            optional("length", Kind::Num, tr_const!("Length in mm on the page")),
+            optional("angle", Kind::Num, tr_const!("Angle in degrees, counter-clockwise, 0 pointing right")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_shape_segment),
+    },
+    CtxSpec {
+        name: "set_arc_angles",
+        help: tr_const!("Sets the start and the end angle of an arc or a sector (only the given ones); the centre, the radius and the direction stay"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            optional("start", Kind::Num, tr_const!("Start angle in degrees, counter-clockwise, 0 pointing right")),
+            optional("end", Kind::Num, tr_const!("End angle in degrees, counter-clockwise, 0 pointing right")),
+        ],
+        run: |c, a| on_its_page!(c, a, set_arc_angles),
+    },
+    CtxSpec {
+        name: "insert_shape_point",
+        help: tr_const!("Splits a segment of a polyline, polygon or spline at its middle with a new point"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("segment", Kind::Int, tr_const!("Number of the segment as get_shape_segments lists it, from 1")),
+        ],
+        run: |c, a| on_its_page!(c, a, insert_shape_point),
+    },
+    CtxSpec {
+        name: "remove_shape_point",
+        help: tr_const!("Removes a point of a polyline, polygon or spline; two points of an open one and three of a closed one stay"),
+        params: &[
+            PAGE,
+            param("id", Kind::Int, tr_const!("Id of the shape")),
+            param("point", Kind::Int, tr_const!("Number of the point as get_shape_segments lists it, from 1")),
+        ],
+        run: |c, a| on_its_page!(c, a, remove_shape_point),
+    },
+    CtxSpec {
         name: "list_line_types",
         help: tr_const!("Lists the line types of the project: the built-in ones and those of its line-type table"),
         params: &[],
@@ -1571,6 +1636,108 @@ fn set_shape_line_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     Ok(json!({ "id": s.id, "line_type": graphics::shape_line_type_key(s), "pattern_length": s.pattern_length }))
 }
+fn shape_of<'a>(page: &'a Page, a: &Args) -> Result<&'a Shape, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    page.graphics().shapes().iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))
+}
+
+fn shape_mut<'a>(prj: &'a mut Project, a: &Args) -> Result<&'a mut Shape, String> {
+    let i = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    prj.pages[i].graphics_mut().shapes_mut().iter_mut().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No shape with id {}", id))
+}
+
+/// The number (from 1) of the argument `name` as an index below `n`.
+fn table_index(a: &Args, name: &str, n: usize) -> Result<usize, String> {
+    match a.int(name) {
+        Some(v) if v >= 1 && (v as usize) <= n => Ok(v as usize - 1),
+        v if name == "point" => Err(tr_fmt!("No point {} (1 to {})", v.unwrap_or_default(), n)),
+        v => Err(tr_fmt!("No segment {} (1 to {})", v.unwrap_or_default(), n)),
+    }
+}
+
+fn role_name(r: graphics::segments::Role) -> &'static str {
+    use graphics::segments::Role;
+    match r {
+        Role::Start => "start",
+        Role::End => "end",
+        Role::Corner(_) => "corner",
+        Role::Centre => "center",
+        Role::ArcStart => "arc_start",
+        Role::ArcEnd => "arc_end",
+    }
+}
+
+/// The segment table of a shape (numbers from 1, values rounded to 0.001).
+fn segments_json(s: &Shape) -> Value {
+    use graphics::segments;
+    let r = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
+    let points: Vec<Value> = segments::points(s).into_iter().enumerate().map(|(i, (role, q))| json!({ "point": i + 1, "role": role_name(role), "x": r(q.x), "y": r(q.y) })).collect();
+    let segs: Vec<Value> = segments::segments(s)
+        .into_iter()
+        .enumerate()
+        .map(|(i, g)| json!({ "segment": i + 1, "from": g.from + 1, "to": g.to + 1, "length": r(g.length), "angle": r(g.angle), "editable": g.editable }))
+        .collect();
+    let mut out = json!({ "id": s.id, "kind": s.kind.name(), "points": points, "segments": segs });
+    if let Some((start, end)) = segments::arc_angles(s) {
+        out["start_angle"] = json!(r(start));
+        out["end_angle"] = json!(r(end));
+        out["sweep"] = json!(r(s.sweep));
+    }
+    out
+}
+
+fn set_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (x, y) = (num_in(a, "x", -NO_MAX, NO_MAX)?, num_in(a, "y", -NO_MAX, NO_MAX)?);
+    let s = shape_mut(prj, a)?;
+    let i = table_index(a, "point", graphics::segments::points(s).len())?;
+    if !graphics::segments::set_point(s, i, p(x.unwrap_or_default(), y.unwrap_or_default())) {
+        return Err(tr("The point cannot be moved there").to_string());
+    }
+    Ok(segments_json(s))
+}
+
+fn set_shape_segment(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let length = num_in(a, "length", 0.0, NO_MAX)?;
+    let angle = num_in(a, "angle", -NO_MAX, NO_MAX)?;
+    let s = shape_mut(prj, a)?;
+    let segs = graphics::segments::segments(s);
+    let i = table_index(a, "segment", segs.len())?;
+    if !segs[i].editable {
+        return Err(tr("This segment follows its points: move them instead").to_string());
+    }
+    graphics::segments::set_segment(s, i, length, angle);
+    Ok(segments_json(s))
+}
+
+fn set_arc_angles(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (start, end) = (num_in(a, "start", -NO_MAX, NO_MAX)?, num_in(a, "end", -NO_MAX, NO_MAX)?);
+    let s = shape_mut(prj, a)?;
+    if !graphics::segments::set_arc_angles(s, start, end) {
+        return Err(tr("Only arcs and sectors have a start and an end angle").to_string());
+    }
+    Ok(segments_json(s))
+}
+
+fn insert_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let s = shape_mut(prj, a)?;
+    if !matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) {
+        return Err(tr("Only polylines, polygons and splines take more points").to_string());
+    }
+    let i = table_index(a, "segment", graphics::segments::segments(s).len())?;
+    graphics::segments::insert_point(s, i);
+    Ok(segments_json(s))
+}
+
+fn remove_shape_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let s = shape_mut(prj, a)?;
+    let i = table_index(a, "point", graphics::segments::points(s).len())?;
+    if !graphics::segments::remove_point(s, i) {
+        return Err(tr("Only a point of a polyline, polygon or spline can be removed, and two points of an open one and three of a closed one stay").to_string());
+    }
+    Ok(segments_json(s))
+}
+
 
 fn move_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;

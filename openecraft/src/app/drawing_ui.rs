@@ -164,6 +164,7 @@ impl App {
         let line_types = self.session.prj.line_types.clone();
         let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
         let scale = graphics::page_scale(&self.session.prj.pages[pi]);
+        let origin = self.editor.coords.origin(self.session.prj.pages[pi].id);
         let ctx = ui.ctx().clone();
         let pg = &self.session.prj.pages[pi];
         if let Some(before) = pg.texts.iter().find(|t| t.id == id).cloned() {
@@ -197,6 +198,7 @@ impl App {
                     ui.label(tr("Angle"));
                     ui.add(egui::DragValue::new(&mut s.sweep).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
                     ui.end_row();
+                    arc_angle_rows(ui, s);
                 }
                 shape_size_rows(ui, s, scale);
                 ui.label(tr("Layer"));
@@ -210,6 +212,7 @@ impl App {
             if scale != 1.0 {
                 ui.weak(tr_fmt!("Sizes at the scale of the page, {}", graphics::scale_text(scale)));
             }
+            segment_table(ui, s, origin, scale);
             self.open_object(&ctx, pi, Object::Shape(Box::new(before)), Object::Shape(Box::new(drawn)));
             return true;
         }
