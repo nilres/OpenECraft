@@ -22,8 +22,8 @@ fn call(session: &mut Session, plugins: &Plugins, name: &str, a: Value) -> (Resu
 }
 
 /// The writes, the revision and the undo steps of `session`.
-fn marks(session: &Session) -> (u64, u64, u64, usize) {
-    (session.prj.writes(), session.prj.legacy_writes(), session.history.rev, session.history.undo_steps())
+fn marks(session: &Session) -> (u64, u64, usize) {
+    (session.prj.writes(), session.history.rev, session.history.undo_steps())
 }
 
 #[test]
