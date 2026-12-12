@@ -711,3 +711,22 @@ fn readability_finds_on_the_parts_it_declares_what_it_finds_on_the_whole_project
     }
     assert!(found > 0);
 }
+
+#[test]
+fn readability_warns_once_per_item_and_message_on_each_page() {
+    // Three notes in a row, each on the ones before: the third runs into two texts of the
+    // same name and is warned once. The same row on a second page is warned there too.
+    let mut prj = Project::default();
+    for dx in [0.0, 2.0, 4.0] {
+        let id = prj.new_id();
+        prj.pages[0].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::P { x: 150.0 + dx, y: 240.0 }, text: "Note".into(), ..Default::default() });
+    }
+    let page = prj.pages[0].clone();
+    prj.pages.push(page);
+    let an = Analysis::build(&prj);
+    let issues = check_readability(&prj, &an.index, &an.netlist, &an.open);
+    let ids: Vec<u64> = prj.pages[0].texts.iter().map(|t| t.id).collect();
+    let targets: Vec<Option<(usize, u64)>> = issues.iter().map(|i| i.target).collect();
+    assert_eq!(targets, [Some((0, ids[1])), Some((0, ids[2])), Some((1, ids[1])), Some((1, ids[2]))], "{issues:?}");
+    assert!(issues.iter().all(|i| i.message() == "A text of \"Note\" overlaps a text of \"Note\""), "{issues:?}");
+}

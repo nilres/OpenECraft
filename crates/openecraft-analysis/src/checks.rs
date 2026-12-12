@@ -140,16 +140,27 @@ fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist)
     let mut v: Vec<Issue> = Vec::new();
     for (page_i, page) in prj.pages.iter().enumerate().filter(|(_, pg)| matches!(pg.kind, PageKind::Schematic | PageKind::Overview | PageKind::Graphic)) {
         let d = drawn(prj, idx, nets, open, page_i);
-        let wire = |(owner, symbol): (u64, bool)| page.wires.iter().find(|w| !symbol && w.id == owner);
+        let found = findings(&d);
+        if found.is_empty() {
+            continue;
+        }
+        // Looked up once per page, not once per finding: a crowded page has many of both. The
+        // first of items sharing an id is the one named (collected backwards, it is kept).
+        let symbols: HashMap<u64, &SymbolInst> = page.symbols.iter().rev().map(|s| (s.id, s)).collect();
+        let wires: HashMap<u64, &Wire> = page.wires.iter().rev().map(|w| (w.id, w)).collect();
+        let first_text: HashMap<(u64, bool), usize> = d.texts.iter().enumerate().rev().map(|(i, t)| ((t.owner, t.symbol), i)).collect();
+        let wire = |(owner, symbol): (u64, bool)| if symbol { None } else { wires.get(&owner).copied() };
         // A symbol by its tag (an interruption point by its name), a wire by its number, any
         // other item by the text it draws; one without any by where the text is.
         let name = |(owner, symbol): (u64, bool), text: Option<usize>, at: P| {
-            let tag = page.symbols.iter().find(|s| symbol && s.id == owner).map(|s| if s.tag.is_empty() { s.label.clone() } else { s.tag.clone() });
+            let tag = symbols.get(&owner).filter(|_| symbol).map(|s| if s.tag.is_empty() { s.label.clone() } else { s.tag.clone() });
             let number = wire((owner, symbol)).map(|w| w.number.clone());
-            let drawn_text = text.or_else(|| d.texts.iter().position(|t| (t.owner, t.symbol) == (owner, symbol))).map(|i| quoted(&d.texts[i].text));
+            let drawn_text = text.or_else(|| first_text.get(&(owner, symbol)).copied()).map(|i| quoted(&d.texts[i].text));
             tag.into_iter().chain(number).chain(drawn_text).find(|n| !n.is_empty()).unwrap_or_else(|| openecraft_core::frame::reference(prj, page_i, at))
         };
-        for f in findings(&d) {
+        // The target holds the page: the same warning can only come twice on one page.
+        let mut seen: BTreeSet<(u64, String)> = BTreeSet::new();
+        for f in found {
             let (at, t) = (Some((page_i, f.item.0)), &d.texts[f.text]);
             let this = name(f.item, Some(f.text), t.at);
             let place = openecraft_core::frame::reference(prj, page_i, t.at);
@@ -162,7 +173,7 @@ fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist)
                     None => issue!(Severity::Warning, at, "A text of {} lies on a line at {}", this, place),
                 },
             };
-            if !v.iter().any(|o| o.target == i.target && o.text == i.text) {
+            if seen.insert((f.item.0, format!("{:?}", i.text))) {
                 v.push(i);
             }
         }
