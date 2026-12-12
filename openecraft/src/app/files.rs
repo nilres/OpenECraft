@@ -24,16 +24,7 @@ pub(super) struct Upgrade {
     pub(super) decline: fn(&mut App),
 }
 
-/// Changes the open project by `f` as one undo step named `command` ([`edit_copy`]) and gives what `f` gave. When `f`
-/// fails nothing changes and no step is made.
-fn step<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
-    let mut out = None;
-    edit_copy(session, command, |prj| {
-        out = Some(f(prj)?);
-        Ok(())
-    })?;
-    Ok(out.expect("the change ran"))
-}
+use super::edit_step as step;
 
 impl App {
     /// The file a save or export suggests: named after the project, as every file named
