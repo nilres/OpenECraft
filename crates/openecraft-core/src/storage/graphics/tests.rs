@@ -5,76 +5,13 @@ use crate::storage::{canonical, join, split};
 
 #[test]
 fn every_page_field_has_a_side() {
-    // A new field of `Page` does not compile in `Page::same_engineering` (openecraft-model,
-    // model/page_graphics.rs): decide its side, and list it here. Engineering is what any
-    // check, report, connection or cross-reference reads (the reader list in
-    // docs/architecture/storage.md); graphics is what is only drawn. A graphics field is
-    // private, goes into `PageGraphics` and `Graphics`, is left out by `same_engineering` and
-    // by the page's writer in `graphics_apart`. The engineering fields listed are fields of
-    // `Page` (`@fields` reads them); the drawn ones are those of `PageGraphics`.
-    macro_rules! sides {
-        (@fields [$($e:ident)*]) => {{
-            let pg = Page::default();
-            $(let _ = &pg.$e;)*
-        }};
-        (@fields [$($e:ident)*] $f:ident: "engineering", $($rest:tt)*) => {
-            sides!(@fields [$($e)* $f] $($rest)*)
-        };
-        (@fields [$($e:ident)*] $f:ident: "graphics", $($rest:tt)*) => {
-            sides!(@fields [$($e)*] $($rest)*)
-        };
-        ($($field:ident: $side:tt),* $(,)?) => {{
-            sides!(@fields [] $($field: $side,)*);
-            vec![$((stringify!($field), $side)),*]
-        }};
-    }
-    let sides = sides!(
-        id: "engineering",
-        name: "engineering",
-        description: "engineering",
-        section: "engineering",
-        assignment: "engineering",
-        function: "engineering",
-        installation: "engineering",
-        location: "engineering",
-        other: "engineering",
-        product: "engineering",
-        designation: "engineering",
-        locked: "engineering",
-        generated: "engineering",
-        condition: "engineering",
-        title_block: "engineering",
-        frame: "engineering",
-        scale: "engineering",
-        grid: "engineering",
-        document: "graphics",
-        kind: "engineering",
-        plan: "engineering",
-        model: "engineering",
-        report: "engineering",
-        symbols: "engineering",
-        wires: "engineering",
-        texts: "engineering",
-        shapes: "graphics",
-        dimensions: "graphics",
-        images: "graphics",
-        ref_drawings: "graphics",
-        conn_defs: "engineering",
-        cable_defs: "engineering",
-        junctions: "engineering",
-        values: "engineering",
-        macro_boxes: "engineering",
-        structure_boxes: "engineering",
-        regions: "engineering",
-        moved_lines: "engineering",
-        extra: "engineering",
-    );
-    let mut drawn: Vec<&str> = sides.iter().filter(|(_, side)| *side == "graphics").map(|(field, _)| *field).collect();
+    // The side of every field of `Page` is decided in openecraft-model (model/page_graphics,
+    // test `every_page_field_has_a_side`, which does not compile for a field without one):
+    // engineering is what any check, report, connection or cross-reference reads (the reader
+    // list in docs/architecture/storage.md); graphics is what is only drawn, the fields of
+    // `PageGraphics::FIELDS`. Here the drawn ones go into the graphics file and no other.
+    let mut drawn = PageGraphics::FIELDS.to_vec();
     drawn.sort();
-    // Every drawn field has its accessor: `PageGraphics` names the same fields.
-    let mut accessed = PageGraphics::FIELDS.to_vec();
-    accessed.sort();
-    assert_eq!(accessed, drawn, "a graphics field without an accessor of `PageGraphics` (openecraft-model, model/page_graphics.rs)");
     // The files of a page with every graphics field hold each field on its side.
     let pg = drawn_page();
     let own: serde_json::Value = serde_json::from_slice(&engineering_file(&pg).unwrap()).unwrap();
@@ -155,4 +92,77 @@ fn the_save_reads_graphics_without_loading_them() {
     for loading in [".graphics()", ".graphics_mut()", ".with_graphics(", ".graphics_ready("] {
         assert!(!save.contains(loading) && !of.contains(loading), "{loading} in the save");
     }
+}
+
+/// The forms of the drawn fields in the project file (`.oec`) and in the split files, byte for
+/// byte (plan 3.27, PR 7: the accessors and private fields keep them; a serde attribute lost
+/// when the fields move into `PageGraphics` would change them).
+#[test]
+fn the_drawn_fields_keep_their_file_forms() {
+    let pg = drawn_page();
+    let oec = concat!(
+        r#"{"id":7,"name":"7","description":"Drawn","function":"","location":"","document":{"name":"sheet.pdf","data":"JVBERi0xLjQgdGVzdA=="},"#,
+        r#""kind":"Schematic","symbols":[],"wires":[],"texts":[{"id":1,"pos":{"x":0.0,"y":0.0},"text":"Note","size":3.0}],"#,
+        r#""shapes":[{"id":2,"kind":"Line","a":{"x":0.0,"y":0.0},"b":{"x":0.0,"y":0.0},"dashed":false}],"#,
+        r#""dimensions":[{"id":3,"kind":"Aligned","a":{"x":0.0,"y":0.0},"b":{"x":0.0,"y":0.0},"offset":8.0,"scale":1.0,"decimals":0}],"#,
+        r#""images":[{"id":4,"a":{"x":0.0,"y":0.0},"b":{"x":0.0,"y":0.0},"file":{"name":"","data":""},"px":[0,0]}],"#,
+        r#""ref_drawings":[{"id":5,"name":"","file":{"name":"","data":""},"at":{"x":0.0,"y":0.0},"scale":1.0,"fade":50}]}"#,
+    );
+    assert_eq!(serde_json::to_string(&pg).unwrap(), oec);
+    let engineering = r#"{
+  "id": 7,
+  "name": "7",
+  "description": "Drawn",
+  "texts": [
+    {
+      "id": 1,
+      "text": "Note"
+    }
+  ]
+}
+"#;
+    assert_eq!(String::from_utf8(engineering_file(&pg).unwrap()).unwrap(), engineering);
+    let graphics = r#"{
+  "document": {
+    "name": "sheet.pdf",
+    "data": "JVBERi0xLjQgdGVzdA=="
+  },
+  "shapes": [
+    {
+      "id": 2
+    }
+  ],
+  "dimensions": [
+    {
+      "id": 3
+    }
+  ],
+  "images": [
+    {
+      "id": 4
+    }
+  ],
+  "ref_drawings": [
+    {
+      "id": 5,
+      "name": "",
+      "file": {
+        "name": "",
+        "data": ""
+      },
+      "at": {"x": 0, "y": 0},
+      "scale": 1,
+      "fade": 50
+    }
+  ]
+}"#;
+    assert_eq!(String::from_utf8(canonical(&Graphics::of(&pg).unwrap()).unwrap()).unwrap().trim_end(), graphics);
+    let mut prj = crate::model::Project::default();
+    prj.pages.push(pg);
+    let files = split(&prj).unwrap();
+    let file = |path: &str| files.get(path).map(|f| String::from_utf8_lossy(f).trim_end().to_string());
+    assert_eq!(file(&page_file(&path(7)).unwrap()), Some(engineering.trim_end().to_string()));
+    // The split files keep the file of the document apart, named by its hash.
+    let kept = "file:files/d663640088750cf16276d623c2588d7233f2b84b45f4b2e20832f47b16aa5618.pdf";
+    assert_eq!(file(&path(7)), Some(graphics.replace("JVBERi0xLjQgdGVzdA==", kept)));
 }
