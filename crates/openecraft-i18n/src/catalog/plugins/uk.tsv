@@ -453,6 +453,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Зберігати ступінь захисту: теплообмінник або холодильний агрегат замість фільтрувальних вентиляторів
 Key figures of the project and a list of its device tags	Ключові показники проєкту та список позначень його пристроїв
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключові показники проєкту: сторінки, символи, проводи, пристрої, вироби, кабелі та результати перевірок
+Key of a project symbol (list_symbols)	Ключ символу проєкту (list_symbols)
 Key of the item: its name; project for the plot style table	Ключ елемента: його назва; project для таблиці стилів друку
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Ключ прокладеного елемента: позначення кабелю, hose:від|до для трубки, від|до для проводу
 Key, e.g. user.coupling_relay	Ключ, напр. user.coupling_relay
@@ -616,6 +617,7 @@ Moves a layer before another layer; the order is the one of the layer list	Пе�
 Moves a pin of a plug before another pin; nothing is renumbered	Переміщує контакт штекера перед іншим контактом; нічого не перенумеровується
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Переміщує показаний стовпець форми звіту перед іншим показаним стовпцем; приховані стовпці лишаються прихованими
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Переміщує структурне позначення серед позначень його рівня або код аспекту сторінки серед кодів; нічого не перенумеровується
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Переміщує символ бібліотеки проєкту перед іншим символом його бібліотеки в центрі вставлення; змінюються лише ключі сортування
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Переміщує клему перед іншою клемою її колодки; у колодці з ярусами на символах переміщується весь блок; нічого не перенумеровується
 Moves an air-termination rod, changes its height, renames or removes it	Переміщує блискавкоприймальний стрижень, змінює його висоту, перейменовує чи видаляє його
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Переміщує корпус або приміщення в порядку дерева корпусів і приміщень: перед іншим або після нього (корпус у ряду — в межах ряду з новим з’єднанням або разом із рядом; приміщення — серед приміщень, на поверх іншого)
@@ -1113,6 +1115,7 @@ Symbol id	Ідентифікатор символу
 Symbol ids	Ідентифікатори символів
 Symbol key from list_symbols	Ключ символу з list_symbols
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Символ для розміщення: імпортований варіант EPLAN виробу або символ проєкту з точками підключення функції виробу
+Symbol to put it before; without it: at the end of its library	Символ, перед яким його поставити; без нього: в кінець його бібліотеки
 Symbol {} draws no contact image	Символ {} не відображає контакти
 Symbol {} has no connection point {}	Символ {} не має точки підключення {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Символи, проводи, тексти, визначення кабелів і з’єднань на сторінках схем

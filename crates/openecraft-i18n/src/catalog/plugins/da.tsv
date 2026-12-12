@@ -453,6 +453,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
 Key figures of the project and a list of its device tags	Projektets nøgletal og en liste over dets enhedsmærkninger
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nøgletal: sider, symboler, forbindelser, enheder, artikler, kabler og kontrolresultater
+Key of a project symbol (list_symbols)	Nøgle for et projektsymbol (list_symbols)
 Key of the item: its name; project for the plot style table	Elementets nøgle: dets navn; project for plotstiltabellen
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Nøgle for det førte element: kablets betegnelse, hose:fra|til for et rør, fra|til for en ledning
 Key, e.g. user.coupling_relay	Nøgle, f.eks. user.coupling_relay
@@ -616,6 +617,7 @@ Moves a layer before another layer; the order is the one of the layer list	Flytt
 Moves a pin of a plug before another pin; nothing is renumbered	Flytter et ben i et stik foran et andet ben; intet omnummereres
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Flytter en vist kolonne i en rapportformular foran en anden vist kolonne; skjulte kolonner forbliver skjulte
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Flytter en strukturbetegnelse blandt betegnelserne på dens niveau eller en kode for et sideaspekt blandt koderne; intet omnummereres
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Flytter et symbol i projektbiblioteket foran et andet symbol i dets bibliotek i indsætningscenteret; kun sorteringsnøgler ændres
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flytter en klemme foran en anden klemme på dens klemrække; på en klemrække med etager på symbolerne flyttes hele blokken; intet omnummereres
 Moves an air-termination rod, changes its height, renames or removes it	Flytter en fangstang, ændrer dens højde, omdøber eller fjerner den
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Flytter en kapsling eller et rum i rækkefølgen i træet af kapslinger og rum: før eller efter en anden (en sammenbygget kapsling inden for sin sammenbygning, sammenbygget på ny, eller med sin sammenbygning; et rum blandt rummene, til den andens etage)
@@ -1113,6 +1115,7 @@ Symbol id	Symbol-id
 Symbol ids	Symbol-id'er
 Symbol key from list_symbols	Symbolnøgle fra list_symbols
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Symbol, der skal placeres: en importeret EPLAN-variant af artiklen eller et symbol i projektet med tilslutningspunkterne for en funktion i artiklen
+Symbol to put it before; without it: at the end of its library	Symbol, det skal stå foran; uden: sidst i dets bibliotek
 Symbol {} draws no contact image	Symbol {} tegner intet kontaktspejl
 Symbol {} has no connection point {}	Symbolet {} har intet tilslutningspunkt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboler, forbindelser, tekster, kabel- og forbindelsesdefinitioner på diagramsider

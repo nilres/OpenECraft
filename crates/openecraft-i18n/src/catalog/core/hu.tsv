@@ -1172,6 +1172,7 @@ No subproject {}	Nincs ilyen alprojekt: {}
 No such page or level	Nincs ilyen oldal vagy szint
 No such reference drawing on the page	Nincs ilyen referenciarajz az oldalon
 No surge protective device at the supply (IEC 60364-4-44)	Nincs túlfeszültség-védelmi eszköz a betáplálásnál (IEC 60364-4-44)
+No symbol {} in the project	Nincs {} szimbólum a projektben
 No template of the user is named {}	A felhasználónak nincs {} nevű sablonja
 No terminal {}	Nincs {} sorkapocs
 No wires at the pins of {}	Nincs vezeték a(z) {} lábain
@@ -2423,6 +2424,7 @@ yellow	sárga
 {} is not a variable for whole numbers	A(z) {} nem egész típusú változó
 {} is not an approver of this project	{} nem jóváhagyója ennek a projektnek
 {} is not connected to the mains: place it without a protective device	A(z) {} nem csatlakozik a hálózatra: helyezze el védőkészülék nélkül
+{} is not in the library {} of {}	{0} nincs benne a(z) {2} szimbólum {1} könyvtárában
 {} is not on the same level as {}	{} nem ugyanazon a szinten van, mint {}
 {} is not placed in the plant layout	{} nincs elhelyezve a létesítmény-elrendezésben
 {} is on page {}, which is released: renaming it would change the page	A(z) {} a kiadott {} oldalon van: az átnevezés megváltoztatná az oldalt

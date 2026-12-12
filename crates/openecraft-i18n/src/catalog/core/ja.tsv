@@ -1142,6 +1142,7 @@ No subproject {}	サブプロジェクト {} がありません
 No such page or level	そのようなページまたはレベルはありません
 No such reference drawing on the page	ページにそのような参照図面はありません
 No surge protective device at the supply (IEC 60364-4-44)	電源供給部にサージ防護デバイスがありません (IEC 60364-4-44)
+No symbol {} in the project	プロジェクトにシンボル {} がありません
 No template of the user is named {}	{} という名前のユーザーテンプレートはありません
 No terminal {}	端子 {} はありません
 No wires at the pins of {}	{} のピンに電線がありません
@@ -2361,6 +2362,7 @@ yellow	黄
 {} is not a variable for whole numbers	{} は整数の変数ではありません
 {} is not an approver of this project	{} はこのプロジェクトの承認者ではありません
 {} is not connected to the mains: place it without a protective device	{} は電源に接続されません：保護機器なしで配置してください
+{} is not in the library {} of {}	{0} は {2} のライブラリ {1} にありません
 {} is not on the same level as {}	{} は {} と同じレベルにありません
 {} is not placed in the plant layout	{} はプラントレイアウトに配置されていません
 {} is on page {}, which is released: renaming it would change the page	{} はリリース済みのページ {} にあります: 名前を変更するとページが変わります

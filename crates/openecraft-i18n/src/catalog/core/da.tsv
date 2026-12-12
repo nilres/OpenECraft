@@ -1172,6 +1172,7 @@ No subproject {}	Intet delprojekt {}
 No such page or level	Ingen sådan side eller etage
 No such reference drawing on the page	Ingen sådan referencetegning på siden
 No surge protective device at the supply (IEC 60364-4-44)	Ingen overspændingsbeskyttelse ved forsyningen (IEC 60364-4-44)
+No symbol {} in the project	Intet symbol {} i projektet
 No template of the user is named {}	Ingen af brugerens skabeloner hedder {}
 No terminal {}	Ingen klemme {}
 No wires at the pins of {}	Ingen ledere ved benene på {}
@@ -2422,6 +2423,7 @@ yellow	gul
 {} is not a variable for whole numbers	{} er ikke en variabel for heltal
 {} is not an approver of this project	{} er ikke godkender af dette projekt
 {} is not connected to the mains: place it without a protective device	{} tilsluttes ikke nettet: placer den uden beskyttelsesenhed
+{} is not in the library {} of {}	{} er ikke i biblioteket {} for {}
 {} is not on the same level as {}	{} er ikke på samme niveau som {}
 {} is not placed in the plant layout	{} er ikke placeret i anlægslayoutet
 {} is on page {}, which is released: renaming it would change the page	{} står på side {}, som er frigivet: omdøbning ville ændre siden

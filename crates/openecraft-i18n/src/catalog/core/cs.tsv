@@ -1172,6 +1172,7 @@ No subproject {}	Žádný podprojekt {}
 No such page or level	Taková stránka ani hladina neexistuje
 No such reference drawing on the page	Takový referenční výkres na stránce neexistuje
 No surge protective device at the supply (IEC 60364-4-44)	Na přívodu není přepěťová ochrana (IEC 60364-4-44)
+No symbol {} in the project	Žádný symbol {} v projektu
 No template of the user is named {}	Žádná šablona uživatele se nejmenuje {}
 No terminal {}	Žádná svorka {}
 No wires at the pins of {}	Žádné vodiče na pinech {}
@@ -2423,6 +2424,7 @@ yellow	žlutá
 {} is not a variable for whole numbers	{} není proměnná pro celá čísla
 {} is not an approver of this project	{} není schvalovatelem tohoto projektu
 {} is not connected to the mains: place it without a protective device	{} se nepřipojuje k síti: umístěte jej bez ochranného přístroje
+{} is not in the library {} of {}	{} není v knihovně {} symbolu {}
 {} is not on the same level as {}	{} není na stejné úrovni jako {}
 {} is not placed in the plant layout	{} není umístěno v dispozici zařízení
 {} is on page {}, which is released: renaming it would change the page	{} je na stránce {}, která je uvolněná: přejmenování by stránku změnilo

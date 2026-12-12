@@ -453,6 +453,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Koruma derecesini koru: filtreli fanlar yerine ısı eşanjörü veya soğutma ünitesi
 Key figures of the project and a list of its device tags	Projenin temel göstergeleri ve cihaz etiketlerinin listesi
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projenin temel göstergeleri: sayfalar, semboller, teller, cihazlar, parçalar, kablolar ve kontrol sonuçları
+Key of a project symbol (list_symbols)	Bir proje sembolünün anahtarı (list_symbols)
 Key of the item: its name; project for the plot style table	Öğenin anahtarı: adı; çizim stili tablosu için project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Döşenen öğenin anahtarı: kablo etiketi, tüp için hose:nereden|nereye, tel için nereden|nereye
 Key, e.g. user.coupling_relay	Anahtar, ör. user.coupling_relay
@@ -616,6 +617,7 @@ Moves a layer before another layer; the order is the one of the layer list	Bir k
 Moves a pin of a plug before another pin; nothing is renumbered	Bir fişin bir pinini başka bir pinin önüne taşır; hiçbir şey yeniden numaralandırılmaz
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Bir rapor formunun gösterilen bir sütununu gösterilen başka bir sütunun önüne taşır; gizli sütunlar gizli kalır
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Bir yapı tanımlayıcısını kendi seviyesindeki tanımlayıcılar arasında veya bir sayfa yönünün kodunu kodlar arasında taşır; hiçbir şey yeniden numaralandırılmaz
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Proje kütüphanesindeki bir sembolü, ekleme merkezinde kendi kütüphanesindeki başka bir sembolün önüne taşır; yalnızca sıralama anahtarları değişir
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Bir klemensi şeridindeki başka bir klemensin önüne taşır; sembollerinde katları olan bir şeritte bloğun tamamı taşınır; hiçbir şey yeniden numaralandırılmaz
 Moves an air-termination rod, changes its height, renames or removes it	Bir paratoner çubuğunu taşır, yüksekliğini değiştirir, yeniden adlandırır veya kaldırır
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Bir panoyu veya odayı pano ve oda ağacının sırasında başka birinin önüne veya arkasına taşır (yan yana dizilmiş bir panoyu dizilimi içinde yeniden dizerek ya da dizilimiyle birlikte; bir odayı odalar arasında, diğerinin katına)
@@ -1113,6 +1115,7 @@ Symbol id	Sembol kimliği
 Symbol ids	Sembol kimlikleri
 Symbol key from list_symbols	list_symbols listesinden sembol anahtarı
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Yerleştirilecek sembol: parçanın içe aktarılmış bir EPLAN varyantı veya parçanın bir işlevinin bağlantı noktalarına sahip bir proje sembolü
+Symbol to put it before; without it: at the end of its library	Önüne konacağı sembol; verilmezse: kütüphanesinin sonuna
 Symbol {} draws no contact image	{} sembolü kontak görüntüsü çizmez
 Symbol {} has no connection point {}	{} sembolünün {} bağlantı noktası yok
 Symbols, wires, texts, cable and connection definitions on schematic pages	Şema sayfalarındaki semboller, teller, metinler, kablo ve bağlantı tanımları

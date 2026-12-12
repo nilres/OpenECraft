@@ -1172,6 +1172,7 @@ No subproject {}	Немає підпроєкту {}
 No such page or level	Немає такої сторінки або такого поверху
 No such reference drawing on the page	Немає такого опорного креслення на сторінці
 No surge protective device at the supply (IEC 60364-4-44)	На вводі живлення немає пристрою захисту від перенапруг (IEC 60364-4-44)
+No symbol {} in the project	Немає символу {} у проєкті
 No template of the user is named {}	Немає шаблону користувача з назвою {}
 No terminal {}	Немає клеми {}
 No wires at the pins of {}	Немає проводів на контактах {}
@@ -2423,6 +2424,7 @@ yellow	жовтий
 {} is not a variable for whole numbers	{} не є цілочисельною змінною
 {} is not an approver of this project	{} не є погоджувачем цього проєкту
 {} is not connected to the mains: place it without a protective device	{} не підключається до мережі: розмістіть його без захисного пристрою
+{} is not in the library {} of {}	{} не входить до бібліотеки {} символу {}
 {} is not on the same level as {}	{} не на тому самому рівні, що {}
 {} is not placed in the plant layout	{} не розміщено на плані установки
 {} is on page {}, which is released: renaming it would change the page	{} розташовано на сторінці {}, яку затверджено: перейменування змінило б сторінку

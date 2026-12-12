@@ -1172,6 +1172,7 @@ No subproject {}	Nenhum subprojeto {}
 No such page or level	Página ou nível inexistente
 No such reference drawing on the page	Nenhum desenho de referência desse tipo na página
 No surge protective device at the supply (IEC 60364-4-44)	Nenhum dispositivo de proteção contra surtos na alimentação (IEC 60364-4-44)
+No symbol {} in the project	Nenhum símbolo {} no projeto
 No template of the user is named {}	Nenhum modelo do usuário se chama {}
 No terminal {}	Nenhum borne {}
 No wires at the pins of {}	Nenhum fio nos pinos de {}
@@ -2423,6 +2424,7 @@ yellow	amarelo
 {} is not a variable for whole numbers	{} não é uma variável para números inteiros
 {} is not an approver of this project	{} não é um aprovador deste projeto
 {} is not connected to the mains: place it without a protective device	{} não é ligado à rede: coloque-o sem dispositivo de proteção
+{} is not in the library {} of {}	{} não está na biblioteca {} de {}
 {} is not on the same level as {}	{} não está no mesmo nível que {}
 {} is not placed in the plant layout	{} não está posicionado no layout da planta
 {} is on page {}, which is released: renaming it would change the page	{} está na página {}, que está liberada: renomeá-lo alteraria a página

@@ -453,6 +453,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatori del progetto: pagine, simboli, conduttori, dispositivi, articoli, cavi e risultati delle verifiche
+Key of a project symbol (list_symbols)	Chiave di un simbolo del progetto (list_symbols)
 Key of the item: its name; project for the plot style table	Chiave dell'elemento: il suo nome; project per la tabella degli stili di stampa
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Chiave dell'elemento instradato: la sigla del cavo, hose:da|a di un tubo, da|a di un conduttore
 Key, e.g. user.coupling_relay	Chiave, ad es. user.coupling_relay
@@ -616,6 +617,7 @@ Moves a layer before another layer; the order is the one of the layer list	Spost
 Moves a pin of a plug before another pin; nothing is renumbered	Sposta un pin di un connettore prima di un altro pin; non viene rinumerato nulla
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Sposta una colonna visibile di un modulo di report prima di un'altra colonna visibile; le colonne nascoste restano nascoste
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Sposta un identificatore di struttura tra gli identificatori del suo livello, o un codice di un aspetto di pagina tra i codici; nulla viene rinumerato
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Sposta un simbolo della libreria del progetto prima di un altro simbolo della sua libreria nel centro di inserimento; cambiano solo le chiavi di ordinamento
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Sposta un morsetto prima di un altro morsetto della sua morsettiera; in una morsettiera con livelli sui simboli si sposta l'intero blocco; non viene rinumerato nulla
 Moves an air-termination rod, changes its height, renames or removes it	Sposta un'asta di captazione, ne modifica l'altezza, la rinomina o la rimuove
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Sposta un armadio o un locale nell'ordine dell'albero di armadi e locali: prima o dopo un altro (un armadio affiancato nel suo affiancamento, affiancato di nuovo, o con il suo affiancamento; un locale tra i locali, sul piano dell'altro)
@@ -1113,6 +1115,7 @@ Symbol id	ID simbolo
 Symbol ids	ID simboli
 Symbol key from list_symbols	Chiave del simbolo da list_symbols
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Simbolo da posizionare: una variante EPLAN importata dell'articolo o un simbolo del progetto con i punti di connessione di una funzione dell'articolo
+Symbol to put it before; without it: at the end of its library	Simbolo prima del quale metterlo; senza: alla fine della sua libreria
 Symbol {} draws no contact image	Il simbolo {} non disegna un'immagine dei contatti
 Symbol {} has no connection point {}	Il simbolo {} non ha il punto di connessione {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Simboli, conduttori, testi, definizioni di cavo e di collegamento sulle pagine di schema
