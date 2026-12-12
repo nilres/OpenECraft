@@ -92,7 +92,7 @@ Folder id (default root)	フォルダー ID (既定 root)
 Folder the copies go into	コピーの保存先フォルダー
 Folder with project files	プロジェクトファイルのあるフォルダー
 Folder with project files (instead of a database; default: the current folder)	プロジェクトファイルのあるフォルダー (データベースの代わり、既定: 現在のフォルダー)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	生成されるページの機能 (=)
 Further parameters of the export as name=value, separated by commas	エクスポートの追加パラメーター (名前=値、カンマ区切り)
 GSDML or ESI file	GSDML または ESI ファイル
@@ -293,7 +293,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	置換するテキスト
 Text to search for	検索するテキスト
 The catalog needs a name	カタログには名前が必要です
-The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The open project has unsaved changes: save it first or pass discard	開いているプロジェクトに未保存の変更があります: 先に保存するか、discard を指定してください
 The part number must not be empty	部品番号は空にできません
 The parts server has no form library yet	部品サーバーにはまだフォームライブラリがありません

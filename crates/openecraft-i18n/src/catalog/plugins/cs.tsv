@@ -168,7 +168,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Spojí dva porty stanic síťovým kabelem; stávající spojení na těchto portech se nahradí
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Zkopíruje položku knihovny do jiné normy než General, jak ji projekt nyní řeší, nebo z jiné normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Zkopíruje texty funkcí mezi jednopólovým schématem a schématem zapojení tam, kde je jedna strana prázdná
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti; přístroje dostanou nová označení, svorky nová čísla
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti s daty jejich přístrojů (díly, kabely, svorkovnice, karty PLC); přístroje dostanou nová označení, svorky nová čísla
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Zkopíruje prvky s prvky na nich namontovanými na x / y na ploše, i jiné skříně; přístroje se vynechají (přístroj se umisťuje jen jednou)
 Copper bar cutting list	Seznam dělení měděných přípojnic
 Core designation	Označení žíly
@@ -632,7 +632,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Přesune jeden konec vodiče: odpojí se od toho, k čemu je připojen, a připojí se k tomu, na co narazí; vodič zůstane pravoúhlý
 Moves symbols, wires and texts; connected wire ends follow	Přesune symboly, vodiče a texty; připojené konce vodičů se posunou s nimi
 Moves the page before this page of its section (or of the section given)	Přesune stránku před tuto stránku jejího oddílu (nebo zadaného oddílu)
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	Přesune oddíl před tento oddíl jeho nadřazeného oddílu (nebo zadaného); čísla pokračují v pořadí
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Přesune oddíl před tento oddíl jeho nadřazeného oddílu (nebo zadaného); oddíl si ponechá své číslo, pokud tam není obsazené (přečíslování pomocí renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Rozvržení formovací desky kabelového svazku: větve od společného uzlu ke konektorům s délkou, směrem, průměrem svazku a kolíky a měřítko výkresu
 Name (default E1, E2, …)	Název (výchozí E1, E2, …)
 Name (default F1, F2, …)	Název (výchozí F1, F2, …)

@@ -1683,6 +1683,8 @@ Shielded cable {} runs together with power conductors over {} mm	차폐 케이�
 Shock resistance	내충격성
 Short circuit and disconnection	단락 및 차단
 Short circuit between potentials {}	전위 간 단락: {}
+Short circuit between {} and {}	{}와(과) {} 사이가 단락되었습니다
+Short circuit between {} and {} through {}	{}와(과) {} 사이가 {}을(를) 통해 단락되었습니다
 Shut-off valve	차단 밸브
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	신호
@@ -2347,6 +2349,8 @@ yellow	노랑
 {} is placed at the missing node {}	{}이(가) 누락된 노드 {}에 배치되어 있습니다
 {} is planned twice ({} and {})	{}이(가) 두 번 계획되었습니다({} 및 {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0}은(는) {1}에 대해 {2} A까지만 선택 차단됩니다(단락 전류 {3} A)
+{} is short-circuited	{}이(가) 단락되었습니다
+{} is short-circuited through {}	{}이(가) {}을(를) 통해 단락되었습니다
 {} is used already	{}은(는) 이미 사용 중입니다
 {} is used before it is defined	{}이(가) 정의되기 전에 사용됩니다
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{}의 구조가 유지됩니다: 주 기능이 서로 다른 구조 박스 또는 영역에 있습니다({})

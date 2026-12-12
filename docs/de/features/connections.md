@@ -7,8 +7,9 @@ Wie Verbindungen zu Kabel, Farbe, Querschnitt und Nummer kommen und wie Betriebs
 **Potentialdefinitionen** (*Verbindungen › Potenziale…*): Art (L, N, PE, DC +/−, Signal),
 Spannung, Aderfarbe (Codes nach IEC 60757) und Querschnitt je Potenzial; Voreinstellungen
 IEC 60204-1 (Maschinen, neue Projekte) und IEC 60445 (Phasenfarben). Leitungen ohne
-eigene Farbe / eigenen Querschnitt übernehmen sie vom Potenzial ihrer Verbindung
-(auch hinter Klemmen), sonst aus der Projektvorgabe für Verbindungen ohne
+eigene Farbe / eigenen Querschnitt übernehmen sie von einer mit ihnen verbundenen
+Leitung (oder über eine Unterbrechungsstelle fortgesetzten), sonst vom Potenzial ihrer
+Verbindung (auch hinter Klemmen), sonst aus der Projektvorgabe für Verbindungen ohne
 definiertes Potenzial; Kabeladern behalten die Werte des Kabels. Die
 Leitungseigenschaften zeigen den automatischen Wert und woher er kommt; die
 Leitungslisten, die Schaltschrankverdrahtung, die Kanalfüllung, die Aderendhülsen, die

@@ -62,6 +62,21 @@ fn check_reports_differences_and_missing_definitions() {
 }
 
 #[test]
+fn check_reports_a_differing_value_on_every_branch_of_a_potential() {
+    // Issue #825: the second feed of L1 has a colour of its own; the first one's matches.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    let w1 = wire(&mut prj, 100.0, 100.0, 100.0, 140.0);
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    let w2 = wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
+    wire_mut(&mut prj, w1).color = "BK".into();
+    wire_mut(&mut prj, w2).color = "RD".into();
+    let m = messages(&prj);
+    assert!(m.iter().any(|(s, m)| *s == Severity::Warning && m.contains("wire colour RD differs")), "{m:?}");
+    assert!(!m.iter().any(|(_, m)| m.contains("wire colour BK differs")));
+}
+
+#[test]
 fn check_reserves_green_yellow_for_protective_conductors() {
     let mut prj = Project::new_default();
     let (w1, _) = feed(&mut prj, "pot_pe", "PE");

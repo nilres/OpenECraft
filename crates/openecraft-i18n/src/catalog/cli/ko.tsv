@@ -92,7 +92,7 @@ Folder id (default root)	폴더 ID(기본값 root)
 Folder the copies go into	사본이 저장될 폴더
 Folder with project files	프로젝트 파일이 있는 폴더
 Folder with project files (instead of a database; default: the current folder)	프로젝트 파일이 있는 폴더(데이터베이스 대신, 기본값: 현재 폴더)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	생성된 페이지의 기능(=)
 Further parameters of the export as name=value, separated by commas	name=value 형식의 추가 내보내기 매개 변수(쉼표로 구분)
 GSDML or ESI file	GSDML 또는 ESI 파일
@@ -293,7 +293,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	바꿀 텍스트
 Text to search for	검색할 텍스트
 The catalog needs a name	카탈로그에는 이름이 필요합니다
-The change could not be made an undo step and was not made	이 변경을 실행 취소 단계로 만들 수 없어 적용하지 않았습니다
 The open project has unsaved changes: save it first or pass discard	열린 프로젝트에 저장되지 않은 변경 내용이 있습니다. 먼저 저장하거나 discard를 지정하세요
 The part number must not be empty	부품 번호는 비워 둘 수 없습니다
 The parts server has no form library yet	부품 서버에 아직 양식 라이브러리가 없습니다
