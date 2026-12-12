@@ -154,7 +154,7 @@ fn placed_wire_labels_render_live_values_despite_hidden_automatic_labels_after_r
         prj.pages[0].wires[0].core=value.into();
         prj=Project::from_json(&prj.to_json()).unwrap();
         let an=Analysis::build(&prj);let mut draw=Rec::default();
-        draw_wire_labels(&mut draw,&prj,&an.open,0,&core_labels_with_index(&prj,&an.index,0));
+        draw_wire_labels(&mut draw,&prj,(&an.netlist,&an.open),0,&core_labels_with_index(&prj,&an.index,0));
         if value.is_empty() {assert!(draw.styled.is_empty());}
         else {
             assert_eq!(draw.styled.len(),1);
@@ -227,13 +227,13 @@ fn separately_annotated_wires_keep_properties_without_duplicate_labels() {
     let prj = Project::from_json(&prj.to_json()).unwrap();
     let analysis = Analysis::build(&prj);
     let mut hidden = Rec::default();
-    draw_wire_labels(&mut hidden, &prj, &analysis.open, 0, &core_labels_with_index(&prj, &analysis.index, 0));
+    draw_wire_labels(&mut hidden, &prj, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&prj, &analysis.index, 0));
     assert!(hidden.texts.is_empty() && hidden.lines.is_empty());
     assert_eq!(prj.pages[0].wires[0].number, "101");
     let mut visible = prj.clone();
     visible.pages[0].wires[0].hide_labels = false;
     let mut draw = Rec::default();
-    draw_wire_labels(&mut draw, &visible, &analysis.open, 0, &core_labels_with_index(&visible, &analysis.index, 0));
+    draw_wire_labels(&mut draw, &visible, (&analysis.netlist, &analysis.open), 0, &core_labels_with_index(&visible, &analysis.index, 0));
     assert!(draw.texts.iter().any(|(_,text,_,_)| text == "101"));
     assert!(draw.texts.iter().any(|(_,text,_,_)| text == "-W1"));
     assert!(draw.texts.iter().any(|(_,text,_,_)| text == "BN"));
@@ -1980,6 +1980,46 @@ fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
     // an outline) each edge is one solid stroke.
     assert!(count(1.0e5) <= 4 * 2 * 20_000);
     assert_eq!(count(2.0e8), 4);
+}
+
+#[test]
+fn resulting_labels_fall_back_to_the_values_of_the_wire() {
+    use crate::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj = Project::default();
+    // Built before the wire exists, so that the wire has no net and no resulting values.
+    let an = Analysis::build(&prj);
+    let labels = [
+        WireLabelKind::Color,
+        WireLabelKind::CrossSection,
+        WireLabelKind::Unknown,
+    ]
+    .map(|kind| WireLabel {
+        kind,
+        ..Default::default()
+    })
+    .to_vec();
+    prj.pages[0].wires.push(Wire {
+        id: 10,
+        a: p(40., 40.),
+        b: p(80., 40.),
+        color: "RD".into(),
+        cross_section: "1.5 mm²".into(),
+        labels,
+        ..Default::default()
+    });
+    assert!(an.open.net_of_wire(10).is_none());
+    let mut draw = Rec::default();
+    draw_wire_labels(
+        &mut draw,
+        &prj,
+        (&an.netlist, &an.open),
+        0,
+        &core_labels_with_index(&prj, &an.index, 0),
+    );
+    assert_eq!(
+        draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(),
+        ["RD", "1.5 mm²"]
+    );
 }
 
 /// A device tag the wrapping of a cell broke or cut short links nowhere: a piece of it may

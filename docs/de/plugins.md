@@ -762,9 +762,17 @@ aktuell verknüpften Kabelartikels und nicht primärer Betriebsmittelzuordnungen
 
 Hosts, die `placed_wire_labels` bekannt geben, behalten `Wire.labels`, auch wenn
 `hide_labels` automatische Beschriftungen unterdrückt. Jedes Layout enthält `kind`
-(`Core`, `Cable`, `Number` oder `Color`), den Befestigungsanteil `along` (0..1 von a
+(`Core`, `Cable`, `Number`, `Color` oder `CrossSection`), den Befestigungsanteil `along` (0..1 von a
 nach b), `offset` in Zeichnungs-mm, `size`, `anchor`, `angle` und optionale RGB-`color`.
-Der Text kommt vom aktuell besitzenden Leiter. `update_wire` nimmt
+Der Text kommt vom aktuell besitzenden Leiter; `Color` und `CrossSection` zeigen den
+resultierenden Wert, `resulting_color` und `resulting_cross_section` von `get_page`:
+den des Leiters selbst, sonst einen an einem anderen Leiter seines Zugs gesetzten, sonst
+bei einer Kabelader den aus Kabel und Aderbezeichnung, sonst den des Potentials, sonst
+die Leitervorgaben (PE nimmt nie die Vorgabefarbe, und ein definiertes Potential ohne
+Farbe fällt nicht auf die Vorgaben zurück). Hosts, die `wire_cross_section_labels`
+bekannt geben, kennen die Art `CrossSection` und zeichnen diese resultierenden Werte;
+Hosts ohne diese Funktion können ein Projekt mit dieser Art nicht laden. Eine sonst
+unbekannte Art wird als `Unknown` geladen und zeichnet nichts. `update_wire` nimmt
 `labels: {"items": [...]}` an, um die Layouts zu ersetzen, oder ein leeres Array items,
 um sie zu entfernen. Ungültige Layouts weisen den ganzen Befehl zurück. Beschriftungen
 folgen ihrem Leiter beim Bearbeiten und werden einmal neu verteilt, wenn die Verlegung

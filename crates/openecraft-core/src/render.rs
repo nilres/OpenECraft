@@ -7,6 +7,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use crate::index::{Index, Loc};
 use crate::model::*;
+use crate::model::wiring::{WireLabel, WireLabelKind};
 use crate::netlist;
 use crate::panel::{self, Enclosure, Face, ItemKind, PanelItem};
 use crate::parts::{Model2d, Prim2d};
@@ -244,7 +245,7 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
         let links: Vec<(usize, Option<Ink>)> = if ink == Ink::Selected { Vec::new() } else { bent.iter().filter(|b| b.junction == ji).map(|b| (b.link, b.ink)).collect() };
         draw_junction_with(d, prj, page, j, ink, &links);
     }
-    draw_wire_labels(d, prj, open, page_i, labels);
+    draw_wire_labels(d, prj, (nets, open), page_i, labels);
     d.item(None);
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     for s in &page.symbols {
@@ -1190,15 +1191,21 @@ fn cabled_wires(page: &Page) -> Vec<(&Wire, bool)> {
 /// Wire numbers (once per connection, or per wire when numbered per wire, and page,
 /// on its longest wire) and cable cores (a stroke across the wire, the core and once
 /// per page the cable tag).
-fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, open: &netlist::Netlist, page_i: usize, labels: &[CoreLabel]) {
+fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
     for w in &page.wires {
         d.item(Some(w.id));
-        for label in &w.labels {
-            if label.is_valid() && !label.text(w).is_empty() {
+        let resulting = w.labels.iter().any(WireLabel::is_resulting).then(|| crate::potentials::props_of_wire(prj, nets, open, w.id));
+        for label in w.labels.iter().filter(|l| l.is_valid()) {
+            let text = match (label.kind, &resulting) {
+                (WireLabelKind::Color, Some(r)) if !r.color.is_empty() => &r.color,
+                (WireLabelKind::CrossSection, Some(r)) if !r.cross_section.is_empty() => &r.cross_section,
+                _ => label.text(w),
+            };
+            if !text.is_empty() {
                 let mut style = TextStyle::plain(label.size, label.anchor, VAnchor::Middle);
                 style.angle = label.angle;
-                d.styled_text(label.position(w), label.text(w), &style, label.color.map_or(Ink::Text, Ink::Color));
+                d.styled_text(label.position(w), text, &style, label.color.map_or(Ink::Text, Ink::Color));
             }
         }
     }
