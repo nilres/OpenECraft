@@ -197,8 +197,9 @@ panel layout. Most steps below can be tried on it.
 ## 11. Output
 
 - *File › Export* lists all exports: PDF (all pages or a page selection such as
-  `1-3, 5`, with bookmarks and clickable cross references), HTML for printing, DXF /
-  DWG, SVG, the production wire list, marking (with labeling schemes for marking
+  `1-3, 5`, with bookmarks and clickable cross references; the device tags of the bill
+  of materials and the device list lead to the main function of their device), HTML
+  for printing, DXF / DWG, SVG, the production wire list, marking (with labeling schemes for marking
   programs), harness KBL and nailboard drawings, PLC tables, AutomationML and 3D
   formats. Exports with options ask for them first.
 - *File › Print* opens all pages or the current page in the browser with its print

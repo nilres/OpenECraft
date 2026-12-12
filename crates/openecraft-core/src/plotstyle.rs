@@ -283,6 +283,9 @@ impl Draw for PlotDraw<'_> {
     fn link(&mut self, min: P, max: P, page: usize) {
         self.inner.link(min, max, page);
     }
+    fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
+        self.inner.link_at(min, max, page, at);
+    }
     fn link_url(&mut self, min: P, max: P, url: &str) {
         self.inner.link_url(min, max, url);
     }

@@ -1948,6 +1948,32 @@ fn draw_missing_report(d: &mut dyn Draw, kind: ReportId, frame: &crate::frame::P
     d.text(area.center(), &note, 3.5, Anchor::Center, VAnchor::Middle, Ink::Text);
 }
 
+/// Links the device tags of the wrapped `lines` of a cell (words separated by blanks or
+/// commas) to the main functions of their devices; the text stays as it is. `x` is where
+/// the lines are anchored (`align`), `y` and `h` the top and height of the row.
+#[allow(clippy::too_many_arguments)]
+fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) {
+    let first = y + h / 2.0 - (lines.len().max(1) - 1) as f32 * line_h / 2.0;
+    for (k, line) in lines.iter().enumerate() {
+        let mid = first + k as f32 * line_h;
+        let w = text_width(line, size);
+        let left = match align {
+            Anchor::Left => x,
+            Anchor::Center => x - w / 2.0,
+            Anchor::Right => x - w,
+        };
+        let mut start = 0;
+        for word in line.split([' ', ',']) {
+            let at = start;
+            start += word.len() + 1;
+            if let Some(&(page, pos)) = t.mains.get(word) {
+                let x0 = left + text_width(&line[..at], size);
+                d.link_at(p(x0, mid - size * 0.7), p(x0 + text_width(word, size), mid + size * 0.7), page, pos);
+            }
+        }
+    }
+}
+
 fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
     let area = frame.area();
     let (x0, x1) = (area.min.x + 7.0, area.max.x - 10.0);
@@ -1997,15 +2023,20 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let heights: Vec<f32> = wrapped.iter().map(|cells| row_h + line_h * (cells.iter().map(Vec::len).max().unwrap_or(1).max(1) - 1) as f32).collect();
     let room = area.max.y - y - 17.0 - if t.totals.is_empty() { 0.0 } else { row_h };
     let scale = (room / heights.iter().sum::<f32>().max(0.01)).min(1.0);
+    // Where the texts of column `i` are anchored.
+    let anchor = |i: usize, depth: u8| {
+        let align = t.align.get(i).copied().unwrap_or(Anchor::Left);
+        let x = match align {
+            Anchor::Left => text_x(i, depth),
+            Anchor::Center => (xs[i] + xs[i + 1]) / 2.0,
+            Anchor::Right => xs[i + 1] - 1.2,
+        };
+        (x, align)
+    };
     let cells = |d: &mut dyn Draw, lines: &[Vec<String>], y: f32, h: f32, depth: u8, linked: bool| {
         for (i, cell) in lines.iter().enumerate() {
             let ink = if linked && t.link_column == Some(i) { Ink::CrossRef } else { Ink::Text };
-            let align = t.align.get(i).copied().unwrap_or(Anchor::Left);
-            let x = match align {
-                Anchor::Left => text_x(i, depth),
-                Anchor::Center => (xs[i] + xs[i + 1]) / 2.0,
-                Anchor::Right => xs[i + 1] - 1.2,
-            };
+            let (x, align) = anchor(i, depth);
             let first = y + h / 2.0 - (cell.len().max(1) - 1) as f32 * line_h * scale / 2.0;
             for (k, txt) in cell.iter().enumerate() {
                 d.text(p(x, first + k as f32 * line_h * scale), txt, size * scale.max(0.6), align, VAnchor::Middle, ink);
@@ -2015,8 +2046,13 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let mut tops: Vec<(f32, f32)> = Vec::new();
     for (ri, lines) in wrapped.iter().enumerate() {
         let h = heights[ri] * scale;
+        // Every device tag of these columns links to its main function.
+        for &c in &t.device_links {
+            let (x, align) = anchor(c, depth_of(ri));
+            device_tag_links(d, t, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
+        }
         // The device's cell links to it (blue as cross references), else the whole row.
-        if let Some(Some((page, _))) = t.targets.get(ri) {
+        if let (true, Some(Some((page, _)))) = (t.device_links.is_empty(), t.targets.get(ri)) {
             match t.link_column {
                 Some(c) => d.link(p(xs[c], y), p(xs[c + 1], y + h), *page),
                 None => d.link(p(x0, y), p(x1, y + h), *page),

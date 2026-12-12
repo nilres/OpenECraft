@@ -231,7 +231,9 @@ ci-dessous peuvent y être essayées.
 ## 11. Sortie
 
 - *Fichier › Export* liste tous les exports : PDF (toutes les pages ou une sélection de
-  pages telle que `1-3, 5`, avec signets et renvois cliquables), HTML pour l'impression,
+  pages telle que `1-3, 5`, avec signets et renvois cliquables ; les repères des appareils de la
+  Nomenclature et de la Liste des appareils mènent à la Fonction principale de leur
+  appareil), HTML pour l'impression,
   DXF / DWG, SVG, la liste de fils pour la production, le marquage (avec des schémas de
   repérage pour les logiciels de marquage), le KBL et les plans de clouage des faisceaux,
   les tables API, AutomationML et les formats 3D. Les exports avec options les demandent

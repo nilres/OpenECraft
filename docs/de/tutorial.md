@@ -231,8 +231,9 @@ sich daran ausprobieren.
 ## 11. Ausgabe
 
 - *Datei › Export* listet alle Exporte: PDF (alle Seiten oder eine Seitenauswahl wie
-  `1-3, 5`, mit Lesezeichen und anklickbaren Querverweisen), HTML zum Drucken, DXF /
-  DWG, SVG, die Fertigungs-Leitungsliste, Beschriftung (mit Beschriftungsschemata für
+  `1-3, 5`, mit Lesezeichen und anklickbaren Querverweisen; die Betriebsmittelkennzeichen
+  der Stückliste und der Betriebsmittelliste führen zur Hauptfunktion ihres
+  Betriebsmittels), HTML zum Drucken, DXF / DWG, SVG, die Fertigungs-Leitungsliste, Beschriftung (mit Beschriftungsschemata für
   Beschriftungsprogramme), Kabelbaum-KBL und Nagelbrett-Zeichnungen, SPS-Tabellen,
   AutomationML und 3D-Formate. Exporte mit Optionen fragen diese zuerst ab.
 - *Datei › Drucken* öffnet alle Seiten oder die aktuelle Seite im Browser mit dessen

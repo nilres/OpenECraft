@@ -584,6 +584,12 @@ impl Draw for Clip<'_> {
             self.d.link(a, b, page);
         }
     }
+    fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
+        let (a, b) = (p(min.x.max(self.lo.x), min.y.max(self.lo.y)), p(max.x.min(self.hi.x), max.y.min(self.hi.y)));
+        if a.x < b.x && a.y < b.y {
+            self.d.link_at(a, b, page, at);
+        }
+    }
     fn layer(&mut self, name: Option<&str>) {
         self.d.layer(name);
     }

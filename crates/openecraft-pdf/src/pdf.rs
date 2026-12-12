@@ -214,6 +214,9 @@ fn rgb(ink: Ink) -> (f32, f32, f32) {
     }
 }
 
+/// Room in mm left of and above the point a link leads to.
+const LINK_ROOM: f32 = 40.0;
+
 fn x(v: f32) -> f32 {
     v * K
 }
@@ -296,8 +299,8 @@ pub struct PdfDraw {
     /// Paper height in mm (PDF y runs upwards).
     h: f32,
     ops: String,
-    /// (x0, y0, x1, y1 in PDF units, target page index)
-    links: Vec<([f32; 4], usize)>,
+    /// (x0, y0, x1, y1 in PDF units, target page index, point of the target page in mm)
+    links: Vec<([f32; 4], usize, Option<P>)>,
     /// (rectangle in PDF units, URL) of the hyperlinks.
     urls: Vec<([f32; 4], String)>,
     /// Bitmaps used by the page (`/Im0`, `/Im1` …).
@@ -534,7 +537,11 @@ impl Draw for PdfDraw {
     }
 
     fn link(&mut self, min: P, max: P, page: usize) {
-        self.links.push(([x(min.x), self.y(max.y), x(max.x), self.y(min.y)], page));
+        self.links.push(([x(min.x), self.y(max.y), x(max.x), self.y(min.y)], page, None));
+    }
+
+    fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
+        self.links.push(([x(min.x), self.y(max.y), x(max.x), self.y(min.y)], page, Some(at)));
     }
 
     fn link_url(&mut self, min: P, max: P, url: &str) {
@@ -954,11 +961,16 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
                 }
             });
         }
-        for (rect, target) in &d.links {
-            let Some(target) = sel.iter().position(|x| x == target).filter(|t| *t != k) else { continue };
+        for (rect, target, at) in &d.links {
+            let Some(k_target) = sel.iter().position(|x| x == target).filter(|t| *t != k) else { continue };
+            // A point of the page in the upper left corner of the window, some room around it.
+            let view = match at {
+                Some(at) => format!("/XYZ {:.2} {:.2} null", x((at.x - LINK_ROOM).max(0.0)), (openecraft_core::frame::of_page(prj, *target).height() - (at.y - LINK_ROOM).max(0.0)) * K),
+                None => "/Fit".to_string(),
+            };
             let body = format!(
-                "<< /Type /Annot /Subtype /Link /Rect [{:.2} {:.2} {:.2} {:.2}] /Border [0 0 0]{flags} /Dest [{} 0 R /Fit] >>",
-                rect[0], rect[1], rect[2], rect[3], page_obj(target)
+                "<< /Type /Annot /Subtype /Link /Rect [{:.2} {:.2} {:.2} {:.2}] /Border [0 0 0]{flags} /Dest [{} 0 R {view}] >>",
+                rect[0], rect[1], rect[2], rect[3], page_obj(k_target)
             );
             w.obj(next, &body);
             annots.push(format!("{next} 0 R"));
