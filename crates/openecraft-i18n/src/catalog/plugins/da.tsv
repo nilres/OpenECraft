@@ -622,7 +622,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Flytter én ende af en ledning: den forlader det, den er tilsluttet, og forbindes med det, den møder; ledningen forbliver vinkelret
 Moves symbols, wires and texts; connected wire ends follow	Flytter symboler, ledninger og tekster; tilsluttede ledningsender følger med
 Moves the page before this page of its section (or of the section given)	Flytter siden foran denne side i dens afsnit (eller i det angivne afsnit)
-Moves the section before this section of its parent (or of the parent given); it keeps its number (renumber with renumber_pages sections)	Flytter afsnittet foran dette afsnit i dets overordnede afsnit (eller i det angivne); det beholder sit nummer (omnummerér med renumber_pages sections)
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Flytter afsnittet foran dette afsnit i dets overordnede afsnit (eller i det angivne); det beholder sit nummer, medmindre nummeret er optaget der (omnummerér med renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Sømbrætlayout af et ledningsnet: grenene fra den fælles knude til stikkene med længde, retning, bundtdiameter og ben samt tegningens målestok
 Name (default E1, E2, …)	Navn (standard E1, E2, …)
 Name (default F1, F2, …)	Navn (standard F1, F2, …)

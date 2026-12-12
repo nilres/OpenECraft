@@ -93,7 +93,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("description", Kind::Str, tr_const!("Description")),
             optional("parent", Kind::Str, tr_const!("Moves the section into this one (empty = top level)")),
             optional("move", Kind::Str, tr_const!("up or down: swaps place and number with the neighbouring section")),
-            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); it keeps its number (renumber with renumber_pages sections)")),
+            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)")),
         ],
         run: set_section,
     },

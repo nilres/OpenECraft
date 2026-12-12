@@ -614,7 +614,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	電線の一方の端を移動します。端は接続先から離れ、接触したものに接続されます。電線は直角のままです
 Moves symbols, wires and texts; connected wire ends follow	シンボル、電線、テキストを移動します。接続された電線端が追従します
 Moves the page before this page of its section (or of the section given)	ページをそのセクション（または指定したセクション）のこのページの前に移動します
-Moves the section before this section of its parent (or of the parent given); it keeps its number (renumber with renumber_pages sections)	セクションをその親（または指定した親）のこのセクションの前に移動します。番号はそのままです（番号の振り直しは renumber_pages sections）
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	セクションをその親（または指定した親）のこのセクションの前に移動します。番号は、移動先で使われていない限りそのままです（番号の振り直しは renumber_pages sections）
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	ハーネスの布線板レイアウト: 共通ノードからコネクターまでの分岐 (長さ、方向、束径、ピン) と図面の縮尺
 Name (default E1, E2, …)	名前 (既定 E1、E2、…)
 Name (default F1, F2, …)	名前 (既定 F1、F2、…)

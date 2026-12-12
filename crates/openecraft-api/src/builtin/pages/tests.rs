@@ -289,7 +289,7 @@ fn set_section_before_moves_the_section_with_its_number() {
 }
 
 #[test]
-fn set_section_before_moves_to_the_front_and_back_to_the_end_keeping_the_numbers() {
+fn set_section_before_moves_to_the_front_and_back_keeping_the_numbers() {
     let mut c = sections_added_out_of_order();
     c.step("set_section", json!({ "section": "E", "before": "A" }));
     assert_eq!(section_rows(&c.prj), rows("EABCF"));
