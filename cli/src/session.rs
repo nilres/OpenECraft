@@ -393,15 +393,22 @@ impl Session {
                 ProjectFolderStore::create(&path, prj)?;
                 (path, Saved::default())
             };
+            let same = self.path.as_deref() == Some(path.as_path());
             if saved.foreign > 0 {
                 // Another program changed files of the folder meanwhile: they were
                 // kept, the project is read again with them and they are listed.
                 let Loaded { project, changed, .. } = ProjectFolderStore::open(&path)?.load()?;
+                // The run's changes are in the files all the same: into the history before the log starts anew.
+                if let Some(dir) = path.parent().filter(|_| same) {
+                    if let Some((segments, seq)) = self.replayed.take() {
+                        drop_replayed(dir, &segments, seq);
+                    }
+                    self.keep_history(dir);
+                }
                 self.replace_tracked(project, Some(path.clone()), None);
                 self.changed = changed;
             } else {
                 // The folder the journal was replayed from holds the replayed changes now.
-                let same = self.path.as_deref() == Some(path.as_path());
                 if let Some((segments, seq)) = self.replayed.take().filter(|_| same) {
                     if let Some(dir) = path.parent() {
                         drop_replayed(dir, &segments, seq);
@@ -513,7 +520,7 @@ impl Session {
     /// Keeps the steps written to the project folder of `dir` since the last write (undo and
     /// redo as such) in its history, in the segment of the runs of the command line of today
     /// and the branch of git ([`folder_history::record_run`]). An error is a warning: the
-    /// changes are in the files.
+    /// changes are in the files, and the steps are tried again with the next write.
     fn keep_history(&mut self, dir: &Path) {
         let (Some(h), Some(prj)) = (&self.history, &self.project) else { return };
         let entries = h.log().entries();
@@ -531,11 +538,11 @@ impl Session {
                 engine::Kind::Redo => engine::Txn { command: "redo".into(), ..e.txn.clone() },
             })
             .collect();
-        self.historied = last;
         let fs = openecraft_core::fsys::Native;
         let session = folder_history::run_session(folder_history::git_branch(&fs, dir).as_deref());
-        if let Err(e) = folder_history::record_run(&fs, dir, prj.client, &session, &txns, openecraft_core::uuid::now_ms()) {
-            self.warnings.push(tr_fmt!("The history of the project folder cannot be written: {}", openecraft_i18n::io_error(&e)));
+        match folder_history::record_run(&fs, dir, prj.client, &session, &txns, openecraft_core::uuid::now_ms()) {
+            Ok(_) => self.historied = last,
+            Err(e) => self.warnings.push(tr_fmt!("The history of the project folder cannot be written: {}", openecraft_i18n::io_error(&e))),
         }
     }
 

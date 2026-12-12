@@ -443,3 +443,56 @@ fn a_run_leaves_the_journal_of_a_running_editor_to_it() {
     again.open(file.to_str().unwrap()).unwrap();
     assert_eq!(again.project().unwrap().pages[0].name, "Running");
 }
+
+/// The project folder of the demo project in `dir`/plant and its manifest.
+fn demo_folder(dir: &Path) -> PathBuf {
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap()
+}
+
+/// The sessions and commands of the history of the project folder `plant`.
+fn kept_history(plant: &Path) -> Vec<(String, String)> {
+    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, plant);
+    history.iter().flat_map(|s| s.lines.iter().map(|l| (l.session.clone(), l.command.clone()))).collect()
+}
+
+#[test]
+fn a_save_that_keeps_files_another_program_changed_keeps_the_runs_steps_in_the_history() {
+    let dir = temp_dir("session-history-foreign");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    // Another program (git) changes a page file while the run has the folder open.
+    let page = std::fs::read_dir(plant.join("pages")).unwrap().flatten().map(|e| e.path()).find(|p| p.extension().is_some_and(|e| e == "json")).unwrap();
+    let theirs = format!("{}\n", std::fs::read_to_string(&page).unwrap());
+    std::fs::write(&page, &theirs).unwrap();
+    s.edit("rename", |prj| prj.info.name = "Mine".into()).unwrap();
+    s.write_back().unwrap();
+    assert_eq!(std::fs::read_to_string(&page).unwrap(), theirs, "kept");
+    assert_eq!(ProjectFolder::open(&file).unwrap().load().unwrap().project.info.name, "Mine");
+    assert_eq!(kept_history(&plant), [("cli".to_string(), "rename".to_string())]);
+}
+
+#[test]
+fn steps_the_history_could_not_keep_are_kept_with_the_next_write() {
+    let dir = temp_dir("session-history-retry");
+    let file = demo_folder(&dir);
+    let plant = dir.join("plant");
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    // The folded number cannot be read for a while.
+    let seq = plant.join(journal::DIR).join(journal::SEQ_FILE);
+    std::fs::create_dir_all(seq.parent().unwrap()).unwrap();
+    std::fs::write(&seq, "not json").unwrap();
+    s.edit("first", |prj| prj.info.name = "First".into()).unwrap();
+    s.write_back().unwrap();
+    assert_eq!(s.take_warnings().len(), 1, "the history cannot be written");
+    assert!(kept_history(&plant).is_empty());
+    std::fs::remove_file(&seq).unwrap();
+    s.edit("second", |prj| prj.info.name = "Second".into()).unwrap();
+    s.write_back().unwrap();
+    assert!(s.take_warnings().is_empty());
+    let commands: Vec<String> = kept_history(&plant).into_iter().map(|(_, c)| c).collect();
+    assert_eq!(commands, ["first", "second"]);
+}
