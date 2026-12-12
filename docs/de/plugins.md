@@ -261,7 +261,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "die Anfrage für das Modell"}` – nur für einen Prompt von `describe` |
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
-(Liste von `[x, y]` in mm), `object` (JSON-Objekt). `required` ist standardmäßig `true`.
+(Liste von `[x, y]` in mm), `object` (JSON-Objekt), `objects` (Liste von JSON-Objekten). `required` ist standardmäßig `true`.
 
 Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
 die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),

@@ -1,5 +1,6 @@
 # English<TAB>Polski – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(tylko serwer MCP)
+A batch cannot run inside another	Partia nie może działać wewnątrz innej
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Trwa scalanie, rebase lub cherry-pick: najpierw je przerwij (git merge --abort, git rebase --abort lub git cherry-pick --abort), potem uruchom resolve_client_clash
 A name is given to the copy of one project only	Nazwę nadaje się tylko kopii jednego projektu
 A save of the project was stopped: the next open finishes it, check the files after that	Zapis projektu został przerwany: następne otwarcie go dokończy, sprawdź pliki potem
@@ -257,6 +258,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Nazwa roli
 Role of requests without sign-in; none: sign-in needed for reading	Rola żądań bez logowania; none: odczyt wymaga zalogowania
 Role: reader, manufacturer, editor, admin or a defined role	Rola: reader, manufacturer, editor, admin lub zdefiniowana rola
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Uruchamia kilka narzędzi na otwartym projekcie jako jeden krok cofania: bloki raportów nadążają, a folder projektu jest zapisywany raz, na końcu; krok, który się nie powiedzie, cofa całą partię
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Zapisuje elementy strony (makro okna) lub całą stronę (makro strony) wraz z używanymi przez nie danymi projektu jako makro lub wariant makra w pliku biblioteki makr
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Zapisuje projekt jako szablon w folderze szablonów, z jego parametrami, formułami i warunkami stron; szablon użytkownika o nazwie dołączonego szablonu zajmuje jego miejsce
 Saves the project to its file or to a new path	Zapisuje projekt w jego pliku lub w nowej ścieżce
@@ -281,6 +283,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Rozpocznij od szablonu projektu: wbudowanego (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) lub pliku projektu
 Start from an example project (names: list_examples)	Zacznij od projektu przykładowego (nazwy: list_examples)
 Start from the demo project	Zacznij od projektu demonstracyjnego
+Step {} of the batch ({}) failed: {}	Krok {} partii ({}) nie powiódł się: {}
+Step {} of the batch: args must be a JSON object	Krok {} partii: args musi być obiektem JSON
+Step {} of the batch: {} is no tool on the open project	Krok {} partii: {} nie jest narzędziem otwartego projektu
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Zapisuje plik (kartę katalogową, obraz, model, makro …) z artykułem na serwerze artykułów
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Zapisuje własne tabliczki, schematy raportów i ramki projektu jako bibliotekę formularzy firmy na serwerze części (edytorzy)
 Subproject file (.oec)	Plik podprojektu (.oec)
@@ -305,6 +310,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 The project is not a project folder or split project	Projekt nie jest ani folderem projektu, ani projektem dzielonym
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Repozytorium jest płytkie, więc nie da się rozpoznać wypchniętych obiektów: najpierw pobierz historię (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stan działającej symulacji: urządzenia z napięciem, prądem i mocą, potencjały oraz dotychczasowe zmiany stanu
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	Narzędzia w kolejności, każde {\"tool\": nazwa, \"args\": {…}}; tylko narzędzia otwartego projektu, bez partii
 The value; empty removes the value of the level	Wartość; pusta usuwa wartość poziomu
 This command needs a project: --project <file>	To polecenie wymaga projektu: --project <plik>
 This computer keeps no record of its working copies	Ten komputer nie prowadzi rejestru swoich kopii roboczych

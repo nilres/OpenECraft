@@ -1,5 +1,6 @@
 # English<TAB>Magyar – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(csak MCP-kiszolgáló)
+A batch cannot run inside another	Egy köteg nem futhat egy másikon belül
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
 A name is given to the copy of one project only	Nevet csak egyetlen projekt másolata kaphat
 A save of the project was stopped: the next open finishes it, check the files after that	A projekt egy mentése megszakadt: a következő megnyitás befejezi, utána ellenőrizze a fájlokat
@@ -257,6 +258,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Szerepkör neve
 Role of requests without sign-in; none: sign-in needed for reading	A bejelentkezés nélküli kérések szerepköre; none: az olvasáshoz bejelentkezés szükséges
 Role: reader, manufacturer, editor, admin or a defined role	Szerepkör: reader, manufacturer, editor, admin vagy egy definiált szerepkör
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Több eszközt futtat a megnyitott projekten egyetlen visszavonási lépésként: a jelentésblokkok követik, és a projektmappa egyszer, a végén íródik; egy sikertelen lépés az egész köteget visszavonja
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Egy oldal elemeit (ablakmakró) vagy a teljes oldalt (oldalmakró) az általuk használt projektadatokkal együtt makróként vagy egy makró változataként menti egy makrókönyvtár-fájlba
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Sablonként menti a projektet a sablonmappába a paramétereivel, képleteivel és oldalfeltételeivel; a felhasználó egy mellékelt sablon nevét viselő sablonja annak helyébe lép
 Saves the project to its file or to a new path	A projektet a saját fájljába vagy új elérési útra menti
@@ -281,6 +283,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Indítás projektsablonból: beépítettből (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) vagy projektfájlból
 Start from an example project (names: list_examples)	Indulás egy mintaprojektből (nevek: list_examples)
 Start from the demo project	Kezdés a bemutatóprojektből
+Step {} of the batch ({}) failed: {}	A köteg {}. lépése ({}) sikertelen: {}
+Step {} of the batch: args must be a JSON object	A köteg {}. lépése: az args értékének JSON-objektumnak kell lennie
+Step {} of the batch: {} is no tool on the open project	A köteg {}. lépése: {} nem a megnyitott projekt eszköze
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Fájlt (adatlap, kép, modell, makró …) tárol egy alkatrészhez az alkatrészszerveren
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	A projekt saját szövegmezőit, jelentéssémáit és rajzkereteit a cég űrlapkönyvtáraként menti az alkatrészkiszolgálóra (szerkesztők)
 Subproject file (.oec)	Alprojektfájl (.oec)
@@ -305,6 +310,7 @@ The project has no title blocks, report schemes or plot frames of its own	A proj
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	A tároló sekély, így a feltöltött objektumok nem azonosíthatók: előbb töltse le az előzményeit (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	A futó szimuláció állapota: készülékek feszültséggel, árammal és teljesítménnyel, potenciálok és az eddigi állapotváltozások
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	Az eszközök sorrendben, mindegyik {\"tool\": név, \"args\": {…}}; csak a megnyitott projekt eszközei, köteg nem
 The value; empty removes the value of the level	Az érték; üresen a szint értékét eltávolítja
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 This computer keeps no record of its working copies	Ez a számítógép nem tart nyilván munkapéldányokat

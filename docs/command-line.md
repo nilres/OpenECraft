@@ -35,6 +35,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   an undo step of its own: `undo` right after `save_project` takes back only those ids. An archive given as `--project` stays
   unchanged: save the project as a project file (`save_project --path <file>.oec`) or
   convert the archive (`convert_project`).
+- **Batches:** `batch --json '{"steps": [{"tool": "add_text", "args": {…}}, …]}'` runs
+  several tools on the open project as one undo step. Report blocks that follow the project
+  get their pages once, at the end, and a project folder is written once; a step that fails
+  takes back the whole batch. Scripts and agents that make many changes use it.
 - **Older file formats:** a project of an older file format opens and is read like any
   other, converted in memory; nothing is written. It is written over only with consent:
   `open_project --upgrade`, or `save_project --upgrade`, which keeps the changes made

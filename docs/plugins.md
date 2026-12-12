@@ -269,7 +269,7 @@ project; using a separate updated CLI does not give an older editor these featur
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "the request for the model"}` – only asked of a prompt of `describe` |
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
-(list of `[x, y]` in mm), `object` (JSON object). `required` defaults to `true`.
+(list of `[x, y]` in mm), `object` (JSON object), `objects` (list of JSON objects). `required` defaults to `true`.
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,

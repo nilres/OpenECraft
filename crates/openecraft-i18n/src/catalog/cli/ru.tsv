@@ -1,5 +1,6 @@
 # English<TAB>Русский – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(только сервер MCP)
+A batch cannot run inside another	Пакет не может выполняться внутри другого
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Идёт слияние, rebase или cherry-pick: сначала прервите его (git merge --abort, git rebase --abort или git cherry-pick --abort), затем выполните resolve_client_clash
 A name is given to the copy of one project only	Имя задаётся только копии одного проекта
 A save of the project was stopped: the next open finishes it, check the files after that	Сохранение проекта было прервано: следующее открытие завершит его, проверьте файлы после этого
@@ -257,6 +258,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Имя роли
 Role of requests without sign-in; none: sign-in needed for reading	Роль запросов без входа; none: для чтения требуется вход
 Role: reader, manufacturer, editor, admin or a defined role	Роль: reader, manufacturer, editor, admin или определённая роль
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Выполняет несколько инструментов над открытым проектом как один шаг отмены: блоки отчётов следуют за проектом, а папка проекта записывается один раз, в конце; шаг с ошибкой отменяет весь пакет
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Сохраняет элементы листа (макрос окна) или весь лист (макрос листа) вместе с используемыми ими данными проекта как макрос или вариант макроса в файле библиотеки макросов
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Сохраняет проект как шаблон в папке шаблонов вместе с его параметрами, формулами и условиями листов; пользовательский шаблон с именем поставляемого занимает его место
 Saves the project to its file or to a new path	Сохраняет проект в его файл или по новому пути
@@ -281,6 +283,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Начать с шаблона проекта: встроенного (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) или файла проекта
 Start from an example project (names: list_examples)	Начать с примера проекта (имена: list_examples)
 Start from the demo project	Начать с демонстрационного проекта
+Step {} of the batch ({}) failed: {}	Шаг {} пакета ({}) не выполнен: {}
+Step {} of the batch: args must be a JSON object	Шаг {} пакета: args должен быть объектом JSON
+Step {} of the batch: {} is no tool on the open project	Шаг {} пакета: {} не является инструментом открытого проекта
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Сохраняет файл (техническое описание, изображение, модель, макрос …) с изделием на сервере изделий
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Сохраняет собственные основные надписи, схемы отчётов и рамки проекта как библиотеку форм компании на сервере изделий (редакторы)
 Subproject file (.oec)	Файл подпроекта (.oec)
@@ -305,6 +310,7 @@ The project has no title blocks, report schemes or plot frames of its own	У п�
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Репозиторий неглубокий, поэтому отправленные объекты не распознать: сначала загрузите историю (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Состояние запущенной симуляции: устройства с напряжением, током и мощностью, потенциалы и произошедшие изменения состояния
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	Инструменты по порядку, каждый {\"tool\": имя, \"args\": {…}}; только инструменты открытого проекта, без пакета
 The value; empty removes the value of the level	Значение; пустое удаляет значение уровня
 This command needs a project: --project <file>	Этой команде нужен проект: --project <файл>
 This computer keeps no record of its working copies	Этот компьютер не ведёт записи своих рабочих копий

@@ -1,5 +1,6 @@
 # English<TAB>Türkçe – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(yalnızca MCP sunucusu)
+A batch cannot run inside another	Bir toplu işlem başka birinin içinde çalışamaz
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Bir birleştirme, rebase veya cherry-pick sürüyor: önce iptal edin (git merge --abort, git rebase --abort veya git cherry-pick --abort), sonra resolve_client_clash çalıştırın
 A name is given to the copy of one project only	Ad yalnızca tek bir projenin kopyasına verilir
 A save of the project was stopped: the next open finishes it, check the files after that	Projenin bir kaydı yarıda kaldı: bir sonraki açılış onu tamamlar, dosyaları ondan sonra denetleyin
@@ -257,6 +258,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Rol adı
 Role of requests without sign-in; none: sign-in needed for reading	Oturum açılmadan yapılan isteklerin rolü; none: okumak için oturum açmak gerekir
 Role: reader, manufacturer, editor, admin or a defined role	Rol: reader, manufacturer, editor, admin veya tanımlanmış bir rol
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Açık projede birkaç aracı tek bir geri alma adımı olarak çalıştırır: rapor blokları izler ve proje klasörü sonunda bir kez yazılır; başarısız olan bir adım tüm toplu işlemi geri alır
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Bir sayfanın öğelerini (pencere makrosu) veya sayfanın tamamını (sayfa makrosu), kullandıkları proje verileriyle birlikte bir makro kütüphanesi dosyasına makro veya bir makronun varyantı olarak kaydeder
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Projeyi parametreleri, formülleri ve sayfa koşullarıyla birlikte şablon klasörüne şablon olarak kaydeder; birlikte gelen bir şablonla aynı ada sahip kullanıcı şablonu onun yerini alır
 Saves the project to its file or to a new path	Projeyi kendi dosyasına veya yeni bir yola kaydeder
@@ -281,6 +283,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Bir proje şablonuyla başlayın: yerleşik bir şablon (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) veya bir proje dosyası
 Start from an example project (names: list_examples)	Bir örnek projeden başla (adlar: list_examples)
 Start from the demo project	Demo projeyle başla
+Step {} of the batch ({}) failed: {}	Toplu işlemin {0}. adımı ({1}) başarısız oldu: {2}
+Step {} of the batch: args must be a JSON object	Toplu işlemin {}. adımı: args bir JSON nesnesi olmalıdır
+Step {} of the batch: {} is no tool on the open project	Toplu işlemin {}. adımı: {} açık projede bir araç değil
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Parça sunucusunda bir parçayla birlikte bir dosya (veri sayfası, görüntü, model, makro …) saklar
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Projenin kendi antetlerini, rapor şemalarını ve çizim çerçevelerini parça sunucusunda şirket form kütüphanesi olarak kaydeder (düzenleyiciler)
 Subproject file (.oec)	Alt proje dosyası (.oec)
@@ -305,6 +310,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projen
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depo sığ olduğundan gönderilen nesneler ayırt edilemiyor: önce geçmişini getirin (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Çalışan simülasyonun durumu: gerilim, akım ve güçleriyle cihazlar, potansiyeller ve şimdiye kadarki durum değişiklikleri
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	Sırayla araçlar, her biri {\"tool\": ad, \"args\": {…}}; yalnızca açık projedeki araçlar, toplu işlem yok
 The value; empty removes the value of the level	Değer; boş bırakılırsa düzeyin değeri kaldırılır
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
 This computer keeps no record of its working copies	Bu bilgisayar çalışma kopyalarının kaydını tutmuyor

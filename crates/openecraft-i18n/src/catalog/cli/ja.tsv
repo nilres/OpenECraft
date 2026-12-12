@@ -1,5 +1,6 @@
 # English<TAB>日本語 – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(MCP サーバーのみ)
+A batch cannot run inside another	バッチは別のバッチの中では実行できません
 A name is given to the copy of one project only	名前を付けられるのは 1 つのプロジェクトのコピーだけです
 A save of the project was stopped: the next open finishes it, check the files after that	プロジェクトの保存が中断されました: 次に開くと完了します。その後でファイルをチェックしてください
 A template needs a name	テンプレートには名前が必要です
@@ -243,6 +244,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	ロール名
 Role of requests without sign-in; none: sign-in needed for reading	サインインなしのリクエストのロール。none: 読み取りにはサインインが必要
 Role: reader, manufacturer, editor, admin or a defined role	ロール: reader、manufacturer、editor、admin または定義済みのロール
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	開いているプロジェクトで複数のツールを 1 つの元に戻す手順として実行します。レポートブロックは追従し、プロジェクトフォルダーは最後に一度だけ書き込まれます。失敗した手順はバッチ全体を元に戻します
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	ページのアイテム (ウィンドウマクロ) またはページ全体 (ページマクロ) を、使用するプロジェクトデータとともに、マクロまたはマクロのバリアントとしてマクロライブラリファイルに保存します
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	プロジェクトを、パラメーター、数式、ページ条件とともにテンプレートとしてテンプレートフォルダーに保存します。組み込みテンプレートと同じ名前のユーザーテンプレートはその代わりになります
 Saves the project to its file or to a new path	プロジェクトを既存のファイルまたは新しいパスに保存します
@@ -267,6 +269,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	プロジェクトテンプレートから開始します: 組み込みテンプレート (Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)) またはプロジェクトファイル
 Start from an example project (names: list_examples)	サンプルプロジェクトから開始（名前：list_examples）
 Start from the demo project	デモプロジェクトから開始
+Step {} of the batch ({}) failed: {}	バッチの手順 {} ({}) が失敗しました：{}
+Step {} of the batch: args must be a JSON object	バッチの手順 {}：args は JSON オブジェクトである必要があります
+Step {} of the batch: {} is no tool on the open project	バッチの手順 {}：{} は開いているプロジェクトのツールではありません
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	ファイル (データシート、画像、モデル、マクロ …) を部品サーバー上の部品とともに保存します
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	プロジェクト独自の表題欄、レポートスキーム、図枠を部品サーバーの会社のフォームライブラリとして保存します（編集者）
 Subproject file (.oec)	サブプロジェクトファイル (.oec)
@@ -289,6 +294,7 @@ The parts server has no form library yet	部品サーバーにはまだフォー
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	実行中のシミュレーションの状態: デバイス (電圧、電流、電力)、電位、これまでの状態変化
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	順番に並べたツール、それぞれ {\"tool\": 名前, \"args\": {…}}。開いているプロジェクトのツールのみ、バッチは不可
 The value; empty removes the value of the level	値。空にするとレベルの値を削除します
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	部品サーバーのすべての部品の履歴を削減し、使われなくなったファイルを削除して、データベースを圧縮します (管理者のみ)

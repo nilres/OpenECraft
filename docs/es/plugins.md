@@ -261,7 +261,7 @@ editor más antiguo.
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "la solicitud para el modelo"}` – solo se pide para una instrucción de `describe` |
 
 Clases de parámetros: `str`, `int`, `num`, `bool`, `ids` (lista de identificadores de
-elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON). `required` es `true`
+elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON), `objects` (lista de objetos JSON). `required` es `true`
 por defecto.
 
 Un modelo de dispositivo de `device_models` son datos: los `symbols` (claves) que

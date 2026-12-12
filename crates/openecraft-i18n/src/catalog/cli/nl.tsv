@@ -1,5 +1,6 @@
 # English<TAB>Nederlands – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(alleen MCP-server)
+A batch cannot run inside another	Een batch kan niet binnen een andere lopen
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Er is een merge, rebase of cherry-pick bezig: breek die eerst af (git merge --abort, git rebase --abort of git cherry-pick --abort) en voer dan resolve_client_clash uit
 A name is given to the copy of one project only	Een naam wordt alleen aan de kopie van één project gegeven
 A save of the project was stopped: the next open finishes it, check the files after that	Een opslag van het project is afgebroken: de volgende keer openen maakt hem af, controleer de bestanden daarna
@@ -257,6 +258,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Rolnaam
 Role of requests without sign-in; none: sign-in needed for reading	Rol van aanvragen zonder aanmelding; none: aanmelden vereist om te lezen
 Role: reader, manufacturer, editor, admin or a defined role	Rol: reader, manufacturer, editor, admin of een gedefinieerde rol
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Voert meerdere tools op het geopende project uit als één ongedaan-makenstap: rapportblokken volgen en een projectmap wordt één keer geschreven, aan het einde; een stap die mislukt, maakt de hele batch ongedaan
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Slaat elementen van een pagina (venstermacro) of de hele pagina (paginamacro) met de projectgegevens die ze gebruiken op als macro of als variant van een macro in een macrobibliotheekbestand
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Slaat het project op als sjabloon in de sjablonenmap, met de parameters, formules en paginavoorwaarden; een sjabloon van de gebruiker met de naam van een meegeleverde neemt de plaats daarvan in
 Saves the project to its file or to a new path	Slaat het project op in zijn bestand of op een nieuw pad
@@ -281,6 +283,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Beginnen met een projectsjabloon: een ingebouwde (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) of een projectbestand
 Start from an example project (names: list_examples)	Beginnen met een voorbeeldproject (namen: list_examples)
 Start from the demo project	Beginnen met het demoproject
+Step {} of the batch ({}) failed: {}	Stap {} van de batch ({}) is mislukt: {}
+Step {} of the batch: args must be a JSON object	Stap {} van de batch: args moet een JSON-object zijn
+Step {} of the batch: {} is no tool on the open project	Stap {} van de batch: {} is geen tool op het geopende project
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Slaat een bestand (gegevensblad, afbeelding, model, macro …) op bij een artikel op de artikelserver
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Slaat de eigen titelblokken, rapportschema's en plotkaders van het project op als formulierbibliotheek van het bedrijf op de onderdelenserver (bewerkers)
 Subproject file (.oec)	Deelprojectbestand (.oec)
@@ -305,6 +310,7 @@ The project has no title blocks, report schemes or plot frames of its own	Het pr
 The project is not a project folder or split project	Het project is geen projectmap en geen gesplitst project
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	De repository is ondiep, dus de gepushte objecten zijn niet te herkennen: haal eerst de geschiedenis op (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	De toestand van de lopende simulatie: apparaten met spanning, stroom en vermogen, potentialen en de toestandswisselingen tot nu toe
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	De tools op volgorde, elk {\"tool\": naam, \"args\": {…}}; alleen tools op het geopende project, geen batch
 The value; empty removes the value of the level	De waarde; leeg verwijdert de waarde van het niveau
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
 This computer keeps no record of its working copies	Deze computer houdt geen register van zijn werkkopieën bij

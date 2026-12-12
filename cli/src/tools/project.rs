@@ -89,6 +89,13 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool { name: PROJECT_INFO.name, help: PROJECT_INFO.help, params: PROJECT_INFO.params, needs_project: true, run: project_info },
     Tool { name: SET_PROJECT_INFO.name, help: SET_PROJECT_INFO.help, params: SET_PROJECT_INFO.params, needs_project: true, run: set_project_info },
+    Tool {
+        name: "batch",
+        help: tr_const!("Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch"),
+        params: &[param("steps", Kind::Objects, tr_const!("The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch"))],
+        needs_project: true,
+        run: batch,
+    },
     Tool { name: UNDO.name, help: UNDO.help, params: UNDO.params, needs_project: true, run: undo },
     Tool { name: REDO.name, help: REDO.help, params: REDO.params, needs_project: true, run: redo },
 ];
@@ -349,6 +356,49 @@ fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
     };
     edit_copy(s, "set_project_info", |prj| openecraft_api::output::set_project_info(prj, a, logo))?;
     summary(s)
+}
+
+fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let steps = a.value("steps").and_then(Value::as_array).cloned().unwrap_or_default();
+    // Every step is looked up before the first runs: a batch with a wrong name changes nothing.
+    let mut calls = Vec::new();
+    for (i, step) in steps.iter().enumerate() {
+        let name = step.get("tool").and_then(Value::as_str).unwrap_or_default();
+        // Undo and redo would take back steps before the batch; a server or an external plugin is no step of the project.
+        let entry = super::lookup(s, name).filter(|e| !["batch", "undo", "redo"].contains(&name) && e.needs_project() && !e.open_world(s)).ok_or_else(|| tr_fmt!("Step {} of the batch: {} is no tool on the open project", i + 1, name))?;
+        let Some(args) = step.get("args").map_or(Some(serde_json::Map::new()), |v| v.as_object().cloned()) else {
+            return Err(tr_fmt!("Step {} of the batch: args must be a JSON object", i + 1));
+        };
+        calls.push((entry, args));
+    }
+    if !s.start_batch() {
+        return Err(tr("A batch cannot run inside another").to_string());
+    }
+    let mut results = Vec::new();
+    // The batch has its undo step: every later one joins it, so that a full undo list drops none of it.
+    let mut stepped = false;
+    for (i, (entry, args)) in calls.into_iter().enumerate() {
+        let (state, steps) = (s.state(), s.undo_steps());
+        match super::call(s, entry.clone(), &args) {
+            Ok(v) => results.push(v),
+            Err(e) => {
+                // Without its follow: `call` takes back the whole batch.
+                s.end_batch_failed();
+                return Err(tr_fmt!("Step {} of the batch ({}) failed: {}", i + 1, entry.name(), e));
+            }
+        }
+        if s.state() != state {
+            // shortcut: on a full undo list a tool that made two steps counts as one, its first stays apart; tools in a
+            // batch make one step each (report blocks follow at the end).
+            let made = s.undo_steps().saturating_sub(steps).max(1);
+            for _ in 0..made - 1 + usize::from(stepped) {
+                s.join_last();
+            }
+            stepped = true;
+        }
+    }
+    s.end_batch(stepped);
+    Ok(json!({ "steps": results.len(), "results": results }))
 }
 
 fn undo(s: &mut Session, _: &Args) -> Result<Value, String> {

@@ -32,6 +32,8 @@ pub enum Kind {
     Points,
     /// JSON object.
     Object,
+    /// List of JSON objects.
+    Objects,
 }
 
 impl Kind {
@@ -44,6 +46,7 @@ impl Kind {
             Kind::Ids => "<id,id,…>",
             Kind::Points => "<x,y x,y …>",
             Kind::Object => "<json>",
+            Kind::Objects => "<[json,…]>",
         }
     }
 
@@ -58,6 +61,7 @@ impl Kind {
             Kind::Ids => v.as_array().is_some_and(|a| a.iter().all(|id| integer(id).is_some_and(|i| i >= 0))),
             Kind::Points => v.as_array().is_some_and(|a| a.iter().all(point)),
             Kind::Object => v.is_object(),
+            Kind::Objects => v.as_array().is_some_and(|a| a.iter().all(Value::is_object)),
         }
     }
 
@@ -153,6 +157,7 @@ pub fn schema(params: &[Param]) -> Value {
                 "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
             }),
             Kind::Object => json!({ "type": "object" }),
+            Kind::Objects => json!({ "type": "array", "items": { "type": "object" } }),
         };
         s["description"] = p.help.as_ref().into();
         props.insert(p.name.to_string(), s);

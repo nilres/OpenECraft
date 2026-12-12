@@ -1,5 +1,6 @@
 # English<TAB>Svenska – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(endast MCP-server)
+A batch cannot run inside another	En batch kan inte köras inuti en annan
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
 A name is given to the copy of one project only	Ett namn ges bara till kopian av ett enda projekt
 A save of the project was stopped: the next open finishes it, check the files after that	En sparning av projektet avbröts: nästa öppning slutför den, kontrollera filerna efter det
@@ -257,6 +258,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Rollnamn
 Role of requests without sign-in; none: sign-in needed for reading	Roll för begäranden utan inloggning; none: inloggning krävs för läsning
 Role: reader, manufacturer, editor, admin or a defined role	Roll: reader, manufacturer, editor, admin eller en definierad roll
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Kör flera verktyg på det öppna projektet som ett ångra-steg: rapportblock följer med och en projektmapp skrivs en gång, i slutet; ett steg som misslyckas tar tillbaka hela batchen
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Sparar objekt på en sida (fönstermakro) eller hela sidan (sidmakro) med de projektdata de använder som ett makro eller en variant av ett makro i en makrobiblioteksfil
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Sparar projektet som en mall i mallmappen, med dess parametrar, formler och sidvillkor; en av användarens mallar med samma namn som en medföljande mall ersätter denna
 Saves the project to its file or to a new path	Sparar projektet i dess fil eller till en ny sökväg
@@ -281,6 +283,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Börja från en projektmall: en inbyggd (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) eller en projektfil
 Start from an example project (names: list_examples)	Utgå från ett exempelprojekt (namn: list_examples)
 Start from the demo project	Börja från demoprojektet
+Step {} of the batch ({}) failed: {}	Steg {} i batchen ({}) misslyckades: {}
+Step {} of the batch: args must be a JSON object	Steg {} i batchen: args måste vara ett JSON-objekt
+Step {} of the batch: {} is no tool on the open project	Steg {} i batchen: {} är inget verktyg på det öppna projektet
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Lagrar en fil (datablad, bild, modell, makro …) med en artikel på artikelservern
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Sparar projektets egna namnrutor, rapportscheman och ritningsramar som företagets formulärbibliotek på artikelservern (redaktörer)
 Subproject file (.oec)	Delprojektfil (.oec)
@@ -305,6 +310,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Förrådet är grunt, så de pushade objekten kan inte avgöras: hämta först dess historik (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Den pågående simuleringens tillstånd: apparater med spänning, ström och effekt, potentialer och tillståndsändringarna hittills
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	Verktygen i ordning, vart och ett {\"tool\": namn, \"args\": {…}}; bara verktyg på det öppna projektet, ingen batch
 The value; empty removes the value of the level	Värdet; tomt tar bort nivåns värde
 This command needs a project: --project <file>	Det här kommandot kräver ett projekt: --project <fil>
 This computer keeps no record of its working copies	Den här datorn för inget register över sina arbetskopior

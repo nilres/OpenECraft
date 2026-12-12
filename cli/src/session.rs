@@ -91,6 +91,11 @@ pub struct Session {
     /// The search index of the parts of the project folder as last read, by the manifest
     /// ([`Session::search_local`]); none inside: the folder cannot hold one.
     parts_index: RefCell<Option<(PathBuf, Option<PartsIndex>)>>,
+    /// A batch runs ([`Session::start_batch`]): its steps leave the following of report blocks and the write of a project
+    /// folder to its end.
+    batch: bool,
+    /// How often report blocks followed the project, each time on an analysis of it (shown by the tests of batches).
+    pub follows: usize,
 }
 
 impl Session {
@@ -121,6 +126,8 @@ impl Session {
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
             parts_index: RefCell::new(None),
+            batch: false,
+            follows: 0,
         }
     }
 
@@ -304,10 +311,10 @@ impl Session {
     }
 
     /// The changes of a project folder that [`Session::commit`] could not write for want of
-    /// consent: the answer of the tool says so, they are not dropped in silence.
+    /// consent: the answer of the tool says so, they are not dropped in silence. Inside a batch only its end writes.
     pub fn unwritten(&self) -> Option<String> {
         let folder = self.path.as_deref().is_some_and(layout::is_manifest);
-        if folder && self.unsaved() { self.not_written() } else { None }
+        if folder && !self.batch && self.unsaved() { self.not_written() } else { None }
     }
 
     /// Agrees that the file of an older format the project was read from is written over
@@ -594,6 +601,9 @@ impl Session {
         };
         let before = h.state();
         let (value, _) = self.plugins.run_txn(command, h, prj, self.origin, sync_ids, args)?;
+        if self.batch {
+            return Ok(value);
+        }
         let after = self.history.as_ref().map(History::state);
         // A follow that cannot be a step leaves the command's step as it is; the answer warns.
         if let Err(e) = self.follow_report_blocks() {
@@ -612,6 +622,7 @@ impl Session {
         if !self.project()?.report_blocks.iter().any(|b| b.auto) {
             return Ok(());
         }
+        self.follows += 1;
         let an = self.analysis()?;
         self.edit_typed("follow_report_blocks", |prj| {
             let mut next = prj.clone();
@@ -642,7 +653,44 @@ impl Session {
     /// After a tool: a project folder takes its changes at once. Every change of the tool is a step of its own
     /// ([`Session::edit_typed`], [`Session::run_command`]), so there is nothing left to record.
     pub fn commit(&mut self) {
-        self.write_folder();
+        if !self.batch {
+            self.write_folder();
+        }
+    }
+
+    /// Starts a batch: the tools that run until [`Session::end_batch`] make one undo step together, and report blocks
+    /// follow and a project folder is written once at its end. False while a batch runs (they do not nest).
+    pub fn start_batch(&mut self) -> bool {
+        !std::mem::replace(&mut self.batch, true)
+    }
+
+    /// Joins the newest undo step into the one before it ([`History::join_last`]).
+    pub fn join_last(&mut self) {
+        if let Some(h) = &mut self.history {
+            h.join_last();
+        }
+    }
+
+    /// Ends a batch that failed: the tool that ran it takes back its steps, so nothing follows.
+    pub fn end_batch_failed(&mut self) {
+        self.batch = false;
+    }
+
+    /// Ends a batch: report blocks follow what it changed, in its undo step when it made one (`stepped`).
+    pub fn end_batch(&mut self, stepped: bool) {
+        self.batch = false;
+        let before = self.state();
+        if let Err(e) = self.follow_report_blocks() {
+            self.warnings.push(e);
+        }
+        if stepped && self.state() != before {
+            self.join_last();
+        }
+    }
+
+    /// Steps that can be undone.
+    pub fn undo_steps(&self) -> usize {
+        self.history.as_ref().map_or(0, History::undo_steps)
     }
 
     pub fn can_undo(&self) -> bool {

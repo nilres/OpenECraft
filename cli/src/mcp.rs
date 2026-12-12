@@ -142,6 +142,16 @@ impl Host for Cli<'_> {
         if let Some(root) = self.0.mcp_root.clone() {
             anchor(&root, name, &mut args);
             confine(&root, name, &args)?;
+            // The steps of a batch are tools with files of their own.
+            if let Some(Value::Array(steps)) = args.get_mut("steps").filter(|_| name == "batch") {
+                for step in steps.iter_mut().filter_map(Value::as_object_mut) {
+                    let tool = step.get("tool").and_then(Value::as_str).unwrap_or_default().to_string();
+                    if let Some(Value::Object(step_args)) = step.get_mut("args") {
+                        anchor(&root, &tool, step_args);
+                        confine(&root, &tool, step_args)?;
+                    }
+                }
+            }
         }
         tools::call(self.0, tool, &args)
     }
