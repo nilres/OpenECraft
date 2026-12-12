@@ -1593,3 +1593,101 @@ fn the_layer_commands_answer_with_the_layers_only_items_use() {
     let out = crate::builtin::testing::run(&mut s, "move_layer", json!({ "layer": "Notes", "before": "A" })).unwrap();
     assert_eq!(out["layers"], json!(["Notes", "A", "C"]));
 }
+
+fn wires_of(prj: &Project) -> Vec<(i64, i64, i64, i64)> {
+    let mut w: Vec<_> = prj.pages[0].wires.iter().map(|w| {
+        let (a, b) = if (w.a.x, w.a.y) <= (w.b.x, w.b.y) { (w.a, w.b) } else { (w.b, w.a) };
+        (a.x.round() as i64, a.y.round() as i64, b.x.round() as i64, b.y.round() as i64)
+    }).collect();
+    w.sort();
+    w
+}
+
+/// The potential arrow of #826 above `-F3`, connected with one straight wire; returns its id.
+fn arrow_on_breaker(s: &mut Session) -> Value {
+    let arrow = run(s, "place_symbol", json!({"page":"1","symbol":"pot_l1","x":40,"y":40})).unwrap();
+    run(s, "place_symbol", json!({"page":"1","symbol":"cb1","x":40,"y":80,"tag":"-F3"})).unwrap();
+    run(s, "connect", json!({"page":"1","from":format!("#{}:1", arrow["id"]),"to":"-F3:1"})).unwrap();
+    assert_eq!(wires_of(s.project().unwrap()), [(40, 44, 40, 76)]);
+    arrow["id"].clone()
+}
+
+/// #826: a symbol turned to 90 and back to 0 gets its straight wire back, with its id.
+#[test]
+fn a_symbol_turned_and_turned_back_keeps_its_straight_wire() {
+    let mut s = new_session();
+    let arrow = arrow_on_breaker(&mut s);
+    let wire = s.project().unwrap().pages[0].wires[0].id;
+    run(&mut s, "update_symbol", json!({"page":"1","id":arrow,"rotation":90})).unwrap();
+    assert_eq!(wires_of(s.project().unwrap()), [(36, 40, 36, 60), (36, 60, 40, 60), (40, 60, 40, 76)]);
+    run(&mut s, "update_symbol", json!({"page":"1","id":arrow,"rotation":0})).unwrap();
+    assert_eq!(wires_of(s.project().unwrap()), [(40, 44, 40, 76)]);
+    assert_eq!(s.project().unwrap().pages[0].wires[0].id, wire);
+}
+
+/// Four quarter turns, by rotation and by the editor's rotate, with and without rerouting.
+#[test]
+fn four_quarter_turns_give_the_wire_back() {
+    for reroute in [false, true] {
+        let mut s = new_session();
+        let arrow = arrow_on_breaker(&mut s);
+        s.project_mut().unwrap().wire_settings.reroute = reroute;
+        for rotation in [90, 180, 270, 0] {
+            run(&mut s, "update_symbol", json!({"page":"1","id":arrow,"rotation":rotation})).unwrap();
+        }
+        assert_eq!(wires_of(s.project().unwrap()), [(40, 44, 40, 76)], "rotation, reroute {reroute}");
+        let id = arrow.as_u64().unwrap();
+        let prj = s.project_mut().unwrap();
+        let sel = BTreeSet::from([id]);
+        for _ in 0..4 {
+            routing::rotate(prj, 0, &sel);
+        }
+        assert_eq!(wires_of(prj), [(40, 44, 40, 76)], "rotate, reroute {reroute}");
+    }
+}
+
+/// Turning back is one step that undo takes back whole.
+#[test]
+fn turning_back_is_one_undo_step() {
+    let mut s = new_session();
+    let arrow = arrow_on_breaker(&mut s);
+    run(&mut s, "update_symbol", json!({"page":"1","id":arrow,"rotation":90})).unwrap();
+    let (p, _) = setup();
+    let bent = s.project().unwrap().clone();
+    let page = bent.pages[0].id;
+    let back = step(&p, &bent, "update_symbol", json!({"page":"1","id":arrow,"rotation":0}), true, &[page]);
+    assert_eq!(wires_of(&back), [(40, 44, 40, 76)]);
+}
+
+/// The nets of the arrow, `-F3` and `-F4`: the arrow with `-F3:1`, `-F3:2` with `-F4:1`,
+/// and `-F3:1` apart from `-F3:2`.
+fn breaker_nets(prj: &Project) -> [bool; 3] {
+    let net = openecraft_core::netlist::Netlist::build(prj, false);
+    let syms = &prj.pages[0].symbols;
+    let (arrow, f3, f4) = (syms[0].id, syms[1].id, syms[2].id);
+    let same = |a: (u64, usize), b: (u64, usize)| net.pin_net.get(&a).is_some_and(|n| net.pin_net.get(&b) == Some(n));
+    [same((arrow, 0), (f3, 0)), same((f3, 1), (f4, 0)), !same((f3, 0), (f3, 1))]
+}
+
+/// A symbol with wires on two connection points gets both back; a bent wire elsewhere
+/// keeps its corner.
+#[test]
+fn a_symbol_with_several_wires_turned_back_keeps_them_and_others_keep_their_routes() {
+    let mut s = new_session();
+    let arrow = run(&mut s, "place_symbol", json!({"page":"1","symbol":"pot_l1","x":40,"y":40})).unwrap();
+    let breaker = run(&mut s, "place_symbol", json!({"page":"1","symbol":"cb1","x":40,"y":80,"tag":"-F3"})).unwrap();
+    run(&mut s, "place_symbol", json!({"page":"1","symbol":"cb1","x":40,"y":120,"tag":"-F4"})).unwrap();
+    run(&mut s, "connect", json!({"page":"1","from":format!("#{}:1", arrow["id"]),"to":"-F3:1"})).unwrap();
+    run(&mut s, "connect", json!({"page":"1","from":"-F3:2","to":"-F4:1"})).unwrap();
+    run(&mut s, "add_wire", json!({"page":"1","points":[[100, 20], [100, 60], [140, 60]]})).unwrap();
+    let before = wires_of(s.project().unwrap());
+    assert_eq!(before.len(), 4, "{before:?}");
+    assert_eq!(breaker_nets(s.project().unwrap()), [true; 3]);
+    for rotation in [90, 0, 270, 0] {
+        run(&mut s, "update_symbol", json!({"page":"1","id":breaker["id"],"rotation":rotation})).unwrap();
+        assert_eq!(breaker_nets(s.project().unwrap()), [true; 3], "{rotation}");
+        if rotation == 0 {
+            assert_eq!(wires_of(s.project().unwrap()), before, "back from the turn before");
+        }
+    }
+}
