@@ -2106,3 +2106,16 @@ fn cross_section_labels_round_trip_through_update_wire_and_the_project_file() {
     let read = run(&mut s, "update_wire", json!({"page":"1","id":id})).unwrap();
     assert_eq!(read["labels"], changed["labels"]);
 }
+
+#[test]
+fn update_wire_refuses_label_kinds_it_does_not_know() {
+    let mut s = crate::builtin::testing::new_session();
+    let id = run(&mut s, "add_wire", json!({"page":"1","points":[[40,40],[80,40]]})).unwrap()["ids"][0].as_u64().unwrap();
+    let before = s.project().unwrap().pages[0].wires[0].labels.clone();
+    for kind in ["Colour", "cross_section", "Unknown"] {
+        let err = run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label(kind)})).unwrap_err();
+        assert!(err.contains("Invalid wire label layout"), "{kind}: {err}");
+    }
+    assert_eq!(s.project().unwrap().pages[0].wires[0].labels, before, "nothing stored");
+    run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label("CrossSection")})).unwrap();
+}
