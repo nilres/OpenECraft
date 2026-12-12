@@ -123,7 +123,9 @@ pasos siguientes se pueden probar en él.
   definidos que aún no están en ninguna página.
 - Los puntos de interrupción (*Insertar › Punto de interrupción*) llevan una red de una
   página a otra; sus referencias cruzadas se ajustan en *Conexiones › Referencias
-  cruzadas…* (estrella o cadena).
+  cruzadas…* (estrella o cadena). En una cadena, un punto cuya flecha apunta a la
+  derecha o hacia abajo sigue en la página siguiente; *Dirección en la cadena* en sus
+  propiedades lo hace entrante o saliente sea cual sea su flecha.
 - *Conexiones › Numeración de hilos…* numera las conexiones (por potencial, por página,
   formatos como `{page}.{n}`); un número escrito en las propiedades de un hilo se
   conserva. *Un número por hilo* da en su lugar a cada hilo entre dos puntos de

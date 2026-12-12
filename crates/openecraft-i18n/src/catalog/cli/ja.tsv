@@ -54,7 +54,7 @@ Creates or replaces a report scheme	レポートスキームを作成または�
 Creator	作成者
 DWG file	DWG ファイル
 DXF file	DXF ファイル
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet、Image、Manual、Certificate、Drawing、Model3d、Macro または Other (既定: ファイル名から判断)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet、Image、Manual、Certificate、Drawing、Model3d、Photometry、Macro または Other (既定: ファイル名から判断)
 Date for the exchange log	交換ログの日付
 Date of the project	プロジェクトの日付
 Defines, changes or deletes a role of the parts server (administrators only)	部品サーバーのロールを定義、変更、または削除します (管理者のみ)
@@ -102,7 +102,9 @@ Give a device tag	デバイスタグを指定してください
 Give either template or path	template または path のいずれかを指定してください
 Give the folder the copies go into	コピーの保存先フォルダーを指定してください
 Give the project (path) or its files (files)	プロジェクト (path) またはそのファイル (files) を指定してください
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	プロジェクトの部品に、EULUMDAT(.ldt)または IES(.ies)ファイルからメーカーの配光を与えます。照明計算は、この部品を持つすべての照明器具にそれを使います
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	ユーザーまたはグループに部品サーバーのメーカー (スコープ) に対するロールを付与します。deny で権限を取り消し、revoke で付与を削除します (管理者のみ)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	部屋の年間の昼光(calculate_daylight_year)のため、気象ファイル(EPW)の年間気象を敷地に与えます。敷地の昼光は set_weather と同様に与えられます
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Height in mm; the image keeps its aspect ratio inside	高さ（mm）。画像はその中で縦横比を保ちます
 History entries kept per part (default: the setting of the server)	部品ごとに保持する履歴の件数 (既定: サーバーの設定)
@@ -123,6 +125,7 @@ Inserts an edited subproject: its pages replace the pages taken out	編集済み
 Invalid form: {}	無効なフォーム: {}
 Keep the file checked out after the check-in	チェックイン後もファイルをチェックアウトしたままにする
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	サーバーの種類: OpenECraft (部品サーバー) または Eplan (EPLAN Data Portal: 検索と読み取りのみ。トークンは EPLAN アカウントの個人用アクセストークン)
+LDT or IES file	LDT または IES ファイル
 Language of the export (a project language)	エクスポートの言語 (プロジェクト言語のいずれか)
 Left edge in mm from the left of the title block area	左端。表題欄領域の左端からの mm
 Library file	ライブラリファイル
@@ -293,7 +296,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	置換するテキスト
 Text to search for	検索するテキスト
 The catalog needs a name	カタログには名前が必要です
-The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The open project has unsaved changes: save it first or pass discard	開いているプロジェクトに未保存の変更があります: 先に保存するか、discard を指定してください
 The part number must not be empty	部品番号は空にできません
 The parts server has no form library yet	部品サーバーにはまだフォームライブラリがありません

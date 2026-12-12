@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Vytvoří nebo nahradí schéma výkazu
 Creator	Autor
 DWG file	Soubor DWG
 DXF file	Soubor DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro nebo Other (výchozí: podle názvu souboru)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro nebo Other (výchozí: podle názvu souboru)
 Date for the exchange log	Datum pro protokol výměny
 Date of the project	Datum projektu
 Defines, changes or deletes a role of the parts server (administrators only)	Definuje, změní nebo odstraní roli serveru artiklů (pouze správci)
@@ -112,7 +112,9 @@ Give a device tag	Zadejte označení přístroje
 Give either template or path	Zadejte buď template, nebo path
 Give the folder the copies go into	Zadejte složku, do které jdou kopie
 Give the project (path) or its files (files)	Zadejte projekt (path) nebo jeho soubory (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Přiřadí artiklu projektu rozložení svítivosti jeho výrobce ze souboru EULUMDAT (.ldt) nebo IES (.ies); výpočet osvětlení ho použije pro každé svítidlo s tímto artiklem
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Přiřadí pozemku meteorologický rok ze souboru počasí (EPW) pro denní světlo místností za rok (calculate_daylight_year); vrátí denní světlo pozemku jako set_weather
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Height in mm; the image keeps its aspect ratio inside	Výška v mm; obrázek si v ní zachová poměr stran
 History entries kept per part (default: the setting of the server)	Počet záznamů historie na artikl (výchozí: nastavení serveru)
@@ -133,6 +135,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Vloží upra
 Invalid form: {}	Neplatný formulář: {}
 Keep the file checked out after the check-in	Ponechat soubor po vrácení se změnami rezervovaný
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Druh serveru: OpenECraft (server artiklů) nebo Eplan (EPLAN Data Portal: pouze vyhledávání a čtení, token je osobní přístupový token účtu EPLAN)
+LDT or IES file	Soubor LDT nebo IES
 Language of the export (a project language)	Jazyk exportu (jazyk projektu)
 Left edge in mm from the left of the title block area	Levý okraj v mm od levé strany oblasti razítka
 Library file	Soubor knihovny
@@ -307,7 +310,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text k nahrazení
 Text to search for	Hledaný text
 The catalog needs a name	Katalog potřebuje název
-The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The open project has unsaved changes: save it first or pass discard	Otevřený projekt obsahuje neuložené změny: nejprve jej uložte nebo zadejte discard
 The part number must not be empty	Číslo artiklu nesmí být prázdné
 The parts server has no form library yet	Server dílů zatím nemá knihovnu formulářů

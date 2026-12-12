@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Kimutatássémát hoz létre vagy cserél le
 Creator	Létrehozó
 DWG file	DWG-fájl
 DXF file	DXF-fájl
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro vagy Other (alapértelmezés: fájlnév szerint)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro vagy Other (alapértelmezés: fájlnév szerint)
 Date for the exchange log	Dátum a csereprotokollhoz
 Date of the project	A projekt dátuma
 Defines, changes or deletes a role of the parts server (administrators only)	Definiálja, módosítja vagy törli az alkatrészszerver egy szerepkörét (csak rendszergazdák)
@@ -112,7 +112,9 @@ Give a device tag	Adjon meg egy készülékazonosítót
 Give either template or path	Adja meg vagy a template, vagy a path paramétert
 Give the folder the copies go into	Adja meg a mappát, amelybe a másolatok kerülnek
 Give the project (path) or its files (files)	Adja meg a projektet (path) vagy a fájljait (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Egy alkatrésznek a projektben megadja a gyártója fényeloszlását egy EULUMDAT (.ldt) vagy IES (.ies) fájlból; a világításszámítás ezt használja minden ilyen alkatrészű lámpatesthez
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Szerepkört ad egy felhasználónak vagy csoportnak az alkatrészszerver egy gyártójára (hatókörére), deny esetén visszavonja a jogosultságait, revoke esetén eltávolítja a hozzárendeléseket (csak rendszergazdák)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	A telek számára megadja egy időjárási fájl (EPW) időjárási évét a helyiségek egy évnyi nappali fényéhez (calculate_daylight_year); a telek nappali fényét úgy adja meg, ahogy a set_weather
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Generálandó csoportok, helyettesítő karakterek megengedettek (-X*, -W1); üres: az összes
 Height in mm; the image keeps its aspect ratio inside	Magasság mm-ben; a kép megtartja benne a méretarányát
 History entries kept per part (default: the setting of the server)	Alkatrészenként megtartott előzménybejegyzések (alapértelmezés: a szerver beállítása)
@@ -133,6 +135,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Beilleszt eg
 Invalid form: {}	Érvénytelen űrlap: {}
 Keep the file checked out after the check-in	A fájl a beadás után is kivett állapotban marad
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	A szerver típusa: OpenECraft (alkatrészszerver) vagy Eplan (EPLAN Data Portal: csak keresés és olvasás, a token az EPLAN-fiók személyes hozzáférési tokenje)
+LDT or IES file	LDT vagy IES fájl
 Language of the export (a project language)	Az export nyelve (egy projektnyelv)
 Left edge in mm from the left of the title block area	Bal szél mm-ben a szövegmező területének bal szélétől
 Library file	Könyvtárfájl
@@ -307,7 +310,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Cserélendő szöveg
 Text to search for	Keresendő szöveg
 The catalog needs a name	A katalógushoz név szükséges
-The change could not be made an undo step and was not made	A módosításból nem lehetett visszavonási lépés, ezért nem történt meg
 The open project has unsaved changes: save it first or pass discard	A megnyitott projektnek nem mentett változtatásai vannak: előbb mentse, vagy adja meg a discard paramétert
 The part number must not be empty	A cikkszám nem lehet üres
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár

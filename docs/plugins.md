@@ -36,14 +36,18 @@ front end runs a command as a transaction of the project's operation log (with t
 command's name and the front end), a command that fails changes nothing, and the
 fixups that follow it (devices following structure boxes and regions, cable glands) are part of
 the same step. An external plugin's returned project is recorded as the difference to
-the project it was given.
+the project it was given. A change that cannot be made one undo step (it does not fit the
+project as last committed) is refused: the command fails and the project stays as it was.
 
 A Rust plugin can register a command with `reg.command_ctx(name, help, params, body)`
 instead of `reg.command(…)`: the body gets a `Ctx` (`project`, `set`, `create`,
 `delete`, `edit`) instead of a `&mut Project`, and what it changes is recorded as typed
 operations, so undo and redo keep the ids of what the command created, deleted and moved.
-`Command` has a new public field `ctx` (`None` for the other commands) and is
+`Command` has a new public field `ctx` (`None` for commands registered by `reg.command`; the
+commands of external plugins have one) and is
 constructed by the registry; code that builds a `Command { … }` literal must add it.
+The table type `builtin::Spec` and `builtin::add_commands` of `openecraft-api` are removed: a
+built-in command is a `CtxSpec` entry (`add_ctx_commands`).
 `openecraft-cli plugins` lists the loaded plugins, *Tools › Manage plugins* in the
 editor enables and disables them (remembered by the editor).
 
@@ -60,7 +64,7 @@ are compiled into every front end (also the web version): the project checks, re
 and exports of `openecraft-core`, project statistics, panel layout checks, panel
 manufacturing, part lifecycle, and one plugin per area of project commands (pages,
 sheets, drawing, device boxes, devices, plugs, PLC, potentials, process engineering, single-line
-diagrams, tables, engineering, electrical engineering, panel layout, rooms, buildings, 19-inch racks, routing, field
+diagrams, tables, engineering, electrical engineering, panel layout, rooms, buildings, lighting, 19-inch racks, routing, field
 wiring, wiring, harnesses, integration, languages, library items, structure, regions, properties, configurator, report
 blocks, project management). An area lists its commands in a `CTX_COMMANDS` table of
 `CtxSpec`s (`builtin/<area>.rs`), bodies that run through a `Ctx`; the command line and the MCP server offer them as tools

@@ -412,10 +412,14 @@ impl Plugin for External {
         let desc: Description = decode(ask(&self.transport, json!({ "method": "describe" }))?)?;
         for c in desc.commands {
             let (t, name) = (self.transport.clone(), c.name.clone());
-            reg.command(c.name.clone(), text(c.help, &c.name), c.params, move |prj, args| {
-                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(prj) }))?;
+            reg.command_ctx(c.name.clone(), text(c.help, &c.name), c.params, move |ctx, args| {
+                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(ctx.project()) }))?;
                 if let Some(changed) = answer.get_mut("project").map(Value::take) {
-                    *prj = answered_project(prj, &changed.to_string())?;
+                    // The project the plugin answers is the typed ops of what differs (set whole where old files repeat ids).
+                    crate::host::edit_copy(ctx, |p| {
+                        *p = answered_project(p, &changed.to_string())?;
+                        Ok(())
+                    })?;
                 }
                 Ok(answer.get_mut("result").map(Value::take).unwrap_or(Value::Null))
             })

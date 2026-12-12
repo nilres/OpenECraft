@@ -37,15 +37,19 @@ forment une seule étape d'annulation : chaque interface exécute une commande c
 transaction du journal des opérations du projet (avec le nom de la commande et l'interface),
 une commande qui échoue ne change rien, et les ajustements qui la suivent (appareils qui
 suivent les cadres de structure et les régions, presse-étoupes) font partie de la même étape. Le projet
-renvoyé par un plugin externe est enregistré comme la différence avec le projet reçu.
+renvoyé par un plugin externe est enregistré comme la différence avec le projet
+reçu. Une modification qui ne peut pas devenir une étape d'annulation (elle ne correspond pas au projet tel que validé en dernier) est refusée : la commande échoue et le projet reste tel qu'il était.
 
 Un plugin Rust peut enregistrer une commande avec `reg.command_ctx(name, help, params, body)`
 au lieu de `reg.command(…)` : le corps reçoit un `Ctx` (`project`, `set`, `create`,
 `delete`, `edit`) au lieu d'un `&mut Project`, et ce qu'il change est enregistré comme
 opérations typées, de sorte qu'annuler et rétablir gardent les ids de ce que la commande
 a créé, supprimé et déplacé. `Command` a un nouveau champ public `ctx` (`None` pour les
-autres commandes) et est construit par le registre ; le code qui construit un littéral
+commandes enregistrées par `reg.command` ; les commandes des plugins externes en ont
+un) et est construit par le registre ; le code qui construit un littéral
 `Command { … }` doit l'ajouter.
+Le type de table `builtin::Spec` et `builtin::add_commands` de `openecraft-api` sont
+supprimés : une commande intégrée est une entrée `CtxSpec` (`add_ctx_commands`).
 `openecraft-cli plugins` liste les plugins chargés,
 *Outils › Gérer les plugins* dans l'éditeur les active et les désactive (l'éditeur s'en
 souvient).
@@ -65,7 +69,7 @@ rapports et exports de projet de `openecraft-core`, les statistiques du projet, 
 de l'implantation d'armoire, la fabrication d'armoires, le cycle de vie des articles, et un
 plugin par domaine de commandes de projet (pages, feuilles, dessin, boîtes d'appareil,
 appareils, connecteurs, automates, potentiels, génie des procédés, schémas unifilaires,
-tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, baies
+tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, éclairage, baies
 19 pouces, cheminement, câblage de terrain, câblage, faisceaux, intégration, langues,
 éléments de bibliothèque, structure, régions, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
 liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), des corps qui passent par un `Ctx` ; la ligne de

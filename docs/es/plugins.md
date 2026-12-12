@@ -37,14 +37,18 @@ transacción del registro de operaciones del proyecto (con el nombre del comando
 interfaz), un comando que falla no cambia nada, y los ajustes que lo siguen (aparatos que
 siguen los marcos de estructura y las regiones, prensaestopas) forman parte del mismo paso. El proyecto
 que devuelve un plugin externo se registra como la diferencia con el proyecto recibido.
+Un cambio que no puede ser un paso de deshacer (no encaja con el proyecto tal como se
+confirmó por última vez) se rechaza: el comando falla y el proyecto queda como estaba.
 
 Un plugin de Rust puede registrar un comando con `reg.command_ctx(name, help, params, body)`
 en lugar de `reg.command(…)`: el cuerpo recibe un `Ctx` (`project`, `set`, `create`,
 `delete`, `edit`) en lugar de un `&mut Project`, y lo que cambia se registra como
 operaciones tipadas, de modo que deshacer y rehacer conservan los ids de lo que el comando
-creó, borró y movió. `Command` tiene un nuevo campo público `ctx` (`None` en los demás
-comandos) y lo construye el registro; el código que construye un literal `Command { … }`
+creó, borró y movió. `Command` tiene un nuevo campo público `ctx` (`None` en los comandos
+que registra `reg.command`; los comandos de plugins externos tienen uno) y lo construye el registro; el código que construye un literal `Command { … }`
 debe añadirlo.
+El tipo de tabla `builtin::Spec` y `builtin::add_commands` de `openecraft-api` se han
+eliminado: un comando integrado es una entrada `CtxSpec` (`add_ctx_commands`).
 `openecraft-cli plugins` lista los plugins cargados, *Herramientas › Gestionar plugins* en
 el editor los activa y desactiva (el editor lo recuerda).
 
@@ -63,7 +67,7 @@ informes y exportaciones de proyecto de `openecraft-core`, estadísticas del pro
 comprobaciones del diseño del armario, fabricación del armario, ciclo de vida de los
 artículos, y un plugin por área de comandos de proyecto (páginas, hojas, dibujo, cajas de
 dispositivo, dispositivos, conectores, PLC, potenciales, ingeniería de procesos, esquemas
-unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, bastidores de 19 pulgadas, tendido, cableado
+unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, iluminación, bastidores de 19 pulgadas, tendido, cableado
 de campo, cableado, mazos, integración, idiomas, elementos de biblioteca, estructura, regiones, propiedades, configurador,
 bloques de informes, gestión del proyecto). Un área lista sus comandos en una tabla
 `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), cuerpos que pasan por un `Ctx`; la línea de comandos y el servidor MCP los
