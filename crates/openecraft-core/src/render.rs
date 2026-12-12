@@ -7,6 +7,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{p, P, R};
 use crate::index::{Index, Loc};
 use crate::model::*;
+use crate::model::wiring::{WireLabel, WireLabelKind};
 use crate::netlist;
 use crate::panel::{self, Enclosure, Face, ItemKind, PanelItem};
 use crate::parts::{Model2d, Prim2d};
@@ -1166,11 +1167,17 @@ fn cabled_wires(page: &Page) -> Vec<(&Wire, bool)> {
 fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: usize, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
     for w in &page.wires {
-        for label in &w.labels {
-            if label.is_valid() && !label.text(w).is_empty() {
+        let resulting = w.labels.iter().any(WireLabel::is_resulting).then(|| crate::potentials::props_of_wire(prj, &an.netlist, &an.open, w.id));
+        for label in w.labels.iter().filter(|l| l.is_valid()) {
+            let text = match (label.kind, &resulting) {
+                (WireLabelKind::Color, Some(r)) if !r.color.is_empty() => &r.color,
+                (WireLabelKind::CrossSection, Some(r)) if !r.cross_section.is_empty() => &r.cross_section,
+                _ => label.text(w),
+            };
+            if !text.is_empty() {
                 let mut style = TextStyle::plain(label.size, label.anchor, VAnchor::Middle);
                 style.angle = label.angle;
-                d.styled_text(label.position(w), label.text(w), &style, label.color.map_or(Ink::Text, Ink::Color));
+                d.styled_text(label.position(w), text, &style, label.color.map_or(Ink::Text, Ink::Color));
             }
         }
     }
