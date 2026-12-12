@@ -1319,7 +1319,6 @@ The name of that file	O dosyanın adı
 The number of copies must be between 1 and 100	Kopya sayısı 1 ile 100 arasında olmalıdır
 The number of cores must be from 1 to 60	Damar sayısı 1 ile 60 arasında olmalıdır
 The ordered standards of the project that library items are looked up in, first match down to General	Kütüphane öğelerinin arandığı projenin sıralı standartları, ilk eşleşmeden General'e kadar
-The other end, e.g. -X1:3	Diğer uç, örn. -X1:3
 The page is released	Sayfa yayımlanmış
 The plinth height must not be negative	Kaide yüksekliği negatif olamaz
 The plot frame {} is in use	Çizim çerçevesi {} kullanımda

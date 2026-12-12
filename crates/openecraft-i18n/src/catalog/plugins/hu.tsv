@@ -1319,7 +1319,6 @@ The name of that file	Ennek a fájlnak a neve
 The number of copies must be between 1 and 100	A másolatok száma 1 és 100 között legyen
 The number of cores must be from 1 to 60	Az erek száma 1 és 60 között legyen
 The ordered standards of the project that library items are looked up in, first match down to General	A projekt rendezett szabványai, amelyekben a könyvtárelemeket keresik, az első találattól a General-ig
-The other end, e.g. -X1:3	A másik vég, pl. -X1:3
 The page is released	Az oldal kiadva
 The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van

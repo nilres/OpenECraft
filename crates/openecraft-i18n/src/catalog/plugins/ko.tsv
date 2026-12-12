@@ -1306,7 +1306,6 @@ The name of that file	해당 파일의 이름
 The number of copies must be between 1 and 100	복사본 수는 1에서 100 사이여야 합니다
 The number of cores must be from 1 to 60	심선 수는 1에서 60 사이여야 합니다
 The ordered standards of the project that library items are looked up in, first match down to General	라이브러리 항목을 찾는 프로젝트의 순서 있는 표준. 첫 일치부터 General까지
-The other end, e.g. -X1:3	다른 쪽 끝, 예: -X1:3
 The page is released	페이지가 릴리스되었습니다
 The plinth height must not be negative	받침대 높이는 음수일 수 없습니다
 The plot frame {} is in use	플롯 프레임 {}이(가) 사용 중입니다

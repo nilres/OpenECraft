@@ -1306,7 +1306,6 @@ The name of that file	そのファイルの名前
 The number of copies must be between 1 and 100	コピー数は 1 から 100 の範囲である必要があります
 The number of cores must be from 1 to 60	心線数は 1 から 60 の間でなければなりません
 The ordered standards of the project that library items are looked up in, first match down to General	ライブラリ項目を探すプロジェクトの順序付き規格。最初の一致から General まで
-The other end, e.g. -X1:3	もう一方の端、例：-X1:3
 The page is released	ページはリリース済みです
 The plinth height must not be negative	台座の高さに負の値は指定できません
 The plot frame {} is in use	図枠 {} は使用中です

@@ -1064,7 +1064,7 @@ mod tests;
 /// The end each connection point of `pins` presets.
 fn pin_ends_field(ui: &mut egui::Ui, id: u64, pins: &[String], ends: &mut std::collections::BTreeMap<usize, ConnectionEnd>) {
     let title = |end: Option<ConnectionEnd>| match end {
-        None => tr("As the project sets"),
+        None => tr("As set for the project"),
         Some(ConnectionEnd::Source) => tr("Source"),
         Some(ConnectionEnd::Target) => tr("Target"),
     };

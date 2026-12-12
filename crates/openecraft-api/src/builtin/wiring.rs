@@ -152,7 +152,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point"),
         params: &[
             param("from", Kind::Str, tr_const!("One end of the connection, e.g. -K1:13")),
-            param("to", Kind::Str, tr_const!("The other end, e.g. -X1:3")),
+            param("to", Kind::Str, tr_const!("Other end, e.g. -X1:3")),
         ],
         run: exchange_connection_ends,
     },
