@@ -30,7 +30,7 @@ pub enum Area {
     Layout,
     /// The parts of the project (`Project::parts`).
     Parts,
-    /// The pages and the sections of the project.
+    /// The pages and the sections of the project, with the page types that say how their pages are analysed.
     Pages,
     /// The project without its pages and sections, without what only presents it (info, the forms but
     /// the plot frames and the default frame, report blocks, revisions, review, baselines, workflow,
@@ -55,13 +55,14 @@ pub enum Area {
     Info,
 }
 
-/// The pages and the sections, one input.
-type Pages = (Vec<Page>, Vec<Section>);
+/// The pages, the sections and the page types, one input.
+type Pages = (Vec<Page>, Vec<Section>, Vec<crate::model::page_types::PageType>);
 
 /// The project of [`Area::Rest`].
 fn rest(prj: &Project) -> Project {
     let mut r = prj.without_pages();
     r.sections.clear();
+    r.page_types.clear();
     r.info = Default::default();
     // The frames give the columns of a cross reference (`frame::reference`).
     r.forms = crate::model::forms::Forms { frames: std::mem::take(&mut r.forms.frames), default_frame: std::mem::take(&mut r.forms.default_frame), ..Default::default() };
@@ -149,7 +150,7 @@ impl<'a> Reader<'a> {
             match a {
                 Area::Layout => (view.layout, view.standards) = (self.prj.layout.clone(), self.prj.standards.clone()),
                 Area::Parts => view.parts = self.prj.parts.clone(),
-                Area::Pages => (view.pages, view.sections) = (self.prj.pages.clone(), self.prj.sections.clone()),
+                Area::Pages => (view.pages, view.sections, view.page_types) = (self.prj.pages.clone(), self.prj.sections.clone(), self.prj.page_types.clone()),
                 Area::Forms => (view.forms, view.standards) = (self.prj.forms.clone(), self.prj.standards.clone()),
                 Area::Template => view.template = self.prj.template.clone(),
                 Area::Info => view.info = self.prj.info.clone(),
@@ -301,7 +302,7 @@ impl Areas {
             let new = match area {
                 Area::Layout => keep(&mut c.layout, |(l, s)| *l == prj.layout && *s == prj.standards, || (prj.layout.clone(), prj.standards.clone())),
                 Area::Parts => keep(&mut c.parts, |p| *p == prj.parts, || prj.parts.clone()),
-                Area::Pages => keep(&mut c.pages, |(p, s)| *p == prj.pages && *s == prj.sections, || (prj.pages.clone(), prj.sections.clone())),
+                Area::Pages => keep(&mut c.pages, |(p, s, t)| *p == prj.pages && *s == prj.sections && *t == prj.page_types, || (prj.pages.clone(), prj.sections.clone(), prj.page_types.clone())),
                 Area::Rest => {
                     let now = rest(prj);
                     let same = c.rest.as_deref() == Some(&now);

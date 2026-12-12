@@ -15,7 +15,7 @@
 use crate::panel::EnclosureExt;
 use super::{busbars, item_box, Enclosure, ItemKind, PanelItem};
 use crate::issue::{Issue, Severity};
-use crate::model::{PageKind, Project};
+use crate::model::Project;
 use crate::netlist::Netlist;
 use crate::parts::vec3::V3;
 use crate::symbols::Func;
@@ -253,7 +253,7 @@ pub fn units(prj: &Project, nl: &Netlist) -> Units {
     let bar_nets: BTreeSet<usize> = uses.iter().flat_map(|u| u.nets.iter().copied()).collect();
     let mut power: BTreeMap<&str, BTreeSet<usize>> = BTreeMap::new();
     let mut terminals: BTreeMap<(String, String), BTreeSet<usize>> = BTreeMap::new();
-    for s in prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| &p.symbols).filter(|s| !s.tag.is_empty()) {
+    for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| !s.tag.is_empty()) {
         let Some(def) = prj.symbol(&s.sym) else { continue };
         let nets = (0..def.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).map(|&n| canon(n)));
         if def.func == Func::Terminal {
@@ -324,7 +324,7 @@ pub enum Role {
 /// The device tags whose symbols are all terminals.
 fn terminal_tags(prj: &Project) -> BTreeSet<&str> {
     let mut all: BTreeMap<&str, bool> = BTreeMap::new();
-    for s in prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| &p.symbols).filter(|s| !s.tag.is_empty()) {
+    for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| !s.tag.is_empty()) {
         let terminal = prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Terminal);
         *all.entry(s.tag.as_str()).or_insert(true) &= terminal;
     }

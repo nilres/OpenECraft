@@ -269,7 +269,7 @@ pub fn single_line_conductors(prj: &Project) -> Vec<(DevicePin, DevicePin, (usiz
 /// Net of each connection point of the devices in the schematic.
 fn device_pin_nets(prj: &Project, nl: &Netlist) -> HashMap<DevicePin, usize> {
     let mut nets = HashMap::new();
-    for s in prj.pages.iter().filter(|pg| pg.kind == PageKind::Schematic).flat_map(|pg| &pg.symbols).filter(|s| !s.tag.is_empty()) {
+    for s in prj.pages.iter().filter(|pg| prj.analysed(pg)).flat_map(|pg| &pg.symbols).filter(|s| !s.tag.is_empty()) {
         for (i, d) in s.pins.iter().enumerate().filter(|(_, d)| !d.is_empty()) {
             if let Some(&n) = nl.pin_net.get(&(s.id, i)) {
                 nets.entry((s.tag.clone(), d.clone())).or_insert(n);
