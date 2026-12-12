@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Tilføjer en jordelektrode til en bygning: en fundamentjord i bundpladen på det laveste niveau langs ydervæggene i masker, en ringjord i jorden rundt om væggene eller et jordspyd; materialet kommer i styklisten
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Tilføjer en kapsling: fra et system i en af dets størrelser (eller en brugerdefineret størrelse) eller fra en kapslingsartikel
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Tilføjer en udligningsleder mellem to udligningspunkter (hovedjordskinne, kapslinger, ledende omrids, metalliske kabelbærere)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Føjer et billede (f.eks. firmalogoet) til et tegningshoved i projektet; uden fil vises projektets logo
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Tilføjer en flugtvej til et rums niveau for nødbelysningen: dens midterlinje fra start til udgang, gennem rum og døre; calculate_emergency_lighting giver dens lys i nøddrift
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Føjer et billede (f.eks. firmalogoet) til et tegningshoved i projektet; uden fil vises projektets logo
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Tilføjer en installationsplanside for hver etage med rum, der endnu ikke har en; siderne tegnes ud fra rummene, og det, der trækkes på dem, flyttes i monteringsrummet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Tilføjer eller ændrer et mærkningsskema i projektet, fjerner det eller vælger det skema, der bruges til mærkningseksporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Tilføjer eller ændrer en maskine i projektet (en indbygget maskine med samme id erstattes) eller fjerner den
@@ -500,6 +500,7 @@ Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespun
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
 Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid region type: {}	Ugyldig områdetype: {}
+Invalid report definition: {}	Ugyldig rapportdefinition: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 Invalid title block elements: {}	Ugyldige elementer i tegningshovedet: {}
 Invalid value for {}: {}	Ugyldig værdi for {}: {}
@@ -996,9 +997,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lægger en tegning fra et andet fag, angivet som DXF-tekst, under en side eller en etage som referencetegning (værktøjet add_reference_drawing læser den fra en DXF- eller DWG-fil)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Placerer et møbel i et rum til belysningsberegningen: en kasse, der skygger for lyset og reflekterer det (desk, shelf, partition, machine), med størrelsen for dets type, medmindre en anden angives; list_lighting viser et rums møbler
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Sætter en stikkontakt, en afbryder, en lampe, et varmelegeme, en samledåse eller en apparattilslutningsdåse til en beskyttelsesenhed i et rum ved et punkt i anlægget (en loftslampe i loftet der, alt andet på den nærmeste væg i dens monteringshøjde; uden for rummet på ydersiden af dens nærmeste væg) og i diagrammet: en ny enhed på gruppens installationsside med et kabel fra enheden før eller fra den angivne enhed; uden beskyttelsesenhed kun i rummet (data- og antennestik, røgalarmer)
-Quantity (default 1)	Antal (standard 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Placerer en observatør i et rum: en person, hvis blænding fra armaturerne vurderes (UGR), på et sted, med øjenhøjde og synsretning; et rum uden observatører vurderes på antagne siddepladser i et gitter, der ser langs rummets to akser
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Placerer det mindste regelmæssige felt af armaturer af en artikel, der når den krævede belysningsstyrke (se estimate_luminaires), på et rums loft i stedet for de armaturer, der hænger der; giver feltet og de placerede elementer
+Quantity (default 1)	Antal (standard 1)
 Quantity per end (default 1)	Antal pr. ende (standard 1)
 R/X ratio of the supply impedance	R/X-forhold for netimpedansen
 Rack number	Racknummer
@@ -1091,6 +1092,7 @@ Rows of the pattern	Mønstrets rækker
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Regelbiblioteker for standarder og kunderegelsæt med de gældende grænser; aktiverer, deaktiverer, tilføjer eller fjerner dem
 Rule number, from 1	Regelnummer, fra 1
 Run the check	Kør kontrollen
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Kører en rapportdefinition uden at gemme den: objekterne af én slags, som et filter beholder, sorteret, med en kolonne pr. format
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF og DWG af siderne, produktions- og PLC-lister, udvekslingsfiler for ledningsnet og PLC, tavlelayoutet i 3D og oversættelsesordbogen
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Sikkerhedsfunktion, der skal tilføjes eller erstattes (efter navn): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
 Safety functions (ISO 13849-1) with the performance level reached; adds, replaces or removes one	Sikkerhedsfunktioner (ISO 13849-1) med det opnåede Performance Level; tilføjer, erstatter eller fjerner en
@@ -1294,6 +1296,7 @@ The copies would leave the page	Kopierne ville komme uden for siden
 The counters this computer kept for the project, by client number	Tællerne, som denne computer gemte for projektet, efter klientnummer
 The counting step must be at least 1	Tællesteget skal være mindst 1
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
+The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional)	Definitionen som JSON: root (page, device, function, cable eller part), filter, sorts (format, descending) og columns (header, format, width, optional)
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
 The drawing as DXF text	Tegningen som DXF-tekst
 The end: from or to	Enden: from eller to

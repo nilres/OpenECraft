@@ -111,3 +111,18 @@ fn the_context_commands_of_the_area_are_typed() {
         assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
     }
 }
+
+#[test]
+fn run_report_definition_lists_the_objects_a_definition_keeps_without_storing_it() {
+    let (p, prj) = setup();
+    let def = json!({ "root": "page", "filter": "page.symbols > 0", "columns": [{ "header": "Page", "format": "page.name" }] }).to_string();
+    let mut after = prj.clone();
+    let out = p.run(p.command("run_report_definition").unwrap(), &mut after, json!({ "definition": def }).as_object().unwrap()).unwrap();
+    assert_eq!(out["headers"], json!(["Page"]));
+    let names: Vec<&str> = out["rows"].as_array().unwrap().iter().map(|r| r[0].as_str().unwrap()).collect();
+    let expected: Vec<&str> = prj.pages.iter().filter(|pg| !pg.symbols.is_empty()).map(|pg| pg.name.as_str()).collect();
+    assert_eq!(names, expected);
+    assert_eq!(after, prj);
+    let bad = json!({ "definition": "{\"root\": \"nothing\"}" });
+    assert!(p.run(p.command("run_report_definition").unwrap(), &mut after, bad.as_object().unwrap()).is_err());
+}
