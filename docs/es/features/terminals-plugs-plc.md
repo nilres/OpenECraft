@@ -2,6 +2,8 @@
 
 Regletas de bornes con bornes de varios niveles y accesorios, conectores, tarjetas de PLC con el intercambio con las herramientas de programación de PLC, y los marcadores para el taller.
 
+Un borne colocado junto a otros en una fila de la página continúa su regleta con el número siguiente; uno colocado encima o debajo empieza una regleta nueva con el siguiente identificador libre (`-X2` si existe `-X1`) y el número 1.
+
 ## Editor de regletas de bornes
 
 Orden de los bornes (subir / bajar, ordenar; `move_terminal` coloca un borne delante de otro, y un borne nuevo ocupa su lugar entre sus vecinos según su designación), renumeración 1 … n,

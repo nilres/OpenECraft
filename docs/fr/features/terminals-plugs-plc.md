@@ -2,6 +2,8 @@
 
 Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes API avec l'échange vers les outils de programmation d'API, et les repères pour l'atelier.
 
+Une borne placée à côté d'autres sur une rangée de la page continue leur bornier avec le numéro suivant ; une borne placée au-dessus ou au-dessous commence un nouveau bornier au prochain repère libre (`-X2` quand `-X1` existe) avec le numéro 1.
+
 ## Éditeur de borniers
 
 Ordre des bornes (monter / descendre, trier ; `move_terminal` place une borne devant une autre, et une nouvelle borne prend sa place parmi ses voisines selon sa désignation), renumérotation 1 … n,

@@ -17,6 +17,8 @@ pub struct PlaceCtx {
     /// identifying letter -> last used main function tag
     pub last_main: HashMap<String, String>,
     pub last_strip: Option<String>,
+    /// A strip given for this placement (command line): taken instead of the row's.
+    pub strip: Option<String>,
     /// symbol key -> last PLC card
     pub last_plc: HashMap<String, String>,
     pub plc_article: Option<String>,
@@ -90,6 +92,28 @@ fn next_terminal(prj: &Project, strip: &str) -> String {
         .max()
         .unwrap_or(0);
     (max + 1).to_string()
+}
+
+/// The strip of the terminals with the identifying `letter` in the row of `pos` on the
+/// page (#743): a terminal beside others continues their strip, one above or below them
+/// starts a new one. The strip used last wins among those of the row, else the terminal
+/// nearest to `pos`.
+fn strip_in_row(prj: &Project, page: usize, pos: P, letter: &str, last: Option<&str>) -> Option<String> {
+    let row: Vec<&SymbolInst> = prj.pages[page]
+        .symbols
+        .iter()
+        .filter(|s| !s.tag.is_empty() && (s.pos.y - pos.y).abs() < 0.5)
+        .filter(|s| {
+            prj.symbol(&s.sym).is_some_and(|d| {
+                let l = crate::letter_codes::letter(prj, &d);
+                d.func == Func::Terminal && (if l.is_empty() { "X" } else { l.as_str() }) == letter
+            })
+        })
+        .collect();
+    if let Some(last) = last.filter(|l| row.iter().any(|s| s.tag == *l)) {
+        return Some(last.to_string());
+    }
+    row.iter().min_by(|a, b| (a.pos.x - pos.x).abs().total_cmp(&(b.pos.x - pos.x).abs())).map(|s| s.tag.clone())
 }
 
 /// Next free pin number of a plug for pins of this kind (a pair counts as both).
@@ -262,7 +286,8 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         }
         Func::Terminal => {
             let letter = if letter.is_empty() { "X" } else { letter };
-            s.set_tag(ctx.last_strip.clone().unwrap_or_else(|| format!("{structure}-{letter}1")));
+            let strip = ctx.strip.clone().or_else(|| strip_in_row(prj, page, pos, letter, ctx.last_strip.as_deref()));
+            s.set_tag(strip.unwrap_or_else(|| prj.next_tag(&structure, letter)));
             if def.default_label.chars().all(|c| c.is_ascii_digit()) {
                 s.label = next_terminal(prj, &s.tag);
             }

@@ -923,7 +923,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
             Func::Aux(_) | Func::Overview | Func::Connection => {
                 ctx.last_main.insert(def.letter.into(), tag.into());
             }
-            Func::Terminal => ctx.last_strip = Some(tag.into()),
+            Func::Terminal => ctx.strip = Some(tag.into()),
             Func::Plug(_) => ctx.last_plug = Some(tag.into()),
             Func::Plc => {
                 ctx.last_plc.insert(def.key.into(), tag.into());
