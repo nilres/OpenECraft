@@ -1333,7 +1333,8 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(layout) = a.value("labels") {
         let labels: Vec<openecraft_core::model::wiring::WireLabel> = layout.get("items").cloned()
             .and_then(|items| serde_json::from_value(items).ok()).ok_or_else(|| tr("Invalid wire label layout").to_string())?;
-        if labels.iter().any(|label| !label.is_valid()) {return Err(tr("Invalid wire label layout").into());}
+        // A kind this version does not know loads from a file as `Unknown`; a command refuses it.
+        if labels.iter().any(|label| !label.is_valid() || label.kind == openecraft_core::model::wiring::WireLabelKind::Unknown) {return Err(tr("Invalid wire label layout").into());}
         w.labels = labels;
     }
     if let Some(v) = a.str("cable") {

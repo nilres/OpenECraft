@@ -654,3 +654,8 @@ fn a_command_of_an_external_plugin_is_one_step_with_exact_undo_also_where_page_i
         assert!(prj == after, "redo brings it back");
     }
 }
+
+#[test]
+fn hosts_advertise_cross_section_wire_labels() {
+    assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
+}
