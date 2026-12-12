@@ -720,8 +720,14 @@ Hosts advertising `placed_wire_labels` retain `Wire.labels` even when
 `Cable`, `Number`, `Color` or `CrossSection`), attachment fraction `along` (0..1 from a to b),
 `offset` in drawing mm, `size`, `anchor`, `angle` and optional RGB `color`.
 Text comes from the current owning wire; `Color` and `CrossSection` show the
-resulting value (`resulting_color` and `resulting_cross_section` of `get_page`: the
-wire's own, else the potential's, else the wire defaults). `update_wire` accepts
+resulting value, the `resulting_color` and `resulting_cross_section` of `get_page`:
+the wire's own, else one set on another wire of its run, else a cable core's from its
+cable and core designation, else the potential's, else the wire defaults (PE never
+takes the default colour, and a defined potential without a colour does not fall back
+to the defaults). Hosts advertising `wire_cross_section_labels` know the kind
+`CrossSection` and draw these resulting values; hosts without it cannot load a project
+with that kind. A kind the host does not know otherwise loads as `Unknown` and draws
+nothing. `update_wire` accepts
 `labels: {"items": [...]}` to replace the layouts, or an empty items array to
 remove them. Invalid layouts reject the entire command. Labels follow their
 wire during editing and are redistributed once when routing creates new legs.

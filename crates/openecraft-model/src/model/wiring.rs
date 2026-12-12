@@ -12,11 +12,16 @@ pub enum WireLabelKind {
     Core,
     Cable,
     Number,
-    /// The resulting colour (`potentials::props_of_wire`): the wire's own, else the
-    /// potential's, else the wire defaults.
+    /// The resulting colour (`potentials::props_of_wire`, `resulting_color` of
+    /// `get_page`): the wire's own, else one set on another wire of its run, else a
+    /// cable core's from its cable and core designation, else the potential's, else the
+    /// wire defaults (never for PE, nor for a defined potential without a colour).
     Color,
-    /// The resulting cross-section, like `Color`.
+    /// The resulting cross-section, like `Color` (`resulting_cross_section`).
     CrossSection,
+    /// A kind of a later version: loads, draws nothing.
+    #[serde(other)]
+    Unknown,
 }
 
 impl WireLabelKind {
@@ -61,6 +66,7 @@ impl WireLabel {
             WireLabelKind::Number => &wire.number,
             WireLabelKind::Color => &wire.color,
             WireLabelKind::CrossSection => &wire.cross_section,
+            WireLabelKind::Unknown => "",
         }
     }
 

@@ -780,8 +780,14 @@ Los anfitriones que anuncian `placed_wire_labels` conservan `Wire.labels` inclus
 `Cable`, `Number`, `Color` o `CrossSection`), la fracción de fijación `along` (0..1 de a a b),
 `offset` en mm de dibujo, `size`, `anchor`, `angle` y un `color` RGB opcional.
 El texto procede del hilo propietario actual; `Color` y `CrossSection` muestran el
-valor resultante (`resulting_color` y `resulting_cross_section` de `get_page`: el del
-hilo, si no el del potencial, si no los valores por defecto de los hilos). `update_wire` acepta
+valor resultante, `resulting_color` y `resulting_cross_section` de `get_page`: el del
+hilo, si no el fijado en otro hilo de su tramo, si no para un conductor de cable el que
+dan el cable y la designación del conductor, si no el del potencial, si no los valores
+por defecto de los hilos (PE nunca toma el color por defecto, y un potencial definido
+sin color no recurre a los valores por defecto). Los anfitriones que anuncian
+`wire_cross_section_labels` conocen el tipo `CrossSection` y dibujan estos valores
+resultantes; los anfitriones sin esta función no pueden cargar un proyecto con ese tipo.
+Un tipo desconocido por lo demás se carga como `Unknown` y no dibuja nada. `update_wire` acepta
 `labels: {"items": [...]}` para sustituir las disposiciones, o una matriz items vacía para
 quitarlas. Las disposiciones no válidas rechazan todo el comando. Las etiquetas siguen a su
 hilo durante la edición y se redistribuyen una vez cuando el tendido crea tramos nuevos.

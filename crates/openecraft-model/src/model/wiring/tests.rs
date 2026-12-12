@@ -41,3 +41,13 @@ fn cross_section_labels_round_trip_and_read_the_wire() {
     assert_eq!(serde_json::from_str::<WireLabel>(&saved).unwrap(), label);
     assert_eq!(WireLabelKind::ALL.len(), 5);
 }
+
+#[test]
+fn labels_of_unknown_kinds_load_as_unknown_and_show_nothing() {
+    let label: WireLabel = serde_json::from_value(serde_json::json!({"kind":"PartNumber","along":0.5})).unwrap();
+    assert_eq!(label.kind, WireLabelKind::Unknown);
+    assert_eq!(label.text(&Wire {core:"BN".into(),..Default::default()}), "");
+    assert!(!label.is_resulting());
+    assert!(!WireLabelKind::ALL.contains(&WireLabelKind::Unknown));
+    assert_eq!(WireLabelKind::default(), WireLabelKind::Core);
+}
