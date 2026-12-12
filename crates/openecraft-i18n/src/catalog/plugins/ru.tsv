@@ -495,7 +495,6 @@ Length of a shield pigtail in mm	Длина косички экрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Класс буквенного кода (list_letter_codes), напр. relay
 Library id or customer rule set name to no longer verify against	ID библиотеки или имя набора правил заказчика, по которому больше не выполняется проверка
 Library id or customer rule set name to verify against	ID библиотеки или имя набора правил заказчика, по которому выполняется проверка
-Library items	Элементы библиотеки
 Library the symbols are listed under (default: KiCad)	Библиотека, в которой перечисляются символы (по умолчанию: KiCad)
 Line in the source language	Строка на исходном языке
 Line-to-line voltage in V	Линейное напряжение в V
@@ -745,7 +744,6 @@ Only meters and generic functions declare pairs of connection points the current
 Only schematic, overview and graphics pages keep a grid size	Шаг сетки сохраняют только листы схем, обзорные и графические листы
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
-Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
 Only the pages of this work area (list_structure)	Только листы этой рабочей области (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Только настройки этого уровня: default, company, workstation, user или project
@@ -1256,7 +1254,6 @@ Unknown jump style: {}	Неизвестный стиль перескока: {}
 Unknown jumper kind: {}	Неизвестный вид перемычки: {}
 Unknown jumping wire: {}	Неизвестный перескакивающий провод: {}
 Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
-Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown kind of library item: {} (one of {})	Неизвестный вид элемента библиотеки: {} (один из {})
 Unknown kind of mounting plane: {}	Неизвестный вид монтажной плоскости: {}
 Unknown kind: {}	Неизвестный вид: {}

@@ -573,4 +573,5 @@ pub(super) const ROWS: &[Row] = &[
     r("project.warn_moved", tr_const!("Warn about lines left by a move"), Project, General, Bool, "").setting(),
     r("project.reopen_last_project", tr_const!("Reopen the last project at start"), Project, General, Bool, "").setting(),
     r("project.reopen_last_page", tr_const!("Show the page that was open last in the reopened project"), Project, General, Bool, "").setting(),
+    r("project.revision_author", tr_const!("Author of the revisions of library items"), Project, General, Text, "").setting(),
 ];

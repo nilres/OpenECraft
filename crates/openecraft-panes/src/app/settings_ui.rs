@@ -47,11 +47,13 @@ pub enum Node {
     Servers,
     Assistant,
     Updates,
+    /// The author of the revisions of library items (`store::history`).
+    Author,
 }
 
 impl Node {
     pub const PROJECT: [Node; 7] = [Node::WireNumbering, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Scheme, Node::ProjectTools];
-    pub const USER: [Node; 7] = [Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
+    pub const USER: [Node; 8] = [Node::Appearance, Node::Startup, Node::Author, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
 
     /// The node shown: the settings of the project wait for one (greyed out while none
     /// is open), the dialog shows the appearance instead.
@@ -75,6 +77,7 @@ impl Node {
             Node::Servers => tr("Servers"),
             Node::Assistant => tr("AI assistant"),
             Node::Updates => tr("Updates"),
+            Node::Author => tr("Author"),
         }
     }
 }
@@ -96,6 +99,8 @@ pub struct SettingsUi {
     pub recording: Option<(MouseAction, bool)>,
     /// Why the gesture recorded last was not taken.
     pub refused: bool,
+    /// The author being typed, until it is taken (Enter or leaving the field).
+    pub author: Option<String>,
 }
 
 /// The parts of the keys and gestures.
@@ -134,6 +139,7 @@ impl Default for SettingsUi {
             section: Section::Keys,
             recording: None,
             refused: false,
+            author: None,
         }
     }
 }

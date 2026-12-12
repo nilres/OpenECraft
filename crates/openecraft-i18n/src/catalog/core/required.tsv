@@ -155,6 +155,7 @@ Assigned part position {} does not exist on this device	Die Position {} des zuge
 Assumed	Angenommen	Supposé	Supuesto
 Attribute mapping needs NAME=target, got {}	Die Attributzuordnung braucht NAME=Ziel, gefunden: {}	La correspondance des attributs demande NAME=cible, trouvé : {}	La asignación de atributos necesita NAME=destino, encontrado: {}
 Author of the last revision	Autor der letzten Revision	Auteur de la dernière révision	Autor de la última revisión
+Author of the revisions of library items	Autor der Revisionen von Bibliothekselementen	Auteur des révisions des éléments de bibliothèque	Autor de las revisiones de los elementos de biblioteca
 Autotransformer 1-phase	Spartransformator 1-phasig	Autotransformateur monophasé	Autotransformador monofásico
 Autotransformer 1-phase, adjustable	Spartransformator 1-phasig, einstellbar	Autotransformateur monophasé, réglable	Autotransformador monofásico, regulable
 Autotransformer 3-phase	Spartransformator 3-phasig	Autotransformateur triphasé	Autotransformador trifásico
@@ -1385,6 +1386,7 @@ No identifying letter for the device tag.	Kein Kennbuchstabe für das Betriebsmi
 No internal separation	Keine innere Unterteilung	Pas de séparation interne	Sin separación interna
 No known column in the header row	Keine bekannte Spalte in der Kopfzeile	Aucune colonne connue dans la ligne d'en-tête	Ninguna columna conocida en la fila de encabezado
 No layer {}	Keine Ebene {}	Aucun calque {}	No hay capa {}
+No library item {} of the kind {}	Kein Bibliothekselement {} der Art {}	Aucun élément de bibliothèque {} du type {}	Ningún elemento de biblioteca {} del tipo {}
 No meter cabinet fits the plan	Kein Zählerschrank passt zur Planung	Aucune armoire de comptage ne convient au projet	Ningún armario de contadores se ajusta a la planificación
 No national rules are known for the country {}	Für das Land {} sind keine nationalen Regeln bekannt	Aucune règle nationale n'est connue pour le pays {}	No se conocen reglas nacionales para el país {}
 No option {}	Keine Option {}	Aucune option {}	No hay ninguna opción {}
@@ -2374,6 +2376,7 @@ The level would overlap level {}	Die Ebene würde Ebene {} überlappen	Le niveau
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Die Etagen von Etagenklemmen: Klemmen mit derselben Nummer wurden in ihrer Reihenfolge auf Etagen gelegt	Les étages des bornes à étages : les bornes de même numéro ont été placées sur des étages dans leur ordre	Los niveles de los bornes de varios niveles: los bornes con el mismo número se pusieron en niveles en su orden
 The library holds {} macros; name one	Die Bibliothek enthält {} Makros; nennen Sie eines	La bibliothèque contient {} macros ; nommez-en une	La biblioteca contiene {} macros; indique una
 The link does not hold a project	Der Link enthält kein Projekt	Le lien ne contient pas de projet	El enlace no contiene ningún proyecto
+The lock {} was left by a program that stopped and was taken over	Die Sperre {} wurde von einem beendeten Programm hinterlassen und übernommen	Le verrou {} laissé par un programme arrêté a été repris	El bloqueo {} lo dejó un programa que se detuvo y se ha tomado
 The loop does not end within a cycle	Die Schleife endet nicht innerhalb eines Zyklus	La boucle ne se termine pas en un cycle	El bucle no termina dentro de un ciclo
 The lower limit {} is above the upper limit {}	Die untere Grenze {} liegt über der oberen Grenze {}	La limite inférieure {} dépasse la limite supérieure {}	El límite inferior {} es mayor que el límite superior {}
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
@@ -2823,7 +2826,6 @@ pink	rosa	rose	rosa
 pressure	Druck	pression	presión
 red	rot	rouge	rojo
 released	freigegeben	diffusée	liberada
-removed	entfernt	supprimé	eliminado
 rerouted (frozen route no longer possible)	neu verlegt (eingefrorene Verlegung nicht mehr möglich)	re-routé (tracé figé plus possible)	retendido (el recorrido congelado ya no es posible)
 resolved	erledigt	résolu	resuelto
 return	Rücklauf	retour	retorno
@@ -2914,6 +2916,7 @@ yellow	gelb	jaune	amarillo
 {} is a busbar machine and makes no sheets	{} ist eine Schienenbearbeitungsmaschine und fertigt keine Bleche	{} est une machine à barres et ne fabrique pas de tôles	{} es una máquina de pletinas y no fabrica chapas
 {} is a name the file system keeps for a device	{} ist ein Name, den das Dateisystem für ein Gerät reserviert	{} est un nom que le système de fichiers réserve à un périphérique	{} es un nombre que el sistema de archivos reserva para un dispositivo
 {} is a room and cannot stand in another room	{} ist ein Raum und kann nicht in einem anderen Raum stehen	{} est une salle et ne peut pas se trouver dans une autre salle	{} es una sala y no puede estar en otra sala
+{} is a setting of this computer: set it in Settings › Author or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie unter Einstellungen › Autor oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans Paramètres › Auteur ou avec set_setting_level	{} es un ajuste de este equipo: establézcalo en Ajustes › Autor o con set_setting_level
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie unter Einstellungen › Beim Start oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans Paramètres › Au démarrage ou avec set_setting_level	{} es un ajuste de este equipo: establézcalo en Ajustes › Al iniciar o con set_setting_level
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
@@ -2973,8 +2976,11 @@ yellow	gelb	jaune	amarillo
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behält seine Struktur: seine Hauptfunktionen liegen in verschiedenen Strukturkästen oder Regionen ({})	{} garde sa structure : ses fonctions principales se trouvent dans des cadres de structure ou des régions différents ({})	{} conserva su estructura: sus funciones principales están en recuadros de estructura o regiones distintos ({})
 {} keeps its structure: {} exists already	{} behält seine Struktur: {} existiert bereits	{} garde sa structure : {} existe déjà	{} conserva su estructura: {} ya existe
 {} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)	{} Arten von Datensätzen oder Zeichnungen auf den Stromlaufplanseiten konnten nicht gelesen werden (fehlende Zeichnungen, unbekannte Datensätze)	{} types d'enregistrements ou de dessins sur les pages de schéma n'ont pas pu être lus (dessins manquants, enregistrements inconnus)	{} tipos de registros o dibujos de las páginas de esquema no se pudieron leer (dibujos que faltan, registros desconocidos)
+{} library items were changed outside the history (by an older version, a merge or by hand); their next change links them again	{} Bibliothekselemente wurden außerhalb des Verlaufs geändert (von einer älteren Version, einem Merge oder von Hand); ihre nächste Änderung verknüpft sie wieder	{} éléments de bibliothèque ont été modifiés hors de l'historique (par une version plus ancienne, une fusion ou à la main) ; leur prochaine modification les relie à nouveau	{} elementos de biblioteca se cambiaron fuera del historial (por una versión anterior, una fusión o a mano); su próximo cambio los vuelve a enlazar
 {} lies on the common edge of the regions {} and {}, which give it different values	{} liegt auf der gemeinsamen Kante der Regionen {} und {}, die ihm verschiedene Werte geben	{} se trouve sur le bord commun des régions {} et {}, qui lui donnent des valeurs différentes	{} está en el borde común de las regiones {} y {}, que le dan valores distintos
 {} lies outside page {}	{} liegt außerhalb von Seite {}	{} se trouve hors de la page {}	{} está fuera de la página {}
+{} lines of the history of the project folder could not be read and were skipped	{} Zeilen des Verlaufs des Projektordners konnten nicht gelesen werden und wurden übersprungen	{} lignes de l'historique du dossier de projet n'ont pas pu être lues et ont été ignorées	{} líneas del historial de la carpeta de proyecto no se pudieron leer y se omitieron
+{} lines of the history of the project folder were written by a newer version and were skipped	{} Zeilen des Verlaufs des Projektordners wurden von einer neueren Version geschrieben und übersprungen	{} lignes de l'historique du dossier de projet ont été écrites par une version plus récente et ont été ignorées	{} líneas del historial de la carpeta de proyecto fueron escritas por una versión más reciente y se omitieron
 {} meter places but {} selective main circuit breakers ({})	{} Zählerplätze, aber {} selektive Hauptleitungsschutzschalter ({})	{} emplacements de compteur mais {} disjoncteurs de branchement sélectifs ({})	{} puestos de contador pero {} interruptores selectivos de acometida ({})
 {} meter places need a main switch after the meter, there are {} ({})	{} Zählerplätze brauchen einen Hauptschalter nach dem Zähler, es gibt {} ({})	{} emplacements de compteur exigent un interrupteur principal après le compteur, il y en a {} ({})	{} puestos de contador necesitan un interruptor principal después del contador, hay {} ({})
 {} min {} s	{} min {} s	{} min {} s	{} min {} s
@@ -3003,6 +3009,7 @@ yellow	gelb	jaune	amarillo
 {} protective devices of the mains have no breaking capacity data	{} Schutzorgane des Netzes haben keine Angabe zum Schaltvermögen	{} appareils de protection du réseau n'ont pas de pouvoir de coupure	{} dispositivos de protección de la red no tienen datos de poder de corte
 {} regions were left out: a region cannot belong to a model option	{} Regionen wurden ausgelassen: Eine Region kann nicht zu einer Modelloption gehören	{} régions ont été omises : une région ne peut pas appartenir à une option de modèle	Se omitieron {} regiones: una región no puede pertenecer a una opción de modelo
 {} report references converted to report names	{} Auswertungsverweise in Auswertungsnamen umgewandelt	{} références de rapport converties en noms de rapport	{} referencias de informe convertidas en nombres de informe
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} Revisionszeilen von Bibliothekselementen konnten nicht in die Historie des Projektordners geschrieben werden und wurden verworfen	{} lignes de révision d'éléments de bibliothèque n'ont pas pu être écrites dans l'historique du dossier de projet et ont été abandonnées	{} líneas de revisión de elementos de biblioteca no se pudieron escribir en el historial de la carpeta del proyecto y se descartaron
 {} rooms, doors and devices of floor plans that found no place in the layout	{} Räume, Türen und Geräte von Grundrissen, die im Layout keinen Platz gefunden haben	{} salles, portes et appareils de plans qui n'ont pas trouvé de place dans l'espace de montage	{} salas, puertas y aparatos de planos que no encontraron sitio en el espacio de montaje
 {} s	{} s	{} s	{} s
 {} schematic pages could not be drawn and were left out	{} Stromlaufplanseiten konnten nicht gezeichnet werden und wurden ausgelassen	{} pages de schéma n'ont pas pu être dessinées et ont été ignorées	{} páginas de esquema no se pudieron dibujar y se omitieron
