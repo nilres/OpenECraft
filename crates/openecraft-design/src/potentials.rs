@@ -56,15 +56,15 @@ pub fn color_parts(code: &str) -> Vec<[u8; 3]> {
 pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist) -> HashMap<u64, String> {
     let mut v = HashMap::new();
     for net in open.nets.iter().filter(|n| !n.wires.is_empty()) {
-        let wires = crate::wirenum::wires_of(prj, net);
-        let runs = if wires.iter().any(|w| !w.color.is_empty() || !w.cable.is_empty()) { runs(prj, net) } else { vec![net.clone()] };
+        let all = crate::wirenum::wires_of(prj, net);
+        let runs = if all.iter().any(|w| !w.color.is_empty()) { runs(prj, net) } else { vec![net.clone()] };
         for run in &runs {
-            let color = props_of(prj, nl, run).color;
-            for (_, id) in &run.wires {
-                let own = wires.iter().find(|w| w.id == *id).map_or("", |w| w.color.as_str());
-                let color = if own.is_empty() { &color } else { own };
+            let wires = crate::wirenum::wires_of(prj, run);
+            let base = connection_props(prj, nl, run, &wires);
+            for w in wires {
+                let color = own_props(prj, w, base.clone()).color;
                 if !color.is_empty() {
-                    v.insert(*id, color.to_string());
+                    v.insert(w.id, color);
                 }
             }
         }
@@ -83,6 +83,8 @@ pub enum Source {
     Potential(String),
     /// From the project default.
     Default,
+    /// From this cable: the colour of the core, the cross-section of the cable.
+    Cable(String),
 }
 
 /// Colour and cross-section a connection is made with.
@@ -102,6 +104,7 @@ impl WireProps {
         match source {
             Source::Potential(p) => tr_fmt!("auto: {} (potential {})", value, p),
             Source::Default => tr_fmt!("auto: {} (project default)", value),
+            Source::Cable(c) => tr_fmt!("auto: {} (cable {})", value, c),
             Source::Manual => tr_fmt!("{} (set on another wire of this connection)", value),
             Source::None => String::new(),
         }
@@ -114,24 +117,36 @@ pub fn potential_of(nl: &Netlist, net: &Net) -> String {
 }
 
 /// Colour and cross-section of a connection: set on one of its wires, else from the
-/// definition of its potential, else the project default. Cable cores take only
-/// what is set on them (the cable defines the rest); short circuits (`A / B`) take
-/// no potential.
+/// definition of its potential, else the project default. A connection with cable
+/// cores takes only what is set on its wires (the cables define the rest; a single
+/// wire of it: [`props_of_wire`]); short circuits (`A / B`) take no potential.
 pub fn props_of(prj: &Project, nl: &Netlist, net: &Net) -> WireProps {
     let wires = crate::wirenum::wires_of(prj, net);
-    let potential = potential_of(nl, net);
-    let mut props = WireProps { potential: potential.clone(), ..Default::default() };
-    if let Some(w) = wires.iter().find(|w| !w.color.is_empty()) {
+    if wires.iter().any(|w| !w.cable.is_empty()) {
+        return manual_props(potential_of(nl, net), wires.iter());
+    }
+    connection_props(prj, nl, net, &wires)
+}
+
+/// The values set on the first of `wires` that has one.
+fn manual_props<'a>(potential: String, wires: impl Iterator<Item = &'a &'a Wire> + Clone) -> WireProps {
+    let mut props = WireProps { potential, ..Default::default() };
+    if let Some(w) = wires.clone().find(|w| !w.color.is_empty()) {
         props.color = w.color.clone();
         props.color_source = Source::Manual;
     }
-    if let Some(w) = wires.iter().find(|w| !w.cross_section.is_empty()) {
+    if let Some(w) = wires.clone().find(|w| !w.cross_section.is_empty()) {
         props.cross_section = w.cross_section.clone();
         props.cross_section_source = Source::Manual;
     }
-    if wires.iter().any(|w| !w.cable.is_empty()) {
-        return props;
-    }
+    props
+}
+
+/// The values of a connection without its cable cores: those set on a wire that is
+/// no core, else from the potential, else the project default.
+fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire]) -> WireProps {
+    let potential = potential_of(nl, net);
+    let mut props = manual_props(potential.clone(), wires.iter().filter(|w| w.cable.is_empty()));
     let def = prj.potential(&potential);
     if props.color.is_empty() {
         if let Some(d) = def.filter(|d| !d.color.is_empty()) {
@@ -154,27 +169,62 @@ pub fn props_of(prj: &Project, nl: &Netlist, net: &Net) -> WireProps {
     props
 }
 
-/// Wire properties of a single wire (by id): what is set on the wire itself, else what
-/// is set on a wire of its run ([`runs`]), else from the potential or the project
-/// default, see [`props_of`].
-pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> WireProps {
-    let Some(net) = open.net_of_wire(wire) else { return WireProps::default() };
-    let wires = crate::wirenum::wires_of(prj, net);
-    let own = wires.iter().find(|w| w.id == wire);
-    let set = wires.iter().any(|w| w.id != wire && (!w.color.is_empty() || !w.cross_section.is_empty() || !w.cable.is_empty()));
-    let mut props = match set.then(|| runs(prj, net).into_iter().find(|r| r.wires.iter().any(|(_, id)| *id == wire))).flatten() {
-        Some(run) => props_of(prj, nl, &run),
-        None => props_of(prj, nl, net),
-    };
-    if let Some(w) = own {
-        if !w.color.is_empty() {
-            (props.color, props.color_source) = (w.color.clone(), Source::Manual);
-        }
-        if !w.cross_section.is_empty() {
-            (props.cross_section, props.cross_section_source) = (w.cross_section.clone(), Source::Manual);
-        }
+/// The values of wire `w` of a connection with the values `props`: a cable core takes
+/// what is set on it, else the colour its core designation names (`BN`, `GNYE`) and
+/// the cross-section of its cable, else those of the connection. Other wires take
+/// those of the connection.
+fn core_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
+    if w.cable.is_empty() {
+        return props;
+    }
+    let cable = prj.cable(&w.cable);
+    if !w.color.is_empty() {
+        props.color = w.color.clone();
+        props.color_source = Source::Manual;
+    } else if let Some(c) = cable.filter(|_| !color_parts(&w.core).is_empty()) {
+        props.color = normalize_color(&w.core);
+        props.color_source = Source::Cable(c.tag.clone());
+    }
+    if !w.cross_section.is_empty() {
+        props.cross_section = w.cross_section.clone();
+        props.cross_section_source = Source::Manual;
+    } else if let Some(c) = cable.filter(|c| !c.cross_section.is_empty()) {
+        props.cross_section = c.cross_section.clone();
+        props.cross_section_source = Source::Cable(c.tag.clone());
     }
     props
+}
+
+/// The values of wire `w` of a connection (run) with the values `props`: a cable core
+/// as [`core_props`], another wire what is set on it, else those of the connection.
+fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
+    if !w.cable.is_empty() {
+        return core_props(prj, w, props);
+    }
+    if !w.color.is_empty() {
+        (props.color, props.color_source) = (w.color.clone(), Source::Manual);
+    }
+    if !w.cross_section.is_empty() {
+        (props.cross_section, props.cross_section_source) = (w.cross_section.clone(), Source::Manual);
+    }
+    props
+}
+
+/// Wire properties of a single wire (by id): what is set on the wire itself, else what
+/// is set on a wire of its run ([`runs`]), else from the potential or the project
+/// default; cable cores see [`core_props`].
+pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> WireProps {
+    let Some(net) = open.net_of_wire(wire) else { return WireProps::default() };
+    let all = crate::wirenum::wires_of(prj, net);
+    let set = all.iter().any(|w| w.id != wire && (!w.color.is_empty() || !w.cross_section.is_empty()));
+    let run = set.then(|| runs(prj, net).into_iter().find(|r| r.wires.iter().any(|(_, id)| *id == wire))).flatten();
+    let run = run.as_ref().unwrap_or(net);
+    let wires = crate::wirenum::wires_of(prj, run);
+    let props = connection_props(prj, nl, run, &wires);
+    match wires.iter().find(|w| w.id == wire) {
+        Some(w) => own_props(prj, w, props),
+        None => props,
+    }
 }
 
 /// Colour and cross-section of the connection between the connection points `ends` of

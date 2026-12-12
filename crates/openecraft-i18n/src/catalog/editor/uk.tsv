@@ -298,6 +298,7 @@ Bend radius cables	Радіус згину кабелів
 Bend radius in drag chains	Радіус згину в кабельних ланцюгах
 Bend radius tubes	Радіус згину шлангів
 Bend radius wires	Радіус згину проводів
+Between section and page number	Між розділом і номером сторінки
 Block {}	Блок {}
 Blocked	Заблоковано
 Bonding conductor	Провідник вирівнювання потенціалів
@@ -608,6 +609,7 @@ Crossed wires	Перетнуті проводи
 Ctrl + click on the text opens it as well	Ctrl + клацання тексту також відкриває його
 Ctrl+A	Ctrl+A
 Current at maximum power	Струм за максимальної потужності
+Current passes through	Струм проходить через
 Current-carrying capacity: {} × IEC 60204-1, table 6	Допустимий струм: {} × IEC 60204-1, таблиця 6
 Current: {} A	Струм: {} A
 Customer rule sets	Набори правил замовників
@@ -991,6 +993,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Для виробів без Stock length; довші профілі потрібно стикувати
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для виробів без даних про температуру (Max temperature, Operating temperature); 0: не перевіряється
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для імпорту в керування виробами EPLAN (атрибути P_ARTICLE_*, тексти в en_US)
+For the pages of all sections: . gives C.1, nothing C1	Для сторінок усіх розділів: . дає C.1, нічого дає C1
 Form	Форма
 Format of cross references, structure of the target page, interruption points, contact images	Формат перехресних посилань, структура цільової сторінки, точки розриву, відображення контактів
 Format…	Формат…
@@ -2329,6 +2332,7 @@ Second page below	Друга сторінка знизу
 Second page in new window	Друга сторінка в новому вікні
 Second page on the right	Друга сторінка праворуч
 Seconds from a change to its automatic save (10 to 600)	Секунди від зміни до її автоматичного збереження (від 10 до 600)
+Section of its first page	Розділ першої сторінки
 Section properties	Властивості розділу
 Section properties…	Властивості розділу…
 Section {} is now section {}	Розділ {} тепер розділ {}
@@ -2697,6 +2701,7 @@ The name is empty or used by another report block	Ім'я порожнє або 
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Назва на сервері складається з літер, цифр, пробілів, - _ . (до 64 символів).
 The name {} is used twice: rename one of them	Ім'я {} використовується двічі: перейменуйте одне з них
 The names of its pages follow	Імена його сторінок змінюються разом із ним
+The names of the pages follow	Імена сторінок змінюються разом із цим
 The new features of every version of OpenECraft, one page per version	Нові функції кожної версії OpenECraft, по сторінці на версію
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Наступне клацання або введена точка стає базовою точкою цієї сторінки: рядок стану показує координати відносно неї, введені x y відраховуються від неї; !x y вводить точку сторінки
 The object has changed in the meantime	Об'єкт тим часом змінився
@@ -3090,6 +3095,7 @@ inherited	успадковується
 inherited from region {}	успадковано від області {}
 inherited from structure box {}	успадковано від рамки структури {}
 inherited from the page	успадковано від сторінки
+inherited from the symbol	успадковується від символу
 inherited: {}	успадковується: {}
 kW	kW
 known	відома

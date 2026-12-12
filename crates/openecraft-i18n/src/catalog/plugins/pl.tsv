@@ -1,4 +1,5 @@
 # English<TAB>Polski – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	. (domyślnie), puste dla braku lub inny znak, np. -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: od lewego / górnego ramienia prosto do drugiego ramienia, potem do trzonu · 2: to samo od prawego / dolnego ramienia · 3: od trzonu do lewego / górnego ramienia, potem do drugiego · 4: od trzonu najpierw do prawego / dolnego ramienia (domyślnie 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: górny / lewy koniec linii idzie poprzecznie do prawego / dolnego ramienia · 2: do lewego / górnego ramienia (domyślnie 2)
 A cable definition needs a start and an end point	Definicja kabla wymaga punktu początkowego i końcowego
@@ -741,6 +742,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Tylko dla tego rodzaju elementu biblioteki (np. plot_frame): samo general daje mu tylko General, pusta kolejność przywraca listę projektu
 Only lines without a translation into this language	Tylko wiersze bez tłumaczenia na ten język
 Only list the new tags, change nothing	Tylko wyświetl nowe oznaczenia, niczego nie zmieniaj
+Only meters and generic functions declare pairs of connection points the current passes through	Tylko mierniki i funkcje ogólne deklarują pary punktów połączeń, przez które przepływa prąd
 Only schematic, overview and graphics pages keep a grid size	Tylko strony schematu, przeglądowe i graficzne zachowują rozmiar siatki
 Only shows the package, no job is recorded	Tylko pokazuje pakiet, zlecenie nie jest rejestrowane
 Only shows what would change	Tylko pokazuje, co zostałoby zmienione
@@ -1020,6 +1022,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Ustawia tabliczkę wszystkich stron, które jej nie wybierają, lub stron jednego typu
 Sets the translation of a line of the project texts (empty removes it)	Ustawia tłumaczenie wiersza tekstów projektu (puste je usuwa)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Ustawia kolor i przekrój przewodów sieci bez zdefiniowanego potencjału (pusty = brak)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Ustala, co stoi w nazwach stron między sekcją a numerem strony (C.1, C1, C-1); nazwy stron zmieniają się wraz z tym
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Ustawia, czy kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie (domyślnie włączone)
 Settings levels	Poziomy ustawień
 Settings of the project resolved through the program default, company, workstation, user and project levels	Ustawienia projektu ustalane przez poziomy: domyślne programu, firma, stanowisko, użytkownik i projekt
@@ -1110,6 +1113,7 @@ Switches the project options with a condition by the configurator options	Przeł
 Symbol id	Identyfikator symbolu
 Symbol ids	Identyfikatory symboli
 Symbol key from list_symbols	Klucz symbolu z list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Symbol do umieszczenia: zaimportowany wariant EPLAN artykułu lub symbol projektu z punktami przyłączeniowymi funkcji artykułu
 Symbol {} draws no contact image	Symbol {} nie rysuje obrazu styków
 Symbol {} has no connection point {}	Symbol {} nie ma punktu połączenia {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbole, przewody, teksty, definicje kabli i połączeń na stronach schematów
@@ -1149,6 +1153,7 @@ The cable has an overall shield	Kabel ma ekran ogólny
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Symulowane obwody: przyciski, przekaźniki, lampki i silniki z ich napięciami i prądami, scenariusze z oczekiwaniami
 The classes may overlap (no collision)	Klasy mogą się nakładać (brak kolizji)
 The configuration (JSON)	Konfiguracja (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	Punkty przyłączeniowe symbolu {} ({}) nie są punktami żadnej funkcji artykułu {} ({})
 The copies would leave the page	Kopie wyszłyby poza stronę
 The counters this computer kept for the project, by client number	Liczniki, które ten komputer zachował dla projektu, według numeru klienta
 The counting step must be at least 1	Krok numeracji musi wynosić co najmniej 1
@@ -1406,6 +1411,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} is a room: use mount_on_wall	{} jest pomieszczeniem: użyj mount_on_wall
 {} is ambiguous: use #id:pin	{} jest niejednoznaczny: użyj #id:pin
 {} is an enclosure already	{} jest już obudową
+{} is no EPLAN variant of part {} and no symbol of the project	{} nie jest wariantem EPLAN artykułu {} ani symbolem projektu
 {} is not a connection point (TAG:PIN)	{} nie jest punktem połączenia (OZNACZENIE:PIN)
 {} is not a language of the project	{} nie jest językiem projektu
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} nie jest kodem komunikatu wyświetlanym przez check (np. wires.3f9a1c)

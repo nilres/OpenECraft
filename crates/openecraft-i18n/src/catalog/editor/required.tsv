@@ -388,6 +388,7 @@ Bend radius cables	Biegeradius Kabel	Rayon de courbure câbles	Radio de curvatur
 Bend radius in drag chains	Biegeradius in Energieketten	Rayon de courbure dans les chaînes porte-câbles	Radio de curvatura en cadenas portacables
 Bend radius tubes	Biegeradius Schläuche	Rayon de courbure tuyaux	Radio de curvatura tubos
 Bend radius wires	Biegeradius Drähte	Rayon de courbure fils	Radio de curvatura cables
+Between section and page number	Zwischen Abschnitt und Seitennummer	Entre section et numéro de page	Entre sección y número de página
 Block {}	Block {}	Bloc {}	Bloque {}
 Blocked	Blockiert	Bloqué	Bloqueado
 Bonding conductor	Potentialausgleichsleiter	Conducteur d'équipotentialité	Conductor equipotencial
@@ -787,6 +788,7 @@ Crossed wires	Gekreuzte Verbindungen	Fils croisés	Cables cruzados
 Ctrl + click on the text opens it as well	Strg + Klick auf den Text öffnet ihn ebenfalls	Ctrl + clic sur le texte l'ouvre aussi	Ctrl + clic en el texto también lo abre
 Ctrl+A	Ctrl+A	Ctrl+A	Ctrl+A
 Current at maximum power	Strom bei maximaler Leistung	Courant à puissance maximale	Corriente a potencia máxima
+Current passes through	Strom fließt durch	Courant traversant	Corriente pasante
 Current-carrying capacity: {} × IEC 60204-1, table 6	Strombelastbarkeit: {} × IEC 60204-1, Tabelle 6	Courant admissible : {} × IEC 60204-1, tableau 6	Intensidad admisible: {} × IEC 60204-1, tabla 6
 Current: {} A	Strom: {} A	Courant : {} A	Corriente: {} A
 Customer rule sets	Kundenregelwerke	Jeux de règles client	Conjuntos de reglas de cliente
@@ -1258,6 +1260,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Für Artikel ohne Stock length; längere Profile müssen gestoßen werden	Pour les articles sans Stock length ; les profilés plus longs doivent être raboutés	Para artículos sin Stock length; los perfiles más largos deben empalmarse
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Für Artikel ohne Temperaturangaben (Max temperature, Operating temperature); 0: nicht geprüft	Pour les articles sans données de température (Max temperature, Operating temperature) ; 0 : non contrôlé	Para artículos sin datos de temperatura (Max temperature, Operating temperature); 0: no se comprueba
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Für den Import in die EPLAN-Artikelverwaltung (P_ARTICLE_*-Attribute, Texte in en_US)	Pour l'import dans la gestion d'articles EPLAN (attributs P_ARTICLE_*, textes en en_US)	Para importar en la gestión de artículos de EPLAN (atributos P_ARTICLE_*, textos en en_US)
+For the pages of all sections: . gives C.1, nothing C1	Für die Seiten aller Abschnitte: . ergibt C.1, nichts C1	Pour les pages de toutes les sections : . donne C.1, rien donne C1	Para las páginas de todas las secciones: . da C.1, nada da C1
 For the whole line-up	Für die ganze Anreihung	Pour toute la juxtaposition	Para toda la alineación
 Form	Form	Forme	Forma
 Form of internal separation (IEC 61439-2): which parts the partitions and barriers have to keep in different compartments; the check Internal separation verifies it	Form der inneren Unterteilung (IEC 61439-2): welche Teile die Trennwände und Abdeckungen in verschiedenen Abteilen halten müssen; die Prüfung Innere Unterteilung prüft das	Forme de séparation interne (IEC 61439-2) : quelles parties les séparations et les barrières doivent garder dans des compartiments différents ; la vérification Séparation interne le contrôle	Forma de separación interna (IEC 61439-2): qué partes deben mantener las paredes de separación y las barreras en compartimentos distintos; la comprobación Separación interna lo verifica
@@ -2862,6 +2865,7 @@ Second page below	Zweite Seite unten	Deuxième page en dessous	Segunda página d
 Second page in new window	Zweite Seite in neuem Programmfenster	Deuxième page dans une nouvelle fenêtre	Segunda página en una ventana nueva
 Second page on the right	Zweite Seite rechts	Deuxième page à droite	Segunda página a la derecha
 Seconds from a change to its automatic save (10 to 600)	Sekunden von einer Änderung bis zu ihrer automatischen Speicherung (10 bis 600)	Secondes entre une modification et son enregistrement automatique (10 à 600)	Segundos desde un cambio hasta su guardado automático (de 10 a 600)
+Section of its first page	Abschnitt seiner ersten Seite	Section de sa première page	Sección de su primera página
 Section properties	Abschnittseigenschaften	Propriétés de la section	Propiedades de la sección
 Section properties…	Abschnittseigenschaften…	Propriétés de la section…	Propiedades de la sección…
 Section view on or off	Schnittansicht ein oder aus	Vue en coupe activée ou désactivée	Vista en corte activada o desactivada
@@ -3318,6 +3322,7 @@ The name is empty or used by another report block	Der Name ist leer oder wird vo
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Der Name auf dem Server braucht Buchstaben, Ziffern, Leerzeichen, - _ . (bis zu 64 Zeichen).	Le nom sur le serveur se compose de lettres, de chiffres, d'espaces, de - _ . (64 caractères au plus).	El nombre en el servidor se compone de letras, dígitos, espacios, - _ . (hasta 64 caracteres).
 The name {} is used twice: rename one of them	Der Name {} kommt doppelt vor: einen davon umbenennen	Le nom {} est utilisé deux fois : renommer l'un des deux	El nombre {} se usa dos veces: renombre uno de ellos
 The names of its pages follow	Die Namen seiner Seiten ändern sich mit	Les noms de ses pages suivent	Los nombres de sus páginas cambian con ella
+The names of the pages follow	Die Namen der Seiten ändern sich mit	Les noms des pages suivent	Los nombres de las páginas cambian con ello
 The new features of every version of OpenECraft, one page per version	Die neuen Funktionen jeder Version von OpenECraft, eine Seite je Version	Les nouvelles fonctions de chaque version d'OpenECraft, une page par version	Las nuevas funciones de cada versión de OpenECraft, una página por versión
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Der nächste Klick oder eingegebene Punkt wird Basispunkt dieser Seite: Die Statusleiste zeigt die Koordinaten relativ zu ihm, eingegebene x y beginnen bei ihm; !x y gibt einen Punkt der Seite ein	Le prochain clic ou point saisi devient le point de base de cette page : la barre d'état affiche les coordonnées par rapport à lui et les x y saisis partent de lui ; !x y saisit un point de la page	El siguiente clic o punto escrito pasa a ser el punto base de esta página: la barra de estado muestra las coordenadas respecto a él y los x y escritos parten de él; !x y escribe un punto de la página
 The next symbol is placed with this routing; placed symbols keep theirs · {} next routing · {} turns it	Das nächste Symbol wird mit dieser Verlegung platziert; platzierte Symbole behalten ihre · {} nächste Verlegung · {} dreht es	Le prochain symbole est placé avec ce cheminement ; les symboles placés gardent le leur · {} cheminement suivant · {} le tourne	El siguiente símbolo se coloca con este tendido; los símbolos colocados conservan el suyo · {} siguiente tendido · {} lo gira
@@ -3812,6 +3817,7 @@ inherited	geerbt	hérité	heredado
 inherited from region {}	von der Region {} geerbt	hérité de la région {}	heredado de la región {}
 inherited from structure box {}	vom Strukturkasten {} geerbt	hérité du cadre de structure {}	heredado del recuadro de estructura {}
 inherited from the page	von der Seite geerbt	hérité de la page	heredado de la página
+inherited from the symbol	vom Symbol geerbt	hérité du symbole	heredado del símbolo
 inherited: {}	geerbt: {}	hérité : {}	heredado: {}
 kW	kW	kW	kW
 kWp	kWp	kWc	kWp

@@ -1,9 +1,9 @@
 #![allow(unused_imports)]
 use openecraft_core::potentials::*;
 // uses of the module
-use openecraft_i18n::{tr_const, tr_fmt};
-use openecraft_core::model::*;
-use openecraft_core::netlist::{Net, Netlist};
+use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_core::model::*;
+use openecraft_core::netlist::{Net, Netlist};
 use openecraft_core::model::potentials::{PotentialDef, PotentialKind, Preset, WireDefaults};
 use openecraft_core::geom::p;
 use openecraft_core::analysis::Analysis;
@@ -143,12 +143,57 @@ fn nets_without_potential_take_the_project_default() {
     assert_eq!(props(&prj, w), WireProps::default());
 }
 
+fn core(prj: &mut Project, wire: u64, cable: &str, cores: &str, core: &str) {
+    if prj.cable(cable).is_none() {
+        prj.cables.push(Cable { tag: cable.into(), cores: cores.into(), ..Default::default() });
+    }
+    let w = wire_mut(prj, wire);
+    w.cable = cable.into();
+    w.core = core.into();
+}
+
 #[test]
-fn cable_cores_and_short_circuits_get_nothing_automatic() {
+fn cable_cores_without_colours_keep_the_potential() {
+    let mut prj = Project::new_default();
+    let (w1, w2) = feed(&mut prj, "pot_l1", "L1");
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    let other = wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
+    core(&mut prj, w1, "-W1", "1 2 3", "1");
+    let p = props(&prj, w1);
+    assert_eq!((p.color.as_str(), p.cross_section.as_str()), ("BK", "2.5 mm²"));
+    assert_eq!(p.color_source, Source::Potential("L1".into()));
+    // The other wires of the potential are no cores and keep their values.
+    for w in [w2, other] {
+        assert_eq!((props(&prj, w).color.as_str(), props(&prj, w).cross_section.as_str()), ("BK", "2.5 mm²"));
+    }
+    let colors = wire_colors(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+    assert_eq!(colors.get(&w1).map(String::as_str), Some("BK"));
+    assert_eq!(colors.get(&other).map(String::as_str), Some("BK"));
+}
+
+#[test]
+fn cable_cores_take_the_colour_of_their_core_and_the_cross_section_of_their_cable() {
     let mut prj = Project::new_default();
     let (w1, _) = feed(&mut prj, "pot_l1", "L1");
-    wire_mut(&mut prj, w1).cable = "-W1".into();
-    assert_eq!(props(&prj, w1).color, "");
+    sym(&mut prj, "pot_l1", 200.0, 96.0, "", "L1");
+    let other = wire(&mut prj, 200.0, 100.0, 200.0, 140.0);
+    core(&mut prj, w1, "-W1", "BN BU GNYE", "BN");
+    prj.cables[0].cross_section = "1.5 mm²".into();
+    let p = props(&prj, w1);
+    assert!(WireProps::hint(&p.color, &p.color_source).contains("-W1"));
+    assert_eq!((p.color.as_str(), p.color_source), ("BN", Source::Cable("-W1".into())));
+    assert_eq!((p.cross_section.as_str(), p.cross_section_source), ("1.5 mm²", Source::Cable("-W1".into())));
+    // What is set on the core wins; the other wires keep the potential.
+    wire_mut(&mut prj, w1).color = "BK".into();
+    assert_eq!((props(&prj, w1).color.as_str(), props(&prj, w1).color_source), ("BK", Source::Manual));
+    assert_eq!((props(&prj, other).color.as_str(), props(&prj, other).cross_section.as_str()), ("BK", "2.5 mm²"));
+    // A colour set on a core is the core's own, not one of the other wires.
+    wire_mut(&mut prj, w1).color = "RD".into();
+    assert_eq!(props(&prj, other).color, "BK");
+}
+
+#[test]
+fn short_circuits_get_no_potential() {
     let mut prj = Project::new_default();
     let (w1, _) = feed(&mut prj, "pot_l1", "L1");
     sym(&mut prj, "pot_l2", 120.0, 96.0, "", "L2");

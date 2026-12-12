@@ -23,6 +23,7 @@ pub static TOOLS: &[Tool] = &[
             optional("groups", Kind::Str, tr_const!("Groups to generate, wildcards allowed (-X*, -W1); empty: all")),
             optional("function", Kind::Str, tr_const!("Function (=) of the generated pages")),
             optional("location", Kind::Str, tr_const!("Location (+) of the generated pages")),
+            optional("section", Kind::Str, tr_const!("Section of the generated pages (list_sections); empty: the section of the block's first page")),
         ],
         needs_project: true,
         run: set_report_block,
@@ -61,6 +62,7 @@ fn set_report_block(s: &mut Session, a: &Args) -> Result<Value, String> {
     let kind = a.str("kind").map(|k| report_id(&s.plugins, k)).transpose()?;
     edit_copy(s, "set_report_block", |prj| {
         let name = a.req("name").trim().to_string();
+        let section = a.str("section").map(|v| section_id(prj, v)).transpose()?;
         let index = match prj.report_blocks.iter().position(|b| b.name == name) {
             Some(i) => i,
             None => {
@@ -84,6 +86,9 @@ fn set_report_block(s: &mut Session, a: &Args) -> Result<Value, String> {
             if let Some(v) = a.str(field) {
                 *value = v.trim_start_matches(['=', '+']).to_string();
             }
+        }
+        if let Some(id) = section {
+            b.section = id;
         }
         let b = prj.report_blocks[index].clone();
         if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {
@@ -113,13 +118,22 @@ fn set_report_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
     let name = a.req("name").trim().to_string();
     let form: ReportForm = serde_json::from_value(a.value("form").cloned().unwrap_or_default()).map_err(|e| tr_fmt!("Invalid form: {}", e))?;
     let scheme = ReportScheme { name: name.clone(), kind, form };
-    edit_copy(s, "set_report_scheme", |prj| {
+    let form = scheme.form.clone();
+    let mut out = edit_copy(s, "set_report_scheme", |prj| {
         match prj.forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == name) {
             Some(s) => *s = scheme,
             None => prj.forms.schemes.push(scheme),
         }
         Ok(json!({ "name": name, "kind": kind.as_str() }))
-    })
+    })?;
+    // The names that are no column of the report (with the part data the scheme adds to a bill of materials).
+    let an = s.analysis()?;
+    let unknown: Vec<&str> = an.report(s.project()?, kind).map(|t| forms::unknown_columns(&form, &t)).unwrap_or_default();
+    if !unknown.is_empty() {
+        out["warnings"] = json!([tr_fmt!("The scheme names columns the report does not have: {}", unknown.join(", "))]);
+        out["unknown_columns"] = json!(unknown);
+    }
+    Ok(out)
 }
 
 fn output_reports(s: &mut Session, a: &Args) -> Result<Value, String> {
