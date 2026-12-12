@@ -143,3 +143,12 @@ fn without_a_project_only_files_settings_and_help_run() {
     assert!(!pane_needs_project(Pane::Tool(ToolPane::Help)));
     assert!(!pane_needs_project(Pane::Tool(ToolPane::ProjectServer)));
 }
+
+#[test]
+fn synchronize_library_is_a_dialog_beside_the_library_items() {
+    let d = def(Cmd::SyncLibrary);
+    assert!(d.title.ends_with('…') && d.pane.is_none() && d.kind == Kind::Button);
+    assert!(needs_project(Cmd::SyncLibrary));
+    assert_eq!(ribbon::places(Cmd::SyncLibrary), vec!["master_data/library".to_string()]);
+    assert!(ribbon::places(Cmd::LibraryItems).contains(&"master_data/library".to_string()));
+}
