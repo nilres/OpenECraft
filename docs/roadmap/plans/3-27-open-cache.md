@@ -176,6 +176,20 @@ storage.md ("Indexes at open"). PR 5 first measures the open in phases (list, re
 normalise, session indexes, analysis) and caches what is a pure function of the files, largest first.
 **Assumption:** `normalize` and the session's indexes are a large share of an open from one JSON text.
 
+*As built (PR 5):* the phases are marks of `openecraft_base::phases` (measured only when a caller asks: the speed
+benchmark, tests, `OPENECRAFT_CACHE_LOG`). At 1,000 pages on the memory file system an open from the cache took about
+260 ms, of it normalising 58 ms, the largest phase that is a pure function of the files (decode 30 ms, resolve 25 ms;
+the rest is reading, listing and checking). The indexes are parts of the cache after the sections, named
+`index/<name>/<version>` (`storage::indexes`, cache format 2), each saying which files feed it (`Feeds`); an open with
+changed files keeps only the indexes none of them feeds. The first, `normalised`, holds the counter of ids and what
+tells its sections (pages, device IDs); it is written only when normalising the project changes nothing, and an open
+from the cache that takes it does not normalise. Every file feeds it: a patched cache has none until it is written
+whole again (a save, or PR 4's background write). The symbol table measured 0 ms (built from the user symbols only
+when used, and no longer at an open from the cache), so it has no index; neither do the session's indexes, which
+the session builds lazily, or the analysis (2.11). The session normalises once more (`Session::new`, `replace`,
+about 45 ms): left for a follow-up that hands the session the store's normalised project. 3.14 and 3.15 have no
+indexes on this branch yet; they join `storage::indexes::INDEXES`.
+
 ### 5. Writing the cache (3.27)
 
 - **The saved state only:** the cache shows the project as the last save or fold wrote it, never a later edit: the
@@ -286,7 +300,8 @@ operation applied once), a save followed by an open reads no file.
 
 **PR 5 (M). Open-time indexes.** The open measured in phases; `normalize`'s results and the symbol table first, as
 named and versioned sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the cache
-equal those built from the files for every example; a changed file rebuilds the indexes it feeds.
+equal those built from the files for every example; a changed file rebuilds the indexes it feeds. As built: the
+symbol table measured nothing and has no index (section 4).
 
 **PR 6 (S). Benchmark and memory.** `speed.rs` writes the bench project as a folder and times an open from files and
 from the cache at 1,000 and 5,000 pages (limits measured plus half, lowered as work lands); a counting allocator in

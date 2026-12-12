@@ -4,6 +4,7 @@ use crate::fsys::{Entry, Fs, MemoryFs, Stat};
 use crate::model::{Page, PageKind, Shape};
 use crate::sample::{demo_project, EXAMPLES};
 use crate::store::layout::{with_open_cache, CacheFor, Opened, ProjectFolder, FOLDER_LAYOUT, OPENED_BUILD};
+use crate::store::Loaded;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
@@ -1006,4 +1007,151 @@ fn page_files_the_index_does_not_list_take_the_same_place_as_in_a_full_open() {
     assert_eq!(ids(&opened), ids(&from_files(&folder)));
     let last: BTreeSet<String> = opened.pages[opened.pages.len() - 2..].iter().map(|pg| pg.id.to_string()).collect();
     assert_eq!(last, BTreeSet::from([first.as_str().unwrap().to_string(), third.as_str().unwrap().to_string()]), "the unlisted pages come last");
+}
+
+/// The open-time indexes in the cache of the folder.
+fn cached_indexes(fs: &Fs) -> Vec<(String, Vec<u8>)> {
+    let cached = read(&**fs, dir(), &ctx(), FOLDER_LAYOUT).unwrap();
+    cached.indexes().map(|(name, bytes)| (name.to_string(), bytes.to_vec())).collect()
+}
+
+/// The open of `folder` and its phases (`crate::phases`).
+fn open_measured(folder: &ProjectFolder) -> (Loaded, Opened, crate::phases::Phases) {
+    let ((loaded, opened), phases) = crate::phases::measure(|| folder.open_project(true).unwrap());
+    (loaded, opened, phases)
+}
+
+#[test]
+fn the_open_is_measured_in_phases() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let (_, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Written);
+    for phase in ["list", "read", "join", "convert", "convert/parse", "convert/resolve", "convert/normalise", "indexes"] {
+        assert!(phases.get(phase).is_some(), "{phase} in {phases}");
+    }
+    let (_, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    for phase in ["cache", "list", "check", "decode", "resolve", "indexes/normalised"] {
+        assert!(phases.get(phase).is_some(), "{phase} in {phases}");
+    }
+    assert!(phases.get("read").is_none() && phases.get("normalise").is_none(), "an open from the cache reads no file and takes the normalised index: {phases}");
+}
+
+#[test]
+fn the_indexes_of_the_cache_equal_those_of_the_files() {
+    let projects = [demo_project(), with_document(), with_standards()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)()));
+    for prj in projects {
+        let fs: Fs = MemoryFs::shared();
+        let folder = folder_at(&fs, MANIFEST, &prj);
+        let files = from_files(&folder);
+        assert_eq!(folder.open_project(true).unwrap().1, Opened::Written, "{}", prj.info.name);
+        let built = indexes::build(&files);
+        assert_eq!(built.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(), [indexes::NORMALISED.part()], "{}: normalising the files changes nothing", prj.info.name);
+        assert_eq!(cached_indexes(&fs), built, "{}", prj.info.name);
+        let (cached, opened, phases) = open_measured(&folder);
+        assert_eq!(opened, Opened::Cache, "{}", prj.info.name);
+        assert!(phases.get("normalise").is_none(), "{}: {phases}", prj.info.name);
+        assert!(cached.project == files, "{}: the project with the indexes of the cache differs from that of the files", prj.info.name);
+        assert_eq!(cached.project.next_id, files.next_id, "{}", prj.info.name);
+        // A save writes them again, equal to those of the files.
+        folder.save(&cached.project).unwrap();
+        assert_eq!(cached_indexes(&fs), built, "{}", prj.info.name);
+    }
+}
+
+#[test]
+fn a_changed_file_rebuilds_the_indexes_it_feeds() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    assert_eq!(cached_indexes(&fs).len(), indexes::INDEXES.len());
+    clean(&folder, &fs);
+    // A checkout changes a page: the open normalises the project, and the cache it writes
+    // keeps no index the page feeds.
+    prj.pages[1].name.push_str(" (checked out)");
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "99", "Added", PageKind::Schematic));
+    checkout(&folder, &prj);
+    let (loaded, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Patched);
+    assert!(phases.get("normalise").is_some(), "{phases}");
+    let files = from_files(&folder);
+    assert!(loaded.project == files);
+    assert!(cached_indexes(&fs).iter().all(|(name, _)| indexes::INDEXES.iter().any(|index| index.part() == *name && !index.feeds.fed_by("pages/1.json"))));
+    // Until the cache is written whole, each open derives them again.
+    let (again, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_some(), "{phases}");
+    assert!(again.project == files);
+    assert_eq!(again.project.next_id, files.next_id);
+    // A save writes the cache whole, with indexes equal to those of the files.
+    folder.save(&again.project).unwrap();
+    assert_eq!(cached_indexes(&fs), indexes::build(&files));
+    let (saved, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_none(), "{phases}");
+    assert!(saved.project == files);
+}
+
+#[test]
+fn a_saved_project_normalising_changes_opens_normalised() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    let sym = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| !s.pins.is_empty()).unwrap();
+    sym.pins.clear();
+    folder.save(&prj).unwrap();
+    assert_eq!(cached_indexes(&fs), Vec::new(), "the sections are not of a normalised project");
+    let (loaded, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_some(), "{phases}");
+    assert!(loaded.project == from_files(&folder));
+}
+
+#[test]
+fn an_index_of_another_version_or_that_does_not_fit_is_rebuilt() {
+    let changes: [Change<(String, Vec<u8>)>; 3] = [
+        ("another version", |(name, _)| *name = name.replace("/1", "/0")),
+        ("unknown", |(name, _)| *name = "index/unknown/1".into()),
+        ("not the sections'", |(_, bytes)| *bytes = String::from_utf8(bytes.clone()).unwrap().replacen("\"pages\":", "\"pages\":1", 1).into_bytes()),
+    ];
+    for (what, change) in changes {
+        let fs: Fs = MemoryFs::shared();
+        let folder = folder_at(&fs, MANIFEST, &demo_project());
+        folder.load().unwrap();
+        let cached = read(&*fs, dir(), &ctx(), FOLDER_LAYOUT).unwrap();
+        let mut parts = vec![(FILES_PART.to_string(), cached.codec().encode(&cached.files).unwrap())];
+        parts.extend(cached.sections().map(|(n, b)| (n.to_string(), b.to_vec())));
+        for (name, bytes) in cached.indexes() {
+            let mut part = (name.to_string(), bytes.to_vec());
+            change(&mut part);
+            parts.push(part);
+        }
+        let header = Header { parts: parts.iter().map(|(n, b)| (n.clone(), b.len() as u64)).collect(), ..header_of(&*fs, dir(), &ctx(), FOLDER_LAYOUT) };
+        rewrite(&fs, &body(&header, &parts));
+        let (loaded, opened, phases) = open_measured(&folder);
+        assert_eq!(opened, Opened::Cache, "{what}");
+        assert!(phases.get("normalise").is_some(), "{what}: {phases}");
+        assert!(loaded.project == from_files(&folder), "{what}");
+    }
+}
+
+#[test]
+fn a_saved_working_copy_opens_with_the_index_as_from_its_files() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    // A working copy keeps the counter of its client out of the files.
+    prj.use_client(3);
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "9", "Added", PageKind::Schematic));
+    folder.save(&prj).unwrap();
+    let files = from_files(&folder);
+    assert_eq!(cached_indexes(&fs), indexes::build(&files));
+    let (loaded, opened, phases) = open_measured(&folder);
+    assert_eq!(opened, Opened::Cache);
+    assert!(phases.get("normalise").is_none(), "{phases}");
+    assert!(loaded.project == files);
+    assert_eq!(loaded.project.next_id, files.next_id);
 }

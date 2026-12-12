@@ -19,6 +19,7 @@ use super::parts_index::{self, PartsIndex};
 use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
 use crate::fsys::{self, FileSystem, Fs, Stat};
+use crate::phases;
 use crate::model::{Page, Project};
 use crate::storage::sections::{self, Codec};
 use crate::storage::stamps::{self, Stamp, Table};
@@ -592,7 +593,15 @@ impl ProjectFolder {
     /// [`ProjectFolder::load`] (`write`) or [`ProjectFolder::peek`], and where the project
     /// came from.
     pub(crate) fn open_project(&self, write: bool) -> Result<(Loaded, Opened), String> {
-        let ((loaded, seen), opened) = self.read_cached(write)?;
+        // The phases of the open in the log of the cache (`OPENECRAFT_CACHE_LOG`).
+        let ((loaded, seen), opened) = if cache::logging() && !phases::measuring() {
+            let (read, phases) = phases::measure(|| self.read_cached(write));
+            let read = read?;
+            cache::log(self.dir(), &format!("{:?} in phases: {phases}", read.1));
+            read
+        } else {
+            self.read_cached(write)?
+        };
         if write {
             remember(self.key(), seen);
         }
@@ -658,10 +667,10 @@ impl ProjectFolder {
     /// get their new stamps in the cache when that spares the next open the hash.
     fn cached(&self, ctx: &Context, write: bool) -> Result<((Loaded, Seen), Opened), Miss> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        let cached = cache::read(fs, dir, ctx, FOLDER_LAYOUT).map_err(|e| (e, None))?;
+        let cached = phases::time("cache", || cache::read(fs, dir, ctx, FOLDER_LAYOUT)).map_err(|e| (e, None))?;
         let taken = if write { cache::clock(fs, dir).map(|(taken, _)| taken) } else { None };
-        let listed = listed_files(fs, dir).map_err(|e| (e, None))?;
-        let now = stamps::check(fs, &listed, &cached.files.stamps, taken, &|_| true).map_err(|e| (e, None))?;
+        let listed = phases::time("list", || listed_files(fs, dir)).map_err(|e| (e, None))?;
+        let now = phases::time("check", || stamps::check(fs, &listed, &cached.files.stamps, taken, &|_| true)).map_err(|e| (e, None))?;
         let documents = format!("{DOCUMENTS}/");
         let before: Vec<(&String, &Stamp)> = cached.files.stamps.iter().filter(|(rel, _)| !rel.starts_with(&documents)).collect();
         let gone_or_changed = before.iter().filter(|(rel, stamp)| now.get(*rel).is_none_or(|s| s.hash != stamp.hash)).map(|(rel, _)| (*rel).clone());
@@ -797,7 +806,11 @@ impl ProjectFolder {
         }
         if taken.is_some() {
             let files = cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents };
-            let written = cached.rewrite(fs, dir, ctx, FOLDER_LAYOUT, &files, &taken_sections);
+            // The indexes none of the changed files feeds hold still.
+            let fed: BTreeSet<String> = changed.iter().map(|rel| (*rel).clone()).collect();
+            let mut parts = taken_sections.clone();
+            parts.extend(storage::indexes::kept(cached.indexes(), &fed));
+            let written = cached.rewrite(fs, dir, ctx, FOLDER_LAYOUT, &files, &parts);
             cache::log(dir, &format!("written with the files changed: {written:?}"));
         }
         let changed = integrity::changed(recorded.as_ref(), &seen.folded());
@@ -828,17 +841,20 @@ impl ProjectFolder {
         let mut items = Files::new();
         let listed = match listed {
             Some(listed) => listed,
-            None => listed_files(fs, dir)?,
+            None => phases::time("list", || listed_files(fs, dir))?,
         };
-        for file in listed {
-            let content = fs.read(&file.path).map_err(|e| cannot_read(&file.path, &e))?;
-            seen.insert(file.name.clone(), file.stamp(fs, stamps::hash(&content), taken), &content, recorded.as_ref());
-            match file.name {
-                rel if rel == INDEX_FILE => files.insert(storage::INDEX.to_string(), content),
-                rel if rel.starts_with(&format!("{LIBRARY}/")) => items.insert(rel, content),
-                rel => files.insert(rel, content),
-            };
-        }
+        phases::time("read", || -> Result<(), String> {
+            for file in listed {
+                let content = fs.read(&file.path).map_err(|e| cannot_read(&file.path, &e))?;
+                seen.insert(file.name.clone(), file.stamp(fs, stamps::hash(&content), taken), &content, recorded.as_ref());
+                match file.name {
+                    rel if rel == INDEX_FILE => files.insert(storage::INDEX.to_string(), content),
+                    rel if rel.starts_with(&format!("{LIBRARY}/")) => items.insert(rel, content),
+                    rel => files.insert(rel, content),
+                };
+            }
+            Ok(())
+        })?;
         // Files this app did not write as they are now (all of them without a record): a
         // merge may have left both versions in one, a disk or a copy may have damaged it.
         let changed = integrity::changed(recorded.as_ref(), &seen.folded());
