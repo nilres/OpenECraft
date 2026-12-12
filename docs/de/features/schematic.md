@@ -429,6 +429,12 @@ Kreisen, Bögen und Kreissektoren lassen sich eintippen, Größe und Umrissläng
 reale Länge je Millimeter auf der Seite: die Größen von Formen werden darin angezeigt und
 neue Bemaßungen messen darin, für einfache maßstäbliche Aufstellungspläne und Grundrisse.
 
+Kommandozeile / MCP: `add_shape` zeichnet eine Linie, ein Rechteck, einen Kreis, eine
+Ellipse, einen Bogen, einen Kreissektor, eine Polylinie oder ein Polygon mit seinen Punkten,
+Linienart (durchgezogen oder gestrichelt), Linienstärke, Farbe, Füllung und Ebene und gibt
+die ID zurück; `update_shape` ändert Punkte und Stift. Strichpunktiert zeichnet eine Form
+auf einer Ebene dieser Linienart.
+
 ## Leitungskreuzungen und T-Verbindungen
 
 Leitungen, die sich ohne Verbindung kreuzen, werden als einfache Kreuzung gezeichnet,

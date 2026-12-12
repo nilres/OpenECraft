@@ -380,6 +380,11 @@ properties, `set_page scale`, 1 : 50 is 50) is the real length per millimetre on
 page: sizes of shapes are shown in it and new dimensions measure in it, for simple
 equipment layouts and floor plans drawn to scale.
 
+Command line / MCP: `add_shape` draws a line, rectangle, circle, ellipse, arc, sector,
+polyline or polygon with its points, line type (solid or dashed), line width, colour,
+fill and layer and returns its id; `update_shape` changes its points and pen. A shape
+draws dash-dot on a layer of that line type.
+
 ## Wire crossings and T-connections
 
 Wires that cross without a connection are drawn as a plain crossing, or the vertical

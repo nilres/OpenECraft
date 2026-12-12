@@ -427,6 +427,12 @@ página, `set_page scale`, 1 : 50 es 50) es la longitud real por milímetro en l
 los tamaños de las formas se muestran en ella y las cotas nuevas miden en ella, para
 planos de implantación y planos de planta sencillos dibujados a escala.
 
+Línea de comandos / MCP: `add_shape` dibuja una línea, un rectángulo, un círculo, una
+elipse, un arco, un sector, una polilínea o un polígono con sus puntos, tipo de línea
+(continuo o discontinuo), grosor de línea, color, relleno y capa, y devuelve su ID;
+`update_shape` cambia sus puntos y su pluma. Una forma se dibuja en trazo y punto en una
+capa de ese tipo de línea.
+
 ## Cruces de hilos y conexiones en T
 
 Los hilos que se cruzan sin conexión se dibujan como un cruce simple, o el hilo vertical

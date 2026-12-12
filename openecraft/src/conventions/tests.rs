@@ -373,7 +373,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("objectid", &[]),
     ("identity", &["model", "objectid", "options", "properties", "schema", "uuid"]),
     ("names", &["issue", "model", "structure"]),
-    ("potentials", &["model", "netlist", "wirenum"]),
+    ("potentials", &["functions", "model", "netlist", "wirenum"]),
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "units"]),
@@ -403,6 +403,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("plc", &["charset", "frame", "model", "netlist", "plc_hw", "symbols", "symlib", "text"]),
     ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc"]),
     ("devdesc", &["model", "parts", "xml"]),
+    ("lighting", &["installation", "issue", "loads", "model", "panel", "parallel", "parts", "table"]),
     ("installation", &["electrical", "frame", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "rules", "shortcircuit", "sizing", "symbols"]),
     ("grid", &["issue", "model", "panel", "parts"]),
     ("electrical", &["model", "netlist", "parts", "potentials", "properties", "protection", "sizing"]),
@@ -439,7 +440,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
-    ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "strips", "symbols", "table"]),
+    ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "sections", "strips", "symbols", "table"]),
     ("item_numbers", &["forms", "frame", "functions", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
@@ -449,9 +450,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "params", "report_queries", "simulation", "table"]),
     ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
-    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "xlsx"]),
+    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
+    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "plotstyle", "render", "symbols", "text"]),
     ("pdf_comments", &["geom", "model", "review"]),
@@ -474,7 +475,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
     ("wire_machines", &["analysis", "harness_export", "model", "xml"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
-    ("kicad", &["analysis", "device_boxes", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
+    ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_image", &["geom", "graphics", "model", "symbols", "symlib"]),
     ("freecad", &["export3d", "model", "panel", "xml", "zip"]),
     ("solidcraft", &["zip"]),
@@ -491,7 +492,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure", "uuid"]),
     ("verify", &["analysis", "issue", "model", "objectid", "options", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "model", "objectid"]),
-    ("sample", &["checks", "electrofluid", "geom", "harness", "issue", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
+    ("sample", &["checks", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]
@@ -537,8 +538,8 @@ fn base_modules_respect_their_rules() {
 /// other (`crate::name`). They draw and write what core holds, so they sit above it: core
 /// never refers back.
 const FORMATS_RULES: &[(&str, &[&str])] = &[
-    ("export3d", &["analysis", "document", "export3d", "harness_export", "model", "parts", "solidcraft"]),
-    ("exporters", &["crate::export3d", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing"]),
+    ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
+    ("exporters", &["crate::export3d", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];
 
@@ -733,8 +734,8 @@ fn the_legal_notice_is_set_the_same_way_everywhere() {
 /// comparing the whole project (`History::track`, `track_as`, `amend`). Counted are the places
 /// that hand the open project out for such a write (`legacy_mut()`, `Session::edit` and
 /// `edit_in_next_revision`, `plugins_and_project()` of the command line), the built-in and
-/// external commands without a context body (`Spec` entries, `Registry::command`: `run_txn`
-/// compares the project after them) and the comparisons themselves. `&mut Project` parameters
+/// external commands without a context body (`Spec` entries, `Registry::command`) and the
+/// comparisons themselves. `&mut Project` parameters
 /// are not counted: they run inside `Ctx::edit`, a command or one of the handouts counted, so
 /// they are plumbing. A site off the list fails the test; so does a count that fell (lower the
 /// number: a ratchet). Once the list is empty, no write bypasses an operation.
@@ -882,8 +883,7 @@ fn writes_that_bypass_an_operation_are_on_the_legacy_list() {
 }
 
 /// The scanner sees every built-in command without a context body: as many `Spec` entries and
-/// `Registry::command` registrations as the built-in plugins have such commands (and the one
-/// registration of `add_commands`, which registers the entries).
+/// `Registry::command` registrations as the built-in plugins have such commands (none left).
 #[test]
 fn the_write_guard_counts_every_command_without_a_context_body() {
     let found: usize = all_rust_files()
@@ -893,7 +893,7 @@ fn the_write_guard_counts_every_command_without_a_context_body() {
         .sum();
     let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
     let registered = plugins.commands().filter(|c| c.ctx.is_none()).count();
-    assert_eq!(found, registered + 1, "commands without a context body: {registered} registered, {found} counted (with `add_commands`)");
+    assert_eq!(found, registered, "commands without a context body: {registered} registered, {found} counted");
 }
 
 #[test]

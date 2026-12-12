@@ -572,9 +572,11 @@ mod released_pages {
         h.undo(&mut prj);
         assert_eq!(prj, before);
         // A project without any revision: the revision released first has the date too.
-        let (mut prj, mut h) = (before.clone(), History::new(&before));
+        let mut prj = before.clone();
         prj.revisions.clear();
         prj.baselines.clear();
+        // The history starts with the project as it is: a front end commits a change before a command.
+        let mut h = History::new(&prj);
         dated(&p, &mut prj, &mut h);
         assert!(prj.revisions.iter().all(|r| r.date == "2026-12-03") && prj.baselines.iter().all(|b| b.date == "2026-12-03"), "{:?}", prj.revisions.iter().map(|r| &r.date).collect::<Vec<_>>());
     }
@@ -701,4 +703,114 @@ fn the_readability_check_runs_through_the_plugins() {
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!(found[0].severity, Severity::Warning);
     assert_eq!(found[0].message(), "A text of \"Second note\" overlaps a text of \"First note\"");
+}
+
+/// Commands of a plugin that change pages in place (`Registry::command`) and through a context.
+struct PageCommands;
+
+impl Plugin for PageCommands {
+    fn info(&self) -> Info {
+        Info { id: "page_commands".into(), name: Text::Borrowed("Pages"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.command("describe_second", "Describes the second page", vec![], |prj, _| {
+            prj.pages[1].description = "Second".into();
+            Ok(Value::Null)
+        });
+        reg.command("fail_halfway", "Fails after a change", vec![], |prj, _| {
+            prj.info.name = "Halfway".into();
+            Err("no".into())
+        });
+        reg.command("box_page", "Puts a structure box over the page with the most devices", vec![], |prj, _| {
+            box_page(prj);
+            Ok(Value::Null)
+        });
+        // As an external plugin's command does: on a copy, the difference recorded.
+        reg.command_ctx("box_page_on_copy", "Puts a structure box over the page with the most devices", vec![], |ctx, _| {
+            crate::host::edit_copy(ctx, |p| {
+                box_page(p);
+                Ok(Value::Null)
+            })
+        });
+        reg.command_ctx("delete_last_page", "Deletes the last page", vec![], |ctx, _| {
+            let id = ctx.project().pages.last().map(|pg| pg.id).ok_or("no page")?;
+            ctx.delete(id)?;
+            Ok(Value::Null)
+        });
+        Ok(())
+    }
+}
+
+/// A structure box with the function ZZ over the whole page with the most devices: they follow it.
+fn box_page(prj: &mut Project) {
+    let id = prj.new_id();
+    let Some(page) = prj.pages.iter_mut().filter(|pg| pg.is_editable()).max_by_key(|pg| pg.symbols.iter().filter(|s| !s.tag.is_empty()).count()) else { return };
+    // Devices with the function of their page take the one of the box.
+    page.function.clear();
+    let structure = openecraft_core::model::structure::Dt { function: "ZZ".into(), ..Default::default() };
+    page.structure_boxes.push(openecraft_core::model::structure::StructureBox { id, a: openecraft_core::geom::p(-10_000.0, -10_000.0), b: openecraft_core::geom::p(10_000.0, 10_000.0), structure, ..Default::default() });
+}
+
+#[test]
+fn a_command_on_a_copy_gets_the_fixups_of_a_plain_one_also_where_page_ids_repeat() {
+    let mut p = Plugins::default();
+    p.add(&PageCommands, Origin::BuiltIn).unwrap();
+    for repeated in [false, true] {
+        let mut prj = demo_project();
+        if repeated {
+            prj.pages.iter_mut().for_each(|pg| pg.id = 0);
+        }
+        let run = |name: &str| {
+            let (mut prj, mut h) = (prj.clone(), History::new(&prj));
+            let (_, kept) = p.run_txn(p.command(name).unwrap(), &mut h, &mut prj, EngineOrigin::Cli, true, &Map::new()).unwrap();
+            assert!(h.committed() == &prj && h.undo_steps() == 1, "{name}: one step, nothing left uncommitted");
+            (prj, kept)
+        };
+        let (plain, kept) = run("box_page");
+        // Where page ids repeat the boxes find no page of their own to follow (as before).
+        assert!(repeated || plain.device_tags().iter().any(|t| t.contains("ZZ")), "the devices followed the box: {:?}", plain.device_tags());
+        assert!(run("box_page_on_copy") == (plain, kept), "repeated ids: {repeated}");
+    }
+}
+
+#[test]
+fn a_plain_command_is_one_step_with_exact_undo_also_where_page_ids_repeat() {
+    let mut p = Plugins::default();
+    p.add(&PageCommands, Origin::BuiltIn).unwrap();
+    // Old files repeat page ids (0 in all of them): what worked there still works.
+    for repeated in [false, true] {
+        let mut prj = demo_project();
+        if repeated {
+            prj.pages.iter_mut().for_each(|pg| pg.id = 0);
+        }
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        p.run_txn(p.command("describe_second").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &Map::new()).unwrap();
+        assert_eq!(prj.pages[1].description, "Second");
+        assert!(h.committed() == &prj && h.undo_steps() == 1, "one step, nothing left uncommitted");
+        let after = prj.clone();
+        h.undo(&mut prj);
+        assert!(prj == before, "undo takes it back exactly");
+        h.redo(&mut prj);
+        assert!(prj == after, "redo brings it back");
+        // A failing command changes nothing and makes no step.
+        assert!(p.run_txn(p.command("fail_halfway").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &Map::new()).is_err());
+        assert!(prj == after && h.committed() == &prj && h.undo_steps() == 1);
+    }
+}
+
+#[test]
+fn a_command_whose_ops_do_not_fit_the_committed_project_is_taken_back() {
+    let mut p = Plugins::default();
+    p.add(&PageCommands, Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    // A page added but not committed: the step that deletes it cannot be made on the committed project.
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "99", "Pending", openecraft_core::model::PageKind::Schematic));
+    let pending = prj.clone();
+    let e = p.run_txn(p.command("delete_last_page").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &Map::new()).unwrap_err();
+    assert!(e.contains("undo step"), "{e}");
+    assert!(prj == pending && h.undo_steps() == 0, "the command is taken back, no step");
 }

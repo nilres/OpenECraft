@@ -2305,6 +2305,22 @@ fn a_command_commits_the_open_edit_first_as_a_step_of_its_own() {
 }
 
 #[test]
+fn a_command_commits_a_write_not_committed_yet_first_as_a_step_of_its_own() {
+    use openecraft_core::engine::Origin;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.prj.legacy_mut().info.name = "Written".into();
+    let rev = s.history.rev;
+    let command = plugins.command("add_segment").expect("built in").clone();
+    let args = serde_json::json!({ "name": "Plant" });
+    s.run_command(&plugins, &command, Origin::Editor, args.as_object().unwrap()).unwrap();
+    assert_eq!(s.history.rev, rev + 2, "the write and the command are a step each");
+    s.undo();
+    assert!(s.prj.preplanning.segments.is_empty());
+    assert_eq!(s.prj.info.name, "Written");
+}
+
+#[test]
 fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
     use openecraft_core::engine::Origin;
     let (dir, manifest) = project_folder("library-ids");
@@ -2912,4 +2928,26 @@ fn the_first_job_of_a_project_opened_says_so_once() {
     s.replace(demo_project(), None, None);
     assert!(s.checks_of_another_project(), "the worker stops the job of the project before at once");
     assert!(!s.checks_of_another_project());
+}
+
+#[test]
+fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
+    let mut s = Session::new(demo_project(), None);
+    let mut held = HeldCopy::default();
+    held.keep(&s.prj, Some(Box::new(Project::clone(&s.prj))));
+    assert!(held.take(&s.prj).is_some(), "the project did not change");
+    assert!(held.take(&s.prj).is_none(), "taken once");
+    // Every route that changes the project ends the copy: an edit, undo, redo, a state of a server, another project.
+    let changes: [fn(&mut Session); 5] = [
+        |s| s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.pages[0].description = "Mains".into()),
+        |s| s.undo(),
+        |s| s.redo(),
+        |s| s.sync(|p| { let mut p = p.clone(); p.pages[0].description = "Server".into(); p }),
+        |s| s.replace(demo_project(), None, None),
+    ];
+    for change in changes {
+        held.keep(&s.prj, Some(Box::new(Project::clone(&s.prj))));
+        change(&mut s);
+        assert!(held.take(&s.prj).is_none());
+    }
 }
