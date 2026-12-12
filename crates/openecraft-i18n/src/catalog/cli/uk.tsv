@@ -112,7 +112,9 @@ Give a device tag	Вкажіть позначення пристрою
 Give either template or path	Вкажіть або template, або path
 Give the folder the copies go into	Вкажіть папку, до якої потрапляють копії
 Give the project (path) or its files (files)	Вкажіть проєкт (path) або його файли (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Задає виробу проєкту світлорозподіл його виробника з файлу EULUMDAT (.ldt) або IES (.ies); розрахунок освітлення використовує його для кожного світильника з цим виробом
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Надає користувачу або групі роль для виробника (області) сервера виробів, з deny позбавляє її прав, з revoke вилучає призначення (лише адміністратори)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Задає ділянці рік погоди з файлу погоди (EPW) для денного світла приміщень протягом року (calculate_daylight_year); виводить денне світло ділянки, як set_weather
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Групи для генерування, символи підстановки дозволено (-X*, -W1); порожньо: усі
 Height in mm; the image keeps its aspect ratio inside	Висота в мм; зображення зберігає всередині свої пропорції
 History entries kept per part (default: the setting of the server)	Кількість записів журналу, що зберігаються для виробу (типово: налаштування сервера)
@@ -133,6 +135,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Вставл
 Invalid form: {}	Недійсна форма: {}
 Keep the file checked out after the check-in	Залишити файл отриманим для редагування після повернення
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Тип сервера: OpenECraft (сервер виробів) або Eplan (EPLAN Data Portal: лише пошук і читання, маркер – персональний маркер доступу облікового запису EPLAN)
+LDT or IES file	Файл LDT або IES
 Language of the export (a project language)	Мова експорту (одна з мов проєкту)
 Left edge in mm from the left of the title block area	Лівий край у мм від лівої межі області основного напису
 Library file	Файл бібліотеки

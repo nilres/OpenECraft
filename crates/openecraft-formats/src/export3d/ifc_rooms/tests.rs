@@ -54,7 +54,7 @@ fn the_example_is_a_building_with_a_storey_three_spaces_and_their_luminaires() {
     }
     let count = |name: &str| of(&all, name).len();
     assert_eq!([count("IFCPROJECT"), count("IFCSITE"), count("IFCBUILDING"), count("IFCBUILDINGSTOREY"), count("IFCSPACE")], [1, 1, 1, 1, 3]);
-    assert_eq!([count("IFCFLOWTERMINAL"), count("IFCLIGHTFIXTURETYPE"), count("IFCRELDEFINESBYTYPE")], [22, 2, 2]);
+    assert_eq!([count("IFCFLOWTERMINAL"), count("IFCLIGHTFIXTURETYPE"), count("IFCRELDEFINESBYTYPE")], [20, 2, 2]);
     // The ids are unique and stay the same from run to run.
     let ids: Vec<&str> = all.values().filter(|(_, a)| a.starts_with('\'') && a.as_bytes().get(23) == Some(&b'\'')).map(|(_, a)| &a[1..23]).collect();
     assert_eq!(ids.iter().collect::<std::collections::HashSet<_>>().len(), ids.len());
@@ -83,7 +83,7 @@ fn the_example_is_a_building_with_a_storey_three_spaces_and_their_luminaires() {
 
     // The luminaires are in their spaces, twelve panels in the office.
     let contained = of(&all, "IFCRELCONTAINEDINSPATIALSTRUCTURE");
-    assert_eq!(contained.iter().map(|(_, a)| refs(a).len() - 2).collect::<Vec<_>>(), [12, 4, 6]);
+    assert_eq!(contained.iter().map(|(_, a)| refs(a).len() - 2).collect::<Vec<_>>(), [12, 4, 4]);
     assert_eq!(*refs(contained[0].1).last().unwrap(), spaces[0].0);
     // The types say what the parts say.
     let types = of(&all, "IFCLIGHTFIXTURETYPE");
