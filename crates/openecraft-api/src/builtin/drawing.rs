@@ -334,6 +334,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         },
     },
     CtxSpec {
+        name: "move_symbol",
+        help: tr_const!("Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change"),
+        params: &[
+            param("symbol", Kind::Str, tr_const!("Key of a project symbol (list_symbols)")),
+            optional("before", Kind::Str, tr_const!("Symbol to put it before; without it: at the end of its library")),
+        ],
+        run: |c, a| {
+            c.edit(|prj| {
+                prj.symbols.move_symbol(a.req("symbol"), a.str("before"))?;
+                let library = prj.symbols.iter().find(|s| s.key == a.req("symbol")).map(|s| s.library.clone()).unwrap_or_default();
+                let order: Vec<&str> = prj.symbols.library_order(&library).into_iter().map(|i| prj.symbols[i].key.as_str()).collect();
+                Ok(json!({ "library": library, "symbols": order }))
+            })
+        },
+    },
+    CtxSpec {
         name: "rename_layer",
         help: tr_const!("Renames a layer together with the layer of its items"),
         params: &[param("layer", Kind::Str, tr_const!("Layer name")), param("name", Kind::Str, tr_const!("New name"))],

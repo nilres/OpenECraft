@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
-pub use crate::model::symlib::{UserPin, UserSymbol};
+pub use crate::model::symlib::{order_cmp, UserPin, UserSymbol};
 pub mod ema;
 mod front_view;
 
@@ -92,6 +92,7 @@ impl Default for UserSymbol {
             plc_channels: Vec::new(),
             name: "New symbol".into(),
             library: "User".into(),
+            sort_key: String::new(),
             letter: "A".into(),
             class: String::new(),
             func: Func::Main { mirror: false },
@@ -428,6 +429,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         source_data: None,
         name,
         library: "User".into(),
+        sort_key: String::new(),
         letter: def.letter.into(),
         class: existing.iter().find(|u| u.key == def.key).map(|u| u.class.clone()).unwrap_or_default(),
         func: def.func,
