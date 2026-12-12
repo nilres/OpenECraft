@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Bir binaya topraklama elektrodu ekler: en alt katın temel plağında dış duvarlar boyunca gözlü bir temel topraklaması, duvarların çevresinde toprakta bir halka topraklama veya bir topraklama kazığı; malzemesi malzeme listesine girer
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Bir pano ekler: bir sistemden, boyutlarından birinde (veya özel boyutta) ya da bir pano parçasından
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	İki kuşaklama noktası arasına bir eş potansiyel kuşaklama iletkeni ekler (ana topraklama barası, panolar, iletken dış hatlar, metal taşıyıcılar)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Projenin bir antedine bir görüntü (ör. şirket logosu) ekler; dosya olmadan proje logosunu gösterir
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Acil aydınlatma için bir odanın seviyesine bir kaçış yolu ekler: başlangıcından çıkışa kadar odalardan ve kapılardan geçen orta çizgisi; calculate_emergency_lighting acil durum işletimindeki ışığını verir
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Projenin bir antedine bir görüntü (ör. şirket logosu) ekler; dosya olmadan proje logosunu gösterir
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Henüz sayfası olmayan, odaları bulunan her kat için bir tesisat planı sayfası ekler; sayfalar odalardan çizilir ve üzerlerinde sürüklenenler montaj alanında taşınır
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Projenin bir etiketleme şemasını ekler veya değiştirir, kaldırır ya da etiketleme dışa aktarımı için kullanılacak şemayı seçer
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Projeye bir makine ekler veya değiştirir (aynı kimliğe sahip yerleşik bir makine değiştirilir) ya da kaldırır
@@ -347,6 +347,7 @@ End brackets and end plates from the tech data of the terminal parts	Klemens par
 End holes from the bar end as a multiple of the width	Genişliğin katı olarak bara ucundan uç delikleri
 End: device tag and connection point, e.g. -S1:14	Bitiş: cihaz etiketi ve bağlantı noktası, ör. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Kaçış yolu: calculate_emergency_lighting'in gösterdiği şekliyle kimliği
+Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bir bağlantının kaynağını ve hedefini tek adımda değiştirir; her ucun sonlandırmaları ve diğer verileri bağlantı noktasında kalır
 Explain a page	Sayfayı açıkla
 Explains the circuits and devices of a page	Bir sayfanın devrelerini ve cihazlarını açıklar
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Projeyi list_exports formatlarından birinde dışa aktarır; ikili formatlar (dwg, jt) için çıktı dosyası gerekir
@@ -824,6 +825,7 @@ Offset from the symbol position in mm (default: below the symbol)	Sembol konumun
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Telde gösterilen kablo etiketinin otomatik yerinden kayması, bir nokta [dx, dy] mm cinsinden (nokta yok = otomatik)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Damar tanımının otomatik yerinden kayması, bir nokta [dx, dy] mm cinsinden (nokta yok = otomatik)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	Bir proje şablonunun sayfasında: & ile birleştirilen OPTION=değer, OPTION!=değer, OPTION=a|b (get_template parametreleri ve formülleri); şablondan başlatılan bir proje, koşul sağlanmadığında sayfayı dışarıda bırakır. Boş: her zaman
+One end of the connection, e.g. -K1:13	Bağlantının bir ucu, örn. -K1:13
 One end, e.g. -K1:A1	Bir uç, ör. -K1:A1
 One row per printed label instead of a count	Sayı yerine yazdırılan her etiket için bir satır
 Only devices on these pages (names separated by commas)	Yalnızca bu sayfalardaki cihazlar (adlar virgülle ayrılmış)
@@ -969,6 +971,7 @@ Potential name, e.g. L1 or +24V	Potansiyel adı, ör. L1 veya +24V
 Potential {} already exists	Potansiyel {} zaten var
 Pre-planning (CSV)	Ön planlama (CSV)
 Pre-planning (Excel)	Ön planlama (Excel)
+Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Yerleştirilmiş bir fonksiyonun bağlantı noktasını bağlantılarının kaynağı veya hedefi olarak ayarlar; proje seçeneğinden önceliklidir
 Product (-) the region gives; empty = inherited	Bölgenin verdiği ürün (-); boş = devralınır
 Product filter (-)	Ürün filtresi (-)
 Production status	Üretim durumu
@@ -996,9 +999,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	DXF metni olarak verilen başka bir disiplinin çizimini referans çizimi olarak bir sayfanın veya seviyenin altına koyar (add_reference_drawing aracı bunu bir DXF veya DWG dosyasından okur)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Aydınlatma hesaplaması için bir odaya bir mobilya parçası yerleştirir: ışığı gölgeleyen ve yansıtan bir kutu (desk, shelf, partition, machine); başka bir boyut verilmezse türünün boyutunda; list_lighting bir odanın mobilyasını gösterir
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Bir koruma cihazı için bir prizi, anahtarı, armatürü, ısıtıcı elemanı, buatı veya cihaz bağlantı kutusunu tesisin bir noktasında bir odaya (tavan armatürü oradaki tavana, diğer her şey montaj yüksekliğinde en yakın duvara; odanın dışında en yakın duvarının dış yüzüne) ve şemaya yerleştirir: devrenin tesisat sayfasında önceki cihazdan veya belirtilen cihazdan gelen bir kabloyla yeni bir cihaz; koruma cihazı olmadan yalnızca odaya (veri ve anten prizleri, duman dedektörleri)
-Quantity (default 1)	Miktar (varsayılan 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Bir odaya bir gözlemci yerleştirir: armatürlerden kamaşması değerlendirilen (UGR) biri; bir yerde, göz yüksekliği ve bakış yönüyle; gözlemcisi olmayan bir oda, odanın her iki ekseni boyunca bakan, ızgara üzerindeki varsayılan oturma yerlerinde değerlendirilir
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Bir parçanın istenen aydınlık şiddetine ulaşan en küçük düzenli armatür alanını (bkz. estimate_luminaires) bir odanın tavanına, orada asılı armatürlerin yerine yerleştirir; alanı ve yerleştirilen öğeleri verir
+Quantity (default 1)	Miktar (varsayılan 1)
 Quantity per end (default 1)	Uç başına miktar (varsayılan 1)
 R/X ratio of the supply impedance	Besleme empedansının R/X oranı
 Rack number	Raf numarası
@@ -1209,6 +1212,7 @@ Smallest room kept, m² (default 1; kept with the floor plan)	Korunan en küçü
 Smallest web at cutouts	Kesimlerdeki en küçük ara
 Smallest web between holes	Delikler arası en küçük ara
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sayfaları bölümler içinde tanımlarına göre sıralar: sayfa ağacının seviyelerine göre (seviye yoksa tüm yönlere göre), bir sayfa yönünün kodlarına tanımlanma sırasıyla, ardından sayfa numarasına göre
+Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Bir bağlantının kaynağı: placement (ilk yerleştirilen uç) veya tag_order (cihaz etiketi önce gelen uç)
 Spare terminals at the end of the strip	Şeridin sonundaki yedek klemensler
 Springback in percent of the angle	Açının yüzdesi olarak geri esneme
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Virgülle ayrılmış standartlar, ilk eşleşme kazanır, ör. acme, nfpa; boş: yalnızca General; adlar küçük harfle yazılır ve yalnızca harf, rakam, _ - . içerir
@@ -1392,6 +1396,7 @@ Unknown bus system: {}	Bilinmeyen bus sistemi: {}
 Unknown cable: {}	Bilinmeyen kablo: {}
 Unknown check: {}	Bilinmeyen kontrol: {}
 Unknown class: {}	Bilinmeyen sınıf: {}
+Unknown connection end: {}	Bilinmeyen bağlantı ucu: {}
 Unknown data type: {}	Bilinmeyen veri türü: {}
 Unknown direction {}: left, right, up or down	Bilinmeyen yön {}: left, right, up veya down
 Unknown door hinge: {}	Bilinmeyen menteşe tarafı: {}
@@ -1439,6 +1444,7 @@ Unknown shield ends: {}	Bilinmeyen ekran uçları: {}
 Unknown side of a rack: {} (front or rear)	Bilinmeyen rack tarafı: {} (front veya rear)
 Unknown side {} (socket or pin)	Bilinmeyen taraf {} (socket veya pin)
 Unknown side: {}	Bilinmeyen taraf: {}
+Unknown source rule: {}	Bilinmeyen kaynak kuralı: {}
 Unknown state: {}	Bilinmeyen durum: {}
 Unknown station kind: {}	Bilinmeyen istasyon türü: {}
 Unknown table: {}	Bilinmeyen tablo: {}
@@ -1555,6 +1561,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc veya xlpe
 sequential, page_column, potential or format	sequential, page_column, potential veya format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium veya plastic
+source, target or none	source (kaynak), target (hedef) veya none (yok)
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link veya quantity (varsayılan text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt veya it
 too long	çok uzun

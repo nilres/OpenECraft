@@ -939,3 +939,25 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Source and target of connections
+
+Hosts advertising `connection_source_target` give each connection of `list_connections` its
+source as `from` and its target as `to`. The first rule that decides wins: an exchange of
+the ends (`layout.connection_sources`, pairs of `source` and `target` connection points such
+as `-K1:13`), a preset on a connection point of a placed function (`pin_ends` of the symbol,
+pin index to `Source` or `Target`; two ends with the same preset decide nothing), the source
+a drawing states (directed T-junctions, drawn wire targets, the cables of a page with a
+cable per connection), then the project option `wire_settings.source_by`: `Placement`
+(default, the end placed first: page, then left to right, top to bottom) or `TagOrder` (the
+end whose device tag with its structure identifiers comes first, then the connection point;
+ends without a tag keep the placement). `wire_settings` takes `source_by` (`placement` or
+`tag_order`). `exchange_connection_ends` (plugin `wiring`, `from`, `to`) exchanges the ends
+of one connection as one step; terminations and the other data of each end are stored by
+connection point, so they change roles with it. `set_connection_point_end` (`id`, `pin`,
+`end`: `source`, `target` or `none`) sets the preset. Old files load unchanged; the
+additions are backwards compatible and `API_VERSION` is unchanged.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
+```

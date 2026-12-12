@@ -330,6 +330,7 @@ pub const PROJECT_FEATURES: &[&str] = &[
     "form_customization",
     "simulation_scenarios",
     "library_standards",
+    "connection_source_target",
 ];
 
 /// Sends a request; `{"error": …}` becomes an error. Every request names the

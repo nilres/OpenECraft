@@ -72,6 +72,8 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un cod modificat face din schemă schema proprie a proiectului; un șablon de proiect o transmite mai departe. Dispozitivele își păstrează marcajele până când sunt redenumite.
+A connection point set as source or target is that end of each of its connections, whatever the project option says	Un punct de conexiune setat ca sursă sau destinație este acel capăt al fiecăreia dintre conexiunile sale, indiferent de opțiunea proiectului
+A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Un punct de conexiune setat ca sursă sau destinație are prioritate; Inversează sursa și destinația pe un fir întoarce o conexiune.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	O bandă transportoare: pornirea directă a unui motor cu circuit de comandă și intrări și ieșiri PLC.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	O copie cu ID nou este un proiect separat; o copie care păstrează ID-ul continuă ca același proiect.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Un decupaj de aceeași dimensiune în același loc în peretele lateral al vecinului: împreună formează o trecere de cabluri
@@ -357,6 +359,8 @@ Bus system	Sistem de magistrală
 Bus systems	Sisteme de magistrală
 Bus topology	Topologie de magistrală
 Busbar systems in the duct and rail totals	Sisteme de bare colectoare în totalurile canalelor și șinelor
+By placement: the end placed first	După plasare: capătul plasat primul
+By tag order: the end whose device tag comes first	După ordinea marcajelor: capătul al cărui marcaj de echipament vine primul
 Byte order mark	Marcaj de ordine a octeților (BOM)
 CCF	CCF
 CSV or Excel	CSV sau Excel
@@ -956,6 +960,7 @@ Example projects	Proiecte exemplu
 Example: {}	Exemplu: {}
 Exchange log	Jurnal de schimb
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Schimbați articole cu o bază de date globală de articole (openecraft-parts-server) sau citiți EPLAN Data Portal
+Exchange source and target	Inversează sursa și destinația
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Schimb cu ERP, PDM, PLM, ECAD, MCAD, achiziții și automate de prelucrare a conductoarelor
 Explain the selected items and how they are connected.	Explică elementele selectate și cum sunt conectate.
 Explain this message of the project check and how to fix it: {}	Explică acest mesaj al verificării proiectului și cum se remediază: {}
@@ -2652,7 +2657,10 @@ Sort by designation	Sortare după denumire
 Sort order	Ordine de sortare
 Sort pages by designation	Sortează paginile după denumire
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortează paginile în cadrul secțiunilor lor după denumire: nivelurile arborelui paginilor și ordinea tipurilor de document (gestionarea structurii)
+Source and target	Sursă și destinație
+Source and target of connections	Sursa și destinația conexiunilor
 Source language	Limbă sursă
+Source or target	Sursă sau destinație
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
 Space kept free of routes, or for one class only: click two corners	Spațiu păstrat liber de trasee sau rezervat unei singure clase: faceți clic pe două colțuri
@@ -2820,6 +2828,7 @@ The check warns about cable ducts filled above this level	Verificarea avertizeaz
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Comenzile tuturor pluginurilor, pe pluginuri, cu căutare; steaua fixează o comandă în fila Pluginuri
 The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
+The connection runs from {} to {} now	Conexiunea merge acum de la {} la {}
 The coordinates start from the page origin again	Coordonatele pornesc din nou de la originea paginii
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.
 The crossed wires get free cores of the cable in order	Conductoarele intersectate primesc pe rând fire libere ale cablului
@@ -3073,6 +3082,7 @@ Turn on when the window has a black edge and clicks land beside the mouse pointe
 Turn the 3D view to the point	Întoarcerea vederii 3D spre punct
 Turns forward	Se rotește în sens direct
 Turns in reverse	Se rotește în sens invers
+Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Întoarce conexiunea firului selectat: sursa sa devine destinația; terminațiile rămân la punctele lor de conexiune
 Twin ferrules where two wires share a connection point	Manșoane duble unde două conductoare împart un punct de conexiune
 Two fingers	Două degete
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Două canaturi, fiecare cu balamale pe marginea exterioară; aparatele de pe ușă merg cu canatul de sub mijlocul lor

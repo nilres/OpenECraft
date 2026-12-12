@@ -1227,6 +1227,7 @@ New own item of the visual inspection	Gözle muayenenin yeni kendi maddesi
 Nibbling	Nibbling
 No blind is \"{}\": {}	Hiçbir güneşlik \"{}\" değildir: {}
 No client number is left for this working copy	Bu çalışma kopyası için istemci numarası kalmadı
+No connection between {} and {}	{} ile {} arasında bağlantı yok
 No connection {}	{} bağlantısı yok
 No core {} on cable {}	{1} kablosunda {0} damarı yok
 No devices to add to the single-line diagram	Tek hat şemasına eklenecek cihaz yok
@@ -2033,7 +2034,6 @@ Tanks	Tanklar
 Tap	Kılavuz
 Tapped hole	Dişli delik
 Tapping	Kılavuz çekme
-Target	Hedef
 Task area {}	Görev alanı {}
 Task areas	Görev alanları
 Task areas that do not reach their values: {}	Değerlerine ulaşmayan görev alanları: {}

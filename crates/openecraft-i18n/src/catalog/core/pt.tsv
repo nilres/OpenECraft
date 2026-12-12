@@ -1227,6 +1227,7 @@ New own item of the visual inspection	Novo item próprio da inspeção visual
 Nibbling	Roedura
 No blind is \"{}\": {}	Nenhuma persiana é \"{}\": {}
 No client number is left for this working copy	Não resta nenhum número de cliente para esta cópia de trabalho
+No connection between {} and {}	Nenhuma conexão entre {} e {}
 No connection {}	Nenhuma conexão {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
@@ -2034,7 +2035,6 @@ Tanks	Tanques
 Tap	Macho de roscar
 Tapped hole	Furo roscado
 Tapping	Rosqueamento
-Target	Destino
 Task area {}	Área de tarefa {}
 Task areas	Áreas de tarefa
 Task areas that do not reach their values: {}	Áreas de tarefa que não atingem seus valores: {}

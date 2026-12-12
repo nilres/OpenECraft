@@ -205,6 +205,28 @@ with `autoconnect` to draw the wires to facing connection points, `update_connec
 `list_connection_symbols` (kind, routing, links and the wires of each). `autoconnect`
 takes the ids of connection symbols too.
 
+## Source and target
+
+Every connection runs from a source to a target: the *From* and *To* of the
+connection list, the production wire list with its terminations of both ends, and
+`list_connections`. The first rule that decides wins:
+
+1. **Exchange:** *Exchange source and target* on a wire (its context menu or
+   *Connections › Source and target*, `exchange_connection_ends --from -K1:13 --to -X1:3`)
+   turns that one connection round in one undo step. The terminations and the other data
+   of each end stay at their connection point, so they change columns with it.
+2. **Preset:** a connection point of a placed function can be set as *Source* or *Target*
+   (*Source or target* in its properties, `set_connection_point_end`); two ends with the
+   same preset leave the decision to the next rule.
+3. **The drawing:** directed T-junctions, drawn wire targets and the cables of a page with
+   a cable per connection name their source.
+4. **Project option** (*Connections › Wire crossings…*, *Source and target of
+   connections*, `wire_settings --source_by`): *By placement* (the default, the end placed
+   first: page, then left to right, top to bottom) or *By tag order* (the end whose device
+   tag with its structure identifiers comes first, then the connection point, so that two
+   functions give the same source wherever and whenever they are drawn). Ends without a tag
+   keep the placement.
+
 ## Wire numbers
 
 One number per connection (all its wire segments; the two sides of a

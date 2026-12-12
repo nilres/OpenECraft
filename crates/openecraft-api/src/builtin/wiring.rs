@@ -7,7 +7,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::potentials::PotentialKind;
-use openecraft_core::model::{NumberPer, NumberScheme, Project};
+use openecraft_core::model::{ConnectionEnd, NumberPer, NumberScheme, Project};
 use openecraft_core::production::{self, EndTreatment, FerruleCode, Termination, Twin};
 use openecraft_core::wiring::{self, Mark, Order, Status};
 use openecraft_core::marking;
@@ -146,6 +146,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("to", Kind::Str, tr_const!("Other end of the wire, e.g. -X1:3: only this wire")),
         ],
         run: set_termination,
+    },
+    CtxSpec {
+        name: "exchange_connection_ends",
+        help: tr_const!("Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point"),
+        params: &[
+            param("from", Kind::Str, tr_const!("One end of the connection, e.g. -K1:13")),
+            param("to", Kind::Str, tr_const!("Other end, e.g. -X1:3")),
+        ],
+        run: exchange_connection_ends,
+    },
+    CtxSpec {
+        name: "set_connection_point_end",
+        help: tr_const!("Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Symbol id")),
+            param("pin", Kind::Int, tr_const!("Zero-based connection point index")),
+            param("end", Kind::Str, tr_const!("source, target or none")),
+        ],
+        run: set_connection_point_end,
     },
     CtxSpec {
         name: "set_ferrules",
@@ -502,6 +521,37 @@ fn end_json(at: &str, e: Option<EndTreatment>, twin: Option<&Twin>) -> Value {
         "description": e.map(|e| e.describe()),
         "missing": e.is_some_and(|e| e.missing()),
         "twin_with": twin.map(|t| t.with.clone()),
+    })
+}
+
+fn exchange_connection_ends(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let [source, target] = openecraft_core::netlist::ends::exchange(prj, a.req("from"), a.req("to"))?;
+        Ok(json!({ "source": source, "target": target }))
+    })
+}
+
+fn set_connection_point_end(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = a.int("id").unwrap_or_default() as u64;
+        let pin = int_in(a, "pin", 0, u32::MAX.into())?.unwrap_or(0) as usize;
+        let end = match a.req("end").trim() {
+            "none" | "" => None,
+            k => Some(ConnectionEnd::from_key(k).ok_or_else(|| tr_fmt!("Unknown connection end: {}", k))?),
+        };
+        let page = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.id == id)).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+        if prj.pages[page].locked {
+            return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[page].id]).refuse());
+        }
+        let s = prj.pages[page].symbols.iter_mut().find(|s| s.id == id).expect("symbol of the page");
+        if pin >= s.pins.len() {
+            return Err(tr_fmt!("Connection point index {} is out of range", pin));
+        }
+        match end {
+            Some(end) => s.pin_ends.insert(pin, end),
+            None => s.pin_ends.remove(&pin),
+        };
+        Ok(json!({ "id": id, "pin": pin, "end": end.map_or("none", ConnectionEnd::key) }))
     })
 }
 

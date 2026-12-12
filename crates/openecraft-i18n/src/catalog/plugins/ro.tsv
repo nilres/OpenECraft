@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Adaugă o priză de pământ unei clădiri: o priză de pământ de fundație în placa celui mai de jos nivel de-a lungul pereților exteriori în ochiuri, o priză de pământ inelară în sol în jurul pereților sau un electrod vertical; materialul ei intră în lista de materiale
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Adaugă o carcasă: dintr-un sistem, într-una dintre dimensiunile sale (sau o dimensiune personalizată), sau dintr-un articol de carcasă
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Adaugă un conductor de legătură echipotențială între două puncte de legătură echipotențială (bornă principală de împământare, carcase, contururi conductoare, suporturi metalice)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adaugă o imagine (de ex. sigla firmei) într-un cartuș al proiectului; fără fișier arată sigla proiectului
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Adaugă o cale de evacuare nivelului unei încăperi pentru iluminatul de siguranță: axa ei de la început până la ieșire, prin încăperi și uși; calculate_emergency_lighting îi dă lumina în funcționare de siguranță
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adaugă o imagine (de ex. sigla firmei) într-un cartuș al proiectului; fără fișier arată sigla proiectului
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Adaugă o pagină de plan de instalare pentru fiecare nivel cu încăperi care nu are încă una; paginile sunt desenate din încăperi, iar ce se trage pe ele se mută în spațiul de montaj
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Adaugă sau modifică o schemă de marcare a proiectului, o elimină sau selectează schema folosită pentru exportul de marcare
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Adaugă sau modifică o mașină a proiectului (o mașină integrată cu același ID este înlocuită) sau o elimină
@@ -347,6 +347,7 @@ End brackets and end plates from the tech data of the terminal parts	Opritoare d
 End holes from the bar end as a multiple of the width	Găurile de capăt de la capătul barei ca multiplu al lățimii
 End: device tag and connection point, e.g. -S1:14	Sfârșit: identificator de dispozitiv și punct de conexiune, de ex. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Cale de evacuare: id-ul ei așa cum îl arată calculate_emergency_lighting
+Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Inversează sursa și destinația unei conexiuni într-un singur pas; terminațiile și celelalte date ale fiecărui capăt rămân la punctul său de conexiune
 Explain a page	Explică o pagină
 Explains the circuits and devices of a page	Explică circuitele și dispozitivele unei pagini
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportă proiectul într-un format din list_exports; formatele binare (dwg, jt) necesită un fișier de ieșire
@@ -824,6 +825,7 @@ Offset from the symbol position in mm (default: below the symbol)	Decalaj față
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Decalajul identificatorului cablului afișat la fir față de poziția automată, un punct [dx, dy] în mm (fără punct = automat)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Decalajul denumirii firului față de poziția automată, un punct [dx, dy] în mm (fără punct = automat)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	Pe o pagină a unui șablon de proiect: OPTION=valoare, OPTION!=valoare, OPTION=a|b, legate prin & (parametrii și formulele din get_template); un proiect pornit din șablon omite pagina când condiția nu este îndeplinită. Gol: întotdeauna
+One end of the connection, e.g. -K1:13	Un capăt al conexiunii, de ex. -K1:13
 One end, e.g. -K1:A1	Un capăt, de ex. -K1:A1
 One row per printed label instead of a count	Un rând per etichetă tipărită în locul unui număr
 Only devices on these pages (names separated by commas)	Numai dispozitivele de pe aceste pagini (nume separate prin virgule)
@@ -969,6 +971,7 @@ Potential name, e.g. L1 or +24V	Nume potențial, de ex. L1 sau +24V
 Potential {} already exists	Potențialul {} există deja
 Pre-planning (CSV)	Preplanificare (CSV)
 Pre-planning (Excel)	Preplanificare (Excel)
+Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Setează un punct de conexiune al unei funcții plasate ca sursă sau destinație a conexiunilor sale; are prioritate față de opțiunea proiectului
 Product (-) the region gives; empty = inherited	Produsul (-) dat de regiune; gol = moștenit
 Product filter (-)	Filtru de produs (-)
 Production status	Stadiul producției
@@ -996,9 +999,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Plasează un desen al altei specialități, dat ca text DXF, sub o pagină sau un nivel ca desen de referință (instrumentul add_reference_drawing îl citește dintr-un fișier DXF sau DWG)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Plasează o piesă de mobilier într-o încăpere pentru calculul iluminatului: un paralelipiped care umbrește lumina și o reflectă (desk, shelf, partition, machine), cu dimensiunea tipului său dacă nu se indică alta; list_lighting afișează mobilierul unei încăperi
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Pune o priză, un întrerupător, un corp de iluminat, un element de încălzire, o doză de derivație sau o doză de conectare a aparatului pentru un dispozitiv de protecție într-o încăpere într-un punct al instalației (un corp de iluminat de tavan pe tavan acolo, orice altceva pe cel mai apropiat perete la înălțimea sa de montaj; în afara încăperii pe exteriorul celui mai apropiat perete) și în schemă: un aparat nou pe pagina de instalație a circuitului cu un cablu de la aparatul dinainte sau de la aparatul indicat; fără dispozitiv de protecție doar în încăpere (prize de date și de antenă, detectoare de fum)
-Quantity (default 1)	Cantitate (implicit 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Plasează un observator într-o încăpere: o persoană a cărei orbire provocată de corpurile de iluminat este evaluată (UGR), la un loc, cu înălțimea ochilor și o direcție a privirii; o încăpere fără observatori este evaluată la locuri presupuse pe o grilă, care privesc de-a lungul ambelor axe ale încăperii
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Plasează pe tavanul unei încăperi cel mai mic câmp regulat de corpuri de iluminat ale unui articol care atinge iluminarea cerută (vezi estimate_luminaires), în locul corpurilor de iluminat care atârnă acolo; furnizează câmpul și elementele plasate
+Quantity (default 1)	Cantitate (implicit 1)
 Quantity per end (default 1)	Cantitate pe capăt (implicit 1)
 R/X ratio of the supply impedance	Raportul R/X al impedanței rețelei de alimentare
 Rack number	Număr rack
@@ -1209,6 +1212,7 @@ Smallest room kept, m² (default 1; kept with the floor plan)	Cea mai mică înc
 Smallest web at cutouts	Cea mai mică punte de material la decupaje
 Smallest web between holes	Cea mai mică punte de material între găuri
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortează paginile după denumirea lor în cadrul secțiunilor: după nivelurile arborelui paginilor (fără ele, după toate aspectele), după codurile unui aspect de pagină în ordinea definirii lor, apoi după numărul paginii
+Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Sursa unei conexiuni: placement (capătul plasat primul) sau tag_order (capătul al cărui marcaj de echipament vine primul)
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
 Springback in percent of the angle	Revenirea elastică în procente din unghi
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarde separate prin virgule, prima potrivire câștigă, de ex. acme, nfpa; gol: doar General; numele se scriu cu litere mici și conțin doar litere, cifre, _ - .
@@ -1392,6 +1396,7 @@ Unknown bus system: {}	Sistem de magistrală necunoscut: {}
 Unknown cable: {}	Cablu necunoscut: {}
 Unknown check: {}	Verificare necunoscută: {}
 Unknown class: {}	Clasă necunoscută: {}
+Unknown connection end: {}	Capăt de conexiune necunoscut: {}
 Unknown data type: {}	Tip de date necunoscut: {}
 Unknown direction {}: left, right, up or down	Direcție necunoscută {}: left, right, up sau down
 Unknown door hinge: {}	Parte necunoscută a balamalelor: {}
@@ -1439,6 +1444,7 @@ Unknown shield ends: {}	Capete de ecran necunoscute: {}
 Unknown side of a rack: {} (front or rear)	Parte necunoscută a unui rack: {} (front sau rear)
 Unknown side {} (socket or pin)	Parte necunoscută {} (socket sau pin)
 Unknown side: {}	Latură necunoscută: {}
+Unknown source rule: {}	Regulă de sursă necunoscută: {}
 Unknown state: {}	Stare necunoscută: {}
 Unknown station kind: {}	Tip de stație necunoscut: {}
 Unknown table: {}	Tabel necunoscut: {}
@@ -1555,6 +1561,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc sau xlpe
 sequential, page_column, potential or format	sequential, page_column, potential sau format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium sau plastic
+source, target or none	source (sursă), target (destinație) sau none (niciunul)
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link sau quantity (implicit text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt sau it
 too long	prea lung

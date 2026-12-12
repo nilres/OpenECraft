@@ -72,6 +72,8 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Kabel typu magistrali dla każdego połączenia bez kabla
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Zmieniony kod czyni system własnym systemem projektu; szablon projektu przekazuje go dalej. Urządzenia zachowują oznaczenia, dopóki nie zostaną przemianowane.
+A connection point set as source or target is that end of each of its connections, whatever the project option says	Punkt przyłączenia ustawiony jako źródło lub cel jest tym końcem każdego ze swoich połączeń, niezależnie od opcji projektu
+A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Punkt przyłączenia ustawiony jako źródło lub cel ma pierwszeństwo; Zamień źródło i cel na przewodzie odwraca jedno połączenie.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Przenośnik taśmowy: rozruch bezpośredni silnika z obwodem sterowania oraz wejściami i wyjściami PLC.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopia z nowym identyfikatorem jest osobnym projektem; kopia, która zachowuje identyfikator, jest dalej tym samym projektem.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Wycięcie tej samej wielkości w tym samym miejscu ściany bocznej sąsiada: razem tworzą przepust kablowy
@@ -357,6 +359,8 @@ Bus system	System magistrali
 Bus systems	Systemy magistral
 Bus topology	Topologia magistrali
 Busbar systems in the duct and rail totals	Systemy szyn zbiorczych w sumach kanałów i szyn
+By placement: the end placed first	Według rozmieszczenia: koniec umieszczony jako pierwszy
+By tag order: the end whose device tag comes first	Według kolejności oznaczeń: koniec, którego oznaczenie urządzenia jest pierwsze
 Byte order mark	Znacznik kolejności bajtów (BOM)
 CCF	CCF
 CSV or Excel	CSV lub Excel
@@ -956,6 +960,7 @@ Example projects	Projekty przykładowe
 Example: {}	Przykład: {}
 Exchange log	Dziennik wymiany
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Wymieniaj artykuły z globalną bazą danych artykułów (openecraft-parts-server) lub odczytuj EPLAN Data Portal
+Exchange source and target	Zamień źródło i cel
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Wymiana z systemami ERP, PDM, PLM, ECAD, MCAD, zaopatrzeniem i automatami do obróbki przewodów
 Explain the selected items and how they are connected.	Wyjaśnij zaznaczone elementy i sposób ich połączenia.
 Explain this message of the project check and how to fix it: {}	Wyjaśnij ten komunikat kontroli projektu i jak to naprawić: {}
@@ -2653,7 +2658,10 @@ Sort by designation	Sortuj według oznaczenia
 Sort order	Kolejność sortowania
 Sort pages by designation	Sortuj strony według oznaczenia
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Sortuje strony w obrębie ich sekcji według oznaczenia: poziomy drzewa stron i kolejność rodzajów dokumentów (zarządzanie strukturą)
+Source and target	Źródło i cel
+Source and target of connections	Źródło i cel połączeń
 Source language	Język źródłowy
+Source or target	Źródło lub cel
 Space	Spacja
 Space behind the door that devices must keep free (door-mounted devices, handles)	Przestrzeń za drzwiami, którą urządzenia muszą zostawić wolną (urządzenia montowane w drzwiach, uchwyty)
 Space kept free of routes, or for one class only: click two corners	Przestrzeń wolna od tras lub tylko dla jednej klasy: kliknij dwa narożniki
@@ -2821,6 +2829,7 @@ The check warns about cable ducts filled above this level	Kontrola ostrzega prze
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrole zachowują odstępy między klasami i pozwalają klasom nakładać się zgodnie z ustawieniami w Kontrolach zabudowy
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Polecenia wszystkich wtyczek według wtyczki, z wyszukiwaniem; gwiazdka przypina polecenie do karty Wtyczki
 The comment or markup is no longer in the project	Komentarza lub oznaczenia nie ma już w projekcie
+The connection runs from {} to {} now	Połączenie biegnie teraz od {} do {}
 The coordinates start from the page origin again	Współrzędne znów zaczynają się od początku strony
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopia powstaje ze stanu zapisanego na serwerze projektów. Zmiany, których inni użytkownicy jeszcze nie zapisali, nie są jej częścią. Sesje, blokady i prawa dostępu nie są kopiowane; oryginał pozostaje bez zmian.
 The crossed wires get free cores of the cable in order	Przecięte przewody otrzymują kolejno wolne żyły kabla
@@ -3076,6 +3085,7 @@ Turn on when the window has a black edge and clicks land beside the mouse pointe
 Turn the 3D view to the point	Obrócenie widoku 3D w stronę punktu
 Turns forward	Obraca się w prawo
 Turns in reverse	Obraca się w lewo
+Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Odwraca połączenie wybranego przewodu: jego źródło staje się celem; zakończenia pozostają przy swoich punktach przyłączenia
 Twin ferrules where two wires share a connection point	Tulejki podwójne tam, gdzie dwa przewody dzielą punkt połączenia
 Two fingers	Dwa palce
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dwa skrzydła, każde na zawiasach przy zewnętrznej krawędzi; urządzenia na drzwiach poruszają się ze skrzydłem pod ich środkiem

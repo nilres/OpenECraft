@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Lägger till ett jordtag i en byggnad: ett grundjordtag i bottenplattan på den lägsta nivån längs ytterväggarna i maskor, ett ringjordtag i marken runt väggarna eller ett jordspett; materialet hamnar i materiallistan
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Lägger till en kapsling: från ett system i en av dess storlekar (eller en anpassad storlek), eller från en kapslingsartikel
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Lägger till en potentialutjämningsledare mellan två anslutningspunkter (huvudjordningsskena, kapslingar, ledande konturer, metalliska kabelbärare)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Lägger till en bild (t.ex. företagets logotyp) i en namnruta i projektet; utan fil visas projektets logotyp
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Lägger till en utrymningsväg på ett rums nivå för nödbelysningen: dess mittlinje från start till utgång, genom rum och dörrar; calculate_emergency_lighting ger dess ljus vid nöddrift
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Lägger till en bild (t.ex. företagets logotyp) i en namnruta i projektet; utan fil visas projektets logotyp
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Lägger till en installationsplansida för varje våning med rum som ännu inte har någon; sidorna ritas från rummen, och det som dras på dem flyttas i monteringsutrymmet
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Lägger till eller ändrar ett märkningsschema i projektet, tar bort det eller väljer det schema som används för märkningsexporten
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lägger till eller ändrar en maskin i projektet (en inbyggd maskin med samma ID ersätts) eller tar bort den
@@ -347,6 +347,7 @@ End brackets and end plates from the tech data of the terminal parts	Ändstöd o
 End holes from the bar end as a multiple of the width	Ändhål från skenänden som en multipel av bredden
 End: device tag and connection point, e.g. -S1:14	Slut: apparatbeteckning och anslutningspunkt, t.ex. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Utrymningsväg: dess id som calculate_emergency_lighting visar det
+Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Byter källa och mål för en förbindelse i ett steg; avslutningarna och övriga data för varje ände stannar vid dess anslutningspunkt
 Explain a page	Förklara en sida
 Explains the circuits and devices of a page	Förklarar kretsarna och apparaterna på en sida
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporterar projektet i ett format från list_exports; binära format (dwg, jt) kräver en utdatafil
@@ -824,6 +825,7 @@ Offset from the symbol position in mm (default: below the symbol)	Förskjutning 
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Förskjutning av kabelbeteckningen vid ledningen från dess automatiska plats, en punkt [dx, dy] i mm (ingen punkt = automatiskt)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Förskjutning av ledarbeteckningen från dess automatiska plats, en punkt [dx, dy] i mm (ingen punkt = automatiskt)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	På en sida i en projektmall: OPTION=värde, OPTION!=värde, OPTION=a|b sammanfogade med & (parametrar och formler från get_template); ett projekt som startas från mallen utelämnar sidan när villkoret inte är uppfyllt. Tomt: alltid
+One end of the connection, e.g. -K1:13	Ena änden av förbindelsen, t.ex. -K1:13
 One end, e.g. -K1:A1	En ände, t.ex. -K1:A1
 One row per printed label instead of a count	En rad per utskriven etikett i stället för ett antal
 Only devices on these pages (names separated by commas)	Endast apparater på de här sidorna (namn åtskilda med kommatecken)
@@ -969,6 +971,7 @@ Potential name, e.g. L1 or +24V	Potentialnamn, t.ex. L1 eller +24V
 Potential {} already exists	Potential {} finns redan
 Pre-planning (CSV)	Förplanering (CSV)
 Pre-planning (Excel)	Förplanering (Excel)
+Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Anger en anslutningspunkt i en placerad funktion som källa eller mål för dess förbindelser; det går före projektets inställning
 Product (-) the region gives; empty = inherited	Produkt (-) som området ger; tomt = ärvs
 Product filter (-)	Produktfilter (-)
 Production status	Produktionsstatus
@@ -996,9 +999,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lägger en ritning från en annan disciplin, given som DXF-text, under en sida eller en våning som referensritning (verktyget add_reference_drawing läser den från en DXF- eller DWG-fil)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Placerar en möbel i ett rum för belysningsberäkningen: en låda som skuggar ljuset och reflekterar det (desk, shelf, partition, machine), med storleken för sin typ om ingen annan anges; list_lighting visar ett rums möbler
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Placerar ett vägguttag, en strömbrytare, en armatur, ett värmeelement, en kopplingsdosa eller en apparatanslutningsdosa för ett skyddsdon i ett rum vid en punkt i anläggningen (en takarmatur i taket där, allt annat på närmaste vägg på dess monteringshöjd; utanför rummet på utsidan av dess närmaste vägg) och i schemat: en ny apparat på gruppens installationssida med en kabel från apparaten före eller från den angivna apparaten; utan skyddsdon bara i rummet (data- och antennuttag, brandvarnare)
-Quantity (default 1)	Antal (standard 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Placerar en observatör i ett rum: någon vars bländning från armaturerna värderas (UGR), på en plats, med ögonhöjd och blickriktning; ett rum utan observatörer värderas vid antagna sittplatser i ett rutnät som tittar längs rummets båda axlar
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Placerar det minsta regelbundna fältet av armaturer av en artikel som når den krävda belysningsstyrkan (se estimate_luminaires) i ett rums tak, i stället för de armaturer som hänger där; ger fältet och de placerade posterna
+Quantity (default 1)	Antal (standard 1)
 Quantity per end (default 1)	Antal per ände (standard 1)
 R/X ratio of the supply impedance	R/X-förhållande för nätimpedansen
 Rack number	Racknummer
@@ -1209,6 +1212,7 @@ Smallest room kept, m² (default 1; kept with the floor plan)	Minsta rum som beh
 Smallest web at cutouts	Minsta material vid urtag
 Smallest web between holes	Minsta material mellan hål
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterar sidorna efter deras beteckning inom avsnitten: efter sidträdets nivåer (utan dem efter alla aspekter), efter koderna för en sidaspekt i den ordning de definierades, sedan efter sidnummer
+Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Källa för en förbindelse: placement (änden som placerades först) eller tag_order (änden vars apparatbeteckning kommer först)
 Spare terminals at the end of the strip	Reservplintar i slutet av plintraden
 Springback in percent of the angle	Återfjädring i procent av vinkeln
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarder åtskilda med kommatecken, första träffen vinner, t.ex. acme, nfpa; tomt: bara General; namn skrivs med gemener och innehåller bara bokstäver, siffror, _ - .
@@ -1392,6 +1396,7 @@ Unknown bus system: {}	Okänt bussystem: {}
 Unknown cable: {}	Okänd kabel: {}
 Unknown check: {}	Okänd kontroll: {}
 Unknown class: {}	Okänd klass: {}
+Unknown connection end: {}	Okänd förbindelseände: {}
 Unknown data type: {}	Okänd datatyp: {}
 Unknown direction {}: left, right, up or down	Okänd riktning {}: left, right, up eller down
 Unknown door hinge: {}	Okänd gångjärnssida: {}
@@ -1439,6 +1444,7 @@ Unknown shield ends: {}	Okända skärmändar: {}
 Unknown side of a rack: {} (front or rear)	Okänd sida av ett rack: {} (front eller rear)
 Unknown side {} (socket or pin)	Okänd sida {} (socket eller pin)
 Unknown side: {}	Okänd sida: {}
+Unknown source rule: {}	Okänd källregel: {}
 Unknown state: {}	Okänd status: {}
 Unknown station kind: {}	Okänd stationstyp: {}
 Unknown table: {}	Okänd tabell: {}
@@ -1555,6 +1561,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc eller xlpe
 sequential, page_column, potential or format	sequential, page_column, potential eller format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium eller plastic
+source, target or none	source (källa), target (mål) eller none (ingen)
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link eller quantity (standard text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt eller it
 too long	för lång

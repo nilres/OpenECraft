@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Додає заземлювач до будівлі: фундаментний заземлювач у фундаментній плиті нижнього рівня вздовж зовнішніх стін з комірками, кільцевий заземлювач у ґрунті навколо стін або вертикальний заземлювач; його матеріал потрапляє до специфікації
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Додає корпус: системи в одному з її розмірів (або довільного розміру) чи з виробу корпусу
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Додає провідник вирівнювання потенціалів між двома точками підключення (головна заземлювальна шина, шафи, струмопровідні контури, металеві кабельні конструкції)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Додає зображення (наприклад, логотип компанії) до основного напису проєкту; без файлу показується логотип проєкту
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Додає евакуаційний шлях на рівень приміщення для аварійного освітлення: його осьову лінію від початку до виходу, через приміщення та двері; calculate_emergency_lighting дає його світло в аварійному режимі
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Додає зображення (наприклад, логотип компанії) до основного напису проєкту; без файлу показується логотип проєкту
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Додає сторінку плану інсталяції для кожного рівня з приміщеннями, який її ще не має; сторінки малюються за приміщеннями, а те, що на них перетягують, переміщується в монтажному просторі
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Додає або змінює схему маркування проєкту, вилучає її або вибирає схему для експорту маркування
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Додає або змінює верстат проєкту (вбудований верстат з тим самим ідентифікатором замінюється) або вилучає його
@@ -347,6 +347,7 @@ End brackets and end plates from the tech data of the terminal parts	Кінце�
 End holes from the bar end as a multiple of the width	Кінцеві отвори від кінця шини як кратне ширини
 End: device tag and connection point, e.g. -S1:14	Кінець: позначення пристрою та точка підключення, напр. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Евакуаційний шлях: його id, як його показує calculate_emergency_lighting
+Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Міняє місцями джерело і ціль з'єднання за один крок; оконцювання та інші дані кожного кінця залишаються біля його точки підключення
 Explain a page	Пояснити сторінку
 Explains the circuits and devices of a page	Пояснює кола та пристрої сторінки
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Експортує проєкт в одному з форматів list_exports; для двійкових форматів (dwg, jt) потрібен вихідний файл
@@ -824,6 +825,7 @@ Offset from the symbol position in mm (default: below the symbol)	Зміщенн
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Зміщення позначення кабелю біля проводу від його автоматичного місця, одна точка [dx, dy] у мм (без точки = автоматично)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Зміщення позначення жили від його автоматичного місця, одна точка [dx, dy] у мм (без точки = автоматично)
 On a page of a project template: OPTION=value, OPTION!=value, OPTION=a|b joined by & (parameters and formulas of get_template); a project started from the template leaves the page out when it does not hold. Empty: always	На сторінці шаблону проєкту: OPTION=значення, OPTION!=значення, OPTION=a|b, з’єднані через & (параметри та формули з get_template); проєкт, створений із шаблону, виключає сторінку, якщо умова не виконується. Порожньо: завжди
+One end of the connection, e.g. -K1:13	Один кінець з'єднання, напр. -K1:13
 One end, e.g. -K1:A1	Один кінець, напр. -K1:A1
 One row per printed label instead of a count	Один рядок на кожну надруковану мітку замість кількості
 Only devices on these pages (names separated by commas)	Лише пристрої на цих сторінках (назви через кому)
@@ -969,6 +971,7 @@ Potential name, e.g. L1 or +24V	Назва потенціалу, напр. L1 а
 Potential {} already exists	Потенціал {} вже існує
 Pre-planning (CSV)	Попереднє планування (CSV)
 Pre-planning (Excel)	Попереднє планування (Excel)
+Presets a connection point of a placed function as the source or the target of its connections; it wins over the project option	Задає точку підключення розміщеної функції як джерело або ціль її з'єднань; має пріоритет над параметром проєкту
 Product (-) the region gives; empty = inherited	Виріб (-), який задає область; порожньо = успадковується
 Product filter (-)	Фільтр виробу (-)
 Production status	Стан виробництва
@@ -996,9 +999,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Розміщує креслення іншого фаху, подане як текст DXF, під сторінкою або поверхом як опорне креслення (інструмент add_reference_drawing читає його з файлу DXF або DWG)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Ставить меблі в приміщення для розрахунку освітлення: паралелепіпед, який затінює світло та відбиває його (desk, shelf, partition, machine), розміром свого виду, якщо не вказано інший; list_lighting показує меблі приміщення
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Розміщує розетку, вимикач, світильник, нагрівальний елемент, відгалужувальну коробку або приєднувальну коробку приладу для захисного пристрою в приміщенні в точці установки (стельовий світильник там на стелю, усе інше на найближчу стіну на його висоті монтажу; поза приміщенням на зовнішній бік його найближчої стіни) і на схемі: новий пристрій на сторінці електроустановки кола з кабелем від попереднього пристрою або від указаного пристрою; без захисного пристрою лише в приміщенні (розетки передачі даних і антенні, димові сповіщувачі)
-Quantity (default 1)	Кількість (за замовчуванням 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Ставить спостерігача в приміщення: того, чиє засліплення від світильників оцінюється (UGR), на місці, з висотою очей і напрямком погляду; приміщення без спостерігачів оцінюється на припущених місцях у сітці, які дивляться вздовж обох осей приміщення
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Ставить на стелю приміщення найменше регулярне поле світильників виробу, яке досягає потрібної освітленості (див. estimate_luminaires), замість світильників, що там висять; виводить поле та розміщені елементи
+Quantity (default 1)	Кількість (за замовчуванням 1)
 Quantity per end (default 1)	Кількість на кінець (за замовчуванням 1)
 R/X ratio of the supply impedance	Співвідношення R/X опору мережі
 Rack number	Номер монтажного каркаса
@@ -1209,6 +1212,7 @@ Smallest room kept, m² (default 1; kept with the floor plan)	Найменше �
 Smallest web at cutouts	Найменша перемичка біля вирізів
 Smallest web between holes	Найменша перемичка між отворами
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортує сторінки в межах розділів за їхнім позначенням: за рівнями дерева сторінок (без них за всіма аспектами), за кодами аспекту сторінки в порядку їх визначення, потім за номером сторінки
+Source of a connection: placement (the end placed first) or tag_order (the end whose device tag comes first)	Джерело з'єднання: placement (кінець, розміщений першим) або tag_order (кінець, позначення пристрою якого йде першим)
 Spare terminals at the end of the strip	Резервні клеми в кінці колодки
 Springback in percent of the angle	Пружинення у відсотках від кута
 Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Стандарти через кому, перемагає перший збіг, напр. acme, nfpa; порожньо: лише General; назви пишуться малими літерами й містять лише літери, цифри, _ - .
@@ -1392,6 +1396,7 @@ Unknown bus system: {}	Невідома шинна система: {}
 Unknown cable: {}	Невідомий кабель: {}
 Unknown check: {}	Невідома перевірка: {}
 Unknown class: {}	Невідомий клас: {}
+Unknown connection end: {}	Невідомий кінець з'єднання: {}
 Unknown data type: {}	Невідомий тип даних: {}
 Unknown direction {}: left, right, up or down	Невідомий напрямок {}: left, right, up або down
 Unknown door hinge: {}	Невідома сторона петель: {}
@@ -1439,6 +1444,7 @@ Unknown shield ends: {}	Невідомі кінці екрана: {}
 Unknown side of a rack: {} (front or rear)	Невідома сторона стійки: {} (front або rear)
 Unknown side {} (socket or pin)	Невідомий бік {} (socket або pin)
 Unknown side: {}	Невідома сторона: {}
+Unknown source rule: {}	Невідоме правило джерела: {}
 Unknown state: {}	Невідомий стан: {}
 Unknown station kind: {}	Невідомий вид станції: {}
 Unknown table: {}	Невідома таблиця: {}
@@ -1555,6 +1561,7 @@ project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<n
 pvc or xlpe	pvc або xlpe
 sequential, page_column, potential or format	sequential, page_column, potential або format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium або plastic
+source, target or none	source (джерело), target (ціль) або none (немає)
 text, multiline, integer, number, bool, choice, date, link or quantity (default text)	text, multiline, integer, number, bool, choice, date, link або quantity (за замовчуванням text)
 tn_s, tn_c, tn_c_s, tt or it	tn_s, tn_c, tn_c_s, tt або it
 too long	задовга

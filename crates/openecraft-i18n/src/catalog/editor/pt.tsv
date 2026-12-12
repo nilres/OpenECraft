@@ -72,6 +72,8 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Um código alterado torna o esquema o próprio do projeto; um modelo de projeto o transmite. Os dispositivos mantêm a sua identificação até serem renomeados.
+A connection point set as source or target is that end of each of its connections, whatever the project option says	Um ponto de conexão definido como origem ou destino é essa extremidade de cada uma das suas conexões, seja qual for a opção do projeto
+A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Um ponto de conexão definido como origem ou destino prevalece; Trocar origem e destino num fio inverte uma conexão.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Uma esteira transportadora: partida direta de um motor com circuito de comando e entradas e saídas de CLP.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Uma cópia com novo ID é um projeto próprio; uma que mantém o ID continua como o mesmo projeto.
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Um recorte do mesmo tamanho no mesmo lugar na parede lateral do vizinho: juntos formam uma passagem de cabos
@@ -357,6 +359,8 @@ Bus system	Sistema de barramento
 Bus systems	Sistemas de barramento
 Bus topology	Topologia de barramento
 Busbar systems in the duct and rail totals	Sistemas de barramentos nos totais de canaletas e trilhos
+By placement: the end placed first	Por posicionamento: a extremidade posicionada primeiro
+By tag order: the end whose device tag comes first	Por ordem de identificação: a extremidade cuja identificação vem primeiro
 Byte order mark	Marca de ordem de bytes
 CCF	CCF
 CSV or Excel	CSV ou Excel
@@ -956,6 +960,7 @@ Example projects	Projetos de exemplo
 Example: {}	Exemplo: {}
 Exchange log	Log de intercâmbio
 Exchange parts with a global parts database (openecraft-parts-server) or read the EPLAN Data Portal	Trocar peças com um banco de dados global de peças (openecraft-parts-server) ou ler o EPLAN Data Portal
+Exchange source and target	Trocar origem e destino
 Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Intercâmbio com ERP, PDM, PLM, ECAD, MCAD, compras e máquinas de processamento de fios
 Explain the selected items and how they are connected.	Explique os itens selecionados e como estão conectados.
 Explain this message of the project check and how to fix it: {}	Explique esta mensagem da verificação do projeto e como corrigi-la: {}
@@ -2652,7 +2657,10 @@ Sort by designation	Classificar por designação
 Sort order	Ordem de classificação
 Sort pages by designation	Ordenar páginas por designação
 Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)	Ordena as páginas dentro de suas seções por sua designação: os níveis da árvore de páginas e a ordem dos tipos de documento (gerenciamento de estruturas)
+Source and target	Origem e destino
+Source and target of connections	Origem e destino das conexões
 Source language	Idioma de origem
+Source or target	Origem ou destino
 Space	Espaço
 Space behind the door that devices must keep free (door-mounted devices, handles)	Espaço atrás da porta que os dispositivos devem manter livre (dispositivos montados na porta, manoplas)
 Space kept free of routes, or for one class only: click two corners	Espaço mantido livre de rotas ou apenas para uma classe: clique em dois cantos
@@ -2820,6 +2828,7 @@ The check warns about cable ducts filled above this level	A verificação avisa 
 The checks keep the distances between classes and let classes overlap as set in Layout checks	As verificações mantêm as distâncias entre classes e permitem que classes se sobreponham conforme definido em Verificações de layout
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Os comandos de todos os plug-ins por plug-in, com pesquisa; a estrela fixa um comando na guia Plug-ins
 The comment or markup is no longer in the project	O comentário ou a marcação não está mais no projeto
+The connection runs from {} to {} now	A conexão vai agora de {} para {}
 The coordinates start from the page origin again	As coordenadas voltam a partir da origem da página
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A cópia é criada a partir do estado salvo no servidor de projetos. As alterações que outros usuários ainda não salvaram não fazem parte dela. Sessões, bloqueios e direitos de acesso não são copiados; o original permanece como está.
 The crossed wires get free cores of the cable in order	Os fios cruzados recebem veias livres do cabo em ordem
@@ -3074,6 +3083,7 @@ Turn on when the window has a black edge and clicks land beside the mouse pointe
 Turn the 3D view to the point	Girar a vista 3D para o ponto
 Turns forward	Gira no sentido direto
 Turns in reverse	Gira no sentido reverso
+Turns the connection of the selected wire round: its source becomes the target; the terminations stay at their connection points	Inverte a conexão do fio selecionado: a origem passa a ser o destino; as terminações ficam nos seus pontos de conexão
 Twin ferrules where two wires share a connection point	Terminais tubulares duplos onde dois fios compartilham um ponto de conexão
 Two fingers	Dois dedos
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Duas folhas, cada uma com dobradiça na sua aresta exterior; os dispositivos na porta acompanham a folha sob o seu centro

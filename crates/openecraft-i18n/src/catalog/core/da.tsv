@@ -1227,6 +1227,7 @@ New own item of the visual inspection	Nyt eget punkt i den visuelle kontrol
 Nibbling	Nibling
 No blind is \"{}\": {}	Ingen solafskærmning er \"{}\": {}
 No client number is left for this working copy	Der er intet klientnummer tilbage til denne arbejdskopi
+No connection between {} and {}	Ingen forbindelse mellem {} og {}
 No connection {}	Ingen forbindelse {}
 No core {} on cable {}	Ingen leder {} i kabel {}
 No devices to add to the single-line diagram	Ingen enheder at føje til enstregsdiagrammet
@@ -2034,7 +2035,6 @@ Tanks	Tanke
 Tap	Gevindtap
 Tapped hole	Gevindhul
 Tapping	Gevindskæring
-Target	Mål
 Task area {}	Synsopgaveområde {}
 Task areas	Synsopgaveområder
 Task areas that do not reach their values: {}	Synsopgaveområder, der ikke når deres værdier: {}

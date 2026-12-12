@@ -234,6 +234,29 @@ les points de connexion en face, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
 
+## Source et cible
+
+Chaque liaison va d'une source à une cible : le *De* et le *Vers* de la liste des liaisons,
+la liste de fils de fabrication avec les terminaisons des deux extrémités et
+`list_connections`. La première règle qui décide l'emporte :
+
+1. **Permutation :** *Permuter source et cible* sur un fil (son menu contextuel ou
+   *Liaisons › Source et cible*, `exchange_connection_ends --from -K1:13 --to -X1:3`)
+   inverse cette seule liaison en une étape d'annulation. Les terminaisons et les autres
+   données de chaque extrémité restent à leur point de connexion et changent donc de
+   colonne avec lui.
+2. **Présélection :** un point de connexion d'une fonction placée peut être défini comme
+   *Source* ou *Cible* (*Source ou cible* dans ses propriétés, `set_connection_point_end`) ;
+   deux extrémités avec la même présélection laissent la décision à la règle suivante.
+3. **Le dessin :** les jonctions en T orientées, les cibles de fils dessinées et les câbles
+   d'une page avec un câble par liaison nomment leur source.
+4. **Option du projet** (*Liaisons › Croisements de fils…*, *Source et cible des
+   liaisons*, `wire_settings --source_by`) : *Par placement* (par défaut, l'extrémité placée
+   en premier : page, puis de gauche à droite, de haut en bas) ou *Par ordre des repères*
+   (l'extrémité dont le repère avec ses identifiants de structure vient en premier, puis le
+   point de connexion, de sorte que deux fonctions donnent la même source où et quand
+   qu'elles soient dessinées). Les extrémités sans repère gardent le placement.
+
 ## Numéros de fils
 
 Un numéro par liaison (tous ses segments de fil ; les deux côtés d'une

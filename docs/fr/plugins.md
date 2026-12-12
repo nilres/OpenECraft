@@ -1018,3 +1018,28 @@ change pas.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Source et cible des connexions
+
+Les hôtes qui annoncent `connection_source_target` donnent à chaque connexion de
+`list_connections` sa source comme `from` et sa cible comme `to`. La première règle qui
+décide l'emporte : une permutation des extrémités (`layout.connection_sources`, des paires
+`source` et `target` de points de connexion comme `-K1:13`), une présélection sur un point de
+connexion d'une fonction placée (`pin_ends` du symbole, index du point vers `Source` ou
+`Target` ; deux extrémités avec la même présélection ne décident rien), la source qu'indique
+un dessin (jonctions en T orientées, cibles de fils dessinées, câbles d'une page avec un
+câble par connexion), puis l'option du projet `wire_settings.source_by` : `Placement` (par
+défaut, l'extrémité placée en premier : page, puis de gauche à droite, de haut en bas) ou
+`TagOrder` (l'extrémité dont le repère avec ses identifiants de structure vient en premier,
+puis le point de connexion ; les extrémités sans repère gardent le placement).
+`wire_settings` accepte `source_by` (`placement` ou `tag_order`).
+`exchange_connection_ends` (plugin `wiring`, `from`, `to`) permute les extrémités d'une
+connexion en une étape ; les terminaisons et les autres données de chaque extrémité sont
+enregistrées par point de connexion et changent donc de rôle avec lui.
+`set_connection_point_end` (`id`, `pin`, `end` : `source`, `target` ou `none`) définit la
+présélection. Les anciens fichiers se chargent sans changement ; les ajouts sont
+rétrocompatibles et `API_VERSION` ne change pas.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
+```

@@ -1227,6 +1227,7 @@ New own item of the visual inspection	Punct propriu nou al examinării vizuale
 Nibbling	Nibelare
 No blind is \"{}\": {}	Nicio jaluzea nu este \"{}\": {}
 No client number is left for this working copy	Nu a mai rămas niciun număr de client pentru această copie de lucru
+No connection between {} and {}	Nicio conexiune între {} și {}
 No connection {}	Nicio conexiune {}
 No core {} on cable {}	Niciun fir {} pe cablul {}
 No devices to add to the single-line diagram	Niciun dispozitiv de adăugat în schema monofilară
@@ -2034,7 +2035,6 @@ Tanks	Rezervoare
 Tap	Tarod
 Tapped hole	Gaură filetată
 Tapping	Filetare
-Target	Destinație
 Task area {}	Zonă de lucru {}
 Task areas	Zone de lucru
 Task areas that do not reach their values: {}	Zone de lucru care nu ating valorile lor: {}

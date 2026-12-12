@@ -1,6 +1,6 @@
 use super::*;
 use openecraft_core::device_boxes;
-use openecraft_core::model::PinLabel;
+use openecraft_core::model::{ConnectionEnd, PinLabel};
 use openecraft_core::symbols::Anchor;
 pub(crate) use openecraft_panes::app::properties_panel::*;
 use openecraft_panes::app::properties_panel::steps::{self, BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
@@ -750,6 +750,11 @@ impl App {
                 });
                 ui.end_row();
             }
+            if def.func.has_tag() && !edited.pins.is_empty() {
+                ui.label(tr("Source or target")).on_hover_text(tr("A connection point set as source or target is that end of each of its connections, whatever the project option says"));
+                pin_ends_field(ui, s.id, &edited.pins, &mut edited.pin_ends);
+                ui.end_row();
+            }
             ui.label(tr("Orientation"));
             ui.horizontal(|ui| {
                 if icons::button(ui, Icon::Undo, tr("Rotate left")).clicked() {
@@ -1055,3 +1060,29 @@ fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) 
 
 #[cfg(test)]
 mod tests;
+
+/// The end each connection point of `pins` presets.
+fn pin_ends_field(ui: &mut egui::Ui, id: u64, pins: &[String], ends: &mut std::collections::BTreeMap<usize, ConnectionEnd>) {
+    let title = |end: Option<ConnectionEnd>| match end {
+        None => tr("As set for the project"),
+        Some(ConnectionEnd::Source) => tr("Source"),
+        Some(ConnectionEnd::Target) => tr("Target"),
+    };
+    ui.vertical(|ui| {
+        for (i, pin) in pins.iter().enumerate() {
+            let mut end = ends.get(&i).copied();
+            ui.horizontal(|ui| {
+                ui.label(if pin.is_empty() { (i + 1).to_string() } else { pin.clone() });
+                egui::ComboBox::from_id_salt(("pin_end", id, i)).selected_text(title(end)).show_ui(ui, |ui| {
+                    for v in [None, Some(ConnectionEnd::Source), Some(ConnectionEnd::Target)] {
+                        ui.selectable_value(&mut end, v, title(v));
+                    }
+                });
+            });
+            match end {
+                Some(e) => ends.insert(i, e),
+                None => ends.remove(&i),
+            };
+        }
+    });
+}

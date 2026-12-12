@@ -5,7 +5,7 @@ use crate::session::Session;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_i18n::tr;
 use openecraft_core::geom::{p, P};
-use openecraft_core::model::{JumpStyle, JumpWire, TeeStyle, Wire, WireSettings};
+use openecraft_core::model::{JumpStyle, JumpWire, SourceBy, TeeStyle, Wire, WireSettings};
 use openecraft_core::render::jumps;
 
 /// The wire settings `after` instead of the project's, as an edit that stays open while the user clicks: one undo
@@ -25,6 +25,13 @@ pub fn jump_title(s: JumpStyle) -> &'static str {
         JumpStyle::Arc => tr("Arc"),
         JumpStyle::Bridge => tr("Bridge"),
         JumpStyle::Gap => tr("Gap"),
+    }
+}
+
+pub fn source_by_title(s: SourceBy) -> &'static str {
+    match s {
+        SourceBy::Placement => tr("By placement: the end placed first"),
+        SourceBy::TagOrder => tr("By tag order: the end whose device tag comes first"),
     }
 }
 
