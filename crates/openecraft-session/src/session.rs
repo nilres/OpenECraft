@@ -954,8 +954,6 @@ impl Session {
             self.drop_open();
             return Err(reason);
         }
-        // Devices kept out of their structure box are shown for a step that stands only.
-        self.structure_kept.extend(kept);
         let ops = std::mem::take(&mut self.prj.open);
         self.history.set_known(named.is_some());
         let Ok(changed) = self.history.try_track_ops(&self.prj, ops, command) else {
@@ -964,6 +962,8 @@ impl Session {
             self.drop_open();
             return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
         };
+        // Devices kept out of their structure box are shown for a step that stands only.
+        self.structure_kept.extend(kept);
         self.committed_writes = self.prj.writes();
         self.flush_store();
         Ok(changed)

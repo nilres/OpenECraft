@@ -2956,3 +2956,31 @@ fn an_edit_whose_ops_do_not_fit_is_taken_back_and_told_and_undo_loses_nothing() 
     s.undo();
     assert_eq!(json(&s.prj), opened, "undo loses nothing");
 }
+
+#[test]
+fn an_edit_taken_back_tells_of_no_device_kept_out_of_a_structure_box() {
+    use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+    use openecraft_core::geom::p;
+    use openecraft_core::structure::Dt;
+    let json = |prj: &Project| serde_json::to_value(prj).unwrap();
+    let mut prj = Project::default();
+    prj.pages[0].location = "CAB1".into();
+    let b = openecraft_core::structure_boxes::new_box(&mut prj, p(100.0, 100.0), p(200.0, 200.0), Dt::parse_structure("+FIELD"), "");
+    prj.pages[0].structure_boxes.push(b);
+    let id = prj.new_id();
+    // Moved into the box, K1 would take the tag of K2 there: it is kept out, which a step that stands tells.
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), pos: p(20.0, 20.0), tag: "+CAB1-K2".into(), ..Default::default() });
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: id + 100, sym: "coil".into(), pos: p(150.0, 150.0), tag: "+FIELD-K2".into(), ..Default::default() });
+    // A symbol at no finite place on the same page: the step does not fit and is taken back.
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id: id + 200, sym: "coil".into(), pos: p(f32::NAN, 20.0), ..Default::default() });
+    let mut s = Session::new(prj, None);
+    let opened = json(&s.prj);
+    let op = TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(150.0, 120.0))).unwrap();
+    s.apply_ops(vec![Op::Typed(op)]).unwrap();
+    assert!(s.commit(true), "the refusal is shown");
+    let notes = s.take_notes();
+    assert_eq!(notes.len(), 1, "only the edit taken back, no device kept out by it: {notes:?}");
+    assert!(notes[0].contains("was not made"));
+    assert!(!s.history.can_undo());
+    assert_eq!(json(&s.prj), opened);
+}
