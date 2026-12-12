@@ -93,7 +93,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("description", Kind::Str, tr_const!("Description")),
             optional("parent", Kind::Str, tr_const!("Moves the section into this one (empty = top level)")),
             optional("move", Kind::Str, tr_const!("up or down: swaps place and number with the neighbouring section")),
-            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order")),
+            optional("before", Kind::Str, tr_const!("Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)")),
         ],
         run: set_section,
     },
@@ -253,7 +253,7 @@ fn set_section(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 if parent_of(prj, b) != parent {
                     return Err(tr_fmt!("{} is not in that section", name));
                 }
-                sections::move_section_to(prj, id, parent, Some(b)).map_err(tr)?;
+                sections::place_section(prj, id, parent, Some(b)).map_err(tr)?;
             }
             (Some(p), None) => {
                 let parent = section_id(prj, p)?;
