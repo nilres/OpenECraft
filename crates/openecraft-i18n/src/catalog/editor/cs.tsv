@@ -2641,6 +2641,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistent používá službu AI, kterou připojíte, s vaším vlastním klíčem. Klíče se uchovávají ve správci pověření systému (Windows) nebo jen pro tuto relaci; nikdy v nastavení ani v projektu.
 The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The baselines changed meanwhile	Základní verze se mezitím změnily
+The change could not be made an undo step	Změnu nebylo možné zaznamenat jako krok zpět
 The change request is gone	Požadavek na změnu už neexistuje
 The changes are written in English.	Změny jsou popsány anglicky.
 The check warns about cable ducts filled above this level	Kontrola upozorní na kabelové kanály zaplněné nad tuto mez

@@ -2642,6 +2642,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asystent korzysta z połączonej przez Ciebie usługi AI z Twoim własnym kluczem. Klucze są przechowywane w magazynie poświadczeń systemu (Windows) lub tylko na czas tej sesji; nigdy w ustawieniach ani w projekcie.
 The assistant wants to change the project: {}	Asystent chce zmienić projekt: {}
 The baselines changed meanwhile	Wersje bazowe zmieniły się w międzyczasie
+The change could not be made an undo step	Zmiany nie można było zapisać jako kroku cofania
 The change request is gone	Wniosek o zmianę już nie istnieje
 The changes are written in English.	Zmiany są opisane po angielsku.
 The check warns about cable ducts filled above this level	Kontrola ostrzega przed kanałami kablowymi wypełnionymi powyżej tego poziomu

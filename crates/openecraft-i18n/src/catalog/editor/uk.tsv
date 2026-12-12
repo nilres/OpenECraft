@@ -2640,6 +2640,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Помічник використовує підключену вами ШІ-службу з вашим власним ключем. Ключі зберігаються у сховищі облікових даних системи (Windows) або лише протягом цього сеансу; ніколи в параметрах чи в проєкті.
 The assistant wants to change the project: {}	Помічник хоче змінити проєкт: {}
 The baselines changed meanwhile	Базові версії тим часом змінилися
+The change could not be made an undo step	Зміну не вдалося зробити кроком скасування
 The change request is gone	Запиту на зміни більше немає
 The changes are written in English.	Зміни описано англійською мовою.
 The check warns about cable ducts filled above this level	Перевірка попереджає про кабельні канали, заповнені понад цей рівень

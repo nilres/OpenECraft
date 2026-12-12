@@ -2641,6 +2641,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows) sau doar pentru această sesiune; niciodată în setări sau în proiect.
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
+The change could not be made an undo step	Modificarea nu a putut deveni un pas de anulare
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel

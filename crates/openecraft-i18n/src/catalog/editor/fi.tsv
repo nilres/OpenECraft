@@ -2671,6 +2671,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Avustaja käyttää yhdistämääsi tekoälypalvelua omalla avaimellasi. Avaimet säilytetään järjestelmän tunnistetietojen säilössä (Windows) tai vain tämän istunnon ajan; ei koskaan asetuksissa tai projektissa.
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The baselines changed meanwhile	Lähtötasot ovat muuttuneet sillä välin
+The change could not be made an undo step	Muutoksesta ei voitu tehdä kumottavaa vaihetta
 The change request is gone	Muutospyyntöä ei enää ole
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
 The check warns about cable ducts filled above this level	Tarkistus varoittaa johtokouruista, joiden täyttö ylittää tämän tason
