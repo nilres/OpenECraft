@@ -1732,7 +1732,7 @@ fn turning_back_keeps_a_corner_with_its_own_properties() {
         let page = &s.project().unwrap().pages[0];
         let kept = page.wires.iter().find(|w| w.id == across).unwrap_or_else(|| panic!("{change}: the corner is gone"));
         assert!(kept.same_properties(&leg), "{change}");
-        assert_eq!(breaker_turned_nets(s.project().unwrap()), true, "{change}");
+        assert!(breaker_turned_nets(s.project().unwrap()), "{change}");
     }
 }
 
