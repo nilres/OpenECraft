@@ -1807,3 +1807,83 @@ fn shapes_take_back_their_listed_kinds_closing_points_and_layers() {
     let blank = run(&mut s, "update_shape", json!({ "page": pg, "id": rect["id"], "layer": " " })).unwrap();
     assert_eq!(blank.get("layer"), None, "blank: the default layer");
 }
+
+fn label_texts(svg: &str, text: &str) -> usize {
+    svg.matches(&format!(">{text}</text>")).count()
+}
+
+/// The page of issue #888: an L1 wire without a colour of its own, and a wire between
+/// two coils set to RD and 1.5 mm²; returns the ids of both.
+fn issue_888_page(s: &mut Session) -> (u64, u64) {
+    run(s, "place_symbol", json!({"page":"1","symbol":"pot_l1","x":200,"y":80})).unwrap();
+    for (tag, x, y) in [("-K3", 200, 140), ("-K1", 100, 100), ("-K2", 100, 160)] {
+        run(s, "place_symbol", json!({"page":"1","symbol":"coil","x":x,"y":y,"tag":tag})).unwrap();
+    }
+    let l1 = run(s, "connect", json!({"page":"1","from":"L1:1","to":"-K3:A1"})).unwrap()["ids"][0].as_u64().unwrap();
+    let k = run(s, "connect", json!({"page":"1","from":"-K1:A2","to":"-K2:A1"})).unwrap()["ids"][0].as_u64().unwrap();
+    run(s, "update_wire", json!({"page":"1","id":k,"color":"RD","cross_section":"1.5 mm²"})).unwrap();
+    (l1, k)
+}
+
+fn label(kind: &str) -> Value {
+    json!({"items":[{"kind":kind,"along":0.5,"offset":[1,0],"size":3.5,"anchor":"Left","angle":0}]})
+}
+
+#[test]
+fn colour_labels_show_the_resulting_colour_of_the_wire() {
+    let mut s = crate::builtin::testing::new_session();
+    let (l1, k) = issue_888_page(&mut s);
+    let before = page_svg(s.project().unwrap(), 0);
+    for id in [l1, k] {
+        run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label("Color")})).unwrap();
+    }
+    let page = run(&mut s, "get_page", json!({"page":"1"})).unwrap();
+    let resulting = |id: u64| page["wires"].as_array().unwrap().iter().find(|w| w["id"] == id).unwrap()["resulting_color"].clone();
+    assert_eq!((resulting(l1), resulting(k)), (json!("BK"), json!("RD")));
+    let svg = page_svg(s.project().unwrap(), 0);
+    assert_eq!(label_texts(&svg, "BK") - label_texts(&before, "BK"), 1, "the L1 wire takes BK from its potential");
+    assert_eq!(label_texts(&svg, "RD") - label_texts(&before, "RD"), 1, "the -K1/-K2 wire keeps its own RD");
+}
+
+#[test]
+fn labels_of_a_wire_with_only_the_defaults_show_the_defaults() {
+    let mut s = crate::builtin::testing::new_session();
+    run(&mut s, "set_wire_defaults", json!({"color":"VT","cross_section":"0.75 mm²"})).unwrap();
+    let id = run(&mut s, "add_wire", json!({"page":"1","points":[[40,40],[80,40]]})).unwrap()["ids"][0].as_u64().unwrap();
+    let both = json!({"items":[{"kind":"Color","along":0.5,"offset":[0,-1]},{"kind":"CrossSection","along":0.5,"offset":[0,2]}]});
+    run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":both})).unwrap();
+    let svg = page_svg(s.project().unwrap(), 0);
+    assert_eq!((label_texts(&svg, "VT"), label_texts(&svg, "0.75 mm²")), (1, 1));
+}
+
+#[test]
+fn cross_section_labels_show_the_own_or_the_resulting_cross_section() {
+    let mut s = crate::builtin::testing::new_session();
+    let (l1, k) = issue_888_page(&mut s);
+    for id in [l1, k] {
+        run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label("CrossSection")})).unwrap();
+    }
+    let page = run(&mut s, "get_page", json!({"page":"1"})).unwrap();
+    let cross = |id: u64| page["wires"].as_array().unwrap().iter().find(|w| w["id"] == id).unwrap()["resulting_cross_section"].as_str().unwrap().to_string();
+    let (own, resulting) = (cross(k), cross(l1));
+    assert_ne!(own, resulting);
+    let svg = page_svg(s.project().unwrap(), 0);
+    assert_eq!((label_texts(&svg, &own), label_texts(&svg, &resulting)), (1, 1), "{own} and {resulting}");
+    run(&mut s, "update_wire", json!({"page":"1","id":k,"cross_section":"4 mm²"})).unwrap();
+    assert_eq!(label_texts(&page_svg(s.project().unwrap(), 0), "4 mm²"), 1, "the label follows the wire");
+}
+
+#[test]
+fn cross_section_labels_round_trip_through_update_wire_and_the_project_file() {
+    let mut s = crate::builtin::testing::new_session();
+    let id = run(&mut s, "add_wire", json!({"page":"1","points":[[40,40],[80,40]]})).unwrap()["ids"][0].as_u64().unwrap();
+    let layout = label("CrossSection");
+    let changed = run(&mut s, "update_wire", json!({"page":"1","id":id,"cross_section":"1.5 mm²","labels":layout})).unwrap();
+    assert_eq!(changed["labels"][0]["kind"], "CrossSection");
+    let saved = s.project().unwrap().to_json();
+    let reopened = Project::from_json(&saved).unwrap();
+    assert_eq!(reopened.pages[0].wires[0].labels, s.project().unwrap().pages[0].wires[0].labels);
+    assert_eq!(reopened.to_json(), saved);
+    let read = run(&mut s, "update_wire", json!({"page":"1","id":id})).unwrap();
+    assert_eq!(read["labels"], changed["labels"]);
+}

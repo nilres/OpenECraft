@@ -777,9 +777,11 @@ asignaciones de dispositivo no primarias.
 
 Los anfitriones que anuncian `placed_wire_labels` conservan `Wire.labels` incluso cuando
 `hide_labels` suprime las etiquetas automáticas. Cada disposición contiene `kind` (`Core`,
-`Cable`, `Number` o `Color`), la fracción de fijación `along` (0..1 de a a b),
+`Cable`, `Number`, `Color` o `CrossSection`), la fracción de fijación `along` (0..1 de a a b),
 `offset` en mm de dibujo, `size`, `anchor`, `angle` y un `color` RGB opcional.
-El texto procede del hilo propietario actual. `update_wire` acepta
+El texto procede del hilo propietario actual; `Color` y `CrossSection` muestran el
+valor resultante (`resulting_color` y `resulting_cross_section` de `get_page`: el del
+hilo, si no el del potencial, si no los valores por defecto de los hilos). `update_wire` acepta
 `labels: {"items": [...]}` para sustituir las disposiciones, o una matriz items vacía para
 quitarlas. Las disposiciones no válidas rechazan todo el comando. Las etiquetas siguen a su
 hilo durante la edición y se redistribuyen una vez cuando el tendido crea tramos nuevos.

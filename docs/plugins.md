@@ -717,9 +717,11 @@ including the current linked cable article and non-primary device assignments.
 
 Hosts advertising `placed_wire_labels` retain `Wire.labels` even when
 `hide_labels` suppresses automatic labels. Each layout contains `kind` (`Core`,
-`Cable`, `Number` or `Color`), attachment fraction `along` (0..1 from a to b),
+`Cable`, `Number`, `Color` or `CrossSection`), attachment fraction `along` (0..1 from a to b),
 `offset` in drawing mm, `size`, `anchor`, `angle` and optional RGB `color`.
-Text comes from the current owning wire. `update_wire` accepts
+Text comes from the current owning wire; `Color` and `CrossSection` show the
+resulting value (`resulting_color` and `resulting_cross_section` of `get_page`: the
+wire's own, else the potential's, else the wire defaults). `update_wire` accepts
 `labels: {"items": [...]}` to replace the layouts, or an empty items array to
 remove them. Invalid layouts reject the entire command. Labels follow their
 wire during editing and are redistributed once when routing creates new legs.

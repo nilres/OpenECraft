@@ -769,9 +769,11 @@ primaires.
 
 Les hôtes qui annoncent `placed_wire_labels` conservent `Wire.labels` même lorsque
 `hide_labels` supprime les étiquettes automatiques. Chaque disposition contient `kind`
-(`Core`, `Cable`, `Number` ou `Color`), la fraction de rattachement `along` (0..1 de a à b),
+(`Core`, `Cable`, `Number`, `Color` ou `CrossSection`), la fraction de rattachement `along` (0..1 de a à b),
 `offset` en mm du dessin, `size`, `anchor`, `angle` et une `color` RVB facultative.
-Le texte vient du fil propriétaire courant. `update_wire` accepte
+Le texte vient du fil propriétaire courant ; `Color` et `CrossSection` affichent la
+valeur résultante (`resulting_color` et `resulting_cross_section` de `get_page` : celle
+du fil, sinon celle du potentiel, sinon les valeurs par défaut des fils). `update_wire` accepte
 `labels: {"items": [...]}` pour remplacer les dispositions, ou un tableau items vide pour
 les retirer. Des dispositions invalides rejettent toute la commande. Les étiquettes suivent
 leur fil pendant l'édition et sont redistribuées une fois lorsque le routage crée de

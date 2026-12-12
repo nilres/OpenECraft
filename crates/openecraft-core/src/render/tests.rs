@@ -1919,3 +1919,15 @@ fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
     assert!(count(1.0e5) <= 4 * 2 * 20_000);
     assert_eq!(count(2.0e8), 4);
 }
+
+#[test]
+fn resulting_labels_fall_back_to_the_values_of_the_wire() {
+    use crate::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj=Project::default();
+    prj.wire_defaults.color=String::new();prj.wire_defaults.cross_section=String::new();
+    prj.pages[0].wires.push(Wire {id:10,a:p(40.,40.),b:p(80.,40.),color:"RD".into(),cross_section:"1.5 mm²".into(),
+        labels:vec![WireLabel {kind:WireLabelKind::Color,..Default::default()},WireLabel {kind:WireLabelKind::CrossSection,..Default::default()}],..Default::default()});
+    let an=Analysis::build(&prj);let mut draw=Rec::default();
+    draw_wire_labels(&mut draw,&prj,&an,0,&core_labels_with_index(&prj,&an.index,0));
+    assert_eq!(draw.styled.iter().map(|s|s.1.as_str()).collect::<Vec<_>>(),["RD","1.5 mm²"]);
+}
