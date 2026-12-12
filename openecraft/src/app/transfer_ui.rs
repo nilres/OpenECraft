@@ -81,7 +81,13 @@ impl App {
     /// current one; not those of the panel layout and of buildings.
     pub(super) fn chosen_pages(&self) -> Vec<usize> {
         let prj = &self.session.prj;
-        self.page_marks.chosen(self.session.page, prj.pages.len()).into_iter().filter(|&i| transfer::copies(prj.pages[i].kind)).collect()
+        self.page_marks.chosen(self.session.page, prj.pages.len(), self.page_stamp()).into_iter().filter(|&i| transfer::copies(prj.pages[i].kind)).collect()
+    }
+
+    /// The state of the page list the marks hold for: the project of the window in front,
+    /// its file and the order of its pages.
+    pub(super) fn page_stamp(&self) -> u64 {
+        navigator::PageMarks::stamp((self.current, self.session.file_name.as_deref()), &self.session.prj)
     }
 
     /// Copies the chosen pages as they are now (Ctrl+C in the page list); their names go
@@ -92,15 +98,24 @@ impl App {
             return self.notify_error(ctx, tr("Pages of the panel layout and of buildings stay in their project"));
         }
         let names: Vec<String> = pages.iter().map(|&i| structure::page_full_name(&self.session.prj.pages[i])).collect();
-        ctx.copy_text(names.join("\n"));
+        let text = names.join("\n");
+        ctx.copy_text(text.clone());
         let n = pages.len();
-        self.page_clip = Some(PageClip { project: self.current, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) });
+        self.page_clip = Some(PageClip { text, source: self.session.prj.clone(), pages, folder: project_folder(&self.session) });
         self.notify(ctx, super::counted(n, tr("1 page copied"), tr_fmt!("{} pages copied", n)));
     }
 
+    /// Whether a Ctrl+V with the text `text` of the clipboard pastes the copied pages: the
+    /// text Copy pages put there, not one copied since (objects, text).
+    pub(super) fn pastes_pages(&self, text: &str) -> bool {
+        self.page_clip.as_ref().is_some_and(|c| c.text.trim() == text.replace("\r\n", "\n").trim())
+    }
+
     /// Inserts the copied pages after the current page as one step; the copies get free
-    /// page names and their devices new tags. From another open project the pages are
-    /// copied as by Copy to project.
+    /// page names and their devices new tags. Into a project of another folder (another
+    /// open project, another file opened since) the pages are copied as by Copy to
+    /// project: the paths of their reference drawings follow, and the note tells what
+    /// was renamed.
     pub(super) fn paste_pages(&mut self, ctx: &egui::Context) {
         let Some(clip) = self.page_clip.take() else { return };
         if let Some(e) = self.copy_refused(self.current, None) {
@@ -109,30 +124,35 @@ impl App {
         }
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let here = project_folder(&self.session);
-        let folders = (clip.project != self.current).then_some(transfer::Folders { from: clip.folder.as_deref(), to: here.as_deref() });
+        let folders = (clip.folder != here).then_some(transfer::Folders { from: clip.folder.as_deref(), to: here.as_deref() });
+        let foreign = folders.is_some();
         let mut copied = Copied::default();
         let result = edit_copy(&mut self.session, "paste_pages", |prj| {
             copied = transfer::copy_pages_at(&clip.source, &clip.pages, prj, at, folders)?;
             Ok(())
         });
         self.page_clip = Some(clip);
-        self.pages_added(ctx, result.map(|()| copied), false);
+        self.pages_added(ctx, result.map(|()| copied), false, foreign);
     }
 
     /// Duplicates the chosen pages after the last of them as one step.
     pub(super) fn duplicate_pages(&mut self, ctx: &egui::Context) {
+        if let Some(e) = self.copy_refused(self.current, None) {
+            return self.notify_error(ctx, e);
+        }
         let pages = self.chosen_pages();
-        let at = pages.iter().max().map_or(self.session.prj.pages.len(), |i| i + 1);
         let mut copied = Copied::default();
         let result = edit_copy(&mut self.session, "duplicate_pages", |prj| {
-            copied = transfer::duplicate_pages(prj, &pages, at)?;
+            copied = transfer::duplicate_pages(prj, &pages, None)?;
             Ok(())
         });
-        self.pages_added(ctx, result.map(|()| copied), true);
+        self.pages_added(ctx, result.map(|()| copied), true, false);
     }
 
-    /// Shows the first of the pages pasted or duplicated (`duplicated`) and says how many.
-    fn pages_added(&mut self, ctx: &egui::Context, result: Result<Copied, String>, duplicated: bool) {
+    /// Shows the first of the pages pasted or duplicated (`duplicated`) and says how many;
+    /// from another project (`foreign`) also the tags taken and the options without their
+    /// condition, as Copy to project does.
+    fn pages_added(&mut self, ctx: &egui::Context, result: Result<Copied, String>, duplicated: bool, foreign: bool) {
         let r = match result {
             Ok(r) => r,
             Err(e) => return self.notify_error(ctx, e),
@@ -151,7 +171,14 @@ impl App {
             1 => Some(tr("1 reference drawing lost the link to its file: link it again.").to_string()),
             n => Some(tr_fmt!("{} reference drawings lost the link to their files: link them again.", n)),
         };
-        let text = std::iter::once(text).chain(unlinked).collect::<Vec<_>>().join("\n");
+        let renamed = match r.renamed.len() {
+            _ if !foreign => None,
+            0 => None,
+            1 => Some(tr_fmt!("{} was taken there and is now {}.", r.renamed[0].0, r.renamed[0].1)),
+            n => Some(tr_fmt!("{} names were taken there and were given new ones.", n)),
+        };
+        let unconditioned = (!r.unconditioned.is_empty()).then(|| tr_fmt!("These options came along without their configurator condition, which the target does not have or does not meet: {}", r.unconditioned.join(", ")));
+        let text = std::iter::once(text).chain(renamed).chain(unconditioned).chain(unlinked).collect::<Vec<_>>().join("\n");
         self.notify(ctx, text);
     }
 
@@ -263,10 +290,10 @@ impl App {
 }
 
 /// Pages copied in the page list: the project as it was then, the places of the pages
-/// in it, the open project (`crate::projects`) and the folder its reference drawings are
-/// relative to.
+/// in it, the folder its reference drawings are relative to and the text put on the
+/// clipboard of the system.
 pub(super) struct PageClip {
-    project: u32,
+    pub(super) text: String,
     source: Project,
     pages: Vec<usize>,
     folder: Option<std::path::PathBuf>,

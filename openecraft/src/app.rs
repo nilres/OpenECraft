@@ -299,6 +299,8 @@ pub struct App {
     page_props: Option<usize>,
     /// The pages marked in the page list with the current one.
     page_marks: navigator::PageMarks,
+    /// The pages of the page list in the order of its rows, as last drawn (Shift+click).
+    page_rows_shown: std::cell::RefCell<Vec<usize>>,
     /// The pages copied in the page list (Ctrl+C there).
     page_clip: Option<transfer_ui::PageClip>,
     /// Section whose properties are shown.
@@ -683,6 +685,7 @@ impl App {
             numbering_overwrite: false,
             page_props: None,
             page_marks: Default::default(),
+            page_rows_shown: Default::default(),
             page_clip: None,
             section_props: None,
             message: None,

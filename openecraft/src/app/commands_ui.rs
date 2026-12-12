@@ -1274,7 +1274,7 @@ impl App {
         self.editor.keys_active = page_active && !self.search.is_open();
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
         self.shortcut_commands(ctx, page_active);
-        if self.active_pane == Some(Pane::Navigator(LeftTab::Pages)) && self.backstage.is_none() && !ctx.text_edit_focused() {
+        if self.page_list_worked_in() && !ctx.text_edit_focused() {
             self.page_list_clipboard(ctx);
         }
         if self.backstage.is_some() && ctx.input(|i| i.key_pressed(Key::Escape)) {
@@ -1282,15 +1282,21 @@ impl App {
         }
     }
 
-    /// Ctrl+C and Ctrl+V while the page list is worked in copy and paste its pages, not
-    /// the objects of the page.
+    /// The page list is the pane clicked last and is shown in the main window (docked or
+    /// floating there).
+    fn page_list_worked_in(&self) -> bool {
+        let list = Pane::Navigator(LeftTab::Pages);
+        self.active_pane == Some(list) && self.backstage.is_none() && (crate::dock::find(&self.dock, list).is_some() || self.floating.contains(&list))
+    }
+
+    /// Ctrl+C and Ctrl+V while the page list is worked in copy and paste its pages. A
+    /// Ctrl+V pastes pages only when the clipboard still holds what Copy pages put there;
+    /// otherwise it stays with the page (objects copied since).
     fn page_list_clipboard(&mut self, ctx: &egui::Context) {
-        let (copy, paste) = ctx.input_mut(|i| {
-            let copy = i.events.iter().any(|e| matches!(e, egui::Event::Copy));
-            let paste = i.events.iter().any(|e| matches!(e, egui::Event::Paste(_)));
-            i.events.retain(|e| !matches!(e, egui::Event::Copy | egui::Event::Paste(_)));
-            (copy, paste)
-        });
+        let events = ctx.input(|i| i.events.clone());
+        let copy = events.iter().any(|e| matches!(e, egui::Event::Copy));
+        let paste = events.iter().any(|e| matches!(e, egui::Event::Paste(t) if self.pastes_pages(t)));
+        ctx.input_mut(|i| i.events.retain(|e| !(matches!(e, egui::Event::Copy) || matches!(e, egui::Event::Paste(t) if self.pastes_pages(t)))));
         if copy {
             self.run(ctx, Cmd::CopyPages);
         }

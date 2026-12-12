@@ -697,7 +697,7 @@ fn duplicated_pages_get_free_names_and_new_tags_that_refer_to_each_other() {
     let part = prj.parts.first().map(|p| p.number.clone()).unwrap_or_else(|| "P-1".into());
     prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: part.clone(), ..Default::default() });
     let names: Vec<String> = prj.pages.iter().map(|p| p.name.clone()).collect();
-    let r = duplicate_pages(&mut prj, &[0, 1], 2).unwrap();
+    let r = duplicate_pages(&mut prj, &[0, 1], None).unwrap();
     assert_eq!(prj.pages.len(), 4);
     assert_eq!(r.pages, vec![prj.pages[2].id, prj.pages[3].id]);
     // Free page names, the originals unchanged.
@@ -730,13 +730,13 @@ fn pages_of_old_projects_are_duplicated_by_their_place() {
         pg.id = 0;
         pg.name = "1".into();
     }
-    let r = duplicate_pages(&mut prj, &[2], 3).unwrap();
+    let r = duplicate_pages(&mut prj, &[2], Some(3)).unwrap();
     assert_eq!(r.pages.len(), 1);
     assert_eq!(prj.pages[3].description, "third");
     assert_ne!(prj.pages[3].id, 0);
     assert!(prj.pages[3].name != "1");
-    assert!(duplicate_pages(&mut prj, &[9], 0).is_err());
-    assert!(duplicate_pages(&mut prj, &[], 0).is_err());
+    assert!(duplicate_pages(&mut prj, &[9], Some(0)).is_err());
+    assert!(duplicate_pages(&mut prj, &[], None).is_err());
 }
 
 #[test]
@@ -744,7 +744,7 @@ fn duplicated_pages_keep_the_links_of_their_reference_drawings() {
     let mut prj = Project::new_default();
     let id = prj.new_id();
     prj.pages[0].graphics_mut().ref_drawings_mut().push(RefDrawing { id, path: "plans/floor.dxf".into(), ..Default::default() });
-    let r = duplicate_pages(&mut prj, &[0], 1).unwrap();
+    let r = duplicate_pages(&mut prj, &[0], None).unwrap();
     assert!(r.unlinked.is_empty());
     assert_eq!(prj.pages[1].graphics().ref_drawings()[0].path, "plans/floor.dxf");
 }

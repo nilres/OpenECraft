@@ -18,6 +18,9 @@ impl App {
         self.navigator_header(ui, tab);
         match tab {
             LeftTab::Pages => {
+                let stamp = self.page_stamp();
+                self.page_marks.follow(stamp);
+                self.page_rows_shown.borrow_mut().clear();
                 ui.horizontal(|ui| {
                     self.icon_cmd(ui, Cmd::NewSchematicPage);
                     self.icon_cmd(ui, Cmd::NewSection);
@@ -66,7 +69,8 @@ impl App {
                             (Some(i), None)
                         }
                         PageAction::Mark(i, shift) => {
-                            self.page_marks.click(i, self.session.page, self.session.prj.pages.len(), !shift, shift);
+                            let rows = self.page_rows_shown.borrow().clone();
+                            self.page_marks.click(i, self.session.page, stamp, &rows, !shift, shift);
                             (None, None)
                         }
                         PageAction::Properties(i) => {
@@ -84,7 +88,7 @@ impl App {
                         }
                         PageAction::Run(i, cmd) => {
                             // A page right-clicked outside the marked ones is the page the command acts on.
-                            if !self.page_marks.is_marked(i, self.session.prj.pages.len()) {
+                            if !self.page_marks.is_marked(i) {
                                 self.page_marks = Default::default();
                             }
                             self.goto_page(i, 0);
@@ -305,7 +309,8 @@ impl App {
             text.append(&mark, 8.0, egui::TextFormat { color, ..style });
         }
         let sectioned = !self.session.prj.sections.is_empty();
-        let marked = i == self.session.page || self.page_marks.is_marked(i, self.session.prj.pages.len());
+        self.page_rows_shown.borrow_mut().push(i);
+        let marked = i == self.session.page || self.page_marks.is_marked(i);
         let mut r = ui.add(egui::Button::selectable(marked, (page_icon(pg.kind), text)));
         if probe.enabled {
             r = r.interact(egui::Sense::drag());

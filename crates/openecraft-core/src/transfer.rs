@@ -431,12 +431,13 @@ pub fn copy_pages_between(from: &Project, pages: &[u64], to: &mut Project, at: u
     copy_pages_at(from, &chosen, to, at, Some(folders))
 }
 
-/// Duplicates the pages `pages` (places) of `prj`, inserted at position `at` (clamped)
-/// in their order, as a copy into the same project: the copies get free page names and
+/// Duplicates the pages `pages` (places) of `prj`, inserted at position `at` (clamped;
+/// `None`: after the last of them) in their order, as a copy into the same project: the copies get free page names and
 /// their devices, strips, plugs and cables new tags by the project's numbering, so that
 /// their cross references stay among the copies. Pages are addressed by their place,
 /// so that projects whose pages share ids or names are copied too.
-pub fn duplicate_pages(prj: &mut Project, pages: &[usize], at: usize) -> Result<Copied, String> {
+pub fn duplicate_pages(prj: &mut Project, pages: &[usize], at: Option<usize>) -> Result<Copied, String> {
+    let at = at.unwrap_or_else(|| pages.iter().max().map_or(prj.pages.len(), |i| i + 1));
     let from = prj.clone();
     copy_pages_at(&from, pages, prj, at, None)
 }

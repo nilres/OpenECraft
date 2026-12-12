@@ -759,10 +759,7 @@ fn renumber_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn duplicate_pages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
     let pages = crate::builtin::devices::page_list(prj, a.str("pages"))?;
-    let at = match a.str("after").map(str::trim).filter(|s| !s.is_empty()) {
-        Some(after) => page_index(prj, after)? + 1,
-        None => pages.iter().max().map_or(prj.pages.len(), |i| i + 1),
-    };
+    let at = a.str("after").map(str::trim).filter(|s| !s.is_empty()).map(|after| page_index(prj, after).map(|i| i + 1)).transpose()?;
     let r = ctx.edit(|p| openecraft_core::transfer::duplicate_pages(p, &pages, at))?;
     let prj = ctx.project();
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|pg| pg.id == *id)).map(structure::page_full_name).collect();
