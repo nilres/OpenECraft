@@ -513,6 +513,39 @@ fn devices_get_the_page_structure() {
     assert_eq!(new_symbol(&mut prj, 1, &ctx, &term, p(80.0, 40.0), 0, false).tag, "=A1+CAB1-X1");
 }
 
+/// A terminal beside others in a row continues their strip; one above or below them
+/// starts a new strip at the next free tag and number 1, also after a terminal of
+/// another strip was selected or placed (#743).
+#[test]
+fn a_terminal_out_of_the_row_of_a_strip_starts_the_next_free_strip() {
+    let mut prj = structured();
+    let term = prj.symbol("term").unwrap();
+    let mut ctx = PlaceCtx::default();
+    let first = new_symbol(&mut prj, 0, &ctx, &term, p(40.0, 40.0), 0, false);
+    assert_eq!((first.tag.as_str(), first.label.as_str()), ("-X1", "1"));
+    prj.pages[0].symbols.push(first);
+    ctx.last_strip = Some("-X1".into());
+    // Beside it in the row: the same strip, the next number.
+    let beside = new_symbol(&mut prj, 0, &ctx, &term, p(80.0, 40.0), 0, false);
+    assert_eq!((beside.tag.as_str(), beside.label.as_str()), ("-X1", "2"));
+    prj.pages[0].symbols.push(beside);
+    // Below it, with -X1 still the strip used last: a new strip.
+    let below = new_symbol(&mut prj, 0, &ctx, &term, p(40.0, 80.0), 0, false);
+    assert_eq!((below.tag.as_str(), below.label.as_str()), ("-X2", "1"));
+    prj.pages[0].symbols.push(below);
+    // The row of -X2 continues -X2, the nearest terminal of the row decides.
+    let next = new_symbol(&mut prj, 0, &ctx, &term, p(80.0, 80.0), 0, false);
+    assert_eq!((next.tag.as_str(), next.label.as_str()), ("-X2", "2"));
+    // A strip defined without placed terminals is skipped; another page has no row.
+    prj.strips.entry("-X3".into()).or_default();
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &term, p(40.0, 120.0), 0, false).tag, "-X4");
+    assert_eq!(new_symbol(&mut prj, 1, &ctx, &term, p(80.0, 40.0), 0, false).tag, "=A1+CAB1-X1");
+    // A strip given for the placement wins over the row.
+    ctx.strip = Some("-X7".into());
+    let given = new_symbol(&mut prj, 0, &ctx, &term, p(120.0, 40.0), 0, false);
+    assert_eq!((given.tag.as_str(), given.label.as_str()), ("-X7", "1"));
+}
+
 #[test]
 fn paste_moves_devices_into_the_target_structure() {
     let mut prj = structured();
