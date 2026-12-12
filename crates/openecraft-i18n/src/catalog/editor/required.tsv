@@ -415,6 +415,7 @@ Bend radius in drag chains	Biegeradius in Energieketten	Rayon de courbure dans l
 Bend radius tubes	Biegeradius Schläuche	Rayon de courbure tuyaux	Radio de curvatura tubos
 Bend radius wires	Biegeradius Drähte	Rayon de courbure fils	Radio de curvatura cables
 Bends without an emergency luminaire within {} m: {}	Knicke ohne Notleuchte innerhalb von {} m: {}	Coudes sans bloc de secours à moins de {} m : {}	Giros sin luminaria de emergencia a menos de {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Neben denen der IEC 60757, z. B. LBU hellblau und DBU dunkelblau; gelten überall, wo eine Aderfarbe angegeben wird.	En plus de ceux de l'IEC 60757, p. ex. LBU bleu clair et DBU bleu foncé ; acceptés partout où une couleur de fil l'est.	Además de los de IEC 60757, p. ej. LBU azul claro y DBU azul oscuro; se aceptan allí donde se indica un color de hilo.
 Between section and page number	Zwischen Abschnitt und Seitennummer	Entre section et numéro de page	Entre sección y número de página
 Blinds	Sonnenschutz	Stores	Persianas
 Blinds as set	Sonnenschutz wie eingestellt	Stores comme réglés	Persianas como ajustadas
@@ -683,6 +684,7 @@ Collect texts from the project	Texte aus dem Projekt sammeln	Collecter les texte
 Collision classes	Kollisionsklassen	Classes de collision	Clases de colisión
 Colour / cross-section	Farbe / Querschnitt	Couleur / section	Color / sección
 Colour codes	Farbcodes	Codes de couleur	Códigos de color
+Colour codes of the project	Farbcodes des Projekts	Codes de couleur du projet	Códigos de color del proyecto
 Colour of the items without their own	Farbe der Objekte ohne eigene Farbe	Couleur des éléments sans couleur propre	Color de los elementos sin color propio
 Colour the cable ducts by their fill level	Kabelkanäle nach Füllgrad einfärben	Colorer les goulottes selon leur taux de remplissage	Colorear las canaletas según su grado de llenado
 Colours	Farben	Couleurs	Colores
@@ -1993,6 +1995,7 @@ New building	Neues Gebäude	Nouveau bâtiment	Nuevo edificio
 New cable	Neues Kabel	Nouveau câble	Nuevo cable
 New change request	Neuer Änderungsantrag	Nouvelle demande de modification	Nueva solicitud de cambio
 New chat	Neuer Chat	Nouvelle discussion	Nuevo chat
+New colour code	Neuer Farbcode	Nouveau code de couleur	Nuevo código de color
 New cover sheet	Neues Deckblatt	Nouvelle page de garde	Nueva portada
 New devices get the letters of the scheme; the check compares the tags with it	Neue Betriebsmittel erhalten die Buchstaben des Schemas; die Prüfung vergleicht die Kennzeichen damit	Les nouveaux appareils reçoivent les lettres du schéma ; la vérification compare les repères avec lui	Los dispositivos nuevos reciben las letras del esquema; la comprobación compara los identificadores con él
 New document page…	Neue Dokumentseite…	Nouvelle page document…	Nueva página de documento…
@@ -4037,6 +4040,7 @@ e.g. CAB1, FIELD	z. B. CAB1, FIELD	p. ex. CAB1, FIELD	p. ej. CAB1, FIELD
 e.g. EFS	z. B. EFS	p. ex. EFS	p. ej. EFS
 e.g. HALL1, PLANT2	z. B. HALL1, PLANT2	p. ex. HALL1, PLANT2	p. ej. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	z. B. IEC 61355-1 (DCC)	p. ex. IEC 61355-1 (DCC)	p. ej. IEC 61355-1 (DCC)
+e.g. LBU	z. B. LBU	p. ex. LBU	p. ej. LBU
 e.g. Motors / Star-delta	z. B. Motoren / Stern-Dreieck	p. ex. Moteurs / Étoile-triangle	p. ej. Motores / Estrella-triángulo
 e.g. NAME=Pump; POWER={POWER}	z. B. NAME=Pumpe; POWER={POWER}	p. ex. NAME=Pompe; POWER={POWER}	p. ej. NAME=Bomba; POWER={POWER}
 e.g. PRD, UTIL	z. B. PRD, UTIL	p. ex. PRD, UTIL	p. ej. PRD, UTIL
@@ -4049,6 +4053,7 @@ e.g. customer, ERP, PLM	z. B. Kunde, ERP, PLM	p. ex. client, ERP, PLM	p. ej. cli
 e.g. cutout too small, part missing	z. B. Ausschnitt zu klein, Artikel fehlt	p. ex. découpe trop petite, article manquant	p. ej. recorte demasiado pequeño, falta el artículo
 e.g. de, fr, it	z. B. de, fr, it	p. ex. de, fr, it	p. ej. de, fr, it
 e.g. erp; empty: as the import says	z. B. erp; leer: wie der Import angibt	par ex. erp ; vide : comme l'indique l'importation	p. ej. erp; vacío: según la importación
+e.g. light blue	z. B. hellblau	p. ex. bleu clair	p. ej. azul claro
 e.g. round(POWER_KW * 2, 1)	z. B. round(POWER_KW * 2, 1)	p. ex. round(POWER_KW * 2, 1)	p. ej. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	z. B. Draht zu kurz, Klemme fehlt	p. ex. fil trop court, borne manquante	p. ej. cable demasiado corto, falta un borne
 empty	leer	vide	vacía
@@ -4117,6 +4122,7 @@ then	dann	alors	entonces
 transformer-rated	Wandlermessung	sur transformateurs	indirecta
 unknown	unbekannt	inconnue	desconocida
 unsaved	nicht gespeichert	non enregistré	sin guardar
+used {} times	{}-mal verwendet	utilisé {} fois	usado {} veces
 value set…	Wertesatz …	jeu de valeurs…	conjunto de valores…
 vertical	senkrecht	verticale	vertical
 with bus cables	mit Buskabeln	avec câbles de bus	con cables de bus

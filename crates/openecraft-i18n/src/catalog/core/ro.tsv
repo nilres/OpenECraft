@@ -1287,6 +1287,7 @@ Not a valid JSON file: {}	Nu este un fișier JSON valid: {}
 Not a valid KiCad file (line {})	Nu este un fișier KiCad valid (linia {})
 Not a valid project file: {}	Nu este un fișier de proiect valid: {}
 Not a valid property library: {}	Nu este o bibliotecă de proprietăți validă: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Nu este un cod de culoare a conductorului: {} (una până la șase litere, de ex. LBU)
 Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
 Not connected	Neconectat
@@ -2588,6 +2589,7 @@ yellow	galben
 {} is a built-in property	{} este o proprietate integrată
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
+{} is a colour code of IEC 60757	{} este un cod de culoare IEC 60757
 {} is a name the file system keeps for a device	{} este un nume pe care sistemul de fișiere îl rezervă unui dispozitiv
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} este o setare a acestui computer: setați-o în Setări › La pornire sau cu set_setting_level
 {} is above the last step	{} este peste ultima treaptă

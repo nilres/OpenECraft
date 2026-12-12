@@ -386,3 +386,64 @@ fn a_protective_conductor_is_not_passed_on() {
     assert_eq!((p.potential.as_str(), p.passed), ("", false));
     assert_eq!(p.color, "BU");
 }
+
+fn blues() -> Vec<ColorCode> {
+    vec![
+        ColorCode { code: "LBU".into(), name: "light blue".into(), rgb: [120, 190, 240] },
+        ColorCode { code: "DBU".into(), name: "dark blue".into(), rgb: [20, 40, 140] },
+    ]
+}
+
+#[test]
+fn a_project_adds_colour_codes_beside_those_of_iec_60757() {
+    // Issue #889: the neutral light blue, DC control circuits dark blue.
+    let own = blues();
+    let palette = Palette::new(&own);
+    assert_eq!(palette.rgb("lbu"), Some([120, 190, 240]));
+    assert_eq!(palette.parts("DBU"), vec![[20, 40, 140]]);
+    assert_eq!(palette.parts("WH/LBU"), vec![color_rgb("WH").unwrap(), [120, 190, 240]], "two colours, one of the project");
+    assert_eq!(palette.parts("LBUDBU"), vec![[120, 190, 240], [20, 40, 140]]);
+    assert_eq!(palette.parts("GNYE"), color_parts("GNYE"));
+    assert!(palette.knows("BU") && palette.knows("dbu") && !palette.knows("XBU"));
+    assert!(!Palette::IEC.knows("LBU"), "only the project knows its codes");
+    let codes = palette.codes();
+    assert_eq!(codes.len(), COLORS.len() + 2);
+    assert_eq!(codes.last(), Some(&("DBU".to_string(), "dark blue".to_string(), [20, 40, 140])));
+}
+
+#[test]
+fn a_colour_code_of_the_project_is_letters_and_none_of_iec_60757() {
+    assert_eq!(own_color_code(" lbu "), Ok("LBU".to_string()));
+    assert!(own_color_code("BU").is_err(), "IEC 60757 keeps its codes");
+    assert!(own_color_code("").is_err() && own_color_code("L1").is_err() && own_color_code("LIGHTBLUE").is_err());
+}
+
+#[test]
+fn the_uses_of_a_colour_code_are_counted_and_presets_keep_the_codes() {
+    let mut prj = Project::new_default();
+    prj.wire_defaults.colors = blues();
+    assert_eq!(color_code_uses(&prj, "LBU"), 0);
+    prj.potentials.iter_mut().find(|d| d.name == "N").unwrap().color = "LBU".into();
+    let w = wire(&mut prj, 100.0, 100.0, 100.0, 140.0);
+    wire_mut(&mut prj, w).color = "WH/LBU".into();
+    prj.wire_defaults.color = "DBU".into();
+    assert_eq!(color_code_uses(&prj, "lbu"), 2);
+    assert_eq!(color_code_uses(&prj, "DBU"), 1);
+    prj.apply_preset(Preset::Iec60445);
+    assert_eq!(prj.wire_defaults.colors, blues(), "a preset keeps the codes of the project");
+    // Saved with the project.
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.wire_defaults.colors, blues());
+}
+
+#[test]
+fn wires_are_exported_in_the_colour_of_a_code_of_the_project() {
+    let mut prj = Project::new_default();
+    prj.wire_defaults.colors = blues();
+    prj.potentials.iter_mut().find(|d| d.name == "N").unwrap().color = "LBU".into();
+    feed(&mut prj, "pot_n", "N");
+    prj.wire_colors = true;
+    let out = openecraft_core::svg::page_svg_with(&prj, &Analysis::build(&prj), 0);
+    assert!(out.contains("#78bef0"), "light blue N wires");
+    assert!(!out.contains("#1e5ad2"), "not the blue of IEC 60757");
+}
