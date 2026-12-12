@@ -908,15 +908,7 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if properties::valid_key(prj, key).is_none() {
         return Err(tr_fmt!("Unknown property: {}", key));
     }
-    let (pi, si) = prj
-        .pages
-        .iter()
-        .enumerate()
-        .find_map(|(pi, pg)| pg.symbols.iter().position(|x| x.id == id).map(|si| (pi, si)))
-        .ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    if !prj.pages[pi].is_editable() {
-        return Err(not_editable(prj, pi));
-    }
+    let (pi, si) = editable_symbol(prj, id)?;
     let sym = &prj.pages[pi].symbols[si];
     // A property placed already keeps its text and gets the settings named.
     let at = sym.props.iter().position(|pp| pp.key == key);
@@ -954,15 +946,7 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn remove_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = symbol_id(a)?;
     let key = a.req("key").trim();
-    let (pi, si) = prj
-        .pages
-        .iter()
-        .enumerate()
-        .find_map(|(pi, pg)| pg.symbols.iter().position(|x| x.id == id).map(|si| (pi, si)))
-        .ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    if !prj.pages[pi].is_editable() {
-        return Err(not_editable(prj, pi));
-    }
+    let (pi, si) = editable_symbol(prj, id)?;
     let sym = &prj.pages[pi].symbols[si];
     if !sym.props.iter().any(|pp| pp.key == key) {
         return Err(tr_fmt!("Property {} is not placed at symbol {}", key, id));
@@ -976,6 +960,20 @@ fn remove_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> 
     let before = sym.props.len();
     sym.props.retain(|pp| pp.key != key);
     Ok(json!({ "id": id, "key": key, "removed": before - sym.props.len(), "placed": sym.props.len() }))
+}
+
+/// The page and the index of the symbol `id`, refused where it is missing or its page cannot change.
+fn editable_symbol(prj: &Project, id: u64) -> Result<(usize, usize), String> {
+    let (pi, si) = prj
+        .pages
+        .iter()
+        .enumerate()
+        .find_map(|(pi, pg)| pg.symbols.iter().position(|x| x.id == id).map(|si| (pi, si)))
+        .ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+    if !prj.pages[pi].is_editable() {
+        return Err(not_editable(prj, pi));
+    }
+    Ok((pi, si))
 }
 
 /// Runs `f` on the page of the symbol `id` alone (the whole project when there is none: `f` says so).

@@ -864,9 +864,9 @@ fn removing_a_placed_property_removes_every_copy_and_refuses_what_it_cannot_reac
     assert_eq!(after.pages[0].symbols.iter().find(|x| x.id == id).unwrap().props.len(), n - 2);
 }
 
-/// Old projects whose symbols all have id 0 are read by get_page as on master.
+/// A page whose symbols all have id 0 (old files): get_page lists the placed properties of each symbol.
 #[test]
-fn get_page_lists_placed_properties_of_symbols_that_share_an_id() {
+fn get_page_lists_the_placed_properties_of_each_symbol_when_all_ids_are_0() {
     let (mut s, id) = motor_session();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.speed", "dx": 5, "dy": 6 })).unwrap();
     run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 200, "y": 100 })).unwrap();
