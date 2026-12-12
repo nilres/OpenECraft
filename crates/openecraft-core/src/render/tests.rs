@@ -2051,3 +2051,18 @@ fn a_device_tag_broken_by_the_wrapping_links_nowhere() {
     assert!(device_tag_links(&mut d, &t, "-K1, -K10", &["-K1,".to_string(), "-K10".to_string()], 0.0, Anchor::Left, (0.0, 10.0), 2.0, 2.5));
     assert_eq!(d.0, [1, 2]);
 }
+
+#[test]
+fn resulting_labels_show_the_values_of_the_connection_class() {
+    use crate::model::wiring::{WireLabel, WireLabelKind};
+    use crate::potentials::ConnectionClass;
+    let mut prj = Project::default();
+    prj.connection_classes.push(ConnectionClass { name: "Safety".into(), color: "RD".into(), cross_section: "1 mm²".into(), ..Default::default() });
+    let labels = [WireLabelKind::Color, WireLabelKind::CrossSection].map(|kind| WireLabel { kind, ..Default::default() }).to_vec();
+    prj.pages[0].wires.push(Wire { id: 10, a: p(40., 40.), b: p(80., 40.), class: "Safety".into(), labels, ..Default::default() });
+    let an = Analysis::build(&prj);
+    assert!(an.open.net_of_wire(10).is_some());
+    let mut draw = Rec::default();
+    draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0));
+    assert_eq!(draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["RD", "1 mm²"]);
+}

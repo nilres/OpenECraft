@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Aggiunge un dispersore a un edificio: un dispersore di fondazione nella platea del suo livello più basso lungo i muri esterni a maglie, un dispersore ad anello nel terreno attorno ai muri o un picchetto; il suo materiale va nella distinta base
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Aggiunge un armadio: di un sistema in una delle sue dimensioni (o in una dimensione personalizzata) oppure da un articolo armadio
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Aggiunge un conduttore equipotenziale tra due punti di collegamento equipotenziale (collettore principale di terra, armadi, contorni conduttivi, supporti portacavi metallici)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Aggiunge un'immagine (ad es. il logo dell'azienda) a un cartiglio del progetto; senza file mostra il logo del progetto
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Aggiunge una via di fuga al livello di un locale per l'illuminazione di emergenza: il suo asse dalla partenza all'uscita, attraverso locali e porte; calculate_emergency_lighting fornisce la sua luce in funzionamento di emergenza
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Aggiunge un'immagine (ad es. il logo dell'azienda) a un cartiglio del progetto; senza file mostra il logo del progetto
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Aggiunge una pagina del piano di installazione per ogni livello con locali che non ne ha ancora; le pagine sono disegnate dai locali, e ciò che vi si trascina si sposta nello spazio di montaggio
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Aggiunge o modifica uno schema di marcatura del progetto, lo rimuove o seleziona lo schema usato per l'esportazione della marcatura
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Aggiunge o modifica una macchina del progetto (una macchina predefinita con lo stesso ID viene sostituita) o la rimuove
@@ -153,6 +153,8 @@ Checks the project (errors, warnings, hints)	Verifica il progetto (errori, avvis
 Checks the project and explains its errors and warnings	Verifica il progetto e ne spiega errori e avvisi
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Sceglie come sono terminate le estremità dei fili: spelate, con puntalino o capocorda crimpato; a un punto di connessione, a tutti i punti di connessione di un dispositivo o solo per un filo
 Chosen value	Valore scelto
+Class name	Nome della classe
+Class name, e.g. Control 24 V	Nome della classe, ad es. Comando 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Classe del sistema di protezione contro i fulmini, 1 … 4 (I … IV; predefinita III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Distanze, spazio di servizio, altezze, classi di collisione, simulazione termica e producibilità del layout del quadro
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Climatizzazione degli armadi (IEC/TR 60890): potenza dissipata, temperatura interna, ventilatore o condizionatore e riscaldamento necessari; facoltativamente modifica le impostazioni di un armadio
@@ -176,6 +178,7 @@ Conductive frame that needs equipotential bonding	Telaio conduttivo che deve ess
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Configurazione di un armadio per il configuratore del produttore dell'armadio: sistema, grandezza, componenti, accessori e lavorazione
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Condizione del configuratore, ad es. HEATER=yes (vuoto: commutata manualmente)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	Configura un tubo flessibile / tubo / tubazione: tipo di linea, articolo, raccordi terminali, pressione nominale, raggio di curvatura, fluido, diametro, colore e lunghezza
+Connection class (empty = none): colour, cross-section and wire type where none is set	Classe di collegamento (vuoto = nessuna): colore, sezione e tipo di conduttore dove non è impostato nulla
 Connection point TAG:PIN, e.g. -K1:A1	Punto di connessione SIGLA:PIN, ad es. -K1:A1
 Connection point designation or number (1, 2, …)	Designazione del punto di connessione o numero (1, 2, …)
 Connection point designations separated by commas or blanks	Designazioni dei punti di connessione separate da virgole o spazi
@@ -204,6 +207,7 @@ Creates or changes a PCT loop of the pre-planning	Crea o modifica un loop PCT de
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Crea o modifica una stazione PLC (controllore, I/O decentrati, azionamento, HMI). La modifica dello schema di indirizzamento converte gli indirizzi dei suoi punti
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Crea o modifica un sistema bus (PROFINET, EtherCAT, …)
 Creates or changes a configurator option	Crea o modifica un'opzione del configuratore
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	Crea o modifica una classe di collegamento; i suoi conduttori ne assumono colore, sezione e tipo di conduttore se non impostati sul conduttore o sul suo punto di definizione collegamento
 Creates or changes a fluid device group	Crea o modifica un gruppo di dispositivi fluidici
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Crea o modifica una formula del modello: un valore calcolato dai parametri e dalle formule precedenti, che compila {NAME}
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Crea o modifica un movimento della simulazione: qualcosa che il circuito muove (un cilindro, una slitta, un pezzo su un trasportatore, un livello), i dispositivi che lo muovono e gli interruttori di posizione azionati su una parte della corsa; un movimento con la sigla di un cilindro sostituisce quello creato per esso
@@ -581,6 +585,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Elenca i pezzi a T, angoli, incroci e ponti con il loro instradamento e i fili del loro collegamento
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Elenca gli accessori compatibili con un articolo o con gli articoli di un dispositivo e gli articoli con cui è compatibile un accessorio (articoli del progetto, cataloghi integrati e inclusi)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Elenca le verifiche della verifica del progetto (predefinite e dei plugin) e se vengono eseguite
+Lists the connection classes with the number of wires that refer to each	Elenca le classi di collegamento con il numero di conduttori che vi fanno riferimento
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Elenca le barre di rame sviluppate in piano: lunghezza, piegature nel loro ordine, fori, problemi e il taglio dalle lunghezze di magazzino
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Elenca le descrizioni dispositivo dell'hardware PLC: quelle importate, quelle dagli articoli del progetto e quelle generiche integrate
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Elenca i dispositivi per tipo (%, l'aspetto tipo della IEC 81346-1): il tipo impostato per loro (proprietà device.type_designation), altrimenti il numero di tipo del loro articolo
@@ -744,6 +749,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	Macro 
 New corners of the outline in mm	Nuovi vertici del contorno in mm
 New device tag	Nuova sigla dispositivo
 New identifier	Nuovo identificatore
+New name (the wires of the class keep it)	Nuovo nome (i conduttori della classe la mantengono)
 New name of the title block	Nuovo nome del cartiglio
 New page name	Nuovo nome pagina
 New parent segment (empty: top level)	Nuovo segmento superiore (vuoto: livello superiore)
@@ -752,6 +758,7 @@ No PCT loop {}	Nessun loop PCT {}
 No air-termination rod {} on building {}	Nessuna asta di captazione {} sull'edificio {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nessuna verifica integrata si chiama {}: l'impostazione vale per una verifica di un plugin con questo nome (list_checks)
 No bus system {}	Nessun sistema bus {}
+No connection class {}	Nessuna classe di collegamento {}
 No connection point {} on this page	Nessun punto di connessione {} in questa pagina
 No connection symbol with id {}	Nessun simbolo di collegamento con id {}
 No control point {}	Nessun punto di passaggio {}
@@ -921,7 +928,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Pos
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Valori dei segnaposto KEY=valore; KEY2=valore (può usare {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Inserisce una scheda PLC (modulo I/O) in una stazione: rack, slot, indirizzi iniziali e descrizione dispositivo; reindirizza i suoi punti
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Colloca un ponte dove si incontrano quattro conduttori: il collegamento entra da un lato e va agli altri tre, prima all'opposto, poi al sinistro / superiore, poi al destro / inferiore
-Places a connection definition point on a wire; the connection takes its number, colour and cross-section	Posiziona un punto di definizione collegamento su un conduttore; il collegamento ne assume numero, colore e sezione
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Posiziona un punto di definizione collegamento su un conduttore; il collegamento ne assume numero, colore, sezione e classe di collegamento
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Colloca un angolo: lì due conduttori si incontrano ad angolo retto e i punti di collegamento rivolti ai suoi bracci vi vengono cablati
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Colloca un pezzo a T direzionato dove si incontrano tre conduttori: indica il dispositivo da cui partono i due fili del collegamento (la sorgente) e l'ordine dei loro obiettivi, invece dell'ordine dello schema
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Colloca un incrocio direzionato dove due conduttori si incrociano: li collega, e ciascuna estremità della sua linea è cablata prima dritta e poi a un braccio trasversale
@@ -996,9 +1003,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Posiziona un disegno di un altro settore, fornito come testo DXF, sotto una pagina o un piano come disegno di riferimento (lo strumento add_reference_drawing lo legge da un file DXF o DWG)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Colloca un arredo in un locale per il calcolo dell'illuminazione: un parallelepipedo che scherma la luce e la riflette (desk, shelf, partition, machine), con le dimensioni del suo tipo se non ne vengono indicate altre; list_lighting mostra gli arredi di un locale
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Mette una presa, un interruttore, una lampada, un elemento riscaldante, una scatola di derivazione o una scatola di collegamento apparecchio per un dispositivo di protezione in un locale in un punto dell'impianto (una plafoniera lì sul soffitto, tutto il resto sulla parete più vicina alla sua altezza di montaggio; fuori dal locale sul lato esterno della sua parete più vicina) e nello schema: un nuovo apparecchio sulla pagina d'installazione del circuito con un cavo dall'apparecchio precedente o dall'apparecchio indicato; senza dispositivo di protezione solo nel locale (prese dati e d'antenna, rilevatori di fumo)
-Quantity (default 1)	Quantità (predefinito 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Colloca un osservatore in un locale: una persona il cui abbagliamento dagli apparecchi di illuminazione viene valutato (UGR), in un punto, con l'altezza degli occhi e una direzione dello sguardo; un locale senza osservatori viene valutato in posti a sedere ipotizzati su una griglia, rivolti lungo entrambi gli assi del locale
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Colloca sul soffitto di un locale il più piccolo campo regolare di apparecchi di illuminazione di un articolo che raggiunge l'illuminamento richiesto (vedere estimate_luminaires), al posto degli apparecchi di illuminazione che vi sono installati; fornisce il campo e gli elementi collocati
+Quantity (default 1)	Quantità (predefinito 1)
 Quantity per end (default 1)	Quantità per estremità (predefinito 1)
 R/X ratio of the supply impedance	Rapporto R/X dell'impedenza di rete
 Rack number	Numero rack
@@ -1027,6 +1034,7 @@ Remove the parts assigned so far	Rimuovi gli articoli assegnati finora
 Remove the profile	Rimuovi il profilo
 Remove the scheme from the project	Rimuovi lo schema dal progetto
 Remove unused definitions (default: false)	Rimuovi le definizioni non utilizzate (predefinito: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Rimuove una classe di collegamento; i suoi conduttori e punti di definizione collegamento perdono la classe e riprendono i valori dal potenziale o dal valore predefinito del progetto
 Removes a control point of the route of a wire, cable or tube, or all of them	Rimuove un punto di passaggio del percorso di un conduttore, cavo o tubo, o tutti
 Removes a copper bar	Rimuove una barra di rame
 Removes a layer; its items move to the default layer	Rimuove un livello; i suoi elementi passano al livello predefinito
@@ -1495,6 +1503,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	Colore del condutto
 Wire ends get ferrules	Le estremità dei conduttori ricevono puntalini
 Wire number (kept when renumbering)	Numero conduttore (mantenuto durante la rinumerazione)
 Wire numbering and wiring marks	Numerazione conduttori e contrassegni di cablatura
+Wire type, e.g. H07V-K	Tipo di conduttore, ad es. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Fili che si incrociano senza collegamento: none, arc, bridge o gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Conduttori troppo sottili per il loro dispositivo di protezione e caduta di tensione dei cavi (IEC 60204-1)
 With the daylight factor of every point of the grid	Con il fattore di luce diurna di ogni punto della griglia

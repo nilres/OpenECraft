@@ -528,6 +528,8 @@ Colour / cross-section	Kleur / doorsnede
 Colour codes of the project	Kleurcodes van het project
 Colour of the items without their own	Kleur van de elementen zonder eigen kleur
 Colour the cable ducts by their fill level	Kabelgoten kleuren volgens hun vullingsgraad
+Colour, cross-section and wire type that wires take by class, without joining their nets	Kleur, doorsnede en draadtype die draden per klasse overnemen, zonder hun netten te verbinden
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Kleur, doorsnede en draadtype waar de draad er geen heeft (Verbindingen › Verbindingsklassen)
 Colours	Kleuren
 Column	Kolom
 Column / row strips	Kolom- / rijstroken
@@ -564,6 +566,7 @@ Connect an AI service…	AI-dienst verbinden…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Verbind de AI-dienst van uw keuze: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, een model op deze computer (Ollama, LM Studio) of elke dienst met de OpenAI-interface.
 Connected devices	Aangesloten apparaten
 Connected to:	Verbonden met:
+Connection classes	Verbindingsklassen
 Connection definition point	Verbindingsdefinitiepunt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
@@ -1335,6 +1338,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Zijn midden in de plattegrond van de ruimte
 Its pages and subsections go to the section above	De pagina's en subsecties gaan naar de bovenliggende sectie
 Its pages replace the pages taken out	De pagina's ervan vervangen de afgesplitste pagina's
+Its wires take their values from the potential or the project default again	De draden ervan nemen hun waarden weer over van de potentiaal of de projectstandaard
 Join collinear wires	Draden op één lijn samenvoegen
 Joins	Verbindt
 Joins wire pieces in a line where nothing else connects (current page)	Voegt draadstukken op één lijn samen waar verder niets op aansluit (huidige pagina)
@@ -1617,6 +1621,7 @@ New cable	Nieuwe kabel
 New change request	Nieuw wijzigingsverzoek
 New chat	Nieuwe chat
 New colour code	Nieuwe kleurcode
+New connection class	Nieuwe verbindingsklasse
 New cover sheet	Nieuw voorblad
 New devices get the letters of the scheme; the check compares the tags with it	Nieuwe apparaten krijgen de letters van het schema; de controle vergelijkt de aanduidingen ermee
 New document page…	Nieuwe documentpagina…
@@ -3243,6 +3248,7 @@ Wires and potentials	Draden en potentialen
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Draden tussen de poorten van vloeistoftechniek- en P&ID-symbolen zijn slangen / buizen: eigen netten, genummerd met de draadnummering, vermeld in de slangenlijst.
 Wires crossing without connection	Draden die elkaar kruisen zonder verbinding
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Hier moeten draden in alle vier richtingen vertrekken. Tot dan wordt de verbinding in schemavolgorde geketend.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Draden van een klasse nemen de kleur, doorsnede en het draadtype ervan over, tenzij die op de draad of het verbindingsdefinitiepunt zijn ingesteld; de klasse verbindt ze nooit.
 Wires of the connection	Draden van de verbinding
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Draden volgen ook de 3D-routes die obstakels vermijden, in plaats van alleen de kabelgoten op de plaat
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Draden zonder eigen kleur of doorsnede nemen die over van de potentiaal van hun verbinding; kabeladers behouden de waarden van de kabel.
@@ -3312,6 +3318,7 @@ e.g. A1, PUMP.2	bijv. A1, PUMP.2
 e.g. BU, BK, GNYE	bijv. BU, BK, GNYE
 e.g. CAB1, FIELD	bijv. CAB1, FIELD
 e.g. EFS	bijv. EFS
+e.g. H07V-K	bijv. H07V-K
 e.g. HALL1, PLANT2	bijv. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	bijv. IEC 61355-1 (DCC)
 e.g. LBU	bijv. LBU

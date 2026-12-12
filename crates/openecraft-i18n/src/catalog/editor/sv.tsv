@@ -528,6 +528,8 @@ Colour / cross-section	Färg / tvärsnitt
 Colour codes of the project	Projektets färgkoder
 Colour of the items without their own	Färg för objekt utan egen färg
 Colour the cable ducts by their fill level	Färglägg kabelkanalerna efter fyllnadsgrad
+Colour, cross-section and wire type that wires take by class, without joining their nets	Färg, tvärsnitt och ledningstyp som ledningar får efter klass, utan att deras nät förbinds
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Färg, tvärsnitt och ledningstyp där ledningen inte har någon (Förbindelser › Förbindelseklasser)
 Colours	Färger
 Column	Kolumn
 Column / row strips	Kolumn- / radlister
@@ -564,6 +566,7 @@ Connect an AI service…	Anslut en AI-tjänst…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Anslut valfri AI-tjänst: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en modell på den här datorn (Ollama, LM Studio) eller valfri tjänst med OpenAI-gränssnittet.
 Connected devices	Anslutna apparater
 Connected to:	Ansluten till:
+Connection classes	Förbindelseklasser
 Connection definition point	Förbindelsedefinitionspunkt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Förbindelsedefinitionspunkt: definierar nummer, färg, tvärsnitt och kabelledare för en förbindelse
 Connection point designations	Anslutningspunktsbeteckningar
@@ -1335,6 +1338,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Dess mitt i rummets planritning
 Its pages and subsections go to the section above	Dess sidor och underavsnitt flyttas till avsnittet ovanför
 Its pages replace the pages taken out	Dess sidor ersätter de utlyfta sidorna
+Its wires take their values from the potential or the project default again	Dess ledningar får åter sina värden från potentialen eller projektets standard
 Join collinear wires	Slå ihop kolinjära ledningar
 Joins	Förbinder
 Joins wire pieces in a line where nothing else connects (current page)	Slår ihop ledningsdelar i en linje där inget annat ansluter (aktuell sida)
@@ -1617,6 +1621,7 @@ New cable	Ny kabel
 New change request	Ny ändringsbegäran
 New chat	Ny chatt
 New colour code	Ny färgkod
+New connection class	Ny förbindelseklass
 New cover sheet	Nytt försättsblad
 New devices get the letters of the scheme; the check compares the tags with it	Nya apparater får schemats bokstäver; kontrollen jämför beteckningarna med det
 New document page…	Ny dokumentsida…
@@ -3243,6 +3248,7 @@ Wires and potentials	Ledningar och potentialer
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Ledningar mellan portarna på fluidteknik- och P&ID-symboler är slangar / rör: egna nät, numrerade med ledningsnumreringen, listade i slanglistan.
 Wires crossing without connection	Ledningar som korsar utan förbindelse
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledare måste utgå härifrån i alla fyra riktningar. Till dess kedjas förbindelsen i schemats ordning.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledningar i en klass får dess färg, tvärsnitt och ledningstyp om de inte är satta på ledningen eller dess förbindelsedefinitionspunkt; klassen förbinder dem aldrig.
 Wires of the connection	Förbindelsens ledare
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Ledningar tar också de 3D-vägar som tar hänsyn till hinder, i stället för bara kabelkanalerna på plåten
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Ledningar utan egen färg eller eget tvärsnitt hämtar dem från potentialen för sin förbindelse; kabelledare behåller kabelns värden.
@@ -3312,6 +3318,7 @@ e.g. A1, PUMP.2	t.ex. A1, PUMP.2
 e.g. BU, BK, GNYE	t.ex. BU, BK, GNYE
 e.g. CAB1, FIELD	t.ex. CAB1, FIELD
 e.g. EFS	t.ex. EFS
+e.g. H07V-K	t.ex. H07V-K
 e.g. HALL1, PLANT2	t.ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	t.ex. IEC 61355-1 (DCC)
 e.g. LBU	t.ex. LBU

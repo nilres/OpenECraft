@@ -2409,6 +2409,7 @@ Wire list (panel routing)	Seznam vodičů (vedení v rozváděči)
 Wire marker	Štítek vodiče
 Wire no.	Č. vodiče
 Wire number {} is used for {} different potentials	Číslo vodiče {} se používá pro {} různé potenciály
+Wire refers to unknown connection class {}	Spoj odkazuje na neznámou třídu spojení {}
 Wire {} – {} changed after it was wired	Vodič {} – {} byl po zapojení změněn
 Wires at connection points	Vodiče na přípojných bodech
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Vodiče, symboly kabelů, definice spojení a definice kabelů svázány s kabelem svého označení
@@ -2439,6 +2440,7 @@ added	přidáno
 and {} more parts	a {} dalších artiklů
 and {} more task areas	a {} dalších oblastí zrakového úkolu
 auto: {} (cable {})	auto: {} (kabel {})
+auto: {} (connection class {})	auto: {} (třída spojení {})
 auto: {} (potential {})	auto: {} (potenciál {})
 auto: {} (project default)	auto: {} (výchozí nastavení projektu)
 back-up {}	záložní {}

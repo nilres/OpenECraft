@@ -522,6 +522,8 @@ Colour / cross-section	色 / 断面積
 Colour codes of the project	プロジェクトの色コード
 Colour of the items without their own	独自の色を持たないアイテムの色
 Colour the cable ducts by their fill level	配線ダクトを充填率で色分け
+Colour, cross-section and wire type that wires take by class, without joining their nets	ネットを接続せずに、電線がクラスごとに引き継ぐ色、断面積、電線タイプ
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	電線に設定がない場合の色、断面積、電線タイプ (接続 › 接続クラス一覧)
 Colours	色
 Column	列
 Column / row strips	列 / 行の区域帯
@@ -557,6 +559,7 @@ Connect an AI service…	AI サービスを接続…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	任意の AI サービスを接続します: Anthropic (Claude)、OpenAI、Google Gemini、Mistral、OpenRouter、このコンピューター上のモデル (Ollama、LM Studio)、または OpenAI インターフェースを持つ任意のサービス。
 Connected devices	接続されたデバイス
 Connected to:	接続先:
+Connection classes	接続クラス一覧
 Connection definition point	接続定義ポイント
 Connection definition point: defines number, colour, cross-section and cable core of a connection	接続定義ポイント: 接続の番号、色、断面積、ケーブル心線を定義します
 Connection point designations	接続ポイントの名称
@@ -1318,6 +1321,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	部屋の平面図でのその中心
 Its pages and subsections go to the section above	そのページとサブセクションは上位のセクションに移ります
 Its pages replace the pages taken out	そのページで切り出されたページが置き換えられます
+Its wires take their values from the potential or the project default again	その電線は再び電位またはプロジェクトの既定値から値を引き継ぎます
 Join collinear wires	一直線上の電線を結合
 Joins wire pieces in a line where nothing else connects (current page)	他に何も接続されていない一直線上の電線部分を結合します (現在のページ)
 Jumper {}	ジャンパー {}
@@ -1591,6 +1595,7 @@ New cable	新しいケーブル
 New change request	新しい変更依頼
 New chat	新しいチャット
 New colour code	新しい色コード
+New connection class	新しい接続クラス
 New cover sheet	新しい表紙
 New devices get the letters of the scheme; the check compares the tags with it	新しいデバイスはスキームの英字を取得し、チェックはタグをスキームと比較します
 New document page…	新しいドキュメントページ…
@@ -3197,6 +3202,7 @@ Wires and potentials	電線と電位
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	流体動力シンボルと P&ID シンボルのポート間の電線はホース / 配管です: 独自のネットを持ち、電線番号付けで番号が付けられ、ホースリストに記載されます。
 Wires crossing without connection	接続なしで交差する配線
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	ここから4方向すべてに接続線が出ている必要があります。それまでは接続は回路図の順序でつながれます。
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	クラスの電線は、電線または接続定義ポイントで設定されていない限り、その色、断面積、電線タイプを引き継ぎます。クラスが電線を接続することはありません。
 Wires of the connection	接続の電線
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	電線も、板上の配線ダクトだけでなく、障害物を考慮した 3D ルートを使用します
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	独自の色または断面積を持たない電線は、接続の電位からその値を引き継ぎます。ケーブル心線はケーブルの値を保持します。
@@ -3266,6 +3272,7 @@ e.g. A1, PUMP.2	例: A1、PUMP.2
 e.g. BU, BK, GNYE	例: BU、BK、GNYE
 e.g. CAB1, FIELD	例: CAB1、FIELD
 e.g. EFS	例: EFS
+e.g. H07V-K	例: H07V-K
 e.g. HALL1, PLANT2	例: HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
 e.g. LBU	例: LBU

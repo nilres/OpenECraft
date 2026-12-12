@@ -2427,6 +2427,7 @@ Wire list (panel routing)	Lista przewodów (prowadzenie w szafie)
 Wire marker	Oznacznik przewodu
 Wire no.	Nr przewodu
 Wire number {} is used for {} different potentials	Numer przewodu {} jest używany dla {} różnych potencjałów
+Wire refers to unknown connection class {}	Połączenie odwołuje się do nieznanej klasy połączenia {}
 Wire {} – {} changed after it was wired	Przewód {} – {} został zmieniony po podłączeniu
 Wires at connection points	Przewody w punktach połączeń
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Przewody, symbole kabli, definicje połączeń i definicje kabli powiązane z kablem swojego oznaczenia
@@ -2457,6 +2458,7 @@ added	dodano
 and {} more parts	i {} kolejnych artykułów
 and {} more task areas	i {} kolejnych obszarów zadania wzrokowego
 auto: {} (cable {})	auto: {} (kabel {})
+auto: {} (connection class {})	auto: {} (klasa połączenia {})
 auto: {} (potential {})	auto: {} (potencjał {})
 auto: {} (project default)	auto: {} (domyślne projektu)
 back-up {}	ochrona wsteczna {}

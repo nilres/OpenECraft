@@ -2411,6 +2411,7 @@ Wire list (panel routing)	Johtoluettelo (kaapin reititys)
 Wire marker	Johtomerkki
 Wire no.	Johtonro
 Wire number {} is used for {} different potentials	Johtonumeroa {} käytetään {} eri potentiaalille
+Wire refers to unknown connection class {}	Johdin viittaa tuntemattomaan yhteysluokkaan {}
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt ja kaapelimäärittelyt sidottu tunnuksensa kaapeliin
@@ -2441,6 +2442,7 @@ added	lisätty
 and {} more parts	ja {} osaa lisää
 and {} more task areas	ja {} tehtäväaluetta lisää
 auto: {} (cable {})	auto: {} (kaapeli {})
+auto: {} (connection class {})	auto: {} (yhteysluokka {})
 auto: {} (potential {})	auto: {} (potentiaali {})
 auto: {} (project default)	auto: {} (projektin oletus)
 back-up {}	varasuoja {}

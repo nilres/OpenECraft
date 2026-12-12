@@ -528,6 +528,8 @@ Colour / cross-section	Szín / keresztmetszet
 Colour codes of the project	A projekt színkódjai
 Colour of the items without their own	A saját színnel nem rendelkező elemek színe
 Colour the cable ducts by their fill level	Kábelcsatornák színezése töltöttség szerint
+Colour, cross-section and wire type that wires take by class, without joining their nets	Szín, keresztmetszet és vezetéktípus, amelyet a vezetékek osztály szerint vesznek át, hálózataik összekötése nélkül
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Szín, keresztmetszet és vezetéktípus, ahol a vezetéknek nincs saját (Összeköttetések › Összeköttetési osztályok)
 Colours	Színek
 Column	Oszlop
 Column / row strips	Oszlop- / sorsávok
@@ -564,6 +566,7 @@ Connect an AI service…	MI-szolgáltatás csatlakoztatása…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Csatlakoztassa a választott MI-szolgáltatást: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, egy modell ezen a számítógépen (Ollama, LM Studio) vagy bármely szolgáltatás OpenAI-felülettel.
 Connected devices	Csatlakoztatott készülékek
 Connected to:	Csatlakoztatva ehhez:
+Connection classes	Összeköttetési osztályok
 Connection definition point	Összeköttetés-definíciós pont
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Összeköttetés-definíciós pont: meghatározza egy összeköttetés számát, színét, keresztmetszetét és kábelerét
 Connection point designations	Csatlakozásmegnevezések
@@ -1335,6 +1338,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Közepe a helyiség alaprajzán
 Its pages and subsections go to the section above	Oldalai és alszakaszai a fölötte lévő szakaszba kerülnek
 Its pages replace the pages taken out	Oldalai felváltják a kiemelt oldalakat
+Its wires take their values from the potential or the project default again	Vezetékei értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Join collinear wires	Egy vonalba eső vezetékek egyesítése
 Joins	Összeköt
 Joins wire pieces in a line where nothing else connects (current page)	Egyesíti az egy vonalba eső vezetékdarabokat ott, ahol semmi más nem csatlakozik (aktuális oldal)
@@ -1617,6 +1621,7 @@ New cable	Új kábel
 New change request	Új módosítási kérelem
 New chat	Új csevegés
 New colour code	Új színkód
+New connection class	Új összeköttetési osztály
 New cover sheet	Új fedlap
 New devices get the letters of the scheme; the check compares the tags with it	Az új készülékek a séma betűit kapják; az ellenőrzés ezzel veti össze az azonosítókat
 New document page…	Új dokumentumoldal…
@@ -3242,6 +3247,7 @@ Wires and potentials	Vezetékek és potenciálok
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	A fluidtechnikai és P&ID-szimbólumok csatlakozásai közötti vezetékek tömlők / csövek: saját hálózatok, a vezetékszámozással számozva, a tömlőlistában felsorolva.
 Wires crossing without connection	Csatlakozás nélkül keresztező vezetékek
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Innen mind a négy irányban vezetéknek kell indulnia. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Egy osztály vezetékei átveszik a színét, keresztmetszetét és vezetéktípusát, ha ezek nincsenek beállítva a vezetéken vagy az összeköttetés-definíciós pontján; az osztály soha nem köti össze őket.
 Wires of the connection	A kapcsolat vezetékei
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	A vezetékek is az akadályokat figyelembe vevő 3D nyomvonalakat követik, nem csak a lapon lévő kábelcsatornákat
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	A saját szín vagy keresztmetszet nélküli vezetékek ezeket az összeköttetésük potenciáljától veszik át; a kábelerek megtartják a kábel értékeit.
@@ -3311,6 +3317,7 @@ e.g. A1, PUMP.2	pl. A1, PUMP.2
 e.g. BU, BK, GNYE	pl. BU, BK, GNYE
 e.g. CAB1, FIELD	pl. CAB1, FIELD
 e.g. EFS	pl. EFS
+e.g. H07V-K	pl. H07V-K
 e.g. HALL1, PLANT2	pl. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	pl. IEC 61355-1 (DCC)
 e.g. LBU	pl. LBU

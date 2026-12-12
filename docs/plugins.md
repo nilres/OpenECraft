@@ -481,6 +481,24 @@ The `wire_type` project feature preserves conductor construction on `Wire.wire_t
 connection. The editable connections table appends Wire type after its original
 nine columns; connection reports include the same value. Empty means unspecified.
 
+Connection classes (`Project.connection_classes`: `name`, `color`, `cross_section`,
+`wire_type`, `description`) give wires shared values without joining their nets. A wire
+refers to a class by name (`Wire.class`), a connection definition point gives its
+connection the class it holds (`ConnDef.class`); both are empty and left out of the
+file when no class is used. A wire's colour and cross-section come from the project
+default, then the potential, then the class (the wire's own, else that of a wire joined
+to it), then what is set on the wire, a wire joined to it or its definition point, the
+nearest winning; renaming or removing a class whose wires lie on released pages is
+refused unless `start_revision` is given; `get_page` (`resulting_color`,
+`resulting_cross_section`), the wire list, the wire colours on the pages and the colour and cross-section wire labels read them the same way,
+and `list_connections` takes the class's `wire_type` where the wire has none. Cable cores
+keep the values of their cable. `list_connection_classes` lists the classes with their
+number of wires, `set_connection_class` creates or changes one (`new_name` renames it
+and its wires), `remove_connection_class` removes one: its wires and definition points
+lose the class and take their values from the potential or the default again
+(`wires_released`). `update_wire` and `add_connection_definition` take `class` (empty:
+none; an unknown name is refused).
+
 The `physical_wire_routes` feature advertises contact-aware conductor tracing.
 `list_connections` includes `route_traced` and `wires` (native page ID and wire ID).
 When `route_traced` is false, the wire list is the existing net-wide property scope,

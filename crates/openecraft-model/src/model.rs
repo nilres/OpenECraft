@@ -150,6 +150,9 @@ pub struct Project {
     /// Wire colour and cross-section of nets without a defined potential.
     #[serde(skip_serializing_if = "potentials::WireDefaults::is_default")]
     pub wire_defaults: potentials::WireDefaults,
+    /// Connection classes: colour, cross-section and wire type that wires refer to by name.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub connection_classes: Vec<potentials::ConnectionClass>,
     /// Wires are drawn in their colour (schematic, PDF, SVG).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub wire_colors: bool,
@@ -321,7 +324,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -336,6 +339,7 @@ impl Project {
             wire_numbering: wire_numbering.clone(),
             potentials: potentials.clone(),
             wire_defaults: wire_defaults.clone(),
+            connection_classes: connection_classes.clone(),
             wire_colors: *wire_colors,
             wire_settings: wire_settings.clone(),
             strips: strips.clone(),
@@ -408,6 +412,7 @@ impl Default for Project {
             wire_numbering: WireNumbering::default(),
             potentials: Vec::new(),
             wire_defaults: Default::default(),
+            connection_classes: Vec::new(),
             wire_colors: false,
             wire_settings: Default::default(),
             strips: ByDevice::new(),
@@ -2099,6 +2104,9 @@ pub struct Wire {
     /// Conductor construction/type, e.g. H07V-K or MKEM; empty = unspecified.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub wire_type: String,
+    /// Name of the connection class whose values the wire takes unless set on it; empty = none.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub class: String,
     /// Medium of a hose / pipe; None = the project's default.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub medium: Option<fluid::Medium>,
@@ -2210,7 +2218,7 @@ impl Wire {
     }
 
     pub fn same_properties(&self,other:&Self)->bool {
-        self.bend.is_none() && other.bend.is_none() && self.color==other.color && self.cross_section==other.cross_section && self.wire_type==other.wire_type
+        self.bend.is_none() && other.bend.is_none() && self.color==other.color && self.cross_section==other.cross_section && self.wire_type==other.wire_type && self.class==other.class
             && self.medium==other.medium && self.length==other.length && self.hose==other.hose
             && self.number_fixed==other.number_fixed && (!self.number_fixed || self.number==other.number) && self.hide_labels==other.hide_labels
             && self.cable==other.cable && self.core==other.core && self.explicit_junctions==other.explicit_junctions
@@ -3123,6 +3131,9 @@ pub struct ConnDef {
     pub color: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cross_section: String,
+    /// Connection class the wires of the connection take.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub class: String,
     /// Cable and core of the wire it sits on.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub cable: String,

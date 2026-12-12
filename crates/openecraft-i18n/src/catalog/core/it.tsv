@@ -2409,6 +2409,7 @@ Wire list (panel routing)	Lista conduttori (instradamento nel quadro)
 Wire marker	Marcatore conduttore
 Wire no.	N. conduttore
 Wire number {} is used for {} different potentials	Il numero conduttore {} è usato per {} potenziali diversi
+Wire refers to unknown connection class {}	Il collegamento fa riferimento alla classe di collegamento sconosciuta {}
 Wire {} – {} changed after it was wired	Il conduttore {} – {} è stato modificato dopo la cablatura
 Wires at connection points	Conduttori ai punti di connessione
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Conduttori, simboli di cavo, definizioni di collegamento e definizioni di cavo collegati al cavo della loro sigla
@@ -2439,6 +2440,7 @@ added	aggiunto
 and {} more parts	e altri {} articoli
 and {} more task areas	e altre {} aree del compito visivo
 auto: {} (cable {})	auto: {} (cavo {})
+auto: {} (connection class {})	auto: {} (classe di collegamento {})
 auto: {} (potential {})	auto: {} (potenziale {})
 auto: {} (project default)	auto: {} (predefinito del progetto)
 back-up {}	back-up {}

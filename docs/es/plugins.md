@@ -500,6 +500,25 @@ física. La tabla de conexiones editable añade Tipo de conductor después de su
 columnas originales; los informes de conexiones incluyen el mismo valor. Vacío significa
 sin especificar.
 
+Las clases de conexión (`Project.connection_classes`: `name`, `color`, `cross_section`,
+`wire_type`, `description`) dan a los cables valores comunes sin unir sus redes. Un cable
+se refiere a una clase por su nombre (`Wire.class`), un punto de definición de conexión
+da a su conexión la clase que lleva (`ConnDef.class`); ambos están vacíos y no aparecen en
+el archivo mientras no se use ninguna clase. El color y la sección de un cable vienen del
+valor por defecto del proyecto, luego del potencial, luego de la clase (la suya, si no la
+de un cable unido a él) y luego de lo definido en el cable, en un cable unido a él o en
+su punto de definición, ganando el más cercano; renombrar o eliminar una clase cuyos
+cables están en páginas publicadas se rechaza sin `start_revision`; `get_page`
+(`resulting_color`, `resulting_cross_section`), la lista de cables y las etiquetas de color y
+sección de los cables los leen igual, y `list_connections` toma el `wire_type` de la clase donde el cable
+no tiene ninguno. Los conductores de un cable mantienen los valores de su cable.
+`list_connection_classes` lista las clases con su número de cables, `set_connection_class`
+crea o cambia una (`new_name` la renombra junto con sus cables), `remove_connection_class`
+elimina una: sus cables y puntos de definición pierden la clase y vuelven a tomar sus
+valores del potencial o del valor por defecto (`wires_released`). `update_wire` y
+`add_connection_definition` aceptan `class` (vacío: ninguna; un nombre desconocido se
+rechaza).
+
 La característica `physical_wire_routes` anuncia el seguimiento de conductores con
 conocimiento de los contactos.
 `list_connections` incluye `route_traced` y `wires` (identificador nativo de página e

@@ -520,6 +520,8 @@ Colour / cross-section	색상 / 단면적
 Colour codes of the project	프로젝트의 색상 코드
 Colour of the items without their own	고유 색상이 없는 항목의 색상
 Colour the cable ducts by their fill level	충전율에 따라 케이블 덕트 색 지정
+Colour, cross-section and wire type that wires take by class, without joining their nets	네트를 연결하지 않고 전선이 클래스별로 받는 색상, 단면적 및 전선 유형
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	전선에 값이 없을 때의 색상, 단면적 및 전선 유형 (연결 › 연결 클래스 목록)
 Colours	색상
 Column	열
 Column / row strips	열 / 행 눈금
@@ -555,6 +557,7 @@ Connect an AI service…	AI 서비스 연결…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	원하는 AI 서비스를 연결하십시오: Anthropic(Claude), OpenAI, Google Gemini, Mistral, OpenRouter, 이 컴퓨터의 모델(Ollama, LM Studio) 또는 OpenAI 인터페이스를 갖춘 모든 서비스.
 Connected devices	연결된 장치
 Connected to:	연결 대상:
+Connection classes	연결 클래스 목록
 Connection definition point	연결 정의점
 Connection definition point: defines number, colour, cross-section and cable core of a connection	연결 정의점: 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다
 Connection point designations	연결 지점 명칭
@@ -1316,6 +1319,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	방 평면도에서의 중심
 Its pages and subsections go to the section above	페이지와 하위 구역은 상위 구역으로 이동됩니다
 Its pages replace the pages taken out	해당 페이지가 반출된 페이지를 대체합니다
+Its wires take their values from the potential or the project default again	해당 전선은 다시 전위 또는 프로젝트 기본값에서 값을 받습니다
 Join collinear wires	동일 선상의 전선 결합
 Joins wire pieces in a line where nothing else connects (current page)	다른 연결이 없는 곳에서 일직선상의 전선 조각을 결합합니다(현재 페이지)
 Jumper {}	점퍼 {}
@@ -1589,6 +1593,7 @@ New cable	새 케이블
 New change request	새 변경 요청
 New chat	새 채팅
 New colour code	새 색상 코드
+New connection class	새 연결 클래스
 New cover sheet	새 표지
 New devices get the letters of the scheme; the check compares the tags with it	새 장치는 스키마의 문자를 받고, 검사는 태그를 스키마와 비교합니다
 New document page…	새 문서 페이지…
@@ -3193,6 +3198,7 @@ Wires and potentials	전선과 전위
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	유체 동력 심볼과 P&ID 심볼의 포트 사이의 전선은 호스 / 배관입니다: 고유 네트이며, 전선 번호 지정으로 번호가 매겨지고 호스 목록에 나열됩니다.
 Wires crossing without connection	연결 없이 교차하는 전선
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	여기에서 네 방향 모두로 연결선이 나가야 합니다. 그때까지 연결은 회로도 순서로 연결됩니다.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	클래스의 전선은 전선이나 연결 정의점에 설정되지 않은 경우 클래스의 색상, 단면적 및 전선 유형을 받습니다. 클래스는 전선을 연결하지 않습니다.
 Wires of the connection	연결의 전선
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	전선도 플레이트 위의 케이블 덕트만 사용하는 대신 장애물을 고려한 3D 경로를 사용합니다
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	고유 색상이나 단면적이 없는 전선은 연결의 전위에서 값을 가져옵니다. 케이블 심선은 케이블의 값을 유지합니다.
@@ -3262,6 +3268,7 @@ e.g. A1, PUMP.2	예: A1, PUMP.2
 e.g. BU, BK, GNYE	예: BU, BK, GNYE
 e.g. CAB1, FIELD	예: CAB1, FIELD
 e.g. EFS	예: EFS
+e.g. H07V-K	예: H07V-K
 e.g. HALL1, PLANT2	예: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	예: IEC 61355-1 (DCC)
 e.g. LBU	예: LBU

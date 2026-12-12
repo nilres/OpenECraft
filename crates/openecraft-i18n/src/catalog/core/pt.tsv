@@ -2409,6 +2409,7 @@ Wire list (panel routing)	Lista de fios (roteamento no painel)
 Wire marker	Marcador de fio
 Wire no.	Nº do fio
 Wire number {} is used for {} different potentials	O número de fio {} é usado para {} potenciais diferentes
+Wire refers to unknown connection class {}	A conexão refere-se à classe de conexão desconhecida {}
 Wire {} – {} changed after it was wired	O fio {} – {} foi alterado após a fiação
 Wires at connection points	Fios nos pontos de conexão
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Fios, símbolos de cabo, definições de conexão e definições de cabo vinculados ao cabo do seu identificador
@@ -2439,6 +2440,7 @@ added	adicionado
 and {} more parts	e mais {} peças
 and {} more task areas	e mais {} áreas de tarefa
 auto: {} (cable {})	auto: {} (cabo {})
+auto: {} (connection class {})	auto: {} (classe de conexão {})
 auto: {} (potential {})	auto: {} (potencial {})
 auto: {} (project default)	auto: {} (padrão do projeto)
 back-up {}	back-up {}

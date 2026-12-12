@@ -528,6 +528,8 @@ Colour / cross-section	Barva / průřez
 Colour codes of the project	Barevné kódy projektu
 Colour of the items without their own	Barva objektů bez vlastní barvy
 Colour the cable ducts by their fill level	Obarvit kabelové kanály podle zaplnění
+Colour, cross-section and wire type that wires take by class, without joining their nets	Barva, průřez a typ vodiče, které vodiče převezmou podle třídy, aniž by se spojily jejich sítě
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Barva, průřez a typ vodiče tam, kde vodič žádné nemá (Spojení › Třídy spojení)
 Colours	Barvy
 Column	Sloupec
 Column / row strips	Pruhy sloupců / řádků
@@ -564,6 +566,7 @@ Connect an AI service…	Připojit službu AI…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Připojte službu AI podle svého výběru: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, model na tomto počítači (Ollama, LM Studio) nebo libovolnou službu s rozhraním OpenAI.
 Connected devices	Připojené přístroje
 Connected to:	Připojeno k:
+Connection classes	Třídy spojení
 Connection definition point	Bod definice spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
@@ -1335,6 +1338,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Její střed v půdorysu místnosti
 Its pages and subsections go to the section above	Jeho stránky a pododdíly přejdou do nadřazeného oddílu
 Its pages replace the pages taken out	Jeho stránky nahradí vyčleněné stránky
+Its wires take their values from the potential or the project default again	Její vodiče převezmou hodnoty opět z potenciálu nebo z výchozího nastavení projektu
 Join collinear wires	Sloučit souosé vodiče
 Joins	Spojuje
 Joins wire pieces in a line where nothing else connects (current page)	Sloučí úseky vodičů v přímce, kde se nic jiného nepřipojuje (aktuální stránka)
@@ -1617,6 +1621,7 @@ New cable	Nový kabel
 New change request	Nový požadavek na změnu
 New chat	Nový chat
 New colour code	Nový kód barvy
+New connection class	Nová třída spojení
 New cover sheet	Nový titulní list
 New devices get the letters of the scheme; the check compares the tags with it	Nové přístroje dostanou písmena systému; kontrola s ním porovnává označení
 New document page…	Nová stránka dokumentu…
@@ -3243,6 +3248,7 @@ Wires and potentials	Vodiče a potenciály
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Vodiče mezi přípoji symbolů tekutinových mechanismů a P&ID jsou hadice / potrubí: vlastní sítě, číslované číslováním vodičů, uvedené v seznamu hadic.
 Wires crossing without connection	Vodiče křížící se bez spojení
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Odtud musí vycházet vodiče ve všech čtyřech směrech. Do té doby je spojení řetězeno v pořadí ve schématu.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Vodiče třídy převezmou její barvu, průřez a typ vodiče, pokud nejsou nastaveny na vodiči nebo jeho bodu definice spojení; třída je nikdy nespojí.
 Wires of the connection	Vodiče spojení
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Vodiče také použijí 3D trasy respektující překážky, místo pouze kabelových kanálů na desce
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Vodiče bez vlastní barvy nebo průřezu je převezmou z potenciálu svého spojení; žíly kabelů si ponechají hodnoty kabelu.
@@ -3312,6 +3318,7 @@ e.g. A1, PUMP.2	např. A1, PUMP.2
 e.g. BU, BK, GNYE	např. BU, BK, GNYE
 e.g. CAB1, FIELD	např. CAB1, FIELD
 e.g. EFS	např. EFS
+e.g. H07V-K	např. H07V-K
 e.g. HALL1, PLANT2	např. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	např. IEC 61355-1 (DCC)
 e.g. LBU	např. LBU

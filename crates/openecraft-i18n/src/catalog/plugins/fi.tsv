@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Lisää rakennukseen maadoituselektrodin: perustusmaadoituksen alimman kerroksen pohjalaattaan ulkoseinien viereen silmukoina, rengasmaadoituksen maahan seinien ympärille tai maadoitussauvan; sen materiaali menee materiaaliluetteloon
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Lisää kotelon: järjestelmästä jossakin sen koossa (tai mukautetussa koossa) tai kotelo-osasta
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Lisää potentiaalintasausjohtimen kahden liitäntäpisteen välille (päämaadoituskisko, kotelot, johtavat ääriviivat, metalliset kannattimet)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Lisää kuvan (esim. yrityksen logon) projektin nimiöön; ilman tiedostoa se näyttää projektin logon
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Lisää tilan kerrokseen poistumisreitin turvavalaistusta varten: sen keskilinjan alusta uloskäynnille tilojen ja ovien läpi; calculate_emergency_lighting antaa sen valon hätäkäytössä
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Lisää kuvan (esim. yrityksen logon) projektin nimiöön; ilman tiedostoa se näyttää projektin logon
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Lisää asennussuunnitelmasivun jokaiselle kerrokselle, jossa on tiloja ja jolla ei vielä ole sivua; sivut piirretään tiloista, ja niillä vedetyt kohteet siirtyvät asennustilassa
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Lisää tai muuttaa projektin merkintäskeeman, poistaa sen tai valitsee merkintöjen viennissä käytettävän skeeman
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Lisää tai muuttaa projektin koneen (samalla ID:llä oleva sisäinen kone korvataan) tai poistaa sen
@@ -153,6 +153,8 @@ Checks the project (errors, warnings, hints)	Tarkistaa projektin (virheet, varoi
 Checks the project and explains its errors and warnings	Tarkistaa projektin ja selittää sen virheet ja varoitukset
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Valitsee, miten johdinten päät päätetään: kuorittuna, pääteholkilla tai puristetulla kaapelikengällä; liitäntäpisteessä, laitteen kaikissa liitäntäpisteissä tai vain yhdelle johtimelle
 Chosen value	Valittu arvo
+Class name	Luokan nimi
+Class name, e.g. Control 24 V	Luokan nimi, esim. Ohjaus 24 V
 Class of the lightning protection system, 1 … 4 (I … IV; default III)	Ukkossuojauksen luokka, 1 … 4 (I … IV; oletus III)
 Clearances, service space, heights, collision classes, thermal simulation and manufacturability of the panel layout	Kaappiasennuksen etäisyydet, huoltotila, korkeudet, törmäysluokat, lämpösimulaatio ja valmistettavuus
 Climate of the enclosures (IEC/TR 60890): power loss, inside temperature, fan or cooling unit and heating needed; optionally changes the settings of one	Kotelojen ilmastointi (IEC/TR 60890): häviöteho, sisälämpötila, tarvittava tuuletin tai jäähdytyslaite ja lämmitys; muuttaa valinnaisesti yhden kotelon asetuksia
@@ -176,6 +178,7 @@ Conductive frame that needs equipotential bonding	Johtava runko, joka on liitett
 Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining	Kotelon konfiguraatio kotelovalmistajan konfiguraattoria varten: järjestelmä, koko, komponentit, tarvikkeet ja työstö
 Configurator condition, e.g. HEATER=yes (empty: switched by hand)	Konfiguraattorin ehto, esim. HEATER=yes (tyhjä: kytketään käsin)
 Configures a hose / tube / pipe: line type, part, end fittings, pressure rating, bend radius, medium, size, colour and length	Määrittää letkun / putken / putkiston: linjatyyppi, osa, pääteputkiliittimet, painemitoitus, taivutussäde, väliaine, koko, väri ja pituus
+Connection class (empty = none): colour, cross-section and wire type where none is set	Yhteysluokka (tyhjä = ei mitään): väri, poikkipinta-ala ja johdintyyppi, kun mitään ei ole asetettu
 Connection point TAG:PIN, e.g. -K1:A1	Liitäntäpiste TUNNUS:NASTA, esim. -K1:A1
 Connection point designation or number (1, 2, …)	Liitäntäpisteen merkintä tai numero (1, 2, …)
 Connection point designations separated by commas or blanks	Liitäntäpisteiden merkinnät pilkuilla tai välilyönneillä erotettuina
@@ -204,6 +207,7 @@ Creates or changes a PCT loop of the pre-planning	Luo tai muuttaa esisuunnittelu
 Creates or changes a PLC station (controller, remote I/O, drive, HMI). Changing the address scheme converts the addresses of its points	Luo tai muuttaa PLC-aseman (ohjain, hajautettu I/O, käyttö, HMI). Osoitemallin muuttaminen muuntaa sen pisteiden osoitteet
 Creates or changes a bus system (PROFINET, EtherCAT, …)	Luo tai muuttaa väyläjärjestelmän (PROFINET, EtherCAT, …)
 Creates or changes a configurator option	Luo tai muuttaa konfiguraattorin vaihtoehdon
+Creates or changes a connection class; its wires take the colour, cross-section and wire type unless set on the wire or its connection definition point	Luo tai muuttaa yhteysluokan; sen johdot saavat värin, poikkipinta-alan ja johdintyypin, ellei niitä ole asetettu johdolle tai sen yhteyden määrityspisteeseen
 Creates or changes a fluid device group	Luo tai muuttaa fluidilaiteryhmän
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Luo tai muuttaa mallin kaavan: arvo, joka lasketaan parametreista ja sitä edeltävistä kaavoista ja joka täyttää merkinnän {NAME}
 Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Luo tai muuttaa simulaation liikkeen: jotain, mitä virtapiiri liikuttaa (sylinteri, luisti, kappale kuljettimella, pinnankorkeus), sitä liikuttavat laitteet ja asentokytkimet, jotka ovat aktivoituina osalla matkaa; liike, jolla on sylinterin tunnus, korvaa sylinterille luodun liikkeen
@@ -581,6 +585,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Luettelee T-haarat, kulmat, risteykset ja sillat reitityksineen ja niiden liitoksen johtimet
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Luettelee lisävarusteet, jotka sopivat osaan tai laitteen osiin, ja osat, joihin lisävaruste sopii (projektin osat, sisäänrakennetut ja mukana toimitetut luettelot)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Luettelee projektin tarkistuksen tarkistukset (sisäiset ja laajennusten) ja sen, suoritetaanko ne
+Lists the connection classes with the number of wires that refer to each	Luettelee yhteysluokat ja kuhunkin viittaavien johtojen määrän
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Luettelee kuparikiskot oikaistuina: pituus, taivutukset järjestyksessä, reiät, ongelmat sekä leikkaus varastopituuksista
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Luettelee PLC-laitteiston laitekuvaukset: tuodut, projektin osista saadut ja sisäiset yleiset
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Luettelee laitteet tyypin mukaan (%, IEC 81346-1:n tyyppinäkökulma): niille asetettu tyyppi (ominaisuus device.type_designation), muuten niiden nimikkeen tyyppinumero
@@ -744,6 +749,7 @@ Native macro JSON, or a macro library (JSON) with the macro given by name	Natiiv
 New corners of the outline in mm	Ääriviivan uudet kulmat millimetreinä
 New device tag	Uusi laitetunnus
 New identifier	Uusi tunnus
+New name (the wires of the class keep it)	Uusi nimi (luokan johdot säilyttävät sen)
 New name of the title block	Nimiön uusi nimi
 New page name	Uusi sivun nimi
 New parent segment (empty: top level)	Uusi ylätason segmentti (tyhjä: ylin taso)
@@ -752,6 +758,7 @@ No PCT loop {}	Ei instrumentointipiiriä {}
 No air-termination rod {} on building {}	Ei ukkosenjohdatintankoa {} rakennuksessa {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Sisäänrakennettua tarkistusta nimeltä {} ei ole: asetus koskee samannimistä laajennuksen tarkistusta (list_checks)
 No bus system {}	Ei väyläjärjestelmää {}
+No connection class {}	Ei yhteysluokkaa {}
 No connection point {} on this page	Tällä sivulla ei ole liitäntäpistettä {}
 No connection symbol with id {}	Ei liitossymbolia tunnuksella {}
 No control point {}	Ei ohjauspistettä {}
@@ -921,7 +928,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Sij
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Paikkamerkkien arvot KEY=arvo; KEY2=arvo (voi käyttää {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Sijoittaa PLC-kortin (I/O-moduuli) asemaan: teline, korttipaikka, aloitusosoitteet ja laitekuvaus; osoittaa sen pisteet uudelleen
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Sijoittaa sillan kohtaan, jossa neljä johdinta kohtaa: liitos tulee yhdeltä sivulta ja jatkuu kolmelle muulle, ensin vastakkaiselle, sitten vasemmalle / ylemmälle, sitten oikealle / alemmalle
-Places a connection definition point on a wire; the connection takes its number, colour and cross-section	Sijoittaa yhteyden määrityspisteen johdolle; yhteys saa sen numeron, värin ja poikkipinta-alan
+Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Sijoittaa yhteyden määrityspisteen johdolle; yhteys saa sen numeron, värin, poikkipinta-alan ja yhteysluokan
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Sijoittaa kulman: siinä kaksi johdinta kohtaa suorassa kulmassa, ja sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Sijoittaa suunnatun T-haaran kohtaan, jossa kolme johdinta kohtaa: se määrää laitteen, josta liitoksen kaksi johdinta lähtevät (lähde), ja kohteiden järjestyksen kaavion järjestyksen sijaan
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Sijoittaa suunnatun risteyksen kohtaan, jossa kaksi johdinta risteää: se yhdistää ne, ja linjan kumpikin pää johdotetaan ensin suoraan ja sitten yhteen poikittaiseen haaraan
@@ -996,9 +1003,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Sijoittaa toisen alan piirustuksen, annettuna DXF-tekstinä, sivun tai kerroksen alle viitepiirustuksena (työkalu add_reference_drawing lukee sen DXF- tai DWG-tiedostosta)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Sijoittaa tilaan kalusteen valaistuslaskentaa varten: laatikon, joka varjostaa valoa ja heijastaa sitä (työpöytä, hylly, väliseinä, kone), lajinsa kokoisena, ellei muuta anneta; list_lighting näyttää tilan kalusteet
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Sijoittaa suojalaitteelle pistorasian, kytkimen, valaisimen, lämmitysvastuksen, jakorasian tai laitteen liitäntärasian tilaan laitoksen pisteeseen (kattovalaisin siellä kattoon, kaikki muu lähimpään seinään asennuskorkeudelleen; tilan ulkopuolella lähimmän seinän ulkopintaan) ja kaavioon: uusi laite ryhmän asennussivulle kaapelilla edellisestä laitteesta tai annetusta laitteesta; ilman suojalaitetta vain tilaan (data- ja antennirasiat, palovaroittimet)
-Quantity (default 1)	Määrä (oletus 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Sijoittaa tilaan tarkkailijan: jonkun, jonka valaisimista tulevaa häikäisyä arvioidaan (UGR), paikalle, jolla on silmien korkeus ja katselusuunta; tilan, jossa ei ole tarkkailijoita, häikäisy arvioidaan oletetuilla istumapaikoilla ruudukossa, jotka katsovat tilan molempia akseleita pitkin
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Sijoittaa tilan katolle osan pienimmän säännöllisen valaisinkentän, joka saavuttaa vaaditun valaistusvoimakkuuden (katso estimate_luminaires), siellä roikkuvien valaisimien tilalle; antaa kentän ja sijoitetut nimikkeet
+Quantity (default 1)	Määrä (oletus 1)
 Quantity per end (default 1)	Määrä päätä kohden (oletus 1)
 R/X ratio of the supply impedance	Syöttöimpedanssin R/X-suhde
 Rack number	Telineen numero
@@ -1027,6 +1034,7 @@ Remove the parts assigned so far	Poista tähän mennessä määritetyt osat
 Remove the profile	Poista profiili
 Remove the scheme from the project	Poista skeema projektista
 Remove unused definitions (default: false)	Poista käyttämättömät määritykset (oletus: false)
+Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Poistaa yhteysluokan; sen johdot ja yhteyden määrityspisteet menettävät luokan ja saavat arvonsa jälleen potentiaalista tai projektin oletuksesta
 Removes a control point of the route of a wire, cable or tube, or all of them	Poistaa johdon, kaapelin tai putken reitin ohjauspisteen tai kaikki
 Removes a copper bar	Poistaa kuparikiskon
 Removes a layer; its items move to the default layer	Poistaa tason; sen kohteet siirtyvät oletustasolle
@@ -1495,6 +1503,7 @@ Wire colour, e.g. BU (empty = from the potential definition)	Johtoväri, esim. B
 Wire ends get ferrules	Johtojen päihin tulee pääteholkit
 Wire number (kept when renumbering)	Johtonumero (säilyy uudelleennumeroinnissa)
 Wire numbering and wiring marks	Johtojen numerointi ja johdotusmerkinnät
+Wire type, e.g. H07V-K	Johdintyyppi, esim. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Ilman liitosta risteävät johtimet: none, arc, bridge tai gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Suojalaitteelleen liian ohuet johdot ja kaapelien jännitteenalenema (IEC 60204-1)
 With the daylight factor of every point of the grid	Ruudukon jokaisen pisteen päivänvalokertoimen kanssa

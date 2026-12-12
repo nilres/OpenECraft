@@ -266,6 +266,13 @@ impl App {
                     self.show_reports = true;
                 }
             }
+            T::ConnectionClasses => {
+                use openecraft_panes::app::connection_classes_ui as classes;
+                if let Some(asked) = classes::connection_classes_pane(&mut self.session, ui) {
+                    let step = asked.step;
+                    self.ask_next_revision("edit_connection_classes", asked.refusal, move |prj| classes::apply_step(prj, &step));
+                }
+            }
             T::TerminalStrips => self.strips_pane(ui),
             T::Plugs => {
                 let out = super::plugs_ui::plugs_pane(&mut self.session, &self.plugins, &mut self.plugs_ui, ui);

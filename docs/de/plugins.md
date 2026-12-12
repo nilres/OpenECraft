@@ -496,6 +496,27 @@ Verbindung. Die bearbeitbare Verbindungstabelle hängt Leitertyp nach ihren
 ursprünglichen neun Spalten an; Verbindungsberichte enthalten denselben Wert. Leer
 bedeutet nicht angegeben.
 
+Verbindungsklassen (`Project.connection_classes`: `name`, `color`, `cross_section`,
+`wire_type`, `description`) geben Verbindungen gemeinsame Werte, ohne ihre Netze zu
+verbinden. Eine Verbindung bezieht sich über den Namen auf eine Klasse (`Wire.class`), ein
+Verbindungsdefinitionspunkt gibt seiner Verbindung die Klasse, die er trägt
+(`ConnDef.class`); beide sind leer und fehlen in der Datei, solange keine Klasse verwendet
+wird. Farbe und Querschnitt einer Verbindung kommen aus der Projektvorgabe, dann dem
+Potenzial, dann der Klasse (der eigenen, sonst der einer mit ihr verbundenen
+Verbindung), dann dem, was an der Verbindung, einer mit ihr verbundenen Verbindung oder
+ihrem Definitionspunkt gesetzt ist; das Nächste gewinnt. Das Umbenennen oder Entfernen
+einer Klasse, deren Verbindungen auf freigegebenen Seiten liegen, wird ohne
+`start_revision` abgelehnt. `get_page` (`resulting_color`,
+`resulting_cross_section`), die Verbindungsliste, die Verbindungsfarben auf den Seiten und die Farb- und Querschnittsbeschriftungen der Verbindungen lesen
+sie ebenso, und `list_connections` nimmt den `wire_type` der Klasse, wo die Verbindung
+keinen hat. Kabeladern behalten die Werte ihres Kabels. `list_connection_classes` listet
+die Klassen mit der Zahl ihrer Verbindungen auf, `set_connection_class` legt eine an oder
+ändert sie (`new_name` benennt sie samt ihren Verbindungen um), `remove_connection_class`
+entfernt eine: Ihre Verbindungen und Definitionspunkte verlieren die Klasse und
+übernehmen ihre Werte wieder vom Potenzial oder der Vorgabe (`wires_released`).
+`update_wire` und `add_connection_definition` nehmen `class` an (leer: keine; ein
+unbekannter Name wird abgelehnt).
+
 Das Merkmal `physical_wire_routes` gibt die kontaktbewusste Leiterverfolgung bekannt.
 `list_connections` enthält `route_traced` und `wires` (native Seiten-ID und Leiter-ID).
 Wenn `route_traced` false ist, ist die Leiterliste der bisherige netzweite

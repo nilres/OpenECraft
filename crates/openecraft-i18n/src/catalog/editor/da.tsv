@@ -528,6 +528,8 @@ Colour / cross-section	Farve / tværsnit
 Colour codes of the project	Projektets farvekoder
 Colour of the items without their own	Farve på elementer uden egen farve
 Colour the cable ducts by their fill level	Farv kabelkanalerne efter deres fyldningsgrad
+Colour, cross-section and wire type that wires take by class, without joining their nets	Farve, tværsnit og ledningstype, som ledninger overtager efter klasse, uden at deres net forbindes
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Farve, tværsnit og ledningstype, hvor ledningen ikke har nogen (Forbindelser › Forbindelsesklasser)
 Colours	Farver
 Column	Kolonne
 Column / row strips	Kolonne- / rækkelister
@@ -564,6 +566,7 @@ Connect an AI service…	Forbind en AI-tjeneste…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Forbind den AI-tjeneste, du vil: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, en model på denne computer (Ollama, LM Studio) eller enhver tjeneste med OpenAI-grænsefladen.
 Connected devices	Tilsluttede enheder
 Connected to:	Forbundet med:
+Connection classes	Forbindelsesklasser
 Connection definition point	Forbindelsesdefinitionspunkt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Forbindelsesdefinitionspunkt: definerer nummer, farve, tværsnit og kabelleder for en forbindelse
 Connection point designations	Tilslutningsbetegnelser
@@ -1335,6 +1338,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Dens midte i rummets plantegning
 Its pages and subsections go to the section above	Dets sider og underafsnit flyttes til afsnittet ovenover
 Its pages replace the pages taken out	Dets sider erstatter de udtagne sider
+Its wires take their values from the potential or the project default again	Dens ledninger overtager igen deres værdier fra potentialet eller projektets standard
 Join collinear wires	Sammenføj kollineære ledninger
 Joins	Forbinder
 Joins wire pieces in a line where nothing else connects (current page)	Sammenføjer ledningsstykker på en linje, hvor intet andet er tilsluttet (aktuel side)
@@ -1617,6 +1621,7 @@ New cable	Nyt kabel
 New change request	Ny ændringsanmodning
 New chat	Ny chat
 New colour code	Ny farvekode
+New connection class	Ny forbindelsesklasse
 New cover sheet	Ny forside
 New devices get the letters of the scheme; the check compares the tags with it	Nye enheder får skemaets bogstaver; kontrollen sammenligner mærkningerne med det
 New document page…	Ny dokumentside…
@@ -3243,6 +3248,7 @@ Wires and potentials	Ledninger og potentialer
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Ledninger mellem portene på fluidtekniske symboler og P&ID-symboler er slanger / rør: egne net, nummereret med ledningsnummereringen, opført i slangelisten.
 Wires crossing without connection	Ledninger, der krydser uden forbindelse
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Ledere skal udgå herfra i alle fire retninger. Indtil da kædes forbindelsen i diagrammets rækkefølge.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Ledninger i en klasse overtager dens farve, tværsnit og ledningstype, medmindre de er sat på ledningen eller dens forbindelsesdefinitionspunkt; klassen forbinder dem aldrig.
 Wires of the connection	Forbindelsens ledere
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Ledninger følger også de 3D-føringer, der tager højde for forhindringer, i stedet for kun kabelkanalerne på pladen
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Ledninger uden egen farve eller eget tværsnit overtager dem fra potentialet for deres forbindelse; kabelledere bevarer kablets værdier.
@@ -3312,6 +3318,7 @@ e.g. A1, PUMP.2	f.eks. A1, PUMP.2
 e.g. BU, BK, GNYE	f.eks. BU, BK, GNYE
 e.g. CAB1, FIELD	f.eks. CAB1, FIELD
 e.g. EFS	f.eks. EFS
+e.g. H07V-K	f.eks. H07V-K
 e.g. HALL1, PLANT2	f.eks. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	f.eks. IEC 61355-1 (DCC)
 e.g. LBU	f.eks. LBU

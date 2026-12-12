@@ -687,6 +687,8 @@ Colour codes	Farbcodes	Codes de couleur	Códigos de color
 Colour codes of the project	Farbcodes des Projekts	Codes de couleur du projet	Códigos de color del proyecto
 Colour of the items without their own	Farbe der Objekte ohne eigene Farbe	Couleur des éléments sans couleur propre	Color de los elementos sin color propio
 Colour the cable ducts by their fill level	Kabelkanäle nach Füllgrad einfärben	Colorer les goulottes selon leur taux de remplissage	Colorear las canaletas según su grado de llenado
+Colour, cross-section and wire type that wires take by class, without joining their nets	Farbe, Querschnitt und Leitertyp, die Verbindungen nach Klasse übernehmen, ohne ihre Netze zu verbinden	Couleur, section et type de conducteur que les fils prennent selon leur classe, sans relier leurs réseaux	Color, sección y tipo de conductor que los cables toman según su clase, sin unir sus redes
+Colour, cross-section and wire type where the wire has none (Connections › Connection classes)	Farbe, Querschnitt und Leitertyp, wo die Verbindung keine hat (Verbindungen › Verbindungsklassen)	Couleur, section et type de conducteur là où le fil n'en a pas (Liaisons › Classes de liaison)	Color, sección y tipo de conductor donde el cable no tenga (Conexiones › Clases de conexión)
 Colours	Farben	Couleurs	Colores
 Column	Spalte	Colonne	Columna
 Column / row strips	Spalten- / Zeilenleisten	Bandes de colonnes / lignes	Bandas de columnas / filas
@@ -730,6 +732,7 @@ Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini
 Connected devices	Angeschlossene Betriebsmittel	Appareils raccordés	Dispositivos conectados
 Connected to the project server	Mit dem Projektserver verbunden	Connecté au serveur de projets	Conectado al servidor de proyectos
 Connected to:	Verbunden mit:	Relié à :	Conectado a:
+Connection classes	Verbindungsklassen	Classes de liaison	Clases de conexión
 Connection definition point	Verbindungsdefinitionspunkt	Point de définition de liaison	Punto de definición de conexión
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindungsdefinitionspunkt: legt Nummer, Farbe, Querschnitt und Kabelader einer Verbindung fest	Point de définition de liaison : définit le numéro, la couleur, la section et le conducteur de câble d'une liaison	Punto de definición de conexión: define número, color, sección y conductor de cable de una conexión
 Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Verbindung verloren: Der Server antwortet nicht. Alle 15 s wird es erneut versucht; Ihre Änderungen bleiben hier erhalten.	Connexion perdue : le serveur ne répond pas. Une nouvelle tentative a lieu toutes les 15 s ; vos modifications restent ici.	Conexión perdida: el servidor no responde. Se vuelve a intentar cada 15 s; sus cambios se conservan aquí.
@@ -1665,6 +1668,7 @@ Its middle band is half as wide; a wider route is an open area or several routes
 Its middle in the floor plan of the room	Ihre Mitte im Grundriss des Raums	Son centre dans le plan de la salle	Su centro en la planta de la sala
 Its pages and subsections go to the section above	Seine Seiten und Unterabschnitte kommen in den übergeordneten Abschnitt	Ses pages et sous-sections passent dans la section parente	Sus páginas y subsecciones pasan a la sección superior
 Its pages replace the pages taken out	Seine Seiten ersetzen die ausgelagerten Seiten	Ses pages remplacent les pages extraites	Sus páginas sustituyen a las páginas extraídas
+Its wires take their values from the potential or the project default again	Ihre Verbindungen übernehmen ihre Werte wieder vom Potenzial oder der Projektvorgabe	Ses fils reprennent leurs valeurs du potentiel ou de la valeur par défaut du projet	Sus cables vuelven a tomar sus valores del potencial o del valor por defecto del proyecto
 Join collinear wires	Fluchtende Verbindungen zusammenfassen	Fusionner les fils alignés	Unir cables alineados
 Joins	Verbindet	Relie	Une
 Joins wire pieces in a line where nothing else connects (current page)	Fasst Verbindungsstücke in einer Linie zusammen, an denen nichts anderes anschließt (aktuelle Seite)	Fusionne les segments de fil alignés où rien d'autre n'est connecté (page actuelle)	Une los tramos de cable alineados donde no se conecta nada más (página actual)
@@ -1996,6 +2000,7 @@ New cable	Neues Kabel	Nouveau câble	Nuevo cable
 New change request	Neuer Änderungsantrag	Nouvelle demande de modification	Nueva solicitud de cambio
 New chat	Neuer Chat	Nouvelle discussion	Nuevo chat
 New colour code	Neuer Farbcode	Nouveau code de couleur	Nuevo código de color
+New connection class	Neue Verbindungsklasse	Nouvelle classe de liaison	Nueva clase de conexión
 New cover sheet	Neues Deckblatt	Nouvelle page de garde	Nueva portada
 New devices get the letters of the scheme; the check compares the tags with it	Neue Betriebsmittel erhalten die Buchstaben des Schemas; die Prüfung vergleicht die Kennzeichen damit	Les nouveaux appareils reçoivent les lettres du schéma ; la vérification compare les repères avec lui	Los dispositivos nuevos reciben las letras del esquema; la comprobación compara los identificadores con él
 New document page…	Neue Dokumentseite…	Nouvelle page document…	Nueva página de documento…
@@ -3952,6 +3957,7 @@ Wires and potentials	Leitungen und Potenziale	Fils et potentiels	Hilos y potenci
 Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list.	Verbindungen zwischen den Anschlüssen von Fluid- und R&I-Symbolen sind Schläuche / Rohre: eigene Netze, nummeriert mit der Drahtnummerierung, aufgeführt in der Schlauchliste.	Les liaisons entre les orifices des symboles fluides et P&ID sont des flexibles / tuyaux : réseaux propres, numérotés avec la numérotation des fils, listés dans la liste des flexibles.	Las conexiones entre las bocas de los símbolos de fluidos y P&ID son mangueras / tuberías: redes propias, numeradas con la numeración de cables, listadas en la lista de mangueras.
 Wires crossing without connection	Leitungen, die sich ohne Verbindung kreuzen	Fils qui se croisent sans connexion	Cables que se cruzan sin conexión
 Wires must leave here in all four directions. Until then the connection is chained in schematic order.	Hier müssen Verbindungslinien in alle vier Richtungen abgehen. Bis dahin wird die Verbindung in der Reihenfolge des Schaltplans verkettet.	Des fils doivent partir d'ici dans les quatre directions. Jusque-là, la liaison est chaînée dans l'ordre du schéma.	Aquí deben salir cables en las cuatro direcciones. Hasta entonces la conexión se encadena en el orden del esquema.
+Wires of a class take its colour, cross-section and wire type unless set on the wire or its connection definition point; the class never connects them.	Verbindungen einer Klasse übernehmen ihre Farbe, ihren Querschnitt und Leitertyp, sofern diese nicht an der Verbindung oder ihrem Verbindungsdefinitionspunkt gesetzt sind; die Klasse verbindet sie nie.	Les fils d'une classe prennent sa couleur, sa section et son type de conducteur, sauf s'ils sont définis sur le fil ou son point de définition de liaison ; la classe ne les relie jamais.	Los cables de una clase toman su color, sección y tipo de conductor salvo que estén definidos en el cable o en su punto de definición de conexión; la clase nunca los une.
 Wires of the connection	Drähte der Verbindung	Fils de la liaison	Hilos de la conexión
 Wires take the obstacle-aware 3D routes too, instead of only the cable ducts on the plate	Drähte nehmen ebenfalls die hindernisbewussten 3D-Wege statt nur der Kabelkanäle auf der Platte	Les fils prennent aussi les tracés 3D qui évitent les obstacles, au lieu des seules goulottes sur la plaque	Los cables también siguen los recorridos 3D que evitan obstáculos, en lugar de solo las canaletas de la placa
 Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable.	Drähte ohne eigene Farbe oder eigenen Querschnitt übernehmen sie vom Potenzial ihrer Verbindung; Kabeladern behalten die Werte des Kabels.	Les fils sans couleur ni section propres les reprennent du potentiel de leur liaison ; les conducteurs de câble gardent les valeurs du câble.	Los hilos sin color ni sección propios los toman del potencial de su conexión; los conductores de cable conservan los valores del cable.
@@ -4038,6 +4044,7 @@ e.g. A1, PUMP.2	z. B. A1, PUMP.2	p. ex. A1, PUMP.2	p. ej. A1, PUMP.2
 e.g. BU, BK, GNYE	z. B. BU, BK, GNYE	p. ex. BU, BK, GNYE	p. ej. BU, BK, GNYE
 e.g. CAB1, FIELD	z. B. CAB1, FIELD	p. ex. CAB1, FIELD	p. ej. CAB1, FIELD
 e.g. EFS	z. B. EFS	p. ex. EFS	p. ej. EFS
+e.g. H07V-K	z. B. H07V-K	p. ex. H07V-K	p. ej. H07V-K
 e.g. HALL1, PLANT2	z. B. HALL1, PLANT2	p. ex. HALL1, PLANT2	p. ej. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	z. B. IEC 61355-1 (DCC)	p. ex. IEC 61355-1 (DCC)	p. ej. IEC 61355-1 (DCC)
 e.g. LBU	z. B. LBU	p. ex. LBU	p. ej. LBU

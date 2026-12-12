@@ -919,6 +919,7 @@ fn with_data(out: &mut Project, src: &Project) {
         wire_numbering,
         potentials,
         wire_defaults,
+        connection_classes,
         wire_colors,
         wire_settings,
         strips,
@@ -984,6 +985,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.wire_numbering = wire_numbering.clone();
     out.potentials = potentials.clone();
     out.wire_defaults = wire_defaults.clone();
+    out.connection_classes = connection_classes.clone();
     out.wire_colors = *wire_colors;
     out.wire_settings = wire_settings.clone();
     out.strips = strips.clone();
@@ -1048,6 +1050,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         wire_numbering,
         potentials,
         wire_defaults,
+        connection_classes,
         wire_colors,
         wire_settings,
         strips,
@@ -1114,6 +1117,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *wire_numbering == b.wire_numbering
         && *potentials == b.potentials
         && *wire_defaults == b.wire_defaults
+        && *connection_classes == b.connection_classes
         && *wire_colors == b.wire_colors
         && *wire_settings == b.wire_settings
         && *strips == b.strips

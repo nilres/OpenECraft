@@ -2409,6 +2409,7 @@ Wire list (panel routing)	Список проводов (прокладка в �
 Wire marker	Маркировка провода
 Wire no.	№ провода
 Wire number {} is used for {} different potentials	Номер провода {} используется для разных потенциалов ({})
+Wire refers to unknown connection class {}	Соединение ссылается на неизвестный класс соединения {}
 Wire {} – {} changed after it was wired	Провод {} – {} изменён после монтажа
 Wires at connection points	Провода в точках подключения
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Провода, символы кабелей, определения соединений и определения кабелей привязаны к кабелю своего обозначения
@@ -2439,6 +2440,7 @@ added	добавлено
 and {} more parts	и ещё {} изделий
 and {} more task areas	и ещё {} рабочих зон
 auto: {} (cable {})	авто: {} (кабель {})
+auto: {} (connection class {})	авто: {} (класс соединения {})
 auto: {} (potential {})	авто: {} (потенциал {})
 auto: {} (project default)	авто: {} (по умолчанию для проекта)
 back-up {}	резервная защита {}

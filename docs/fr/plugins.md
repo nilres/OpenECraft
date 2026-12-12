@@ -501,6 +501,25 @@ chaque connexion physique. Le tableau modifiable des connexions ajoute Type de c
 après ses neuf colonnes d'origine ; les rapports de connexions comprennent la même valeur.
 Vide signifie non précisé.
 
+Les classes de liaison (`Project.connection_classes` : `name`, `color`, `cross_section`,
+`wire_type`, `description`) donnent aux fils des valeurs communes sans relier leurs
+réseaux. Un fil se rapporte à une classe par son nom (`Wire.class`), un point de
+définition de liaison donne à sa liaison la classe qu'il porte (`ConnDef.class`) ; les deux
+sont vides et absents du fichier tant qu'aucune classe n'est utilisée. La couleur et la
+section d'un fil viennent de la valeur par défaut du projet, puis du potentiel, puis de la
+classe (la sienne, sinon celle d'un fil relié à lui), puis de ce qui est défini sur le
+fil, un fil relié à lui ou son point de définition, la plus proche l'emportant ; renommer
+ou supprimer une classe dont des fils se trouvent sur des pages publiées est refusé sans
+`start_revision` ; `get_page` (`resulting_color`, `resulting_cross_section`), la liste des
+fils, les couleurs des fils sur les pages et les repères de couleur et de section des fils les lisent de la même façon, et `list_connections` prend le
+`wire_type` de la classe là où le fil n'en a pas. Les conducteurs de câble gardent les
+valeurs de leur câble. `list_connection_classes` liste les classes avec leur nombre de
+fils, `set_connection_class` en crée ou en modifie une (`new_name` la renomme avec ses
+fils), `remove_connection_class` en supprime une : ses fils et points de définition
+perdent la classe et reprennent leurs valeurs du potentiel ou de la valeur par défaut
+(`wires_released`). `update_wire` et `add_connection_definition` acceptent `class` (vide :
+aucune ; un nom inconnu est refusé).
+
 La fonctionnalité `physical_wire_routes` annonce un suivi des conducteurs qui tient compte
 des contacts. `list_connections` comprend `route_traced` et `wires` (identifiant de page
 natif et identifiant de fil). Lorsque `route_traced` vaut false, la liste des fils est la

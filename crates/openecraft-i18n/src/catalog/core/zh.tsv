@@ -2322,6 +2322,7 @@ Wire list (panel routing)	导线列表（机柜布线）
 Wire marker	导线标记
 Wire no.	线号
 Wire number {} is used for {} different potentials	线号 {} 用于 {} 个不同的电位
+Wire refers to unknown connection class {}	连接引用了未知的连接类别 {}
 Wire {} – {} changed after it was wired	导线 {} – {} 在接线后已更改
 Wires at connection points	连接点处的导线
 Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	导线、电缆符号、连接定义和电缆定义已关联到其标识符对应的电缆
@@ -2352,6 +2353,7 @@ added	已添加
 and {} more parts	以及另外 {} 个部件
 and {} more task areas	以及另外 {} 个任务区
 auto: {} (cable {})	自动：{}（电缆 {}）
+auto: {} (connection class {})	自动：{}（连接类别 {}）
 auto: {} (potential {})	自动：{}（电位 {}）
 auto: {} (project default)	自动：{}（项目默认值）
 back-up {}	后备 {}

@@ -231,6 +231,7 @@ pub enum Cmd {
     FindPane,
     CableEditor,
     Potentials,
+    ConnectionClasses,
     TerminalStrips,
     NewTerminalStrip,
     Plugs,
@@ -888,6 +889,9 @@ pub static ALL: &[Def] = &[
     d(C::FindPane, "find_results", tr_const!("Find results"), I::Find).tool(ToolPane::Find),
     d(C::CableEditor, "cables", tr_const!("Cables"), I::Cable).tool(ToolPane::Cables),
     d(C::Potentials, "potentials", tr_const!("Potentials"), I::Potential).tool(ToolPane::Potentials),
+    d(C::ConnectionClasses, "connection_classes", tr_const!("Connection classes"), I::Wire)
+        .tool(ToolPane::ConnectionClasses)
+        .tip(tr_const!("Colour, cross-section and wire type that wires take by class, without joining their nets")),
     d(C::TerminalStrips, "terminal_strips", tr_const!("Terminal strips"), I::Terminal).tool(ToolPane::TerminalStrips),
     d(C::NewTerminalStrip, "new_terminal_strip", tr_const!("New terminal strip…"), I::Terminal).tip(tr_const!("A terminal strip without terminals: add spare terminals to it, or place terminals with its tag")),
     d(C::Plugs, "plugs", tr_const!("Plugs"), I::Plug).tool(ToolPane::Plugs),
