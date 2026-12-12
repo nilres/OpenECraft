@@ -1266,3 +1266,6 @@ pub fn run_steps(session: &mut Session, plugins: &Plugins, st: &mut PropertiesUi
     }
     notices
 }
+
+#[cfg(test)]
+mod tests;
