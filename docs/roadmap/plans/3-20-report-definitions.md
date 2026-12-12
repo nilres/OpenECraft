@@ -49,8 +49,9 @@ designer.
    The result is the same `Table` the reports give today, so schemes, report blocks, export, the Reports pane and
    the website take it unchanged.
 3. **Definitions are reports.** `project_reports` publishes every definition as a `Report`: the shipped ones and the
-   project's own. A front end lists only what `Plugins` offers and never special-cases a definition. A definition
-   with the name of a shipped one replaces it in that project; the copy in the designer gets a new name.
+   project's own (the latter through a new project-dependent extension point, PR 1b). A front end lists only what
+   `Plugins` offers and never special-cases a definition. A project's definition may not take the name of a shipped
+   report; the copy in the designer gets a new name.
 4. **Code where it is needed.** A report the format language cannot express keeps its Rust function. Examples are
    diagrams, the structure overview, the totals of ducts and rails, and the results of calculations (short circuit,
    selectivity, temperature rise, lighting). Its definition names that function as its code step (`code:
@@ -72,16 +73,33 @@ designer.
 
 ## Pull requests
 
-### PR 1: Report definitions and the evaluator (M)
+### PR 1a: The evaluator and the equality harness (M)
 
-- `ReportDef` in `openecraft-model` (library kind `reports/`, one file per item, 3.4), loaded and saved with the
-  library, with its formats bound to IDs.
-- `openecraft_analysis::report_def::run`, published through `project_reports`.
-- Commands of the built-in plugin `reports`: `define_report`, `list_report_definitions`, `delete_report`,
-  `run_report_definition` (a dry run of a draft).
-- Texts in four languages and the further catalogs, `docs/plugins.md` in four languages, a changelog fragment.
-- Done when: a user-defined parts list (root part, group by part number, the column `count(...)`) runs from the
-  command line and in a report block, covered by a test.
+- `ReportDef` in `openecraft-model` (a type only, not stored yet) and `openecraft_analysis::report_def::run`.
+  - The evaluator compiles each format once (`block_format::program` caches by text) and evaluates it per object.
+  - Group and total rows are the evaluator's own aggregation: the aggregates of the format language work inside one
+    object's evaluation, over sets reachable from it, not across the rows of a report.
+  - Terminals and PLC points are functions with a filter, because `Object` has no kinds of their own.
+- The command `run_report_definition` of the built-in plugin `reports`, which runs a definition given inline (a dry
+  run; nothing is stored).
+- The equality harness of decision 5. It runs a definition and a report function on the demo and on every example
+  project and compares them cell by cell.
+- Done when: one plain built-in report whose root kind is an `Object` kind runs from a definition, equal to its
+  function on all of them. PRs 4 to 8 reuse the harness.
+
+### PR 1b: Stored definitions and the extension point (M)
+
+- **Storage.** The library kind `reports/`: one file per item (3.4) and a key in `Project::library_keys`. This
+  raises the folder layout and the archive version the way the labeling schemes did (#686). That is lane C's area,
+  so the bump is agreed on lane C's claim issue first.
+- **Extension point.** `Plugins::reports()` and `report(name)` know no project; the `Registry` is built once from
+  the plugins. A project's own definitions therefore need a project-dependent report source in `Registry`, consumed
+  by every front end, by `external.rs` and in `docs/plugins.md`, before decision 3 can hold.
+- Commands `define_report`, `list_report_definitions` and `delete_report`.
+- **Names.** A name of a shipped report is refused for now (decision 3 is narrowed). Allowing it later is backwards
+  compatible; refusing it later would break saved projects.
+- Done when: a user-defined parts list (root part, group by part number, a count column) is stored in the project,
+  listed by the Reports pane and placed by a report block, covered by a test.
 
 ### PR 2: The designer (M)
 
@@ -114,8 +132,9 @@ the formats moves to PR 8, and the PR says why.
 
 ## Order and parallelism
 
-- PR 1 first. PR 2 and PR 3 can run in parallel after it.
-- PRs 4 to 7 need only PR 1 and can run in parallel; each touches only its own reports.
+- PR 1a first, then PR 1b. PR 2 and PR 3 can run in parallel after PR 1b.
+- PRs 4 to 7 need only PR 1a (they ship definitions and compare them; they are stored once PR 1b is in) and can run
+  in parallel; each touches only its own reports.
 - PR 8 needs PR 3.
 
 ## Risks
@@ -134,5 +153,5 @@ the formats moves to PR 8, and the PR says why.
 1. Should the shipped definitions be files in the repository (`library/reports/*.json`, read at build time) or
    generated from Rust tables like the shipped function definitions? This plan takes files: users can read them and
    copy them.
-2. Should a definition with the name of a shipped report replace it in that project (decision 3), or should shipped
-   names be reserved?
+2. Shipped names are reserved for now (decision 3). Should a project's definition be able to replace a shipped
+   report later?
