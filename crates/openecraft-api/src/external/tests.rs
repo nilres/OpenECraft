@@ -671,3 +671,8 @@ fn ribbon_buttons_are_read_from_describe() {
     let mut p = Plugins::default();
     assert!(p.add(&describe(json!([{ "command": "other" }])), Origin::External("ribbon".into())).is_err());
 }
+
+#[test]
+fn hosts_advertise_cross_section_wire_labels() {
+    assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
+}

@@ -64,11 +64,16 @@ are compiled into every front end (also the web version): the project checks, re
 and exports of `openecraft-core`, project statistics, panel layout checks, panel
 manufacturing, part lifecycle, and one plugin per area of project commands (pages,
 sheets, drawing, device boxes, devices, plugs, PLC, potentials, process engineering, single-line
-diagrams, tables, engineering, electrical engineering, panel layout, rooms, buildings, 19-inch racks, routing, field
+diagrams, tables, engineering, electrical engineering, panel layout, rooms, buildings, lighting, 19-inch racks, routing, field
 wiring, wiring, harnesses, integration, languages, library items, structure, regions, properties, configurator, report
 blocks, project management). An area lists its commands in a `CTX_COMMANDS` table of
 `CtxSpec`s (`builtin/<area>.rs`), bodies that run through a `Ctx`; the command line and the MCP server offer them as tools
-next to the session tools of `cli/`. The project checks themselves are registry
+next to the session tools of `cli/`. The tools a front end with an open
+project runs itself, since they need its undo history, its file or the machine (`undo`, `redo`,
+`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`), are defined once in
+`openecraft_api::output::HOSTED`, and what they change in the project is shared; the MCP server
+and the AI assistant of the editor run them on the open project, each change one undo step there, and its
+`find_tools` and `describe_tool` name the tools of the headless server it leaves out, with why. The project checks themselves are registry
 entries of `openecraft_core::checks` (one `Check` per area, with a snake_case name),
 and the registry kinds, parameters and tables are defined in
 `openecraft_core::{ext, params, table}`. A plugin implements `Plugin`:
@@ -135,7 +140,7 @@ everything and runs for every analysis; `reg.check(…).check_reads(&[Area::Page
 (or `Check::reading` of a built-in one) finds the issues through the same `Reader`, and
 `Check::declared` compares a slice of the project instead; their issues are kept in the
 `CheckQueries` of the session's `QueryDb` while what they read and the language do not
-change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template` and `Area::Info` (the project information) serve
+change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template`, `Area::Info` (the project information) and `Area::Printing` (the layers and revisions a page is printed with) serve
 reports and checks alike. A read of an area a check did not declare is named by
 `CheckQueries::undeclared`. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. A report of an external plugin declares its reads with `reads` in its entry of `describe`: a list of
@@ -722,9 +727,17 @@ including the current linked cable article and non-primary device assignments.
 
 Hosts advertising `placed_wire_labels` retain `Wire.labels` even when
 `hide_labels` suppresses automatic labels. Each layout contains `kind` (`Core`,
-`Cable`, `Number` or `Color`), attachment fraction `along` (0..1 from a to b),
+`Cable`, `Number`, `Color` or `CrossSection`), attachment fraction `along` (0..1 from a to b),
 `offset` in drawing mm, `size`, `anchor`, `angle` and optional RGB `color`.
-Text comes from the current owning wire. `update_wire` accepts
+Text comes from the current owning wire; `Color` and `CrossSection` show the
+resulting value, the `resulting_color` and `resulting_cross_section` of `get_page`:
+the wire's own, else one set on another wire of its run, else a cable core's from its
+cable and core designation, else the potential's, else the wire defaults (PE never
+takes the default colour, and a defined potential without a colour does not fall back
+to the defaults). Hosts advertising `wire_cross_section_labels` know the kind
+`CrossSection` and draw these resulting values; hosts without it cannot load a project
+with that kind. A kind the host does not know otherwise loads as `Unknown` and draws
+nothing. `update_wire` accepts
 `labels: {"items": [...]}` to replace the layouts, or an empty items array to
 remove them. Invalid layouts reject the entire command. Labels follow their
 wire during editing and are redistributed once when routing creates new legs.
