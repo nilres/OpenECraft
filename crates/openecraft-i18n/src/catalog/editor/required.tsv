@@ -415,6 +415,7 @@ Bend radius in drag chains	Biegeradius in Energieketten	Rayon de courbure dans l
 Bend radius tubes	Biegeradius Schläuche	Rayon de courbure tuyaux	Radio de curvatura tubos
 Bend radius wires	Biegeradius Drähte	Rayon de courbure fils	Radio de curvatura cables
 Bends without an emergency luminaire within {} m: {}	Knicke ohne Notleuchte innerhalb von {} m: {}	Coudes sans bloc de secours à moins de {} m : {}	Giros sin luminaria de emergencia a menos de {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Neben denen der IEC 60757, z. B. LBU hellblau und DBU dunkelblau; gelten überall, wo eine Aderfarbe angegeben wird.	En plus de ceux de l'IEC 60757, p. ex. LBU bleu clair et DBU bleu foncé ; acceptés partout où une couleur de fil l'est.	Además de los de IEC 60757, p. ej. LBU azul claro y DBU azul oscuro; se aceptan allí donde se indica un color de hilo.
 Between section and page number	Zwischen Abschnitt und Seitennummer	Entre section et numéro de page	Entre sección y número de página
 Blinds	Sonnenschutz	Stores	Persianas
 Blinds as set	Sonnenschutz wie eingestellt	Stores comme réglés	Persianas como ajustadas
@@ -683,6 +684,7 @@ Collect texts from the project	Texte aus dem Projekt sammeln	Collecter les texte
 Collision classes	Kollisionsklassen	Classes de collision	Clases de colisión
 Colour / cross-section	Farbe / Querschnitt	Couleur / section	Color / sección
 Colour codes	Farbcodes	Codes de couleur	Códigos de color
+Colour codes of the project	Farbcodes des Projekts	Codes de couleur du projet	Códigos de color del proyecto
 Colour of the items without their own	Farbe der Objekte ohne eigene Farbe	Couleur des éléments sans couleur propre	Color de los elementos sin color propio
 Colour the cable ducts by their fill level	Kabelkanäle nach Füllgrad einfärben	Colorer les goulottes selon leur taux de remplissage	Colorear las canaletas según su grado de llenado
 Colours	Farben	Couleurs	Colores
@@ -987,6 +989,7 @@ Digits	Stellen	Chiffres	Dígitos
 Dimension	Bemaßung	Cotation	Cota
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Gerichtetes T-Stück: wo drei Verbindungslinien zusammentreffen, benennt es das Gerät, von dem die beiden Drähte der Verbindung ausgehen, und die Reihenfolge ihrer Ziele	Pièce en T dirigée : là où trois fils se rejoignent, elle nomme l'appareil d'où partent les deux fils de la liaison et l'ordre de leurs cibles	Pieza en T dirigida: donde se unen tres cables, indica el dispositivo del que parten los dos hilos de la conexión y el orden de sus destinos
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Gerichtete Kreuzung: verbindet die beiden sich dort kreuzenden Verbindungslinien; jedes Ende ihrer Linie wird zuerst geradeaus und dann quer verdrahtet	Croisement dirigé : relie les deux fils qui s'y croisent ; chaque extrémité de sa ligne est câblée tout droit d'abord, puis en travers	Cruce dirigido: conecta los dos cables que se cruzan allí; cada extremo de su línea se cablea primero en línea recta y después transversalmente
+Direction in a chain	Richtung in der Kette	Sens dans la chaîne	Dirección en la cadena
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Richtung von Gitternord, von oben gesehen gegen den Uhrzeigersinn ab der Rückseite der Anlage (-z)	Direction du nord du quadrillage, dans le sens antihoraire vu de dessus depuis l'arrière de l'installation (-z)	Dirección del norte de cuadrícula, en sentido antihorario visto desde arriba desde la parte trasera de la instalación (-z)
 Direction of view	Blickrichtung	Direction du regard	Dirección de la mirada
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Richtung, in die die Module zeigen, von oben gesehen gegen den Uhrzeigersinn (0: nach vorn)	Direction vers laquelle les modules sont orientés, dans le sens antihoraire vu de dessus (0 : vers l'avant)	Dirección hacia la que miran los módulos, en sentido antihorario visto desde arriba (0: hacia delante)
@@ -1359,6 +1362,7 @@ From image…	Aus Bild…	Depuis une image…	Desde imagen…
 From page	Von der Seite	Selon la page	Según la página
 From row to row; 0: free of shade in winter	Von Reihe zu Reihe; 0: im Winter verschattungsfrei	D'une rangée à l'autre ; 0 : sans ombrage en hiver	De fila a fila; 0: sin sombras en invierno
 From the 3D routing	Aus der 3D-Verlegung	Du tracé 3D	Del trazado 3D
+From the arrow	Nach dem Pfeil	Selon la flèche	Según la flecha
 From the function definition	Aus der Funktionsdefinition	De la définition de fonction	De la definición de función
 From the left end	Vom linken Ende	Depuis l'extrémité gauche	Desde el extremo izquierdo
 From the light the surfaces of the room reflect to the eyes	Aus dem Licht, das die Flächen des Raums zu den Augen reflektieren	D'après la lumière que les surfaces de la salle réfléchissent vers les yeux	A partir de la luz que las superficies de la sala reflejan hacia los ojos
@@ -1586,6 +1590,7 @@ Importing {} from the parts server…	{} wird vom Artikelserver übernommen…	I
 Imports the file into the open project as one step that can be undone	Importiert die Datei als einen Schritt, der sich rückgängig machen lässt, in das offene Projekt	Importe le fichier dans le projet ouvert en une étape annulable	Importa el archivo en el proyecto abierto como un paso que se puede deshacer
 Imports the ticked rows into the open project as one step that can be undone	Importiert die angehakten Zeilen in das offene Projekt, als ein Schritt, der sich rückgängig machen lässt	Importe les lignes cochées dans le projet ouvert en une seule étape annulable	Importa las filas marcadas en el proyecto abierto en un solo paso que se puede deshacer
 Import…	Importieren…	Importer…	Importar…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	In einer Kette verweist ein ankommender Punkt auf die vorige Seite, ein abgehender auf die nächste. Nach dem Pfeil: nach rechts oder unten ist abgehend.	Dans une chaîne, un point entrant renvoie à la page précédente, un point sortant à la suivante. Selon la flèche : vers la droite ou vers le bas est sortant.	En una cadena, un punto entrante remite a la página anterior y uno saliente a la siguiente. Según la flecha: hacia la derecha o hacia abajo es saliente.
 In development: not released yet	In Entwicklung: noch nicht veröffentlicht	En développement : pas encore publiée	En desarrollo: aún no publicada
 In emergency operation	Im Notbetrieb	En fonctionnement de secours	En funcionamiento de emergencia
 In every section counting starts again after the section number (2.3.1).	In jedem Abschnitt beginnt die Zählung nach der Abschnittsnummer neu (2.3.1).	Dans chaque section, le comptage recommence après le numéro de la section (2.3.1).	En cada sección, la numeración vuelve a empezar tras el número de la sección (2.3.1).
@@ -1600,6 +1605,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Im Projekt	Dans le projet	En el proyecto
 In the structure of the current page	In der Struktur der aktuellen Seite	Dans la structure de la page actuelle	En la estructura de la página actual
 Include manually set numbers	Manuell gesetzte Nummern einbeziehen	Inclure les numéros définis manuellement	Incluir los números definidos manualmente
+Incoming point	Ankommender Punkt	Point entrant	Punto entrante
 Increment	Schrittweite	Incrément	Incremento
 Index	Index	Indice	Índice
 Indices	Indizes	Indices	Índices
@@ -1989,6 +1995,7 @@ New building	Neues Gebäude	Nouveau bâtiment	Nuevo edificio
 New cable	Neues Kabel	Nouveau câble	Nuevo cable
 New change request	Neuer Änderungsantrag	Nouvelle demande de modification	Nueva solicitud de cambio
 New chat	Neuer Chat	Nouvelle discussion	Nuevo chat
+New colour code	Neuer Farbcode	Nouveau code de couleur	Nuevo código de color
 New cover sheet	Neues Deckblatt	Nouvelle page de garde	Nueva portada
 New devices get the letters of the scheme; the check compares the tags with it	Neue Betriebsmittel erhalten die Buchstaben des Schemas; die Prüfung vergleicht die Kennzeichen damit	Les nouveaux appareils reçoivent les lettres du schéma ; la vérification compare les repères avec lui	Los dispositivos nuevos reciben las letras del esquema; la comprobación compara los identificadores con él
 New document page…	Neue Dokumentseite…	Nouvelle page document…	Nueva página de documento…
@@ -2324,6 +2331,7 @@ Otherwise from the plant layout, or next to the other line-ups	Sonst aus dem Anl
 Out since {} (pages locked)	Ausgelagert seit {} (Seiten gesperrt)	Extrait depuis le {} (pages verrouillées)	Extraído desde {} (páginas bloqueadas)
 Outer diameter (e.g. 8 mm) or DN	Außendurchmesser (z. B. 8 mm) oder DN	Diamètre extérieur (p. ex. 8 mm) ou DN	Diámetro exterior (p. ej. 8 mm) o DN
 Outer walls	Außenwände	Murs extérieurs	Paredes exteriores
+Outgoing point	Abgehender Punkt	Point sortant	Punto saliente
 Outlets	Dosen	Prises	Tomas
 Outlets, switches, heating	Dosen, Schalter, Heizung	Prises, interrupteurs, chauffage	Tomas, interruptores, calefacción
 Outline	Kontur	Contour	Contorno
@@ -4032,6 +4040,7 @@ e.g. CAB1, FIELD	z. B. CAB1, FIELD	p. ex. CAB1, FIELD	p. ej. CAB1, FIELD
 e.g. EFS	z. B. EFS	p. ex. EFS	p. ej. EFS
 e.g. HALL1, PLANT2	z. B. HALL1, PLANT2	p. ex. HALL1, PLANT2	p. ej. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	z. B. IEC 61355-1 (DCC)	p. ex. IEC 61355-1 (DCC)	p. ej. IEC 61355-1 (DCC)
+e.g. LBU	z. B. LBU	p. ex. LBU	p. ej. LBU
 e.g. Motors / Star-delta	z. B. Motoren / Stern-Dreieck	p. ex. Moteurs / Étoile-triangle	p. ej. Motores / Estrella-triángulo
 e.g. NAME=Pump; POWER={POWER}	z. B. NAME=Pumpe; POWER={POWER}	p. ex. NAME=Pompe; POWER={POWER}	p. ej. NAME=Bomba; POWER={POWER}
 e.g. PRD, UTIL	z. B. PRD, UTIL	p. ex. PRD, UTIL	p. ej. PRD, UTIL
@@ -4044,6 +4053,7 @@ e.g. customer, ERP, PLM	z. B. Kunde, ERP, PLM	p. ex. client, ERP, PLM	p. ej. cli
 e.g. cutout too small, part missing	z. B. Ausschnitt zu klein, Artikel fehlt	p. ex. découpe trop petite, article manquant	p. ej. recorte demasiado pequeño, falta el artículo
 e.g. de, fr, it	z. B. de, fr, it	p. ex. de, fr, it	p. ej. de, fr, it
 e.g. erp; empty: as the import says	z. B. erp; leer: wie der Import angibt	par ex. erp ; vide : comme l'indique l'importation	p. ej. erp; vacío: según la importación
+e.g. light blue	z. B. hellblau	p. ex. bleu clair	p. ej. azul claro
 e.g. round(POWER_KW * 2, 1)	z. B. round(POWER_KW * 2, 1)	p. ex. round(POWER_KW * 2, 1)	p. ej. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	z. B. Draht zu kurz, Klemme fehlt	p. ex. fil trop court, borne manquante	p. ej. cable demasiado corto, falta un borne
 empty	leer	vide	vacía
@@ -4112,6 +4122,7 @@ then	dann	alors	entonces
 transformer-rated	Wandlermessung	sur transformateurs	indirecta
 unknown	unbekannt	inconnue	desconocida
 unsaved	nicht gespeichert	non enregistré	sin guardar
+used {} times	{}-mal verwendet	utilisé {} fois	usado {} veces
 value set…	Wertesatz …	jeu de valeurs…	conjunto de valores…
 vertical	senkrecht	verticale	vertical
 with bus cables	mit Buskabeln	avec câbles de bus	con cables de bus

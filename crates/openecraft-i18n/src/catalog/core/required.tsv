@@ -1116,6 +1116,7 @@ Internal	Intern	Interne	Interno
 Internal target	Internes Ziel	Cible interne	Destino interno
 Internal wired	Intern verdrahtet	Câblé interne	Cableado interno
 International foot	Fuß	Pied	Pie
+Interruption direction	Unterbrechungsrichtung	Sens de l'interruption	Dirección de la interrupción
 Interruption point '{}' has no counterpart	Unterbrechungspunkt '{}' hat keine Gegenstelle	Le point d'interruption '{}' n'a pas de correspondant	El punto de interrupción '{}' no tiene contraparte
 Invalid bend {}	Ungültige Biegung {}	Pliage invalide {}	Doblez no válido {}
 Invalid configuration: {}	Ungültige Konfiguration: {}	Configuration invalide : {}	Configuración no válida: {}
@@ -1531,6 +1532,7 @@ Not a valid grid operator profile file: {}	Keine gültige Netzbetreiberprofil-Da
 Not a valid project file: {}	Keine gültige Projektdatei: {}	Fichier de projet non valide : {}	No es un archivo de proyecto válido: {}
 Not a valid property library: {}	Keine gültige Eigenschaftsbibliothek: {}	Bibliothèque de propriétés invalide : {}	No es una biblioteca de propiedades válida: {}
 Not a voltage in V: {}	Keine Spannung in V: {}	Pas une tension en V : {}	No es una tensión en V: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Kein Aderfarbcode: {} (ein bis sechs Buchstaben, z. B. LBU)	Pas un code de couleur de fil : {} (une à six lettres, p. ex. LBU)	No es un código de color de hilo: {} (de una a seis letras, p. ej. LBU)
 Not actuated	Nicht betätigt	Non actionné	No accionado
 Not an EPLAN project export (the root of the file is not of the type Project)	Kein EPLAN-Projektexport (die Wurzel der Datei ist nicht vom Typ Project)	Pas un export de projet EPLAN (la racine du fichier n'est pas de type Project)	No es una exportación de proyecto EPLAN (la raíz del archivo no es del tipo Project)
 Not an Excel workbook (.xlsx)	Keine Excel-Arbeitsmappe (.xlsx)	Pas un classeur Excel (.xlsx)	No es un libro de Excel (.xlsx)
@@ -3093,6 +3095,7 @@ yellow	gelb	jaune	amarillo
 {} is a built-in property	{} ist eine eingebaute Eigenschaft	{} est une propriété intégrée	{} es una propiedad integrada
 {} is a built-in scheme	{} ist ein eingebautes Schema	{} est un schéma intégré	{} es un esquema integrado
 {} is a busbar machine and makes no sheets	{} ist eine Schienenbearbeitungsmaschine und fertigt keine Bleche	{} est une machine à barres et ne fabrique pas de tôles	{} es una máquina de pletinas y no fabrica chapas
+{} is a colour code of IEC 60757	{} ist ein Farbcode nach IEC 60757	{} est un code de couleur de l'IEC 60757	{} es un código de color de IEC 60757
 {} is a name the file system keeps for a device	{} ist ein Name, den das Dateisystem für ein Gerät reserviert	{} est un nom que le système de fichiers réserve à un périphérique	{} es un nombre que el sistema de archivos reserva para un dispositivo
 {} is a room and cannot stand in another room	{} ist ein Raum und kann nicht in einem anderen Raum stehen	{} est une salle et ne peut pas se trouver dans une autre salle	{} es una sala y no puede estar en otra sala
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie unter Einstellungen › Beim Start oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans Paramètres › Au démarrage ou avec set_setting_level	{} es un ajuste de este equipo: establézcalo en Ajustes › Al iniciar o con set_setting_level

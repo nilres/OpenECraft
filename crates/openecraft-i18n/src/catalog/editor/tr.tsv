@@ -322,6 +322,7 @@ Bend radius in drag chains	Enerji zincirlerinde bükülme yarıçapı
 Bend radius tubes	Bükme yarıçapı tüpler
 Bend radius wires	Bükme yarıçapı teller
 Bends without an emergency luminaire within {} m: {}	{} m içinde acil armatürü olmayan dönemeçler: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757 kodlarının yanında, ör. LBU açık mavi ve DBU koyu mavi; tel renginin girildiği her yerde kabul edilir.
 Between section and page number	Bölüm ile sayfa numarası arasında
 Blinds	Güneşlikler
 Blinds as set	Güneşlikler ayarlandığı gibi
@@ -524,6 +525,7 @@ Collaboration	İş birliği
 Collect texts from the project	Projeden metinleri topla
 Collision classes	Çakışma sınıfları
 Colour / cross-section	Renk / kesit
+Colour codes of the project	Projenin renk kodları
 Colour of the items without their own	Kendi rengi olmayan öğelerin rengi
 Colour the cable ducts by their fill level	Kablo kanallarını doluluk oranına göre renklendir
 Colours	Renkler
@@ -777,6 +779,7 @@ Digits	Basamak
 Dimension	Ölçü
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Yönlü T parçası: üç telin birleştiği yerde bağlantının iki telinin çıktığı cihazı ve hedeflerinin sırasını belirler
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Yönlü kesişme: orada kesişen iki teli bağlar; çizgisinin her ucu önce düz, sonra enine bağlanır
+Direction in a chain	Zincirdeki yön
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Grid kuzeyinin yönü, üstten bakıldığında tesisin arkasından (-z) saat yönünün tersine
 Direction of view	Bakış yönü
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Modüllerin baktığı yön, yukarıdan bakıldığında saat yönünün tersine (0: öne doğru)
@@ -1076,6 +1079,7 @@ From a region that contains it	Onu içeren bir bölgeden
 From a template file…	Bir şablon dosyasından…
 From row to row; 0: free of shade in winter	Sıradan sıraya; 0: kışın gölgesiz
 From the 3D routing	3D güzergâhtan
+From the arrow	Oka göre
 From the function definition	Fonksiyon tanımından
 From the left end	Sol uçtan
 From the light the surfaces of the room reflect to the eyes	Odanın yüzeylerinin gözlere yansıttığı ışıktan
@@ -1261,6 +1265,7 @@ Imported {} title blocks and {} report schemes	{} antet ve {} rapor düzeni içe
 Imported {}. Not imported: {}	{} içe aktarıldı. İçe aktarılmayan: {}
 Importing {} from the parts server…	{} parça sunucusundan içe aktarılıyor…
 Import…	İçe aktar…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	Bir zincirde gelen nokta önceki sayfaya, çıkan nokta sonraki sayfaya başvurur. Oka göre: sağa veya aşağı çıkan demektir.
 In development: not released yet	Geliştiriliyor: henüz yayınlanmadı
 In emergency operation	Acil durum işletiminde
 In every section counting starts again after the section number (2.3.1).	Her bölümde sayım, bölüm numarasından sonra yeniden başlar (2.3.1).
@@ -1274,6 +1279,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Projede
 In the structure of the current page	Geçerli sayfanın yapısında
 Include manually set numbers	Manuel olarak ayarlanan numaraları dahil et
+Incoming point	Gelen nokta
 Increment	Artış
 Index	Dizin
 Indices	İndeksler
@@ -1610,6 +1616,7 @@ New building	Yeni bina
 New cable	Yeni kablo
 New change request	Yeni değişiklik talebi
 New chat	Yeni sohbet
+New colour code	Yeni renk kodu
 New cover sheet	Yeni kapak sayfası
 New devices get the letters of the scheme; the check compares the tags with it	Yeni cihazlar düzenin harflerini alır; kontrol etiketleri onunla karşılaştırır
 New document page…	Yeni belge sayfası…
@@ -1891,6 +1898,7 @@ Otherwise from the plant layout, or next to the other line-ups	Aksi halde tesis 
 Out since {} (pages locked)	{} tarihinden beri dışarıda (sayfalar kilitli)
 Outer diameter (e.g. 8 mm) or DN	Dış çap (ör. 8 mm) veya DN
 Outer walls	Dış duvarlar
+Outgoing point	Çıkan nokta
 Outlets	Prizler
 Outlets, switches, heating	Prizler, anahtarlar, ısıtma
 Outline	Dış hat
@@ -3306,6 +3314,7 @@ e.g. CAB1, FIELD	ör. CAB1, FIELD
 e.g. EFS	ör. EFS
 e.g. HALL1, PLANT2	ör. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ör. IEC 61355-1 (DCC)
+e.g. LBU	ör. LBU
 e.g. Motors / Star-delta	ör. Motorlar / Yıldız-üçgen
 e.g. NAME=Pump; POWER={POWER}	ör. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	ör. PRD, UTIL
@@ -3317,6 +3326,7 @@ e.g. corp:Engineering	ör. corp:Mühendislik
 e.g. customer, ERP, PLM	ör. müşteri, ERP, PLM
 e.g. cutout too small, part missing	ör. kesim çok küçük, parça eksik
 e.g. de, fr, it	ör. de, fr, it
+e.g. light blue	ör. açık mavi
 e.g. round(POWER_KW * 2, 1)	ör. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	ör. tel çok kısa, klemens eksik
 empty	boş
@@ -3375,6 +3385,7 @@ the project data (page list, devices, settings)	proje verileri (sayfa listesi, c
 then	ise
 unknown	bilinmiyor
 unsaved	kaydedilmedi
+used {} times	{} kez kullanıldı
 value set…	değer kümesi…
 vertical	dikey
 with bus cables	bus kablolarıyla

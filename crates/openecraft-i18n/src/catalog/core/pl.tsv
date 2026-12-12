@@ -949,6 +949,7 @@ Intermediate switch, manually operated	Łącznik krzyżowy, sterowany ręcznie
 Internal	Wewnętrzny
 Internal target	Cel wewnętrzny
 International foot	Stopa międzynarodowa
+Interruption direction	Kierunek przerwania
 Interruption point '{}' has no counterpart	Punkt przerwania '{}' nie ma odpowiednika
 Invalid bend {}	Nieprawidłowe gięcie {}
 Invalid configuration: {}	Nieprawidłowa konfiguracja: {}
@@ -1293,6 +1294,7 @@ Not a valid JSON file: {}	To nie jest prawidłowy plik JSON: {}
 Not a valid KiCad file (line {})	To nie jest prawidłowy plik KiCad (wiersz {})
 Not a valid project file: {}	To nie jest prawidłowy plik projektu: {}
 Not a valid property library: {}	To nie jest prawidłowa biblioteka właściwości: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	To nie jest kod koloru przewodu: {} (od jednej do sześciu liter, np. LBU)
 Not actuated	Nieprzełączony
 Not an Excel workbook (.xlsx)	To nie jest skoroszyt programu Excel (.xlsx)
 Not connected	Niepodłączony
@@ -2600,6 +2602,7 @@ yellow	żółty
 {} is a built-in property	{} jest wbudowaną właściwością
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
+{} is a colour code of IEC 60757	{} jest kodem koloru wg IEC 60757
 {} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} to ustawienie tego komputera: ustaw je w Ustawienia › Przy uruchomieniu lub za pomocą set_setting_level
 {} is above the last step	{} leży powyżej ostatniego progu

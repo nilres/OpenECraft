@@ -322,6 +322,7 @@ Bend radius in drag chains	Taivutussäde kaapelinvetoketjuissa
 Bend radius tubes	Taivutussäde putket
 Bend radius wires	Taivutussäde johdot
 Bends without an emergency luminaire within {} m: {}	Mutkat ilman turvavalaisinta {} m:n sisällä: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757:n koodien lisäksi, esim. LBU vaaleansininen ja DBU tummansininen; hyväksytään kaikkialla, missä johtoväri annetaan.
 Between section and page number	Osion ja sivunumeron välissä
 Blinds	Kaihtimet
 Blinds as set	Kaihtimet asetetulla tavalla
@@ -528,6 +529,7 @@ Collaboration	Yhteistyö
 Collect texts from the project	Kerää tekstit projektista
 Collision classes	Törmäysluokat
 Colour / cross-section	Väri / poikkipinta-ala
+Colour codes of the project	Projektin värikoodit
 Colour of the items without their own	Niiden kohteiden väri, joilla ei ole omaa väriä
 Colour the cable ducts by their fill level	Väritä johtokourut täyttöasteen mukaan
 Colours	Värit
@@ -786,6 +788,7 @@ Digits	Numeroita
 Dimension	Mitoitus
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Suunnattu T-haara: kohdassa, jossa kolme johdinta kohtaa, se määrää laitteen, josta liitoksen kaksi johdinta lähtevät, ja kohteiden järjestyksen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Suunnattu risteys: yhdistää siinä risteävät kaksi johdinta; linjan kumpikin pää johdotetaan ensin suoraan ja sitten poikittain
+Direction in a chain	Suunta ketjussa
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Karttapohjoisen suunta vastapäivään ylhäältä katsottuna laitoksen takaosasta (-z)
 Direction of view	Katselusuunta
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Suunta, johon moduulit osoittavat, vastapäivään ylhäältä katsottuna (0: eteenpäin)
@@ -1087,6 +1090,7 @@ From a region that contains it	Sen sisältävältä alueelta
 From a template file…	Mallitiedostosta…
 From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvella
 From the 3D routing	3D-reitityksestä
+From the arrow	Nuolen mukaan
 From the function definition	Toimintomäärittelystä
 From the left end	Vasemmasta päästä
 From the light the surfaces of the room reflect to the eyes	Valosta, jonka tilan pinnat heijastavat silmiin
@@ -1272,6 +1276,7 @@ Imported {} title blocks and {} report schemes	Tuotu {} nimiötä ja {} raportti
 Imported {}. Not imported: {}	{} tuotu. Ei tuotu: {}
 Importing {} from the parts server…	Tuodaan {} osapalvelimelta…
 Import…	Tuo…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	Ketjussa tuleva piste viittaa edelliseen sivuun, lähtevä seuraavaan. Nuolen mukaan: oikealle tai alas on lähtevä.
 In development: not released yet	Kehitteillä: ei vielä julkaistu
 In emergency operation	Hätäkäytössä
 In every section counting starts again after the section number (2.3.1).	Jokaisessa osiossa laskenta alkaa alusta osion numeron jälkeen (2.3.1).
@@ -1285,6 +1290,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Projektissa
 In the structure of the current page	Nykyisen sivun rakenteessa
 Include manually set numbers	Sisällytä manuaalisesti asetetut numerot
+Incoming point	Tuleva piste
 Increment	Askel
 Index	Indeksi
 Indices	Indeksit
@@ -1623,6 +1629,7 @@ New building	Uusi rakennus
 New cable	Uusi kaapeli
 New change request	Uusi muutospyyntö
 New chat	Uusi keskustelu
+New colour code	Uusi värikoodi
 New cover sheet	Uusi kansilehti
 New devices get the letters of the scheme; the check compares the tags with it	Uudet laitteet saavat skeeman kirjaimet; tarkistus vertaa tunnuksia siihen
 New document page…	Uusi dokumenttisivu…
@@ -1910,6 +1917,7 @@ Otherwise from the plant layout, or next to the other line-ups	Muuten laitoksen 
 Out since {} (pages locked)	Irrotettu {} alkaen (sivut lukittu)
 Outer diameter (e.g. 8 mm) or DN	Ulkohalkaisija (esim. 8 mm) tai DN
 Outer walls	Ulkoseinät
+Outgoing point	Lähtevä piste
 Outlets	Pistorasiat
 Outlets, switches, heating	Rasiat, kytkimet, lämmitys
 Outline	Ääriviiva
@@ -3349,6 +3357,7 @@ e.g. CAB1, FIELD	esim. CAB1, FIELD
 e.g. EFS	esim. EFS
 e.g. HALL1, PLANT2	esim. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	esim. IEC 61355-1 (DCC)
+e.g. LBU	esim. LBU
 e.g. Motors / Star-delta	esim. Moottorit / Tähti-kolmio
 e.g. NAME=Pump; POWER={POWER}	esim. NAME=Pumppu; POWER={POWER}
 e.g. PRD, UTIL	esim. PRD, UTIL
@@ -3360,6 +3369,7 @@ e.g. corp:Engineering	esim. corp:Engineering
 e.g. customer, ERP, PLM	esim. asiakas, ERP, PLM
 e.g. cutout too small, part missing	esim. aukko liian pieni, osa puuttuu
 e.g. de, fr, it	esim. de, fr, it
+e.g. light blue	esim. vaaleansininen
 e.g. round(POWER_KW * 2, 1)	esim. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	esim. johto liian lyhyt, riviliitin puuttuu
 empty	tyhjä
@@ -3418,6 +3428,7 @@ the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, 
 then	niin
 unknown	tuntematon
 unsaved	tallentamaton
+used {} times	käytetty {} kertaa
 value set…	arvojoukko…
 vertical	pystysuora
 with bus cables	väyläkaapeleineen

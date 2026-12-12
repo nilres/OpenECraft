@@ -319,6 +319,7 @@ Bend radius in drag chains	ケーブルキャリア内の曲げ半径
 Bend radius tubes	チューブの曲げ半径
 Bend radius wires	電線の曲げ半径
 Bends without an emergency luminaire within {} m: {}	{} m 以内に非常用照明器具のない曲がり角: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757 のコードに加えて、例: LBU 水色、DBU ダークブルー。電線色を指定できる箇所すべてで使えます。
 Between section and page number	セクションとページ番号の間
 Blinds	ブラインド
 Blinds as set	設定どおりのブラインド
@@ -518,6 +519,7 @@ Collaboration	共同作業
 Collect texts from the project	プロジェクトからテキストを収集
 Collision classes	干渉クラス
 Colour / cross-section	色 / 断面積
+Colour codes of the project	プロジェクトの色コード
 Colour of the items without their own	独自の色を持たないアイテムの色
 Colour the cable ducts by their fill level	配線ダクトを充填率で色分け
 Colours	色
@@ -765,6 +767,7 @@ Digits	桁数
 Dimension	寸法
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	方向付きT分岐：3本の接続線が交わる点で、接続の2本の線がどの機器から出るか、および目標の順序を指定します
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	方向付き交差：そこで交わる2本の接続線を接続します。線の各端はまず直進、次に横方向に配線されます
+Direction in a chain	チェーン内の方向
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	座標北の方向。上から見て設備の後方 (-z) から反時計回り
 Direction of view	視線の向き
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	モジュールが向く方向、上から見て反時計回り（0：前方）
@@ -1061,6 +1064,7 @@ From / to	接続元 / 接続先
 From a region that contains it	それを含む領域から
 From a template file…	テンプレートファイルから…
 From row to row; 0: free of shade in winter	列から列まで。0：冬に影ができない
+From the arrow	矢印に従う
 From the function definition	機能定義から
 From the left end	左端から
 From the light the surfaces of the room reflect to the eyes	部屋の表面から目に反射される光から
@@ -1245,6 +1249,7 @@ Imported {} title blocks and {} report schemes	{} 個の表題欄と {} 個の�
 Imported {}. Not imported: {}	{} をインポートしました。インポートされなかったもの: {}
 Importing {} from the parts server…	部品サーバーから {} をインポートしています…
 Import…	インポート…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	チェーンでは、入力点は前のページを、出力点は次のページを参照します。矢印に従う：右向きまたは下向きは出力です。
 In development: not released yet	開発中：未リリース
 In emergency operation	非常時
 In every section counting starts again after the section number (2.3.1).	各セクションでは、セクション番号の後から番号付けが再開されます (2.3.1)。
@@ -1258,6 +1263,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	プロジェクト内
 In the structure of the current page	現在のページの構造内
 Include manually set numbers	手動で設定した番号を含める
+Incoming point	入力点
 Increment	増分
 Index	インデックス
 Indices	インデックス
@@ -1584,6 +1590,7 @@ New block	新しいブロック
 New cable	新しいケーブル
 New change request	新しい変更依頼
 New chat	新しいチャット
+New colour code	新しい色コード
 New cover sheet	新しい表紙
 New devices get the letters of the scheme; the check compares the tags with it	新しいデバイスはスキームの英字を取得し、チェックはタグをスキームと比較します
 New document page…	新しいドキュメントページ…
@@ -1862,6 +1869,7 @@ Otherwise from the plant layout, or next to the other line-ups	それ以外の�
 Out since {} (pages locked)	{} から切り出し中 (ページはロック中)
 Outer diameter (e.g. 8 mm) or DN	外径 (例: 8 mm) または DN
 Outer walls	外壁
+Outgoing point	出力点
 Outlets	コンセント
 Outlets, switches, heating	コンセント、スイッチ、暖房
 Outline	輪郭
@@ -3260,6 +3268,7 @@ e.g. CAB1, FIELD	例: CAB1、FIELD
 e.g. EFS	例: EFS
 e.g. HALL1, PLANT2	例: HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
+e.g. LBU	例: LBU
 e.g. Motors / Star-delta	例: モーター / スターデルタ
 e.g. NAME=Pump; POWER={POWER}	例: NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例: PRD、UTIL
@@ -3271,6 +3280,7 @@ e.g. corp:Engineering	例: corp:Engineering
 e.g. customer, ERP, PLM	例: 顧客、ERP、PLM
 e.g. cutout too small, part missing	例: 切り欠きが小さすぎる、部品が不足している
 e.g. de, fr, it	例: de、fr、it
+e.g. light blue	例: 水色
 e.g. round(POWER_KW * 2, 1)	例: round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	例: 電線が短すぎる、端子がない
 empty	空
@@ -3326,6 +3336,7 @@ the device before it	前の機器
 the project data (page list, devices, settings)	プロジェクトデータ (ページリスト、デバイス、設定)
 then	結果
 unsaved	未保存
+used {} times	{} 回使用
 value set…	値セット…
 vertical	垂直
 with bus cables	バスケーブル付き

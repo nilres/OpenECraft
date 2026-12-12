@@ -322,6 +322,7 @@ Bend radius in drag chains	Bøjningsradius i slæbekæder
 Bend radius tubes	Bøjningsradius slanger
 Bend radius wires	Bøjningsradius ledninger
 Bends without an emergency luminaire within {} m: {}	Knæk uden nødarmatur inden for {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Ud over koderne i IEC 60757, f.eks. LBU lyseblå og DBU mørkeblå; accepteres overalt, hvor en ledningsfarve angives.
 Between section and page number	Mellem afsnit og sidenummer
 Blinds	Solafskærmning
 Blinds as set	Solafskærmning som indstillet
@@ -524,6 +525,7 @@ Collaboration	Samarbejde
 Collect texts from the project	Indsaml tekster fra projektet
 Collision classes	Kollisionsklasser
 Colour / cross-section	Farve / tværsnit
+Colour codes of the project	Projektets farvekoder
 Colour of the items without their own	Farve på elementer uden egen farve
 Colour the cable ducts by their fill level	Farv kabelkanalerne efter deres fyldningsgrad
 Colours	Farver
@@ -777,6 +779,7 @@ Digits	Cifre
 Dimension	Målsætning
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Rettet T-stykke: hvor tre ledere mødes, angiver det den enhed, forbindelsens to ledere udgår fra, og rækkefølgen af deres mål
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Rettet krydsning: forbinder de to ledere, der krydser hinanden der; hver ende af dens linje forbindes først ligeud og derefter på tværs
+Direction in a chain	Retning i kæden
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Gitternords retning, mod uret set ovenfra fra anlæggets bagside (-z)
 Direction of view	Synsretning
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Retning, modulerne vender mod, mod uret set ovenfra (0: fremad)
@@ -1076,6 +1079,7 @@ From a region that contains it	Fra et område, der indeholder det
 From a template file…	Fra en skabelonfil…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
 From the 3D routing	Fra 3D-føringen
+From the arrow	Efter pilen
 From the function definition	Fra funktionsdefinitionen
 From the left end	Fra venstre ende
 From the light the surfaces of the room reflect to the eyes	Ud fra det lys, rummets flader reflekterer til øjnene
@@ -1261,6 +1265,7 @@ Imported {} title blocks and {} report schemes	{} tegningshoveder og {} rapports
 Imported {}. Not imported: {}	{} importeret. Ikke importeret: {}
 Importing {} from the parts server…	Importerer {} fra artikelserveren…
 Import…	Importér…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	I en kæde henviser et indgående punkt til forrige side, et udgående til næste. Efter pilen: mod højre eller nedad er udgående.
 In development: not released yet	Under udvikling: endnu ikke udgivet
 In emergency operation	I nøddrift
 In every section counting starts again after the section number (2.3.1).	I hvert afsnit starter tællingen forfra efter afsnitsnummeret (2.3.1).
@@ -1274,6 +1279,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	I projektet
 In the structure of the current page	I den aktuelle sides struktur
 Include manually set numbers	Medtag manuelt angivne numre
+Incoming point	Indgående punkt
 Increment	Trinstørrelse
 Index	Indeks
 Indices	Indekser
@@ -1610,6 +1616,7 @@ New building	Ny bygning
 New cable	Nyt kabel
 New change request	Ny ændringsanmodning
 New chat	Ny chat
+New colour code	Ny farvekode
 New cover sheet	Ny forside
 New devices get the letters of the scheme; the check compares the tags with it	Nye enheder får skemaets bogstaver; kontrollen sammenligner mærkningerne med det
 New document page…	Ny dokumentside…
@@ -1891,6 +1898,7 @@ Otherwise from the plant layout, or next to the other line-ups	Ellers fra anlæg
 Out since {} (pages locked)	Udtaget siden {} (sider låst)
 Outer diameter (e.g. 8 mm) or DN	Udvendig diameter (f.eks. 8 mm) eller DN
 Outer walls	Ydervægge
+Outgoing point	Udgående punkt
 Outlets	Stikkontakter
 Outlets, switches, heating	Udtag, afbrydere, varme
 Outline	Omrids
@@ -3306,6 +3314,7 @@ e.g. CAB1, FIELD	f.eks. CAB1, FIELD
 e.g. EFS	f.eks. EFS
 e.g. HALL1, PLANT2	f.eks. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	f.eks. IEC 61355-1 (DCC)
+e.g. LBU	f.eks. LBU
 e.g. Motors / Star-delta	f.eks. Motorer / Stjerne-trekant
 e.g. NAME=Pump; POWER={POWER}	f.eks. NAME=Pumpe; POWER={POWER}
 e.g. PRD, UTIL	f.eks. PRD, UTIL
@@ -3317,6 +3326,7 @@ e.g. corp:Engineering	f.eks. corp:Engineering
 e.g. customer, ERP, PLM	f.eks. kunde, ERP, PLM
 e.g. cutout too small, part missing	f.eks. udskæring for lille, artikel mangler
 e.g. de, fr, it	f.eks. de, fr, it
+e.g. light blue	f.eks. lyseblå
 e.g. round(POWER_KW * 2, 1)	f.eks. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	f.eks. ledning for kort, klemme mangler
 empty	tom
@@ -3375,6 +3385,7 @@ the project data (page list, devices, settings)	projektdataene (sideliste, enhed
 then	så
 unknown	ukendt
 unsaved	ikke gemt
+used {} times	brugt {} gange
 value set…	værdisæt…
 vertical	lodret
 with bus cables	med buskabler

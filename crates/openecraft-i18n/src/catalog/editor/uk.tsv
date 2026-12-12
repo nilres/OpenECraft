@@ -322,6 +322,7 @@ Bend radius in drag chains	Радіус згину в кабельних лан�
 Bend radius tubes	Радіус згину шлангів
 Bend radius wires	Радіус згину проводів
 Bends without an emergency luminaire within {} m: {}	Вигини без аварійного світильника в межах {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Окрім кодів IEC 60757, напр. LBU блакитний і DBU темно-синій; приймаються скрізь, де вказується колір проводу.
 Between section and page number	Між розділом і номером сторінки
 Blinds	Сонцезахист
 Blinds as set	Сонцезахист як задано
@@ -524,6 +525,7 @@ Collaboration	Співпраця
 Collect texts from the project	Зібрати тексти з проєкту
 Collision classes	Класи колізій
 Colour / cross-section	Колір / переріз
+Colour codes of the project	Коди кольорів проєкту
 Colour of the items without their own	Колір об’єктів без власного кольору
 Colour the cable ducts by their fill level	Розфарбовувати кабельні канали за ступенем заповнення
 Colours	Кольори
@@ -776,6 +778,7 @@ Digits	Цифри
 Dimension	Розмір
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Спрямований Т-подібний вузол: де сходяться три проводи, задає пристрій, від якого йдуть два проводи з'єднання, і порядок їхніх цілей
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Спрямоване перехрестя: з'єднує два проводи, що там перехрещуються; кожен кінець його лінії з'єднується спочатку прямо, потім упоперек
+Direction in a chain	Напрямок у ланцюжку
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Напрямок півночі сітки, проти годинникової стрілки при погляді згори від задньої сторони установки (-z)
 Direction of view	Напрямок погляду
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Напрямок, у який спрямовані модулі, проти годинникової стрілки при погляді згори (0: вперед)
@@ -1075,6 +1078,7 @@ From a region that contains it	З області, що його містить
 From a template file…	Із файлу шаблону…
 From row to row; 0: free of shade in winter	Від ряду до ряду; 0: без затінення взимку
 From the 3D routing	З 3D-трасування
+From the arrow	За стрілкою
 From the function definition	З визначення функції
 From the left end	Від лівого кінця
 From the light the surfaces of the room reflect to the eyes	За світлом, яке поверхні приміщення відбивають до очей
@@ -1260,6 +1264,7 @@ Imported {} title blocks and {} report schemes	Імпортовано основ
 Imported {}. Not imported: {}	Імпортовано: {}. Не імпортовано: {}
 Importing {} from the parts server…	Імпорт {} із сервера виробів…
 Import…	Імпортувати…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	У ланцюжку вхідна точка посилається на попередню сторінку, вихідна на наступну. За стрілкою: праворуч або вниз означає вихідна.
 In development: not released yet	У розробці: ще не випущено
 In emergency operation	В аварійному режимі
 In every section counting starts again after the section number (2.3.1).	У кожному розділі лічба починається знову після номера розділу (2.3.1).
@@ -1273,6 +1278,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	У проєкті
 In the structure of the current page	У структурі поточної сторінки
 Include manually set numbers	Враховувати вручну задані номери
+Incoming point	Вхідна точка
 Increment	Крок переміщення
 Index	Індекс
 Indices	Індекси
@@ -1609,6 +1615,7 @@ New building	Нова будівля
 New cable	Новий кабель
 New change request	Новий запит на зміну
 New chat	Новий чат
+New colour code	Новий код кольору
 New cover sheet	Новий титульний аркуш
 New devices get the letters of the scheme; the check compares the tags with it	Нові пристрої отримують літери системи; перевірка порівнює з нею позначення
 New document page…	Нова сторінка документа…
@@ -1890,6 +1897,7 @@ Otherwise from the plant layout, or next to the other line-ups	Інакше – 
 Out since {} (pages locked)	Винесено з {} (сторінки заблоковано)
 Outer diameter (e.g. 8 mm) or DN	Зовнішній діаметр (напр. 8 мм) або DN
 Outer walls	Зовнішні стіни
+Outgoing point	Вихідна точка
 Outlets	Розетки
 Outlets, switches, heating	Розетки, вимикачі, опалення
 Outline	Контур
@@ -3305,6 +3313,7 @@ e.g. CAB1, FIELD	напр. CAB1, FIELD
 e.g. EFS	напр. EFS
 e.g. HALL1, PLANT2	напр. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	напр. IEC 61355-1 (DCC)
+e.g. LBU	напр. LBU
 e.g. Motors / Star-delta	напр. Двигуни / Зірка-трикутник
 e.g. NAME=Pump; POWER={POWER}	напр. NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	напр. PRD, UTIL
@@ -3316,6 +3325,7 @@ e.g. corp:Engineering	напр. corp:Engineering
 e.g. customer, ERP, PLM	напр. замовник, ERP, PLM
 e.g. cutout too small, part missing	напр. виріз замалий, бракує виробу
 e.g. de, fr, it	напр. de, fr, it
+e.g. light blue	напр. блакитний
 e.g. round(POWER_KW * 2, 1)	наприклад round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	напр. провід закороткий, бракує клеми
 empty	порожньо
@@ -3374,6 +3384,7 @@ the project data (page list, devices, settings)	дані проєкту (спи�
 then	то
 unknown	невідома
 unsaved	не збережено
+used {} times	використано {} разів
 value set…	набір значень…
 vertical	вертикально
 with bus cables	із шинними кабелями

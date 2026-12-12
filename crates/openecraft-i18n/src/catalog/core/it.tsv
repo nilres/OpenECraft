@@ -939,6 +939,7 @@ Intermediate switch, manually operated	Invertitore, azionato manualmente
 Internal	Interno
 Internal target	Destinazione interna
 International foot	Piede internazionale
+Interruption direction	Direzione dell'interruzione
 Interruption point '{}' has no counterpart	Il punto di interruzione '{}' non ha una controparte
 Invalid bend {}	Piegatura non valida {}
 Invalid configuration: {}	Configurazione non valida: {}
@@ -1282,6 +1283,7 @@ Not a valid JSON file: {}	Non è un file JSON valido: {}
 Not a valid KiCad file (line {})	Non è un file KiCad valido (riga {})
 Not a valid project file: {}	Non è un file di progetto valido: {}
 Not a valid property library: {}	Non è una libreria di proprietà valida: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Non è un codice colore del conduttore: {} (da una a sei lettere, ad es. LBU)
 Not actuated	Non azionato
 Not an Excel workbook (.xlsx)	Non è una cartella di lavoro Excel (.xlsx)
 Not connected	Non collegato
@@ -2582,6 +2584,7 @@ yellow	giallo
 {} is a built-in property	{} è una proprietà predefinita
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
+{} is a colour code of IEC 60757	{} è un codice colore della IEC 60757
 {} is a name the file system keeps for a device	{} è un nome che il file system riserva a un dispositivo
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} è un'impostazione di questo computer: impostala in Impostazioni › All'avvio o con set_setting_level
 {} is above the last step	{} è oltre l'ultimo gradino

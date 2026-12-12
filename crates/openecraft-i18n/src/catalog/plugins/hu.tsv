@@ -157,6 +157,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Egy ol
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Egy oldalaspektus kódja: e kód elé kerül (a kódok sorrendje az oldalak sorrendje); alapértelmezett: a végére
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Ütközési osztály: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, saját osztály vagy * bármelyikhez
 Colour as #RRGGBB	Szín #RRGGBB formában
+Colour code	Színkód
+Colour code, one to six letters, e.g. LBU	Színkód, egy–hat betű, pl. LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	A rajzolás színe, #RRGGBB (új kódhoz szükséges)
 Column and row strips	Oszlop- és sorsávok
 Column mapping {field code: column name}	Oszlop-hozzárendelés {mezőkód: oszlopnév}
 Column name, e.g. Description	Oszlopnév, pl. Description
@@ -206,6 +209,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Potenciáldefiníciót hoz létre vagy módosít; a vezetékei átveszik a színt és a keresztmetszetet, hacsak nincs a vezetéken beállítva
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Szimulációs forgatókönyvet hoz létre vagy módosít: lépések, amelyek készülékeket működtetnek, időt hagynak eltelni, és megadják, mi az elvárt; a projektellenőrzés lejátssza a forgatókönyveket, és jelzi, ami eltér az elvárttól
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Létrehozza vagy módosítja a projekt egyik szövegmezőjét (a beépítetteket új néven másolja)
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Létrehozza vagy módosítja a projekt egy érszínkódját az IEC 60757 kódjai mellett, pl. LBU világoskék; mindenhol elfogadott, ahol érszín adható meg
 Creates or changes a work area: only the pages and devices of its structure are shown	Munkaterületet hoz létre vagy módosít: csak a struktúrájához tartozó oldalak és készülékek jelennek meg
 Cross reference placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett kereszthivatkozás: X eltolás a beszúrási ponttól mm-ben
 Cross reference placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett kereszthivatkozás: Y eltolás a beszúrási ponttól mm-ben
@@ -253,6 +257,7 @@ Deletes a potential definition	Töröl egy potenciáldefiníciót
 Deletes a region; the devices in it take the structure of the place around	Töröl egy tartományt; a benne lévő készülékek a környezet struktúráját kapják
 Deletes a simulation scenario	Töröl egy szimulációs forgatókönyvet
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Törli a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
+Deletes a wire colour code of the project that no wire or potential uses	Törli a projekt egy érszínkódját, amelyet egyetlen vezeték vagy potenciál sem használ
 Deletes a work area	Töröl egy munkaterületet
 Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegeket és alakzatokat töröl
 Depth in mm	Mélység mm-ben
@@ -727,6 +732,7 @@ Name of the work area	A munkaterület neve
 Name or id; the tag for places	Név vagy azonosító; elhelyezéseknél az azonosító
 Name placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett név: X eltolás a beszúrási ponttól mm-ben
 Name placed by hand: Y offset from the insertion point in mm	Kézzel elhelyezett név: Y eltolás a beszúrási ponttól mm-ben
+Name, e.g. light blue	Név, pl. világoskék
 Name, e.g. the location +M1	Név, pl. a +M1 szerelési hely
 Name, parameters, formulas and page conditions of a project template	Egy projektsablon neve, paraméterei, képletei és oldalfeltételei
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Név: elforgatás fokban az óramutató járásával ellentétesen (a 90 alulról felfelé olvasható); eltolás nélkül a 90 vagy 270 függőleges ponton a vezető mentén helyezi el, más szög a horgony körül forgatja
@@ -777,6 +783,7 @@ No text with id {}	Nincs {} azonosítójú szöveg
 No three wires meet at {} / {} mm: give the direction of the stem	A(z) {} / {} mm pontban nem találkozik három vezeték: adja meg a szár irányát
 No transformer: set {} first	Nincs transzformátor: előbb állítsa be ezt: {}
 No wire at {} / {} mm	Nincs vezeték a(z) {} / {} mm helyen
+No wire colour code {} in the project	Nincs {} érszínkód a projektben
 No work area named {}	Nincs {} nevű munkaterület
 No {} {} is pinned	Nincs rögzítve {} {}
 Node name or id	Csomópont neve vagy azonosítója
@@ -1304,8 +1311,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	A teleknek nincs időjárási éve (set_weather)
 The plugin program did not answer within {} s and was stopped	A bővítményprogram nem válaszolt {} mp alatt, ezért leállt
 The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Középvonalának pontjai a helyiség alaprajzán (x, z mm-ben), a kezdettől a kijáratig; megadás nélkül: a helyiség közepétől az ajtajáig
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The program as Structured Text	A program strukturált szövegként
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
@@ -1425,6 +1432,7 @@ Unknown value for per: {} (connection or wire)	Ismeretlen per érték: {} (conne
 Unknown vertical anchor: {}	Ismeretlen függőleges horgony: {}
 Unknown way of opening: {}	Ismeretlen nyitási mód: {}
 Unknown wire colour {} (IEC 60757: {})	Ismeretlen érszín: {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	Ismeretlen érszín: {} (IEC 60757: {}; projekt: {})
 Unknown wire end: {} (from or to)	Ismeretlen vezetékvég: {} (from vagy to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	A helyiség használata: a list_lighting_uses egyik kulcsa (office, corridor, living, …); üres: nincs
 Use this scheme for the marking export	Ennek a sémának a használata a feliratozási exporthoz

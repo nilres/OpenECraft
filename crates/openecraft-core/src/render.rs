@@ -17,7 +17,7 @@ use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSour
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 
-pub use crate::draw::{image_placeholder, Draw, Ink};
+pub use crate::draw::{baseline, image_placeholder, Draw, Ink, CAP_HEIGHT};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
 
@@ -71,6 +71,7 @@ mod interruption;
 pub mod jumps;
 mod part_picture;
 mod pin_labels;
+mod potential;
 pub mod bar_drawing;
 mod report_graphics;
 
@@ -649,8 +650,9 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
         }
         return;
     }
-    // The name of interruption points has a place of its own.
-    let labels = def.func != Func::Interruption;
+    // The name of interruption points and of turned potential arrows has a place of its own.
+    let potential = potential::label_at(def, s);
+    let labels = def.func != Func::Interruption && potential.is_none();
     if s.pins.len() < def.pins.len() {
         let mut preview = s.clone();
         for pin in def.pins.iter().skip(preview.pins.len()) {
@@ -660,7 +662,9 @@ fn draw_symbol_resolved(d: &mut dyn Draw, def: &SymbolDef, s: &SymbolInst, ink: 
     } else {
         draw_prims_resolved(d, &def.prims, s, ink, (property, refs, pictures), labels);
     }
-    if !labels {
+    if let Some(place) = potential {
+        potential::draw_label(d, place, s, ink);
+    } else if !labels {
         interruption::draw_label(d, def, s, ink);
     }
 }
@@ -888,6 +892,7 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
     } else {
         Default::default()
     };
+    let palette = crate::potentials::Palette::of(prj);
     let style = &prj.wire_settings;
     let jumps = jumps::jumps(page, dots, style.jump, style.jump_wire);
     let branches = branches(prj, page);
@@ -900,7 +905,7 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
         } else {
             opts.wire_inks.get(&w.id).copied().unwrap_or(Ink::Wire)
         };
-        let parts = colors.get(&w.id).map(|c| crate::potentials::color_parts(c)).unwrap_or_default();
+        let parts = colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default();
         let solid = parts.first().filter(|_| ink == Ink::Wire).map_or(ink, |c| Ink::Color(*c));
         let mut strokes = split_at_branches(jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump), &branches);
         for s in &mut strokes {
@@ -1967,6 +1972,64 @@ fn draw_missing_report(d: &mut dyn Draw, kind: ReportId, frame: &crate::frame::P
     d.text(area.center(), &note, 3.5, Anchor::Center, VAnchor::Middle, Ink::Text);
 }
 
+/// For each of the `lines` [`wrap_cell`] made of `cell`, whether its first and its last
+/// word are pieces of a word the wrapping broke or cut short (with `-` or `…`).
+fn broken_ends(cell: &str, lines: &[String]) -> Vec<(bool, bool)> {
+    let mut rest = Some(cell);
+    let mut head = false;
+    lines
+        .iter()
+        .map(|line| {
+            let line = line.as_str();
+            let Some(r) = rest.map(|r| r.trim_start_matches(' ')) else { return (true, true) };
+            // The hyphen of a broken word and the `…` of a cut line are not in the cell.
+            let own = if r.starts_with(line) { line } else { line.strip_suffix('-').or_else(|| line.strip_suffix('…')).unwrap_or(line) };
+            let Some(after) = r.strip_prefix(own) else {
+                rest = None;
+                return (true, true);
+            };
+            let broken = own.len() < line.len() || !(after.is_empty() || after.starts_with(' '));
+            rest = Some(after);
+            (std::mem::replace(&mut head, broken), broken)
+        })
+        .collect()
+}
+
+/// Links the device tags of the `lines` the wrapping made of a `cell` (words separated by
+/// blanks or commas) to the main functions of their devices, measured as the back end
+/// draws the lines; the text stays as it is, a piece of a broken word links nowhere. `x`
+/// is where the lines are anchored (`align`), `y` and `h` the top and height of the row.
+/// False if no tag has a main function.
+#[allow(clippy::too_many_arguments)]
+fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, cell: &str, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) -> bool {
+    let first = y + h / 2.0 - (lines.len().max(1) - 1) as f32 * line_h / 2.0;
+    let mut linked = false;
+    for ((k, line), (head, tail)) in lines.iter().enumerate().zip(broken_ends(cell, lines)) {
+        let mid = first + k as f32 * line_h;
+        let w = d.measure(line, line, size);
+        let left = match align {
+            Anchor::Left => x,
+            Anchor::Center => x - w / 2.0,
+            Anchor::Right => x - w,
+        };
+        let mut start = 0;
+        for word in line.split([' ', ',']) {
+            let at = start;
+            start += word.len() + 1;
+            if (at == 0 && head) || (at + word.len() == line.len() && tail) {
+                continue;
+            }
+            if let Some(&(page, pos)) = t.mains.get(word) {
+                let x0 = left + d.measure(&line[..at], line, size);
+                let x1 = x0 + d.measure(word, line, size);
+                d.link_at(p(x0, mid - size * 0.7), p(x1, mid + size * 0.7), page, pos);
+                linked = true;
+            }
+        }
+    }
+    linked
+}
+
 fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
     let area = frame.area();
     let (x0, x1) = (area.min.x + 7.0, area.max.x - 10.0);
@@ -2016,15 +2079,20 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let heights: Vec<f32> = wrapped.iter().map(|cells| row_h + line_h * (cells.iter().map(Vec::len).max().unwrap_or(1).max(1) - 1) as f32).collect();
     let room = area.max.y - y - 17.0 - if t.totals.is_empty() { 0.0 } else { row_h };
     let scale = (room / heights.iter().sum::<f32>().max(0.01)).min(1.0);
+    // Where the texts of column `i` are anchored.
+    let anchor = |i: usize, depth: u8| {
+        let align = t.align.get(i).copied().unwrap_or(Anchor::Left);
+        let x = match align {
+            Anchor::Left => text_x(i, depth),
+            Anchor::Center => (xs[i] + xs[i + 1]) / 2.0,
+            Anchor::Right => xs[i + 1] - 1.2,
+        };
+        (x, align)
+    };
     let cells = |d: &mut dyn Draw, lines: &[Vec<String>], y: f32, h: f32, depth: u8, linked: bool| {
         for (i, cell) in lines.iter().enumerate() {
             let ink = if linked && t.link_column == Some(i) { Ink::CrossRef } else { Ink::Text };
-            let align = t.align.get(i).copied().unwrap_or(Anchor::Left);
-            let x = match align {
-                Anchor::Left => text_x(i, depth),
-                Anchor::Center => (xs[i] + xs[i + 1]) / 2.0,
-                Anchor::Right => xs[i + 1] - 1.2,
-            };
+            let (x, align) = anchor(i, depth);
             let first = y + h / 2.0 - (cell.len().max(1) - 1) as f32 * line_h * scale / 2.0;
             for (k, txt) in cell.iter().enumerate() {
                 d.text(p(x, first + k as f32 * line_h * scale), txt, size * scale.max(0.6), align, VAnchor::Middle, ink);
@@ -2034,8 +2102,16 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let mut tops: Vec<(f32, f32)> = Vec::new();
     for (ri, lines) in wrapped.iter().enumerate() {
         let h = heights[ri] * scale;
+        // Every device tag of these columns links to its main function; a row without one
+        // links to where it leads as before.
+        let mut tags_linked = false;
+        for &c in &t.device_links {
+            let (x, align) = anchor(c, depth_of(ri));
+            let cell = t.rows.get(ri).and_then(|r| r.get(c)).map(String::as_str).unwrap_or("");
+            tags_linked |= device_tag_links(d, t, cell, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
+        }
         // The device's cell links to it (blue as cross references), else the whole row.
-        if let Some(Some((page, _))) = t.targets.get(ri) {
+        if let (false, Some(Some((page, _)))) = (tags_linked, t.targets.get(ri)) {
             match t.link_column {
                 Some(c) => d.link(p(xs[c], y), p(xs[c + 1], y + h), *page),
                 None => d.link(p(x0, y), p(x1, y + h), *page),

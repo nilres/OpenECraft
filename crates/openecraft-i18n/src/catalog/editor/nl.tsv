@@ -322,6 +322,7 @@ Bend radius in drag chains	Buigradius in sleepkettingen
 Bend radius tubes	Buigradius slangen
 Bend radius wires	Buigradius draden
 Bends without an emergency luminaire within {} m: {}	Bochten zonder noodarmatuur binnen {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Naast die van IEC 60757, bijv. LBU lichtblauw en DBU donkerblauw; geldig overal waar een draadkleur wordt opgegeven.
 Between section and page number	Tussen sectie en paginanummer
 Blinds	Zonwering
 Blinds as set	Zonwering zoals ingesteld
@@ -524,6 +525,7 @@ Collaboration	Samenwerking
 Collect texts from the project	Teksten uit het project verzamelen
 Collision classes	Botsingsklassen
 Colour / cross-section	Kleur / doorsnede
+Colour codes of the project	Kleurcodes van het project
 Colour of the items without their own	Kleur van de elementen zonder eigen kleur
 Colour the cable ducts by their fill level	Kabelgoten kleuren volgens hun vullingsgraad
 Colours	Kleuren
@@ -777,6 +779,7 @@ Digits	Cijfers
 Dimension	Maatvoering
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Gericht T-stuk: waar drie draden samenkomen, benoemt het het apparaat waar de twee draden van de verbinding beginnen en de volgorde van hun doelen
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Gerichte kruising: verbindt de twee draden die er kruisen; elk uiteinde van zijn lijn wordt eerst rechtdoor en dan dwars bedraad
+Direction in a chain	Richting in de keten
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Richting van het roosternoorden, van boven gezien tegen de klok in vanaf de achterkant van de installatie (-z)
 Direction of view	Kijkrichting
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Richting waarin de modules wijzen, tegen de klok in van boven gezien (0: naar voren)
@@ -1076,6 +1079,7 @@ From a region that contains it	Van een gebied dat het bevat
 From a template file…	Uit een sjabloonbestand…
 From row to row; 0: free of shade in winter	Van rij tot rij; 0: schaduwvrij in de winter
 From the 3D routing	Uit de 3D-routering
+From the arrow	Volgens de pijl
 From the function definition	Uit de functiedefinitie
 From the left end	Vanaf het linkeruiteinde
 From the light the surfaces of the room reflect to the eyes	Uit het licht dat de oppervlakken van de ruimte naar de ogen weerkaatsen
@@ -1261,6 +1265,7 @@ Imported {} title blocks and {} report schemes	{} titelblokken en {} rapportsche
 Imported {}. Not imported: {}	{} geïmporteerd. Niet geïmporteerd: {}
 Importing {} from the parts server…	{} wordt van de artikelserver geïmporteerd…
 Import…	Importeren…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	In een keten verwijst een inkomend punt naar de vorige pagina, een uitgaand punt naar de volgende. Volgens de pijl: naar rechts of naar beneden is uitgaand.
 In development: not released yet	In ontwikkeling: nog niet uitgebracht
 In emergency operation	In noodbedrijf
 In every section counting starts again after the section number (2.3.1).	In elke sectie begint de telling opnieuw na het sectienummer (2.3.1).
@@ -1274,6 +1279,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	In het project
 In the structure of the current page	In de structuur van de huidige pagina
 Include manually set numbers	Handmatig ingestelde nummers meenemen
+Incoming point	Inkomend punt
 Increment	Stapgrootte
 Index	Index
 Indices	Indices
@@ -1610,6 +1616,7 @@ New building	Nieuw gebouw
 New cable	Nieuwe kabel
 New change request	Nieuw wijzigingsverzoek
 New chat	Nieuwe chat
+New colour code	Nieuwe kleurcode
 New cover sheet	Nieuw voorblad
 New devices get the letters of the scheme; the check compares the tags with it	Nieuwe apparaten krijgen de letters van het schema; de controle vergelijkt de aanduidingen ermee
 New document page…	Nieuwe documentpagina…
@@ -1891,6 +1898,7 @@ Otherwise from the plant layout, or next to the other line-ups	Anders uit de ins
 Out since {} (pages locked)	Afgesplitst sinds {} (pagina's vergrendeld)
 Outer diameter (e.g. 8 mm) or DN	Buitendiameter (bijv. 8 mm) of DN
 Outer walls	Buitenwanden
+Outgoing point	Uitgaand punt
 Outlets	Contactdozen
 Outlets, switches, heating	Dozen, schakelaars, verwarming
 Outline	Contour
@@ -3306,6 +3314,7 @@ e.g. CAB1, FIELD	bijv. CAB1, FIELD
 e.g. EFS	bijv. EFS
 e.g. HALL1, PLANT2	bijv. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	bijv. IEC 61355-1 (DCC)
+e.g. LBU	bijv. LBU
 e.g. Motors / Star-delta	bijv. Motoren / Ster-driehoek
 e.g. NAME=Pump; POWER={POWER}	bijv. NAME=Pomp; POWER={POWER}
 e.g. PRD, UTIL	bijv. PRD, UTIL
@@ -3317,6 +3326,7 @@ e.g. corp:Engineering	bijv. corp:Engineering
 e.g. customer, ERP, PLM	bijv. klant, ERP, PLM
 e.g. cutout too small, part missing	bijv. uitsparing te klein, artikel ontbreekt
 e.g. de, fr, it	bijv. de, fr, it
+e.g. light blue	bijv. lichtblauw
 e.g. round(POWER_KW * 2, 1)	bijv. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	bijv. draad te kort, klem ontbreekt
 empty	leeg
@@ -3375,6 +3385,7 @@ the project data (page list, devices, settings)	de projectgegevens (paginalijst,
 then	dan
 unknown	onbekend
 unsaved	niet opgeslagen
+used {} times	{} keer gebruikt
 value set…	waardenset…
 vertical	verticaal
 with bus cables	met buskabels

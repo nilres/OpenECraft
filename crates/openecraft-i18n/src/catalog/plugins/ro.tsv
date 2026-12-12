@@ -157,6 +157,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Codul 
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Codul unui aspect de pagină: plasează-l înaintea acestui cod (ordinea codurilor este ordinea paginilor); implicit: la sfârșit
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Clasă de coliziune: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, o clasă proprie sau * pentru oricare
 Colour as #RRGGBB	Culoare ca #RRGGBB
+Colour code	Cod de culoare
+Colour code, one to six letters, e.g. LBU	Cod de culoare, una până la șase litere, de ex. LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	Culoarea în care se desenează, #RRGGBB (necesară pentru un cod nou)
 Column and row strips	Benzi de coloane și rânduri
 Column mapping {field code: column name}	Maparea coloanelor {cod câmp: nume coloană}
 Column name, e.g. Description	Nume coloană, de ex. Description
@@ -206,6 +209,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Creează sau modifică o definiție de potențial; conductoarele sale preiau culoarea și secțiunea, dacă nu sunt setate pe conductor
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Creează sau modifică un scenariu de simulare: pași care acționează dispozitive, lasă timpul să treacă și spun ce se așteaptă; verificarea proiectului redă scenariile și raportează ceea ce ele nu așteptau
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Creează sau modifică un cartuș al proiectului (cele încorporate se copiază sub un nume nou)
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Creează sau modifică un cod de culoare a conductorului al proiectului pe lângă cele din IEC 60757, de ex. LBU albastru deschis; acceptat oriunde se indică o culoare de conductor
 Creates or changes a work area: only the pages and devices of its structure are shown	Creează sau modifică o zonă de lucru: se afișează doar paginile și dispozitivele structurii sale
 Cross reference placed by hand: X offset from the insertion point in mm	Referință încrucișată plasată manual: decalaj X față de punctul de inserare în mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Referință încrucișată plasată manual: decalaj Y față de punctul de inserare în mm
@@ -253,6 +257,7 @@ Deletes a potential definition	Șterge o definiție de potențial
 Deletes a region; the devices in it take the structure of the place around	Șterge o regiune; dispozitivele din ea preiau structura locului din jur
 Deletes a simulation scenario	Șterge un scenariu de simulare
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Șterge un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales primesc cartușul implicit
+Deletes a wire colour code of the project that no wire or potential uses	Șterge un cod de culoare a conductorului al proiectului pe care nu îl folosește niciun conductor sau potențial
 Deletes a work area	Șterge o zonă de lucru
 Deletes symbols, wires, texts and shapes	Șterge simboluri, conductoare, texte și forme
 Depth in mm	Adâncime în mm
@@ -727,6 +732,7 @@ Name of the work area	Numele zonei de lucru
 Name or id; the tag for places	Nume sau ID; pentru plasări, identificatorul
 Name placed by hand: X offset from the insertion point in mm	Nume plasat manual: decalaj X față de punctul de inserare în mm
 Name placed by hand: Y offset from the insertion point in mm	Nume plasat manual: decalaj Y față de punctul de inserare în mm
+Name, e.g. light blue	Nume, de ex. albastru deschis
 Name, e.g. the location +M1	Nume, de ex. locul de montare +M1
 Name, parameters, formulas and page conditions of a project template	Numele, parametrii, formulele și condițiile de pagină ale unui șablon de proiect
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nume: rotire în grade în sens antiorar (90 se citește de jos în sus); fără deplasări, 90 sau 270 pe un punct vertical îl așază de-a lungul conductorului, alt unghi îl rotește în jurul ancorei
@@ -777,6 +783,7 @@ No text with id {}	Niciun text cu ID-ul {}
 No three wires meet at {} / {} mm: give the direction of the stem	La {} / {} mm nu se întâlnesc trei fire: indicați direcția tijei
 No transformer: set {} first	Niciun transformator: setați mai întâi {}
 No wire at {} / {} mm	Niciun conductor la {} / {} mm
+No wire colour code {} in the project	Niciun cod de culoare a conductorului {} în proiect
 No work area named {}	Nicio zonă de lucru cu numele {}
 No {} {} is pinned	Niciun {} {} nu este fixat
 Node name or id	Nume sau ID nod
@@ -1304,8 +1311,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Terenul nu are an meteorologic (set_weather)
 The plugin program did not answer within {} s and was stopped	Programul pluginului nu a răspuns în {} s și a fost oprit
 The plugin program failed: {}	Programul pluginului a eșuat: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potențialul trece prin poli (1 la 2, 3 la 4, N la N'): conductoarele de după ei preiau culoarea și secțiunea lui; fără indicație, ca în șablonul de funcție
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punctele axei sale în planul încăperii (x, z în mm), de la început până la ieșire; fără: de la mijlocul încăperii până la ușa ei
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potențialul trece prin poli (1 la 2, 3 la 4, N la N'): conductoarele de după ei preiau culoarea și secțiunea lui; fără indicație, ca în șablonul de funcție
 The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Proiectul bazei de îmbinare, ca JSON al unui fișier de proiect (niciunul: nimic nu a fost comun)
@@ -1425,6 +1432,7 @@ Unknown value for per: {} (connection or wire)	Valoare necunoscută pentru per: 
 Unknown vertical anchor: {}	Ancoră verticală necunoscută: {}
 Unknown way of opening: {}	Mod de deschidere necunoscut: {}
 Unknown wire colour {} (IEC 60757: {})	Culoare de conductor necunoscută {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	Culoare de conductor necunoscută {} (IEC 60757: {}; proiect: {})
 Unknown wire end: {} (from or to)	Capăt de conductor necunoscut: {} (from sau to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Utilizarea încăperii: o cheie din list_lighting_uses (office, corridor, living, …); gol: niciuna
 Use this scheme for the marking export	Utilizarea acestei scheme pentru exportul de marcare

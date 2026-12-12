@@ -322,6 +322,7 @@ Bend radius in drag chains	Promień gięcia w prowadnikach kablowych
 Bend radius tubes	Promień gięcia węży
 Bend radius wires	Promień gięcia przewodów
 Bends without an emergency luminaire within {} m: {}	Załamania bez oprawy awaryjnej w promieniu {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Obok kodów IEC 60757, np. LBU jasnoniebieski i DBU ciemnoniebieski; akceptowane wszędzie tam, gdzie kolor przewodu.
 Between section and page number	Między sekcją a numerem strony
 Blinds	Osłony przeciwsłoneczne
 Blinds as set	Osłony jak ustawiono
@@ -524,6 +525,7 @@ Collaboration	Współpraca
 Collect texts from the project	Zbierz teksty z projektu
 Collision classes	Klasy kolizji
 Colour / cross-section	Kolor / przekrój
+Colour codes of the project	Kody kolorów projektu
 Colour of the items without their own	Kolor elementów bez własnego koloru
 Colour the cable ducts by their fill level	Koloruj kanały kablowe według stopnia wypełnienia
 Colours	Kolory
@@ -777,6 +779,7 @@ Digits	Cyfry
 Dimension	Wymiar
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Trójnik kierunkowy: tam, gdzie spotykają się trzy przewody, wskazuje urządzenie, od którego wychodzą dwa przewody połączenia, i kolejność ich celów
 Directed crossing: connects the two wires crossing there; each end of its line is wired straight on first and across second	Skrzyżowanie kierunkowe: łączy dwa krzyżujące się tam przewody; każdy koniec jego linii jest łączony najpierw na wprost, a potem poprzecznie
+Direction in a chain	Kierunek w łańcuchu
 Direction of grid north, counter-clockwise seen from above from the rear of the plant (-z)	Kierunek północy siatki, przeciwnie do ruchu wskazówek zegara patrząc z góry od tyłu instalacji (-z)
 Direction of view	Kierunek patrzenia
 Direction the modules face, counter-clockwise seen from above (0: towards the front)	Kierunek, w którym zwrócone są moduły, przeciwnie do ruchu wskazówek zegara patrząc z góry (0: do przodu)
@@ -1076,6 +1079,7 @@ From a region that contains it	Z obszaru, który go zawiera
 From a template file…	Z pliku szablonu…
 From row to row; 0: free of shade in winter	Od rzędu do rzędu; 0: bez zacienienia zimą
 From the 3D routing	Z trasowania 3D
+From the arrow	Według strzałki
 From the function definition	Z definicji funkcji
 From the left end	Od lewego końca
 From the light the surfaces of the room reflect to the eyes	Ze światła, które powierzchnie pomieszczenia odbijają do oczu
@@ -1262,6 +1266,7 @@ Imported {} title blocks and {} report schemes	Zaimportowano tabliczki rysunkowe
 Imported {}. Not imported: {}	Zaimportowano {}. Nie zaimportowano: {}
 Importing {} from the parts server…	Importowanie {} z serwera artykułów…
 Import…	Importuj…
+In a chain an incoming point refers to the previous page, an outgoing one to the next. From the arrow: to the right or down is outgoing.	W łańcuchu punkt wchodzący odwołuje się do poprzedniej strony, a wychodzący do następnej. Według strzałki: w prawo lub w dół oznacza wychodzący.
 In development: not released yet	W przygotowaniu: jeszcze nie wydana
 In emergency operation	Podczas pracy awaryjnej
 In every section counting starts again after the section number (2.3.1).	W każdej sekcji liczenie zaczyna się od nowa po numerze sekcji (2.3.1).
@@ -1275,6 +1280,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	W projekcie
 In the structure of the current page	W strukturze bieżącej strony
 Include manually set numbers	Uwzględnij numery ustawione ręcznie
+Incoming point	Punkt wchodzący
 Increment	Przyrost
 Index	Indeks
 Indices	Indeksy
@@ -1611,6 +1617,7 @@ New building	Nowy budynek
 New cable	Nowy kabel
 New change request	Nowy wniosek o zmianę
 New chat	Nowy czat
+New colour code	Nowy kod koloru
 New cover sheet	Nowa strona tytułowa
 New devices get the letters of the scheme; the check compares the tags with it	Nowe urządzenia otrzymują litery systemu; kontrola porównuje z nim oznaczenia
 New document page…	Nowa strona dokumentu…
@@ -1892,6 +1899,7 @@ Otherwise from the plant layout, or next to the other line-ups	W przeciwnym razi
 Out since {} (pages locked)	Wydzielony od {} (strony zablokowane)
 Outer diameter (e.g. 8 mm) or DN	Średnica zewnętrzna (np. 8 mm) lub DN
 Outer walls	Ściany zewnętrzne
+Outgoing point	Punkt wychodzący
 Outlets	Gniazda
 Outlets, switches, heating	Gniazda, łączniki, ogrzewanie
 Outline	Obrys
@@ -3308,6 +3316,7 @@ e.g. CAB1, FIELD	np. CAB1, FIELD
 e.g. EFS	np. EFS
 e.g. HALL1, PLANT2	np. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	np. IEC 61355-1 (DCC)
+e.g. LBU	np. LBU
 e.g. Motors / Star-delta	np. Silniki / Gwiazda-trójkąt
 e.g. NAME=Pump; POWER={POWER}	np. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	np. PRD, UTIL
@@ -3319,6 +3328,7 @@ e.g. corp:Engineering	np. corp:Engineering
 e.g. customer, ERP, PLM	np. klient, ERP, PLM
 e.g. cutout too small, part missing	np. wycięcie za małe, brak artykułu
 e.g. de, fr, it	np. de, fr, it
+e.g. light blue	np. jasnoniebieski
 e.g. round(POWER_KW * 2, 1)	np. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	np. przewód za krótki, brak zacisku
 empty	pusta
@@ -3377,6 +3387,7 @@ the project data (page list, devices, settings)	dane projektu (lista stron, urz�
 then	to
 unknown	nieznana
 unsaved	niezapisany
+used {} times	użyty {} razy
 value set…	zestaw wartości…
 vertical	pionowo
 with bus cables	z kablami magistrali

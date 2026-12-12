@@ -894,6 +894,7 @@ Width and height must be greater than 0	Lățimea și înălțimea trebuie să f
 Width in mm	Lățime în mm
 Window	Fereastră
 Wire	Conductor
+Wire colour code {} is used {} times (wires, potentials, wire default)	Codul de culoare a conductorului {} este folosit de {} ori (conductoare, potențiale, implicit)
 Wire colours	Culori de conductor
 Wire number	Număr de conductor
 Wire numbering	Numerotare conductoare

@@ -939,6 +939,7 @@ Intermediate switch, manually operated	Перекрёстный переключ
 Internal	Внутренний
 Internal target	Внутренняя цель
 International foot	Международный фут
+Interruption direction	Направление разрыва
 Interruption point '{}' has no counterpart	У точки разрыва '{}' нет ответной точки
 Invalid bend {}	Недопустимый гиб {}
 Invalid configuration: {}	Недопустимая конфигурация: {}
@@ -1282,6 +1283,7 @@ Not a valid JSON file: {}	Недопустимый файл JSON: {}
 Not a valid KiCad file (line {})	Недопустимый файл KiCad (строка {})
 Not a valid project file: {}	Недопустимый файл проекта: {}
 Not a valid property library: {}	Недопустимая библиотека свойств: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Не код цвета провода: {} (от одной до шести букв, например LBU)
 Not actuated	Не задействовано
 Not an Excel workbook (.xlsx)	Не книга Excel (.xlsx)
 Not connected	Не подключён
@@ -2582,6 +2584,7 @@ yellow	жёлтый
 {} is a built-in property	{} – встроенное свойство
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
+{} is a colour code of IEC 60757	{} — код цвета по IEC 60757
 {} is a name the file system keeps for a device	{} — имя, которое файловая система резервирует для устройства
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} — настройка этого компьютера: задайте её в Настройки › При запуске или с помощью set_setting_level
 {} is above the last step	{} выше последней ступени
