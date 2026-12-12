@@ -586,7 +586,7 @@ impl ProjectFolder {
     /// place, a download over it): its files are remembered as [`ProjectFolder::load`]
     /// remembers them, the open cache is not written (the save writes it).
     pub fn load_to_save(&self) -> Result<Loaded, String> {
-        let ((loaded, seen), _) = self.read_cached(false)?;
+        let ((loaded, seen), _) = self.read_cached(false, &|| false)?;
         remember(self.key(), seen);
         Ok(loaded)
     }
@@ -594,7 +594,7 @@ impl ProjectFolder {
     /// [`ProjectFolder::load`] (`write`) or [`ProjectFolder::peek`], and where the project
     /// came from.
     pub(crate) fn open_project(&self, write: bool) -> Result<(Loaded, Opened), String> {
-        let ((loaded, seen), opened) = self.read_cached(write)?;
+        let ((loaded, seen), opened) = self.read_cached(write, &|| false)?;
         if write {
             remember(self.key(), seen);
         }
@@ -608,7 +608,9 @@ impl ProjectFolder {
     }
 
     /// The project from the open cache, or from the files; `write`: a miss writes the cache.
-    fn read_cached(&self, write: bool) -> Result<((Loaded, Seen), Opened), String> {
+    /// `stop`: the read is part of a write of the cache that is to stop (a refresh,
+    /// [`ProjectFolder::refresh_cache`]).
+    fn read_cached(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let Some(ctx) = self.cache.context() else { return Ok((self.read(None)?.0, Opened::Files)) };
         // A folder of an older layout has no cache: its open writes nothing, the first save
@@ -634,9 +636,10 @@ impl ProjectFolder {
             Some((taken, listed)) => (Some((taken, false)), Some(listed)),
             None => (cache::clock(fs, dir), None),
         };
-        // `.cache/` made for this open goes again when the open writes no cache.
+        // `.cache/` made for this open goes again when the open writes no cache; a read that
+        // stopped leaves it to the newer write, which may have begun in it.
         let unmake = || {
-            if clock.is_some_and(|(_, made)| made) {
+            if clock.is_some_and(|(_, made)| made) && !stop() {
                 cache::unmake(fs, dir);
             }
         };
@@ -869,7 +872,7 @@ impl ProjectFolder {
             if stop() {
                 return Err(cache::STOPPED.into());
             }
-            let read = folder.read_cached(true);
+            let read = folder.read_cached(true, stop);
             if stop() {
                 return Err(cache::STOPPED.into());
             }

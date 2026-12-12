@@ -7,6 +7,7 @@ use openecraft_i18n::tr_const;
 use openecraft_parts::PartsDb;
 use std::collections::HashMap;
 use std::sync::{Arc, atomic::{AtomicBool, AtomicUsize, Ordering}};
+use std::path::PathBuf;
 use std::time::Duration;
 
 pub const STEPS: [&str; 5] = [
@@ -22,9 +23,11 @@ pub struct Shutdown {
     step: Arc<AtomicUsize>,
     pub prepared: Option<Prepared>,
     pub error: Option<String>,
+    /// The project folders whose open cache the close writes, the one in front first.
+    pub cache_folders: Vec<PathBuf>,
 }
 
-/// The longest the close waits for the last write of the open cache: it is best effort, and
+/// The longest the close waits for the last writes of the open cache: it is best effort, and
 /// a folder on a share that is slow or stopped answering must not keep the window open. A
 /// write not over by then is stopped and the cache before stays; the next open reads the
 /// files changed since.
@@ -34,18 +37,27 @@ const CACHE_WAIT: Duration = Duration::from_secs(3);
 type CacheWrite = Box<dyn FnOnce(&dyn Fn() -> bool) + Send>;
 
 impl Shutdown {
-    pub fn start(autosave: &mut Autosave, session: &Session, parts: &PartsDb, macros: &MacroLibrary, ctx: &egui::Context) -> Self {
-        // The open cache of a project folder as its last commit left it (`Session::closing_cache_write`).
-        let cache = session.closing_cache_write().map(|write| -> CacheWrite {
-            Box::new(move |stop| {
-                let _ = write.run(stop);
+    /// `session`: the project in front; `others`: those of the other project windows, whose
+    /// open caches are written too.
+    pub fn start(autosave: &mut Autosave, session: &Session, others: &[&Session], parts: &PartsDb, macros: &MacroLibrary, ctx: &egui::Context) -> Self {
+        // The open caches of the project folders as their last commits left them (`Session::closing_cache_write`).
+        let caches = std::iter::once(session)
+            .chain(others.iter().copied())
+            .filter_map(Session::closing_cache_write)
+            .map(|write| -> (PathBuf, CacheWrite) {
+                let folder = write.folder().to_path_buf();
+                (folder, Box::new(move |stop| {
+                    let _ = write.run(stop);
+                }))
             })
-        });
-        Self::start_with(autosave, session, parts, macros, ctx, cache, CACHE_WAIT)
+            .collect();
+        Self::start_with(autosave, session, parts, macros, ctx, caches, CACHE_WAIT)
     }
 
-    /// [`Shutdown::start`] with the last write of the cache `cache`, waited for at most `wait`.
-    fn start_with(autosave: &mut Autosave, session: &Session, parts: &PartsDb, macros: &MacroLibrary, ctx: &egui::Context, cache: Option<CacheWrite>, wait: Duration) -> Self {
+    /// [`Shutdown::start`] with the last writes of the cache `caches` (their folders and
+    /// writes), waited for at most `wait` together.
+    fn start_with(autosave: &mut Autosave, session: &Session, parts: &PartsDb, macros: &MacroLibrary, ctx: &egui::Context, caches: Vec<(PathBuf, CacheWrite)>, wait: Duration) -> Self {
+        let cache_folders = caches.iter().map(|(folder, _)| folder.clone()).collect();
         let step = Arc::new(AtomicUsize::new(0));
         let progress = step.clone();
         // A stored copy this version could not read stays (`Autosave::keeps_stored`).
@@ -78,13 +90,20 @@ impl Shutdown {
             progress.store(3, Ordering::Relaxed);
             prepared.set_string("macros", macros.to_json());
             progress.store(4, Ordering::Relaxed);
-            // The last write of the cache, waited for a moment only.
-            if let Some(cache) = cache {
-                finish_within(cache, wait);
+            // The last writes of the cache, one folder after the other, waited for a moment only.
+            if !caches.is_empty() {
+                finish_within(
+                    Box::new(move |stop| {
+                        for (_, write) in caches {
+                            write(stop);
+                        }
+                    }),
+                    wait,
+                );
             }
             prepared
         });
-        Self { job, step, prepared: None, error: None }
+        Self { job, step, prepared: None, error: None, cache_folders }
     }
 
     pub fn step(&self) -> usize {

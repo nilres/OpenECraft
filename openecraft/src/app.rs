@@ -1155,9 +1155,13 @@ impl App {
             self.projects.focus(&self.shell.windows, None);
             self.activate(crate::projects::MAIN);
         }
-        let dirty = self.session.dirty() || (matches!(r, Replace::Close { .. }) && self.parked.iter().any(|p| p.session.dirty()));
+        let close = matches!(r, Replace::Close { .. });
+        let dirty = self.session.dirty() || (close && self.parked.iter().any(|p| p.session.dirty()));
         if let Some(r) = self.discard.request(dirty, r) {
             self.perform(ctx, r);
+        } else if close {
+            // The question is drawn in place of the window of a read, which may never end.
+            self.stop_reading(ctx);
         }
     }
 
@@ -1191,7 +1195,9 @@ impl App {
                 if self.shutdown.is_none() {
                     // Unsaved changes here were discarded in the dialog.
                     self.shell.discarded = self.session.dirty();
-                    self.shutdown = Some(crate::shutdown::Shutdown::start(&mut self.autosave, &self.session, &self.parts_db, &self.macro_lib, ctx));
+                    // The open caches of the projects of the other windows are written too.
+                    let others: Vec<&crate::session::Session> = self.parked.iter().map(|p| &p.session).collect();
+                    self.shutdown = Some(crate::shutdown::Shutdown::start(&mut self.autosave, &self.session, &others, &self.parts_db, &self.macro_lib, ctx));
                 }
             }
         }
@@ -1234,6 +1240,7 @@ impl App {
             self.remote.close();
             // Another project must not be checked in as a version of the vault's file.
             self.vault.origin = None;
+            self.forget_reopen();
         }
         if let Some(path) = &file_name {
             self.remember_recent(path);

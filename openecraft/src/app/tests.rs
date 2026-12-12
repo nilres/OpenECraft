@@ -834,3 +834,65 @@ fn building_an_app_leaves_the_writes_of_the_open_cache_where_they_were() {
     let _ = demo_app();
     assert!(!openecraft_core::store::cache::writes_in_background());
 }
+
+/// A project folder of `tag` of the demo project named `name`, and its manifest.
+fn demo_folder(tag: &str, name: &str) -> (std::path::PathBuf, String) {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-{tag}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = name.into();
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+    (dir, manifest.display().to_string())
+}
+
+#[test]
+fn a_project_chosen_while_the_last_folder_is_read_at_the_start_stays() {
+    let (dir, manifest) = demo_folder("reopen-replaced", "Last session");
+    // Settings › On startup shows File › Start: the folder read meanwhile is not opened.
+    let (mut app, ctx) = demo_app();
+    app.session.file_name = Some(manifest.clone());
+    app.reopen_folder(&ctx, manifest.clone(), false);
+    app.close_project();
+    app.finish_reading(&ctx);
+    assert!(app.closed);
+    assert_eq!(app.session.file_name, None);
+    assert_ne!(app.session.prj.info.name, "Last session");
+    // The project of a share link opened at the start.
+    let (mut app, ctx) = demo_app();
+    app.session.file_name = Some(manifest.clone());
+    app.reopen_folder(&ctx, manifest.clone(), false);
+    let mut linked = Project::new_with_id();
+    linked.info.name = "Linked".into();
+    let mut app = app.open_shared(&ctx, Some(&openecraft_core::share::code(&linked)));
+    app.finish_reading(&ctx);
+    assert_eq!(app.session.prj.info.name, "Linked");
+    assert_eq!(app.session.file_name, None);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn closing_with_unsaved_changes_while_a_folder_is_read_asks_at_once() {
+    let (dir, manifest) = demo_folder("reading-close", "Being read");
+    for unsaved in [false, true] {
+        let (mut app, ctx) = demo_app();
+        app.session.prj.legacy_mut().info.company = "Unsaved".into();
+        app.session.commit(true);
+        if unsaved {
+            // The folder of the last session, read again under its unsaved changes.
+            app.session.file_name = Some(manifest.clone());
+            app.reopen_folder(&ctx, manifest.clone(), true);
+        } else {
+            app.read_folder(&ctx, manifest.clone(), files::AfterReading::Loaded { handle: None, bytes: Vec::new(), new_window: false, target: None });
+        }
+        app.request_replace(&ctx, Replace::Close { restart: false });
+        assert!(matches!(app.discard.pending(), Some(Replace::Close { .. })));
+        // The question is drawn in place of the window of the read, which may never end.
+        assert!(app.reading.is_none(), "the read is no longer waited for");
+        assert_eq!(app.session.prj.info.company, "Unsaved");
+        if unsaved {
+            assert_eq!(app.session.file_name, None, "Save asks for a new place");
+        }
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}

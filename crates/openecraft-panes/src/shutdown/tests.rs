@@ -39,7 +39,7 @@ fn closing_waits_off_thread_and_restores_the_final_snapshot() {
     parts.parts.push(openecraft_parts::Part { number: "final part".into(), ..Default::default() });
     let mut macros = MacroLibrary::default();
     macros.macros.push(openecraft_core::macros::Macro { name: "final macro".into(), ..Default::default() });
-    let mut closing = Shutdown::start(&mut autosave, &session, &parts, &macros, &ctx);
+    let mut closing = Shutdown::start(&mut autosave, &session, &[], &parts, &macros, &ctx);
     assert!(!closing.poll(), "the UI can poll while the old write is blocked");
     assert_eq!(closing.step(), 0);
     release.send(()).unwrap();
@@ -59,7 +59,7 @@ fn closing_waits_off_thread_and_restores_the_final_snapshot() {
 fn failed_store_keeps_the_recovery_fallback_and_macros() {
     let (mut autosave, session, _, ctx) = setup("fallback");
     autosave.use_store_for_test(Store::at("\0invalid-store"));
-    let mut closing = Shutdown::start(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx);
+    let mut closing = Shutdown::start(&mut autosave, &session, &[], &PartsDb::default(), &MacroLibrary::default(), &ctx);
     wait(&mut closing);
     let mut final_storage = Prepared::default();
     closing.prepared.as_ref().unwrap().apply(&mut final_storage);
@@ -81,7 +81,7 @@ fn the_close_waits_for_the_last_cache_write_a_moment_only_and_stops_it() {
         stopped.send(()).unwrap();
     });
     let started = std::time::Instant::now();
-    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, Some(cache), std::time::Duration::from_millis(50));
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, vec![(std::path::PathBuf::new(), cache)], std::time::Duration::from_millis(50));
     wait(&mut closing);
     assert!(started.elapsed() < std::time::Duration::from_secs(5), "the close waited for the cache");
     asked.recv_timeout(std::time::Duration::from_secs(5)).expect("the write is asked to stop");
@@ -89,7 +89,44 @@ fn the_close_waits_for_the_last_cache_write_a_moment_only_and_stops_it() {
     let (mut autosave, session, _, ctx) = setup("cache-done");
     let (wrote, written) = mpsc::channel();
     let cache: CacheWrite = Box::new(move |_| wrote.send(()).unwrap());
-    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, Some(cache), std::time::Duration::from_secs(30));
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, vec![(std::path::PathBuf::new(), cache)], std::time::Duration::from_secs(30));
     wait(&mut closing);
     assert!(written.try_recv().is_ok(), "the close ends after the write");
+}
+
+/// A session of a new project folder `tag` whose last commit is not in its open cache yet.
+fn committed_folder(tag: &str) -> (std::path::PathBuf, Session) {
+    use openecraft_core::store::{cache, layout, ProjectFolderStore, ProjectStore as _};
+    let dir = std::env::temp_dir().join(format!("openecraft-shutdown-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolderStore::create(&manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let session = layout::with_open_cache(cache::Context::new(b"the closing user", "closing build"), || {
+        let loaded = ProjectFolderStore::open(&manifest).unwrap().load().unwrap();
+        let mut session = Session::new(Project::default(), None);
+        session.replace(loaded.project, Some(manifest.display().to_string()), None);
+        session.cache_writer = Some(cache::Writer::held());
+        for edit in [" (first)", " (second)"] {
+            let page = session.page;
+            session.prj.legacy_mut().pages[page].name.push_str(edit);
+            session.commit(true);
+        }
+        assert!(session.closing_cache_write().is_some(), "the second commit is due");
+        session
+    });
+    (dir, session)
+}
+
+#[test]
+fn the_close_writes_the_open_caches_of_every_project_window() {
+    let (mut autosave, _, _, ctx) = setup("caches");
+    let (main_dir, main) = committed_folder("cache-main");
+    let (other_dir, other) = committed_folder("cache-other");
+    // The writes are made for the user of the test, as the commits were.
+    let context = openecraft_core::store::cache::Context::new(b"the closing user", "closing build");
+    let mut closing = openecraft_core::store::layout::with_open_cache(context, || Shutdown::start(&mut autosave, &main, &[&other], &PartsDb::default(), &MacroLibrary::default(), &ctx));
+    wait(&mut closing);
+    assert_eq!(closing.cache_folders, [main_dir.join("plant"), other_dir.join("plant")]);
+    let _ = std::fs::remove_dir_all(&main_dir);
+    let _ = std::fs::remove_dir_all(&other_dir);
 }

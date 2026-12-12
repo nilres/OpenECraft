@@ -1132,6 +1132,26 @@ impl App {
         }
     }
 
+    /// Another project replaced the main one: the folder of the last session still being
+    /// read again ([`App::reopen_folder`]) is not opened over it, so that the later choice
+    /// of the start (File › Start, the project server, a share link) wins.
+    pub(super) fn forget_reopen(&mut self) {
+        if self.reading.as_ref().is_some_and(|r| matches!(r.then, AfterReading::Reopened { .. })) {
+            self.reading = None;
+        }
+    }
+
+    /// Stops waiting for the project folder being read (the window is to close and asks
+    /// first, which a read on a share that stopped answering would hold up for ever): its
+    /// result is not taken. The folder of the last session is let go of as one that could
+    /// not be read, so that Save asks for a new place.
+    pub(super) fn stop_reading(&mut self, ctx: &egui::Context) {
+        let Some(Reading { name, then, .. }) = self.reading.take() else { return };
+        if let AfterReading::Reopened { unsaved } = then {
+            self.reopened_folder(ctx, name, unsaved, Err(tr("The read was stopped to close the window.").to_string()));
+        }
+    }
+
     /// Waits for the project folder being read and goes on with it (tests).
     #[cfg(test)]
     pub(super) fn finish_reading(&mut self, ctx: &egui::Context) {

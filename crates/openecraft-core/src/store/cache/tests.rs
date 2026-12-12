@@ -1472,3 +1472,26 @@ fn an_open_write_stopped_by_a_save_leaves_the_cache_folder_to_the_save() {
     assert_eq!(opened, Opened::Cache);
     assert!(cached.project.pages[0].name.ends_with(" (saved)"));
 }
+
+#[test]
+fn a_refresh_stopped_by_a_newer_write_leaves_the_cache_folder_it_made() {
+    let hooked = Arc::new(Hooked::default());
+    let fs: Fs = hooked.clone();
+    let writer = Writer::held();
+    let folder = written_by(&folder_at(&fs, MANIFEST, &demo_project()), &writer);
+    let read = folder.load().unwrap().project;
+    run_held(&writer);
+    // No cache yet, and a page file the refresh cannot read: it makes `.cache/` and writes nothing.
+    for entry in fs.list(&dir().join(DIR)).unwrap() {
+        fs.remove_file(&entry.path).unwrap();
+    }
+    fs.remove_dir(&dir().join(DIR)).unwrap();
+    let page = sections::page_section(read.pages[0].id);
+    fs.write(&dir().join(&page), b"{ not a page").unwrap();
+    let refresh = folder.refresh_cache().unwrap();
+    // While it reads, a save hands out the newest write, which begins in the `.cache/` there.
+    let newer = folder.clone();
+    hooked.on(move |path| path.ends_with(&page), move || drop(newer.refresh_cache()));
+    assert!(refresh.run(&|| false).is_err());
+    assert!(fs.is_dir(&dir().join(DIR)), "the stopped refresh left `.cache/` to the newer write");
+}

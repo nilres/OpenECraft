@@ -3026,3 +3026,80 @@ fn a_commit_hands_its_cache_write_to_the_writer_and_never_writes_it_itself() {
     });
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_save_as_to_another_folder_within_the_minute_hands_over_the_write_of_the_folder_before() {
+    use openecraft_core::store::cache::{Context, Writer};
+    let (dir, manifest) = project_folder("open-cache-save-as");
+    let (other_dir, other) = project_folder("open-cache-save-as-to");
+    layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+        let mut s = open_folder(&manifest);
+        let writer = Writer::held();
+        s.cache_writer = Some(writer.clone());
+        let page = s.page;
+        s.prj.legacy_mut().pages[page].name.push_str(" (first)");
+        s.commit(true);
+        assert_eq!(writer.take_held().len(), 1);
+        s.prj.legacy_mut().pages[page].name.push_str(" (second)");
+        s.commit(true);
+        assert!(writer.take_held().is_empty(), "within the minute");
+        // File › Save as: the project goes on in the other folder.
+        s.file_name = Some(other.display().to_string());
+        s.attach_store();
+        let held = writer.take_held();
+        assert_eq!(held.len(), 1, "the commit of the folder before still reaches its cache");
+        assert_eq!(held[0].folder(), manifest.parent().unwrap());
+        // The same folder attached again has no write of the folder before to hand over.
+        s.prj.legacy_mut().pages[page].name.push_str(" (third)");
+        s.commit(true);
+        writer.take_held();
+        s.prj.legacy_mut().pages[page].name.push_str(" (fourth)");
+        s.commit(true);
+        s.attach_store();
+        assert!(writer.take_held().is_empty());
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&other_dir);
+}
+
+#[test]
+fn a_clock_set_back_does_not_hold_back_the_writes_of_the_open_cache() {
+    use openecraft_core::store::cache::{Context, Writer};
+    let (dir, manifest) = project_folder("open-cache-clock");
+    layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+        let mut s = open_folder(&manifest);
+        let writer = Writer::held();
+        s.cache_writer = Some(writer.clone());
+        let page = s.page;
+        s.prj.legacy_mut().pages[page].name.push_str(" (first)");
+        s.commit(true);
+        assert_eq!(writer.take_held().len(), 1);
+        // The clock was set back an hour after the write.
+        s.cache_written = s.cache_written.map(|at| at + 3_600_000);
+        s.prj.legacy_mut().pages[page].name.push_str(" (second)");
+        s.commit(true);
+        assert_eq!(writer.take_held().len(), 1, "a time before the last write is not within the minute");
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_project_closed_hands_over_the_write_its_commits_left_due() {
+    use openecraft_core::store::cache::{Context, Writer};
+    let (dir, manifest) = project_folder("open-cache-closed");
+    layout::with_open_cache(Context::new(b"the session's user", "session build"), || {
+        let mut s = open_folder(&manifest);
+        let writer = Writer::held();
+        s.cache_writer = Some(writer.clone());
+        let page = s.page;
+        for edit in [" (first)", " (second)"] {
+            s.prj.legacy_mut().pages[page].name.push_str(edit);
+            s.commit(true);
+        }
+        assert_eq!(writer.take_held().len(), 1);
+        s.close_cache();
+        assert_eq!(writer.take_held().len(), 1, "the window of the project closed");
+        assert!(s.closing_cache_write().is_none(), "handed over once");
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}

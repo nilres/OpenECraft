@@ -782,8 +782,9 @@ and converting its files:
   was handed out (the newest number per folder), removing its temporary file: the cache before stays valid, and only
   the newest write renames. A commit of the editor writes only the files that changed, so the project in memory
   is not what the cache takes: after the commits, at most once a minute, when another project replaces the one of
-  the folder, and at the close (a step of the closing window, which waits for it at most three seconds and then
-  asks it to stop), the editor hands over `ProjectFolder::refresh_cache`, which reads the files changed since the
+  the folder or Save as takes it to another folder, when the window of its project closes, and at the close for the
+  project of every window (a step of the closing window, which waits for them at most three seconds and then
+  asks them to stop), the editor hands over `ProjectFolder::refresh_cache`, which reads the files changed since the
   cache into their sections as an open does and writes the cache anew; an edit not committed is never in it. The
   write of that read runs inside the refresh, under its number and with its cancellation, so a save handed out
   while the refresh reads still wins; a write that stopped leaves `.cache/` it made to the newer one. The editor
