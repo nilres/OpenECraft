@@ -584,7 +584,9 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
             let name = if p.potential.is_empty() { net.name.clone() } else { p.potential.clone() };
             v.push(openecraft_core::issue!(Severity::Error, at, "Wire colour GNYE is reserved for protective conductors ({})", name));
         }
-        let Some(def) = prj.potential(&p.potential) else { continue };
+        // Behind the poles of a device (a branch after its circuit breaker) a value of its
+        // own is chosen for the branch, not a deviation from the potential.
+        let Some(def) = prj.potential(&p.potential).filter(|_| !p.passed) else { continue };
         if p.color_source == Source::Manual && !def.color.is_empty() && color != normalize_color(&def.color) {
             v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire colour {} differs from the potential definition ({})", def.name, p.color, def.color));
         }

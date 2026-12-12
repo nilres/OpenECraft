@@ -10,8 +10,15 @@ IEC 60204-1 (Maschinen, neue Projekte) und IEC 60445 (Phasenfarben). Leitungen o
 eigene Farbe / eigenen Querschnitt übernehmen sie von einer mit ihnen verbundenen
 Leitung (oder über eine Unterbrechungsstelle fortgesetzten), sonst vom Potenzial ihrer
 Verbindung (auch hinter Klemmen), sonst aus der Projektvorgabe für Verbindungen ohne
-definiertes Potenzial; Kabeladern behalten die Werte des Kabels. Die
-Leitungseigenschaften zeigen den automatischen Wert und woher er kommt; die
+definiertes Potenzial; Kabeladern behalten die Werte des Kabels.
+Eine Verbindung ohne eigenes Potenzial übernimmt das vor den Polen eines Geräts (nie einen Schutzleiter), dessen
+Funktionsdefinition es weiterführt (*Potenzial wird durch die Pole weitergeführt*:
+standardmäßig Leitungsschutzschalter, Sicherungen, Fehlerstromschutzschalter,
+Motorschutzschalter, Überlastrelais, Hauptschalter und Hauptkontakte, ein Zähler über die
+Anschlusspaare, durch die der Strom fließt), sodass die Leitung hinter einem
+Leitungsschutzschalter weiterhin L1 ist; dort von Hand gesetzte Werte gehören dem Abzweig
+und werden nicht als Abweichung gemeldet.
+Die Leitungseigenschaften zeigen den automatischen Wert und woher er kommt; die
 Leitungslisten, die Schaltschrankverdrahtung, die Kanalfüllung, die Aderendhülsen, die
 Kabelbäume und die Beschriftung verwenden ihn. Die Prüfung meldet GNYE außerhalb von
 Schutzleitern und PE in anderen Farben, manuelle Werte, die von der Definition abweichen,

@@ -1,7 +1,9 @@
 //! Potential definitions: kind, voltage, wire colour and cross-section of a named
 //! potential (L1, N, PE, +24V …). Wires without their own colour / cross-section
 //! take them from the wires drawn joined to them, else from the potential of their
-//! net, otherwise from the project default.
+//! net, otherwise from the project default. A net without a potential of its own takes
+//! the one before the poles of a device that passes it on ([`potential_partner`]: the
+//! wire after a circuit breaker is still L1).
 
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
@@ -55,12 +57,13 @@ pub fn color_parts(code: &str) -> Vec<[u8; 3]> {
 /// Wire colour code per wire id, for drawing wires in their colour.
 pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist) -> HashMap<u64, String> {
     let mut v = HashMap::new();
+    let mut passed = HashMap::new();
     for net in open.nets.iter().filter(|n| !n.wires.is_empty()) {
         let all = crate::wirenum::wires_of(prj, net);
         let runs = if all.iter().any(|w| !w.color.is_empty()) { runs(prj, net) } else { vec![net.clone()] };
         for run in &runs {
             let wires = crate::wirenum::wires_of(prj, run);
-            let base = connection_props(prj, nl, run, &wires);
+            let base = connection_props(prj, nl, run, &wires, &mut passed);
             for w in wires {
                 let color = own_props(prj, w, base.clone()).color;
                 if !color.is_empty() {
@@ -96,6 +99,9 @@ pub struct WireProps {
     pub cross_section_source: Source,
     /// Potential of the connection (from the netlist with bridged terminals).
     pub potential: String,
+    /// The potential is the one before the poles of a device that passes it on
+    /// ([`potential_partner`]), not one of the connection itself.
+    pub passed: bool,
 }
 
 impl WireProps {
@@ -111,9 +117,89 @@ impl WireProps {
     }
 }
 
-/// Name of the potential of a connection (`open` net) in the bridged netlist.
-pub fn potential_of(nl: &Netlist, net: &Net) -> String {
-    net.wires.iter().find_map(|(_, id)| nl.net_of_wire(*id)).filter(|n| n.named).map(|n| n.name.clone()).unwrap_or_default()
+/// Name of the potential of a connection (`open` net) in the bridged netlist: its own,
+/// else the one passed on to it through the poles of devices ([`passed_potential`]).
+pub fn potential_of(prj: &Project, nl: &Netlist, net: &Net) -> String {
+    potential_and_passed(prj, nl, net, &mut HashMap::new()).0
+}
+
+/// [`potential_of`] and whether the potential is passed on; `memo` keeps the passed
+/// potential of each bridged net looked up.
+fn potential_and_passed(prj: &Project, nl: &Netlist, net: &Net, memo: &mut HashMap<usize, Option<String>>) -> (String, bool) {
+    let Some(i) = net.wires.iter().find_map(|(_, id)| nl.wire_net.get(id).copied()) else { return Default::default() };
+    if nl.nets[i].named {
+        return (nl.nets[i].name.clone(), false);
+    }
+    match memo.entry(i).or_insert_with(|| passed_potential(prj, nl, i)) {
+        Some(name) => (name.clone(), true),
+        None => Default::default(),
+    }
+}
+
+/// The potential net `start` of the bridged netlist takes through the poles of devices
+/// that pass it on ([`potential_partner`]), when it has none of its own: the nearest one
+/// across poles, through other nets without a potential; none where two different
+/// potentials are equally near. A protective conductor is never passed on: the N after
+/// the pole of a residual current device fed from a PEN is no PEN.
+pub fn passed_potential(prj: &Project, nl: &Netlist, start: usize) -> Option<String> {
+    let mut seen = HashSet::from([start]);
+    let mut level = vec![start];
+    while !level.is_empty() {
+        let mut next = Vec::new();
+        for &n in &level {
+            for p in &nl.nets[n].pins {
+                let s = &prj.pages[p.page].symbols[p.sym];
+                let Some(other) = potential_partner(prj, s, p.pin) else { continue };
+                if let Some(&m) = nl.pin_net.get(&(s.id, other)) {
+                    if seen.insert(m) {
+                        next.push(m);
+                    }
+                }
+            }
+        }
+        let mut names: Vec<&str> = next.iter().map(|&m| &nl.nets[m]).filter(|n| n.named && !is_protective(prj, &n.name)).map(|n| n.name.as_str()).collect();
+        names.sort_unstable();
+        names.dedup();
+        match names[..] {
+            [] => {}
+            [name] => return Some(name.to_string()),
+            _ => return None,
+        }
+        level = next;
+    }
+    None
+}
+
+/// The connection point on the other side of the pole of `pin` that the potential continues
+/// through: on a device whose function definition passes it on
+/// ([`crate::functions::FunctionDef::passes_potential`]), the pair the current passes through
+/// of a meter or generic function ([`crate::functions::declared_partner`]), the other end of the
+/// primary of a current transformer, else the other side of a main pole by its designation
+/// ([`pole_partner`]).
+pub fn potential_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    let pole = crate::functions::primary_partner(s, pin).or_else(|| pole_partner(s, pin));
+    // Most connection points are no poles: the definition is looked up only for the others.
+    if pole.is_none() && s.function_def.is_empty() {
+        return None;
+    }
+    let d = crate::functions::of_symbol(prj, s).filter(|d| d.passes_potential())?;
+    if crate::functions::passes_through(d.kind) {
+        return crate::functions::declared_partner(prj, s, pin);
+    }
+    pole
+}
+
+/// The other side of a main pole by its designation: 1 ↔ 2, 3 ↔ 4 … (one digit: two digits
+/// number auxiliary contacts, 13 ↔ 14), N ↔ N'.
+fn pole_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
+    let d = s.pins.get(pin)?.trim();
+    let other = match d.parse::<u32>() {
+        Ok(n @ 1..=9) => (if n % 2 == 1 { n + 1 } else { n - 1 }).to_string(),
+        Ok(_) => return None,
+        Err(_) if d.is_empty() || d == "'" => return None,
+        Err(_) => d.strip_suffix('\'').map_or_else(|| format!("{d}'"), String::from),
+    };
+    (0..s.pins.len()).find(|&j| j != pin && s.pins[j].trim() == other)
 }
 
 /// Colour and cross-section of a connection: set on one of its wires, else from the
@@ -123,9 +209,10 @@ pub fn potential_of(nl: &Netlist, net: &Net) -> String {
 pub fn props_of(prj: &Project, nl: &Netlist, net: &Net) -> WireProps {
     let wires = crate::wirenum::wires_of(prj, net);
     if wires.iter().any(|w| !w.cable.is_empty()) {
-        return manual_props(potential_of(nl, net), wires.iter());
+        let (potential, passed) = potential_and_passed(prj, nl, net, &mut HashMap::new());
+        return WireProps { passed, ..manual_props(potential, wires.iter()) };
     }
-    connection_props(prj, nl, net, &wires)
+    connection_props(prj, nl, net, &wires, &mut HashMap::new())
 }
 
 /// The values set on the first of `wires` that has one.
@@ -144,9 +231,9 @@ fn manual_props<'a>(potential: String, wires: impl Iterator<Item = &'a &'a Wire>
 
 /// The values of a connection without its cable cores: those set on a wire that is
 /// no core, else from the potential, else the project default.
-fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire]) -> WireProps {
-    let potential = potential_of(nl, net);
-    let mut props = manual_props(potential.clone(), wires.iter().filter(|w| w.cable.is_empty()));
+fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire], passed: &mut HashMap<usize, Option<String>>) -> WireProps {
+    let (potential, passed) = potential_and_passed(prj, nl, net, passed);
+    let mut props = WireProps { passed, ..manual_props(potential.clone(), wires.iter().filter(|w| w.cable.is_empty())) };
     let def = prj.potential(&potential);
     if props.color.is_empty() {
         if let Some(d) = def.filter(|d| !d.color.is_empty()) {
@@ -220,7 +307,7 @@ pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> 
     let run = set.then(|| runs(prj, net).into_iter().find(|r| r.wires.iter().any(|(_, id)| *id == wire))).flatten();
     let run = run.as_ref().unwrap_or(net);
     let wires = crate::wirenum::wires_of(prj, run);
-    let props = connection_props(prj, nl, run, &wires);
+    let props = connection_props(prj, nl, run, &wires, &mut HashMap::new());
     match wires.iter().find(|w| w.id == wire) {
         Some(w) => own_props(prj, w, props),
         None => props,
