@@ -691,3 +691,8 @@ fn panes_are_read_from_describe_and_answered_by_pane() {
     let t = (pane.run)(&prj).unwrap();
     assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
 }
+
+#[test]
+fn hosts_advertise_cross_section_wire_labels() {
+    assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
+}
