@@ -31,7 +31,7 @@ fn one_step(session: &mut Session, step: Step) {
 }
 
 fn classes_of_wires(session: &Session) -> Vec<String> {
-    session.prj.pages[0].wires.iter().map(|w| w.class.clone()).collect()
+    session.prj.pages.iter().flat_map(|pg| &pg.wires).map(|w| w.class.clone()).collect()
 }
 
 #[test]
