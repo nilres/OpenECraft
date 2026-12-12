@@ -164,7 +164,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	İstasyonların iki portunu bir ağ kablosuyla bağlar; bu portlardaki mevcut bağlantılar değiştirilir
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Bir kütüphane öğesini, projenin şu an çözdüğü haliyle veya başka bir standarttan, General dışındaki bir standarda kopyalar
 Copies function texts between the single-line diagram and the schematic where one side is empty	Bir tarafın boş olduğu yerlerde fonksiyon metinlerini tek hat şeması ile şema arasında kopyalar
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Öğeleri sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Öğeleri cihazlarının verileriyle (parçalar, kablolar, klemens blokları, PLC kartları) birlikte sabit aralıkla birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Öğeleri üzerlerine monte edilmiş öğelerle birlikte bir yüzeyde x / y konumuna, başka bir panoya da kopyalar; cihazlar atlanır (bir cihaz yalnızca bir kez yerleştirilir)
 Copper bar cutting list	Bakır bara kesim listesi
 Core designation	Damar tanımı

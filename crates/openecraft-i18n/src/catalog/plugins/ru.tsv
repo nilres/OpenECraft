@@ -164,7 +164,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Соединяет два порта станций сетевым кабелем; существующие соединения на этих портах заменяются
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом; устройства получают новые обозначения, клеммы – новые номера
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом вместе с данными их устройств (изделия, кабели, клеммники, платы ПЛК); устройства получают новые обозначения, клеммы – новые номера
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копирует элементы вместе с установленными на них элементами в x / y на поверхности, также другого корпуса; устройства пропускаются (устройство размещается только один раз)
 Copper bar cutting list	Карта раскроя медных шин
 Core designation	Обозначение жилы

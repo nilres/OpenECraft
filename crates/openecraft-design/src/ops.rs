@@ -790,6 +790,11 @@ fn paste_devices(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
     for (tag,device) in &clip.devices {
         let mut device=device.clone();
+        // A device that gets a new tag is a device of its own only with its main
+        // function: a lone contact of it brings no parts.
+        let full=target.complete(&source.relative(tag));
+        let main=|s:&SymbolInst| s.tag==*tag && clip.symbol(prj,&s.sym).is_some_and(|d|matches!(d.func,Func::Main{..}|Func::Plug(_)));
+        if rename.get(&full).is_some_and(|n|*n!=full) && !clip.symbols.iter().any(main) {device.parts.clear();}
         if let Some(owner)=device.values.get_mut("device.material_owner") {
             *owner=if clip.devices.contains_key(owner.as_str()) || clip.symbols.iter().any(|s|s.tag==*owner) {mapped(owner)} else {String::new()};
         }
@@ -819,6 +824,12 @@ fn paste_cables(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:
     for cable in &clip.cables {
         if cable.tag.is_empty() || cable_tags.contains_key(&cable.tag) {continue}
         let tag=target.complete(&source.relative(&cable.tag));
+        // The cable the clip was cut from: nothing uses it any more, the wires go back to it.
+        if prj.cables.iter().any(|c|c==cable && c.tag==tag) && !cable_in_use(prj,&tag) {
+            reserved.insert(tag.clone());
+            cable_tags.insert(cable.tag.clone(),tag);
+            continue;
+        }
         let new_tag=if existing.contains(&tag) {
             let dt=crate::structure::Dt::parse(&tag);
             let letter=crate::structure::letters_of(&dt.name).unwrap_or_else(||"W".into());
@@ -830,6 +841,21 @@ fn paste_cables(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:
         prj.cables.push(incoming);
     }
     cable_tags
+}
+
+/// Whether an item of a page refers to cable `tag`.
+fn cable_in_use(prj:&Project,tag:&str)->bool {
+    prj.pages.iter().any(|pg| pg.wires.iter().any(|w|w.cable==tag) || pg.conn_defs.iter().any(|x|x.cable==tag)
+        || pg.cable_defs.iter().any(|x|x.cable==tag) || pg.symbols.iter().any(|s|s.tag==tag || s.values.get("function.cable").is_some_and(|c|c==tag)))
+}
+
+/// Tags of the clip's devices that the target holds unchanged with no function placed:
+/// the clip was cut from there, and the paste moves the device back instead of copying it.
+fn cut_devices(prj:&Project,clip:&Clip,source:&crate::structure::Dt,target:&crate::structure::Dt)->BTreeSet<String> {
+    let placed:BTreeSet<&str>=prj.pages.iter().flat_map(|pg|pg.symbols.iter().map(|s|s.tag.as_str())).collect();
+    clip.devices.iter().map(|(tag,device)|(target.complete(&source.relative(tag)),device))
+        .filter(|(tag,device)|!placed.contains(tag.as_str()) && prj.devices.get(tag).is_some_and(|d|d.parts==device.parts && d.description==device.description))
+        .map(|(tag,_)|tag).collect()
 }
 
 fn paste_symbol_definitions<'a>(prj:&mut Project,clip:&'a Clip)->HashMap<&'a str,String> {
@@ -1036,8 +1062,9 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
         }
     }
     let d = paste_offset(clip, at);
-    let existing: BTreeSet<String> = prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from))
+    let mut existing: BTreeSet<String> = prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from))
         .chain(prj.cables.iter().map(|c|c.tag.clone())).chain(prj.harnesses.iter().map(|h|h.tag.clone())).collect();
+    for tag in cut_devices(prj,clip,&source,&target) {existing.remove(&tag);}
     let mut reserved:BTreeSet<_>=clip.symbols.iter().map(|s|s.tag.as_str()).chain(clip.devices.keys().map(String::as_str))
         .chain(clip.cables.iter().map(|c|c.tag.as_str()))
         .filter(|tag|!tag.is_empty()).map(|tag|target.complete(&source.relative(tag))).collect();

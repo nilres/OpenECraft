@@ -82,6 +82,22 @@ fn multiple_copies_keep_the_parts() {
     }
 }
 
+/// Review of #863: copies of a contact without its coil bring no parts.
+#[test]
+fn multiple_copies_of_a_contact_bring_no_parts() {
+    let (mut prj, _) = page_with_coils();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "no".into(), pos: p(200.0, 60.0), tag: "-K1".into(), ..Default::default() });
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
+    let ids = multiple_copy(&mut prj, 0, &BTreeSet::from([id]), 2, p(0.0, 40.0));
+    for s in prj.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)) {
+        assert_ne!(s.tag, "-K1");
+        assert!(prj.devices.get(&s.tag).is_none_or(|d| d.parts.is_empty()), "{}", s.tag);
+    }
+    assert_eq!(prj.devices["-K1"].parts, parts);
+}
+
 #[test]
 fn typed_points() {
     assert_eq!(parse_point("40 80", None), Some(p(40.0, 80.0)));
