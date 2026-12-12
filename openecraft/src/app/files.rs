@@ -783,6 +783,22 @@ impl App {
         }
     }
 
+    /// Opens what was dropped onto the main window (`dropped`) or a window of panes, and the
+    /// files read. While a project folder is read they wait for it, so that the last choice
+    /// wins: an older read would replace what opened meanwhile.
+    pub(super) fn take_opens(&mut self, ctx: &egui::Context, dropped: Vec<egui::DroppedFileHandle>) {
+        if !dropped.is_empty() {
+            self.window_drops.push((None, dropped));
+        }
+        if self.reading.is_some() {
+            return;
+        }
+        for (window, dropped) in std::mem::take(&mut self.window_drops) {
+            self.open_dropped(ctx, dropped, window);
+        }
+        self.poll_loaded(ctx);
+    }
+
     pub(super) fn poll_loaded(&mut self, ctx: &egui::Context) {
         let Some(loaded) = self.io.poll() else { return };
         self.file_loaded(ctx, loaded);

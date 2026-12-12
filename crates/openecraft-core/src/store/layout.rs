@@ -821,6 +821,12 @@ impl ProjectFolder {
     /// Hands the write `work` of the open cache to the writer (`cache::submit`); best effort:
     /// an error is no error of the open or save. The result when it was written at once.
     fn hand_over(&self, work: impl FnOnce(&dyn Fn() -> bool) -> Result<bool, String> + Send + 'static) -> Option<Result<bool, String>> {
+        let work: cache::Work = Box::new(work);
+        // The read of a refresh: run by the refresh, under its number.
+        let work = match &self.writer {
+            Some(writer) => writer.keep(work)?,
+            None => work,
+        };
         cache::submit_to(self.writer.as_ref(), cache::Write::new(&*self.fs, self.dir(), work))
     }
 
@@ -832,7 +838,8 @@ impl ProjectFolder {
         self.hand_over(move |stop| {
             let written = cache::write(&*fs, &dir, &ctx, FOLDER_LAYOUT, &mut prj, files, stop);
             cache::log(&dir, &format!("written: {written:?}"));
-            if written != Ok(true) && made {
+            // A write that stopped leaves `.cache/` to the newer one, which may have begun in it.
+            if written != Ok(true) && made && !stop() {
                 cache::unmake(&*fs, &dir);
             }
             written
@@ -854,14 +861,20 @@ impl ProjectFolder {
             return None;
         }
         let mut folder = self.clone();
-        // The writes of the open: at once, on the thread of this write.
-        folder.writer = Some(cache::Writer::inline());
+        // The writes of the read run in this one, under its number and with its question
+        // whether to stop: a newer write of the folder handed out meanwhile still wins.
+        let kept = cache::Writer::within();
+        folder.writer = Some(kept.clone());
         Some(cache::Write::new(&*self.fs, self.dir(), move |stop| {
             if stop() {
                 return Err(cache::STOPPED.into());
             }
-            let (_, opened) = folder.read_cached(true)?;
-            Ok(matches!(opened, Opened::Written | Opened::Patched))
+            let read = folder.read_cached(true);
+            if stop() {
+                return Err(cache::STOPPED.into());
+            }
+            read?;
+            kept.run_kept(stop)
         }))
     }
 
@@ -1742,7 +1755,7 @@ fn write_saved(fs: &dyn FileSystem, dir: &Path, ctx: &Context, mut prj: Project,
     let files = cache::Files { stamps: seen.stamps, sha256: seen.sha256, documents: BTreeSet::new() };
     let written = cache::write(fs, dir, ctx, FOLDER_LAYOUT, &mut prj, files, stop);
     cache::log(dir, &format!("written after a save: {written:?}"));
-    if written != Ok(true) && clock.is_some_and(|(_, made)| made) {
+    if written != Ok(true) && clock.is_some_and(|(_, made)| made) && !stop() {
         cache::unmake(fs, dir);
     }
     written
@@ -1857,6 +1870,18 @@ fn new_id(dir: &Path, name: &str) -> String {
     storage::sha256(format!("{name}|{}|{nanos}|{}|{}", dir.display(), std::process::id(), working_copy::random()).as_bytes())[..32].to_string()
 }
 
+/// The folder of a [`ProjectFolderStore`], kept to hand over the write of its open cache later
+/// ([`ProjectFolder::refresh_cache`]).
+#[derive(Clone, Debug)]
+pub struct CacheRefresh(ProjectFolder);
+
+impl CacheRefresh {
+    /// The write of the open cache of the folder as its commits left it, made now.
+    pub fn write(&self) -> Option<cache::Write> {
+        self.0.refresh_cache()
+    }
+}
+
 /// A project folder as a [`ProjectStore`]: the same trait the memory and split folder
 /// stores implement, so the engine and the conformance suite reach a folder like any
 /// store. Reads go to the files of the folder.
@@ -1918,6 +1943,12 @@ impl ProjectFolderStore {
     /// ([`ProjectFolder::refresh_cache`]), for `cache::submit` or to run at once.
     pub fn cache_write(&self) -> Option<cache::Write> {
         self.folder.refresh_cache()
+    }
+
+    /// What gives the write of [`ProjectFolderStore::cache_write`] later, without reading the
+    /// manifest again: kept by a session for the close.
+    pub fn cache_refresh(&self) -> CacheRefresh {
+        CacheRefresh(self.folder.clone())
     }
 
     /// The search index of the parts of the folder (`.cache/parts-index.json`), brought up

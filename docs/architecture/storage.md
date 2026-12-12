@@ -781,9 +781,14 @@ and converting its files:
   section to its temporary file and stops at the next section once it is cancelled or a newer write of the folder
   was handed out (the newest number per folder), removing its temporary file: the cache before stays valid, and only
   the newest write renames. A commit of the editor writes only the files that changed, so the project in memory
-  is not what the cache takes: after the commits, at most once a minute and at the close (a step of the closing
-  window), the editor hands over `ProjectFolder::refresh_cache`, which reads the files changed since the cache into
-  their sections as an open does and writes the cache anew; an edit not committed is never in it. The editor also
+  is not what the cache takes: after the commits, at most once a minute, when another project replaces the one of
+  the folder, and at the close (a step of the closing window, which waits for it at most three seconds and then
+  asks it to stop), the editor hands over `ProjectFolder::refresh_cache`, which reads the files changed since the
+  cache into their sections as an open does and writes the cache anew; an edit not committed is never in it. The
+  write of that read runs inside the refresh, under its number and with its cancellation, so a save handed out
+  while the refresh reads still wins; a write that stopped leaves `.cache/` it made to the newer one. The editor
+  installs its writer before its window opens (`App::write_caches_beside`), never in `App::new`, so the writes of
+  the editor's tests stay at once. It also
   reads a project folder as a job (`App::read_folder`), showing that it reads instead of the project until it is
   read. A read-only open (`peek`: the project management, `ProjectFolder::export`, the
   command line's `show_file`, `find_device`, `insert_subproject`, its templates and `convert_project` into another

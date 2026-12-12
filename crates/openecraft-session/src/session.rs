@@ -172,8 +172,12 @@ pub struct Session {
     /// When the open cache of the folder was last handed over (milliseconds of
     /// `uuid::now_ms`): after a commit at most once a minute.
     cache_written: Option<u64>,
-    /// A commit wrote the folder since its open cache was last handed over.
-    cache_due: bool,
+    /// The folder a commit wrote since its open cache was last handed over: its write is
+    /// handed over by a later commit, when the project is replaced, or at the close.
+    cache_due: Option<layout::CacheRefresh>,
+    /// Who writes the open cache of the folder: none, the writer of the process (tests: a
+    /// held one).
+    pub cache_writer: Option<cache::Writer>,
     /// The project is new to the session (at its start or replaced) and has no analysis
     /// yet: the next one is built in the background (`opening`).
     replaced: bool,
@@ -388,7 +392,8 @@ impl Session {
             save_error: None,
             store_foreign: 0,
             cache_written: None,
-            cache_due: false,
+            cache_due: None,
+            cache_writer: None,
             replaced: true,
             opening: None,
             waiting: None,
@@ -430,6 +435,11 @@ impl Session {
     /// `tracked`: the files of a split project as it was read (none: they are looked
     /// at now).
     pub fn replace(&mut self, prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
+        // The commits of the folder before still reach its cache (the same folder read
+        // again has written its own).
+        if self.file_name != file_name {
+            self.hand_over_cache();
+        }
         // The write of the normalisation gives the new project its generation.
         self.prj = Prj { project: prj, writes: self.prj.writes + 1, legacy_writes: self.prj.legacy_writes + 1, generation: 0 };
         self.prj.legacy_mut().normalize();
@@ -598,7 +608,7 @@ impl Session {
         self.stored_checked = false;
         self.store_failed = None;
         self.cache_written = None;
-        self.cache_due = false;
+        self.cache_due = None;
     }
 
     /// Like [`Session::attach_store`] for a project restored with unsaved changes: `base`
@@ -609,36 +619,37 @@ impl Session {
         self.stored_checked = false;
         self.store_failed = None;
         self.cache_written = None;
-        self.cache_due = false;
+        self.cache_due = None;
     }
 
     /// Hands the write of the open cache of the folder (`store::cache`) to the writer of the
     /// process: the folder as the commits left it, never an edit not written
     /// (`ProjectFolder::refresh_cache`), at most once a minute ([`CACHE_EVERY`]); a commit
-    /// within the minute is written by a later one or at the close
-    /// ([`Session::closing_cache_write`]).
+    /// within the minute is written by a later one, when the project is replaced or at the
+    /// close ([`Session::closing_cache_write`]).
     fn write_open_cache(&mut self, store: &ProjectFolderStore) {
         let now = openecraft_core::uuid::now_ms();
-        self.cache_due = true;
+        self.cache_due = Some(store.cache_refresh());
         if self.cache_written.is_some_and(|at| now.saturating_sub(at) < CACHE_EVERY) {
             return;
         }
-        if let Some(write) = store.cache_write() {
-            cache::submit(write);
-        }
+        self.hand_over_cache();
         self.cache_written = Some(now);
-        self.cache_due = false;
+    }
+
+    /// Hands the write of the open cache a commit left due to the writer.
+    fn hand_over_cache(&mut self) {
+        if let Some(write) = self.cache_due.take().and_then(|due| due.write()) {
+            cache::submit_to(self.cache_writer.as_ref(), write);
+        }
     }
 
     /// The write of the open cache of the folder at the close of the project, when a commit
-    /// wrote the folder since its cache was last handed over; none without a folder. Run it
-    /// at once ([`cache::Write::run`]): it is the last, and stops the writes before it.
+    /// wrote the folder since its cache was last handed over; none without a folder. Reads
+    /// no file: the folder is the one of the commit. Run it beside the window
+    /// ([`cache::Write::run`]): it is the last, and stops the writes before it.
     pub fn closing_cache_write(&self) -> Option<cache::Write> {
-        if !self.cache_due {
-            return None;
-        }
-        let store = ProjectFolderStore::open(std::path::Path::new(self.file_name.as_deref()?)).ok()?;
-        store.cache_write()
+        self.cache_due.as_ref()?.write()
     }
 
     /// The project is saved per operation: it has a folder.

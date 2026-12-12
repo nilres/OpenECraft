@@ -68,3 +68,28 @@ fn failed_store_keeps_the_recovery_fallback_and_macros() {
     assert!(PartsDb::from_json(&final_storage.get_string("parts_db").unwrap()).is_some());
     assert!(MacroLibrary::from_json(&final_storage.get_string("macros").unwrap()).is_ok());
 }
+
+#[test]
+fn the_close_waits_for_the_last_cache_write_a_moment_only_and_stops_it() {
+    let (mut autosave, session, _, ctx) = setup("cache");
+    // The share of the folder stopped answering: the write ends only when asked to stop.
+    let (stopped, asked) = mpsc::channel();
+    let cache: CacheWrite = Box::new(move |stop| {
+        while !stop() {
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        stopped.send(()).unwrap();
+    });
+    let started = std::time::Instant::now();
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, Some(cache), std::time::Duration::from_millis(50));
+    wait(&mut closing);
+    assert!(started.elapsed() < std::time::Duration::from_secs(5), "the close waited for the cache");
+    asked.recv_timeout(std::time::Duration::from_secs(5)).expect("the write is asked to stop");
+    // A write that ends in time is waited for.
+    let (mut autosave, session, _, ctx) = setup("cache-done");
+    let (wrote, written) = mpsc::channel();
+    let cache: CacheWrite = Box::new(move |_| wrote.send(()).unwrap());
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, Some(cache), std::time::Duration::from_secs(30));
+    wait(&mut closing);
+    assert!(written.try_recv().is_ok(), "the close ends after the write");
+}

@@ -301,7 +301,18 @@ was begun, an older write stopped by a newer one, a read-only client, a save, a 
 followed by an open that reads no project file, a commit that kept a file of another program, and in the session one
 cache write per minute and the last at the close. With 3.26 (not on this branch): the cache records the folded
 sequence number and the journal is replayed after it, so the operation after the save is applied once; here the
-commit's files give it.
+commit's files give it. After review: "on close" is best effort as well: the closing window waits for the last refresh
+at most three seconds, then asks it to stop and closes (a write stuck on a share ends with the process; the old cache
+stays). A refresh runs the write of its read inside itself, under its own number and cancellation (`Writer::within`),
+so a save handed out while it reads wins and a cancel of its job stops it; a stopped write never removes `.cache/`,
+which a newer write may have begun in. A commit left due when another project replaces the folder's is handed over
+then, and the close uses the folder of the last commit (no manifest read on the UI thread). Opens dropped onto the
+window or read while a folder is read wait for it, so the last choice wins. The editor installs the writer before
+its window opens (`App::write_caches_beside`), not in `App::new`, so the editor's tests keep writing at once. Tests
+added: a hung last write does not hold the close, a save during a refresh's read stops the refresh, a refresh
+cancelled while it writes leaves the old cache, an open write stopped by a save leaves `.cache/` to it, a commit
+hands its write to the session's writer and a replaced project hands over the due one, a project dropped while a
+folder is read opens after it, and building an `App` installs no writer.
 
 **PR 5 (M). Open-time indexes.** The open measured in phases; `normalize`'s results and the symbol table first, as
 named and versioned sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the cache

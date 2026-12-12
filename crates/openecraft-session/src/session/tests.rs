@@ -2993,3 +2993,36 @@ fn a_session_without_a_commit_writes_no_cache_at_the_close() {
     assert!(s.closing_cache_write().is_none());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_commit_hands_its_cache_write_to_the_writer_and_never_writes_it_itself() {
+    use openecraft_core::store::cache::{Context, Writer};
+    let ctx = Context::new(b"the session's user", "session build");
+    let (dir, manifest) = project_folder("open-cache-writer");
+    let cache = dir.join("plant").join(ctx.file());
+    layout::with_open_cache(ctx, || {
+        let mut s = open_folder(&manifest);
+        let writer = Writer::held();
+        s.cache_writer = Some(writer.clone());
+        let before = std::fs::read(&cache).unwrap();
+        let page = s.page;
+        s.prj.legacy_mut().pages[page].name.push_str(" (first)");
+        s.commit(true);
+        assert!(std::fs::read(&cache).unwrap() == before, "the commit left the cache to the writer");
+        let mut held = writer.take_held();
+        assert_eq!(held.len(), 1);
+        assert_eq!(held.remove(0).run(&|| false), Ok(true));
+        assert!(String::from_utf8_lossy(&std::fs::read(&cache).unwrap()).contains(" (first)"));
+        // A commit within the minute is written when another project replaces this one.
+        s.prj.legacy_mut().pages[page].name.push_str(" (second)");
+        s.commit(true);
+        assert!(writer.take_held().is_empty(), "within the minute");
+        s.replace(Project::default(), None, None);
+        let mut held = writer.take_held();
+        assert_eq!(held.len(), 1, "the project replaced hands its due write over");
+        assert_eq!(held.remove(0).run(&|| false), Ok(true));
+        assert!(String::from_utf8_lossy(&std::fs::read(&cache).unwrap()).contains(" (first) (second)"));
+        assert!(s.closing_cache_write().is_none());
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}

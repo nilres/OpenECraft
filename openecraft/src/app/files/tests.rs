@@ -766,3 +766,33 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
     assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
     assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
 }
+
+#[test]
+fn a_project_dropped_while_a_folder_is_read_opens_after_it() {
+    let dir = std::env::temp_dir().join(format!("openecraft-drop-reading-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Read folder".into();
+    let manifest = dir.join("folder").join("Read.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+    prj.info.name = "Dropped later".into();
+    let file = dir.join("later.oec");
+    std::fs::write(&file, prj.to_json()).unwrap();
+
+    let (mut app, ctx) = app();
+    app.take_opens(&ctx, vec![dropped(dir.join("folder"))]);
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // A project dropped meanwhile waits: the read must not replace it afterwards.
+    let before = app.session.prj.info.name.clone();
+    app.take_opens(&ctx, vec![dropped(file.clone())]);
+    assert_eq!(app.session.prj.info.name, before);
+    assert!(app.reading.is_some());
+    app.finish_reading(&ctx);
+    assert_eq!(app.session.prj.info.name, "Read folder");
+    // The last choice wins.
+    app.take_opens(&ctx, Vec::new());
+    assert_eq!(app.session.prj.info.name, "Dropped later");
+    assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
+    let _ = std::fs::remove_dir_all(&dir);
+}

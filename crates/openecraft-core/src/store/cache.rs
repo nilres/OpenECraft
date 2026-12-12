@@ -360,7 +360,7 @@ static GENERATION: AtomicU64 = AtomicU64::new(0);
 static RENAME: Mutex<()> = Mutex::new(());
 
 /// What a write does: given the question whether to stop, whether it wrote the cache.
-type Work = Box<dyn FnOnce(&dyn Fn() -> bool) -> Result<bool, String> + Send>;
+pub(crate) type Work = Box<dyn FnOnce(&dyn Fn() -> bool) -> Result<bool, String> + Send>;
 
 /// A write of the open cache of a folder, handed out by an open or save with what the files
 /// held then, to run now or later on another thread ([`submit`]).
@@ -413,6 +413,8 @@ enum Mode {
     Held(Mutex<Vec<Write>>),
     /// At once, on the thread that hands the write over.
     Inline,
+    /// Kept without a number of their own, to run inside another write ([`Writer::within`]).
+    Within(Mutex<Vec<Work>>),
 }
 
 impl fmt::Debug for Writer {
@@ -421,6 +423,7 @@ impl fmt::Debug for Writer {
             Mode::Jobs(..) => "Writer::Jobs",
             Mode::Held(_) => "Writer::Held",
             Mode::Inline => "Writer::Inline",
+            Mode::Within(_) => "Writer::Within",
         })
     }
 }
@@ -445,7 +448,7 @@ impl Writer {
     pub fn take_held(&self) -> Vec<Write> {
         match &*self.0 {
             Mode::Held(held) => held.lock().map(|mut held| std::mem::take(&mut *held)).unwrap_or_default(),
-            Mode::Jobs(..) | Mode::Inline => Vec::new(),
+            Mode::Jobs(..) | Mode::Inline | Mode::Within(_) => Vec::new(),
         }
     }
 
@@ -457,6 +460,7 @@ impl Writer {
                 !slots.is_empty()
             }),
             Mode::Held(held) => held.lock().is_ok_and(|held| !held.is_empty()),
+            Mode::Within(kept) => kept.lock().is_ok_and(|kept| !kept.is_empty()),
             Mode::Inline => false,
         }
     }
@@ -478,8 +482,41 @@ impl Writer {
                 }
                 None
             }
-            Mode::Inline => Some(write.run(&|| false)),
+            Mode::Inline | Mode::Within(_) => Some(write.run(&|| false)),
         }
+    }
+
+    /// Keeps the works handed over for [`Writer::run_kept`], without a [`Write`] of their own:
+    /// for the writes of a read that is itself part of a write (a refresh of the cache), so
+    /// that they run under its number and with its question whether to stop, and a newer
+    /// write of the folder handed out meanwhile still wins.
+    pub(crate) fn within() -> Writer {
+        Writer(Arc::new(Mode::Within(Mutex::new(Vec::new()))))
+    }
+
+    /// Keeps `work` when this is a [`Writer::within`]; otherwise gives it back.
+    pub(crate) fn keep(&self, work: Work) -> Option<Work> {
+        match &*self.0 {
+            Mode::Within(kept) => {
+                if let Ok(mut kept) = kept.lock() {
+                    kept.push(work);
+                }
+                None
+            }
+            Mode::Jobs(..) | Mode::Held(_) | Mode::Inline => Some(work),
+        }
+    }
+
+    /// Runs the works a [`Writer::within`] kept, in their order, with `stop`: the result of
+    /// the last (none kept: nothing written).
+    pub(crate) fn run_kept(&self, stop: &dyn Fn() -> bool) -> Result<bool, String> {
+        let Mode::Within(kept) = &*self.0 else { return Ok(false) };
+        let works = kept.lock().map(|mut kept| std::mem::take(&mut *kept)).unwrap_or_default();
+        let mut last = Ok(false);
+        for work in works {
+            last = work(stop);
+        }
+        last
     }
 }
 
@@ -500,8 +537,13 @@ pub fn submit(write: Write) -> Option<Result<bool, String>> {
     submit_to(None, write)
 }
 
+/// Whether the process has a writer of its own ([`write_in_background`]).
+pub fn writes_in_background() -> bool {
+    BACKGROUND.lock().is_ok_and(|background| background.is_some())
+}
+
 /// [`submit`] to `writer` when there is one.
-pub(crate) fn submit_to(writer: Option<&Writer>, write: Write) -> Option<Result<bool, String>> {
+pub fn submit_to(writer: Option<&Writer>, write: Write) -> Option<Result<bool, String>> {
     match writer.cloned().or_else(|| BACKGROUND.lock().ok().and_then(|b| b.clone())) {
         Some(writer) => writer.submit(write),
         None => Some(write.run(&|| false)),

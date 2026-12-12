@@ -354,8 +354,9 @@ pub struct App {
     recent: Vec<crate::recent::Recent>,
     /// File › Copy project: the number of the project it copies and the dialog.
     copy_project: Option<(u32, files::CopyProject)>,
-    /// Files dropped onto a window of panes, opened after the frame (`App::open_dropped`).
-    window_drops: Vec<(u32, Vec<egui::DroppedFileHandle>)>,
+    /// Files dropped onto a window of panes (none: the main window), opened after the frame
+    /// (`App::open_dropped`), or once the project folder being read is read.
+    window_drops: Vec<(Option<u32>, Vec<egui::DroppedFileHandle>)>,
     settings: settings_ui::SettingsUi,
     search: command_search::SearchUi,
     insert_center: crate::insert_center::InsertCenter,
@@ -427,6 +428,13 @@ impl App {
                 Deferred::Workspace(w) => self.set_workspace(w),
             }
         }
+    }
+
+    /// Has the open caches of project folders written beside the window (plan 3.27), as jobs
+    /// of `ctx`: once for the process, by the program before its window opens. Never in
+    /// [`App::new`]: the tests build many, and their writes stay at once.
+    pub fn write_caches_beside(ctx: &egui::Context) {
+        openecraft_core::store::cache::write_in_background(Some(openecraft_core::store::cache::Writer::jobs(crate::jobs::runner(ctx))));
     }
 
     #[allow(clippy::too_many_lines)]
@@ -756,8 +764,6 @@ impl App {
         app.panel_ui.prefs_3d = app.shell.view_3d;
         crate::style::apply(&cc.egui_ctx);
         app.remote.attach(&cc.egui_ctx);
-        // The open caches of project folders are written beside the window (plan 3.27).
-        openecraft_core::store::cache::write_in_background(Some(openecraft_core::store::cache::Writer::jobs(crate::jobs::runner(&cc.egui_ctx))));
         // A split project: its files as the last run read them tell what another
         // program changed while the app was closed (a `git pull`). Without unsaved
         // changes the project is read again, so that it shows them.
@@ -1789,11 +1795,7 @@ impl eframe::App for App {
         self.follow_focused_window(&ctx);
         self.follow_front_window(&ctx);
         let dropped = ctx.input(|i| i.raw.dropped_files.clone());
-        self.open_dropped(&ctx, dropped, None);
-        for (window, dropped) in std::mem::take(&mut self.window_drops) {
-            self.open_dropped(&ctx, dropped, Some(window));
-        }
-        self.poll_loaded(&ctx);
+        self.take_opens(&ctx, dropped);
         self.poll_written(&ctx);
         self.poll_jobs(&ctx);
         self.poll_reading(&ctx);

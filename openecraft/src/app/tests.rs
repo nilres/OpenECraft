@@ -826,3 +826,11 @@ fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     assert_eq!(stored.devices["-A3"].parts[0].number, "BEC.EL3174", "the folder holds the link");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn building_an_app_leaves_the_writes_of_the_open_cache_where_they_were() {
+    // The program installs the writer before its window opens; an App of a test never does,
+    // so the caches its folders write stay written at once, whatever test ran before.
+    let _ = demo_app();
+    assert!(!openecraft_core::store::cache::writes_in_background());
+}
