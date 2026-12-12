@@ -145,10 +145,11 @@ fn the_next_steps_of_undo_and_redo_tell_who_made_them() {
     assert!(h.next_undo().is_none() && h.next_redo().is_none());
     h.origin = Origin::Mcp;
     prj.info.name = "A".into();
-    h.track_as(&prj, true, "set_project_info");
+    let ops = openecraft_core::engine::diff(h.committed(), &prj).into_iter().map(Op::Typed).collect();
+    assert!(h.track_ops(&prj, ops, "set_project_info"));
     h.origin = Origin::Editor;
     prj.info.name = "B".into();
-    h.track(&prj, true);
+    assert!(super::commit(&mut h, &prj));
     assert_eq!(h.next_undo().map(|t| t.origin), Some(Origin::Editor));
     h.undo(&mut prj);
     assert_eq!(h.next_redo().map(|t| t.origin), Some(Origin::Editor));
