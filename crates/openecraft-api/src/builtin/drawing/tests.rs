@@ -469,6 +469,30 @@ fn symbols_take_the_device_of_a_given_tag() {
     assert!(listed.as_array().unwrap().iter().any(|d| d["key"] == "coil"));
 }
 
+/// Issue 823: a short tag given on a page with a location takes the page's structure, like
+/// an automatic tag and like the tag of a device box.
+#[test]
+fn a_given_short_tag_takes_the_structure_of_the_page() {
+    let mut s = new_session();
+    run(&mut s, "set_page", json!({ "page": "1", "location": "MP" })).unwrap();
+    let given = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "cb1", "x": 80, "y": 80, "tag": "-F2" })).unwrap();
+    assert_eq!(given["tag"], "+MP-F2");
+    let automatic = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "cb1", "x": 240, "y": 80 })).unwrap();
+    assert_eq!(automatic["tag"], "+MP-F3", "counted on from +MP-F2");
+    let other = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 80, "y": 160, "tag": "+P1-K1" })).unwrap();
+    assert_eq!(other["tag"], "+P1-K1", "a given location stays");
+    let aux = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "no", "x": 120, "y": 160, "tag": "-K1" })).unwrap();
+    assert_eq!(aux["tag"], "+MP-K1", "not the device of +P1-K1");
+    let lamp = run(&mut s, "place_part", json!({ "page": "1", "part": "GEN.LMP-GN-24", "x": 160, "y": 160, "tag": "-P5" })).unwrap();
+    assert_eq!(lamp["tag"], "+MP-P5");
+    let id = other["id"].as_u64().unwrap();
+    let moved = run(&mut s, "update_symbol", json!({ "page": "1", "id": id, "tag": "-K3" })).unwrap();
+    assert_eq!(moved["tag"], "+MP-K3");
+    let prj = s.project().unwrap();
+    let tags: BTreeSet<&str> = prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
+    assert!(tags.iter().all(|t| t.starts_with("+MP-")), "{tags:?}");
+}
+
 #[test]
 fn connect_wires_connection_points() {
     let mut s = new_session();

@@ -658,7 +658,7 @@ const ROTATION: Param = optional("rotation", Kind::Int, tr_const!("Rotation in d
 
 const MIRROR: Param = optional("mirror", Kind::Bool, tr_const!("Mirror the symbol"));
 
-const TAG: Param = optional("tag", Kind::Str, tr_const!("Device tag, e.g. -K1"));
+const TAG: Param = optional("tag", Kind::Str, tr_const!("Device tag, e.g. -K1; missing structure identifiers come from the page or a structure box at the point (-K1 on a page at +MP is +MP-K1)"));
 
 const LABEL: Param = optional("label", Kind::Str, tr_const!("Label: terminal number, PLC address or potential name; for a terminal 3@2 is number 3 on level 2, set on the symbol"));
 
@@ -924,6 +924,15 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(list.collect()))
 }
 
+/// The tag given to a function at `pos`, completed with the structure in effect there
+/// like a tag typed in the editor (`-F2` on a page at `+MP` is `+MP-F2`); `None` when
+/// it is missing or empty.
+fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<String>, String> {
+    let Some(tag) = a.str("tag").filter(|t| !t.trim().is_empty()) else { return Ok(None) };
+    ops::check_tag(tag)?;
+    Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
+}
+
 fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
@@ -931,10 +940,11 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // A given tag decides the device the new function belongs to, like the last
     // placed main function in the editor.
     let mut ctx = PlaceCtx::default();
+    let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     // An empty tag means the next free one, as without the parameter.
-    let tag = a.str("tag").filter(|t| !t.trim().is_empty());
+    let tag = entered_tag(prj, i, pos, a)?;
+    let tag = tag.as_deref();
     if let Some(tag) = tag {
-        ops::check_tag(tag)?;
         match def.func {
             Func::Aux(_) | Func::Overview | Func::Connection => {
                 ctx.last_main.insert(def.letter.into(), tag.into());
@@ -947,7 +957,6 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
             _ => {}
         }
     }
-    let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let mut sym = ops::new_symbol(prj, i, &ctx, &def, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"));
     if let Some(tag) = tag.filter(|_| def.func.has_tag()) {
         if def.func == Func::Connection && sym.tag != tag {
@@ -1074,10 +1083,8 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let pos = on_page(prj, i, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
     let key = a.str("variant");
     let rot = rotation(a)?.unwrap_or(0);
-    let tag = a.str("tag").filter(|t| !t.trim().is_empty());
-    if let Some(tag) = tag {
-        ops::check_tag(tag)?;
-    }
+    let tag = entered_tag(prj, i, pos, a)?;
+    let tag = tag.as_deref();
     let selected = part.eplan_variants.iter().find(|v| match key {
         Some(key) => v["symbol"]["key"].as_str() == Some(key),
         None => v["function_type"].as_u64() == Some(1),
@@ -1147,9 +1154,14 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = a.int("id").unwrap_or_default() as u64;
     let old = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?.pos;
     let to = on_page(prj, i, num(a, "x").unwrap_or(old.x.into()), num(a, "y").unwrap_or(old.y.into()))?;
-    if let Some(tag) = a.str("tag") {
-        ops::check_tag(tag)?;
-    }
+    // A tag typed like in the editor: the structure in effect where the symbol ends up completes it.
+    let tag = match a.str("tag") {
+        Some(t) => {
+            ops::check_tag(t)?;
+            Some(openecraft_core::structure::complete_at(&prj.pages[i], to, t.trim()))
+        }
+        None => None,
+    };
     let rot = rotation(a)?;
     if let Some(key) = a.str("symbol") {
         ops::replace_symbol(prj, i, id, key)?;
@@ -1158,7 +1170,7 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // to another strip only where its level is free there.
     let at = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
     let terminal = symbols.get(&prj.pages[i].symbols[at].sym).is_some_and(|d| d.func == Func::Terminal);
-    if let (true, Some(tag)) = (terminal, a.str("tag")) {
+    if let (true, Some(tag)) = (terminal, &tag) {
         openecraft_core::strips::check_strip_change(prj, i, at, tag)?;
     }
     let own = prj.pages[i].symbols[at].own_level();
@@ -1177,7 +1189,7 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     routing::orient(prj, i, id, rot.unwrap_or(s.rot), mirror);
     let symbols = if a.value("scale").is_some() { prj.symbol_table() } else { symbols };
     let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    if let Some(tag) = a.str("tag") {
+    if let Some(tag) = tag {
         sym.set_tag(tag);
     }
     apply_symbol_params(sym, a, terminal)?;
