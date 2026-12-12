@@ -614,7 +614,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	전선의 한쪽 끝을 이동합니다. 끝은 연결된 대상에서 떨어지고 만나는 대상에 연결됩니다. 전선은 직각을 유지합니다
 Moves symbols, wires and texts; connected wire ends follow	심볼, 전선 및 텍스트를 이동합니다. 연결된 전선 끝이 따라갑니다
 Moves the page before this page of its section (or of the section given)	페이지를 해당 구역(또는 지정한 구역)의 이 페이지 앞으로 이동합니다
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	구역을 상위 구역(또는 지정한 상위 구역)의 이 구역 앞으로 이동합니다. 번호는 순서대로 이어집니다
+Moves the section before this section of its parent (or of the parent given); it keeps its number (renumber with renumber_pages sections)	구역을 상위 구역(또는 지정한 상위 구역)의 이 구역 앞으로 이동합니다. 번호는 그대로 유지됩니다(번호 다시 매기기: renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	하네스의 네일보드 레이아웃: 공통 노드에서 커넥터까지의 분기(길이, 방향, 번들 직경 및 핀 포함)와 도면 축척
 Name (default E1, E2, …)	이름 (기본값 E1, E2, …)
 Name (default F1, F2, …)	이름 (기본값 F1, F2, …)

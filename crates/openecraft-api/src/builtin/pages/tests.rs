@@ -247,3 +247,59 @@ fn a_typed_command_after_a_pending_edit_is_still_one_undo_step() {
     h.undo(&mut work);
     assert_eq!(work, prj);
 }
+
+/// #830: sections A, B, C, F, E (added out of order) with one page each.
+fn sections_added_out_of_order() -> crate::builtin::step_testing::Chain {
+    let mut c = crate::builtin::step_testing::Chain::new(Project::default());
+    for n in ["A", "B", "C", "F", "E"] {
+        c.prepare("add_section", json!({ "number": n, "description": format!("Section {n}") }));
+        let id = c.prj.sections.last().unwrap().id;
+        let at = c.prj.pages.len();
+        openecraft_core::ops::add_page(&mut c.prj, openecraft_core::model::PageKind::Schematic, at);
+        sections::place_new_page(&mut c.prj, at, id);
+    }
+    c
+}
+
+/// Number, description and page names of the top-level sections in their order.
+fn section_rows(prj: &Project) -> Vec<(String, String, Vec<String>)> {
+    sections::children(prj, 0).into_iter().map(|id| {
+        let s = sections::get(prj, id).unwrap();
+        (s.number.clone(), s.description.clone(), prj.pages.iter().filter(|p| p.section == id).map(|p| p.name.clone()).collect())
+    }).collect()
+}
+
+fn rows(order: &str) -> Vec<(String, String, Vec<String>)> {
+    order.chars().map(|n| (n.to_string(), format!("Section {n}"), vec![format!("{n}.1")])).collect()
+}
+
+/// The pages of the project after the first one, in order.
+fn section_pages(prj: &Project) -> Vec<&str> {
+    prj.pages.iter().filter(|p| p.section != 0).map(|p| p.name.as_str()).collect()
+}
+
+#[test]
+fn set_section_before_moves_the_section_with_its_number() {
+    let mut c = sections_added_out_of_order();
+    assert_eq!(section_rows(&c.prj), rows("ABCFE"));
+    // `step` checks undo and redo too.
+    c.step("set_section", json!({ "section": "E", "before": "F" }));
+    assert_eq!(section_rows(&c.prj), rows("ABCEF"));
+    assert_eq!(section_pages(&c.prj), ["A.1", "B.1", "C.1", "E.1", "F.1"]);
+}
+
+#[test]
+fn set_section_before_moves_to_the_front_and_back_to_the_end_keeping_the_numbers() {
+    let mut c = sections_added_out_of_order();
+    c.step("set_section", json!({ "section": "E", "before": "A" }));
+    assert_eq!(section_rows(&c.prj), rows("EABCF"));
+    assert_eq!(section_pages(&c.prj), ["E.1", "A.1", "B.1", "C.1", "F.1"]);
+    c.step("set_section", json!({ "section": "A", "before": "E" }));
+    assert_eq!(section_rows(&c.prj), rows("AEBCF"));
+    // Before itself changes nothing.
+    let out = c.prepare("set_section", json!({ "section": "B", "before": "B" }));
+    assert_eq!((out["number"].as_str(), section_rows(&c.prj)), (Some("B"), rows("AEBCF")));
+    // Renumbering stays with `move`, which swaps place and number.
+    c.step("set_section", json!({ "section": "E", "move": "down" }));
+    assert_eq!(section_rows(&c.prj).iter().map(|r| (r.0.as_str(), r.1.as_str())).collect::<Vec<_>>(), [("A", "Section A"), ("E", "Section B"), ("B", "Section E"), ("C", "Section C"), ("F", "Section F")]);
+}
