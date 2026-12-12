@@ -300,7 +300,7 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 pub const TYPED: &[&str] = &[
     // pages
     "list_pages", "get_page", "list_cross_references", "list_sections",
-    "delete_page", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_cross_references",
+    "delete_page", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
     "add_device_part", "set_device_part_quantity", "add_accessory",
     // structure
@@ -386,7 +386,7 @@ pub const TYPED: &[&str] = &[
     "rename_cable", "define_property", "define_replacement_table", "remove_replacement_table", "rename_property", "remove_property_definition",
     "set_properties", "reset_property", "freeze_property", "set_protection", "set_project_defaults", "define_function", "remove_function_definition",
     "assign_function_definition", "save_property_scheme", "apply_property_scheme", "edit_property_schemes", "arrange_symbol_text",
-    "set_default_property_scheme", "place_property",
+    "set_default_property_scheme", "place_property", "remove_placed_property",
     // structure, tables, wiring
     "list_structure", "list_structure_boxes", "list_type_designations", "list_letter_classes", "list_letter_codes", "trace_wire_routes", "list_connections", "list_nets", "find", "wiring_list", "harness_nailboard", "marking_schemes", "mounting_list", "terminations",
     "rename_structure", "set_letter_code", "add_structure_box", "update_structure_box", "replace_text", "table_set", "table_replace", "set_termination", "set_ferrules",

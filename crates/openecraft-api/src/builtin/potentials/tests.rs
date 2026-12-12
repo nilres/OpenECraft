@@ -58,6 +58,28 @@ fn pages_show_the_resulting_wire_properties() {
 }
 
 #[test]
+fn a_wire_keeps_its_own_cross_section_beside_another_page_of_the_potential() {
+    // Issue #825: L2 fed on two pages, 50 mm² on the wire of page 1, 6 mm² on page 2.
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    let id = prj.new_id();
+    prj.pages.push(openecraft_core::model::Page::new(id, "2", "", openecraft_core::model::PageKind::Schematic));
+    let mut ids = Vec::new();
+    for (page, x) in [("1", 320), ("2", 120)] {
+        run(&mut s, "place_symbol", json!({ "page": page, "symbol": "pot_l2", "x": x, "y": 40 })).unwrap();
+        let added = run(&mut s, "add_wire", json!({ "page": page, "points": [[x, 44], [x, 100]] })).unwrap();
+        ids.push(added["ids"][0].as_u64().unwrap());
+    }
+    run(&mut s, "update_wire", json!({ "page": "1", "id": ids[0], "cross_section": "50 mm2" })).unwrap();
+    let w = |s: &mut Session, page: &str| run(s, "get_page", json!({ "page": page })).unwrap()["wires"][0].clone();
+    assert_eq!(w(&mut s, "2")["resulting_cross_section"], "2.5 mm²", "the potential's, not page 1's");
+    run(&mut s, "update_wire", json!({ "page": "2", "id": ids[1], "cross_section": "6 mm2" })).unwrap();
+    let (w1, w2) = (w(&mut s, "1"), w(&mut s, "2"));
+    assert_eq!((w1["potential"].as_str(), w1["resulting_cross_section"].as_str()), (Some("L2"), Some("50 mm2")));
+    assert_eq!(w2["resulting_cross_section"], "6 mm2");
+}
+
+#[test]
 fn the_potential_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};
     let (p, _) = setup();
@@ -70,4 +92,20 @@ fn the_potential_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_wire_colors", json!({ "enabled": colors }), true, &[]);
     let prj = step(&p, &prj, "load_potential_preset", json!({ "preset": "iec60445" }), true, &[]);
     step(&p, &prj, "delete_potential", json!({ "name": "+48VDC" }), true, &[]);
+}
+
+#[test]
+fn wires_crossed_by_a_cable_keep_their_resulting_properties() {
+    let mut s = new_session();
+    for (sym, x) in [("pot_l1", 40), ("pot_n", 56), ("pot_pe", 72), ("pot_l1", 200)] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": sym, "x": x, "y": 36 })).unwrap();
+        run(&mut s, "add_wire", json!({ "page": "1", "points": [[x, 40], [x, 140]] })).unwrap();
+    }
+    run(&mut s, "add_cable_definition", json!({ "page": "1", "points": [[32, 100], [80, 100]], "cable": "-W1" })).unwrap();
+    let page = run(&mut s, "get_page", json!({ "page": "1" })).unwrap();
+    let wires = page["wires"].as_array().unwrap();
+    let resulting: Vec<_> = wires.iter().map(|w| (w["cable"].as_str().unwrap(), w["resulting_color"].as_str().unwrap(), w["resulting_cross_section"].as_str().unwrap())).collect();
+    // The cores take the colours of their potentials (the cable's cores are numbered)
+    // and the cross-section of the new cable; the wire outside the cable keeps its own.
+    assert_eq!(resulting, [("-W1", "BK", "1.5 mm²"), ("-W1", "BU", "1.5 mm²"), ("-W1", "GNYE", "1.5 mm²"), ("", "BK", "2.5 mm²")]);
 }

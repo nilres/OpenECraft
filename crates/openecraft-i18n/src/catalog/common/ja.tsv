@@ -499,6 +499,7 @@ Page {} of {}	{} / {} ページ
 Page {}: {}	ページ {}: {}
 Pages	ページ
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	ページ: 名前と範囲 (例: 1-3, 5) (既定: すべてのページ)
+Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none	電流が通過する接続ポイントのペア。例: 1:2 3:4 5:6 N:N' (直接接続の電力量計)。空欄: なし
 Panel layout	盤レイアウト
 Parameter {} has the wrong type	パラメーター {} の型が正しくありません
 Part	部品
@@ -762,6 +763,7 @@ The project changed: the simulation starts at rest again	プロジェクトが�
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
 The project name is empty	プロジェクト名が空です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
+The scheme names columns the report does not have: {}	スキームにレポートにない列が指定されています: {}
 The scheme needs a name	スキームには名前が必要です
 The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
@@ -794,6 +796,7 @@ Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
 Unknown language: {}	不明な言語: {}
+Unknown macro box	不明なマクロボックス
 Unknown node: {}	不明なノード: {}
 Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}

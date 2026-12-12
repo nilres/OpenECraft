@@ -7,7 +7,8 @@ Cómo reciben las conexiones su cable, su color, su sección y su número, y có
 **Definiciones de potencial** (*Conexiones › Potenciales…*): tipo (L, N, PE, CC +/−,
 señal), tensión, color de hilo (códigos IEC 60757) y sección por potencial; los ajustes
 predefinidos IEC 60204-1 (maquinaria, proyectos nuevos) e IEC 60445 (colores de fase).
-Los hilos sin color / sección propios los toman del potencial de su conexión (también
+Los hilos sin color / sección propios los toman de un hilo dibujado unido a ellos (o
+continuado por un punto de interrupción), y si no del potencial de su conexión (también
 detrás de bornes), y si no del valor predeterminado del proyecto para conexiones sin
 potencial definido; los conductores de cable conservan los valores del cable. Las
 propiedades del hilo muestran el valor automático y de dónde viene; lo usan las listas
@@ -253,7 +254,7 @@ con inicio y paso, reiniciando por estructura y conservando las subpáginas (`3.
 actual). Las secciones de páginas contienen páginas y subsecciones como directorios
 (*Inicio › Nueva sección*, arrastre páginas sobre ellas en el navegador *Páginas*); los
 nombres de las páginas llevan los números de sección (`2.3.1`), siguen cuando una
-sección se renumera o se mueve, y la renumeración cuenta por sección. La numeración de
+sección se renumera o se mueve, y la renumeración cuenta por sección. *Propiedades de la sección* define lo que hay entre la sección y el número de página en los nombres de todas las secciones: `.` (`C.1`, el predeterminado), nada (`C1`) u otro carácter (`C-1`); una página movida a otra sección conserva su número (`C3` pasa a ser `D3`; `set_section_separator`). La numeración de
 hilos recibe un esquema de *Formato* con marcadores de posición (`{page}`, `{column}`,
 `{row}`, `{potential}`, `{kind}`, `{color}`, `{cross_section}`, el contador `{n}`
 contado por cada valor del resto), dígitos y paso del contador, y tipos de potencial que

@@ -1,4 +1,5 @@
 # English<TAB>Nederlands – openecraft-api: the built-in plugins and their commands (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+. (default), empty for none or another character such as -	. (standaard), leeg voor niets of een ander teken zoals -
 1: from the left / upper arm straight to the other arm, then to the stem · 2: the same from the right / lower arm · 3: from the stem to the left / upper arm, then to the other · 4: from the stem to the right / lower arm first (default 3)	1: van de linker / bovenste arm recht naar de andere arm, dan naar de steel · 2: hetzelfde vanaf de rechter / onderste arm · 3: van de steel naar de linker / bovenste arm, dan naar de andere · 4: van de steel eerst naar de rechter / onderste arm (standaard 3)
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: het bovenste / linker uiteinde van de lijn gaat dwars naar de rechter / onderste arm · 2: naar de linker / bovenste arm (standaard 2)
 A cable definition needs a start and an end point	Een kabeldefinitie heeft een begin- en een eindpunt nodig
@@ -163,7 +164,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Verbindt twee poorten van stations met een netwerkkabel; bestaande verbindingen op deze poorten worden vervangen
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopieert een bibliotheekitem naar een andere norm dan General, zoals het project het nu oplost of uit een andere norm
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopieert functieteksten tussen het eenlijnschema en het schema waar één kant leeg is
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopieert elementen meerdere keren op een vaste afstand; apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopieert elementen meerdere keren op een vaste afstand met de gegevens van hun apparaten (artikelen, kabels, klemmenstroken, PLC-kaarten); apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopieert elementen met de daarop gemonteerde elementen naar x / y op een vlak, ook van een andere behuizing; apparaten worden weggelaten (een apparaat wordt maar één keer geplaatst)
 Copper bar cutting list	Zaaglijst koperrails
 Core designation	Aanduiding van de ader
@@ -621,7 +622,7 @@ Moves an enclosure or a room in the order of the tree of enclosures and rooms: b
 Moves one end of a wire: it leaves what it is connected to and connects to what it meets; the wire stays square	Verplaatst één uiteinde van een draad: het laat los waar het op aangesloten is en verbindt met wat het raakt; de draad blijft haaks
 Moves symbols, wires and texts; connected wire ends follow	Verplaatst symbolen, draden en teksten; aangesloten draadeinden volgen
 Moves the page before this page of its section (or of the section given)	Verplaatst de pagina vóór deze pagina van haar sectie (of van de opgegeven sectie)
-Moves the section before this section of its parent (or of the parent given); the numbers keep counting in order	Verplaatst de sectie vóór deze sectie van de bovenliggende sectie (of van de opgegeven); de nummers lopen door in volgorde
+Moves the section before this section of its parent (or of the parent given); it keeps its number unless that number is taken there (renumber with renumber_pages sections)	Verplaatst de sectie vóór deze sectie van de bovenliggende sectie (of van de opgegeven); de sectie houdt haar nummer, tenzij dat daar al bezet is (hernummeren met renumber_pages sections)
 Nailboard layout of a harness: the branches from the common node to the connectors with length, direction, bundle diameter and pins, and the drawing scale	Spijkerbordindeling van een kabelboom: de aftakkingen van het gemeenschappelijke knooppunt naar de connectors met lengte, richting, bundeldiameter en pinnen, en de tekenschaal
 Name (default E1, E2, …)	Naam (standaard E1, E2, …)
 Name (default F1, F2, …)	Naam (standaard F1, F2, …)
@@ -740,6 +741,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Alleen voor dit soort bibliotheekitem (bijv. plot_frame): alleen general geeft het alleen General, een lege volgorde brengt het terug naar de lijst van het project
 Only lines without a translation into this language	Alleen regels zonder vertaling in deze taal
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
+Only meters and generic functions declare pairs of connection points the current passes through	Alleen meters en generieke functies geven paren aansluitpunten op waar de stroom doorheen gaat
 Only schematic, overview and graphics pages keep a grid size	Alleen schema-, overzichts- en grafische pagina's bewaren een rastergrootte
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
 Only shows what would change	Toont alleen wat er zou veranderen
@@ -1019,6 +1021,7 @@ Sets the standards of the project in their order; General always comes last and 
 Sets the title block of all pages that do not choose one, or of the pages of one type	Stelt het titelblok in van alle pagina's die er geen kiezen, of van de pagina's van één type
 Sets the translation of a line of the project texts (empty removes it)	Stelt de vertaling in van een regel van de projectteksten (leeg verwijdert deze)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Stelt draadkleur en doorsnede in van netten zonder gedefinieerde potentiaal (leeg = geen)
+Sets what stands between the section and the page number in page names (C.1, C1, C-1); the names of the pages follow	Stelt in wat in paginanamen tussen sectie en paginanummer staat (C.1, C1, C-1); de namen van de pagina's veranderen mee
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Stelt in of een kabel die een kast verlaat en geen vrije wartel vindt, er een van zijn maat krijgt: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast (standaard aan)
 Settings levels	Instellingenniveaus
 Settings of the project resolved through the program default, company, workstation, user and project levels	Instellingen van het project, bepaald via de niveaus programmastandaard, bedrijf, werkplek, gebruiker en project
@@ -1109,6 +1112,7 @@ Switches the project options with a condition by the configurator options	Schake
 Symbol id	Symbool-ID
 Symbol ids	Symbool-ID's
 Symbol key from list_symbols	Symboolsleutel uit list_symbols
+Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Te plaatsen symbool: een geïmporteerde EPLAN-variant van het artikel of een symbool van het project met de aansluitpunten van een functie van het artikel
 Symbol {} draws no contact image	Symbool {} tekent geen contactspiegel
 Symbol {} has no connection point {}	Symbool {} heeft geen aansluitpunt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbolen, draden, teksten, kabel- en verbindingsdefinities op schemapagina's
@@ -1148,6 +1152,7 @@ The cable has an overall shield	De kabel heeft een totale afscherming
 The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	De schakelingen gesimuleerd: drukknoppen, relais, lampen en motoren met hun spanningen en stromen, scenario's met verwachtingen
 The classes may overlap (no collision)	De klassen mogen overlappen (geen botsing)
 The configuration (JSON)	De configuratie (JSON)
+The connection points of symbol {} ({}) are not those of a function of part {} ({})	De aansluitpunten van symbool {} ({}) zijn niet die van een functie van artikel {} ({})
 The copies would leave the page	De kopieën zouden buiten de pagina komen
 The counters this computer kept for the project, by client number	De tellers die deze computer voor het project bijhield, per clientnummer
 The counting step must be at least 1	De telstap moet minstens 1 zijn
@@ -1403,6 +1408,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} is a room: use mount_on_wall	{} is een ruimte: gebruik mount_on_wall
 {} is ambiguous: use #id:pin	{} is dubbelzinnig: gebruik #id:pin
 {} is an enclosure already	{} is al een behuizing
+{} is no EPLAN variant of part {} and no symbol of the project	{} is geen EPLAN-variant van artikel {} en geen symbool van het project
 {} is not a connection point (TAG:PIN)	{} is geen aansluitpunt (AANDUIDING:PIN)
 {} is not a language of the project	{} is geen taal van het project
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} is geen meldingscode zoals check die toont (bijv. wires.3f9a1c)

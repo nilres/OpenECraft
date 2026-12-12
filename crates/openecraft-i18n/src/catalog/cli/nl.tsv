@@ -101,7 +101,7 @@ Folder id (default root)	Map-ID (standaard root)
 Folder the copies go into	Map waarin de kopieën komen
 Folder with project files	Map met projectbestanden
 Folder with project files (instead of a database; default: the current folder)	Map met projectbestanden (in plaats van een database; standaard: de huidige map)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], shade_rows, align {column: Left, Center or Right}
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Function (=) of the generated pages	Functie (=) van de gegenereerde pagina's
 Further parameters of the export as name=value, separated by commas	Verdere parameters van de export als naam=waarde, gescheiden door komma's
 GSDML or ESI file	GSDML- of ESI-bestand

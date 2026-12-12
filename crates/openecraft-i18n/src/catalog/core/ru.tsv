@@ -29,6 +29,7 @@ A let line is a variable, not an element	Строка let — это перем�
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
+A pair the current passes through joins connection point {} to itself	Пара, через которую проходит ток, соединяет точку подключения {} саму с собой
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
@@ -137,6 +138,7 @@ Baying kit	Соединительный комплект
 Beacon, rotating	Проблесковый маячок
 Belongs to	Относится к
 Bends	Изгибы
+Between section and page number: nothing or one character that is no letter, digit, blank or /	Между разделом и номером листа: ничего или один символ, не являющийся буквой, цифрой, пробелом или /
 Bimetal switch NC	Биметаллический выключатель, размыкающий контакт
 Bimetal switch NO	Биметаллический выключатель, замыкающий контакт
 Black box	«Чёрный ящик»
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	Точка опреде�
 Connection definitions	Определения соединений
 Connection list	Список соединений
 Connection point descriptions	Описания точек подключения
+Connection point {} is in more than one pair the current passes through	Точка подключения {} входит более чем в одну пару, через которую проходит ток
 Connection point {} is not on the {} mm grid.	Точка подключения {} не лежит на сетке {} мм.
 Connection point {} lies on another one.	Точка подключения {} лежит на другой.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ соединения на странице {} соединяет своё соединение в петлю: символы соединения дают ему больше проводов, чем нужно его устройствам
@@ -576,6 +579,11 @@ End sleeve	Наконечник-гильза
 End treatment	Обработка концов
 Energy	Энергия
 Energy limitation class	Класс ограничения энергии
+Energy meter	Счётчик электроэнергии
+Energy meter (single-line)	Счётчик электроэнергии (однолинейный)
+Energy meter 3-phase	Счётчик электроэнергии трёхфазный
+Energy meter 3-phase, transformer-operated	Счётчик электроэнергии трёхфазный, трансформаторного включения
+Energy meter, transformer-operated	Счётчик электроэнергии, трансформаторного включения
 Engineered	Спроектирован
 Engineering unit	Единица измерения
 Entire project	Весь проект
@@ -1733,6 +1741,8 @@ Shielded cable {} runs together with power conductors over {} mm	Экранир�
 Shock resistance	Устойчивость к ударам
 Short circuit and disconnection	Короткое замыкание и отключение
 Short circuit between potentials {}	Короткое замыкание между потенциалами {}
+Short circuit between {} and {}	Короткое замыкание между {} и {}
+Short circuit between {} and {} through {}	Короткое замыкание между {} и {} через {}
 Shut-off valve	Запорный клапан
 Siemens (I0.0 / Q0.0)	Siemens (I0.0 / Q0.0)
 Signal	Сигнал
@@ -1989,6 +1999,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Страница {} должна быть в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Листы, нарисованные вручную, с их устройствами; без листов отчётов, схем сверления и видов модели
 The pages were changed after the submission; submit the revision again	Листы были изменены после отправки; отправьте ревизию снова
+The pairs the current passes through name connection point {}, which the definition does not have	Пары, через которые проходит ток, называют точку подключения {}, которой нет в определении
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The part {} belongs in {}	Изделие {} должно быть в {}
 The plot boundary crosses itself	Граница участка пересекает сама себя
@@ -2124,6 +2135,7 @@ Twin ferrule {} mm² {}	Двойной наконечник-гильза {} мм
 Twin ferrules	Двойные наконечники-гильзы
 Two connection points are named {}.	Две точки подключения называются {}.
 Two connection symbols on page {} lie on the same point	Два символа соединений на странице {} лежат в одной точке
+Two pages would get the same name	Два листа получили бы одно и то же имя
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
 Type designation (%)	Обозначение типа (%)
 Type numbers	Номера типов
@@ -2145,7 +2157,6 @@ Unknown function {} in the formula	Неизвестная функция {} в �
 Unknown job {}	Неизвестное задание {}
 Unknown letter-code class: {}	Неизвестный класс буквенного кода: {}
 Unknown macro	Неизвестный макрос
-Unknown macro box	Неизвестная рамка макроса
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
 Unknown revision	Неизвестная ревизия
@@ -2246,6 +2257,7 @@ Within a suite, wall mounted, roof covered	В середине ряда, нас�
 Word document	Документ Word
 Working line	Рабочая линия
 Workstation	Рабочая станция
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Записывайте каждую пару точек подключения, через которые проходит ток, как 1:2, пары через пробел
 Wrong number of values for {}	Неверное количество значений для {}
 XLPE / EPR (90 °C)	СПЭ / EPR (90 °C)
 Year of construction	Год выпуска
@@ -2254,6 +2266,7 @@ Zener diode	Стабилитрон
 above	сверху
 accepted	принят
 added	добавлено
+auto: {} (cable {})	авто: {} (кабель {})
 auto: {} (potential {})	авто: {} (потенциал {})
 auto: {} (project default)	авто: {} (по умолчанию для проекта)
 back-up {}	резервная защита {}
@@ -2418,6 +2431,8 @@ yellow	жёлтый
 {} is placed at the missing node {}	{} размещён в отсутствующем узле {}
 {} is planned twice ({} and {})	{} запланировано дважды ({} и {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективен по отношению к {} только до {} A (ток короткого замыкания {} A)
+{} is short-circuited	{}: короткое замыкание
+{} is short-circuited through {}	{}: короткое замыкание через {}
 {} is used already	{} уже используется
 {} is used before it is defined	{} используется до определения
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} сохраняет свою структуру: его главные функции находятся в разных рамках структуры или областях ({})
@@ -2592,6 +2607,7 @@ yellow	жёлтый
 {}: the lightning protection has no earth electrode	{}: у молниезащиты нет заземлителя
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
 {}: the module {} of PV array {} has no electrical data	{}: у модуля {} фотоэлектрического поля {} нет электрических данных
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: пары, через которые проходит ток, не соответствуют точкам подключения его определения функции, расчёты останавливаются там
 {}: the station has no port {}	{}: у станции нет порта {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: цепочки фотоэлектрического поля {} соединяют {} модулей, в поле {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) больше рабочей зоны {}

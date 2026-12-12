@@ -7,7 +7,8 @@ How connections get their cable, colour, cross-section and number, and how devic
 **Potential definitions** (*Connections › Potentials…*): kind (L, N, PE, DC +/−, signal),
 voltage, wire colour (IEC 60757 codes) and cross-section per potential; presets
 IEC 60204-1 (machinery, new projects) and IEC 60445 (phase colours). Wires without
-their own colour / cross-section take them from the potential of their connection
+their own colour / cross-section take them from a wire drawn joined to them (or
+continued through an interruption point), else from the potential of their connection
 (also behind terminals), otherwise from the project default for connections without
 a defined potential; cable cores keep the cable's values. The wire properties show
 the automatic value and where it comes from; the wire lists, panel wiring, duct fill,
@@ -222,7 +223,7 @@ with start and step, restarting per structure and keeping sub-pages (`3.a`; *Hom
 sub-page* inserts `3.1`, `3.2`, … after the current page). Page sections hold pages
 and subsections like directories (*Home › New section*, drag pages onto them in the
 *Pages* navigator); the page names carry the section numbers (`2.3.1`), follow when a
-section is renumbered or moved, and renumbering counts per section. The wire
+section is renumbered or moved, and renumbering counts per section. *Section properties* sets what stands between the section and the page number in the names of all sections: `.` (`C.1`, the default), nothing (`C1`) or another character (`C-1`); a page moved to another section keeps its number (`C3` becomes `D3`; `set_section_separator`). The wire
 numbering gets a *Format* scheme with placeholders (`{page}`, `{column}`, `{row}`,
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, counter `{n}` counted per
 value of the rest), counter digits and step, and potential kinds that get no number

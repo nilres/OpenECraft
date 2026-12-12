@@ -201,7 +201,10 @@ pasos siguientes se pueden probar en él.
   PLC a su forma gráfica.
 - La lista de materiales suma todos los artículos de los dispositivos, los bornes, los
   cables, los mazos, el material del diseño del armario, las punteras y el material de
-  marcado; los conjuntos listan sus componentes.
+  marcado; los conjuntos listan sus componentes. Su formulario en *Datos maestros ›
+  Formularios* ofrece también los datos de los artículos como columnas (letra
+  identificativa, número de pedido, proveedor, peso, …): un formulario que marca una la
+  muestra, el formulario estándar conserva las columnas del informe.
 - *Datos de proyecto › Editar en tabla* cambia en bloque dispositivos, conexiones,
   bornes, cables, pines de conector, puntos de PLC, páginas y artículos (filtrar,
   rellenar, buscar y reemplazar, CSV); los navegadores lo abren para sus filas.

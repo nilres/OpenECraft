@@ -166,10 +166,10 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         if a.flag("edit") {
             openecraft_core::project_templates::from_template(&template, "", "")
         } else {
-            openecraft_core::project_templates::instantiate(&template, a.str("name").unwrap_or_default(), "", &super::templates::given(a))?
+            openecraft_core::project_templates::instantiate(&template, a.str("name").unwrap_or_default(), &super::today(), &super::templates::given(a))?
         }
     } else {
-        Project::new_default()
+        Project::new_with_id()
     };
     if let Some(name) = a.str("name") {
         prj.info.name = name.into();
