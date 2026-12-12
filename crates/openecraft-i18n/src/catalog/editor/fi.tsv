@@ -2089,6 +2089,7 @@ Reference drawing…	Viitepiirustus…
 Reference point	Vertailupiste
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Vertailupiste sijoitettu kohtaan x {} m, z {} m; anna sen koordinaatit Rakennukset-paneelissa
 Refresh example catalog parts (GEN.*)	Päivitä esimerkkiluettelon osat (GEN.*)
+Region	Alue
 Rejected and closed ones too	Myös hylätyt ja suljetut
 Relative column width	Suhteellinen sarakeleveys
 Relative to the project folder where the file lies in it or beside it	Suhteessa projektikansioon, kun tiedosto on siinä tai sen vieressä

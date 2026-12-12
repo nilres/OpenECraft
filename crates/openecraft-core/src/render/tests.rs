@@ -1919,3 +1919,21 @@ fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
     assert!(count(1.0e5) <= 4 * 2 * 20_000);
     assert_eq!(count(2.0e8), 4);
 }
+
+#[test]
+fn regions_are_drawn_on_screen_and_not_printed() {
+    use crate::model::region::Region;
+    let mut prj = Project::default();
+    prj.pages[0].regions.push(Region { id: 9, name: "Field zone".into(), polygon: vec![p(20.0, 20.0), p(120.0, 20.0), p(120.0, 90.0), p(20.0, 90.0)], ..Default::default() });
+    let an = Analysis::build(&prj);
+    let named = |screen: bool| {
+        let mut draw = Rec::default();
+        draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts { screen, hide_frame: true, ..Default::default() });
+        (draw.texts.iter().any(|(_, text, _, _)| text == "Field zone"), draw.lines.len())
+    };
+    let (on_screen, screen_lines) = named(true);
+    let (printed, print_lines) = named(false);
+    assert!(on_screen && screen_lines > 0);
+    assert!(!printed);
+    assert_eq!(print_lines, 0);
+}

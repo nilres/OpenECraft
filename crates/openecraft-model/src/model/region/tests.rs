@@ -422,3 +422,13 @@ fn region_values_count_in_the_statistics() {
     prj.pages[0].regions.push(r);
     assert_eq!(properties::statistics(&prj).get(&ObjectClass::Function), Some(&1));
 }
+
+#[test]
+fn the_outline_distance_is_that_of_the_nearest_edge() {
+    let l = Region { polygon: vec![p(0.0, 0.0), p(10.0, 0.0), p(10.0, 5.0), p(5.0, 5.0), p(5.0, 10.0), p(0.0, 10.0)], ..Default::default() };
+    assert_eq!(l.outline_distance(p(3.0, 0.0)), 0.0);
+    assert_eq!(l.outline_distance(p(7.0, 6.0)), 1.0);
+    // Inside, the nearest edge counts too: the closing edge at x = 0.
+    assert_eq!(l.outline_distance(p(1.0, 8.0)), 1.0);
+    assert_eq!(Region::default().outline_distance(p(0.0, 0.0)), f32::INFINITY);
+}
