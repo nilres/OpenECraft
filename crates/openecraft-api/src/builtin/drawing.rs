@@ -44,7 +44,7 @@ const SHAPE_LINE_TYPE: Param = optional("line_type", Kind::Str, tr_const!("Line 
 const SHAPE_WIDTH: Param = optional("width", Kind::Num, tr_const!("Line width in mm, 0 … 5 (0: the normal line)"));
 const SHAPE_COLOR: Param = optional("color", Kind::Str, tr_const!("Colour #RRGGBB (empty: the normal line colour)"));
 const SHAPE_FILL: Param = optional("fill", Kind::Bool, tr_const!("Closed shapes: filled"));
-const SHAPE_LAYER: Param = optional("layer", Kind::Str, tr_const!("Layer name (empty: the default layer)"));
+const SHAPE_LAYER: Param = optional("layer", Kind::Str, tr_const!("Layer name, as listed (empty: the default layer); without it a new shape lands on the layer for new shapes and a changed one keeps its layer"));
 /// The symbols to read from an EPLAN project export (shared with the file tool of the
 /// command line).
 pub const EPLAN_SYMBOLS: Param = optional("symbols", Kind::Str, tr_const!("Symbols to read from the project export, separated by commas: library/number/variant, or library/number for all its variants; without it the masters its parts' macros could not map that the project has no definition of"));
@@ -1470,9 +1470,11 @@ fn update_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 /// The kinds of shapes by their names in the commands.
-const SHAPE_KINDS: [(&str, ShapeKind); 8] = [
+const SHAPE_KINDS: [(&str, ShapeKind); 9] = [
     ("line", ShapeKind::Line),
     ("rectangle", ShapeKind::Rect),
+    // The name `get_page` lists.
+    ("rect", ShapeKind::Rect),
     ("circle", ShapeKind::Circle),
     ("ellipse", ShapeKind::Ellipse),
     ("arc", ShapeKind::Arc),
@@ -1550,13 +1552,13 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
             } else if new && matches!(pts.as_deref(), Some([_])) {
                 return Err(tr("A circle, arc or sector needs its centre and a point on it, or its centre and a radius").to_string());
             }
-            if reshaped {
-                on_paper(prj, i, s.b.x.into(), s.b.y.into())?;
-            }
         }
         ShapeKind::Polyline | ShapeKind::Polygon => {
             if let Some(mut v) = pts {
                 v.dedup_by(|x, y| x.same(*y));
+                if s.kind == ShapeKind::Polygon && v.len() > 1 && v[0].same(v[v.len() - 1]) {
+                    v.pop();
+                }
                 match s.kind {
                     ShapeKind::Polygon if v.len() < 3 => return Err(tr("A polygon needs at least three points").to_string()),
                     _ if v.len() < 2 => return Err(tr("A polyline needs at least two points").to_string()),
@@ -1569,7 +1571,8 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
         s.sweep = v;
     }
     if reshaped {
-        if matches!(s.kind, ShapeKind::Line | ShapeKind::Rect | ShapeKind::Ellipse | ShapeKind::Circle | ShapeKind::Arc) && s.a.same(s.b) {
+        let flat = matches!(s.kind, ShapeKind::Rect | ShapeKind::Ellipse) && ((s.a.x - s.b.x).abs() < 1e-3 || (s.a.y - s.b.y).abs() < 1e-3);
+        if flat || (matches!(s.kind, ShapeKind::Line | ShapeKind::Circle | ShapeKind::Arc) && s.a.same(s.b)) {
             return Err(tr("The shape has no size").to_string());
         }
         if s.kind == ShapeKind::Arc && s.sweep == 0.0 {
@@ -1578,6 +1581,14 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
     }
     if let Some(v) = angle {
         s.angle = v;
+    }
+    if reshaped || angle.is_some() {
+        let (w, h) = openecraft_core::frame::of_page(prj, i).size();
+        let r = graphics::shape_bounds(s);
+        let ok = |v: f32, max: f32| v.is_finite() && (-1e-3..=max + 1e-3).contains(&v);
+        if !(ok(r.min.x, w) && ok(r.max.x, w) && ok(r.min.y, h) && ok(r.max.y, h)) {
+            return Err(tr("The shape would leave the page").to_string());
+        }
     }
     if let Some(t) = a.str("line_type") {
         s.dashed = match t.trim().to_ascii_lowercase().as_str() {
@@ -1600,13 +1611,14 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
         s.fill = f;
     }
     if let Some(l) = a.str("layer") {
-        let l = l.trim();
-        if !l.is_empty() {
+        if l.trim().is_empty() {
+            s.layer.clear();
+        } else {
             if let Some(problem) = graphics::layer_problem(prj, l) {
                 return Err(problem);
             }
+            s.layer = l.to_string();
         }
-        s.layer = l.to_string();
     }
     Ok(())
 }

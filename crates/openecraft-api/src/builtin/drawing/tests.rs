@@ -1724,7 +1724,13 @@ fn shape_commands_refuse_invalid_input_without_a_change() {
         ("add_shape", add(json!({ "kind": "circle", "points": [[100, 100]] })), "centre and a radius"),
         ("add_shape", add(json!({ "kind": "circle", "points": [[100, 100]], "radius": 0 })), "no size"),
         ("add_shape", add(json!({ "kind": "circle", "points": [[100, 100]], "radius": 1e39 })), "too large"),
-        ("add_shape", add(json!({ "kind": "circle", "points": [[400, 100]], "radius": 40 })), "outside the page"),
+        ("add_shape", add(json!({ "kind": "circle", "points": [[400, 100]], "radius": 40 })), "would leave the page"),
+        ("add_shape", add(json!({ "kind": "circle", "points": [[12, 100], [12, 120]] })), "would leave the page"),
+        ("add_shape", add(json!({ "points": [[4, 4], [100, 40]], "angle": 45 })), "would leave the page"),
+        ("add_shape", add(json!({ "points": [[20, 40], [60, 41]] })), "no size"),
+        ("add_shape", add(json!({ "kind": "ellipse", "points": [[20, 40], [20, 80]] })), "no size"),
+        ("add_shape", add(json!({ "kind": "polygon", "points": [[20, 40], [60, 40], [20, 40]] })), "at least three points"),
+        ("add_shape", add(json!({ "layer": " Links" })), "No layer  Links"),
         ("add_shape", add(json!({ "kind": "arc", "points": [[100, 100], [120, 100]] })), "sweep other than 0"),
         ("add_shape", add(json!({ "kind": "arc", "points": [[100, 100], [120, 100]], "sweep": 400 })), "sweep"),
         ("add_shape", add(json!({ "radius": 5 })), "radius does not apply"),
@@ -1741,6 +1747,7 @@ fn shape_commands_refuse_invalid_input_without_a_change() {
         ("update_shape", json!({ "page": "99", "id": line, "width": 1 }), "No page named 99"),
         ("update_shape", json!({ "page": pg, "id": line, "points": [[20, 20], [40, 20], [60, 20]] }), "Two points needed"),
         ("update_shape", json!({ "page": pg, "id": line, "radius": 3 }), "radius does not apply"),
+        ("update_shape", json!({ "page": pg, "id": line, "points": [[20, 20], [500, 20]] }), "outside the page"),
         ("update_shape", json!({ "page": pg, "id": line, "width": 1, "color": "#12" }), "Not a colour"),
     ];
     for (name, args, error) in cases {
@@ -1769,4 +1776,34 @@ fn shape_commands_treat_repeated_page_ids_as_the_text_commands_do() {
         ok("add_text", json!({ "page": pg, "x": 20, "y": 100, "text": "y" }))
     );
     assert_eq!(ok("update_shape", json!({ "page": pg, "id": shape, "width": 1 })), ok("update_text", json!({ "page": pg, "id": text, "bold": true })));
+}
+
+/// #875 review: the kind names of `get_page` and of the answer are taken back, a closing
+/// point of a polygon is dropped, and an empty layer is the default layer while a named one
+/// is looked up as given.
+#[test]
+fn shapes_take_back_their_listed_kinds_closing_points_and_layers() {
+    let mut prj = Project::new_default();
+    prj.layers.push(graphics::Layer::new("Links"));
+    prj.default_layers.shape = "Links".into();
+    let mut s = crate::builtin::testing::with_project(prj);
+    let pg = s.project().unwrap().pages[0].name.clone();
+    let run = crate::builtin::testing::run;
+    let rect = run(&mut s, "add_shape", json!({ "page": pg, "kind": "rectangle", "points": [[20, 40], [60, 80]] })).unwrap();
+    let again = run(&mut s, "add_shape", json!({ "page": pg, "kind": rect["kind"], "points": [[20, 40], [60, 80]], "layer": "" })).unwrap();
+    assert_eq!((again["kind"].as_str(), again.get("layer")), (Some("Rect"), None), "Rect is taken back; empty: the default layer");
+    for kind in ["Line", "Circle", "Ellipse", "Arc", "Polyline", "Polygon"] {
+        let points = match kind {
+            "Polygon" => json!([[100, 100], [140, 100], [120, 140]]),
+            _ => json!([[100, 100], [120, 120]]),
+        };
+        let sweep = if kind == "Arc" { json!(90) } else { Value::Null };
+        let out = run(&mut s, "add_shape", json!({ "page": pg, "kind": kind, "points": points, "sweep": sweep })).unwrap();
+        assert_eq!(out["kind"], kind);
+    }
+    let closed = run(&mut s, "add_shape", json!({ "page": pg, "kind": "polygon", "points": [[20, 200], [60, 200], [40, 240], [20, 200]] })).unwrap();
+    assert_eq!(shape_of(s.project().unwrap(), &closed["id"]).pts.len(), 3, "the closing point is dropped");
+    assert_eq!(shape_of(s.project().unwrap(), &rect["id"]).layer, "Links");
+    let blank = run(&mut s, "update_shape", json!({ "page": pg, "id": rect["id"], "layer": " " })).unwrap();
+    assert_eq!(blank.get("layer"), None, "blank: the default layer");
 }
