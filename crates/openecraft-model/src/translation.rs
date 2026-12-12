@@ -7,6 +7,7 @@
 //! language, too, if the UI knows it.
 
 use openecraft_i18n::{tr, Lang};
+use crate::model::prop_value::PropValue;
 use crate::model::Project;
 use std::collections::{BTreeMap, BTreeSet};
 pub use crate::model::translation::Languages;
@@ -79,30 +80,129 @@ pub fn language_name(code: &str) -> String {
     }
 }
 
-/// Calls `f` for every translatable text of the project.
-fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String)) {
-    f(&mut prj.info.description);
-    for pg in &mut prj.pages {
-        f(&mut pg.description);
-        pg.symbols.iter_mut().for_each(|s| f(&mut s.function_text));
-        pg.texts.iter_mut().for_each(|t| f(&mut t.text));
+/// Where a translatable text of the project is: the kind of its object (`project`, `page`, `symbol`, `text`,
+/// `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop`, `revision`), its page, its id or tag and the
+/// field (`description`, `function_text`, `text` or the key of a property with the Translate flag).
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Place {
+    pub kind: &'static str,
+    pub page: Option<u64>,
+    pub object: String,
+    pub field: String,
+}
+
+fn place(kind: &'static str, page: Option<u64>, object: impl ToString, field: &str) -> Place {
+    Place { kind, page, object: object.to_string(), field: field.to_string() }
+}
+
+/// The definitions whose values are translated (the Translate flag): the project's own, the built-in ones have none.
+fn flagged(prj: &Project) -> impl Iterator<Item = &crate::model::properties::PropDef> {
+    prj.property_db.properties.iter().filter(|d| d.translate)
+}
+
+/// The key of a value without its index (`key[2]` → `key`).
+fn base_key(key: &str) -> &str {
+    key.split_once('[').map_or(key, |(base, _)| base)
+}
+
+/// The kind, page and name of the objects whose property rows can hold texts, by their hidden id.
+fn owners(prj: &Project) -> BTreeMap<u64, (&'static str, Option<u64>, String)> {
+    let mut out = BTreeMap::from([(0, ("project", None, String::new()))]);
+    for pg in &prj.pages {
+        out.insert(pg.id, ("page", Some(pg.id), pg.id.to_string()));
+        out.extend(pg.symbols.iter().map(|s| (s.id, ("symbol", Some(pg.id), s.id.to_string()))));
     }
-    prj.devices.values_mut().for_each(|d| f(&mut d.description));
-    prj.cables.iter_mut().for_each(|c| f(&mut c.description));
-    prj.plc_cards.values_mut().for_each(|c| f(&mut c.description));
-    prj.harnesses.iter_mut().for_each(|h| f(&mut h.description));
-    prj.potentials.iter_mut().for_each(|p| f(&mut p.description));
-    prj.pct_loops.iter_mut().for_each(|l| f(&mut l.description));
-    prj.revisions.iter_mut().for_each(|r| f(&mut r.description));
+    out.extend(prj.devices.keys().filter_map(|tag| Some((prj.device_id(tag)?, ("device", None, tag.clone())))));
+    out.extend(prj.cables.iter().map(|c| (c.id, ("cable", None, c.id.to_string()))));
+    out
+}
+
+/// Calls `f` for every translatable text of the project with its place.
+fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
+    let keys: BTreeSet<String> = flagged(prj).map(|d| d.key.clone()).collect();
+    let rows: Vec<(crate::model::properties::PropId, String)> = flagged(prj).filter(|d| !d.id.is_none()).map(|d| (d.id, d.key.clone())).collect();
+    if !rows.is_empty() {
+        let owners = owners(prj);
+        for (prop, key) in rows {
+            let texts: Vec<(u64, u16, String)> = prj.property_rows.of_prop(prop).filter_map(|(o, i, v)| match v {
+                PropValue::Text(t) => Some((o, i, t.clone())),
+                _ => None,
+            }).collect();
+            for (object, index, mut text) in texts {
+                let (kind, page, name) = owners.get(&object).cloned().unwrap_or(("object", None, object.to_string()));
+                let field = if index > 0 { format!("{key}[{index}]") } else { key.clone() };
+                let before = text.clone();
+                f(&mut text, Place { kind, page, object: name, field });
+                if text != before {
+                    prj.property_rows.set(object, prop, index, Some(PropValue::Text(text)));
+                }
+            }
+        }
+    }
+    let values = |values: &mut crate::model::properties::Values, kind: &'static str, page: Option<u64>, object: &str, f: &mut dyn FnMut(&mut String, Place)| {
+        for (k, v) in values.iter_mut().filter(|(k, _)| keys.contains(base_key(k))) {
+            f(v, place(kind, page, object, k));
+        }
+    };
+    f(&mut prj.info.description, place("project", None, "", "description"));
+    values(&mut prj.info.properties, "project", None, "", f);
+    for pg in &mut prj.pages {
+        let page = Some(pg.id);
+        f(&mut pg.description, place("page", page, pg.id, "description"));
+        values(&mut pg.values, "page", page, &pg.id.to_string(), f);
+        for s in &mut pg.symbols {
+            f(&mut s.function_text, place("symbol", page, s.id, "function_text"));
+            values(&mut s.values, "symbol", page, &s.id.to_string(), f);
+        }
+        pg.texts.iter_mut().for_each(|t| f(&mut t.text, place("text", page, t.id, "text")));
+    }
+    for (tag, d) in prj.devices.iter_mut() {
+        f(&mut d.description, place("device", None, tag, "description"));
+        values(&mut d.values, "device", None, tag, f);
+    }
+    for c in &mut prj.cables {
+        f(&mut c.description, place("cable", None, c.id, "description"));
+        values(&mut c.values, "cable", None, &c.id.to_string(), f);
+    }
+    prj.plc_cards.iter_mut().for_each(|(tag, c)| f(&mut c.description, place("plc_card", None, tag, "description")));
+    prj.harnesses.iter_mut().for_each(|h| f(&mut h.description, place("harness", None, h.id, "description")));
+    prj.potentials.iter_mut().for_each(|p| f(&mut p.description, place("potential", None, &p.name, "description")));
+    prj.pct_loops.iter_mut().for_each(|l| f(&mut l.description, place("pct_loop", None, &l.name, "description")));
+    prj.revisions.iter_mut().for_each(|r| f(&mut r.description, place("revision", None, &r.name, "description")));
+}
+
+/// The translated lines of a text: those with letters, trimmed.
+fn lines(text: &str) -> impl Iterator<Item = &str> {
+    text.split('\n').map(str::trim).filter(|l| l.chars().any(char::is_alphabetic))
 }
 
 /// The lines of the project texts that are translated (with letters), sorted.
 pub fn source_lines(prj: &Project) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
-    visit(&mut prj.clone(), &mut |t| {
-        out.extend(t.split('\n').map(str::trim).filter(|l| l.chars().any(char::is_alphabetic)).map(String::from));
-    });
+    visit(&mut prj.clone(), &mut |t, _| out.extend(lines(t).map(String::from)));
     out
+}
+
+/// A line of the project texts without a translation into a language, with the places it is used.
+#[derive(Clone, Debug, PartialEq)]
+pub struct MissingWord {
+    pub text: String,
+    pub places: Vec<Place>,
+}
+
+/// The missing-word query: the distinct lines of the project texts that have no translation into `lang`,
+/// sorted, each with its places. Nothing for the source language.
+pub fn missing_words(prj: &Project, lang: &str) -> Vec<MissingWord> {
+    if lang == prj.languages.source {
+        return Vec::new();
+    }
+    let mut out: BTreeMap<String, Vec<Place>> = BTreeMap::new();
+    visit(&mut prj.clone(), &mut |t, at| {
+        for l in lines(t).filter(|l| prj.languages.lookup(l, lang).is_none()) {
+            out.entry(l.to_string()).or_default().push(at.clone());
+        }
+    });
+    out.into_iter().map(|(text, places)| MissingWord { text, places }).collect()
 }
 
 /// The project with its texts in `lang`.
@@ -110,7 +210,7 @@ pub fn translated(prj: &Project, lang: &str) -> Project {
     let mut out = prj.clone();
     if lang != prj.languages.source {
         let langs = prj.languages.clone();
-        visit(&mut out, &mut |t| *t = langs.translate(t, lang));
+        visit(&mut out, &mut |t, _| *t = langs.translate(t, lang));
     }
     out
 }
@@ -227,3 +327,6 @@ pub fn from_csv(prj: &mut Project, text: &str) -> Result<usize, String> {
     }
     Ok(n)
 }
+
+#[cfg(test)]
+mod tests;
