@@ -7,7 +7,8 @@ Comment les liaisons reçoivent leur câble, leur couleur, leur section et leur 
 **Définitions de potentiel** (*Liaisons › Potentiels…*) : type (L, N, PE, DC +/-, signal),
 tension, couleur de fil (codes IEC 60757) et section par potentiel ; préréglages
 IEC 60204-1 (machines, nouveaux projets) et IEC 60445 (couleurs des phases). Les fils
-sans couleur / section propre les prennent du potentiel de leur liaison
+sans couleur / section propre les prennent d'un fil dessiné relié à eux (ou prolongé
+par un point d'interruption), sinon du potentiel de leur liaison
 (aussi derrière des bornes), sinon de la valeur par défaut du projet pour les liaisons
 sans potentiel défini ; les conducteurs de câble gardent les valeurs du câble. Les
 propriétés du fil montrent la valeur automatique et d'où elle vient ; les listes de fils,

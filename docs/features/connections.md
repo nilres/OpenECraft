@@ -7,7 +7,8 @@ How connections get their cable, colour, cross-section and number, and how devic
 **Potential definitions** (*Connections › Potentials…*): kind (L, N, PE, DC +/−, signal),
 voltage, wire colour (IEC 60757 codes) and cross-section per potential; presets
 IEC 60204-1 (machinery, new projects) and IEC 60445 (phase colours). Wires without
-their own colour / cross-section take them from the potential of their connection
+their own colour / cross-section take them from a wire drawn joined to them (or
+continued through an interruption point), else from the potential of their connection
 (also behind terminals), otherwise from the project default for connections without
 a defined potential; cable cores keep the cable's values. The wire properties show
 the automatic value and where it comes from; the wire lists, panel wiring, duct fill,
