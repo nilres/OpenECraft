@@ -627,7 +627,7 @@ fn read_exchange_with(exchange: &Exchange, skip: &dyn Fn(&str) -> bool, options:
         reader.add(id, Matrix4::identity(), source.scale(None)?, None)?;
     }
     let mut last = String::new();
-    for relative in TOLERANCES.map(|t| t * options.tessellation.factor()) {
+    for relative in tolerances(options.tessellation.factor()) {
         let result = (|| {
             let mut builder = MeshBuilder::new();
             for (shells, matrices) in &reader.bodies {

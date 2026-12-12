@@ -287,12 +287,13 @@ pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool, options: &ImportOp
             occurrence.transform = occurrence.transform.try_inverse_affine().unwrap_or(occurrence.transform);
         }
     }
-    // cadmpeg converts lengths to millimetres while decoding.
+    // cadmpeg converts lengths to millimetres while decoding; it reads a file without a
+    // length unit in millimetres: in the unit of the settings, scaled before the mesh
+    // merges its corners, which are compared in millimetres.
     let links = representation_links(&entities);
-    let mesh = mesh_shells(&placed_shells(&ir, &links, skip)?, 1.0, options.tessellation.factor())?;
-    // A file without a length unit is read in millimetres: in the unit of the settings.
     let unitless = !String::from_utf8_lossy(bytes).contains("LENGTH_UNIT");
-    Ok(if unitless { options.unitless(mesh) } else { mesh })
+    let unit = if unitless { options.unit.mm() } else { 1.0 };
+    mesh_shells(&placed_shells(&ir, &links, skip)?, unit, options.tessellation.factor())
 }
 
 

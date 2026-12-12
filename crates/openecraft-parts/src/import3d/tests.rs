@@ -68,12 +68,17 @@ fn the_up_axis_is_turned_to_z() {
 }
 
 #[test]
-fn a_file_without_a_unit_is_read_in_the_unit_of_the_setting() {
-    let mut b = MeshBuilder::new();
+fn a_file_without_a_unit_is_scaled_before_its_corners_are_merged() {
+    // A chamfer of 0.4 mm beside a face of 22.5 mm, in metres: read as millimetres, its
+    // corners lie closer than the thousandth the builder merges and the chamfer is lost.
+    let obj = "v 0 0 0\nv 0.0004 0 0\nv 0 0.0004 0\nv 0.0225 0 0\nv 0 0.0225 0.0225\nf 1 2 3\nf 1 4 5\n";
+    assert_eq!(crate::parse_obj(obj).unwrap().triangles.len(), 1);
+    let metres = crate::parse_obj_in(obj, ModelUnit::Metre.mm() as f32).unwrap();
+    assert_eq!(metres.triangles.len(), 2, "the chamfer is kept");
+    let size = metres.size();
+    assert!((size[0] - 22.5).abs() < 1e-3 && (size[2] - 22.5).abs() < 1e-3, "{size:?}");
+    let mut b = MeshBuilder::scaled(ModelUnit::Inch.mm() as f32);
     cuboid(&mut b, [0.0; 3], [1.0, 2.0, 3.0]);
-    let mesh = b.finish().unwrap();
-    assert_eq!(ImportOptions::default().unitless(mesh.clone()).size(), [1.0, 2.0, 3.0]);
-    let inch = ImportOptions { unit: ModelUnit::Inch, ..Default::default() }.unitless(mesh.clone()).size();
+    let inch = b.finish().unwrap().size();
     assert!((inch[2] - 76.2).abs() < 1e-3, "{inch:?}");
-    assert_eq!(ImportOptions { unit: ModelUnit::Centimetre, ..Default::default() }.unitless(mesh).size(), [10.0, 20.0, 30.0]);
 }

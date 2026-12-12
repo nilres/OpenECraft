@@ -128,14 +128,6 @@ pub struct ImportOptions {
 }
 
 impl ImportOptions {
-    /// The mesh of a file without a unit of length, read as millimetres: in millimetres.
-    pub fn unitless(&self, mut mesh: Mesh3d) -> Mesh3d {
-        if self.unit != ModelUnit::Millimetre {
-            mesh.scale(self.unit.mm() as f32);
-        }
-        mesh
-    }
-
     /// The bodies kept and the model turned to stand on Z; moved to the origin as every
     /// imported model.
     pub fn finish(&self, mesh: Mesh3d) -> Mesh3d {

@@ -75,7 +75,8 @@ pub fn parse_model_3d_with(file: &str, bytes: &[u8], options: &openecraft_step::
         "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid_with(bytes, options),
         "jt" => openecraft_jt::parse_jt(bytes).map(|mesh| options.finish(mesh)),
         "sc" => openecraft_step::parse_solidcraft_with(bytes, options),
-        "stl" | "obj" => parse_mesh(file, bytes).map(|mesh| options.finish(options.unitless(mesh))),
+        "stl" => openecraft_parts::parse_stl_in(bytes, options.unit.mm() as f32).map(|mesh| options.finish(mesh)),
+        "obj" => openecraft_parts::parse_obj_in(&String::from_utf8_lossy(bytes), options.unit.mm() as f32).map(|mesh| options.finish(mesh)),
         _ => parse_mesh(file, bytes).map(|mesh| options.finish(mesh)),
     }
 }

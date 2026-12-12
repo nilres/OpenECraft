@@ -236,3 +236,15 @@ fn the_import_settings_of_the_user_are_read_by_parse_step() {
     let mesh = with_levels(levels, || parse_step(CUBOID_MM.as_bytes())).unwrap();
     assert_size(&mesh, [30.0, 20.0, 10.0]);
 }
+
+#[test]
+fn a_finer_tessellation_still_falls_back_to_the_coarsest_step_of_the_normal_one() {
+    use openecraft_parts::import3d::Tessellation;
+    assert_eq!(tolerances(Tessellation::Normal.factor()), TOLERANCES);
+    let fine = tolerances(Tessellation::Fine.factor());
+    assert_eq!(fine[0], TOLERANCES[0] * Tessellation::Fine.factor(), "starts finer");
+    assert_eq!(fine.last(), TOLERANCES.last(), "{fine:?}");
+    assert!(fine.windows(2).all(|w| w[0] < w[1]), "coarser step by step: {fine:?}");
+    let coarse = tolerances(Tessellation::Coarse.factor());
+    assert_eq!(coarse, TOLERANCES.map(|t| t * Tessellation::Coarse.factor()));
+}

@@ -7,9 +7,19 @@ use openecraft_parts::{Mesh3d, MeshBuilder, MAX_TRIANGLES};
 mod legacy;
 mod native;
 
-/// Chord tolerance relative to shell size (times the factor of the tessellation quality,
-/// `Tessellation::factor`); coarser steps bound the triangle count.
+/// Chord tolerance relative to shell size; coarser steps bound the triangle count.
 const TOLERANCES: [f64; 4] = [0.002, 0.006, 0.02, 0.06];
+
+/// The chord tolerances tried in turn with the factor of the tessellation quality
+/// (`Tessellation::factor`): the steps times the factor, then the steps of the normal
+/// quality that are coarser still, so that a fine quality never gives up on a model the
+/// normal one keeps within [`MAX_TRIANGLES`].
+fn tolerances(factor: f64) -> Vec<f64> {
+    let mut out: Vec<f64> = TOLERANCES.iter().map(|t| t * factor).collect();
+    let last = out[out.len() - 1];
+    out.extend(TOLERANCES.into_iter().filter(|t| *t > last));
+    out
+}
 
 pub(crate) fn body_shells(body: ImportedBody) -> Vec<ImportedSheet> {
     match body {
@@ -88,7 +98,7 @@ where
     <CompressedShell<Point3, C, S> as RobustMeshableShape>::MeshedShape: MeshedShape,
 {
     let mut last = String::new();
-    for relative in TOLERANCES.map(|t| t * factor) {
+    for relative in tolerances(factor) {
         match tessellate(shells, relative, unit, extra) {
             Ok(mesh) => return Ok(mesh),
             Err(e) if e.contains(&MAX_TRIANGLES.to_string()) => last = e,
