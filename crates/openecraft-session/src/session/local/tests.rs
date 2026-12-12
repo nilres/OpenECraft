@@ -319,3 +319,59 @@ fn follow_first(first: &mut Session, second: &mut Session) {
     first.edit(Origin::Editor, "rename", |p| p.pages[2].name = "Followed".into());
     serve_until(&mut [first, second], |s| s[1].prj.pages[2].name == "Followed");
 }
+
+#[test]
+fn closing_a_guest_whose_host_is_in_the_same_program_neither_waits_for_it_nor_loses_its_edit() {
+    let (_dir, manifest) = project_folder("inprocess");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    assert!(second.follows_host());
+    // Sent to the host, which answers on this thread: the window is closed before it does.
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Closed at once".into());
+    let start = std::time::Instant::now();
+    drop(second);
+    assert!(start.elapsed() < std::time::Duration::from_secs(5), "the close waited {:?} for the thread that closes", start.elapsed());
+    serve_until(&mut [&mut first], |s| s[0].prj.pages[0].name == "Closed at once");
+    first.fold_now();
+    assert_eq!(stored_page_name(&manifest), "Closed at once");
+}
+
+#[test]
+fn a_session_file_a_crash_left_is_replaced_by_the_next_program_which_hosts_and_replays() {
+    let (_dir, manifest) = project_folder("stale");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let file = dir.join(local::SESSION_DIR).join(local::LOCAL_FILE);
+    let mut first = open_folder(&manifest);
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Before the crash".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let stale = std::fs::read(&file).unwrap();
+    kill(first);
+    // The crash left the session file: its port and key lead nowhere, and the lock is free.
+    std::fs::write(&file, &stale).unwrap();
+    assert!(matches!(Client::join(&openecraft_core::fsys::Native, &dir), Ok(Join::Alone)), "nobody to join");
+    assert_ne!(stored_page_name(&manifest), "Before the crash");
+    let second = open_folder(&manifest);
+    assert!(second.is_host() && !second.follows_host());
+    assert_eq!(second.prj.pages[0].name, "Before the crash", "the journal of the crashed program is replayed");
+    assert_ne!(std::fs::read(&file).unwrap(), stale, "the session file is the new host's");
+    let Ok(Join::Joined(client)) = Client::join(&openecraft_core::fsys::Native, &dir) else { panic!("joins the new host") };
+    assert_eq!(client.host.port, second.host.as_ref().unwrap().port());
+    let third = open_folder(&manifest);
+    assert!(third.follows_host());
+}
+
+#[test]
+fn a_session_knows_the_folder_it_writes() {
+    let (dir, manifest) = project_folder("knows");
+    let s = open_folder(&manifest);
+    assert!(s.has_folder_of(&manifest));
+    // The same folder by another path.
+    let other = manifest.parent().unwrap().join("..").join("plant").join(manifest.file_name().unwrap());
+    assert!(s.has_folder_of(&other));
+    let (_elsewhere, foreign) = project_folder("knows-other");
+    assert!(!s.has_folder_of(&foreign));
+    assert!(!Session::new(Project::default(), None).has_folder_of(&manifest));
+    drop(s);
+    let _ = std::fs::remove_dir_all(dir);
+}

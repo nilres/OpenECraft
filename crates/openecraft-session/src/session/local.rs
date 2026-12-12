@@ -16,7 +16,7 @@ use openecraft_core::engine::journal::Line;
 use openecraft_core::engine::{log, replay as engine_replay, Txn};
 use openecraft_core::model::Project;
 use openecraft_core::store::local::guest::{Event, Guest};
-use openecraft_core::store::{journal, local, replay, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{journal, layout, local, replay, ProjectFolderStore, ProjectStore};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::{BTreeSet, VecDeque};
 use std::path::Path;
@@ -144,6 +144,14 @@ impl Session {
                 wake();
             }
         })
+    }
+
+    /// Whether this session writes the project folder of the manifest `file`, as its host or
+    /// a guest. A front end opens such a folder in this session's window instead of in a
+    /// second session of the same program, which would follow this one as a guest.
+    pub fn has_folder_of(&self, file: &Path) -> bool {
+        let folder = |manifest: &Path| manifest.parent().map(|dir| std::fs::canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()));
+        self.stored.is_some() && layout::is_manifest(file) && self.stored_at.as_deref().is_some_and(|own| folder(own) == folder(file))
     }
 
     /// Whether this session follows another program that hosts its folder.

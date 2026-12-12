@@ -129,6 +129,24 @@ impl App {
         }
     }
 
+    /// The project, but `except`, whose session writes the project folder of the file
+    /// `file` already ([`Session::has_folder_of`]).
+    pub(super) fn project_with_folder(&self, file: &str, except: Option<u32>) -> Option<u32> {
+        let file = std::path::Path::new(file);
+        let sessions = std::iter::once((self.current, &self.session)).chain(self.parked.iter().map(|p| (p.project, &p.session)));
+        sessions.filter(|(n, _)| Some(*n) != except).find(|(_, s)| s.has_folder_of(file)).map(|(n, _)| n)
+    }
+
+    /// Puts the project `project` in front and raises its window.
+    pub(super) fn show_project(&mut self, ctx: &egui::Context, project: u32) {
+        self.bring_to_front(project);
+        if project == MAIN {
+            ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
+        } else {
+            self.raise_window = self.shell.windows.find(Pane::Project(project));
+        }
+    }
+
     /// The command that opens a project in a window of its own (a file to choose, or a
     /// new project). Not in the browser, which has one window.
     pub(super) fn project_in_new_window(&mut self, ctx: &egui::Context, open: bool) {

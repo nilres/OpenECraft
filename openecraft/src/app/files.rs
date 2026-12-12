@@ -1046,6 +1046,12 @@ impl App {
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
         }
+        // A project folder another window has open stays in that window: a second session
+        // would follow the first, which answers on the same thread.
+        if let Some(p) = self.project_with_folder(&loaded.name, (!new_window).then_some(self.current)) {
+            self.show_project(ctx, p);
+            return self.notify(ctx, tr_fmt!("{} is open in another window already.", io::short_name(&loaded.name)));
+        }
         if let Some(files) = loaded.folder.take() {
             let opened = match loaded.handle {
                 Some(handle) => io::open_folder_target(&loaded.name, files, handle).map(|(prj, conv, target)| (prj, conv, Some(target))),

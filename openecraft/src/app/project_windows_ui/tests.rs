@@ -297,3 +297,32 @@ fn a_project_folder_parked_behind_another_window_answers_the_other_programs_with
     drop(app);
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-twice-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let load = |purpose| Loaded { purpose, name: manifest.display().to_string(), bytes: std::fs::read(&manifest).unwrap(), folder: None, handle: None };
+    let (mut app, ctx) = app();
+    let other = second(&mut app, "Second");
+    app.bring_to_front(MAIN);
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.session.is_host());
+    let windows = app.projects.ids().len();
+    // In a new window, and in the place of the project of another window: the window that has it comes to the front instead.
+    app.file_loaded(&ctx, load(Purpose::ProjectInWindow));
+    assert_eq!(app.projects.ids().len(), windows, "no second session follows the first in this program");
+    app.bring_to_front(other);
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert_eq!(app.current, MAIN);
+    assert!(app.session_of(other).is_some_and(|s| !s.follows_host() && !s.is_host()));
+    assert!(app.messages.last().unwrap().text.contains("is open in another window already"));
+    // Opened again in its own window, it is read again there.
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.session.is_host());
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}

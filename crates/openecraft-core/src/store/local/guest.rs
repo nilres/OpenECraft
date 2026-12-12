@@ -47,6 +47,9 @@ pub struct Guest {
     events: Receiver<Event>,
     stop: Arc<AtomicBool>,
     sender: Option<JoinHandle<()>>,
+    /// The host is a session of this program (a folder open in two of its windows): it
+    /// answers on the thread that drops the guest, which must not wait for it then.
+    in_process: bool,
 }
 
 /// What the threads of a guest share.
@@ -102,6 +105,7 @@ impl Guest {
     pub fn start(client: Client, manifest: &Path, resend: Vec<(u64, Txn)>, wake: Wake) -> std::io::Result<Guest> {
         let (jobs, todo) = mpsc::channel();
         let (tell, events) = mpsc::channel();
+        let in_process = client.host.pid == std::process::id();
         let stop = Arc::new(AtomicBool::new(false));
         for (id, txn) in resend {
             _ = jobs.send((id, txn));
@@ -111,7 +115,7 @@ impl Guest {
         let sender = std::thread::Builder::new().name("local-guest-send".into()).spawn(move || send(&sending, &todo, &stopped))?;
         let stopped = Arc::clone(&stop);
         std::thread::Builder::new().name("local-guest-follow".into()).spawn(move || follow(&link, &stopped))?;
-        Ok(Guest { jobs: Some(jobs), events, stop, sender: Some(sender) })
+        Ok(Guest { jobs: Some(jobs), events, stop, sender: Some(sender), in_process })
     }
 
     /// Sends the transaction `id` to the host after those sent before.
@@ -128,11 +132,13 @@ impl Guest {
 }
 
 impl Drop for Guest {
-    /// Sends what waits, then ends; the follower ends after its wait for the host.
+    /// Sends what waits, then ends; the follower ends after its wait for the host. A host
+    /// of this program may answer on this very thread: the sender then goes on alone, and
+    /// the host takes what waits when it answers next.
     fn drop(&mut self) {
         self.stop.store(true, Ordering::SeqCst);
         drop(self.jobs.take());
-        if let Some(sender) = self.sender.take() {
+        if let Some(sender) = self.sender.take().filter(|_| !self.in_process) {
             _ = sender.join();
         }
     }
