@@ -39,6 +39,9 @@ Strukturrahmen und Regionen, Kabelverschraubungen) gehören zum selben Schritt. 
 externes Plugin zurückgibt, wird als Unterschied zu dem Projekt aufgezeichnet, das es
 bekommen hat. Eine Änderung, die kein Rückgängig-Schritt werden kann (sie passt nicht zum
 zuletzt übernommenen Projekt), wird abgelehnt: Der Befehl schlägt fehl und das Projekt bleibt, wie es war.
+Befehle aller Plugins können als Stapel laufen (das Werkzeug `batch`, `Plugins::run_batch`): ein Schritt
+für alle, die Auswertung, die folgenden Auswertungsseiten und das Schreiben eines Projektordners einmal
+am Ende; schlägt einer fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt seinen Schritt, ab 0 gezählt.
 
 Ein Rust-Plugin kann einen Befehl mit `reg.command_ctx(name, help, params, body)`
 statt `reg.command(…)` registrieren: Der Rumpf bekommt einen `Ctx` (`project`, `set`,
@@ -77,7 +80,7 @@ Ein Bereich listet seine Befehle in einer Tabelle `CTX_COMMANDS` von `CtxSpec`s
 neben den Sitzungswerkzeugen von `cli/` an. Die Werkzeuge, die eine Oberfläche mit
 offenem Projekt selbst ausführt, weil sie ihre Rückgängig-Historie, ihre Datei oder den Computer
 brauchen (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
-`add_title_block_image`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
+`add_title_block_image`, `batch`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
 Projekt ändern, ist gemeinsam; der MCP-Server und der KI-Assistent des Editors führen sie am geöffneten Projekt aus,
 jede Änderung dort ein Rückgängig-Schritt, und seine `find_tools` und `describe_tool` nennen die
 Werkzeuge des Servers ohne Oberfläche, die er auslässt, mit dem Grund. Die Projektprüfungen selbst sind
@@ -261,7 +264,8 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "die Anfrage für das Modell"}` – nur für einen Prompt von `describe` |
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
-(Liste von `[x, y]` in mm), `object` (JSON-Objekt). `required` ist standardmäßig `true`.
+(Liste von `[x, y]` in mm), `object` (JSON-Objekt), `list` (JSON-Array; ein Host davor kennt es
+nicht). `required` ist standardmäßig `true`.
 
 Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
 die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),

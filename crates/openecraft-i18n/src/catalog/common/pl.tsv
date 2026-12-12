@@ -760,6 +760,7 @@ Start page	Strona startowa
 Started	Rozpoczęto
 State	Stan
 Status	Stan
+Step {} of the batch ({}) failed, the batch was taken back: {}	Krok {} partii ({}) nie powiódł się, partia została cofnięta: {}
 Stop	Stop
 String	Łańcuch
 Strip	Listwa zaciskowa

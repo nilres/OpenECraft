@@ -756,6 +756,7 @@ Start page	Página inicial
 Started	Iniciado
 State	Estado
 Status	Status
+Step {} of the batch ({}) failed, the batch was taken back: {}	A etapa {} do lote ({}) falhou, o lote foi desfeito: {}
 Stop	Desligar
 String	String
 Strip	Régua de bornes

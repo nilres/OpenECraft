@@ -756,6 +756,7 @@ Start page	Başlangıç sayfası
 Started	Başladı
 State	Durum
 Status	Durum
+Step {} of the batch ({}) failed, the batch was taken back: {}	Toplu işin {}. adımı ({}) başarısız oldu, toplu iş geri alındı: {}
 Stop	Dur
 String	Dizi
 Strip	Klemens dizisi

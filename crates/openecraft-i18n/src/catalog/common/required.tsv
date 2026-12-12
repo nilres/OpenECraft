@@ -817,6 +817,7 @@ Started	Begonnen	Commencé	Iniciado
 Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now	Startet die nächste Revision, wenn die Änderung freigegebene Seiten ändern würde: Sie werden entsperrt, und die Revision behält ihren jetzigen Stand	Démarre la révision suivante quand la modification changerait des pages libérées : elles sont déverrouillées et la révision garde leur état actuel	Inicia la revisión siguiente cuando el cambio modificaría páginas liberadas: se desbloquean y la revisión conserva su aspecto actual
 State	Zustand	État	Estado
 Status	Status	État	Estado
+Step {} of the batch ({}) failed, the batch was taken back: {}	Schritt {} des Stapels ({}) ist fehlgeschlagen, der Stapel wurde zurückgenommen: {}	L'étape {} du lot ({}) a échoué, le lot a été annulé : {}	El paso {} del lote ({}) falló, se revirtió el lote: {}
 Stop	Aus	Arrêt	Paro
 String	String	Chaîne	String
 Strip	Klemmenleiste	Bornier	Regleta

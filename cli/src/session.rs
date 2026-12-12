@@ -606,6 +606,24 @@ impl Session {
         Ok(value)
     }
 
+    /// Runs the commands of `batch` as one transaction of the history (see [`Plugins::run_batch`]): one undo step, a
+    /// failure of any of them changes nothing and names it. Report blocks that follow the project get their pages once,
+    /// after the last command, in the same undo step.
+    pub fn run_batch(&mut self, batch: &openecraft_api::Batch) -> Result<Vec<serde_json::Value>, String> {
+        let sync_ids = self.is_folder();
+        let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
+        let before = h.state();
+        let (values, _) = self.plugins.run_batch(batch, h, prj, self.origin, sync_ids, false)?;
+        let after = self.history.as_ref().map(History::state);
+        if let Err(e) = self.follow_report_blocks() {
+            self.warnings.push(e);
+        }
+        if let Some(h) = self.history.as_mut().filter(|h| after != Some(before) && Some(h.state()) != after) {
+            h.join_last();
+        }
+        Ok(values)
+    }
+
     /// Report blocks that follow the project get pages for the rows added or removed: a step of their own, which
     /// [`Session::run_command`] joins to the command's.
     fn follow_report_blocks(&mut self) -> Result<(), String> {

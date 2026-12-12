@@ -756,6 +756,7 @@ Start page	Aloitussivu
 Started	Aloitettu
 State	Tila
 Status	Tila
+Step {} of the batch ({}) failed, the batch was taken back: {}	Erän vaihe {} ({}) epäonnistui, erä peruttiin: {}
 Stop	Seis
 String	Merkkijono
 Strip	Riviliitin

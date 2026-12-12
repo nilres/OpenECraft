@@ -158,7 +158,31 @@ impl History {
             self.engine.join_last(self.client);
             // The state between the two steps is one no undo reaches any more.
             self.undo.pop();
+            // What both changed is kept as one revision, so that a batch of many steps keeps what it changed (`changes_since`).
+            if let [.., (_, before), (_, last)] = self.changes.as_mut_slice() {
+                before.extend(last);
+                self.changes.pop();
+                if let Some((rev, _)) = self.changes.last_mut() {
+                    *rev = self.rev;
+                }
+            }
         }
+    }
+
+    /// Names the newest undo step `command` (the steps of a batch joined into one).
+    pub fn name_last(&mut self, command: &str) {
+        self.engine.name_last(self.client, command);
+    }
+
+    /// Takes the last step back for good: undone without the checks of [`History::undo`] (it is a step just made, which
+    /// they let pass) and not to be redone. Gives whether there was one.
+    pub fn take_back_last(&mut self, prj: &mut Project) -> bool {
+        if !self.step_back(prj) {
+            return false;
+        }
+        self.engine.forget_redo(self.client);
+        self.redo.pop();
+        true
     }
 
     fn new_state(&mut self) -> u64 {

@@ -6,7 +6,7 @@
 
 use openecraft_api::output::{self, Hosted, NoFiles};
 use openecraft_api::params::{self, optional, param, Args, Kind, Param};
-use openecraft_api::{Command, Effect, Origin, Plugins};
+use openecraft_api::{Batch, Command, Effect, Origin, Plugins};
 use openecraft_api::builtin::devices;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::Project;
@@ -21,7 +21,8 @@ between connection points (TAG:PIN, e.g. -K1:A1), check to find errors and repor
 tags follow IEC 81346 (-K1 contactor, -S1 switch, -X1 terminal strip). Cables: add_cable_definition draws a line \
 across wires, which become cores of the cable it names (created when new); apply_cable_part takes type and cores \
 from a cable part, set_cable sets length and description. Parts come from the project, the built-in catalog or the \
-parts server (parts_search, parts_get; without a server they search the project and the built-in catalog)."
+parts server (parts_search, parts_get; without a server they search the project and the built-in catalog). batch \
+runs many commands as one change: one undo step, checked once at the end."
     };
 }
 
@@ -42,7 +43,7 @@ selected there, show_items shows pages and items to the user. ",
 /// The tools offered by default: what an agent needs to draw, check and export
 /// schematics. The others stay reachable through the meta tools.
 pub const CORE: &[&str] = &[
-    "new_project", "list_project_templates", "template_values", "open_project", "import_project", "save_project", "convert_project", "list_examples", "project_info", "set_project_info", "undo", "redo",
+    "new_project", "list_project_templates", "template_values", "open_project", "import_project", "save_project", "convert_project", "list_examples", "project_info", "set_project_info", "undo", "redo", "batch",
     "list_pages", "get_page", "add_page", "set_page", "renumber_pages",
     "list_symbols", "place_symbol", "place_part", "update_symbol", "move_items", "delete_items",
     "add_wire", "connect", "route", "update_wire", "add_text", "list_potentials", "set_wire_colors", "set_wire_numbering", "renumber_wires",
@@ -301,6 +302,9 @@ pub trait Workspace {
     /// Runs a command of `plugins` that changes the project; when it fails nothing changed.
     fn run_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String>;
 
+    /// Runs the commands of `batch` as one change (`batch`, [`Plugins::run_batch`]); when one fails nothing changed.
+    fn run_batch(&mut self, plugins: &Plugins, batch: &Batch) -> Result<Vec<Value>, String>;
+
     /// Runs the tool `name`, no command, that changes the project by `f`; when it fails nothing changed.
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
 
@@ -333,6 +337,15 @@ impl Workspace for Project {
 
     fn run_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String> {
         plugins.run(command, self, args)
+    }
+
+    fn run_batch(&mut self, plugins: &Plugins, batch: &Batch) -> Result<Vec<Value>, String> {
+        let before = self.clone();
+        let ran = batch.iter().enumerate().map(|(i, (command, args))| plugins.run(command, self, args).map_err(|e| (i, command, e))).collect::<Result<Vec<_>, _>>();
+        ran.map_err(|(i, command, e)| {
+            *self = before;
+            openecraft_i18n::tr_fmt!("Step {} of the batch ({}) failed, the batch was taken back: {}", i, command.name, e)
+        })
     }
 
     fn change(&mut self, _: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
@@ -385,6 +398,10 @@ impl<'a> ProjectHost<'a> {
             }
             "add_title_block_image" => {
                 self.work.change(tool.name, &mut |prj| openecraft_api::builtin::sheets::add_title_block_image(prj, &a, None))
+            }
+            "batch" => {
+                let batch = self.plugins.batch(args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))?;
+                self.work.run_batch(self.plugins, &batch).map(|results| json!({ "steps": results.len(), "results": results }))
             }
             other => Err(format!("unknown tool: {other}")),
         };

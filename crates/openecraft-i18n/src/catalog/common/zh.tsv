@@ -750,6 +750,7 @@ Start page	开始页
 Started	已开始
 State	状态
 Status	状态
+Step {} of the batch ({}) failed, the batch was taken back: {}	批处理的第 {} 步（{}）失败，整个批处理已撤回：{}
 Stop	停止
 String	组串
 Strip	剥线

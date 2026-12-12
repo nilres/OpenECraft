@@ -35,6 +35,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   leurs identifiants cachés est une étape d'annulation à part : `undo` juste après `save_project` n'annule que ces identifiants. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
+- **Lots :** `batch` exécute des commandes des plugins l'une après l'autre comme une seule
+  modification, données comme `--steps '[{"command": "set_page", "args": {"page": "1", "description": "Power"}}, …]'` :
+  une seule étape d'annulation, et ce qui suit une modification (les pages de rapport qui suivent le
+  projet, les fichiers d'un dossier de projet, dans l'éditeur l'analyse et le dessin) suit une fois,
+  après la dernière commande. Si une commande échoue, tout le lot est annulé et l'erreur indique
+  l'étape, comptée à partir de 0.
 - **Anciens formats de fichier :** un projet d'un ancien format de fichier s'ouvre et se
   lit comme les autres, converti en mémoire ; rien n'est écrit. Il n'est écrasé qu'avec
   accord : `open_project --upgrade`, ou `save_project --upgrade`, qui garde les
@@ -499,7 +505,7 @@ les outils du projet, ici et à son *Assistant IA* intégré, aussi `undo` et `r
 de l'agent dans l'historique de l'éditeur (jamais par-dessus une étape de l'utilisateur ou une
 modification encore ouverte), `assign_part` (articles du
 projet et du catalogue intégré), `table_get`, `project_info`, `set_project_info` et
-`add_title_block_image` ; il ne lit et n'écrit aucun fichier pour l'agent. Les outils qu'il laisse
+`add_title_block_image` et `batch`, une étape d'annulation de l'agent ; il ne lit et n'écrit aucun fichier pour l'agent. Les outils qu'il laisse
 au serveur sur un fichier de projet (`new_project`, `open_project`, `save_project`, les outils
 `parts_…` et `vault_…` et ceux qui lisent des fichiers) sont nommés par `find_tools` et
 `describe_tool` avec la raison : le projet s'ouvre et s'enregistre dans l'éditeur. `mcp --attach` transmet

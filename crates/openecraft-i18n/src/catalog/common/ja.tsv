@@ -750,6 +750,7 @@ Start page	スタートページ
 Started	開始済み
 State	状態
 Status	ステータス
+Step {} of the batch ({}) failed, the batch was taken back: {}	バッチの手順 {} ({}) が失敗したため、バッチ全体を取り消しました: {}
 Stop	停止
 String	ストリング
 Strip	被覆剥き

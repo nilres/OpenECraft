@@ -35,6 +35,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   an undo step of its own: `undo` right after `save_project` takes back only those ids. An archive given as `--project` stays
   unchanged: save the project as a project file (`save_project --path <file>.oec`) or
   convert the archive (`convert_project`).
+- **Batches:** `batch` runs commands of the plugins one after another as one change, given
+  as `--steps '[{"command": "set_page", "args": {"page": "1", "description": "Power"}}, …]'`: one undo step, and what
+  follows a change (report pages that follow the project, the files of a project folder, in
+  the editor the analysis and the drawing) follows once, after the last command. When a
+  command fails, the whole batch is taken back and the error names the step, counted from 0.
 - **Older file formats:** a project of an older file format opens and is read like any
   other, converted in memory; nothing is written. It is written over only with consent:
   `open_project --upgrade`, or `save_project --upgrade`, which keeps the changes made
@@ -450,7 +455,7 @@ run without asking* is on; each is one undo step. The editor offers the tools
 of the project, here and to its built-in *AI assistant*, also `undo` and `redo` of the agent's
 own steps in the editor's history (never over a step of the user or an edit still open), `assign_part` (parts of the project
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
-`add_title_block_image`; it reads and writes no files for the agent. The tools it leaves to the
+`add_title_block_image`, and `batch`, one undo step of the agent; it reads and writes no files for the agent. The tools it leaves to the
 server on a project file (`new_project`, `open_project`, `save_project`, the `parts_…` and
 `vault_…` tools and those that read files) are named by `find_tools` and `describe_tool` with
 why: the project is opened and saved in the editor. `mcp --attach` passes the messages of

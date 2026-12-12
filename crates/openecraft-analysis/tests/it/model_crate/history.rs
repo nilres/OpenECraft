@@ -534,6 +534,30 @@ fn a_joined_step_is_undone_with_the_step_before() {
 }
 
 #[test]
+fn steps_joined_one_by_one_keep_what_they_changed_as_one_revision_and_are_taken_back_for_good() {
+    let mut prj = Project::default();
+    let mut h = History::new(&prj);
+    prj.info.name = "before".into();
+    super::commit(&mut h, &prj);
+    let (before, rev) = (prj.clone(), h.rev);
+    // More steps than the undo history holds, joined as they come (a batch).
+    for i in 0..MAX_STEPS + 50 {
+        prj.info.description = format!("{i}");
+        super::commit(&mut h, &prj);
+        if i > 0 {
+            h.join_last();
+        }
+    }
+    h.name_last("batch");
+    assert_eq!((h.undo_steps(), h.next_undo().map(|t| t.command.as_str())), (2, Some("batch")));
+    let changed = h.changes_since(rev);
+    assert!(!changed.is_empty() && changed != ChangeSet::all(), "the change set of the batch, not everything");
+    assert!(h.take_back_last(&mut prj));
+    assert_eq!(prj, before);
+    assert_eq!((h.undo_steps(), h.can_redo()), (1, false), "the batch is not to be redone");
+}
+
+#[test]
 fn a_step_that_swaps_two_device_tags_is_undone_and_redone() {
     let mut prj = openecraft_core::sample::demo_project();
     prj.sync_device_ids();

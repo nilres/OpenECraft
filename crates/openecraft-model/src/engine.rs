@@ -149,6 +149,18 @@ impl Engine {
         }
     }
 
+    /// Names the newest undo step of `client` `command` (a batch of steps joined into one).
+    pub fn name_last(&mut self, client: ClientId, command: &str) {
+        if let Some(t) = self.undo.get_mut(&client).and_then(|s| s.last_mut()) {
+            t.command = command.into();
+        }
+    }
+
+    /// Drops the newest redo step of `client`: a step taken back that is not to be brought again.
+    pub fn forget_redo(&mut self, client: ClientId) {
+        self.redo.get_mut(&client).and_then(Vec::pop);
+    }
+
     pub fn undo_steps(&self, client: ClientId) -> usize {
         self.undo.get(&client).map_or(0, Vec::len)
     }

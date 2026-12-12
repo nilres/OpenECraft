@@ -756,6 +756,7 @@ Start page	Startside
 Started	Startet
 State	Tilstand
 Status	Status
+Step {} of the batch ({}) failed, the batch was taken back: {}	Trin {} i batchen ({}) mislykkedes, batchen blev taget tilbage: {}
 Stop	Stop
 String	Streng
 Strip	Klemrække
