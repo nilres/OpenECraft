@@ -111,6 +111,13 @@ pub static TOOLS: &[Tool] = &[
         needs_project: true,
         run: set_project_info,
     },
+    Tool {
+        name: "batch",
+        help: tr_const!("Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch"),
+        params: &[param("steps", Kind::Objects, tr_const!("The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch"))],
+        needs_project: true,
+        run: batch,
+    },
     Tool { name: "undo", help: tr_const!("Undoes the last change"), params: &[], needs_project: true, run: undo },
     Tool { name: "redo", help: tr_const!("Redoes the last undone change"), params: &[], needs_project: true, run: redo },
 ];
@@ -432,6 +439,38 @@ fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
         Ok(())
     })?;
     summary(s)
+}
+
+fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let steps = a.value("steps").and_then(Value::as_array).cloned().unwrap_or_default();
+    // Every step is looked up before the first runs: a batch with a wrong name changes nothing.
+    let mut calls = Vec::new();
+    for (i, step) in steps.iter().enumerate() {
+        let name = step.get("tool").and_then(Value::as_str).unwrap_or_default();
+        let entry = super::lookup(s, name).filter(|e| name != "batch" && e.needs_project()).ok_or_else(|| tr_fmt!("Step {} of the batch: {} is no tool on the open project", i + 1, name))?;
+        let Some(args) = step.get("args").map_or(Some(serde_json::Map::new()), |v| v.as_object().cloned()) else {
+            return Err(tr_fmt!("Step {} of the batch: args must be a JSON object", i + 1));
+        };
+        calls.push((entry, args));
+    }
+    if !s.start_batch() {
+        return Err(tr("A batch cannot run inside another").to_string());
+    }
+    let undo_steps = s.undo_steps();
+    let mut results = Vec::new();
+    for (i, (entry, args)) in calls.into_iter().enumerate() {
+        match super::call(s, entry.clone(), &args) {
+            Ok(v) => results.push(v),
+            Err(e) => {
+                // Without its follow: `call` takes back the whole batch.
+                s.end_batch_failed();
+                return Err(tr_fmt!("Step {} of the batch ({}) failed: {}", i + 1, entry.name(), e));
+            }
+        }
+        s.join_batch(undo_steps);
+    }
+    s.end_batch(undo_steps);
+    Ok(json!({ "steps": results.len(), "results": results }))
 }
 
 fn undo(s: &mut Session, _: &Args) -> Result<Value, String> {

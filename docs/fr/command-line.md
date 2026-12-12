@@ -35,6 +35,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   leurs identifiants cachés est une étape d'annulation à part : `undo` juste après `save_project` n'annule que ces identifiants. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
+- **Lots :** `batch --json '{"steps": [{"tool": "add_text", "args": {…}}, …]}'` exécute
+  plusieurs outils sur le projet ouvert en une seule étape d'annulation. Les blocs de rapport
+  qui suivent le projet reçoivent leurs pages une fois, à la fin, et un dossier de projet est
+  écrit une fois ; une étape qui échoue annule tout le lot. Les scripts et les agents qui font
+  de nombreuses modifications l'utilisent.
 - **Anciens formats de fichier :** un projet d'un ancien format de fichier s'ouvre et se
   lit comme les autres, converti en mémoire ; rien n'est écrit. Il n'est écrasé qu'avec
   accord : `open_project --upgrade`, ou `save_project --upgrade`, qui garde les

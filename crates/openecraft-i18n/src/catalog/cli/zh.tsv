@@ -1,5 +1,6 @@
 # English<TAB>简体中文 – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	（仅限 MCP 服务器）
+A batch cannot run inside another	批处理不能在另一个批处理中运行
 A name is given to the copy of one project only	仅在复制单个项目时才能为副本指定名称
 A save of the project was stopped: the next open finishes it, check the files after that	项目的一次保存被中断：下次打开时会完成它，之后再检查文件
 A template needs a name	模板需要名称
@@ -251,6 +252,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	角色名称
 Role of requests without sign-in; none: sign-in needed for reading	未登录请求的角色；none：读取需要登录
 Role: reader, manufacturer, editor, admin or a defined role	角色：reader, manufacturer, editor, admin 或已定义的角色
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	将多个工具作为一个撤销步骤在打开的项目上运行：报表块跟随，项目文件夹在最后写入一次；失败的步骤会撤销整个批处理
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	将页上的元素（窗口宏）或整页（页宏）连同其使用的项目数据作为宏或宏的变体保存到宏库文件中
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	将项目作为模板保存到模板文件夹中，包括其参数、公式和页条件；与内置模板同名的用户模板将取代该内置模板
 Saves the project to its file or to a new path	将项目保存到其文件或新路径
@@ -277,6 +279,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	从项目模板开始：内置模板（Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)）或项目文件
 Start from an example project (names: list_examples)	从示例项目开始（名称：list_examples）
 Start from the demo project	从演示项目开始
+Step {} of the batch ({}) failed: {}	批处理的第 {} 步 ({}) 失败：{}
+Step {} of the batch: args must be a JSON object	批处理的第 {} 步：args 必须是 JSON 对象
+Step {} of the batch: {} is no tool on the open project	批处理的第 {} 步：{} 不是打开项目上的工具
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	在部件服务器上为部件存储文件（数据手册、图像、模型、宏 …）
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	将项目自有的标题栏、报表方案和图框保存为零件服务器上的公司表单库（编辑者）
 Subproject file (.oec)	子项目文件 (.oec)
@@ -299,6 +304,7 @@ The parts server has no form library yet	零件服务器上还没有表单库
 The project has no file yet: pass a path	项目尚无文件：请传递路径
 The project has no title blocks, report schemes or plot frames of its own	项目没有自有的标题栏、报表方案或图框
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	正在运行的仿真的状态：设备及其电压、电流和功率，电位以及到目前为止的状态变化
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	按顺序排列的工具，每个为 {\"tool\": 名称, \"args\": {…}}；只能是打开项目上的工具，不能是批处理
 The value; empty removes the value of the level	值；留空则删除该级别的值
 This command needs a project: --project <file>	此命令需要一个项目：--project <文件>
 Title block of the project (list_title_blocks)	项目的标题栏（list_title_blocks）

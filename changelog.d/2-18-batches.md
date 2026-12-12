@@ -1,0 +1,1 @@
+- **Batches for scripts and agents:** the command line and MCP tool `batch` runs several tools on the open project as one undo step; report blocks that follow the project and the write of a project folder happen once, at its end, and a step that fails takes back the whole batch. Plugins can declare a parameter of the new kind `objects` (a list of JSON objects).

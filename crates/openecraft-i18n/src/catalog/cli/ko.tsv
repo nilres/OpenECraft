@@ -1,5 +1,6 @@
 # English<TAB>한국어 – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(MCP 서버 전용)
+A batch cannot run inside another	배치는 다른 배치 안에서 실행할 수 없습니다
 A name is given to the copy of one project only	이름은 프로젝트 하나의 사본에만 지정할 수 있습니다
 A save of the project was stopped: the next open finishes it, check the files after that	프로젝트 저장이 중단되었습니다: 다음에 열 때 완료되며, 그 후에 파일을 검사하십시오
 A template needs a name	템플릿에는 이름이 필요합니다
@@ -251,6 +252,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	역할 이름
 Role of requests without sign-in; none: sign-in needed for reading	로그인하지 않은 요청의 역할. none: 읽으려면 로그인 필요
 Role: reader, manufacturer, editor, admin or a defined role	역할: reader, manufacturer, editor, admin 또는 정의된 역할
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	열린 프로젝트에서 여러 도구를 하나의 실행 취소 단계로 실행합니다. 보고서 블록이 따라가고 프로젝트 폴더는 마지막에 한 번 기록됩니다. 실패한 단계는 배치 전체를 되돌립니다
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	페이지의 항목(창 매크로) 또는 페이지 전체(페이지 매크로)를 사용하는 프로젝트 데이터와 함께 매크로 또는 매크로의 변형으로 매크로 라이브러리 파일에 저장합니다
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	프로젝트를 매개 변수, 수식 및 페이지 조건과 함께 템플릿 폴더에 템플릿으로 저장합니다. 기본 제공 템플릿과 이름이 같은 사용자 템플릿은 그 템플릿을 대신합니다
 Saves the project to its file or to a new path	프로젝트를 해당 파일 또는 새 경로에 저장합니다
@@ -277,6 +279,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	프로젝트 템플릿으로 시작: 기본 제공 템플릿(Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) 또는 프로젝트 파일
 Start from an example project (names: list_examples)	예제 프로젝트에서 시작 (이름: list_examples)
 Start from the demo project	데모 프로젝트에서 시작
+Step {} of the batch ({}) failed: {}	배치의 {}단계({})가 실패했습니다: {}
+Step {} of the batch: args must be a JSON object	배치의 {}단계: args는 JSON 객체여야 합니다
+Step {} of the batch: {} is no tool on the open project	배치의 {}단계: {}은(는) 열린 프로젝트의 도구가 아닙니다
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	부품 서버의 부품에 파일(데이터시트, 이미지, 모델, 매크로 …)을 저장합니다
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	프로젝트 자체의 표제란, 보고서 체계, 플롯 프레임을 부품 서버의 회사 양식 라이브러리로 저장합니다(편집자)
 Subproject file (.oec)	하위 프로젝트 파일(.oec)
@@ -299,6 +304,7 @@ The parts server has no form library yet	부품 서버에 아직 양식 라이�
 The project has no file yet: pass a path	프로젝트에 아직 파일이 없습니다. 경로를 지정하세요
 The project has no title blocks, report schemes or plot frames of its own	프로젝트에 자체 표제란, 보고서 체계, 플롯 프레임이 없습니다
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	실행 중인 시뮬레이션의 상태: 장치(전압, 전류, 전력), 전위 및 지금까지의 상태 변화
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	순서대로 나열한 도구, 각각 {\"tool\": 이름, \"args\": {…}}. 열린 프로젝트의 도구만, 배치는 불가
 The value; empty removes the value of the level	값. 비워 두면 수준의 값을 제거합니다
 This command needs a project: --project <file>	이 명령에는 프로젝트가 필요합니다: --project <파일>
 Title block of the project (list_title_blocks)	프로젝트의 표제란(list_title_blocks)

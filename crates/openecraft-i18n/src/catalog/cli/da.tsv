@@ -1,5 +1,6 @@
 # English<TAB>Dansk – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(kun MCP-server)
+A batch cannot run inside another	En batch kan ikke køre inde i en anden
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
 A name is given to the copy of one project only	Et navn gives kun til kopien af ét projekt
 A save of the project was stopped: the next open finishes it, check the files after that	En gemning af projektet blev afbrudt: næste åbning fuldfører den, kontrollér filerne derefter
@@ -265,6 +266,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Rollenavn
 Role of requests without sign-in; none: sign-in needed for reading	Rolle for anmodninger uden logon; none: logon kræves for at læse
 Role: reader, manufacturer, editor, admin or a defined role	Rolle: reader, manufacturer, editor, admin eller en defineret rolle
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Kører flere værktøjer på det åbne projekt som ét fortryd-trin: rapportblokke følger med, og en projektmappe skrives én gang, til sidst; et trin, der mislykkes, tager hele batchen tilbage
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Gemmer elementer på en side (vinduesmakro) eller hele siden (sidemakro) med de projektdata, de bruger, som en makro eller en variant af en makro i en makrobiblioteksfil
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Gemmer projektet som en skabelon i skabelonmappen med dets parametre, formler og sidebetingelser; en af brugerens skabeloner med navnet på en medfølgende skabelon træder i dens sted
 Saves the project to its file or to a new path	Gemmer projektet i dets fil eller under en ny sti
@@ -291,6 +293,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Start fra en projektskabelon: en indbygget (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) eller en projektfil
 Start from an example project (names: list_examples)	Start fra et eksempelprojekt (navne: list_examples)
 Start from the demo project	Start fra demoprojektet
+Step {} of the batch ({}) failed: {}	Trin {} i batchen ({}) mislykkedes: {}
+Step {} of the batch: args must be a JSON object	Trin {} i batchen: args skal være et JSON-objekt
+Step {} of the batch: {} is no tool on the open project	Trin {} i batchen: {} er ikke et værktøj på det åbne projekt
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Gemmer en fil (datablad, billede, model, makro …) med en artikel på artikelserveren
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Gemmer projektets egne tegningshoveder, rapportskemaer og tegningsrammer som firmaets formularbibliotek på komponentserveren (redaktører)
 Subproject file (.oec)	Delprojektfil (.oec)
@@ -315,6 +320,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 The project is not a project folder or split project	Projektet er hverken en projektmappe eller et opdelt projekt
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depotet er overfladisk, så de pushede objekter kan ikke afgøres: hent først dets historik (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Tilstanden for den kørende simulering: enheder med spænding, strøm og effekt, potentialer og de hidtidige tilstandsskift
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	Værktøjerne i rækkefølge, hvert {\"tool\": navn, \"args\": {…}}; kun værktøjer på det åbne projekt, ingen batch
 The value; empty removes the value of the level	Værdien; tom fjerner niveauets værdi
 This command needs a project: --project <file>	Denne kommando kræver et projekt: --project <fil>
 This computer keeps no record of its working copies	Denne computer fører intet register over sine arbejdskopier

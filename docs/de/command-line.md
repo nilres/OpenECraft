@@ -36,6 +36,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--project` angegebenes Archiv bleibt unverändert: Speichern Sie das Projekt als
   Projektdatei (`save_project --path <file>.oec`) oder wandeln Sie das Archiv um
   (`convert_project`).
+- **Stapel:** `batch --json '{"steps": [{"tool": "add_text", "args": {…}}, …]}'` führt
+  mehrere Werkzeuge am offenen Projekt als einen Rückgängig-Schritt aus. Berichtsblöcke, die
+  dem Projekt folgen, erhalten ihre Seiten einmal, am Ende, und ein Projektordner wird einmal
+  geschrieben; ein Schritt, der fehlschlägt, nimmt den ganzen Stapel zurück. Skripte und
+  Agenten, die viele Änderungen machen, nutzen ihn.
 - **Ältere Dateiformate:** Ein Projekt eines älteren Dateiformats öffnet sich und wird
   gelesen wie jedes andere, im Speicher konvertiert; nichts wird geschrieben. Überschrieben
   wird es nur mit Zustimmung: `open_project --upgrade` oder `save_project --upgrade`, das

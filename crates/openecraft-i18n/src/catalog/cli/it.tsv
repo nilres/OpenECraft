@@ -1,5 +1,6 @@
 # English<TAB>Italiano – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(solo server MCP)
+A batch cannot run inside another	Un batch non può essere eseguito dentro un altro
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	È in corso un merge, un rebase o un cherry-pick: interromperlo prima (git merge --abort, git rebase --abort o git cherry-pick --abort), poi eseguire resolve_client_clash
 A name is given to the copy of one project only	Un nome viene dato solo alla copia di un unico progetto
 A save of the project was stopped: the next open finishes it, check the files after that	Un salvataggio del progetto è stato interrotto: la prossima apertura lo completa, controlla i file dopo
@@ -265,6 +266,7 @@ Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, admin
 Role name	Nome del ruolo
 Role of requests without sign-in; none: sign-in needed for reading	Ruolo delle richieste senza accesso; none: accesso necessario per la lettura
 Role: reader, manufacturer, editor, admin or a defined role	Ruolo: reader, manufacturer, editor, admin o un ruolo definito
+Runs several tools on the open project as one undo step: report blocks follow and a project folder is written once, at the end; a step that fails takes back the whole batch	Esegue più strumenti sul progetto aperto come un unico passo di annullamento: i blocchi di report seguono e una cartella di progetto viene scritta una volta, alla fine; un passo che fallisce annulla l'intero batch
 Saves items of a page (window macro) or the whole page (page macro) with the project data they use as a macro or a variant of one in a macro library file	Salva elementi di una pagina (macro finestra) o l'intera pagina (macro di pagina) con i dati di progetto che utilizzano come macro o come variante di una macro in un file di libreria delle macro
 Saves the project as a template in the templates folder, with its parameters, formulas and page conditions; a template of the user with the name of a bundled one takes its place	Salva il progetto come modello nella cartella dei modelli, con i relativi parametri, formule e condizioni di pagina; un modello dell'utente con il nome di uno incluso ne prende il posto
 Saves the project to its file or to a new path	Salva il progetto nel suo file o in un nuovo percorso
@@ -291,6 +293,9 @@ Start from a project template (list_project_templates: the bundled ones such as 
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Inizia da un modello di progetto: uno predefinito (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) o un file di progetto
 Start from an example project (names: list_examples)	Partire da un progetto di esempio (nomi: list_examples)
 Start from the demo project	Parti dal progetto demo
+Step {} of the batch ({}) failed: {}	Il passo {} del batch ({}) non è riuscito: {}
+Step {} of the batch: args must be a JSON object	Passo {} del batch: args deve essere un oggetto JSON
+Step {} of the batch: {} is no tool on the open project	Passo {} del batch: {} non è uno strumento del progetto aperto
 Stores a file (datasheet, image, model, macro …) with a part on the parts server	Salva un file (scheda tecnica, immagine, modello, macro …) con un articolo sul server articoli
 Stores the project's own title blocks, report schemes and plot frames as the company's form library on the parts server (editors)	Salva i cartigli, gli schemi di report e le cornici del progetto come libreria dei moduli aziendale sul server articoli (editori)
 Subproject file (.oec)	File di sottoprogetto (.oec)
@@ -315,6 +320,7 @@ The project has no title blocks, report schemes or plot frames of its own	Il pro
 The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
 The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Il repository è superficiale, quindi gli oggetti inviati non si possono riconoscere: recuperarne prima la cronologia (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Lo stato della simulazione in corso: dispositivi con tensione, corrente e potenza, potenziali e i cambi di stato avvenuti finora
+The tools in order, each {\"tool\": name, \"args\": {…}}; only tools on the open project, no batch	Gli strumenti in ordine, ciascuno {\"tool\": nome, \"args\": {…}}; solo strumenti del progetto aperto, nessun batch
 The value; empty removes the value of the level	Il valore; vuoto rimuove il valore del livello
 This command needs a project: --project <file>	Questo comando richiede un progetto: --project <file>
 This computer keeps no record of its working copies	Questo computer non tiene un registro delle sue copie di lavoro

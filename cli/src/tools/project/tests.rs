@@ -492,3 +492,55 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
     assert_eq!(named["deleted"].as_u64(), Some(1));
     assert!(s.project().unwrap().devices.get("-F91").is_none());
 }
+
+#[test]
+fn a_batch_of_1000_operations_follows_once_and_undoes_as_one_step() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections" })).unwrap();
+    run(&mut s, "generate_report_blocks", json!({ "name": "Cables" })).unwrap();
+    let report = run(&mut s, "list_report_blocks", json!({})).unwrap()[0]["pages"][0].as_str().unwrap().to_string();
+    run(&mut s, "set_report_page", json!({ "page": report, "follow": true })).unwrap();
+    let page = schematic(&s);
+    let text = |i: usize| json!({ "tool": "add_text", "args": { "page": page, "x": 10, "y": 10 + i % 100, "text": format!("T{i}") } });
+    // One command alone: the report blocks follow after it.
+    let follows = s.follows;
+    run(&mut s, "add_text", text(0)["args"].clone()).unwrap();
+    assert_eq!(s.follows, follows + 1);
+
+    let (before, steps) = (s.project().unwrap().clone(), s.undo_steps());
+    let r = run(&mut s, "batch", json!({ "steps": (0..1000).map(text).collect::<Vec<_>>() })).unwrap();
+    assert_eq!(r["steps"], 1000);
+    assert_eq!(s.follows, follows + 2, "the batch follows once, at its end");
+    assert_eq!(s.undo_steps(), steps + 1, "one undo step");
+    let texts = |p: &Project| p.pages.iter().find(|pg| pg.kind == PageKind::Schematic).unwrap().texts.len();
+    assert_eq!(texts(s.project().unwrap()), texts(&before) + 1000);
+    run(&mut s, "undo", json!({})).unwrap();
+    assert!(s.project().unwrap() == &before, "undo takes the whole batch back");
+}
+
+#[test]
+fn a_batch_that_fails_changes_nothing() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let page = schematic(&s);
+    let (before, steps) = (s.project().unwrap().clone(), s.undo_steps());
+    let ok = json!({ "tool": "add_text", "args": { "page": page, "x": 10, "y": 10, "text": "A" } });
+    let bad = json!({ "tool": "add_text", "args": { "page": "Nope", "x": 10, "y": 10, "text": "B" } });
+    let e = run(&mut s, "batch", json!({ "steps": [ok, ok, bad] })).unwrap_err();
+    assert!(e.contains("Step 3"), "{e}");
+    assert!(s.project().unwrap() == &before);
+    assert_eq!(s.undo_steps(), steps);
+    for steps in [json!([{ "tool": "batch", "args": { "steps": [] } }]), json!([{ "tool": "nope" }]), json!([{ "tool": "new_project" }]), json!([{ "tool": "add_text", "args": 1 }])] {
+        assert!(run(&mut s, "batch", json!({ "steps": steps })).is_err(), "{steps}");
+    }
+    assert!(s.project().unwrap() == &before);
+    // Afterwards a tool works on its own again.
+    run(&mut s, "add_text", ok["args"].clone()).unwrap();
+    assert_eq!(s.undo_steps(), steps + 1);
+}
+
+/// The name of the first schematic page of the open project.
+fn schematic(s: &Session) -> String {
+    s.project().unwrap().pages.iter().find(|p| p.kind == PageKind::Schematic).unwrap().name.clone()
+}
