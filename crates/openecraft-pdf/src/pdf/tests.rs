@@ -564,3 +564,16 @@ fn bold_texts_are_aligned_by_the_widths_of_the_bold_font() {
     assert!((start(true) - (100.0 - 5.14)).abs() < 0.01, "{}", start(true));
     assert!((start(false) - (100.0 - 4.445)).abs() < 0.01, "{}", start(false));
 }
+
+#[test]
+fn a_spline_is_drawn_with_bezier_curves() {
+    use openecraft_core::model::*;
+    let mut prj = Project::default();
+    let pts = vec![p(20.0, 20.0), p(40.0, 30.0), p(60.0, 20.0)];
+    prj.pages[0].shapes.push(Shape { id: 1, kind: ShapeKind::Polyline, pts, spline: true, ..Default::default() });
+    let pdf = document(&prj);
+    // From the first point (20 mm = 56.69 pt) one curve to each further point.
+    let curve = pdf.split('\n').find(|l| l.contains("56.69 ") && l.contains(" c ")).unwrap_or_else(|| panic!("{pdf}"));
+    assert_eq!(curve.matches(" c ").count(), 2, "{curve}");
+    assert!(curve.trim_end().ends_with(" c S"), "{curve}");
+}
