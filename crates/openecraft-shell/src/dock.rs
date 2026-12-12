@@ -115,6 +115,8 @@ pub enum ToolPane {
     Vault,
     Plugins,
     PluginCommands,
+    /// The tables of the panes of the plugins (`openecraft_api::PluginPane`).
+    PluginPanes,
     Assistant,
     /// The devices of the running simulation and the scenarios of the project.
     Simulation,
@@ -126,7 +128,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 44] = [
+    pub const ALL: [ToolPane; 45] = [
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
@@ -167,6 +169,7 @@ impl ToolPane {
         ToolPane::Vault,
         ToolPane::Plugins,
         ToolPane::PluginCommands,
+        ToolPane::PluginPanes,
         ToolPane::Assistant,
         ToolPane::Simulation,
         ToolPane::Timing,
@@ -603,7 +606,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         ),
         (tr_const!("Tools"), tools(&[T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::Forms, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
-        (tr_const!("Plugins"), tools(&[T::PluginCommands, T::Plugins])),
+        (tr_const!("Plugins"), tools(&[T::PluginCommands, T::PluginPanes, T::Plugins])),
         (tr_const!("Help"), tools(&[T::Help])),
     ]
 }

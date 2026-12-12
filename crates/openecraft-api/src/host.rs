@@ -191,6 +191,15 @@ impl Plugins {
         self.reports().find(|r| r.name == name)
     }
 
+    /// The panes of the enabled plugins.
+    pub fn panes(&self) -> impl Iterator<Item = &crate::PluginPane> {
+        self.enabled().flat_map(|r| &r.panes)
+    }
+
+    pub fn pane(&self, name: &str) -> Option<&crate::PluginPane> {
+        self.panes().find(|p| p.name == name)
+    }
+
     pub fn exporters(&self) -> impl Iterator<Item = &Exporter> {
         self.enabled().flat_map(|r| &r.exporters)
     }

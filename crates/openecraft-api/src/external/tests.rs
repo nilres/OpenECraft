@@ -671,3 +671,23 @@ fn ribbon_buttons_are_read_from_describe() {
     let mut p = Plugins::default();
     assert!(p.add(&describe(json!([{ "command": "other" }])), Origin::External("ribbon".into())).is_err());
 }
+
+#[test]
+fn panes_are_read_from_describe_and_answered_by_pane() {
+    let info = Info { id: "panes".into(), name: Text::Owned("Panes".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "panes": [{ "name": "page_count", "title": "Pages", "help": "How many pages" }] })),
+        Some("pane") => {
+            assert_eq!(req["name"], "page_count");
+            Ok(json!({ "headers": ["Pages"], "rows": [[req["project"]["pages"].as_array().unwrap().len().to_string()]] }))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("panes".into())).unwrap();
+    let pane = p.pane("page_count").unwrap();
+    assert_eq!((crate::params::text(&pane.title), crate::params::text(&pane.help)), ("Pages", "How many pages"));
+    let prj = openecraft_core::sample::demo_project();
+    let t = (pane.run)(&prj).unwrap();
+    assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
+}
