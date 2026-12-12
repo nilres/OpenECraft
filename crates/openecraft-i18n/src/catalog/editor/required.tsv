@@ -61,10 +61,13 @@
 1 object copied to {}, with 1 definition it lacked	1 Objekt nach {} kopiert, mit 1 dort fehlenden Definition	1 objet copié dans {}, avec 1 définition qui lui manquait	1 objeto copiado a {}, con 1 definición que le faltaba
 1 object copied to {}, with {} definitions it lacked	1 Objekt nach {} kopiert, mit {} dort fehlenden Definitionen	1 objet copié dans {}, avec {} définitions qui lui manquaient	1 objeto copiado a {}, con {} definiciones que le faltaban
 1 object pasted	1 Objekt eingefügt	1 objet collé	1 objeto pegado
+1 page copied	1 Seite kopiert	1 page copiée	1 página copiada
 1 page copied to {}	1 Seite nach {} kopiert	1 page copiée dans {}	1 página copiada a {}
 1 page copied to {}, with 1 definition it lacked	1 Seite nach {} kopiert, mit 1 dort fehlenden Definition	1 page copiée dans {}, avec 1 définition qui lui manquait	1 página copiada a {}, con 1 definición que le faltaba
 1 page copied to {}, with {} definitions it lacked	1 Seite nach {} kopiert, mit {} dort fehlenden Definitionen	1 page copiée dans {}, avec {} définitions qui lui manquaient	1 página copiada a {}, con {} definiciones que le faltaban
+1 page duplicated	1 Seite dupliziert	1 page dupliquée	1 página duplicada
 1 page gets a new name	1 Seite erhält einen neuen Namen	1 page reçoit un nouveau nom	1 página recibe un nuevo nombre
+1 page pasted	1 Seite eingefügt	1 page collée	1 página pegada
 1 page renamed	1 Seite umbenannt	1 page renommée	1 página renombrada
 1 project on the server	1 Projekt auf dem Server	1 projet sur le serveur	1 proyecto en el servidor
 1 rail	1 Tragschiene	1 rail	1 carril
@@ -735,6 +738,8 @@ Copies an address of the web editor that holds the whole project: whoever opens 
 Copies function texts between both representations where one is empty	Kopiert Funktionstexte zwischen beiden Darstellungen, wo eine leer ist	Copie les textes de fonction entre les deux représentations lorsque l'une est vide	Copia los textos de función entre ambas representaciones cuando una está vacía
 Copies in rows and columns	Kopien in Zeilen und Spalten	Copies en lignes et colonnes	Copias en filas y columnas
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopiert die Auswertungsseiten als feste Seiten in eine andere Projektdatei; früher aus diesem Projekt ausgegebene Seiten werden ersetzt	Copie les pages de rapport comme pages fixes dans un autre fichier de projet ; les pages sorties auparavant de ce projet sont remplacées	Copia las páginas de informe como páginas fijas en otro archivo de proyecto; las páginas emitidas antes desde este proyecto se reemplazan
+Copies the selected pages of the page list (Ctrl+C there)	Kopiert die ausgewählten Seiten der Seitenliste (dort Strg+C)	Copie les pages sélectionnées de la liste des pages (Ctrl+C dans celle-ci)	Copia las páginas seleccionadas de la lista de páginas (Ctrl+C en ella)
+Copies the selected pages of the page list after them: the copies get free page names and their devices new tags (Ctrl+click and Shift+click select several pages)	Kopiert die ausgewählten Seiten der Seitenliste hinter sie: Die Kopien erhalten freie Seitennamen und ihre Betriebsmittel neue BMK (Strg+Klick und Umschalt+Klick wählen mehrere Seiten)	Copie les pages sélectionnées de la liste des pages après elles : les copies reçoivent des noms de page libres et leurs appareils de nouveaux repères (Ctrl+clic et Maj+clic sélectionnent plusieurs pages)	Copia las páginas seleccionadas de la lista de páginas detrás de ellas: las copias reciben nombres de página libres y sus dispositivos nuevas identificaciones (Ctrl+clic y Mayús+clic seleccionan varias páginas)
 Copies the selected projects into a folder, each stored as its original	Kopiert die ausgewählten Projekte in einen Ordner, jedes so gespeichert wie das Original	Copie les projets sélectionnés dans un dossier, chacun enregistré comme son original	Copia los proyectos seleccionados en una carpeta, cada uno guardado como su original
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopiert die Auswahl der Seite, ohne Auswahl die aktuelle Seite, mit neuen IDs in ein anderes geöffnetes Projekt, gezeichnet im Standard jenes Projekts; die Auswahl kommt auf die im Fenster des anderen Projekts angezeigte Seite (eine Schaltplan-, Übersichts- oder Grafikseite), an dieselbe Stelle wie auf ihrer Seite; eine Seite kann auch aus der Seitenliste auf das Fenster des anderen Projekts gezogen werden. Dazu muss ein zweites Projekt in einem eigenen Fenster geöffnet sein (Ansicht › Programmfenster › Projekt in neuem Fenster öffnen…)	Copie la sélection de la page, ou sans sélection la page courante, dans un autre projet ouvert avec de nouveaux identifiants, dessinée selon le standard de ce projet ; la sélection va sur la page affichée dans la fenêtre de l'autre projet (une page de schéma, de vue d'ensemble ou graphique), à la place qu'elle occupait sur sa page ; une page peut aussi être glissée de la liste des pages sur la fenêtre de l'autre projet. Il faut un second projet dans une fenêtre à part (Affichage › Fenêtres › Ouvrir un projet dans une nouvelle fenêtre…)	Copia la selección de la página, o sin ella la página actual, en otro proyecto abierto con nuevos ID, dibujada en el estándar de ese proyecto; la selección va a la página mostrada en la ventana del otro proyecto (una página de esquema, de vista general o gráfica), en el lugar que ocupaba en su página; una página también puede arrastrarse desde la lista de páginas a la ventana del otro proyecto. Requiere un segundo proyecto en una ventana propia (Ver › Ventanas › Abrir proyecto en una ventana nueva…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopiert die Auswahl mehrfach; Betriebsmittel erhalten neue Kennzeichen, Klemmen neue Nummern.	Copie la sélection plusieurs fois ; les appareils reçoivent de nouveaux repères, les bornes de nouveaux numéros.	Copia la selección varias veces; los dispositivos reciben nuevas identificaciones, los bornes nuevos números.
@@ -745,6 +750,7 @@ Copy / cut / paste (devices get new tags)	Kopieren / Ausschneiden / Einfügen (B
 Copy as new	Als neu kopieren	Copier comme nouveau	Copiar como nuevo
 Copy built-in…	Eingebautes kopieren…	Copier un élément intégré…	Copiar incorporado…
 Copy of	Kopie von	Copie de	Copia de
+Copy pages	Seiten kopieren	Copier les pages	Copiar páginas
 Copy project	Projekt kopieren	Copier le projet	Copiar proyecto
 Copy project…	Projekt kopieren…	Copier le projet…	Copiar proyecto…
 Copy selected…	Auswahl kopieren…	Copier la sélection…	Copiar selección…
@@ -1065,6 +1071,7 @@ Drops the stored topology	Verwirft die gespeicherte Topologie	Abandonne la topol
 Duct fill	Kanalfüllung	Remplissage goulottes	Llenado de canaletas
 Duct fill limit	Grenzwert Kanalfüllung	Limite de remplissage des goulottes	Límite de llenado de canaletas
 Duplicate	Duplizieren	Dupliquer	Duplicar
+Duplicate page	Seite duplizieren	Dupliquer la page	Duplicar página
 Dwelling units	Wohneinheiten	Logements	Viviendas
 Each example builds on the one before and shows more of the features.	Jedes Beispiel baut auf dem vorigen auf und zeigt mehr der Funktionen.	Chaque exemple s'appuie sur le précédent et montre davantage de fonctions.	Cada ejemplo se basa en el anterior y muestra más funciones.
 Each point-to-point connection can belong to a harness	Jede Punkt-zu-Punkt-Verbindung kann zu einem Kabelbaum gehören	Chaque liaison point à point peut appartenir à un faisceau	Cada conexión punto a punto puede pertenecer a un mazo
@@ -1539,6 +1546,7 @@ Insert with	Einfügen mit	Insérer avec	Insertar con
 Insert without	Ohne einfügen	Insérer sans	Insertar sin
 Inserted {}	Eingefügt {}	Inséré le {}	Insertado el {}
 Insertion point	Einfügepunkt	Point d'insertion	Punto de inserción
+Inserts the copied pages after the current page (Ctrl+V in the page list): the copies get free page names and their devices new tags	Fügt die kopierten Seiten nach der aktuellen Seite ein (Strg+V in der Seitenliste): Die Kopien erhalten freie Seitennamen und ihre Betriebsmittel neue BMK	Insère les pages copiées après la page courante (Ctrl+V dans la liste des pages) : les copies reçoivent des noms de page libres et leurs appareils de nouveaux repères	Inserta las páginas copiadas después de la página actual (Ctrl+V en la lista de páginas): las copias reciben nombres de página libres y sus dispositivos nuevas identificaciones
 Inside temperature	Innentemperatur	Température intérieure	Temperatura interior
 Inside without cooling	Innen ohne Kühlung	Intérieur sans refroidissement	Interior sin refrigeración
 Install OpenECraft {}	OpenECraft {} installieren	Installer OpenECraft {}	Instalar OpenECraft {}
@@ -2314,6 +2322,7 @@ Parts store	Artikelstamm	Base d'articles	Base de artículos
 Parts with functions: the device gets the part, its first function is placed.	Artikel mit Funktionen: das Betriebsmittel erhält den Artikel, seine erste Funktion wird platziert.	Articles avec fonctions : l'appareil reçoit l'article, sa première fonction est placée.	Artículos con funciones: el dispositivo recibe el artículo y se coloca su primera función.
 Parts: {}	Artikel: {}	Articles : {}	Artículos: {}
 Paste	Einfügen	Coller	Pegar
+Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Weg für Kabel, Schläuche oder Drähte über der Platte: Eckpunkte klicken, Doppelklick oder Enter zum Abschließen	Chemin pour câbles, tuyaux ou fils au-dessus de la plaque : cliquer les angles, double-clic ou Entrée pour terminer	Ruta para mangueras, tubos o cables sobre la placa: haga clic en las esquinas, doble clic o Intro para terminar
 Path function text	Pfad-Funktionstext	Texte de fonction de chemin	Texto de función de camino
 Path to connection point {}	Pfad zu Anschlusspunkt {}	Chemin vers le point de connexion {}	Ruta al punto de conexión {}
@@ -4078,12 +4087,15 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} on released pages were left as they are	{} auf freigegebenen Seiten blieben unverändert	{} sur des pages libérées sont restées inchangées	{} en páginas liberadas se dejaron como estaban
 {} on {}	{} auf {}	{} sur {}	{} en {}
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas
+{} pages copied	{} Seiten kopiert	{} pages copiées	{} páginas copiadas
 {} pages copied to {}	{} Seiten nach {} kopiert	{} pages copiées dans {}	{} páginas copiadas a {}
 {} pages copied to {}, with 1 definition it lacked	{} Seiten nach {} kopiert, mit 1 dort fehlenden Definition	{} pages copiées dans {}, avec 1 définition qui lui manquait	{} páginas copiadas a {}, con 1 definición que le faltaba
 {} pages copied to {}, with {} definitions it lacked	{} Seiten nach {} kopiert, mit {} dort fehlenden Definitionen	{} pages copiées dans {}, avec {} définitions qui lui manquaient	{} páginas copiadas a {}, con {} definiciones que le faltaban
+{} pages duplicated	{} Seiten dupliziert	{} pages dupliquées	{} páginas duplicadas
 {} pages generated	{} Seiten erzeugt	{} pages générées	{} páginas generadas
 {} pages generated; page macros not found: {}	{} Seiten erzeugt; Seitenmakros nicht gefunden: {}	{} pages générées ; macros de page introuvables : {}	{} páginas generadas; macros de página no encontradas: {}
 {} pages get a new name	{} Seiten erhalten einen neuen Namen	{} pages reçoivent un nouveau nom	{} páginas reciben un nuevo nombre
+{} pages pasted	{} Seiten eingefügt	{} pages collées	{} páginas pegadas
 {} pages removed, {} pages generated	{} Seiten entfernt, {} Seiten erzeugt	{} pages supprimées, {} pages générées	{} páginas eliminadas, {} páginas generadas
 {} pages renamed	{} Seiten umbenannt	{} pages renommées	{} páginas renombradas
 {} pages, users: {}	{} Seiten, Benutzer: {}	{} pages, utilisateurs : {}	{} páginas, usuarios: {}
