@@ -1246,6 +1246,7 @@ No page or page item with id {}	Нет листа или элемента лис
 No pin {} on plug {}	Нет контакта {} на штекере {}
 No plugs	Нет разъёмов
 No reference drawing {} on the page	Нет опорного чертежа {} на странице
+No report block at or below {}	Нет блока отчётов на уровне {} или ниже
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
 No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No segment template named {}	Нет шаблона сегмента с именем {}
@@ -2164,6 +2165,7 @@ The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
 The project has no panel layout	В проекте нет компоновки шкафа
+The project has no report blocks	В проекте нет блоков отчётов
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проект сохранён в формате файла {} более новой версией OpenECraft; эта версия ({}) открывает форматы файлов до {}. Обновите OpenECraft, чтобы открыть его.
 The project is in the older file format {}: upgrade it first	Проект имеет устаревший формат файла {}: сначала преобразуйте его
 The project name must not contain these characters: {}	Имя проекта не должно содержать эти символы: {}

@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Adiciona um eletrodo de aterramento a um edifício: um eletrodo de fundação na laje do seu nível mais baixo ao longo das paredes externas em malhas, um anel de aterramento no solo em volta das paredes ou uma haste de aterramento; o seu material vai para a lista de materiais
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Adiciona um gabinete: de um sistema em um de seus tamanhos (ou um tamanho personalizado), ou a partir de uma peça de gabinete
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Adiciona um condutor de equipotencialização entre dois pontos de equipotencialização (barramento de aterramento principal, gabinetes, contornos condutores, suportes metálicos)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adiciona uma imagem (p. ex. o logotipo da empresa) a um selo do projeto; sem arquivo, mostra o logotipo do projeto
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Adiciona uma rota de fuga ao nível de uma sala para a iluminação de emergência: sua linha central do início até a saída, através de salas e portas; calculate_emergency_lighting fornece sua luz em operação de emergência
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Adiciona uma imagem (p. ex. o logotipo da empresa) a um selo do projeto; sem arquivo, mostra o logotipo do projeto
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Adiciona uma página de plano de instalação para cada nível com salas que ainda não tem; as páginas são desenhadas a partir das salas, e o que é arrastado nelas move-se no espaço de montagem
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Adiciona ou altera um esquema de etiquetagem do projeto, remove-o ou seleciona o esquema usado para a exportação de marcação
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Adiciona ou altera uma máquina do projeto (uma máquina integrada com o mesmo ID é substituída) ou a remove
@@ -264,6 +264,7 @@ Deletes a title block of the project; the pages, page templates, plot frames and
 Deletes a wire colour code of the project that no wire or potential uses	Exclui um código de cor de fio do projeto que nenhum fio ou potencial usa
 Deletes a work area	Exclui uma área de trabalho
 Deletes symbols, wires, texts and shapes	Exclui símbolos, fios, textos e formas
+Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Exclui os blocos de relatório de um nível de estrutura e dos níveis abaixo com as páginas que geraram; páginas fixas de outro projeto permanecem
 Depth in mm	Profundidade em mm
 Device boxes	Caixas de dispositivo
 Device description id (empty: from the parts)	ID da descrição de dispositivo (vazio: das peças)
@@ -391,6 +392,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Frequência em Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Tarefas frequentes para assistentes de IA: revisar o projeto, corrigir seus erros, explicar uma página, desenhar um circuito
 Function (= without the sign; empty: the parent's)	Função (= sem o sinal; vazio: a do segmento pai)
+Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	Função (=) do nível, p. ex. A1; seus níveis abaixo (A1.P2) pertencem a ele; vazio: qualquer
 Function (=) the region gives; empty = inherited	Função (=) dada pela região; vazio = herdada
 Function aspect (=) of the page; the devices on the page move along	Aspecto de função (=) da página; os dispositivos da página acompanham
 Function definition key	Chave da definição de função
@@ -410,6 +412,7 @@ Generates a report as table	Gera um relatório como tabela
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Gera um diagrama unifilar dos dispositivos de potência do esquema elétrico que ainda não têm um, em uma nova página de visão geral após uma página
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Gera o programa CNC de uma face para sua máquina (código G ISO, Heidenhain, código de puncionamento ou CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Gera o esquema elétrico multifilar (símbolos de potência, condutores, bobinas de contatores) para os símbolos unifilares de uma página em uma nova página após ela
+Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Gera novamente as páginas dos blocos de relatório de um nível de estrutura e dos níveis abaixo; os outros blocos e as páginas fixas ficam como estão
 Generates the program of the busbar machine: cuts, punched holes and bends	Gera o programa da máquina de processamento de barramentos: cortes, furos puncionados e dobras
 Give a device tag or a part number	Informe uma identificação de dispositivo ou um número de peça
 Give either a page or a building and a level	Informe uma página ou um edifício e um nível
@@ -613,6 +616,7 @@ Lists the properties of an object with their values and where they come from	Lis
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Lista as definições de propriedade (integradas e definidas pelo usuário) com classe de objeto, grupo, tipo e unidade
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Lista os desenhos de referência (DXF / DWG de outras disciplinas) das páginas e dos níveis com o seu posicionamento e as suas camadas
 Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Lista as regiões de uma página (ou de todas as páginas) com seu contorno, o que dão e os dispositivos que o recebem
+Lists the report blocks as a tree by structure level (function, then location) with their pages; fixed pages output from another project are marked frozen	Lista os blocos de relatório como árvore por nível de estrutura (função, depois localização) com suas páginas; páginas fixas de outro projeto são marcadas como congeladas
 Lists the report blocks with their report, scheme, groups and generated pages	Lista os blocos de relatório com seu relatório, esquema, grupos e páginas geradas
 Lists the report schemes (named report forms) with their settings	Lista os esquemas de relatório (formulários de relatório nomeados) com suas configurações
 Lists the reports (built-in and of plugins): name for report and title	Lista os relatórios (integrados e de plug-ins): nome para report e título
@@ -638,6 +642,7 @@ Load losses of the transformer in W (0: typical)	Perdas em carga do transformado
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Cargas da rede, carga de cada dispositivo de proteção, demanda com o fator de simultaneidade, equilíbrio de fases e balanços de carga das fontes de alimentação
 Loads the potential definitions of a standard (replaces those of the same name)	Carrega as definições de potencial de uma norma (substitui as de mesmo nome)
 Location (+ without the sign; empty: the parent's)	Localização (+ sem o sinal; vazio: a do segmento pai)
+Location (+) of the level, e.g. CAB1; empty: any	Localização (+) do nível, p. ex. CAB1; vazio: qualquer
 Location (+) the region gives; empty = inherited	Localização (+) dada pela região; vazio = herdada
 Location aspect (+) of the page; the devices on the page move along	Aspecto de localização (+) da página; os dispositivos da página acompanham
 Location filter (+)	Filtro de localização (+)
@@ -996,9 +1001,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Coloca um desenho de outra disciplina, dado como texto DXF, sob uma página ou um nível como desenho de referência (a ferramenta add_reference_drawing o lê de um arquivo DXF ou DWG)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Coloca uma mobília em uma sala para o cálculo de iluminação: uma caixa que faz sombra à luz e a reflete (desk, shelf, partition, machine), com o tamanho de seu tipo, a menos que outro seja informado; list_lighting mostra a mobília de uma sala
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Coloca uma tomada, um interruptor, uma luminária, um elemento de aquecimento, uma caixa de derivação ou uma caixa de ligação de aparelho para um dispositivo de proteção em uma sala em um ponto da instalação (uma luminária de teto no teto ali, todo o resto na parede mais próxima na sua altura de montagem; fora da sala no lado externo da sua parede mais próxima) e no esquema: um novo equipamento na página de instalação do circuito com um cabo do equipamento anterior ou do equipamento indicado; sem dispositivo de proteção apenas na sala (tomadas de dados e de antena, detectores de fumaça)
-Quantity (default 1)	Quantidade (padrão 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Coloca um observador em uma sala: alguém cujo ofuscamento causado pelas luminárias é avaliado (UGR), em um local, com a altura dos olhos e uma direção do olhar; uma sala sem observadores é avaliada em assentos presumidos em uma grade que olham ao longo dos dois eixos da sala
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Coloca o menor campo regular de luminárias de uma peça que atinge a iluminância exigida (veja estimate_luminaires) no teto de uma sala, no lugar das luminárias que estão ali; fornece o campo e os itens colocados
+Quantity (default 1)	Quantidade (padrão 1)
 Quantity per end (default 1)	Quantidade por extremidade (padrão 1)
 R/X ratio of the supply impedance	Relação R/X da impedância da alimentação
 Rack number	Número do rack

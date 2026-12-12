@@ -1246,6 +1246,7 @@ No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
 No pin {} on plug {}	Nessun pin {} sul connettore {}
 No plugs	Nessun connettore
 No reference drawing {} on the page	Nessun disegno di riferimento {} nella pagina
+No report block at or below {}	Nessun blocco di report in o sotto {}
 No room has luminaires or asks for light	Nessun locale ha apparecchi di illuminazione o richiede luce
 No routed wire, cable or tube {}	Nessun conduttore, cavo o tubo posato {}
 No segment template named {}	Nessun modello di segmento denominato {}
@@ -2164,6 +2165,7 @@ The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
 The project folder is too large for the daily backup (more than {} MB)	La cartella del progetto è troppo grande per il backup giornaliero (più di {} MB)
 The project has no panel layout	Il progetto non ha un layout del quadro
+The project has no report blocks	Il progetto non ha blocchi di report
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
 The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
 The project name must not contain these characters: {}	Il nome del progetto non deve contenere questi caratteri: {}

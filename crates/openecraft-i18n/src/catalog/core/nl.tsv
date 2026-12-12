@@ -1245,6 +1245,7 @@ No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No pin {} on plug {}	Geen pin {} op stekker {}
 No plugs	Geen connectoren
 No reference drawing {} on the page	Geen referentietekening {} op de pagina
+No report block at or below {}	Geen rapportblok op of onder {}
 No room has luminaires or asks for light	Geen enkele ruimte heeft armaturen of vraagt licht
 No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
@@ -2165,6 +2166,7 @@ The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
 The project has no panel layout	Het project heeft geen kastlay-out
+The project has no report blocks	Het project heeft geen rapportblokken
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
 The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}

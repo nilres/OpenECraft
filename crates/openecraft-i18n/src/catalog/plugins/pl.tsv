@@ -45,8 +45,8 @@ Adds an air-termination rod on the roofs of a building, joined to its air-termin
 Adds an earth electrode to a building: a foundation earth electrode in the foundation slab of its lowest level along the outer walls in meshes, a ring earth electrode in the soil round its walls, or an earth rod; its material goes into the bill of materials	Dodaje uziom do budynku: uziom fundamentowy w płycie najniższego poziomu wzdłuż ścian zewnętrznych w oczkach, uziom otokowy w gruncie wokół ścian lub uziom pionowy; jego materiał trafia do zestawienia materiałów
 Adds an enclosure: of a system in one of its sizes (or a custom size), or from an enclosure part	Dodaje obudowę: z systemu w jednym z jego rozmiarów (lub w rozmiarze niestandardowym) albo z artykułu obudowy
 Adds an equipotential bonding conductor between two bonding points (main earthing terminal, enclosures, conductive outlines, metal carriers)	Dodaje przewód wyrównawczy między dwoma punktami połączenia wyrównawczego (główna szyna uziemiająca, obudowy, obrysy przewodzące, metalowe nośniki kabli)
-Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Dodaje obraz (np. logo firmy) do tabliczki rysunkowej projektu; bez pliku pokazuje logo projektu
 Adds an escape route to the level of a room for the emergency lighting: its centre line from its start to the exit, through rooms and doors; calculate_emergency_lighting gives its light in emergency operation	Dodaje do poziomu pomieszczenia drogę ewakuacyjną dla oświetlenia awaryjnego: jej oś od początku do wyjścia, przez pomieszczenia i drzwi; calculate_emergency_lighting podaje jej światło podczas pracy awaryjnej
+Adds an image (e.g. the company logo) to a title block of the project; without a file it shows the project logo	Dodaje obraz (np. logo firmy) do tabliczki rysunkowej projektu; bez pliku pokazuje logo projektu
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Dodaje stronę planu instalacji dla każdego poziomu z pomieszczeniami, który jeszcze jej nie ma; strony są rysowane z pomieszczeń, a to, co się na nich przeciąga, przesuwa się w przestrzeni montażowej
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Dodaje lub zmienia schemat oznaczania projektu, usuwa go lub wybiera schemat używany do eksportu oznaczeń
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Dodaje lub zmienia maszynę projektu (wbudowana maszyna o tym samym identyfikatorze zostaje zastąpiona) albo ją usuwa
@@ -264,6 +264,7 @@ Deletes a title block of the project; the pages, page templates, plot frames and
 Deletes a wire colour code of the project that no wire or potential uses	Usuwa kod koloru przewodu projektu, którego nie używa żaden przewód ani potencjał
 Deletes a work area	Usuwa obszar roboczy
 Deletes symbols, wires, texts and shapes	Usuwa symbole, przewody, teksty i kształty
+Deletes the report blocks at and below a structure level with the pages they generated; fixed pages output from another project stay	Usuwa bloki raportów na poziomie struktury i poniżej wraz ze stronami, które wygenerowały; stałe strony z innego projektu pozostają
 Depth in mm	Głębokość w mm
 Device boxes	Skrzynki urządzeń
 Device description id (empty: from the parts)	Identyfikator opisu urządzenia (puste: z artykułów)
@@ -391,6 +392,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Częstotliwość w Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Częste zadania dla asystentów AI: przegląd projektu, naprawa jego błędów, objaśnienie strony, rysowanie obwodu
 Function (= without the sign; empty: the parent's)	Funkcja (= bez znaku; puste: funkcja elementu nadrzędnego)
+Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	Funkcja (=) poziomu, np. A1; poziomy poniżej (A1.P2) należą do niego; puste: dowolna
 Function (=) the region gives; empty = inherited	Funkcja (=) nadawana przez obszar; puste = dziedziczone
 Function aspect (=) of the page; the devices on the page move along	Aspekt funkcji (=) strony; urządzenia na stronie są przenoszone razem z nią
 Function definition key	Klucz definicji funkcji
@@ -410,6 +412,7 @@ Generates a report as table	Generuje raport w postaci tabeli
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generuje schemat jednokreskowy urządzeń mocy schematu elektrycznego, które jeszcze go nie mają, na nowej stronie przeglądowej za wskazaną stroną
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Generuje program CNC powierzchni dla jej maszyny (ISO G-code, Heidenhain, kod wykrawania lub CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Generuje schemat wielokreskowy (symbole mocy, przewody, cewki styczników) dla symboli jednokreskowych strony na nowej stronie za nią
+Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Generuje ponownie strony bloków raportów na poziomie struktury i poniżej; pozostałe bloki i stałe strony pozostają bez zmian
 Generates the program of the busbar machine: cuts, punched holes and bends	Generuje program maszyny do obróbki szyn: cięcia, wykrawane otwory i gięcia
 Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer części
 Give either a page or a building and a level	Podaj stronę albo budynek i poziom
@@ -614,6 +617,7 @@ Lists the properties of an object with their values and where they come from	Wy�
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Wyświetla listę definicji właściwości (wbudowanych i zdefiniowanych przez użytkownika) z klasą obiektu, grupą, typem i jednostką
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Wyświetla rysunki referencyjne (DXF / DWG innych branż) stron i poziomów wraz z ich położeniem i warstwami
 Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Wyświetla obszary strony (lub wszystkich stron) z ich obrysem, tym, co nadają, i urządzeniami, które to przejmują
+Lists the report blocks as a tree by structure level (function, then location) with their pages; fixed pages output from another project are marked frozen	Wyświetla bloki raportów jako drzewo według poziomu struktury (funkcja, potem lokalizacja) z ich stronami; stałe strony z innego projektu są oznaczone jako zamrożone
 Lists the report blocks with their report, scheme, groups and generated pages	Wyświetla listę bloków raportów z ich raportem, wzorcem, grupami i wygenerowanymi stronami
 Lists the report schemes (named report forms) with their settings	Wyświetla listę wzorców raportów (nazwanych formularzy raportów) z ich ustawieniami
 Lists the reports (built-in and of plugins): name for report and title	Wyświetla listę raportów (wbudowanych i z wtyczek): nazwa dla report i tytuł
@@ -639,6 +643,7 @@ Load losses of the transformer in W (0: typical)	Straty obciążeniowe transform
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Odbiorniki sieci, obciążenie każdego urządzenia zabezpieczającego, zapotrzebowanie ze współczynnikiem jednoczesności, symetria faz i bilanse obciążenia zasilaczy
 Loads the potential definitions of a standard (replaces those of the same name)	Ładuje definicje potencjałów z normy (zastępuje te o tej samej nazwie)
 Location (+ without the sign; empty: the parent's)	Miejsce montażu (+ bez znaku; puste: miejsce montażu elementu nadrzędnego)
+Location (+) of the level, e.g. CAB1; empty: any	Lokalizacja (+) poziomu, np. CAB1; puste: dowolna
 Location (+) the region gives; empty = inherited	Lokalizacja (+) nadawana przez obszar; puste = dziedziczone
 Location aspect (+) of the page; the devices on the page move along	Aspekt miejsca montażu (+) strony; urządzenia na stronie są przenoszone razem z nią
 Location filter (+)	Filtr miejsca montażu (+)
@@ -997,9 +1002,9 @@ Puts a device of the schematic into an enclosure (on the mounting plate, on a ra
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Umieszcza rysunek innej branży, podany jako tekst DXF, pod stroną lub poziomem jako rysunek referencyjny (narzędzie add_reference_drawing wczytuje go z pliku DXF lub DWG)
 Puts a piece of furniture into a room for the lighting calculation: a box that shades the light and reflects it (desk, shelf, partition, machine), with the size of its kind unless another is given; list_lighting shows the furniture of a room	Wstawia mebel do pomieszczenia na potrzeby obliczeń oświetlenia: prostopadłościan, który rzuca cień i odbija światło (desk, shelf, partition, machine), o rozmiarze swojego rodzaju, o ile nie podano innego; list_lighting pokazuje meble pomieszczenia
 Puts a socket outlet, switch, light, heating element, junction box or device connection box for a protective device into a room at a point of the plant (a ceiling light on the ceiling there, anything else on the nearest wall at its mounting height; outside the room on the outside of its nearest wall) and into the schematic: a new device on the installation page of the circuit with a cable from the device before it or from the device given; without a protective device only into the room (data and antenna outlets, smoke alarms)	Umieszcza gniazdo wtyczkowe, łącznik, oprawę, element grzejny, puszkę rozgałęźną lub puszkę przyłączeniową urządzenia dla urządzenia zabezpieczającego w pomieszczeniu w punkcie instalacji (oprawę sufitową tam na suficie, wszystko inne na najbliższej ścianie na jego wysokości montażu; poza pomieszczeniem na zewnętrznej stronie jego najbliższej ściany) oraz na schemacie: nowe urządzenie na stronie instalacji obwodu z kablem od poprzedniego urządzenia lub od podanego urządzenia; bez urządzenia zabezpieczającego tylko w pomieszczeniu (gniazda danych i antenowe, czujki dymu)
-Quantity (default 1)	Ilość (domyślnie 1)
 Puts an observer into a room: someone whose glare from the luminaires is rated (UGR), at a place, with the height of the eyes and a direction of view; a room without observers is rated at assumed seats on a grid that look along both axes of the room	Wstawia obserwatora do pomieszczenia: osobę, której olśnienie od opraw jest oceniane (UGR), w danym miejscu, z wysokością oczu i kierunkiem patrzenia; pomieszczenie bez obserwatorów jest oceniane na przyjętych miejscach siedzących w siatce, które patrzą wzdłuż obu osi pomieszczenia
 Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed	Umieszcza na suficie pomieszczenia najmniejsze regularne pole opraw danego artykułu, które osiąga wymagane natężenie oświetlenia (zob. estimate_luminaires), w miejsce wiszących tam opraw; podaje pole i umieszczone elementy
+Quantity (default 1)	Ilość (domyślnie 1)
 Quantity per end (default 1)	Ilość na koniec (domyślnie 1)
 R/X ratio of the supply impedance	Stosunek R/X impedancji sieci zasilającej
 Rack number	Numer kasety
