@@ -231,13 +231,16 @@ ci-dessous peuvent y être essayées.
 ## 11. Sortie
 
 - *Fichier › Export* liste tous les exports : PDF (toutes les pages ou une sélection de
-  pages telle que `1-3, 5`, avec signets et renvois cliquables ; les repères des appareils de la
-  Nomenclature et de la Liste des appareils mènent à la Fonction principale de leur
-  appareil), HTML pour l'impression,
+  pages telle que `1-3, 5`, avec signets et renvois cliquables), HTML pour l'impression,
   DXF / DWG, SVG, la liste de fils pour la production, le marquage (avec des schémas de
   repérage pour les logiciels de marquage), le KBL et les plans de clouage des faisceaux,
   les tables API, AutomationML et les formats 3D. Les exports avec options les demandent
   d'abord.
+- Chaque repère d'appareil de la Nomenclature et de la Liste des appareils mène à la
+  Fonction principale de son appareil : dans le PDF à sa place sur la page, dans
+  l'éditeur par Ctrl + clic ou un double-clic sur le repère à sa page. Une ligne de la
+  Liste des appareils dont l'appareil n'a pas de Fonction principale mène, comme avant,
+  à sa page dans son ensemble.
 - *Fichier › Imprimer* ouvre toutes les pages ou la page courante dans le navigateur avec
   sa boîte de dialogue d'impression.
 - *Données de projet › Exporter en PDF dans la langue* écrit le PDF dans l'une des

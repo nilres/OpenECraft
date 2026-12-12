@@ -590,6 +590,9 @@ impl Draw for Clip<'_> {
             self.d.link_at(a, b, page, at);
         }
     }
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        self.d.measure(part, text, size)
+    }
     fn layer(&mut self, name: Option<&str>) {
         self.d.layer(name);
     }

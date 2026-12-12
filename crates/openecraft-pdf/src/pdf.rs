@@ -328,6 +328,32 @@ impl PdfDraw {
         (self.h - v) * K
     }
 
+    /// The embedded font a text is set in (PDF/A, letters beyond WinAnsi); none: Helvetica.
+    fn font_for(&self, text: &str) -> Option<&'static Font<'static>> {
+        unicode_font().filter(|_| self.pdfa || needs_unicode(text))
+    }
+
+    /// Width in mm of `text` set in `font` (none: the standard fonts) with the style `st`.
+    fn width(&self, text: &str, st: &TextStyle, font: Option<&'static Font<'static>>, mono: bool) -> f32 {
+        let fs = st.size * 1.25 * K;
+        let w = match font {
+            Some(f) => {
+                let fallbacks = fallbacks();
+                text.chars()
+                    .map(|c| {
+                        let (_, ff) = font_of(f, c, &fallbacks);
+                        ff.advance(ff.glyph(c)) as f32 / ff.units_per_em as f32
+                    })
+                    .sum::<f32>()
+                    * fs
+                    / K
+            }
+            None if mono => text.chars().count() as f32 * 0.6 * fs / K,
+            None => openecraft_core::text::drawn_width(text, st.size * K, st.bold) / K,
+        };
+        w * st.width
+    }
+
     /// Continues in the layer of the element (`ink` if the drawing names none).
     fn enter(&mut self, ink: Option<Ink>) {
         let ink = self.group.take().or(ink);
@@ -445,25 +471,12 @@ impl Draw for PdfDraw {
         }
         // Same metrics as the SVG export.
         let fs = st.size * 1.25 * K;
-        let font = unicode_font().filter(|_| self.pdfa || needs_unicode(text));
+        let font = self.font_for(text);
         // Courier (FM1 ..) for the mono font where no embedded font is used.
         let mono = st.font == openecraft_core::model::PropFont::Mono && font.is_none();
         let family = if mono { "FM" } else { "F" };
         let fallbacks = if font.is_some() { fallbacks() } else { Vec::new() };
-        let w = match font {
-            Some(f) => {
-                text.chars()
-                    .map(|c| {
-                        let (_, ff) = font_of(f, c, &fallbacks);
-                        ff.advance(ff.glyph(c)) as f32 / ff.units_per_em as f32
-                    })
-                    .sum::<f32>()
-                    * fs
-                    / K
-            }
-            None if mono => text.chars().count() as f32 * 0.6 * fs / K,
-            None => openecraft_core::text::drawn_width(text, st.size * K, st.bold) / K,
-        } * st.width;
+        let w = self.width(text, st, font, mono);
         // Narrow or wide letters: the horizontal scaling of the text state.
         let tz = if st.width != 1.0 { format!("{:.1} Tz ", st.width * 100.0) } else { String::new() };
         let dx = match st.h {
@@ -538,6 +551,10 @@ impl Draw for PdfDraw {
 
     fn link(&mut self, min: P, max: P, page: usize) {
         self.links.push(([x(min.x), self.y(max.y), x(max.x), self.y(min.y)], page, None));
+    }
+
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        self.width(part, &TextStyle::plain(size, Anchor::Left, VAnchor::Middle), self.font_for(text), false)
     }
 
     fn link_at(&mut self, min: P, max: P, page: usize, at: P) {

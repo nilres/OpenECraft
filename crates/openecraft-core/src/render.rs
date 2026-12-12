@@ -1949,14 +1949,16 @@ fn draw_missing_report(d: &mut dyn Draw, kind: ReportId, frame: &crate::frame::P
 }
 
 /// Links the device tags of the wrapped `lines` of a cell (words separated by blanks or
-/// commas) to the main functions of their devices; the text stays as it is. `x` is where
-/// the lines are anchored (`align`), `y` and `h` the top and height of the row.
+/// commas) to the main functions of their devices, measured as the back end draws the
+/// lines; the text stays as it is. `x` is where the lines are anchored (`align`), `y` and
+/// `h` the top and height of the row. False if no tag has a main function.
 #[allow(clippy::too_many_arguments)]
-fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) {
+fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) -> bool {
     let first = y + h / 2.0 - (lines.len().max(1) - 1) as f32 * line_h / 2.0;
+    let mut linked = false;
     for (k, line) in lines.iter().enumerate() {
         let mid = first + k as f32 * line_h;
-        let w = text_width(line, size);
+        let w = d.measure(line, line, size);
         let left = match align {
             Anchor::Left => x,
             Anchor::Center => x - w / 2.0,
@@ -1967,11 +1969,14 @@ fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, lines
             let at = start;
             start += word.len() + 1;
             if let Some(&(page, pos)) = t.mains.get(word) {
-                let x0 = left + text_width(&line[..at], size);
-                d.link_at(p(x0, mid - size * 0.7), p(x0 + text_width(word, size), mid + size * 0.7), page, pos);
+                let x0 = left + d.measure(&line[..at], line, size);
+                let x1 = x0 + d.measure(word, line, size);
+                d.link_at(p(x0, mid - size * 0.7), p(x1, mid + size * 0.7), page, pos);
+                linked = true;
             }
         }
     }
+    linked
 }
 
 fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &crate::frame::PlotFrame) {
@@ -2046,13 +2051,15 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let mut tops: Vec<(f32, f32)> = Vec::new();
     for (ri, lines) in wrapped.iter().enumerate() {
         let h = heights[ri] * scale;
-        // Every device tag of these columns links to its main function.
+        // Every device tag of these columns links to its main function; a row without one
+        // links to where it leads as before.
+        let mut tags_linked = false;
         for &c in &t.device_links {
             let (x, align) = anchor(c, depth_of(ri));
-            device_tag_links(d, t, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
+            tags_linked |= device_tag_links(d, t, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
         }
         // The device's cell links to it (blue as cross references), else the whole row.
-        if let (true, Some(Some((page, _)))) = (t.device_links.is_empty(), t.targets.get(ri)) {
+        if let (false, Some(Some((page, _)))) = (tags_linked, t.targets.get(ri)) {
             match t.link_column {
                 Some(c) => d.link(p(xs[c], y), p(xs[c + 1], y + h), *page),
                 None => d.link(p(x0, y), p(x1, y + h), *page),

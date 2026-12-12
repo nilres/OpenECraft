@@ -714,6 +714,9 @@ pub fn output_to_project(src: &Project, an: &Analysis, pages: &[usize], target: 
         // The rows of another project lead nowhere here.
         table.targets.clear();
         table.links.clear();
+        table.device_links.clear();
+        table.mains.clear();
+        table.tag_pages.clear();
         table.continued = table.continued || table.more > 0;
         let sp = &src.pages[pi];
         let name = names.pop_front().unwrap_or_else(|| crate::ops::next_page_name(target, at + n));

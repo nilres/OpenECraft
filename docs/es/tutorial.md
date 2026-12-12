@@ -228,12 +228,15 @@ pasos siguientes se pueden probar en él.
 
 - *Archivo › Exportación* lista todas las exportaciones: PDF (todas las páginas o una
   selección de páginas como `1-3, 5`, con marcadores y referencias cruzadas en las que
-  se puede hacer clic; las identificaciones de los dispositivos de la Lista de materiales
-  y de la Lista de dispositivos llevan a la Función principal de su dispositivo), HTML
-  para imprimir, DXF / DWG, SVG, la lista de hilos para
+  se puede hacer clic), HTML para imprimir, DXF / DWG, SVG, la lista de hilos para
   producción, el marcado (con esquemas de marcado para programas de marcado), KBL de
   mazos y planos de clavos, tablas de PLC, AutomationML y formatos 3D. Las exportaciones
   con opciones las piden primero.
+- Cada identificación de dispositivo de la Lista de materiales y de la Lista de
+  dispositivos lleva a la Función principal de su dispositivo: en el PDF a su lugar en
+  la página, en el editor con Ctrl + clic o un doble clic en la identificación a su
+  página. Una fila de la Lista de dispositivos cuyo dispositivo no tiene Función
+  principal lleva, como antes, a su página en conjunto.
 - *Archivo › Imprimir* abre todas las páginas o la página actual en el navegador con su
   diálogo de impresión.
 - *Datos de proyecto › Exportar como PDF en idioma* escribe el PDF en uno de los idiomas

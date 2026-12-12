@@ -64,6 +64,11 @@ pub trait Draw {
     fn link_at(&mut self, min: P, max: P, page: usize, _at: P) {
         self.link(min, max, page);
     }
+    /// Width of `part` of the plain text `text` (a prefix or a word of it) at `size`, as
+    /// this back end draws `text`; links over parts of a text are placed with it.
+    fn measure(&self, part: &str, _text: &str, size: f32) -> f32 {
+        crate::text::drawn_width(part, size, false)
+    }
     /// Marks the area `min`..`max` as a hyperlink (PDF and SVG export).
     fn link_url(&mut self, _min: P, _max: P, _url: &str) {}
     /// Draws a bitmap; back ends that cannot show it draw a frame with its name.
