@@ -322,6 +322,7 @@ Bend radius in drag chains	Raggio di curvatura nelle catene portacavi
 Bend radius tubes	Raggio di curvatura tubi
 Bend radius wires	Raggio di curvatura conduttori
 Bends without an emergency luminaire within {} m: {}	Curve senza apparecchio di emergenza entro {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Oltre a quelli della IEC 60757, ad es. LBU azzurro e DBU blu scuro; accettati ovunque si indichi un colore del conduttore.
 Between section and page number	Tra sezione e numero di pagina
 Blinds	Schermature solari
 Blinds as set	Schermature solari come impostate
@@ -524,6 +525,7 @@ Collaboration	Collaborazione
 Collect texts from the project	Raccogli testi dal progetto
 Collision classes	Classi di collisione
 Colour / cross-section	Colore / sezione
+Colour codes of the project	Codici colore del progetto
 Colour of the items without their own	Colore degli elementi senza colore proprio
 Colour the cable ducts by their fill level	Colora le canaline in base al livello di riempimento
 Colour, cross-section and wire type that wires take by class, without joining their nets	Colore, sezione e tipo di conduttore che i conduttori assumono per classe, senza unirne le reti
@@ -1618,6 +1620,7 @@ New building	Nuovo edificio
 New cable	Nuovo cavo
 New change request	Nuova richiesta di modifica
 New chat	Nuova chat
+New colour code	Nuovo codice colore
 New connection class	Nuova classe di collegamento
 New cover sheet	Nuova copertina
 New devices get the letters of the scheme; the check compares the tags with it	I nuovi dispositivi ricevono le lettere dello schema; la verifica confronta le sigle con esso
@@ -3318,6 +3321,7 @@ e.g. EFS	ad es. EFS
 e.g. H07V-K	ad es. H07V-K
 e.g. HALL1, PLANT2	ad es. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ad es. IEC 61355-1 (DCC)
+e.g. LBU	ad es. LBU
 e.g. Motors / Star-delta	ad es. Motori / Stella-triangolo
 e.g. NAME=Pump; POWER={POWER}	ad es. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	ad es. PRD, UTIL
@@ -3329,6 +3333,7 @@ e.g. corp:Engineering	ad es. corp:Progettazione
 e.g. customer, ERP, PLM	ad es. cliente, ERP, PLM
 e.g. cutout too small, part missing	ad es. foratura troppo piccola, articolo mancante
 e.g. de, fr, it	ad es. de, fr, it
+e.g. light blue	ad es. azzurro
 e.g. round(POWER_KW * 2, 1)	ad es. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	ad es. conduttore troppo corto, morsetto mancante
 empty	vuota
@@ -3387,6 +3392,7 @@ the project data (page list, devices, settings)	i dati del progetto (elenco pagi
 then	allora
 unknown	sconosciuta
 unsaved	non salvato
+used {} times	usato {} volte
 value set…	set di valori…
 vertical	verticale
 with bus cables	con cavi bus

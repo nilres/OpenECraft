@@ -24,6 +24,12 @@ conductors and PE in other colours, manual values that differ from the definitio
 and potentials without definition. *View › Wire colours* (saved with the project)
 draws the wires in their colour on the schematic and in PDF / SVG export; two-colour
 wires such as GNYE are drawn dashed in their second colour.
+*Colour codes of the project* (in the same window, or `set_wire_color_code`) add codes
+beside those of IEC 60757, each with its name and the colour it is drawn in, such as
+`LBU` light blue for the neutral and `DBU` dark blue for DC control circuits; they are
+accepted wherever a wire colour is (wires, potentials, the default, two colours such
+as `WH/LBU`) and the wire lists, wire labels and marking show them as written. A code
+that wires or potentials use cannot be deleted.
 
 ## Connection classes
 

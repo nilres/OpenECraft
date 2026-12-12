@@ -319,6 +319,7 @@ Bend radius in drag chains	케이블 체인 내 굽힘 반경
 Bend radius tubes	튜브 굽힘 반경
 Bend radius wires	전선 굽힘 반경
 Bends without an emergency luminaire within {} m: {}	{} m 이내에 비상 조명기구가 없는 굽이: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757 코드 외에, 예: LBU 하늘색, DBU 남색. 전선 색상을 지정하는 모든 곳에서 사용됩니다.
 Between section and page number	구역과 페이지 번호 사이
 Blinds	블라인드
 Blinds as set	설정대로의 블라인드
@@ -516,6 +517,7 @@ Collaboration	협업
 Collect texts from the project	프로젝트에서 텍스트 수집
 Collision classes	충돌 클래스
 Colour / cross-section	색상 / 단면적
+Colour codes of the project	프로젝트의 색상 코드
 Colour of the items without their own	고유 색상이 없는 항목의 색상
 Colour the cable ducts by their fill level	충전율에 따라 케이블 덕트 색 지정
 Colour, cross-section and wire type that wires take by class, without joining their nets	네트를 연결하지 않고 전선이 클래스별로 받는 색상, 단면적 및 전선 유형
@@ -1590,6 +1592,7 @@ New block	새 블록
 New cable	새 케이블
 New change request	새 변경 요청
 New chat	새 채팅
+New colour code	새 색상 코드
 New connection class	새 연결 클래스
 New cover sheet	새 표지
 New devices get the letters of the scheme; the check compares the tags with it	새 장치는 스키마의 문자를 받고, 검사는 태그를 스키마와 비교합니다
@@ -3268,6 +3271,7 @@ e.g. EFS	예: EFS
 e.g. H07V-K	예: H07V-K
 e.g. HALL1, PLANT2	예: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	예: IEC 61355-1 (DCC)
+e.g. LBU	예: LBU
 e.g. Motors / Star-delta	예: 모터 / 스타-델타
 e.g. NAME=Pump; POWER={POWER}	예: NAME=펌프; POWER={POWER}
 e.g. PRD, UTIL	예: PRD, UTIL
@@ -3279,6 +3283,7 @@ e.g. corp:Engineering	예: corp:Engineering
 e.g. customer, ERP, PLM	예: 고객, ERP, PLM
 e.g. cutout too small, part missing	예: 컷아웃이 너무 작음, 부품 없음
 e.g. de, fr, it	예: de, fr, it
+e.g. light blue	예: 하늘색
 e.g. round(POWER_KW * 2, 1)	예: round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	예: 전선이 너무 짧음, 단자 누락
 empty	비어 있음
@@ -3334,6 +3339,7 @@ the device before it	앞의 장치
 the project data (page list, devices, settings)	프로젝트 데이터(페이지 목록, 장치, 설정)
 then	그러면
 unsaved	저장되지 않음
+used {} times	{}번 사용됨
 value set…	값 세트…
 vertical	수직
 with bus cables	버스 케이블 포함

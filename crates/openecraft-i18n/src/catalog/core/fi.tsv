@@ -1282,6 +1282,7 @@ Not a valid JSON file: {}	Ei kelvollinen JSON-tiedosto: {}
 Not a valid KiCad file (line {})	Ei kelvollinen KiCad-tiedosto (rivi {})
 Not a valid project file: {}	Ei kelvollinen projektitiedosto: {}
 Not a valid property library: {}	Ei kelvollinen ominaisuuskirjasto: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Ei johtimen värikoodi: {} (yhdestä kuuteen kirjainta, esim. LBU)
 Not actuated	Ei aktivoitu
 Not an Excel workbook (.xlsx)	Ei Excel-työkirja (.xlsx)
 Not connected	Ei kytketty
@@ -2586,6 +2587,7 @@ yellow	keltainen
 {} is a built-in property	{} on sisäinen ominaisuus
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
+{} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
 {} is a name the file system keeps for a device	{} on nimi, jonka tiedostojärjestelmä varaa laitteelle
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} on tämän tietokoneen asetus: aseta se kohdassa Asetukset › Käynnistettäessä tai komennolla set_setting_level
 {} is above the last step	{} on viimeisen portaan yläpuolella

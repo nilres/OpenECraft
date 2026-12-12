@@ -322,6 +322,7 @@ Bend radius in drag chains	Buigradius in sleepkettingen
 Bend radius tubes	Buigradius slangen
 Bend radius wires	Buigradius draden
 Bends without an emergency luminaire within {} m: {}	Bochten zonder noodarmatuur binnen {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Naast die van IEC 60757, bijv. LBU lichtblauw en DBU donkerblauw; geldig overal waar een draadkleur wordt opgegeven.
 Between section and page number	Tussen sectie en paginanummer
 Blinds	Zonwering
 Blinds as set	Zonwering zoals ingesteld
@@ -524,6 +525,7 @@ Collaboration	Samenwerking
 Collect texts from the project	Teksten uit het project verzamelen
 Collision classes	Botsingsklassen
 Colour / cross-section	Kleur / doorsnede
+Colour codes of the project	Kleurcodes van het project
 Colour of the items without their own	Kleur van de elementen zonder eigen kleur
 Colour the cable ducts by their fill level	Kabelgoten kleuren volgens hun vullingsgraad
 Colour, cross-section and wire type that wires take by class, without joining their nets	Kleur, doorsnede en draadtype die draden per klasse overnemen, zonder hun netten te verbinden
@@ -1618,6 +1620,7 @@ New building	Nieuw gebouw
 New cable	Nieuwe kabel
 New change request	Nieuw wijzigingsverzoek
 New chat	Nieuwe chat
+New colour code	Nieuwe kleurcode
 New connection class	Nieuwe verbindingsklasse
 New cover sheet	Nieuw voorblad
 New devices get the letters of the scheme; the check compares the tags with it	Nieuwe apparaten krijgen de letters van het schema; de controle vergelijkt de aanduidingen ermee
@@ -3318,6 +3321,7 @@ e.g. EFS	bijv. EFS
 e.g. H07V-K	bijv. H07V-K
 e.g. HALL1, PLANT2	bijv. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	bijv. IEC 61355-1 (DCC)
+e.g. LBU	bijv. LBU
 e.g. Motors / Star-delta	bijv. Motoren / Ster-driehoek
 e.g. NAME=Pump; POWER={POWER}	bijv. NAME=Pomp; POWER={POWER}
 e.g. PRD, UTIL	bijv. PRD, UTIL
@@ -3329,6 +3333,7 @@ e.g. corp:Engineering	bijv. corp:Engineering
 e.g. customer, ERP, PLM	bijv. klant, ERP, PLM
 e.g. cutout too small, part missing	bijv. uitsparing te klein, artikel ontbreekt
 e.g. de, fr, it	bijv. de, fr, it
+e.g. light blue	bijv. lichtblauw
 e.g. round(POWER_KW * 2, 1)	bijv. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	bijv. draad te kort, klem ontbreekt
 empty	leeg
@@ -3387,6 +3392,7 @@ the project data (page list, devices, settings)	de projectgegevens (paginalijst,
 then	dan
 unknown	onbekend
 unsaved	niet opgeslagen
+used {} times	{} keer gebruikt
 value set…	waardenset…
 vertical	verticaal
 with bus cables	met buskabels

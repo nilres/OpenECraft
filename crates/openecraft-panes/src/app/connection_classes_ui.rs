@@ -10,7 +10,7 @@ use super::potentials_ui::color_field;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::model::released::{self, Refusal};
 use openecraft_core::model::Project;
-use openecraft_core::potentials::ConnectionClass;
+use openecraft_core::potentials::{ConnectionClass, Palette};
 use egui::RichText;
 use std::collections::HashMap;
 
@@ -48,6 +48,8 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
     }
     let mut steps = Vec::new();
     let mut classes = session.prj.connection_classes.clone();
+    let own = session.prj.wire_defaults.colors.clone();
+    let palette = Palette::new(&own);
     ui.horizontal_wrapped(|ui| {
         if icons::text_button(ui, Icon::Plus, tr("New connection class")).clicked() {
             steps.push(Step::Add);
@@ -65,7 +67,7 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
                 if let Some(step) = name_field(ui, i, &c.name) {
                     steps.push(step);
                 }
-                ui.horizontal(|ui| color_field(ui, &mut c.color, "", "", 60.0));
+                ui.horizontal(|ui| color_field(ui, palette, &mut c.color, "", "", 60.0));
                 ui.add(egui::TextEdit::singleline(&mut c.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
                 ui.add(egui::TextEdit::singleline(&mut c.wire_type).hint_text(tr("e.g. H07V-K")).desired_width(80.0));
                 ui.add(egui::TextEdit::singleline(&mut c.description).desired_width(180.0));

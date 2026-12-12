@@ -322,6 +322,7 @@ Bend radius in drag chains	Promień gięcia w prowadnikach kablowych
 Bend radius tubes	Promień gięcia węży
 Bend radius wires	Promień gięcia przewodów
 Bends without an emergency luminaire within {} m: {}	Załamania bez oprawy awaryjnej w promieniu {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Obok kodów IEC 60757, np. LBU jasnoniebieski i DBU ciemnoniebieski; akceptowane wszędzie tam, gdzie kolor przewodu.
 Between section and page number	Między sekcją a numerem strony
 Blinds	Osłony przeciwsłoneczne
 Blinds as set	Osłony jak ustawiono
@@ -524,6 +525,7 @@ Collaboration	Współpraca
 Collect texts from the project	Zbierz teksty z projektu
 Collision classes	Klasy kolizji
 Colour / cross-section	Kolor / przekrój
+Colour codes of the project	Kody kolorów projektu
 Colour of the items without their own	Kolor elementów bez własnego koloru
 Colour the cable ducts by their fill level	Koloruj kanały kablowe według stopnia wypełnienia
 Colour, cross-section and wire type that wires take by class, without joining their nets	Kolor, przekrój i typ przewodu, które przewody przejmują według klasy, bez łączenia ich sieci
@@ -1619,6 +1621,7 @@ New building	Nowy budynek
 New cable	Nowy kabel
 New change request	Nowy wniosek o zmianę
 New chat	Nowy czat
+New colour code	Nowy kod koloru
 New connection class	Nowa klasa połączenia
 New cover sheet	Nowa strona tytułowa
 New devices get the letters of the scheme; the check compares the tags with it	Nowe urządzenia otrzymują litery systemu; kontrola porównuje z nim oznaczenia
@@ -3320,6 +3323,7 @@ e.g. EFS	np. EFS
 e.g. H07V-K	np. H07V-K
 e.g. HALL1, PLANT2	np. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	np. IEC 61355-1 (DCC)
+e.g. LBU	np. LBU
 e.g. Motors / Star-delta	np. Silniki / Gwiazda-trójkąt
 e.g. NAME=Pump; POWER={POWER}	np. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	np. PRD, UTIL
@@ -3331,6 +3335,7 @@ e.g. corp:Engineering	np. corp:Engineering
 e.g. customer, ERP, PLM	np. klient, ERP, PLM
 e.g. cutout too small, part missing	np. wycięcie za małe, brak artykułu
 e.g. de, fr, it	np. de, fr, it
+e.g. light blue	np. jasnoniebieski
 e.g. round(POWER_KW * 2, 1)	np. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	np. przewód za krótki, brak zacisku
 empty	pusta
@@ -3389,6 +3394,7 @@ the project data (page list, devices, settings)	dane projektu (lista stron, urz�
 then	to
 unknown	nieznana
 unsaved	niezapisany
+used {} times	użyty {} razy
 value set…	zestaw wartości…
 vertical	pionowo
 with bus cables	z kablami magistrali

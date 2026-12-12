@@ -508,7 +508,7 @@ fn an_edit_of_several_wires_changes_only_the_field_edited() {
     let pi = page.index;
     for (w, class) in wires.iter().take(2).zip(["Safety", "Analog"]) {
         let at = session.prj.pages[pi].wires.iter().position(|x| x.id == *w).unwrap();
-        session.prj.legacy_mut().pages[pi].wires[at].class = class.into();
+        session.prj.test_edit().pages[pi].wires[at].class = class.into();
     }
     session.commit(true);
     let two = wires[..2].to_vec();

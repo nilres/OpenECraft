@@ -25,6 +25,13 @@ Schutzleitern und PE in anderen Farben, manuelle Werte, die von der Definition a
 und Potenziale ohne Definition. *Ansicht › Aderfarben* (mit dem Projekt gespeichert)
 zeichnet die Leitungen im Schaltplan und im PDF- / SVG-Export in ihrer Farbe;
 zweifarbige Leitungen wie GNYE werden gestrichelt in ihrer zweiten Farbe gezeichnet.
+*Farbcodes des Projekts* (im selben Fenster oder `set_wire_color_code`) ergänzen die Codes
+der IEC 60757, jeder mit seinem Namen und der Farbe, in der er gezeichnet wird, etwa
+`LBU` hellblau für den Neutralleiter und `DBU` dunkelblau für DC-Steuerstromkreise; sie
+gelten überall, wo eine Aderfarbe angegeben wird (Verbindungen, Potenziale, Vorgabe, zwei
+Farben wie `WH/LBU`), und Verbindungslisten, Verbindungsbeschriftungen und Markierung
+zeigen sie so, wie sie geschrieben sind. Ein Code, den Verbindungen oder Potenziale
+verwenden, kann nicht gelöscht werden.
 
 ## Verbindungsklassen
 

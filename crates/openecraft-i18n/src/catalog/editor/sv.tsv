@@ -322,6 +322,7 @@ Bend radius in drag chains	Böjradie i släpkedjor
 Bend radius tubes	Böjradie slangar
 Bend radius wires	Böjradie ledningar
 Bends without an emergency luminaire within {} m: {}	Böjar utan nödarmatur inom {} m: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	Utöver koderna i IEC 60757, t.ex. LBU ljusblå och DBU mörkblå; godtas överallt där en ledarfärg anges.
 Between section and page number	Mellan avsnitt och sidnummer
 Blinds	Solskydd
 Blinds as set	Solskydd som inställt
@@ -524,6 +525,7 @@ Collaboration	Samarbete
 Collect texts from the project	Samla in texter från projektet
 Collision classes	Kollisionsklasser
 Colour / cross-section	Färg / tvärsnitt
+Colour codes of the project	Projektets färgkoder
 Colour of the items without their own	Färg för objekt utan egen färg
 Colour the cable ducts by their fill level	Färglägg kabelkanalerna efter fyllnadsgrad
 Colour, cross-section and wire type that wires take by class, without joining their nets	Färg, tvärsnitt och ledningstyp som ledningar får efter klass, utan att deras nät förbinds
@@ -1618,6 +1620,7 @@ New building	Ny byggnad
 New cable	Ny kabel
 New change request	Ny ändringsbegäran
 New chat	Ny chatt
+New colour code	Ny färgkod
 New connection class	Ny förbindelseklass
 New cover sheet	Nytt försättsblad
 New devices get the letters of the scheme; the check compares the tags with it	Nya apparater får schemats bokstäver; kontrollen jämför beteckningarna med det
@@ -3318,6 +3321,7 @@ e.g. EFS	t.ex. EFS
 e.g. H07V-K	t.ex. H07V-K
 e.g. HALL1, PLANT2	t.ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	t.ex. IEC 61355-1 (DCC)
+e.g. LBU	t.ex. LBU
 e.g. Motors / Star-delta	t.ex. Motorer / Stjärna-triangel
 e.g. NAME=Pump; POWER={POWER}	t.ex. NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	t.ex. PRD, UTIL
@@ -3329,6 +3333,7 @@ e.g. corp:Engineering	t.ex. corp:Konstruktion
 e.g. customer, ERP, PLM	t.ex. kund, ERP, PLM
 e.g. cutout too small, part missing	t.ex. urtaget för litet, artikel saknas
 e.g. de, fr, it	t.ex. de, fr, it
+e.g. light blue	t.ex. ljusblå
 e.g. round(POWER_KW * 2, 1)	t.ex. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	t.ex. ledningen för kort, plint saknas
 empty	tom
@@ -3387,6 +3392,7 @@ the project data (page list, devices, settings)	projektdata (sidlista, apparater
 then	så
 unknown	okänd
 unsaved	inte sparat
+used {} times	används {} gånger
 value set…	värdeuppsättning…
 vertical	vertikal
 with bus cables	med busskablar

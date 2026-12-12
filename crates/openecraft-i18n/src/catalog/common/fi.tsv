@@ -617,7 +617,6 @@ Protective measure	Suojaus
 Pump	Pumppu
 Push button, switch	Painike, kytkin
 Quantity	Määrä
-Quantity (default 1)	Määrä (oletus 1)
 Quantity unit	Määräyksikkö
 RCD	Vikavirtasuoja
 RCD trip current (mA)	Vikavirtasuojan laukaisuvirta (mA)
@@ -895,9 +894,9 @@ Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
 Width	Leveys
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
-Width in mm	Leveys millimetreinä
 Window	Ikkuna
 Wire	Johto
+Wire colour code {} is used {} times (wires, potentials, wire default)	Johtimen värikoodia {} käytetään {} kertaa (johtimet, potentiaalit, oletus)
 Wire colours	Johtovärit
 Wire number	Johtonumero
 Wire numbering	Johtojen numerointi

@@ -25,6 +25,13 @@ en otros colores, valores manuales que difieren de la definición y potenciales 
 definición. *Ver › Colores de los hilos* (se guarda con el proyecto) dibuja los hilos en
 su color en el esquema y en la exportación PDF / SVG; los hilos bicolores como GNYE se
 dibujan discontinuos en su segundo color.
+Los *códigos de color del proyecto* (en la misma ventana, o `set_wire_color_code`)
+completan los de IEC 60757, cada uno con su nombre y el color con el que se dibuja, por
+ejemplo `LBU` azul claro para el neutro y `DBU` azul oscuro para los circuitos de mando
+DC; se aceptan allí donde se indica un color de hilo (hilos, potenciales, valor por
+defecto, dos colores como `WH/LBU`) y las listas de hilos, las etiquetas de hilos y el
+marcado los muestran tal como están escritos. Un código que usan hilos o potenciales no
+se puede eliminar.
 
 ## Clases de conexión
 
