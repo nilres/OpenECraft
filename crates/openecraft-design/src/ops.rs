@@ -849,12 +849,18 @@ fn cable_in_use(prj:&Project,tag:&str)->bool {
         || pg.cable_defs.iter().any(|x|x.cable==tag) || pg.symbols.iter().any(|s|s.tag==tag || s.values.get("function.cable").is_some_and(|c|c==tag)))
 }
 
-/// Tags of the clip's devices that the target holds unchanged with no function placed:
-/// the clip was cut from there, and the paste moves the device back instead of copying it.
+/// Tags of the clip's devices that the target holds unchanged with no function placed, or
+/// with its contacts placed but not the main function the clip holds: the clip was cut
+/// from there, and the paste moves the device back instead of copying it.
 fn cut_devices(prj:&Project,clip:&Clip,source:&crate::structure::Dt,target:&crate::structure::Dt)->BTreeSet<String> {
-    let placed:BTreeSet<&str>=prj.pages.iter().flat_map(|pg|pg.symbols.iter().map(|s|s.tag.as_str())).collect();
+    let symbols=||prj.pages.iter().flat_map(|pg|pg.symbols.iter());
+    let placed:BTreeSet<&str>=symbols().map(|s|s.tag.as_str()).collect();
+    let placed_main:BTreeSet<&str>=symbols().filter(|s|prj.symbol(&s.sym).is_some_and(|d|matches!(d.func,Func::Main{..}))).map(|s|s.tag.as_str()).collect();
+    let clip_main:BTreeSet<String>=clip.symbols.iter().filter(|s|clip.symbol(prj,&s.sym).is_some_and(|d|matches!(d.func,Func::Main{..})))
+        .map(|s|target.complete(&source.relative(&s.tag))).collect();
     clip.devices.iter().map(|(tag,device)|(target.complete(&source.relative(tag)),device))
-        .filter(|(tag,device)|!placed.contains(tag.as_str()) && prj.devices.get(tag).is_some_and(|d|d.parts==device.parts && d.description==device.description))
+        .filter(|(tag,device)|(!placed.contains(tag.as_str()) || (clip_main.contains(tag) && !placed_main.contains(tag.as_str())))
+            && prj.devices.get(tag).is_some_and(|d|d.parts==device.parts && d.description==device.description))
         .map(|(tag,_)|tag).collect()
 }
 

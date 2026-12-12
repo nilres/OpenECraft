@@ -2072,6 +2072,26 @@ fn ctrl_x_and_ctrl_v_move_a_device_and_the_wires_of_a_cable() {
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.cable.as_str()).collect::<Vec<_>>(), ["-W1"]);
 }
 
+/// Review of #863: a coil cut and pasted while its contacts stay placed is moved: it keeps
+/// its tag, and no second device with the parts of the contactor appears.
+#[test]
+fn ctrl_x_and_ctrl_v_move_a_coil_whose_contacts_stay() {
+    let ctx = egui::Context::default();
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 501, sym: "no".into(), tag: "-K1".into(), pos: p(200.0, 100.0), ..Default::default() });
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
+    prj.fix_next_id();
+    let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Cut]);
+    let text = ed.clip_text.clone();
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text)]);
+    assert_eq!(prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-K1", "-K1"]);
+    assert_eq!(prj.devices.keys().map(String::as_str).collect::<Vec<_>>(), ["-K1"]);
+    assert_eq!(prj.devices["-K1"].parts, parts);
+}
+
 /// Review of #429: a symbol being placed snaps from its connection points (they land on
 /// the grid and on the snap lines of wire ends); object snaps do not move its origin.
 #[test]
