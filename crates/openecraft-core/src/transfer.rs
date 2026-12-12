@@ -74,8 +74,7 @@ pub fn copies(kind: PageKind) -> bool {
 /// their devices, cables, parts and strips (property rows as text values), and with the
 /// symbol definitions only that `to` cannot draw from its own library.
 fn clip_for(from: &Project, page_i: usize, sel: &BTreeSet<u64>, to: &Project) -> Clip {
-    let mut clip = ops::copy(&from.pages[page_i], sel);
-    clip.include_project_data(from);
+    let mut clip = ops::copy_with_data(from, page_i, sel);
     clip.symbol_defs.retain(|d| to.symbol(&d.key).is_none());
     clip
 }

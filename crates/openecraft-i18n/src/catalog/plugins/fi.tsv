@@ -164,7 +164,7 @@ Connects two connection points with wires routed around symbols and other wires	
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Yhdistää asemien kaksi porttia verkkokaapelilla; näiden porttien olemassa olevat yhteydet korvataan
 Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopioi kirjaston kohteen muuhun standardiin kuin General, sellaisena kuin projekti sen nyt löytää tai toisesta standardista
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopioi toimintotekstit yksinapaisen kaavion ja piirikaavion välillä, kun toinen puoli on tyhjä
-Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopioi kohteita useita kertoja kiinteällä etäisyydellä; laitteet saavat uudet tunnukset, riviliittimet uudet numerot
+Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Kopioi kohteita useita kertoja kiinteällä etäisyydellä laitteidensa tietoineen (osat, kaapelit, riviliitinryhmät, PLC-kortit); laitteet saavat uudet tunnukset, riviliittimet uudet numerot
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopioi kohteet niihin asennettuine kohteineen pinnan kohtaan x / y, myös toiseen koteloon; laitteet jätetään pois (laite sijoitetaan vain kerran)
 Copper bar cutting list	Kuparikiskojen leikkuuluettelo
 Core designation	Johtimen nimitys
