@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Maakt of vervangt een rapportschema
 Creator	Maker
 DWG file	DWG-bestand
 DXF file	DXF-bestand
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro of Other (standaard: op bestandsnaam)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro of Other (standaard: op bestandsnaam)
 Date for the exchange log	Datum voor het uitwisselingslogboek
 Date of the project	Datum van het project
 Defines, changes or deletes a role of the parts server (administrators only)	Definieert, wijzigt of verwijdert een rol van de artikelserver (alleen beheerders)
@@ -112,7 +112,9 @@ Give a device tag	Geef een apparaataanduiding op
 Give either template or path	Geef template of path op
 Give the folder the copies go into	Geef de map op waarin de kopieën komen
 Give the project (path) or its files (files)	Geef het project (path) of zijn bestanden (files) op
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Geeft een artikel van het project de lichtverdeling van zijn fabrikant uit een EULUMDAT-bestand (.ldt) of IES-bestand (.ies); de verlichtingsberekening gebruikt die voor elk armatuur met dit artikel
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Geeft een gebruiker of groep een rol voor een fabrikant (bereik) van de artikelserver, ontneemt met deny de rechten ervan, verwijdert met revoke toekenningen (alleen beheerders)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Geeft het perceel het weerjaar van een weerbestand (EPW) voor het daglicht van de ruimtes over een jaar (calculate_daylight_year); geeft het daglicht van het perceel zoals set_weather dat doet
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
 Height in mm; the image keeps its aspect ratio inside	Hoogte in mm; de afbeelding behoudt daarbinnen haar beeldverhouding
 History entries kept per part (default: the setting of the server)	Geschiedenisitems die per artikel worden bewaard (standaard: de instelling van de server)
@@ -133,6 +135,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Voegt een be
 Invalid form: {}	Ongeldig formulier: {}
 Keep the file checked out after the check-in	Het bestand na het inchecken uitgecheckt laten
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Soort server: OpenECraft (artikelserver) of Eplan (EPLAN Data Portal: alleen zoeken en lezen, het token is het persoonlijke toegangstoken van het EPLAN-account)
+LDT or IES file	LDT- of IES-bestand
 Language of the export (a project language)	Taal van de export (een projecttaal)
 Left edge in mm from the left of the title block area	Linkerrand in mm vanaf de linkerkant van het titelblokgebied
 Library file	Bibliotheekbestand

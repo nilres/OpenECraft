@@ -2,6 +2,7 @@ use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
 use openecraft_core::arrange::Align;
+use openecraft_core::lighting::SceneKind;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::{Axis3, SectionPlane};
@@ -52,6 +53,8 @@ impl App {
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
+            // In the lighting view Delete takes the furniture or the task area picked.
+            Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.is_some(),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
@@ -76,6 +79,8 @@ impl App {
             Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
+            Cmd::LightingArrange => self.lighting.can_arrange(),
+            Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver | Cmd::LightingEscapeRoute => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
             Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
@@ -193,6 +198,19 @@ impl App {
             Cmd::WorkspaceReview => self.workspace == Workspace::Review,
             Cmd::WorkspacePreplanning => self.workspace == Workspace::Preplanning,
             Cmd::WorkspaceSimulation => self.workspace == Workspace::Simulation,
+            Cmd::WorkspaceLighting => self.workspace == Workspace::Lighting,
+            Cmd::LightingCalculate => self.lighting.calculating(),
+            Cmd::Lighting3d => self.lighting.view.space,
+            Cmd::LightingColours => self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values,
+            Cmd::LightingGlare => self.lighting.view.show.glare,
+            Cmd::LightingEmergency => self.lighting.view.show.scene == SceneKind::Emergency,
+            Cmd::LightingDaylight => self.lighting.view.show.scene == SceneKind::Daylight,
+            Cmd::LightingWithDaylight => self.lighting.view.show.scene == SceneKind::WithDaylight,
+            Cmd::LightingMoment => self.lighting.view.show.scene == SceneKind::Moment,
+            Cmd::LightingAutonomy => self.lighting.view.show.scene == SceneKind::Autonomy,
+            Cmd::LightingSunHours => self.lighting.view.show.scene == SceneKind::SunHours,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -491,6 +509,11 @@ impl App {
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
+            Cmd::Delete if self.active_doc == Pane::LightingView => {
+                if let Some(e) = self.lighting.delete_picked(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::Delete => {
                 let items = self.editor.items(&self.session.prj, page);
                 self.delete_items(page, &items, "delete");
@@ -688,6 +711,7 @@ impl App {
             Cmd::WorkspaceReview => self.set_workspace(Workspace::Review),
             Cmd::WorkspacePreplanning => self.set_workspace(Workspace::Preplanning),
             Cmd::WorkspaceSimulation => self.set_workspace(Workspace::Simulation),
+            Cmd::WorkspaceLighting => self.set_workspace(Workspace::Lighting),
             Cmd::SaveWorkspace => self.layout_name = Some(String::new()),
             Cmd::ResetLayout => self.reset_layout(),
             Cmd::View3dInWindow => {
@@ -861,6 +885,44 @@ impl App {
             Cmd::SimulationRun => self.simulation_toggle(),
             Cmd::SimulationPause => self.simulation.sim.paused = !self.simulation.sim.paused,
             Cmd::SimulationStep => self.simulation.sim.step(),
+            // ------------------------------------------------------------ lighting
+            Cmd::LightingCalculate => self.lighting.toggle_calculation(),
+            Cmd::LightingFit => self.lighting.view.fit_pending = true,
+            Cmd::LightingArrange => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.arrange(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingTaskArea => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_task_area(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingObserver => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_observer(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingEscapeRoute => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_escape_route(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingEmergency => self.lighting.toggle_scene(SceneKind::Emergency),
+            Cmd::LightingDaylight => self.lighting.toggle_scene(SceneKind::Daylight),
+            Cmd::LightingWithDaylight => self.lighting.toggle_scene(SceneKind::WithDaylight),
+            Cmd::LightingMoment => self.lighting.toggle_scene(SceneKind::Moment),
+            Cmd::LightingAutonomy => self.lighting.toggle_scene(SceneKind::Autonomy),
+            Cmd::LightingSunHours => self.lighting.toggle_scene(SceneKind::SunHours),
+            Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
+            Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values = !self.lighting.view.show.values,
+            Cmd::LightingGlare => self.lighting.view.show.glare = !self.lighting.view.show.glare,
             Cmd::SimulationReset => {
                 let paused = self.simulation.sim.paused;
                 self.simulation_start();
@@ -950,6 +1012,26 @@ impl App {
         }
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
+            Cmd::LightingLevel => super::lighting_ui::lighting_level_menu(&self.session.prj, &mut self.lighting.view, ui),
+            Cmd::LightingFurniture => {
+                if let Some(e) = super::lighting_ui::lighting_furniture_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingMomentSet => {
+                if let Some(e) = super::lighting_ui::lighting_moment_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingBlinds => {
+                if let Some(e) = super::lighting_ui::lighting_blinds_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingWeather => {
+                let ask = super::lighting_ui::lighting_weather_menu(&mut self.session, &self.plugins, &mut self.lighting, ui);
+                self.lighting_year_asked(&ctx, ask);
+            }
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
@@ -1277,6 +1359,7 @@ impl App {
         let page_active = self.active_doc.is_page() && self.backstage.is_none();
         self.editor.keys_active = page_active && !self.search.is_open();
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
+        self.lighting.view.keys_active = self.active_doc == Pane::LightingView && self.backstage.is_none();
         self.shortcut_commands(ctx, page_active);
         if self.page_list_worked_in() && !ctx.text_edit_focused() {
             self.page_list_clipboard(ctx);

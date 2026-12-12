@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Luo tai korvaa raporttimallin
 Creator	Laatija
 DWG file	DWG-tiedosto
 DXF file	DXF-tiedosto
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro tai Other (oletus: tiedostonimen mukaan)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro tai Other (oletus: tiedostonimen mukaan)
 Date for the exchange log	Päivämäärä siirtolokia varten
 Date of the project	Projektin päivämäärä
 Defines, changes or deletes a role of the parts server (administrators only)	Määrittää, muuttaa tai poistaa osapalvelimen roolin (vain järjestelmänvalvojat)
@@ -112,7 +112,9 @@ Give a device tag	Anna laitetunnus
 Give either template or path	Anna joko template tai path
 Give the folder the copies go into	Anna kansio, johon kopiot tulevat
 Give the project (path) or its files (files)	Anna projekti (path) tai sen tiedostot (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Antaa projektin osalle valmistajansa valonjaon EULUMDAT-tiedostosta (.ldt) tai IES-tiedostosta (.ies); valaistuslaskenta käyttää sitä jokaiselle tämän osan valaisimelle
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Antaa käyttäjälle tai ryhmälle roolin osapalvelimen valmistajaan (laajuus), valinnalla deny poistaa sen oikeudet, valinnalla revoke poistaa myönnöt (vain järjestelmänvalvojat)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Antaa tontille säätiedoston (EPW) säävuoden tilojen päivänvaloa varten vuoden aikana (calculate_daylight_year); antaa tontin päivänvalon kuten set_weather
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Height in mm; the image keeps its aspect ratio inside	Korkeus millimetreinä; kuva säilyttää sen sisällä kuvasuhteensa
 History entries kept per part (default: the setting of the server)	Osaa kohden säilytettävät historiamerkinnät (oletus: palvelimen asetus)
@@ -133,6 +135,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Liittää mu
 Invalid form: {}	Virheellinen lomake: {}
 Keep the file checked out after the check-in	Pidä tiedosto uloskirjattuna sisäänkirjauksen jälkeen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Palvelimen laji: OpenECraft (osapalvelin) tai Eplan (EPLAN Data Portal: vain haku ja lukeminen, tokeni on EPLAN-tilin henkilökohtainen käyttöoikeustokeni)
+LDT or IES file	LDT- tai IES-tiedosto
 Language of the export (a project language)	Viennin kieli (projektin kieli)
 Left edge in mm from the left of the title block area	Vasen reuna millimetreinä nimiöalueen vasemmasta reunasta
 Library file	Kirjastotiedosto
