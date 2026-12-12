@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Creează sau înlocuiește o schemă de rapo
 Creator	Creator
 DWG file	Fișier DWG
 DXF file	Fișier DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro sau Other (implicit: după numele fișierului)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro sau Other (implicit: după numele fișierului)
 Date for the exchange log	Data pentru jurnalul de schimb
 Date of the project	Data proiectului
 Defines, changes or deletes a role of the parts server (administrators only)	Definește, modifică sau șterge un rol al serverului de articole (numai administratori)
@@ -112,7 +112,9 @@ Give a device tag	Indicați un identificator de dispozitiv
 Give either template or path	Indicați fie template, fie path
 Give the folder the copies go into	Indicați dosarul în care ajung copiile
 Give the project (path) or its files (files)	Indicați proiectul (path) sau fișierele sale (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Atribuie unui articol al proiectului distribuția luminoasă a producătorului său dintr-un fișier EULUMDAT (.ldt) sau IES (.ies); calculul iluminatului o folosește pentru fiecare corp de iluminat cu acest articol
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Acordă unui utilizator sau grup un rol pentru un producător (domeniu) al serverului de articole, cu deny îi retrage drepturile, cu revoke elimină atribuiri (numai administratori)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Atribuie terenului anul meteorologic al unui fișier meteo (EPW) pentru lumina naturală a încăperilor pe parcursul unui an (calculate_daylight_year); furnizează lumina naturală a terenului ca set_weather
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
 Height in mm; the image keeps its aspect ratio inside	Înălțime în mm; imaginea își păstrează proporțiile în interior
 History entries kept per part (default: the setting of the server)	Intrări de istoric păstrate pentru fiecare articol (implicit: setarea serverului)
@@ -133,6 +135,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Inserează u
 Invalid form: {}	Formular nevalid: {}
 Keep the file checked out after the check-in	Păstrarea fișierului în check-out după check-in
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Tipul serverului: OpenECraft (server de articole) sau Eplan (EPLAN Data Portal: numai căutare și citire, tokenul este tokenul de acces personal al contului EPLAN)
+LDT or IES file	Fișier LDT sau IES
 Language of the export (a project language)	Limba exportului (o limbă a proiectului)
 Left edge in mm from the left of the title block area	Marginea stângă în mm de la stânga zonei cartușului
 Library file	Fișier bibliotecă
