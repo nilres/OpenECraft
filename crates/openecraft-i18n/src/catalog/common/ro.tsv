@@ -585,7 +585,6 @@ Protective measure	Măsură de protecție
 Pump	Pompă
 Push button, switch	Buton, comutator
 Quantity	Cantitate
-Quantity (default 1)	Cantitate (implicit 1)
 Quantity unit	Unitate de cantitate
 RCD	DDR
 RCD trip current (mA)	Curent de declanșare DDR (mA)
@@ -839,7 +838,6 @@ Warnings	Avertismente
 Weight	Greutate
 Width	Lățime
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
-Width in mm	Lățime în mm
 Window	Fereastră
 Wire	Conductor
 Wire colours	Culori de conductor

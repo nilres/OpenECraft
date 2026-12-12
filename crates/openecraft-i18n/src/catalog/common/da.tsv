@@ -585,7 +585,6 @@ Protective measure	Beskyttelsesforanstaltning
 Pump	Pumpe
 Push button, switch	Trykknap, afbryder
 Quantity	Mængde
-Quantity (default 1)	Antal (standard 1)
 Quantity unit	Mængdeenhed
 RCD	HPFI
 RCD trip current (mA)	HPFI-udløsestrøm (mA)
@@ -838,7 +837,6 @@ Warnings	Advarsler
 Weight	Vægt
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0
-Width in mm	Bredde i mm
 Window	Vindue
 Wire	Ledning
 Wire colours	Ledningsfarver

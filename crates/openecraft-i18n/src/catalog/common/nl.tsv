@@ -585,7 +585,6 @@ Protective measure	Beschermingsmaatregel
 Pump	Pomp
 Push button, switch	Drukknop, schakelaar
 Quantity	Hoeveelheid
-Quantity (default 1)	Aantal (standaard 1)
 Quantity unit	Hoeveelheidseenheid
 RCD	Aardlekschakelaar
 RCD trip current (mA)	Aanspreekstroom aardlekschakelaar (mA)
@@ -838,7 +837,6 @@ Warnings	Waarschuwingen
 Weight	Gewicht
 Width	Breedte
 Width and height must be greater than 0	Breedte en hoogte moeten groter zijn dan 0
-Width in mm	Breedte in mm
 Window	Raam
 Wire	Draad
 Wire colours	Draadkleuren

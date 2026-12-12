@@ -585,7 +585,6 @@ Protective measure	Захід захисту
 Pump	Насос
 Push button, switch	Кнопка, вимикач
 Quantity	Кількість
-Quantity (default 1)	Кількість (за замовчуванням 1)
 Quantity unit	Одиниця кількості
 RCD	ПЗВ
 RCD trip current (mA)	Струм спрацювання ПЗВ (мА)
@@ -839,7 +838,6 @@ Warnings	Попередження
 Weight	Маса
 Width	Ширина
 Width and height must be greater than 0	Ширина і висота мають бути більшими за 0
-Width in mm	Ширина в мм
 Window	Вікно
 Wire	Провід
 Wire colours	Кольори проводів

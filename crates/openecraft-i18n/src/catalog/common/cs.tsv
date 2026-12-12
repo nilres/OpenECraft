@@ -585,7 +585,6 @@ Protective measure	Ochranné opatření
 Pump	Čerpadlo
 Push button, switch	Tlačítko, spínač
 Quantity	Množství
-Quantity (default 1)	Množství (výchozí 1)
 Quantity unit	Jednotka množství
 RCD	Proudový chránič
 RCD trip current (mA)	Vybavovací proud chrániče (mA)
@@ -839,7 +838,6 @@ Warnings	Upozornění
 Weight	Hmotnost
 Width	Šířka
 Width and height must be greater than 0	Šířka a výška musí být větší než 0
-Width in mm	Šířka v mm
 Window	Okno
 Wire	Vodič
 Wire colours	Barvy vodičů

@@ -478,7 +478,13 @@ einen MCP-Endpunkt des Editors auf diesem Computer (`http://127.0.0.1:8767/mcp`,
 Anfragen mit seinem Token; die Einstellungen zeigen die Zeilen unten mit eingesetzter
 Adresse und Token). Änderungen des Agenten warten im Bereich *KI-Assistent*, bis Sie sie
 erlauben, außer *Änderungen von Agenten ohne Rückfrage ausführen* ist eingeschaltet; jede
-ist ein Rückgängig-Schritt. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
+ist ein Rückgängig-Schritt. Der Editor bietet die Werkzeuge des
+Projekts, auch `undo` und `redo` in seiner eigenen Historie, `assign_part` (Artikel des Projekts
+und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
+`add_title_block_image`; er liest und schreibt für den Agenten keine Dateien. Die Werkzeuge, die
+er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, `save_project`, die
+Werkzeuge `parts_…` und `vault_…` und die, die Dateien lesen), nennen `find_tools` und
+`describe_tool` mit dem Grund: Das Projekt wird im Editor geöffnet und gespeichert. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
 Programm startet (Claude Desktop), an den Editor weiter; `OPENECRAFT_EDITOR_URL` und
 `OPENECRAFT_EDITOR_TOKEN` können seine Optionen ersetzen.
 

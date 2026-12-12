@@ -12,7 +12,7 @@ use openecraft_shell::dock::{Pane, ToolPane};
 use openecraft_core::model::Project;
 use openecraft_ui::icons::{self, Icon};
 use crate::session::Session;
-use serde_json::{Map, Value};
+use serde_json::{json, Map, Value};
 pub(crate) use openecraft_panes::app::assistant_ui::*;
 
 /// The open project for the tools of the assistant and of agents: a tool that reads writes
@@ -41,6 +41,42 @@ impl Workspace for Tools<'_> {
         })?;
         Ok(value)
     }
+
+    fn undo(&mut self) -> Result<Value, String> {
+        let can = self.0.can_undo();
+        let refused = self.0.refused.len();
+        self.0.undo();
+        self.moved("undone", can, refused)
+    }
+
+    fn redo(&mut self) -> Result<Value, String> {
+        let can = self.0.history.can_redo();
+        let refused = self.0.refused.len();
+        self.0.redo();
+        self.moved("redone", can, refused)
+    }
+
+    fn about(&self) -> Map<String, Value> {
+        let s = &self.0;
+        [("file", json!(s.file_name)), ("unsaved", json!(s.dirty())), ("can_undo", json!(s.can_undo())), ("can_redo", json!(s.history.can_redo()))].into_iter().map(|(k, v)| (k.to_string(), v)).collect()
+    }
+}
+
+impl Tools<'_> {
+    /// The answer of `undo` or `redo`: whether there was a step (`done`), or why the history refused it.
+    fn moved(&mut self, done: &str, can: bool, refused: usize) -> Result<Value, String> {
+        if self.0.refused.len() > refused {
+            return Err(self.0.refused.split_off(refused).join("\n"));
+        }
+        Ok(json!({ done: can, "can_undo": self.0.can_undo(), "can_redo": self.0.history.can_redo() }))
+    }
+}
+
+/// What the tools of a host did: changed the project, moved in its undo history.
+#[derive(Clone, Copy)]
+struct Changed {
+    project: bool,
+    undone: bool,
 }
 
 impl App {
@@ -82,7 +118,7 @@ impl App {
                     }
                 }
             }
-            (host.project.changed, host.show.take())
+            (Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
         };
         self.assistant_changed(ctx, changed, show);
         let busy = self.assistant.agent.busy();
@@ -96,8 +132,13 @@ impl App {
     }
 
     /// The tools changed the project or want to show something.
-    fn assistant_changed(&mut self, ctx: &egui::Context, changed: bool, show: Option<(usize, Vec<u64>)>) {
-        if changed {
+    fn assistant_changed(&mut self, ctx: &egui::Context, changed: Changed, show: Option<(usize, Vec<u64>)>) {
+        if changed.undone {
+            // As the undo of the editor: no gesture goes on over steps taken back, no pane reads the analysis before.
+            self.editor.cancel();
+            self.session.refresh_analysis(&self.plugins);
+        }
+        if changed.project {
             self.session.commit(true);
             self.find_ui.clear_results();
             self.unplaced_cache = Default::default();
@@ -162,7 +203,7 @@ impl App {
             let mut work = Tools(&mut self.session);
             let mut host = EditorHost::new(&self.plugins, &mut work, page, selection.to_vec());
             let reply = mcp::handle(&mut host, &editor_offer(), &inc.message);
-            (reply, host.project.changed, host.show.take())
+            (reply, Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
         };
         inc.answer(reply);
         self.assistant_changed(ctx, changed, show);
@@ -321,7 +362,7 @@ impl App {
                 let mut work = Tools(&mut self.session);
                 let mut host = EditorHost::new(&self.plugins, &mut work, page, selection);
                 a.agent.decide(allow, &mut host, &editor_offer(), &mut a.settings.approvals);
-                (host.project.changed, host.show.take())
+                (Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
             };
             self.assistant_changed(&ui.ctx().clone(), changed, show);
         }

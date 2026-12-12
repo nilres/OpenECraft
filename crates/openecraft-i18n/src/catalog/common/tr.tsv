@@ -585,7 +585,6 @@ Protective measure	Koruma önlemi
 Pump	Pompa
 Push button, switch	Buton, şalter
 Quantity	Miktar
-Quantity (default 1)	Miktar (varsayılan 1)
 Quantity unit	Miktar birimi
 RCD	Kaçak akım rölesi
 RCD trip current (mA)	Kaçak akım rölesi açma akımı (mA)
@@ -839,7 +838,6 @@ Warnings	Uyarılar
 Weight	Ağırlık
 Width	Genişlik
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır
-Width in mm	mm cinsinden genişlik
 Window	Pencere
 Wire	Tel
 Wire colours	Tel renkleri

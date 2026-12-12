@@ -580,7 +580,6 @@ Protective measure	保護方式
 Pump	ポンプ
 Push button, switch	押しボタン、スイッチ
 Quantity	量
-Quantity (default 1)	数量 (既定値 1)
 Quantity unit	数量単位
 RCD	RCD
 RCD trip current (mA)	RCD 動作電流 (mA)
@@ -833,7 +832,6 @@ Warnings	警告
 Weight	重量
 Width	幅
 Width and height must be greater than 0	幅と高さは 0 より大きくなければなりません
-Width in mm	幅 (mm)
 Wire	電線
 Wire colours	電線色
 Wire number	電線番号
