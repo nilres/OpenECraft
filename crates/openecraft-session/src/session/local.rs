@@ -16,8 +16,9 @@ use openecraft_core::engine::journal::Line;
 use openecraft_core::engine::{log, replay as engine_replay, Txn};
 use openecraft_core::model::Project;
 use openecraft_core::store::local::guest::{Event, Guest};
-use openecraft_core::store::{journal, local, replay, ProjectFolder};
+use openecraft_core::store::{journal, local, replay, ProjectFolderStore, ProjectStore};
 use openecraft_i18n::{tr, tr_fmt};
+use std::collections::{BTreeSet, VecDeque};
 use std::path::Path;
 use std::sync::Arc;
 
@@ -26,18 +27,65 @@ pub(crate) struct Joined {
     guest: Guest,
     /// The transactions sent that the host did not confirm yet, by the number of their step in the log.
     unconfirmed: Vec<(u64, Txn)>,
-    /// The highest number of the host's journal this session holds: the files read and the transactions after them.
+    /// The highest number of the host's journal this session holds: the files read and the transactions after them, its own too.
     received: u64,
     /// The highest number of the host's journal this session heard of (also of its own transactions).
     seen: u64,
-    /// The host's transactions taken, for files read again that do not hold them yet (read before they came).
-    recent: std::collections::VecDeque<Line>,
+    /// The number the host gave the last of this session's transactions it confirmed: the
+    /// host confirms them in order, so a transaction it published up to this number that is
+    /// not this session's own is another program's.
+    own: u64,
+    /// The numbers the host gave this session's transactions whose publication did not come
+    /// yet; only of steps after the last files read again, which replaced every undo state.
+    mine: BTreeSet<u64>,
+    /// The last step of the history when the files were read again ([`Event::Reload`]).
+    reloaded_step: u64,
+    /// Transactions the host published, oldest first, not sorted yet into this session's own
+    /// (a step of its history already) and those of the others: one after [`Joined::own`]
+    /// while a sent one is not confirmed may be its own ([`Joined::sort_published`]).
+    held: VecDeque<(u64, Txn)>,
+    /// The transactions the host published, for files read again that do not hold them yet (read before they came).
+    recent: VecDeque<Line>,
     /// Events kept for the end of an edit.
     waiting: Vec<Event>,
 }
 
+impl Joined {
+    /// Sorts the transactions the host published, oldest first, as far as it can: one in
+    /// the files read again is dropped; this session's own is a step of its history
+    /// already, which a replay over its undo states would empty, and is kept for files read
+    /// again only; another program's goes to `lines` too. It stops at one that may still be
+    /// this session's own.
+    fn sort_published(&mut self, lines: &mut Vec<Line>) {
+        while let Some((seq, txn)) = self.held.front() {
+            let seq = *seq;
+            if seq > self.received {
+                let own = self.mine.remove(&seq);
+                if !own && seq > self.own && !self.unconfirmed.is_empty() {
+                    return;
+                }
+                let line = Line::at(seq, 0, "", txn, txn.time_ms);
+                self.recent.push_back(line.clone());
+                if self.recent.len() > RECENT {
+                    self.recent.pop_front();
+                }
+                if !own {
+                    lines.push(line);
+                }
+            }
+            self.received = self.received.max(seq);
+            self.held.pop_front();
+        }
+    }
+}
+
 /// The host's transactions a guest keeps for files read again ([`Joined::recent`]).
 const RECENT: usize = 4096;
+
+/// How often a session asks for the host that holds the lock of the folder but has not
+/// written its session file yet ([`Session::host_or_join`]), and how long it waits between.
+const ANNOUNCE_TRIES: usize = 250;
+const ANNOUNCE_WAIT: std::time::Duration = std::time::Duration::from_millis(20);
 
 /// The transaction of a step of the log to send or journal: an undo or redo with the command
 /// `undo` or `redo`.
@@ -55,12 +103,37 @@ fn sent(txn: &Txn) -> bool {
 }
 
 impl Session {
-    /// Hosts the project folder `dir` for the journal of this session; none when another
-    /// program hosts it or no host can start (no sockets, as in the browser).
-    pub(super) fn start_host(&mut self, dir: &Path) -> Option<local::Host> {
+    /// Hosts the project folder of `manifest` for the journal of this session ([`Session::is_host`]),
+    /// or follows the program that hosts it, sending it `resend` first: the host it follows.
+    /// Neither without a journal or when no host can start (no sockets, as in the browser),
+    /// nor when the program that holds the lock does not say where it listens within
+    /// [`ANNOUNCE_TRIES`]: a program that took the lock writes its session file a moment later.
+    pub(super) fn host_or_join(&mut self, manifest: &Path, resend: Vec<(u64, Txn)>) -> Option<Joined> {
         self.requests.clear();
-        let journal = self.journal.as_ref()?;
-        local::Host::start(openecraft_core::fsys::native(), dir, journal.client(), journal.session(), journal.seq(), "editor", self.wake_fn()).ok().flatten()
+        self.host = None;
+        let dir = manifest.parent()?;
+        for _ in 0..ANNOUNCE_TRIES {
+            let journal = self.journal.as_ref()?;
+            match local::Host::start(openecraft_core::fsys::native(), dir, journal.client(), journal.session(), journal.seq(), "editor", self.wake_fn()) {
+                Ok(Some(host)) => {
+                    self.host = Some(host);
+                    return None;
+                }
+                Ok(None) => {}
+                Err(_) => return None,
+            }
+            match local::Client::join(&openecraft_core::fsys::Native, dir) {
+                Ok(local::Join::Joined(client)) => {
+                    let guest = Guest::start(client, manifest, resend.clone(), self.wake_fn()).ok()?;
+                    return Some(Joined { guest, unconfirmed: resend, received: 0, seen: 0, own: 0, mine: BTreeSet::new(), reloaded_step: 0, held: VecDeque::new(), recent: VecDeque::new(), waiting: Vec::new() });
+                }
+                // The host closed meanwhile: this session may host now.
+                Ok(local::Join::Alone) => {}
+                // Its session file is not written yet.
+                Err(_) => std::thread::sleep(ANNOUNCE_WAIT),
+            }
+        }
+        None
     }
 
     /// Calls the wake of the front end, when it is set ([`Session::set_wake`]).
@@ -71,15 +144,6 @@ impl Session {
                 wake();
             }
         })
-    }
-
-    /// Follows the program that hosts the folder of `manifest`, sending it `resend` first;
-    /// none when no program hosts it or it cannot be joined.
-    pub(super) fn join_host(&self, manifest: &Path, resend: Vec<(u64, Txn)>) -> Option<Joined> {
-        let dir = manifest.parent()?;
-        let Ok(local::Join::Joined(client)) = local::Client::join(&openecraft_core::fsys::Native, dir) else { return None };
-        let guest = Guest::start(client, manifest, resend.clone(), self.wake_fn()).ok()?;
-        Some(Joined { guest, unconfirmed: resend, received: 0, seen: 0, recent: std::collections::VecDeque::new(), waiting: Vec::new() })
     }
 
     /// Whether this session follows another program that hosts its folder.
@@ -130,21 +194,23 @@ impl Session {
                 Event::Applied { id, seq } => {
                     joined.unconfirmed.retain(|(step, _)| *step != id);
                     joined.seen = joined.seen.max(seq);
+                    joined.own = joined.own.max(seq);
+                    if seq > joined.received && id > joined.reloaded_step {
+                        joined.mine.insert(seq);
+                    }
+                    joined.sort_published(&mut lines);
                 }
                 Event::Refused { ids, why } => {
                     joined.unconfirmed.retain(|(step, _)| !ids.contains(step));
                     self.refused.push(tr_fmt!("{}: the project was read again from the program that has it open", why));
+                    joined.sort_published(&mut lines);
                 }
-                // Held already: in the files read again, or the guest's own.
+                // In the files read again.
                 Event::Txn { seq, .. } if seq <= joined.received => {}
                 Event::Txn { seq, txn } => {
-                    (joined.received, joined.seen) = (seq, joined.seen.max(seq));
-                    let line = Line::at(seq, 0, "", &txn, txn.time_ms);
-                    joined.recent.push_back(line.clone());
-                    if joined.recent.len() > RECENT {
-                        joined.recent.pop_front();
-                    }
-                    lines.push(line);
+                    joined.seen = joined.seen.max(seq);
+                    joined.held.push_back((seq, txn));
+                    joined.sort_published(&mut lines);
                 }
                 Event::Reload { seq, project } => {
                     changed |= self.replay_lines(&std::mem::take(&mut lines)).changed();
@@ -158,8 +224,19 @@ impl Session {
                     joined.recent.retain(|l| l.seq > seq);
                     changed |= self.replay_lines(&joined.recent.iter().cloned().collect::<Vec<_>>()).changed();
                     (joined.received, joined.seen) = (joined.received.max(seq), joined.seen.max(seq));
+                    // The undo states are the files now: what of this session's comes later is replayed.
+                    joined.mine.clear();
+                    joined.reloaded_step = self.history.log().entries().last().map_or(0, |e| e.seq);
+                    joined.sort_published(&mut lines);
+                    changed |= self.replay_lines(&std::mem::take(&mut lines)).changed();
                 }
                 Event::Gone(_) => {
+                    // Not sorted yet: what is no unconfirmed transaction of this session is another program's.
+                    for (seq, txn) in std::mem::take(&mut joined.held) {
+                        if !joined.mine.contains(&seq) && !joined.unconfirmed.iter().any(|(_, own)| own.ops == txn.ops) {
+                            lines.push(Line::at(seq, 0, "", &txn, txn.time_ms));
+                        }
+                    }
                     self.replay_lines(&lines);
                     self.take_over_host(joined);
                     return true;
@@ -207,13 +284,10 @@ impl Session {
         let Some(dir) = manifest.parent().map(Path::to_path_buf) else { return };
         let fs = openecraft_core::fsys::Native;
         self.journal = journal::Journal::open(openecraft_core::fsys::native(), &dir, self.prj.client).ok();
-        self.host = self.start_host(&dir);
-        if self.host.is_none() {
-            if let Some(joined) = self.join_host(&manifest, unconfirmed.clone()) {
-                self.journal = None;
-                self.guest = Some(joined);
-                return;
-            }
+        if let Some(joined) = self.host_or_join(&manifest, unconfirmed.clone()) {
+            self.journal = None;
+            self.guest = Some(joined);
+            return;
         }
         // The lines the old host left (a crash), and what it never confirmed.
         let pending = replay::pending(&fs, &dir).ok();
@@ -241,7 +315,7 @@ impl Session {
         }
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         // The files as they are: the base of the next fold, which compares the whole project.
-        if let Ok(loaded) = ProjectFolder::open(&manifest).and_then(|f| f.load()) {
+        if let Ok(loaded) = ProjectFolderStore::open(&manifest).and_then(|f| f.load()) {
             let mut disk = loaded.project;
             disk.normalize();
             self.stored = Some(disk);

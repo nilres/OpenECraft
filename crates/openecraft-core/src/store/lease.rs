@@ -94,7 +94,7 @@ impl std::fmt::Display for LeaseError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             LeaseError::Lost { by } => f.write_str(&tr_fmt!("Another program took over the project as session {}", by)),
-            LeaseError::Stale => f.write_str(&tr("The session was not renewed in time")),
+            LeaseError::Stale => f.write_str(tr("The session was not renewed in time")),
             LeaseError::Io(why) => f.write_str(why),
         }
     }
@@ -122,7 +122,8 @@ pub fn fence(project_dir: &Path, n: u64) -> PathBuf {
 }
 
 /// The host of `project_dir` now: the number of its session and its file; the file is none
-/// while it cannot be read (just made, being renewed), which counts as a fresh heartbeat.
+/// while it cannot be read (just made, being renewed), which counts as a fresh heartbeat
+/// within the lease of its last write ([`claim`]).
 pub fn current(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Option<(u64, Option<SessionFile>)>> {
     let Some(&n) = numbers(fs, project_dir)?.last() else { return Ok(None) };
     let file = fs.read(&session_path(project_dir, n)).ok().and_then(|bytes| serde_json::from_slice(&bytes).ok());
@@ -139,11 +140,22 @@ pub fn claim(fs: Fs, project_dir: &Path, me: SessionFile, now: u64, times: Times
         match file {
             Some(file) if file.released || now.saturating_sub(file.heartbeat) >= times.lease => {}
             Some(file) => return Ok(Claim::Held(file.clone())),
-            None => return Ok(Claim::Held(SessionFile { n: *n, ..SessionFile::default() })),
+            // Just made or being renewed, unless it was last written before the lease: a
+            // program that lost power between making the file and writing it.
+            None if !unreadable_expired(&*fs, &session_path(project_dir, *n), now, times) => return Ok(Claim::Held(SessionFile { n: *n, ..Default::default() })),
+            None => {}
         }
     }
     let n = current.map_or(1, |(n, _)| n + 1);
     take(fs, project_dir, n, me, now, times)
+}
+
+/// Whether the session file `path` that cannot be read was last written a lease or more
+/// before `now`; never when the file system gives no time.
+fn unreadable_expired(fs: &dyn FileSystem, path: &Path, now: u64, times: Times) -> bool {
+    let Some(modified) = fs.stat(path).ok().and_then(|s| s.modified) else { return false };
+    let at = modified.duration_since(std::time::UNIX_EPOCH).map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX));
+    now.saturating_sub(at) >= times.lease
 }
 
 /// Makes the session file `n`: [`Claim::Lost`] when another program made it first.

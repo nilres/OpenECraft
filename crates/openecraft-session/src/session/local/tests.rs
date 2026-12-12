@@ -3,6 +3,7 @@ use crate::session::FoldTimes;
 use openecraft_core::engine::object::{PropRef, Value};
 use openecraft_core::engine::{ClientId, Op, Origin, Txn, TypedOp, PROJECT};
 use openecraft_core::model::Project;
+use openecraft_core::fsys::FileSystem;
 use openecraft_core::sample::demo_project;
 use openecraft_core::store::local::{Answer, Client, Join, Request};
 use openecraft_core::store::{layout, ProjectFolder};
@@ -240,4 +241,81 @@ fn a_takeover_after_the_host_lost_power_keeps_the_guests_transactions() {
     second.fold_now();
     let stored = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
     assert_eq!((stored.pages[0].name.as_str(), stored.pages[1].name.as_str()), ("Seen by the guest", "Never confirmed"));
+}
+
+/// Serves the host `first` until it shows `name` on the first page, leaving the guest alone.
+fn serve_host_until(first: &mut Session, name: &str) {
+    let start = std::time::Instant::now();
+    while first.prj.pages[0].name != name {
+        assert!(start.elapsed() < std::time::Duration::from_secs(30), "the host never applied {name}");
+        first.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+}
+
+#[test]
+fn the_guests_own_transaction_published_with_a_change_of_the_host_stays_its_undo_step() {
+    let (_dir, manifest) = project_folder("echo");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    let name = second.prj.pages[0].name.clone();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the second".into());
+    second.serve_clients(true);
+    serve_host_until(&mut first, "From the second");
+    // The host renames another page at about the same time: both come back to the guest together.
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "From the first".into());
+    std::thread::sleep(std::time::Duration::from_millis(300));
+    serve_until(&mut [&mut second], |s| s[0].prj.pages[1].name == "From the first" && !s[0].dirty());
+    assert_eq!(second.prj.pages[0].name, "From the second");
+    second.undo();
+    assert_eq!((second.prj.pages[0].name.as_str(), second.prj.pages[1].name.as_str()), (name.as_str(), "From the first"), "the guest's undo takes back its own rename, not the host's");
+    // The frame commits the undo: it goes to the host.
+    second.commit(true);
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == name && !s[1].dirty());
+}
+
+#[test]
+fn the_echo_of_a_step_the_guest_took_back_meanwhile_does_not_come_back() {
+    let (_dir, manifest) = project_folder("undone");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    let name = second.prj.pages[0].name.clone();
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the second".into());
+    second.serve_clients(true);
+    serve_host_until(&mut first, "From the second");
+    // The confirmation and the echo wait for the guest, which takes its step back first.
+    std::thread::sleep(std::time::Duration::from_millis(300));
+    second.undo();
+    second.serve_clients(true);
+    assert_eq!(second.prj.pages[0].name, name, "the echo of the step taken back is not applied again");
+    serve_until(&mut [&mut first, &mut second], |s| s[0].prj.pages[0].name == name && !s[1].dirty());
+    assert_eq!(second.prj.pages[0].name, name);
+}
+
+#[test]
+fn a_guest_follows_a_new_host_that_has_not_written_its_session_file_yet() {
+    let (_dir, manifest) = project_folder("announce");
+    let first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    assert!(second.follows_host());
+    let dir = manifest.parent().unwrap().to_path_buf();
+    drop(first);
+    // Another program took the lock and has not written its session file yet.
+    let lock = openecraft_core::fsys::Native.try_hold(&dir.join(openecraft_core::store::local::LOCK_FILE)).unwrap().expect("the lock is free");
+    assert!(!dir.join(openecraft_core::store::local::SESSION_DIR).join(openecraft_core::store::local::LOCAL_FILE).exists());
+    let releasing = std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(500));
+        drop(lock);
+    });
+    serve_until(&mut [&mut second], |s| !s[0].follows_host() && s[0].journal.is_some());
+    releasing.join().unwrap();
+    assert!(second.is_host(), "it waits for the other program instead of writing the folder beside it");
+}
+
+/// Lets the guest `second` read the files and follow the host's transactions before the test begins.
+fn follow_first(first: &mut Session, second: &mut Session) {
+    first.edit(Origin::Editor, "rename", |p| p.pages[2].name = "Followed".into());
+    serve_until(&mut [first, second], |s| s[1].prj.pages[2].name == "Followed");
 }

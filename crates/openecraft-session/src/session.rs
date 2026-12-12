@@ -684,13 +684,10 @@ impl Session {
         self.guest = None;
         self.journal = None;
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| Journal::open(openecraft_core::fsys::native(), dir, self.prj.client).ok());
-        self.host = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| self.start_host(dir));
         // Another program hosts the folder: this session follows it instead of journaling beside it.
-        if self.host.is_none() && self.journal.is_some() {
-            self.guest = manifest.as_deref().and_then(|m| self.join_host(m, Vec::new()));
-            if self.guest.is_some() {
-                self.journal = None;
-            }
+        self.guest = manifest.as_deref().and_then(|m| self.host_or_join(m, Vec::new()));
+        if self.guest.is_some() {
+            self.journal = None;
         }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);

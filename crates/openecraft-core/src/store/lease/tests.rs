@@ -61,8 +61,21 @@ fn a_host_that_closes_hands_over_at_once_and_its_number_is_never_given_again() {
     assert_eq!(second.file().n, 2);
     // A session file being written cannot be read: it counts as a fresh heartbeat.
     fs.write(&dir.join(SESSION_DIR).join("3.json"), b"{").unwrap();
-    assert!(matches!(claim(fs.clone(), &dir, me("pc-3"), 10 * MINUTE, Times::default()).unwrap(), Claim::Held(f) if f.n == 3));
+    assert!(matches!(claim(fs.clone(), &dir, me("pc-3"), 1, Times::default()).unwrap(), Claim::Held(f) if f.n == 3));
     // The files of the computer's own programs are no sessions.
     fs.write(&dir.join(SESSION_DIR).join(crate::store::local::LOCAL_FILE), b"{}").unwrap();
     assert_eq!(numbers(&*fs, &dir).unwrap(), [1, 2, 3]);
+}
+
+#[test]
+fn a_session_file_left_unreadable_by_a_lost_power_is_taken_over_after_the_lease() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = plant(&fs);
+    // Made, but the power went before its bytes were written.
+    fs.create_dir_all(&dir.join(SESSION_DIR)).unwrap();
+    fs.write(&dir.join(SESSION_DIR).join("2.json"), b"").unwrap();
+    assert!(matches!(claim(fs.clone(), &dir, me("pc-1"), MINUTE, Times::default()).unwrap(), Claim::Held(f) if f.n == 2), "within the lease: maybe being written");
+    let Claim::Host(lease) = claim(fs.clone(), &dir, me("pc-1"), 10 * MINUTE, Times::default()).unwrap() else { panic!("takes over after the lease") };
+    assert_eq!(lease.file().n, 3, "the unreadable number stays taken");
+    assert_eq!(lease.check(), Ok(()));
 }
