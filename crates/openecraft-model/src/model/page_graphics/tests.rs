@@ -92,3 +92,15 @@ fn the_parts_follow_the_names_of_the_fields() {
     assert!(at.windows(2).all(|w| w[0] < w[1]), "{shown}");
     assert!(shown.contains("a.pdf"));
 }
+
+#[test]
+fn the_same_engineering_leaves_the_drawn_fields_out() {
+    let (drawn, plain) = (drawn(), Page::default());
+    assert!(drawn.same_engineering(&plain) && plain.same_engineering(&drawn) && drawn != plain);
+    let mut other = plain.clone();
+    other.texts.push(Default::default());
+    assert!(!drawn.same_engineering(&other));
+    other = plain.clone();
+    other.other = "#A".into();
+    assert!(!plain.same_engineering(&other), "the other aspect is compared too");
+}

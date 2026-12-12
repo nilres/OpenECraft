@@ -5,14 +5,26 @@ use crate::storage::{canonical, join, split};
 
 #[test]
 fn every_page_field_has_a_side() {
-    // A new field of `Page` does not compile here (nor in `engineering_eq`): decide its side.
-    // Engineering is what any check, report, connection or cross-reference reads (the reader
-    // list in docs/architecture/storage.md); graphics is what is only drawn. A graphics field
-    // goes into `Graphics`, is left out by `engineering_eq` and by the page's writer in
-    // `graphics_apart`.
+    // A new field of `Page` does not compile in `Page::same_engineering` (openecraft-model,
+    // model/page_graphics.rs): decide its side, and list it here. Engineering is what any
+    // check, report, connection or cross-reference reads (the reader list in
+    // docs/architecture/storage.md); graphics is what is only drawn. A graphics field is
+    // private, goes into `PageGraphics` and `Graphics`, is left out by `same_engineering` and
+    // by the page's writer in `graphics_apart`. The engineering fields listed are fields of
+    // `Page` (`@fields` reads them); the drawn ones are those of `PageGraphics`.
     macro_rules! sides {
-        ($($field:ident: $side:literal),* $(,)?) => {{
-            let Page { $($field: _),* } = Page::default();
+        (@fields [$($e:ident)*]) => {{
+            let pg = Page::default();
+            $(let _ = &pg.$e;)*
+        }};
+        (@fields [$($e:ident)*] $f:ident: "engineering", $($rest:tt)*) => {
+            sides!(@fields [$($e)* $f] $($rest)*)
+        };
+        (@fields [$($e:ident)*] $f:ident: "graphics", $($rest:tt)*) => {
+            sides!(@fields [$($e)*] $($rest)*)
+        };
+        ($($field:ident: $side:tt),* $(,)?) => {{
+            sides!(@fields [] $($field: $side,)*);
             vec![$((stringify!($field), $side)),*]
         }};
     }
@@ -73,19 +85,22 @@ fn every_page_field_has_a_side() {
     assert!(own.get("texts").is_some());
     // The engineering of two pages that differ only in their drawing is the same.
     let mut plain = pg.clone();
-    (plain.document, plain.shapes, plain.dimensions, plain.images, plain.ref_drawings) = (None, Vec::new(), Vec::new(), Vec::new(), Vec::new());
-    assert!(engineering_eq(&pg, &plain) && !engineering_eq(&pg, &Page { description: "Other".into(), ..plain }));
+    plain.graphics_mut().assign(Page::default().graphics());
+    assert!(!plain.has_graphics());
+    let mut other = plain.clone();
+    other.description = "Other".into();
+    assert!(engineering_eq(&pg, &plain) && !engineering_eq(&pg, &other));
 }
 
 /// A page with every kind of drawn content and a text.
 fn drawn_page() -> Page {
     let mut pg = Page::new(7, "7", "Drawn", PageKind::Schematic);
     pg.texts.push(TextItem { id: 1, text: "Note".into(), ..Default::default() });
-    pg.shapes.push(Shape { id: 2, ..Default::default() });
-    pg.dimensions.push(Dimension { id: 3, ..Default::default() });
-    pg.images.push(ImageItem { id: 4, ..Default::default() });
-    pg.ref_drawings.push(RefDrawing { id: 5, ..Default::default() });
-    pg.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    pg.graphics_mut().shapes_mut().push(Shape { id: 2, ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 3, ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 4, ..Default::default() });
+    pg.graphics_mut().ref_drawings_mut().push(RefDrawing { id: 5, ..Default::default() });
+    *pg.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     pg
 }
 
@@ -99,9 +114,9 @@ fn a_page_comes_back_whole_from_both_files() {
     // The graphics of one page with the engineering of another.
     let mut other = drawn_page();
     other.description = "Other".into();
-    other.shapes.clear();
+    other.graphics_mut().shapes_mut().clear();
     let pg = combined(&other, &drawn_page());
-    assert_eq!((pg.description.as_str(), pg.shapes.len(), pg.texts.len()), ("Other", 1, 1));
+    assert_eq!((pg.description.as_str(), pg.graphics().shapes().len(), pg.texts.len()), ("Other", 1, 1));
 }
 
 /// The drawn fields read through `Page::graphics` and written back through `graphics_mut`
