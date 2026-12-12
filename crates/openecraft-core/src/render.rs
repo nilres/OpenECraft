@@ -62,6 +62,8 @@ mod drilling;
 mod model_view;
 pub mod ref_drawing;
 pub mod installation_plan;
+pub mod lighting_plan;
+pub mod lighting_report;
 pub use cable_labels::{core_labels, core_labels_with_index, core_text_bounds, preview_core_labels, align_core_labels, CoreLabel};
 
 mod contact_cross;
