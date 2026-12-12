@@ -144,7 +144,7 @@ impl App {
             .collect();
         let used = prj.structures.page_aspects();
         let aspects: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || !r.assigns.get(*a).is_empty()).collect();
-        let effective = structure::scope(pg, r.label_pos()).structure();
+        let effective = structure::region_scope(pg, r).structure();
         let defs: Vec<(String, String, bool)> = properties::all_defs(prj)
             .filter(|d| d.inherit_from_region && properties::inherits_from_regions(d) && d.indices == 0)
             .map(|d| (d.key.clone(), d.title(), d.locked()))
@@ -187,17 +187,18 @@ impl App {
             for (key, title, locked) in &defs {
                 ui.label(title);
                 let stored = r.values.get(key).cloned().unwrap_or_default();
-                let typed = ui.make_persistent_id(("region_value", id, key));
+                // Typed into a copy kept only while the field has the focus, like the tag of a
+                // device: a focus lost in a frame without the panel leaves no stale copy.
+                let typed = region_value_id(id, key);
                 let mut text = ui.data(|m| m.get_temp::<String>(typed)).unwrap_or_else(|| stored.clone());
                 let resp = ui.add_enabled(!locked, egui::TextEdit::singleline(&mut text).hint_text(tr("none")).desired_width(120.0));
-                if resp.changed() {
-                    ui.data_mut(|m| m.insert_temp(typed, text.clone()));
+                if resp.lost_focus() && text.trim() != stored {
+                    values.push(Step::RegionValue { page: pi, id, key: key.clone(), value: text.trim().to_string() });
                 }
-                if resp.lost_focus() {
+                if resp.has_focus() {
+                    ui.data_mut(|m| m.insert_temp(typed, text));
+                } else {
                     ui.data_mut(|m| m.remove::<String>(typed));
-                    if text.trim() != stored {
-                        values.push(Step::RegionValue { page: pi, id, key: key.clone(), value: text.trim().to_string() });
-                    }
                 }
                 ui.end_row();
             }
@@ -220,6 +221,11 @@ impl App {
             self.drawing_steps(&ctx, values);
         }
     }
+}
+
+/// Where the typed copy of a region's property value is kept while its field has the focus.
+fn region_value_id(region: u64, key: &str) -> egui::Id {
+    egui::Id::unique(("region_value", region, key))
 }
 
 /// The region types the properties offer (`kind`, as the help of the region commands lists them).
