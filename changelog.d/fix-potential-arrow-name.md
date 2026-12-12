@@ -1,0 +1,1 @@
+- **Names of turned potential arrows:** the name of a potential arrow no longer runs into the arrow when it is turned. It stays horizontal and keeps the gap it has when the arrow points down: below the arrow when it points up, above the arrow head when it runs sideways, so that the names of rails fed from the edge of the page stay inside the frame.
