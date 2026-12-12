@@ -9,7 +9,7 @@ use crate::model::*;
 use crate::table::Table;
 use crate::analysis::Analysis;
 use crate::sections;
-use crate::structure::Aspect;
+use crate::model::structure::Aspect;
 use std::collections::VecDeque;
 pub use crate::model::report_blocks::{LineupBox, PageTable, ReportBlock, ReportPart};
 
@@ -899,7 +899,7 @@ impl BlockLevel {
 
     /// `=A1+CAB1` (empty: the whole project).
     pub fn designation(&self) -> String {
-        crate::structure::Dt { function: self.function.clone(), location: self.location.clone(), ..Default::default() }.structure()
+        crate::model::structure::Dt { function: self.function.clone(), location: self.location.clone(), ..Default::default() }.structure()
     }
 }
 
@@ -1015,7 +1015,7 @@ pub fn block_tree(prj: &Project, level: &BlockLevel) -> BlockNode {
             node_mut(&mut root, &p.function, &p.location).fixed.push(i);
         }
     }
-    fn sort(order: &crate::structure::IdentifierOrder, node: &mut BlockNode) {
+    fn sort(order: &crate::model::structure::IdentifierOrder, node: &mut BlockNode) {
         node.children.sort_by_cached_key(|c| (!c.level.location.is_empty(), order.rank(Aspect::Function, &c.level.function), order.rank(Aspect::Location, &c.level.location)));
         node.children.iter_mut().for_each(|c| sort(order, c));
     }
