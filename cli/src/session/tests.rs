@@ -398,12 +398,16 @@ fn a_run_replays_the_journal_the_folder_lacks_and_writes_it_with_its_next_change
     assert_eq!(s.project().unwrap().pages[0].name, "Replayed");
     assert_eq!(s.take_warnings().len(), 1, "the replay is told");
     assert!(s.unsaved(), "the folder lacks it");
-    s.legacy_mut().unwrap().info.name = "Changed".into();
+    s.edit("rename", |prj| prj.info.name = "Changed".into()).unwrap();
     s.write_back().unwrap();
+    // The replayed line in the history of its session, the run's change in the run's segment after it.
+    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, &dir.join("plant"));
+    let kept: Vec<(String, u64, String)> = history.iter().flat_map(|s| s.lines.iter().map(|l| (l.session.clone(), l.seq, l.command.clone()))).collect();
+    assert_eq!(kept, [("a1b2".to_string(), 1, "rename_page".to_string()), ("cli".to_string(), 2, "rename".to_string())]);
     let stored = ProjectFolder::open(&file).unwrap().load().unwrap().project;
     assert_eq!((stored.pages[0].name.as_str(), stored.info.name.as_str()), ("Replayed", "Changed"));
     assert!(!journal.join("0-2026-12-03-a1b2.jsonl").exists(), "the replayed segment goes");
-    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &dir.join("plant")).unwrap(), 1);
+    assert_eq!(journal::folded_seq(&openecraft_core::fsys::Native, &dir.join("plant")).unwrap(), 2, "the run's line is folded too");
     // Opened again: nothing to replay.
     let mut again = session();
     again.open(file.to_str().unwrap()).unwrap();

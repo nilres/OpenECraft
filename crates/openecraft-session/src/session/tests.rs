@@ -2902,6 +2902,12 @@ fn a_commit_goes_to_the_journal_at_once_and_to_the_files_after_the_idle_time() {
     assert!(journaled(&manifest).is_empty(), "the folded lines are dropped");
     let dir = manifest.parent().unwrap();
     assert_eq!(openecraft_core::store::journal::last_seq(&openecraft_core::fsys::Native, dir).unwrap(), 3, "with their number kept");
+    // … and kept in the history, in the segment of this session.
+    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, dir);
+    let session = s.journal.as_ref().unwrap().session().to_string();
+    assert!(history.len() == 1 && history[0].name.ends_with(&format!("-{session}.jsonl")), "{history:?}");
+    assert_eq!(history[0].lines.iter().map(|l| l.command.as_str()).collect::<Vec<_>>(), ["rename", "undo", "redo"]);
+    assert!(openecraft_core::store::history::check(&openecraft_core::fsys::Native, dir).is_empty());
 }
 
 #[test]

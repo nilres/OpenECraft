@@ -13,7 +13,7 @@ use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{journal, layout, replay, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{history as folder_history, journal, layout, replay, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
@@ -59,6 +59,9 @@ pub struct Session {
     /// first write writes every file).
     rows_checked: bool,
     history: Option<History>,
+    /// The number of the last step of the log of `history` kept in the history of the project
+    /// folder ([`Session::keep_history`]).
+    historied: u64,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
     queries: QueryDb,
     /// The file the project was read from when opening converted it from an older format:
@@ -111,6 +114,7 @@ impl Session {
             saved: None,
             rows_checked: false,
             history: None,
+            historied: 0,
             queries: QueryDb::default(),
             older: None,
             changed: Vec::new(),
@@ -254,6 +258,8 @@ impl Session {
             }
             None => self.history = Some(History::new(&prj)),
         }
+        // Opening is no step of the history.
+        self.historied = self.last_step();
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
         self.archive = None;
@@ -395,12 +401,18 @@ impl Session {
                 self.changed = changed;
             } else {
                 // The folder the journal was replayed from holds the replayed changes now.
-                if let Some((segments, seq)) = self.replayed.take().filter(|_| self.path.as_deref() == Some(path.as_path())) {
+                let same = self.path.as_deref() == Some(path.as_path());
+                if let Some((segments, seq)) = self.replayed.take().filter(|_| same) {
                     if let Some(dir) = path.parent() {
                         drop_replayed(dir, &segments, seq);
                     }
                 }
                 self.written(synced);
+                // The steps since the last write are in the folder now; another folder starts without them.
+                match path.parent().filter(|_| same) {
+                    Some(dir) => self.keep_history(dir),
+                    None => self.historied = self.last_step(),
+                }
                 self.changed.clear();
                 self.path = Some(path.clone());
                 self.work_on_copy();
@@ -483,9 +495,47 @@ impl Session {
             if let (Some((segments, seq)), Some(dir)) = (self.replayed.take(), path.parent()) {
                 drop_replayed(dir, &segments, seq);
             }
+            // After the replayed lines: the run's lines are numbered after them.
+            if let Some(dir) = path.parent() {
+                self.keep_history(dir);
+            }
             if let Some((_, registered)) = &mut self.working {
                 *registered = false;
             }
+        }
+    }
+
+    /// The number of the last step of the log of the undo history; 0 without one.
+    fn last_step(&self) -> u64 {
+        self.history.as_ref().and_then(|h| h.log().entries().last().map(|e| e.seq)).unwrap_or(0)
+    }
+
+    /// Keeps the steps written to the project folder of `dir` since the last write (undo and
+    /// redo as such) in its history, in the segment of the runs of the command line of today
+    /// and the branch of git ([`folder_history::record_run`]). An error is a warning: the
+    /// changes are in the files.
+    fn keep_history(&mut self, dir: &Path) {
+        let (Some(h), Some(prj)) = (&self.history, &self.project) else { return };
+        let entries = h.log().entries();
+        let last = entries.last().map_or(0, |e| e.seq);
+        // The log starts anew with a replacement.
+        if last < self.historied {
+            self.historied = 0;
+        }
+        let txns: Vec<engine::Txn> = entries
+            .iter()
+            .filter(|e| e.seq > self.historied)
+            .map(|e| match e.kind {
+                engine::Kind::Do => e.txn.clone(),
+                engine::Kind::Undo => engine::Txn { command: "undo".into(), ..e.txn.clone() },
+                engine::Kind::Redo => engine::Txn { command: "redo".into(), ..e.txn.clone() },
+            })
+            .collect();
+        self.historied = last;
+        let fs = openecraft_core::fsys::Native;
+        let session = folder_history::run_session(folder_history::git_branch(&fs, dir).as_deref());
+        if let Err(e) = folder_history::record_run(&fs, dir, prj.client, &session, &txns, openecraft_core::uuid::now_ms()) {
+            self.warnings.push(tr_fmt!("The history of the project folder cannot be written: {}", openecraft_i18n::io_error(&e)));
         }
     }
 

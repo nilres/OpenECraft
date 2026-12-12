@@ -292,7 +292,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    write in memory; one writer per folder; the session of a project folder feeds it and
    folds it into the files of the pages the transactions touched, `Changeset::touched_in`,
    writing `journal/seq.json` with them, roadmap 3.26 PR 2; `store/replay` replays the lines
-   the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3),
+   the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3; `store/history` keeps
+   the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
+   segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:

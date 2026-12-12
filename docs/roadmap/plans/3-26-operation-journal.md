@@ -154,6 +154,21 @@ segments after its next write. A project restored with unsaved changes (`attach_
 - Privacy: author names and deleted content are in the history; exports without history and a clean-up command (3.15)
   remove them where a project is handed on.
 
+Amended with PR 4: a segment is `history/<client>/<date>-<session>.jsonl` of the client, session and day of each
+line (`store::history::keep`), so a host that folds the lines of several clients writes each to its client's
+segment, and a replay that drops the segments of a killed session appends their lines to that session's segments.
+The header (the first line) names each followed segment with the length of its whole lines then and their BLAKE3
+hash, not the hash of the whole file: a segment may still grow after another followed it (the command line's
+segment of the day, a session's segment that a second program's segment followed), and its later lines count as
+concurrent with the follower. A new segment follows the segments of its client with lines no other segment
+follows. The order is rebuilt from that graph and the numbers (`history::ordered`): one writer numbers all
+clients of a session, and the numbers of two computers are not comparable, so a segment comes after the lines
+it saw of the segments it follows and concurrent segments go by their numbers. A run of the command line, which
+has no journal, numbers its steps after the journal and its segment of the day (`cli-<branch>`, the branch read
+from `.git/HEAD`) and records the number as folded only when no journal line waits; until PR 5 an editor that has
+the folder open counts on its own. Library revisions as entries and what shows or checks the history for the user
+are left to 3.15 (`history::check` and `history::read` are there for it).
+
 ### Other front ends
 
 - **Shared session:** only the host journals ([ADR 0008](../../adr/0008-network-share-collaboration.md)), and each
@@ -199,7 +214,9 @@ request (the conflicts and the ops to take the journal's values are there for it
 **PR 4 (M). History.** Segments per client, session and day (UTC), one per day for command line runs, hash chain,
 library revisions as entries; 3.15 builds its queries, undo across sessions and the clean-up command on it. Tests:
 two branches merge their history without a conflict, a changed segment fails the chain, a checkout with
-`core.autocrlf=true` keeps the chain, the order of two clients' operations is rebuilt.
+`core.autocrlf=true` keeps the chain, the order of two clients' operations is rebuilt. Amended with PR 4: also a fold and a replay
+that keep their lines in the history before the journal segments go, and the runs of the command line in one
+segment per day and branch; library revisions as entries move to 3.15 with the queries.
 
 **PR 5 (M). Browser, shares, local clients and git.** OPFS through a worker; the host tab and client tabs; the
 host-only journal of a shared session flushed to the share per transaction, the takeover by sequence numbers; a

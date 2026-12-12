@@ -128,12 +128,16 @@ impl Replayed {
 }
 
 /// Removes the segments `names` of the journal of `project_dir` once a fold recorded `seq`
-/// or a higher number: those whose lines all have such a number. Returns how many went.
+/// or a higher number: those whose lines all have such a number. Their lines go to the
+/// history first ([`crate::store::history::keep`]). Returns how many went.
 pub fn drop_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], seq: u64) -> usize {
     let dir = project_dir.join(journal::DIR);
-    let folded = |name: &String| fs.read(&dir.join(name)).is_ok_and(|bytes| crate::engine::journal::max_seq(&bytes) <= seq);
-    let dropped = |name: &&String| folded(name) && fs.remove_file(&dir.join(name)).is_ok();
-    let gone: Vec<&String> = names.iter().filter(dropped).collect();
+    let read = |name: &String| Some((name.clone(), fs.read(&dir.join(name)).ok()?));
+    let folded: Vec<(String, Vec<u8>)> = names.iter().filter_map(read).filter(|(_, bytes)| crate::engine::journal::max_seq(bytes) <= seq).collect();
+    if journal::remove_kept(fs, project_dir, &folded) == 0 {
+        return 0;
+    }
+    let gone: Vec<&String> = folded.iter().map(|(name, _)| name).filter(|name| !fs.exists(&dir.join(name))).collect();
     for name in &gone {
         // The lock file a killed program left: no other holder has it.
         let (other, client, _, session, _, _) = journal::segment_key(name);
