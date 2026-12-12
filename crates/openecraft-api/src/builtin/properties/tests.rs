@@ -879,3 +879,18 @@ fn get_page_lists_the_placed_properties_of_each_symbol_when_all_ids_are_0() {
     assert_eq!((speed["dx"].as_f64(), speed["dy"].as_f64(), speed["hidden"].as_bool()), (Some(5.0), Some(6.0), Some(false)));
     assert!(symbols[1]["placed_properties"].is_array());
 }
+
+#[test]
+fn function_definitions_say_whether_the_potential_continues_through_their_poles() {
+    let (mut s, _) = motor_session();
+    let list = run(&mut s, "list_function_definitions", json!({ "filter": "fn." })).unwrap();
+    let passes = |key: &str| list.as_array().unwrap().iter().find(|d| d["key"] == key).unwrap()["pass_potential"].as_bool();
+    assert_eq!((passes("fn.cb1"), passes("fn.fuse"), passes("fn.motor3"), passes("fn.no")), (Some(true), Some(true), Some(false), Some(false)));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "from": "fn.cb1" })).unwrap();
+    assert_eq!(d["pass_potential"], true, "from its kind");
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "pass_potential": false })).unwrap();
+    assert_eq!(d["pass_potential"], false);
+    assert_eq!(s.project().unwrap().property_db.functions[0].pass_potential, Some(false));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "name": "Breaker" })).unwrap();
+    assert_eq!(d["pass_potential"], false, "kept by another change");
+}

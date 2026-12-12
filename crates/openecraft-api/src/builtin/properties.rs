@@ -206,6 +206,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pins", Kind::Str, tr_const!("Connection point designations separated by commas or blanks")),
             optional("scheme", Kind::Str, tr_const!("Placement scheme")),
             optional("through", Kind::Str, tr_const!("Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none")),
+            optional("pass_potential", Kind::Bool, tr_const!("The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it")),
             optional("defaults", Kind::Object, tr_const!("Default property values")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -657,6 +658,7 @@ fn function_json(d: &FunctionDef, used: usize) -> Value {
         "scheme": d.scheme,
         "through": d.through_effective().0,
         "through_inherited": d.through_effective().1,
+        "pass_potential": d.passes_potential(),
         "defaults": d.defaults,
         "builtin": d.builtin,
         "used": used,
@@ -711,6 +713,9 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         d.through = functions::refit_through(&d, &functions::through_points(prj, &d))?;
     } else if a.str("symbol").is_some() || a.str("pins").is_some() {
         d.through = functions::refit_through(&d, &functions::through_points(prj, &d)).unwrap_or(Some(String::new()));
+    }
+    if let Some(v) = a.value("pass_potential") {
+        d.pass_potential = v.as_bool();
     }
     if let Some(v) = a.str("description") {
         d.description = v.into();
