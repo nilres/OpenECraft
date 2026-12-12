@@ -1967,15 +1967,39 @@ fn draw_missing_report(d: &mut dyn Draw, kind: ReportId, frame: &crate::frame::P
     d.text(area.center(), &note, 3.5, Anchor::Center, VAnchor::Middle, Ink::Text);
 }
 
-/// Links the device tags of the wrapped `lines` of a cell (words separated by blanks or
-/// commas) to the main functions of their devices, measured as the back end draws the
-/// lines; the text stays as it is. `x` is where the lines are anchored (`align`), `y` and
-/// `h` the top and height of the row. False if no tag has a main function.
+/// For each of the `lines` [`wrap_cell`] made of `cell`, whether its first and its last
+/// word are pieces of a word the wrapping broke or cut short (with `-` or `…`).
+fn broken_ends(cell: &str, lines: &[String]) -> Vec<(bool, bool)> {
+    let mut rest = Some(cell);
+    let mut head = false;
+    lines
+        .iter()
+        .map(|line| {
+            let line = line.as_str();
+            let Some(r) = rest.map(|r| r.trim_start_matches(' ')) else { return (true, true) };
+            // The hyphen of a broken word and the `…` of a cut line are not in the cell.
+            let own = if r.starts_with(line) { line } else { line.strip_suffix('-').or_else(|| line.strip_suffix('…')).unwrap_or(line) };
+            let Some(after) = r.strip_prefix(own) else {
+                rest = None;
+                return (true, true);
+            };
+            let broken = own.len() < line.len() || !(after.is_empty() || after.starts_with(' '));
+            rest = Some(after);
+            (std::mem::replace(&mut head, broken), broken)
+        })
+        .collect()
+}
+
+/// Links the device tags of the `lines` the wrapping made of a `cell` (words separated by
+/// blanks or commas) to the main functions of their devices, measured as the back end
+/// draws the lines; the text stays as it is, a piece of a broken word links nowhere. `x`
+/// is where the lines are anchored (`align`), `y` and `h` the top and height of the row.
+/// False if no tag has a main function.
 #[allow(clippy::too_many_arguments)]
-fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) -> bool {
+fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, cell: &str, lines: &[String], x: f32, align: Anchor, (y, h): (f32, f32), size: f32, line_h: f32) -> bool {
     let first = y + h / 2.0 - (lines.len().max(1) - 1) as f32 * line_h / 2.0;
     let mut linked = false;
-    for (k, line) in lines.iter().enumerate() {
+    for ((k, line), (head, tail)) in lines.iter().enumerate().zip(broken_ends(cell, lines)) {
         let mid = first + k as f32 * line_h;
         let w = d.measure(line, line, size);
         let left = match align {
@@ -1987,6 +2011,9 @@ fn device_tag_links(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, lines
         for word in line.split([' ', ',']) {
             let at = start;
             start += word.len() + 1;
+            if (at == 0 && head) || (at + word.len() == line.len() && tail) {
+                continue;
+            }
             if let Some(&(page, pos)) = t.mains.get(word) {
                 let x0 = left + d.measure(&line[..at], line, size);
                 let x1 = x0 + d.measure(word, line, size);
@@ -2075,7 +2102,8 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
         let mut tags_linked = false;
         for &c in &t.device_links {
             let (x, align) = anchor(c, depth_of(ri));
-            tags_linked |= device_tag_links(d, t, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
+            let cell = t.rows.get(ri).and_then(|r| r.get(c)).map(String::as_str).unwrap_or("");
+            tags_linked |= device_tag_links(d, t, cell, lines.get(c).map(Vec::as_slice).unwrap_or_default(), x, align, (y, h), size * scale.max(0.6), line_h * scale);
         }
         // The device's cell links to it (blue as cross references), else the whole row.
         if let (false, Some(Some((page, _)))) = (tags_linked, t.targets.get(ri)) {
