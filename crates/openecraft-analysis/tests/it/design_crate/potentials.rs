@@ -294,3 +294,156 @@ fn hints_name_the_source() {
     assert!(WireProps::hint("BU", &Source::Manual).starts_with("BU"));
     assert!(WireProps::hint("", &Source::None).is_empty());
 }
+
+/// L1 at (100, 100), a wire down to a 1-pole circuit breaker -F3 (1 at (100, 116), 2 at
+/// (100, 124)) and a wire from it on to (100, 140); returns (wire to it, wire behind it).
+fn branch(prj: &mut Project, breaker: &str) -> (u64, u64) {
+    sym(prj, "pot_l1", 100.0, 96.0, "", "L1");
+    let w1 = wire(prj, 100.0, 100.0, 100.0, 116.0);
+    sym(prj, breaker, 100.0, 120.0, "-F3", "");
+    let w2 = wire(prj, 100.0, 124.0, 100.0, 140.0);
+    (w1, w2)
+}
+
+#[test]
+fn the_potential_continues_through_the_poles_of_protective_devices() {
+    // Issue #822: the wire after the circuit breaker is still L1, BK 2.5 mm².
+    for breaker in ["cb1", "fuse"] {
+        let mut prj = Project::new_default();
+        let (w1, w2) = branch(&mut prj, breaker);
+        assert!(!props(&prj, w1).passed);
+        let p = props(&prj, w2);
+        assert_eq!((p.potential.as_str(), p.passed), ("L1", true), "{breaker}");
+        assert_eq!((p.color.as_str(), p.color_source), ("BK", Source::Potential("L1".into())));
+        assert_eq!(p.cross_section, "2.5 mm²");
+        let colors = wire_colors(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false));
+        assert_eq!(colors.get(&w2).map(String::as_str), Some("BK"));
+    }
+}
+
+#[test]
+fn the_potential_continues_through_several_poles_and_main_contacts() {
+    let mut prj = Project::new_default();
+    for (x, name) in [(100.0, "L1"), (108.0, "L2"), (116.0, "L3")] {
+        sym(&mut prj, &format!("pot_{}", name.to_lowercase()), x, 96.0, "", name);
+        wire(&mut prj, x, 100.0, x, 116.0);
+    }
+    sym(&mut prj, "cb3", 100.0, 120.0, "-Q1", "");
+    for x in [100.0, 108.0, 116.0] {
+        wire(&mut prj, x, 124.0, x, 156.0);
+    }
+    sym(&mut prj, "main3", 100.0, 160.0, "-K1", "");
+    let behind: Vec<u64> = [100.0, 108.0, 116.0].iter().map(|&x| wire(&mut prj, x, 164.0, x, 180.0)).collect();
+    let names: Vec<String> = behind.iter().map(|&w| props(&prj, w).potential).collect();
+    assert_eq!(names, ["L1", "L2", "L3"]);
+}
+
+#[test]
+fn auxiliary_contacts_and_definitions_that_say_so_do_not_pass_the_potential() {
+    let mut prj = Project::new_default();
+    let (_, w2) = branch(&mut prj, "no");
+    let p = props(&prj, w2);
+    assert_eq!((p.potential.as_str(), p.passed, p.color_source), ("", false, Source::Default));
+    // A definition of the breaker that keeps its potential.
+    let mut prj = Project::new_default();
+    let (_, w2) = branch(&mut prj, "cb1");
+    let mut own = openecraft_core::functions::derive(&prj, openecraft_core::functions::builtin_def("fn.cb1").unwrap());
+    assert!(own.passes_potential());
+    own.pass_potential = Some(false);
+    prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F3").unwrap().function_def = own.key.clone();
+    prj.property_db.functions.push(own);
+    assert_eq!((props(&prj, w2).color.as_str(), props(&prj, w2).cross_section.as_str()), ("BU", "0.75 mm²"));
+}
+
+#[test]
+fn a_potential_of_its_own_wins_and_equally_near_ones_cancel() {
+    // The wire behind the breaker ends at a potential of its own.
+    let mut prj = Project::new_default();
+    let (_, w2) = branch(&mut prj, "cb1");
+    sym(&mut prj, "pot", 100.0, 136.0, "", "L1F");
+    let p = props(&prj, w2);
+    assert_eq!((p.potential.as_str(), p.passed), ("L1F", false));
+    // A connection between the poles of two breakers, one fed by L1, the other by L2.
+    let mut prj = Project::new_default();
+    let (_, middle) = branch(&mut prj, "cb1");
+    sym(&mut prj, "cb1", 100.0, 144.0, "-F4", "");
+    wire(&mut prj, 100.0, 148.0, 100.0, 172.0);
+    sym(&mut prj, "pot_l2", 100.0, 168.0, "", "L2");
+    let p = props(&prj, middle);
+    assert_eq!((p.potential.as_str(), p.passed), ("", false));
+}
+
+#[test]
+fn a_protective_conductor_is_not_passed_on() {
+    // The N bar bonded to the PEN feeds the N pole of a residual current device: its N'
+    // is no PEN.
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_pe", 124.0, 96.0, "", "PEN");
+    wire(&mut prj, 124.0, 100.0, 124.0, 116.0);
+    sym(&mut prj, "rcd4", 100.0, 120.0, "-F25", "");
+    let behind = wire(&mut prj, 124.0, 124.0, 124.0, 140.0);
+    let p = props(&prj, behind);
+    assert_eq!((p.potential.as_str(), p.passed), ("", false));
+    assert_eq!(p.color, "BU");
+}
+
+fn blues() -> Vec<ColorCode> {
+    vec![
+        ColorCode { code: "LBU".into(), name: "light blue".into(), rgb: [120, 190, 240] },
+        ColorCode { code: "DBU".into(), name: "dark blue".into(), rgb: [20, 40, 140] },
+    ]
+}
+
+#[test]
+fn a_project_adds_colour_codes_beside_those_of_iec_60757() {
+    // Issue #889: the neutral light blue, DC control circuits dark blue.
+    let own = blues();
+    let palette = Palette::new(&own);
+    assert_eq!(palette.rgb("lbu"), Some([120, 190, 240]));
+    assert_eq!(palette.parts("DBU"), vec![[20, 40, 140]]);
+    assert_eq!(palette.parts("WH/LBU"), vec![color_rgb("WH").unwrap(), [120, 190, 240]], "two colours, one of the project");
+    assert_eq!(palette.parts("LBUDBU"), vec![[120, 190, 240], [20, 40, 140]]);
+    assert_eq!(palette.parts("GNYE"), color_parts("GNYE"));
+    assert!(palette.knows("BU") && palette.knows("dbu") && !palette.knows("XBU"));
+    assert!(!Palette::IEC.knows("LBU"), "only the project knows its codes");
+    let codes = palette.codes();
+    assert_eq!(codes.len(), COLORS.len() + 2);
+    assert_eq!(codes.last(), Some(&("DBU".to_string(), "dark blue".to_string(), [20, 40, 140])));
+}
+
+#[test]
+fn a_colour_code_of_the_project_is_letters_and_none_of_iec_60757() {
+    assert_eq!(own_color_code(" lbu "), Ok("LBU".to_string()));
+    assert!(own_color_code("BU").is_err(), "IEC 60757 keeps its codes");
+    assert!(own_color_code("").is_err() && own_color_code("L1").is_err() && own_color_code("LIGHTBLUE").is_err());
+}
+
+#[test]
+fn the_uses_of_a_colour_code_are_counted_and_presets_keep_the_codes() {
+    let mut prj = Project::new_default();
+    prj.wire_defaults.colors = blues();
+    assert_eq!(color_code_uses(&prj, "LBU"), 0);
+    prj.potentials.iter_mut().find(|d| d.name == "N").unwrap().color = "LBU".into();
+    let w = wire(&mut prj, 100.0, 100.0, 100.0, 140.0);
+    wire_mut(&mut prj, w).color = "WH/LBU".into();
+    prj.wire_defaults.color = "DBU".into();
+    assert_eq!(color_code_uses(&prj, "lbu"), 2);
+    assert_eq!(color_code_uses(&prj, "DBU"), 1);
+    prj.apply_preset(Preset::Iec60445);
+    assert_eq!(prj.wire_defaults.colors, blues(), "a preset keeps the codes of the project");
+    // Saved with the project.
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(back.wire_defaults.colors, blues());
+}
+
+#[test]
+fn wires_are_exported_in_the_colour_of_a_code_of_the_project() {
+    let mut prj = Project::new_default();
+    prj.wire_defaults.colors = blues();
+    prj.potentials.iter_mut().find(|d| d.name == "N").unwrap().color = "LBU".into();
+    feed(&mut prj, "pot_n", "N");
+    prj.wire_colors = true;
+    let out = openecraft_core::svg::page_svg_with(&prj, &Analysis::build(&prj), 0);
+    assert!(out.contains("#78bef0"), "light blue N wires");
+    assert!(!out.contains("#1e5ad2"), "not the blue of IEC 60757");
+}
