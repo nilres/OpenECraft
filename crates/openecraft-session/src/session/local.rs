@@ -87,6 +87,9 @@ const RECENT: usize = 4096;
 const ANNOUNCE_TRIES: usize = 250;
 const ANNOUNCE_WAIT: std::time::Duration = std::time::Duration::from_millis(20);
 
+/// How long a host that closes answers the guests of this program at most ([`Session::answer_last_requests`]).
+const LAST_ANSWERS: std::time::Duration = std::time::Duration::from_secs(10);
+
 /// The transaction of a step of the log to send or journal: an undo or redo with the command
 /// `undo` or `redo`.
 pub(super) fn step_txn(entry: &log::Entry) -> Txn {
@@ -399,6 +402,20 @@ impl Session {
             self.clamp_page();
         }
         changed
+    }
+
+    /// Before a host closes: answers what guests of this program sent it that it has not
+    /// answered yet ([`local::Awaited`]), up to [`LAST_ANSWERS`]. Such a guest does not wait
+    /// for its host when it closes (the host answers on the same thread), so a window closed
+    /// in the same frame as the host's, or just before, would lose its last steps.
+    pub(super) fn answer_last_requests(&mut self) {
+        let deadline = std::time::Instant::now() + LAST_ANSWERS;
+        while self.host.as_ref().is_some_and(|h| h.awaited() > 0) && std::time::Instant::now() < deadline {
+            // An open gesture is the last step of this session.
+            self.commit(true);
+            self.serve_clients(true);
+            std::thread::sleep(std::time::Duration::from_millis(2));
+        }
     }
 
     fn fold_for_client(&mut self) -> local::Answer {

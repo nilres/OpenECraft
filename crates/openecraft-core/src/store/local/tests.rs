@@ -129,3 +129,21 @@ fn a_request_not_taken_in_time_is_withdrawn_and_one_taken_is_answered_however_lo
     drop(serving.join().unwrap());
     _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_host_counts_the_requests_of_guests_of_this_program_it_has_not_answered() {
+    let dir = folder("awaited");
+    let first = host(&dir);
+    let Ok(Join::Joined(client)) = Client::join(&Native, &dir) else { panic!("joins the host") };
+    assert_eq!(client.host.pid, std::process::id());
+    assert_eq!(first.awaited(), 0);
+    let (a, b) = (Awaited::new(&client.host.key), Awaited::new(&client.host.key));
+    let elsewhere = Awaited::new("another host");
+    assert_eq!(first.awaited(), 2);
+    drop(a);
+    assert_eq!(first.awaited(), 1);
+    drop((b, elsewhere));
+    assert_eq!(first.awaited(), 0);
+    drop(first);
+    _ = std::fs::remove_dir_all(&dir);
+}

@@ -280,8 +280,10 @@ fn ms(time: std::time::Duration) -> u64 {
 }
 
 impl Drop for Session {
-    /// Closing the project folds what its folder lacks.
+    /// Closing the project folds what its folder lacks, after the transactions guests of
+    /// this program sent that it has not taken yet.
     fn drop(&mut self) {
+        self.answer_last_requests();
         self.fold_now();
     }
 }

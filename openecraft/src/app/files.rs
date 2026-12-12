@@ -225,6 +225,11 @@ impl App {
         } else {
             path
         };
+        // The folder of another window is written by its session: this one would write over
+        // its files and then follow it.
+        if self.project_with_folder(&path, Some(self.current)).is_some() {
+            return Err(tr_fmt!("{} is open in another window: close it there or choose another place.", io::short_name(&path)));
+        }
         io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked).map(|foreign| (path, foreign))
     }
 

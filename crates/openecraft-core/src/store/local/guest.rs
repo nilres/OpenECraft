@@ -10,7 +10,7 @@
 //!
 //! [`Request::Since`]: super::Request::Since
 
-use super::{Answer, Client, Failed, Wake};
+use super::{Answer, Awaited, Client, Failed, Wake};
 use crate::engine::Txn;
 use crate::model::Project;
 use crate::store::ProjectFolder;
@@ -43,14 +43,18 @@ pub enum Event {
 
 /// The guest of the host of a project folder: see the module.
 pub struct Guest {
-    jobs: Option<Sender<(u64, Txn)>>,
+    jobs: Option<Sender<Job>>,
     events: Receiver<Event>,
     stop: Arc<AtomicBool>,
     sender: Option<JoinHandle<()>>,
-    /// The host is a session of this program (a folder open in two of its windows): it
-    /// answers on the thread that drops the guest, which must not wait for it then.
-    in_process: bool,
+    /// The key of the host when it is a session of this program (a folder open in two of
+    /// its windows): it answers on the thread that drops the guest, which must not wait for
+    /// it then; the host answers what the guest sent before it closes ([`Awaited`]).
+    in_process: Option<String>,
 }
+
+/// A transaction to send, by id, and while the host is of this program what keeps it awaited.
+type Job = (u64, Txn, Option<Awaited>);
 
 /// What the threads of a guest share.
 #[derive(Clone)]
@@ -105,10 +109,10 @@ impl Guest {
     pub fn start(client: Client, manifest: &Path, resend: Vec<(u64, Txn)>, wake: Wake) -> std::io::Result<Guest> {
         let (jobs, todo) = mpsc::channel();
         let (tell, events) = mpsc::channel();
-        let in_process = client.host.pid == std::process::id();
+        let in_process = (client.host.pid == std::process::id()).then(|| client.host.key.clone());
         let stop = Arc::new(AtomicBool::new(false));
         for (id, txn) in resend {
-            _ = jobs.send((id, txn));
+            _ = jobs.send((id, txn, in_process.as_deref().map(Awaited::new)));
         }
         let link = Link { client, manifest: manifest.to_path_buf(), tell, wake };
         let (sending, stopped) = (link.clone(), Arc::clone(&stop));
@@ -121,7 +125,7 @@ impl Guest {
     /// Sends the transaction `id` to the host after those sent before.
     pub fn send(&self, id: u64, txn: Txn) {
         if let Some(jobs) = &self.jobs {
-            _ = jobs.send((id, txn));
+            _ = jobs.send((id, txn, self.in_process.as_deref().map(Awaited::new)));
         }
     }
 
@@ -134,25 +138,25 @@ impl Guest {
 impl Drop for Guest {
     /// Sends what waits, then ends; the follower ends after its wait for the host. A host
     /// of this program may answer on this very thread: the sender then goes on alone, and
-    /// the host takes what waits when it answers next.
+    /// the host takes what waits when it answers next, at the latest before it closes.
     fn drop(&mut self) {
         self.stop.store(true, Ordering::SeqCst);
         drop(self.jobs.take());
-        if let Some(sender) = self.sender.take().filter(|_| !self.in_process) {
+        if let Some(sender) = self.sender.take().filter(|_| self.in_process.is_none()) {
             _ = sender.join();
         }
     }
 }
 
 /// The sender: the transactions in order, until the guest goes or the host does.
-fn send(link: &Link, todo: &Receiver<(u64, Txn)>, stop: &AtomicBool) {
-    while let Ok((id, txn)) = todo.recv() {
+fn send(link: &Link, todo: &Receiver<Job>, stop: &AtomicBool) {
+    while let Ok((id, txn, _awaited)) = todo.recv() {
         match link.client.apply(&txn) {
             Ok(seq) => link.tell(Event::Applied { id, seq }),
             Err(Failed::Unanswered(why)) => return link.tell(Event::Gone(why)),
             Err(Failed::Refused(why)) => {
                 // Those sent after it were made on what the host refused.
-                let ids = std::iter::once(id).chain(todo.try_iter().map(|(id, _)| id)).collect();
+                let ids = std::iter::once(id).chain(todo.try_iter().map(|(id, ..)| id)).collect();
                 link.tell(Event::Refused { ids, why });
                 if link.tell_reload(stop).is_none() {
                     return;

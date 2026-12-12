@@ -188,6 +188,8 @@ fn a_second_editor_follows_the_host_instead_of_journaling_beside_it() {
     first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the first".into());
     serve_until(&mut [&mut first, &mut second], |s| s[1].prj.pages[0].name == "From the first");
     let host_session = first.journal.as_ref().unwrap().session().to_string();
+    // The host flushes its own lines before it publishes them only while it saw the guest ask lately.
+    first.journal.as_mut().unwrap().flush().unwrap();
     let sessions = journal_sessions(&manifest);
     assert!(sessions.len() == 2 && sessions.iter().all(|s| *s == host_session), "only the host journals: {sessions:?}");
     second.undo();
@@ -374,4 +376,17 @@ fn a_session_knows_the_folder_it_writes() {
     assert!(!Session::new(Project::default(), None).has_folder_of(&manifest));
     drop(s);
     let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn a_host_that_closes_right_after_a_guest_of_the_same_program_takes_its_last_edit() {
+    let (_dir, manifest) = project_folder("bothclose");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    // Both windows close in one frame (the program quits): the guest first, the host with no frame between.
+    second.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Quit at once".into());
+    drop(second);
+    drop(first);
+    assert_eq!(stored_page_name(&manifest), "Quit at once");
 }

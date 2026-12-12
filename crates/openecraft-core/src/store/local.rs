@@ -31,7 +31,7 @@ use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
-use std::collections::VecDeque;
+use std::collections::{BTreeMap, VecDeque};
 use std::sync::{Arc, Condvar, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
@@ -197,6 +197,38 @@ impl Reply {
     }
 }
 
+/// The requests guests of this program sent to a host of this program that it has not
+/// answered yet, by the key of the host ([`Awaited`]).
+static AWAITED: Mutex<BTreeMap<String, usize>> = Mutex::new(BTreeMap::new());
+
+/// A request of a guest to a host of the same program (a folder open in two of its
+/// windows), from when it is sent until it is answered or dropped: the guest no longer
+/// waits for it when it closes, so the host answers it before it closes ([`Host::awaited`]).
+pub struct Awaited {
+    key: String,
+}
+
+impl Awaited {
+    pub fn new(key: &str) -> Awaited {
+        if let Ok(mut awaited) = AWAITED.lock() {
+            *awaited.entry(key.to_string()).or_default() += 1;
+        }
+        Awaited { key: key.to_string() }
+    }
+}
+
+impl Drop for Awaited {
+    fn drop(&mut self) {
+        let Ok(mut awaited) = AWAITED.lock() else { return };
+        if let Some(n) = awaited.get_mut(&self.key) {
+            *n = n.saturating_sub(1);
+            if *n == 0 {
+                awaited.remove(&self.key);
+            }
+        }
+    }
+}
+
 /// The host of a project folder on this computer: holds [`LOCK_FILE`], listens on
 /// 127.0.0.1 and has its session file; all go with it.
 pub struct Host {
@@ -208,6 +240,7 @@ pub struct Host {
     file: PathBuf,
     lock: Option<Box<dyn Send>>,
     published: Shared,
+    key: String,
 }
 
 impl Host {
@@ -238,8 +271,9 @@ impl Host {
         let stopped = Arc::clone(&stop);
         let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None }), Condvar::new()));
         let shared = Arc::clone(&published);
-        let thread = std::thread::Builder::new().name("local-host".into()).spawn(move || listen(&listener, &key, &tx, &wake, &stopped, &shared, wait))?;
-        Ok(Some(Host { incoming, port, stop, thread: Some(thread), fs, file, lock: Some(lock), published }))
+        let listening = key.clone();
+        let thread = std::thread::Builder::new().name("local-host".into()).spawn(move || listen(&listener, &listening, &tx, &wake, &stopped, &shared, wait))?;
+        Ok(Some(Host { incoming, port, stop, thread: Some(thread), fs, file, lock: Some(lock), published, key }))
     }
 
     /// The requests that arrived, oldest first.
@@ -290,6 +324,11 @@ impl Host {
 
     pub fn port(&self) -> u16 {
         self.port
+    }
+
+    /// The requests guests of this program sent that the host has not answered yet ([`Awaited`]).
+    pub fn awaited(&self) -> usize {
+        AWAITED.lock().map_or(0, |awaited| awaited.get(&self.key).copied().unwrap_or(0))
     }
 }
 
