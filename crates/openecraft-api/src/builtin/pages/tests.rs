@@ -282,6 +282,7 @@ fn changes_ok(p: &crate::Plugins, prj: &Project, name: &str) -> Value {
     let mut work = prj.clone();
     let mut h = History::new(&work);
     p.run_txn(p.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, &Map::new()).unwrap().0
+}
 
 /// Issue #851: pages copied within the project in one typed step, after the page named;
 /// the copies' devices get new tags of their own.
