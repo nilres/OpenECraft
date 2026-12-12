@@ -496,6 +496,35 @@ fn transformed_imported_labels_stay_upright_at_their_pin() {
     }
 }
 
+/// Issue #818: the name of a potential turned on its side runs away from the symbol
+/// instead of across its triangle and conductor.
+#[test]
+fn the_name_of_a_turned_potential_keeps_clear_of_its_graphics() {
+    let prj = Project::default();
+    let def = prj.symbol("pot_24").unwrap();
+    for mirror in [false, true] {
+        for (rot, anchor) in [(0, Anchor::Center), (1, Anchor::Left), (2, Anchor::Center), (3, Anchor::Right)] {
+            let s = SymbolInst { pos: p(50., 50.), rot, mirror, label: "+24V".into(), ..Default::default() };
+            let mut draw = Rec::default();
+            draw_prims(&mut draw, &def.prims, &s, Ink::Line);
+            let (pos, text, size, h) = draw.texts.iter().find(|t| t.1 == "+24V").unwrap();
+            assert_eq!(*h, anchor, "rot {rot}, mirror {mirror}");
+            let w = text_width(text, *size);
+            let x0 = match h { Anchor::Left => pos.x, Anchor::Center => pos.x - w / 2., Anchor::Right => pos.x - w };
+            let area = R::from_points(p(x0, pos.y - size / 2.), p(x0 + w, pos.y + size / 2.));
+            let graphics = def.world_bounds(s.pos, rot, mirror).expand(-0.5);
+            let apart = area.max.x <= graphics.min.x || area.min.x >= graphics.max.x || area.max.y <= graphics.min.y || area.min.y >= graphics.max.y;
+            assert!(apart, "rot {rot}, mirror {mirror}: {area:?} on {graphics:?}");
+        }
+    }
+    // A centred text inside the graphics stays centred.
+    let ai = prj.symbol("plc_ai").unwrap();
+    let s = SymbolInst { rot: 1, label: "IW64".into(), ..Default::default() };
+    let mut draw = Rec::default();
+    draw_prims(&mut draw, &ai.prims, &s, Ink::Line);
+    assert_eq!(draw.texts.iter().find(|t| t.1 == "IW64").unwrap().3, Anchor::Center);
+}
+
 #[test]
 fn free_texts_are_drawn_with_style_background_and_link() {
     let mut prj = Project::default();

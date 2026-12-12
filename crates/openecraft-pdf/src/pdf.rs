@@ -904,7 +904,83 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
             d
         })
         .collect();
+    let frames: Vec<openecraft_core::frame::PlotFrame> = sel.iter().map(|&i| openecraft_core::frame::of_page(prj, i)).collect();
+    let sheets = Sheets {
+        name: &prj.info.name,
+        sizes: frames.iter().map(|f| (f.width(), f.height())).collect(),
+        titles: sel.iter().map(|&i| format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect(),
+        nodes: outline_nodes(prj, sel),
+        place: &|target| sel.iter().position(|x| *x == target),
+        // The document through `with_graphics`: an export of the whole project. Only document
+        // pages carry one, so no other page loads its drawn fields for it.
+        attached: &|k, put| {
+            let pg = &prj.pages[sel[k]];
+            if pg.kind == PageKind::Document {
+                pg.with_graphics(|g| {
+                    if let Some(doc) = g.document() {
+                        if let Ok(bytes) = doc.bytes() {
+                            put((&doc.name, doc.mime()), &bytes, &frames[k]);
+                        }
+                    }
+                });
+            }
+        },
+    };
+    assemble(pages, sheets, pdfa, layers)
+}
 
+/// A page of a PDF that is no page of a project.
+pub struct Drawing<'a> {
+    /// Its bookmark.
+    pub title: String,
+    /// Width and height, mm.
+    pub size: (f32, f32),
+    pub draw: &'a dyn Fn(&mut dyn Draw),
+}
+
+/// A PDF named `name` of free drawings, a page each, with a bookmark per page.
+pub fn drawings(name: &str, pages: &[Drawing]) -> String {
+    let drawn: Vec<PdfDraw> = pages
+        .iter()
+        .map(|page| {
+            let mut d = PdfDraw { h: page.size.1, ..Default::default() };
+            (page.draw)(&mut d);
+            d.leave();
+            d
+        })
+        .collect();
+    let sheets = Sheets {
+        name,
+        sizes: pages.iter().map(|p| p.size).collect(),
+        titles: pages.iter().map(|p| p.title.clone()).collect(),
+        nodes: (0..pages.len()).map(Outline::Page).collect(),
+        place: &|_| None,
+        attached: &|_, _| {},
+    };
+    assemble(drawn, sheets, false, false)
+}
+
+/// Takes the file a page carries: its name and type, its bytes and the frame of the page.
+type Attach<'a> = &'a mut dyn FnMut((&str, &str), &[u8], &openecraft_core::frame::PlotFrame);
+
+/// What a document is made of beside what its pages draw.
+struct Sheets<'a> {
+    /// Title of the document.
+    name: &'a str,
+    /// Width and height of the pages, mm.
+    sizes: Vec<(f32, f32)>,
+    /// The bookmark of each page.
+    titles: Vec<String>,
+    nodes: Vec<Outline>,
+    /// The page of the document a link to page `i` of the project leads to.
+    place: &'a dyn Fn(usize) -> Option<usize>,
+    /// Hands over the file page `k` of the document carries.
+    attached: &'a dyn Fn(usize, Attach),
+}
+
+/// The document of the drawn `pages`.
+fn assemble(pages: Vec<PdfDraw>, sheets: Sheets, pdfa: bool, layers: bool) -> String {
+    let Sheets { name, sizes, titles, nodes, place, attached } = sheets;
     // Object numbers: 1 catalog, 2 page tree, 3 font (PDF/A: the metadata), 4 outline root, 5 info, then
     // per page: page, content, bookmark; then the link annotations.
     let n = pages.len();
@@ -916,7 +992,7 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
     let kids: Vec<String> = (0..n).map(|i| format!("{} 0 R", page_obj(i))).collect();
     w.obj(2, &format!("<< /Type /Pages /Kids [{}] /Count {n} >>", kids.join(" ")));
     if pdfa {
-        w.obj(3, &xmp(&prj.info.name));
+        w.obj(3, &xmp(name));
     } else {
         w.obj(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
     }
@@ -943,15 +1019,13 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
         let _ = write!(standard_fonts, " /FM1 {} 0 R /FM2 {} 0 R /FM3 {} 0 R /FM4 {} 0 R", mono[0], mono[1], mono[2], mono[3]);
     }
     let (ocg, layer_names) = write_layers(&mut w, &mut next, &pages);
-    let titles: Vec<String> = sel.iter().map(|&i| format!("{} {}", openecraft_core::structure::page_full_name(&prj.pages[i]), prj.pages[i].description).trim().to_string()).collect();
-    let nodes = outline_nodes(prj, sel);
     let (first, last, count) = write_outline(&mut w, &mut next, &nodes, 4, &titles, &page_obj);
     if n > 0 {
         w.obj(4, &format!("<< /Type /Outlines /First {first} 0 R /Last {last} 0 R /Count {count} >>"));
     } else {
         w.obj(4, "<< /Type /Outlines /Count 0 >>");
     }
-    w.obj(5, &format!("<< /Title {} /Producer (OpenECraft) >>", text_string(&prj.info.name)));
+    w.obj(5, &format!("<< /Title {} /Producer (OpenECraft) >>", text_string(name)));
     let mut attachments = Vec::new();
     let mut files = Vec::new();
     // Annotations of PDF/A are printed.
@@ -959,35 +1033,24 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
     // The image objects already written, so that a logo of the title block is written once.
     let mut images: std::collections::HashMap<&PdfImage, usize> = std::collections::HashMap::new();
     for (k, d) in pages.iter().enumerate() {
-        let i = sel[k];
-        let frame = openecraft_core::frame::of_page(prj, i);
-        let (width, height) = (frame.width() * K, frame.height() * K);
+        let (width, height) = (sizes[k].0 * K, sizes[k].1 * K);
         let mut annots = Vec::new();
-        let pg = &prj.pages[i];
-        // The document through `with_graphics`: an export of the whole project. Only document
-        // pages carry one, so no other page loads its drawn fields for it.
-        if pg.kind == PageKind::Document {
-            pg.with_graphics(|g| {
-                if let Some(doc) = g.document() {
-                    if let Ok(bytes) = doc.bytes() {
-                        let (annot, name, spec) = write_attachment(&mut w, &mut next, (&doc.name, doc.mime()), &bytes, &frame, pdfa);
-                        annots.push(format!("{annot} 0 R"));
-                        attachments.push(format!("{name} {spec} 0 R"));
-                        files.push(format!("{spec} 0 R"));
-                    }
-                }
-            });
-        }
+        attached(k, &mut |file, bytes, frame| {
+            let (annot, name, spec) = write_attachment(&mut w, &mut next, file, bytes, frame, pdfa);
+            annots.push(format!("{annot} 0 R"));
+            attachments.push(format!("{name} {spec} 0 R"));
+            files.push(format!("{spec} 0 R"));
+        });
         for (rect, target, at) in &d.links {
-            let Some(k_target) = sel.iter().position(|x| x == target).filter(|t| *t != k) else { continue };
+            let Some(target) = place(*target).filter(|t| *t != k) else { continue };
             // A point of the page in the upper left corner of the window, some room around it.
             let view = match at {
-                Some(at) => format!("/XYZ {:.2} {:.2} null", x((at.x - LINK_ROOM).max(0.0)), (openecraft_core::frame::of_page(prj, *target).height() - (at.y - LINK_ROOM).max(0.0)) * K),
+                Some(at) => format!("/XYZ {:.2} {:.2} null", x((at.x - LINK_ROOM).max(0.0)), (sizes[target].1 - (at.y - LINK_ROOM).max(0.0)) * K),
                 None => "/Fit".to_string(),
             };
             let body = format!(
                 "<< /Type /Annot /Subtype /Link /Rect [{:.2} {:.2} {:.2} {:.2}] /Border [0 0 0]{flags} /Dest [{} 0 R {view}] >>",
-                rect[0], rect[1], rect[2], rect[3], page_obj(k_target)
+                rect[0], rect[1], rect[2], rect[3], page_obj(target)
             );
             w.obj(next, &body);
             annots.push(format!("{next} 0 R"));

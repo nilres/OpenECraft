@@ -663,3 +663,20 @@ fn report_pages_output_into_another_project_link_nowhere() {
     let all: Vec<usize> = (0..target.pages.len()).collect();
     assert!(positioned_links(&document_pages(&target, &openecraft_analysis::checked_analysis(&target), &all)).is_empty());
 }
+
+#[test]
+fn free_drawings_are_pages_with_their_size_and_bookmark() {
+    let draw = |d: &mut dyn Draw| {
+        d.line(p(10.0, 10.0), p(100.0, 10.0), 0.25, Ink::Line, false);
+        d.text(p(10.0, 20.0), "500 lx", 3.0, Anchor::Left, VAnchor::Top, Ink::Text);
+    };
+    let pdf = drawings("Lighting", &[Drawing { title: "Room 1".into(), size: (210.0, 297.0), draw: &draw }, Drawing { title: "Room 2".into(), size: (297.0, 210.0), draw: &draw }]);
+    assert!(pdf.starts_with("%PDF-1.4") && pdf.trim_end().ends_with("%%EOF"));
+    assert_eq!(pdf.matches("/Type /Page ").count(), 2);
+    assert!(pdf.contains("/MediaBox [0 0 595.28 841.89]") && pdf.contains("/MediaBox [0 0 841.89 595.28]"));
+    assert!(pdf.contains("/Title (Lighting)") && pdf.contains("/Title (Room 1)") && pdf.contains("/Title (Room 2)"));
+    assert_eq!(pdf.matches("(500 lx) Tj").count(), 2, "what the pages draw");
+    // No page: a document without pages and bookmarks.
+    let none = drawings("Lighting", &[]);
+    assert!(none.contains("/Type /Pages /Kids [] /Count 0") && none.contains("/Type /Outlines /Count 0"));
+}

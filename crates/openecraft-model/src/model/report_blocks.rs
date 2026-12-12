@@ -173,6 +173,10 @@ pub struct ReportBlock {
     pub function: String,
     #[serde(with = "super::structure_refs::location")]
     pub location: String,
+    /// Section of the generated pages (`crate::sections`); 0 (or a section that is gone):
+    /// the section of the block's first page.
+    #[serde(skip_serializing_if = "is_zero_u64")]
+    pub section: u64,
     /// How its pages show the rows.
     #[serde(skip_serializing_if = "ReportView::is_default")]
     pub view: ReportView,
@@ -192,8 +196,13 @@ impl Default for ReportBlock {
             groups: String::new(),
             function: String::new(),
             location: String::new(),
+            section: 0,
             view: Default::default(),
             auto: false,
         }
     }
+}
+
+fn is_zero_u64(v: &u64) -> bool {
+    *v == 0
 }

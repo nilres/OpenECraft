@@ -105,7 +105,9 @@ panel layout. Most steps below can be tried on it.
   colour and cross-section. The *Unplaced* navigator lists defined potentials not on
   any page yet.
 - Interruption points (*Insert › Interruption point*) carry a net across pages; their
-  cross references are set in *Connections › Cross references…* (star or chain).
+  cross references are set in *Connections › Cross references…* (star or chain). In a
+  chain a point whose arrow points right or down goes on to the next page; *Direction
+  in a chain* in its properties makes it incoming or outgoing whatever its arrow.
 - *Connections › Wire numbering…* numbers the connections (per potential, per page,
   formats such as `{page}.{n}`); a number typed into a wire's properties is kept.
   *One number per wire* gives every wire between two connection points its own
