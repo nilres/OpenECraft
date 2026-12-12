@@ -752,3 +752,17 @@ fn interruption_points_against_their_direction_are_reported_from_page_to_page_on
     let issues = (check.run)(&prj, &Analysis::build(&prj)).unwrap();
     assert!(issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_some_and(|(p, id)| prj.pages[p].symbols.iter().any(|s| s.id == id))), "{issues:?}");
 }
+
+/// Roadmap F15.7, class 022: a placed symbol whose name resolves to no symbol is an error of the check `devices`.
+#[test]
+fn a_symbol_that_resolves_to_no_symbol_is_an_error() {
+    let check = builtin().into_iter().find(|c| c.name == "devices").expect("registered");
+    let unknown = |prj: &Project| -> Vec<Issue> { (check.run)(prj, &Analysis::build(prj)).unwrap().into_iter().filter(|i| i.message().starts_with("Unknown symbol")).collect() };
+    let mut prj = demo_project();
+    assert!(unknown(&prj).is_empty());
+    let id = prj.new_id();
+    prj.pages[1].symbols.push(SymbolInst { id, sym: "no_such_symbol".into(), ..Default::default() });
+    let found = unknown(&prj);
+    assert_eq!(found.len(), 1);
+    assert_eq!((found[0].severity, found[0].target), (Severity::Error, Some((1, id))));
+}
