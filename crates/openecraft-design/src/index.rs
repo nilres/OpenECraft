@@ -44,7 +44,7 @@ impl Loc {
     }
 
     /// Schematic order: page, column, top to bottom, left to right.
-    fn order(&self, prj: &Project) -> (usize, usize, i64, i64) {
+    pub fn order(&self, prj: &Project) -> (usize, usize, i64, i64) {
         let col = crate::frame::of_page(prj, self.page).column_index(self.pos);
         (self.page, col, (self.pos.y * 10.0) as i64, (self.pos.x * 10.0) as i64)
     }
@@ -202,7 +202,7 @@ impl Index {
 /// Does the conductor of an interruption point go on at a later page? As its property
 /// [`crate::references::DIRECTION_PROPERTY`] says, else when its arrow runs to the right
 /// or down.
-fn outgoing(prj: &Project, l: &Loc) -> bool {
+pub fn outgoing(prj: &Project, l: &Loc) -> bool {
     let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { return true };
     if let Some(out) = crate::references::chain_direction(s) {
         return out;

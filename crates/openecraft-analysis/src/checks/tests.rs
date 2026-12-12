@@ -27,7 +27,7 @@ fn part_numbers_that_differ_only_in_case_are_reported_once_per_group() {
     let issues = run(&prj);
     let messages: Vec<String> = issues.iter().map(|i| i.message()).collect();
     assert_eq!(issues.len(), 4, "{messages:?}");
-    assert!(issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_none()));
+    assert!(!issues.is_empty() && issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_none()));
     assert!(messages[0].contains("SIE.3RT2015, Sie.3rt2015") && !messages[0].contains("SIE.3RT2015, Sie.3rt2015, SIE"), "{}", messages[0]);
     assert!(messages[1].contains("PX.A-1, px.a-1") && !messages[1].contains("A-2"), "{}", messages[1]);
     assert!(messages[2].contains("Ü.1, ü.1"), "{}", messages[2]);
@@ -430,6 +430,8 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "terminal_strips_and_plc" => check_strips_and_plc(prj, &an.netlist),
         "letter_codes" => openecraft_core::letter_codes::problems(prj),
         "plc_hardware" => openecraft_core::plc_hw::problems(prj),
+        "page_numbers" => check_page_numbers(prj),
+        "interruption_directions" => check_interruption_directions(prj, &an.index),
         _ => unreachable!("{name}"),
     }
 }
@@ -438,7 +440,8 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
 /// and too long, an identifier of the structure management that is not defined, a PCT loop without an instrument, a
 /// wire that ends open in the middle of a page whose frame is of the project, a cable defined twice, a jumper on a
 /// terminal that is not placed, a device of a letter-code class that does not exist and a PLC station on a bus system
-/// that does not exist (so the PLC cards on the pages are not assigned to a station).
+/// that does not exist (so the PLC cards on the pages are not assigned to a station), a page with the number of
+/// another and interruption points running from page to page, the first of them set to incoming.
 fn odd_demo() -> Project {
     let mut odd = demo_project();
     let an = Analysis::build(&odd);
@@ -466,6 +469,11 @@ fn odd_demo() -> Project {
     let strip = openecraft_core::strips::strip_tags(&odd).into_iter().next().expect("a terminal strip");
     odd.strips.entry(strip).or_default().jumpers.insert("999".into(), 1);
     odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network: "NO-SUCH-BUS".into(), ..Default::default() });
+    let last = odd.pages.len() - 1;
+    odd.pages[last].name = odd.pages[0].name.clone();
+    odd.xref.interruptions = InterruptionMode::Chain;
+    let first = odd.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.sym == "intr" && s.label == "24V").expect("an interruption point 24V");
+    first.values.insert(openecraft_core::references::DIRECTION_PROPERTY.into(), "Incoming".into());
     odd
 }
 
@@ -485,7 +493,7 @@ fn projects() -> Vec<(String, Project)> {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -674,4 +682,73 @@ fn a_foreign_key_of_a_deleted_object_is_reported() {
     let issues = check_foreign_keys(&keys);
     assert_eq!(issues.len(), 1);
     assert!(issues[0].message().contains("P9"));
+}
+
+#[test]
+fn a_page_number_used_twice_is_an_error_within_its_designation() {
+    use openecraft_core::model::structure::PageNumbers;
+    let check = builtin().into_iter().find(|c| c.name == "page_numbers").expect("registered");
+    let run = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap();
+    let mut prj = demo_project();
+    assert!(run(&prj).is_empty());
+    prj.pages[2].name = prj.pages[1].name.clone();
+    let issues = run(&prj);
+    assert_eq!(issues.len(), 1, "{issues:?}");
+    assert_eq!((issues[0].severity, issues[0].target), (Severity::Error, Some((2, 0))));
+    assert!(issues[0].message().contains(&prj.pages[1].name), "{}", issues[0].message());
+    // Numbered per designation, pages of different designations may share a number.
+    prj.structures.page_numbers = PageNumbers::PerDesignation;
+    prj.pages[2].designation.insert("document".into(), "EFS".into());
+    prj.pages[1].designation.insert("document".into(), "EMA".into());
+    assert!(run(&prj).is_empty());
+    prj.pages[1].designation.insert("document".into(), "EFS".into());
+    let issues = run(&prj);
+    assert_eq!(issues.len(), 1, "{issues:?}");
+    assert!(issues[0].message().contains("&EFS/"), "{}", issues[0].message());
+}
+
+/// Pages `1`, `2`, … each with interruption points `24V` set to the directions given (`true` outgoing), from page to
+/// page.
+fn chain(pages: &[&[bool]]) -> Project {
+    let mut prj = Project::default();
+    prj.xref.interruptions = InterruptionMode::Chain;
+    prj.pages.truncate(1);
+    for (i, dirs) in pages.iter().enumerate() {
+        if i > 0 {
+            let id = prj.new_id();
+            prj.pages.push(Page { id, ..Default::default() });
+        }
+        prj.pages[i].name = (i + 1).to_string();
+        for (j, out) in dirs.iter().enumerate() {
+            let id = prj.new_id();
+            let mut s = SymbolInst { id, sym: "intr".into(), label: "24V".into(), pos: openecraft_core::geom::P { x: 40.0 + 40.0 * j as f32, y: 40.0 }, ..Default::default() };
+            s.values.insert(openecraft_core::references::DIRECTION_PROPERTY.into(), if *out { "Outgoing" } else { "Incoming" }.into());
+            prj.pages[i].symbols.push(s);
+        }
+    }
+    prj
+}
+
+#[test]
+fn interruption_points_against_their_direction_are_reported_from_page_to_page_only() {
+    let check = builtin().into_iter().find(|c| c.name == "interruption_directions").expect("registered");
+    let run = |prj: &Project| -> Vec<String> { (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(|i| i.message()).collect() };
+    assert!(run(&chain(&[&[true], &[false, true], &[false]])).is_empty());
+    let found = run(&chain(&[&[false], &[false]]));
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found[0].contains("set to incoming") && found[1].contains("comes from page 1"), "{found:?}");
+    let found = run(&chain(&[&[true], &[true, true], &[false]]));
+    assert_eq!(found, ["Interruption point '24V' goes on at page 2, where no point of its name comes in"]);
+    let found = run(&chain(&[&[true], &[true]]));
+    assert_eq!(found.len(), 2, "{found:?}");
+    assert!(found[0].contains("goes on at page 2") && found[1].contains("set to outgoing"), "{found:?}");
+    // The directions count only from page to page; on one page the points refer to each other.
+    let mut all = chain(&[&[false], &[false]]);
+    all.xref.interruptions = InterruptionMode::All;
+    assert!(run(&all).is_empty());
+    assert!(run(&chain(&[&[false, false]])).is_empty());
+    // The issues point at the interruption point.
+    let prj = chain(&[&[false], &[false]]);
+    let issues = (check.run)(&prj, &Analysis::build(&prj)).unwrap();
+    assert!(issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_some_and(|(p, id)| prj.pages[p].symbols.iter().any(|s| s.id == id))), "{issues:?}");
 }

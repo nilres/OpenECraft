@@ -231,6 +231,17 @@ pages, d'appareils ou de fils, les messages qui désignent un emplacement sont m
 prochaine vérification. Sur toutes les plateformes, tant qu'une vérification s'exécute ou après son
 annulation, les réglages de vérification n'indiquent pas si un message accepté est encore signalé.
 
+**Numéros de page et points d'interruption.** La vérification *Numéros de page utilisés
+plusieurs fois* (`page_numbers`) signale comme erreur une page dont une page précédente a le
+numéro : toute page quand les numéros comptent par section, une page de la même désignation
+quand ils comptent par désignation ; les renvois vers ce numéro ne peuvent pas distinguer les
+pages. La vérification *Sens des points d'interruption* (`interruption_directions`) avertit,
+quand les points d'interruption vont de page en page, d'un point défini comme entrant sur la
+première page de son nom ou comme sortant sur la dernière, et d'un point dont la page
+suivante (ou précédente) du nom n'a aucun point qui y entre (en sort). Les points
+d'interruption sans correspondant et les symboles non définis sont signalés par la
+vérification *Appareils et points de connexion*.
+
 **Normes** (vérification `standards`) : un projet peut chercher ses cadres, macros 3D,
 modèles de page et sa table de styles de tracé dans une liste ordonnée de normes placées
 avant General (`set_standards`). La vérification avertit quand un cadre utilisé par les pages

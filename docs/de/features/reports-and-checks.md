@@ -249,6 +249,17 @@ von Seiten, Geräten oder Leitungen sind Meldungen, die auf eine Stelle zeigen, 
 Prüfung ausgeblendet. Auf jeder Plattform zeigen die Prüfeinstellungen, solange eine Prüfung läuft
 oder nachdem sie abgebrochen wurde, nicht an, ob eine akzeptierte Meldung noch gemeldet wird.
 
+**Seitennummern und Unterbrechungspunkte.** Die Prüfung *Mehrfach vergebene Seitennummern*
+(`page_numbers`) meldet als Fehler eine Seite, deren Nummer eine frühere Seite hat: jede
+Seite, wenn die Nummern je Abschnitt zählen, eine Seite derselben Kennzeichnung, wenn sie je
+Kennzeichnung zählen; Querverweise auf die Nummer können die Seiten nicht unterscheiden. Die
+Prüfung *Richtungen der Unterbrechungspunkte* (`interruption_directions`) warnt, wenn
+Unterbrechungspunkte von Seite zu Seite laufen, vor einem Punkt, der auf der ersten Seite
+seines Namens als eingehend oder auf der letzten als ausgehend gesetzt ist, und vor einem,
+dessen nächste (oder vorige) Seite des Namens keinen Punkt hat, der dort eingeht (ausgeht).
+Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
+*Geräte und Anschlüsse*.
+
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, 3D-Makros,
 Seitenvorlagen und die Plotstiltabelle in einer geordneten Liste von Normen vor General
 suchen (`set_standards`). Die Prüfung warnt, wenn ein Plotrahmen, den die Seiten verwenden,

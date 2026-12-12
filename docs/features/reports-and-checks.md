@@ -205,6 +205,16 @@ were added or deleted, messages that point at a place are hidden until the proje
 checked again. On every platform, while a check runs or after it was cancelled, the
 check settings do not tell whether an accepted message is still reported.
 
+**Page numbers and interruption points.** The check *Page numbers used more than once*
+(`page_numbers`) reports, as an error, a page whose number an earlier page has: any page
+when the numbers count per section, a page of the same designation when they count per
+designation; cross references to the number cannot tell the pages apart. The check
+*Directions of interruption points* (`interruption_directions`) warns, when interruption
+points run from page to page, about a point set to incoming on the first page of its name
+or to outgoing on the last, and about one whose next (or previous) page of the name has no
+point that comes in (goes out) there. Interruption points without a counterpart and
+symbols that are not defined are reported by the check *Devices and connection points*.
+
 **Standards** (check `standards`): a project can look its plot frames, 3D macros, page
 templates and plot style table up in an ordered list of standards in front of General
 (`set_standards`). The check warns when a plot frame the pages use comes from a standard
