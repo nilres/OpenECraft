@@ -8,7 +8,7 @@ use openecraft_parts::PartsDb;
 use std::collections::HashMap;
 use std::sync::{Arc, atomic::{AtomicBool, AtomicUsize, Ordering}};
 use std::path::PathBuf;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 pub const STEPS: [&str; 5] = [
     tr_const!("Waiting for the previous autosave"),
@@ -36,6 +36,9 @@ const CACHE_WAIT: Duration = Duration::from_secs(3);
 /// The last write of the open cache, given the question whether to stop.
 type CacheWrite = Box<dyn FnOnce(&dyn Fn() -> bool) + Send>;
 
+/// Whether writes of the open cache handed over before are still running.
+type Handed = Box<dyn Fn() -> bool + Send>;
+
 impl Shutdown {
     /// `session`: the project in front; `others`: those of the other project windows, whose
     /// open caches are written too.
@@ -51,12 +54,17 @@ impl Shutdown {
                 }))
             })
             .collect();
-        Self::start_with(autosave, session, parts, macros, ctx, caches, CACHE_WAIT)
+        // The writes handed to the writer of the process before: by the first commit of a minute,
+        // an open that read files or a save.
+        let writer = openecraft_core::store::cache::background_writer();
+        let handed: Handed = Box::new(move || writer.as_ref().is_some_and(openecraft_core::store::cache::Writer::busy));
+        Self::start_with(autosave, session, parts, macros, ctx, caches, handed, CACHE_WAIT)
     }
 
     /// [`Shutdown::start`] with the last writes of the cache `caches` (their folders and
-    /// writes), waited for at most `wait` together.
-    fn start_with(autosave: &mut Autosave, session: &Session, parts: &PartsDb, macros: &MacroLibrary, ctx: &egui::Context, caches: Vec<(PathBuf, CacheWrite)>, wait: Duration) -> Self {
+    /// writes) and the writes `handed` over before, waited for at most `wait` together.
+    #[allow(clippy::too_many_arguments)]
+    fn start_with(autosave: &mut Autosave, session: &Session, parts: &PartsDb, macros: &MacroLibrary, ctx: &egui::Context, caches: Vec<(PathBuf, CacheWrite)>, handed: Handed, wait: Duration) -> Self {
         let cache_folders = caches.iter().map(|(folder, _)| folder.clone()).collect();
         let step = Arc::new(AtomicUsize::new(0));
         let progress = step.clone();
@@ -90,7 +98,13 @@ impl Shutdown {
             progress.store(3, Ordering::Relaxed);
             prepared.set_string("macros", macros.to_json());
             progress.store(4, Ordering::Relaxed);
-            // The last writes of the cache, one folder after the other, waited for a moment only.
+            // The last writes of the cache, one folder after the other, then those handed over
+            // before (each stops for a newer one of its folder), waited for a moment only. No
+            // clock without them (the web editor has none of either).
+            if caches.is_empty() && !handed() {
+                return prepared;
+            }
+            let until = Instant::now() + wait;
             if !caches.is_empty() {
                 finish_within(
                     Box::new(move |stop| {
@@ -98,8 +112,11 @@ impl Shutdown {
                             write(stop);
                         }
                     }),
-                    wait,
+                    until,
                 );
+            }
+            while handed() && Instant::now() < until {
+                std::thread::sleep(Duration::from_millis(5));
             }
             prepared
         });
@@ -121,9 +138,9 @@ impl Shutdown {
     }
 }
 
-/// Runs `write` beside the closing job and waits for it at most `wait`; then it is asked to
+/// Runs `write` beside the closing job and waits for it at most `until`; then it is asked to
 /// stop, and the window closes without it (a write stuck on a share ends with the process).
-fn finish_within(write: CacheWrite, wait: Duration) {
+fn finish_within(write: CacheWrite, until: Instant) {
     let stop = Arc::new(AtomicBool::new(false));
     let (done, over) = std::sync::mpsc::channel();
     let asked = stop.clone();
@@ -131,7 +148,7 @@ fn finish_within(write: CacheWrite, wait: Duration) {
         write(&|| asked.load(Ordering::Relaxed));
         let _ = done.send(());
     });
-    if over.recv_timeout(wait).is_err() {
+    if over.recv_timeout(until.saturating_duration_since(Instant::now())).is_err() {
         stop.store(true, Ordering::Relaxed);
     }
 }

@@ -81,7 +81,7 @@ fn the_close_waits_for_the_last_cache_write_a_moment_only_and_stops_it() {
         stopped.send(()).unwrap();
     });
     let started = std::time::Instant::now();
-    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, vec![(std::path::PathBuf::new(), cache)], std::time::Duration::from_millis(50));
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, vec![(std::path::PathBuf::new(), cache)], Box::new(|| false), std::time::Duration::from_millis(50));
     wait(&mut closing);
     assert!(started.elapsed() < std::time::Duration::from_secs(5), "the close waited for the cache");
     asked.recv_timeout(std::time::Duration::from_secs(5)).expect("the write is asked to stop");
@@ -89,7 +89,7 @@ fn the_close_waits_for_the_last_cache_write_a_moment_only_and_stops_it() {
     let (mut autosave, session, _, ctx) = setup("cache-done");
     let (wrote, written) = mpsc::channel();
     let cache: CacheWrite = Box::new(move |_| wrote.send(()).unwrap());
-    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, vec![(std::path::PathBuf::new(), cache)], std::time::Duration::from_secs(30));
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, vec![(std::path::PathBuf::new(), cache)], Box::new(|| false), std::time::Duration::from_secs(30));
     wait(&mut closing);
     assert!(written.try_recv().is_ok(), "the close ends after the write");
 }
@@ -124,9 +124,37 @@ fn the_close_writes_the_open_caches_of_every_project_window() {
     let (other_dir, other) = committed_folder("cache-other");
     // The writes are made for the user of the test, as the commits were.
     let context = openecraft_core::store::cache::Context::new(b"the closing user", "closing build");
+    // The caches the opens wrote are gone: the close writes them anew.
+    let file = context.file();
+    for dir in [&main_dir, &other_dir] {
+        std::fs::remove_dir_all(dir.join("plant").join(openecraft_core::store::cache::DIR)).unwrap();
+    }
     let mut closing = openecraft_core::store::layout::with_open_cache(context, || Shutdown::start(&mut autosave, &main, &[&other], &PartsDb::default(), &MacroLibrary::default(), &ctx));
     wait(&mut closing);
     assert_eq!(closing.cache_folders, [main_dir.join("plant"), other_dir.join("plant")]);
+    for dir in [&main_dir, &other_dir] {
+        assert!(dir.join("plant").join(&file).is_file(), "the cache of {} is written", dir.display());
+    }
     let _ = std::fs::remove_dir_all(&main_dir);
     let _ = std::fs::remove_dir_all(&other_dir);
+}
+
+#[test]
+fn the_close_waits_a_moment_for_the_cache_writes_handed_over_before() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    // A write handed to the writer of the process by a commit or an open is still running:
+    // it is over at the third look.
+    let (mut autosave, session, _, ctx) = setup("handed");
+    let looks = Arc::new(AtomicUsize::new(0));
+    let counted = looks.clone();
+    let busy: Handed = Box::new(move || counted.fetch_add(1, Ordering::Relaxed) < 2);
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, Vec::new(), busy, std::time::Duration::from_secs(30));
+    wait(&mut closing);
+    assert_eq!(looks.load(Ordering::Relaxed), 3, "the close ends after the writes handed over");
+    // One that never ends holds the close up a moment only.
+    let (mut autosave, session, _, ctx) = setup("handed-stuck");
+    let started = std::time::Instant::now();
+    let mut closing = Shutdown::start_with(&mut autosave, &session, &PartsDb::default(), &MacroLibrary::default(), &ctx, Vec::new(), Box::new(|| true), std::time::Duration::from_millis(50));
+    wait(&mut closing);
+    assert!(started.elapsed() < std::time::Duration::from_secs(5), "the close waited for the writer");
 }

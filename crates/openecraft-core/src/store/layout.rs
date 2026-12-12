@@ -441,7 +441,8 @@ pub(crate) enum CacheFor {
     /// read or saved, never when the folder is opened: [`recognise`] opens folders while it
     /// holds the record.
     Installed(Option<&'static str>),
-    #[cfg(test)]
+    /// The one of this context: of the tests, and of a refresh of the cache, which takes the
+    /// context of the commit to the thread it runs on.
     Given(Context),
 }
 
@@ -460,7 +461,6 @@ impl CacheFor {
         match self {
             CacheFor::None => None,
             CacheFor::Installed(build) => GIVEN.with(|given| given.borrow().clone()).or_else(|| Context::installed_as(*build)),
-            #[cfg(test)]
             CacheFor::Given(ctx) => Some(ctx.clone()),
         }
     }
@@ -858,12 +858,14 @@ impl ProjectFolder {
     /// read to edit ([`ProjectFolder::load`]: a reader never writes the cache) and for one of
     /// an older layout. Whether a cache was written.
     pub fn refresh_cache(&self) -> Option<cache::Write> {
-        self.cache.context()?;
+        let context = self.cache.context()?;
         let read = SEEN.lock().is_ok_and(|all| all.contains_key(&self.key()));
         if !read || self.manifest.layout != FOLDER_LAYOUT {
             return None;
         }
         let mut folder = self.clone();
+        // The cache of the user of the commit, also on a thread that has no context given.
+        folder.cache = CacheFor::Given(context);
         // The writes of the read run in this one, under its number and with its question
         // whether to stop: a newer write of the folder handed out meanwhile still wins.
         let kept = cache::Writer::within();

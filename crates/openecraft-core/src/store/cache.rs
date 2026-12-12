@@ -537,6 +537,12 @@ pub fn submit(write: Write) -> Option<Result<bool, String>> {
     submit_to(None, write)
 }
 
+/// The writer of the process ([`write_in_background`]): the close waits a moment for the
+/// writes it still runs ([`Writer::busy`]).
+pub fn background_writer() -> Option<Writer> {
+    BACKGROUND.lock().ok().and_then(|background| background.clone())
+}
+
 /// Whether the process has a writer of its own ([`write_in_background`]).
 pub fn writes_in_background() -> bool {
     BACKGROUND.lock().is_ok_and(|background| background.is_some())

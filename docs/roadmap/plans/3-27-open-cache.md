@@ -312,7 +312,14 @@ its window opens (`App::write_caches_beside`), not in `App::new`, so the editor'
 added: a hung last write does not hold the close, a save during a refresh's read stops the refresh, a refresh
 cancelled while it writes leaves the old cache, an open write stopped by a save leaves `.cache/` to it, a commit
 hands its write to the session's writer and a replaced project hands over the due one, a project dropped while a
-folder is read opens after it, and building an `App` installs no writer.
+folder is read opens after it, and building an `App` installs no writer. After the third review: the close also waits,
+within the same three seconds, for the writes already handed to the process writer (the first commit of a minute, an
+open that read files, a save: `cache::background_writer`, `Writer::busy`); a refresh takes the cache context of its
+commit to the thread it runs on; a folder opened with File › Open replaces the project in front when it was chosen,
+not the one in front when its read ends; the page of the last session waits for the folder read again at the start;
+an open stopped by the close question is told. Tests: the closing writes are written (the caches of both project
+windows), the close waits for the writes handed over and not longer than its limit, a frame during the read keeps the
+last page, File › Open in a project window replaces that project.
 
 **PR 5 (M). Open-time indexes.** The open measured in phases; `normalize`'s results and the symbol table first, as
 named and versioned sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the cache

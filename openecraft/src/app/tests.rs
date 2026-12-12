@@ -872,6 +872,33 @@ fn a_project_chosen_while_the_last_folder_is_read_at_the_start_stays() {
 }
 
 #[test]
+fn the_folder_read_again_at_the_start_shows_the_page_of_the_last_session_after_frames() {
+    use crate::startup::{PendingPage, Target};
+    let (dir, manifest) = demo_folder("reopen-page", "Last page");
+    for unsaved in [false, true] {
+        let (mut app, ctx) = demo_app();
+        app.session.file_name = Some(manifest.clone());
+        if unsaved {
+            app.session.mark_unsaved();
+        }
+        let last = app.session.prj.pages.len() - 1;
+        // As the start sets it (`apply_startup`) for the folder it reads again.
+        app.pending_page = Some(PendingPage { of: Target::File(manifest.clone()), page: app.session.prj.pages[last].id });
+        app.show_last_page(app.session.prj.pages[last].id);
+        app.reopen_folder(&ctx, manifest.clone(), unsaved);
+        // A frame drawn while the folder is read keeps the page waiting for it.
+        let mut frame = eframe::Frame::_new_kittest();
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() };
+        ctx.run_ui(input, |ui| eframe::App::ui(&mut app, ui, &mut frame)).drop_without_applying_deltas();
+        app.finish_reading(&ctx);
+        // Unsaved changes keep the restored project, attached to the folder read.
+        assert_eq!(app.session.prj.info.name != "Last page", unsaved);
+        assert_eq!(app.session.page, last, "unsaved: {unsaved}");
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn closing_with_unsaved_changes_while_a_folder_is_read_asks_at_once() {
     let (dir, manifest) = demo_folder("reading-close", "Being read");
     for unsaved in [false, true] {
@@ -892,6 +919,9 @@ fn closing_with_unsaved_changes_while_a_folder_is_read_asks_at_once() {
         assert_eq!(app.session.prj.info.company, "Unsaved");
         if unsaved {
             assert_eq!(app.session.file_name, None, "Save asks for a new place");
+        } else {
+            // A close cancelled in the question leaves the open undone: it is told.
+            assert!(app.messages.last().is_some_and(|m| m.text.contains("was not opened: the read was stopped")));
         }
     }
     let _ = std::fs::remove_dir_all(&dir);

@@ -1768,7 +1768,8 @@ impl eframe::App for App {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
-        if self.pending_page.is_some() && self.reconnect.is_none() && self.upgrade.pending().is_none() {
+        // The page waits for its project while it is reconnected, upgraded or read again.
+        if self.pending_page.is_some() && self.reconnect.is_none() && self.upgrade.pending().is_none() && self.reading.is_none() {
             self.pending_page = None;
         }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);

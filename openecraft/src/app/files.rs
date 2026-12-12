@@ -1057,9 +1057,12 @@ impl App {
     pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &mut Loaded, new_window: bool) {
         // A dropped project replaces the project of the window it landed on, also when an
         // upgrade is agreed to later in the main window; only the load of the dropped file
-        // knows that project, so no other load (nor a failed read) takes it.
+        // knows that project, so no other load (nor a failed read) takes it. A project chosen
+        // in File › Open replaces the project in front now, also when another one comes to
+        // the front while its folder is read.
         let target = match loaded.purpose {
             Purpose::Dropped(p) if !new_window => self.session_of(p).is_some().then_some(p),
+            Purpose::Project => Some(self.current),
             _ => None,
         };
         if let Some(p) = target {
@@ -1147,8 +1150,10 @@ impl App {
     /// not be read, so that Save asks for a new place.
     pub(super) fn stop_reading(&mut self, ctx: &egui::Context) {
         let Some(Reading { name, then, .. }) = self.reading.take() else { return };
-        if let AfterReading::Reopened { unsaved } = then {
-            self.reopened_folder(ctx, name, unsaved, Err(tr("The read was stopped to close the window.").to_string()));
+        match then {
+            AfterReading::Reopened { unsaved } => self.reopened_folder(ctx, name, unsaved, Err(tr("The read was stopped to close the window.").to_string())),
+            // Told, so that a close cancelled in the question leaves no open silently undone.
+            AfterReading::Loaded { .. } => self.notify_warning(ctx, tr_fmt!("{} was not opened: the read was stopped to close the window.", io::short_name(&name))),
         }
     }
 

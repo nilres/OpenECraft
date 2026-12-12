@@ -768,6 +768,41 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
 }
 
 #[test]
+fn a_folder_opened_in_a_project_window_replaces_that_project_after_the_read() {
+    use crate::projects::MAIN;
+    let dir = std::env::temp_dir().join(format!("openecraft-open-window-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Opened folder".into();
+    let manifest = dir.join("folder").join("Opened.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    app.session.prj.legacy_mut().info.company = "Unsaved in the main window".into();
+    app.session.commit(true);
+    let main = app.session.prj.info.name.clone();
+    let mut second = Project::new_default();
+    second.info.name = "Second".into();
+    app.open_project_window(second, None);
+    let n = *app.projects.ids().last().unwrap();
+    app.bring_to_front(n);
+    // File › Open in the window of the second project, which has no unsaved changes.
+    let loaded = Loaded { purpose: Purpose::Project, name: manifest.display().to_string(), bytes: Vec::new(), folder: None, handle: None };
+    app.file_loaded(&ctx, loaded);
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // The main window comes to the front while the folder is read.
+    app.bring_to_front(MAIN);
+    app.finish_reading(&ctx);
+    assert_eq!(app.current, n);
+    assert_eq!(app.project_label(n), "Opened folder");
+    assert_eq!(app.project_label(MAIN), format!("{main} *"));
+    app.bring_to_front(MAIN);
+    assert_eq!(app.session.prj.info.company, "Unsaved in the main window", "the main project keeps its changes");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn a_project_dropped_while_a_folder_is_read_opens_after_it() {
     let dir = std::env::temp_dir().join(format!("openecraft-drop-reading-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
