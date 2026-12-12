@@ -219,6 +219,16 @@ impl History {
         self.engine.can_redo(self.client)
     }
 
+    /// The step [`History::undo`] takes back next: who made it and with which command.
+    pub fn next_undo(&self) -> Option<&Txn> {
+        self.engine.next_undo(self.client)
+    }
+
+    /// The step [`History::redo`] applies next.
+    pub fn next_redo(&self) -> Option<&Txn> {
+        self.engine.next_redo(self.client)
+    }
+
     /// Steps that can be undone (the undo list of the quick access row).
     pub fn undo_steps(&self) -> usize {
         self.engine.undo_steps(self.client)

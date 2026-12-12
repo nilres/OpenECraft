@@ -139,6 +139,23 @@ fn log_records_client_front_end_and_time_of_each_step() {
 }
 
 #[test]
+fn the_next_steps_of_undo_and_redo_tell_who_made_them() {
+    let mut prj = Project::default();
+    let mut h = History::new(&prj);
+    assert!(h.next_undo().is_none() && h.next_redo().is_none());
+    h.origin = Origin::Mcp;
+    prj.info.name = "A".into();
+    h.track_as(&prj, true, "set_project_info");
+    h.origin = Origin::Editor;
+    prj.info.name = "B".into();
+    h.track(&prj, true);
+    assert_eq!(h.next_undo().map(|t| t.origin), Some(Origin::Editor));
+    h.undo(&mut prj);
+    assert_eq!(h.next_redo().map(|t| t.origin), Some(Origin::Editor));
+    assert_eq!(h.next_undo().map(|t| (t.origin, t.command.as_str())), Some((Origin::Mcp, "set_project_info")));
+}
+
+#[test]
 fn rebase_is_logged_and_is_no_undo_step() {
     let mut prj = Project::default();
     let mut h = History::new(&prj);
