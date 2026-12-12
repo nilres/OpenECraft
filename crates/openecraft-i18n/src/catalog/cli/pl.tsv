@@ -56,7 +56,7 @@ Creates or replaces a part on the parts server (same JSON as parts_get; missing 
 Creates or replaces a report scheme	Tworzy lub zastępuje wzorzec raportu
 DWG file	Plik DWG
 DXF file	Plik DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro lub Other (domyślnie: według nazwy pliku)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro lub Other (domyślnie: według nazwy pliku)
 Date for the exchange log	Data dla dziennika wymiany
 Date of the project	Data projektu
 Defines, changes or deletes a role of the parts server (administrators only)	Definiuje, zmienia lub usuwa rolę serwera artykułów (tylko administratorzy)
@@ -108,7 +108,9 @@ Give a device tag	Podaj oznaczenie urządzenia
 Give either template or path	Podaj template lub path
 Give the folder the copies go into	Podaj folder, do którego trafiają kopie
 Give the project (path) or its files (files)	Podaj projekt (path) lub jego pliki (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Nadaje artykułowi projektu rozsył światła jego producenta z pliku EULUMDAT (.ldt) lub IES (.ies); obliczenia oświetlenia używają go dla każdej oprawy z tym artykułem
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Nadaje użytkownikowi lub grupie rolę dla producenta (zakresu) serwera artykułów, z deny odbiera jej uprawnienia, z revoke usuwa przydziały (tylko administratorzy)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Nadaje działce rok pogodowy z pliku pogodowego (EPW) dla światła dziennego pomieszczeń w ciągu roku (calculate_daylight_year); podaje światło dzienne działki tak jak set_weather
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
 History entries kept per part (default: the setting of the server)	Liczba wpisów historii zachowywanych na artykuł (domyślnie: ustawienie serwera)
 Id of a file (file_id of vault_browse) that gets a new version	Identyfikator pliku (file_id z vault_browse), który otrzyma nową wersję
@@ -128,6 +130,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Wstawia edyt
 Invalid form: {}	Nieprawidłowy formularz: {}
 Keep the file checked out after the check-in	Pozostaw plik wyewidencjonowany po zaewidencjonowaniu
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Rodzaj serwera: OpenECraft (serwer artykułów) lub Eplan (EPLAN Data Portal: tylko wyszukiwanie i odczyt, token to osobisty token dostępu konta EPLAN)
+LDT or IES file	Plik LDT lub IES
 Language of the export (a project language)	Język eksportu (język projektu)
 Library file	Plik biblioteki
 Lifecycle: Active, PhaseOut or Discontinued	Cykl życia: Active, PhaseOut lub Discontinued

@@ -56,7 +56,7 @@ Creates or replaces a part on the parts server (same JSON as parts_get; missing 
 Creates or replaces a report scheme	Skapar eller ersätter ett rapportschema
 DWG file	DWG-fil
 DXF file	DXF-fil
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro eller Other (standard: efter filnamn)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro eller Other (standard: efter filnamn)
 Date for the exchange log	Datum för utbytesloggen
 Date of the project	Projektets datum
 Defines, changes or deletes a role of the parts server (administrators only)	Definierar, ändrar eller tar bort en roll på artikelservern (endast administratörer)
@@ -108,7 +108,9 @@ Give a device tag	Ange en apparatbeteckning
 Give either template or path	Ange antingen template eller path
 Give the folder the copies go into	Ange mappen som kopiorna hamnar i
 Give the project (path) or its files (files)	Ange projektet (path) eller dess filer (files)
+Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Ger en artikel i projektet tillverkarens ljusfördelning från en EULUMDAT-fil (.ldt) eller IES-fil (.ies); belysningsberäkningen använder den för varje armatur med denna artikel
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Ger en användare eller grupp en roll för en tillverkare (omfång) på artikelservern, tar med deny bort dess behörigheter, tar med revoke bort tilldelningar (endast administratörer)
+Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Ger tomten väderåret i en väderfil (EPW) för rummens dagsljus över ett år (calculate_daylight_year); ger tomtens dagsljus som set_weather gör
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 History entries kept per part (default: the setting of the server)	Historikposter som behålls per artikel (standard: serverns inställning)
 Id of a file (file_id of vault_browse) that gets a new version	ID för en fil (file_id från vault_browse) som får en ny version
@@ -128,6 +130,7 @@ Inserts an edited subproject: its pages replace the pages taken out	Infogar ett 
 Invalid form: {}	Ogiltigt formulär: {}
 Keep the file checked out after the check-in	Behåll filen utcheckad efter incheckningen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Typ av server: OpenECraft (artikelserver) eller Eplan (EPLAN Data Portal: endast sökning och läsning, token är EPLAN-kontots personliga åtkomsttoken)
+LDT or IES file	LDT- eller IES-fil
 Language of the export (a project language)	Språk för exporten (ett projektspråk)
 Library file	Biblioteksfil
 Lifecycle: Active, PhaseOut or Discontinued	Livscykel: Active, PhaseOut eller Discontinued

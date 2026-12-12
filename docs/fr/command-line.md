@@ -424,6 +424,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ou un scénario du projet (`--scenario`) sur le circuit au repos et répond avec ce que
   les attentes ont trouvé et l'état des appareils ; `simulation_step` continue là où
   l'appel précédent s'est arrêté ([simulation des circuits](features/simulation.md)).
+- **Éclairage** : `set_room_lighting` donne son usage à une salle, `arrange_luminaires`
+  le champ de luminaires qui atteint ce que l'usage demande, `calculate_lighting`
+  l'éclairement, `add_furniture` et `add_task_area` placent du mobilier et des zones de
+  travail dans une salle, `add_observer` un observateur dont l'éblouissement est évalué
+  (UGR), `add_escape_route` un chemin d'évacuation, que `calculate_emergency_lighting`
+  calcule avec le reste de l'éclairage de secours, `calculate_daylight` le facteur de
+  lumière du jour des salles à travers leurs fenêtres, dont `set_glazing` définit le
+  vitrage, `calculate_with_daylight` les salles avec leurs luminaires et la lumière du
+  jour ensemble pour l'éclairement extérieur que `set_daylight` définit,
+  `calculate_daylight_at_moment` les salles sous le soleil et le ciel du moment que
+  `set_daylight` définit, avec les stores que `set_blind` donne aux fenêtres,
+  `sun_position` indique où se trouve le soleil, et `calculate_daylight_year` donne
+  l'autonomie en lumière du jour et les heures de soleil des salles sur l'année
+  météorologique que `import_weather` lit dans un fichier météo (EPW) ou que
+  `set_weather` compose ;
+  `report --kind lighting` liste les salles et
+  `export --format lighting_report_pdf` écrit une page par salle avec la carte ;
+  `export --format lighting_stf` et `--format lighting_ifc` écrivent les salles et
+  leurs luminaires pour DIALux et Relux ([calcul d'éclairage](features/lighting.md)).
 - **Dessins de référence** : `add_reference_drawing --path ../architect/ground.dwg --page 3`
   place un DXF ou DWG d'un autre corps de métier sous une page (`--building`, `--level` :
   sous un niveau), lié au fichier et conservé en copie incorporée ;
