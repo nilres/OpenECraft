@@ -282,6 +282,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: placement::PARAMS,
         run: |c, a| on_symbol_page(c, a, place_property),
     },
+    CtxSpec {
+        name: "remove_placed_property",
+        help: tr_const!("Removes a property text placed beside a symbol (every copy of the key)"),
+        params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
+        run: |c, a| on_symbol_page(c, a, remove_placed_property),
+    },
 ];
 
 const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
@@ -898,7 +904,7 @@ fn apply_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let id = symbol_id(a)?;
-    let key = a.req("key");
+    let key = a.req("key").trim();
     if properties::valid_key(prj, key).is_none() {
         return Err(tr_fmt!("Unknown property: {}", key));
     }
@@ -943,6 +949,33 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let sym = &prj.pages[pi].symbols[si];
     let text = props::text(prj, pi, sym, &sym.props[at]);
     Ok(json!({ "id": id, "key": key, "text": text, "placed": sym.props.len(), "settings": settings }))
+}
+
+fn remove_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = symbol_id(a)?;
+    let key = a.req("key").trim();
+    let (pi, si) = prj
+        .pages
+        .iter()
+        .enumerate()
+        .find_map(|(pi, pg)| pg.symbols.iter().position(|x| x.id == id).map(|si| (pi, si)))
+        .ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+    if !prj.pages[pi].is_editable() {
+        return Err(not_editable(prj, pi));
+    }
+    let sym = &prj.pages[pi].symbols[si];
+    if !sym.props.iter().any(|pp| pp.key == key) {
+        return Err(tr_fmt!("Property {} is not placed at symbol {}", key, id));
+    }
+    // A text docked to the one removed would be left docked to nothing, which place_property refuses.
+    let docked: Vec<&str> = sym.props.iter().filter(|pp| pp.key != key && pp.position.dock.as_ref().is_some_and(|d| d.to == key)).map(|pp| pp.key.as_str()).collect();
+    if !docked.is_empty() {
+        return Err(tr_fmt!("{} is docked to property {}: dock it elsewhere first", docked.join(", "), key));
+    }
+    let sym = &mut prj.pages[pi].symbols[si];
+    let before = sym.props.len();
+    sym.props.retain(|pp| pp.key != key);
+    Ok(json!({ "id": id, "key": key, "removed": before - sym.props.len(), "placed": sym.props.len() }))
 }
 
 /// Runs `f` on the page of the symbol `id` alone (the whole project when there is none: `f` says so).
