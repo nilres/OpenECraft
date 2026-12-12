@@ -74,17 +74,39 @@ pub fn of_wire<'a>(prj: &Project, conns: &'a [Connection], page: usize, wire: u6
 
 /// Exchanges source and target of the connection between `a` and `b`; the new
 /// (source, target). The data of each end (terminations, harness ends) stays with its
-/// connection point, so it changes roles with it.
+/// connection point, so it changes roles with it; the route of the wire in the panel
+/// layout is turned round with it.
 pub fn exchange(prj: &mut Project, a: &str, b: &str) -> Result<[String; 2], String> {
     let (a, b) = (a.trim(), b.trim());
     let [source, target] = of(prj, a, b).ok_or_else(|| openecraft_i18n::tr_fmt!("No connection between {} and {}", a, b))?;
     prj.layout.connection_sources.retain(|c| !c.joins(a, b));
+    let (before, after) = (format!("{source}|{target}"), format!("{target}|{source}"));
     let wanted = [target, source];
     if of(prj, a, b).as_ref() != Some(&wanted) {
         let [source, target] = wanted.clone();
         prj.layout.connection_sources.push(ConnectionSource { source, target });
     }
+    turn_route(&mut prj.layout, &before, &after);
     Ok(wanted)
+}
+
+/// The panel layout data of the wire route keyed `before` (`source|target`, see
+/// `routing3d::wire_key`) under the key `after` of the exchanged connection, its points
+/// the other way round: frozen route, control points and laying.
+fn turn_route(layout: &mut crate::model::Layout, before: &str, after: &str) {
+    for f in layout.frozen.iter_mut().filter(|f| f.key == before) {
+        f.key = after.to_string();
+        f.points.reverse();
+        f.legs.reverse();
+        f.legs.iter_mut().for_each(|l| l.points.reverse());
+    }
+    for c in layout.controls.iter_mut().filter(|c| c.key == before) {
+        c.key = after.to_string();
+        c.points.reverse();
+    }
+    if let Some(l) = layout.laying.remove(before) {
+        layout.laying.insert(after.to_string(), l);
+    }
 }
 
 #[cfg(test)]

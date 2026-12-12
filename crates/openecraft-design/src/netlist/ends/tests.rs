@@ -149,3 +149,20 @@ fn a_wire_finds_the_connection_that_ends_at_it() {
     assert_eq!((pin_designation(&prj, c.a), pin_designation(&prj, c.b)), pair("-K2:A1", "-K3:A1"));
     assert!(of_wire(&prj, &conns, 0, 999_999).is_none());
 }
+
+#[test]
+fn exchange_turns_the_route_of_the_wire_round() {
+    use crate::model::routing3d::{ControlPoint, FrozenRoute, RouteControl};
+    let mut prj = two(["-K1", "-K2"], SourceBy::Placement);
+    let point = |x: f32| ControlPoint { enclosure: 1, at: [x, 0.0, 0.0] };
+    prj.layout.controls.push(RouteControl { key: "-K1:A1|-K2:A1".into(), points: vec![point(1.0), point(2.0)] });
+    prj.layout.frozen.push(FrozenRoute { key: "-K1:A1|-K2:A1".into(), points: vec![[1.0, 0.0, 0.0], [2.0, 0.0, 0.0]], ..Default::default() });
+    let before = prj.layout.clone();
+    exchange(&mut prj, "-K1:A1", "-K2:A1").unwrap();
+    assert_eq!(prj.layout.controls[0].key, "-K2:A1|-K1:A1");
+    assert_eq!(prj.layout.controls[0].points, vec![point(2.0), point(1.0)]);
+    assert_eq!(prj.layout.frozen[0].key, "-K2:A1|-K1:A1");
+    assert_eq!(prj.layout.frozen[0].points[0], [2.0, 0.0, 0.0]);
+    exchange(&mut prj, "-K1:A1", "-K2:A1").unwrap();
+    assert_eq!(prj.layout, before);
+}
