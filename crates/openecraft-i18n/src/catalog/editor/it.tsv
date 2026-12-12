@@ -298,6 +298,7 @@ Bend radius cables	Raggio di curvatura cavi
 Bend radius in drag chains	Raggio di curvatura nelle catene portacavi
 Bend radius tubes	Raggio di curvatura tubi
 Bend radius wires	Raggio di curvatura conduttori
+Between section and page number	Tra sezione e numero di pagina
 Block {}	Blocco {}
 Blocked	Bloccato
 Bonding conductor	Conduttore equipotenziale
@@ -609,6 +610,7 @@ Crossed wires	Conduttori attraversati
 Ctrl + click on the text opens it as well	Anche Ctrl + clic sul testo lo apre
 Ctrl+A	Ctrl+A
 Current at maximum power	Corrente alla potenza massima
+Current passes through	Corrente passante
 Current-carrying capacity: {} × IEC 60204-1, table 6	Portata: {} × IEC 60204-1, tabella 6
 Current: {} A	Corrente: {} A
 Customer rule sets	Set di regole del cliente
@@ -992,6 +994,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Per articoli senza Stock length; i profili più lunghi devono essere giuntati
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Per articoli senza dati di temperatura (Max temperature, Operating temperature); 0: non verificato
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Per l'importazione nella gestione articoli di EPLAN (attributi P_ARTICLE_*, testi in en_US)
+For the pages of all sections: . gives C.1, nothing C1	Per le pagine di tutte le sezioni: . dà C.1, niente dà C1
 Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Formato dei riferimenti incrociati, struttura della pagina di destinazione, punti di interruzione, immagini dei contatti
 Format…	Formato…
@@ -2698,6 +2701,7 @@ The name is empty or used by another report block	Il nome è vuoto o usato da un
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Il nome sul server richiede lettere, cifre, spazi, - _ . (fino a 64 caratteri).
 The name {} is used twice: rename one of them	Il nome {} è usato due volte: rinominarne uno
 The names of its pages follow	I nomi delle sue pagine si adeguano
+The names of the pages follow	I nomi delle pagine si adeguano
 The new features of every version of OpenECraft, one page per version	Le nuove funzioni di ogni versione di OpenECraft, una pagina per versione
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Il prossimo clic o punto digitato diventa il punto base di questa pagina: la barra di stato mostra le coordinate rispetto a esso e gli x y digitati partono da esso; !x y digita un punto della pagina
 The object has changed in the meantime	L'oggetto è stato modificato nel frattempo
@@ -3091,6 +3095,7 @@ inherited	ereditato
 inherited from region {}	ereditato dalla regione {}
 inherited from structure box {}	ereditato dal riquadro di struttura {}
 inherited from the page	ereditato dalla pagina
+inherited from the symbol	ereditato dal simbolo
 inherited: {}	ereditato: {}
 kW	kW
 known	nota

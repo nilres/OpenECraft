@@ -295,6 +295,7 @@ Bend radius cables	电缆弯曲半径
 Bend radius in drag chains	拖链中的弯曲半径
 Bend radius tubes	管子弯曲半径
 Bend radius wires	导线弯曲半径
+Between section and page number	分节与页码之间
 Block {}	块 {}
 Blocked	卡住
 Bonding conductor	等电位联结导体
@@ -602,6 +603,7 @@ Crossed wires	穿过的导线
 Ctrl + click on the text opens it as well	按 Ctrl + 单击文本也可将其打开
 Ctrl+A	Ctrl+A
 Current at maximum power	最大功率点电流
+Current passes through	电流通过
 Current-carrying capacity: {} × IEC 60204-1, table 6	载流量：{} × IEC 60204-1，表 6
 Current: {} A	电流：{} A
 Customer rule sets	客户规则集
@@ -979,6 +981,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	适用于无 Stock length 的部件；更长的型材必须拼接
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	适用于无温度数据的部件 (Max temperature, Operating temperature)；0：不检查
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	用于导入 EPLAN 部件管理（P_ARTICLE_* 属性，文本为 en_US）
+For the pages of all sections: . gives C.1, nothing C1	对所有分节的页：. 得到 C.1，无得到 C1
 Form	形式
 Format of cross references, structure of the target page, interruption points, contact images	交叉引用的格式、目标页的结构、中断点、触点映像
 Format…	格式…
@@ -2655,6 +2658,7 @@ The name is empty or used by another report block	名称为空，或已被其他
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	服务器上的名称由字母、数字、空格、- _ . 组成（最多 64 个字符）。
 The name {} is used twice: rename one of them	名称 {} 被使用了两次：请重命名其中一个
 The names of its pages follow	其页的名称随之改变
+The names of the pages follow	页的名称随之改变
 The new features of every version of OpenECraft, one page per version	OpenECraft 每个版本的新功能，每个版本一页
 The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	下一次单击或输入的点成为本页的基点：状态栏显示相对于它的坐标，输入的 x y 从它开始；!x y 输入页面上的点
 The object has changed in the meantime	对象在此期间已更改
@@ -3043,6 +3047,7 @@ inherited	继承
 inherited from region {}	继承自区域 {}
 inherited from structure box {}	继承自结构框 {}
 inherited from the page	继承自页
+inherited from the symbol	继承自符号
 inherited: {}	继承：{}
 kW	kW
 known	已知

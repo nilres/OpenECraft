@@ -333,3 +333,270 @@ fn view_back_in_the_window_of_another_project_acts_on_its_own_page() {
     app.activate(crate::projects::MAIN);
     assert_eq!(page_of_second(&app), Some(app.session.prj.pages[2].id), "the second page of the main project stays");
 }
+
+fn app_with(prj: Project) -> (App, egui::Context) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    (app, ctx)
+}
+
+fn snapshot(app: &App) -> Project {
+    Project::clone(&app.session.prj)
+}
+
+fn errors(app: &App) -> Vec<String> {
+    app.messages.iter().filter(|m| m.level == crate::style::Level::Error).map(|m| m.text.clone()).collect()
+}
+
+/// Checks that `f` changed the project as one undo step named `command` whose undo and redo are exact.
+fn one_named_step(app: &mut App, command: &str, f: impl FnOnce(&mut App)) {
+    let (before, rev) = (snapshot(app), app.session.history.rev);
+    app.messages.clear();
+    f(app);
+    assert_eq!(errors(app), Vec::<String>::new(), "{command}");
+    let after = snapshot(app);
+    assert_ne!(after, before, "{command} changed nothing");
+    assert_eq!(app.session.history.rev, rev + 1, "{command}: one undo step");
+    assert_eq!(app.session.history.log().entries().last().unwrap().txn.command, command);
+    app.session.undo();
+    assert_eq!(snapshot(app), before, "{command}: undo");
+    app.session.redo();
+    assert_eq!(snapshot(app), after, "{command}: redo");
+}
+
+/// Checks that `f` told an error and changed nothing, not even by a step.
+fn changes_nothing(app: &mut App, what: &str, f: impl FnOnce(&mut App)) {
+    let (before, rev, writes) = (snapshot(app), app.session.history.rev, app.session.prj.writes());
+    app.messages.clear();
+    f(app);
+    assert!(!errors(app).is_empty(), "{what}: no error told");
+    assert!(snapshot(app) == before && app.session.history.rev == rev && app.session.prj.writes() == writes, "{what} changed the project");
+}
+
+/// Checks that `f` neither changed the project nor made a step.
+fn no_step(app: &mut App, what: &str, f: impl FnOnce(&mut App)) {
+    let (before, rev) = (snapshot(app), app.session.history.rev);
+    f(app);
+    assert!(snapshot(app) == before && app.session.history.rev == rev, "{what} made a step");
+}
+
+fn blank_page(prj: &mut Project) -> usize {
+    let at = prj.pages.len();
+    ops::add_page(prj, PageKind::Schematic, at)
+}
+
+#[test]
+fn the_page_commands_are_one_named_step_each() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    app.session.page = 0;
+    one_named_step(&mut app, "add_subpage", |app| app.exec(&ctx, Cmd::NewSubPage));
+    assert_eq!(app.session.page, 1, "the sub-page is shown");
+    let id = app.session.prj.pages[1].id;
+    one_named_step(&mut app, "move_page", |app| app.exec(&ctx, Cmd::MovePageDown));
+    assert_eq!(app.session.prj.pages[app.session.page].id, id, "the page moved is still shown");
+    one_named_step(&mut app, "move_page", |app| app.exec(&ctx, Cmd::MovePageUp));
+    one_named_step(&mut app, "move_page", |app| app.exec(&ctx, Cmd::MovePageDown));
+    one_named_step(&mut app, "sort_pages", |app| app.exec(&ctx, Cmd::SortPages));
+    assert_eq!(app.session.prj.pages[app.session.page].id, id, "the page sorted is still shown");
+    no_step(&mut app, "sorting sorted pages", |app| app.exec(&ctx, Cmd::SortPages));
+    let pages = app.session.prj.pages.len();
+    one_named_step(&mut app, "delete_page", |app| app.delete_page(&ctx, 1));
+    assert_eq!(app.session.prj.pages.len(), pages - 1);
+}
+
+#[test]
+fn a_refused_page_command_changes_nothing() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    // A released page.
+    app.session.prj.legacy_mut().pages[1].locked = true;
+    app.session = crate::session::Session::new(snapshot(&app), None);
+    changes_nothing(&mut app, "deleting a released page", |app| app.delete_page(&ctx, 1));
+    // The last page.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.pages.truncate(1);
+    let (mut app, ctx) = app_with(prj);
+    changes_nothing(&mut app, "deleting the last page", |app| app.delete_page(&ctx, 0));
+}
+
+/// The demo whose pages are changed by `f`, in the reverse order, with the wires of a page of symbols taken away;
+/// that page.
+fn demo_with(f: impl FnOnce(&mut Project)) -> (Project, usize) {
+    let mut prj = openecraft_core::sample::demo_project();
+    f(&mut prj);
+    prj.pages.reverse();
+    let page = prj.pages.iter().position(|pg| !pg.symbols.is_empty() && !pg.wires.is_empty()).unwrap();
+    prj.pages[page].wires.clear();
+    (prj, page)
+}
+
+#[test]
+fn sorting_deleting_and_connecting_address_the_page_by_its_place_as_before() {
+    let projects = [
+        ("repeated ids", demo_with(|prj| prj.pages.iter_mut().for_each(|pg| pg.id = 0))),
+        ("a name used twice", demo_with(|prj| prj.pages[1].name = prj.pages[0].name.clone())),
+        ("a name with a blank", demo_with(|prj| prj.pages[0].name = "3 ".into())),
+    ];
+    for (what, (prj, page)) in projects {
+        let (mut app, ctx) = app_with(prj);
+        app.session.page = page;
+        app.editor.selection = app.session.prj.pages[page].symbols.iter().map(|s| s.id).collect();
+        one_named_step(&mut app, "autoconnect", |app| app.exec(&ctx, Cmd::AutoConnectSelection));
+        app.session.page = 0;
+        one_named_step(&mut app, "sort_pages", |app| app.exec(&ctx, Cmd::SortPages));
+        let pages = app.session.prj.pages.len();
+        one_named_step(&mut app, "delete_page", |app| app.delete_page(&ctx, 1));
+        assert_eq!(app.session.prj.pages.len(), pages - 1, "{what}");
+    }
+}
+
+/// A blank page with two pieces of a wire in a line, two symbols whose ends face each other, and a connection
+/// definition on the wire.
+fn drawing_project() -> (Project, usize) {
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = blank_page(&mut prj);
+    let p = openecraft_core::geom::p;
+    let pg = &mut prj.pages[page];
+    pg.wires.push(Wire { id: 9001, a: p(40.0, 200.0), b: p(80.0, 200.0), ..Default::default() });
+    pg.wires.push(Wire { id: 9002, a: p(80.0, 200.0), b: p(120.0, 200.0), ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: 9003, pos: p(60.0, 200.0), color: "RD".into(), ..Default::default() });
+    prj.fix_next_id();
+    (prj, page)
+}
+
+#[test]
+fn the_drawing_commands_are_one_named_step_each() {
+    let (prj, page) = drawing_project();
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.active_doc = Pane::Page;
+    one_named_step(&mut app, "set_wire_colors", |app| app.exec(&ctx, Cmd::WireColours));
+    one_named_step(&mut app, "apply_connection_definitions", |app| app.exec(&ctx, Cmd::ApplyConnDefs));
+    one_named_step(&mut app, "join_collinear", |app| app.exec(&ctx, Cmd::JoinCollinear));
+    no_step(&mut app, "joining joined wires", |app| app.exec(&ctx, Cmd::JoinCollinear));
+    // A symbol of the demo turned and mirrored.
+    let page = app.session.prj.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([app.session.prj.pages[page].symbols[0].id]);
+    one_named_step(&mut app, "rotate", |app| app.exec(&ctx, Cmd::Rotate));
+    one_named_step(&mut app, "mirror", |app| app.exec(&ctx, Cmd::Mirror));
+    // The symbols of a page of the demo with its wires taken away: connected again.
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    let page = app.session.prj.pages.iter().position(|pg| !pg.symbols.is_empty() && !pg.wires.is_empty()).unwrap();
+    app.session.prj.legacy_mut().pages[page].wires.clear();
+    app.session = crate::session::Session::new(snapshot(&app), None);
+    app.session.page = page;
+    app.editor.selection = app.session.prj.pages[page].symbols.iter().map(|s| s.id).collect();
+    one_named_step(&mut app, "autoconnect", |app| app.exec(&ctx, Cmd::AutoConnectSelection));
+}
+
+#[test]
+fn a_refused_drawing_command_changes_nothing() {
+    let (prj, page) = drawing_project();
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([9001]);
+    // The plugin switched off.
+    app.plugins.set_enabled("potentials", false);
+    assert!(app.plugins.command("set_wire_colors").is_none());
+    changes_nothing(&mut app, "switching the wire colours", |app| app.exec(&ctx, Cmd::WireColours));
+    // A protected symbol refuses the steps written on a copy.
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    let id = prj.pages[page].symbols[0].id;
+    prj.protection.objects.insert(id, openecraft_core::model::protection::Source::Manual);
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([id]);
+    // The session takes the edit of the protected object back and the reason is told.
+    for cmd in [Cmd::Rotate, Cmd::Mirror] {
+        let before = snapshot(&app);
+        app.messages.clear();
+        app.exec(&ctx, cmd);
+        assert_eq!(snapshot(&app), before, "{cmd:?} changed a protected symbol");
+        assert!(!errors(&app).is_empty(), "{cmd:?}: no reason told");
+    }
+}
+
+#[test]
+fn the_model_view_commands_are_one_named_step_each() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let id = prj.layout.enclosures[0].id;
+    let at = prj.pages.len();
+    let page = ops::add_page(&mut prj, PageKind::Model(id), at);
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = page;
+    one_named_step(&mut app, "set_model_view", |app| app.exec(&ctx, Cmd::ModelViewSection));
+    assert!(app.session.prj.pages[page].model.section.is_some());
+    one_named_step(&mut app, "set_model_view", |app| app.exec(&ctx, Cmd::ModelViewExplode));
+    assert!(app.session.prj.pages[page].model.explode > 0.0);
+}
+
+#[test]
+fn the_layout_commands_are_one_named_step_each() {
+    let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
+    // Cut in the panel layout: the item is on the clipboard.
+    app.active_doc = Pane::LayoutView;
+    app.panel_ui.enclosure = 0;
+    let item = app.session.prj.layout.enclosures[0].items.iter().find(|i| i.kind != openecraft_core::panel::ItemKind::Device).unwrap().id;
+    app.panel_ui.selection = std::collections::BTreeSet::from([item]);
+    one_named_step(&mut app, "cut", |app| app.exec(&ctx, Cmd::Cut));
+    assert!(app.panel_ui.clip.is_some() && app.panel_ui.selection.is_empty());
+    no_step(&mut app, "cutting nothing", |app| app.exec(&ctx, Cmd::Cut));
+    // A new room is shown.
+    let rooms = app.session.prj.layout.enclosures.len();
+    one_named_step(&mut app, "add_room", |app| app.exec(&ctx, Cmd::NewRoom));
+    assert_eq!(app.panel_ui.enclosure, rooms);
+    // The covers of a project that has panels with one.
+    // A Striebel & John cabinet with a distribution panel in its field grid.
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(openecraft_core::parts::bundled::load("striebel_john").unwrap().parts.into_iter().find(|p| p.number == "SJ.2CPX052032R9999").unwrap());
+    let (mut app, ctx) = app_with(prj);
+    let run = |app: &mut App, name: &str, args: serde_json::Value| super::super::plugins_ui::run_named(&mut app.session, &app.plugins, name, args).unwrap();
+    run(&mut app, "add_enclosure", serde_json::json!({ "name": "+Z1", "part": "SJ.2CPX052032R9999" }));
+    run(&mut app, "place_accessory", serde_json::json!({ "enclosure": "+Z1", "part": "SJ.2CPX054002R9999", "face": "plate", "x": 250, "y": 0 }));
+    assert_ne!(openecraft_core::panel::fit::covers(&app.session.prj, None), (0, 0));
+    one_named_step(&mut app, "set_covers", |app| app.exec(&ctx, Cmd::LayoutCoversOff));
+    one_named_step(&mut app, "set_covers", |app| app.exec(&ctx, Cmd::LayoutCoversOff));
+    app.plugins.set_enabled("panel", false);
+    assert!(app.plugins.command("set_covers").is_none());
+    changes_nothing(&mut app, "taking the covers off", |app| app.exec(&ctx, Cmd::LayoutCoversOff));
+}
+
+#[test]
+fn every_menu_of_the_layout_space_writes_one_named_step() {
+    use crate::panel_ui::MenuWrite;
+    use openecraft_core::panel::{self, ElectrodeKind, Face, PlaneKind};
+    let mut prj = openecraft_core::sample::demo_project();
+    panel::save_macro(&mut prj, panel::PanelMacro { name: "Mine".into(), ..Default::default() }).unwrap();
+    let b = panel::buildings::add_building(&mut prj, "B1").unwrap();
+    let (mut app, ctx) = app_with(prj);
+    let run = |app: &mut App, write: MenuWrite| app.layout_menu_write(&ctx, Some(write));
+    one_named_step(&mut app, "remove_panel_macro", |app| run(app, MenuWrite::RemoveMacro("Mine".into())));
+    let socket = openecraft_core::parts::Part { number: "TEST.SOCKET".into(), ..Default::default() };
+    one_named_step(&mut app, "place_installation", |app| run(app, MenuWrite::Installation(Box::new(socket.clone()))));
+    assert_eq!(app.panel_ui.tool, crate::panel_ui::Tool::Accessory("TEST.SOCKET".into()), "the tool places it");
+    one_named_step(&mut app, "add_earth_electrode", |app| run(app, MenuWrite::AddElectrode { building: b, kind: ElectrodeKind::Ring }));
+    one_named_step(&mut app, "set_earth_electrode", |app| run(app, MenuWrite::RemoveElectrode { building: b, index: 0 }));
+    one_named_step(&mut app, "set_lightning_protection", |app| run(app, MenuWrite::Lightning { building: b, lightning: Some(panel::Lightning::default()) }));
+    let cabinet = 0;
+    one_named_step(&mut app, "add_mounting_plane", |app| run(app, MenuWrite::AddPlane { enclosure: cabinet, kind: PlaneKind::Partition, base: Face::Left }));
+    let plane = app.session.prj.layout.enclosures[cabinet].planes[0].clone();
+    assert_eq!(app.panel_ui.face, Face::Plane(plane.id, 0), "the new plane is shown");
+    one_named_step(&mut app, "remove_mounting_plane", |app| run(app, MenuWrite::RemovePlane { enclosure: cabinet, id: plane.id, name: plane.name.clone() }));
+    // A rack with a 19-inch part of the catalog.
+    super::super::plugins_ui::run_named(&mut app.session, &app.plugins, "add_rack", serde_json::json!({ "name": "+R1" })).unwrap();
+    let rack = app.session.prj.layout.enclosures.iter().position(panel::is_rack).unwrap();
+    let part = openecraft_core::parts::catalog().iter().find(|p| p.tech_value("Rack units").is_some()).unwrap().number.clone();
+    one_named_step(&mut app, "mount_in_rack", |app| run(app, MenuWrite::MountInRack { rack, number: part.clone(), face: Face::Plate }));
+    // What no longer fits is refused, and the panel stays as it was.
+    let panel_state = |app: &App| (app.panel_ui.enclosure, app.panel_ui.face, app.panel_ui.view, app.panel_ui.tool.clone(), app.panel_ui.selection.clone(), app.panel_ui.status.clone());
+    let shown = panel_state(&app);
+    changes_nothing(&mut app, "an electrode of a building that is gone", |app| run(app, MenuWrite::AddElectrode { building: 9, kind: ElectrodeKind::Ring }));
+    changes_nothing(&mut app, "lightning protection of a building that is gone", |app| run(app, MenuWrite::Lightning { building: 9, lightning: None }));
+    changes_nothing(&mut app, "a part mounted in a cabinet", |app| run(app, MenuWrite::MountInRack { rack: cabinet, number: part.clone(), face: Face::Plate }));
+    changes_nothing(&mut app, "a plane of a cabinet that is gone", |app| run(app, MenuWrite::AddPlane { enclosure: 99, kind: PlaneKind::Plate, base: Face::Plate }));
+    assert_eq!(panel_state(&app), shown, "a refused menu changed the panel");
+    no_step(&mut app, "a menu not clicked", |app| app.layout_menu_write(&ctx, None));
+}

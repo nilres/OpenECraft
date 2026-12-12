@@ -19,6 +19,10 @@ fonctions des appareils et les données de leurs articles. Il n'y a rien à pré
   tournent en marche avant ou arrière, les bobines de distributeurs commutent. Un
   moteur absorbe son courant de démarrage jusqu'à ce qu'il ait atteint sa vitesse.
   Les diodes et les LED ne conduisent que dans un sens.
+- **Appareils de mesure et fonctions génériques** : le courant traverse un appareil de
+  mesure ou une fonction générique par les paires de points de connexion que déclare
+  sa définition de fonction (un compteur d'énergie direct : 1:2 3:4 5:6 N:N') ; les
+  appareils qui le suivent sont ainsi alimentés aussi.
 - **Câbles** : un conducteur d'un câble avec une longueur et une section perd de la
   tension : ce qu'il alimente en reçoit moins que ce qui l'alimente
   ([câbles, moteurs et contacts](#câbles-moteurs-et-contacts)).

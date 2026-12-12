@@ -690,6 +690,39 @@ fn parts_are_placed_as_new_devices() {
     assert_eq!(prj.devices[&tag].parts[0].number, "GEN.LMP-GN-24");
     assert!(run(&mut s, "place_part", json!({ "page": "1", "part": "NO.SUCH-PART", "x": 0, "y": 0 })).is_err());
 }
+
+/// Issue 834: a symbol of the project (here an imported KiCad one) with the connection
+/// points of the part's function is placed with the part; other ones name the cause.
+#[test]
+fn parts_are_placed_with_a_project_symbol_of_their_connection_points() {
+    const LIBRARY: &str = r#"(kicad_symbol_lib (version 20211014) (generator issue_test)
+  (symbol "TEST_CB1" (in_bom yes) (on_board yes)
+    (property "Reference" "Q" (id 0) (at 2.54 0 0) (effects (font (size 1.27 1.27))))
+    (symbol "TEST_CB1_0_1" (rectangle (start -0.635 0.635) (end 0.635 -0.635) (stroke (width 0.1) (type default)) (fill (type none))))
+    (symbol "TEST_CB1_1_1"
+      (pin passive line (at 0 1.27 270) (length 0.635) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 0 -1.27 90) (length 0.635) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
+  (symbol "TEST_3" (in_bom yes) (on_board yes)
+    (symbol "TEST_3_1_1"
+      (pin passive line (at 0 2.54 270) (length 0.635) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 0 0 270) (length 0.635) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 0 -2.54 90) (length 0.635) (name "~" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))))))"#;
+    let mut s = new_session();
+    let keys = run(&mut s, "import_kicad_symbols", json!({ "symbols": LIBRARY, "library": "Test" })).unwrap()["keys"].clone();
+    let key = |name: &str| keys.as_array().unwrap().iter().filter_map(Value::as_str).find(|k| k.ends_with(name)).unwrap().to_string();
+    let (cb, three) = (key("test_cb1"), key("test_3"));
+    let placed = run(&mut s, "place_part", json!({ "page": "1", "part": "GEN.MCB-1P-C6", "variant": cb, "x": 160, "y": 80 })).unwrap();
+    assert_eq!(placed["symbol"], cb.as_str());
+    assert_eq!(placed["part"], "GEN.MCB-1P-C6");
+    let pins: Vec<&str> = placed["pins"].as_array().unwrap().iter().map(|p| p["pin"].as_str().unwrap()).collect();
+    assert_eq!(pins, ["1", "2"]);
+    let tag = placed["tag"].as_str().unwrap();
+    assert_eq!(s.project().unwrap().devices[tag].parts[0].number, "GEN.MCB-1P-C6");
+    let wrong = run(&mut s, "place_part", json!({ "page": "1", "part": "GEN.MCB-1P-C6", "variant": three, "x": 200, "y": 80 })).unwrap_err();
+    assert!(wrong.contains("(1 2 3)") && wrong.contains("(1 2)"), "{wrong}");
+    let unknown = run(&mut s, "place_part", json!({ "page": "1", "part": "GEN.MCB-1P-C6", "variant": "user:nothing", "x": 240, "y": 80 })).unwrap_err();
+    assert!(unknown.contains("user:nothing") && !unknown.contains("no function with a symbol"), "{unknown}");
+}
 #[test]
 fn insert_macro_installs_portable_custom_symbols() {
     let mut session = new_session();

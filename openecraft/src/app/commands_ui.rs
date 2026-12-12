@@ -7,6 +7,28 @@ use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
 pub(crate) use openecraft_panes::app::commands_ui::*;
+use super::plugins_ui::run_named;
+use serde_json::json;
+
+/// Changes the open project by `f` as one undo step named `command` ([`edit_copy`]) and gives what `f` gave. When `f`
+/// fails nothing changes and no step is made.
+fn step<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let mut out = None;
+    edit_copy(session, command, |prj| {
+        out = Some(f(prj)?);
+        Ok(())
+    })?;
+    Ok(out.expect("the change ran"))
+}
+
+/// Runs the command `name` of a plugin with `args` as one undo step; refused, saying why, when its plugin is switched
+/// off. When it fails nothing changes.
+fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+    if plugins.command(name).is_none() {
+        return Err(tr("The plugin of this command is switched off").to_string());
+    }
+    run_named(session, plugins, name, args)
+}
 
 impl App {
     /// Whether a command can run now.
@@ -393,7 +415,7 @@ impl App {
             Cmd::PostponeUpdate => self.postpone_update(ctx),
             Cmd::Quit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             // ------------------------------------------------------------ home
-            Cmd::Cut if self.active_doc == Pane::LayoutView => self.panel_ui.cut_selection(ctx, self.session.prj.legacy_mut()),
+            Cmd::Cut if self.active_doc == Pane::LayoutView => self.cut_in_layout(ctx),
             Cmd::Copy if self.active_doc == Pane::LayoutView => self.panel_ui.copy_selection(ctx, &self.session.prj),
             Cmd::Paste if self.active_doc == Pane::LayoutView => self.panel_ui.paste(),
             Cmd::Cut | Cmd::Copy => {
@@ -420,10 +442,10 @@ impl App {
             Cmd::MoveBy => self.arrange_ui.show_move = true,
             Cmd::AlignCoreLabels => self.start_core_label_alignment(),
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
-            Cmd::NewSubPage => {
-                let at = ops::add_subpage(self.session.prj.legacy_mut(), page);
-                self.goto_page(at, 0);
-            }
+            Cmd::NewSubPage => match step(&mut self.session, "add_subpage", |prj| Ok(ops::add_subpage(prj, page))) {
+                Ok(at) => self.goto_page(at, 0),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Cmd::NewDocumentPage => {
                 self.pages_ui.replace_document = None;
                 self.io.open(ctx, Purpose::Document);
@@ -433,15 +455,24 @@ impl App {
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
-                if openecraft_core::page_tree::sort_pages(self.session.prj.legacy_mut()) {
-                    self.session.page = self.session.prj.pages.iter().position(|p| p.id == id).unwrap_or(0);
-                    self.notify(ctx, tr("Pages sorted by designation"));
-                } else {
-                    self.notify(ctx, tr("The pages are already in the order of their designation"));
+                // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
+                // ids repeat, which the command cannot address.
+                match step(&mut self.session, "sort_pages", |prj| Ok(openecraft_core::page_tree::sort_pages(prj))) {
+                    Ok(true) => {
+                        self.session.page = self.session.prj.pages.iter().position(|p| p.id == id).unwrap_or(0);
+                        self.notify(ctx, tr("Pages sorted by designation"));
+                    }
+                    Ok(false) => self.notify(ctx, tr("The pages are already in the order of their designation")),
+                    Err(e) => self.notify_error(ctx, e),
                 }
             }
-            Cmd::MovePageUp => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page - 1),
-            Cmd::MovePageDown => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page + 1),
+            Cmd::MovePageUp | Cmd::MovePageDown => {
+                let to = if cmd == Cmd::MovePageUp { page - 1 } else { page + 1 };
+                match step(&mut self.session, "move_page", |prj| Ok(ops::move_page(prj, page, to))) {
+                    Ok(at) => self.session.page = at,
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
             // A page with contents is deleted after the confirmation (`delete_page_window`).
             Cmd::DeletePage => match self.session.page_items(page) {
                 0 => self.delete_page(ctx, page),
@@ -462,7 +493,12 @@ impl App {
                     self.editor.symbol_proto.turn();
                 } else {
                     let items = self.editor.items(&self.session.prj, page);
-                    routing::rotate(self.session.prj.legacy_mut(), page, &items);
+                    if let Err(e) = step(&mut self.session, "rotate", |prj| {
+                        routing::rotate(prj, page, &items);
+                        Ok(())
+                    }) {
+                        self.notify_error(ctx, e);
+                    }
                 }
             }
             Cmd::Mirror => {
@@ -470,7 +506,12 @@ impl App {
                     self.editor.place_mirror = !self.editor.place_mirror;
                 } else {
                     let items = self.editor.items(&self.session.prj, page);
-                    routing::mirror(self.session.prj.legacy_mut(), page, &items);
+                    if let Err(e) = step(&mut self.session, "mirror", |prj| {
+                        routing::mirror(prj, page, &items);
+                        Ok(())
+                    }) {
+                        self.notify_error(ctx, e);
+                    }
                 }
             }
             Cmd::Find => {
@@ -540,19 +581,28 @@ impl App {
                 self.editor.cancel();
             }
             Cmd::AutoConnectSelection => {
-                let n = routing::apply_autoconnect(self.session.prj.legacy_mut(), page, &self.editor.selection);
-                self.notify(ctx, super::counted(n, tr("1 connection drawn automatically"), tr_fmt!("{} connections drawn automatically", n)));
+                let ids = self.editor.selection.clone();
+                match step(&mut self.session, "autoconnect", |prj| Ok(routing::apply_autoconnect(prj, page, &ids))) {
+                    Ok(n) => {
+                        self.notify(ctx, super::counted(n, tr("1 connection drawn automatically"), tr_fmt!("{} connections drawn automatically", n)));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Cmd::JoinCollinear => {
                 let symbols = self.session.prj.symbol_table();
-                let n = routing::merge_collinear(&symbols, &mut self.session.prj.legacy_mut().pages[page]);
-                self.editor.selection.clear();
-                self.notify(ctx, tr_fmt!("{} wire pieces joined", n));
+                match step(&mut self.session, "join_collinear", |prj| Ok(routing::merge_collinear(&symbols, &mut prj.pages[page]))) {
+                    Ok(n) => {
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("{} wire pieces joined", n));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
-            Cmd::ApplyConnDefs => {
-                let n = conndef::apply_all(self.session.prj.legacy_mut());
-                self.notify(ctx, tr_fmt!("{} wires changed", n));
-            }
+            Cmd::ApplyConnDefs => match step(&mut self.session, "apply_connection_definitions", |prj| Ok(conndef::apply_all(prj))) {
+                Ok(n) => self.notify(ctx, tr_fmt!("{} wires changed", n)),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Cmd::Properties => self.open_properties(ctx),
             Cmd::EditFormat => self.open_format_any(),
             Cmd::RenameCable => {
@@ -614,7 +664,12 @@ impl App {
             Cmd::ConnectionPoints => self.editor.show_pins = !self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks = !self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes = !self.editor.show_macro_boxes,
-            Cmd::WireColours => self.session.prj.legacy_mut().wire_colors = !self.session.prj.wire_colors,
+            Cmd::WireColours => {
+                let args = json!({ "enabled": !self.session.prj.wire_colors });
+                if let Err(e) = command_step(&mut self.session, &self.plugins, "set_wire_colors", args) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::HighlightDevice => self.shell.highlight_device = !self.shell.highlight_device,
             Cmd::WorkspaceSchematic => self.set_workspace(Workspace::Schematic),
             Cmd::WorkspacePanel => self.set_workspace(Workspace::Panel),
@@ -691,7 +746,11 @@ impl App {
             Cmd::LayoutRoomEntry => self.panel_ui.choose_tool(crate::panel_ui::Tool::Opening(openecraft_core::panel::Opening::Entry)),
             Cmd::NewRoom => {
                 self.set_workspace(Workspace::Panel);
-                self.panel_ui.new_room(self.session.prj.legacy_mut());
+                let panel_ui = &self.panel_ui;
+                match step(&mut self.session, "add_room", |prj| panel_ui.add_new_room(prj)) {
+                    Ok(ri) => self.panel_ui.room_added(&self.session.prj, ri),
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Cmd::LayoutSelect => self.panel_ui.choose_tool(crate::panel_ui::Tool::Select),
             Cmd::LayoutRail => self.panel_ui.choose_tool(crate::panel_ui::Tool::Rail),
@@ -715,8 +774,13 @@ impl App {
             Cmd::LayoutCoversOff => {
                 // All off while one is fitted, otherwise all fitted again.
                 let (on, _) = openecraft_core::panel::fit::covers(&self.session.prj, None);
-                let n = openecraft_core::panel::fit::set_covers(self.session.prj.legacy_mut(), None, on == 0);
-                self.notify(ctx, if on == 0 { tr_fmt!("{} plastic covers fitted", n) } else { tr_fmt!("{} plastic covers taken off", n) });
+                match command_step(&mut self.session, &self.plugins, "set_covers", json!({ "cover": on == 0 })) {
+                    Ok(answer) => {
+                        let n = answer["changed"].as_u64().unwrap_or_default();
+                        self.notify(ctx, if on == 0 { tr_fmt!("{} plastic covers fitted", n) } else { tr_fmt!("{} plastic covers taken off", n) });
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Cmd::LayoutFit => self.panel_ui.fit(),
             Cmd::LayoutReports => {
@@ -741,13 +805,19 @@ impl App {
                 });
                 match enc {
                     Some(e) => {
-                        let view = &mut self.session.prj.legacy_mut().pages[page].model;
-                        if cmd == Cmd::ModelViewSection {
-                            // Cut through the middle and look at the inside from the right.
-                            view.section = if view.section.is_some() { None } else { Some(SectionPlane::through_middle(Axis3::X, &e)) };
-                        } else {
-                            view.explode = if view.explode == 0.0 { 0.5 } else { 0.0 };
-                            view.explode_axis = Axis3::Z;
+                        let changed = step(&mut self.session, "set_model_view", |prj| {
+                            let view = &mut prj.pages[page].model;
+                            if cmd == Cmd::ModelViewSection {
+                                // Cut through the middle and look at the inside from the right.
+                                view.section = if view.section.is_some() { None } else { Some(SectionPlane::through_middle(Axis3::X, &e)) };
+                            } else {
+                                view.explode = if view.explode == 0.0 { 0.5 } else { 0.0 };
+                                view.explode_axis = Axis3::Z;
+                            }
+                            Ok(())
+                        });
+                        if let Err(e) = changed {
+                            self.notify_error(ctx, e);
                         }
                     }
                     None => self.notify(ctx, tr("Open a model view page first")),
@@ -813,14 +883,34 @@ impl App {
         ids
     }
 
-    /// Deletes page `page` (undo brings it back).
+    /// Deletes page `page` as the step `delete_page`, the page addressed by its place (undo brings it back).
     pub(super) fn delete_page(&mut self, ctx: &egui::Context, page: usize) {
-        match ops::delete_page(self.session.prj.legacy_mut(), page) {
+        match step(&mut self.session, "delete_page", |prj| ops::delete_page(prj, page).map_err(|e| tr(e).to_string())) {
             Ok(_) => {
-                self.session.page = page.min(self.session.prj.pages.len() - 1);
+                self.session.page = page.min(self.session.prj.pages.len().saturating_sub(1));
                 self.editor.selection.clear();
             }
-            Err(e) => self.notify_error(ctx, tr(e)),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// What a click in a menu of the layout space changes, written as one undo step named after its command.
+    pub(super) fn layout_menu_write(&mut self, ctx: &egui::Context, write: Option<crate::panel_ui::MenuWrite>) {
+        let Some(write) = write else { return };
+        let db = &self.parts_db;
+        match step(&mut self.session, write.command(), |prj| write.write(prj, db)) {
+            Ok(added) => self.panel_ui.menu_written(&self.session.prj, write, added),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Cuts the items selected in the panel layout as one undo step; copied as by Copy.
+    fn cut_in_layout(&mut self, ctx: &egui::Context) {
+        let panel_ui = &self.panel_ui;
+        match step(&mut self.session, "cut", |prj| Ok(panel_ui.cut_items(prj))) {
+            Ok(Some(cut)) => self.panel_ui.cut_done(ctx, cut),
+            Ok(None) => {}
+            Err(e) => self.notify_error(ctx, e),
         }
     }
 
@@ -1075,17 +1165,30 @@ impl App {
                 }
             }
             Cmd::LayoutAccessory => self.panel_ui.accessory_menu(ui, &self.session.prj, &self.parts_db),
-            Cmd::Layout3dMacro => self.panel_ui.macro_menu(ui, self.session.prj.legacy_mut()),
+            Cmd::Layout3dMacro => {
+                let write = self.panel_ui.macro_menu(ui, &self.session.prj);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutWallPart => self.panel_ui.wall_part_menu(ui, &self.session.prj, &self.parts_db),
-            Cmd::LayoutInstallation => self.panel_ui.installation_menu(ui, self.session.prj.legacy_mut(), &self.parts_db),
+            Cmd::LayoutInstallation => {
+                let write = self.panel_ui.installation_menu(ui, &self.session.prj, &self.parts_db);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutEarthing => {
                 self.set_workspace(Workspace::Panel);
-                self.panel_ui.earthing_menu(ui, self.session.prj.legacy_mut());
+                let write = self.panel_ui.earthing_menu(ui, &self.session.prj);
+                self.layout_menu_write(&ctx, write);
             }
-            Cmd::LayoutRackPart => self.panel_ui.rack_part_menu(ui, self.session.prj.legacy_mut(), &self.parts_db),
+            Cmd::LayoutRackPart => {
+                let write = self.panel_ui.rack_part_menu(ui, &self.session.prj, &self.parts_db);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutFloorPart => self.panel_ui.floor_part_menu(ui, &self.session.prj, &self.parts_db),
             Cmd::LayoutWalls => self.panel_ui.walls_menu(ui, &self.session.prj),
-            Cmd::LayoutPlanes => self.panel_ui.planes_menu(ui, self.session.prj.legacy_mut()),
+            Cmd::LayoutPlanes => {
+                let write = self.panel_ui.planes_menu(ui, &self.session.prj);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutNcData => {
                 let ei = self.panel_ui.enclosure;
                 let face = self.panel_ui.face;

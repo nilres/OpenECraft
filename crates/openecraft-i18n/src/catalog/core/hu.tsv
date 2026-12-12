@@ -29,6 +29,7 @@ A let line is a variable, not an element	Egy let sor változó, nem elem
 A letter code has the letters A to Z only: {}	A betűkód csak A és Z közötti betűkből állhat: {}
 A name expected at the end of the program	A program végén név várható
 A name expected instead of {}	{} helyett név várható
+A pair the current passes through joins connection point {} to itself	Egy pár, amelyen át az áram folyik, a(z) {} csatlakozási pontot önmagával köti össze
 A pipe run turns at right angles	A csővezeték-nyomvonal derékszögben fordul
 A plot boundary has at least three corners	Egy telekhatárnak legalább három sarka van
 A port cannot be connected to itself	Egy port nem köthető össze önmagával
@@ -137,6 +138,7 @@ Baying kit	Sorolókészlet
 Beacon, rotating	Forgófényes jelzőlámpa
 Belongs to	Hozzátartozik
 Bends	Hajlítások
+Between section and page number: nothing or one character that is no letter, digit, blank or /	A szakasz és az oldalszám között: semmi, vagy egy karakter, amely nem betű, számjegy, szóköz és nem /
 Bimetal switch NC	Bimetál kapcsoló, nyitóérintkező
 Bimetal switch NO	Bimetál kapcsoló, záróérintkező
 Black box	Fekete doboz
@@ -309,6 +311,7 @@ Connection definition point on page {} is not on a wire	A(z) {}. oldalon lévő 
 Connection definitions	Összeköttetés-definíciók
 Connection list	Összeköttetéslista
 Connection point descriptions	Csatlakozási pontok leírásai
+Connection point {} is in more than one pair the current passes through	A(z) {} csatlakozási pont egynél több olyan párban szerepel, amelyen át az áram folyik
 Connection point {} is not on the {} mm grid.	A(z) {} csatlakozási pont nincs a(z) {} mm-es rácson.
 Connection point {} lies on another one.	A(z) {} csatlakozási pont egy másikon fekszik.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	A(z) {}. lapon lévő kapcsolati szimbólum hurokban vezetékezi a kapcsolatát: a kapcsolat szimbólumai több vezetéket adnak neki, mint amennyire a készülékeinek szüksége van
@@ -576,6 +579,11 @@ End sleeve	Kábelvéghüvely
 End treatment	Végkezelés
 Energy	Energia
 Energy limitation class	Energiakorlátozási osztály
+Energy meter	Fogyasztásmérő
+Energy meter (single-line)	Fogyasztásmérő (egyvonalas)
+Energy meter 3-phase	Fogyasztásmérő, háromfázisú
+Energy meter 3-phase, transformer-operated	Fogyasztásmérő, háromfázisú, áramváltós
+Energy meter, transformer-operated	Fogyasztásmérő, áramváltós
 Engineered	Megtervezve
 Engineering unit	Fizikai egység
 Entire project	Teljes projekt
@@ -1036,7 +1044,7 @@ Megawatt	Megawatt
 Megawatt-hour	Megawattóra
 Message levels	Üzenetszintek
 Metal cable carrier	Fém kábeltartó
-Meter	Fogyasztásmérő
+Meter	Mérő
 Meters, current transformers and drives in the main circuit	Mérőműszerek, áramváltók és hajtások a főáramkörben
 Metre	Méter
 Metric horsepower	Lóerő (metrikus)
@@ -1989,6 +1997,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	A(z) {} oldal helye: {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	A kézzel rajzolt oldalak a készülékeikkel; kimutatásoldalak, furatképek és modellnézetek nélkül
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
+The pairs the current passes through name connection point {}, which the definition does not have	Az áram által átjárt párok a(z) {} csatlakozási pontot nevezik meg, amely a definícióban nincs
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The part {} belongs in {}	A(z) {} alkatrész helye: {}
 The plot boundary crosses itself	A telekhatár önmagát metszi
@@ -2124,6 +2133,7 @@ Twin ferrule {} mm² {}	Iker érvéghüvely {} mm² {}
 Twin ferrules	Iker érvéghüvelyek
 Two connection points are named {}.	Két csatlakozási pont neve {}.
 Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapcsolati szimbólum ugyanazon a ponton fekszik
+Two pages would get the same name	Két oldal ugyanazt a nevet kapná
 Two-way switch (installation)	Váltókapcsoló (installációs)
 Type designation (%)	Típusjelölés (%)
 Type numbers	Típusszámok
@@ -2145,7 +2155,6 @@ Unknown function {} in the formula	Ismeretlen függvény a képletben: {}
 Unknown job {}	Ismeretlen megbízás: {}
 Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
-Unknown macro box	Ismeretlen makródoboz
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
 Unknown revision	Ismeretlen revízió
@@ -2246,6 +2255,7 @@ Within a suite, wall mounted, roof covered	Sor belsejében, falra szerelt, tető
 Word document	Word-dokumentum
 Working line	Munkavezeték
 Workstation	Munkaállomás
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Az áram által átjárt csatlakozási pontok minden párját 1:2 alakban írja, a párokat szóközzel elválasztva
 Wrong number of values for {}	Hibás az értékek száma ennél: {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Gyártási év
@@ -2254,6 +2264,7 @@ Zener diode	Zener-dióda
 above	fent
 accepted	elfogadva
 added	hozzáadva
+auto: {} (cable {})	auto: {} ({} kábel)
 auto: {} (potential {})	auto: {} ({} potenciál)
 auto: {} (project default)	auto: {} (projekt alapértelmezése)
 back-up {}	tartalékvédelem: {}
@@ -2592,6 +2603,7 @@ yellow	sárga
 {}: the lightning protection has no earth electrode	{}: a villámvédelemnek nincs földelője
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: the module {} of PV array {} has no electrical data	{0}: a(z) {2} PV-mező {1} moduljának nincsenek elektromos adatai
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: az áram által átjárt párok nem illenek a funkciódefiníció csatlakozási pontjaihoz, a számítások ott megállnak
 {}: the station has no port {}	{}: az állomásnak nincs {} portja
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: a(z) {} PV-mező stringjei {} modult kötnek be, a mezőnek {} van
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: a(z) {} ({} x {} mm) nagyobb a(z) {} munkaterületénél

@@ -2375,7 +2375,7 @@ fn cut_items_leave_the_layout_and_devices_go_back_to_place() {
 fn the_installation_menu_keeps_its_size_on_every_tab() {
     // Opened from a button like the ribbon's menus (a justified menu popup), frame after
     // frame while the pointer moves over it: it does not grow with what it shows.
-    let (mut prj, _) = house();
+    let (prj, _) = house();
     let mut ui = PanelUi { in_room: true, ..Default::default() };
     let screen = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(1600.0, 1000.0));
     for tab in 0..INSTALLATION.len() {
@@ -2388,7 +2388,7 @@ fn the_installation_menu_keeps_its_size_on_every_tab() {
             let mut size = egui::Vec2::ZERO;
             ctx.run_ui(input, |ui_| {
                 let button = ui_.button("menu");
-                let shown = egui::Popup::menu(&button).open(true).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|menu| ui.installation_menu(menu, &mut prj, &PartsDb::default()));
+                let shown = egui::Popup::menu(&button).open(true).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|menu| ui.installation_menu(menu, &prj, &PartsDb::default()));
                 size = shown.map_or(egui::Vec2::ZERO, |r| r.response.rect.size());
             })
             .textures_delta
