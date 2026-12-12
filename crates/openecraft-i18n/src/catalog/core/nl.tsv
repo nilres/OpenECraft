@@ -1282,6 +1282,7 @@ Not a valid KiCad file (line {})	Geen geldig KiCad-bestand (regel {})
 Not a valid project file: {}	Geen geldig projectbestand: {}
 Not a valid property library: {}	Geen geldige eigenschappenbibliotheek: {}
 Not a voltage in V: {}	Geen spanning in V: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Geen draadkleurcode: {} (één tot zes letters, bijv. LBU)
 Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
@@ -2582,6 +2583,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
 {} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} is een instelling van deze computer: stel deze in bij Instellingen › Bij het starten of met set_setting_level
 {} is above the last step	{} ligt boven de laatste trede

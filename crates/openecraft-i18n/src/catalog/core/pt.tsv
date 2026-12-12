@@ -1281,6 +1281,7 @@ Not a valid JSON file: {}	Não é um arquivo JSON válido: {}
 Not a valid KiCad file (line {})	Não é um arquivo válido do KiCad (linha {})
 Not a valid project file: {}	Não é um arquivo de projeto válido: {}
 Not a valid property library: {}	Não é uma biblioteca de propriedades válida: {}
+Not a wire colour code: {} (one to six letters, e.g. LBU)	Não é um código de cor de fio: {} (uma a seis letras, ex.: LBU)
 Not actuated	Não acionado
 Not an Excel workbook (.xlsx)	Não é uma pasta de trabalho do Excel (.xlsx)
 Not connected	Não conectado
@@ -2581,6 +2582,7 @@ yellow	amarelo
 {} is a built-in property	{} é uma propriedade integrada
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
+{} is a colour code of IEC 60757	{} é um código de cor da IEC 60757
 {} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} é uma configuração deste computador: defina-a em Configurações › Ao iniciar ou com set_setting_level
 {} is above the last step	{} está acima do último degrau

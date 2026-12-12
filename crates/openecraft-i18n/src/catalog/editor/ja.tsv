@@ -319,6 +319,7 @@ Bend radius in drag chains	ケーブルキャリア内の曲げ半径
 Bend radius tubes	チューブの曲げ半径
 Bend radius wires	電線の曲げ半径
 Bends without an emergency luminaire within {} m: {}	{} m 以内に非常用照明器具のない曲がり角: {}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757 のコードに加えて、例: LBU 水色、DBU ダークブルー。電線色を指定できる箇所すべてで使えます。
 Between section and page number	セクションとページ番号の間
 Blinds	ブラインド
 Blinds as set	設定どおりのブラインド
@@ -518,6 +519,7 @@ Collaboration	共同作業
 Collect texts from the project	プロジェクトからテキストを収集
 Collision classes	干渉クラス
 Colour / cross-section	色 / 断面積
+Colour codes of the project	プロジェクトの色コード
 Colour of the items without their own	独自の色を持たないアイテムの色
 Colour the cable ducts by their fill level	配線ダクトを充填率で色分け
 Colours	色
@@ -1584,6 +1586,7 @@ New block	新しいブロック
 New cable	新しいケーブル
 New change request	新しい変更依頼
 New chat	新しいチャット
+New colour code	新しい色コード
 New cover sheet	新しい表紙
 New devices get the letters of the scheme; the check compares the tags with it	新しいデバイスはスキームの英字を取得し、チェックはタグをスキームと比較します
 New document page…	新しいドキュメントページ…
@@ -3260,6 +3263,7 @@ e.g. CAB1, FIELD	例: CAB1、FIELD
 e.g. EFS	例: EFS
 e.g. HALL1, PLANT2	例: HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
+e.g. LBU	例: LBU
 e.g. Motors / Star-delta	例: モーター / スターデルタ
 e.g. NAME=Pump; POWER={POWER}	例: NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例: PRD、UTIL
@@ -3271,6 +3275,7 @@ e.g. corp:Engineering	例: corp:Engineering
 e.g. customer, ERP, PLM	例: 顧客、ERP、PLM
 e.g. cutout too small, part missing	例: 切り欠きが小さすぎる、部品が不足している
 e.g. de, fr, it	例: de、fr、it
+e.g. light blue	例: 水色
 e.g. round(POWER_KW * 2, 1)	例: round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	例: 電線が短すぎる、端子がない
 empty	空
@@ -3326,6 +3331,7 @@ the device before it	前の機器
 the project data (page list, devices, settings)	プロジェクトデータ (ページリスト、デバイス、設定)
 then	結果
 unsaved	未保存
+used {} times	{} 回使用
 value set…	値セット…
 vertical	垂直
 with bus cables	バスケーブル付き

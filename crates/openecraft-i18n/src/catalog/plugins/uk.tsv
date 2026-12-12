@@ -157,6 +157,9 @@ Code of a page aspect: name of the classification, e.g. IEC 61355-1 (DCC)	Код
 Code of a page aspect: put it before this code (the order of the codes is the order of the pages); default: at the end	Код аспекту сторінки: поставити перед цим кодом (порядок кодів задає порядок сторінок); за замовчуванням: у кінець
 Collision class: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, an own class or * for any	Клас колізій: power, drive, control, signal, terminal, rail, duct, busbar, cutout, accessory, власний клас або * для будь-якого
 Colour as #RRGGBB	Колір у вигляді #RRGGBB
+Colour code	Код кольору
+Colour code, one to six letters, e.g. LBU	Код кольору, від однієї до шести літер, напр. LBU
+Colour it is drawn in, #RRGGBB (needed for a new code)	Колір відображення, #RRGGBB (потрібен для нового коду)
 Column and row strips	Смуги стовпців і рядків
 Column mapping {field code: column name}	Зіставлення стовпців {код поля: назва стовпця}
 Column name, e.g. Description	Назва стовпця, напр. Description
@@ -206,6 +209,7 @@ Creates or changes a plot frame of the project (built-in frames are copied under
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Створює або змінює визначення потенціалу; його проводи беруть колір і переріз, якщо їх не задано на проводі
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Створює або змінює сценарій симуляції: кроки, які приводять пристрої в дію, вичікують час і задають, що очікується; перевірка проєкту відтворює сценарії та повідомляє про те, що не відповідає очікуванням
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Створює або змінює основний напис проєкту (вбудовані копіюються під новою назвою)
+Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Створює або змінює код кольору проводу проєкту окрім кодів IEC 60757, напр. LBU блакитний; приймається скрізь, де вказується колір проводу
 Creates or changes a work area: only the pages and devices of its structure are shown	Створює або змінює робочу область: показуються лише сторінки й пристрої її структури
 Cross reference placed by hand: X offset from the insertion point in mm	Перехресне посилання розміщено вручну: зміщення по X від точки вставки в мм
 Cross reference placed by hand: Y offset from the insertion point in mm	Перехресне посилання розміщено вручну: зміщення по Y від точки вставки в мм
@@ -253,6 +257,7 @@ Deletes a potential definition	Видаляє визначення потенц�
 Deletes a region; the devices in it take the structure of the place around	Видаляє область; пристрої в ній отримують структуру оточення
 Deletes a simulation scenario	Видаляє сценарій симуляції
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Видаляє основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, отримують типовий
+Deletes a wire colour code of the project that no wire or potential uses	Видаляє код кольору проводу проєкту, який не використовує жоден провід чи потенціал
 Deletes a work area	Видаляє робочу область
 Deletes symbols, wires, texts and shapes	Видаляє символи, проводи, тексти та фігури
 Depth in mm	Глибина в мм
@@ -725,6 +730,7 @@ Name of the work area	Назва робочої області
 Name or id; the tag for places	Назва або ідентифікатор; для розміщень – позначення
 Name placed by hand: X offset from the insertion point in mm	Ім'я розміщено вручну: зміщення по X від точки вставки в мм
 Name placed by hand: Y offset from the insertion point in mm	Ім'я розміщено вручну: зміщення по Y від точки вставки в мм
+Name, e.g. light blue	Назва, напр. блакитний
 Name, e.g. the location +M1	Назва, напр. розташування +M1
 Name, parameters, formulas and page conditions of a project template	Назва, параметри, формули та умови сторінок шаблону проєкту
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ім'я: поворот у градусах проти годинникової стрілки (90 читається знизу вгору); без зсувів 90 або 270 біля вертикальної точки розміщує текст уздовж провідника, інший кут повертає його навколо якоря
@@ -775,6 +781,7 @@ No text with id {}	Немає тексту з ідентифікатором {}
 No three wires meet at {} / {} mm: give the direction of the stem	У точці {} / {} мм не сходяться три проводи: вкажіть напрямок ніжки
 No transformer: set {} first	Немає трансформатора: спочатку задайте {}
 No wire at {} / {} mm	У точці {} / {} мм немає проводу
+No wire colour code {} in the project	У проєкті немає коду кольору проводу {}
 No work area named {}	Немає робочої області з назвою {}
 No {} {} is pinned	{} {} не закріплено
 Node name or id	Назва або ідентифікатор вузла
@@ -1301,8 +1308,8 @@ The plot frame {} is used by the pages {}: after this change no standard of the 
 The plot has no year of weather (set_weather)	Ділянка не має року погоди (set_weather)
 The plugin program did not answer within {} s and was stopped	Програма плагіна не відповіла за {} с і була зупинена
 The plugin program failed: {}	Помилка програми плагіна: {}
-The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки його осьової лінії на плані приміщення (x, z у mm), від початку до виходу; без: від середини приміщення до його дверей
+The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The program as Structured Text	Програма у вигляді структурованого тексту
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
@@ -1422,6 +1429,7 @@ Unknown value for per: {} (connection or wire)	Невідоме значення
 Unknown vertical anchor: {}	Невідома вертикальна прив’язка: {}
 Unknown way of opening: {}	Невідомий спосіб відчинення: {}
 Unknown wire colour {} (IEC 60757: {})	Невідомий колір проводу {} (IEC 60757: {})
+Unknown wire colour {} (IEC 60757: {}; project: {})	Невідомий колір проводу {} (IEC 60757: {}; проєкт: {})
 Unknown wire end: {} (from or to)	Невідомий кінець проводу: {} (from або to)
 Use of the room: a key of list_lighting_uses (office, corridor, living, …); empty: none	Призначення приміщення: ключ list_lighting_uses (office, corridor, living, …); порожнє: немає
 Use this scheme for the marking export	Використовувати цю схему для експорту маркування

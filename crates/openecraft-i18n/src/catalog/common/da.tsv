@@ -893,6 +893,7 @@ Width and height must be greater than 0	Bredde og højde skal være større end 
 Width in mm	Bredde i mm
 Window	Vindue
 Wire	Ledning
+Wire colour code {} is used {} times (wires, potentials, wire default)	Ledningsfarvekoden {} bruges {} gange (ledninger, potentialer, standard)
 Wire colours	Ledningsfarver
 Wire number	Ledningsnummer
 Wire numbering	Ledningsnummerering

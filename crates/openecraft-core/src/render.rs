@@ -888,6 +888,7 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
     } else {
         Default::default()
     };
+    let palette = crate::potentials::Palette::of(prj);
     let style = &prj.wire_settings;
     let jumps = jumps::jumps(page, dots, style.jump, style.jump_wire);
     let branches = branches(prj, page);
@@ -900,7 +901,7 @@ fn draw_sheet_wires(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page,
         } else {
             opts.wire_inks.get(&w.id).copied().unwrap_or(Ink::Wire)
         };
-        let parts = colors.get(&w.id).map(|c| crate::potentials::color_parts(c)).unwrap_or_default();
+        let parts = colors.get(&w.id).map(|c| palette.parts(c)).unwrap_or_default();
         let solid = parts.first().filter(|_| ink == Ink::Wire).map_or(ink, |c| Ink::Color(*c));
         let mut strokes = split_at_branches(jumps::strokes(w, jumps.get(&w.id).map_or(&[][..], |v| v), style.jump), &branches);
         for s in &mut strokes {

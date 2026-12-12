@@ -888,6 +888,7 @@ Width and height must be greater than 0	너비와 높이는 0보다 커야 합�
 Width in mm	너비(mm)
 Window	창문
 Wire	전선
+Wire colour code {} is used {} times (wires, potentials, wire default)	전선 색상 코드 {}이(가) {}번 사용됨 (전선, 전위, 기본값)
 Wire colours	전선 색상
 Wire number	전선 번호
 Wire numbering	전선 번호 지정

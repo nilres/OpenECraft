@@ -319,6 +319,7 @@ Bend radius in drag chains	拖链中的弯曲半径
 Bend radius tubes	管子弯曲半径
 Bend radius wires	导线弯曲半径
 Bends without an emergency luminaire within {} m: {}	{} m 内没有应急灯具的转弯处：{}
+Beside those of IEC 60757, e.g. LBU light blue and DBU dark blue; accepted wherever a wire colour is.	IEC 60757 代码之外的代码，例如 LBU 浅蓝色和 DBU 深蓝色；凡可填写导线颜色之处均可使用。
 Between section and page number	分节与页码之间
 Blinds	遮阳帘
 Blinds as set	遮阳帘按设定
@@ -518,6 +519,7 @@ Collaboration	协作
 Collect texts from the project	从项目中收集文本
 Collision classes	碰撞类别
 Colour / cross-section	颜色 / 截面积
+Colour codes of the project	项目的颜色代码
 Colour of the items without their own	没有自身颜色的元素的颜色
 Colour the cable ducts by their fill level	按填充率为线槽着色
 Colours	颜色
@@ -1585,6 +1587,7 @@ New block	新建块
 New cable	新建电缆
 New change request	新建变更请求
 New chat	新对话
+New colour code	新建颜色代码
 New cover sheet	新建封面
 New devices get the letters of the scheme; the check compares the tags with it	新设备采用方案的字母；检查将标识符与方案比较
 New document page…	新建文档页…
@@ -3259,6 +3262,7 @@ e.g. CAB1, FIELD	例如 CAB1、FIELD
 e.g. EFS	例如 EFS
 e.g. HALL1, PLANT2	例如 HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例如 IEC 61355-1 (DCC)
+e.g. LBU	例如 LBU
 e.g. Motors / Star-delta	例如 电机 / 星三角
 e.g. NAME=Pump; POWER={POWER}	例如 NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例如 PRD、UTIL
@@ -3270,6 +3274,7 @@ e.g. corp:Engineering	例如 corp:Engineering
 e.g. customer, ERP, PLM	例如客户、ERP、PLM
 e.g. cutout too small, part missing	例如开孔太小、缺少部件
 e.g. de, fr, it	例如 de、fr、it
+e.g. light blue	例如 浅蓝色
 e.g. round(POWER_KW * 2, 1)	例如 round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	例如导线太短、缺少端子
 empty	空
@@ -3325,6 +3330,7 @@ the device before it	前一个设备
 the project data (page list, devices, settings)	项目数据（页列表、设备、设置）
 then	则
 unsaved	未保存
+used {} times	使用 {} 次
 value set…	值集…
 vertical	垂直
 with bus cables	带总线电缆
