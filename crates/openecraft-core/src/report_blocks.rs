@@ -369,14 +369,9 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
         jumper_numbers: !part.view.hide_jumper_numbers,
         link_column: table.tag_columns.iter().find_map(|tc| cols.iter().position(|&c| c == *tc)).filter(|_| !graphic),
         tag_pages: if graphic { tag_pages(prj, part.view.tag_parts.filter(|t| !t.is_all())) } else { Default::default() },
-        mains: if device_links.is_empty() { Default::default() } else { main_functions(an) },
+        mains: if device_links.is_empty() { Default::default() } else { an.index.devices.iter().filter_map(|(tag, d)| d.mains.first().map(|l| (tag.clone(), (l.page, l.pos)))).collect() },
         device_links,
     })
-}
-
-/// The page and position of the first main function of every device that has one.
-pub fn main_functions(an: &Analysis) -> std::collections::BTreeMap<String, (usize, crate::geom::P)> {
-    an.index.devices.iter().filter_map(|(tag, d)| d.mains.first().map(|l| (tag.clone(), (l.page, l.pos)))).collect()
 }
 
 /// The page of the first schematic symbol of every device tag; with `parts`, also of
