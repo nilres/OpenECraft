@@ -1,0 +1,1 @@
+- **Parts catalogs of green RJ45 patch cables:** the bundled catalogs now include `assmann` (DIGITUS Cat 5e SF/UTP, Cat 6 and Cat 6A S/FTP, 0.25 - 10 m) and `cablemax` (Cat 5e shielded FTP, 0.5 - 200 ft), all in green, from the manufacturers' public product pages.

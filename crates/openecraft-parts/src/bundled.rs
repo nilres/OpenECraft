@@ -10,7 +10,9 @@ use serde::Deserialize;
 /// Catalog id and file content, one entry per file in `catalogs/`.
 const FILES: &[(&str, &str)] = &[
     ("abb", include_str!("../catalogs/abb.json")),
+    ("assmann", include_str!("../catalogs/assmann.json")),
     ("beckhoff", include_str!("../catalogs/beckhoff.json")),
+    ("cablemax", include_str!("../catalogs/cablemax.json")),
     ("cosmo", include_str!("../catalogs/cosmo.json")),
     ("dehn", include_str!("../catalogs/dehn.json")),
     ("gira", include_str!("../catalogs/gira.json")),
@@ -40,7 +42,9 @@ const FILES: &[(&str, &str)] = &[
 /// licences: `catalogs/logos/README.md`). Administrators replace them on their server.
 const LOGOS: &[(&str, &str)] = &[
     ("abb", include_str!("../catalogs/logos/abb.svg")),
+    ("assmann", include_str!("../catalogs/logos/assmann.svg")),
     ("beckhoff", include_str!("../catalogs/logos/beckhoff.svg")),
+    ("cablemax", include_str!("../catalogs/logos/cablemax.svg")),
     ("cosmo", include_str!("../catalogs/logos/cosmo.svg")),
     ("dehn", include_str!("../catalogs/logos/dehn.svg")),
     ("gira", include_str!("../catalogs/logos/gira.svg")),

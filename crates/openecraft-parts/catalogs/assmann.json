@@ -1,0 +1,438 @@
+{
+  "catalog": {
+    "id": "assmann",
+    "name": "ASSMANN Electronic",
+    "manufacturer": "ASSMANN Electronic",
+    "version": "2026.12",
+    "description": "Green shielded RJ45 patch cables of the DIGITUS brand in all lengths of the manufacturer's online shop: Cat 5e SF/UTP, Cat 6 S/FTP and Cat 6A S/FTP. Curated from public product pages and data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.assmann.com/",
+        "title": "ASSMANN Electronic"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "number": "ASS.DK-1531-005-G",
+      "type_number": "DK-1531-005/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 5e SF/UTP, 0.5 m, green, 2 x RJ45, PVC",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 5e\nShielding: SF/UTP (foil and braid shielding)\nLength: 0.5 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nJacket: PVC\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032213727",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-5e-SF-UTP-patch-cord-var-2.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032213727?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1532-010-G",
+      "type_number": "DK-1532-010/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 5e SF/UTP, 1 m, green, 2 x RJ45, PVC",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 5e\nShielding: SF/UTP (foil and braid shielding)\nLength: 1 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nJacket: PVC\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032200000",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-5e-SF-UTP-patch-cord-var-3.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032200000?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-005-G",
+      "type_number": "DK-1644-005/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6 S/FTP, 0.5 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 0.5 m\nColour: green\nConductors: 4 x 2 AWG 27/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032321583",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6-S-FTP-Patch-Cable-0-5-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032321583?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-010-G",
+      "type_number": "DK-1644-010/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6 S/FTP, 1 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 1 m\nColour: green\nConductors: 4 x 2 AWG 27/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032321651",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6-S-FTP-Patch-Cable-1-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032321651?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-020-G",
+      "type_number": "DK-1644-020/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6 S/FTP, 2 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 2 m\nColour: green\nConductors: 4 x 2 AWG 27/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032321767",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6-S-FTP-Patch-Cable-2-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032321767?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-030-G",
+      "type_number": "DK-1644-030/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6 S/FTP, 3 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 3 m\nColour: green\nConductors: 4 x 2 AWG 27/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032321897",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6-S-FTP-Patch-Cable-3-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032321897?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-050-G",
+      "type_number": "DK-1644-050/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6 S/FTP, 5 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 5 m\nColour: green\nConductors: 4 x 2 AWG 27/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032322023",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6-S-FTP-Patch-Cable-5-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032322023?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-100-G",
+      "type_number": "DK-1644-100/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6 S/FTP, 10 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 10 m\nColour: green\nConductors: 4 x 2 AWG 27/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032322221",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6-S-FTP-Patch-Cable-10-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032322221?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-A-0025-G",
+      "type_number": "DK-1644-A-0025/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6A S/FTP, 0.25 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6A\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 0.25 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032327158",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6A-S-FTP-Patch-Cable-0-25-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032327158?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-A-005-G",
+      "type_number": "DK-1644-A-005/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6A S/FTP, 0.5 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6A\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 0.5 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032327288",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6A-S-FTP-Patch-Cable-0-5-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032327288?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-A-010-G",
+      "type_number": "DK-1644-A-010/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6A S/FTP, 1 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6A\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 1 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032327349",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6A-S-FTP-Patch-Cable-1-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032327349?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-A-020-G",
+      "type_number": "DK-1644-A-020/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6A S/FTP, 2 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6A\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 2 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032327134",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6A-S-FTP-Patch-Cable-2-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032327134?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-A-030-G",
+      "type_number": "DK-1644-A-030/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6A S/FTP, 3 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6A\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 3 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032327455",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6A-S-FTP-Patch-Cable-3-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032327455?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-A-050-G",
+      "type_number": "DK-1644-A-050/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6A S/FTP, 5 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6A\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 5 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032327516",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6A-S-FTP-Patch-Cable-5-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032327516?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    },
+    {
+      "number": "ASS.DK-1644-A-100-G",
+      "type_number": "DK-1644-A-100/G",
+      "order_number": "",
+      "manufacturer": "ASSMANN Electronic",
+      "description": "DIGITUS patch cable Cat 6A S/FTP, 10 m, green, 2 x RJ45, LSZH",
+      "group": "Cables",
+      "subgroup": "Patch cable",
+      "identifier": "W",
+      "functions": [
+        {
+          "kind": "Generic",
+          "pins": "1 2"
+        }
+      ],
+      "tech_data": "Category: Cat 6A\nShielding: S/FTP (pairs in metal foil and braid shielding)\nLength: 10 m\nColour: green\nConductors: 4 x 2 AWG 26/7, twisted pair\nConductor material: copper (Cu)\nJacket: LSZH\nConnectors: RJ45 (8P8C) plug at both ends, 1:1\nEAN: 4016032327646",
+      "links": [
+        {
+          "kind": "ProductPage",
+          "url": "https://de.assmann.shop/en/Data-Network-Technology/Copper-Cabling/Patch-Cables/CAT-6A-S-FTP-Patch-Cable-10-m-Green.html"
+        },
+        {
+          "kind": "Datasheet",
+          "url": "https://www.assmann.com/product-pdf/4016032327646?PL=en",
+          "title": "Datasheet (assmann.com)"
+        }
+      ]
+    }
+  ]
+}

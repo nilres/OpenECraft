@@ -27,6 +27,6 @@ was missing, a `<title>` with the manufacturer, comments and metadata removed):
 The files under CC BY-SA 4.0 keep that licence (attribution above, share alike for
 changed versions of the file); the rest of OpenECraft is not affected by it.
 
-Commons has no freely licensed logo of the other manufacturers (`cosmo`, `janitza`,
+Commons has no freely licensed logo of the other manufacturers (`assmann`, `cablemax`, `cosmo`, `janitza`,
 `ledvance`, `mdt`, `mennekes`, `merten`, `pylontech`, `signify`, `spelsberg`, `striebel_john`, `wago`): their files are neutral badges with the company name, made for
 OpenECraft (MIT OR Apache-2.0).

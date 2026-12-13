@@ -41,7 +41,7 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   `parts`, listed in `openecraft_parts::bundled`, which the example projects use too)
   are curated starter sets of real
   manufacturer parts: `abb` (circuit breakers, RCCB, contactors, manual motor
-  starters), `beckhoff` (EtherCAT coupler and terminals), `cosmo` (stainless steel
+  starters), `assmann` (green shielded DIGITUS patch cables Cat 5e - 6A), `beckhoff` (EtherCAT coupler and terminals), `cablemax` (green shielded Cat 5e patch cables), `cosmo` (stainless steel
   heating circuit manifolds for 2 - 14 circuits and single-room control boxes RTL / TH
   for underfloor heating), `dehn` (surge protective devices type 1 - 3, for PV systems and for data lines), `gira` (System 55 socket
   outlets, switch and push button inserts, network outlet Cat.6A with rockers, covers
@@ -77,7 +77,7 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   gets when it is installed while it has no logo: the company's logo from Wikimedia
   Commons (public domain or CC BY-SA 4.0, sources and licences in
   `catalogs/logos/README.md`; the logos are trademarks of their owners), or a neutral
-  badge with the name where Commons has no freely licensed one (COSMO, Janitza, MDT,
+  badge with the name where Commons has no freely licensed one (ASSMANN Electronic, CableMAX, COSMO, Janitza, MDT,
   Pylontech).
 - Logos: every catalog can have the logo of its company (PNG, JPEG, GIF, WebP or SVG,
   at most 512 kB), shown on the catalog cards, in the catalog list of the

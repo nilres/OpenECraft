@@ -297,3 +297,21 @@ fn bundled_catalogs_link_to_the_manufacturer() {
     assert_eq!(gira.parts[0].datasheet_url(), format!("https://api.katalog.gira.de/api/datasheet/getPDF/de_DE/{}", gira.parts[0].order_number));
     assert!(load("dehn").unwrap().catalog.links.iter().any(|l| l.kind == crate::LinkKind::Edz));
 }
+
+#[test]
+fn green_patch_cables_have_their_source_and_data() {
+    for (id, n) in [("assmann", 15), ("cablemax", 20)] {
+        let b = load(id).unwrap();
+        assert_eq!(b.parts.len(), n, "{id}");
+        for p in &b.parts {
+            assert_eq!(p.group, "Cables", "{}", p.number);
+            assert_eq!(p.tech_value("Colour"), Some("green"), "{}", p.number);
+            assert!(p.tech_value("Length").is_some() && p.tech_value("Category").is_some() && p.tech_value("Shielding").is_some_and(|s| !s.starts_with("U/UTP")), "{}", p.number);
+            assert!(p.links.iter().any(|l| l.kind == crate::LinkKind::ProductPage && l.url.starts_with("https://")), "{}: product page", p.number);
+        }
+    }
+    let cablemax = load("cablemax").unwrap();
+    let half_foot = cablemax.parts.iter().find(|p| p.number == "CMAX.CM-100614GNBSTK").unwrap();
+    assert_eq!((half_foot.tech_value("Length"), half_foot.tech_value("Category")), (Some("0.5 ft"), Some("Cat 5e")));
+}
+

@@ -41,7 +41,7 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   und seine `parts`, aufgelistet in `openecraft_parts::bundled`, die auch die
   Beispielprojekte verwenden) sind kuratierte Startsätze echter
   Herstellerartikel: `abb` (Leitungsschutzschalter, FI-Schutzschalter, Schütze,
-  Motorschutzschalter), `beckhoff` (EtherCAT-Koppler und -Klemmen), `cosmo`
+  Motorschutzschalter), `assmann` (grüne geschirmte DIGITUS-Patchkabel Cat 5e - 6A), `beckhoff` (EtherCAT-Koppler und -Klemmen), `cablemax` (grüne geschirmte Cat-5e-Patchkabel), `cosmo`
   (Edelstahl-Heizkreisverteiler für 2 - 14 Kreise und Einzelraumregelboxen RTL / TH
   für Fußbodenheizung), `dehn` (Überspannungsschutzgeräte Typ 1 - 3, für PV-Anlagen und für Datenleitungen), `gira` (System-55-Steckdosen,
   Schalter- und Tastereinsätze, Netzwerkdose Cat.6A mit Wippen, Abdeckungen
@@ -78,8 +78,8 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `catalogs/logos/<id>.svg`, das er bei der Installation erhält, solange er kein Logo
   hat: das Logo der Firma von Wikimedia Commons (gemeinfrei oder CC BY-SA 4.0, Quellen
   und Lizenzen in `catalogs/logos/README.md`; die Logos sind Marken ihrer Inhaber) oder
-  ein neutrales Schild mit dem Namen, wo Commons kein frei lizenziertes hat (COSMO,
-  Janitza, MDT, Pylontech).
+  ein neutrales Schild mit dem Namen, wo Commons kein frei lizenziertes hat (ASSMANN Electronic,
+  CableMAX, COSMO, Janitza, MDT, Pylontech).
 - Logos: Jeder Katalog kann das Logo seiner Firma haben (PNG, JPEG, GIF, WebP oder SVG,
   höchstens 512 kB), gezeigt auf den Katalogkarten, in der Katalogliste der Verwaltung
   und an den Artikeln des Katalogs. Wer einen Katalog ändern darf, ändert sein Logo in

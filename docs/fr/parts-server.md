@@ -43,7 +43,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   `parts`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
   sont des jeux de départ choisis avec soin d'articles réels de
   fabricants : `abb` (disjoncteurs, interrupteurs différentiels, contacteurs, disjoncteurs
-  moteurs manuels), `beckhoff` (coupleur et bornes EtherCAT), `cosmo` (collecteurs de
+  moteurs manuels), `assmann` (cordons de brassage DIGITUS verts blindés Cat 5e - 6A), `beckhoff` (coupleur et bornes EtherCAT), `cablemax` (cordons de brassage verts blindés Cat 5e), `cosmo` (collecteurs de
   circuits de chauffage en acier inoxydable pour 2 - 14 circuits et boîtiers de régulation
   par pièce RTL / TH pour le chauffage par le sol), `dehn` (parafoudres de type 1 - 3, pour les installations photovoltaïques et pour les lignes de données), `gira` (prises de
   courant System 55, mécanismes d'interrupteurs et de boutons-poussoirs, prise réseau Cat.6A
@@ -82,7 +82,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   n'a pas de logo : le logo de l'entreprise issu de Wikimedia Commons (domaine public ou
   CC BY-SA 4.0, sources et licences dans `catalogs/logos/README.md` ; les logos sont des
   marques de leurs propriétaires), ou un badge neutre avec le nom lorsque Commons n'en a
-  pas sous licence libre (COSMO, Janitza, MDT, Pylontech).
+  pas sous licence libre (ASSMANN Electronic, CableMAX, COSMO, Janitza, MDT, Pylontech).
 - Logos : chaque catalogue peut avoir le logo de son entreprise (PNG, JPEG, GIF, WebP ou
   SVG, 512 kB au plus), affiché sur les cartes des catalogues, dans la liste des catalogues
   de l'administration et sur les articles du catalogue. Qui peut modifier un catalogue
