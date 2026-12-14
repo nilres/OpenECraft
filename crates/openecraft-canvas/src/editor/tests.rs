@@ -2457,3 +2457,41 @@ fn leaving_the_page_ends_the_wire_begun_and_the_selection() {
     assert!(!ed.busy() && ed.selection.is_empty());
     assert_eq!(ed.tool, Tool::Wire, "the tool stays chosen");
 }
+
+/// A source whose loads wait for the front end (the browser), with a rectangle on every page.
+#[derive(Default)]
+struct Deferred {
+    loads: std::sync::atomic::AtomicUsize,
+}
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Deferred {
+    fn load(&self, _page: u64, hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        self.loads.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let shapes = vec![Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() }];
+        Ok((openecraft_core::model::page_graphics::Drawing { shapes, ..Default::default() }, hash.to_string()))
+    }
+
+    fn deferred(&self) -> bool {
+        true
+    }
+}
+
+/// Plan 3.27 PR 12: the hover hit and the snap of a frame index a page whose drawing loads
+/// without it and never load it; once loaded between frames, its items are hit.
+#[test]
+fn the_hover_of_a_page_whose_drawing_loads_loads_nothing() {
+    use openecraft_core::model::page_graphics;
+    let source = std::sync::Arc::new(Deferred::default());
+    let mut prj = Project::default();
+    prj.pages[0].put_on_disk(source.clone(), "h".into(), page_graphics::Summary::default());
+    let mut ed = Editor { zoom: 8., ..Default::default() };
+    for analysis in [None, Some(1)] {
+        ed.index_analysis = analysis;
+        assert_eq!(ed.hit(&prj, 0, p(10., 15.)), None, "not hit while it loads");
+        assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 0, "the frame loads nothing");
+    }
+    assert!(page_graphics::loads_requested());
+    assert_eq!(page_graphics::load_requested(), 1);
+    assert_eq!(ed.hit(&prj, 0, p(10., 15.)), Some(1), "hit in the next frame");
+    assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 1);
+}
