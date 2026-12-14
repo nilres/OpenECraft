@@ -694,6 +694,7 @@ fn defs() -> Vec<openecraft_core::forms::ReportDef> {
         def("tubing", ReportRoot::Tubing, &["type", "part", "pieces"]),
         def("loops", ReportRoot::PctLoop, &["name", "devices"]),
         def("markers", ReportRoot::Marker, &["text", "count", "group"]),
+        def("connections", ReportRoot::Connection, &["key", "from", "to_device", "cross_section"]),
     ]
 }
 

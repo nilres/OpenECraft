@@ -184,6 +184,16 @@ fn run_report_definition_lists_the_markers_of_the_analysis() {
     assert!(rows[0][1].as_str().unwrap().parse::<u32>().unwrap() > 1, "{rows:?}");
 }
 
+#[test]
+fn run_report_definition_lists_the_connections_of_the_analysis() {
+    let (p, prj) = setup();
+    let def = json!({ "root": "connection", "filter": "cable", "columns": [{ "header": "Key", "format": "connection.key" }, { "header": "Cable", "format": "cable" }] }).to_string();
+    let out = read_answer(&p, &prj, "run_report_definition", json!({ "definition": def }));
+    let rows = out["rows"].as_array().unwrap();
+    assert!(!rows.is_empty(), "{rows:?}");
+    assert!(rows.iter().all(|r| r[0].as_str().unwrap().contains('-') && !r[1].as_str().unwrap().is_empty()), "{rows:?}");
+}
+
 /// The demo project with terminal diagram blocks at =A1, =A1.P2, =A10 and =B1+CAB1, their pages
 /// generated (one step, undone exactly).
 fn blocks_at_levels() -> (crate::Plugins, Project) {

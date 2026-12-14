@@ -5,7 +5,7 @@ use openecraft_core::block_format::{self, describe, evaluate_text_in, Derived};
 use openecraft_core::format_lang::Value;
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::netlist::Netlist;
+use openecraft_core::netlist::{Connection, ConnectionKey, Netlist};
 use openecraft_core::properties::{DerivedKind, Object};
 use openecraft_core::table::Table;
 use std::cmp::Ordering;
@@ -31,6 +31,7 @@ pub fn root_areas(root: ReportRoot) -> &'static [Area] {
         ReportRoot::Hose | ReportRoot::Tubing => &[Area::Open],
         ReportRoot::PctLoop => &[Area::Index],
         ReportRoot::Marker => &[Area::Index, Area::Connections],
+        ReportRoot::Connection => &[Area::Connections],
         ReportRoot::Page | ReportRoot::Device | ReportRoot::Function | ReportRoot::Cable | ReportRoot::Part => &[],
     }
 }
@@ -144,6 +145,7 @@ fn derived(prj: &Project, root: ReportRoot, rd: &Reader) -> Option<DerivedRows> 
         ReportRoot::Tubing => Some(DerivedRows::tubing(prj, rd.open())),
         ReportRoot::PctLoop => Some(DerivedRows::loops(prj, rd.index())),
         ReportRoot::Marker => Some(DerivedRows::markers(prj, rd.index(), rd.connections())),
+        ReportRoot::Connection => Some(DerivedRows::connections(prj, rd.connections())),
         ReportRoot::Page | ReportRoot::Device | ReportRoot::Function | ReportRoot::Cable | ReportRoot::Part => None,
     }
 }
@@ -296,26 +298,36 @@ fn objects(prj: &Project, root: ReportRoot, derived: Option<&DerivedRows>) -> Ve
             })
             .collect(),
         ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
-        ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker => derived.map(|d| (0..d.rows.len()).map(|i| (Object::Derived(d.kind, i as u32), d.rows[i].1)).collect()).unwrap_or_default(),
+        ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker => derived.and_then(|d| d.kind.map(|kind| (0..d.rows.len()).map(|i| (Object::Derived(kind, i as u32), d.rows[i].1)).collect())).unwrap_or_default(),
+        ReportRoot::Connection => derived.map(|d| d.keys.iter().zip(&d.rows).map(|(k, r)| (Object::Connection(*k), r.1)).collect()).unwrap_or_default(),
     }
 }
 
 /// The rows of an analysed root, built once per run from the parts of the analysis it reads:
 /// the properties of each by name.
+#[derive(Default)]
 pub struct DerivedRows {
-    kind: DerivedKind,
+    /// The kind of the [`Object::Derived`] rows; none: the rows are connections, [`Object::Connection`] of `keys`.
+    kind: Option<DerivedKind>,
     rows: Vec<(Vec<(&'static str, Value)>, Target)>,
+    /// The key of each connection row and the row of each key.
+    keys: Vec<ConnectionKey>,
+    row_of: HashMap<ConnectionKey, usize>,
 }
 
 impl Derived for DerivedRows {
     fn value(&self, obj: &Object, names: &[String]) -> Option<Value> {
-        let Object::Derived(kind, i) = obj else { return None };
-        let name = match names {
-            [k] => k,
-            [of, k] if *of == kind.key() => k,
+        let (i, prefix) = match (obj, self.kind) {
+            (Object::Derived(kind, i), Some(k)) if *kind == k => (*i as usize, kind.key()),
+            (Object::Connection(key), None) => (*self.row_of.get(key)?, "connection"),
             _ => return None,
         };
-        let (values, _) = self.rows.get(*i as usize).filter(|_| *kind == self.kind)?;
+        let name = match names {
+            [k] => k,
+            [of, k] if *of == prefix => k,
+            _ => return None,
+        };
+        let (values, _) = self.rows.get(i)?;
         values.iter().find(|(k, _)| *k == name.as_str()).map(|(_, v)| v.clone())
     }
 }
@@ -346,7 +358,7 @@ impl DerivedRows {
                 (values.into_iter().map(|(k, v)| (k, text_value(&v))).collect(), None)
             })
             .collect();
-        DerivedRows { kind: DerivedKind::Net, rows }
+        DerivedRows { kind: Some(DerivedKind::Net), rows, ..DerivedRows::default() }
     }
 
     /// The PLC points of a netlist in the order of the PLC assignment, each leading to its
@@ -361,7 +373,7 @@ impl DerivedRows {
                 (values.into_iter().map(|(k, v)| (k, text_value(&v))).collect(), Some((p.page, p.id)))
             })
             .collect();
-        DerivedRows { kind: DerivedKind::PlcChannel, rows }
+        DerivedRows { kind: Some(DerivedKind::PlcChannel), rows, ..DerivedRows::default() }
     }
 
     /// The hoses of the open netlist in the order of the hose list, each leading to the symbol
@@ -372,7 +384,7 @@ impl DerivedRows {
             .iter()
             .map(|h| (crate::reports::hose_cells(prj, h).to_vec(), Some((h.a.page, prj.pages[h.a.page].symbols[h.a.sym].id))))
             .collect();
-        DerivedRows { kind: DerivedKind::Hose, rows }
+        DerivedRows { kind: Some(DerivedKind::Hose), rows, ..DerivedRows::default() }
     }
 
     /// The rows of the tubing list from the hoses of the open netlist, in its order: `type`,
@@ -388,21 +400,47 @@ impl DerivedRows {
                 (values, None)
             })
             .collect();
-        DerivedRows { kind: DerivedKind::Tubing, rows }
+        DerivedRows { kind: Some(DerivedKind::Tubing), rows, ..DerivedRows::default() }
     }
 
     /// The PCT loops in the order of the PCT loop list, each leading to its first instrument:
     /// `name`, `description`, `functions`, `variable`, `range`, `devices` and `status`.
     pub fn loops(prj: &Project, idx: &openecraft_core::index::Index) -> Self {
         let rows = openecraft_core::process::loops(prj, idx).iter().map(|l| (crate::reports::pct_loop_cells(l).to_vec(), l.target)).collect();
-        DerivedRows { kind: DerivedKind::Loop, rows }
+        DerivedRows { kind: Some(DerivedKind::Loop), rows, ..DerivedRows::default() }
     }
 
     /// The markers in the order of the marking report: `material`, `category`, `text`, `count`
     /// (a number), `enclosure` and `group` (what the marker belongs to).
     pub fn markers(prj: &Project, idx: &openecraft_core::index::Index, conns: &[openecraft_core::netlist::Connection]) -> Self {
         let rows = openecraft_core::marking::markers(prj, idx, conns).iter().map(|m| (crate::reports::marking_cells(m).to_vec(), None)).collect();
-        DerivedRows { kind: DerivedKind::Marker, rows }
+        DerivedRows { kind: Some(DerivedKind::Marker), rows, ..DerivedRows::default() }
+    }
+
+    /// The connections in the order of the connection list, each leading to the symbol at its
+    /// source end: its cells there (`number`, `potential`, `from`, `to`, `page`, `color`,
+    /// `cross_section`, `cable`, `core`, `wire_type`), `key`, `from_device`, `to_device` and
+    /// `harness`. A key named twice reads the first of its rows.
+    pub fn connections(prj: &Project, conns: &[Connection]) -> Self {
+        let rows = conns
+            .iter()
+            .map(|c| {
+                let mut values = crate::reports::connection_cells(prj, c).to_vec();
+                values.extend([
+                    ("key", Value::Text(c.key.to_string())),
+                    ("from_device", text_value(&crate::reports::device_of(prj, c.a))),
+                    ("to_device", text_value(&crate::reports::device_of(prj, c.b))),
+                    ("harness", text_value(&c.harness)),
+                ]);
+                (values, crate::reports::connection_target(prj, c))
+            })
+            .collect();
+        let keys: Vec<ConnectionKey> = conns.iter().map(|c| c.key).collect();
+        let mut row_of = HashMap::new();
+        for (i, k) in keys.iter().enumerate() {
+            row_of.entry(*k).or_insert(i);
+        }
+        DerivedRows { kind: None, rows, keys, row_of }
     }
 }
 

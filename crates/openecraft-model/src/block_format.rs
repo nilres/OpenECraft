@@ -656,9 +656,9 @@ fn compute_in(prj: &Project, derived: Option<&dyn Derived>, obj: &Object, d: &Pr
     }
 }
 
-/// Properties of the objects an analysis gives ([`Object::Derived`]); a report run passes them in.
+/// Properties of the objects an analysis gives ([`Object::Derived`], [`Object::Connection`]); a report run passes them in.
 pub trait Derived {
-    /// The value of property `names` (as written: `name` or `net.name`) of a derived object; None: unknown name.
+    /// The value of property `names` (as written: `name` or `net.name`) of a derived object or a connection; None: unknown name.
     fn value(&self, obj: &Object, names: &[String]) -> Option<Value>;
 }
 
@@ -821,7 +821,7 @@ impl<'a> Reader<'a> {
             self.note(Read { object: path::reference(prj, &located.object), key: located.key.clone() });
             return Ok(Found::Value(self.value_of(&located)));
         }
-        if let Node::Object(o @ Object::Derived(..)) = node {
+        if let Node::Object(o @ (Object::Derived(..) | Object::Connection(_))) = node {
             let names: Vec<String> = steps.iter().map(|s| s.name.clone()).collect();
             let v = self.derived.and_then(|d| d.value(o, &names)).ok_or(ResolveError::Unknown)?;
             self.note(Read { object: path::reference(prj, o), key: names.join(".") });

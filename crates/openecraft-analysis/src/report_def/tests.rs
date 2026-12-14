@@ -512,9 +512,73 @@ fn a_marker_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     assert!(!on_device.rows.is_empty() && on_device.rows.iter().all(|r| !r[0].is_empty()), "every row an error message");
 }
 
+/// The connection list as a definition over the connections of the analysis.
+fn connection_list() -> ReportDef {
+    ReportDef {
+        name: "connection_list".into(),
+        root: ReportRoot::Connection,
+        columns: vec![
+            col("Wire no.", "number", 0.8),
+            col("Potential", "potential", 1.0),
+            col("From", "from", 1.6),
+            col("To", "to", 1.6),
+            col("Page", "page", 0.8),
+            col("Colour", "color", 0.8),
+            col("Cross-section", "cross_section", 1.0),
+            col("Cable", "cable", 1.0),
+            col("Core", "core", 0.6),
+            col("Wire type", "wire_type", 1.0),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+#[test]
+fn the_connection_list_runs_from_a_definition_equal_to_its_function() {
+    assert!(assert_same(&connection_list(), ReportKind::ConnectionList) > 0, "some project has connections");
+}
+
+#[test]
+fn every_connection_of_the_examples_has_a_key_of_its_own() {
+    for (name, prj) in std::iter::once(("demo", demo_project())).chain(EXAMPLES.iter().map(|e| (e.key, (e.build)()))) {
+        let an = Analysis::build(&prj);
+        let keys: std::collections::HashSet<_> = an.connections.iter().map(|c| c.key).collect();
+        assert_eq!(keys.len(), an.connections.len(), "{name}: a key names one connection");
+    }
+}
+
+#[test]
+fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Key", "connection.key", 1.0), col("From", "from_device", 1.0), col("To", "to_device", 1.0)], ..connection_list() };
+    let alone = run_alone(&prj, &def).unwrap();
+    assert!(!alone.rows.is_empty());
+    assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
+    assert_eq!(alone.targets, table(&prj, &an, ReportKind::ConnectionList).targets, "a row leads to the symbol at its source end");
+    let rows = DerivedRows::connections(&prj, &an.connections);
+    let c = &an.connections[0];
+    let obj = Object::Connection(c.key);
+    let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
+    assert_eq!(read(&obj, "key").text(), c.key.to_string(), "a row is its connection, named by its key");
+    assert_eq!(an.connection(&read(&obj, "key").text().parse().unwrap()).map(|c| &c.net), Some(&c.net));
+    assert_eq!(read(&obj, "connection.from"), read(&obj, "from"));
+    assert_eq!(read(&obj, "from_device").text(), prj.pages[c.a.page].symbols[c.a.sym].tag);
+    assert!(matches!(read(&obj, "nonsense"), Value::Error(_)), "an unknown name is refused");
+    assert!(matches!(read(&obj, "marker.text"), Value::Error(_)), "a connection is no marker");
+    assert!(matches!(read(&Object::Derived(DerivedKind::Marker, 0), "from"), Value::Error(_)), "a marker is no connection");
+    let unknown = Object::Connection(openecraft_core::netlist::ConnectionKey::new((u64::MAX, 0), (u64::MAX, 1)));
+    assert!(matches!(read(&unknown, "from"), Value::Error(_)), "a key without a connection has no properties");
+    let by_cable = ReportDef { filter: "cable".into(), groups: vec!["cable".into()], columns: vec![col("Cable", "cable", 1.0), ReportColumn { aggregate: Some(Aggregate::Count), ..col("Cores", "core", 0.5) }], ..def.clone() };
+    let cables = run(&prj, &an, &by_cable).unwrap();
+    assert_eq!(cables.rows.iter().map(|r| r[1].parse::<usize>().unwrap()).sum::<usize>(), an.connections.iter().filter(|c| !c.cable.is_empty()).count());
+    let on_device = run_alone(&prj, &ReportDef { root: ReportRoot::Device, columns: vec![col("Key", "connection.key", 1.0)], ..def }).unwrap();
+    assert!(!on_device.rows.is_empty() && on_device.rows.iter().all(|r| !r[0].is_empty()), "every row an error message");
+}
+
 #[test]
 fn every_definition_without_a_code_step_declares_its_reads() {
-    const ROOTS: [ReportRoot; 11] = [
+    const ROOTS: [ReportRoot; 12] = [
         ReportRoot::Page,
         ReportRoot::Device,
         ReportRoot::Function,
@@ -526,6 +590,7 @@ fn every_definition_without_a_code_step_declares_its_reads() {
         ReportRoot::Tubing,
         ReportRoot::PctLoop,
         ReportRoot::Marker,
+        ReportRoot::Connection,
     ];
     let mut prj = demo_project();
     let def = |i: usize, root: ReportRoot| ReportDef { name: format!("def_{i}"), root, columns: vec![col("Name", "name", 1.0)], ..ReportDef::default() };
