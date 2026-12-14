@@ -1965,6 +1965,10 @@ impl eframe::App for App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
+        // A drawing of a page shown loads before the next frame, which draws it (the browser).
+        if self.session.drawings_wanted() {
+            ctx.request_repaint();
+        }
         for note in self.session.take_notes() {
             self.notify_warning(&ctx, note);
         }

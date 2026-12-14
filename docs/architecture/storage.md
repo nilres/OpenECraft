@@ -372,6 +372,16 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   that of the released pages computed once per revision) and loads the drawings, for one call, only where they
   differ; the changes of the drawn lists are kept by the hashes of both sides (`revision::Drawn`), so a later
   refresh loads them again only when a side changed.
+- **In the browser (PR 12):** a folder of the browser's private file system is opened, saved and journaled on its
+  mirror (`fsys::mirror::MirrorFs`, plan [3.30](../roadmap/plans/3-30-opfs.md)), whose files carry the times the
+  worker read, so the stamps hold and the open cache serves a reopen there as on the desktop: no page or graphics
+  file is read. The session sets the drawings of a folder on a file system of its own deferred
+  (`FolderGraphics::defer_loads`, `GraphicsSource::deferred`): `graphics_ready()` of a page on disk not loaded then
+  asks for the load and gives none, the editor's canvas draws the page without its drawing (`render::Opts::drawing_ready`;
+  exports, SVG and print still load), and the session loads what was asked for at its next refresh
+  (`page_graphics::load_requested`), the editor drawing again while a load waits (`Session::drawings_wanted`). On the
+  desktop `graphics_ready()` loads at once. The mirror holds the files in memory, so a load reads memory between frames,
+  not the disk; commands, the hit test of a click and the whole-project readers still load at once.
 
 
 **Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since

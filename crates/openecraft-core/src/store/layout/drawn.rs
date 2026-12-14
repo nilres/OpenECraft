@@ -24,7 +24,7 @@ use crate::model::{Page, PageGraphics};
 use crate::storage::{self, graphics, stamps, Files, EMBEDDED};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, Weak};
 
 /// The graphics files of the pages of one folder.
@@ -46,6 +46,8 @@ pub struct FolderGraphics {
     /// [`Project::share_drawn_ids`]: crate::model::Project::share_drawn_ids
     /// [`Project::new_id`]: crate::model::Project::new_id
     ids: DrawnIds,
+    /// Its loads wait for the front end ([`FolderGraphics::defer_loads`]).
+    deferred: AtomicBool,
 }
 
 impl std::fmt::Debug for FolderGraphics {
@@ -78,7 +80,7 @@ impl ProjectFolder {
     /// A source of the folder that no other open shares.
     pub(super) fn new_graphics(&self) -> Arc<FolderGraphics> {
         let (fs, dir, key) = (self.fs.clone(), self.dir().to_path_buf(), self.key());
-        Arc::new(FolderGraphics { fs, dir, key, loads: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default(), embedded: Mutex::default(), ids: DrawnIds::default() })
+        Arc::new(FolderGraphics { fs, dir, key, loads: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default(), embedded: Mutex::default(), ids: DrawnIds::default(), deferred: AtomicBool::new(false) })
     }
 
     /// Puts the pages of `prj` whose graphics file is in `drawn` (by page: what the file
@@ -137,6 +139,12 @@ impl FolderGraphics {
             }
         }
         out
+    }
+
+    /// Its pages shown load between frames instead of in the frame (`Page::graphics_ready`,
+    /// `page_graphics::load_requested`): a folder of the browser (plan 3.27 PR 12).
+    pub fn defer_loads(&self, on: bool) {
+        self.deferred.store(on, Ordering::Relaxed);
     }
 
     /// How many times a graphics file was read for a page (done-when 3 of plan 3.27).
@@ -241,6 +249,10 @@ impl GraphicsSource for FolderGraphics {
             Some(stamp) => stamp.hash == hash,
             None => hash.is_empty(),
         }
+    }
+
+    fn deferred(&self) -> bool {
+        self.deferred.load(Ordering::Relaxed)
     }
 
     fn register(&self, cell: &Arc<DiskCell>) {

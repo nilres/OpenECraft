@@ -1801,6 +1801,8 @@ impl Editor {
             review_selected: self.review_selected,
             screen: true,
             macro_boxes: self.show_macro_boxes,
+            // A page whose drawing loads is drawn without it, never waiting for the disk.
+            drawing_ready: true,
             ..Default::default()
         };
         // Highlight the complete potential of a selected wire.
