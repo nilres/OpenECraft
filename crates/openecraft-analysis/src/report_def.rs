@@ -298,8 +298,12 @@ fn objects(prj: &Project, root: ReportRoot, derived: Option<&DerivedRows>) -> Ve
             })
             .collect(),
         ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
-        ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker => derived.and_then(|d| d.kind.map(|kind| (0..d.rows.len()).map(|i| (Object::Derived(kind, i as u32), d.rows[i].1)).collect())).unwrap_or_default(),
-        ReportRoot::Connection => derived.map(|d| d.keys.iter().zip(&d.rows).map(|(k, r)| (Object::Connection(*k), r.1)).collect()).unwrap_or_default(),
+        ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection => derived
+            .map(|d| match d.kind {
+                Some(kind) => (0..d.rows.len()).map(|i| (Object::Derived(kind, i as u32), d.rows[i].1)).collect(),
+                None => d.keys.iter().zip(&d.rows).map(|(k, r)| (Object::Connection(*k), r.1)).collect(),
+            })
+            .unwrap_or_default(),
     }
 }
 
@@ -419,8 +423,10 @@ impl DerivedRows {
 
     /// The connections in the order of the connection list, each leading to the symbol at its
     /// source end: its cells there (`number`, `potential`, `from`, `to`, `page`, `color`,
-    /// `cross_section`, `cable`, `core`, `wire_type`), `key`, `from_device`, `to_device` and
-    /// `harness`. A key named twice reads the first of its rows.
+    /// `cross_section`, `cable`, `core`, `wire_type`), `key`, `from_device`, `to_device`,
+    /// `to_page` (where its target end is drawn) and `harness`. When a key names two
+    /// connections (parallel cables between the same connection points), the rows are
+    /// [`DerivedKind::Connection`] by position, so that each reads its own values.
     pub fn connections(prj: &Project, conns: &[Connection]) -> Self {
         let rows = conns
             .iter()
@@ -430,6 +436,7 @@ impl DerivedRows {
                     ("key", Value::Text(c.key.to_string())),
                     ("from_device", text_value(&crate::reports::device_of(prj, c.a))),
                     ("to_device", text_value(&crate::reports::device_of(prj, c.b))),
+                    ("to_page", text_value(&crate::reports::loc_str(prj, c.b.page, prj.pages[c.b.page].symbols[c.b.sym].pos))),
                     ("harness", text_value(&c.harness)),
                 ]);
                 (values, crate::reports::connection_target(prj, c))
@@ -439,6 +446,9 @@ impl DerivedRows {
         let mut row_of = HashMap::new();
         for (i, k) in keys.iter().enumerate() {
             row_of.entry(*k).or_insert(i);
+        }
+        if row_of.len() < keys.len() {
+            return DerivedRows { kind: Some(DerivedKind::Connection), rows, ..DerivedRows::default() };
         }
         DerivedRows { kind: None, rows, keys, row_of }
     }

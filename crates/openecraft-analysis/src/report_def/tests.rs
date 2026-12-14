@@ -564,6 +564,8 @@ fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names()
     assert_eq!(an.connection(&read(&obj, "key").text().parse().unwrap()).map(|c| &c.net), Some(&c.net));
     assert_eq!(read(&obj, "connection.from"), read(&obj, "from"));
     assert_eq!(read(&obj, "from_device").text(), prj.pages[c.a.page].symbols[c.a.sym].tag);
+    let target = &prj.pages[c.b.page].symbols[c.b.sym];
+    assert_eq!(read(&obj, "to_page").text(), crate::reports::loc_str(&prj, c.b.page, target.pos), "the place of the target end");
     assert!(matches!(read(&obj, "nonsense"), Value::Error(_)), "an unknown name is refused");
     assert!(matches!(read(&obj, "marker.text"), Value::Error(_)), "a connection is no marker");
     assert!(matches!(read(&Object::Derived(DerivedKind::Marker, 0), "from"), Value::Error(_)), "a marker is no connection");
@@ -574,6 +576,21 @@ fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names()
     assert_eq!(cables.rows.iter().map(|r| r[1].parse::<usize>().unwrap()).sum::<usize>(), an.connections.iter().filter(|c| !c.cable.is_empty()).count());
     let on_device = run_alone(&prj, &ReportDef { root: ReportRoot::Device, columns: vec![col("Key", "connection.key", 1.0)], ..def }).unwrap();
     assert!(!on_device.rows.is_empty() && on_device.rows.iter().all(|r| !r[0].is_empty()), "every row an error message");
+}
+
+#[test]
+fn connections_of_one_key_read_their_own_rows() {
+    let prj = demo_project();
+    let mut an = Analysis::build(&prj);
+    let mut parallel = an.connections[0].clone();
+    parallel.cable = "-W99".into();
+    std::sync::Arc::make_mut(&mut an.connections).push(parallel);
+    let rows = DerivedRows::connections(&prj, &an.connections);
+    let read = |i: usize| evaluate_text_in(&prj, Some(&rows), &Object::Derived(DerivedKind::Connection, i as u32), "connection.cable").unwrap().value.text();
+    assert_eq!((read(0), read(an.connections.len() - 1)), (an.connections[0].cable.clone(), "-W99".to_string()), "a row by position when a key repeats");
+    let def = ReportDef { columns: vec![col("Cable", "cable", 1.0)], ..connection_list() };
+    let cables: Vec<String> = run(&prj, &an, &def).unwrap().rows.into_iter().map(|r| r[0].clone()).collect();
+    assert_eq!(cables, an.connections.iter().map(|c| c.cable.clone()).collect::<Vec<_>>(), "every connection with its own cable");
 }
 
 #[test]

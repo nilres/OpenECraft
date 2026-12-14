@@ -1075,7 +1075,7 @@ pub enum Object {
     Cable(String),
     /// Part number.
     Part(String),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker): its kind and its index among the rows of one
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection whose key repeats): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
     /// A point-to-point connection, a lookup key like `Function`: its properties come
@@ -1092,6 +1092,8 @@ pub enum DerivedKind {
     Tubing,
     Loop,
     Marker,
+    /// A connection whose key names another connection of the run too.
+    Connection,
 }
 
 impl DerivedKind {
@@ -1104,6 +1106,7 @@ impl DerivedKind {
             DerivedKind::Tubing => "tubing",
             DerivedKind::Loop => "loop",
             DerivedKind::Marker => "marker",
+            DerivedKind::Connection => "connection",
         }
     }
 }
@@ -1129,6 +1132,7 @@ impl Object {
             Object::Derived(DerivedKind::Tubing, i) => tr_fmt!("Tubing {}", i + 1),
             Object::Derived(DerivedKind::Loop, i) => tr_fmt!("PCT loop {}", i + 1),
             Object::Derived(DerivedKind::Marker, i) => tr_fmt!("Marker {}", i + 1),
+            Object::Derived(DerivedKind::Connection, i) => tr_fmt!("Connection {}", i + 1),
             Object::Connection(key) => tr_fmt!("Connection {}", key),
         }
     }
