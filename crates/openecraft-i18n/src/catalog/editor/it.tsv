@@ -3000,6 +3000,7 @@ The project has no reference drawings	Il progetto non ha disegni di riferimento
 The project has no rooms	Il progetto non ha locali
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Il progetto viene analizzato e verificato in background; i risultati mostrati sono quelli di uno stato precedente finché non termina. Dopo che pagine, dispositivi o fili sono stati aggiunti o eliminati, le viste che richiedono l'analisi restano vuote finché non è completata.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Il progetto viene verificato in un worker accanto alla pagina; i risultati mostrati sono quelli di uno stato precedente finché non termina. Dopo l'aggiunta o l'eliminazione di pagine, dispositivi o fili, i messaggi che indicano un punto restano nascosti finché il progetto non viene verificato di nuovo.
+The project of the last session is now kept in the browser's file system.	Il progetto dell'ultima sessione è ora conservato nel file system del browser.
 The project server does not answer: changes are not saved on it until the connection is back	Il server dei progetti non risponde: le modifiche non vengono salvate lì finché la connessione non torna
 The project server has confirmed no save of this session yet	Il server di progetto non ha ancora confermato alcun salvataggio di questa sessione
 The project server {} could not open {}.	Il server dei progetti {} non ha potuto aprire {}.
@@ -3061,6 +3062,7 @@ The timing diagram follows this value now	Il diagramma temporale ora segue quest
 The unified glare rating (UGR) of the luminaires at the seat where they glare most	L'indice unificato di abbagliamento (UGR) degli apparecchi di illuminazione nel posto in cui abbagliano di più
 The unified glare rating (UGR) of the luminaires the observer sees, as new	L'indice unificato di abbagliamento (UGR) degli apparecchi di illuminazione che l'osservatore vede, allo stato nuovo
 The update failed	L'aggiornamento non è riuscito
+The values are texts in the source language: the dictionary translates them and the missing words list them	I valori sono testi nella lingua di origine: il dizionario li traduce e l'elenco delle parole mancanti li mostra
 The vertical wire	Il filo verticale
 The web version is updated on its server.	La versione web viene aggiornata sul suo server.
 The wire tool routes around symbols and other wires	Lo strumento conduttore instrada attorno ai simboli e agli altri conduttori
@@ -3120,6 +3122,8 @@ Total selectivity	Selettività totale
 Touch screen	Touch screen
 Transfer project parts to database	Trasferisci articoli del progetto nel database
 Translate the project texts; documentation per language	Traduci i testi del progetto; documentazione per lingua
+Translate the values	Traduci i valori
+Translation	Traduzione
 Transmittance	Trasmittanza
 Try again	Riprova
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Rotazione attorno all'asse verticale, in senso antiorario visto dall'alto (90 °: i fronti sono rivolti a destra)

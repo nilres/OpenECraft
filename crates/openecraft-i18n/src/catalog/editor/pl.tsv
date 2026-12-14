@@ -3001,6 +3001,7 @@ The project has no reference drawings	Projekt nie ma rysunków referencyjnych
 The project has no rooms	Projekt nie ma pomieszczeń
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt jest analizowany i sprawdzany w tle; do tego czasu pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów widoki, które potrzebują analizy, pozostają puste do jej zakończenia.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt jest sprawdzany w workerze obok strony; do zakończenia pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów komunikaty wskazujące miejsce są ukryte do ponownego sprawdzenia projektu.
+The project of the last session is now kept in the browser's file system.	Projekt z ostatniej sesji jest teraz przechowywany w systemie plików przeglądarki.
 The project server does not answer: changes are not saved on it until the connection is back	Serwer projektów nie odpowiada: zmiany nie są na nim zapisywane, dopóki połączenie nie wróci
 The project server has confirmed no save of this session yet	Serwer projektów nie potwierdził jeszcze żadnego zapisu w tej sesji
 The project server {} could not open {}.	Serwer projektów {} nie mógł otworzyć {}.
@@ -3062,6 +3063,7 @@ The timing diagram follows this value now	Wykres czasowy śledzi teraz tę warto
 The unified glare rating (UGR) of the luminaires at the seat where they glare most	Ujednolicony wskaźnik olśnienia (UGR) opraw na miejscu, na którym olśniewają najbardziej
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Ujednolicony wskaźnik olśnienia (UGR) opraw, które widzi obserwator, w stanie nowym
 The update failed	Aktualizacja nie powiodła się
+The values are texts in the source language: the dictionary translates them and the missing words list them	Wartości są tekstami w języku źródłowym: słownik je tłumaczy, a lista brakujących słów je pokazuje
 The vertical wire	Przewód pionowy
 The web version is updated on its server.	Wersja internetowa jest aktualizowana na jej serwerze.
 The wire tool routes around symbols and other wires	Narzędzie przewodu prowadzi wokół symboli i innych przewodów
@@ -3122,6 +3124,8 @@ Total selectivity	Selektywność pełna
 Touch screen	Ekran dotykowy
 Transfer project parts to database	Przenieś artykuły projektu do bazy danych
 Translate the project texts; documentation per language	Tłumacz teksty projektu; dokumentacja w każdym języku
+Translate the values	Tłumacz wartości
+Translation	Tłumaczenie
 Transmittance	Współczynnik przepuszczania
 Try again	Spróbuj ponownie
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Obrót wokół osi pionowej, przeciwnie do ruchu wskazówek zegara patrząc z góry (90 °: fronty skierowane w prawo)

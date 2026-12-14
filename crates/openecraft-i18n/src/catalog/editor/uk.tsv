@@ -2999,6 +2999,7 @@ The project has no reference drawings	У проєкті немає опорни�
 The project has no rooms	Проєкт не має приміщень
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проєкт аналізується й перевіряється у фоновому режимі; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів види, яким потрібен аналіз, залишаються порожніми до його завершення.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проєкт перевіряється у воркері поруч зі сторінкою; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів повідомлення, що вказують на місце, приховані до повторної перевірки проєкту.
+The project of the last session is now kept in the browser's file system.	Проєкт останнього сеансу тепер зберігається у файловій системі браузера.
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі
 The project server {} could not open {}.	Сервер проєктів {} не зміг відкрити {}.
@@ -3060,6 +3061,7 @@ The timing diagram follows this value now	Часова діаграма тепе
 The unified glare rating (UGR) of the luminaires at the seat where they glare most	Уніфікована оцінка засліплення (UGR) від світильників на місці, де вони засліплюють найбільше
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Уніфікована оцінка засліплення (UGR) від світильників, які бачить спостерігач, у новому стані
 The update failed	Не вдалося виконати оновлення
+The values are texts in the source language: the dictionary translates them and the missing words list them	Значення — тексти мовою оригіналу: словник перекладає їх, а список відсутніх слів показує їх
 The vertical wire	Вертикальний провід
 The web version is updated on its server.	Вебверсія оновлюється на своєму сервері.
 The wire tool routes around symbols and other wires	Інструмент «Провід» прокладає проводи в обхід символів та інших проводів
@@ -3119,6 +3121,8 @@ Total selectivity	Повна селективність
 Touch screen	Сенсорний екран
 Transfer project parts to database	Передати вироби проєкту до бази даних
 Translate the project texts; documentation per language	Переклад текстів проєкту; документація для кожної мови
+Translate the values	Перекладати значення
+Translation	Переклад
 Transmittance	Коефіцієнт пропускання
 Try again	Повторити
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Поворот навколо вертикалі проти годинникової стрілки, якщо дивитися згори (90 °: фронти повернуті праворуч)

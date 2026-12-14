@@ -3000,6 +3000,7 @@ The project has no reference drawings	Projede referans çizimi yok
 The project has no rooms	Projede oda yok
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proje arka planda analiz edilip kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra analize ihtiyaç duyan görünümler bu bitene kadar boş kalır.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Proje sayfanın yanındaki bir worker içinde kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra bir yeri gösteren iletiler proje yeniden kontrol edilene kadar gizlenir.
+The project of the last session is now kept in the browser's file system.	Son oturumun projesi artık tarayıcının dosya sisteminde tutuluyor.
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
 The project server has confirmed no save of this session yet	Proje sunucusu bu oturumun henüz hiçbir kaydını onaylamadı
 The project server {} could not open {}.	Proje sunucusu {} şunu açamadı: {}.
@@ -3061,6 +3062,7 @@ The timing diagram follows this value now	Zaman diyagramı artık bu değeri izl
 The unified glare rating (UGR) of the luminaires at the seat where they glare most	Armatürlerin en çok kamaştırdığı oturma yerindeki birleşik kamaşma değerlendirmesi (UGR)
 The unified glare rating (UGR) of the luminaires the observer sees, as new	Gözlemcinin gördüğü armatürlerin birleşik kamaşma değerlendirmesi (UGR), yeni durumda
 The update failed	Güncelleme başarısız oldu
+The values are texts in the source language: the dictionary translates them and the missing words list them	Değerler kaynak dildeki metinlerdir: sözlük bunları çevirir ve eksik sözcükler listesi gösterir
 The vertical wire	Dikey tel
 The web version is updated on its server.	Web sürümü kendi sunucusunda güncellenir.
 The wire tool routes around symbols and other wires	Tel aracı sembollerin ve diğer tellerin etrafından yönlendirir
@@ -3120,6 +3122,8 @@ Total selectivity	Tam seçicilik
 Touch screen	Dokunmatik ekran
 Transfer project parts to database	Proje parçalarını veritabanına aktar
 Translate the project texts; documentation per language	Proje metinlerini çevir; dil başına dokümantasyon
+Translate the values	Değerleri çevir
+Translation	Çeviri
 Transmittance	Geçirgenlik
 Try again	Yeniden dene
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Dikey eksen etrafında dönüş, yukarıdan bakıldığında saat yönünün tersine (90 °: ön yüzler sağa bakar)
