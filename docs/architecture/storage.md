@@ -961,23 +961,34 @@ The first two next steps above, and the copies of the record of the hashes:
 - The benchmark's macro now gives its new devices their ids in the same step, as the session does (before, every
   fold and save also paid `Project::complete` on a copy of the project).
 
-Run on 2026-12-15 with `-- journal 500 2000`, the same machine, while another worktree ran `cargo test` (the times
-are high rather than low); 5,000 pages not measured yet:
+Runs on 2026-12-15 with `-- journal 500 2000`, the same machine, each while another worktree ran `cargo test` (the
+times are high rather than low); 5,000 pages not measured yet. *Before this change* is the run of PR 6 above; the
+first run of the follow-up was taken before the texts a rename settles and the rows changed beside the operations
+were compared (`store::retagged`, the compare of the rows the operations do not name), the second with them:
 
-| Pages | Before: macro | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
-| --- | --- | --- | --- | --- |
-| 500 | 4.9 s (23 files) | 63 ms (13 + 41 + 8), 1 file of 2 named | 146 ms (14 + 122 + 10), 23 files of 23 named | 719 ms, 212 files of 212 named |
-| 2,000 | 16.3 s (23 files) | 193 ms (74 + 113 + 6), 1 file of 2 named | 296 ms (66 + 219 + 10), 23 files of 23 named | 765 ms, 212 files of 212 named |
+| Pages | Run | Before: macro | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
+| --- | --- | --- | --- | --- | --- |
+| 500 | Before this change (PR 6) | 4.3 s (23 files) | 108 ms (51 + 49 + 8), 1 file of 3 named | 4.2 s (100 + 4,042 + 12), 23 files of 6,414 named | 4.8 s, 212 files of 6,523 named |
+| 500 | Follow-up, first run | 4.9 s (23 files) | 63 ms (13 + 41 + 8), 1 file of 2 named | 146 ms (14 + 122 + 10), 23 files of 23 named | 719 ms, 212 files of 212 named |
+| 500 | Follow-up, with the rename and the rows beside the operations | 4.0 s (23 files) | 74 ms (16 + 51 + 7), 1 file of 2 named | 158 ms (15 + 135 + 8), 23 files of 23 named | 639 ms, 212 files of 212 named |
+| 2,000 | Before this change (PR 6) | 15.7 s (23 files) | 322 ms (185 + 131 + 6), 1 file of 3 named | 15.5 s (414 + 15,050 + 10), 23 files of 25,515 named | 16.2 s, 212 files of 25,624 named |
+| 2,000 | Follow-up, first run | 16.3 s (23 files) | 193 ms (74 + 113 + 6), 1 file of 2 named | 296 ms (66 + 219 + 10), 23 files of 23 named | 765 ms, 212 files of 212 named |
+| 2,000 | Follow-up, with the rename and the rows beside the operations | 15.8 s (23 files) | 212 ms (89 + 118 + 5), 1 file of 2 named | 313 ms (108 + 195 + 10), 23 files of 23 named | 656 ms, 212 files of 212 named |
 
 - A fold now names only the files it writes (23 for a macro instead of 6,414 and 25,515): the fold of a macro went
-  from 4.2 s to 146 ms at 500 pages and from 15.5 s to 296 ms at 2,000, the changeset from 100 and 414 ms to 14 and
-  66 ms.
-- It still grows with the project (2.0 times the time at 4 times the pages), so done-when 3 is still not met. What
-  remains in proportion to the project: the record of the hashes written at every fold (`journal/folded.json`,
-  1.5 MB at 500 pages, 6.1 MB at 2,000; writing only a delta changes its format, which the builds before BLAKE3
-  read: a decision of plan 3.27, question 8), the copy of the stamps of every file taken at every commit
-  (`SEEN.lock().cloned()`), the index serialised at every fold with the names of every device, and `touched_pages`
-  and `device_ids_current`, which walk the pages.
+  from 4.2 s to 158 ms at 500 pages and from 15.5 s to 313 ms at 2,000 (27 and 50 times faster), the changeset from
+  100 and 414 ms to 15 and 108 ms. Comparing the rows and texts beside the operations costs little: 12 and 17 ms
+  more for a macro than the first run, within the noise of the loaded machine (the burst of ten was faster).
+- It still grows with the project: the fold of a macro took 2.0 times as long at 2,000 pages as at 500 (313 against
+  158 ms at 4 times the pages; the benchmark's own verdict, which allows the square root of the page ratio, calls
+  1.98 flat only by a hair), one symbol 2.9 times. The burst of ten macros stayed flat (656 against 639 ms), so what
+  grows is a fixed cost per fold, not the cost per file written. Done-when 3 is still not met.
+- What remains in proportion to the project, the next steps in this order: the changeset (15 against 108 ms for a
+  macro: `touched_pages` and `device_ids_current` walk the pages, the rows the operations do not name are compared
+  with the store's, and the index is serialised with the names of every device); the record of the hashes written
+  at every fold (`journal/folded.json`, 1.5 MB at 500 pages, 6.1 MB at 2,000; writing only a delta changes its
+  format, which the builds before BLAKE3 read: a decision of plan 3.27, question 8); and the copy of the stamps of
+  every file taken at every commit (`SEEN.lock().cloned()`). Then 5,000 pages measured again.
 
 ### The open cache (plan 3.27 PR 2)
 

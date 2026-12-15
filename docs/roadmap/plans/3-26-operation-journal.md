@@ -543,12 +543,16 @@ only the named fields compared, the record of the hashes without every file) com
 Follow-up of PR 6: a fold splits and names only the device rows its operations touched (`changes::TouchedRows`,
 `History::rows_since`, `storage::Scope`) and compares beside the pages only the fields the inputs name; the table,
 the fields or the project are compared whole where the operations cannot tell (rows unknown, a shared file name,
-ids not current). The record of the hashes is written without copying the stamps. A folded folder equals a
-whole-saved one byte for byte (store and session tests). The fold of a macro went from 4.2 s to 146 ms at 500 pages
-and from 15.5 s to 296 ms at 2,000 ([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-and-fields-follow-up-of-pr-6)),
-but still doubles at four times the pages: done-when 3 waits for the record of the hashes written as a delta (a
-format decision, plan 3.27 question 8), no copy of the stamps per commit and an index without the device names at
-every fold. 5,000 pages to be measured again.
+ids not current). A device or cable that got another tag makes the fold compare every page and every field with a
+rule (the texts `settle_device_refs` changes beside the operations), and the device rows the operations do not name
+are compared with the store's. The record of the hashes is written without copying the stamps. A folded folder
+equals a whole-saved one byte for byte (store and session tests). Measured again with all of it on 2026-12-15 (a
+loaded machine): the fold of a macro went from 4.2 s to 158 ms at 500 pages and from 15.5 s to 313 ms at 2,000, ten
+macros in one fold 639 and 656 ms ([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-and-fields-follow-up-of-pr-6)).
+It still takes 2.0 times as long at four times the pages, so done-when 3 is not met yet: it waits for a changeset
+that does not walk the pages (`touched_pages`, `device_ids_current`, the rows beside the operations, the index with
+the device names), the record of the hashes written as a delta (a format decision, plan 3.27 question 8) and no copy
+of the stamps per commit. 5,000 pages to be measured again.
 
 ## Order and parallelism
 
