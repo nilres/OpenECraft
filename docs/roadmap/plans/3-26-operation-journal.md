@@ -554,6 +554,18 @@ that does not walk the pages (`touched_pages`, `device_ids_current`, the rows be
 the device names), the record of the hashes written as a delta (a format decision, plan 3.27 question 8) and no copy
 of the stamps per commit. 5,000 pages to be measured again.
 
+Second follow-up: the fixed cost of a fold made smaller without a change of format (the write of a commit looks up
+only the files of the kinds written and parses the index once, the stamps changed in place under a lock per folder
+with an undo log instead of copied, the record of the hashes written only when a hash changed, the store's side of
+the changeset without the index); a folded folder still equals a whole-saved one byte for byte, its record of the
+hashes included (`Twins::fold`). Measured at 500, 2,000 and 5,000 pages in one run on 2026-12-15
+([storage.md](../../architecture/storage.md#the-fixed-cost-of-a-fold-made-smaller)): the fold of a macro 133, 235 and
+408 ms (106 s at 5,000 pages in PR 6), one symbol 46, 158 and 290 ms, ten macros 684, 880 and 1,058 ms. At 4 and 10
+times the pages the fold of a macro takes 1.8 and 3.1 times as long, one symbol 3.4 and 6.3 times: it grows more
+slowly than the project but still grows, mostly in the changeset (17, 71 and 194 ms for a macro), so **done-when 3
+is not met yet**. It waits for a changeset that does not walk the project (`touched_pages`, `device_ids_current`,
+what the session can vouch for), the index kept by parts and the record of the hashes as a delta.
+
 ## Order and parallelism
 
 - After the last pull request of 2.3 (the typed operations; #106 and #107 first), 3.24, 3.28 and plan 3.25

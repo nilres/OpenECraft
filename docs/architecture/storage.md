@@ -1020,8 +1020,32 @@ Run on 2026-12-15 with `-- journal 500 2000`, the same machine:
 - The changeset still grows with the project (13 against 62 ms). What is left is to vouch for what the session knows
   so it need not walk the project: whether both sides already have the ids of their devices (`Project::complete`), the
   device rows the operations changed beside the compare of the others, and the names to retag by key. After that,
-  the index kept by parts so only the touched fields and name rows are rendered again. Neither is done yet, and
-  5,000 pages have not been measured again.
+  the index kept by parts so only the touched fields and name rows are rendered again. Neither is done yet.
+
+Run again on 2026-12-15 with `-- journal 500 2000 5000` in one run, the same machine with nothing else running; the
+first run of 5,000 pages since PR 6. *Before: macro* is the whole save of the same edit in the same run (compare +
+write):
+
+| Pages | First save | Before: macro | Journal line | Flush of one transaction | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 500 | 16 s | 4.7 s (82 + 4,619), 23 files | 0.11 ms | 4.4 ms | 46 ms (10 + 28 + 8), 1 file of 2 named | 133 ms (17 + 107 + 9), 23 files of 23 named | 684 ms (26 + 638 + 21), 212 files |
+| 2,000 | 64 s | 16.6 s (351 + 16,226), 23 files | 0.15 ms | 4.7 ms | 158 ms (88 + 62 + 7), 1 file of 2 named | 235 ms (71 + 152 + 13), 23 files of 23 named | 880 ms (94 + 755 + 31), 212 files |
+| 5,000 | 165 s | 117 s (920 + 116,098), 23 files | 0.20 ms | 11.9 ms | 290 ms (160 + 122 + 8), 1 file of 2 named | 408 ms (194 + 205 + 9), 23 files of 23 named | 1,058 ms (224 + 816 + 19), 212 files |
+
+- At 5,000 pages the fold of a macro went from 106 s (PR 6) to 408 ms, one symbol from 867 to 290 ms and ten macros
+  from 107 s to 1.1 s; the whole save of the same macro still takes 117 s.
+- Against 500 pages, at 4 and 10 times the pages: the fold of a macro takes 1.8 and 3.1 times as long, one symbol
+  3.4 and 6.3 times, ten macros 1.3 and 1.6 times. The benchmark's own verdict (which allows the square root of the
+  page ratio) calls the macro flat, but the fold still grows with the project, so **done-when 3 of the plan is not
+  met**. What grows is the changeset: 17, 71 and 194 ms for a macro (11.7 times at 10 times the pages, in proportion
+  to the project), 10, 88 and 160 ms for one symbol. The write grows less (107, 152 and 205 ms for a macro, 1.9
+  times; 28, 62 and 122 ms for one symbol, 4.3 times): it still writes the record of the hashes whole (15.2 MB at
+  5,000 pages) whenever a hash changed. The flush of one transaction took 4 to 5 ms at 500 and 2,000 pages and 12 ms
+  at 5,000 (6.6 ms in the run of PR 6: Windows with Defender, not the journal, decides it).
+- Next steps, in this order: a changeset that does not walk the project (`touched_pages` and `device_ids_current`;
+  whether both sides have the ids of their devices, the device rows beside the operations and the names to retag
+  vouched for by the session instead of compared); the index kept by parts; the record of the hashes as a delta once
+  plan 3.27 question 8 decides its format. Then 500, 2,000 and 5,000 pages measured again.
 
 ### The open cache (plan 3.27 PR 2)
 
