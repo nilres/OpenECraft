@@ -766,6 +766,7 @@ fn what_the_formats_of_a_definition_read_is_in_its_areas() {
                             "tubing" => root_areas(ReportRoot::Tubing).to_vec(),
                             "loop" => root_areas(ReportRoot::PctLoop).to_vec(),
                             "marker" => root_areas(ReportRoot::Marker).to_vec(),
+                            "connection" => root_areas(ReportRoot::Connection).to_vec(),
                             other => panic!("{}: a read of an unknown kind {other:?} ({read:?}) on {on}", d.name),
                         };
                         if read.key.starts_with("project.") {

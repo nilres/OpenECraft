@@ -821,7 +821,7 @@ impl<'a> Reader<'a> {
             self.note(Read { object: path::reference(prj, &located.object), key: located.key.clone() });
             return Ok(Found::Value(self.value_of(&located)));
         }
-        if let Node::Object(o @ (Object::Derived(..) | Object::Connection(_))) = node {
+        if let (Node::Object(o @ (Object::Derived(..) | Object::Connection(_))), true) = (node, first.name != "project") {
             let names: Vec<String> = steps.iter().map(|s| s.name.clone()).collect();
             let v = self.derived.and_then(|d| d.value(o, &names)).ok_or(ResolveError::Unknown)?;
             self.note(Read { object: path::reference(prj, o), key: names.join(".") });

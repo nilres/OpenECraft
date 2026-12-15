@@ -1075,11 +1075,11 @@ pub enum Object {
     Cable(String),
     /// Part number.
     Part(String),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection whose key repeats): its kind and its index among the rows of one
-    /// report run. Valid only within that run, never stored.
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection whose key
+    /// repeats): its kind and its index among the rows of one report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
     /// A point-to-point connection, a lookup key like `Function`: its properties come
-    /// from the analysis, so it has none here yet.
+    /// from the analysis, and only a report run passes them in (`block_format::Derived`).
     Connection(crate::model::connection::ConnectionKey),
 }
 

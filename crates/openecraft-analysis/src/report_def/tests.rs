@@ -544,6 +544,7 @@ fn every_connection_of_the_examples_has_a_key_of_its_own() {
         let an = Analysis::build(&prj);
         let keys: std::collections::HashSet<_> = an.connections.iter().map(|c| c.key).collect();
         assert_eq!(keys.len(), an.connections.len(), "{name}: a key names one connection");
+        assert!(DerivedRows::connections(&prj, &an.connections).kind.is_none(), "{name}: the rows are named by their keys");
     }
 }
 
@@ -566,6 +567,13 @@ fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names()
     assert_eq!(read(&obj, "from_device").text(), prj.pages[c.a.page].symbols[c.a.sym].tag);
     let target = &prj.pages[c.b.page].symbols[c.b.sym];
     assert_eq!(read(&obj, "to_page").text(), crate::reports::loc_str(&prj, c.b.page, target.pos), "the place of the target end");
+    let tag = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
+    let wired = an.connections.iter().find(|c| !c.harness.is_empty() && tag(c.a) != tag(c.b)).unwrap();
+    let at = Object::Connection(wired.key);
+    assert_eq!((read(&at, "from_device").text(), read(&at, "to_device").text(), read(&at, "harness").text()), (tag(wired.a), tag(wired.b), wired.harness.clone()));
+    assert!(!prj.info.name.is_empty());
+    assert_eq!(read(&obj, "project.name").text(), prj.info.name, "the project is reached from every row");
+    assert_eq!(evaluate_text_in(&prj, None, &obj, "project.name").unwrap().value.text(), prj.info.name, "and outside a report run");
     assert!(matches!(read(&obj, "nonsense"), Value::Error(_)), "an unknown name is refused");
     assert!(matches!(read(&obj, "marker.text"), Value::Error(_)), "a connection is no marker");
     assert!(matches!(read(&Object::Derived(DerivedKind::Marker, 0), "from"), Value::Error(_)), "a marker is no connection");
