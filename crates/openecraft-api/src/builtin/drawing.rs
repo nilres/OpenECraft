@@ -846,7 +846,7 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
         let named = |f: Func| matches!(f, Func::Potential | Func::Interruption) && s.label == dev;
         let hit = match id {
             Some(id) => s.id == id,
-            None => s.tag == dev || symbols.get(&s.sym).is_some_and(|d| named(d.func)),
+            None => s.tag == dev || symbols.get(&s.sym).is_some_and(|d| named(s.func(&d))),
         };
         if hit {
             let pins = pins_of(symbols, s);
@@ -1780,7 +1780,7 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
     }
     if along == Some(true) {
         for s in prj.pages[i].symbols.iter().filter(|s| sel.contains(&s.id)) {
-            if symbols.get(&s.sym).is_some_and(|d| d.func == Func::Interruption && !render::is_vertical_point(&d, s)) {
+            if symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Interruption && !render::is_vertical_point(&d, s)) {
                 return Err(tr_fmt!("Interruption point {} is not vertical: its texts already run along the conductor", s.id));
             }
         }
@@ -1800,7 +1800,7 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
     let place_json = |t: TextPlace| json!({ "x": t.offset.x, "y": t.offset.y, "align": anchor_code(t.anchor), "angle": t.angle });
     let mut points = Vec::new();
     for s in prj.pages[i].symbols.iter_mut().filter(|s| sel.contains(&s.id)) {
-        let Some(def) = symbols.get(&s.sym).filter(|d| d.func == Func::Interruption) else { continue };
+        let Some(def) = symbols.get(&s.sym).filter(|d| s.func(&d) == Func::Interruption) else { continue };
         if let Some(side) = side {
             s.set_text_side(side);
         }

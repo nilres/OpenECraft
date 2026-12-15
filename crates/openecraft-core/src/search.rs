@@ -261,7 +261,7 @@ pub fn find(prj: &Project, q: &Query) -> Vec<Hit> {
             out.push(Hit { kind: Kind::Page, page: Some(pi), item: 0, text: format!("{} {}", pg.name, pg.description).trim().to_string() });
         }
         for s in &pg.symbols {
-            let func = prj.symbol(&s.sym).map(|d| d.func);
+            let func = prj.symbol(&s.sym).map(|d| s.func(&d));
             if func == Some(Func::Terminal) || matches!(func, Some(Func::Plug(_))) {
                 let t = format!("{}:{}", s.tag, if func == Some(Func::Terminal) { s.terminal_key() } else { s.label.clone() });
                 if q.wants(Kind::Terminal) && q.matches(&t) {
@@ -270,7 +270,7 @@ pub fn find(prj: &Project, q: &Query) -> Vec<Hit> {
             } else if q.wants(Kind::Device) && !s.tag.is_empty() && q.matches(&s.tag) && devices.insert(s.tag.clone()) {
                 out.push(Hit { kind: Kind::Device, page: Some(pi), item: s.id, text: s.tag.clone() });
             }
-            if q.wants(Kind::FunctionText) && q.matches(&s.function_text) {
+            if !s.is_placement() && q.wants(Kind::FunctionText) && q.matches(&s.function_text) {
                 out.push(Hit { kind: Kind::FunctionText, page: Some(pi), item: s.id, text: s.function_text.replace('\n', " ") });
             }
         }

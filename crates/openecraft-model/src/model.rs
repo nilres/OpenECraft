@@ -1722,10 +1722,10 @@ impl SymbolInst {
 
     /// A cable marker follows its inventory; other explicit part references never fall back.
     pub fn selected_part_number<'a>(&self, prj: &'a Project) -> Option<&'a str> {
-        if let Some(tag)=self.values.get("function.cable").filter(|tag|!tag.is_empty()) {
+        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
             return prj.cable(tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
-        if let Some(number) = self.values.get("function.part_number") {
+        if let Some(number) = prj.function_of(self).values.get("function.part_number") {
             if let Some(device) = prj.devices.get(&self.tag) {
                 if let Some(part)=device.parts.iter().find(|p|p.number==*number) {return Some(part.number.as_str());}
             }
@@ -1736,7 +1736,7 @@ impl SymbolInst {
 
     pub fn assigned_part_number<'a>(&self, prj: &'a Project, index: usize) -> Option<&'a str> {
         let index = index.checked_sub(1)?;
-        if let Some(tag)=self.values.get("function.cable").filter(|tag|!tag.is_empty()) {
+        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
             return prj.cable(tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(device) = prj.devices.get(&self.tag) {

@@ -193,7 +193,7 @@ impl PageScan {
         // terminal jumper rail); other pins need a wire end.
         for s in &page.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(def.func, Func::Overview | Func::Graphic) {
+            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
                 continue;
             }
             for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal) {
@@ -219,7 +219,7 @@ impl PageScan {
         }
         for (si, s) in page.symbols.iter().enumerate() {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(def.func, Func::Overview | Func::Graphic) {
+            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
                 continue;
             }
             let mut nodes = Vec::new();
@@ -323,7 +323,7 @@ fn device_points(prj: &Project, page: &Page) -> HashSet<(i64, i64)> {
     let mut points = HashSet::new();
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        if matches!(def.func, Func::Overview) || !def.func.has_tag() {
+        if matches!(s.func(&def), Func::Overview) || !def.func.has_tag() {
             continue;
         }
         for (i, pin) in def.pins.iter().enumerate() {
@@ -813,7 +813,7 @@ pub fn chained_pins(prj: &Project, net: &Net) -> Vec<PinRef> {
         .iter()
         .filter(|p| {
             let s = &prj.pages[p.page].symbols[p.sym];
-            prj.symbol(&s.sym).map(|d| d.func.has_tag()).unwrap_or(false)
+            prj.symbol(&s.sym).map(|d| s.func(&d).has_tag()).unwrap_or(false)
         })
         .copied()
         .collect();

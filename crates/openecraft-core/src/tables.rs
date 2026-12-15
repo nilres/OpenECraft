@@ -709,7 +709,7 @@ fn set_terminal_key(prj: &mut Project, pi: usize, si: usize, value: &str) -> Res
 pub fn set_property(prj: &mut Project, obj: &crate::properties::Object, key: &str, value: &str) -> Result<(), String> {
     if let (crate::properties::Object::Function(id), "terminal.number" | "function.label") = (obj, key) {
         let symbols = prj.symbol_table();
-        let terminal = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == *id).filter(|s| symbols.get(&s.sym).is_some_and(|d| d.func == Func::Terminal));
+        let terminal = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == *id).filter(|s| symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal));
         if let Some(s) = terminal {
             let (tag, own, value) = (s.tag.clone(), s.own_level(), value.trim());
             let keyed = crate::strips::parse_key(value).1.is_some();

@@ -170,7 +170,7 @@ pub fn symbol_json(symbols: &Symbols, s: &SymbolInst) -> Value {
         "symbol": s.sym,
         "tag": s.tag,
         "label": s.label,
-        "level": symbols.get(&s.sym).filter(|d| d.func == openecraft_core::symbols::Func::Terminal).and(s.own_level()),
+        "level": symbols.get(&s.sym).filter(|d| s.func(&d) == openecraft_core::symbols::Func::Terminal).and(s.own_level()),
         "function_text": s.function_text,
         "x": s.pos.x,
         "y": s.pos.y,

@@ -7,9 +7,12 @@
 //! On its page it counts as [`Func::Overview`] whatever its symbol says, so it is neither
 //! analysed nor a main function ([`SymbolInst::func`]).
 
+use crate::engine::{Object, Op, PropRef, TypedOp};
+use crate::model::released::Refusal;
 use crate::model::{Project, SymbolInst};
-use crate::symbols::{Func, SymbolDef};
-use std::collections::HashMap;
+use crate::symbols::{Category, Func, SymbolDef};
+use openecraft_i18n::tr_fmt;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex};
 
 /// The property values a further placement has of its own.
@@ -75,7 +78,20 @@ impl Project {
         if !s.is_placement() {
             return Ok(id);
         }
-        self.function_place(s).map(|(_, f)| f.id).ok_or_else(|| openecraft_i18n::tr_fmt!("The function shown by {} is not in the project", s.tag))
+        self.function_place(s).map(|(_, f)| f.id).ok_or_else(|| tr_fmt!("The function shown by {} is not in the project", s.tag))
+    }
+
+    /// [`Self::function_id`] for an edit made at the symbol `id`: refused where the function is
+    /// drawn on a released page (the page of `id` itself is the caller's to check).
+    pub fn editable_function(&self, id: u64) -> Result<u64, String> {
+        let function = self.function_id(id)?;
+        if let Some((page, _)) = self.placed_symbol(function).filter(|_| function != id) {
+            let refusal = Refusal::of(self, [self.pages[page].id]);
+            if !refusal.is_empty() {
+                return Err(refusal.refuse());
+            }
+        }
+        Ok(function)
     }
 
     /// The symbol with hidden id `id` on the pages, and its page.
@@ -97,6 +113,192 @@ impl Project {
             }
         }
     }
+}
+
+// ------------------------------------------------------- the function data
+
+/// The value keys a placement keeps apart from its function's.
+fn is_own(key: &str) -> bool {
+    PLACEMENT_KEYS.contains(&key)
+}
+
+/// Whether the symbol holds function data itself, which a further placement never does.
+fn holds_data(s: &SymbolInst) -> bool {
+    !s.label.is_empty() || !s.function_text.is_empty() || !s.function_def.is_empty() || !s.plc_bindings.is_empty() || s.level.is_some() || s.values.keys().any(|k| !is_own(k))
+}
+
+/// Gives `to` the function data of `from`; the values of the placement `to` stay.
+fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
+    to.label = from.label.clone();
+    to.function_text = from.function_text.clone();
+    to.function_def = from.function_def.clone();
+    to.plc_bindings = from.plc_bindings.clone();
+    to.level = from.level;
+    to.values.retain(|k, _| is_own(k));
+    to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.clone(), v.clone())));
+}
+
+/// Copies the property rows of `from` in `source` to the object `to`.
+fn take_rows(prj: &mut Project, to: u64, source: &Project, from: u64) {
+    for (prop, index, value) in source.property_rows.of_object(from) {
+        prj.property_rows.set(to, prop, index, Some(value.clone()));
+    }
+}
+
+fn symbol_mut(prj: &mut Project, id: u64) -> Option<&mut SymbolInst> {
+    prj.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id)
+}
+
+/// Makes the symbol `placement` a further placement of `function`, or with 0 a function of its
+/// own that keeps what it showed. A text the symbol has goes to a function without one.
+pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), String> {
+    let missing = |id: u64| tr_fmt!("No symbol with id {}", id);
+    let (page, s) = prj.placed_symbol(placement).ok_or_else(|| missing(placement))?;
+    let released = |pages: &[usize]| Some(Refusal::of(prj, pages.iter().map(|i| prj.pages[*i].id))).filter(|r| !r.is_empty()).map(|r| r.refuse());
+    if function == 0 {
+        if let Some(refusal) = released(&[page]) {
+            return Err(refusal);
+        }
+        let Some(from) = prj.function_place(s).map(|(_, f)| f.clone()) else {
+            if let Some(s) = symbol_mut(prj, placement) {
+                s.function = 0;
+            }
+            return Ok(());
+        };
+        let source = prj.clone();
+        take_rows(prj, placement, &source, from.id);
+        if let Some(s) = symbol_mut(prj, placement) {
+            take_data(s, &from);
+            s.function = 0;
+        }
+        return Ok(());
+    }
+    let (target_page, f) = prj.placed_symbol(function).ok_or_else(|| missing(function))?;
+    let kind = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| (d.func, d.category));
+    let single = |s: &SymbolInst| kind(s).is_some_and(|(_, c)| c == Category::SingleLine);
+    if !single(s) && !kind(s).is_some_and(|(func, _)| func == Func::Overview) {
+        return Err(tr_fmt!("{}: only a single-line or overview symbol can be a further placement", s.tag));
+    }
+    let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && kind(f).is_some_and(|(func, _)| func.has_tag() && func != Func::Overview);
+    if !is_function || f.tag != s.tag {
+        return Err(tr_fmt!("{}: symbol {} is no function of this device", s.tag, function));
+    }
+    if prj.pages.iter().flat_map(|p| &p.symbols).any(|o| o.function == placement) {
+        return Err(tr_fmt!("{}: the symbol is the function of further placements", s.tag));
+    }
+    if single(s) && prj.pages.iter().flat_map(|p| &p.symbols).any(|o| o.function == function && o.id != placement && single(o)) {
+        return Err(tr_fmt!("{}: the function has a single-line placement already", s.tag));
+    }
+    if !s.function_text.is_empty() && !f.function_text.is_empty() && s.function_text != f.function_text {
+        return Err(tr_fmt!("{}: the function texts of the two symbols differ", s.tag));
+    }
+    if let Some(refusal) = released(&[page, target_page]) {
+        return Err(refusal);
+    }
+    let text = s.function_text.clone();
+    if let Some(f) = symbol_mut(prj, function).filter(|f| f.function_text.is_empty()) {
+        f.function_text = text;
+    }
+    if let Some(s) = symbol_mut(prj, placement) {
+        take_data(s, &SymbolInst::default());
+        s.function = function;
+    }
+    Ok(())
+}
+
+// --------------------------------------------- placements follow their function
+
+/// Whether the ops can change what placements depend on: anything of a symbol or a page but
+/// moving, turning and mirroring symbols.
+pub fn touched(ops: &[Op]) -> bool {
+    ops.iter().any(|op| match op {
+        Op::Typed(TypedOp::SetProp { prop, .. }) => !matches!(prop, PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror),
+        Op::Typed(TypedOp::Create { object, .. } | TypedOp::Delete { object, .. } | TypedOp::Update { after: object, .. }) => matches!(object, Object::Symbol(_) | Object::Page(_)),
+        Op::Typed(TypedOp::SetField { after, .. }) => matches!(after.name(), "pages" | "model_options"),
+        _ => false,
+    })
+}
+
+/// What the placements have to change after an edit of their functions ([`changes`]).
+#[derive(Debug, Default, PartialEq)]
+pub struct Follow {
+    /// Placements and the new device tag of their function.
+    tags: Vec<(u64, String)>,
+    /// Functions that are gone, each with the placement that takes its data over.
+    heirs: BTreeMap<u64, u64>,
+}
+
+/// What the further placements have to follow between `before` and `prj`: the new device tag of
+/// their function, and a function that was deleted, which lives on in its first placement in
+/// page order. A function parked in an inactive option is not gone.
+pub fn changes(prj: &Project, before: &Project) -> Follow {
+    let mut out = Follow::default();
+    let placed: Vec<&SymbolInst> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()).collect();
+    for s in placed {
+        match prj.placed_symbol(s.function) {
+            Some((_, f)) => {
+                let retagged = || before.placed_symbol(f.id).is_some_and(|(_, old)| old.tag == s.tag);
+                if f.tag != s.tag && !f.is_placement() && retagged() {
+                    out.tags.push((s.id, f.tag.clone()));
+                }
+            }
+            None if out.heirs.contains_key(&s.function) => {}
+            None => {
+                let was = before.placed_symbol(s.function).is_some_and(|(_, f)| !f.is_placement() && f.tag == s.tag);
+                if was && !prj.model_options.ids().contains(&s.function) {
+                    out.heirs.insert(s.function, s.id);
+                }
+            }
+        }
+    }
+    out
+}
+
+impl Follow {
+    pub fn is_empty(&self) -> bool {
+        self.tags.is_empty() && self.heirs.is_empty()
+    }
+
+    /// Makes the changes; the data of the functions that are gone comes from `before`.
+    pub fn apply(&self, prj: &mut Project, before: &Project) {
+        for (id, tag) in &self.tags {
+            if let Some(s) = symbol_mut(prj, *id) {
+                s.set_tag(tag.clone());
+            }
+        }
+        for (&gone, &heir) in &self.heirs {
+            let Some((_, from)) = before.placed_symbol(gone) else { continue };
+            if let Some(s) = symbol_mut(prj, heir) {
+                take_data(s, from);
+            }
+            for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.function == gone) {
+                s.function = if s.id == heir { 0 } else { heir };
+            }
+            take_rows(prj, heir, before, gone);
+            let keys: Vec<(String, String)> = before.foreign_keys.iter().filter(|k| k.object == gone).map(|k| (k.system.to_string(), k.foreign.to_string())).collect();
+            for (system, foreign) in keys {
+                prj.foreign_keys.put(&system, &foreign, Some(heir));
+            }
+        }
+    }
+}
+
+/// Why the step from `before` to `after` is refused: it gives a further placement data of its
+/// own, which nothing would show, or another device tag than its function's. What an older
+/// version left that way does not stop other edits.
+pub fn refused(before: &Project, after: &Project) -> Option<String> {
+    after.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()).find_map(|s| {
+        let astray = |p: &Project, s: &SymbolInst| p.placed_symbol(s.function).is_some_and(|(_, f)| f.tag != s.tag);
+        let (data, tag) = (holds_data(s), astray(after, s));
+        if !data && !tag {
+            return None;
+        }
+        let old = before.placed_symbol(s.id).map(|(_, o)| o).filter(|o| o.function == s.function);
+        if data && !old.is_some_and(holds_data) {
+            return Some(tr_fmt!("{} is a further placement: its data is changed at its function", s.tag));
+        }
+        (tag && old.is_some_and(|o| !astray(before, o))).then(|| tr_fmt!("{} is a further placement: its device tag is changed at its function", s.tag))
+    })
 }
 
 #[cfg(test)]

@@ -1303,7 +1303,7 @@ fn potential_list(prj: &Project, nl: &Netlist) -> Table {
             .iter()
             .filter(|p| {
                 let s = &prj.pages[p.page].symbols[p.sym];
-                prj.symbol(&s.sym).map(|d| d.func.has_tag()).unwrap_or(false)
+                prj.symbol(&s.sym).map(|d| s.func(&d).has_tag()).unwrap_or(false)
             })
             .map(|p| pin_designation(prj, *p))
             .collect();

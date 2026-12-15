@@ -62,10 +62,10 @@ fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
     for s in &page.symbols {
         let Some(def) = symbols.0.get(&s.sym) else { continue };
         let loc = Loc { page: 0, sym_id: s.id, pos: s.pos };
-        if page.kind == PageKind::Overview && def.func != Func::Overview {
+        if page.kind == PageKind::Overview && s.func(&def) != Func::Overview {
             continue;
         }
-        match def.func {
+        match s.func(&def) {
             Func::Interruption => idx.interruptions.entry(s.interruption_key()).or_default().push(loc),
             Func::Potential | Func::Junction | Func::Graphic => {}
             _ if s.tag.is_empty() => {}

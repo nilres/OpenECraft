@@ -10,7 +10,7 @@ use crate::symbols::{Func, PinKind};
 pub use crate::model::plugs::{Pin, PlugData};
 
 fn pin_kind(prj: &Project, s: &SymbolInst) -> Option<PinKind> {
-    match prj.symbol(&s.sym).map(|d| d.func) {
+    match prj.symbol(&s.sym).map(|d| s.func(&d)) {
         Some(Func::Plug(k)) => Some(k),
         _ => None,
     }

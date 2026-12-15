@@ -128,10 +128,10 @@ impl Index {
             for s in &page.symbols {
                 let Some(def) = prj.symbol(&s.sym) else { continue };
                 let loc = Loc { page: pi, sym_id: s.id, pos: s.pos };
-                if page.kind == PageKind::Overview && def.func != Func::Overview {
+                if page.kind == PageKind::Overview && s.func(&def) != Func::Overview {
                     continue;
                 }
-                match def.func {
+                match s.func(&def) {
                     Func::Interruption => idx.interruptions.entry(s.interruption_key()).or_default().push(loc),
                     Func::Potential | Func::Junction | Func::Graphic => {}
                     _ if s.tag.is_empty() => {}

@@ -206,7 +206,7 @@ fn is_consumer(prj: &Project, tag: &str) -> bool {
 fn switches(prj: &Project, s: &SymbolInst) -> bool {
     passes_current(prj, s)
         || is_protective(&s.sym)
-        || prj.symbol(&s.sym).is_some_and(|d| matches!(d.func, Func::Aux(_)))
+        || prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Aux(_)))
         || matches!(
             kind_of_symbol(&s.sym),
             Some(
@@ -261,7 +261,7 @@ fn budgets(prj: &Project, nl: &Netlist) -> Vec<Budget> {
                     if switches(prj, o) {
                         todo.extend((0..o.pins.len()).filter(|&j| j != pr.pin).filter_map(|j| nl.pin_net.get(&(o.id, j)).copied()));
                     }
-                    if prj.symbol(&o.sym).is_some_and(|d| !d.func.is_feedthrough()) && !is_protective(&o.sym) {
+                    if prj.symbol(&o.sym).is_some_and(|d| !o.func(&d).is_feedthrough()) && !is_protective(&o.sym) {
                         tags.insert(o.tag.clone());
                     }
                 }

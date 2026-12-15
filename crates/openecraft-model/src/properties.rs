@@ -1116,7 +1116,7 @@ impl Object {
             Object::Page(_) => vec![ObjectClass::Page],
             Object::Device(_) => vec![ObjectClass::Device, ObjectClass::Part],
             Object::Function(id) => {
-                let func = find_symbol(prj, *id).and_then(|(_, s)| prj.symbol(&s.sym)).map(|d| d.func);
+                let func = function_at(prj, *id).and_then(|(_, s)| prj.symbol(&s.sym)).map(|d| d.func);
                 match func {
                     Some(Func::Terminal) => vec![ObjectClass::Function, ObjectClass::Terminal, ObjectClass::Part],
                     Some(Func::Plc) => vec![ObjectClass::Function, ObjectClass::PlcPoint, ObjectClass::Part],
@@ -1156,9 +1156,28 @@ fn find_symbol_mut(prj: &mut Project, id: u64) -> Option<&mut SymbolInst> {
     prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id)
 }
 
+/// The symbol that holds the function data of symbol `id` and its page: the symbol itself, or
+/// the function a further placement shows (roadmap 2.19).
+fn function_at(prj: &Project, id: u64) -> Option<(usize, &SymbolInst)> {
+    let (pi, s) = find_symbol(prj, id)?;
+    Some(prj.function_place(s).unwrap_or((pi, s)))
+}
+
+/// The object the value of `key` is stored at: for a further placement its function, except
+/// for what belongs to the placement.
+fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Cow<'a, Object> {
+    match obj {
+        Object::Function(id) if !crate::placements::PLACEMENT_KEYS.contains(&key) => match prj.function_id(*id) {
+            Ok(function) if function != *id => std::borrow::Cow::Owned(Object::Function(function)),
+            _ => std::borrow::Cow::Borrowed(obj),
+        },
+        _ => std::borrow::Cow::Borrowed(obj),
+    }
+}
+
 /// The symbols of a device, main functions first.
 fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
-    let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag).map(move |s| (pi, s))).collect();
+    let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()).map(move |s| (pi, s))).collect();
     v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| d.func), Some(Func::Main { .. })));
     v
 }
@@ -1240,6 +1259,7 @@ fn row_text(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<Strin
 /// Stored value of a property (no fallbacks): the row of a custom or unit property,
 /// else the text in the object's `values`.
 pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+    let obj = &*data_object(prj, obj, key);
     if let Some(text) = def(prj, key).and_then(|d| row_text(prj, obj, d, key)) {
         return Some(text.into());
     }
@@ -1283,7 +1303,7 @@ pub const CHAIN: [Level; 9] = [Level::Own, Level::Device, Level::Region, Level::
 /// insertion point of its symbol, a device by that of its main function.
 fn region_value(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     let (pi, s) = match obj {
-        Object::Function(id) => find_symbol(prj, *id)?,
+        Object::Function(id) => function_at(prj, *id)?,
         Object::Device(tag) => device_symbols(prj, tag).first().copied()?,
         _ => return None,
     };
@@ -1341,7 +1361,7 @@ fn resolve_block(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> (String
 /// A value and its level; "" = none. Never stored.
 fn resolve(prj: &Project, obj: &Object, key: &str) -> (String, Level) {
     let Some(d) = def(prj, key) else { return (String::new(), Level::Model) };
-    if let Object::Function(id)=obj {
+    if let Object::Function(id)=&*data_object(prj,obj,key) {
         if let Some((field,index))=crate::model::plc_hw::bindings::property(key) {
             if let Some(value)=crate::model::plc_hw::bindings::value(prj,*id,index,field) {
                 let level = if stored(prj, obj, key).is_some() { Level::Own } else { Level::Model };
@@ -1454,6 +1474,14 @@ pub fn set(prj: &mut Project, obj: &Object, key: &str, value: &str) -> Result<()
 /// [`set`] with the check that turns the given text into the text stored.
 fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&PropDef, &str) -> Result<String, String>) -> Result<(), String> {
     let d = valid_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?.clone();
+    let data;
+    let obj = match obj {
+        Object::Function(id) if !crate::placements::PLACEMENT_KEYS.contains(&key) => {
+            data = Object::Function(prj.editable_function(*id)?);
+            &data
+        }
+        _ => obj,
+    };
     if !obj.classes(prj).iter().any(|c| crate::schema::applies(&d, *c)) {
         return Err(tr_fmt!("{} is not a property of {}", d.title(), obj.title(prj)));
     }
@@ -1651,7 +1679,7 @@ fn set_part(prj: &mut Project, obj: &Object, d: &PropDef, value: &str) -> Result
 pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool) -> Vec<(String, &'a PropDef)> {
     let classes = obj.classes(prj);
     let groups = function_def(prj, obj).map(|f| f.category.groups());
-    let channels=if let Object::Function(id)=obj {find_symbol(prj,*id).and_then(|(_,s)|prj.symbol(&s.sym)).map(|d|d.plc_channels.len()).unwrap_or(0)} else {0};
+    let channels=if let Object::Function(id)=obj {function_at(prj,*id).and_then(|(_,s)|prj.symbol(&s.sym)).map(|d|d.plc_channels.len()).unwrap_or(0)} else {0};
     let mut out = Vec::new();
     // A setting of this computer is no property of the project to show or pick.
     for d in all_defs(prj).filter(|d| classes.iter().any(|c| crate::schema::applies(d, *c)) && !(d.setting && crate::settings::machine_only(&d.key))) {
@@ -1671,11 +1699,14 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
 /// Stored values of the object whose keys are not defined (e.g. from a library
 /// that was removed).
 pub fn undefined_values(prj: &Project, obj: &Object) -> Vec<(String, String)> {
+    let obj = &*data_object(prj, obj, "");
     values(prj, obj).map(|v| v.iter().filter(|(k, _)| valid_key(prj, k).is_none()).map(|(k, v)| (k.clone(), v.clone())).collect()).unwrap_or_default()
 }
 
 /// Copies all stored values of one object to others (of the same kind).
 pub fn copy_values(prj: &mut Project, from: &Object, to: &[Object]) -> usize {
+    let from = &data_object(prj, from, "").into_owned();
+    let to: Vec<Object> = to.iter().map(|o| data_object(prj, o, "").into_owned()).collect();
     let src = values(prj, from).cloned().unwrap_or_default();
     let src_rows: Vec<_> = object_id(prj, from).map(|id| prj.property_rows.of_object(id).map(|(p, i, v)| (p, i, v.clone())).collect()).unwrap_or_default();
     let mut n = 0;
@@ -1881,13 +1912,15 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         Object::Function(id) => {
             let (pi, s) = find_symbol(prj, *id)?;
             let sd = prj.symbol(&s.sym);
+            // The data of the function; what is drawn here (symbol, place, pins, references) stays.
+            let f = prj.function_of(s);
             Some(match key {
-                "terminal.number" => s.terminal_key(),
-                "function.label" | "plc.address" => s.label.clone(),
-                "function.function_text" => s.function_text.clone(),
+                "terminal.number" => f.terminal_key(),
+                "function.label" | "plc.address" => f.label.clone(),
+                "function.function_text" => f.function_text.clone(),
                 "function.part_index" => match selected_part_number(prj, s) {
                     Some(number) => prj.devices.get(&s.tag).and_then(|d| d.parts.iter().position(|p| p.number == number)).map(|i| (i+1).to_string()).unwrap_or_else(|| "1".into()),
-                    None if s.values.contains_key("function.part_number") => "0".into(),
+                    None if f.values.contains_key("function.part_number") => "0".into(),
                     None => "1".into(),
                 },
                 "function.part_number" => selected_part_number(prj, s).unwrap_or_default().to_string(),
@@ -1899,7 +1932,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 CROSS_REFERENCES => CROSS_REFERENCE_TEXT.get().map(|f| f(prj, pi, s)).unwrap_or_default(),
                 "function.definition" => functions::of_symbol(prj, s).map(|f| f.title()).unwrap_or_default(),
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
-                "function.main" => yes_no(matches!(sd.map(|d| d.func), Some(Func::Main { .. }))),
+                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| d.func), Some(Func::Main { .. }))),
                 "terminal.strip" | "plc.card" => s.tag.clone(),
                 _ => return None,
             })

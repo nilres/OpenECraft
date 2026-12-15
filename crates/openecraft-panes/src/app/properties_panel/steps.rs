@@ -443,7 +443,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             let (pi, si) = symbol_at(prj, page, symbol)?;
             let s = prj.pages[pi].symbols[si].clone();
             // A terminal with a level of its own moves to another strip only where its level is free there.
-            if prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Terminal) {
+            if prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal) {
                 strips::check_strip_change(prj, pi, si, &tag)?;
             }
             let points = if device_boxes::is_box(&s) { device_boxes::points_of(prj, &prj.pages[pi], s.id) } else { Vec::new() };
@@ -457,7 +457,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         Step::RenumberContact { page, symbol } => edit_copy(session, "renumber_contact", |prj| {
             let (pi, si) = symbol_at(prj, page, symbol)?;
             let s = &prj.pages[pi].symbols[si];
-            let Some(Func::Aux(kind)) = prj.symbol(&s.sym).map(|d| d.func) else { return Err(tr_fmt!("No symbol with id {}", symbol)) };
+            let Some(Func::Aux(kind)) = prj.symbol(&s.sym).map(|d| s.func(&d)) else { return Err(tr_fmt!("No symbol with id {}", symbol)) };
             let pins = ops::next_contact_pins(prj, &s.tag, kind, Some(s.id));
             prj.pages[pi].symbols[si].pins = pins;
             Ok(())

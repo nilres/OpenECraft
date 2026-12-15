@@ -198,7 +198,7 @@ pub(super) fn device_connections(prj: &Project, idx: &Index, conns: &[Connection
         for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
             for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| &s.tag == tag) {
                 let Some(def) = prj.symbol(&s.sym) else { continue };
-                if matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Overview | Func::Potential | Func::Interruption) {
+                if matches!(s.func(&def), Func::Terminal | Func::Plug(_) | Func::Overview | Func::Potential | Func::Interruption) {
                     continue;
                 }
                 for pin in 0..def.pins.len() {

@@ -351,7 +351,12 @@ pub fn synchronize(prj: &mut Project) -> usize {
     let mut copies = Vec::new();
     for d in devices(prj, &idx) {
         let (Some((_, at)), Some(text)) = (d.single, text_loc(prj, &idx.devices[&d.tag])) else { continue };
-        let single = prj.pages[at.0].symbols.iter().find(|s| s.id == at.1).map(|s| s.function_text.clone()).unwrap_or_default();
+        let Some(symbol) = prj.pages[at.0].symbols.iter().find(|s| s.id == at.1) else { continue };
+        // A further placement shows the text of its function already.
+        if symbol.is_placement() {
+            continue;
+        }
+        let single = symbol.function_text.clone();
         let multi = sym_at(prj, &text).map(|s| s.function_text.clone()).unwrap_or_default();
         match (single.is_empty(), multi.is_empty()) {
             (true, false) => copies.push((at, multi)),
