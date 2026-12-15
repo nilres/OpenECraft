@@ -39,6 +39,9 @@ une commande qui échoue ne change rien, et les ajustements qui la suivent (appa
 suivent les cadres de structure et les régions, presse-étoupes) font partie de la même étape. Le projet
 renvoyé par un plugin externe est enregistré comme la différence avec le projet
 reçu. Une modification qui ne peut pas devenir une étape d'annulation (elle ne correspond pas au projet tel que validé en dernier) est refusée : la commande échoue et le projet reste tel qu'il était.
+Les commandes de tout plugin peuvent s'exécuter en lot (l'outil `batch`, `Plugins::run_batch`) : une
+seule étape pour toutes, l'analyse, les pages de rapport qui suivent et l'écriture d'un dossier de
+projet une fois à la fin ; si l'une échoue, tout le lot est annulé et l'erreur indique son étape, comptée à partir de 0.
 
 Un plugin Rust peut enregistrer une commande avec `reg.command_ctx(name, help, params, body)`
 au lieu de `reg.command(…)` : le corps reçoit un `Ctx` (`project`, `set`, `create`,
@@ -76,7 +79,7 @@ liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
 `cli/`. Les outils qu'une interface avec un projet ouvert exécute
 elle-même, parce qu'ils ont besoin de son historique d'annulation, de son fichier ou de l'ordinateur
-(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`), sont
+(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), sont
 définis une seule fois dans `openecraft_api::output::HOSTED`, et ce qu'ils changent dans le projet
 est partagé ; le serveur MCP et l'assistant IA de l'éditeur les exécutent sur le projet ouvert, chaque modification y
 étant une étape d'annulation, et ses `find_tools` et `describe_tool` nomment les outils du serveur
@@ -235,7 +238,7 @@ Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier d
 (Python est démarré avec `PYTHONUTF8=1` et `PYTHONIOENCODING=utf-8` ; là où `python3` n'est
 pas installé, comme sous Windows, `python` est démarré à la place). Chaque requête
 a `"api": 1`, une `method` et `lang`, le code de la langue dans laquelle l'hôte écrit ses textes (`en`, `de`, `fr`, …), pour les textes qu'un plugin écrit dans la langue de l'utilisateur. Une réponse `{"error": "message"}` (ou un code de sortie non
-nul, avec le message sur stderr) est une erreur. `project` est le projet tel qu'il est dans
+nul, avec le message sur stderr) est une erreur. Une réponse d'erreur peut nommer le type de l'erreur par un `code` facultatif, l'un des codes de la [ligne de commande](command-line.md#codes-derreur-et-fichier-journal) (`{"error": "No pump P9", "code": "not_found"}`) ; l'hôte le transmet à la ligne de commande, au serveur MCP et à l'éditeur, et un code inconnu ou absent vaut `failed`. Un plugin Rust le nomme avec `openecraft_api::coded(ErrorKind::NotFound, message)`, une interface le lit avec `openecraft_api::kind_of` ; `API_VERSION` ne change pas. `project` est le projet tel qu'il est dans
 un fichier `.oec`. Un programme qui n'a pas répondu après 5 minutes est arrêté et la requête
 échoue. Les plugins s'exécutent avec les droits de l'utilisateur : ne chargez que des
 dossiers de plugins auxquels vous faites confiance.
@@ -252,9 +255,9 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
-| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
+| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien. Un contrôle qui déclare `"pages": true` dans `describe` est local et est interrogé avec `"pages": [<page index>, …]` par une exécution sur certaines pages, en une requête : il répond avec les messages de ces pages (l'hôte ne garde que ceux-là) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
 | `{"method": "pane", "name", "project"}` | comme `report` : le tableau que le panneau affiche |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texte ; `changed` facultatif : les noms que le plugin a modifiés parce que la cible ne les accepte pas, comme le déclare `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`) ; les interfaces les affichent ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier ; `charset`, les caractères d'un profil d'exportation, à un exportateur avec `accepts`) |
@@ -282,7 +285,8 @@ plugins dans l'onglet Plugins les ajoute tous, de sorte que le projet les dessin
 plugin. `plugins` liste leurs clés. Un plugin intégré en ajoute un avec `reg.symbol(…)`.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
-`points` (liste de `[x, y]` en mm), `object` (objet JSON). `required` vaut `true` par défaut.
+`points` (liste de `[x, y]` en mm), `object` (objet JSON), `list` (tableau JSON ; un hôte
+antérieur ne le connaît pas). `required` vaut `true` par défaut.
 
 Un modèle d'appareil de `device_models` est fait de données : les `symbols` (clés) qu'il
 représente, le `kind` de la fonction comme dans les articles (`Coil`, `Signal`, `No`, …),
@@ -348,6 +352,13 @@ description de la commande) : lorsque la modification changerait des pages libé
 pour ces pages exactement et relance la commande, dans la même étape d'annulation ; sans lui la commande échoue avec une
 erreur qui nomme les pages et le paramètre. Une commande refuse des pages libérées avec `openecraft_core::model::released::Refusal`
 (`refuse()` donne le texte de l'erreur) ; un plugin en Rust ou externe n'a le paramètre que s'il le déclare lui-même.
+
+Les exécutions de contrôle sur une portée (une page, la sélection, un nœud de structure, un appareil, seulement
+les messages acceptés ; outil `check`) n'exécutent un contrôle local doté d'une entrée pour certaines pages que sur les
+pages de la portée, en un appel : `Check::on_pages(run)` ou `.check_pages(|prj, analysis, pages| …)` après `reg.check(…)`
+donnent cette entrée, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` vérifie une portée.
+Tout autre contrôle s'exécute en entier, et seuls ses messages sur les pages ou objets de la portée sont
+gardés ; un message sans page n'appartient à aucune portée sauf au projet entier.
 
 `describe` est demandé une fois au chargement du plugin ; les contrôles s'exécutent après
 chaque modification du projet dans l'éditeur, ils doivent donc répondre vite. Les paramètres
@@ -425,6 +436,12 @@ l'instance. Les extrémités de fil enregistrées se connectent toujours.
 `set_pin_connection_directions` accepte `symbol`, `pin` et `directions` (`"up,right"`,
 `"all"` ou `"none"`) ; l'éditeur de symboles expose les mêmes directions. Les nouveaux fils
 automatiques utilisent ces directions.
+Les symboles utilisateur peuvent aussi fournir `pin_label_sides`, une table associant des
+indices de broche à partir de zéro au côté (`left`, `right`, `above`, `below`, dans
+l'orientation propre du symbole) que le placement automatique essaie en premier pour la
+désignation de ce point de connexion ; les autres côtés suivent s'il est occupé.
+`set_pin_designation_side` accepte `symbol`, `pin` et `side` (l'un d'eux ou `auto`) ;
+l'éditeur de symboles expose les mêmes côtés.
 La propriété de page `page.explicit_wire_junctions` rend non conducteurs les croisements
 d'une extrémité avec l'intérieur d'un fil, sauf si une jonction les relie, et les ports
 d'appareil ne se connectent qu'aux extrémités de fil dessinées. Les rattachements internes
@@ -519,6 +536,25 @@ La fonctionnalité de projet `wire_type` préserve la constitution du conducteur
 chaque connexion physique. Le tableau modifiable des connexions ajoute Type de conducteur
 après ses neuf colonnes d'origine ; les rapports de connexions comprennent la même valeur.
 Vide signifie non précisé.
+
+Les classes de liaison (`Project.connection_classes` : `name`, `color`, `cross_section`,
+`wire_type`, `description`) donnent aux fils des valeurs communes sans relier leurs
+réseaux. Un fil se rapporte à une classe par son nom (`Wire.class`), un point de
+définition de liaison donne à sa liaison la classe qu'il porte (`ConnDef.class`) ; les deux
+sont vides et absents du fichier tant qu'aucune classe n'est utilisée. La couleur et la
+section d'un fil viennent de la valeur par défaut du projet, puis du potentiel, puis de la
+classe (la sienne, sinon celle d'un fil relié à lui), puis de ce qui est défini sur le
+fil, un fil relié à lui ou son point de définition, la plus proche l'emportant ; renommer
+ou supprimer une classe dont des fils se trouvent sur des pages publiées est refusé sans
+`start_revision` ; `get_page` (`resulting_color`, `resulting_cross_section`), la liste des
+fils, les couleurs des fils sur les pages et les repères de couleur et de section des fils les lisent de la même façon, et `list_connections` prend le
+`wire_type` de la classe là où le fil n'en a pas. Les conducteurs de câble gardent les
+valeurs de leur câble. `list_connection_classes` liste les classes avec leur nombre de
+fils, `set_connection_class` en crée ou en modifie une (`new_name` la renomme avec ses
+fils), `remove_connection_class` en supprime une : ses fils et points de définition
+perdent la classe et reprennent leurs valeurs du potentiel ou de la valeur par défaut
+(`wires_released`). `update_wire` et `add_connection_definition` acceptent `class` (vide :
+aucune ; un nom inconnu est refusé).
 
 La fonctionnalité `physical_wire_routes` annonce un suivi des conducteurs qui tient compte
 des contacts. `list_connections` comprend `route_traced` et `wires` (identifiant de page
@@ -886,6 +922,13 @@ La commande commune `set_frame` accepte un `artwork: {"items": [...]}` JSON facu
 rétablit le cadre généré. `list_frames` comprend le dessin. Le canevas, l'aperçu du cadre
 et les exports utilisent le même moteur de rendu. Les fichiers de projet plus anciens
 gardent les cadres générés.
+Les textes du dessin remplissent les champs des cartouches et `{frame.column}` /
+`{frame.row}` (la colonne et la ligne au niveau du texte). Les hôtes qui annoncent
+`plot_frame_numbering` acceptent `forms.frames[].column_numbering` : `"page"` (omis), `"project"` ou `{"structure": "Function"}` (un aspect : les colonnes
+se suivent sur les pages qui ont les mêmes identifiants de cet aspect et des aspects
+au-dessus) ; `set_frame` et `list_frames` le prennent et le donnent sous la forme `page`,
+`project` ou la clé d'un aspect (`function`, `location` …). Le champ est facultatif ;
+`API_VERSION` ne change pas.
 
 ### Images de cartouche et styles de texte
 
@@ -987,6 +1030,10 @@ Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`.
 
 Régions (feuille de route 2.37) : le plugin intégré `regions` a les commandes `add_region` (`page`, `points`, `name`, `kind`, les six aspects, `values`), `update_region`, `delete_region`, `list_regions` et `get_regions_at` (`x` et `y` ou `symbol`). `define_property` prend `inherit_from_region` : un objet sans valeur propre prend la valeur de la région la plus intérieure autour de lui qui en a une. Omis, une redéfinition garde l'indicateur ; demandé, il est refusé pour les classes autres qu'appareil, fonction, borne et point de raccordement d'automate, pour un format et pour une définition qui n'autorise aucune valeur par objet, et une redéfinition qui le garde là où il ne peut plus s'appliquer l'abandonne. `list_property_definitions` affiche `inherit_from_region`, `get_properties` affiche `origin` `region`, et `get_page` liste les `regions` de la page. Une valeur vide dans `values` supprime toujours la valeur ; un tableau ou un objet comme valeur est refusé. `points` peut répéter le premier sommet à la fin (il est omis) ; un sommet à plus de 1000000 mm de l'origine est refusé. `assign_model_option` omet les régions (elles suivent leur page) et répond avec `skipped_regions` et une `note`. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangé.
 
+Mots manquants (feuille de route 2.35) : le plugin intégré `languages` a la commande `missing_words` (`language` facultatif) : pour chaque langue cible du projet (ou celle donnée) `language` et `words`, les lignes distinctes des textes du projet sans traduction, chacune avec ses `places` (`kind` : `project`, `page`, `symbol`, `text`, `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop` ou `revision` ; `page` ; `object`, son id ou son repère ; `field`). `define_property` prend `translate` : les valeurs d'une propriété texte ou texte multiligne sont des textes dans la langue source, que le dictionnaire traduit dans les sorties d'une autre langue et que `missing_words` liste. Le demander pour un autre type est refusé, une redéfinition sans lui garde l'indicateur, et une définition passée à un autre type le perd. `list_property_definitions` affiche `translate`. Le contrôle `translations` déclare ce qu'il lit. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangée.
+
+Dictionnaire système (feuille de route 3.11) : un dictionnaire partagé par tous les projets d'un ordinateur, au format CSV de l'export du dictionnaire (première colonne la ligne source, une colonne par code de langue, points-virgules ou tabulations), dans le fichier que nomme `OPENECRAFT_DICTIONARY`, sinon `dictionary.csv` dans le dossier de données de l'éditeur ; l'éditeur et la ligne de commande le lisent au démarrage. `OPENECRAFT_DICTIONARY` doit nommer un chemin absolu ; une écriture remplace le fichier en entier par un renommage, de sorte qu'un programme qui le lit au même moment voit l'ancien ou le nouveau dictionnaire. Le code de langue en tête de la première colonne reste avec chaque ligne (`import_system_dictionary` compte des lignes dans `imported`) : une ligne que le dictionnaire a dans une autre langue et pas dans la langue source du projet ne reçoit aucune traduction. Il ne modifie aucun projet de lui-même : `missing_words` donne à chaque ligne la traduction qu'il en a dans `system` (un code avec région, `de-de`, sert `de` et inversement), et la commande `take_system_translations` de `languages` les copie dans le dictionnaire du projet en une seule étape d'annulation (`taken`). Les outils de ligne de commande `import_system_dictionary` (`path` ou `csv`, `file` facultatif) y ajoutent les traductions d'un CSV, les nouvelles l'emportant, et `system_dictionary` (`file` facultatif) affiche son `file`, ses `entries` et ses `languages` ; le serveur MCP de l'éditeur laisse les deux au serveur sans interface. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangée.
+
 Textes de propriétés placés : la commande `remove_placed_property` (`id`, `key`) du plugin intégré `properties` supprime le texte de la clé, chaque copie de celle-ci, et répond avec `removed` et `placed` ; une clé non placée sur le symbole et une clé à laquelle un autre texte du symbole est ancré sont refusées. `get_page` liste les `placed_properties` de chaque symbole : `key`, `dx`, `dy`, `size`, `hidden` et `dock_to`. `place_property` et `remove_placed_property` ignorent les espaces autour de `key`. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangé.
 
 ### Normes ordonnées
@@ -1036,4 +1083,29 @@ change pas.
 
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```
+
+### Source et cible des connexions
+
+Les hôtes qui annoncent `connection_source_target` donnent à chaque connexion de
+`list_connections` sa source comme `from` et sa cible comme `to`. La première règle qui
+décide l'emporte : une permutation des extrémités (`layout.connection_sources`, des paires
+`source` et `target` de points de connexion comme `-K1:13`), une présélection sur un point de
+connexion d'une fonction placée (`pin_ends` du symbole, index du point vers `Source` ou
+`Target` ; deux extrémités avec la même présélection ne décident rien), la source qu'indique
+un dessin (jonctions en T orientées, cibles de fils dessinées, câbles d'une page avec un
+câble par connexion), puis l'option du projet `wire_settings.source_by` : `Placement` (par
+défaut, l'extrémité placée en premier : page, puis de gauche à droite, de haut en bas) ou
+`TagOrder` (l'extrémité dont le repère avec ses identifiants de structure vient en premier,
+puis le point de connexion ; les extrémités sans repère gardent le placement).
+`wire_settings` accepte `source_by` (`placement` ou `tag_order`).
+`exchange_connection_ends` (plugin `wiring`, `from`, `to`) permute les extrémités d'une
+connexion en une étape ; les terminaisons et les autres données de chaque extrémité sont
+enregistrées par point de connexion et changent donc de rôle avec lui.
+`set_connection_point_end` (`id`, `pin`, `end` : `source`, `target` ou `none`) définit la
+présélection. Les anciens fichiers se chargent sans changement ; les ajouts sont
+rétrocompatibles et `API_VERSION` ne change pas.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
 ```
