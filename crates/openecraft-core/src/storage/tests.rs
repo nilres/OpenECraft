@@ -1171,3 +1171,27 @@ fn the_group_files_of_a_kind_go_with_its_order_only() {
     assert!(groups_of_emptied_kinds(&held, &order, &written).is_empty());
     assert!(groups_of_emptied_kinds(&held, &BTreeSet::from(["data/cables/0-1.json".to_string()]), &Files::new()).is_empty());
 }
+
+#[test]
+fn the_store_side_of_a_fold_is_the_split_without_the_index() {
+    let projects: Vec<Project> = std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())).collect();
+    for prj in &projects {
+        let pages: BTreeSet<u64> = prj.pages.iter().take(2).map(|pg| pg.id).collect();
+        let tags: BTreeSet<String> = prj.devices.keys().take(3).cloned().collect();
+        for scope in [
+            Scope { pages: pages.clone(), ..Default::default() },
+            Scope { pages: pages.clone(), fields: Some(vec!["cables", "parts"]), ..Default::default() },
+            Scope { pages, fields: Some(Vec::new()), rows: BTreeMap::from([("devices", tags)]) },
+        ] {
+            let all: Vec<&str> = rule_fields().collect();
+            let only = scope.fields.as_deref().unwrap_or(&all);
+            let (mut with_index, kept) = crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only), Some(&scope), true)).unwrap();
+            let (without, kept_without) = split_scope(prj, &scope, &nothing_present).unwrap();
+            assert!(with_index.remove(INDEX).is_some() && !without.contains_key(INDEX), "{}", prj.info.name);
+            // Embedded files of the fields of the index may be left out: every fold keeps them.
+            with_index.retain(|name, _| !name.starts_with(EMBEDDED) || without.contains_key(name));
+            assert!(with_index == without, "{}: {:?}", prj.info.name, with_index.keys().filter(|n| !without.contains_key(*n)).collect::<Vec<_>>());
+            assert_eq!(kept, kept_without, "{}", prj.info.name);
+        }
+    }
+}

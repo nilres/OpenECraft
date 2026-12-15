@@ -435,7 +435,7 @@ pub fn split_in(prj: &Project, present: Present) -> Result<Files, String> {
 /// The files of the fields `only` of the project and of the index, without the pages and the
 /// other records: what [`split`] writes for them (`storage::library::items`).
 pub fn split_only(prj: &Project, only: &[&str]) -> Result<Files, String> {
-    crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only), None)).map(|(files, _)| files)
+    crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only), None, true)).map(|(files, _)| files)
 }
 
 /// The project cannot be written as files (nothing is written then: an empty set
@@ -461,7 +461,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
 /// [`split_since_as`] for the store whose files `present` names.
 pub fn split_since_in(prj: &Project, last: Option<&Project>, upgrade: bool, present: Present) -> Result<(Files, Kept), String> {
     let last = last.filter(|_| !upgrade);
-    crate::model::split_form(|| split_files(prj, last, present, None, None)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+    crate::model::split_form(|| split_files(prj, last, present, None, None, true)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
 }
 
 /// [`split_since_in`] of a project that differs from `last` only where `scope` names it (what
@@ -469,16 +469,17 @@ pub fn split_since_in(prj: &Project, last: Option<&Project>, upgrade: bool, pres
 /// does not name are left out without a comparison, so the cost follows what was touched. The
 /// rows of the structures must be those of `last` (otherwise every page may name others).
 pub fn split_touched_in(prj: &Project, last: &Project, scope: &Scope, present: Present) -> Result<(Files, Kept), String> {
-    crate::model::split_form(|| split_files(prj, Some(last), present, None, Some(scope)))
+    crate::model::split_form(|| split_files(prj, Some(last), present, None, Some(scope), true))
 }
 
 /// The files of the pages, the fields (all without [`Scope::fields`]) and the rows `scope` names
-/// of the project and the index, as [`split`] writes them: what a store held of them, to find
-/// the files the changes of those remove ([`split_touched_in`]).
+/// of the project, as [`split`] writes them: what a store held of them, to find the files the
+/// changes of those remove ([`split_touched_in`]). Not the index, which every change writes, nor
+/// the fields it holds (embedded files they name stay: `Kept::embedded` of the new side).
 pub fn split_scope(prj: &Project, scope: &Scope, present: Present) -> Result<(Files, Kept), String> {
     let all: Vec<&str> = RULES.iter().map(|(field, _)| *field).collect();
     let only = scope.fields.as_deref().unwrap_or(&all);
-    crate::model::split_form(|| split_files(prj, None, present, Some(only), Some(scope)))
+    crate::model::split_form(|| split_files(prj, None, present, Some(only), Some(scope), false))
 }
 
 /// The names of the fields of the project that have a rule (are files of their own).
@@ -493,7 +494,7 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
     fn line<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
         format!("{}\n", serde_json::to_string(value).unwrap()).into_bytes()
     }
-    let (mut spelled, _) = split_files(prj, None, &nothing_present, None, None).unwrap();
+    let (mut spelled, _) = split_files(prj, None, &nothing_present, None, None, true).unwrap();
     ungroup(&mut spelled);
     let rows = Rows::of_project(&prj.complete());
     let mut old = Files::new();
@@ -619,8 +620,9 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
 }
 
 /// With `only` the pages and the records of the fields not in `only` are left out.
-/// With `scope` only what it names is compared and split ([`split_touched_in`]).
-fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>, scope: Option<&Scope>) -> Result<(Files, Kept), String> {
+/// With `scope` only what it names is compared and split ([`split_touched_in`]). Without `with_index`
+/// the index is not written, nor the fields it holds serialized ([`split_scope`]).
+fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>, scope: Option<&Scope>, with_index: bool) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let ids_given = matches!(completed, std::borrow::Cow::Owned(_));
     let prj = &*completed;
@@ -645,7 +647,8 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     }
     // The pages name their structure identifiers by the id of their row (`structure_refs`): the same
     // texts with other rows are another file, for the report blocks and pre-planning as for a page.
-    let rows = Rows::of_project(prj);
+    // The names of the devices are a field of the index.
+    let rows = if with_index { Rows::of_project(prj) } else { Rows::of(&prj.structures) };
     let last_rows = last.filter(|last| last.structures.segments != prj.structures.segments).map(|last| Rows::of(&last.structures));
     if last_rows.as_ref().is_some_and(|last| !rows.agree_blocks(last, prj)) {
         kept.fields.retain(|field| !matches!(*field, "report_blocks" | "preplanning"));
@@ -694,7 +697,8 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                     index.pages.push(pg.id.to_string());
                 }
             }
-            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field) || keyed.contains_key(field);
+            // Without the index its fields are not serialized: only those with a rule.
+            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field) || keyed.contains_key(field) || (!with_index && !RULES.iter().any(|(rule, _)| *rule == field));
             let fields = prj.serialize(Capture { skip: &skip }).map_err(unwritable)?;
             // The rows named, each the file the split of the whole field writes of it (`split_map`).
             let mut row_files = Files::new();
@@ -749,7 +753,9 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
         }
     }
     index.project = project;
-    files.insert(INDEX.into(), canonical(&index)?);
+    if with_index {
+        files.insert(INDEX.into(), canonical(&index)?);
+    }
     files.append(&mut embedded.borrow_mut());
     Ok((files, kept))
 }
