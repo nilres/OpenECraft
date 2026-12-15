@@ -2148,6 +2148,7 @@ The format ended with an error	O formato terminou com um erro
 The formula ends too early	A fórmula termina cedo demais
 The frame takes 0 to less than 1 of a window	O caixilho ocupa 0 a menos de 1 de uma janela
 The function definition needs a key and a name	A definição de função precisa de uma chave e de um nome
+The function shown by {} is not in the project	A função mostrada por {} não está no projeto
 The glare from the windows at the seat with the most: DGP {}, {}	O ofuscamento causado pelas janelas no assento com mais ofuscamento: DGP {}, {}
 The illuminance outside is above 0	A iluminância externa é maior que 0
 The index of the project names no file layout: it was not written by OpenECraft	O índice do projeto não indica nenhuma estrutura de arquivos: ele não foi gravado pelo OpenECraft

@@ -2150,6 +2150,7 @@ The format ended with an error	Muotoilu päättyi virheeseen
 The formula ends too early	Kaava päättyy liian aikaisin
 The frame takes 0 to less than 1 of a window	Karmi vie 0 – alle 1 ikkunasta
 The function definition needs a key and a name	Toimintomäärittely tarvitsee avaimen ja nimen
+The function shown by {} is not in the project	Symbolin {} näyttämä toiminto ei ole projektissa
 The glare from the windows at the seat with the most: DGP {}, {}	Ikkunoiden häikäisy paikalla, jossa se on suurin: DGP {}, {}
 The illuminance outside is above 0	Ulkoinen valaistusvoimakkuus on yli 0
 The index of the project names no file layout: it was not written by OpenECraft	Projektin hakemisto ei ilmoita tiedostorakennetta: sitä ei ole kirjoittanut OpenECraft

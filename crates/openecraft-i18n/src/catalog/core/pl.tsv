@@ -2165,6 +2165,7 @@ The format ended with an error	Format zakończył się błędem
 The formula ends too early	Formuła kończy się zbyt wcześnie
 The frame takes 0 to less than 1 of a window	Rama zajmuje od 0 do mniej niż 1 okna
 The function definition needs a key and a name	Definicja funkcji wymaga klucza i nazwy
+The function shown by {} is not in the project	Funkcji pokazanej przez {} nie ma w projekcie
 The glare from the windows at the seat with the most: DGP {}, {}	Olśnienie od okien na miejscu z największym: DGP {}, {}
 The illuminance outside is above 0	Natężenie oświetlenia na zewnątrz jest powyżej 0
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft

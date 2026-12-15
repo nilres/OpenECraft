@@ -2546,6 +2546,7 @@ The formula ends too early	Die Formel endet zu früh	La formule se termine trop 
 The formula is nested too deeply	Die Formel ist zu tief verschachtelt	La formule est imbriquée trop profondément	La fórmula está anidada demasiado profundamente
 The frame takes 0 to less than 1 of a window	Der Rahmen nimmt 0 bis unter 1 eines Fensters ein	Le cadre prend de 0 à moins de 1 d'une fenêtre	El marco ocupa de 0 a menos de 1 de una ventana
 The function definition needs a key and a name	Die Funktionsdefinition braucht einen Schlüssel und einen Namen	La définition de fonction a besoin d'une clé et d'un nom	La definición de función necesita una clave y un nombre
+The function shown by {} is not in the project	Die von {} gezeigte Funktion ist nicht im Projekt	La fonction représentée par {} n'est pas dans le projet	La función mostrada por {} no está en el proyecto
 The function test is OK or Not OK, not {}	Die Funktionsprüfung ist OK oder Nicht OK, nicht {}	L'essai de fonctionnement est OK ou Non conforme, pas {}	La prueba de funcionamiento es OK o No conforme, no {}
 The glare from the windows at the seat with the most: DGP {}, {}	Die Blendung durch die Fenster am Sitzplatz mit der stärksten: DGP {}, {}	L'éblouissement par les fenêtres à la place où il est le plus fort : DGP {}, {}	El deslumbramiento de las ventanas en el puesto donde es mayor: DGP {}, {}
 The grid operator does not allow {}: {} instead	Der Netzbetreiber lässt {} nicht zu: stattdessen {}	Le gestionnaire de réseau n'autorise pas {} : {} à la place	La distribuidora no permite {}: en su lugar {}

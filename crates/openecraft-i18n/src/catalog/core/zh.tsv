@@ -2071,6 +2071,7 @@ The format ended with an error	格式以错误结束
 The formula ends too early	公式提前结束
 The frame takes 0 to less than 1 of a window	框架占窗的 0 到小于 1
 The function definition needs a key and a name	功能定义需要键和名称
+The function shown by {} is not in the project	{} 显示的功能不在项目中
 The glare from the windows at the seat with the most: DGP {}, {}	座位最多处的窗户眩光：DGP {}，{}
 The illuminance outside is above 0	室外照度大于 0
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架

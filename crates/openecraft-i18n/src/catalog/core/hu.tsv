@@ -2148,6 +2148,7 @@ The format ended with an error	A formátum hibával ért véget
 The formula ends too early	A képlet túl korán véget ér
 The frame takes 0 to less than 1 of a window	A keret az ablak 0-tól 1 alatti részét foglalja el
 The function definition needs a key and a name	A funkciódefinícióhoz kulcs és név szükséges
+The function shown by {} is not in the project	A(z) {} által mutatott funkció nincs a projektben
 The glare from the windows at the seat with the most: DGP {}, {}	Az ablakok okozta káprázás a legerősebb ülésen: DGP {}, {}
 The illuminance outside is above 0	A kinti megvilágítás 0 fölött van
 The index of the project names no file layout: it was not written by OpenECraft	A projekt indexe nem nevez meg fájlelrendezést: nem az OpenECraft írta

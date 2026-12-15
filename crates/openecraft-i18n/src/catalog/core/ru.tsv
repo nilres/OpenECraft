@@ -2148,6 +2148,7 @@ The format ended with an error	Формат завершился с ошибко
 The formula ends too early	Формула заканчивается слишком рано
 The frame takes 0 to less than 1 of a window	Рама занимает от 0 до менее 1 окна
 The function definition needs a key and a name	Для определения функции требуются ключ и имя
+The function shown by {} is not in the project	Функции, показанной символом {}, нет в проекте
 The glare from the windows at the seat with the most: DGP {}, {}	Блескость от окон на месте с наибольшим значением: DGP {}, {}
 The illuminance outside is above 0	Освещённость снаружи больше 0
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft

@@ -975,6 +975,7 @@ fn with_data(out: &mut Project, src: &Project) {
         client: _,
         id_floor: _,
         symbol_cache: _,
+        function_places: _,
     } = src;
     out.info = info.clone();
     out.sections = sections.clone();
@@ -1112,6 +1113,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         client: _,
         id_floor: _,
         symbol_cache: _,
+        function_places: _,
     } = a;
     pages.iter().map(|p| p.id).eq(b.pages.iter().map(|p| p.id))
         && *info == b.info

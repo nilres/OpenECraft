@@ -2098,6 +2098,7 @@ The format ended with an error	書式がエラーで終了しました
 The formula ends too early	数式が不完全です
 The frame takes 0 to less than 1 of a window	枠は窓の0以上1未満を占めます
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
+The function shown by {} is not in the project	{} が示す機能はプロジェクトにありません
 The glare from the windows at the seat with the most: DGP {}, {}	最も条件の悪い席での窓からのグレア: DGP {}、{}
 The illuminance outside is above 0	屋外照度は0より大きい値です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
