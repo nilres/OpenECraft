@@ -2040,12 +2040,12 @@ fn a_linked_library_file_whose_target_changes_is_found() {
     fs.remove_file(&item).unwrap();
     memory.link(&item, &target).unwrap();
     assert!(store.load().unwrap().changed.is_empty(), "the link holds what the folder held");
-    let stamp = SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps[&rel].clone();
+    let stamp = seen_copy(&(fs.id(), manifest.clone())).unwrap().stamps[&rel].clone();
     assert_eq!(stamp.len, fs.stat(&target).unwrap().len, "stamped as its target");
     // The shared file changes; the link in the folder does not.
     rewrite(&*fs, &target);
     assert_eq!(store.load().unwrap().changed, std::slice::from_ref(&rel));
-    assert_ne!(SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps[&rel].hash, stamp.hash);
+    assert_ne!(seen_copy(&(fs.id(), manifest.clone())).unwrap().stamps[&rel].hash, stamp.hash);
 }
 
 #[test]
@@ -2057,7 +2057,7 @@ fn a_project_folder_keeps_the_stamps_of_the_shared_table() {
     let store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
     memory.advance(std::time::Duration::from_secs(10));
     store.load().unwrap();
-    let seen = SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps.clone();
+    let seen = seen_copy(&(fs.id(), manifest.clone())).unwrap().stamps.clone();
     // The files as a check of the shared stamps lists them: an unchanged folder reads none.
     let mut listed = vec![stamps::Listed { name: INDEX_FILE.into(), path: dir.join(INDEX_FILE), stat: fs.stat(&dir.join(INDEX_FILE)).unwrap() }];
     for top in ["pages", "data", LIBRARY] {
@@ -2142,11 +2142,11 @@ fn a_save_keeps_the_stamps_of_the_files_it_did_not_write() {
     let store = ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
     let loaded = store.load().unwrap().project;
     let key = (fs.id(), manifest.clone());
-    let before = SEEN.lock().unwrap()[&key].stamps.clone();
+    let before = seen_copy(&key).unwrap().stamps.clone();
     let mut edited = loaded.clone();
     edited.pages[0].name.push_str(" (edited)");
     store.folder.save(&edited).unwrap();
-    let after = SEEN.lock().unwrap()[&key].stamps.clone();
+    let after = seen_copy(&key).unwrap().stamps.clone();
     let page = format!("pages/{}.json", prj.pages[0].id);
     assert!(after[&page].taken.is_some() && after[&page].hash != before[&page].hash, "the file written is stamped as written");
     assert!(after.iter().filter(|(rel, _)| **rel != page && before.contains_key(*rel)).all(|(rel, s)| before[rel] == *s), "the others keep theirs");
@@ -2856,4 +2856,100 @@ fn a_commit_after_a_commit_refuses_an_index_of_a_newer_format() {
     last.pages[0].description = "Theirs lost".into();
     assert!(folder.commit(&crate::store::Changeset::between(Some(&again), &last).unwrap()).unwrap_err().contains("newer version"));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// A memory file system whose writes into `pages/` fail or panic while `fault` is set (1: an
+/// error, 2: a panic): inside the step of a commit, after `Seen` was changed for it.
+#[derive(Debug)]
+struct Flaky {
+    fs: Arc<fsys::MemoryFs>,
+    fault: std::sync::atomic::AtomicU8,
+}
+
+impl FileSystem for Flaky {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        if path.components().any(|c| c.as_os_str() == "pages") {
+            match self.fault.load(std::sync::atomic::Ordering::Relaxed) {
+                1 => return Err(std::io::Error::new(std::io::ErrorKind::StorageFull, "disk full")),
+                2 => panic!("the write of a page panicked"),
+                _ => {}
+            }
+        }
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+    fn id(&self) -> u64 {
+        self.fs.id()
+    }
+}
+
+#[test]
+fn a_commit_that_fails_or_panics_in_its_step_leaves_the_files_seen_as_they_were() {
+    use std::sync::atomic::Ordering;
+    for fault in [1, 2] {
+        let flaky = Arc::new(Flaky { fs: fsys::MemoryFs::shared(), fault: Default::default() });
+        let (fs, twin_fs): (Fs, Arc<fsys::MemoryFs>) = (flaky.clone(), fsys::MemoryFs::shared());
+        let twin_dyn: Fs = twin_fs.clone();
+        let manifest = PathBuf::from(format!("/mem/flaky-{fault}/plant/Plant.oecproj"));
+        let prj = with_document();
+        let folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
+        let twin = ProjectFolder::create_at_in(&twin_dyn, &manifest, &prj).unwrap();
+        folder.load().unwrap();
+        twin.load().unwrap();
+        let before = seen_copy(&folder.key()).unwrap();
+        let mut edited = prj.clone();
+        edited.pages[0].description = "Edited".into();
+        edited.pages.remove(1);
+        let changes = Changeset::between(Some(&prj), &edited).unwrap();
+        assert!(!changes.removed.is_empty() && !changes.pages.is_empty());
+        flaky.fault.store(fault, Ordering::Relaxed);
+        if fault == 1 {
+            assert!(folder.commit(&changes).is_err());
+        } else {
+            assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| folder.commit(&changes))).is_err());
+        }
+        flaky.fault.store(0, Ordering::Relaxed);
+        let after = seen_copy(&folder.key()).unwrap();
+        assert!(after.stamps == before.stamps && after.sha256 == before.sha256, "{fault}");
+        assert_eq!((after.recorded, after.index, after.undo.is_none()), (before.recorded, before.index, true), "{fault}");
+        // The commit again writes what a folder without the failure writes (the manifests differ in their ids),
+        // nothing taken for another program's.
+        let (ours, theirs) = (folder.commit(&changes).unwrap(), twin.commit(&changes).unwrap());
+        assert_eq!((ours.foreign, ours.changed), (0, theirs.changed), "{fault}");
+        let files = |fs: &fsys::MemoryFs| -> Vec<(PathBuf, Vec<u8>)> {
+            fs.files().into_iter().filter(|p| !p.ends_with(BACKUP) && !is_manifest(p)).map(|p| (p.clone(), fs.read(&p).unwrap())).collect()
+        };
+        let (a, b) = (files(&flaky.fs), files(&twin_fs));
+        let differ: Vec<&PathBuf> = a.iter().chain(&b).filter(|f| !(a.contains(f) && b.contains(f))).map(|(p, _)| p).collect();
+        assert!(differ.is_empty(), "{fault} {differ:?}");
+    }
 }

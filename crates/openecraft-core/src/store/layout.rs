@@ -29,7 +29,7 @@ use openecraft_i18n::{io_error, tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 pub const EXT: &str = "oecproj";
 pub(crate) const DOCUMENTS: &str = "documents";
@@ -57,7 +57,6 @@ const NON_PROJECT_FILE: &str = integrity::BACKUP;
 /// Layout of folders that develop builds converted into `project.oecdb` (with that file); no longer read.
 const DB_LAYOUT: u32 = 3;
 const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
-
 /// The files of a folder as they were when its project was read or last saved, by path in
 /// the folder: their stamps (`storage::stamps`; `documents/` files by their name: no hash)
 /// and their SHA-256 hashes, which the record keeps beside the BLAKE3 ones for the builds
@@ -73,12 +72,24 @@ struct Seen {
     /// library files: an index on disk with that hash is neither of a newer format nor read again
     /// for its version ([`ProjectFolder::commit_folded`]).
     index: Option<(String, bool)>,
+    /// While a commit changes this in place ([`Step`]): each file as it was before a change.
+    undo: Option<Vec<Before>>,
 }
+
+/// A file as it was before a step changed it: its path, its stamp and its SHA-256 hash.
+type Before = (String, Option<Stamp>, Option<String>);
 
 impl Seen {
     /// The file `rel` holds `content` as it was seen.
     fn holds(&self, rel: &str, content: &[u8]) -> bool {
         self.stamps.get(rel).is_some_and(|s| !s.hash.is_empty() && s.hash == stamps::hash(content))
+    }
+
+    /// Keeps the file `rel` as it is for the undo of a step.
+    fn keep(&mut self, rel: &str) {
+        if let Some(undo) = &mut self.undo {
+            undo.push((rel.to_string(), self.stamps.get(rel).cloned(), self.sha256.get(rel).cloned()));
+        }
     }
 
     /// The file `rel` seen with `content` (read or written) as `stamp`. Its SHA-256 hash is
@@ -91,12 +102,14 @@ impl Seen {
         if self.sha256.get(&rel) != Some(&sha256) || self.stamps.get(&rel).map(|s| &s.hash) != Some(&stamp.hash) {
             self.recorded = None;
         }
+        self.keep(&rel);
         self.sha256.insert(rel.clone(), sha256);
         self.stamps.insert(rel, stamp);
     }
 
     /// A file known by its name (`documents/`): no hash.
     fn name(&mut self, rel: String) {
+        self.keep(&rel);
         if self.sha256.remove(&rel).is_some() || self.stamps.get(&rel).is_some_and(|s| !s.hash.is_empty()) {
             self.recorded = None;
         }
@@ -104,6 +117,7 @@ impl Seen {
     }
 
     fn remove(&mut self, rel: &str) {
+        self.keep(rel);
         if self.stamps.remove(rel).is_some() | self.sha256.remove(rel).is_some() {
             self.recorded = None;
         }
@@ -124,9 +138,110 @@ impl Seen {
 /// folders of several file systems at one path apart.
 type Key = (u64, PathBuf);
 
-/// `Seen` of every opened manifest. A front end opens the folder again for every
-/// save, so the files read must outlive a `ProjectFolder`.
-static SEEN: Mutex<BTreeMap<Key, Seen>> = Mutex::new(BTreeMap::new());
+/// `Seen` of every opened manifest, each behind a lock of its own: a commit changes that of its
+/// folder in place while it holds it ([`Step`]), and other folders are not held up. A front end
+/// opens the folder again for every save, so the files read must outlive a `ProjectFolder`.
+static SEEN: Mutex<BTreeMap<Key, Arc<Mutex<Seen>>>> = Mutex::new(BTreeMap::new());
+
+/// `Seen` of the folder `key`, if this process read or wrote it.
+fn seen_of(key: &Key) -> Option<Arc<Mutex<Seen>>> {
+    SEEN.lock().ok()?.get(key).cloned()
+}
+
+/// The lock of `Seen` of a folder; one a panic left is taken all the same ([`Step`] put it back).
+fn lock_seen(seen: &Mutex<Seen>) -> MutexGuard<'_, Seen> {
+    seen.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// A copy of `Seen` of the folder `key`, if this process read or wrote it.
+fn seen_copy(key: &Key) -> Option<Seen> {
+    seen_of(key).map(|seen| lock_seen(&seen).clone())
+}
+
+/// `Seen` of a folder while one commit changes it: in place under the lock of the folder, or one
+/// of a folder this process did not read yet (remembered by [`Step::finish`]). A step that does
+/// not finish (an error, a panic) leaves it as it was before.
+struct Step<'a> {
+    held: Held<'a>,
+    recorded: Option<String>,
+    index: Option<(String, bool)>,
+    done: bool,
+}
+
+enum Held<'a> {
+    Locked(MutexGuard<'a, Seen>),
+    Own(Seen),
+}
+
+impl<'a> Step<'a> {
+    /// The step over `Seen` of a folder under its lock `held`, else over the one `fresh` makes.
+    fn over(held: Option<&'a Mutex<Seen>>, fresh: impl FnOnce() -> Seen) -> Step<'a> {
+        Step::new(match held {
+            Some(held) => Held::Locked(lock_seen(held)),
+            None => Held::Own(fresh()),
+        })
+    }
+
+    fn new(held: Held<'a>) -> Step<'a> {
+        let mut step = Step { held, recorded: None, index: None, done: false };
+        let seen: &mut Seen = &mut step;
+        let (recorded, index) = (seen.recorded.clone(), seen.index.clone());
+        seen.undo = Some(Vec::new());
+        step.recorded = recorded;
+        step.index = index;
+        step
+    }
+
+    /// The step went through: `Seen` stays as it is now, and one of its own is remembered.
+    fn finish(mut self, key: Key) {
+        self.done = true;
+        self.undo = None;
+        if let Held::Own(seen) = std::mem::replace(&mut self.held, Held::Own(Seen::default())) {
+            remember(key, seen);
+        }
+    }
+}
+
+impl std::ops::Deref for Step<'_> {
+    type Target = Seen;
+    fn deref(&self) -> &Seen {
+        match &self.held {
+            Held::Locked(seen) => seen,
+            Held::Own(seen) => seen,
+        }
+    }
+}
+
+impl std::ops::DerefMut for Step<'_> {
+    fn deref_mut(&mut self) -> &mut Seen {
+        match &mut self.held {
+            Held::Locked(seen) => seen,
+            Held::Own(seen) => seen,
+        }
+    }
+}
+
+impl Drop for Step<'_> {
+    fn drop(&mut self) {
+        if self.done {
+            return;
+        }
+        let (recorded, index) = (self.recorded.take(), self.index.take());
+        let seen: &mut Seen = self;
+        for (rel, stamp, sha256) in seen.undo.take().unwrap_or_default().into_iter().rev() {
+            match stamp {
+                Some(stamp) => seen.stamps.insert(rel.clone(), stamp),
+                None => seen.stamps.remove(&rel),
+            };
+            match sha256 {
+                Some(sha256) => seen.sha256.insert(rel, sha256),
+                None => seen.sha256.remove(&rel),
+            };
+        }
+        seen.recorded = recorded;
+        seen.index = index;
+    }
+}
 
 /// The day the daily backup of each manifest was last taken or found not due, so a
 /// commit opens the backup once a day at most, and when a backup that failed that day is
@@ -643,8 +758,8 @@ impl ProjectFolder {
     pub fn changed_since_fold(&self) -> Option<Vec<String>> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let recorded = integrity::read_hashes(fs, dir)?;
-        let seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
-        Some(integrity::changed(Some(&recorded), &seen.folded()))
+        let folded = seen_of(&self.key()).map(|seen| lock_seen(&seen).folded()).unwrap_or_else(|| hash_disk(fs, dir).folded());
+        Some(integrity::changed(Some(&recorded), &folded))
     }
 
     /// The project from the open cache, or from the files; `write`: a miss writes the cache.
@@ -967,7 +1082,7 @@ impl ProjectFolder {
         files.extend(emptied);
         let items: Vec<String> = walk(fs, &dir.join(LIBRARY)).iter().map(|path| rel_path(dir, path)).collect();
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
-        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        let mut seen = seen_copy(&self.key()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
         let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
         files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
@@ -1056,7 +1171,7 @@ impl ProjectFolder {
     /// checked nor parsed again.
     fn disk_index_marked(&self) -> Result<bool, String> {
         let disk = self.fs.read(&self.dir().join(INDEX_FILE)).ok();
-        let written = SEEN.lock().ok().and_then(|all| all.get(&self.key()).and_then(|seen| seen.index.clone()));
+        let written = seen_of(&self.key()).and_then(|seen| lock_seen(&seen).index.clone());
         if let Some(marked) = disk.as_deref().zip(written).and_then(|(bytes, (hash, marked))| (stamps::hash(bytes) == hash).then_some(marked)) {
             return Ok(marked);
         }
@@ -1103,7 +1218,8 @@ impl ProjectFolder {
                 })
                 .unwrap_or(false),
         };
-        let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
+        let held = seen_of(&self.key());
+        let mut seen = Step::over(held.as_deref(), || hash_disk(fs, dir));
         // The files the repair put in place or removed are seen as they are now: they are no
         // other program's, and the record of this commit names their hashes.
         if let Some(done) = &repaired {
@@ -1248,7 +1364,7 @@ impl ProjectFolder {
         if let Some((hash, marked)) = index_written.filter(|(hash, _)| seen.stamps.get(INDEX_FILE).is_some_and(|s| s.hash == *hash)) {
             seen.index = Some((hash, marked));
         }
-        remember(self.key(), seen);
+        seen.finish(self.key());
         Ok(saved)
     }
 
@@ -1823,10 +1939,19 @@ fn folder_of(manifest: &Path) -> &Path {
     }
 }
 
+/// Remembers `seen` as `Seen` of the folder `manifest`: in place of the one it has, under its lock.
 fn remember(manifest: Key, seen: Seen) {
-    if let Ok(mut all) = SEEN.lock() {
-        all.insert(manifest, seen);
-    }
+    let held = {
+        let Ok(mut all) = SEEN.lock() else { return };
+        match all.get(&manifest) {
+            Some(held) => held.clone(),
+            None => {
+                all.insert(manifest, Arc::new(Mutex::new(seen)));
+                return;
+            }
+        }
+    };
+    *lock_seen(&held) = seen;
 }
 
 /// The files of the folder as they are now. A damaged or half-merged file is left out:
