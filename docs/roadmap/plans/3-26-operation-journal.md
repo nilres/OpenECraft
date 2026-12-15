@@ -528,6 +528,18 @@ whose host's address answers with another key hears Gone and keeps its transacti
 **PR 6 (S). Benchmark.** Save cost at 500, 2,000 and 5,000 pages before and after; results into
 [storage.md](../../architecture/storage.md#speed-of-the-storage-layer). Done-when 3.
 
+Amended with PR 6: `cargo bench -p openecraft-core --bench storage -- journal 500 2000 5000` saves a project folder
+one edit at a time, before (the whole project compared, `ProjectStore::changes` and `commit_counted`) and after (the
+journal line, the flush of one transaction and the fold in its parts: segment, `touched`, `commit_folded`,
+`drop_folded`), for nothing changed, one symbol, a macro and ten macros folded at once. Measured at 500 and 2,000
+pages on 2026-12-15 (Windows 11, 24 threads); 5,000 pages are left for a longer run. Results in
+[storage.md](../../architecture/storage.md#the-operation-journal-plan-326-pr-6): a fold writes only the touched files
+(1 for a symbol, 23 for a macro, 212 for ten), a line costs about 0.1 ms and the flush of one transaction 3 to 4 ms,
+but the fold of a macro grows with the project (4.2 s at 500 pages, 15.5 s at 2,000): an operation on a device hands
+every device file to the write, which compares each with the disk, and the changeset compares every field beside the
+pages. Done-when 3 is not met by this pull request; the next steps named there (only the touched records of a field,
+only the named fields compared, the record of the hashes without every file) come first.
+
 ## Order and parallelism
 
 - After the last pull request of 2.3 (the typed operations; #106 and #107 first), 3.24, 3.28 and plan 3.25

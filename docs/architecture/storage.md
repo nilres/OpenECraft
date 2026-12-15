@@ -771,8 +771,9 @@ magnitude, not budgets:
 | 500 pages, 20,000 devices | 22,561 | 0.7–2.5 s | 99–141 ms | 191–295 ms | 104–114 ms | 1.3–1.9 s / 0.45–0.66 s | 10–11 ms | 0.35–0.6 s |
 | 2,000 pages, 80,000 devices | 84,065 | 7–28 s | 471–546 ms | 871–1,113 ms | 415–538 ms | 2.3–6.5 s / 0.64–0.72 s | 45–74 ms | 6.1–6.3 s |
 
-- A save still compares the whole project to find what changed, so even a save with nothing changed grows with the
-  project; the operation journal (3.26) and grouped files (3.25) make it depend only on what changed.
+- These saves compare the whole project to find what changed, so even a save with nothing changed grows with the
+  project. The fold of the operation journal (3.26) compares only the pages its operations touched, but still grows
+  with the project wherever an operation changes a device: see "The operation journal" below.
 - Opening reads every file: the split files cost about 20 to 70 µs each over the single file at 2,000 pages.
 - Full analysis is the steepest curve (4 times the pages, about 10 times the time, and the cache of a one-page change
   barely helps): incremental analysis (2.4) matters more for speed than anything in storage.
@@ -861,7 +862,7 @@ A new run fills the *gc* column and corrects these numbers:
 | --- | --- |
 | Operation journal | An operation is applied in memory first, so the screen shows it at once; a writer thread appends it to the journal within milliseconds. The UI never waits for the disk |
 | Batched folds | The changed files are written after 2 s without an edit, at most every 10 s, and at once on Save, close, a branch switch and before a commit, all in one save; a burst of edits writes each file once |
-| Only changed files | The writer knows which pages and records an operation touched, so a save writes those files and compares nothing else |
+| Only changed files | The writer knows which pages and records an operation touched, so a save writes those files and compares nothing else. Measured in plan 3.26 PR 6 (see "The operation journal" below): it writes only those files, but an operation that changes a device still names every device file to the write, which compares each with the disk |
 | Bulk operations in one save | Inserting a macro or renaming a thousand devices is one journal entry and one save |
 | Open cache | Planned: the cache holds the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed. Built so far (3.27 PR 1): the stamps, one table for the split project's tracking (`Tracked`) and the project folder (`storage::stamps`): size, change time (on Unix also the inode's change time and number), BLAKE3 hash and the time of the file system at which the stamp was taken: the change time of the file a save wrote or of the file `.oecclock.tmp` a save writes into the folder and removes before it lists it, never the clock; reading a project writes nothing, so the stamps of a read have no time and the next check hashes their files. The racily clean rule is per stamp: a file whose change time is not older than its stamp's time minus the resolution (2 s when every listed time is a whole second, otherwise the coarsest of 100, 10 and 1 ms the times show) is hashed at every check until a later stamp of it is older, so a table written later cannot make it look clean. A link is stat'ed through to its target and hashed at every check (its target may lie on another file system, with another clock and resolution); one whose target is gone gets the hash `gone`, so a save counts it as changed by another program and keeps it; saves write into the target of a link. A `Tracked` keeps its stamps under `stamps`: those of a version before (SHA-256, under `files`) are compared once by SHA-256 at the next save, and a version before finds no `files` in the new form, so to it every file is unknown, never falsely its own. The project folder records its stamps in the same table. Built in 3.27 PR 2 (see "The open cache" below): JSON sections of the store form in `.cache/open-<key>.bin`; an open with every file at its stamp decodes them and still reads the graphics files and the embedded files; one changed file still reads every file (patching its section alone is PR 3), and the cache is written synchronously (in the background is PR 4), not after a commit. Left open: Windows lists no inode, so a file restored with the size and time of its stamp is missed until its next change |
 | Results cache | The same cache layer as the open cache, with the same staleness check: per-page results (the page's scan, its index entries, the findings of local checks) keyed by the BLAKE3 hashes of every input the query read (the page's engineering file and the records, parts, library items and standards it looked up, as the incremental queries record them), the engine version and the language, in `.cache/results/`; a reopen recomputes only changed pages, and project-wide results are rebuilt from the cached per-page ones |
@@ -879,6 +880,59 @@ A new run fills the *gc* column and corrects these numbers:
 - Computed values live in the results cache.
 - Files are decoded once into the in-memory model, so an edit is one update in memory and one journal line.
 - Children are objects of their own, not arrays inside a line; geometry is separate; CI warns when a value exceeds its size budget.
+
+### The operation journal (plan 3.26 PR 6)
+
+`cargo bench -p openecraft-core --bench storage -- journal 500 2000 5000` (`crates/openecraft-core/benches/storage.rs`;
+the word `journal` runs only this part, `forms` only the one of plan 3.25 above, neither both) writes the benchmark
+plant (`sample::bench_project`) as a project folder (`.oecproj`, `ProjectFolderStore::create`), reads it once
+(`load`, so that the folder knows the stamps of its files) and saves it one edit at a time, in the same process with a
+warm cache, into the temporary folder or `OEC_STORAGE_DIR`:
+
+- *Before* is the save of the editor before the journal: the whole project compared with the stored one
+  (`ProjectStore::changes`, which splits all of the old project) and committed (`commit_counted`).
+- *After* is the session's path (`feed_journal`, `fold`): each edit's typed operations (`engine::diff`, asserted to
+  be no whole-field `SetField`, `TypedOp::is_whole_objects`) recorded as a line (`Journal::record`, a send to the
+  writer thread), the durable flush of that one transaction (`Journal::flush`: what a host pays before it confirms a
+  transaction), then the fold: a new segment and a flush, the changeset of the inputs the history saw changed
+  (`ProjectStore::touched`), the write with the folded number (`commit_folded`) and the folded segments moved to
+  `history/` (`journal::drop_folded`).
+- The edits: nothing changed, one symbol moved (one page), the macro of the forms above (8 symbols moved, 10
+  devices changed, 10 added) and a burst of 10 macros on 10 pages folded at once. Each is the median of 3 runs (1 above
+  2,000 pages), each run on another page and with new tags. One untimed commit first writes the daily backup of the
+  folder (`backup.oecz`, written by the first commit of a day).
+
+One run on 2026-12-15, Windows 11 on NTFS with Defender on, 24 threads, release build; 5,000 pages are left for a
+longer run (`-- journal 5000`). *Files* are those written or removed; *named* those the changeset hands to the write,
+which reads each from the disk to compare it:
+
+| Pages | Files | First save | Before: nothing / one symbol / macro | Journal line | Flush of one transaction | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 500 | 6,890 | 13 s | 87 ms / 100 ms / 4.3 s (0 / 1 / 23 files) | 0.11 ms | 3.4 ms | 108 ms (51 + 49 + 8), 1 file of 3 named | 4.2 s (100 + 4,042 + 12), 23 files of 6,414 named | 4.8 s, 212 files of 6,523 named |
+| 2,000 | 27,513 | 56 s | 369 ms / 378 ms / 15.7 s (0 / 1 / 23 files) | 0.12 ms | 3.7 ms | 322 ms (185 + 131 + 6), 1 file of 3 named | 15.5 s (414 + 15,050 + 10), 23 files of 25,515 named | 16.2 s, 212 files of 25,624 named |
+
+What follows:
+
+- A fold writes only the files the operations touched (1 for a symbol, 23 for a macro, the same as the whole save,
+  and 212 for ten macros instead of 230), but **its time grows with the project**: the fold of a macro took 3.7 times
+  as long at 2,000 pages as at 500 (4 times the pages), so done-when 3 of the plan is not met yet. The cause is the
+  device rows: a field of the project that changed is split whole (`storage::split_touched_in`), so an operation on
+  one device hands every device file to the write (25,515 at 2,000 pages), and `commit_folded` reads each of them to
+  compare it (about 0.5 ms a file on this machine, as in the forms above). A fold that touches only pages names 3
+  files.
+- The changeset itself still grows too (51 to 185 ms for one symbol, 100 to 414 ms for a macro): `storage::other_fields`
+  compares every field beside the pages, the devices among them, and `touched_pages` compares the whole project when
+  the rows of the structures change. The write also keeps a copy of the stamps of every file (`SEEN`) and rewrites
+  the record of their hashes (`journal/folded.json`: 1.5 MB at 500 pages, 6.1 MB at 2,000) at every fold.
+- Next steps, in this order: split and name only the records a changed field's operations touched (the device rows
+  above all), compare beside the pages only the fields the operations named, and write the record of the hashes
+  without serialising every file's hash at every fold. Until then a fold costs what the whole save of the same edit
+  cost, without the compare of the whole project for pages alone.
+- A batched fold writes each file once: ten macros in one fold took 4.8 s against 4.2 s for one, not ten times as
+  much (decision 2).
+- The flush cost per transaction (Risks of the plan): 3 to 4 ms for one line on Windows with Defender, at both
+  sizes. A host that flushes before it confirms each transaction can confirm about 250 a second; recording a line
+  without waiting costs about 0.1 ms. A network share is not measured yet.
 
 ### The open cache (plan 3.27 PR 2)
 
