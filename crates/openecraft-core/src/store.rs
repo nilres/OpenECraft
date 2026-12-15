@@ -125,6 +125,9 @@ pub struct Changeset {
     /// The files of the grouped kinds (`data/cables/…`) as the store held them before (the split
     /// of `old`): a folder merges a copy another program changed with them record by record.
     pub bases: Files,
+    /// The file format the index of `records` names, when the split that made it knows it
+    /// (`Project::file_format`): a commit then does not read it from the index again.
+    pub format: Option<u32>,
 }
 
 impl Changeset {
@@ -219,6 +222,7 @@ impl Changeset {
         for (path, content) in changed {
             set.file_set(&path).insert(path, content);
         }
+        set.format = set.records.contains_key(storage::INDEX).then(|| new.file_format());
         set
     }
 

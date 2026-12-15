@@ -1463,8 +1463,12 @@ pub fn emptied_groups<'a>(held: impl IntoIterator<Item = &'a String>, files: &Fi
 /// The group files the store has (`held`) of a kind whose order a commit removes (`removed`)
 /// and does not write (`written`), beside those `removed` names: the kind has no records left
 /// in group files, so the group files kept empty ([`emptied_groups`]), which no split names,
-/// go too.
+/// go too. Nothing is looked at in `held` when `removed` names no order that is not written.
 pub fn groups_of_emptied_kinds<'a>(held: impl IntoIterator<Item = &'a String>, removed: &BTreeSet<String>, written: &Files) -> BTreeSet<String> {
+    let order = format!("/{ORDER}.json");
+    if !removed.iter().any(|name| name.starts_with("data/") && name.ends_with(&order) && !written.contains_key(name)) {
+        return BTreeSet::new();
+    }
     held.into_iter()
         .filter(|name| {
             range_file(name)

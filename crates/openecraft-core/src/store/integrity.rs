@@ -46,19 +46,34 @@ pub fn hashes_json(seen: &Folded) -> String {
     hashes_json_of(&seen.hashes, &seen.blake3)
 }
 
-/// [`hashes_json`] of the hashes `sha256` and `blake3` as they are held, without a copy of them: the same bytes.
+/// [`hashes_json`] of the hashes `sha256` and `blake3` as they are held (each in the order of its
+/// paths, as a map holds them), without a copy of them: the same bytes, written as they come.
 pub fn hashes_json_of<'a>(sha256: impl IntoIterator<Item = (&'a String, &'a String)>, blake3: impl IntoIterator<Item = (&'a String, &'a String)>) -> String {
-    /// [`Folded`] borrowed: the same fields in the same order.
-    #[derive(Serialize)]
-    struct FoldedRef<'a> {
-        hashes: BTreeMap<&'a str, &'a str>,
-        #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-        blake3: BTreeMap<&'a str, &'a str>,
+    let known = |(_, hash): &(&'a String, &'a String)| !hash.is_empty();
+    let mut out = Vec::with_capacity(1 << 16);
+    out.extend_from_slice(b"{\n  \"hashes\": ");
+    write_hashes(&mut out, sha256.into_iter().filter(known));
+    // The field of the BLAKE3 hashes only with one of them (`Folded`).
+    let mut blake3 = blake3.into_iter().filter(known).peekable();
+    if blake3.peek().is_some() {
+        out.extend_from_slice(b",\n  \"blake3\": ");
+        write_hashes(&mut out, blake3);
     }
-    fn known<'a>(hashes: impl IntoIterator<Item = (&'a String, &'a String)>) -> BTreeMap<&'a str, &'a str> {
-        hashes.into_iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.as_str(), h.as_str())).collect()
+    out.extend_from_slice(b"\n}\n");
+    String::from_utf8(out).unwrap_or_default()
+}
+
+/// A map of the record as `serde_json::to_string_pretty` writes it at the second level.
+fn write_hashes<'a>(out: &mut Vec<u8>, hashes: impl Iterator<Item = (&'a String, &'a String)>) {
+    let mut any = false;
+    for (path, hash) in hashes {
+        out.extend_from_slice(if any { b",\n    " } else { b"{\n    " });
+        any = true;
+        let _ = serde_json::to_writer(&mut *out, path);
+        out.extend_from_slice(b": ");
+        let _ = serde_json::to_writer(&mut *out, hash);
     }
-    serde_json::to_string_pretty(&FoldedRef { hashes: known(sha256), blake3: known(blake3) }).unwrap_or_default() + "\n"
+    out.extend_from_slice(if any { b"\n  }" } else { b"{}" });
 }
 
 /// The files of `read` whose hash is not the recorded one, and recorded files that are

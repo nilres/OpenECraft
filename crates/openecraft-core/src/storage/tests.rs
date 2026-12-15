@@ -1160,3 +1160,14 @@ fn a_device_row_split_alone_is_the_bytes_of_the_whole_split() {
         assert!(!kept.covers(&row_path("devices", "-gone")), "its file goes");
     }
 }
+
+#[test]
+fn the_group_files_of_a_kind_go_with_its_order_only() {
+    let held: Vec<String> = ["data/cables/0-1.json", "data/cables/2-3.json", "data/cables/order.json", "data/devices/0-1.json"].map(String::from).to_vec();
+    let order = BTreeSet::from(["data/cables/order.json".to_string()]);
+    assert_eq!(groups_of_emptied_kinds(&held, &order, &Files::new()), BTreeSet::from(["data/cables/0-1.json".to_string(), "data/cables/2-3.json".to_string()]));
+    // The order written again, or none removed: nothing goes.
+    let written = Files::from([("data/cables/order.json".to_string(), b"[]".to_vec())]);
+    assert!(groups_of_emptied_kinds(&held, &order, &written).is_empty());
+    assert!(groups_of_emptied_kinds(&held, &BTreeSet::from(["data/cables/0-1.json".to_string()]), &Files::new()).is_empty());
+}

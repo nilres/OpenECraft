@@ -1027,15 +1027,15 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
 fn an_unchanged_record_is_not_written_again() {
     let dir = temp_dir("record-same").join("plant");
     let folder = ProjectFolder::create(&dir, &demo_project()).unwrap();
-    let seen = hash_disk(&crate::fsys::Native, &dir);
-    folder.record(&seen).unwrap();
+    let mut seen = hash_disk(&crate::fsys::Native, &dir);
+    folder.record(&mut seen).unwrap();
     let path = dir.join(integrity::HASHES);
     std::fs::write(&path, "kept").unwrap();
-    folder.record(&seen).unwrap();
+    folder.record(&mut seen).unwrap();
     assert_eq!(std::fs::read_to_string(&path).unwrap(), "kept");
     let mut other = seen.clone();
     other.insert("pages/x.json".into(), Stamp { hash: "h".into(), ..Stamp::default() }, b"x", None);
-    folder.record(&other).unwrap();
+    folder.record(&mut other).unwrap();
     assert!(std::fs::read_to_string(&path).unwrap().contains("pages/x.json"));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
@@ -2792,4 +2792,68 @@ fn a_commit_that_finishes_a_step_of_its_own_records_the_files_the_step_put_in_pl
     let project = reopened.load().unwrap().project;
     assert_eq!((project.pages[0].name.as_str(), project.pages[1].name.as_str()), ("Crashed", "Next"));
     assert_eq!(reopened.changed_since_fold(), Some(Vec::new()), "the record holds the files as they are");
+}
+
+#[test]
+fn a_commit_reads_again_an_index_another_program_changed_after_the_last_commit() {
+    use crate::store::ProjectStore;
+    let prj = with_further_kinds();
+    let dir = temp_dir("index-changed-between-commits").join("plant");
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let manifest = folder.manifest_path.clone();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let mut edited = base.clone();
+    edited.marking.device_material = "FIRST".into();
+    let set = store.changes(Some(&base), &edited, false).unwrap();
+    store.commit(&set).unwrap();
+    let index = dir.join(INDEX_FILE);
+    assert_eq!(storage::index_library(&std::fs::read(&index).unwrap()).unwrap(), library::INDEX_LIBRARY);
+    // Another program puts back a record of layout 9 and an index that does not name the library files;
+    // read again, every commit of the index alone leaves it unmarked, also one after a commit.
+    let old = library::layout_9_files(&prj);
+    std::fs::write(dir.join("data/electrical.json"), &old["data/electrical.json"]).unwrap();
+    std::fs::write(&index, storage::index_unmarked(&std::fs::read(&index).unwrap()).unwrap()).unwrap();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let mut later = store.load().unwrap().project;
+    for material in ["SECOND", "THIRD"] {
+        let mut next = later.clone();
+        next.marking.device_material = material.into();
+        let set = store.changes(Some(&later), &next, false).unwrap();
+        assert!(set.records.contains_key(storage::INDEX) && !set.records.contains_key("data/electrical.json"));
+        store.commit(&set).unwrap();
+        assert_eq!(storage::index_library(&std::fs::read(&index).unwrap()).unwrap(), 0, "{material}");
+        later = next;
+    }
+    // Another program writes an index of a newer format: the next commit refuses it.
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (crate::model::NEWEST_FORMAT + 1).into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    let mut last = later.clone();
+    last.marking.device_material = "FOURTH".into();
+    let set = store.changes(Some(&later), &last, false).unwrap();
+    assert!(store.commit(&set).unwrap_err().contains("newer version"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_commit_after_a_commit_refuses_an_index_of_a_newer_format() {
+    let dir = temp_dir("newer-index-between-commits").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    folder.load().unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].description = "Ours".into();
+    folder.commit(&crate::store::Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    let mut again = edited.clone();
+    again.pages[0].description = "Ours again".into();
+    folder.commit(&crate::store::Changeset::between(Some(&edited), &again).unwrap()).unwrap();
+    let index = dir.join(INDEX_FILE);
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (crate::model::NEWEST_FORMAT + 1).into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    let mut last = again.clone();
+    last.pages[0].description = "Theirs lost".into();
+    assert!(folder.commit(&crate::store::Changeset::between(Some(&again), &last).unwrap()).unwrap_err().contains("newer version"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

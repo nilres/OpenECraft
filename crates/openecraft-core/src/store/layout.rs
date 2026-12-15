@@ -66,6 +66,13 @@ const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committ
 struct Seen {
     stamps: Table,
     sha256: BTreeMap<String, String>,
+    /// The hash of the record of these hashes as it was last written or found
+    /// ([`ProjectFolder::record_change`]); none once a hash changed since.
+    recorded: Option<String>,
+    /// The hash of the index this process last wrote, and whether it names the version of the
+    /// library files: an index on disk with that hash is neither of a newer format nor read again
+    /// for its version ([`ProjectFolder::commit_folded`]).
+    index: Option<(String, bool)>,
 }
 
 impl Seen {
@@ -80,19 +87,26 @@ impl Seen {
     fn insert(&mut self, rel: String, stamp: Stamp, content: &[u8], recorded: Option<&Folded>) {
         let same = |blake3: Option<&String>, sha256: Option<&String>| (blake3 == Some(&stamp.hash)).then(|| sha256.cloned()).flatten();
         let carried = recorded.and_then(|r| same(r.blake3.get(&rel), r.hashes.get(&rel))).or_else(|| same(self.stamps.get(&rel).map(|s| &s.hash), self.sha256.get(&rel)));
-        self.sha256.insert(rel.clone(), carried.unwrap_or_else(|| storage::sha256(content)));
+        let sha256 = carried.unwrap_or_else(|| storage::sha256(content));
+        if self.sha256.get(&rel) != Some(&sha256) || self.stamps.get(&rel).map(|s| &s.hash) != Some(&stamp.hash) {
+            self.recorded = None;
+        }
+        self.sha256.insert(rel.clone(), sha256);
         self.stamps.insert(rel, stamp);
     }
 
     /// A file known by its name (`documents/`): no hash.
     fn name(&mut self, rel: String) {
-        self.sha256.remove(&rel);
+        if self.sha256.remove(&rel).is_some() || self.stamps.get(&rel).is_some_and(|s| !s.hash.is_empty()) {
+            self.recorded = None;
+        }
         self.stamps.insert(rel, Stamp::default());
     }
 
     fn remove(&mut self, rel: &str) {
-        self.stamps.remove(rel);
-        self.sha256.remove(rel);
+        if self.stamps.remove(rel).is_some() | self.sha256.remove(rel).is_some() {
+            self.recorded = None;
+        }
     }
 
     /// The hashes for the record.
@@ -710,7 +724,7 @@ impl ProjectFolder {
             cache::log(dir, &format!("stamps taken anew: {restamped:?}"));
         }
         let sha256 = cached.files.sha256.iter().filter(|(rel, _)| now.contains_key(*rel)).map(|(rel, h)| (rel.clone(), h.clone())).collect();
-        let mut seen = Seen { stamps: now, sha256 };
+        let mut seen = Seen { stamps: now, sha256, ..Seen::default() };
         for name in named {
             seen.name(format!("{DOCUMENTS}/{name}"));
         }
@@ -883,36 +897,45 @@ impl ProjectFolder {
     }
 
     /// Records the hashes of the files as this save or commit left them; a record that
-    /// did not change is not written (nor read) again.
-    fn record(&self, seen: &Seen) -> Result<(), String> {
-        let path = self.dir().join(integrity::HASHES);
+    /// did not change is not written (nor read) again, nor made when no hash changed since.
+    fn record(&self, seen: &mut Seen) -> Result<(), String> {
+        let key = (self.fs.id(), self.dir().join(integrity::HASHES));
+        let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
+        if last.is_some() && last == seen.recorded {
+            return Ok(());
+        }
         let json = seen.record_json();
         let hash = stamps::hash(json.as_bytes());
-        let key = (self.fs.id(), path);
-        let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
         if last.as_ref() == Some(&hash) {
+            seen.recorded = Some(hash);
             return Ok(());
         }
         if last.is_some() || self.fs.read(&key.1).map_or(true, |old| old != json.as_bytes()) {
             write_atomic(&*self.fs, &key.1, json.as_bytes())?;
         }
         if let Ok(mut r) = RECORDED.lock() {
-            r.insert(key, hash);
+            r.insert(key, hash.clone());
         }
+        seen.recorded = Some(hash);
         Ok(())
     }
 
-    /// The record of the hashes of the files `seen` with its key, when it is to be written:
-    /// none when this process last wrote or found the same record ([`ProjectFolder::record`]).
-    fn record_change(&self, seen: &Seen) -> Option<(Key, String)> {
-        let path = self.dir().join(integrity::HASHES);
-        let json = seen.record_json();
-        let key = (self.fs.id(), path);
+    /// The record of the hashes of the files `seen` with its key and hash, when it is to be
+    /// written: none when this process last wrote or found the same record
+    /// ([`ProjectFolder::record`]), which is not made again when no hash changed since.
+    fn record_change(&self, seen: &mut Seen) -> Option<(Key, String, String)> {
+        let key = (self.fs.id(), self.dir().join(integrity::HASHES));
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
-        if last.as_ref() == Some(&stamps::hash(json.as_bytes())) {
+        if last.is_some() && last == seen.recorded {
             return None;
         }
-        (last.is_some() || self.fs.read(&key.1).map_or(true, |old| old != json.as_bytes())).then_some((key, json))
+        let json = seen.record_json();
+        let hash = stamps::hash(json.as_bytes());
+        if last.as_ref() == Some(&hash) {
+            seen.recorded = Some(hash);
+            return None;
+        }
+        (last.is_some() || self.fs.read(&key.1).map_or(true, |old| old != json.as_bytes())).then_some((key, json, hash))
     }
 
     /// Makes the folder hold `prj`. A file another program changed since the project
@@ -948,7 +971,7 @@ impl ProjectFolder {
         let mut saved = Saved::default();
         let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
         files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
-        let marked = index_marked(fs, dir);
+        let marked = index_marked(fs.read(&dir.join(INDEX_FILE)).ok().as_deref());
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
@@ -1010,7 +1033,7 @@ impl ProjectFolder {
             }
         }
         // The record is a cache: a failure to write it does not fail the save.
-        let _ = self.record(&seen);
+        let _ = self.record(&mut seen);
         // The open cache shows the folder as this save left it: not when files of another
         // program stayed, nor a file of the project that could not be removed.
         if let Some(ctx) = self.cache.context().filter(|_| saved.foreign == 0 && !stayed) {
@@ -1026,6 +1049,19 @@ impl ProjectFolder {
         }
         remember(self.key(), seen);
         Ok(saved)
+    }
+
+    /// Whether the index on disk names the version of the library files (`index_marked`), read once;
+    /// an error when it is of a newer format. One this process wrote, by its hash, is neither
+    /// checked nor parsed again.
+    fn disk_index_marked(&self) -> Result<bool, String> {
+        let disk = self.fs.read(&self.dir().join(INDEX_FILE)).ok();
+        let written = SEEN.lock().ok().and_then(|all| all.get(&self.key()).and_then(|seen| seen.index.clone()));
+        if let Some(marked) = disk.as_deref().zip(written).and_then(|(bytes, (hash, marked))| (stamps::hash(bytes) == hash).then_some(marked)) {
+            return Ok(marked);
+        }
+        storage::refuse_newer_index(disk.as_deref())?;
+        Ok(index_marked(disk.as_deref()))
     }
 
     /// Applies the changes of one operation: only the files of the changeset are written
@@ -1051,7 +1087,7 @@ impl ProjectFolder {
         // stays as it was, counted as another program's, as one the takeover left.
         let repaired = fold::recover_as(fs, dir, under, retry)?;
         let damaged = repaired.as_ref().map_or(0, |done| done.damaged.len()) + self.lease.as_ref().map_or(0, lease::Held::take_damaged);
-        storage::refuse_newer_index(self.fs.read(&dir.join(INDEX_FILE)).ok().as_deref())?;
+        let marked = self.disk_index_marked()?;
         // Under a lease nothing is written outside the fence: the backup of the day, the
         // manifest and the own files of git are files of the staged step.
         let mut first: Vec<(String, Vec<u8>)> = Vec::new();
@@ -1081,7 +1117,7 @@ impl ProjectFolder {
         let on_disk = |dir: &str| seen.stamps.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
-        removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.stamps.keys()));
+        removed.extend(library::stale(&records, &changes.records, &changes.removed, &seen.stamps));
         // The empty group files of a kind that has no records left go with its order.
         removed.extend(storage::groups_of_emptied_kinds(seen.stamps.keys(), &changes.removed, &records));
         // Record files of an older layout another program changed (`ungrouped_foreign`).
@@ -1092,7 +1128,6 @@ impl ProjectFolder {
         let all = [&changes.pages, &records, &changes.files];
         // The record files of an older layout with items of the library: all written, or the index stays unmarked.
         let complete = library::record_files().into_iter().all(|name| records.contains_key(name) || removed.contains(name) || !fs.is_file(&dir.join(name)));
-        let marked = index_marked(fs, dir);
         let mut manifest = None;
         if FOLDER_LAYOUT > self.manifest.layout {
             match under {
@@ -1108,6 +1143,7 @@ impl ProjectFolder {
             }
         }
         let mut staged = Staged::default();
+        let mut index_written = None;
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
             if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
                 saved.foreign += 1;
@@ -1120,7 +1156,11 @@ impl ProjectFolder {
                 continue;
             }
             let index = index_as_written(name, content, marked, complete && saved.foreign == 0)?;
-            stage_file(fs, dir, name, index.as_deref().unwrap_or(content), &mut seen, &mut saved, &mut staged);
+            let written = index.as_deref().unwrap_or(content);
+            if name == storage::INDEX {
+                index_written = Some((stamps::hash(written), written_marked(written, index.is_none())));
+            }
+            stage_file(fs, dir, name, written, &mut seen, &mut saved, &mut staged);
         }
         let mut gone = Vec::new();
         for name in &removed {
@@ -1140,9 +1180,9 @@ impl ProjectFolder {
         // record is a cache: a folder of the journal that cannot be made (a file in its place) leaves
         // both out instead of failing the step.
         let journal_dir = fs.create_dir_all(&dir.join(super::journal::DIR)).is_ok();
-        let record = self.record_change(&seen).filter(|_| journal_dir);
+        let record = self.record_change(&mut seen).filter(|_| journal_dir);
         let seq = seq.filter(|_| journal_dir);
-        if let Some((_, json)) = &record {
+        if let Some((_, json, _)) = &record {
             staged.writes.push((integrity::HASHES.to_string(), json.clone().into_bytes()));
         }
         if let Some(seq) = seq {
@@ -1152,7 +1192,8 @@ impl ProjectFolder {
         // manifest too, which older versions read before the project: after the files, or in
         // the staged step under a lease (before them when it raises the layout).
         // A manifest left damaged or half-merged is kept for the user to resolve, as by `save`.
-        let format = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index));
+        let format = changes.records.get(storage::INDEX).and_then(|index| changes.format.or_else(|| storage::index_format(index)));
+        debug_assert!(changes.format.is_none() || format == changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)));
         if let Some(format) = format {
             let base = match &manifest {
                 Some(raised) => Ok(Some(raised.clone())),
@@ -1198,10 +1239,14 @@ impl ProjectFolder {
             let stamp = fs.stat(&dir.join(&rel)).map_or_else(|_| Stamp { hash: hash.clone(), ..Stamp::default() }, |stat| Stamp::written(&stat, hash.clone()));
             seen.insert(rel, stamp, &content, None);
         }
-        if let Some((key, json)) = record {
+        if let Some((key, _, hash)) = record {
             if let Ok(mut r) = RECORDED.lock() {
-                r.insert(key, stamps::hash(json.as_bytes()));
+                r.insert(key, hash.clone());
             }
+            seen.recorded = Some(hash);
+        }
+        if let Some((hash, marked)) = index_written.filter(|(hash, _)| seen.stamps.get(INDEX_FILE).is_some_and(|s| s.hash == *hash)) {
+            seen.index = Some((hash, marked));
         }
         remember(self.key(), seen);
         Ok(saved)
@@ -1572,8 +1617,17 @@ fn write_order<'a>(files: impl Iterator<Item = (&'a String, &'a Vec<u8>)>) -> Ve
 }
 
 /// Whether the index of the folder names the version of the library files (`library::restore`).
-fn index_marked(fs: &dyn FileSystem, dir: &Path) -> bool {
-    fs.read(&dir.join(INDEX_FILE)).ok().and_then(|index| storage::index_library(&index).ok()).is_some_and(|library| library >= library::INDEX_LIBRARY)
+fn index_marked(index: Option<&[u8]>) -> bool {
+    index.and_then(|index| storage::index_library(index).ok()).is_some_and(|library| library >= library::INDEX_LIBRARY)
+}
+
+/// Whether the index `written` a commit writes names the version of the library files: unless it
+/// was written unmarked (`kept_marked` false, `index_as_written`), it is the index of the changeset
+/// as `library::extract_with` marked it. Neither is it of a newer format.
+fn written_marked(written: &[u8], kept_marked: bool) -> bool {
+    debug_assert_eq!(index_marked(Some(written)), kept_marked);
+    debug_assert!(storage::refuse_newer_index(Some(written)).is_ok());
+    kept_marked
 }
 
 /// The file `name` with `content` as a write leaves it, if otherwise: the index names the version
@@ -1812,8 +1866,7 @@ fn see_again(fs: &dyn FileSystem, dir: &Path, seen: &mut Seen, rels: &[String]) 
         match fs.stat(&path).and_then(|stat| fs.read(&path).map(|content| (stat, content))) {
             Ok((stat, content)) => seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, None),
             Err(_) => {
-                seen.stamps.remove(rel);
-                seen.sha256.remove(rel);
+                seen.remove(rel);
             }
         }
     }
