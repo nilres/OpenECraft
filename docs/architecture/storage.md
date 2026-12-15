@@ -950,6 +950,12 @@ The first two next steps above, and the copies of the record of the hashes:
   and the examples). The table is split whole when its rows are unknown, the store holds `data/devices.json` or a
   touched tag would share a file name with another; the whole project is compared when a side lacks the ids of its
   devices (`Project::complete` would change rows no operation named), every field when an input names no field.
+- What changes beside the operations is still written. A device or a cable that got another tag (`store::retagged`:
+  its id kept, compared only when the inputs name `names` or `cables`) settles the texts bound to it at the end of
+  the step (`Project::settle_device_refs`), on pages and in fields (layout, harnesses, field) that no operation
+  names: every page is then compared by `==` and every field with a rule. The device rows the operations do not
+  name are compared with those of the store, and the table is compared whole when it is not split by its rows; a
+  row that differs beside the operations splits the table whole.
 - The record of the hashes is serialised from the maps of the stamps as they are held
   (`integrity::hashes_json_of`, the same bytes), no longer from two copies of them.
 - The benchmark's macro now gives its new devices their ids in the same step, as the session does (before, every

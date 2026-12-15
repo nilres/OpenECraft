@@ -162,10 +162,22 @@ impl Changeset {
     /// ([`device_rows`]).
     pub fn touched_in(old: &Project, new: &Project, set: &ChangeSet, rows: &TouchedRows, present: storage::Present) -> Result<Changeset, String> {
         let between = || Changeset::between_in(Some(old), new, false, present);
-        let Some(pages) = touched_pages(old, new, set) else { return between() };
+        let Some(mut pages) = touched_pages(old, new, set) else { return between() };
+        // A device or a cable that got another name settles the texts bound to it at the end of the
+        // step (`Project::settle_device_refs`): on pages and in fields that no op names.
+        let retagged = retagged(old, new, set);
+        if retagged {
+            let was: std::collections::HashMap<u64, &Page> = old.pages.iter().map(|pg| (pg.id, pg)).collect();
+            pages.extend(new.pages.iter().filter(|pg| was.get(&pg.id).is_none_or(|was| *was != *pg)).map(|pg| pg.id));
+        }
         let mut scope = storage::Scope { pages, ..Default::default() };
-        scope.fields = Some(match named_fields(set) {
-            Some(named) => {
+        scope.fields = Some(match named_fields(set).map(|named| if retagged { storage::rule_fields().collect() } else { named }) {
+            Some(mut named) => {
+                // The device table not split by its rows is compared whole (cheap beside its files):
+                // a row changed beside the ops is written all the same.
+                if !named.contains(&"devices") {
+                    named.push("devices");
+                }
                 if let Some(tags) = device_rows(old, new, rows, present).filter(|tags| !tags.is_empty()) {
                     scope.rows.insert("devices", tags);
                 }
@@ -268,12 +280,33 @@ pub fn named_fields(set: &ChangeSet) -> Option<Vec<&'static str>> {
     Some(fields.into_iter().collect())
 }
 
+/// Whether a device (`Project::names`) or a cable that both projects hold under one id has another
+/// tag in `new`, as far as `set` names the tables: the texts bound to it follow without an op.
+fn retagged(old: &Project, new: &Project, set: &ChangeSet) -> bool {
+    let names = set.contains(Input::Area("names")) && new.names.values().any(|id| old.names.tag_of(*id).is_some_and(|was| Some(was) != new.names.tag_of(*id)));
+    let cables = set.contains(Input::Area("cables")) && {
+        let was: std::collections::HashSet<(u64, &str)> = old.cables.iter().map(|c| (c.id, c.tag.as_str())).collect();
+        let ids: BTreeSet<u64> = old.cables.iter().map(|c| c.id).collect();
+        new.cables.iter().any(|c| ids.contains(&c.id) && !was.contains(&(c.id, c.tag.as_str())))
+    };
+    names || cables
+}
+
 /// The device rows the operations that changed `rows` touched between `old` and `new`, which a
-/// fold splits alone; none when the table is to be split whole: the rows are not known, the store
+/// fold splits alone; none when the table is to be split whole: the rows are not known, a row they
+/// do not name differs, the store
 /// holds the table as one file, or a row touched would not get a file of its own (two tags of one
 /// file name, `storage::row_path`).
 fn device_rows(old: &Project, new: &Project, rows: &TouchedRows, present: storage::Present) -> Option<BTreeSet<String>> {
     let tags = rows.keys("devices")?;
+    if tags.is_empty() {
+        return Some(BTreeSet::new());
+    }
+    // The rows no operation named are those of `old` (a row changed beside the ops: the table whole).
+    let untouched = |(tag, _): &(&String, &crate::model::DeviceData)| !tags.contains(*tag);
+    if !old.devices.iter().filter(untouched).eq(new.devices.iter().filter(untouched)) {
+        return None;
+    }
     if present("data/devices.json") {
         return None;
     }

@@ -649,3 +649,71 @@ fn a_folded_folder_equals_a_whole_saved_folder() {
     });
     twins.fold(history, "batch");
 }
+
+/// Ops that give a tag or a cable another name (here applied as the session applies a view's ops:
+/// the project first, the step at the commit) settle the texts of what is bound to it at the end of
+/// the step: the symbols and wires of the pages and the panel layout change without an op that names
+/// them. A fold must write them all the same.
+#[test]
+fn a_fold_writes_the_texts_a_rename_settles_beside_its_ops() {
+    let mut start = many_devices();
+    let (on, symbol) = start.pages.iter().enumerate().find_map(|(n, pg)| pg.symbols.iter().find(|s| !s.is_cable_symbol() && start.names.contains_key(s.tag.as_str())).map(|s| (n, s.tag.clone()))).expect("a symbol of a device");
+    let id = start.new_id();
+    start.layout.enclosures.push(crate::panel::Enclosure { id, ..Default::default() });
+    let item = start.new_id();
+    start.layout.enclosures.last_mut().unwrap().items.push(crate::panel::PanelItem { id: item, kind: crate::panel::ItemKind::Device, tag: symbol.clone(), ..Default::default() });
+    let wired = start.pages.iter().position(|pg| !pg.wires.is_empty()).expect("a page with wires");
+    start.pages[wired].wires[0].set_cable("-W901");
+    start.bind_devices();
+    let mut twins = Twins::new(&start);
+    let mut prj = twins.base.clone();
+    let history = &mut crate::history::History::new(&prj);
+    twins.rev = history.rev;
+
+    // A device renamed: its symbols and its panel item follow the row.
+    let device = prj.names.get(symbol.as_str()).copied().expect("an id");
+    let ops = vec![crate::engine::Op::Typed(crate::engine::TypedOp::RenameDevice { id: device, before: symbol.clone(), after: "-Z010".into() })];
+    prj.apply_step(&ops).unwrap();
+    assert_eq!(prj.layout.enclosures.last().unwrap().items[0].tag, "-Z010", "the layout follows the row");
+    assert!(prj.pages[on].symbols.iter().any(|s| s.tag == "-Z010"), "the symbol follows the row");
+    assert!(history.track_ops(&prj, ops, "rename"));
+    let set = history.changes_since(twins.rev);
+    assert!(!set.contains(Input::Layout) && !set.contains(Input::Page(prj.pages[on].id)), "no op names the layout or the page: {set:?}");
+    twins.fold(history, "device renamed");
+
+    // A cable renamed: its wires follow it.
+    let mut cables = prj.cables.clone();
+    cables.iter_mut().find(|c| c.tag == "-W901").unwrap().tag = "-W911".into();
+    let ops = vec![crate::engine::Op::Typed(crate::engine::TypedOp::set_field(crate::engine::FieldValue::cables(prj.cables.clone()), crate::engine::FieldValue::cables(cables)))];
+    prj.apply_step(&ops).unwrap();
+    assert!(prj.pages[wired].wires[0].cable.starts_with("-W911"), "the wire follows the cable");
+    assert!(history.track_ops(&prj, ops, "rename cable"));
+    assert!(!history.changes_since(twins.rev).contains(Input::Page(prj.pages[wired].id)), "no op names the page");
+    twins.fold(history, "cable renamed");
+}
+
+/// Device rows that changed beside the ops (rows the ops do not name, or no device op at all) are
+/// written all the same: the rows not named are compared, and the table whole when one differs.
+#[test]
+fn device_rows_changed_beside_the_ops_are_written() {
+    let old = many_devices();
+    let (new, set, _) = edited(&old, |p| {
+        p.devices.get_mut("-X150").unwrap().description = "named".into();
+        p.devices.get_mut("-X151").unwrap().description = "beside".into();
+    });
+    let whole = Changeset::between(Some(&old), &new).unwrap();
+    let (.., only_one) = edited(&old, |p| p.devices.get_mut("-X150").unwrap().description = "named".into());
+    assert_eq!(only_one.keys("devices").map(|keys| keys.len()), Some(1));
+    let touched = Changeset::touched_in(&old, &new, &set, &only_one, &storage::nothing_present).unwrap();
+    assert!(effect(&touched, &old) == effect(&whole, &old), "a row not named");
+
+    let (_, cable_set, no_rows) = edited(&old, |p| p.cables[0].description = "changed".into());
+    assert_eq!(no_rows.keys("devices").map(BTreeSet::len), Some(0));
+    let (new, ..) = edited(&old, |p| {
+        p.cables[0].description = "changed".into();
+        p.devices.get_mut("-X151").unwrap().description = "beside".into();
+    });
+    let whole = Changeset::between(Some(&old), &new).unwrap();
+    let touched = Changeset::touched_in(&old, &new, &cable_set, &no_rows, &storage::nothing_present).unwrap();
+    assert!(effect(&touched, &old) == effect(&whole, &old), "no device op");
+}
