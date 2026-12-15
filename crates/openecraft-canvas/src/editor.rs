@@ -2002,7 +2002,7 @@ impl Editor {
         // Status line
         self.status = match world {
             Some(w) => {
-                let mut s = tr_fmt!("Column {}  Row {}", self.frame.column_of(w), self.frame.row_of(w));
+                let mut s = tr_fmt!("Column {}  Row {}", self.frame.column_label(self.frame.column_index(w), openecraft_core::frame::column_offset(prj, page_i, self.frame.column_numbering)), self.frame.row_of(w));
                 if let Some(id) = pointer_hit {
                     let page = &prj.pages[page_i];
                     if let Some(sym) = page.symbols.iter().find(|s| s.id == id) {
@@ -2665,7 +2665,9 @@ impl Editor {
         let rotations: Vec<bool> = presses.into_iter().map(|m| self.gestures.held(Role::RotateBack, m)).collect();
         for counter_clockwise in rotations {
             if let Drag::Move { start, applied, moving, items, points, lines } = &mut self.drag {
-                for _ in 0..if counter_clockwise { 3 } else { 1 } {
+                if counter_clockwise {
+                    routing::rotate_back(prj.write(), page_i, items);
+                } else {
                     routing::rotate(prj.write(), page_i, items);
                 }
                 let mut next = routing::Moving::keeping(prj, page_i, items, moving.keeps());
