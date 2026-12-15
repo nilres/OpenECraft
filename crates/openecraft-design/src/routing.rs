@@ -1100,7 +1100,7 @@ pub fn search(symbols: &Symbols, page: &Page, area: R, a: P, b: P, costs: Costs)
     let boxes: Vec<R> = page
         .symbols
         .iter()
-        .filter_map(|s| symbols.get(&s.sym).filter(|d| s.func(&d) != Func::Graphic).map(|d| s.bounds(&d)))
+        .filter_map(|s| symbols.get(&s.sym).filter(|d| s.func(d) != Func::Graphic).map(|d| s.bounds(&d)))
         .collect();
     let blocked = |c: (i32, i32)| {
         if c == start || c == goal {

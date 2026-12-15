@@ -1313,7 +1313,7 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
     let (here, symbols) = (crate::structure::Dt::of_page(page), prj.symbol_table());
     let mut moves = Vec::new();
     for s in page.symbols.iter().filter(|s| pasted.contains(&s.id) && !s.tag.is_empty()) {
-        let Some(def) = symbols.get(&s.sym).filter(|d| matches!(s.func(&d), Func::Main { .. })) else { continue };
+        let Some(def) = symbols.get(&s.sym).filter(|d| matches!(s.func(d), Func::Main { .. })) else { continue };
         let (mut dt, at) = (crate::structure::Dt::parse(&s.tag), crate::structure::Here::at(page, s.pos));
         for a in crate::structure::Aspect::ALL {
             if let Some((_, given)) = at.giver_of(a).filter(|_| dt.get(a) == here.get(a)) {

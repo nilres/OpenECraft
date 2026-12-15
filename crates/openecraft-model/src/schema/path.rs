@@ -352,7 +352,7 @@ fn targets(prj: &Project, symbol: u64, pin: usize) -> Vec<Node> {
     let start = def.pin_world(pin, s.pos, s.rot, s.mirror).key();
     let mut landed: HashMap<(i64, i64), Vec<(u64, usize)>> = HashMap::new();
     for t in &page.symbols {
-        let Some(d) = prj.symbol(&t.sym).filter(|d| t.func(&d).has_tag() && !t.tag.is_empty()) else { continue };
+        let Some(d) = prj.symbol(&t.sym).filter(|d| t.func(d).has_tag() && !t.tag.is_empty()) else { continue };
         for j in (0..d.pins.len()).filter(|j| !d.pins[*j].internal) {
             landed.entry(d.pin_world(j, t.pos, t.rot, t.mirror).key()).or_default().push((t.id, j));
         }

@@ -1800,7 +1800,7 @@ fn place_interruption_texts(prj: &mut Project, a: &Args) -> Result<Value, String
     let place_json = |t: TextPlace| json!({ "x": t.offset.x, "y": t.offset.y, "align": anchor_code(t.anchor), "angle": t.angle });
     let mut points = Vec::new();
     for s in prj.pages[i].symbols.iter_mut().filter(|s| sel.contains(&s.id)) {
-        let Some(def) = symbols.get(&s.sym).filter(|d| s.func(&d) == Func::Interruption) else { continue };
+        let Some(def) = symbols.get(&s.sym).filter(|d| s.func(d) == Func::Interruption) else { continue };
         if let Some(side) = side {
             s.set_text_side(side);
         }

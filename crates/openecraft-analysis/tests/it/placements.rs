@@ -90,10 +90,10 @@ fn both_indexes_file_a_placement_as_overview() {
 fn a_placement_joins_no_nets() {
     let mut prj = project("cb3", PageKind::Schematic);
     let def = openecraft_core::symbols::builtin("cb3").unwrap();
-    for page in 0..2 {
-        let s = prj.pages[page].symbols[0].clone();
+    for (id, page) in (300..).zip(prj.pages.iter_mut().take(2)) {
+        let s = page.symbols[0].clone();
         let a = def.pin_world(0, s.pos, s.rot, s.mirror);
-        prj.pages[page].wires.push(Wire { id: 300 + page as u64, a, b: a + p(0.0, -20.0), ..Default::default() });
+        page.wires.push(Wire { id, a, b: a + p(0.0, -20.0), ..Default::default() });
     }
     let mut q = NetQueries::default();
     q.sync(&prj);

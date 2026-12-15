@@ -4,8 +4,7 @@ use crate::symbols;
 
 /// A project with the function -Q1 (id 100, "Pump") on page 0 and its placement (id 200) on page 1.
 fn project() -> Project {
-    let mut prj = Project::default();
-    prj.pages = vec![Page::new(1, "1", "Schematic", PageKind::Schematic), Page::new(2, "2", "Single line", PageKind::Schematic)];
+    let mut prj = Project { pages: vec![Page::new(1, "1", "Schematic", PageKind::Schematic), Page::new(2, "2", "Single line", PageKind::Schematic)], ..Project::default() };
     prj.pages[0].symbols.push(symbol(100, "-Q1", 0, "Pump"));
     prj.pages[1].symbols.push(symbol(200, "-Q1", 100, ""));
     prj
