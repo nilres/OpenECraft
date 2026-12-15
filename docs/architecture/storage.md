@@ -897,42 +897,44 @@ warm cache, into the temporary folder or `OEC_STORAGE_DIR`:
   transaction), then the fold: a new segment and a flush, the changeset of the inputs the history saw changed
   (`ProjectStore::touched`), the write with the folded number (`commit_folded`) and the folded segments moved to
   `history/` (`journal::drop_folded`).
-- The edits: nothing changed, one symbol moved (one page), the macro of the forms above (8 symbols moved, 10
-  devices changed, 10 added) and a burst of 10 macros on 10 pages folded at once. Each is the median of 3 runs (1 above
-  2,000 pages), each run on another page and with new tags. One untimed commit first writes the daily backup of the
+- The edits: nothing changed (before only: the session folds only after a transaction), one symbol moved (one
+  page), the macro of the forms above (8 symbols moved, 10 devices changed, 10 added) and a burst of 10 macros on 10
+  pages folded at once. Each is the median of 3 runs (1 above 2,000 pages), each run on another page and with new tags. One untimed commit first writes the daily backup of the
   folder (`backup.oecz`, written by the first commit of a day).
 
-One run on 2026-12-15, Windows 11 on NTFS with Defender on, 24 threads, release build; 5,000 pages are left for a
-longer run (`-- journal 5000`). *Files* are those written or removed; *named* those the changeset hands to the write,
-which reads each from the disk to compare it:
+Runs on 2026-12-15 (500 and 2,000 pages in one run, 5,000 alone with `-- journal 5000`), Windows 11 on NTFS with
+Defender on, 24 threads, release build; the segment of the fold took under 0.1 ms. *Files* are those written or
+removed; *named* those the changeset hands to the write, which reads each from the disk to compare it:
 
 | Pages | Files | First save | Before: nothing / one symbol / macro | Journal line | Flush of one transaction | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 500 | 6,890 | 13 s | 87 ms / 100 ms / 4.3 s (0 / 1 / 23 files) | 0.11 ms | 3.4 ms | 108 ms (51 + 49 + 8), 1 file of 3 named | 4.2 s (100 + 4,042 + 12), 23 files of 6,414 named | 4.8 s, 212 files of 6,523 named |
 | 2,000 | 27,513 | 56 s | 369 ms / 378 ms / 15.7 s (0 / 1 / 23 files) | 0.12 ms | 3.7 ms | 322 ms (185 + 131 + 6), 1 file of 3 named | 15.5 s (414 + 15,050 + 10), 23 files of 25,515 named | 16.2 s, 212 files of 25,624 named |
+| 5,000 | 68,769 | 137 s | 1.8 s / 1.9 s / 108 s (0 / 1 / 23 files) | 0.32 ms | 6.6 ms | 867 ms (537 + 315 + 15), 1 file of 3 named | 106 s (1,172 + 104,386 + 11), 23 files of 63,686 named | 107 s, 212 files of 63,795 named |
 
 What follows:
 
 - A fold writes only the files the operations touched (1 for a symbol, 23 for a macro, the same as the whole save,
   and 212 for ten macros instead of 230), but **its time grows with the project**: the fold of a macro took 3.7 times
-  as long at 2,000 pages as at 500 (4 times the pages), so done-when 3 of the plan is not met yet. The cause is the
-  device rows: a field of the project that changed is split whole (`storage::split_touched_in`), so an operation on
-  one device hands every device file to the write (25,515 at 2,000 pages), and `commit_folded` reads each of them to
-  compare it (about 0.5 ms a file on this machine, as in the forms above). A fold that touches only pages names 3
-  files.
-- The changeset itself still grows too (51 to 185 ms for one symbol, 100 to 414 ms for a macro): `storage::other_fields`
-  compares every field beside the pages, the devices among them, and `touched_pages` compares the whole project when
-  the rows of the structures change. The write also keeps a copy of the stamps of every file (`SEEN`) and rewrites
-  the record of their hashes (`journal/folded.json`: 1.5 MB at 500 pages, 6.1 MB at 2,000) at every fold.
+  as long at 2,000 pages as at 500 (4 times the pages) and 6.8 times as long at 5,000 as at 2,000 (2.5 times the
+  pages), so done-when 3 of the plan is not met yet. The cause is the device rows: a field of the project that changed
+  is split whole (`storage::split_touched_in`), so an operation on one device hands every device file to the write
+  (63,686 at 5,000 pages), and `commit_folded` reads each of them to compare it (about 0.6 ms a file at 500 and 2,000
+  pages, 1.6 ms at 5,000). A fold that touches only pages names 3 files.
+- The changeset itself still grows too (51, 185 and 537 ms for one symbol, 100, 414 and 1,172 ms for a macro):
+  `storage::other_fields` compares every field beside the pages, the devices among them, and `touched_pages` compares
+  the whole project when the rows of the structures change. The write also keeps a copy of the stamps of every file
+  (`SEEN`) and rewrites the record of their hashes (`journal/folded.json`: 1.5 MB at 500 pages, 6.1 MB at 2,000,
+  15.2 MB at 5,000) at every fold.
 - Next steps, in this order: split and name only the records a changed field's operations touched (the device rows
   above all), compare beside the pages only the fields the operations named, and write the record of the hashes
   without serialising every file's hash at every fold. Until then a fold costs what the whole save of the same edit
   cost, without the compare of the whole project for pages alone.
-- A batched fold writes each file once: ten macros in one fold took 4.8 s against 4.2 s for one, not ten times as
-  much (decision 2).
-- The flush cost per transaction (Risks of the plan): 3 to 4 ms for one line on Windows with Defender, at both
-  sizes. A host that flushes before it confirms each transaction can confirm about 250 a second; recording a line
-  without waiting costs about 0.1 ms. A network share is not measured yet.
+- A batched fold writes each file once: ten macros in one fold took 4.8 s against 4.2 s for one at 500 pages
+  (107 s against 106 s at 5,000), not ten times as much (decision 2).
+- The flush cost per transaction (Risks of the plan): 3 to 4 ms for one line on Windows with Defender at 500 and
+  2,000 pages, 6.6 ms at 5,000 (measured in a run of its own). A host that flushes before it confirms each
+  transaction can confirm about 150 to 250 a second; recording a line without waiting costs 0.1 to 0.3 ms. A network share is not measured yet.
 
 ### The open cache (plan 3.27 PR 2)
 

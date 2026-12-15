@@ -427,8 +427,8 @@ impl Fold {
     }
 }
 
-/// Records the transactions of `news` in the journal (the last one flushed alone, as a host
-/// flushes before it confirms) and folds them as the session does.
+/// Records the transactions of `news` in the journal, flushes their lines at once (for one
+/// transaction what a host pays before it confirms it) and folds them as the session does.
 fn fold_edits(store: &mut ProjectFolderStore, dir: &Path, journal: &mut journal::Journal, base: &mut Project, news: Vec<Project>, pages: Option<usize>) -> Fold {
     let (new, set, txns) = edited(base, news);
     let client = ClientId(u64::from(journal.client()));
