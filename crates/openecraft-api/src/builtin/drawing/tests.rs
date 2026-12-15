@@ -35,6 +35,8 @@ fn drawing_commands_make_only_typed_ops() {
     let text = prj.pages[0].texts.last().unwrap().id;
     go(&mut prj, "update_text", json!({"page": pg, "id": text, "text": "Bye", "bold": true}));
     go(&mut prj, "align_items", json!({"page": pg, "ids": [sym, text], "align": "left"}));
+    go(&mut prj, "bring_to_front", json!({"page": pg, "ids": [sym]}));
+    go(&mut prj, "send_to_back", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "add_cable_definition", json!({"page": pg, "points": [[50, 0], [50, 20]]}));
     go(&mut prj, "add_connection_definition", json!({"page": pg, "x": 70, "y": 10}));
     go(&mut prj, "add_t_junction", json!({"page": pg, "x": 40, "y": 10, "direction": "down"}));
@@ -994,9 +996,9 @@ fn cable_core_texts_are_placed_and_reset() {
 fn wire_settings_are_shown_and_changed() {
     let mut s = new_session();
     let shown = run(&mut s, "wire_settings", json!({})).unwrap();
-    assert_eq!(shown, json!({ "jump": "none", "jump_wire": "vertical", "tee": "dot", "reroute": false, "warn_moved": false }));
+    assert_eq!(shown, json!({ "jump": "none", "jump_wire": "vertical", "tee": "dot", "reroute": false, "warn_moved": false, "source_by": "placement" }));
     let changed = run(&mut s, "wire_settings", json!({ "jump": "Arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true, "warn_moved": true })).unwrap();
-    assert_eq!(changed, json!({ "jump": "arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true, "warn_moved": true }));
+    assert_eq!(changed, json!({ "jump": "arc", "jump_wire": "horizontal", "tee": "large_dot", "reroute": true, "warn_moved": true, "source_by": "placement" }));
     let w = &s.project().unwrap().wire_settings;
     assert_eq!((w.jump, w.jump_wire, w.tee, w.reroute), (JumpStyle::Arc, JumpWire::Horizontal, TeeStyle::LargeDot, true));
     assert!(run(&mut s, "wire_settings", json!({ "jump": "loop" })).is_err());
@@ -1351,10 +1353,11 @@ fn the_symbol_table_and_cable_commands_make_only_typed_ops() {
     let pg = prj.pages[0].name.clone();
     prj.symbols.push(UserSymbol { key: "user:paths".into(), func: Func::Junction, pins: vec![UserPin::default(); 3], ..Default::default() });
     prj.symbols.push(UserSymbol { key: "user:port".into(), pins: vec![UserPin::default()], ..Default::default() });
-    for (name, area) in [("merge_symbol_definitions", "symbols"), ("set_pin_connection_directions", "symbols"), ("set_symbol_junction_paths", "symbols"), ("wire_settings", "wire_settings")] {
+    for (name, area) in [("merge_symbol_definitions", "symbols"), ("set_pin_connection_directions", "symbols"), ("set_pin_designation_side", "symbols"), ("set_symbol_junction_paths", "symbols"), ("wire_settings", "wire_settings")] {
         let args = match name {
             "merge_symbol_definitions" => json!({"definitions": {"items": [{"key": "user:new", "name": "New", "pins": [{"label": "1"}]}]}}),
             "set_pin_connection_directions" => json!({"symbol": "user:port", "pin": 0, "directions": "up,right"}),
+            "set_pin_designation_side" => json!({"symbol": "user:port", "pin": 0, "side": "above"}),
             "set_symbol_junction_paths" => json!({"symbol": "user:paths", "paths": {"links": [[0, 1], [0, 2]]}}),
             _ => json!({"jump": "bridge", "tee": "large_dot"}),
         };
@@ -1363,6 +1366,7 @@ fn the_symbol_table_and_cable_commands_make_only_typed_ops() {
     let def = json!({"key": "user:new", "name": "New", "pins": [{"label": "1"}]});
     let prj = step(&p, &prj, "merge_symbol_definitions", json!({"definitions": {"items": [def]}}), true, &[]);
     let prj = step(&p, &prj, "set_pin_connection_directions", json!({"symbol": "user:port", "pin": 0, "directions": "up,right"}), true, &[]);
+    let prj = step(&p, &prj, "set_pin_designation_side", json!({"symbol": "user:port", "pin": 0, "side": "above"}), true, &[]);
     let prj = step(&p, &prj, "set_symbol_junction_paths", json!({"symbol": "user:paths", "paths": {"links": [[0, 1], [0, 2]]}}), true, &[]);
     let prj = step(&p, &prj, "wire_settings", json!({"jump": "bridge", "tee": "large_dot"}), true, &[]);
     let contact = r#"<O17 A1="17/1" A1261="0" A1262="13" A1263="0" A185="1"><P150 P20013="Q"/><P11 P20406="X1"/><S40x1201 A762="0/0"/><S61x183 A1061="0" A1063="0"><S16x1062 A161="1" A163=""/></S61x183></O17>"#;
@@ -2051,4 +2055,140 @@ fn shapes_take_back_their_listed_kinds_closing_points_and_layers() {
     assert_eq!(shape_of(s.project().unwrap(), &rect["id"]).layer, "Links");
     let blank = run(&mut s, "update_shape", json!({ "page": pg, "id": rect["id"], "layer": " " })).unwrap();
     assert_eq!(blank.get("layer"), None, "blank: the default layer");
+}
+
+fn label_texts(svg: &str, text: &str) -> usize {
+    svg.matches(&format!(">{text}</text>")).count()
+}
+
+/// The page of issue #888: an L1 wire without a colour of its own, and a wire between
+/// two coils set to RD and 1.5 mm²; returns the ids of both.
+fn issue_888_page(s: &mut Session) -> (u64, u64) {
+    run(s, "place_symbol", json!({"page":"1","symbol":"pot_l1","x":200,"y":80})).unwrap();
+    for (tag, x, y) in [("-K3", 200, 140), ("-K1", 100, 100), ("-K2", 100, 160)] {
+        run(s, "place_symbol", json!({"page":"1","symbol":"coil","x":x,"y":y,"tag":tag})).unwrap();
+    }
+    let l1 = run(s, "connect", json!({"page":"1","from":"L1:1","to":"-K3:A1"})).unwrap()["ids"][0].as_u64().unwrap();
+    let k = run(s, "connect", json!({"page":"1","from":"-K1:A2","to":"-K2:A1"})).unwrap()["ids"][0].as_u64().unwrap();
+    run(s, "update_wire", json!({"page":"1","id":k,"color":"RD","cross_section":"1.5 mm²"})).unwrap();
+    (l1, k)
+}
+
+fn label(kind: &str) -> Value {
+    json!({"items":[{"kind":kind,"along":0.5,"offset":[1,0],"size":3.5,"anchor":"Left","angle":0}]})
+}
+
+#[test]
+fn colour_labels_show_the_resulting_colour_of_the_wire() {
+    let mut s = crate::builtin::testing::new_session();
+    let (l1, k) = issue_888_page(&mut s);
+    let before = page_svg(s.project().unwrap(), 0);
+    for id in [l1, k] {
+        run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label("Color")})).unwrap();
+    }
+    let page = run(&mut s, "get_page", json!({"page":"1"})).unwrap();
+    let resulting = |id: u64| page["wires"].as_array().unwrap().iter().find(|w| w["id"] == id).unwrap()["resulting_color"].clone();
+    assert_eq!((resulting(l1), resulting(k)), (json!("BK"), json!("RD")));
+    let svg = page_svg(s.project().unwrap(), 0);
+    assert_eq!(label_texts(&svg, "BK") - label_texts(&before, "BK"), 1, "the L1 wire takes BK from its potential");
+    assert_eq!(label_texts(&svg, "RD") - label_texts(&before, "RD"), 1, "the -K1/-K2 wire keeps its own RD");
+}
+
+#[test]
+fn labels_of_a_wire_with_only_the_defaults_show_the_defaults() {
+    let mut s = crate::builtin::testing::new_session();
+    run(&mut s, "set_wire_defaults", json!({"color":"VT","cross_section":"0.75 mm²"})).unwrap();
+    let id = run(&mut s, "add_wire", json!({"page":"1","points":[[40,40],[80,40]]})).unwrap()["ids"][0].as_u64().unwrap();
+    let both = json!({"items":[{"kind":"Color","along":0.5,"offset":[0,-1]},{"kind":"CrossSection","along":0.5,"offset":[0,2]}]});
+    run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":both})).unwrap();
+    let svg = page_svg(s.project().unwrap(), 0);
+    assert_eq!((label_texts(&svg, "VT"), label_texts(&svg, "0.75 mm²")), (1, 1));
+}
+
+#[test]
+fn cross_section_labels_show_the_own_or_the_resulting_cross_section() {
+    let mut s = crate::builtin::testing::new_session();
+    let (l1, k) = issue_888_page(&mut s);
+    for id in [l1, k] {
+        run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label("CrossSection")})).unwrap();
+    }
+    let page = run(&mut s, "get_page", json!({"page":"1"})).unwrap();
+    let cross = |id: u64| page["wires"].as_array().unwrap().iter().find(|w| w["id"] == id).unwrap()["resulting_cross_section"].as_str().unwrap().to_string();
+    let (own, resulting) = (cross(k), cross(l1));
+    assert_ne!(own, resulting);
+    let svg = page_svg(s.project().unwrap(), 0);
+    assert_eq!((label_texts(&svg, &own), label_texts(&svg, &resulting)), (1, 1), "{own} and {resulting}");
+    run(&mut s, "update_wire", json!({"page":"1","id":k,"cross_section":"4 mm²"})).unwrap();
+    assert_eq!(label_texts(&page_svg(s.project().unwrap(), 0), "4 mm²"), 1, "the label follows the wire");
+}
+
+#[test]
+fn cross_section_labels_round_trip_through_update_wire_and_the_project_file() {
+    let mut s = crate::builtin::testing::new_session();
+    let id = run(&mut s, "add_wire", json!({"page":"1","points":[[40,40],[80,40]]})).unwrap()["ids"][0].as_u64().unwrap();
+    let layout = label("CrossSection");
+    let changed = run(&mut s, "update_wire", json!({"page":"1","id":id,"cross_section":"1.5 mm²","labels":layout})).unwrap();
+    assert_eq!(changed["labels"][0]["kind"], "CrossSection");
+    let saved = s.project().unwrap().to_json();
+    let reopened = Project::from_json(&saved).unwrap();
+    assert_eq!(reopened.pages[0].wires[0].labels, s.project().unwrap().pages[0].wires[0].labels);
+    assert_eq!(reopened.to_json(), saved);
+    let read = run(&mut s, "update_wire", json!({"page":"1","id":id})).unwrap();
+    assert_eq!(read["labels"], changed["labels"]);
+}
+
+#[test]
+fn update_wire_refuses_label_kinds_it_does_not_know() {
+    let mut s = crate::builtin::testing::new_session();
+    let id = run(&mut s, "add_wire", json!({"page":"1","points":[[40,40],[80,40]]})).unwrap()["ids"][0].as_u64().unwrap();
+    let before = s.project().unwrap().pages[0].wires[0].labels.clone();
+    for kind in ["Colour", "cross_section", "Unknown"] {
+        let err = run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label(kind)})).unwrap_err();
+        assert!(err.contains("Invalid wire label layout"), "{kind}: {err}");
+    }
+    assert_eq!(s.project().unwrap().pages[0].wires[0].labels, before, "nothing stored");
+    run(&mut s, "update_wire", json!({"page":"1","id":id,"labels":label("CrossSection")})).unwrap();
+}
+
+#[test]
+fn user_pin_designation_sides_are_editable_and_invalid_changes_are_atomic() {
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut s = new_session();
+    s.project_mut().unwrap().symbols.push(UserSymbol { key: "user:port".into(), pins: vec![UserPin::default(); 2], ..Default::default() });
+    let set = run(&mut s, "set_pin_designation_side", json!({ "symbol": "user:port", "pin": 1, "side": "right" })).unwrap();
+    assert_eq!(set["side"], "right");
+    assert_eq!(s.project().unwrap().symbols[0].pin_label_sides, [(1, LabelSide::Right)].into());
+    let definitions = run(&mut s, "list_symbols", json!({ "query": "user:port" })).unwrap();
+    assert_eq!(definitions[0]["pin_label_sides"]["1"], "right");
+    let before = s.project().unwrap().symbols[0].clone();
+    for (symbol, pin, side) in [("user:port", 2, "right"), ("user:port", 0, "up"), ("user:port", -1, "left"), ("user:none", 0, "left")] {
+        assert!(run(&mut s, "set_pin_designation_side", json!({ "symbol": symbol, "pin": pin, "side": side })).is_err());
+        assert_eq!(s.project().unwrap().symbols[0], before);
+    }
+    run(&mut s, "set_pin_designation_side", json!({ "symbol": "user:port", "pin": 1, "side": "auto" })).unwrap();
+    assert!(s.project().unwrap().symbols[0].pin_label_sides.is_empty());
+}
+
+#[test]
+fn macros_carry_the_preferred_designation_sides_of_their_symbols() {
+    let mut s = new_session();
+    let x = [0.0, 5.0, 10.0, 15.0];
+    let m = json!({"name": "Breaker", "clip": {
+        "symbol_defs": [{
+            "key": "user:four_pole", "name": "Four-pole breaker",
+            "prims": x.iter().map(|x| json!({"Line": {"a": {"x": x, "y": 0.0}, "b": {"x": x, "y": 5.0}, "dashed": false}})).collect::<Vec<_>>(),
+            "pins": x.iter().enumerate().map(|(k, x)| json!({"pos": {"x": x, "y": 0.0}, "label": (2 * k + 1).to_string()})).collect::<Vec<_>>(),
+            "pin_label_sides": {"0": "right", "1": "right", "2": "right", "3": "right"}
+        }],
+        "symbols": [{"id": 1, "sym": "user:four_pole", "pos": {"x": 0, "y": 0}, "rot": 1, "pins": ["1", "3", "5", "7"]}]
+    }});
+    run(&mut s, "insert_macro", json!({ "page": "1", "macro": m.to_string(), "x": 40, "y": 40 })).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(prj.symbols[0].pin_label_sides.len(), 4);
+    let id = prj.pages[0].symbols.iter().find(|x| x.sym == "user:four_pole").unwrap().id;
+    for pin in ["1", "3", "5", "7"] {
+        let place = run(&mut s, "place_pin_label", json!({ "page": "1", "id": id, "pin": pin })).unwrap();
+        // Right of the symbol turned a quarter clockwise is below on the page.
+        assert_eq!(place["side"], "below", "{place}");
+    }
 }
