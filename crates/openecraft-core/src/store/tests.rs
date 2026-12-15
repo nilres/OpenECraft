@@ -587,6 +587,13 @@ impl Twins {
         assert_eq!(a.keys().collect::<Vec<_>>(), b.keys().collect::<Vec<_>>(), "{label}: the same files");
         let differ: Vec<&String> = a.iter().filter(|(name, content)| b.get(*name) != Some(content)).map(|(name, _)| name).collect();
         assert!(differ.is_empty(), "{label}: the same bytes, not {differ:?}");
+        // The record of the hashes too: that of the whole save, and the hashes of the files as they are.
+        let record = |dir: &PathBuf| self.fs.read(&dir.join(integrity::HASHES)).unwrap();
+        assert_eq!(String::from_utf8(record(&self.dirs.0)).unwrap(), String::from_utf8(record(&self.dirs.1)).unwrap(), "{label}: the record of the whole save");
+        let recorded = integrity::read_hashes(&*self.fs, &self.dirs.0).unwrap();
+        let hashed: std::collections::BTreeMap<String, String> = a.iter().filter(|(rel, _)| rel.as_str() == "project.json" || ["pages/", "data/", "library/"].iter().any(|top| rel.starts_with(top))).map(|(rel, content)| (rel.clone(), storage::sha256(content))).collect();
+        assert_eq!(recorded.hashes, hashed, "{label}: the record names the files as they are");
+        assert!(self.folded.changed_since_fold().is_some_and(|changed| changed.is_empty()), "{label}: nothing changed since the fold");
         assert!(self.folded.load().unwrap().project == *committed, "{label}: the folded folder reads back as the project");
         self.base = committed.clone();
         self.rev = history.rev;
