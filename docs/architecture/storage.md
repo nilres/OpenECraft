@@ -936,6 +936,43 @@ What follows:
   2,000 pages, 6.6 ms at 5,000 (measured in a run of its own). A host that flushes before it confirms each
   transaction can confirm about 150 to 250 a second; recording a line without waiting costs 0.1 to 0.3 ms. A network share is not measured yet.
 
+#### A fold by the touched rows and fields (follow-up of PR 6)
+
+The first two next steps above, and the copies of the record of the hashes:
+
+- The history keeps beside each revision's inputs the device rows its operations changed (`changes::TouchedRows`:
+  `TypedOp::Device`, `DeviceId` and both tags of `RenameDevice`; a `SetField` of the devices, a rebase patch or a
+  project replaced make them unknown), `History::rows_since` joins them as `changes_since` joins the inputs.
+- `Changeset::touched_in` splits with a `storage::Scope`: the pages touched, the fields with a rule that the inputs
+  name (`store::named_fields`; the panel layout for its inputs, the fields of the index are written by every
+  changeset anyway) and that differ, and the device rows by tag. A row is split alone into the file the split of
+  the whole table writes of it (`storage::row_path`, a test compares them byte for byte for every device of the demo
+  and the examples). The table is split whole when its rows are unknown, the store holds `data/devices.json` or a
+  touched tag would share a file name with another; the whole project is compared when a side lacks the ids of its
+  devices (`Project::complete` would change rows no operation named), every field when an input names no field.
+- The record of the hashes is serialised from the maps of the stamps as they are held
+  (`integrity::hashes_json_of`, the same bytes), no longer from two copies of them.
+- The benchmark's macro now gives its new devices their ids in the same step, as the session does (before, every
+  fold and save also paid `Project::complete` on a copy of the project).
+
+Run on 2026-12-15 with `-- journal 500 2000`, the same machine, while another worktree ran `cargo test` (the times
+are high rather than low); 5,000 pages not measured yet:
+
+| Pages | Before: macro | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
+| --- | --- | --- | --- | --- |
+| 500 | 4.9 s (23 files) | 63 ms (13 + 41 + 8), 1 file of 2 named | 146 ms (14 + 122 + 10), 23 files of 23 named | 719 ms, 212 files of 212 named |
+| 2,000 | 16.3 s (23 files) | 193 ms (74 + 113 + 6), 1 file of 2 named | 296 ms (66 + 219 + 10), 23 files of 23 named | 765 ms, 212 files of 212 named |
+
+- A fold now names only the files it writes (23 for a macro instead of 6,414 and 25,515): the fold of a macro went
+  from 4.2 s to 146 ms at 500 pages and from 15.5 s to 296 ms at 2,000, the changeset from 100 and 414 ms to 14 and
+  66 ms.
+- It still grows with the project (2.0 times the time at 4 times the pages), so done-when 3 is still not met. What
+  remains in proportion to the project: the record of the hashes written at every fold (`journal/folded.json`,
+  1.5 MB at 500 pages, 6.1 MB at 2,000; writing only a delta changes its format, which the builds before BLAKE3
+  read: a decision of plan 3.27, question 8), the copy of the stamps of every file taken at every commit
+  (`SEEN.lock().cloned()`), the index serialised at every fold with the names of every device, and `touched_pages`
+  and `device_ids_current`, which walk the pages.
+
 ### The open cache (plan 3.27 PR 2)
 
 A project folder keeps the project it read in `.cache/open-<key>.bin` (`store/cache`), so the next open skips reading

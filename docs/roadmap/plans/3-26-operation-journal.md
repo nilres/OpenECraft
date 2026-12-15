@@ -540,6 +540,16 @@ every device file to the write, which compares each with the disk, and the chang
 pages. Done-when 3 is not met by this pull request; the next steps named there (only the touched records of a field,
 only the named fields compared, the record of the hashes without every file) come first.
 
+Follow-up of PR 6: a fold splits and names only the device rows its operations touched (`changes::TouchedRows`,
+`History::rows_since`, `storage::Scope`) and compares beside the pages only the fields the inputs name; the table,
+the fields or the project are compared whole where the operations cannot tell (rows unknown, a shared file name,
+ids not current). The record of the hashes is written without copying the stamps. A folded folder equals a
+whole-saved one byte for byte (store and session tests). The fold of a macro went from 4.2 s to 146 ms at 500 pages
+and from 15.5 s to 296 ms at 2,000 ([storage.md](../../architecture/storage.md#a-fold-by-the-touched-rows-and-fields-follow-up-of-pr-6)),
+but still doubles at four times the pages: done-when 3 waits for the record of the hashes written as a delta (a
+format decision, plan 3.27 question 8), no copy of the stamps per commit and an index without the device names at
+every fold. 5,000 pages to be measured again.
+
 ## Order and parallelism
 
 - After the last pull request of 2.3 (the typed operations; #106 and #107 first), 3.24, 3.28 and plan 3.25
