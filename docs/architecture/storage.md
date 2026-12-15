@@ -990,6 +990,39 @@ were compared (`store::retagged`, the compare of the rows the operations do not 
   format, which the builds before BLAKE3 read: a decision of plan 3.27, question 8); and the copy of the stamps of
   every file taken at every commit (`SEEN.lock().cloned()`). Then 5,000 pages measured again.
 
+#### The fixed cost of a fold made smaller
+
+The format stays as it is: plan 3.27 question 8 is still open, so `journal/folded.json` is written whole. These
+changes write the same bytes as before (the Twins tests compare each fold with a whole save):
+
+- The write of a commit: `library::stale` looks up only the library files of the kinds written, by their range in
+  the stamps; `storage::groups_of_emptied_kinds` returns at once when no order is removed; `library::extract_with`
+  parses the index once; `project.json` on disk is read once for the check of a newer format and its library
+  version, and an index this process wrote (by its hash, `Seen::index`) is neither checked nor parsed again; the
+  format for the manifest comes from the split (`Changeset::format`); the record of the hashes is not made again
+  when no hash changed since it was last written (`Seen::recorded`) and is written as it comes, without two maps.
+- The stamps are no longer copied at every commit: `SEEN` holds each folder's `Seen` behind a lock of its own, which
+  a commit holds for its step and changes in place. A step that fails or panics rolls its changes back from an undo
+  log (`Step`), so `Seen` is left as the copy used to leave it.
+- The store's side of the changeset (`storage::split_scope`) no longer writes the index, serialises its fields or
+  builds the names of every device: every changeset writes the index from the new side.
+
+Run on 2026-12-15 with `-- journal 500 2000`, the same machine:
+
+| Pages | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
+| --- | --- | --- | --- |
+| 500 | 45 ms (11 + 27 + 6) | 148 ms (13 + 125 + 10) | 636 ms, 212 files |
+| 2,000 | 121 ms (58 + 57 + 7) | 204 ms (62 + 131 + 11) | 727 ms, 212 files |
+
+- The fold of a macro at 2,000 pages went from 313 to 204 ms, and its write from 195 to 131 ms, about what it is at
+  500 pages. The fold took 1.4 times as long at 2,000 pages as at 500, for 4 times the pages: the benchmark now calls
+  it flat.
+- The changeset still grows with the project (13 against 62 ms). What is left is to vouch for what the session knows
+  so it need not walk the project: whether both sides already have the ids of their devices (`Project::complete`), the
+  device rows the operations changed beside the compare of the others, and the names to retag by key. After that,
+  the index kept by parts so only the touched fields and name rows are rendered again. Neither is done yet, and
+  5,000 pages have not been measured again.
+
 ### The open cache (plan 3.27 PR 2)
 
 A project folder keeps the project it read in `.cache/open-<key>.bin` (`store/cache`), so the next open skips reading
