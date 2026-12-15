@@ -111,3 +111,20 @@ fn a_client_file_merged_as_text_names_the_clash_command() {
     let err = check_markers("data/clients/12.json", b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> theirs\n").unwrap_err();
     assert!(err.contains("data/clients/12.json") && err.contains("resolve_client_clash") && !err.contains("--ours"), "{err}");
 }
+
+#[test]
+fn the_record_of_borrowed_hashes_has_the_bytes_of_the_record() {
+    let map = |pairs: &[(&str, &str)]| pairs.iter().map(|(p, h)| (p.to_string(), h.to_string())).collect::<BTreeMap<String, String>>();
+    // The record as the owned hashes, those without a hash left out, write it.
+    let owned = |f: &Folded| {
+        let known = |m: &BTreeMap<String, String>| m.iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.clone(), h.clone())).collect();
+        serde_json::to_string_pretty(&Folded { hashes: known(&f.hashes), blake3: known(&f.blake3) }).unwrap() + "\n"
+    };
+    let folded = Folded { hashes: map(&[("pages/1.json", "aa"), ("documents/x.pdf", ""), ("project.json", "bb")]), blake3: map(&[("pages/1.json", "cc"), ("documents/x.pdf", ""), ("project.json", "dd")]) };
+    assert_eq!(hashes_json_of(&folded.hashes, &folded.blake3), owned(&folded));
+    assert_eq!(hashes_json(&folded), owned(&folded));
+    // A record of a build before BLAKE3: no field of them.
+    let before = Folded { blake3: BTreeMap::new(), ..folded.clone() };
+    assert_eq!(hashes_json_of(&before.hashes, &before.blake3), owned(&before));
+    assert!(!hashes_json(&before).contains("blake3"));
+}

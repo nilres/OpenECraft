@@ -3399,3 +3399,66 @@ fn a_batch_is_one_undo_step_written_once_and_a_failing_one_changes_nothing() {
     assert!(s.history.can_redo(), "the batch undone before can still be redone");
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// The project files of a folder by their path in it, without those of the app (journal, cache,
+/// manifest, backup, lock, local state, history).
+fn folder_files(dir: &std::path::Path) -> std::collections::BTreeMap<String, Vec<u8>> {
+    fn walk(dir: &std::path::Path, root: &std::path::Path, out: &mut std::collections::BTreeMap<String, Vec<u8>>) {
+        for entry in std::fs::read_dir(dir).unwrap().flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                walk(&path, root, out);
+            } else {
+                let rel = path.strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/");
+                let own = rel.starts_with("journal/") || rel.starts_with(".cache/") || rel.ends_with(".oecproj") || rel == "backup.oecz" || rel == ".lock" || rel.starts_with(".session/") || rel.starts_with("history/");
+                if !own {
+                    out.insert(rel, std::fs::read(&path).unwrap());
+                }
+            }
+        }
+    }
+    let mut out = std::collections::BTreeMap::new();
+    walk(dir, dir, &mut out);
+    out
+}
+
+#[test]
+fn a_fold_of_a_macro_writes_the_files_a_whole_save_writes() {
+    let (dir, manifest) = project_folder("fold-macro");
+    let folder = manifest.parent().unwrap().to_path_buf();
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    // The first fold after opening compares the whole project; the next ones only what was touched.
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name.push_str(" (edited)"));
+    s.fold_now();
+    let before = folder_files(&folder);
+    let tags: Vec<String> = s.prj.devices.keys().take(3).cloned().collect();
+    assert_eq!(tags.len(), 3, "a project with devices");
+    s.edit(openecraft_core::engine::Origin::Editor, "macro", |p| {
+        for pg in p.pages.iter_mut().filter(|pg| !pg.symbols.is_empty()).take(2) {
+            pg.symbols.iter_mut().take(3).for_each(|sym| sym.pos.x += 4.0);
+        }
+        p.devices.get_mut(&tags[0]).unwrap().description.push_str(" (macro)");
+        p.devices.get_mut(&tags[1]).unwrap().description.push_str(" (macro)");
+        p.devices.insert("-M1".into(), openecraft_core::model::DeviceData { description: "Macro".into(), ..Default::default() });
+    });
+    s.edit(openecraft_core::engine::Origin::Editor, "remove", |p| {
+        p.devices.remove(&tags[2]);
+    });
+    s.fold_now();
+    assert!(!s.dirty() && s.take_save_error().is_none());
+    let folded = folder_files(&folder);
+    // The same project saved whole into a new folder.
+    let whole = dir.join("whole").join(manifest.file_name().unwrap());
+    openecraft_core::store::ProjectFolderStore::create(&whole, &s.prj.project).unwrap();
+    let saved = folder_files(whole.parent().unwrap());
+    assert_eq!(folded.keys().collect::<Vec<_>>(), saved.keys().collect::<Vec<_>>(), "the same files");
+    let differ: Vec<&String> = folded.iter().filter(|(name, content)| saved.get(*name) != Some(content)).map(|(name, _)| name).collect();
+    assert!(differ.is_empty(), "the same bytes, not {differ:?}");
+    // The device files written are those of the rows the edits touched.
+    let device_path = |tag: &str| openecraft_core::storage::row_path("devices", tag);
+    let written: std::collections::BTreeSet<&String> = folded.keys().chain(before.keys()).filter(|name| name.starts_with("data/devices/") && before.get(*name) != folded.get(*name)).collect();
+    let touched = [device_path(&tags[0]), device_path(&tags[1]), device_path("-M1"), device_path(&tags[2])];
+    assert_eq!(written, touched.iter().collect(), "the rows touched");
+    let _ = std::fs::remove_dir_all(&dir);
+}

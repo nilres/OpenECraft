@@ -99,6 +99,11 @@ impl Seen {
     fn folded(&self) -> Folded {
         Folded { hashes: self.sha256.clone(), blake3: self.stamps.iter().map(|(rel, s)| (rel.clone(), s.hash.clone())).collect() }
     }
+
+    /// The JSON of the record of the hashes ([`integrity::hashes_json`]), without a copy of them.
+    fn record_json(&self) -> String {
+        integrity::hashes_json_of(&self.sha256, self.stamps.iter().map(|(rel, s)| (rel, &s.hash)))
+    }
 }
 
 /// A file of a file system ([`FileSystem::id`]): the caches of the process keep the
@@ -881,7 +886,7 @@ impl ProjectFolder {
     /// did not change is not written (nor read) again.
     fn record(&self, seen: &Seen) -> Result<(), String> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(&seen.folded());
+        let json = seen.record_json();
         let hash = stamps::hash(json.as_bytes());
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
@@ -901,7 +906,7 @@ impl ProjectFolder {
     /// none when this process last wrote or found the same record ([`ProjectFolder::record`]).
     fn record_change(&self, seen: &Seen) -> Option<(Key, String)> {
         let path = self.dir().join(integrity::HASHES);
-        let json = integrity::hashes_json(&seen.folded());
+        let json = seen.record_json();
         let key = (self.fs.id(), path);
         let last = RECORDED.lock().ok().and_then(|r| r.get(&key).cloned());
         if last.as_ref() == Some(&stamps::hash(json.as_bytes())) {

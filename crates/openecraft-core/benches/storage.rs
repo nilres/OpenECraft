@@ -24,7 +24,7 @@
 //!
 //!     cargo bench -p openecraft-core --bench storage -- journal 500 2000 5000
 
-use openecraft_core::changes::ChangeSet;
+use openecraft_core::changes::{ChangeSet, TouchedRows};
 use openecraft_core::engine::{self, ClientId, Op, Origin, Txn, TypedOp};
 use openecraft_core::fsys;
 use openecraft_core::history::History;
@@ -247,6 +247,8 @@ fn macro_round(prj: &Project, round: usize) -> Project {
         device.description = "Macro".into();
         edited.devices.insert(tag, device);
     }
+    // The session gives the new devices their ids in the same step.
+    edited.sync_device_ids();
     edited
 }
 
@@ -344,7 +346,7 @@ fn symbol_move(prj: &Project, round: usize, dx: f32) -> Project {
 
 /// The project after the edits `news` of `base`, one transaction each, as the history of the
 /// session records them: the inputs they changed and their typed operations.
-fn edited(base: &Project, news: Vec<Project>) -> (Project, ChangeSet, Vec<Vec<Op>>) {
+fn edited(base: &Project, news: Vec<Project>) -> (Project, ChangeSet, TouchedRows, Vec<Vec<Op>>) {
     let mut history = History::new(base);
     let rev = history.rev;
     let mut txns = Vec::new();
@@ -356,7 +358,7 @@ fn edited(base: &Project, news: Vec<Project>) -> (Project, ChangeSet, Vec<Vec<Op
         assert!(history.track_ops(&new, ops.clone(), "macro"), "the edit changes the project");
         txns.push(ops);
     }
-    (history.committed().clone(), history.changes_since(rev), txns)
+    (history.committed().clone(), history.changes_since(rev), history.rows_since(rev), txns)
 }
 
 fn median(mut times: Vec<f64>) -> f64 {
@@ -430,7 +432,7 @@ impl Fold {
 /// Records the transactions of `news` in the journal, flushes their lines at once (for one
 /// transaction what a host pays before it confirms it) and folds them as the session does.
 fn fold_edits(store: &mut ProjectFolderStore, dir: &Path, journal: &mut journal::Journal, base: &mut Project, news: Vec<Project>, pages: Option<usize>) -> Fold {
-    let (new, set, txns) = edited(base, news);
+    let (new, set, rows, txns) = edited(base, news);
     let client = ClientId(u64::from(journal.client()));
     let mut out = Fold::default();
     let mut records = Vec::new();
@@ -450,7 +452,7 @@ fn fold_edits(store: &mut ProjectFolderStore, dir: &Path, journal: &mut journal:
     out.segment = ms(start);
     let seq = journal.seq();
     let start = Instant::now();
-    let changes = store.touched(base, &new, &set).expect("touched");
+    let changes = store.touched(base, &new, &set, &rows).expect("touched");
     out.changes = ms(start);
     if let Some(pages) = pages {
         let page_files: BTreeSet<&str> = changes.pages.keys().map(|p| p.split('.').next().unwrap_or(p)).collect();

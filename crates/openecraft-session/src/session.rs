@@ -1042,12 +1042,12 @@ impl Session {
             }
         }
         let (checked, committed) = (self.stored_checked, self.history.committed());
-        let touched = self.folded_rev.map(|rev| self.history.changes_since(rev));
+        let touched = self.folded_rev.map(|rev| (self.history.changes_since(rev), self.history.rows_since(rev)));
         // The folder as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
         let write = |mut store: ProjectFolderStore| {
             let stale = !checked && store.pages_stale(base)?;
             let changes = match &touched {
-                Some(set) if !stale => store.touched(base, committed, set)?,
+                Some((set, rows)) if !stale => store.touched(base, committed, set, rows)?,
                 _ => store.changes(Some(base), committed, stale)?,
             };
             store.commit_folded(&changes, seq, &fold::Retry::default())
