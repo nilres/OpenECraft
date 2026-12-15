@@ -7,7 +7,9 @@ use openecraft_core::index::Index;
 use openecraft_core::model::*;
 use openecraft_core::netlist::queries::NetQueries;
 use openecraft_core::netlist::Netlist;
+use openecraft_core::{compare, ops, placements, subproject, transfer, verify};
 use openecraft_core::properties::{self, Object, ObjectClass, PropDef};
+use std::collections::BTreeSet;
 
 const FUNCTION: u64 = 100;
 const PLACEMENT: u64 = 200;
@@ -121,4 +123,136 @@ fn synchronize_leaves_placements_alone() {
     let mut prj = project("sl_cb", PageKind::Schematic);
     assert_eq!(openecraft_core::singleline::synchronize(&mut prj), 0);
     assert_eq!(prj.pages[1].symbols[0].function_text, "");
+}
+
+#[test]
+fn a_link_takes_the_function_of_the_same_device_only() {
+    let project = || {
+        let mut prj = project("sl_cb", PageKind::Schematic);
+        prj.pages[1].symbols[0].function = 0;
+        prj
+    };
+    let mut prj = project();
+    assert_eq!(placements::link(&mut prj, PLACEMENT, FUNCTION), Ok(()));
+    assert_eq!(prj.function_id(PLACEMENT), Ok(FUNCTION));
+    // Detached, it keeps what it showed.
+    assert_eq!(placements::link(&mut prj, PLACEMENT, 0), Ok(()));
+    assert_eq!((prj.pages[1].symbols[0].function, prj.pages[1].symbols[0].function_text.as_str()), (0, "Feed pump"));
+    // The text of the symbol goes to a function without one.
+    let mut prj = project();
+    prj.pages[0].symbols[0].function_text.clear();
+    prj.pages[1].symbols[0].function_text = "Own".into();
+    assert_eq!(placements::link(&mut prj, PLACEMENT, FUNCTION), Ok(()));
+    assert_eq!((prj.pages[0].symbols[0].function_text.as_str(), prj.pages[1].symbols[0].function_text.as_str()), ("Own", ""));
+
+    type Change = fn(&mut Project);
+    let refused: [(&str, Change); 6] = [
+        ("another device", |p| p.pages[0].symbols[0].set_tag("-Q2")),
+        ("a multi-line symbol", |p| p.pages[1].symbols[0].sym = "cb3".into()),
+        ("two texts", |p| p.pages[1].symbols[0].function_text = "Own".into()),
+        ("a released page", |p| p.pages[0].locked = true),
+        ("a second single-line placement", |p| p.pages[1].symbols.push(SymbolInst { function: FUNCTION, ..symbol(201, "sl_cb", "-Q1") })),
+        ("a placement as function", |p| p.pages[0].symbols[0].function = 50),
+    ];
+    for (name, change) in refused {
+        let mut prj = project();
+        change(&mut prj);
+        let before = prj.clone();
+        assert!(placements::link(&mut prj, PLACEMENT, FUNCTION).is_err(), "{name}");
+        assert_eq!(prj, before, "{name}: nothing changed");
+    }
+}
+
+/// The function and its placement on one page, the placement first.
+fn one_page() -> Project {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    let mut s = prj.pages[1].symbols.remove(0);
+    s.pos = p(200.0, 100.0);
+    prj.pages[0].symbols.insert(0, s);
+    prj
+}
+
+#[test]
+fn paste_links_a_placement_that_comes_before_its_function() {
+    let mut prj = one_page();
+    let clip = ops::copy_with_data(&prj, 0, &BTreeSet::from([FUNCTION, PLACEMENT]));
+    ops::paste(&mut prj, 1, &clip, p(100.0, 100.0));
+    let (s, f) = (&prj.pages[1].symbols[0], &prj.pages[1].symbols[1]);
+    assert_eq!((s.function, s.tag.as_str(), s.label.as_str()), (f.id, f.tag.as_str(), ""));
+    assert_ne!(f.tag, "-Q1", "the copy is a device of its own");
+    assert_eq!(prj.function_of(s).function_text, "Feed pump");
+}
+
+#[test]
+fn a_placement_copied_alone_takes_the_data_along() {
+    let mut prj = one_page();
+    let clip = ops::copy_with_data(&prj, 0, &BTreeSet::from([PLACEMENT]));
+    ops::paste(&mut prj, 1, &clip, p(100.0, 100.0));
+    let s = &prj.pages[1].symbols[0];
+    assert_eq!((s.function, s.function_text.as_str()), (0, "Feed pump"));
+    let copied = transfer::duplicate_pages(&mut prj, &[0], None).unwrap();
+    assert_eq!(copied.pages.len(), 1);
+}
+
+#[test]
+fn links_follow_the_new_ids_of_copied_pages() {
+    for (chosen, linked) in [(vec![1, 0], true), (vec![1], false)] {
+        let mut prj = project("sl_cb", PageKind::Schematic);
+        let copied = transfer::duplicate_pages(&mut prj, &chosen, None).unwrap();
+        let on = |i: usize| &prj.pages.iter().find(|pg| pg.id == copied.pages[i]).unwrap().symbols[0];
+        let s = on(0);
+        assert_eq!(prj.function_of(s).function_text, "Feed pump");
+        assert_eq!(s.function, if linked { on(1).id } else { 0 });
+        assert!(placements::faults(&prj).is_empty());
+    }
+    // A subproject whose ids are in use, and a page taken from another project.
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    let mut sub = subproject::extract(&mut prj, "Feeder", "", &[1, 2], "").unwrap();
+    prj.pages.push(Page { texts: vec![TextItem { id: FUNCTION, text: "taken".into(), ..Default::default() }], ..Page::new(50, "9", "", PageKind::Schematic) });
+    sub.pages[0].texts.clear();
+    subproject::insert(&mut prj, &sub, "").unwrap();
+    let find = |prj: &Project, id: u64| prj.pages.iter().flat_map(|pg| pg.symbols.clone()).find(|s| s.id == id);
+    let s = find(&prj, PLACEMENT).unwrap();
+    assert_ne!(s.function, FUNCTION);
+    assert_eq!(find(&prj, s.function).unwrap().function_text, "Feed pump");
+
+    let mut to = Project { pages: vec![Page { texts: vec![TextItem { id: FUNCTION, ..Default::default() }], ..Page::new(50, "9", "", PageKind::Schematic) }], next_id: 60, ..Default::default() };
+    compare::take(&mut to, &one_page(), &compare::Item::Page(1));
+    let s = to.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.is_placement()).unwrap();
+    assert_ne!(s.function, FUNCTION);
+    assert_eq!(to.function_of(s).function_text, "Feed pump");
+}
+
+#[test]
+fn verify_finds_and_repairs_broken_links() {
+    type Change = fn(&mut Project);
+    let cases: [(&str, Change, &str, Option<u64>); 5] = [
+        ("missing", |p| p.pages[1].symbols[0].function = 999, "not in the project", Some(0)),
+        ("chain", |p| p.pages[1].symbols.push(SymbolInst { function: PLACEMENT, ..symbol(201, "sl_cb", "-Q1") }), "placement of a placement", Some(FUNCTION)),
+        ("circle", |p| p.pages[0].symbols[0].function = PLACEMENT, "placement of a placement", Some(0)),
+        ("data", |p| p.pages[1].symbols[0].function_text = "Old text".into(), "data of its own", Some(FUNCTION)),
+        ("tag", |p| p.pages[1].symbols[0].set_tag("-Q2"), "another device tag", None),
+    ];
+    let found = |prj: &Project| {
+        let an = builtin_analysis(prj);
+        verify::verify_with(prj, &an).findings.into_iter().filter(|f| f.message.contains("placement") || f.message.contains("function shown")).collect::<Vec<_>>()
+    };
+    assert!(found(&project("sl_cb", PageKind::Schematic)).is_empty());
+    for (name, change, message, repaired) in cases {
+        let mut prj = project("sl_cb", PageKind::Schematic);
+        change(&mut prj);
+        let findings = found(&prj);
+        assert!(!findings.is_empty() && findings.iter().all(|f| f.message.contains(message) && f.repairable == repaired.is_some()), "{name}: {findings:?}");
+        let done = verify::repair(&mut prj);
+        let Some(function) = repaired else {
+            assert_eq!(found(&prj), findings, "{name}: left for the user");
+            continue;
+        };
+        assert!(found(&prj).is_empty(), "{name}");
+        assert_eq!(prj.pages[1].symbols.last().unwrap().function, function, "{name}");
+        if name == "data" {
+            assert!(done.iter().any(|d| d.contains("Old text")), "the dropped text is named: {done:?}");
+            assert_eq!(prj.pages[0].symbols[0].function_text, "Feed pump");
+        }
+    }
 }

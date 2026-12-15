@@ -388,13 +388,16 @@ fn used_ids(prj: &Project) -> BTreeSet<u64> {
 /// Gives the objects of a page taken from another project new ids where they
 /// are not to be kept (`keep`); each kept id is taken once.
 fn renumber_page(prj: &mut Project, page: &mut Page, keep: &mut BTreeSet<u64>) {
+    let mut new = BTreeMap::new();
     let mut fresh = |id: &mut u64| {
         if !keep.remove(id) {
-            *id = prj.new_id();
+            let old = std::mem::replace(id, prj.new_id());
+            new.insert(old, *id);
         }
     };
     fresh(&mut page.id);
     crate::options::item_ids_mut(page, fresh);
+    crate::placements::remap(page, |id| new.get(&id).copied());
 }
 
 fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {

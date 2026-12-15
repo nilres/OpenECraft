@@ -9,10 +9,10 @@
 
 use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
-use crate::model::{Project, SymbolInst};
+use crate::model::{Page, Project, SymbolInst};
 use crate::symbols::{Category, Func, SymbolDef};
 use openecraft_i18n::tr_fmt;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::{Arc, Mutex};
 
 /// The property values a further placement has of its own.
@@ -283,12 +283,16 @@ impl Follow {
     }
 }
 
+/// Whether the placement has another device tag than the symbol its link names.
+fn astray(prj: &Project, s: &SymbolInst) -> bool {
+    prj.placed_symbol(s.function).is_some_and(|(_, f)| f.tag != s.tag)
+}
+
 /// Why the step from `before` to `after` is refused: it gives a further placement data of its
 /// own, which nothing would show, or another device tag than its function's. What an older
 /// version left that way does not stop other edits.
 pub fn refused(before: &Project, after: &Project) -> Option<String> {
     after.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()).find_map(|s| {
-        let astray = |p: &Project, s: &SymbolInst| p.placed_symbol(s.function).is_some_and(|(_, f)| f.tag != s.tag);
         let (data, tag) = (holds_data(s), astray(after, s));
         if !data && !tag {
             return None;
@@ -299,6 +303,126 @@ pub fn refused(before: &Project, after: &Project) -> Option<String> {
         }
         (tag && old.is_some_and(|o| !astray(before, o))).then(|| tr_fmt!("{} is a further placement: its device tag is changed at its function", s.tag))
     })
+}
+
+// ------------------------------------------------------------- copies
+
+/// Points the placements of `page` to the new ids of their functions; a link without one stays.
+pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
+    for s in page.symbols.iter_mut().filter(|s| s.is_placement()) {
+        s.function = new(s.function).unwrap_or(s.function);
+    }
+}
+
+/// Makes the placements among the copied `symbols` whose function is not copied with them functions of
+/// their own, with the data of the function in `from`; its property rows come as text in the values (`properties::row_texts`).
+pub fn detach_lone(symbols: &mut [&mut SymbolInst], from: &Project, row_texts: fn(&Project, u64) -> Vec<(String, String)>) {
+    let copied: BTreeSet<u64> = symbols.iter().map(|s| s.id).collect();
+    for s in symbols.iter_mut().filter(|s| s.is_placement() && !copied.contains(&s.function)) {
+        if let Some(f) = from.function_place(s).map(|(_, f)| f.clone()) {
+            take_data(s, &f);
+            for (key, text) in row_texts(from, f.id) {
+                s.values.entry(key).or_insert(text);
+            }
+        }
+        s.function = 0;
+    }
+}
+
+// ---------------------------------------------------------- verification
+
+/// What is wrong with a further placement.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fault {
+    /// No symbol has the id of its function.
+    Missing,
+    /// Its function is hidden in an inactive option, or on a page a subproject was extracted without.
+    Away,
+    /// The symbol it names is a placement itself.
+    Chain,
+    /// Its device tag is not its function's.
+    Tag,
+    /// It holds data of its own, which nothing shows.
+    Data,
+}
+
+/// The placements something is wrong with, each with the place of its page and its id.
+pub fn faults(prj: &Project) -> Vec<(usize, u64, Fault)> {
+    let parked: BTreeSet<u64> = prj.model_options.ids().into_iter().collect();
+    let mut out = Vec::new();
+    for (page, s) in prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.is_placement()) {
+        match prj.placed_symbol(s.function) {
+            None if parked.contains(&s.function) || prj.subprojects.parent.is_some() => out.push((page, s.id, Fault::Away)),
+            None => out.push((page, s.id, Fault::Missing)),
+            Some((_, f)) if f.is_placement() => out.push((page, s.id, Fault::Chain)),
+            Some(_) if astray(prj, s) => out.push((page, s.id, Fault::Tag)),
+            Some(_) if holds_data(s) => out.push((page, s.id, Fault::Data)),
+            Some(_) => {}
+        }
+    }
+    out
+}
+
+/// Repairs the faults that need no decision: a missing function and a circle of links make the
+/// placement a function of its own, a chain ends at the function it leads to, and data a placement
+/// holds goes to its function where that has none. Gives the number of placements repaired and the
+/// texts dropped because the function has others.
+pub fn repair(prj: &mut Project) -> (usize, Vec<String>) {
+    let links: BTreeMap<u64, u64> = prj.pages.iter().flat_map(|p| &p.symbols).map(|s| (s.id, s.function)).collect();
+    let root = |mut id: u64| {
+        for _ in 0..=links.len() {
+            match links.get(&id) {
+                Some(0) => return id,
+                Some(next) => id = *next,
+                None => return 0,
+            }
+        }
+        0
+    };
+    let (mut repaired, mut dropped) = (0, Vec::new());
+    for (_, id, fault) in faults(prj) {
+        if !matches!(fault, Fault::Missing | Fault::Chain) {
+            continue;
+        }
+        if let Some(s) = symbol_mut(prj, id) {
+            s.function = if fault == Fault::Chain { root(s.function) } else { 0 };
+            repaired += 1;
+        }
+    }
+    // After the links, which can end a chain at a function: the data of its placements goes there.
+    for (_, id, fault) in faults(prj) {
+        if fault != Fault::Data {
+            continue;
+        }
+        let Some(own) = symbol_mut(prj, id).map(|s| {
+            let own = s.clone();
+            take_data(s, &SymbolInst::default());
+            own
+        }) else { continue };
+        let Some(f) = symbol_mut(prj, own.function) else { continue };
+        for (to, text) in [(&mut f.label, own.label), (&mut f.function_text, own.function_text), (&mut f.function_def, own.function_def)] {
+            if to.is_empty() {
+                *to = text;
+            } else if !text.is_empty() && *to != text {
+                dropped.push(text);
+            }
+        }
+        if f.plc_bindings.is_empty() {
+            f.plc_bindings = own.plc_bindings;
+        }
+        f.level = f.level.or(own.level);
+        for (key, text) in own.values.into_iter().filter(|(k, _)| !is_own(k)) {
+            match f.values.get(&key) {
+                None => {
+                    f.values.insert(key, text);
+                }
+                Some(v) if *v != text => dropped.push(text),
+                Some(_) => {}
+            }
+        }
+        repaired += 1;
+    }
+    (repaired, dropped)
 }
 
 #[cfg(test)]

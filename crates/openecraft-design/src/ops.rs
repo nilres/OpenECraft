@@ -1148,7 +1148,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
             if let Some(tag)=rename.get(&s.tag) {s.set_tag(tag.clone());}
         }
         if let Some(def) = prj.symbol(&s.sym) {
-            match def.func {
+            match s.func(&def) {
                 Func::Main { .. } | Func::Aux(_) | Func::Auxiliary | Func::Connection if existing.contains(&s.tag) && !continuing.contains(&s.tag) => {
                     if let Some(n) = rename.get(&s.tag) {
                         s.set_tag(n.clone());
@@ -1183,7 +1183,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
                 }
                 _ => {}
             }
-            if matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Plc) && !clip_tag.is_empty() {
+            if matches!(s.func(&def), Func::Terminal | Func::Plug(_) | Func::Plc) && !clip_tag.is_empty() {
                 pasted.tags.entry(clip_tag.clone()).or_insert_with(|| s.tag.clone());
                 pasted.labels.entry((clip_tag, clip_label)).or_insert_with(|| s.label.clone());
             }
@@ -1193,6 +1193,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
         prj.pages[page_i].symbols.push(s.clone());
         symbols_out.push(s.id);
     }
+    link_pasted(prj, page_i, &new_ids, &symbols_out);
     paste_devices(prj,clip,&source,&target,&rename);
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
     paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids.iter().map(|(_, id)| *id).collect());
@@ -1202,6 +1203,22 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     let mut renamed: Vec<(String, String)> = rename.into_iter().filter(|(from, to)| from != to).collect();
     renamed.sort();
     Pasted { items: new_ids.iter().map(|(_, id)| *id).collect(), ids: new_ids.into_iter().collect(), renamed }
+}
+
+/// The further placements among the pasted symbols belong to the pasted function, whose device tag they take; without
+/// one (a clip from elsewhere) they are functions of their own.
+fn link_pasted(prj: &mut Project, page_i: usize, new_ids: &[(u64, u64)], pasted: &[u64]) {
+    let placements: Vec<(u64, u64)> = prj.pages[page_i].symbols.iter().filter(|s| s.is_placement() && pasted.contains(&s.id)).map(|s| (s.id, s.function)).collect();
+    for (id, old) in placements {
+        let function = new_ids.iter().rev().find(|(from, _)| *from == old).map_or(0, |(_, to)| *to);
+        let tag = prj.pages[page_i].symbols.iter().find(|s| s.id == function).map(|f| f.tag.clone());
+        if let Some(s) = prj.pages[page_i].symbols.iter_mut().find(|s| s.id == id) {
+            s.function = function;
+            if let Some(tag) = tag {
+                s.set_tag(tag);
+            }
+        }
+    }
 }
 
 /// Pastes the wires, texts, graphics and connection and cable definitions of the clip,

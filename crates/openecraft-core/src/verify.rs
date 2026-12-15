@@ -126,6 +126,18 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
             push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again", pg.name, id), Some((pi, 0)), false);
         }
     }
+    for (pi, id, fault) in crate::placements::faults(prj) {
+        use crate::placements::Fault;
+        let tag = prj.pages[pi].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
+        let (severity, message, repairable) = match fault {
+            Fault::Missing => (Severity::Error, tr_fmt!("The function shown by {} is not in the project", tag), true),
+            Fault::Away => (Severity::Info, tr_fmt!("The function shown by {} is in an inactive option or outside this subproject", tag), false),
+            Fault::Chain => (Severity::Error, tr_fmt!("{} is a further placement of a placement, not of a function", tag), true),
+            Fault::Tag => (Severity::Warning, tr_fmt!("{} is a further placement of a function with another device tag", tag), false),
+            Fault::Data => (Severity::Warning, tr_fmt!("{} is a further placement with data of its own that is not shown", tag), true),
+        };
+        push(severity, message, Some((pi, id)), repairable);
+    }
     // Parked pages of model options are written like the pages: they can name a lost row too.
     for pg in prj.model_options.options.iter().flat_map(|o| &o.parked).filter_map(|p| match &p.item {
         crate::model::options::Item::Page(pg) => Some(pg),
@@ -252,6 +264,13 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         done.push(tr_fmt!("{} duplicate ids renumbered", renumbered));
     }
 
+    let (placements, dropped) = crate::placements::repair(prj);
+    if placements > 0 {
+        done.push(tr_fmt!("{} further placements repaired", placements));
+    }
+    if !dropped.is_empty() {
+        done.push(tr_fmt!("Texts of further placements dropped, as their functions have others: {}", dropped.join(", ")));
+    }
     if !prj.device_tables_agree() {
         prj.adopt_device_ids();
         done.push(tr("Rows of the device tables moved under the ids of their device names").to_string());

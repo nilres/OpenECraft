@@ -168,6 +168,7 @@ impl Clip {
     }
     /// Carry the definitions and catalog records used by these copied instances.
     pub fn include_project_data(&mut self, project: &Project) {
+        crate::placements::detach_lone(&mut self.symbols.iter_mut().collect::<Vec<_>>(), project, crate::properties::row_texts);
         for instance in &self.symbols {
             let key = crate::symlib::scale_of(&instance.sym).0;
             if !self.symbol_defs.iter().any(|s| s.key == key) {
