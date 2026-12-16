@@ -2,7 +2,7 @@
 //! one item (a part, a symbol, a title block, a plot frame, a macro, a report scheme, a
 //! property arrangement, a function definition, a property definition, a replacement
 //! table, a page template, a layer, the form of a report kind, a rule set, the plot style
-//! table, the dictionary, a labeling scheme) in a minimal envelope (format version, ID, kind, standard, key,
+//! table, the dictionary, a labeling scheme, a page type) in a minimal envelope (format version, ID, kind, standard, key,
 //! name, the item). The form of a report kind is keyed by its report (`parts_list`); the
 //! plot style table and the dictionary are one item each, keyed `project`; a labeling scheme,
 //! keyed by its name, is taken out of the marking settings of the index (`marking/schemes`). The

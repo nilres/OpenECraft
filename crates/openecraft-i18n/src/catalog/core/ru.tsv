@@ -1441,6 +1441,7 @@ Page numbers used more than once	Номера страниц, использов
 Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
+Page types	Типы листов
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} is locked	Лист {} заблокирован
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его

@@ -1403,6 +1403,7 @@ Page numbers used more than once	複数回使用されているページ番号
 Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
+Page types	ページタイプ
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is locked	ページ {} はロックされています
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください

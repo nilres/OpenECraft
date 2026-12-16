@@ -797,3 +797,20 @@ fn connection_classes_the_target_lacks_come_with_their_wires() {
     names.sort();
     assert_eq!(names, ["Safety", "Shared"]);
 }
+
+#[test]
+fn a_page_type_the_target_lacks_comes_with_its_page() {
+    use crate::model::page_types::PageType;
+    let (mut src, page) = source();
+    src.page_types.push(PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    src.pages.iter_mut().find(|pg| pg.id == page).unwrap().type_key = "draft".into();
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert_eq!(r.page_types, ["draft"]);
+    let copy = to.pages.iter().find(|pg| pg.id == r.pages[0]).unwrap();
+    assert!(!to.analysed(copy), "a draft page stays out of the target's netlist");
+    // The target has the type now: a further copy takes it.
+    let r = copy_pages(&src, &[page], &mut to, 2).unwrap();
+    assert!(r.page_types.is_empty());
+    assert_eq!(to.page_types.len(), 1);
+}
