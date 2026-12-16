@@ -59,8 +59,8 @@ pub struct Session {
     /// first write writes every file).
     rows_checked: bool,
     history: Option<History>,
-    /// The revision the event handlers of the plugins were last told of.
-    event_rev: u64,
+    /// What the event handlers of the plugins were last told of.
+    told: openecraft_api::Told,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
     queries: QueryDb,
     /// The analyses built ([`Session::analysis`], [`Session::checked`]): the tests count them.
@@ -122,7 +122,7 @@ impl Session {
             saved: None,
             rows_checked: false,
             history: None,
-            event_rev: 0,
+            told: Default::default(),
             queries: QueryDb::default(),
             #[cfg(test)]
             analyses: 0,
@@ -280,7 +280,7 @@ impl Session {
             None => self.history = Some(History::new(&prj)),
         }
         // Another project is no change of it: its plugins are told of what changes from here.
-        self.event_rev = self.history.as_ref().map_or(0, |h| h.rev);
+        self.told = self.history.as_ref().map(openecraft_api::Told::at).unwrap_or_default();
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
         self.archive = None;
@@ -712,6 +712,8 @@ impl Session {
         if self.project.is_some() && self.state() != state && !self.can_undo() {
             if let Some(h) = &mut self.history {
                 h.replace(&before, "take_back");
+                // The project is as the plugins know it.
+                self.told = openecraft_api::Told::at(h);
             }
             self.project = Some(before);
         }
@@ -722,8 +724,8 @@ impl Session {
     pub fn commit(&mut self) {
         self.write_folder();
         if let (Some(h), Some(prj)) = (&self.history, &self.project) {
-            let errors = self.plugins.project_changed(prj, h, self.event_rev);
-            self.event_rev = h.rev;
+            let errors = self.plugins.project_changed(prj, h, self.told);
+            self.told = openecraft_api::Told::at(h);
             self.warnings.extend(errors);
         }
     }

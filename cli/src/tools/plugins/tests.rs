@@ -95,4 +95,13 @@ fn a_change_and_its_undo_are_one_event_each_and_a_read_is_none() {
     assert_eq!(seen.lock().unwrap().len(), opened + 1, "a read changes nothing");
     run(&mut s, "undo", json!({})).unwrap();
     assert_eq!(seen.lock().unwrap().len(), opened + 2);
+    // What a failed tool did is taken back: no change, also when it replaced the project.
+    let (state, before) = (s.state(), s.project().unwrap().clone());
+    s.edit("a", |p| p.info.name = "A".into()).unwrap();
+    s.take_back(state, before.clone());
+    s.commit();
+    s.replace(openecraft_core::model::Project::default(), None);
+    s.take_back(state, before);
+    s.commit();
+    assert_eq!(seen.lock().unwrap().len(), opened + 2);
 }

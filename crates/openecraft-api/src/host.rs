@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
@@ -37,6 +37,26 @@ pub struct Loaded {
 
 /// Commands with their arguments, run as one ([`Plugins::run_batch`]).
 pub type Batch = Vec<(Command, Map<String, Value>)>;
+
+/// Where the event handlers of the plugins were last told of the project ([`Plugins::change_event`]).
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Told {
+    rev: u64,
+    state: u64,
+}
+
+impl Told {
+    /// The project as `history` has it now.
+    pub fn at(history: &History) -> Told {
+        Told { rev: history.rev, state: history.state() }
+    }
+}
+
+/// Calls `handlers` ([`Plugins::event_handlers`]) with `event`, on the thread of the caller. Answers their errors, one
+/// per handler.
+pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
+    handlers.iter().filter_map(|(id, h)| (h.run)(prj, event).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
+}
 
 #[derive(Default)]
 pub struct Plugins {
@@ -203,20 +223,25 @@ impl Plugins {
         self.reports().find(|r| r.name == name)
     }
 
-    /// Tells the event handlers of the enabled plugins what changed since `since` (the revision of the last event of
-    /// the front end); nothing when the project is at `since`. Answers the errors of the handlers, one per handler,
-    /// which never take the change back.
-    pub fn project_changed(&self, prj: &Project, history: &History, since: u64) -> Vec<String> {
-        if history.rev == since {
-            return Vec::new();
+    /// The event handlers of the enabled plugins, with the id of their plugin.
+    pub fn event_handlers(&self) -> Vec<(String, EventHandler)> {
+        self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.events.iter().map(|h| (l.info.id.clone(), h.clone()))).collect()
+    }
+
+    /// The event of what changed since `told`; none when no enabled plugin listens, and when nothing changed in the
+    /// end: an edit that was refused or taken back raises the revision, but the history is at the state before.
+    pub fn change_event(&self, history: &History, told: Told) -> Option<crate::ProjectEvent> {
+        if history.rev == told.rev || history.state() == told.state || !self.enabled().any(|r| !r.events.is_empty()) {
+            return None;
         }
-        let event = event_of(&history.changes_since(since), history.rev);
-        self.loaded
-            .iter()
-            .filter(|l| l.enabled)
-            .flat_map(|l| l.registry.events.iter().map(move |h| (&l.info.id, h)))
-            .filter_map(|(id, h)| (h.run)(prj, &event).err().map(|e| tr_fmt!("Plugin {}: {}", id, e)))
-            .collect()
+        let changes = history.changes_since(told.rev);
+        (!changes.is_empty()).then(|| event_of(&changes, history.rev))
+    }
+
+    /// Tells the event handlers of the enabled plugins what changed since `told` ([`Plugins::change_event`]) and waits
+    /// for them. Answers the errors of the handlers, which never take the change back.
+    pub fn project_changed(&self, prj: &Project, history: &History, told: Told) -> Vec<String> {
+        self.change_event(history, told).map_or_else(Vec::new, |event| tell(&self.event_handlers(), prj, &event))
     }
 
     /// The symbols of the enabled plugins.

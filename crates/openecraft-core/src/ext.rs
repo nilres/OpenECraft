@@ -455,7 +455,7 @@ pub struct ProjectEvent {
     pub enclosures: Vec<u64>,
     /// Other parts of the project that changed: `pages` (the list or its order), `layout`, or the name of a field.
     pub areas: Vec<String>,
-    /// The front end no longer knows what changed (an opened project, a long history): anything may have.
+    /// The front end no longer knows what changed (a long history): anything may have.
     pub everything: bool,
 }
 

@@ -3010,7 +3010,8 @@ fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
     }
 }
 
-struct Recorder(std::sync::Arc<std::sync::atomic::AtomicUsize>);
+/// Counts the events it is told of; with `1` it fails each.
+struct Recorder(std::sync::Arc<std::sync::atomic::AtomicUsize>, bool);
 
 impl openecraft_api::Plugin for Recorder {
     fn info(&self) -> openecraft_api::Info {
@@ -3018,10 +3019,10 @@ impl openecraft_api::Plugin for Recorder {
     }
 
     fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
-        let seen = self.0.clone();
+        let (seen, fail) = (self.0.clone(), self.1);
         reg.on_change("record", move |_, _| {
             seen.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-            Ok(())
+            if fail { Err("full".into()) } else { Ok(()) }
         });
         Ok(())
     }
@@ -3031,7 +3032,7 @@ impl openecraft_api::Plugin for Recorder {
 fn the_plugins_are_told_of_a_change_once_by_the_refresh_after_it() {
     let seen = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let mut plugins = Plugins::default();
-    plugins.add(&Recorder(seen.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    plugins.add(&Recorder(seen.clone(), false), openecraft_api::Origin::BuiltIn).unwrap();
     let mut s = Session::new(openecraft_core::sample::demo_project(), None);
     s.refresh(&plugins, false);
     assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 0, "opening is no change");
@@ -3039,6 +3040,41 @@ fn the_plugins_are_told_of_a_change_once_by_the_refresh_after_it() {
     s.refresh(&plugins, false);
     s.refresh(&plugins, false);
     assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 1);
+    // The editor opens another project in the same session.
+    s.replace(Project::default(), None, None);
+    s.refresh(&plugins, false);
+    s.restart_history("open_remote");
+    s.refresh(&plugins, false);
+    assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 1, "opening is no change");
+}
+
+#[test]
+fn the_plugins_are_told_beside_the_window_and_changes_meanwhile_are_one_event() {
+    let seen = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let count = || seen.load(std::sync::atomic::Ordering::SeqCst);
+    let mut plugins = Plugins::default();
+    plugins.add(&Recorder(seen.clone(), true), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    for name in ["First", "Second", "Third"] {
+        rename(&mut s, name);
+        s.refresh(&plugins, false);
+    }
+    assert_eq!(count(), 0, "a frame does not wait for a plugin");
+    drain(&queue);
+    assert_eq!(count(), 1, "one round at a time");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    assert_eq!(count(), 2, "the changes made meanwhile are one event");
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert_eq!(count(), 2);
+    let notes = s.take_notes();
+    assert!(notes.len() == 2 && notes.iter().all(|n| n.contains("recorder") && n.contains("full")), "{notes:?}");
 }
 
 #[test]

@@ -292,7 +292,10 @@ lote o deshacer, desde el editor, la línea de comandos y MCP por igual, y un pr
 es un cambio. Nombra lo que cambió, nunca los valores: los identificadores ocultos de las
 `pages` y los `enclosures`, las demás `areas` (`pages`, `layout` o un campo del proyecto), o
 `everything`. No lleva el proyecto, para que un evento cueste poco; el plugin lee el proyecto
-con su siguiente comando. Un error que el plugin responde se muestra y el cambio se queda. Un
+con su siguiente comando. Un error que el plugin responde se muestra y el cambio se queda. El
+editor no espera al plugin: lo que cambia mientras trabaja es un solo evento después. La línea
+de comandos y MCP esperan. Un programa que no ha respondido a un evento tras 30 segundos se
+detiene. Un
 plugin integrado añade un manejador con `reg.on_change(name, |prj, event| …)`, que lee el
 proyecto y no puede cambiarlo.
 

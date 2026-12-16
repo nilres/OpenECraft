@@ -29,6 +29,14 @@ pub const MANIFEST: &str = "plugin.json";
 /// Longest a plugin program may take for one request; then it is stopped.
 pub const TIMEOUT: Duration = Duration::from_secs(300);
 
+/// Longest it may take for an event, which comes with every change and has no result to wait for.
+const EVENT_TIMEOUT: Duration = Duration::from_secs(30);
+
+/// The time a program gets for `request`, with `longest` for a command.
+fn time_for(request: &Value, longest: Duration) -> Duration {
+    if request["method"] == "event" { longest.min(EVENT_TIMEOUT) } else { longest }
+}
+
 /// Sends a request to the plugin and returns its answer.
 pub type Transport = Arc<dyn Fn(&Value) -> Result<Value, String> + Send + Sync>;
 
@@ -266,9 +274,10 @@ fn alternative(program: &Path) -> Option<PathBuf> {
     (program.as_os_str() == "python3").then(|| PathBuf::from("python"))
 }
 
-/// Runs the program once per request; stops it after `timeout`.
+/// Runs the program once per request; stops it after `timeout` (an event sooner: [`time_for`]).
 fn process(dir: PathBuf, run: Vec<String>, timeout: Duration) -> Transport {
     Arc::new(move |request: &Value| {
+        let timeout = time_for(request, timeout);
         // A program given by path is found in the plugin folder.
         let program = if run[0].contains(['/', '\\']) && dir.join(&run[0]).exists() { dir.join(&run[0]) } else { PathBuf::from(&run[0]) };
         let started = match command(&dir, &program, &run[1..]).spawn() {

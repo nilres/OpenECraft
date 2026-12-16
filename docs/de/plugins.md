@@ -296,7 +296,9 @@ dem Editor, der Befehlszeile und MCP gleichermaßen, und ein geöffnetes Projekt
 `enclosures`, die anderen `areas` (`pages`, `layout` oder ein Feld des Projekts) oder
 `everything`. Es trägt kein Projekt, damit ein Ereignis wenig kostet; das Plugin liest das
 Projekt mit seinem nächsten Befehl. Ein Fehler, den das Plugin antwortet, wird angezeigt, und
-die Änderung bleibt. Ein eingebautes Plugin fügt einen Handler mit
+die Änderung bleibt. Der Editor wartet nicht auf das Plugin: Was sich ändert, während es läuft,
+ist danach ein Ereignis. Die Befehlszeile und MCP warten. Ein Programm, das ein Ereignis nach
+30 Sekunden nicht beantwortet hat, wird beendet. Ein eingebautes Plugin fügt einen Handler mit
 `reg.on_change(name, |prj, event| …)` hinzu, der das Projekt liest und es nicht ändern kann.
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`

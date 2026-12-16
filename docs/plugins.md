@@ -299,7 +299,9 @@ step, a batch or an undo, from the editor, the command line and MCP alike, and a
 project is no change. It names what changed, never the values: the hidden ids of the `pages`
 and `enclosures`, the other `areas` (`pages`, `layout` or a field of the project), or
 `everything`. It carries no project, so that an event is cheap; the plugin reads the project
-with its next command. An error the plugin answers is shown and the change stays. A built-in
+with its next command. An error the plugin answers is shown and the change stays. The editor
+does not wait for the plugin: what changes while it runs is one event after it. The command
+line and MCP wait. A program that has not answered an event after 30 seconds is stopped. A built-in
 plugin adds a handler with `reg.on_change(name, |prj, event| …)`, which reads the project and
 cannot change it.
 

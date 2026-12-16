@@ -1043,8 +1043,8 @@ fn a_plugin_adds_an_event_handler_a_symbol_a_pane_and_a_ribbon_button() {
     let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
     let (name, id) = (page.name.clone(), page.id);
     let mut h = History::new(&prj);
-    assert!(p.project_changed(&prj, &h, h.rev).is_empty() && seen.lock().unwrap().is_empty(), "nothing changed, no event");
-    let since = h.rev;
+    assert!(p.project_changed(&prj, &h, Told::at(&h)).is_empty() && seen.lock().unwrap().is_empty(), "nothing changed, no event");
+    let since = Told::at(&h);
     // The symbol goes into the project with its placement, and the change is one event naming the page.
     p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
     assert!(prj.symbol("user:everything_lamp").is_some());
@@ -1057,10 +1057,32 @@ fn a_plugin_adds_an_event_handler_a_symbol_a_pane_and_a_ribbon_button() {
     assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
     assert_eq!(p.list().iter().find(|l| l.info.id == "everything").unwrap().registry.ribbon[0].command, "count_pages");
     // A disabled plugin is told nothing.
+    let since = Told::at(&h);
     p.set_enabled("everything", false);
     h.undo(&mut prj);
-    assert!(p.project_changed(&prj, &h, since + 1).is_empty());
+    assert!(p.change_event(&h, since).is_none() && p.project_changed(&prj, &h, since).is_empty());
     assert_eq!(seen.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn a_change_taken_back_is_no_event() {
+    let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Everything(seen, false), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    // An edit that is refused is dropped under a new revision.
+    prj.info.name = "Refused".into();
+    h.drop_uncommitted(&mut prj);
+    assert!(h.rev > told.rev && !h.changes_since(told.rev).is_empty());
+    assert_eq!(p.change_event(&h, told), None);
+    // A change and its undo before the plugins were told of it.
+    let name = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
+    assert!(p.change_event(&h, told).is_some());
+    h.undo(&mut prj);
+    assert_eq!(p.change_event(&h, told), None);
 }
 
 #[test]
@@ -1071,7 +1093,7 @@ fn an_error_of_an_event_handler_names_the_plugin_and_keeps_the_change() {
     let mut prj = demo_project();
     let name = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
     let mut h = History::new(&prj);
-    let since = h.rev;
+    let since = Told::at(&h);
     p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": name, "symbol": "user:everything_lamp", "x": 40, "y": 40 }))).unwrap();
     let after = prj.clone();
     let errors = p.project_changed(&prj, &h, since);

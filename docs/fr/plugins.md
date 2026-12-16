@@ -295,7 +295,9 @@ MCP de la même façon, et un projet ouvert n'est pas une modification. Il nomme
 jamais les valeurs : les identifiants cachés des `pages` et des `enclosures`, les autres `areas`
 (`pages`, `layout` ou un champ du projet), ou `everything`. Il ne porte pas de projet, pour qu'un
 événement coûte peu ; le plugin lit le projet avec sa commande suivante. Une erreur que le
-plugin répond est affichée et la modification reste. Un plugin intégré ajoute un gestionnaire
+plugin répond est affichée et la modification reste. L'éditeur n'attend pas le plugin : ce qui
+change pendant qu'il travaille forme un seul événement ensuite. La ligne de commande et MCP
+attendent. Un programme qui n'a pas répondu à un événement après 30 secondes est arrêté. Un plugin intégré ajoute un gestionnaire
 avec `reg.on_change(name, |prj, event| …)`, qui lit le projet et ne peut pas le modifier.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),

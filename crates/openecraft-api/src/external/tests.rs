@@ -729,6 +729,13 @@ fn events_are_sent_with_the_ids_of_what_changed_and_without_the_project() {
 }
 
 #[test]
+fn an_event_gets_less_time_than_a_command() {
+    assert_eq!(time_for(&json!({ "method": "command" }), TIMEOUT), TIMEOUT);
+    assert_eq!(time_for(&json!({ "method": "event" }), TIMEOUT), EVENT_TIMEOUT);
+    assert_eq!(time_for(&json!({ "method": "event" }), Duration::from_secs(1)), Duration::from_secs(1));
+}
+
+#[test]
 fn hosts_advertise_cross_section_wire_labels() {
     assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
 }
