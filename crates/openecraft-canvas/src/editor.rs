@@ -2026,6 +2026,8 @@ impl Editor {
                         s += &format!("   |  {}", c.cable);
                     } else if let Some(b) = page.structure_boxes.iter().find(|b| b.id == id) {
                         s += &format!("   |  {} {}", tr("Structure box"), b.identifiers());
+                    } else if let Some(r) = page.regions.iter().find(|r| r.id == id) {
+                        s += &format!("   |  {} {}", tr("Region"), structure_boxes::region_name(page, r));
                     }
                 }
                 if self.tool == Tool::Wire && self.autoroute {
@@ -2420,7 +2422,7 @@ impl Editor {
     }
 
     /// Ends a polyline / polygon (if it has enough points) or a region (if its outline is one:
-    /// it is selected and its properties shown, else the reason is told).
+    /// it is selected and its properties shown, else the reason is told and its corners stay).
     fn finish_poly(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
         if self.tool == Tool::Region {
             let mut pts = std::mem::take(&mut self.pts);
@@ -2437,7 +2439,13 @@ impl Editor {
                     self.selection = BTreeSet::from([id]);
                     out.open_properties = true;
                 }
-                Err(fault) => out.message = Some(fault.message()),
+                Err(fault) => {
+                    // The corners stay: more of them may lead a closing edge that crosses around.
+                    if polygon.len() >= 3 {
+                        self.pts = polygon;
+                    }
+                    out.message = Some(fault.message());
+                }
             }
             return;
         }
@@ -2846,6 +2854,10 @@ impl Editor {
             }
             Tool::Polyline | Tool::Polygon | Tool::Region => {
                 if let Some(sn) = click {
+                    // The region drawn before was selected: the keys must not change it while the next one is drawn.
+                    if self.tool == Tool::Region && self.pts.is_empty() {
+                        self.selection.clear();
+                    }
                     if !self.pts.last().is_some_and(|l| l.same(sn)) {
                         self.pts.push(sn);
                     }

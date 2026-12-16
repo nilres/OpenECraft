@@ -2502,3 +2502,62 @@ fn a_region_is_picked_at_its_outline_and_reshaped_by_its_corners() {
     drag(&mut ed, &ctx, &mut prj, 0, p(120.0, 100.0), p(140.0, 120.0));
     assert_eq!(prj.pages[0].regions[0].polygon, vec![p(40.0, 40.0), p(120.0, 40.0), p(140.0, 120.0), p(40.0, 100.0)]);
 }
+
+/// Regions review: the region drawn last stayed selected while the next one was drawn, and
+/// Backspace there deleted it.
+#[test]
+fn keys_pressed_while_a_region_is_drawn_leave_the_one_before_alone() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Region);
+    for q in [p(40.0, 40.0), p(120.0, 40.0), p(120.0, 120.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert_eq!(ed.selection.len(), 1);
+    click(&mut ed, &ctx, &mut prj, 0, p(200.0, 40.0));
+    assert!(ed.selection.is_empty(), "{:?}", ed.selection);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Backspace)]);
+    assert_eq!(prj.pages[0].regions.len(), 1);
+}
+
+/// Regions review: an outline whose closing edge crosses it was dropped with all its corners.
+#[test]
+fn a_refused_region_keeps_its_corners_to_be_continued() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Region);
+    // The edge back from the last corner to the first crosses the one at x = 120.
+    for q in [p(40.0, 40.0), p(120.0, 40.0), p(120.0, 120.0), p(200.0, 140.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert!(prj.pages[0].regions.is_empty());
+    assert_eq!(out.message, Some(openecraft_core::model::region::Fault::Crosses.message()));
+    // Led around below it the outline is a region.
+    for q in [p(200.0, 160.0), p(40.0, 160.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert_eq!(prj.pages[0].regions[0].polygon.len(), 6);
+    assert!(!ed.busy());
+}
+
+#[test]
+fn the_status_line_names_the_region_under_the_pointer() {
+    use openecraft_core::model::region::Region;
+    let mut prj = Project::default();
+    prj.pages[0].regions.push(Region { id: 8, name: "Field".into(), polygon: vec![p(40.0, 40.0), p(120.0, 40.0), p(120.0, 100.0), p(40.0, 100.0)], ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let at = ed.w2s(SCREEN, p(80.0, 40.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+    assert!(ed.status.ends_with("Region Field"), "{}", ed.status);
+}
