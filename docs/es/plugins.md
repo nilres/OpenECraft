@@ -280,8 +280,10 @@ Un símbolo de `symbols` es un símbolo de usuario tal como lo guarda un archivo
 (`UserSymbol`: `key`, `name`, `library`, `letter`, `prims`, …); su clave empieza por `user:` y
 ningún otro plugin la tiene. Un comando que lo nombra como `symbol` (`place_symbol`) pone la
 definición en la biblioteca del proyecto en el mismo paso, y Añadir símbolos de plugins en la
-pestaña Plugins los añade todos, de modo que el proyecto los dibuja sin el plugin. `plugins`
-lista sus claves. Un plugin integrado añade uno con `reg.symbol(…)`.
+pestaña Plugins los añade todos, de modo que el proyecto los dibuja sin el plugin. El
+proyecto conserva su definición: ni una versión posterior del plugin ni un símbolo del plugin
+con una clave que el proyecto tiene la sustituye; conviene usar claves propias
+(`user:<plugin>_…`). `plugins` lista sus claves. Un plugin integrado añade uno con `reg.symbol(…)`.
 
 Clases de parámetros: `str`, `int`, `num`, `bool`, `ids` (lista de identificadores de
 elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON), `list` (arreglo JSON;

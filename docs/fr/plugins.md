@@ -283,7 +283,9 @@ Un symbole de `symbols` est un symbole utilisateur tel qu'un fichier de projet l
 et aucun autre plugin ne l'a. Une commande qui le nomme comme `symbol` (`place_symbol`) met la
 définition dans la bibliothèque du projet dans la même étape, et Ajouter les symboles des
 plugins dans l'onglet Plugins les ajoute tous, de sorte que le projet les dessine sans le
-plugin. `plugins` liste leurs clés. Un plugin intégré en ajoute un avec `reg.symbol(…)`.
+plugin. Le projet garde sa définition : ni une version ultérieure du plugin ni un symbole du
+plugin sous une clé que le projet a ne la remplace ; choisissez donc des clés propres
+(`user:<plugin>_…`). `plugins` liste leurs clés. Un plugin intégré en ajoute un avec `reg.symbol(…)`.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON), `list` (tableau JSON ; un hôte

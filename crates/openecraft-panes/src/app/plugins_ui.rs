@@ -192,7 +192,7 @@ pub fn add_plugin_symbols(session: &mut crate::session::Session, plugins: &opene
     let n = symbols.len();
     if n > 0 {
         crate::app::edit_copy(session, "add_plugin_symbols", |prj| {
-            prj.symbols.extend(symbols);
+            openecraft_core::symlib::merge(&mut prj.symbols, openecraft_core::symlib::SymbolLibrary { symbols });
             Ok(())
         })?;
     }

@@ -103,7 +103,9 @@ impl Plugins {
         }
         for s in &registry.symbols {
             let taken = registry.symbols.iter().filter(|o| o.key == s.key).count() > 1 || self.loaded.iter().any(|l| l.registry.symbols.iter().any(|o| o.key == s.key));
-            if s.key.len() <= openecraft_core::symlib::PREFIX.len() || !s.key.starts_with(openecraft_core::symlib::PREFIX) || taken {
+            // A key like `user:lamp@2` is the symbol `user:lamp` drawn larger.
+            let scaled = openecraft_core::symlib::scale_of(&s.key).0 != s.key;
+            if s.key.len() <= openecraft_core::symlib::PREFIX.len() || !s.key.starts_with(openecraft_core::symlib::PREFIX) || scaled || taken {
                 return Err(tr_fmt!("Plugin {}: the symbol key '{}' must start with user: and be its own", info.id, s.key));
             }
         }
@@ -211,6 +213,15 @@ impl Plugins {
         self.symbols().filter(|s| keys.is_none_or(|k| k.contains(&s.key.as_str())) && prj.symbol(&s.key).is_none()).cloned().collect()
     }
 
+    /// The symbols of plugins that `command` needs in the library of the project: the one its argument `symbol` names,
+    /// also by a scaled key (`…@2`), which names the symbol it scales.
+    fn symbols_named(&self, command: &Command, prj: &Project, args: &Map<String, Value>) -> Vec<openecraft_core::model::symlib::UserSymbol> {
+        match args.get("symbol").and_then(Value::as_str) {
+            Some(key) if command.effect == crate::Effect::Change => self.symbols_to_add(prj, Some(&[openecraft_core::symlib::scale_of(key).0])),
+            _ => Vec::new(),
+        }
+    }
+
     /// The panes of the enabled plugins.
     pub fn panes(&self) -> impl Iterator<Item = &crate::PluginPane> {
         self.enabled().flat_map(|r| &r.panes)
@@ -293,6 +304,8 @@ impl Plugins {
         params::check(&command.params, &args)?;
         let before = prj.clone();
         openecraft_core::model::released::clear();
+        let symbols = self.symbols_named(command, prj, &args);
+        add_symbols(prj, &symbols);
         let result = (command.run)(prj, &Args(&args));
         if result.is_err() {
             *prj = before;
@@ -324,9 +337,7 @@ impl Plugins {
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
         let again = args.get(START_REVISION).and_then(Value::as_bool).unwrap_or(false);
         // A symbol of a plugin that the command names goes into the project's library in the same step.
-        // A scaled key (`…@2`) names the symbol it scales.
-        let named: Vec<&str> = args.get("symbol").and_then(Value::as_str).filter(|_| command.effect == crate::Effect::Change).map(|k| openecraft_core::symlib::scale_of(k).0).into_iter().collect();
-        let symbols = if named.is_empty() { Vec::new() } else { self.symbols_to_add(prj, Some(&named)) };
+        let symbols = self.symbols_named(command, prj, &args);
         let before = (command.ctx.is_none() || again).then(|| {
             openecraft_core::engine::stats::cloned_project();
             prj.clone()
@@ -494,7 +505,7 @@ impl Plugins {
                 let added = match symbols {
                     [] => Ok(()),
                     _ => ctx.edit(|p| {
-                        p.symbols.extend(symbols.iter().cloned());
+                        add_symbols(p, symbols);
                         Ok(())
                     }),
                 };
@@ -545,7 +556,7 @@ impl Plugins {
                 (result, Some(ctx.into_ops()))
             }
             None => {
-                prj.symbols.extend(symbols.iter().cloned());
+                add_symbols(prj, symbols);
                 let started = match start {
                     Some((pages, date)) => {
                         let author = prj.info.creator.clone();
@@ -575,6 +586,14 @@ impl Plugins {
     /// Like [`Plugins::check`], keeping the results of the checks that declare what they read in `queries`.
     pub fn check_in(&self, queries: &mut CheckQueries, prj: &Project, an: &Analysis) -> Vec<Issue> {
         run_checks_in(queries, self.checks(), prj, an)
+    }
+}
+
+/// Adds symbols of plugins to the library of the project, which keeps its manual order. Without any the library stays
+/// shared with the copies of the project.
+fn add_symbols(prj: &mut Project, symbols: &[openecraft_core::model::symlib::UserSymbol]) {
+    if !symbols.is_empty() {
+        openecraft_core::symlib::merge(&mut prj.symbols, openecraft_core::symlib::SymbolLibrary { symbols: symbols.to_vec() });
     }
 }
 

@@ -282,8 +282,10 @@ Ein Symbol von `symbols` ist ein Benutzersymbol, wie eine Projektdatei es speich
 `user:`, und kein anderes Plugin hat ihn. Ein Befehl, der es als `symbol` nennt
 (`place_symbol`), legt die Definition im selben Schritt in die Bibliothek des Projekts, und
 Plugin-Symbole hinzufügen auf der Registerkarte Plugins fügt alle hinzu, sodass das Projekt sie
-ohne das Plugin zeichnet. `plugins` listet ihre Schlüssel. Ein eingebautes Plugin fügt eines mit
-`reg.symbol(…)` hinzu.
+ohne das Plugin zeichnet. Das Projekt behält seine Definition: Weder eine spätere Version des
+Plugins noch ein Symbol des Plugins unter einem Schlüssel, den das Projekt hat, ersetzt sie;
+verwenden Sie deshalb eigene Schlüssel (`user:<plugin>_…`). `plugins` listet ihre Schlüssel.
+Ein eingebautes Plugin fügt eines mit `reg.symbol(…)` hinzu.
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
 (Liste von `[x, y]` in mm), `object` (JSON-Objekt), `list` (JSON-Array; ein Host davor kennt es

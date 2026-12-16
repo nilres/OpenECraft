@@ -287,7 +287,9 @@ A symbol of `symbols` is a user symbol as a project file stores it (`UserSymbol`
 `name`, `library`, `letter`, `prims`, …); its key starts with `user:` and no other plugin has
 it. A command that names it as `symbol` (`place_symbol`) puts the definition into the project's
 library in the same step, and Add plugin symbols in the Plugins tab adds all of them, so the
-project draws them without the plugin. `plugins` lists their keys. A built-in plugin adds one
+project draws them without the plugin. The project keeps its definition: neither a later version
+of the plugin nor a symbol of the plugin under a key the project has replaces it, so choose keys
+of your own (`user:<plugin>_…`). `plugins` lists their keys. A built-in plugin adds one
 with `reg.symbol(…)`.
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
