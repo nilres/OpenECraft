@@ -33,6 +33,18 @@ pub enum Mark {
     Older,
 }
 
+/// What the autosave has to tell of the folder of the private file system, with the reason
+/// ([`Autosave::take_trouble`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Trouble {
+    /// A save did not reach the folder: the project goes to the store from now on, also this
+    /// state of it at once (the caller saves again).
+    Unsaved(String),
+    /// The folder holds the project of the last session but could not be read: it stays there
+    /// and comes back at the next start that can, over what is drawn until then.
+    Unread(String),
+}
+
 /// Writes the packed project to `store` and, beside a folder (the browser's private file
 /// system), whether it is the newer copy: [`Mark::Newer`] only once the project is written,
 /// so that an older copy left in the store is never told newer. Beside a folder a project that
@@ -117,6 +129,8 @@ pub struct Autosave {
     mark_folder: bool,
     /// The project moved from the store into the folder: told once ([`Autosave::take_moved`]).
     moved: bool,
+    /// What went wrong with the folder, until the app tells it.
+    trouble: Option<Trouble>,
 }
 
 impl Autosave {
@@ -162,6 +176,7 @@ impl Autosave {
             from_store: None,
             moving: None,
             moved: false,
+            trouble: None,
             awaiting_where: true,
             store_newer: false,
             folder_newer: false,
@@ -184,6 +199,16 @@ impl Autosave {
         std::mem::take(&mut self.moved)
     }
 
+    /// What went wrong with the folder of the private file system: once.
+    pub fn take_trouble(&mut self) -> Option<Trouble> {
+        self.trouble.take()
+    }
+
+    /// Why the folder failed, for [`Trouble`].
+    fn why(&self) -> String {
+        self.folder.as_ref().and_then(folder::Folder::failure).unwrap_or_default()
+    }
+
     /// The folder takes the project.
     fn in_folder(&self) -> bool {
         self.folder.as_ref().is_some_and(folder::Folder::is_open)
@@ -193,8 +218,12 @@ impl Autosave {
     pub fn poll(&mut self, session: &mut Session, parts: &mut PartsDb) -> bool {
         let mut replaced = false;
         let waiting = self.awaiting_project || self.awaiting_parts.is_some();
+        let open = self.in_folder();
         if let Some(folder) = &mut self.folder {
             folder.pump();
+        }
+        if open && !self.in_folder() {
+            self.trouble = Some(Trouble::Unsaved(self.why()));
         }
         while let Some((key, value)) = self.store.poll() {
             match key.as_str() {
@@ -234,6 +263,10 @@ impl Autosave {
             }
             (self.kept, self.to_folder, self.mark_folder) = (Some(generation), None, false);
         }
+        // The last save is lost with the folder: no copy of it is claimed.
+        if self.to_folder.is_some() && !self.in_folder() {
+            (self.to_folder, self.mark_folder, self.handed) = (None, false, None);
+        }
         if waiting && !self.awaiting_project && self.awaiting_parts.is_none() {
             // An undo step only when a part gets linked, as before; nothing to link: nothing is written (an edit still
             // open stays open).
@@ -267,6 +300,9 @@ impl Autosave {
         let from_store = stored.is_some() && (in_folder.is_none() || self.store_newer);
         let (folder_empty, store_readable) = (in_folder.is_none(), stored.as_ref().is_some_and(Result::is_ok));
         let unpacked = if from_store { stored } else { in_folder };
+        if waited && self.folder.is_some() && !folder_read && self.folder_newer && unpacked.is_none() {
+            self.trouble = Some(Trouble::Unread(self.why()));
+        }
         let unreadable = unpacked.as_ref().and_then(|r| r.as_ref().err().cloned());
         let prj = unpacked.and_then(Result::ok);
         if let Some(prj) = prj.filter(|_| waited && session.untouched()) {
@@ -323,6 +359,7 @@ impl Autosave {
                 }
                 Err(e) => {
                     log::warn!("The autosave goes back to IndexedDB: {e}");
+                    self.trouble = Some(Trouble::Unsaved(e));
                     Some(prj)
                 }
             },

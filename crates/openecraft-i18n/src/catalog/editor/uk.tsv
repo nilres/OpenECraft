@@ -3010,6 +3010,7 @@ The post; its accessories are the table beams, rails and clamps	Стійка; ї
 The pre-planning plugin is switched off	Плагін попереднього планування вимкнено
 The profile is not there any more	Профілю більше немає
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Програма, яку ПЛК виконує в симуляції (структурований текст), та його входи, виходи і змінні для спостереження й задавання вручну
+The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Проєкт більше не можна зберігати у файловій системі браузера; відтепер він зберігається в базі даних браузера.
 The project changed since the search.	Проєкт змінився після пошуку.
 The project check	Перевірка проєкту
 The project could not be restored to before this request: {}	Не вдалося відновити проєкт до стану перед цим запитом: {}
@@ -3021,6 +3022,7 @@ The project has no reference drawings	У проєкті немає опорни�
 The project has no rooms	Проєкт не має приміщень
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проєкт аналізується й перевіряється у фоновому режимі; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів види, яким потрібен аналіз, залишаються порожніми до його завершення.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проєкт перевіряється у воркері поруч зі сторінкою; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів повідомлення, що вказують на місце, приховані до повторної перевірки проєкту.
+The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Не вдалося прочитати проєкт останнього сеансу з файлової системи браузера. Він залишається там і з'явиться знову під час наступного запуску, який зможе його прочитати; завантажте те, що накреслите до того часу.
 The project of the last session is now kept in the browser's file system.	Проєкт останнього сеансу тепер зберігається у файловій системі браузера.
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі

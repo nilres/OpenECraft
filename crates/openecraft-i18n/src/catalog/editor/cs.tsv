@@ -3011,6 +3011,7 @@ The post; its accessories are the table beams, rails and clamps	Sloupek; jeho p�
 The pre-planning plugin is switched off	Plugin předběžného plánování je vypnutý
 The profile is not there any more	Profil už neexistuje
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program, který PLC v simulaci vykonává (strukturovaný text), a jeho vstupy, výstupy a proměnné ke sledování a ručnímu nastavení
+The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projekt již nelze uchovávat v souborovém systému prohlížeče; od této chvíle se uchovává v databázi prohlížeče.
 The project changed since the search.	Projekt se od hledání změnil.
 The project check	Kontrola projektu
 The project could not be restored to before this request: {}	Projekt nelze obnovit do stavu před tímto požadavkem: {}
@@ -3022,6 +3023,7 @@ The project has no reference drawings	Projekt nemá žádné referenční výkre
 The project has no rooms	Projekt nemá žádné místnosti
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt se analyzuje a kontroluje na pozadí; do té doby zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení nebo vodičů zůstanou pohledy, které analýzu potřebují, prázdné, dokud neskončí.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt se kontroluje ve workeru vedle stránky; do jeho dokončení zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení či vodičů jsou až do další kontroly projektu skryty zprávy, které ukazují na místo.
+The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projekt z poslední relace se nepodařilo načíst ze souborového systému prohlížeče. Zůstává tam a zobrazí se znovu při příštím spuštění, které jej dokáže načíst; co do té doby nakreslíte, si stáhněte.
 The project of the last session is now kept in the browser's file system.	Projekt z poslední relace je nyní uložen v souborovém systému prohlížeče.
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace

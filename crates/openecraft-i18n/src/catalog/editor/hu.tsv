@@ -3010,6 +3010,7 @@ The post; its accessories are the table beams, rails and clamps	Az oszlop; tarto
 The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
 The profile is not there any more	A profil már nem létezik
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
+The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	A projekt már nem tárolható a böngésző fájlrendszerében; mostantól a böngésző adatbázisában tárolódik.
 The project changed since the search.	A projekt a keresés óta megváltozott.
 The project check	A projekt ellenőrzése
 The project could not be restored to before this request: {}	A projektet nem sikerült visszaállítani a kérés előtti állapotra: {}
@@ -3021,6 +3022,7 @@ The project has no reference drawings	A projektnek nincsenek referenciarajzai
 The project has no rooms	A projektnek nincsenek helyiségei
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	A projekt elemzése és ellenőrzése a háttérben fut; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után az elemzést igénylő nézetek üresek maradnak, amíg el nem készül.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	A projekt ellenőrzése egy workerben fut az oldal mellett; amíg véget nem ér, a megjelenített eredmények egy korábbi állapotra vonatkoznak. Oldalak, eszközök vagy vezetékek hozzáadása vagy törlése után a helyre mutató üzenetek a projekt következő ellenőrzéséig rejtve maradnak.
+The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Az utolsó munkamenet projektjét nem sikerült beolvasni a böngésző fájlrendszeréből. Ott marad, és a következő olyan indításkor jelenik meg újra, amely be tudja olvasni; töltse le, amit addig rajzol.
 The project of the last session is now kept in the browser's file system.	Az utolsó munkamenet projektje mostantól a böngésző fájlrendszerében van.
 The project server does not answer: changes are not saved on it until the connection is back	A projektkiszolgáló nem válaszol: a módosítások nem kerülnek oda mentésre, amíg a kapcsolat helyre nem áll
 The project server has confirmed no save of this session yet	A projektszerver még nem erősítette meg ennek a munkamenetnek egyetlen mentését sem

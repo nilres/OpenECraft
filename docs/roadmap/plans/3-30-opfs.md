@@ -281,6 +281,14 @@ autosaved project in a project folder on OPFS and moves the project autosaved in
   an idle tab with the lock and one without, each beside the edits of the other; the store's conditional
   write with a value that cannot be written.
 
+- **Review before the merge**: a save of the folder is one step (`Folder::save` commits the changes since the
+  project the folder holds, `store::fold`), so a page closed in the middle leaves the project of before or the one
+  saved, never pages of both. A folder without its index (a page closed during the first save) holds no project: the
+  copy of IndexedDB is restored and the next save empties the folder first. The folder takes no daily backup
+  (`ProjectFolderStore::without_backup`): nobody can open it there, and it would keep a replaced project in the
+  browser. A folder that fails with a save under way gives that state to IndexedDB at once, and the editor tells it
+  (`Autosave::take_trouble`), as it tells a folder with the last project that cannot be read.
+
 ### Left for the next part of slice 3
 
 - **Times of the snapshot**: the worker sends `File.lastModified` with each file, a `MemoryFs` method sets
