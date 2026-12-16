@@ -24,6 +24,7 @@ use openecraft_core::symbols::{Anchor, Func, SymbolDef};
 use openecraft_core::device_boxes;
 use openecraft_core::netlist::junctions;
 use openecraft_core::structure::StructureBox;
+use openecraft_core::model::region;
 use openecraft_core::grips::{self, Grip};
 use crate::handles::grip_cursor;
 use openecraft_core::{cabledef, conndef, graphics, routing, snap_lines, structure_boxes};
@@ -55,6 +56,9 @@ pub enum Tool {
     CableDef,
     /// Structure box: a rectangle whose devices take other structure identifiers.
     StructureBox,
+    /// Region: the corners of an outline of any shape whose devices take its structure
+    /// identifiers and property values.
+    Region,
     /// Connection symbol: a directed T-junction where three wires meet, or a corner.
     Junction(JunctionKind),
     /// Place the items of `Editor::insert` (macro, image).
@@ -1082,6 +1086,7 @@ impl Editor {
             Tool::CableDef if self.cable_target.is_empty() => tr("Draw a line across the wires that are cores of a new cable · Esc or right click to finish").to_string(),
             Tool::CableDef => tr_fmt!("Draw a line across the wires that are cores of cable {} · Esc or right click to finish", self.cable_target),
             Tool::StructureBox => tr("Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish").to_string(),
+            Tool::Region => tr_fmt!("Click the corners of the region · double click, {} or right click ends the outline, then set its identifiers in the properties · Esc to finish", self.key(finish)),
             Tool::Insert => tr("Click to insert · Esc cancel").to_string(),
             Tool::Comment => tr("Click to place a comment").to_string(),
             Tool::Markup(..) => tr("Click to place the markup text").to_string(),
@@ -1475,6 +1480,11 @@ impl Editor {
         if let Some(b) = near.of(Kind::StructureBox).iter().map(|i| &page.structure_boxes[*i]).find(|b| structure_boxes::outline_distance(b, q) <= tol) {
             return Some(b.id);
         }
+        // A region likewise, the nearest outline of those under the pointer.
+        let region = page.regions.iter().filter(|r| r.bounds().expand(tol).contains(q)).map(|r| (r.outline_distance(q), r.id)).filter(|(d, _)| *d <= tol).min_by(|a, b| a.0.total_cmp(&b.0));
+        if let Some((_, id)) = region {
+            return Some(id);
+        }
         drawn.and_then(|g| near.of(Kind::Image).iter().map(|i| &g.images()[*i]).find(|i| usable(&i.layer) && graphics::image_hit(i, q))).map(|i| i.id)
     }
 
@@ -1669,7 +1679,7 @@ impl Editor {
             self.key_cursor.at = None;
         }
         let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
-        self.cursor_keys(ui, prj, page_i, rect, ptr.map(|s| self.s2w(rect, s)), kb);
+        self.cursor_keys(ui, prj, page_i, rect, ptr.map(|s| self.s2w(rect, s)), kb, &mut out);
         let key_at = self.key_cursor.on(prj.pages[page_i].id);
         let world = key_at.or_else(|| ptr.map(|s| self.s2w(rect, s)));
         if pointer_tools {
@@ -1728,7 +1738,7 @@ impl Editor {
         }
         // Enter on the empty field of the coordinate window.
         if std::mem::take(&mut self.coords.finish) && editable {
-            self.finish_shape(prj, page_i);
+            self.finish_shape(prj, page_i, &mut out);
         }
         // Something dragged onto the page ends picking the base point: the drop is placed.
         if drop_hover {
@@ -2038,6 +2048,8 @@ impl Editor {
                         s += &format!("   |  {}", c.cable);
                     } else if let Some(b) = page.structure_boxes.iter().find(|b| b.id == id) {
                         s += &format!("   |  {} {}", tr("Structure box"), b.identifiers());
+                    } else if let Some(r) = page.regions.iter().find(|r| r.id == id) {
+                        s += &format!("   |  {} {}", tr("Region"), structure_boxes::region_name(page, r));
                     }
                 }
                 if self.tool == Tool::Wire && self.autoroute {
@@ -2111,6 +2123,13 @@ impl Editor {
                     pts.push(sn);
                     let kind = self.tool.shape_kind().unwrap_or_default();
                     ghost_shape(g, kind, P::default(), P::default(), pts);
+                }
+            }
+            Tool::Region => {
+                if !self.pts.is_empty() {
+                    let mut polygon = self.pts.clone();
+                    polygon.push(sn);
+                    render::draw_region(g, &region::Region { polygon, ..Default::default() }, Ink::Ghost);
                 }
             }
             Tool::Dimension(kind) => match self.pts.as_slice() {
@@ -2338,7 +2357,7 @@ impl Editor {
             return;
         }
         if enter {
-            self.finish_shape(prj, page_i);
+            self.finish_shape(prj, page_i, out);
         }
         if a && self.tool == Tool::Wire {
             self.autoroute = !self.autoroute;
@@ -2423,7 +2442,7 @@ impl Editor {
     /// the keys belong to the page (no text field has them).
     ///
     /// [`key_cursor::arrows`]: crate::key_cursor::arrows
-    fn cursor_keys(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, rect: Rect, pointer: Option<P>, keys: bool) {
+    fn cursor_keys(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, rect: Rect, pointer: Option<P>, keys: bool, out: &mut CanvasOutput) {
         use crate::key_cursor::{self as kc, Arrows, Dir};
         let page = prj.pages[page_i].id;
         let size = p(self.frame.width(), self.frame.height());
@@ -2467,7 +2486,7 @@ impl Editor {
         if enter {
             let editable = prj.pages[page_i].is_editable() && !self.read_only;
             if editable && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
-                self.finish_shape(prj, page_i);
+                self.finish_shape(prj, page_i, out);
             } else {
                 self.typed = Some(at);
             }
@@ -2479,17 +2498,43 @@ impl Editor {
         }
     }
 
-    /// Enter: ends the wire, the polyline or the polygon drawn.
-    fn finish_shape(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize) {
+    /// Enter: ends the wire, the polyline, the polygon or the region drawn.
+    fn finish_shape(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
         if self.tool == Tool::Wire {
             self.wire_start = None;
         } else {
-            self.finish_poly(prj, page_i);
+            self.finish_poly(prj, page_i, out);
         }
     }
 
-    /// Ends a polyline / polygon (if it has enough points).
-    fn finish_poly(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize) {
+    /// Ends a polyline / polygon (if it has enough points) or a region (if its outline is one:
+    /// it is selected and its properties shown, else the reason is told and its corners stay).
+    fn finish_poly(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
+        if self.tool == Tool::Region {
+            let mut pts = std::mem::take(&mut self.pts);
+            pts.dedup_by(|a, b| a.same(*b));
+            if pts.is_empty() {
+                return;
+            }
+            let polygon = region::without_closing_corner(pts);
+            match region::check_polygon(&polygon) {
+                Ok(()) => {
+                    let prj = prj.write();
+                    let id = prj.new_id();
+                    prj.pages[page_i].regions.push(region::Region { id, polygon, ..Default::default() });
+                    self.selection = BTreeSet::from([id]);
+                    out.open_properties = true;
+                }
+                Err(fault) => {
+                    // The corners stay: more of them may lead a closing edge that crosses around.
+                    if polygon.len() >= 3 {
+                        self.pts = polygon;
+                    }
+                    out.message = Some(fault.message());
+                }
+            }
+            return;
+        }
         let Some(kind) = self.tool.shape_kind().filter(|k| matches!(k, ShapeKind::Polyline | ShapeKind::Polygon)) else { return };
         let mut pts = std::mem::take(&mut self.pts);
         pts.dedup_by(|a, b| a.same(*b));
@@ -2787,8 +2832,8 @@ impl Editor {
         let shift = self.gestures.held(Role::AddToSelection, mods);
         let finish = self.gestures.double_clicked(MouseAction::FinishByDoubleClick, resp, mods);
         if self.gestures.clicked(MouseAction::CancelTool, resp, mods) {
-            if matches!(self.tool, Tool::Polyline | Tool::Polygon) && !self.pts.is_empty() {
-                self.finish_poly(prj, page_i);
+            if matches!(self.tool, Tool::Polyline | Tool::Polygon | Tool::Region) && !self.pts.is_empty() {
+                self.finish_poly(prj, page_i, out);
             } else if self.wire_start.is_some() || !self.pts.is_empty() {
                 self.wire_start = None;
                 self.pts.clear();
@@ -2893,14 +2938,18 @@ impl Editor {
                     }
                 }
             }
-            Tool::Polyline | Tool::Polygon => {
+            Tool::Polyline | Tool::Polygon | Tool::Region => {
                 if let Some(sn) = click {
+                    // The region drawn before was selected: the keys must not change it while the next one is drawn.
+                    if self.tool == Tool::Region && self.pts.is_empty() {
+                        self.selection.clear();
+                    }
                     if !self.pts.last().is_some_and(|l| l.same(sn)) {
                         self.pts.push(sn);
                     }
                 }
                 if finish {
-                    self.finish_poly(prj, page_i);
+                    self.finish_poly(prj, page_i, out);
                 }
             }
             Tool::Junction(kind) => {
