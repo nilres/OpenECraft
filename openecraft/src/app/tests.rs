@@ -889,3 +889,41 @@ fn the_properties_of_a_section_that_is_gone_stay_closed_at_the_start() {
     assert_eq!(app.section_props, None);
     assert_eq!(app.kept_dialogs(), [Kept::DeviceNumbering, Kept::RenumberPages]);
 }
+
+#[test]
+fn the_device_numbering_opened_again_starts_from_the_format_of_the_project() {
+    use super::dialog::Kept;
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.device_tags.by_format = true;
+    prj.device_tags.format = "{letter}{page}_{n}".into();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    app.session = crate::session::Session::new(prj, None);
+    app.reopen_dialogs(&[Kept::DeviceNumbering]);
+    assert!(app.numbering_ui.show_devices);
+    assert_eq!(app.numbering_ui.devices.format, "{letter}{page}_{n}", "as the command opens it");
+}
+
+#[test]
+fn no_dialogs_open_over_the_demo_in_place_of_a_stored_copy_that_could_not_be_read() {
+    use super::dialog::Kept;
+    use openecraft_core::settings;
+    let start = |foreign_copy: bool| {
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+        app.closed = false;
+        app.autosave.foreign_copy = foreign_copy;
+        app.autosave.started(&app.session);
+        app.shell.startup = crate::startup::Startup::ReopenLast;
+        app.shell.open_dialogs = vec![Kept::RenumberPages.key()];
+        let user = [(settings::REOPEN_DIALOGS.to_string(), "true".to_string())].into_iter().collect();
+        settings::with_levels(settings::Levels { user, ..Default::default() }, || app.open_first(None, false));
+        app
+    };
+    assert_eq!(start(false).kept_dialogs(), [Kept::RenumberPages]);
+    let mut refused = start(true);
+    assert!(refused.kept_dialogs().is_empty());
+    // They stay stored with the copy, for the version that reads it.
+    let mut storage = Memory::default();
+    eframe::App::save(&mut refused, &mut storage);
+    let shell: ShellState = serde_json::from_str(&storage.get_string(UI_KEY).unwrap()).unwrap();
+    assert_eq!(shell.open_dialogs, [Kept::RenumberPages.key()]);
+}

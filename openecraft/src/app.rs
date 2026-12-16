@@ -928,8 +928,10 @@ impl App {
         if let Some(page) = self.pending_page.as_ref().map(|p| p.page) {
             self.show_last_page(page);
         }
-        // The dialogs of the last session open again over the project reopened now.
-        if startup == Startup::ReopenLast && crate::startup::reopen_dialogs_setting() {
+        // The dialogs of the last session open again over the project reopened now, not over
+        // the demo that stands in for a stored copy that could not be read.
+        let stand_in = matches!(action, Action::Keep) && self.autosave.keeps_stored(&self.session);
+        if startup == Startup::ReopenLast && !stand_in && crate::startup::reopen_dialogs_setting() {
             let kept = dialog::Kept::restored(&self.shell.open_dialogs);
             self.reopen_dialogs(&kept);
         }
@@ -1045,7 +1047,7 @@ impl App {
                         self.section_props = Some(id);
                     }
                 }
-                Kept::DeviceNumbering => self.numbering_ui.show_devices = true,
+                Kept::DeviceNumbering => self.open_device_numbering(),
                 Kept::RenumberPages => self.numbering_ui.show_pages = true,
                 Kept::ProjectMaintenance => self.open_maintenance(),
             }
