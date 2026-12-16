@@ -329,7 +329,7 @@ impl App {
 
     /// Runs `f` with the project `project` in front; the project in front before comes
     /// back after it.
-    fn with_project<R>(&mut self, project: u32, f: impl FnOnce(&mut Self) -> R) -> R {
+    pub(super) fn with_project<R>(&mut self, project: u32, f: impl FnOnce(&mut Self) -> R) -> R {
         let before = self.current;
         self.activate(project);
         let r = f(self);
@@ -880,7 +880,9 @@ impl App {
             },
             Purpose::PdfComments => {
                 let (user, date) = (self.user_name(), self.today());
-                match step(&mut self.session, "import_pdf_comments", |prj| openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &date)) {
+                match step(&mut self.session, "import_pdf_comments", |prj| {
+                    openecraft_pdf::pdf_comments::import(prj, &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date)
+                }) {
                     Ok(r) => {
                         self.editor.review_layer = true;
                         let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);

@@ -2844,6 +2844,35 @@ fn checks_waiting_for_the_worker_run_here_when_it_stops() {
 }
 
 #[test]
+fn the_undo_steps_follow_the_setting_at_a_new_step_and_never_at_undo() {
+    use openecraft_core::settings::{self, UNDO_STEPS};
+    let mut s = Session::new(openecraft_core::model::Project::default(), None);
+    assert_eq!(s.history.limit(), openecraft_core::history::MAX_STEPS);
+    s.edit(openecraft_core::engine::Origin::Editor, "set_setting", |prj| settings::set(prj, UNDO_STEPS, "3").unwrap());
+    assert_eq!(s.history.limit(), 3);
+    s.undo();
+    assert_eq!(s.history.limit(), 3, "undo drops no step and leaves the limit");
+    assert!(s.history.can_redo());
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |prj| prj.info.name = "Other".into());
+    assert_eq!(s.history.limit(), openecraft_core::history::MAX_STEPS, "the next step reads the setting");
+    let levels = settings::Levels { user: [(UNDO_STEPS.to_string(), "6".to_string())].into_iter().collect(), ..Default::default() };
+    settings::with_levels(levels, || s.follow_undo_steps());
+    assert_eq!(s.history.limit(), 6);
+}
+
+#[test]
+fn a_command_that_changes_the_undo_steps_applies_them_at_its_step() {
+    use openecraft_core::settings::{self, UNDO_STEPS};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(openecraft_core::model::Project::default(), None);
+    let command = plugins.command("set_setting").expect("a built-in command").clone();
+    let args = serde_json::json!({ "key": UNDO_STEPS, "value": "4" });
+    s.run_command(&plugins, &command, openecraft_core::engine::Origin::Mcp, args.as_object().unwrap()).unwrap();
+    assert_eq!(s.history.limit(), 4);
+    assert_eq!(settings::undo_steps(&s.prj), 4);
+}
+
+#[test]
 fn a_part_file_another_program_changed_keeps_the_part_in_memory_in_the_parts_filter() {
     let (_dir, manifest) = project_folder("parts-index");
     let mut s = open_folder(&manifest);
@@ -3111,6 +3140,73 @@ fn a_held_copy_is_given_back_only_while_the_project_is_unchanged() {
         change(&mut s);
         assert!(held.take(&s.prj).is_none());
     }
+}
+
+/// Counts the events it is told of; with `1` it fails each.
+struct Recorder(std::sync::Arc<std::sync::atomic::AtomicUsize>, bool);
+
+impl openecraft_api::Plugin for Recorder {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "recorder".into(), name: openecraft_api::Text::Borrowed("Recorder"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let (seen, fail) = (self.0.clone(), self.1);
+        reg.on_change("record", move |_, _| {
+            seen.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            if fail { Err("full".into()) } else { Ok(()) }
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn the_plugins_are_told_of_a_change_once_by_the_refresh_after_it() {
+    let seen = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let mut plugins = Plugins::default();
+    plugins.add(&Recorder(seen.clone(), false), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+    s.refresh(&plugins, false);
+    assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 0, "opening is no change");
+    s.edit(openecraft_core::engine::Origin::Editor, "rename_project", |p| p.info.name = "Renamed".into());
+    s.refresh(&plugins, false);
+    s.refresh(&plugins, false);
+    assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 1);
+    // The editor opens another project in the same session.
+    s.replace(Project::default(), None, None);
+    s.refresh(&plugins, false);
+    s.restart_history("open_remote");
+    s.refresh(&plugins, false);
+    assert_eq!(seen.load(std::sync::atomic::Ordering::SeqCst), 1, "opening is no change");
+}
+
+#[test]
+fn the_plugins_are_told_beside_the_window_and_changes_meanwhile_are_one_event() {
+    let seen = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let count = || seen.load(std::sync::atomic::Ordering::SeqCst);
+    let mut plugins = Plugins::default();
+    plugins.add(&Recorder(seen.clone(), true), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    for name in ["First", "Second", "Third"] {
+        rename(&mut s, name);
+        s.refresh(&plugins, false);
+    }
+    assert_eq!(count(), 0, "a frame does not wait for a plugin");
+    drain(&queue);
+    assert_eq!(count(), 1, "one round at a time");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    assert_eq!(count(), 2, "the changes made meanwhile are one event");
+    settle(&mut s, &plugins, &queue);
+    s.refresh(&plugins, false);
+    assert_eq!(count(), 2);
+    let notes = s.take_notes();
+    assert!(notes.len() == 2 && notes.iter().all(|n| n.contains("recorder") && n.contains("full")), "{notes:?}");
 }
 
 #[test]

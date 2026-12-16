@@ -428,6 +428,7 @@ impl App {
                 Deferred::SecondPage(place, page) => {
                     self.open_second_page(place, page);
                 }
+                Deferred::Section(project, action) => self.with_project(project, |app| app.section_action(ctx, action)),
                 Deferred::Select(page, ids) => self.goto_items(page, ids),
                 Deferred::Show(pane) => self.show_pane(pane),
                 Deferred::Window(pane) => self.open_in_window(pane),
@@ -833,6 +834,11 @@ impl App {
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
         app.tell_refused_copy(&cc.egui_ctx);
+        let notes = openecraft_panes::io::take_settings_notes();
+        if !notes.is_empty() {
+            let text = tr("Not every setting of the settings files of this computer could be read").to_string();
+            app.post(&cc.egui_ctx, Message { text, detail: notes.join("\n"), level: crate::style::Level::Warning });
+        }
         app
     }
 
@@ -928,6 +934,13 @@ impl App {
         if let Some(page) = self.pending_page.as_ref().map(|p| p.page) {
             self.show_last_page(page);
         }
+        // The dialogs of the last session open again over the project reopened now, not over
+        // the demo that stands in for a stored copy that could not be read.
+        let stand_in = matches!(action, Action::Keep) && self.autosave.keeps_stored(&self.session);
+        if startup == Startup::ReopenLast && !stand_in && crate::startup::reopen_dialogs_setting() {
+            let kept = dialog::Kept::restored(&self.shell.open_dialogs);
+            self.reopen_dialogs(&kept);
+        }
         match action {
             Action::Keep => {}
             Action::ShowStart => {
@@ -997,6 +1010,54 @@ impl App {
     /// taken; for any other project it is dropped.
     fn take_pending_page(&mut self, opened: &crate::startup::Target) -> Option<u64> {
         crate::startup::PendingPage::take_for(&mut self.pending_page, opened)
+    }
+
+    /// The dialogs open now that the next start can open again (`dialog::Kept`).
+    fn kept_dialogs(&self) -> Vec<dialog::Kept> {
+        use dialog::Kept;
+        let mut out = Vec::new();
+        if self.settings.open {
+            out.push(Kept::Settings(self.settings.node));
+        }
+        if self.show_project {
+            out.push(Kept::ProjectProperties);
+        }
+        if let Some(id) = self.section_props {
+            out.push(Kept::SectionProperties(id));
+        }
+        if self.numbering_ui.show_devices {
+            out.push(Kept::DeviceNumbering);
+        }
+        if self.numbering_ui.show_pages {
+            out.push(Kept::RenumberPages);
+        }
+        if self.maintenance.is_some() {
+            out.push(Kept::ProjectMaintenance);
+        }
+        out
+    }
+
+    /// Opens the dialogs `kept` of the last session; the properties of a section that is
+    /// gone stay closed.
+    fn reopen_dialogs(&mut self, kept: &[dialog::Kept]) {
+        use dialog::Kept;
+        for k in kept {
+            match *k {
+                Kept::Settings(node) => {
+                    self.settings.open = true;
+                    self.settings.node = node;
+                }
+                Kept::ProjectProperties => self.show_project = true,
+                Kept::SectionProperties(id) => {
+                    if openecraft_core::sections::get(&self.session.prj, id).is_some() {
+                        self.section_props = Some(id);
+                    }
+                }
+                Kept::DeviceNumbering => self.open_device_numbering(),
+                Kept::RenumberPages => self.numbering_ui.show_pages = true,
+                Kept::ProjectMaintenance => self.open_maintenance(),
+            }
+        }
     }
 
     /// Shows the page with the id `page` of the open project, when it has one. Not
@@ -1124,6 +1185,21 @@ impl App {
         self.post(ctx, Message { text: msg.into(), detail: String::new(), level: crate::style::Level::Error });
     }
 
+    /// Tells the notes, the failed save and the files changed by another program of the
+    /// last commit.
+    fn tell_session_notes(&mut self, ctx: &egui::Context) {
+        for note in self.session.take_notes() {
+            self.notify_warning(ctx, note);
+        }
+        if let Some(e) = self.session.take_save_error() {
+            self.notify_error(ctx, tr_fmt!("The changes could not be saved: {}", e));
+        }
+        let foreign = self.session.take_store_foreign();
+        if foreign > 0 {
+            self.notify_warning(ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
+        }
+    }
+
     /// A failure told in a plain sentence, the technical `detail` on hover.
     fn notify_failure(&mut self, ctx: &egui::Context, msg: impl Into<String>, detail: impl Into<String>) {
         self.post(ctx, Message { text: msg.into(), detail: detail.into(), level: crate::style::Level::Error });
@@ -1197,6 +1273,14 @@ impl App {
     fn new_project(&self) -> Project {
         let mut prj = Project::new_with_id();
         prj.xref.page = self.shell.xref_page;
+        self.signed(prj)
+    }
+
+    /// A project the editor makes (new, from the wizard, in a new window) with its creator
+    /// by `settings::sign_new` while it names none: a name the project server knows, else
+    /// the override identity, else the account name.
+    fn signed(&self, mut prj: Project) -> Project {
+        openecraft_core::settings::sign_new(&mut prj, &self.remote.known_names());
         prj
     }
 
@@ -1283,16 +1367,7 @@ impl App {
         if let Some(wait) = self.session.fold_due_in() {
             ctx.request_repaint_after(wait);
         }
-        for note in self.session.take_notes() {
-            self.notify_warning(ctx, note);
-        }
-        if let Some(e) = self.session.take_save_error() {
-            self.notify_error(ctx, tr_fmt!("The changes could not be saved: {}", e));
-        }
-        let foreign = self.session.take_store_foreign();
-        if foreign > 0 {
-            self.notify_warning(ctx, tr_fmt!("Another program changed files of the project meanwhile ({}): they were kept and your changes to them are not written; open the project again to see them", foreign));
-        }
+        self.tell_session_notes(ctx);
         can_commit
     }
 
@@ -1992,6 +2067,12 @@ impl eframe::App for App {
             _ if keep || self.pending_page.is_some() => self.shell.last_page,
             (false, true) => self.session.prj.pages.get(self.session.page).map_or(0, |p| p.id),
             _ => 0,
+        };
+        // As the page: a kept stored copy keeps them (its section ids), the browser keeps none.
+        shell.open_dialogs = match (self.closed, openecraft_ui::io::has_file_system()) {
+            _ if keep => self.shell.open_dialogs.clone(),
+            (false, true) => self.kept_dialogs().into_iter().map(|k| k.key()).collect(),
+            _ => Vec::new(),
         };
         shell.docks = self.docks.iter().map(|(w, t)| (w.key().to_string(), crate::dock::to_json(t))).collect();
         stored::set(storage, UI_KEY, &shell);

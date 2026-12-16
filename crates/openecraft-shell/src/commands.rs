@@ -94,6 +94,7 @@ pub enum Cmd {
     ConnDefTool,
     CableDefTool,
     StructureBoxTool,
+    RegionTool,
     JunctionTool,
     CornerTool,
     CrossingTool,
@@ -273,6 +274,8 @@ pub enum Cmd {
     Vault,
     ManagePlugins,
     PluginCommands,
+    PluginPanes,
+    AddPluginSymbols,
     Assistant,
     SimulationPane,
     SimulationTiming,
@@ -480,6 +483,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::ConnDefTool
             | Cmd::CableDefTool
             | Cmd::StructureBoxTool
+            | Cmd::RegionTool
             | Cmd::JunctionTool
             | Cmd::CornerTool
             | Cmd::CrossingTool
@@ -708,6 +712,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Cable definition: draw a line across the wires that are cores of a cable")),
     d(C::StructureBoxTool, "structure_box", tr_const!("Structure box"), I::StructureBox)
         .tip(tr_const!("Structure box: draw a rectangle around an area whose devices take other function (=) or location (+) identifiers than the page")),
+    d(C::RegionTool, "region_tool", tr_const!("Region"), I::Region)
+        .tip(tr_const!("Region: draw an outline of any shape whose devices take its structure identifiers and property values")),
     d(C::JunctionTool, "t_junction", tr_const!("T-junction"), I::Junction)
         .tip(tr_const!("Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets")),
     d(C::CornerTool, "corner", tr_const!("Corner"), I::Corner)
@@ -979,6 +985,11 @@ pub static ALL: &[Def] = &[
     d(C::PluginCommands, "plugin_commands", tr_const!("Plugin commands"), I::Plugin)
         .tool(ToolPane::PluginCommands)
         .tip(tr_const!("The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab")),
+    d(C::PluginPanes, "plugin_panes", tr_const!("Plugin panes"), I::Plugin)
+        .tool(ToolPane::PluginPanes)
+        .tip(tr_const!("The tables the plugins show of the open project, up to date after every change")),
+    d(C::AddPluginSymbols, "add_plugin_symbols", tr_const!("Add plugin symbols"), I::Plugin)
+        .tip(tr_const!("Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins")),
     d(C::Assistant, "ai_assistant", tr_const!("AI assistant"), I::Assistant)
         .tool(ToolPane::Assistant)
         .keys("Ctrl+Alt+I")
