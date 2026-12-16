@@ -1092,7 +1092,7 @@ fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let page = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
     let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
-    let placed = placement_ops::place(prj, id, page, &def.key, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
+    let placed = placement_ops::place(prj, id, page, def.key, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
     let mut out = placement_json(prj, placed.id)?;
     if placed.wires_cut > 0 {
         out["wires_cut"] = placed.wires_cut.into();
@@ -1135,7 +1135,7 @@ fn set_main_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn replace_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let (_, id) = placed(prj, a)?;
     let def = symbol_def(prj, a.req("symbol"))?;
-    placement_ops::replace_symbol(prj, id, &def.key)?;
+    placement_ops::replace_symbol(prj, id, def.key)?;
     placement_json(prj, id)
 }
 

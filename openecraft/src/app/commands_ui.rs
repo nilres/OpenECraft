@@ -450,7 +450,7 @@ impl App {
             Cmd::Paste if self.active_doc == Pane::LayoutView => self.panel_ui.paste(),
             Cmd::Cut | Cmd::Copy => {
                 let items = self.editor.items(&self.session.prj, page);
-                let clip = ops::copy_with_data(&self.session.prj, page, &items);
+                let clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
                 let text = clip.to_text();
                 ctx.copy_text(text.clone());
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);

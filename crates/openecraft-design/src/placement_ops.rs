@@ -68,11 +68,13 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     // The evaluation knows the function by its multi-line symbol.
     let placement = can_be_placement(prj, page, sym);
     let takes_over = f.func(&old) == Func::Overview && can_be_placement(prj, at, &f.sym) && !placement && def.func.has_tag() && ty.main_allowed && prj.pages[page].kind == PageKind::Schematic;
+    let mains = if takes_over { main_candidates(prj, &tag) } else { Vec::new() };
+    // A function known as auxiliary stays one beside the main function.
+    let auxiliary = f.auxiliary && !mains.is_empty() && !mains.contains(&function);
     if takes_over {
-        let mains = main_candidates(prj, &tag);
         match def.func {
             // The single-line symbol of a device drawn elsewhere already, not linked to it.
-            Func::Main { .. } if !mains.contains(&function) => {
+            Func::Main { .. } if !auxiliary && !mains.contains(&function) => {
                 if let Some(main) = mains.first() {
                     return Err(tr_fmt!("{}: the device has its main function at symbol {}; place that function instead", tag, main));
                 }
@@ -92,9 +94,8 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
         new.function = function;
         prj.pages[page].symbols.push(new);
         placements::exchange(prj, function, new_id);
-        // No other symbol is the main function; the flag of a single-line symbol says nothing.
         if let Some(s) = prj.pages[page].symbols.iter_mut().find(|s| s.id == new_id) {
-            s.auxiliary = false;
+            s.auxiliary = auxiliary;
         }
         ops::drop_misfits(prj, page, new_id);
     } else {
@@ -111,12 +112,13 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     let (from, s, _) = drawn(prj, id)?;
     let d = pos - s.pos;
     let function = prj.function_id(id).unwrap_or(id);
-    let ty = representation::check_place(prj, function, page, &s.sym, id)?;
+    // Within its page a symbol stays what it is.
+    let ty = if page == from { representation::symbol_type(prj, page, &s.sym) } else { representation::check_place(prj, function, page, &s.sym, id)? };
     if page != from && !s.is_placement() && !ty.main_allowed && main_candidates(prj, &s.tag) == [id] {
         return Err(tr_fmt!("{}: the function itself cannot be drawn on overview page {}; place it there with place_function", s.tag, prj.pages[page].name));
     }
     // A multi-line symbol is a placement on an overview page only.
-    if s.is_placement() && !can_be_placement(prj, page, &s.sym) {
+    if page != from && s.is_placement() && !can_be_placement(prj, page, &s.sym) {
         return Err(placements::no_placement(&s.tag));
     }
     released(prj, [from, page])?;

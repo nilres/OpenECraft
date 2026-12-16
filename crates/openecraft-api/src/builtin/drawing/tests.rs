@@ -2453,6 +2453,51 @@ fn a_device_left_with_auxiliary_functions_gets_a_main_one() {
 }
 
 #[test]
+fn an_auxiliary_function_left_in_single_line_is_drawn_again_as_one() {
+    let (p, _) = setup();
+    let base = step(&p, &placements_project(), "set_main_function", json!({"id": 401}), true, &[1]);
+    for removed in [400, 401] {
+        let mut prj = step(&p, &base, "place_function", json!({"id": removed, "page": "2", "symbol": "sl_contactor", "x": 160, "y": 60}), true, &[2]);
+        let single = prj.pages[1].symbols.last().unwrap().id;
+        prj = step(&p, &prj, "remove_placement", json!({"id": removed}), true, &[1, 2]);
+        prj = step(&p, &prj, "place_function", json!({"id": single, "page": "5", "symbol": "coil", "x": 60, "y": 60}), true, &[2, 5]);
+        let other = 801 - removed;
+        assert!(prj.pages[4].symbols[0].auxiliary && !sym(&prj, other).1.auxiliary, "{removed}");
+    }
+}
+
+#[test]
+fn a_protected_or_parked_auxiliary_function_is_not_made_the_main_one_at_once() {
+    use openecraft_core::placements::changes;
+    let (p, _) = setup();
+    let before = step(&p, &placements_project(), "set_main_function", json!({"id": 401}), true, &[1]);
+    let mut held = before.clone();
+    held.protection.objects.insert(400, Default::default());
+    let mut after = held.clone();
+    after.pages[0].symbols.retain(|s| s.id != 401);
+    assert!(changes(&after, &held).is_empty());
+    // On a page that was released then: once it may be edited.
+    let mut locked = before.clone();
+    locked.pages[0].symbols.retain(|s| s.id != 401);
+    let mut open = locked.clone();
+    locked.pages[0].locked = true;
+    assert!(!changes(&open, &locked).is_empty());
+    changes(&open.clone(), &locked).apply(&mut open, &locked);
+    assert!(!sym(&open, 400).1.auxiliary);
+}
+
+#[test]
+fn move_placement_moves_an_unlinked_symbol_within_its_overview_page() {
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    let mut s = prj.pages[0].symbols[0].clone();
+    s.id = 500;
+    s.set_tag("-Q9");
+    prj.pages[2].symbols.push(s);
+    step(&p, &prj, "move_placement", json!({"id": 500, "x": 60, "y": 80}), true, &[3]);
+}
+
+#[test]
 fn a_copied_auxiliary_function_is_the_main_one_of_its_copy() {
     use openecraft_core::ops;
     let (plugins, _) = setup();

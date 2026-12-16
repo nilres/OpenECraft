@@ -533,6 +533,48 @@ fn placements_of_inactive_types_are_reported() {
 }
 
 #[test]
+fn the_main_role_goes_back_whole_in_a_shared_project() {
+    use openecraft_core::collab::{merge, with_tied, Owned, Target};
+    let mut base = two_coils();
+    let coil = base.pages[0].symbols.iter().position(|s| s.id == 401).unwrap();
+    let coil = base.pages[0].symbols.remove(coil);
+    base.pages[1].symbols.push(coil);
+    let mut chosen = base.clone();
+    openecraft_core::placement_ops::set_main(&mut chosen, 401).unwrap();
+    // The main function deleted: the auxiliary one takes the role.
+    let mut deleted = chosen.clone();
+    deleted.pages[1].symbols.retain(|s| s.id != 401);
+    follow(&mut deleted, &chosen);
+    // The role given back: both flags change.
+    let mut back = chosen.clone();
+    openecraft_core::placement_ops::set_main(&mut back, 400).unwrap();
+    for (from, to) in [(&chosen, &back), (&chosen, &deleted)] {
+        for held in [Target::Page(1), Target::Page(2)] {
+            let targets = with_tied(from, to, &[held]);
+            assert_eq!(merge(from, to, &Owned::all_but(to, &targets)).pages, from.pages, "{held:?}");
+        }
+    }
+    let mut other = chosen.clone();
+    other.pages[0].symbols[0].function_text = "Other".into();
+    assert_eq!(with_tied(&chosen, &other, &[Target::Page(2)]), [Target::Page(2)]);
+}
+
+#[test]
+fn a_macro_update_keeps_an_auxiliary_function() {
+    use openecraft_core::macro_boxes;
+    use openecraft_core::macros::{from_selection, MacroLibrary};
+    let mut prj = two_coils();
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    let m = from_selection(&prj.pages[0], &BTreeSet::from([400]), "Unit");
+    macro_boxes::record(&mut prj, 0, &m, &Default::default(), &BTreeSet::from([400]));
+    let mut newer = m.clone();
+    newer.clip.symbols[0].function_text = "New".into();
+    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![newer] }).updated, 1);
+    let coils: Vec<bool> = prj.pages[0].symbols.iter().filter(|s| s.sym == "coil").map(|s| s.auxiliary).collect();
+    assert_eq!(coils.iter().filter(|a| !**a).count(), 1, "{coils:?}");
+}
+
+#[test]
 fn a_symbol_moved_to_another_page_goes_back_whole_in_a_shared_project() {
     use openecraft_core::collab::{merge, with_tied, Owned, Target};
     let mut base = project("sl_cb", PageKind::Schematic);

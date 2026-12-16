@@ -52,7 +52,7 @@
 //! (`openecraft_parts::access`); the scope of a grant is a project name. Errors are
 //! returned as `openecraft_parts::api::ApiError` JSON.
 
-use crate::model::{Page, Project, ProjectInfo};
+use crate::model::{Page, Project, ProjectInfo, SymbolInst};
 use openecraft_i18n::tr_const;
 pub use openecraft_parts::access::{Access, Grant, Identity, Policy, Right, Settings, Subject, SERVER};
 use openecraft_parts::api::encode_component;
@@ -798,6 +798,20 @@ pub fn with_tied(base: &Project, mine: &Project, targets: &[Target]) -> Vec<Targ
         let before = was.get(&s.id).and_then(|p| page(base, *p)).and_then(|p| p.symbols.iter().find(|o| o.id == s.id));
         if before.is_none_or(|o| o.function != s.function) {
             tie(s.function, [s.function, s.id]);
+        }
+    }
+    // The main role of a device and the function that had it: apart they leave two main functions or none.
+    let symbols = |prj: &'_ Project| -> std::collections::HashMap<u64, SymbolInst> { prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.id != 0 && crate::placements::draws_main(prj, s)).map(|s| (s.id, s.clone())).collect() };
+    if base.pages.iter().chain(&mine.pages).flat_map(|p| &p.symbols).any(|s| s.auxiliary) {
+        let (old, new) = (symbols(base), symbols(mine));
+        // What counts for the role: the tag, the symbol and the flag.
+        let role = |s: Option<&SymbolInst>| s.map(|s| (s.tag.clone(), s.sym.clone(), s.auxiliary));
+        let ids: BTreeSet<u64> = old.keys().chain(new.keys()).copied().filter(|id| role(old.get(id)) != role(new.get(id))).collect();
+        let tags = |id: &u64| [old.get(id), new.get(id)].into_iter().flatten().map(|s| s.tag.as_str()).collect::<BTreeSet<_>>();
+        for c in ids.iter().filter(|id| matches!((old.get(*id), new.get(*id)), (Some(o), Some(n)) if o.auxiliary != n.auxiliary)) {
+            for m in ids.iter().filter(|m| *m != c && !tags(m).is_disjoint(&tags(c))) {
+                tie(*c, [*c, *m]);
+            }
         }
     }
     // A symbol moved to another page would be on both pages or on none. Ids that old files repeat tell nothing.

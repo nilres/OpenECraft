@@ -358,9 +358,13 @@ pub struct Follow {
 }
 
 /// The auxiliary functions that become the main one of their device in the step from `before`: the first of each device
-/// that lost its main function or is new (a copy, another tag). A released page stays as it is.
+/// that lost its main function or is new (a copy, another tag). Released and protected ones stay as they are.
 fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
-    let auxiliary = || prj.pages.iter().filter(|p| p.kind == PageKind::Schematic && !p.locked).flat_map(|p| &p.symbols).filter(|s| s.auxiliary && draws_main(prj, s));
+    fn open(prj: &Project) -> impl Iterator<Item = (u64, &SymbolInst)> {
+        prj.pages.iter().filter(|p| p.kind == PageKind::Schematic && !p.locked).flat_map(|p| p.symbols.iter().map(move |s| (p.id, s)))
+    }
+    let held = &before.protection.objects;
+    let auxiliary = || open(prj).filter(|(page, s)| s.auxiliary && !held.contains_key(page) && !held.contains_key(&s.id) && draws_main(prj, s)).map(|(_, s)| s);
     let mut tags: BTreeSet<&str> = auxiliary().map(|s| s.tag.as_str()).collect();
     if tags.is_empty() {
         return BTreeSet::new();
@@ -376,7 +380,7 @@ fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
             continue;
         }
         // What had none before is left as it is.
-        let was = every(before).any(|o| o.id == s.id && o.tag == s.tag && o.auxiliary && draws_main(before, o));
+        let was = open(before).any(|(_, o)| o.id == s.id && o.tag == s.tag && o.auxiliary && draws_main(before, o));
         if !was || every(before).any(|o| o.tag == s.tag && is_main(before, o)) {
             out.insert(s.id);
         }
@@ -428,6 +432,8 @@ impl Follow {
         }
         let tags: HashMap<u64, &String> = self.tags.iter().map(|(id, tag)| (*id, tag)).collect();
         let gone = by_id(before, &self.heirs.keys().copied().collect());
+        // The devices whose main role went to another function than the heir.
+        let led: HashSet<String> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| self.mains.contains(&s.id)).map(|s| s.tag.clone()).collect();
         for s in every_mut(prj).filter(|s| s.is_placement()) {
             if let Some(tag) = tags.get(&s.id) {
                 s.set_tag((*tag).clone());
@@ -435,6 +441,7 @@ impl Follow {
             let (Some(&heir), Some(from)) = (self.heirs.get(&s.function), gone.get(&s.function)) else { continue };
             if s.id == heir {
                 take_data(s, from);
+                s.auxiliary |= led.contains(&s.tag);
                 s.function = 0;
             } else {
                 s.function = heir;

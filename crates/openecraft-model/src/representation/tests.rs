@@ -38,7 +38,7 @@ fn an_empty_setting_activates_every_type_and_an_unknown_key_is_refused() {
 fn an_overview_symbol_on_a_schematic_page_is_an_overview() {
     let mut prj = project();
     // No built-in symbol is one; imported ones are.
-    let mut own = crate::symlib::from_def(&crate::symbols::builtin("sl_cb").unwrap(), &[]);
+    let mut own = crate::symlib::from_def(crate::symbols::builtin("sl_cb").unwrap(), &[]);
     let key = own.key.clone();
     own.single_line = false;
     prj.symbols.push(own);

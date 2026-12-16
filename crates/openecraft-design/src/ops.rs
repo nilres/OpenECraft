@@ -793,6 +793,7 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         plugs: BTreeMap::new(),
         plc_cards: BTreeMap::new(),
         plc_stations: Vec::new(),
+        left_auxiliary: BTreeSet::new(),
         wires: page.wires.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         texts: page.texts.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         shapes: if drawn { page.graphics().shapes().iter().filter(|s| sel.contains(&s.id)).cloned().collect() } else { Vec::new() },
@@ -813,6 +814,15 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
 pub fn copy_with_data(prj: &Project, page_i: usize, sel: &BTreeSet<u64>) -> Clip {
     let mut clip = copy(&prj.pages[page_i], sel);
     clip.include_project_data(prj);
+    clip
+}
+
+/// [`copy_with_data`] for items that are deleted next: the clip knows the auxiliary functions left of the devices whose
+/// main function it takes ([`Clip::left_auxiliary`]).
+pub fn cut_with_data(prj: &Project, page_i: usize, sel: &BTreeSet<u64>) -> Clip {
+    let mut clip = copy_with_data(prj, page_i, sel);
+    let mains: BTreeSet<&str> = prj.pages[page_i].symbols.iter().filter(|s| sel.contains(&s.id) && !s.auxiliary && crate::placements::draws_main(prj, s)).map(|s| s.tag.as_str()).collect();
+    clip.left_auxiliary = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.auxiliary && !sel.contains(&s.id) && mains.contains(s.tag.as_str()) && crate::placements::draws_main(prj, s)).map(|s| s.id).collect();
     clip
 }
 
@@ -906,7 +916,7 @@ fn cable_in_use(prj:&Project,tag:&str)->bool {
 fn cut_devices(prj:&Project,clip:&Clip,source:&crate::structure::Dt,target:&crate::structure::Dt)->BTreeSet<String> {
     let symbols=||prj.pages.iter().flat_map(|pg|pg.symbols.iter());
     let placed:BTreeSet<&str>=symbols().map(|s|s.tag.as_str()).collect();
-    let placed_main:BTreeSet<&str>=symbols().filter(|s|prj.symbol(&s.sym).is_some_and(|d|matches!(s.func(&d),Func::Main{..}))).map(|s|s.tag.as_str()).collect();
+    let placed_main:BTreeSet<&str>=symbols().filter(|s|!clip.left_auxiliary.contains(&s.id) && prj.symbol(&s.sym).is_some_and(|d|matches!(s.func(&d),Func::Main{..}))).map(|s|s.tag.as_str()).collect();
     let clip_main:BTreeSet<String>=clip.symbols.iter().filter(|s|clip.symbol(prj,&s.sym).is_some_and(|d|matches!(s.func(&d),Func::Main{..})))
         .map(|s|target.complete(&source.relative(&s.tag))).collect();
     clip.devices.iter().map(|(tag,device)|(target.complete(&source.relative(tag)),device))
@@ -1122,7 +1132,13 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     let d = paste_offset(clip, at);
     let mut existing: BTreeSet<String> = prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from))
         .chain(prj.cables.iter().map(|c|c.tag.clone())).chain(prj.harnesses.iter().map(|h|h.tag.clone())).collect();
-    for tag in cut_devices(prj,clip,&source,&target) {existing.remove(&tag);}
+    for tag in cut_devices(prj,clip,&source,&target) {
+        // The main function comes back to its device: the one that took its role is auxiliary again.
+        for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == tag && clip.left_auxiliary.contains(&s.id)) {
+            s.auxiliary = true;
+        }
+        existing.remove(&tag);
+    }
     let mut reserved:BTreeSet<_>=clip.symbols.iter().map(|s|s.tag.as_str()).chain(clip.devices.keys().map(String::as_str))
         .chain(clip.cables.iter().map(|c|c.tag.as_str()))
         .filter(|tag|!tag.is_empty()).map(|tag|target.complete(&source.relative(tag))).collect();

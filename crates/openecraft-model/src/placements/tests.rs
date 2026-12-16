@@ -144,10 +144,10 @@ fn auxiliary_changes_main_functions_only() {
     for (sym, main) in [("coil", true), ("no", false)] {
         let def = symbols::builtin(sym).unwrap();
         s.auxiliary = false;
-        let before = s.func(&def);
+        let before = s.func(def);
         assert_eq!(matches!(before, Func::Main { .. }), main, "{sym}");
         s.auxiliary = true;
-        assert_eq!(s.func(&def), if main { Func::Auxiliary } else { before }, "{sym}");
+        assert_eq!(s.func(def), if main { Func::Auxiliary } else { before }, "{sym}");
     }
     assert!(serde_json::to_string(&s).unwrap().contains("auxiliary"));
     s.auxiliary = false;

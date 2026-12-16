@@ -2092,6 +2092,30 @@ fn ctrl_x_and_ctrl_v_move_a_coil_whose_contacts_stay() {
     assert_eq!(prj.devices["-K1"].parts, parts);
 }
 
+/// A main function cut beside an auxiliary one of its device comes back as the main function of the same device, though
+/// the edit of the cut made the other one the main function meanwhile.
+#[test]
+fn ctrl_x_and_ctrl_v_move_a_main_function_beside_an_auxiliary_one() {
+    let ctx = egui::Context::default();
+    let mut prj = Project::default();
+    let coil = |id: u64, x: f32, auxiliary: bool| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: p(x, 100.0), auxiliary, ..Default::default() };
+    prj.pages[0].symbols.extend([coil(500, 100.0, false), coil(501, 200.0, true)]);
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "X.1".into(), count: 1, total: false }], ..Default::default() });
+    prj.fix_next_id();
+    let before = prj.clone();
+    let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Cut]);
+    openecraft_core::placements::changes(&prj, &before).apply(&mut prj, &before);
+    assert!(!prj.pages[0].symbols[0].auxiliary);
+    let text = ed.clip_text.clone();
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text.clone())]);
+    let roles = |prj: &Project| prj.pages[0].symbols.iter().map(|s| (s.tag.clone(), s.auxiliary)).collect::<Vec<_>>();
+    assert_eq!(roles(&prj), [("-K1".to_string(), true), ("-K1".to_string(), false)]);
+    // Pasted again it is a copy.
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text)]);
+    assert_eq!(roles(&prj)[2], ("-K2".to_string(), false));
+}
+
 /// Review of #429: a symbol being placed snaps from its connection points (they land on
 /// the grid and on the snap lines of wire ends); object snaps do not move its origin.
 #[test]

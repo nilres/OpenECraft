@@ -2370,7 +2370,7 @@ impl Editor {
             match ev {
                 egui::Event::Cut if !self.selection.is_empty() => {
                     let items = self.items(prj, page_i);
-                    let clip = ops::copy_with_data(prj, page_i, &items);
+                    let clip = ops::cut_with_data(prj, page_i, &items);
                     let text = clip.to_text();
                     ui.ctx().copy_text(text.clone());
                     let page = &mut prj.write().pages[page_i];

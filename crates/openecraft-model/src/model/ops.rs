@@ -50,6 +50,10 @@ pub struct Clip {
     pub plc_cards: BTreeMap<String, PlcCard>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub plc_stations: Vec<super::plc_hw::Station>,
+    /// Auxiliary functions that stayed in the project when the main function of their device was cut (roadmap 2.19): the
+    /// first of them is the main one until the clip is pasted.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub left_auxiliary: BTreeSet<u64>,
     pub wires: Vec<Wire>,
     pub texts: Vec<TextItem>,
     pub shapes: Vec<Shape>,
