@@ -210,7 +210,7 @@ function check(what, ok, detail) { console.log(`${ok ? "ok  " : "FAIL"} ${what}$
     await idle();
     tabB.send({ lock: "/r" });
     await idle();
-    check("two locks of one tab: both held", tabA.answers.filter(a => a.lock === "/r").length === 2 && tabA.answers.filter(a => a.lock === "/r").every(a => a.held === true), JSON.stringify(tabA.answers.filter(a => a.lock)));
+    check("two locks of one tab: both held", tabA.answers.filter(a => a.lock === "/r").length === 3 && tabA.answers.filter(a => a.lock === "/r").every(a => a.held === true), JSON.stringify(tabA.answers.filter(a => a.lock)));
     check("two locks of one tab: one unlock keeps it from the other tab", tabB.answers.filter(a => a.lock === "/r").length === 0, JSON.stringify(tabB.answers.filter(a => a.lock)));
     // A tab that opens a folder while the tab before it (a reload) is still ending waits
     // for its lock instead of opening the folder read-only.
@@ -227,6 +227,27 @@ function check(what, ok, detail) { console.log(`${ok ? "ok  " : "FAIL"} ${what}$
     tabC.send({ end: true });
     await idle(200);
     check("end: the batch before it is made", node("/s/a") && text(node("/s/a").durable) === "a", "not made");
+
+    // Each unlock is answered: the page knows when the folder is given back.
+    const tabD = startWorker();
+    tabD.send({ lock: "/t" });
+    tabD.send({ unlock: "/t" });
+    tabD.send({ unlock: "/t" });
+    await idle();
+    check("an unlock is answered with whether the folder is still held", tabD.answers.map(a => a.held).join() === "true,false,false", JSON.stringify(tabD.answers));
+
+    // A batch lost without a mirror to fail stops the worker: no later batch is made and no
+    // folder is read without it.
+    const D = (1n << 62n) + 40n;
+    const unknown = batch(D, 1, [[5, "/u"]]);
+    new Uint8Array(unknown)[4] = 99;
+    tabD.send({ batch: unknown });
+    tabD.send({ batch: batch(D, 2, [[5, "/v"]]) });
+    tabD.send({ mirror: D, load: "/v", handed: 2n });
+    await idle();
+    check("a batch of another version stops the worker", tabD.answers.some(a => a.error && a.mirror === undefined), "no error");
+    check("a stopped worker makes no later batch", !root.children.has("v") && !tabD.answers.some(a => a.done !== undefined), "made");
+    check("a stopped worker refuses a load", tabD.answers.at(-1).load === "/v" && !!tabD.answers.at(-1).error && !tabD.answers.at(-1).snapshot, "loaded");
     console.log(failures ? `${failures} failed` : "all passed");
     process.exit(failures ? 1 : 0);
 })();

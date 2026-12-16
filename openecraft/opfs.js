@@ -10,7 +10,8 @@
 // Lock named after a project folder keeps a second tab from writing it.
 // Messages: {batch: ArrayBuffer} → {mirror, done} | {mirror, failed, message};
 // {mirror, load: path, handed} → {mirror, load, as_of, snapshot: ArrayBuffer} | {mirror, load, error};
-// {lock: path} → {lock, held}; {unlock: path}; {end: true}. Mirrors and numbers are BigInts.
+// {lock: path} → {lock, held}; {unlock: path} → {lock, held}; {end: true}. {error}: the worker
+// stopped, it makes no batch and reads no folder any more. Mirrors and numbers are BigInts.
 "use strict";
 
 const MAGIC = [0x4f, 0x45, 0x43, 0x4d]; // "OECM"
@@ -25,6 +26,15 @@ const done = new Map();
 const open = new Map();
 // The locks held: path → its release.
 const locks = new Map();
+// Why the worker stopped: a batch was lost without a mirror to fail, so that no later one may
+// be made (the disk would miss a change before it).
+let stopped = null;
+
+// Ends the work of the worker: the page fails its mirror with the error.
+function stop(error) {
+    stopped ??= describe(error);
+    postMessage({ error: stopped });
+}
 
 function describe(error) {
     return error && error.name ? `${error.name}: ${error.message}` : String(error);
@@ -193,13 +203,14 @@ async function make(change) {
 }
 
 async function run(buffer) {
+    if (stopped !== null) return;
     let batch;
     try {
         batch = decode(buffer);
     } catch (error) {
         const { mirror, first } = error.head || {};
         if (mirror === null || mirror === undefined) {
-            postMessage({ error: describe(error) });
+            stop(error);
         } else if (!failed.has(mirror)) {
             failed.add(mirror);
             done.set(mirror, (first || 1n) - 1n);
@@ -241,6 +252,8 @@ async function run(buffer) {
 async function load(mirror, path, handed) {
     const as_of = failed.has(mirror) ? done.get(mirror) || 0n : typeof handed === "bigint" ? handed : 0n;
     try {
+        // A snapshot without the batch lost would pass for one with it.
+        if (stopped !== null) throw new Error(stopped);
         closeFiles();
         const entries = [[path, null]];
         const walk = async (dir, at) => {
@@ -295,11 +308,14 @@ async function lock(path) {
     });
 }
 
+// Answers whether the folder is still held here (locked more often than unlocked).
 function unlock(path) {
     const mine = locks.get(path);
-    if (!mine || --mine.count > 0) return;
-    locks.delete(path);
-    mine.release();
+    if (mine && --mine.count === 0) {
+        locks.delete(path);
+        mine.release();
+    }
+    postMessage({ lock: path, held: locks.has(path) });
 }
 
 // The batches and loads of every tab of the origin one after the other: a load of another
@@ -320,5 +336,5 @@ async function handle(message) {
 // One message after the other: a load reads what the batches before it made.
 let queue = Promise.resolve();
 onmessage = event => {
-    queue = queue.then(() => handle(event.data)).catch(error => postMessage({ error: describe(error) }));
+    queue = queue.then(() => handle(event.data)).catch(stop);
 };
