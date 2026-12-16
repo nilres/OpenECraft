@@ -577,7 +577,16 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         }
         // A project folder converted in place is saved over, keeping its project ID.
         layout::EXT if layout::is_manifest(path) && output == path => {
-            ProjectFolderStore::save_to(&output, &prj)?;
+            // A conversion that writes the item files anew records them as revisions.
+            let mut writer = s.new_writer();
+            writer.set_origin(s.origin);
+            writer.command = "convert_project".into();
+            let saved = ProjectFolderStore::save_to(&output, &prj, Some(&mut writer));
+            writer.close();
+            for note in writer.take_notes() {
+                s.warn(note.message());
+            }
+            saved?;
         }
         layout::EXT => {
             ProjectFolderStore::create(&output, &prj)?;
@@ -837,7 +846,7 @@ fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let prj = s.project()?;
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id)).map(|p| p.name.clone()).collect();
     let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
-    Ok(json!({ "pages": names, "skipped": skipped, "objects": r.objects.len(), "renamed": renamed, "unlinked_reference_drawings": r.unlinked, "unconditioned_options": r.unconditioned, "copied_definitions": { "symbols": r.symbols, "parts": r.parts, "frames": r.frames, "title_blocks": r.title_blocks, "schemes": r.schemes, "layers": r.layers, "connection_classes": r.connection_classes, "options": r.options, "networks": r.networks, "properties": r.properties } }))
+    Ok(json!({ "pages": names, "skipped": skipped, "objects": r.objects.len(), "renamed": renamed, "unlinked_reference_drawings": r.unlinked, "unconditioned_options": r.unconditioned, "copied_definitions": { "symbols": r.symbols, "parts": r.parts, "frames": r.frames, "title_blocks": r.title_blocks, "schemes": r.schemes, "page_types": r.page_types, "layers": r.layers, "connection_classes": r.connection_classes, "options": r.options, "networks": r.networks, "properties": r.properties } }))
 }
 
 #[cfg(test)]

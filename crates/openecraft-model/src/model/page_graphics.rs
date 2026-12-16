@@ -171,6 +171,7 @@ impl Page {
             grid,
             document: _,
             kind,
+            type_key,
             plan,
             model,
             report,
@@ -210,6 +211,7 @@ impl Page {
             && *scale == other.scale
             && *grid == other.grid
             && *kind == other.kind
+            && *type_key == other.type_key
             && *plan == other.plan
             && *model == other.model
             && *report == other.report
