@@ -1679,11 +1679,17 @@ impl Editor {
             self.key_cursor.at = None;
         }
         let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
-        self.cursor_keys(ui, prj, page_i, rect, ptr.map(|s| self.s2w(rect, s)), kb, &mut out);
+        // Enter that ends a field drawn before the page is still in the input though the field
+        // has given up the keys; a question over the window and a button held keep them too.
+        let typed_elsewhere = std::mem::replace(&mut self.key_cursor.typing, ui.ctx().egui_wants_keyboard_input());
+        let cursor_kb = kb && !typed_elsewhere && ui.ctx().memory(|m| m.top_modal_layer().is_none()) && !ui.input(|i| i.pointer.any_down());
+        self.cursor_keys(ui, prj, page_i, rect, ptr.map(|s| self.s2w(rect, s)), cursor_kb, &mut out);
         let key_at = self.key_cursor.on(prj.pages[page_i].id);
-        let world = key_at.or_else(|| ptr.map(|s| self.s2w(rect, s)));
+        // Where the mouse is, and where the tools work: at the keyboard cursor while it is shown.
+        let mouse_at = ptr.map(|s| self.s2w(rect, s)).filter(|_| key_at.is_none());
+        let world = key_at.or(mouse_at);
         if pointer_tools {
-            self.plan_page(ui, &resp, rect, prj, an, page_i, world, &mut out);
+            self.plan_page(ui, &resp, rect, prj, an, page_i, mouse_at, &mut out);
         }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
@@ -1804,7 +1810,7 @@ impl Editor {
         let pointer_end = world.and_then(|w| self.wire_end_hit(prj, page_i, w)).is_some();
         let pointer_turn = ptr.is_some_and(|s| self.turn_handle(prj, page_i, rect).is_some_and(|(_, h, _)| h.distance(s) <= TURN_HANDLE_HIT));
         let pointer_grip = world.filter(|_| !pointer_turn).and_then(|w| self.grip_hit(prj, page_i, w)).map(|(id, g)| (g, grips::frame_angle(&prj.pages[page_i], id)));
-        self.cursor(ui, prj.pages[page_i].id, world, editable, pointer_hit, (pointer_prop.is_some(), pointer_end, pointer_grip, pointer_turn));
+        self.cursor(ui, prj.pages[page_i].id, mouse_at, editable, pointer_hit, (pointer_prop.is_some(), pointer_end, pointer_grip, pointer_turn));
 
         // ------------------------------------------------------------ drawing
         self.update_textures(ui.ctx(), prj, page_i);
@@ -2439,9 +2445,10 @@ impl Editor {
     /// with an arrow jumps to the next point of the page that way, Enter clicks at it with
     /// the tool, or ends the wire or shape when it is on the point placed last. Keys it
     /// takes are taken from the input, so the selection does not move as well. `keys`:
-    /// the keys belong to the page (no text field has them).
+    /// the keys belong to the page (no text field has them, no mouse button is held).
     ///
     /// [`key_cursor::arrows`]: crate::key_cursor::arrows
+    #[allow(clippy::too_many_arguments)]
     fn cursor_keys(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, rect: Rect, pointer: Option<P>, keys: bool, out: &mut CanvasOutput) {
         use crate::key_cursor::{self as kc, Arrows, Dir};
         let page = prj.pages[page_i].id;
@@ -2469,7 +2476,7 @@ impl Editor {
         let mut at = match before {
             Some(q) => q,
             None if std::mem::take(&mut self.key_cursor.show) || !steps.is_empty() || !jumps.is_empty() => {
-                kc::clamp(kc::start(pointer, self.last_point, size * 0.5, self.coords.origin(page), inc), size)
+                kc::on_page(kc::start(pointer, self.last_point, size * 0.5, self.coords.origin(page), inc), self.coords.origin(page), inc, size)
             }
             None => return,
         };
@@ -2485,15 +2492,20 @@ impl Editor {
         self.key_cursor.at = Some((page, at));
         if enter {
             let editable = prj.pages[page_i].is_editable() && !self.read_only;
-            if editable && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
+            let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Polyline | Tool::Polygon | Tool::Region);
+            if ends && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
                 self.finish_shape(prj, page_i, out);
             } else {
+                // The application sees the click of the Select tool too (simulation, review).
+                if self.tool == Tool::Select && !self.coords.picking_base {
+                    out.clicked = Some(at);
+                }
                 self.typed = Some(at);
             }
         }
-        // The view follows a cursor that leaves it.
+        // The view follows a cursor that leaves it (its arms are 12 long; Fit page leaves 16).
         let s = self.w2s(rect, at);
-        if before != Some(at) && !rect.shrink(16.0).contains(s) {
+        if before != Some(at) && !rect.shrink(12.0).contains(s) {
             self.offset += rect.center() - s;
         }
     }

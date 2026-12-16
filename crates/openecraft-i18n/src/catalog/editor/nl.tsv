@@ -3063,7 +3063,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	De toestanden van de apparaten en de waarden op de meetpunten over de tijd van de simulatie
 The status bar counts the coordinates in steps of the grid instead of mm	De statusbalk telt de coördinaten in rasterstappen in plaats van mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	De stap van de pijltoetsen die de selectie of de toetsenbordcursor verplaatsen: de rastergrootte of een eigen stap
-The step of the arrow keys that move the selection: the grid size or a step of its own	De stap van de pijltoetsen die de selectie verplaatsen: de rastergrootte of een eigen stap
 The sun does not rise or set on this day	De zon komt op deze dag niet op of gaat niet onder
 The sun is below the horizon	De zon staat onder de horizon
 The sun is seen from a seat	De zon wordt gezien vanaf een zitplaats

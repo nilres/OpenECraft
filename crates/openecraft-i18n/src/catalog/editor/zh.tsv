@@ -3019,7 +3019,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The status bar counts the coordinates in steps of the grid instead of mm	状态栏以栅格步数而非毫米计算坐标
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	移动所选内容或键盘光标的方向键步长：栅格大小或单独的步长
-The step of the arrow keys that move the selection: the grid size or a step of its own	移动所选内容的方向键步长：栅格大小或单独的步长
 The sun does not rise or set on this day	当天太阳不升不落
 The sun is below the horizon	太阳在地平线以下
 The sun is seen from a seat	座位上看得到太阳

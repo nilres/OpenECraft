@@ -3063,7 +3063,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Simülasyon zamanı boyunca cihazların durumları ve ölçüm noktalarındaki değerler
 The status bar counts the coordinates in steps of the grid instead of mm	Durum çubuğu koordinatları mm yerine ızgara adımlarıyla sayar
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Seçimi veya klavye imlecini taşıyan ok tuşlarının adımı: ızgara boyutu veya kendine ait bir adım
-The step of the arrow keys that move the selection: the grid size or a step of its own	Seçimi taşıyan ok tuşlarının adımı: ızgara boyutu veya kendine ait bir adım
 The sun does not rise or set on this day	Güneş bu gün doğmaz veya batmaz
 The sun is below the horizon	Güneş ufkun altında
 The sun is seen from a seat	Güneş bir oturma yerinden görülür

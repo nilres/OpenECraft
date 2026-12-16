@@ -3019,7 +3019,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
 The status bar counts the coordinates in steps of the grid instead of mm	ステータスバーは座標を mm ではなくグリッドの刻みで数えます
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	選択範囲またはキーボードカーソルを動かす矢印キーの増分：グリッドサイズまたは独自の値
-The step of the arrow keys that move the selection: the grid size or a step of its own	選択範囲を動かす矢印キーの増分：グリッドサイズまたは独自の値
 The sun does not rise or set on this day	この日は太陽が昇りも沈みもしません
 The sun is below the horizon	太陽は地平線の下にあります
 The sun is seen from a seat	席から太陽が見えます

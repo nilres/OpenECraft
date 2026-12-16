@@ -3062,7 +3062,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Стани пристроїв і значення в точках вимірювання за часом симуляції
 The status bar counts the coordinates in steps of the grid instead of mm	Рядок стану рахує координати в кроках сітки замість мм
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Крок клавіш зі стрілками, що переміщують виділення або клавіатурний курсор: крок сітки або власний крок
-The step of the arrow keys that move the selection: the grid size or a step of its own	Крок клавіш зі стрілками, що переміщують виділення: крок сітки або власний крок
 The sun does not rise or set on this day	Цього дня сонце не сходить і не заходить
 The sun is below the horizon	Сонце під горизонтом
 The sun is seen from a seat	Сонце видно з місця

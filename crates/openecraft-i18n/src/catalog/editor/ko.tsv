@@ -3016,7 +3016,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The status bar counts the coordinates in steps of the grid instead of mm	상태 표시줄은 좌표를 mm 대신 그리드 단계로 셉니다
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	선택 항목 또는 키보드 커서를 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
-The step of the arrow keys that move the selection: the grid size or a step of its own	선택 항목을 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
 The sun does not rise or set on this day	이날 태양은 뜨거나 지지 않습니다
 The sun is below the horizon	태양이 지평선 아래에 있습니다
 The sun is seen from a seat	태양이 좌석에서 보입니다

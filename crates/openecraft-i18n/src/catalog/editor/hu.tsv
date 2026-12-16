@@ -3062,7 +3062,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
 The status bar counts the coordinates in steps of the grid instead of mm	Az állapotsor mm helyett rácslépésekben számolja a koordinátákat
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	A kijelölést vagy a billentyűzetkurzort mozgató nyílbillentyűk lépésköze: a rács mérete vagy saját lépésköz
-The step of the arrow keys that move the selection: the grid size or a step of its own	A kijelölést mozgató nyílbillentyűk lépésköze: a rács mérete vagy saját lépésköz
 The sun does not rise or set on this day	A nap ezen a napon nem kel és nem nyugszik
 The sun is below the horizon	A nap a horizont alatt van
 The sun is seen from a seat	A nap látható egy ülésről

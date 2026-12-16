@@ -51,6 +51,9 @@ pub struct KeyCursor {
     pub at: Option<(u64, P)>,
     /// Keyboard cursor was switched on: it is shown on the page drawn next.
     pub show: bool,
+    /// A field had the keyboard when the page was drawn last: an Enter that ends it is not
+    /// for the page.
+    pub typing: bool,
 }
 
 impl KeyCursor {
@@ -87,14 +90,34 @@ pub fn start(pointer: Option<P>, last: Option<P>, middle: P, origin: P, inc: f32
     if inc > 0.0 && inc.is_finite() { (q - origin).snap(inc) + origin } else { q }
 }
 
-/// `q` kept on the page of `size` (mm).
-pub fn clamp(q: P, size: P) -> P {
-    p(q.x.clamp(0.0, size.x.max(0.0)), q.y.clamp(0.0, size.y.max(0.0)))
+/// `q` kept on the page of `size` (mm): off it, the last step of `inc` from `origin` that is
+/// on the page.
+pub fn on_page(q: P, origin: P, inc: f32, size: P) -> P {
+    let axis = |v: f32, o: f32, max: f32| {
+        let max = max.max(0.0);
+        let edge = v.clamp(0.0, max);
+        if edge == v || !(inc > 0.0 && inc.is_finite()) {
+            return edge;
+        }
+        let steps = (edge - o) / inc;
+        let last = o + inc * if v > edge { steps.floor() } else { steps.ceil() };
+        if (0.0..=max).contains(&last) { last } else { edge }
+    };
+    p(axis(q.x, origin.x, size.x), axis(q.y, origin.y, size.y))
 }
 
-/// `at` moved one increment `inc` towards `dir`, kept on the page of `size` (mm).
+/// `at` moved one increment `inc` towards `dir`. A step that would leave the page of `size`
+/// (mm) is not taken: the edge need not lie on the steps, and the cursor would go on beside them.
 pub fn step(at: P, dir: Dir, inc: f32, size: P) -> P {
-    clamp(at + dir.unit() * inc, size)
+    const EDGE: f32 = 0.01;
+    let to = at + dir.unit() * inc;
+    let inside = match dir {
+        Dir::Left => to.x >= -EDGE,
+        Dir::Right => to.x <= size.x + EDGE,
+        Dir::Up => to.y >= -EDGE,
+        Dir::Down => to.y <= size.y + EDGE,
+    };
+    if inside { to } else { at }
 }
 
 /// The point of `points` that comes next from `from` towards `dir`: points ahead within
@@ -126,15 +149,16 @@ pub fn jump(from: P, dir: Dir, points: &[P]) -> Option<P> {
 /// symbols, junctions, wire ends, texts and the points of the shapes on shown layers.
 pub fn page_points(prj: &Project, page: &Page) -> Vec<P> {
     let mut out: Vec<P> = Vec::new();
+    let symbols = prj.symbol_table();
     for s in &page.symbols {
         out.push(s.pos);
-        if let Some(def) = prj.symbol(&s.sym) {
+        if let Some(def) = symbols.get(&s.sym) {
             out.extend((0..def.pins.len()).map(|i| def.pin_world(i, s.pos, s.rot, s.mirror)));
         }
     }
     out.extend(page.junctions.iter().map(|j| j.pos));
     out.extend(page.wires.iter().flat_map(|w| [w.a, w.b]));
-    out.extend(page.texts.iter().map(|t| t.pos));
+    out.extend(page.texts.iter().filter(|t| graphics::shown(prj, &t.layer, false)).map(|t| t.pos));
     for s in page.graphics().shapes().iter().filter(|s| graphics::shown(prj, &s.layer, false)) {
         match s.kind {
             ShapeKind::Circle | ShapeKind::Arc => out.extend([s.a, s.b]),

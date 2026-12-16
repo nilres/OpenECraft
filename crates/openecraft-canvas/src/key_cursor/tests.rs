@@ -16,8 +16,32 @@ fn the_cursor_steps_by_the_increment_and_stays_on_the_page() {
     assert_eq!(step(p(40.0, 40.0), Dir::Left, 2.5, size), p(37.5, 40.0));
     assert_eq!(step(p(40.0, 40.0), Dir::Up, 4.0, size), p(40.0, 36.0), "up is towards y 0");
     assert_eq!(step(p(40.0, 40.0), Dir::Down, 4.0, size), p(40.0, 44.0));
-    assert_eq!(step(p(2.0, 0.0), Dir::Left, 4.0, size), p(0.0, 0.0));
-    assert_eq!(step(p(418.0, 296.0), Dir::Down, 4.0, size), p(418.0, 297.0));
+    assert_eq!(step(p(4.0, 0.0), Dir::Left, 4.0, size), p(0.0, 0.0));
+    assert_eq!(step(p(0.0, 0.0), Dir::Left, 4.0, size), p(0.0, 0.0));
+    assert_eq!(step(p(416.0, 296.0), Dir::Right, 4.0, size), p(420.0, 296.0));
+}
+
+/// Review of #848: the edge of an A3 page at 297 mm took the cursor off the grid of 4 mm.
+#[test]
+fn the_edge_of_the_page_keeps_the_cursor_on_the_steps() {
+    let size = p(420.0, 297.0);
+    let down = step(p(40.0, 296.0), Dir::Down, 4.0, size);
+    assert_eq!(down, p(40.0, 296.0));
+    assert_eq!(step(down, Dir::Up, 4.0, size), p(40.0, 292.0));
+    assert_eq!(on_page(p(40.0, 400.0), P::default(), 4.0, size), p(40.0, 296.0), "started beside the page");
+    assert_eq!(on_page(p(-12.0, 40.0), p(1.0, 1.0), 4.0, size), p(1.0, 40.0), "steps from the base point");
+    assert_eq!(on_page(p(40.0, 40.5), P::default(), 4.0, size), p(40.0, 40.5), "on the page it stays");
+    assert_eq!(on_page(p(500.0, 40.0), P::default(), 0.0, size), p(420.0, 40.0));
+}
+
+#[test]
+fn texts_on_hidden_layers_are_no_points() {
+    use openecraft_core::model::TextItem;
+    let mut prj = Project::default();
+    prj.layers.push(graphics::Layer { name: "Hidden notes".into(), visible: false, ..Default::default() });
+    let texts = [("", p(50.0, 50.0)), ("Hidden notes", p(60.0, 60.0))].map(|(layer, pos)| TextItem { layer: layer.into(), pos, ..Default::default() });
+    prj.pages[0].texts.extend(texts);
+    assert_eq!(page_points(&prj, &prj.pages[0]), vec![p(50.0, 50.0)]);
 }
 
 #[test]

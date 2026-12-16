@@ -2713,3 +2713,116 @@ fn keys_of_the_keyboard_cursor_stay_with_a_text_field() {
     }
     assert!(ed.key_cursor.at.is_none() && ed.typed.is_none());
 }
+
+/// Review of #848: a field drawn before the page gives up the keys in the frame of its Enter.
+#[test]
+fn enter_that_ends_a_field_drawn_before_the_page_does_not_click_at_the_cursor() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Place("coil"));
+    cursor_at(&mut ed, &prj, p(80.0, 80.0));
+    let (idx, an) = (Index::build(&prj), Analysis::build(&prj));
+    let mut text = String::new();
+    let mut typing = Vec::new();
+    for (n, events) in [vec![], vec![], vec![key(Key::Enter)], vec![]].into_iter().enumerate() {
+        let input = RawInput { screen_rect: Some(SCREEN), events, ..Default::default() };
+        let _ = ctx.run_ui(input, |ui| {
+            let r = ui.text_edit_singleline(&mut text);
+            if n == 0 {
+                r.request_focus();
+            }
+            typing.push(ui.ctx().egui_wants_keyboard_input());
+            ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
+        });
+    }
+    assert!(typing[0] && !typing[typing.len() - 1], "the field had the keys and gave them up: {typing:?}");
+    assert!(prj.pages[0].symbols.is_empty() && ed.typed.is_none());
+    // The next Enter is for the page.
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert_eq!(prj.pages[0].symbols.len(), 1);
+}
+
+#[test]
+fn a_jump_key_pressed_while_dragging_does_not_take_the_items_along() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(coil(7, p(100.0, 100.0), "-K1"));
+    prj.pages[0].symbols.push(coil(8, p(200.0, 100.0), "-K2"));
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { autoconnect: false, ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    let (a, b) = (ed.w2s(SCREEN, p(100.0, 100.0)), ed.w2s(SCREEN, p(120.0, 100.0)));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(a)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(a, true)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(b)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(b)]);
+    let dragged = prj.pages[0].symbols[0].pos;
+    assert_ne!(dragged, p(100.0, 100.0));
+    frame_with(&mut ed, &ctx, &mut prj, 0, vec![shift_key(Key::ArrowRight)], Modifiers::SHIFT);
+    assert!(ed.key_cursor.at.is_none());
+    assert_eq!(prj.pages[0].symbols[0].pos, dragged);
+}
+
+#[test]
+fn the_shape_of_the_mouse_pointer_stays_outside_the_page() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { full_crosshair: true, ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    cursor_at(&mut ed, &prj, p(80.0, 80.0));
+    let (idx, an) = (Index::build(&prj), Analysis::build(&prj));
+    let input = RawInput { screen_rect: Some(SCREEN), ..Default::default() };
+    let mut out = ctx.run_ui(input, |ui| {
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
+    });
+    out.textures_delta.clear();
+    assert!(ed.key_cursor.at.is_some());
+    assert_eq!(out.platform_output.cursor_icon, egui::CursorIcon::Default, "not hidden over the panes");
+}
+
+#[test]
+fn enter_on_the_last_point_sets_the_base_point_while_it_is_picked() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Wire);
+    cursor_at(&mut ed, &prj, p(40.0, 40.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert!(ed.wire_start.is_some());
+    ed.coords.picking_base = true;
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert_eq!(ed.coords.base_on(prj.pages[0].id), Some(p(40.0, 40.0)));
+    assert!(ed.wire_start.is_some() && !ed.coords.picking_base, "the wire goes on");
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert!(ed.wire_start.is_none(), "Enter on its last point ends it");
+}
+
+#[test]
+fn enter_with_the_select_tool_is_a_click_for_the_application() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { read_only: true, ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    cursor_at(&mut ed, &prj, p(80.0, 80.0));
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    assert_eq!(out.clicked, Some(p(80.0, 80.0)), "it operates a device of the simulation");
+}
+
+#[test]
+fn enter_at_the_keyboard_cursor_draws_and_ends_a_region() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Region);
+    let mut out = CanvasOutput::default();
+    for q in [p(40.0, 40.0), p(80.0, 40.0), p(80.0, 80.0), p(80.0, 80.0)] {
+        cursor_at(&mut ed, &prj, q);
+        out = frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    }
+    assert_eq!(prj.pages[0].regions[0].polygon, vec![p(40.0, 40.0), p(80.0, 40.0), p(80.0, 80.0)]);
+    assert!(out.open_properties);
+}

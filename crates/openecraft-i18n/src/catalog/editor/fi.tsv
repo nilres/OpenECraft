@@ -3102,7 +3102,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Laitteiden tilat ja mittauspisteiden arvot simulaation ajan kuluessa
 The status bar counts the coordinates in steps of the grid instead of mm	Tilarivi laskee koordinaatit ruudukon askelina millimetrien sijaan
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Valintaa tai näppäimistökohdistinta siirtävien nuolinäppäinten askel: ruudukon koko tai oma askel
-The step of the arrow keys that move the selection: the grid size or a step of its own	Valintaa siirtävien nuolinäppäinten askel: ruudukon koko tai oma askel
 The sun does not rise or set on this day	Aurinko ei nouse eikä laske tänä päivänä
 The sun is below the horizon	Aurinko on horisontin alapuolella
 The sun is seen from a seat	Aurinko näkyy istuimelta

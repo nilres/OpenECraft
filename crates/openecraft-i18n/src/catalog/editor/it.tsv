@@ -3063,7 +3063,6 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Gli stati dei dispositivi e i valori nei punti di misura lungo il tempo della simulazione
 The status bar counts the coordinates in steps of the grid instead of mm	La barra di stato conta le coordinate in passi di griglia invece che in mm
 The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Il passo dei tasti freccia che spostano la selezione o il cursore da tastiera: la dimensione della griglia o un passo proprio
-The step of the arrow keys that move the selection: the grid size or a step of its own	Il passo dei tasti freccia che spostano la selezione: la dimensione della griglia o un passo proprio
 The sun does not rise or set on this day	In questo giorno il sole non sorge né tramonta
 The sun is below the horizon	Il sole è sotto l'orizzonte
 The sun is seen from a seat	Il sole è visibile da un posto a sedere
