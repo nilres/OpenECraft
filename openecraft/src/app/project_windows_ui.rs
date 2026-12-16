@@ -106,6 +106,7 @@ impl App {
             } else {
                 self.parked.retain(|p| p.project != n);
                 self.forms_ui.forget_typed(n);
+                self.plugins_ui.forget_project(n);
                 self.projects.close(n);
             }
         }

@@ -476,7 +476,7 @@ impl App {
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
             T::PluginPanes => {
-                if let Some((pg, id)) = super::plugins_ui::plugin_panes(ui, &mut self.plugins_ui, &self.plugins, &self.session.prj, self.session.history.rev) {
+                if let Some((pg, id)) = super::plugins_ui::plugin_panes(ui, &mut self.plugins_ui, &self.plugins, self.current, &self.session.prj, self.session.prj.generation()) {
                     self.goto(pg, id);
                 }
             }
