@@ -350,7 +350,7 @@ impl Open {
                 if prj.pages[pi].symbols[si].tag != tag {
                     return Err(changed().to_string());
                 }
-                let terminal = strips::terminals(prj, &tag).into_iter().find(|t| t.id == symbol).ok_or_else(|| tr_fmt!("No symbol with id {}", symbol))?;
+                let terminal = strips::terminal_at(prj, pi, si).ok_or_else(|| tr_fmt!("No symbol with id {}", symbol))?;
                 panel::refitting(prj, &tag, |prj| strips::set_level(prj, &tag, &terminal, level))?;
             }
             Open::DeviceBox { page, id, edit } => {
