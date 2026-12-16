@@ -800,9 +800,18 @@ pub fn with_tied(base: &Project, mine: &Project, targets: &[Target]) -> Vec<Targ
             tie(s.function, [s.function, s.id]);
         }
     }
-    // A symbol moved to another page would be on both pages or on none.
-    for (id, _) in is.iter().filter(|(id, page)| was.get(id).is_some_and(|p| p != *page)) {
-        tie(*id, [*id, *id]);
+    // A symbol moved to another page would be on both pages or on none. Ids that old files repeat tell nothing.
+    let moved: BTreeSet<u64> = is.iter().filter(|(id, page)| **id != 0 && was.get(id).is_some_and(|p| p != *page)).map(|(id, _)| *id).collect();
+    if !moved.is_empty() {
+        let once = |prj: &Project| {
+            let mut count: std::collections::HashMap<u64, usize> = Default::default();
+            prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| moved.contains(&s.id)).for_each(|s| *count.entry(s.id).or_default() += 1);
+            count
+        };
+        let (old, new) = (once(base), once(mine));
+        for id in moved.iter().filter(|id| old[*id] == 1 && new[*id] == 1) {
+            tie(*id, [*id, *id]);
+        }
     }
     while let Some(set) = sets.values().find(|set| set.iter().any(|t| out.contains(t)) && !set.iter().all(|t| out.contains(t))) {
         let more: Vec<Target> = set.iter().filter(|t| !out.contains(t)).copied().collect();

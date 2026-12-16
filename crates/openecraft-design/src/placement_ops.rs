@@ -7,7 +7,7 @@ use crate::device_boxes::with_points;
 use crate::geom::P;
 use crate::model::released::Refusal;
 use crate::model::{PageKind, Project, SymbolInst};
-use crate::placements::{self, can_be_placement, main_candidates, may_be_main};
+use crate::placements::{self, can_be_placement, draws_main, main_candidates, may_be_main};
 use crate::properties::{self, find_symbol};
 use crate::representation;
 use crate::symbols::{Func, SymbolRef};
@@ -64,11 +64,22 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     let def = prj.symbol(sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", sym))?;
     let ty = representation::check_place(prj, function, page, sym, 0)?;
     released(prj, [page])?;
-    let (_, f, old) = drawn(prj, function)?;
+    let (at, f, old) = drawn(prj, function)?;
     // The evaluation knows the function by its multi-line symbol.
     let placement = can_be_placement(prj, page, sym);
-    let takes_over = f.func(&old) == Func::Overview && !placement && def.func.has_tag() && ty.main_allowed && prj.pages[page].kind == PageKind::Schematic;
+    let takes_over = f.func(&old) == Func::Overview && can_be_placement(prj, at, &f.sym) && !placement && def.func.has_tag() && ty.main_allowed && prj.pages[page].kind == PageKind::Schematic;
     if takes_over {
+        let mains = main_candidates(prj, &tag);
+        match def.func {
+            // The single-line symbol of a device drawn elsewhere already, not linked to it.
+            Func::Main { .. } if !mains.contains(&function) => {
+                if let Some(main) = mains.first() {
+                    return Err(tr_fmt!("{}: the device has its main function at symbol {}; place that function instead", tag, main));
+                }
+            }
+            Func::Aux(_) | Func::Auxiliary if mains == [function] => return Err(tr_fmt!("{}: symbol {} draws no main function; exchange the symbol first", tag, sym)),
+            _ => {}
+        }
         released(prj, pages_of(prj, function))?;
     } else if !placement {
         return Err(placements::no_placement(&tag));
@@ -81,6 +92,11 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
         new.function = function;
         prj.pages[page].symbols.push(new);
         placements::exchange(prj, function, new_id);
+        // No other symbol is the main function; the flag of a single-line symbol says nothing.
+        if let Some(s) = prj.pages[page].symbols.iter_mut().find(|s| s.id == new_id) {
+            s.auxiliary = false;
+        }
+        ops::drop_misfits(prj, page, new_id);
     } else {
         prj.pages[page].symbols.push(new);
         placements::link(prj, new_id, function)?;
@@ -95,7 +111,10 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     let (from, s, _) = drawn(prj, id)?;
     let d = pos - s.pos;
     let function = prj.function_id(id).unwrap_or(id);
-    representation::check_place(prj, function, page, &s.sym, id)?;
+    let ty = representation::check_place(prj, function, page, &s.sym, id)?;
+    if page != from && !s.is_placement() && !ty.main_allowed && main_candidates(prj, &s.tag) == [id] {
+        return Err(tr_fmt!("{}: the function itself cannot be drawn on overview page {}; place it there with place_function", s.tag, prj.pages[page].name));
+    }
     // A multi-line symbol is a placement on an overview page only.
     if s.is_placement() && !can_be_placement(prj, page, &s.sym) {
         return Err(placements::no_placement(&s.tag));
@@ -115,25 +134,30 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     Ok(routing::insert_into_wires(prj, page, &sel))
 }
 
+fn only_main(tag: &str) -> String {
+    tr_fmt!("{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device", tag)
+}
+
 /// Removes the placement `id`. The symbol that holds the function hands it to a further placement
 /// ([`placements::changes`], run after the edit); the only placement that can be the main function of the device stays.
 /// Gives the symbol that holds the function then, none where the function is gone.
 pub fn remove(prj: &mut Project, id: u64) -> Result<Option<u64>, String> {
     let (page, s, _) = drawn(prj, id)?;
-    released(prj, [page])?;
     let tag = s.tag.clone();
+    // The connection points of a device box go with it, each a function that may have placements.
+    let sel = with_points(prj, page, &BTreeSet::from([id]));
+    let functions = sel.iter().copied().filter(|x| find_symbol(prj, *x).is_some_and(|(_, s)| !s.is_placement()));
+    released(prj, functions.flat_map(|x| pages_of(prj, x)).chain([page]))?;
     let holder = if s.is_placement() {
         prj.function_id(id).ok()
     } else {
         let heir = placements::heir(prj, id, &tag);
         let main = heir.and_then(|h| find_symbol(prj, h)).is_some_and(|(page, h)| may_be_main(prj, page, h));
         if !main && main_candidates(prj, &tag) == [id] {
-            return Err(tr_fmt!("{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device", tag));
+            return Err(only_main(&tag));
         }
-        released(prj, pages_of(prj, id))?;
         heir
     };
-    let sel = with_points(prj, page, &BTreeSet::from([id]));
     ops::delete(&mut prj.pages[page], &sel);
     Ok(holder)
 }
@@ -144,14 +168,14 @@ pub fn set_main(prj: &mut Project, id: u64) -> Result<(u64, Vec<u64>), String> {
     let (_, s, _) = drawn(prj, id)?;
     let tag = s.tag.clone();
     let main = prj.function_id(id)?;
+    let (page, ..) = drawn(prj, main)?;
     if !prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).any(|(i, s)| (s.id == main || s.function == main) && may_be_main(prj, i, s)) {
         return Err(tr_fmt!("{}: the function is in no representation that can hold the main function", tag));
     }
-    let is_main = |s: &SymbolInst| s.box_role.is_device() && !s.is_placement() && prj.symbol(&s.sym).is_some_and(|d| matches!(d.func, Func::Main { .. }));
     let rivals: Vec<(usize, u64, bool)> =
-        prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && is_main(s)).map(|(i, s)| (i, s.id, s.auxiliary)).collect();
+        prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && draws_main(prj, s)).map(|(i, s)| (i, s.id, s.auxiliary)).collect();
     let others: Vec<u64> = rivals.iter().map(|r| r.1).filter(|id| *id != main).collect();
-    if main_candidates(prj, &tag) == [main] {
+    if main_candidates(prj, &tag) == [main] && !rivals.contains(&(page, main, true)) {
         return Ok((main, others));
     }
     if !rivals.iter().any(|r| r.1 == main) {
@@ -175,7 +199,10 @@ pub fn replace_symbol(prj: &mut Project, id: u64, key: &str) -> Result<(), Strin
         return Err(tr_fmt!("{}: symbol {} has {} connection points, the symbol drawn has {}", s.tag, key, new.pins.len(), old.pins.len()));
     }
     if representation::symbol_type(prj, page, key) != representation::symbol_type(prj, page, &s.sym) {
-        representation::check_place(prj, prj.function_id(id).unwrap_or(id), page, key, id)?;
+        let ty = representation::check_place(prj, prj.function_id(id).unwrap_or(id), page, key, id)?;
+        if !s.is_placement() && !ty.main_allowed && main_candidates(prj, &s.tag) == [id] {
+            return Err(only_main(&s.tag));
+        }
     }
     released(prj, [page])?;
     ops::replace_symbol(prj, page, id, key)

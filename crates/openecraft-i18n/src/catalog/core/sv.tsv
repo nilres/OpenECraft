@@ -2845,6 +2845,7 @@ yellow	gul
 {}: the busbar {} of earth electrode {} does not exist	{}: skenan {} för jordtag {} finns inte
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: urtaget för {} sträcker sig över fogen mellan dörrbladen och görs för hand
+{}: the device has its main function at symbol {}; place that function instead	{}: apparatens huvudfunktion finns vid symbol {}; placera den funktionen i stället
 {}: the device {} of PV array {} does not exist	{}: enheten {} för solcellsfält {} finns inte
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: apparaterna på samlingsskensystemet {} tar {} A med sammanlagringsfaktorn {}, över dess märkström {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordningsskenan {} för solcellsfält {} finns inte

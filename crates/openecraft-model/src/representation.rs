@@ -76,7 +76,8 @@ pub fn symbol_type(prj: &Project, page: usize, sym: &str) -> &'static Representa
 /// Whether the project uses the representation type.
 pub fn is_active(prj: &Project, ty: &RepresentationType) -> bool {
     let (list, _) = crate::settings::resolve(prj, ACTIVE_TYPES);
-    list.trim().is_empty() || list.split(',').any(|k| k.trim() == ty.key)
+    let mut keys = list.split(',').map(str::trim).filter(|k| !k.is_empty()).peekable();
+    keys.peek().is_none() || keys.any(|k| k == ty.key)
 }
 
 /// Why the setting [`ACTIVE_TYPES`] cannot have the value `list`: a key that names no type.

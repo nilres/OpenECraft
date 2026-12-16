@@ -2748,6 +2748,7 @@ yellow	黄色
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}：{} 的开孔跨过了门扇之间的连接处，需手工加工
+{}: the device has its main function at symbol {}; place that function instead	{}：设备的主功能在符号 {} 上；请放置该功能
 {}: the device {} of PV array {} does not exist	{0}：光伏阵列 {2} 的设备 {1} 不存在
 {}: the earthing busbar {} of PV array {} does not exist	{0}：光伏阵列 {2} 的接地母线 {1} 不存在
 {}: the freestanding PV array {} stands on {}	{}：地面光伏阵列 {} 位于 {} 上

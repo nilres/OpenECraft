@@ -2324,6 +2324,12 @@ fn move_placement_refuses_what_place_function_refuses() {
     // A multi-line symbol is a placement on an overview page only, also where the function is drawn in single-line.
     let lone = step(&p, &step(&p, &prj, "place_function", json!({"id": 100, "page": "3", "symbol": "cb3", "x": 60, "y": 60}), true, &[3]), "remove_placement", json!({"id": 100}), true, &[1]);
     assert!(refused(&p, &lone, "move_placement", to(lone.pages[2].symbols[0].id, "5")).contains("further placement"));
+    // A second one of a type that stands once.
+    let twice = step(&p, &prj, "place_function", json!({"id": 100, "page": "3", "symbol": "sl_cb", "x": 60, "y": 60}), true, &[3]);
+    assert!(refused(&p, &twice, "move_placement", to(twice.pages[2].symbols[0].id, "5")).contains("already placed as single_line on page 2"));
+    // The main function drawn in single-line alone would be an overview without a main function.
+    let single = step(&p, &prj, "remove_placement", json!({"id": 100}), true, &[1, 2]);
+    assert!(refused(&p, &single, "move_placement", to(200, "3")).contains("place_function"));
     refused(&p, &prj, "move_placement", json!({"id": 200, "x": 6000, "y": 80}));
     active(&mut prj, "multi_line");
     assert!(refused(&p, &prj, "move_placement", to(200, "5")).contains("single_line is not active"));
@@ -2390,9 +2396,73 @@ fn replace_symbol_refuses_another_number_of_connection_points() {
     let prj = placements_project();
     assert!(refused(&p, &prj, "replace_symbol", json!({"id": 100, "symbol": "cb1"})).contains("connection points"));
     // A further placement stays one, also by update_symbol.
-    for name in ["replace_symbol", "update_symbol"] {
-        refused(&p, &prj, name, json!({"id": 200, "page": "2", "symbol": "cb1"}));
+    assert!(refused(&p, &prj, "replace_symbol", json!({"id": 200, "symbol": "cb1"})).contains("already placed as multi_line"));
+    assert!(refused(&p, &prj, "update_symbol", json!({"id": 200, "page": "2", "symbol": "cb1"})).contains("further placement"));
+}
+
+#[test]
+fn place_function_refuses_a_second_main_function_and_the_loss_of_the_only_one() {
+    use crate::builtin::step_testing::{attempt, refused};
+    let (p, _) = setup();
+    let at = |id: u64, page: &str, symbol: &str| json!({"id": id, "page": page, "symbol": symbol, "x": 60, "y": 60});
+    // A single-line symbol nobody linked to the breaker of its device.
+    let mut prj = placements_project();
+    prj.pages[1].symbols[0].function = 0;
+    assert!(refused(&p, &prj, "place_function", at(200, "5", "cb3")).contains("at symbol 100"));
+    assert!(refused(&p, &prj, "place_function", at(200, "3", "cb3")).contains("no function of this device"));
+    // Drawn in single-line alone: no contact takes it over.
+    prj.pages[0].symbols.retain(|s| s.id != 100);
+    assert!(refused(&p, &prj, "place_function", at(200, "5", "no")).contains("draws no main function"));
+    // A definition the new symbol cannot have is dropped.
+    let breaker = openecraft_core::functions::default_for_symbol(&prj, "cb3").key.clone();
+    prj.pages[1].symbols[0].function_def = breaker.clone();
+    for (symbol, kept) in [("cb3", breaker.as_str()), ("coil", "")] {
+        let (out, after, _) = attempt(&p, &prj, "place_function", at(200, "5", symbol));
+        assert_eq!(sym(&after, out.unwrap()["id"].as_u64().unwrap()).1.function_def, kept, "{symbol}");
     }
+    // The label of a P&ID symbol names its loop.
+    let def = symbols::builtin("pid_instrument").unwrap();
+    let mut instrument = SymbolInst { id: 600, sym: def.key.to_string(), label: "TIC 101".into(), pos: p_at(60.0), ..Default::default() };
+    instrument.set_tag("-B1");
+    prj.pages[4].symbols.push(instrument);
+    assert!(refused(&p, &prj, "place_function", at(600, "1", "coil")).contains("further placement"));
+}
+
+fn p_at(x: f32) -> openecraft_core::geom::P {
+    p(x, 60.0)
+}
+
+#[test]
+fn a_device_left_with_auxiliary_functions_gets_a_main_one() {
+    let (p, _) = setup();
+    let prj = step(&p, &placements_project(), "set_main_function", json!({"id": 401}), true, &[1]);
+    let auxiliary = |prj: &Project, id: u64| sym(prj, id).1.auxiliary;
+    assert!(auxiliary(&prj, 400));
+    // The main one deleted, given to another device or drawn as a contact.
+    let gone = step(&p, &prj, "delete_items", json!({"page": "1", "ids": [401]}), true, &[1]);
+    let retagged = step(&p, &prj, "update_symbol", json!({"page": "1", "id": 401, "tag": "-K2"}), true, &[1]);
+    let contact = step(&p, &prj, "replace_symbol", json!({"id": 401, "symbol": "no"}), true, &[1]);
+    for after in [&gone, &retagged, &contact] {
+        assert!(!auxiliary(after, 400));
+    }
+    // The auxiliary one given to another device.
+    let own = step(&p, &prj, "update_symbol", json!({"page": "1", "id": 400, "tag": "-K2"}), true, &[1]);
+    assert!(!auxiliary(&own, 400) && !auxiliary(&own, 401));
+    // Moving the contact changes no role.
+    assert!(auxiliary(&step(&p, &prj, "move_placement", json!({"id": 402, "x": 60, "y": 60}), true, &[1]), 400));
+}
+
+#[test]
+fn a_copied_auxiliary_function_is_the_main_one_of_its_copy() {
+    use openecraft_core::ops;
+    let (plugins, _) = setup();
+    let mut prj = step(&plugins, &placements_project(), "set_main_function", json!({"id": 401}), true, &[1]);
+    prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "R1".into(), count: 1, total: false });
+    let clip = ops::copy_with_data(&prj, 0, &[400].into());
+    let pasted = ops::paste_mapped(&mut prj, 4, &clip, p(60.0, 60.0));
+    let copy = sym(&prj, *pasted.items.first().unwrap()).1;
+    assert!(copy.tag != "-K1" && !copy.auxiliary);
+    assert_eq!(prj.devices.get(&copy.tag).map(|d| d.parts.len()), Some(1));
 }
 
 #[test]

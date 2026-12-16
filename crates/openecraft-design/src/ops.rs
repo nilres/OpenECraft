@@ -521,11 +521,21 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
     s.pins.extend(new.pins.iter().skip(s.pins.len()).map(|pin| pin.label.to_string()));
     s.pin_placements.truncate(new.pins.len());
     s.pin_ends.retain(|pin, _| *pin < new.pins.len());
-    s.plc_bindings.retain(|index, _| *index < new.plc_channels.len());
-    if new.func != Func::Terminal {
-        s.level = None;
+    drop_misfits(prj, page, id);
+    Ok(())
+}
+
+/// Drops what the symbol `id` of page `page` cannot hold of the data of the function it took: PLC channels it lacks, the
+/// level of a terminal and a known function definition of another kind.
+pub(crate) fn drop_misfits(prj: &mut Project, page: usize, id: u64) {
+    let Some(new) = prj.pages[page].symbols.iter().find(|s| s.id == id).and_then(|s| prj.symbol(&s.sym)) else { return };
+    let (channels, terminal) = (new.plc_channels.len(), new.func == Func::Terminal);
+    if let Some(s) = prj.pages[page].symbols.iter_mut().find(|s| s.id == id) {
+        s.plc_bindings.retain(|index, _| *index < channels);
+        if !terminal {
+            s.level = None;
+        }
     }
-    // A known function definition the new symbol cannot take is dropped.
     let misfit = prj.pages[page].symbols.iter().find(|s| s.id == id).is_some_and(|s| {
         crate::functions::get(prj, &s.function_def).is_some() && !crate::functions::fitting(prj, s).iter().any(|d| d.key == s.function_def)
     });
@@ -534,7 +544,6 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
             s.function_def.clear();
         }
     }
-    Ok(())
 }
 
 /// Moves the wire ends and junctions at the first point of each of `moves` to its second.
@@ -813,6 +822,21 @@ pub fn paste_offset(clip: &Clip, at: P) -> P {
     (at - clip.anchor.unwrap_or_else(|| clip.bounds().min)).snap(GRID)
 }
 
+/// `clip` with a main function for each device it has only auxiliary ones of: the copy is a device of its own, its first
+/// one the main function.
+fn with_main_functions<'a>(prj: &Project, clip: &'a Clip) -> std::borrow::Cow<'a, Clip> {
+    let draws_main = |s: &&SymbolInst| !s.is_placement() && s.box_role.is_device() && clip.symbol(prj, &s.sym).is_some_and(|d| matches!(d.func, Func::Main { .. }));
+    let auxiliary: Vec<&SymbolInst> = clip.symbols.iter().filter(|s| s.auxiliary).filter(draws_main).collect();
+    if auxiliary.is_empty() {
+        return std::borrow::Cow::Borrowed(clip);
+    }
+    let mut mains: BTreeSet<&str> = clip.symbols.iter().filter(|s| !s.auxiliary).filter(draws_main).map(|s| s.tag.as_str()).collect();
+    let first: BTreeSet<u64> = auxiliary.into_iter().filter(|s| mains.insert(&s.tag)).map(|s| s.id).collect();
+    let mut clip = clip.clone();
+    clip.symbols.iter_mut().filter(|s| first.contains(&s.id)).for_each(|s| s.auxiliary = false);
+    std::borrow::Cow::Owned(clip)
+}
+
 fn paste_devices(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:&crate::structure::Dt,rename:&HashMap<String,String>) {
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
     for (tag,device) in &clip.devices {
@@ -1080,6 +1104,7 @@ pub struct Pasted {
 
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
+    let clip = &*with_main_functions(prj, clip);
     let source = clip.structure();
     let target = crate::structure::Dt::of_page(&prj.pages[page_i]);
     let b = clip.bounds();

@@ -146,6 +146,9 @@ pub fn value_text(v: serde_json::Value) -> String {
 pub fn set_in(values: &mut Values, key: &str, value: &str) -> Result<&'static str, String> {
     let d = def(key).ok_or_else(|| tr_fmt!("Unknown setting: {}", key))?;
     let v = d.check(value)?;
+    if d.key == crate::representation::ACTIVE_TYPES {
+        crate::representation::check_active(&v)?;
+    }
     if v.is_empty() {
         values.remove(&d.key);
     } else {

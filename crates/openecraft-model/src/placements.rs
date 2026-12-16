@@ -230,14 +230,24 @@ pub fn may_be_main(prj: &Project, page: usize, s: &SymbolInst) -> bool {
     representation::symbol_type(prj, page, &s.sym).main_allowed
 }
 
+/// Whether `s` is drawn with the symbol of a main function, be it the main one of its device or not.
+pub fn draws_main(prj: &Project, s: &SymbolInst) -> bool {
+    !s.is_placement() && s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(d.func, Func::Main { .. }))
+}
+
 /// The functions of the device `tag` that carry or could carry its main role, in page order: the symbols of
-/// a main function on schematic pages, without one the functions drawn in single-line and the like.
+/// a main function on schematic pages, without one the auxiliary ones among them, then the functions drawn in
+/// single-line and the like.
 pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
     let mine = || prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
     let func = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| s.func(&d));
     let mains: Vec<u64> = mine().filter(|(_, s)| matches!(func(s), Some(Func::Main { .. }))).map(|(_, s)| s.id).collect();
     if !mains.is_empty() {
         return mains;
+    }
+    let auxiliary: Vec<u64> = mine().filter(|(_, s)| s.auxiliary && draws_main(prj, s)).map(|(_, s)| s.id).collect();
+    if !auxiliary.is_empty() {
+        return auxiliary;
     }
     mine().filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
 }
@@ -253,7 +263,7 @@ pub fn heir(prj: &Project, function: u64, tag: &str) -> Option<u64> {
 /// rows and the keys of other systems go with the function.
 pub fn exchange(prj: &mut Project, from: u64, to: u64) {
     let before = prj.clone();
-    Follow { tags: Vec::new(), heirs: BTreeMap::from([(from, to)]) }.apply(prj, &before);
+    Follow { heirs: BTreeMap::from([(from, to)]), ..Follow::default() }.apply(prj, &before);
     prj.property_rows.remove_where(|o| o == from);
     if let Some(s) = symbol_mut(prj, from) {
         take_data(s, &SymbolInst::default());
@@ -291,7 +301,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         return Err(no_placement(&s.tag));
     }
     // A function can be left in single-line alone, where its multi-line symbol was removed.
-    let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && prj.symbol(&f.sym).map(|d| d.func).is_some_and(|func| func.has_tag() && (func != Func::Overview || may_be_main(prj, target_page, f)));
+    let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && prj.symbol(&f.sym).map(|d| d.func).is_some_and(|func| func.has_tag() && (func != Func::Overview || main_candidates(prj, &f.tag).contains(&f.id)));
     if !is_function || f.tag != s.tag {
         return Err(tr_fmt!("{}: symbol {} is no function of this device", s.tag, function));
     }
@@ -343,14 +353,44 @@ pub struct Follow {
     tags: Vec<(u64, String)>,
     /// Functions that are gone, each with the placement that takes its data over.
     heirs: BTreeMap<u64, u64>,
+    /// Auxiliary functions that are the main function again: their device has no other one.
+    mains: BTreeSet<u64>,
+}
+
+/// The auxiliary functions that become the main one of their device in the step from `before`: the first of each device
+/// that lost its main function or is new (a copy, another tag). A released page stays as it is.
+fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
+    let auxiliary = || prj.pages.iter().filter(|p| p.kind == PageKind::Schematic && !p.locked).flat_map(|p| &p.symbols).filter(|s| s.auxiliary && draws_main(prj, s));
+    let mut tags: BTreeSet<&str> = auxiliary().map(|s| s.tag.as_str()).collect();
+    if tags.is_empty() {
+        return BTreeSet::new();
+    }
+    // A main function parked in an inactive option comes back.
+    let is_main = |prj: &Project, s: &SymbolInst| !s.auxiliary && draws_main(prj, s);
+    for s in every(prj).filter(|s| is_main(prj, s)) {
+        tags.remove(s.tag.as_str());
+    }
+    let mut out = BTreeSet::new();
+    for s in auxiliary() {
+        if !tags.remove(s.tag.as_str()) {
+            continue;
+        }
+        // What had none before is left as it is.
+        let was = every(before).any(|o| o.id == s.id && o.tag == s.tag && o.auxiliary && draws_main(before, o));
+        if !was || every(before).any(|o| o.tag == s.tag && is_main(before, o)) {
+            out.insert(s.id);
+        }
+    }
+    out
 }
 
 /// What the further placements have to follow between `before` and `prj`: the new device tag of
 /// their function, and a function that was deleted, which lives on in one of its placements
 /// ([`heir`]). Functions and placements parked in an inactive option take part: a parked function
-/// is not gone, and a parked placement takes over where none is on a page.
+/// is not gone, and a parked placement takes over where none is on a page. A device left with auxiliary
+/// functions alone gets the first of them as its main function.
 pub fn changes(prj: &Project, before: &Project) -> Follow {
-    let mut out = Follow::default();
+    let mut out = Follow { mains: promoted(prj, before), ..Follow::default() };
     let now = functions(prj);
     // The placements whose function is gone or has another tag, usually none.
     let off: Vec<&SymbolInst> = every(prj).filter(|s| s.is_placement() && now.get(&s.function).is_none_or(|f| f.tag != s.tag && !f.is_placement())).collect();
@@ -372,12 +412,18 @@ pub fn changes(prj: &Project, before: &Project) -> Follow {
 
 impl Follow {
     pub fn is_empty(&self) -> bool {
-        self.tags.is_empty() && self.heirs.is_empty()
+        self.tags.is_empty() && self.heirs.is_empty() && self.mains.is_empty()
     }
 
     /// Makes the changes; the data of the functions that are gone comes from `before`.
     pub fn apply(&self, prj: &mut Project, before: &Project) {
         if self.is_empty() {
+            return;
+        }
+        for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| self.mains.contains(&s.id)) {
+            s.auxiliary = false;
+        }
+        if self.tags.is_empty() && self.heirs.is_empty() {
             return;
         }
         let tags: HashMap<u64, &String> = self.tags.iter().map(|(id, tag)| (*id, tag)).collect();

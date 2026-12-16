@@ -2845,6 +2845,7 @@ yellow	жовтий
 {}: the busbar {} of earth electrode {} does not exist	{}: шини {} заземлювача {} не існує
 {}: the class {} has the letter code {} in {}	{}: клас {} має літерний код {} у {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: виріз для {} виходить за стик між стулками дверей і виконується вручну
+{}: the device has its main function at symbol {}; place that function instead	{}: головна функція пристрою знаходиться біля символу {}; розмістіть натомість її
 {}: the device {} of PV array {} does not exist	{}: пристрій {} фотоелектричного поля {} не існує
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: пристрої на системі збірних шин {} споживають {} A з коефіцієнтом одночасності {}, вище її номінального струму {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: шини заземлення {} фотоелектричного поля {} не існує

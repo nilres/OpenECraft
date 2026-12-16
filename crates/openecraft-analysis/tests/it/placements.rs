@@ -1,6 +1,6 @@
 //! Further placements of a function (roadmap 2.19 PR 2): one function, drawn twice.
 
-use openecraft_analysis::{builtin_analysis, page_svg};
+use openecraft_analysis::{builtin_analysis, checked_analysis, page_svg};
 use openecraft_core::geom::p;
 use openecraft_core::index::query::IndexDb;
 use openecraft_core::index::Index;
@@ -114,7 +114,7 @@ fn lists_name_a_function_once() {
     // A second drawing adds no finding the function alone does not have.
     let mut alone = prj.clone();
     alone.pages[1].symbols.clear();
-    let issues = |prj: &Project| builtin_analysis(prj).issues.iter().map(|i| i.message()).collect::<Vec<_>>();
+    let issues = |prj: &Project| checked_analysis(prj).issues.iter().map(|i| i.message()).collect::<Vec<_>>();
     assert_eq!(issues(&prj), issues(&alone));
 }
 
@@ -479,7 +479,7 @@ fn two_coils() -> Project {
 #[test]
 fn a_device_with_a_chosen_main_function_has_no_finding_of_two() {
     let mut prj = two_coils();
-    let twice = |prj: &Project| builtin_analysis(prj).issues.iter().filter(|i| i.message().contains("-K1") && i.message().contains("main function placed")).count();
+    let twice = |prj: &Project| checked_analysis(prj).issues.iter().filter(|i| i.message().contains("-K1") && i.message().contains("main function placed")).count();
     assert_eq!(twice(&prj), 1);
     assert_eq!(openecraft_core::placement_ops::set_main(&mut prj, 401), Ok((401, vec![400])));
     assert_eq!(twice(&prj), 0);
@@ -520,10 +520,16 @@ fn an_auxiliary_coil_is_no_contact_in_the_contact_image() {
 #[test]
 fn placements_of_inactive_types_are_reported() {
     let mut prj = project("sl_cb", PageKind::Schematic);
-    let found = |prj: &Project| builtin_analysis(prj).issues.iter().filter(|i| i.message().contains("representation type")).map(|i| i.target).collect::<Vec<_>>();
+    let found = |prj: &Project| checked_analysis(prj).issues.iter().filter(|i| i.message().contains("representation type")).map(|i| i.target).collect::<Vec<_>>();
     assert_eq!(found(&prj), []);
     properties::set(&mut prj, &Object::Project, openecraft_core::representation::ACTIVE_TYPES, "multi_line").unwrap();
     assert_eq!(found(&prj), [Some((1, PLACEMENT))]);
+    // A cable symbol is no device.
+    properties::set(&mut prj, &Object::Project, openecraft_core::representation::ACTIVE_TYPES, "single_line").unwrap();
+    let s = &mut prj.pages[0].symbols[0];
+    s.set_tag("-W1");
+    s.values.insert("function.cable".into(), "-W1".into());
+    assert_eq!(found(&prj), []);
 }
 
 #[test]
@@ -537,4 +543,10 @@ fn a_symbol_moved_to_another_page_goes_back_whole_in_a_shared_project() {
         let targets = with_tied(&base, &mine, &[held]);
         assert_eq!(merge(&base, &mine, &Owned::all_but(&mine, &targets)).pages, base.pages, "{held:?}");
     }
+    // An id that an old file repeats ties no pages.
+    let again = SymbolInst { pos: p(80.0, 80.0), ..base.pages[0].symbols[0].clone() };
+    base.pages[1].symbols.push(again);
+    let mut mine = base.clone();
+    mine.pages[1].symbols.clear();
+    assert_eq!(with_tied(&base, &mine, &[Target::Page(1)]), [Target::Page(1)]);
 }

@@ -92,7 +92,7 @@ pub fn builtin() -> Vec<Check> {
                 openecraft_core::names::problems(&Project { names: ids.clone(), cables, harnesses, structures: openecraft_core::model::structure::Structures { segments: segments.clone(), ..Default::default() }, ..Project::default() })
             },
         ),
-        reading("representation_types", tr_const!("Representation types"), &[Area::Pages, Area::Rest], |prj, _| check_representation_types(prj)),
+        Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)),
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
@@ -111,20 +111,24 @@ pub fn builtin() -> Vec<Check> {
 }
 
 /// Symbols of devices drawn in a representation type the project does not use
-/// ([`openecraft_core::representation::ACTIVE_TYPES`]).
-fn check_representation_types(prj: &Project) -> Vec<Issue> {
+/// ([`openecraft_core::representation::ACTIVE_TYPES`], which may come from the settings of this computer): page, id, tag and type.
+fn of_inactive_types(prj: &Project) -> Vec<(usize, u64, String, &'static str)> {
     use openecraft_core::representation::{is_active, symbol_type, TYPES};
     if TYPES.iter().all(|ty| is_active(prj, ty)) {
         return Vec::new();
     }
     let mut v = Vec::new();
-    for (pi, s) in prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().map(move |s| (pi, s))).filter(|(_, s)| !s.tag.is_empty()) {
+    for (pi, s) in prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().map(move |s| (pi, s))).filter(|(_, s)| !s.tag.is_empty() && !s.is_cable_symbol()) {
         let ty = symbol_type(prj, pi, &s.sym);
-        if ty.has_function && !is_active(prj, ty) {
-            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, s.id)), "{}: the representation type {} is not active in this project", s.tag, ty.key));
+        if ty.has_function && !is_active(prj, ty) && prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()) {
+            v.push((pi, s.id, s.tag.clone(), ty.key));
         }
     }
     v
+}
+
+fn check_representation_types(found: &[(usize, u64, String, &'static str)]) -> Vec<Issue> {
+    found.iter().map(|(page, id, tag, ty)| openecraft_core::issue!(Severity::Warning, Some((*page, *id)), "{}: the representation type {} is not active in this project", tag, ty)).collect()
 }
 
 /// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross

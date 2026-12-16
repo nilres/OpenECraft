@@ -25,22 +25,27 @@ fn an_empty_setting_activates_every_type_and_an_unknown_key_is_refused() {
     let active: Vec<&str> = TYPES.iter().filter(|ty| is_active(&prj, ty)).map(|ty| ty.key).collect();
     assert_eq!(active, ["multi_line", "overview"]);
     assert!(set(&mut prj, "multi_line, nothing").unwrap_err().contains("nothing"));
-    assert!(set(&mut prj, "").is_ok() && TYPES.iter().all(|ty| is_active(&prj, ty)));
+    for none in ["", " , "] {
+        assert!(set(&mut prj, none).is_ok() && TYPES.iter().all(|ty| is_active(&prj, ty)));
+    }
+    // The levels of this computer too.
+    let mut values = Default::default();
+    assert!(crate::settings::set_in(&mut values, ACTIVE_TYPES, "multiline").unwrap_err().contains("multiline"));
+    assert!(crate::settings::set_in(&mut values, ACTIVE_TYPES, "multi_line").is_ok());
 }
 
 #[test]
 fn an_overview_symbol_on_a_schematic_page_is_an_overview() {
-    let prj = project();
-    let overview = crate::symbols::library().iter().find(|d| {
-        let func = d.func;
-        func == Func::Overview && !matches!(d.category, Category::SingleLine | Category::Process)
-    });
+    let mut prj = project();
+    // No built-in symbol is one; imported ones are.
+    let mut own = crate::symlib::from_def(&crate::symbols::builtin("sl_cb").unwrap(), &[]);
+    let key = own.key.clone();
+    own.single_line = false;
+    prj.symbols.push(own);
     for (page, sym, key) in [(0, "cb3", "multi_line"), (0, "sl_cb", "single_line"), (2, "cb3", "overview"), (3, "cb3", "graphics")] {
         assert_eq!(symbol_type(&prj, page, sym).key, key, "{sym} on page {page}");
     }
-    if let Some(d) = overview {
-        assert_eq!(symbol_type(&prj, 0, &d.key).key, "overview");
-    }
+    assert_eq!(symbol_type(&prj, 0, &key).key, "overview");
 }
 
 #[test]
