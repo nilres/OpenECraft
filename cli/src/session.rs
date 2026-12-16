@@ -640,7 +640,9 @@ impl Session {
     /// project that is not in a folder.
     pub fn library_history(&self) -> Option<openecraft_core::store::history::LibraryHistory> {
         let manifest = self.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file())?;
-        Some(openecraft_core::store::history::library(&openecraft_core::fsys::Native, manifest.parent()?))
+        let mut history = openecraft_core::store::history::library(&openecraft_core::fsys::Native, manifest.parent()?);
+        history.unsaved = self.unsaved() || self.writer.pending() > 0;
+        Some(history)
     }
 
     /// What the check of the history of the open project folder finds

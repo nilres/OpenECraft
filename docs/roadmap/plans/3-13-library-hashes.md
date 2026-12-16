@@ -364,8 +364,8 @@ only writes them; revisions linked both ways (a revert on two working copies) ar
 gives `notes` (what `LibraryHistory::check` reports) and `skipped_lines`; there is no folder check in the shared
 `check` tool, which knows no folder: the command line's `check` of a project folder adds the notes as its warning,
 and the pane shows them above the list (the writer's notes of a lock taken over and lines given up are already
-shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved and by
-*Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
+shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved (a job
+beside the window, every two seconds at most) and by *Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
 `Listing`, without UI code and unit tested), in a ribbon group *Library* of the *Master data* tab; dates are shown
 in UTC; it does not group revisions by session and day yet (question 7). The author is the identity
 the user set for creators and editors (`project.identity`, F27B.9, *Settings › General*; one setting for the name,

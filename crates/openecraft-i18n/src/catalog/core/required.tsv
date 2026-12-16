@@ -3119,6 +3119,7 @@ yellow	gelb	jaune	amarillo
 {} exists already: nothing was written over	{} existiert bereits: nichts wurde überschrieben	{} existe déjà : rien n'a été écrasé	{} ya existe: no se sobrescribió nada
 {} expected at the end of the program	Am Ende des Programms wird {} erwartet	{} est attendu à la fin du programme	Se espera {} al final del programa
 {} expected instead of {}	{} wird statt {} erwartet	{} est attendu à la place de {}	Se espera {} en lugar de {}
+{} files or folders of the history of the project folder could not be read	{} Dateien oder Ordner des Verlaufs des Projektordners konnten nicht gelesen werden	{} fichiers ou dossiers de l'historique du dossier de projet n'ont pas pu être lus	{} archivos o carpetas del historial de la carpeta de proyecto no se pudieron leer
 {} files were changed by another program and kept as they are	{} Dateien wurden von einem anderen Programm geändert und bleiben unverändert	{} fichiers ont été modifiés par un autre programme et restent tels quels	{} archivos fueron modificados por otro programa y se conservan como están
 {} fits none of the parts of {}	{} passt zu keinem Artikel von {}	{} ne convient à aucun article de {}	{} no es compatible con ningún artículo de {}
 {} for {} s	{} für {} s	{} pendant {} s	{} durante {} s

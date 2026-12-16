@@ -582,6 +582,8 @@ struct PagesFail {
     inner: Arc<MemoryFs>,
     fail: std::sync::atomic::AtomicBool,
     at_once: bool,
+    /// Reads of the files whose path ends so are refused too (empty: none).
+    unreadable: &'static str,
 }
 
 impl PagesFail {
@@ -592,6 +594,9 @@ impl PagesFail {
 
 impl FileSystem for PagesFail {
     fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        if !self.unreadable.is_empty() && path.to_string_lossy().ends_with(self.unreadable) {
+            return Err(ErrorKind::PermissionDenied.into());
+        }
         self.inner.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
@@ -639,7 +644,7 @@ impl FileSystem for PagesFail {
 fn a_commit_that_stops_in_its_step_keeps_its_line_and_one_that_did_not_begin_has_none() {
     for at_once in [true, false] {
         let memory = MemoryFs::shared();
-        let failing = Arc::new(PagesFail { inner: memory.clone(), fail: false.into(), at_once });
+        let failing = Arc::new(PagesFail { inner: memory.clone(), fail: false.into(), at_once, unreadable: "" });
         let fs: Fs = failing.clone();
         let manifest = PathBuf::from(format!("/mem/failing-{at_once}/plant/Plant.oecproj"));
         let dir = manifest.parent().unwrap();
@@ -1040,4 +1045,69 @@ fn partial_copies_of_a_line_and_the_line_itself_add_up() {
     }
     let h = library(&*fs, &dir);
     assert_eq!((hashes(h.revisions("symbol", "X")), hashes(h.revisions("symbol", "Y"))), (vec!["x1"], vec!["y1"]), "Y keeps the revision of the full line, X has it once");
+}
+
+#[test]
+fn a_segment_that_cannot_be_read_is_named() {
+    let memory = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/unread/plant");
+    let fs: Fs = memory.clone();
+    put_segment(&fs, &dir, "a.jsonl", &[hand_line("aaaa0000", 1, "2026-12-07T12:00:00Z", "ann", "id1", "a", &["x"])]);
+    put_segment(&fs, &dir, "b.jsonl", &[hand_line("bbbb0000", 1, "2026-12-07T13:00:00Z", "bob", "id1", "b", &["a"])]);
+    let locked = PagesFail { inner: memory, fail: false.into(), at_once: false, unreadable: "b.jsonl" };
+    let h = library(&locked, &dir);
+    assert_eq!((h.unread, h.damaged, hashes(h.revisions("symbol", "id1"))), (1, 0, vec!["a"]));
+    assert_eq!(h.check(&[]).len(), 1);
+    assert_eq!(history_json(Some(&h), &[], None).unwrap()["unread_files"], 1);
+    // A folder that never had a history is no error.
+    assert_eq!(library(&*fs, Path::new("/mem/unread/none")), LibraryHistory::default());
+}
+
+#[test]
+fn an_item_is_not_called_changed_outside_the_history_while_changes_are_unsaved() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/unsaved/plant");
+    put_segment(&fs, &dir, "a.jsonl", &[hand_line("aaaa0000", 1, "2026-12-07T12:00:00Z", "ann", "id1", "a", &["x"])]);
+    let edited = item("id1", "edited");
+    let mut h = library(&*fs, &dir);
+    assert!(h.of(&edited).outside);
+    h.unsaved = true;
+    assert!(!h.of(&edited).outside && h.check(std::slice::from_ref(&edited)).is_empty());
+    assert!(h.of(&item("id1", "a")).changed.is_some(), "a saved item keeps its date");
+}
+
+#[test]
+fn revisions_linked_both_ways_keep_the_numbers_of_their_working_copy() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/cycle/plant");
+    // Both copies go from a to b and back; the clock of bbbb was set back between its two lines.
+    put_segment(&fs, &dir, "a.jsonl", &[hand_line("aaaa0000", 1, "2026-12-01T00:00:00Z", "ann", "id1", "a", &["0"]), hand_line("aaaa0000", 2, "2026-12-05T00:00:00Z", "ann", "id1", "a", &["b"])]);
+    put_segment(&fs, &dir, "b.jsonl", &[hand_line("bbbb0000", 1, "2026-12-09T00:00:00Z", "bob", "id1", "b", &["a"]), hand_line("bbbb0000", 2, "2026-12-02T00:00:00Z", "bob", "id1", "b", &["a"])]);
+    let h = library(&*fs, &dir);
+    let order: Vec<(&str, u64)> = h.revisions("symbol", "id1").iter().map(|r| (&r.copy[..1], r.seq)).collect();
+    assert_eq!(order, [("a", 1), ("a", 2), ("b", 1), ("b", 2)]);
+}
+
+#[test]
+fn a_long_history_of_one_item_is_ordered_in_no_time() {
+    // Two working copies that take turns, the clock of one a year behind.
+    let revisions: Vec<Revision> = (0..6_000_u64)
+        .map(|n| Revision {
+            copy: if n % 2 == 0 { "aaaa0000" } else { "bbbb0000" }.into(),
+            seq: n,
+            time: String::new(),
+            at: Some(n as i64 - if n % 2 == 0 { 0 } else { 1_000_000 }),
+            author: String::new(),
+            front_end: String::new(),
+            command: String::new(),
+            key: String::new(),
+            hash: Some(format!("h{}", n + 1)),
+            prev: vec![format!("h{n}")],
+        })
+        .collect();
+    let mut mixed = revisions.clone();
+    mixed.reverse();
+    let start = std::time::Instant::now();
+    assert!(order(mixed) == revisions);
+    assert!(start.elapsed().as_secs() < 10, "{:?}", start.elapsed());
 }
