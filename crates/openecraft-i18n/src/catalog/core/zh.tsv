@@ -1216,6 +1216,7 @@ No subproject {}	子项目 {} 不存在
 No such page or level	没有这样的页或楼层
 No such reference drawing on the page	页上没有这样的参考图纸
 No surge protective device at the supply (IEC 60364-4-44)	电源进线处没有浪涌保护器 (IEC 60364-4-44)
+No symbol {} in the project	项目中没有符号 {}
 No template of the user is named {}	没有名为 {} 的用户模板
 No terminal {}	没有端子 {}
 No window {}	没有窗 {}
@@ -1380,6 +1381,7 @@ Page numbers used more than once	重复使用的页码
 Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
 Page structure (=A1+CAB1)	页结构 (=A1+CAB1)
+Page types	页类型
 Page {} has no single-line symbols	页 {} 没有单线符号
 Page {} is locked	页 {} 已锁定
 Page {} is out in subproject {}: insert or discard the subproject first	页 {} 已提取到子项目 {}：请先插回或放弃该子项目
@@ -2554,6 +2556,7 @@ yellow	黄色
 {} is not a variable for whole numbers	{} 不是整数变量
 {} is not an approver of this project	{} 不是此项目的审批人
 {} is not connected to the mains: place it without a protective device	{} 不接入电网：请在不指定保护设备的情况下放置
+{} is not in the library {} of {}	{0} 不在 {2} 的库 {1} 中
 {} is not on the same level as {}	{} 与 {} 不在同一层级
 {} is not placed in the plant layout	{} 未放置在工厂布局中
 {} is on page {}, which is released: renaming it would change the page	{} 位于已发布页 {} 上：重命名会更改该页
