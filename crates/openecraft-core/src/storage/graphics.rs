@@ -82,14 +82,24 @@ impl<'a> From<PageGraphics<'a>> for Graphics<'a> {
 }
 
 /// Gives `pg` the graphics of its graphics file `content` (the open cache: a page section
-/// holds the engineering only).
+/// holds the engineering only). A field that is none of the graphics is an error: reading the
+/// files joins it with the page ([`join_into`]), which keeps one it does not know.
 pub(crate) fn read_into(pg: &mut Page, content: &[u8]) -> Result<(), String> {
-    let Graphics { document, shapes, dimensions, images, ref_drawings } = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    *pg.graphics_mut().document_mut() = document.map(Cow::into_owned);
-    *pg.graphics_mut().shapes_mut() = shapes.into_owned();
-    *pg.graphics_mut().dimensions_mut() = dimensions.into_owned();
-    *pg.graphics_mut().images_mut() = images.into_owned();
-    *pg.graphics_mut().ref_drawings_mut() = ref_drawings.into_owned();
+    #[derive(Default, Deserialize)]
+    #[serde(default, deny_unknown_fields)]
+    struct Drawn {
+        document: Option<Document>,
+        shapes: Vec<Shape>,
+        dimensions: Vec<Dimension>,
+        images: Vec<ImageItem>,
+        ref_drawings: Vec<RefDrawing>,
+    }
+    let Drawn { document, shapes, dimensions, images, ref_drawings } = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    *pg.graphics_mut().document_mut() = document;
+    *pg.graphics_mut().shapes_mut() = shapes;
+    *pg.graphics_mut().dimensions_mut() = dimensions;
+    *pg.graphics_mut().images_mut() = images;
+    *pg.graphics_mut().ref_drawings_mut() = ref_drawings;
     Ok(())
 }
 
@@ -117,6 +127,13 @@ pub(crate) fn summary(content: &[u8]) -> Result<Summary, String> {
     let layers = [&shapes, &dimensions, &images].map(|items| layers_of(items.iter().map(|item| &item.layer)));
     let ids = [shapes, dimensions, images, ref_drawings].into_iter().flatten().map(|item| item.id).collect();
     Ok(Summary { ids, counts, document: document.is_some(), layers, unread: false })
+}
+
+/// Whether the graphics file `content` holds a field that is none of the graphics, one of a later
+/// version or of another program: it is joined with its page, which keeps the field
+/// ([`join_into`]), instead of staying on disk. A damaged file holds none.
+pub(crate) fn unknown_fields(content: &[u8]) -> bool {
+    serde_json::from_slice::<Fields>(content).is_ok_and(|fields| fields.keys().any(|key| !PageGraphics::FIELDS.contains(&key.as_str())))
 }
 
 /// The id of the page of the page file `content` when the file holds its engineering only:

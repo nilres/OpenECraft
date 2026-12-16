@@ -185,13 +185,13 @@ impl GraphicsSource for FolderGraphics {
 
 /// The page files whose graphics file can stay on disk: the page file holds the engineering
 /// only (`storage::graphics::engineering_only`), so its fields come from the graphics file
-/// alone. Takes those graphics files out of `files` (by page: path and content).
+/// alone, which holds no others (`storage::graphics::unknown_fields`). Takes those graphics files out of `files` (by page: path and content).
 pub(super) fn take_apart(files: &mut Files) -> BTreeMap<u64, Vec<u8>> {
     let candidates: Vec<(String, String)> = files.keys().filter_map(|name| Some((name.clone(), graphics::page_file(name)?))).collect();
     let mut apart = BTreeMap::new();
     for (name, page) in candidates {
         let Some(id) = files.get(&page).and_then(|content| graphics::engineering_only(content)) else { continue };
-        if graphics::path(id) == name {
+        if graphics::path(id) == name && !files.get(&name).is_some_and(|content| graphics::unknown_fields(content)) {
             if let Some(content) = files.remove(&name) {
                 apart.insert(id, content);
             }
