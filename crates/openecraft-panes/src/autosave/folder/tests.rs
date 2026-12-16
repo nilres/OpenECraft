@@ -205,12 +205,18 @@ fn a_page_closed_during_the_first_save_leaves_a_folder_that_takes_the_next_one()
 }
 
 #[test]
-fn the_folder_keeps_no_backup_of_the_project_of_before() {
+fn the_folder_keeps_no_backup_or_open_cache_of_the_project_of_before() {
+    use openecraft_core::store::{cache, integrity, layout};
     let disk = Arc::new(MemoryFs::new());
-    let mut folder = opened(Disk::new(&disk));
-    folder.save(&named("confidential")).unwrap();
-    folder.save(&named("other")).unwrap();
-    assert!(!disk.is_file(&Path::new(DIR).join(openecraft_core::store::integrity::BACKUP)), "{:?}", disk.files());
+    // As in a released page: a build ID and the kept record of the computer.
+    layout::with_open_cache(cache::Context::new(b"the user's secret", "test build"), || {
+        opened(Disk::new(&disk)).save(&named("confidential")).unwrap();
+        let mut folder = opened(Disk::new(&disk));
+        assert_eq!(folder.project().unwrap().unwrap().info.name, "confidential");
+        folder.save(&named("other")).unwrap();
+    });
+    let dir = Path::new(DIR);
+    assert!(!disk.is_file(&dir.join(integrity::BACKUP)) && !disk.is_dir(&dir.join(cache::DIR)), "{:?}", disk.files());
 }
 
 static SLOW_CLOCK: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1_000_000);

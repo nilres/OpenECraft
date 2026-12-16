@@ -362,6 +362,14 @@ function check(what, ok, detail) { console.log(`${ok ? "ok  " : "FAIL"} ${what}$
         datesWrites = true;
         const fourth = await load(tabE, I + 1n, "/y", 1n);
         check("worker's times: the clock set back dates a write after the times read", fourth.get("/y/a").time > third.get("/y/a").time, show([third.get("/y/a"), fourth.get("/y/a")]));
+        // The worker of the first tab, which read the record before that write, dates its own
+        // after it.
+        datesWrites = false;
+        tabD.send({ batch: batch(I, 10, [[1, "/y/a", "DDE"]]) });
+        await idle();
+        datesWrites = true;
+        const between = await load(tabE, I + 1n, "/y", 1n);
+        check("worker's times: a write after another worker's is dated after it", text(between.get("/y/a").content) === "DDE" && between.get("/y/a").time > fourth.get("/y/a").time, show([fourth.get("/y/a"), between.get("/y/a")]));
         clock += 1000000;
         // A line cut short (the page killed while it was recorded) does not swallow the next one.
         const times = root.children.get(".openecraft-times");
@@ -371,7 +379,7 @@ function check(what, ok, detail) { console.log(`${ok ? "ok  " : "FAIL"} ${what}$
         await idle();
         datesWrites = true;
         const fifth = await load(startWorker(), I + 3n, "/y", 0n);
-        check("worker's times: a line cut short before does not cost the next", fifth.get("/y/a").time > fourth.get("/y/a").time, show([fourth.get("/y/a"), fifth.get("/y/a")]));
+        check("worker's times: a line cut short before does not cost the next", fifth.get("/y/a").time > between.get("/y/a").time, show([between.get("/y/a"), fifth.get("/y/a")]));
         // The record of the times is no file of a folder loaded, also not of the root.
         const all = await load(tabE, I + 2n, "/", 0n);
         check("worker's times: the record is not in a load", ![...all.keys()].some(p => p.includes("openecraft-times")), show([...all.keys()]));

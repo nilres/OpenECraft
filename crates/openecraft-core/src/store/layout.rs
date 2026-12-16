@@ -408,7 +408,7 @@ pub struct ProjectFolder {
     pub manifest: Manifest,
     /// Who the open cache is for (`store::cache`).
     pub(crate) cache: CacheFor,
-    /// Takes the daily backup ([`ProjectFolderStore::without_backup`]).
+    /// Takes the daily backup ([`ProjectFolderStore::without_copies`]).
     backup: bool,
 }
 
@@ -2064,10 +2064,11 @@ impl ProjectFolderStore {
         Ok(ProjectFolderStore { folder: ProjectFolder::open_in(fs, manifest)?, revision: 0, last: Saved::default() })
     }
 
-    /// The folder without the daily backup: one nobody opens by hand, which must not keep the
-    /// project of before (the autosave of the web editor).
-    pub fn without_backup(mut self) -> ProjectFolderStore {
+    /// The folder without the daily backup and the open cache: one nobody opens by hand, which
+    /// must not keep the project of before (the autosave of the web editor).
+    pub fn without_copies(mut self) -> ProjectFolderStore {
         self.folder.backup = false;
+        self.folder.cache = CacheFor::None;
         self
     }
 

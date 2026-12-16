@@ -420,9 +420,10 @@ for the worker of its build (`opfs.js?build=<ID>`). The stamps' safety with the 
 page's as in a browser is tested
 (`store::cache::tests::a_stamp_on_the_mirror_fails_for_a_file_the_worker_wrote_after_it`). Left of PR 12: the graphics
 source and `graphics_ready` in the OPFS worker (after PR 8 and 3.3; the mirror holds every file in memory today,
-pages on demand need the worker to keep size and time of a file not read and fetch its content), the cache context
-of the web editor checked in a browser (a build ID and the kept record of the computer, whose ID is the secret),
-the cache written in the background (PR 4) instead of with every save of the autosave folder, the clock file of
+pages on demand need the worker to keep size and time of a file not read and fetch its content), the open cache
+in the web editor, after that check in a browser (its autosave folder takes none, `ProjectFolderStore::without_copies`;
+the editor's own folders have the build ID and the kept record of the computer, whose ID is the secret),
+the cache written in the background (PR 4), the clock file of
 `stamps::now` (two changes for the worker per time taken, the file made and removed; the mirror could give `FileSystem::now` without a
 file), and the tests in the web build (a reopen from OPFS that uses the cache, a page shown that loads one
 graphics file without blocking the frame).

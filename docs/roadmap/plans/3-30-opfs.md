@@ -285,7 +285,7 @@ autosaved project in a project folder on OPFS and moves the project autosaved in
   project the folder holds, `store::fold`), so a page closed in the middle leaves the project of before or the one
   saved, never pages of both. A folder without its index (a page closed during the first save) holds no project: the
   copy of IndexedDB is restored and the next save empties the folder first. The folder takes no daily backup
-  (`ProjectFolderStore::without_backup`): nobody can open it there, and it would keep a replaced project in the
+  (`ProjectFolderStore::without_copies`): nobody can open it there, and it would keep a replaced project in the
   browser. A folder that fails with a save under way gives that state to IndexedDB at once, and the editor tells it
   (`Autosave::take_trouble`), as it tells a folder with the last project that cannot be read.
 
@@ -374,9 +374,15 @@ autosaved project in a project folder on OPFS and moves the project autosaved in
 - **Not run in a browser**: `File.lastModified` of OPFS after a write, a truncate and a `move` (no longer
   relied on for the worker's own writes, see above; still for writers that record nothing), the flush of
   the record before the batch's changes, and the whole open from the cache in the web editor.
-- **The web editor's autosave folder** gets the open cache when the editor has a cache context (a build ID
-  and a kept record of the computer, `Context::installed_as`): each save then writes the cache file through
-  the mirror too, as a save on the desktop does until 3.27 PR 4 writes it in the background.
+- **The web editor's autosave folder** has no open cache (`ProjectFolderStore::without_copies`; review before
+  the merge). A released page has a cache context (a build ID and the kept record of the computer,
+  `Context::installed_as`), so the times alone would have turned the cache on before the check of
+  `lastModified` in a browser; and a save of the folder is one step that writes no cache, so the cache would
+  keep a project replaced by another until the next start. The editor's own folders on OPFS take the cache
+  once that check is done.
+- **Review before the merge**: a worker reads the record again before it records when the record has another
+  size than it left (the worker of another tab recorded or folded meanwhile), so that its times are after that
+  worker's also with the clock set back; a load is answered before the record is folded.
 
 ### Left for the next part of slice 3
 

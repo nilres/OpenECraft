@@ -253,7 +253,7 @@ impl Folder {
     /// not read or holds none yet.
     pub fn project(&self) -> Option<Result<Project, String>> {
         let fs = self.fs();
-        let read = (self.read() && holds_project(&*fs)).then(|| ProjectFolderStore::open_in(&fs, Path::new(MANIFEST)).and_then(|store| store.load()).map(|loaded| loaded.project))?;
+        let read = (self.read() && holds_project(&*fs)).then(|| ProjectFolderStore::open_in(&fs, Path::new(MANIFEST)).and_then(|store| store.without_copies().load()).map(|loaded| loaded.project))?;
         if let Ok(prj) = &read {
             self.held.replace(Some((self.mirror.id(), prj.clone())));
         }
@@ -273,7 +273,7 @@ impl Folder {
         let held = self.held.take().filter(|(id, _)| *id == self.mirror.id()).map(|(_, held)| held);
         let written = if holds_project(&*fs) {
             ProjectFolderStore::open_in(&fs, manifest).and_then(|store| {
-                let mut store = store.without_backup();
+                let mut store = store.without_copies();
                 let before = match held {
                     Some(held) => held,
                     None => store.load_to_save()?.project,
@@ -282,7 +282,7 @@ impl Folder {
             })
         } else {
             let cleared = if fs.is_dir(Path::new(DIR)) { clear(&*fs, Path::new(DIR)) } else { Ok(()) };
-            cleared.map_err(|e| e.to_string()).and_then(|()| ProjectFolderStore::create_in(&fs, manifest, &prj)).and_then(|store| store.without_backup().save(&prj).map(|_| ()))
+            cleared.map_err(|e| e.to_string()).and_then(|()| ProjectFolderStore::create_in(&fs, manifest, &prj)).and_then(|store| store.without_copies().save(&prj).map(|_| ()))
         };
         if let Err(e) = written {
             self.fail(e.clone());

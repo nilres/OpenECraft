@@ -566,7 +566,7 @@ fn a_folder_on_the_mirror_of_the_browser_opens_from_the_cache() {
     fs.write(&page_file, text.as_bytes()).unwrap();
     assert_eq!(not_held(&fs), vec![sections::page_section(with_document().pages[0].id)]);
     let (loaded, opened) = folder.open_project(true).unwrap();
-    assert_eq!(opened, Opened::Written);
+    assert_eq!(opened, Opened::Patched);
     assert!(loaded.project.pages[0].name.starts_with("Renamed "));
 }
 
@@ -665,7 +665,7 @@ fn a_stamp_on_the_mirror_fails_for_a_file_the_worker_wrote_after_it() {
     let folder = with_cache(&ProjectFolder::open_in(&fs, Path::new(MANIFEST)).unwrap(), Some(ctx()));
     assert_eq!(not_held(&fs), vec![sections::page_section(with_document().pages[0].id)]);
     let (loaded, opened) = folder.open_project(true).unwrap();
-    assert_eq!(opened, Opened::Written);
+    assert_eq!(opened, Opened::Patched);
     assert!(loaded.project.pages[0].name.starts_with(renamed), "{}", loaded.project.pages[0].name);
 }
 
