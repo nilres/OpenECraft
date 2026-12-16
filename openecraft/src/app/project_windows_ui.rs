@@ -96,7 +96,11 @@ impl App {
     /// A project whose window was closed is closed; with unsaved changes its window
     /// comes back instead, with a note.
     fn close_orphans(&mut self, ctx: &egui::Context) {
-        for n in self.projects.orphans(&self.shell.windows) {
+        let orphans = self.projects.orphans(&self.shell.windows);
+        if !orphans.is_empty() {
+            self.fold_projects();
+        }
+        for n in orphans {
             self.activate(MAIN);
             let dirty = self.session_of(n).is_some_and(|s| s.dirty());
             if dirty {
@@ -138,6 +142,8 @@ impl App {
     /// new project). Not in the browser, which has one window.
     pub(super) fn project_in_new_window(&mut self, ctx: &egui::Context, open: bool) {
         if open {
+            // The folder chosen may be open here: it is read with the last edits.
+            self.fold_projects();
             self.io.open(ctx, Purpose::ProjectInWindow);
         } else {
             self.open_project_window(self.signed(Project::new_with_id()), None);

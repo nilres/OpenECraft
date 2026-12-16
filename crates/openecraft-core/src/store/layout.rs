@@ -883,6 +883,9 @@ impl ProjectFolder {
     /// was read stays as it is (counted in `foreign`): the project lacks its changes
     /// until it is read again.
     pub fn save(&self, prj: &Project) -> Result<Saved, String> {
+        // A step a crash or a refused rename stopped is finished first: later it would take its
+        // files over those of this save.
+        let theirs = fold::recover(&*self.fs, self.dir(), &fold::Retry::default())?.map_or(0, |kept| kept.len());
         storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let mut prj = prj.clone();
         prj.sync_device_ids();
@@ -905,7 +908,7 @@ impl ProjectFolder {
         let items: Vec<String> = walk(fs, &dir.join(LIBRARY)).iter().map(|path| rel_path(dir, path)).collect();
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
-        let mut saved = Saved::default();
+        let mut saved = Saved { foreign: theirs, ..Saved::default() };
         let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
         files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
         let marked = index_marked(fs, dir);
@@ -997,19 +1000,21 @@ impl ProjectFolder {
     /// they are now). The files and the record of their hashes take their places as one
     /// step ([`fold`]).
     pub fn commit(&self, changes: &Changeset) -> Result<Saved, String> {
-        self.commit_folded(changes, None, &fold::Retry::default())
+        self.commit_folded(changes, None, &fold::Retry::default()).map_err(|stopped| stopped.error)
     }
 
     /// [`ProjectFolder::commit`] of a fold of the operation journal: with `seq`, the last
     /// folded sequence number goes into `journal/seq.json` in the same step, after the files.
-    pub fn commit_folded(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry) -> Result<Saved, String> {
+    /// After an error with [`fold::Stopped::journaled`] the next commit or save finishes the
+    /// step first: its changes count from the project of this one.
+    pub fn commit_folded(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry) -> Result<Saved, fold::Stopped> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        // A step a crash stopped is finished first.
-        fold::recover(fs, dir, retry)?;
+        // A step a crash stopped is finished first; files another program changed since stay.
+        let theirs = fold::recover(fs, dir, retry)?.map_or(0, |kept| kept.len());
         storage::refuse_newer_index(self.fs.read(&dir.join(INDEX_FILE)).ok().as_deref())?;
         let _ = self.backup_at(now());
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
-        let mut saved = Saved::default();
+        let mut saved = Saved { foreign: theirs, ..Saved::default() };
         // The items of the library go to their own files; their record files in `data/`
         // (a folder written before) go with them.
         let mut records = changes.records.clone();
@@ -1064,6 +1069,23 @@ impl ProjectFolder {
         for rel in &gone {
             seen.remove(rel);
         }
+        // A change of the file format (standards that gained or lost their items) goes to the
+        // manifest too, which older versions read before the project: in the same step.
+        // A manifest left damaged or half-merged is kept for the user to resolve, as by `save`.
+        if let Some(format) = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)) {
+            match self.disk_manifest() {
+                Err(_) => saved.foreign += 1,
+                Ok(base) => {
+                    let base = base.unwrap_or_else(|| self.manifest.clone());
+                    if base.format != format {
+                        let json = serde_json::to_string_pretty(&Manifest { format, ..base }).map_err(|e| e.to_string())? + "\n";
+                        let name = self.manifest_path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+                        staged.writes.push((name, json.into_bytes()));
+                        saved.changed += 1;
+                    }
+                }
+            }
+        }
         // The record of the hashes, and the folded number, after the files: in the same step. The
         // record is a cache: a folder of the journal that cannot be made (a file in its place) leaves
         // both out instead of failing the step.
@@ -1076,33 +1098,25 @@ impl ProjectFolder {
         if let Some(seq) = seq {
             staged.writes.push((format!("{}/{}", super::journal::DIR, super::journal::SEQ_FILE), super::journal::seq_json(seq)));
         }
-        fold::apply(fs, dir, &staged.writes, &gone, retry)?;
-        saved.changed += gone.len();
-        // A change of the file format (standards that gained or lost their items) goes to the
-        // manifest too, which older versions read before the project.
-        // A manifest left damaged or half-merged is kept for the user to resolve, as by `save`.
-        if let Some(format) = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)) {
-            match self.disk_manifest() {
-                Err(_) => saved.foreign += 1,
-                Ok(base) => {
-                    let base = base.unwrap_or_else(|| self.manifest.clone());
-                    if base.format != format {
-                        let json = serde_json::to_string_pretty(&Manifest { format, ..base }).map_err(|e| e.to_string())? + "\n";
-                        write_atomic(fs, &self.manifest_path, json.as_bytes())?;
-                        saved.changed += 1;
-                    }
-                }
+        let done = fold::apply(fs, dir, &staged.writes, &gone, retry);
+        if done.as_ref().err().is_none_or(|stopped| stopped.journaled) {
+            if let (Some((key, json)), Ok(mut r)) = (&record, RECORDED.lock()) {
+                r.insert(key.clone(), stamps::hash(json.as_bytes()));
             }
         }
+        if let Err(stopped) = done {
+            // The next commit or save finishes a step with a journal before it looks at the
+            // files: they are known as the step leaves them, not as another program's.
+            if stopped.journaled {
+                remember(self.key(), seen);
+            }
+            return Err(stopped);
+        }
+        saved.changed += gone.len();
         // The stamps of the files written, with the times they have now.
         for (rel, hash, content) in staged.written {
             let stamp = fs.stat(&dir.join(&rel)).map_or_else(|_| Stamp { hash: hash.clone(), ..Stamp::default() }, |stat| Stamp::written(&stat, hash.clone()));
             seen.insert(rel, stamp, &content, None);
-        }
-        if let Some((key, json)) = record {
-            if let Ok(mut r) = RECORDED.lock() {
-                r.insert(key, stamps::hash(json.as_bytes()));
-            }
         }
         remember(self.key(), seen);
         Ok(saved)
@@ -1829,12 +1843,12 @@ impl ProjectFolderStore {
     /// [`ProjectStore::commit_counted`] of a fold of the operation journal: the files and
     /// `journal/seq.json` with the last folded number `seq` as one step
     /// ([`ProjectFolder::commit_folded`]).
-    pub fn commit_folded(&mut self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry) -> Result<Saved, String> {
+    pub fn commit_folded(&mut self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry) -> Result<Saved, fold::Stopped> {
         self.last = Saved::default();
         self.last = self.folder.commit_folded(changes, seq, retry)?;
         self.folder.manifest.layout = self.folder.manifest.layout.max(FOLDER_LAYOUT);
         let result = self.finished();
-        super::counted(result, self.last)
+        super::counted(result, self.last).map_err(fold::Stopped::from)
     }
 
     /// The search index of the parts of the folder (`.cache/parts-index.json`), brought up

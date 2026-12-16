@@ -827,6 +827,25 @@ fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
 }
 
 #[test]
+fn an_edit_of_the_last_seconds_in_a_project_folder_asks_nothing_and_is_kept() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-fold-ask", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant").join("Plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&index, &openecraft_core::sample::demo_project()).unwrap();
+    let prj = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
+    let (mut app, ctx) = demo_app();
+    app.replace_project(prj, Some(index.display().to_string()));
+    app.session.commit(true);
+    app.fold_projects();
+    app.session.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Just now".into());
+    app.request_replace(&ctx, Replace::Project(Box::new(Project::new_default()), None));
+    assert!(app.discard.pending().is_none());
+    let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
+    assert_eq!(stored.info.name, "Just now");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn the_open_dialogs_are_stored_with_the_shell() {
     let shell = ShellState { open_dialogs: vec!["project_properties".into()], ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();

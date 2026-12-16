@@ -621,14 +621,16 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   lines of both and lists the numbers they share (plan PR 5 makes the second program a client of the first).
   Built (3.26 PR 2): the session of a project folder hands every entry of its history's log to the journal (an undo
   or redo with the command `undo` or `redo`) and folds them into the files after 2 s without a commit, after at most
-  10 s of commits that keep coming, and at once on Save, close and replacement (`Session::fold_now`, `FoldTimes`);
+  10 s of commits that keep coming, and at once on Save, close and replacement (`Session::fold_now`, `fold_committed`, `FoldTimes`);
   the editor wakes for the next fold (`Session::fold_due_in`). A fold writes the files of the pages the folded
   transactions touched (the history's change sets, `Changeset::touched_in`: the other pages are neither compared
   nor split, the fields beside the pages are compared) and the record of the hashes and `journal/seq.json` after
   them, as one step of the save journal `store::fold` (`.save/fold.json`: every new file beside its place and
   flushed, then the journal, then the renames, the removals and the flushes of their folders; a rename or removal
   refused by another program is tried again with a growing wait; the next open or commit finishes a step a crash
-  stopped after its journal). Then the folded segments of the session go. The first fold after the folder was
+  stopped after its journal, and the fold counts on from that step). The save journal names the BLAKE3 hashes of the
+  new files and of those they replace: a file another program changed after the crash (a `git pull`) stays as it is,
+  and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
   attached compares the whole project, as the commits before did. A journal that cannot be opened or written
   makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
   is tried again after 1 s, doubled up to 30 s, and at once after the next commit. Limits until PR 3: the lines of

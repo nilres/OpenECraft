@@ -176,6 +176,7 @@ the durable order and the retried renames, the fold times of decision 2, the che
 4. Tests: a fold writes only touched files, equal files to a full save, a kill in the middle of a fold, continuous
 editing folds within 10 s, a file changed by another program is merged, not overwritten, a rename refused twice
 succeeds on retry. Amended with PR 2: the save journal of a project folder is `.save/fold.json` (`store::fold`),
+with the hashes of the new and the replaced files, so that finishing a stopped step overwrites no file changed since,
 and every commit of a project folder goes through it; a replacement folds and then opens a journal of a new
 editing session (not a new segment of the same one); the fold times are `FoldTimes` of the session, not yet
 settings of the editor; the folds of a branch switch, a git command and the pre-commit hook come with 3.29 and PR 5.

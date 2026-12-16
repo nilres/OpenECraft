@@ -1153,6 +1153,7 @@ impl App {
 
     /// Reads the project file `path` to open it; a file that cannot be read is told.
     fn open_path(&mut self, ctx: &egui::Context, path: &str) {
+        self.fold_projects();
         if let Err(e) = self.io.open_path(path, Purpose::Project) {
             self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(path)), e);
         }
@@ -1227,6 +1228,7 @@ impl App {
             self.projects.focus(&self.shell.windows, None);
             self.activate(crate::projects::MAIN);
         }
+        self.fold_projects();
         let dirty = self.session.dirty() || (matches!(r, Replace::Close { .. }) && self.parked.iter().any(|p| p.session.dirty()));
         if let Some(r) = self.discard.request(dirty, r) {
             self.perform(ctx, r);
@@ -1355,6 +1357,16 @@ impl App {
         self.lighting.clear();
     }
 
+    /// Folds the edits the project folders of all open projects lack into their files now:
+    /// before a question about unsaved changes, before a folder is read and before the state of
+    /// the app is stored, so that an edit of the last seconds does not count as unsaved.
+    pub(super) fn fold_projects(&mut self) {
+        self.session.fold_committed();
+        for parked in &mut self.parked {
+            parked.session.fold_committed();
+        }
+    }
+
     /// Commits finished edits as one undo step and tells what the commit noted; returns
     /// whether edits could be committed (no input in progress).
     fn commit_frame(&mut self, ctx: &egui::Context) -> bool {
@@ -1363,8 +1375,16 @@ impl App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
-        // The journal's transactions are folded into the project folder when it is time.
-        if let Some(wait) = self.session.fold_due_in() {
+        // The journal's transactions are folded into the project folders when it is time, also
+        // those of projects in other windows and while a text field has the focus.
+        if !can_commit {
+            self.session.fold_when_due();
+        }
+        for parked in &mut self.parked {
+            parked.session.fold_when_due();
+        }
+        let waits = std::iter::once(&self.session).chain(self.parked.iter().map(|p| &p.session)).filter_map(Session::fold_due_in);
+        if let Some(wait) = waits.min() {
             ctx.request_repaint_after(wait);
         }
         self.tell_session_notes(ctx);
@@ -2002,6 +2022,10 @@ impl eframe::App for App {
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
         // The project of the main window is the one that is kept for the next start.
         self.activate(crate::projects::MAIN);
+        // Changes stored as unsaved are written over the folder at the next start.
+        if self.shutdown.is_none() {
+            self.fold_projects();
+        }
         self.main_window.keep(storage);
         // Large values go to the app's store, with eframe storage as a fallback.
         // During closing the worker prepares them and this callback only copies them.

@@ -3042,6 +3042,73 @@ fn closing_or_replacing_the_project_folds_what_waits() {
 }
 
 #[test]
+fn the_project_of_the_start_is_not_written_to_the_folder_it_is_attached_to() {
+    let (_dir, manifest) = project_folder("start-up");
+    let before = stored_name(&manifest);
+    let attached = || {
+        let base = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+        let mut start = base.clone();
+        start.info.name = "Start-up".into();
+        let mut s = Session::new(start, Some(manifest.display().to_string()));
+        s.mark_unsaved();
+        s.attach_store_to(base);
+        s
+    };
+    // The stored copy takes the place of the session.
+    drop(attached());
+    assert_eq!(stored_name(&manifest), before);
+    let mut s = attached();
+    assert!(!s.fold_committed());
+    s.replace(Project::default(), None, None);
+    assert_eq!(stored_name(&manifest), before);
+}
+
+#[test]
+fn the_same_folder_opened_again_shows_what_waited() {
+    let (_dir, manifest) = project_folder("again");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    let read = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Waiting".into());
+    s.replace(read, Some(manifest.display().to_string()), None);
+    assert_eq!(s.prj.info.name, "Waiting");
+    assert_eq!(stored_name(&manifest), "Waiting");
+    assert!(!s.dirty());
+}
+
+#[test]
+fn a_clock_set_back_does_not_hold_the_fold_up() {
+    let (_dir, manifest) = project_folder("clock-back");
+    let mut s = open_folder_timed(&manifest);
+    let clock = test_clock(&mut s);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Earlier".into());
+    s.fold_when_due();
+    assert!(s.dirty(), "not yet");
+    clock.fetch_sub(3_600_000, std::sync::atomic::Ordering::Relaxed);
+    assert_eq!(s.fold_due_in(), Some(std::time::Duration::ZERO));
+    s.fold_when_due();
+    assert_eq!(stored_name(&manifest), "Earlier");
+}
+
+#[test]
+fn transactions_the_log_dropped_before_the_journal_got_them_are_folded_at_once() {
+    let (_dir, manifest) = project_folder("log-gap");
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    // One undo step: the log keeps four entries.
+    s.history.set_limit(1);
+    let handed = s.journaled;
+    for n in 1..=6 {
+        s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = format!("Edit {n}"));
+    }
+    assert!(!stored_name(&manifest).starts_with("Edit"));
+    // As if none of them had been handed over yet: the first two are gone.
+    (s.journaled, s.unfolded_since) = (handed, None);
+    s.commit(true);
+    assert_eq!(stored_name(&manifest), "Edit 6");
+}
+
+#[test]
 fn a_journal_that_cannot_be_opened_folds_every_commit() {
     let (_dir, manifest) = project_folder("no-journal");
     // The folded number cannot be read: the journal would give numbers twice.

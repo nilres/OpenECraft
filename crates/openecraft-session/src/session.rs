@@ -343,7 +343,7 @@ fn ms(time: std::time::Duration) -> u64 {
 impl Drop for Session {
     /// Closing the project folds what its folder lacks.
     fn drop(&mut self) {
-        self.fold_now();
+        self.fold_committed();
     }
 }
 
@@ -528,8 +528,14 @@ impl Session {
     /// at now). As in [`Session::new`], the normalisation and the working copy are written
     /// before the history starts again.
     pub fn replace(&mut self, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
-        // What the folder of the project before lacks goes there first.
-        self.fold_now();
+        // What the folder of the project before lacks goes there first. The same folder opened
+        // again was read without it: it is read once more.
+        let same = file_name.is_some() && self.stored_at.as_deref() == file_name.as_deref().map(std::path::Path::new);
+        if self.fold_committed() && same {
+            if let Some(loaded) = self.stored_at.as_deref().and_then(|m| ProjectFolderStore::open(m).and_then(|f| f.load()).ok()) {
+                prj = loaded.project;
+            }
+        }
         prj.normalize();
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = read.or_else(|| track(file_name.as_deref()));
@@ -701,7 +707,7 @@ impl Session {
     /// every committed change is written to it ([`Session::commit`]). Without a folder
     /// the project is saved only by Save.
     /// The journal of the folder starts a new editing session; what the folder before lacked
-    /// is not written to it ([`Session::fold_now`] first, as Save and [`Session::replace`] do).
+    /// is not written to it (fold first, as Save and [`Session::replace`] do).
     pub fn attach_store(&mut self) {
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && f.is_file());
         self.stored = folder.map(|_| {
@@ -765,6 +771,12 @@ impl Session {
         }
     }
 
+    /// Folds the committed transactions when it is time, for a project whose window is not
+    /// drawn (a drawn one commits: [`Session::commit`]).
+    pub fn fold_when_due(&mut self) {
+        self.flush_store();
+    }
+
     /// Hands the entries of the history's log not handed yet to the journal: one line per
     /// transaction, an undo or redo with the command `undo` or `redo`.
     fn feed_journal(&mut self) {
@@ -777,6 +789,11 @@ impl Session {
         let fresh: Vec<&openecraft_core::engine::log::Entry> = entries.iter().filter(|e| e.seq > self.journaled).collect();
         if fresh.is_empty() {
             return;
+        }
+        // The log keeps few entries (twice the undo steps): those it dropped since the last time
+        // have no line, so a fold keeps them at once.
+        if fresh[0].seq > self.journaled + 1 {
+            self.unfolded_since = Some(0);
         }
         if let Some(journal) = &mut self.journal {
             for entry in fresh {
@@ -814,16 +831,17 @@ impl Session {
     /// Whether a fold is due at `now`: after the idle time or the longest time of
     /// [`FoldTimes`], at once without a journal that writes (none, or one that cannot write
     /// its lines) or for changes the journal does not have, and when a failed fold is to be
-    /// tried again.
+    /// tried again. A clock set back never holds a fold up: a time still to come counts as over.
     fn fold_due(&self, now: u64) -> bool {
         if let Some((at, _)) = self.fold_retry {
-            return now >= at;
+            return now >= at || at > now.saturating_add(FOLD_RETRY_MAX_MS);
         }
         if self.journal.as_ref().is_none_or(Journal::is_read_only) {
             return true;
         }
         match self.unfolded_since {
             None => true,
+            Some(_) if now < self.last_edit => true,
             Some(since) => now.saturating_sub(self.last_edit) >= ms(self.fold_times.idle) || now.saturating_sub(since) >= ms(self.fold_times.longest),
         }
     }
@@ -835,16 +853,35 @@ impl Session {
             return None;
         }
         let now = (self.clock)();
+        if self.fold_due(now) {
+            return Some(std::time::Duration::ZERO);
+        }
         let at = match (self.fold_retry, self.unfolded_since) {
             (Some((at, _)), _) => at,
-            (None, Some(since)) if self.journal.as_ref().is_some_and(|j| !j.is_read_only()) => (self.last_edit + ms(self.fold_times.idle)).min(since + ms(self.fold_times.longest)),
+            (None, Some(since)) if self.journal.as_ref().is_some_and(|j| !j.is_read_only()) => self.last_edit.saturating_add(ms(self.fold_times.idle)).min(since.saturating_add(ms(self.fold_times.longest))),
             _ => now,
         };
         Some(std::time::Duration::from_millis(at.saturating_sub(now)))
     }
 
-    /// Folds what the folder lacks into its files now (Save, close, before the project is
-    /// replaced): the changes of the transactions since the last fold.
+    /// Folds the transactions of this session the files lack: when it closes, before its project
+    /// is replaced, a question about unsaved changes or the state of the app is stored; returns whether the files got them. A project that only counts as unsaved is
+    /// not written: the one the editor starts with is attached to the folder of the last session
+    /// ([`Session::attach_store_to`]) before the stored copy takes its place.
+    pub fn fold_committed(&mut self) -> bool {
+        if self.stored.is_none() {
+            return false;
+        }
+        self.feed_journal();
+        if self.unfolded_since.is_none() {
+            return false;
+        }
+        self.fold();
+        self.unfolded_since.is_none()
+    }
+
+    /// Folds what the folder lacks into its files now (Save), also changes that are no
+    /// transaction of this session (a project restored with unsaved changes).
     pub fn fold_now(&mut self) {
         if self.stored.is_none() {
             return;
@@ -896,7 +933,7 @@ impl Session {
             };
             store.commit_folded(&changes, seq, &fold::Retry::default())
         };
-        match folder.and_then(write) {
+        match folder.map_err(fold::Stopped::from).and_then(write) {
             Ok(saved) => {
                 self.store_writes += 1;
                 self.stored = Some(committed.clone());
@@ -913,11 +950,18 @@ impl Session {
                     journal::drop_folded(&openecraft_core::fsys::Native, dir, journal.client(), journal.session(), seq);
                 }
             }
-            Err(e) => {
+            Err(fold::Stopped { error, journaled }) => {
+                // The next fold finishes this step first: its changes count from here, also when
+                // an undo takes these back meanwhile.
+                if journaled {
+                    self.stored = Some(committed.clone());
+                    self.folded_rev = Some(self.history.rev);
+                    self.stored_checked = true;
+                }
                 let (at, failed) = self.fold_retry.unwrap_or((0, 0));
                 // Shown once per transaction, not at every try.
                 if at == 0 {
-                    self.save_error = Some(e);
+                    self.save_error = Some(error);
                 }
                 let wait = FOLD_RETRY_MS.saturating_mul(1 << failed.min(5)).min(FOLD_RETRY_MAX_MS);
                 self.fold_retry = Some(((self.clock)().saturating_add(wait).max(1), failed + 1));
