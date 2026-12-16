@@ -43,7 +43,7 @@ fn frame_artwork_uses_live_page_properties_without_page_objects() {
     let reopened:Project=serde_json::from_str(&saved).unwrap();
     let mut second=Rec::default();draw_frame(&mut second,&reopened,0);
     assert!(second.texts.iter().any(|(_,text,_,_)|text=="Updated caption"));
-    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].shapes.is_empty());
+    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].graphics().shapes().is_empty());
     project.forms.frames[0].visible=false;
     let mut hidden=Rec::default();draw_frame(&mut hidden,&project,0);
     assert!(hidden.line_positions.is_empty() && hidden.texts.is_empty());
@@ -2197,4 +2197,50 @@ fn resulting_labels_show_the_values_of_the_connection_class() {
     let mut draw = Rec::default();
     draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0));
     assert_eq!(draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["RD", "1 mm²"]);
+}
+
+/// A source whose loads wait for the front end (the browser), with a line on every page.
+#[derive(Default)]
+struct Deferred {
+    loads: std::sync::atomic::AtomicUsize,
+}
+
+impl crate::model::page_graphics::GraphicsSource for Deferred {
+    fn load(&self, _page: u64, hash: &str) -> Result<(crate::model::page_graphics::Drawing, String), String> {
+        self.loads.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        let shapes = vec![Shape { id: 7, a: p(123., 77.), b: p(150., 77.), ..Default::default() }];
+        Ok((crate::model::page_graphics::Drawing { shapes, ..Default::default() }, hash.to_string()))
+    }
+
+    fn deferred(&self) -> bool {
+        true
+    }
+}
+
+/// Plan 3.27 PR 12: the editor's canvas draws a page whose drawing loads without it and never
+/// waits for the load; an export loads it.
+#[test]
+fn a_drawing_drawn_when_ready_waits_for_no_load() {
+    use crate::model::page_graphics;
+    let source = std::sync::Arc::new(Deferred::default());
+    let mut prj = Project::default();
+    prj.pages[0].put_on_disk(source.clone(), "h".into(), page_graphics::Summary::default());
+    let an = Analysis::build(&prj);
+    let line = (p(123., 77.), p(150., 77.));
+    let ready = Opts { drawing_ready: true, hide_frame: true, ..Default::default() };
+    let mut frame = Rec::default();
+    draw_page(&mut frame, &prj, &an.index, &an, 0, &ready);
+    assert!(!frame.line_positions.contains(&line), "drawn without the drawing");
+    assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 0);
+    assert_eq!(page_graphics::load_requested(), 1);
+    let mut next = Rec::default();
+    draw_page(&mut next, &prj, &an.index, &an, 0, &ready);
+    assert!(next.line_positions.contains(&line), "the next frame draws it");
+    // An export of a page on disk loads its drawing.
+    let mut other = Project::default();
+    other.pages[0].put_on_disk(source.clone(), "h".into(), page_graphics::Summary::default());
+    let mut export = Rec::default();
+    draw_page(&mut export, &other, &an.index, &an, 0, &Opts { hide_frame: true, ..Default::default() });
+    assert!(export.line_positions.contains(&line));
+    assert_eq!(source.loads.load(std::sync::atomic::Ordering::SeqCst), 2);
 }

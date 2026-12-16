@@ -92,6 +92,32 @@ impl App {
         ctx.request_repaint_after(std::time::Duration::from_millis(50));
     }
 
+    /// Shown while the project folder `name` is read beside the window
+    /// ([`App::read_folder`]): the window stays responsive. Cancel keeps the open project,
+    /// as a read on a share that stopped answering may never end.
+    pub(super) fn reading_window(&mut self, ui: &mut egui::Ui, name: &str) {
+        let ctx = ui.ctx().clone();
+        self.bare_title_bar(ui);
+        egui::CentralPanel::default().show(ui, |_| {});
+        let mut cancel = false;
+        egui::Area::new(egui::Id::unique("reading_project_folder")).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).order(egui::Order::Foreground).show(&ctx, |ui| {
+            egui::Frame::popup(ui.style()).show(ui, |ui| {
+                ui.set_width(420.0);
+                ui.heading(tr("Opening the project"));
+                ui.weak(openecraft_ui::io::short_name(name));
+                ui.add_space(8.0);
+                ui.label(tr("Reading the project folder"));
+                ui.add(egui::ProgressBar::new(0.0).animate(true));
+                ui.add_space(8.0);
+                cancel = ui.button(tr("Cancel")).clicked();
+            })
+        });
+        if cancel {
+            self.cancel_reading(&ctx);
+        }
+        ctx.request_repaint_after(std::time::Duration::from_millis(50));
+    }
+
     /// Asks before a new or opened project replaces one with unsaved changes or the
     /// window closes. After Save the action runs once the project is saved.
     fn discard_window(&mut self, ctx: &egui::Context) {
@@ -149,15 +175,20 @@ impl App {
                     self.perform(ctx, r);
                 }
             }
-            Some(None) => {
-                self.discard.cancel();
-                // What was read for the cancelled open belongs to no project.
-                self.opened = None;
-                // The start's project is not opened: its page waits no more.
-                self.pending_page = None;
-            }
+            Some(None) => self.discard_cancelled(ctx),
             None => {}
         }
+    }
+
+    /// Cancel in the question about unsaved changes.
+    pub(super) fn discard_cancelled(&mut self, ctx: &egui::Context) {
+        self.discard.cancel();
+        // What was read for the cancelled open belongs to no project.
+        self.opened = None;
+        // The start's project is not opened: its page waits no more.
+        self.pending_page = None;
+        // A close that stopped reading the folder of the last session again: it is read again.
+        self.resume_reopen(ctx);
     }
 
     /// Asks before a project of an older file format is upgraded as it opens (D-R5);
@@ -194,7 +225,12 @@ impl App {
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("pick_project_folder")).show(ctx, |ui| {
             ui.set_width(380.0);
-            ui.label(tr_fmt!("{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.", crate::io::short_name(&index)));
+            let manifest = openecraft_core::store::layout::is_manifest(std::path::Path::new(&index));
+            ui.label(if manifest {
+                tr_fmt!("{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there.", crate::io::short_name(&index))
+            } else {
+                tr_fmt!("{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.", crate::io::short_name(&index))
+            });
             ui.add_space(8.0);
             ui.horizontal(|ui| {
                 if ui.button(tr("Choose folder…")).clicked() {
@@ -209,7 +245,12 @@ impl App {
             self.pick_folder = None;
             if choose {
                 let name = index.clone();
-                self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::io::folder_files(&name, paths));
+                if openecraft_core::store::layout::is_manifest(std::path::Path::new(&index)) {
+                    // Every file of the project folder: it is copied whole.
+                    self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::browser_projects::picked_files(crate::io::short_name(&name), paths).map(|picked| picked.into_iter().map(|(at, _)| at).collect()).unwrap_or_default());
+                } else {
+                    self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::io::folder_files(&name, paths));
+                }
             }
             // The picker took the folder to start at already.
             self.release_handles();

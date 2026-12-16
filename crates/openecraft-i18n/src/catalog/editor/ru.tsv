@@ -2214,6 +2214,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Прочи�
 Readdress card	Переадресовать плату
 Reading the folder…	Чтение папки…
 Reading the parts file	Чтение файла изделий
+Reading the project folder	Чтение папки проекта
 Reading the reference drawing failed: {}	Не удалось прочитать опорный чертёж: {}
 Reading the reference drawings	Чтение опорных чертежей
 Reading {}	Чтение {}
@@ -2998,6 +2999,7 @@ The project has no reference drawings	В проекте нет опорных ч
 The project has no rooms	В проекте нет помещений
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проект анализируется и проверяется в фоновом режиме; до завершения показаны результаты для более раннего состояния. После добавления или удаления страниц, устройств или проводов виды, которым нужен анализ, остаются пустыми до его завершения.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проект проверяется в воркере рядом со страницей; до завершения показаны результаты для более раннего состояния. После добавления или удаления страниц, устройств или проводов сообщения, указывающие на место, скрыты до повторной проверки проекта.
+The project of the last session is now kept in the browser's file system.	Проект последнего сеанса теперь хранится в файловой системе браузера.
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится
 The project server has confirmed no save of this session yet	Сервер проектов ещё не подтвердил ни одного сохранения в этом сеансе
 The project server {} could not open {}.	Сервер проектов {} не смог открыть {}.
@@ -3333,6 +3335,7 @@ Wrap width (mm)	Ширина переноса (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записать файл для другой системы; последующие импорты выявляют конфликты относительно этого экспорта
 Writes the program into the project; a running simulation starts at rest with it	Записывает программу в проект; запущенная симуляция начинается с ней заново из состояния покоя
 Writes the saved workspaces to a file for another computer	Записывает сохранённые рабочие пространства в файл для другого компьютера
+Writing the cache of the project folder	Запись кэша папки проекта
 Writing…	Пишет…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ГГГГ-ММ-ДД

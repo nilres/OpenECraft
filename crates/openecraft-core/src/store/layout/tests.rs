@@ -15,7 +15,7 @@ fn with_document() -> Project {
     let mut prj = demo_project();
     let id = prj.new_id();
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
-    doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    *doc.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
     prj
 }
@@ -212,8 +212,8 @@ fn a_replaced_document_is_removed_and_not_read() {
     let prj = with_document();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     let mut mine = folder.load().unwrap().project;
-    let page = mine.pages.iter_mut().find(|p| p.document.is_some()).unwrap();
-    page.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 replaced"));
+    let page = mine.pages.iter_mut().find(|p| p.graphics().document().is_some()).unwrap();
+    *page.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 replaced"));
     assert!(folder.save(&mine).unwrap().changed >= 1);
     let names: Vec<_> = std::fs::read_dir(dir.join("documents")).unwrap().flatten().collect();
     assert_eq!(names.len(), 1, "the old file is gone");
@@ -1221,7 +1221,7 @@ fn old_files_of_layout_3_are_converted_on_load_and_written_with_graphics_files()
     let dir = temp_dir("layout-3").join("plant");
     let mut prj = with_document();
     let id = prj.new_id();
-    prj.pages[0].shapes.push(crate::model::Shape { id, ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
     let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
     let new = disk(&dir);
     let drawn: Vec<&String> = new.keys().filter(|rel| rel.ends_with(storage::graphics::EXT)).collect();
@@ -1255,7 +1255,7 @@ fn a_page_file_of_layout_3_another_program_changed_keeps_its_drawing() {
     let dir = temp_dir("layout-3-theirs").join("plant");
     let mut prj = demo_project();
     let id = prj.new_id();
-    prj.pages[1].shapes.push(crate::model::Shape { id, ..Default::default() });
+    prj.pages[1].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
     let manifest = ProjectFolderStore::create(&dir.join("plant.oecproj"), &prj).unwrap().folder.manifest_path;
     let drawn = storage::graphics::path(prj.pages[1].id);
     let old = storage::layout_3_files(&prj);
@@ -1270,7 +1270,7 @@ fn a_page_file_of_layout_3_another_program_changed_keeps_its_drawing() {
     let stale = store.pages_stale(&base).unwrap();
     // Another program changes the drawing of page 2, in its file of layout 3.
     let mut theirs = base.clone();
-    theirs.pages[1].shapes[0].dashed = true;
+    theirs.pages[1].graphics_mut().shapes_mut()[0].dashed = true;
     let page = format!("pages/{}.json", prj.pages[1].id);
     std::fs::write(dir.join(&page), &storage::layout_3_files(&theirs)[&page]).unwrap();
     let mut edited = base.clone();
@@ -1280,7 +1280,7 @@ fn a_page_file_of_layout_3_another_program_changed_keeps_its_drawing() {
     assert!(saved.foreign >= 2, "their page file and the graphics file beside it: {saved:?}");
     assert!(!dir.join(&drawn).exists());
     let now = store.load().unwrap().project;
-    assert!(now.pages[1].shapes[0].dashed && now.pages[2].description == "Changed");
+    assert!(now.pages[1].graphics().shapes()[0].dashed && now.pages[2].description == "Changed");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
@@ -2526,7 +2526,7 @@ fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
     let manifest = files.keys().find(|rel| rel.ends_with(".oecproj")).unwrap().clone();
     let read = read_files(&manifest, &files).unwrap();
     assert_eq!(read.pages.len(), prj.pages.len());
-    assert_eq!(read.pages.last().and_then(|p| p.document.as_ref()).map(|d| d.name.as_str()), Some("sheet.pdf"));
+    assert_eq!(read.pages.last().and_then(|p| p.graphics().document()).map(|d| d.name.as_str()), Some("sheet.pdf"));
     // The manifest named as the session has it, whatever its case.
     let upper = manifest.replace(".oecproj", ".OECPROJ");
     let content = files.remove(&manifest).unwrap();
@@ -2541,4 +2541,26 @@ fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
     let read = read_files("plant.oecp", &files).unwrap();
     assert_eq!(read.pages.len(), prj.pages.len());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// In the browser std has no clock and no process (both panic there): the day of the
+/// backup comes from the file system, the page's clock on its mirror.
+#[test]
+fn a_folder_on_the_mirror_takes_the_day_of_its_backup_from_the_page() {
+    let mirror = std::sync::Arc::new(fsys::mirror::MirrorFs::new(5).with_clock(|| december(5) * 1000));
+    let fs: Fs = mirror.clone();
+    let manifest = PathBuf::from("/opfs/clock/plant/Plant.oecproj");
+    let prj = demo_project();
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    store.load().unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].name.push_str(" (edited)");
+    store.commit(&Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    let backup = archive::manifest(&fs.read(&manifest.parent().unwrap().join(integrity::BACKUP)).unwrap()).unwrap();
+    assert_eq!(backup.archived, "2026-12-05");
+    // Two folders made at one time by one page still get IDs of their own.
+    let other = ProjectFolderStore::create_in(&fs, Path::new("/opfs/clock/twin/Plant.oecproj"), &prj).unwrap();
+    let id = |m: &Path| ProjectFolder::open_in(&fs, m).unwrap().manifest.id;
+    assert_ne!(id(&manifest), id(Path::new("/opfs/clock/twin/Plant.oecproj")));
+    drop(other);
 }

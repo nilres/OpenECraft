@@ -5,7 +5,9 @@ use crate::model::{Page, SymbolInst};
 fn project() -> Project {
     let mut prj = Project { pages: Vec::new(), ..Project::default() };
     prj.languages.targets = vec!["de".into(), "fr".into()];
-    let mut pg = Page { id: 7, description: "Motor".into(), ..Default::default() };
+    let mut pg = Page::default();
+    pg.id = 7;
+    pg.description = "Motor".into();
     pg.symbols.push(SymbolInst { id: 3, function_text: "Motor\nPump 1".into(), ..Default::default() });
     pg.symbols[0].values.insert("user.note".into(), "Keep dry".into());
     pg.symbols[0].values.insert("user.code".into(), "AB".into());

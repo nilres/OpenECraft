@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::store::ProjectStore;
 // uses of the module
 
 /// The editor with the demo project open on its second page.
@@ -257,6 +258,8 @@ fn a_project_file_or_folder_dropped_onto_the_window_opens() {
     // A dropped folder opens the project folder in it.
     app.open_dropped(&ctx, vec![dropped(dir.join("folder"))], None);
     app.poll_loaded(&ctx);
+    assert!(app.reading.is_some(), "a project folder is read beside the window");
+    app.finish_reading(&ctx);
     assert_eq!(app.session.prj.info.name, "Dropped folder");
     assert_eq!(app.session.file_name.as_deref(), Some(manifest.display().to_string().as_str()));
 
@@ -763,4 +766,136 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
     assert!(!errors(&app).is_empty(), "the failure is told");
     assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
     assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
+}
+
+#[test]
+fn a_folder_opened_in_a_project_window_replaces_that_project_after_the_read() {
+    use crate::projects::MAIN;
+    let dir = std::env::temp_dir().join(format!("openecraft-open-window-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Opened folder".into();
+    let manifest = dir.join("folder").join("Opened.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    app.session.prj.test_edit().info.company = "Unsaved in the main window".into();
+    app.session.commit(true);
+    let main = app.session.prj.info.name.clone();
+    let mut second = Project::new_default();
+    second.info.name = "Second".into();
+    app.open_project_window(second, None);
+    let n = *app.projects.ids().last().unwrap();
+    app.bring_to_front(n);
+    // File › Open in the window of the second project, which has no unsaved changes.
+    let loaded = Loaded { purpose: Purpose::Project, name: manifest.display().to_string(), bytes: Vec::new(), folder: None, handle: None };
+    app.file_loaded(&ctx, loaded);
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // The main window comes to the front while the folder is read.
+    app.bring_to_front(MAIN);
+    app.finish_reading(&ctx);
+    assert_eq!(app.current, n);
+    assert_eq!(app.project_label(n), "Opened folder");
+    assert_eq!(app.project_label(MAIN), format!("{main} *"));
+    app.bring_to_front(MAIN);
+    assert_eq!(app.session.prj.info.company, "Unsaved in the main window", "the main project keeps its changes");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_project_dropped_while_a_folder_is_read_opens_after_it() {
+    let dir = std::env::temp_dir().join(format!("openecraft-drop-reading-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Read folder".into();
+    let manifest = dir.join("folder").join("Read.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+    prj.info.name = "Dropped later".into();
+    let file = dir.join("later.oec");
+    std::fs::write(&file, prj.to_json()).unwrap();
+
+    let (mut app, ctx) = app();
+    app.take_opens(&ctx, vec![dropped(dir.join("folder"))]);
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // A project dropped meanwhile waits: the read must not replace it afterwards.
+    let before = app.session.prj.info.name.clone();
+    app.take_opens(&ctx, vec![dropped(file.clone())]);
+    assert_eq!(app.session.prj.info.name, before);
+    assert!(app.reading.is_some());
+    app.finish_reading(&ctx);
+    assert_eq!(app.session.prj.info.name, "Read folder");
+    // The last choice wins.
+    app.take_opens(&ctx, Vec::new());
+    assert_eq!(app.session.prj.info.name, "Dropped later");
+    assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The editor with a project folder on a file system of its own (the browser's private one,
+/// here in memory), as a folder kept in the browser is opened.
+fn app_on_own_file_system() -> (App, egui::Context, openecraft_core::fsys::Fs) {
+    let (mut app, ctx) = app();
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let manifest = std::path::PathBuf::from("/openecraft/projects/plant-1/plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create_in(&fs, &manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let loaded = openecraft_core::store::ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    app.replace_project_in(Some(fs.clone()), false, loaded.project, Some(manifest.display().to_string()));
+    assert!(app.session.saves_per_operation() && app.session.on_own_file_system());
+    (app, ctx, fs)
+}
+
+/// Save on a folder kept in the browser downloads nothing: the folder is saved with every change.
+#[test]
+fn save_on_a_folder_kept_in_the_browser_keeps_it_there() {
+    let (mut app, ctx, _fs) = app_on_own_file_system();
+    let file = app.session.file_name.clone();
+    app.save(&ctx, false);
+    assert_eq!(app.session.file_name, file);
+    assert!(app.session.saves_per_operation() && app.session.on_own_file_system());
+    assert!(app.messages.last().is_some_and(|m| m.detail.contains("saved with every change") || m.text.contains("saved with every change")));
+}
+
+/// Saved as a file elsewhere (a download in the browser): the folder kept is no longer the
+/// project's, and a read-only tab is read only no more.
+#[test]
+fn a_folder_kept_in_the_browser_saved_elsewhere_leaves_it() {
+    let (mut app, ctx, _fs) = app_on_own_file_system();
+    app.browser_read_only = true;
+    app.saved(&ctx, Ok(Some(("plant.oecp".into(), 0))));
+    assert!(!app.session.on_own_file_system() && !app.session.saves_per_operation());
+    assert!(!app.browser_read_only && !app.view_only());
+}
+
+/// The unsaved-changes question on a folder kept in the browser whose last change its worker
+/// has not confirmed yet: Save waits for the worker, then the action runs.
+#[test]
+fn save_in_the_question_waits_for_the_worker_of_a_folder_kept_in_the_browser() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    let (mut app, ctx) = app();
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    mirror.load(openecraft_core::fsys::FileSystem::id(&*mirror), 0, vec![(std::path::PathBuf::from("/projects"), None)]).unwrap();
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create_in(&fs, &manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let loaded = openecraft_core::store::ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    app.replace_project_in(Some(fs.clone()), false, loaded.project, Some(manifest.display().to_string()));
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, batch.last());
+    app.session.prj.test_edit().info.name = "Edited".into();
+    app.session.commit(true);
+    assert!(app.session.awaiting_disk());
+    app.request_replace(&ctx, crate::app::Replace::Project(Box::new(openecraft_core::model::Project::new_default()), None));
+    assert!(app.discard.pending().is_some());
+    app.discard.save();
+    app.save(&ctx, false);
+    assert!(app.discard.after_save(!app.unsaved_projects(false).is_empty(), app.saves_under_way()).is_none());
+    assert!(app.discard.saving() && !app.discard.not_saved, "the question waits for the worker");
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, batch.last());
+    assert!(app.session.poll_disk() && !app.session.dirty());
+    let r = app.discard.after_save(!app.unsaved_projects(false).is_empty(), app.saves_under_way()).expect("the action runs once saved");
+    app.perform(&ctx, r);
+    assert_eq!(app.session.prj.info.name, openecraft_core::model::Project::new_default().info.name);
 }

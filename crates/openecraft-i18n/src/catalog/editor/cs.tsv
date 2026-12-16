@@ -2215,6 +2215,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Načíst so
 Readdress card	Přeadresovat kartu
 Reading the folder…	Čtení složky…
 Reading the parts file	Čtení souboru dílů
+Reading the project folder	Čtení složky projektu
 Reading the reference drawing failed: {}	Načtení referenčního výkresu selhalo: {}
 Reading the reference drawings	Načítání referenčních výkresů
 Reading {}	Čtení {}
@@ -2999,6 +3000,7 @@ The project has no reference drawings	Projekt nemá žádné referenční výkre
 The project has no rooms	Projekt nemá žádné místnosti
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt se analyzuje a kontroluje na pozadí; do té doby zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení nebo vodičů zůstanou pohledy, které analýzu potřebují, prázdné, dokud neskončí.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt se kontroluje ve workeru vedle stránky; do jeho dokončení zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení či vodičů jsou až do další kontroly projektu skryty zprávy, které ukazují na místo.
+The project of the last session is now kept in the browser's file system.	Projekt z poslední relace je nyní uložen v souborovém systému prohlížeče.
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace
 The project server {} could not open {}.	Server projektů {} nemohl otevřít {}.
@@ -3334,6 +3336,7 @@ Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writes the saved workspaces to a file for another computer	Zapíše uložené pracovní prostory do souboru pro jiný počítač
+Writing the cache of the project folder	Zápis mezipaměti složky projektu
 Writing…	Píše…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD

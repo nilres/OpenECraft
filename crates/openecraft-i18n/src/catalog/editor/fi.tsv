@@ -2236,6 +2236,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Lue toisen 
 Readdress card	Osoita kortti uudelleen
 Reading the folder…	Luetaan kansiota…
 Reading the parts file	Luetaan osatiedostoa
+Reading the project folder	Luetaan projektikansiota
 Reading the reference drawing failed: {}	Viitepiirustuksen lukeminen epäonnistui: {}
 Reading the reference drawings	Luetaan viitepiirustuksia
 Reading {}	Luetaan {}
@@ -3031,6 +3032,7 @@ The project is being saved.	Projektia tallennetaan.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektia tarkistetaan workerissa sivun vieressä; näytetyt tulokset ovat aiemmasta tilasta, kunnes se on valmis. Kun sivuja, laitteita tai johtimia on lisätty tai poistettu, paikkaan osoittavat viestit ovat piilossa, kunnes projekti tarkistetaan uudelleen.
 The project is open on the project server again (a new session). Your changes are kept and lock again as needed.	Projekti on taas auki projektipalvelimella (uusi istunto). Muutoksesi säilyvät ja lukitaan tarvittaessa uudelleen.
 The project is open on the project server again. Changed by another user meanwhile: {}. Your version is kept in the Project server pane.	Projekti on taas auki projektipalvelimella. Toinen käyttäjä muutti sillä välin: {}. Oma versiosi säilyy Projektipalvelin-paneelissa.
+The project of the last session is now kept in the browser's file system.	Edellisen istunnon projekti säilytetään nyt selaimen tiedostojärjestelmässä.
 The project server does not answer: changes are not saved on it until the connection is back	Projektipalvelin ei vastaa: muutoksia ei tallenneta sinne ennen kuin yhteys palaa
 The project server does not open this project again. Try again, or keep working on a local copy.	Projektipalvelin ei avaa tätä projektia uudelleen. Yritä uudelleen tai jatka työtä paikallisella kopiolla.
 The project server has confirmed no save of this session yet	Projektipalvelin ei ole vielä vahvistanut yhtään tämän istunnon tallennusta
@@ -3376,6 +3378,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
+Writing the cache of the project folder	Kirjoitetaan projektikansion välimuistia
 Writing…	Kirjoittaa…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP

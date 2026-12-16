@@ -1477,8 +1477,10 @@ impl Editor {
     /// committed yet, the frame), built afresh for every call when no analysis is known.
     fn page_index(&self, prj: &Project, page_i: usize) -> Arc<PageIndex> {
         let page = &prj.pages[page_i];
-        let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page(prj, page_i)) };
-        let (dimensions, shapes, images) = page.graphics_ready().map_or((0, 0, 0), |g| (g.dimensions().len(), g.shapes().len(), g.images().len()));
+        // While the drawing loads (the browser) its items are left out: the frame never loads it.
+        let drawn = page.graphics_ready();
+        let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page_with(prj, page_i, drawn)) };
+        let (dimensions, shapes, images) = drawn.map_or((0, 0, 0), |g| (g.dimensions().len(), g.shapes().len(), g.images().len()));
         let key = (
             page.id,
             analysis,
@@ -1489,7 +1491,7 @@ impl Editor {
         match cache.as_ref().filter(|(k, _)| *k == key) {
             Some((_, ix)) => ix.clone(),
             None => {
-                let ix = Arc::new(PageIndex::of_page(prj, page_i));
+                let ix = Arc::new(PageIndex::of_page_with(prj, page_i, drawn));
                 *cache = Some((key, ix.clone()));
                 ix
             }
@@ -1801,6 +1803,8 @@ impl Editor {
             review_selected: self.review_selected,
             screen: true,
             macro_boxes: self.show_macro_boxes,
+            // A page whose drawing loads is drawn without it, never waiting for the disk.
+            drawing_ready: true,
             ..Default::default()
         };
         // Highlight the complete potential of a selected wire.
@@ -1997,6 +2001,11 @@ impl Editor {
                 tr("Generated page – edit via page properties")
             };
             painter.text(rect.left_top() + vec2(10.0, 10.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.frame);
+        }
+        // A graphics file that cannot be read: the page shows nothing drawn and keeps the file.
+        if let Some(failed) = prj.pages[page_i].graphics_failed() {
+            let msg = tr_fmt!("The drawing of this page cannot be read and is not saved until the file is repaired: {}", failed);
+            painter.text(rect.left_top() + vec2(10.0, 30.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.error);
         }
 
         // Status line
