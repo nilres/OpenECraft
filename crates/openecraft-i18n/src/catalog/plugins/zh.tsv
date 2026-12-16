@@ -323,7 +323,7 @@ Draw wires in their colour	按导线颜色绘制导线
 Draw wires to the connection points facing its free arms	向正对其空闲分支的连接点绘制连接线
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	图纸比例：页上每毫米对应的实际长度，例如 1 : 50 为 50（形状尺寸、新尺寸标注）
 Draws a circuit from a description on a new page	根据描述在新页上绘制回路
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	再次绘制设备的某个功能，例如以单线方式或在概览页上：新符号显示该功能的数据。仅以单线方式绘制的功能可由此获得其多线符号。表示类型由页和符号决定
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	再次绘制设备的某个功能，例如以单线方式或在概览页上：新符号显示该功能的数据。仅以单线方式绘制的功能可由此获得其多线符号。表示类型由页和符号决定。如果指定 enclosure 而不是 page 和 symbol，则将主功能的设备放置到安装板布局中
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	按预览显示的方式将页面绘制为 SVG；选项：黑白、以对象为中心、包含不打印图层的对象、不含交叉引用（默认均关闭）
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	绘制任意形状轮廓的区域：主功能位于其中的设备获得它的结构标识，而不是页的
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	在两个连接点之间绘制导线，例如从 -K1:A1 到 -S1:14（不明确的使用 #id:pin，电位使用名称，无标识的连接点使用 1、2…）
@@ -525,6 +525,7 @@ Item id	元素 ID
 Item id of the frame	框架的项目 ID
 Item id of the symbol (list_placements)	符号的元素 ID (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	功能的符号或其某个放置的符号的元素 ID (list_placements)
+Item id of the symbol or the panel item (list_placements)	符号或安装板布局元素的元素 ID (list_placements)
 Item ids	元素 ID
 Item numbers	条目编号
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	元素 {} 位于柜体布局中：请使用 set_panel_item 或 place_panel_device 更改
@@ -923,6 +924,7 @@ Panel manufacturing	机柜制造
 Panel of a field grid: with its plastic cover (false: taken off)	分区网格中的面板：带塑料盖板（false：已拆下）
 Paper height in mm (custom paper)	纸张高度 (mm)（自定义纸张）
 Paper width in mm (custom paper)	纸张宽度 (mm)（自定义纸张）
+Parameter {} does not go with {}	参数 {} 不能与 {} 一起使用
 Parameters of the prompt	提示词参数
 Part lifecycle	部件生命周期
 Part number of a luminaire for the ceiling	天花板灯具的部件号
@@ -1079,7 +1081,7 @@ Removes a report block; the pages it generated stay	移除报表块；其生成�
 Removes a routing path or reservation	移除布线路径或预留
 Removes a segment with everything below it	删除规划段及其下的所有内容
 Removes a station; its cards stay unassigned, its bus connections are removed	移除站；其卡件保持未分配，其总线连接将被移除
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	删除设备的一个符号。如果该符号保存着其功能的数据，则由一个附加放置接管这些数据；主功能仅有的一个放置不会被删除（delete_device 删除设备）
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	删除设备的一个符号。如果该符号保存着其功能的数据，则由一个附加放置接管这些数据；主功能仅有的一个放置不会被删除（delete_device 删除设备）。也可以从安装板布局中移除设备
 Removes a user property with all its values and placements	删除用户属性及其所有值和放置
 Removes the bus connection of a port	移除端口的总线连接
 Removes the bus system with its connections	移除总线系统及其连接

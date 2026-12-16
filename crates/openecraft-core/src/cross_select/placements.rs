@@ -3,6 +3,7 @@
 //! ([`crate::representation`]). Nothing is stored: a placed symbol is its own placement,
 //! a panel item of a device is the panel layout's.
 
+use crate::model::panel::ItemKind;
 use crate::model::Project;
 pub use crate::representation::{representation_type, symbol_type, RepresentationType, Surface, TYPES};
 
@@ -30,7 +31,7 @@ pub struct Placement {
 pub fn placements(prj: &Project, tag: &str) -> Vec<Placement> {
     let symbols = prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().filter(|s| s.tag == tag).map(move |s| Placement { ty: symbol_type(prj, i, &s.sym), container: Container::Page(i), id: s.id, x: s.pos.x, y: s.pos.y }));
     let panel = representation_type("panel_2d").expect("built-in type");
-    let items = prj.layout.enclosures.iter().enumerate().flat_map(|(e, enc)| enc.items.iter().filter(|it| it.tag == tag).map(move |it| Placement { ty: panel, container: Container::Enclosure(e), id: it.id, x: it.x, y: it.y }));
+    let items = prj.layout.enclosures.iter().enumerate().flat_map(|(e, enc)| enc.items.iter().filter(|it| it.kind == ItemKind::Device && it.tag == tag).map(move |it| Placement { ty: panel, container: Container::Enclosure(e), id: it.id, x: it.x, y: it.y }));
     symbols.chain(items).collect()
 }
 

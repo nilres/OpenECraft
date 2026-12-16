@@ -326,7 +326,7 @@ Draw wires in their colour	Telleri kendi renklerinde çiz
 Draw wires to the connection points facing its free arms	Boş kollarına bakan bağlantı noktalarına tel çiz
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Çizim ölçeği: sayfadaki milimetre başına gerçek uzunluk, ör. 1 : 50 için 50 (şekillerin boyutları, yeni ölçülendirmeler)
 Draws a circuit from a description on a new page	Bir açıklamaya göre yeni bir sayfaya devre çizer
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	Bir cihazın fonksiyonunu bir kez daha çizer, örn. tek hat olarak veya bir genel bakış sayfasında: yeni sembol onun verilerini gösterir. Yalnızca tek hat olarak çizilmiş bir fonksiyon çok hatlı sembolünü bu yolla alır. Gösterim türü sayfaya ve sembole göre belirlenir
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Bir cihazın fonksiyonunu bir kez daha çizer, örn. tek hat olarak veya bir genel bakış sayfasında: yeni sembol onun verilerini gösterir. Yalnızca tek hat olarak çizilmiş bir fonksiyon çok hatlı sembolünü bu yolla alır. Gösterim türü sayfaya ve sembole göre belirlenir. page ve symbol yerine enclosure verilirse, bir ana fonksiyonun cihazını pano yerleşimine yerleştirir
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Bir sayfayı önizlemesinin gösterdiği gibi SVG olarak çizer; seçenekler: siyah beyaz, öğelere ortalanmış, yazdırılmayan katmanların öğeleriyle, çapraz referanslar olmadan (her biri varsayılan olarak kapalı)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Herhangi bir şekilde dış hattı olan bir bölge çizer: ana fonksiyonu içinde olan cihazlar sayfanınkiler yerine onun yapı tanımlayıcılarını alır
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	İki bağlantı noktası arasına tel çizer, ör. -K1:A1 ile -S1:14 arası (belirsiz olanlar için #id:pin, potansiyeller için ad, tanımı olmayan noktalar için 1, 2…)
@@ -529,6 +529,7 @@ Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
 Item id of the symbol (list_placements)	Sembolün öğe kimliği (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Fonksiyonun sembolünün veya yerleştirmelerinden birinin sembolünün öğe kimliği (list_placements)
+Item id of the symbol or the panel item (list_placements)	Sembolün veya pano yerleşimindeki öğenin öğe kimliği (list_placements)
 Item ids	Öğe kimlikleri
 Item numbers	Öğe numaraları
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	{} öğesi pano yerleşiminde: set_panel_item veya place_panel_device ile değiştirin
@@ -932,6 +933,7 @@ Panel manufacturing	Pano üretimi
 Panel of a field grid: with its plastic cover (false: taken off)	Alan ızgarasının paneli: plastik kapağıyla (false: çıkarılmış)
 Paper height in mm (custom paper)	mm cinsinden kâğıt yüksekliği (özel kâğıt)
 Paper width in mm (custom paper)	mm cinsinden kâğıt genişliği (özel kâğıt)
+Parameter {} does not go with {}	{} parametresi {} ile birlikte kullanılamaz
 Parameters of the prompt	İstemin parametreleri
 Part lifecycle	Parça yaşam döngüsü
 Part number of a luminaire for the ceiling	Bir tavan armatürünün parça numarası
@@ -1088,7 +1090,7 @@ Removes a report block; the pages it generated stay	Bir rapor bloğunu kaldırı
 Removes a routing path or reservation	Bir yönlendirme yolunu veya ayrılmış alanı kaldırır
 Removes a segment with everything below it	Bir segmenti altındaki her şeyle birlikte kaldırır
 Removes a station; its cards stay unassigned, its bus connections are removed	Bir istasyonu kaldırır; kartları atanmamış kalır, bus bağlantıları kaldırılır
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	Bir cihazın sembolünü kaldırır. Sembol fonksiyonunun verilerini taşıyorsa, verileri bir ek yerleştirme devralır; bir ana fonksiyonun tek yerleştirmesi kaldırılmaz (delete_device cihazı siler)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Bir cihazın sembolünü kaldırır. Sembol fonksiyonunun verilerini taşıyorsa, verileri bir ek yerleştirme devralır; bir ana fonksiyonun tek yerleştirmesi kaldırılmaz (delete_device cihazı siler). Bir cihazı pano yerleşiminden de kaldırır
 Removes a user property with all its values and placements	Bir kullanıcı özelliğini tüm değerleri ve yerleştirmeleriyle birlikte kaldırır
 Removes the bus connection of a port	Bir portun bus bağlantısını kaldırır
 Removes the bus system with its connections	Bus sistemini bağlantılarıyla birlikte kaldırır

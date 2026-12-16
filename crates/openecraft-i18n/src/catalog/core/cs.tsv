@@ -2846,11 +2846,13 @@ yellow	žlutá
 {}: the class {} has the letter code {} in {}	{}: třída {} má písmenný kód {} v {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: výřez pro {} přesahuje spáru mezi křídly dveří a vyřezává se ručně
 {}: the device has its main function at symbol {}; place that function instead	{}: hlavní funkce přístroje je u symbolu {}; umístěte místo toho tuto funkci
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: přístroj nemá hlavní funkci k umístění do rozvržení rozváděče; použijte place_panel_device
 {}: the device {} of PV array {} does not exist	{}: zařízení {} FV pole {} neexistuje
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: přístroje na přípojnicovém systému {} odebírají {} A při součiniteli soudobosti {}, nad jeho jmenovitým proudem {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: uzemňovací přípojnice {} FV pole {} neexistuje
 {}: the freestanding PV array {} stands on {}	{}: pozemní FV pole {} stojí na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: pozemní FV pole {} a {} se překrývají
+{}: the function is already placed as {} in enclosure {}	{}: funkce je již umístěna jako {} ve skříni {}
 {}: the function is already placed as {} on page {}	{}: funkce je již umístěna jako {} na stránce {}
 {}: the function is in no representation that can hold the main function	{}: funkce nemá žádné zobrazení, které může nést hlavní funkci
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: samotnou funkci nelze nakreslit na stránku přehledu {}; umístěte ji tam pomocí place_function

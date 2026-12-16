@@ -2846,11 +2846,13 @@ yellow	жёлтый
 {}: the class {} has the letter code {} in {}	{}: класс {} имеет буквенный код {} в {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: вырез для {} выходит за стык между створками двери и выполняется вручную
 {}: the device has its main function at symbol {}; place that function instead	{}: главная функция устройства находится у символа {}; разместите вместо этого её
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: у устройства нет главной функции для размещения в компоновке шкафа; используйте place_panel_device
 {}: the device {} of PV array {} does not exist	{}: устройство {} фотоэлектрического поля {} не существует
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: устройства на системе сборных шин {} потребляют {} A с коэффициентом одновременности {}, выше её номинального тока {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: шины заземления {} фотоэлектрического поля {} не существует
 {}: the freestanding PV array {} stands on {}	{}: наземное фотоэлектрическое поле {} стоит на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземные фотоэлектрические поля {} и {} накладываются друг на друга
+{}: the function is already placed as {} in enclosure {}	{}: функция уже размещена как {} в корпусе {}
 {}: the function is already placed as {} on page {}	{}: функция уже размещена как {} на листе {}
 {}: the function is in no representation that can hold the main function	{}: у функции нет представления, которое может содержать главную функцию
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: саму функцию нельзя начертить на листе обзора {}; разместите её там с помощью place_function

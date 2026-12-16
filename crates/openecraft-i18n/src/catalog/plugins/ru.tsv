@@ -326,7 +326,7 @@ Draw wires in their colour	Рисовать провода их цветом
 Draw wires to the connection points facing its free arms	Провести провода к точкам подключения напротив его свободных плеч
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Масштаб чертежа: реальная длина на миллиметр листа, например 50 для 1 : 50 (размеры фигур, новые размерные линии)
 Draws a circuit from a description on a new page	Рисует цепь по описанию на новом листе
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	Чертит функцию устройства ещё раз, например однолинейно или на листе обзора: новый символ показывает её данные. Функция, начерченная только однолинейно, получает так свой многолинейный символ. Тип представления определяется листом и символом
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Чертит функцию устройства ещё раз, например однолинейно или на листе обзора: новый символ показывает её данные. Функция, начерченная только однолинейно, получает так свой многолинейный символ. Тип представления определяется листом и символом. С enclosure вместо page и symbol размещает устройство главной функции в компоновке шкафа
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Рисует страницу в SVG так, как её показывает предварительный просмотр; параметры: в чёрно-белом виде, с центром на элементах, с элементами непечатаемых слоёв, без перекрёстных ссылок (каждый по умолчанию выключен)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Рисует область с контуром любой формы: устройства, главная функция которых лежит в ней, получают её обозначения структуры вместо обозначений листа
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Рисует провод между двумя точками подключения, например от -K1:A1 к -S1:14 (#id:pin для неоднозначных, имя для потенциалов, 1, 2… для точек без обозначения)
@@ -529,6 +529,7 @@ Item id	ID элемента
 Item id of the frame	Идентификатор элемента рамки
 Item id of the symbol (list_placements)	ID элемента символа (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID элемента символа функции или одного из её размещений (list_placements)
+Item id of the symbol or the panel item (list_placements)	ID элемента символа или элемента компоновки шкафа (list_placements)
 Item ids	ID элементов
 Item numbers	Номера элементов
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Элемент {} находится в компоновке шкафа: измените его с помощью set_panel_item или place_panel_device
@@ -932,6 +933,7 @@ Panel manufacturing	Изготовление шкафов
 Panel of a field grid: with its plastic cover (false: taken off)	Панель сетки полей: с пластиковой крышкой (false: снята)
 Paper height in mm (custom paper)	Высота бумаги в мм (пользовательский формат)
 Paper width in mm (custom paper)	Ширина бумаги в мм (пользовательский формат)
+Parameter {} does not go with {}	Параметр {} нельзя использовать вместе с {}
 Parameters of the prompt	Параметры промпта
 Part lifecycle	Жизненный цикл изделия
 Part number of a luminaire for the ceiling	Номер изделия светильника для потолка
@@ -1088,7 +1090,7 @@ Removes a report block; the pages it generated stay	Удаляет блок от
 Removes a routing path or reservation	Удаляет путь прокладки или резервирование
 Removes a segment with everything below it	Удаляет сегмент со всем, что находится под ним
 Removes a station; its cards stay unassigned, its bus connections are removed	Удаляет станцию; её платы остаются без назначения, её шинные соединения удаляются
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	Удаляет символ устройства. Если он содержит данные своей функции, их принимает дополнительное размещение; единственное размещение главной функции не удаляется (delete_device удаляет устройство)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Удаляет символ устройства. Если он содержит данные своей функции, их принимает дополнительное размещение; единственное размещение главной функции не удаляется (delete_device удаляет устройство). Также убирает устройство из компоновки шкафа
 Removes a user property with all its values and placements	Удаляет пользовательское свойство со всеми значениями и размещениями
 Removes the bus connection of a port	Удаляет шинное соединение порта
 Removes the bus system with its connections	Удаляет шинную систему вместе с её соединениями

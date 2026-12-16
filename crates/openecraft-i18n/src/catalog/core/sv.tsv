@@ -2846,11 +2846,13 @@ yellow	gul
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: urtaget för {} sträcker sig över fogen mellan dörrbladen och görs för hand
 {}: the device has its main function at symbol {}; place that function instead	{}: apparatens huvudfunktion finns vid symbol {}; placera den funktionen i stället
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: apparaten har ingen huvudfunktion att placera i skåplayouten; använd place_panel_device
 {}: the device {} of PV array {} does not exist	{}: enheten {} för solcellsfält {} finns inte
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: apparaterna på samlingsskensystemet {} tar {} A med sammanlagringsfaktorn {}, över dess märkström {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordningsskenan {} för solcellsfält {} finns inte
 {}: the freestanding PV array {} stands on {}	{}: det markmonterade solcellsfältet {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de markmonterade solcellsfälten {} och {} överlappar varandra
+{}: the function is already placed as {} in enclosure {}	{}: funktionen är redan placerad som {} i kapsling {}
 {}: the function is already placed as {} on page {}	{}: funktionen är redan placerad som {} på sidan {}
 {}: the function is in no representation that can hold the main function	{}: funktionen finns inte i någon representation som kan innehålla huvudfunktionen
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: själva funktionen kan inte ritas på översiktssidan {}; placera den där med place_function

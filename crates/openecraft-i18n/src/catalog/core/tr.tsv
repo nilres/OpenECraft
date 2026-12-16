@@ -2845,11 +2845,13 @@ yellow	sarı
 {}: the class {} has the letter code {} in {}	{}: {} sınıfının harf kodu {} ({})
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} için kesim kapı kanatları arasındaki ek yerinin üzerine taşıyor ve elle yapılır
 {}: the device has its main function at symbol {}; place that function instead	{}: cihazın ana fonksiyonu {} sembolünde; bunun yerine o fonksiyonu yerleştirin
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: cihazın pano yerleşimine yerleştirilecek ana fonksiyonu yok; place_panel_device kullanın
 {}: the device {} of PV array {} does not exist	{0}: PV dizisi {2} için {1} cihazı mevcut değil
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{0}: {1} bara sistemindeki cihazlar {3} eşzamanlılık katsayısıyla {2} A çekiyor, anma akımı {4} A üzerinde
 {}: the earthing busbar {} of PV array {} does not exist	{0}: PV dizisi {2} için topraklama barası {1} yok
 {}: the freestanding PV array {} stands on {}	{}: arazi tipi PV dizisi {}, {} üzerinde duruyor
 {}: the freestanding PV arrays {} and {} stand on each other	{}: arazi tipi PV dizileri {} ve {} üst üste duruyor
+{}: the function is already placed as {} in enclosure {}	{}: fonksiyon zaten {} olarak {} panosuna yerleştirilmiş
 {}: the function is already placed as {} on page {}	{}: fonksiyon zaten {} olarak {} sayfasına yerleştirilmiş
 {}: the function is in no representation that can hold the main function	{}: fonksiyonun, ana fonksiyonu taşıyabilecek bir gösterimi yok
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: fonksiyonun kendisi {} genel bakış sayfasında çizilemez; oraya place_function ile yerleştirin

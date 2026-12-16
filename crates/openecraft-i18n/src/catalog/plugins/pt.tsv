@@ -326,7 +326,7 @@ Draw wires in their colour	Desenhar os fios em sua cor
 Draw wires to the connection points facing its free arms	Desenhar fios até os pontos de conexão voltados para os seus braços livres
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Escala do desenho: comprimento real por milímetro na página, por exemplo, 50 para 1 : 50 (tamanhos das formas, novas cotas)
 Draws a circuit from a description on a new page	Desenha um circuito a partir de uma descrição em uma nova página
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	Desenha uma função de um dispositivo mais uma vez, p. ex. em unifilar ou em uma página de visão geral: o novo símbolo mostra os dados dela. Uma função desenhada só em unifilar recebe assim o seu símbolo multifilar. O tipo de representação resulta da página e do símbolo
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Desenha uma função de um dispositivo mais uma vez, p. ex. em unifilar ou em uma página de visão geral: o novo símbolo mostra os dados dela. Uma função desenhada só em unifilar recebe assim o seu símbolo multifilar. O tipo de representação resulta da página e do símbolo. Com enclosure em vez de page e symbol, posiciona o dispositivo de uma função principal no layout do painel
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Desenha uma página como SVG como sua pré-visualização a mostra; opções: em preto e branco, centrada em itens, com os itens de camadas que não são impressas, sem referências cruzadas (cada uma desativada por padrão)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Desenha uma região com um contorno de qualquer forma: os dispositivos cuja função principal está nela recebem seus identificadores de estrutura em vez dos da página
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Desenha um fio entre dois pontos de conexão, por exemplo, -K1:A1 até -S1:14 (#id:pin para os ambíguos, o nome para potenciais, 1, 2… para pontos sem designação)
@@ -529,6 +529,7 @@ Item id	ID do item
 Item id of the frame	Id do item do quadro
 Item id of the symbol (list_placements)	ID do item do símbolo (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID do item do símbolo da função ou de um dos seus posicionamentos (list_placements)
+Item id of the symbol or the panel item (list_placements)	ID do item do símbolo ou do item do layout do painel (list_placements)
 Item ids	IDs dos itens
 Item numbers	Números de item
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	O item {} está no layout do painel: altere-o com set_panel_item ou place_panel_device
@@ -932,6 +933,7 @@ Panel manufacturing	Fabricação de painéis
 Panel of a field grid: with its plastic cover (false: taken off)	Painel de uma grade de campos: com a sua tampa plástica (false: retirada)
 Paper height in mm (custom paper)	Altura do papel em mm (papel personalizado)
 Paper width in mm (custom paper)	Largura do papel em mm (papel personalizado)
+Parameter {} does not go with {}	O parâmetro {} não combina com {}
 Parameters of the prompt	Parâmetros do prompt
 Part lifecycle	Ciclo de vida da peça
 Part number of a luminaire for the ceiling	Número de peça de uma luminária para o teto
@@ -1088,7 +1090,7 @@ Removes a report block; the pages it generated stay	Remove um bloco de relatóri
 Removes a routing path or reservation	Remove um caminho de roteamento ou uma reserva
 Removes a segment with everything below it	Remove um segmento com tudo abaixo dele
 Removes a station; its cards stay unassigned, its bus connections are removed	Remove uma estação; seus cartões ficam sem atribuição, suas conexões de barramento são removidas
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	Remove um símbolo de um dispositivo. Se ele contém os dados da sua função, um posicionamento adicional os assume; o único posicionamento de uma função principal não é removido (delete_device exclui o dispositivo)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Remove um símbolo de um dispositivo. Se ele contém os dados da sua função, um posicionamento adicional os assume; o único posicionamento de uma função principal não é removido (delete_device exclui o dispositivo). Também remove um dispositivo do layout do painel
 Removes a user property with all its values and placements	Remove uma propriedade do usuário com todos os seus valores e posicionamentos
 Removes the bus connection of a port	Remove a conexão de barramento de uma porta
 Removes the bus system with its connections	Remove o sistema de barramento com suas conexões

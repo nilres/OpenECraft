@@ -326,7 +326,7 @@ Draw wires in their colour	Tegn ledninger i deres farve
 Draw wires to the connection points facing its free arms	Tegn ledere til tilslutningspunkterne over for dets frie arme
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tegningsskala: faktisk længde pr. millimeter på siden, f.eks. 50 for 1 : 50 (størrelser af figurer, nye målsætninger)
 Draws a circuit from a description on a new page	Tegner en kreds ud fra en beskrivelse på en ny side
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	Tegner en funktion i en enhed en gang til, f.eks. enstreget eller på en oversigtsside: det nye symbol viser funktionens data. En funktion, der kun er tegnet enstreget, får sit flerstregede symbol på denne måde. Repræsentationstypen følger af siden og symbolet
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Tegner en funktion i en enhed en gang til, f.eks. enstreget eller på en oversigtsside: det nye symbol viser funktionens data. En funktion, der kun er tegnet enstreget, får sit flerstregede symbol på denne måde. Repræsentationstypen følger af siden og symbolet. Med enclosure i stedet for page og symbol placerer den enheden for en hovedfunktion i tavlelayoutet
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Tegner en side som SVG, som forhåndsvisningen viser den; valg: i sort-hvid, centreret på elementer, med elementerne på lag, der ikke udskrives, uden krydsreferencer (hvert slået fra som standard)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tegner et område med et omrids af vilkårlig form: de enheder, hvis hovedfunktion ligger i det, får dets strukturbetegnelser i stedet for sidens
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tegner en ledning mellem to tilslutningspunkter, f.eks. -K1:A1 til -S1:14 (#id:pin for tvetydige, navnet for potentialer, 1, 2… for punkter uden betegnelse)
@@ -529,6 +529,7 @@ Item id	Element-id
 Item id of the frame	Element-id for rammen
 Item id of the symbol (list_placements)	Element-id for symbolet (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Element-id for symbolet for funktionen eller for en af dens placeringer (list_placements)
+Item id of the symbol or the panel item (list_placements)	Element-id for symbolet eller elementet i tavlelayoutet (list_placements)
 Item ids	Element-id'er
 Item numbers	Elementnumre
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Element {} er i tavlelayoutet: ændr det med set_panel_item eller place_panel_device
@@ -932,6 +933,7 @@ Panel manufacturing	Tavleproduktion
 Panel of a field grid: with its plastic cover (false: taken off)	Felt i et feltgitter: med sin plastafdækning (false: taget af)
 Paper height in mm (custom paper)	Papirhøjde i mm (brugerdefineret papir)
 Paper width in mm (custom paper)	Papirbredde i mm (brugerdefineret papir)
+Parameter {} does not go with {}	Parameteren {} passer ikke sammen med {}
 Parameters of the prompt	Promptens parametre
 Part lifecycle	Artiklens livscyklus
 Part number of a luminaire for the ceiling	Artikelnummer på en loftarmatur
@@ -1088,7 +1090,7 @@ Removes a report block; the pages it generated stay	Fjerner en rapportblok; de s
 Removes a routing path or reservation	Fjerner en føringsvej eller reservation
 Removes a segment with everything below it	Fjerner et segment med alt under det
 Removes a station; its cards stay unassigned, its bus connections are removed	Fjerner en station; dens kort forbliver utildelte, dens busforbindelser fjernes
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	Fjerner et symbol for en enhed. Hvis det indeholder sin funktions data, overtager en yderligere placering dem; den eneste placering af en hovedfunktion fjernes ikke (delete_device sletter enheden)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Fjerner et symbol for en enhed. Hvis det indeholder sin funktions data, overtager en yderligere placering dem; den eneste placering af en hovedfunktion fjernes ikke (delete_device sletter enheden). Den fjerner også en enhed fra tavlelayoutet
 Removes a user property with all its values and placements	Fjerner en brugeregenskab med alle dens værdier og placeringer
 Removes the bus connection of a port	Fjerner busforbindelsen for en port
 Removes the bus system with its connections	Fjerner bussystemet med dets forbindelser

@@ -2749,10 +2749,12 @@ yellow	黄色
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}：{} 的开孔跨过了门扇之间的连接处，需手工加工
 {}: the device has its main function at symbol {}; place that function instead	{}：设备的主功能在符号 {} 上；请放置该功能
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}：该设备没有可放置到安装板布局中的主功能；请使用 place_panel_device
 {}: the device {} of PV array {} does not exist	{0}：光伏阵列 {2} 的设备 {1} 不存在
 {}: the earthing busbar {} of PV array {} does not exist	{0}：光伏阵列 {2} 的接地母线 {1} 不存在
 {}: the freestanding PV array {} stands on {}	{}：地面光伏阵列 {} 位于 {} 上
 {}: the freestanding PV arrays {} and {} stand on each other	{}：地面光伏阵列 {} 和 {} 相互重叠
+{}: the function is already placed as {} in enclosure {}	{}：该功能已作为 {} 放置在机柜 {} 中
 {}: the function is already placed as {} on page {}	{}：该功能已以 {} 方式放置在页 {} 上
 {}: the function is in no representation that can hold the main function	{}：该功能没有可承载主功能的表示
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}：功能本身不能绘制在概览页 {} 上；请使用 place_function 将其放置在那里

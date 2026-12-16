@@ -109,6 +109,9 @@ all three, covered by a test.
 
 ### PR 4: Panel layout and cross references (M)
 
+In two PRs: the panel layout first, then the cross references. The link of a panel item is derived from the tag of its
+device, nothing is stored for it.
+
 - Decision 4: a panel item of a device is the `panel_2d` placement of its main function. `place_function` takes
   a panel item too.
 - Decision 5: cross references from placements.

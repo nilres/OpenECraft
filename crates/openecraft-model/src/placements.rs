@@ -11,6 +11,7 @@ use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
 use crate::model::{Page, PageKind, Project, SymbolInst};
 use crate::model::options::Item;
+use crate::model::panel::{ItemKind, PanelItem};
 use crate::representation;
 use crate::symbols::{Category, Func, SymbolDef};
 use openecraft_i18n::tr_fmt;
@@ -250,6 +251,13 @@ pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
         return auxiliary;
     }
     mine().filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
+}
+
+/// The function a panel item shows: an item of a whole device is the panel placement of its main function. None for a
+/// rail or a duct, for one terminal or one article placed by itself and for a device without a main function.
+pub fn item_function(prj: &Project, item: &PanelItem) -> Option<u64> {
+    let whole = item.kind == ItemKind::Device && !item.tag.is_empty() && item.terminal.is_empty() && !item.single_part;
+    whole.then(|| main_candidates(prj, &item.tag).first().copied()).flatten()
 }
 
 /// The placement that takes the function `function` of the device `tag` over when its symbol goes: one of a type

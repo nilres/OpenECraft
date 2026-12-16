@@ -326,7 +326,7 @@ Draw wires in their colour	Rita ledningar i deras färg
 Draw wires to the connection points facing its free arms	Rita ledare till anslutningspunkterna som är vända mot dess fria armar
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Ritningsskala: verklig längd per millimeter på sidan, t.ex. 50 för 1 : 50 (storlekar på former, nya måttsättningar)
 Draws a circuit from a description on a new page	Ritar en krets utifrån en beskrivning på en ny sida
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	Ritar en funktion hos en apparat en gång till, t.ex. i enlinje eller på en översiktssida: den nya symbolen visar funktionens data. En funktion som bara är ritad i enlinje får sin flerlinjesymbol på detta sätt. Representationstypen följer av sidan och symbolen
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Ritar en funktion hos en apparat en gång till, t.ex. i enlinje eller på en översiktssida: den nya symbolen visar funktionens data. En funktion som bara är ritad i enlinje får sin flerlinjesymbol på detta sätt. Representationstypen följer av sidan och symbolen. Med enclosure i stället för page och symbol placerar det apparaten för en huvudfunktion i skåplayouten
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Ritar en sida som SVG så som förhandsvisningen visar den; alternativ: i svartvitt, centrerad på objekt, med objekten på lager som inte skrivs ut, utan korsreferenser (vart och ett av som standard)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Ritar ett område med en kontur av valfri form: apparaterna vars huvudfunktion ligger i det får dess strukturbeteckningar i stället för sidans
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Ritar en ledning mellan två anslutningspunkter, t.ex. -K1:A1 till -S1:14 (#id:pin för tvetydiga, namnet för potentialer, 1, 2… för punkter utan beteckning)
@@ -529,6 +529,7 @@ Item id	Objekt-ID
 Item id of the frame	Elementets id för ramen
 Item id of the symbol (list_placements)	Objekt-ID för symbolen (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Objekt-ID för symbolen för funktionen eller för en av dess placeringar (list_placements)
+Item id of the symbol or the panel item (list_placements)	Objekt-ID för symbolen eller objektet i skåplayouten (list_placements)
 Item ids	Objekt-ID:n
 Item numbers	Objektnummer
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Objekt {} finns i skåpslayouten: ändra det med set_panel_item eller place_panel_device
@@ -932,6 +933,7 @@ Panel manufacturing	Skåptillverkning
 Panel of a field grid: with its plastic cover (false: taken off)	Fält i ett fältraster: med sin plastkåpa (false: borttagen)
 Paper height in mm (custom paper)	Papperets höjd i mm (anpassat papper)
 Paper width in mm (custom paper)	Papperets bredd i mm (anpassat papper)
+Parameter {} does not go with {}	Parametern {} kan inte användas tillsammans med {}
 Parameters of the prompt	Promptens parametrar
 Part lifecycle	Artikelns livscykel
 Part number of a luminaire for the ceiling	Artikelnummer för en takarmatur
@@ -1088,7 +1090,7 @@ Removes a report block; the pages it generated stay	Tar bort ett rapportblock; d
 Removes a routing path or reservation	Tar bort en dragningsväg eller reservation
 Removes a segment with everything below it	Tar bort ett segment med allt under det
 Removes a station; its cards stay unassigned, its bus connections are removed	Tar bort en station; dess kort förblir otilldelade, dess bussanslutningar tas bort
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	Tar bort en symbol för en apparat. Om den innehåller sin funktions data tar en ytterligare placering över dem; den enda placeringen av en huvudfunktion tas inte bort (delete_device tar bort apparaten)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Tar bort en symbol för en apparat. Om den innehåller sin funktions data tar en ytterligare placering över dem; den enda placeringen av en huvudfunktion tas inte bort (delete_device tar bort apparaten). Tar även bort en apparat från skåplayouten
 Removes a user property with all its values and placements	Tar bort en användaregenskap med alla dess värden och placeringar
 Removes the bus connection of a port	Tar bort bussanslutningen för en port
 Removes the bus system with its connections	Tar bort bussystemet med dess anslutningar

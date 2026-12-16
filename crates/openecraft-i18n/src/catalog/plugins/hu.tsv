@@ -326,7 +326,7 @@ Draw wires in their colour	Vezetékek rajzolása a saját színükben
 Draw wires to the connection points facing its free arms	Vezetékek rajzolása a szabad karjaival szemközti csatlakozási pontokhoz
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Rajz léptéke: valós hossz az oldal milliméterenként, pl. 50 az 1 : 50 léptékhez (alakzatok méretei, új méretezések)
 Draws a circuit from a description on a new page	Leírás alapján áramkört rajzol egy új oldalra
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	Még egyszer megrajzolja egy készülék funkcióját, pl. egyvonalasan vagy egy áttekintő oldalon: az új szimbólum a funkció adatait mutatja. A csak egyvonalasan megrajzolt funkció így kapja meg többvonalas szimbólumát. Az ábrázolástípus az oldalból és a szimbólumból adódik
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Még egyszer megrajzolja egy készülék funkcióját, pl. egyvonalasan vagy egy áttekintő oldalon: az új szimbólum a funkció adatait mutatja. A csak egyvonalasan megrajzolt funkció így kapja meg többvonalas szimbólumát. Az ábrázolástípus az oldalból és a szimbólumból adódik. Ha page és symbol helyett enclosure van megadva, egy főfunkció készülékét helyezi el a szekrényelrendezésben
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Egy oldalt SVG-ként rajzol meg úgy, ahogy az előnézete mutatja; beállítások: fekete-fehéren, elemekre középre igazítva, a nem nyomtatott rétegek elemeivel, kereszthivatkozások nélkül (alapértelmezésben mind kikapcsolva)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tetszőleges alakú körvonalú tartományt rajzol: azok a készülékek, amelyek főfunkciója benne van, az oldal helyett az ő struktúrajelölőit kapják
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Vezetéket rajzol két csatlakozási pont között, pl. -K1:A1 és -S1:14 között (#id:pin a nem egyértelműeknél, potenciáloknál a név, megnevezés nélküli pontoknál 1, 2…)
@@ -529,6 +529,7 @@ Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
 Item id of the symbol (list_placements)	A szimbólum elemazonosítója (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	A funkció szimbólumának vagy egyik elhelyezésének elemazonosítója (list_placements)
+Item id of the symbol or the panel item (list_placements)	A szimbólum vagy a szekrényelrendezés elemének azonosítója (list_placements)
 Item ids	Elemazonosítók
 Item numbers	Tételszámok
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	A(z) {} elem a szekrényelrendezésben van: a set_panel_item vagy a place_panel_device paranccsal módosítsa
@@ -932,6 +933,7 @@ Panel manufacturing	Szekrénygyártás
 Panel of a field grid: with its plastic cover (false: taken off)	Mezőrács mezője: a műanyag burkolatával (false: levéve)
 Paper height in mm (custom paper)	Papírmagasság mm-ben (egyéni papír)
 Paper width in mm (custom paper)	Papírszélesség mm-ben (egyéni papír)
+Parameter {} does not go with {}	A(z) {} paraméter nem használható ezzel: {}
 Parameters of the prompt	A prompt paraméterei
 Part lifecycle	Alkatrész életciklusa
 Part number of a luminaire for the ceiling	Mennyezeti lámpatest cikkszáma
@@ -1088,7 +1090,7 @@ Removes a report block; the pages it generated stay	Eltávolít egy kimutatásbl
 Removes a routing path or reservation	Eltávolít egy fektetési utat vagy foglalást
 Removes a segment with everything below it	Eltávolít egy szegmenst mindazzal együtt, ami alatta van
 Removes a station; its cards stay unassigned, its bus connections are removed	Eltávolít egy állomást; a kártyái hozzárendelés nélkül maradnak, a buszkapcsolatai törlődnek
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	Eltávolítja egy készülék szimbólumát. Ha az a funkciója adatait hordozza, egy további elhelyezés veszi át azokat; a főfunkció egyetlen elhelyezése nem távolítható el (a delete_device törli a készüléket)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Eltávolítja egy készülék szimbólumát. Ha az a funkciója adatait hordozza, egy további elhelyezés veszi át azokat; a főfunkció egyetlen elhelyezése nem távolítható el (a delete_device törli a készüléket). Készüléket a szekrényelrendezésből is eltávolít
 Removes a user property with all its values and placements	Eltávolít egy felhasználói tulajdonságot az összes értékével és elhelyezésével együtt
 Removes the bus connection of a port	Eltávolítja egy port buszkapcsolatát
 Removes the bus system with its connections	Eltávolítja a buszrendszert a kapcsolataival együtt

@@ -2848,11 +2848,13 @@ yellow	keltainen
 {}: the class {} has the letter code {} in {}	{}: luokan {} kirjaintunnus on {} skeemassa {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: kohteen {} aukko ulottuu ovilehtien välisen raon yli ja leikataan käsin
 {}: the device has its main function at symbol {}; place that function instead	{}: laitteen päätoiminto on symbolissa {}; sijoita sen sijaan se toiminto
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: laitteella ei ole päätoimintoa sijoitettavaksi kaappiasennukseen; käytä komentoa place_panel_device
 {}: the device {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} laitetta {1} ei ole
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: kiskojärjestelmän {} laitteet ottavat {} A tasoituskertoimella {}, yli sen nimellisvirran {} A
 {}: the earthing busbar {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} maadoituskiskoa {1} ei ole
 {}: the freestanding PV array {} stands on {}	{}: maa-asennettu aurinkopaneelikenttä {} on kohteen {} päällä
 {}: the freestanding PV arrays {} and {} stand on each other	{}: maa-asennetut aurinkopaneelikentät {} ja {} ovat päällekkäin
+{}: the function is already placed as {} in enclosure {}	{}: toiminto on jo sijoitettu esitystyypillä {} koteloon {}
 {}: the function is already placed as {} on page {}	{}: toiminto on jo sijoitettu esitystyypillä {} sivulle {}
 {}: the function is in no representation that can hold the main function	{}: toiminnolla ei ole esitystä, jossa päätoiminto voi olla
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: itse toimintoa ei voi piirtää yleiskuvasivulle {}; sijoita se sinne komennolla place_function

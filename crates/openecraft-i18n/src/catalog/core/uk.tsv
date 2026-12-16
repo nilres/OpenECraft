@@ -2846,11 +2846,13 @@ yellow	жовтий
 {}: the class {} has the letter code {} in {}	{}: клас {} має літерний код {} у {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: виріз для {} виходить за стик між стулками дверей і виконується вручну
 {}: the device has its main function at symbol {}; place that function instead	{}: головна функція пристрою знаходиться біля символу {}; розмістіть натомість її
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: пристрій не має головної функції для розміщення в компонуванні шафи; використовуйте place_panel_device
 {}: the device {} of PV array {} does not exist	{}: пристрій {} фотоелектричного поля {} не існує
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: пристрої на системі збірних шин {} споживають {} A з коефіцієнтом одночасності {}, вище її номінального струму {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: шини заземлення {} фотоелектричного поля {} не існує
 {}: the freestanding PV array {} stands on {}	{}: наземне фотоелектричне поле {} стоїть на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземні фотоелектричні поля {} і {} накладаються одне на одне
+{}: the function is already placed as {} in enclosure {}	{}: функція вже розміщена як {} у корпусі {}
 {}: the function is already placed as {} on page {}	{}: функцію вже розміщено як {} на сторінці {}
 {}: the function is in no representation that can hold the main function	{}: функція не має подання, яке може містити головну функцію
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: саму функцію не можна накреслити на сторінці огляду {}; розмістіть її там за допомогою place_function

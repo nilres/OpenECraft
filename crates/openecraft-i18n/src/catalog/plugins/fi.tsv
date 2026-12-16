@@ -326,7 +326,7 @@ Draw wires in their colour	Piirrä johdot niiden värillä
 Draw wires to the connection points facing its free arms	Piirrä johtimet sen vapaita haaroja vastapäätä oleviin liitäntäpisteisiin
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Piirustuksen mittakaava: todellinen pituus sivun millimetriä kohden, esim. 50 mittakaavalle 1 : 50 (muotojen koot, uudet mitoitukset)
 Draws a circuit from a description on a new page	Piirtää virtapiirin kuvauksen perusteella uudelle sivulle
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	Piirtää laitteen toiminnon vielä kerran, esim. yksinapaisena tai yleiskuvasivulle: uusi symboli näyttää sen tiedot. Vain yksinapaisena piirretty toiminto saa näin moninapaisen symbolinsa. Esitystyyppi määräytyy sivun ja symbolin mukaan
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Piirtää laitteen toiminnon vielä kerran, esim. yksinapaisena tai yleiskuvasivulle: uusi symboli näyttää sen tiedot. Vain yksinapaisena piirretty toiminto saa näin moninapaisen symbolinsa. Esitystyyppi määräytyy sivun ja symbolin mukaan. Kun annetaan enclosure eikä page ja symbol, se sijoittaa päätoiminnon laitteen kaappiasennukseen
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Piirtää sivun SVG:nä niin kuin sen esikatselu sen näyttää; valinnat: mustavalkoisena, keskitettynä kohteisiin, tulostumattomien tasojen kohteiden kanssa, ilman ristiviittauksia (kukin oletuksena pois päältä)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Piirtää alueen, jonka ääriviiva voi olla minkä muotoinen tahansa: laitteet, joiden päätoiminto on sen sisällä, saavat sen rakennetunnukset sivun tunnusten sijaan
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Piirtää johdon kahden liitäntäpisteen välille, esim. -K1:A1 kohteeseen -S1:14 (#id:pin moniselitteisille, nimi potentiaaleille, 1, 2… pisteille ilman merkintää)
@@ -529,6 +529,7 @@ Item id	Kohteen tunniste
 Item id of the frame	Kehyksen kohteen tunnus
 Item id of the symbol (list_placements)	Symbolin kohteen tunniste (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Toiminnon tai sen jonkin sijoituksen symbolin kohteen tunniste (list_placements)
+Item id of the symbol or the panel item (list_placements)	Symbolin tai kaappiasennuksen kohteen tunniste (list_placements)
 Item ids	Kohteiden tunnisteet
 Item numbers	Nimikenumerot
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Kohde {} on keskuksen asettelussa: muuta sitä komennolla set_panel_item tai place_panel_device
@@ -932,6 +933,7 @@ Panel manufacturing	Kaappivalmistus
 Panel of a field grid: with its plastic cover (false: taken off)	Kenttäjaon kenttä: muovisuojuksen kanssa (false: irrotettu)
 Paper height in mm (custom paper)	Paperin korkeus millimetreinä (mukautettu paperi)
 Paper width in mm (custom paper)	Paperin leveys millimetreinä (mukautettu paperi)
+Parameter {} does not go with {}	Parametria {} ei voi käyttää yhdessä parametrin {} kanssa
 Parameters of the prompt	Kehotteen parametrit
 Part lifecycle	Osan elinkaari
 Part number of a luminaire for the ceiling	Katon valaisimen osanumero
@@ -1088,7 +1090,7 @@ Removes a report block; the pages it generated stay	Poistaa raporttilohkon; sen 
 Removes a routing path or reservation	Poistaa reitityspolun tai varauksen
 Removes a segment with everything below it	Poistaa segmentin ja kaiken sen alla olevan
 Removes a station; its cards stay unassigned, its bus connections are removed	Poistaa aseman; sen kortit jäävät määrittämättä, sen väyläyhteydet poistetaan
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	Poistaa laitteen symbolin. Jos symbolissa ovat toimintonsa tiedot, lisäsijoitus ottaa ne itselleen; päätoiminnon ainoaa sijoitusta ei poisteta (delete_device poistaa laitteen)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Poistaa laitteen symbolin. Jos symbolissa ovat toimintonsa tiedot, lisäsijoitus ottaa ne itselleen; päätoiminnon ainoaa sijoitusta ei poisteta (delete_device poistaa laitteen). Poistaa myös laitteen kaappiasennuksesta
 Removes a user property with all its values and placements	Poistaa käyttäjän ominaisuuden kaikkine arvoineen ja sijoitteluineen
 Removes the bus connection of a port	Poistaa portin väyläyhteyden
 Removes the bus system with its connections	Poistaa väyläjärjestelmän yhteyksineen

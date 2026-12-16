@@ -356,7 +356,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("sections", &["model"]),
     ("placements", &["engine", "model", "representation", "symbols"]),
     ("representation", &["model", "settings", "symbols"]),
-    ("placement_ops", &["device_boxes", "geom", "model", "ops", "placements", "properties", "representation", "routing", "symbols"]),
+    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),

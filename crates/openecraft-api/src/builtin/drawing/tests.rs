@@ -2510,12 +2510,129 @@ fn a_copied_auxiliary_function_is_the_main_one_of_its_copy() {
     assert_eq!(prj.devices.get(&copy.tag).map(|d| d.parts.len()), Some(1));
 }
 
+/// [`placements_project`] with an enclosure CAB.
+fn with_enclosure() -> Project {
+    let mut prj = placements_project();
+    let id = prj.new_id();
+    prj.layout.enclosures.push(panel::Enclosure { id, name: "CAB".into(), width: 600.0, height: 800.0, depth: 250.0, ..Default::default() });
+    prj
+}
+
+/// The row of `list_placements` of the panel item of `tag`.
+fn panel_row(plugins: &crate::Plugins, prj: &Project, tag: &str) -> Value {
+    let rows = plugins.run(plugins.command("list_placements").unwrap(), &mut prj.clone(), json!({ "tag": tag }).as_object().unwrap()).unwrap();
+    rows.as_array().unwrap().iter().find(|r| r["type"] == "panel_2d").cloned().unwrap_or_default()
+}
+
+/// The done-when of 2.19 PR 4.
+#[test]
+fn one_function_on_a_schematic_page_in_single_line_and_in_the_panel_is_edited_once() {
+    let (p, _) = setup();
+    let prj = step(&p, &with_enclosure(), "place_function", json!({"id": 200, "enclosure": "CAB", "x": 100, "y": 100}), true, &[]);
+    let row = panel_row(&p, &prj, "-Q1");
+    assert_eq!((row["function"].as_u64(), row["main"].as_bool(), row["enclosure"].as_str()), (Some(100), Some(true), Some("CAB")));
+    let prj = step(&p, &prj, "update_symbol", json!({"page": "2", "id": 200, "function_text": "Booster pump"}), true, &[1]);
+    let prj = step(&p, &prj, "set_properties", json!({"object": "function:200", "values": {"function.supplementary[2]": "Hall 3"}}), true, &[1]);
+    let prj = step(&p, &prj, "rename_device", json!({"tag": "-Q1", "new_tag": "-Q7"}), true, &[1, 2]);
+    let row = panel_row(&p, &prj, "-Q7");
+    let shown = sym(&prj, row["function"].as_u64().unwrap()).1;
+    assert_eq!((shown.id, shown.tag.as_str(), shown.function_text.as_str()), (100, "-Q7", "Booster pump"));
+    assert!(serde_json::to_string(&shown).unwrap().contains("Hall 3"));
+    assert!(!serde_json::to_string(&sym(&prj, 200).1).unwrap().contains("Hall 3"));
+    let single = sym(&prj, 200).1;
+    assert_eq!((single.tag.as_str(), prj.function_of(&single).id), ("-Q7", 100));
+}
+
+#[test]
+fn a_panel_item_shows_the_main_function_of_its_device() {
+    let (p, _) = setup();
+    let prj = step(&p, &with_enclosure(), "place_function", json!({"id": 400, "enclosure": "CAB", "x": 100, "y": 100}), true, &[]);
+    let after = step(&p, &prj, "set_main_function", json!({"id": 401}), true, &[1]);
+    assert_eq!((panel_row(&p, &prj, "-K1")["function"].as_u64(), panel_row(&p, &after, "-K1")["function"].as_u64()), (Some(400), Some(401)));
+    assert_eq!(prj.layout, after.layout);
+    // One terminal or one article by itself and a device without symbols show none.
+    let item = || prj.layout.enclosures[0].items[0].clone();
+    let function = |it: PanelItem| openecraft_core::placements::item_function(&prj, &it);
+    assert_eq!(function(item()), Some(400));
+    let mut other = item();
+    other.set_tag("-X9");
+    for it in [PanelItem { terminal: "1".into(), ..item() }, PanelItem { single_part: true, ..item() }, PanelItem { kind: panel::ItemKind::Rail, ..item() }, other] {
+        assert_eq!(function(it), None);
+    }
+}
+
+#[test]
+fn place_function_refuses_in_the_panel_what_does_not_go_there() {
+    use crate::builtin::step_testing::refused;
+    let (p, _) = setup();
+    let mut prj = with_enclosure();
+    let at = |id: u64| json!({"id": id, "enclosure": "CAB", "x": 100, "y": 100});
+    assert!(refused(&p, &prj, "place_function", at(402)).contains("at symbol 400"));
+    assert!(refused(&p, &prj, "place_function", json!({"id": 100, "enclosure": "CAB", "page": "3", "x": 1, "y": 1})).contains("page does not go with enclosure"));
+    assert!(refused(&p, &prj, "place_function", json!({"id": 100, "page": "3", "x": 1, "y": 1})).contains("symbol"));
+    refused(&p, &prj, "place_function", json!({"id": 100, "enclosure": "NOPE", "x": 1, "y": 1}));
+    for (name, value) in [("symbol", json!("sl_cb")), ("rotation", json!(90)), ("mirror", json!(true))] {
+        let mut args = at(100);
+        args[name] = value;
+        assert!(refused(&p, &prj, "place_function", args).contains(&format!("{name} does not go with enclosure")), "{name}");
+    }
+    assert!(refused(&p, &prj, "place_function", json!({"id": 100, "page": "3", "symbol": "sl_cb", "face": "door", "x": 1, "y": 1})).contains("face does not go with page"));
+    let mut room = prj.clone();
+    room.layout.enclosures[0].kind = panel::EnclosureKind::Room;
+    assert!(refused(&p, &room, "place_function", at(100)).contains("mount_on_wall"));
+    let placed = step(&p, &prj, "place_function", at(100), true, &[]);
+    assert!(refused(&p, &placed, "place_function", at(200)).contains("already placed as panel_2d in enclosure CAB"));
+    // One article of the device by itself is not the device.
+    let mut part = placed.clone();
+    part.layout.enclosures[0].items[0].single_part = true;
+    step(&p, &part, "place_function", at(100), true, &[]);
+    active(&mut prj, "multi_line");
+    assert!(refused(&p, &prj, "place_function", at(100)).contains("panel_2d is not active"));
+    active(&mut prj, "");
+    prj.pages[0].symbols.retain(|s| s.id == 402);
+    assert!(refused(&p, &prj, "place_function", at(402)).contains("no main function"));
+}
+
+#[test]
+fn place_function_takes_the_face_the_position_and_nulls() {
+    let (p, _) = setup();
+    let args = json!({"id": 100, "enclosure": "CAB", "face": "door", "page": null, "symbol": null, "rotation": null, "x": 120, "y": 200});
+    let prj = step(&p, &with_enclosure(), "place_function", args, true, &[]);
+    let item = &prj.layout.enclosures[0].items[0];
+    assert_eq!((item.face, item.x, item.y), (panel::Face::Door, 120.0, 200.0));
+    // The item stands for its function: drawn once more from its id.
+    let mut args = json!({"id": item.id, "page": "3", "symbol": "sl_cb", "enclosure": null, "face": null, "x": 100, "y": 100});
+    let drawn = step(&p, &prj, "place_function", args.clone(), true, &[3]);
+    assert_eq!(drawn.pages[2].symbols[0].function, 100);
+    let mut strip = prj.clone();
+    strip.layout.enclosures[0].items[0].terminal = "1".into();
+    args["id"] = item.id.into();
+    assert!(crate::builtin::step_testing::refused(&p, &strip, "place_function", args).contains("set_panel_item"));
+}
+
+#[test]
+fn remove_placement_takes_a_panel_item_and_leaves_what_is_mounted_on_it() {
+    use crate::builtin::step_testing::attempt;
+    let (p, _) = setup();
+    let mut prj = step(&p, &with_enclosure(), "place_function", json!({"id": 100, "enclosure": "CAB", "x": 100, "y": 100}), true, &[]);
+    let item = prj.layout.enclosures[0].items[0].id;
+    let child = PanelItem { id: 900, mounted_on: item, ..prj.layout.enclosures[0].items[0].clone() };
+    prj.layout.enclosures[0].items.push(PanelItem { tag: "-F1".into(), device: Default::default(), ..child });
+    let (out, after, steps) = attempt(&p, &prj, "remove_placement", json!({ "id": item }));
+    assert_eq!((out.unwrap(), steps), (json!({"removed": item, "tag": "-Q1", "function": 100}), 1));
+    let left = &after.layout.enclosures[0].items;
+    assert_eq!((left.len(), left[0].id, left[0].mounted_on), (1, 900, 0));
+    assert_eq!(after.pages, prj.pages);
+}
+
 #[test]
 fn placement_commands_name_the_panel_commands_for_a_panel_item() {
     use crate::builtin::step_testing::refused;
     let (p, demo) = setup();
-    let item = demo.layout.enclosures.iter().flat_map(|e| &e.items).next().expect("a panel item").id;
-    for (name, args) in [("move_placement", json!({"id": item, "x": 0, "y": 0})), ("remove_placement", json!({"id": item})), ("set_main_function", json!({"id": item}))] {
+    let items = || demo.layout.enclosures.iter().flat_map(|e| &e.items);
+    let item = items().find(|it| it.kind == panel::ItemKind::Device).expect("a device").id;
+    let rail = items().find(|it| it.kind == panel::ItemKind::Rail).expect("a rail").id;
+    for (name, args) in [("move_placement", json!({"id": item, "x": 0, "y": 0})), ("remove_placement", json!({"id": rail})), ("set_main_function", json!({"id": item}))] {
         assert!(refused(&p, &demo, name, args).contains("set_panel_item"), "{name}");
     }
     let potential = demo.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag.is_empty()).unwrap().id;

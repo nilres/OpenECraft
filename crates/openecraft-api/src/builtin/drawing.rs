@@ -11,7 +11,7 @@ use openecraft_core::fluid::Medium;
 use openecraft_core::geom::{p, P, GRID};
 use openecraft_core::model::*;
 use openecraft_core::ops::{self, PlaceCtx};
-use openecraft_core::panel;
+use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts;
 use openecraft_core::settings;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
@@ -193,15 +193,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "place_function",
-        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol"),
+        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout"),
         params: &[
             param("id", Kind::Int, tr_const!("Item id of the symbol of the function or of one of its placements (list_placements)")),
-            PAGE,
-            param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
+            optional("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
+            optional("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
             param("x", Kind::Num, tr_const!("X position in mm")),
             param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
             ROTATION,
             MIRROR,
+            optional("enclosure", Kind::Str, super::panel::ENCLOSURE),
+            optional("face", Kind::Str, super::panel::FACE),
         ],
         run: |c, a| c.edit(|p| place_function(p, a)),
     },
@@ -218,8 +220,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "remove_placement",
-        help: tr_const!("Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)"),
-        params: &[PLACEMENT_ID],
+        help: tr_const!("Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout"),
+        params: &[param("id", Kind::Int, tr_const!("Item id of the symbol or the panel item (list_placements)"))],
         run: |c, a| c.edit(|p| remove_placement(p, a)),
     },
     CtxSpec {
@@ -1088,7 +1090,33 @@ fn placement_json(prj: &Project, id: u64) -> Result<Value, String> {
 }
 
 fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
-    let id = placed_id(prj, a)?;
+    let given = |name: &str| a.value(name).is_some_and(|v| !v.is_null());
+    let item = a.int("id").and_then(|id| prj.layout.enclosures.iter().find_map(|e| e.item(id as u64)));
+    let id = match item.and_then(|it| openecraft_core::placements::item_function(prj, it)) {
+        Some(function) => function,
+        None => placed_id(prj, a)?,
+    };
+    if a.str("enclosure").is_some() {
+        if let Some(name) = ["page", "symbol", "rotation", "mirror"].into_iter().find(|name| given(name)) {
+            return Err(tr_fmt!("Parameter {} does not go with {}", name, "enclosure"));
+        }
+        let (enclosure, face) = super::panel::device_place(prj, a)?;
+        let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
+        let item = placement_ops::place_in_panel(prj, id, enclosure, face, at)?;
+        let e = &prj.layout.enclosures[enclosure];
+        let it = e.item(item).ok_or_else(|| tr_fmt!("No enclosure {}", e.name))?;
+        let mut out = super::panel::item_json(prj, it);
+        out["enclosure"] = e.name.as_str().into();
+        out["type"] = "panel_2d".into();
+        out["function"] = openecraft_core::placements::item_function(prj, it).into();
+        return Ok(out);
+    }
+    if given("face") {
+        return Err(tr_fmt!("Parameter {} does not go with {}", "face", "page"));
+    }
+    if let Some(name) = ["page", "symbol"].into_iter().find(|name| a.str(name).is_none()) {
+        return Err(tr_fmt!("Missing parameter: {}", name));
+    }
     let page = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
     let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
@@ -1119,6 +1147,12 @@ fn move_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    let device = |it: &PanelItem| it.kind == panel::ItemKind::Device && !it.tag.is_empty();
+    if openecraft_core::properties::find_symbol(prj, id).is_none() && prj.layout.enclosures.iter().filter_map(|e| e.item(id)).any(device) {
+        let (tag, function) = placement_ops::remove_item(prj, id)?;
+        return Ok(json!({ "removed": id, "tag": tag, "function": function }));
+    }
     let (page, id) = placed(prj, a)?;
     let tag = prj.pages[page].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone());
     let function = placement_ops::remove(prj, id)?;

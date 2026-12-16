@@ -323,7 +323,7 @@ Draw wires in their colour	電線を色付きで描画
 Draw wires to the connection points facing its free arms	空いている側に向き合う接続点へ接続線を描きます
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	図面の尺度: ページ上の 1 mm あたりの実長 (例: 1 : 50 では 50、図形のサイズと新しい寸法)
 Draws a circuit from a description on a new page	説明から新しいページに回路を描きます
-Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol	デバイスの機能をもう一度描画します (例: 単線で、または概要ページに)。新しいシンボルはその機能のデータを表示します。単線でのみ描画された機能は、この方法で複線シンボルを取得します。表現タイプはページとシンボルによって決まります
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	デバイスの機能をもう一度描画します (例: 単線で、または概要ページに)。新しいシンボルはその機能のデータを表示します。単線でのみ描画された機能は、この方法で複線シンボルを取得します。表現タイプはページとシンボルによって決まります。page と symbol の代わりに enclosure を指定すると、主機能のデバイスを盤レイアウトに配置します
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	ページをプレビューの表示どおりに SVG として描画します。オプション：白黒、要素を中央に、印刷されないレイヤーの要素も含め、相互参照なし（いずれも既定ではオフ）
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	任意の形の輪郭を持つ領域を描きます。主機能がその中にあるデバイスは、ページの代わりにその構造識別子を受け取ります
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	2 つの接続ポイント間に電線を描画します。例: -K1:A1 から -S1:14 へ (あいまいな場合は #id:pin、電位の場合は名前、名称のない点の場合は 1、2…)
@@ -525,6 +525,7 @@ Item id	アイテム ID
 Item id of the frame	フレームの要素 ID
 Item id of the symbol (list_placements)	シンボルのアイテム ID (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	機能のシンボル、またはその配置のいずれかのシンボルのアイテム ID (list_placements)
+Item id of the symbol or the panel item (list_placements)	シンボルまたは盤レイアウトのアイテム ID (list_placements)
 Item ids	アイテム ID
 Item numbers	項目番号
 Item {} is in the panel layout: change it with set_panel_item or place_panel_device	アイテム {} は盤レイアウトにあります: set_panel_item または place_panel_device で変更してください
@@ -923,6 +924,7 @@ Panel manufacturing	盤製造
 Panel of a field grid: with its plastic cover (false: taken off)	フィールドグリッドのパネル: 樹脂カバー付き (false: 取り外し)
 Paper height in mm (custom paper)	用紙の高さ (mm、カスタム用紙)
 Paper width in mm (custom paper)	用紙の幅 (mm、カスタム用紙)
+Parameter {} does not go with {}	パラメーター {} は {} と一緒に使用できません
 Parameters of the prompt	プロンプトのパラメーター
 Part lifecycle	部品のライフサイクル
 Part number of a luminaire for the ceiling	天井用照明器具の部品番号
@@ -1079,7 +1081,7 @@ Removes a report block; the pages it generated stay	レポートブロックを�
 Removes a routing path or reservation	配線経路または予約領域を削除します
 Removes a segment with everything below it	セグメントをその下位のすべてとともに削除します
 Removes a station; its cards stay unassigned, its bus connections are removed	ステーションを削除します。そのカードは未割り当てのまま残り、バス接続は削除されます
-Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)	デバイスのシンボルを削除します。シンボルが機能のデータを保持している場合は、追加の配置がデータを引き継ぎます。主機能の配置が 1 つしかない場合、その配置は削除されません (デバイスの削除は delete_device)
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	デバイスのシンボルを削除します。シンボルが機能のデータを保持している場合は、追加の配置がデータを引き継ぎます。主機能の配置が 1 つしかない場合、その配置は削除されません (デバイスの削除は delete_device)。盤レイアウトからデバイスを削除することもできます
 Removes a user property with all its values and placements	ユーザープロパティをそのすべての値と配置とともに削除します
 Removes the bus connection of a port	ポートのバス接続を削除します
 Removes the bus system with its connections	バスシステムをその接続と共に削除します

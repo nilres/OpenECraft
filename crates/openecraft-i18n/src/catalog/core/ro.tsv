@@ -2846,11 +2846,13 @@ yellow	galben
 {}: the class {} has the letter code {} in {}	{}: clasa {} are codul de litere {} în {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: decupajul pentru {} trece peste îmbinarea dintre canaturile ușii și se face manual
 {}: the device has its main function at symbol {}; place that function instead	{}: funcția principală a dispozitivului este la simbolul {}; plasați acea funcție
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: dispozitivul nu are o funcție principală de plasat în amplasarea în tablou; folosiți place_panel_device
 {}: the device {} of PV array {} does not exist	{}: dispozitivul {} al câmpului fotovoltaic {} nu există
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: aparatele de pe sistemul de bare {} absorb {} A cu factorul de simultaneitate {}, peste curentul său nominal {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: bara de împământare {} a câmpului PV {} nu există
 {}: the freestanding PV array {} stands on {}	{}: câmpul PV la sol {} stă pe {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: câmpurile PV la sol {} și {} se suprapun
+{}: the function is already placed as {} in enclosure {}	{}: funcția este deja plasată ca {} în carcasa {}
 {}: the function is already placed as {} on page {}	{}: funcția este deja plasată ca {} pe pagina {}
 {}: the function is in no representation that can hold the main function	{}: funcția nu are nicio reprezentare care poate conține funcția principală
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: funcția însăși nu poate fi desenată pe pagina de prezentare generală {}; plasați-o acolo cu place_function

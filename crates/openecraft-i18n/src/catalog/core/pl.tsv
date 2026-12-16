@@ -2870,11 +2870,13 @@ yellow	żółty
 {}: the class {} has the letter code {} in {}	{}: klasa {} ma kod literowy {} w {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: wycięcie dla {} wystaje poza szczelinę między skrzydłami drzwi i jest wykonywane ręcznie
 {}: the device has its main function at symbol {}; place that function instead	{}: funkcja główna urządzenia jest przy symbolu {}; umieść zamiast tego tę funkcję
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: urządzenie nie ma funkcji głównej do umieszczenia w zabudowie szafy; użyj place_panel_device
 {}: the device {} of PV array {} does not exist	{}: urządzenie {} instalacji PV {} nie istnieje
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: urządzenia na systemie szyn zbiorczych {} pobierają {} A przy współczynniku jednoczesności {}, powyżej jego prądu znamionowego {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: szyna uziemiająca {} pola PV {} nie istnieje
 {}: the freestanding PV array {} stands on {}	{}: naziemne pole PV {} stoi na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: naziemne pola PV {} i {} nachodzą na siebie
+{}: the function is already placed as {} in enclosure {}	{}: funkcja jest już umieszczona jako {} w obudowie {}
 {}: the function is already placed as {} on page {}	{}: funkcja jest już umieszczona jako {} na stronie {}
 {}: the function is in no representation that can hold the main function	{}: funkcja nie ma żadnej reprezentacji, która może zawierać funkcję główną
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: samej funkcji nie można narysować na stronie przeglądu {}; umieść ją tam za pomocą place_function

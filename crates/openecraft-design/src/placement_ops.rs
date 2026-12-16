@@ -11,6 +11,7 @@ use crate::placements::{self, can_be_placement, draws_main, main_candidates, may
 use crate::properties::{self, find_symbol};
 use crate::representation;
 use crate::symbols::{Func, SymbolRef};
+use crate::panel::{self, Face};
 use crate::{ops, routing};
 use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
@@ -104,6 +105,37 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     }
     let wires_cut = routing::insert_into_wires(prj, page, &BTreeSet::from([new_id]));
     Ok(Placed { id: new_id, moved_from: takes_over.then_some(function), wires_cut })
+}
+
+/// Places the function of the symbol `id`, the main one of its device, in the enclosure `enclosure` of the panel layout, the
+/// article and the size from the parts of the device. Gives the new item.
+pub fn place_in_panel(prj: &mut Project, id: u64, enclosure: usize, face: Face, at: P) -> Result<u64, String> {
+    let (_, s, _) = drawn(prj, id)?;
+    let tag = s.tag.clone();
+    let function = prj.function_id(id)?;
+    let ty = representation::representation_type("panel_2d").expect("built-in type");
+    if !representation::is_active(prj, ty) {
+        return Err(tr_fmt!("The representation type {} is not active in this project", ty.key));
+    }
+    match main_candidates(prj, &tag).first() {
+        Some(main) if *main == function => {}
+        Some(main) => return Err(tr_fmt!("{}: the device has its main function at symbol {}; place that function instead", tag, main)),
+        None => return Err(tr_fmt!("{}: the device has no main function to place in the panel layout; use place_panel_device", tag)),
+    }
+    let items = || prj.layout.enclosures.iter().flat_map(|e| e.items.iter().map(move |it| (e, it)));
+    if let Some((e, _)) = items().find(|(_, it)| it.tag == tag && placements::item_function(prj, it).is_some()) {
+        return Err(tr_fmt!("{}: the function is already placed as {} in enclosure {}", tag, ty.key, e.name));
+    }
+    panel::place_device_on(prj, enclosure, &tag, at, face).ok_or_else(|| tr_fmt!("No enclosure {}", enclosure + 1))
+}
+
+/// Removes the device item `id` from the panel layout; what is mounted on it stays. Gives its tag and the function it showed.
+pub fn remove_item(prj: &mut Project, id: u64) -> Result<(String, Option<u64>), String> {
+    let found = prj.layout.enclosures.iter().enumerate().find_map(|(e, enc)| enc.item(id).map(|it| (e, it)));
+    let (enclosure, item) = found.ok_or_else(|| missing(id))?;
+    let out = (item.tag.clone(), placements::item_function(prj, item));
+    panel::remove_items(&mut prj.layout.enclosures[enclosure], &[id]);
+    Ok(out)
 }
 
 /// Moves the placement `id` to `pos`, with `page` another page too: the symbol keeps its id, its tag and its links, the

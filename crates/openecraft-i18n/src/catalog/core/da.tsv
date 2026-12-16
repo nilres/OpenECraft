@@ -2845,11 +2845,13 @@ yellow	gul
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bogstavkoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: udskæringen til {} går hen over fugen mellem dørfløjene og skæres i hånden
 {}: the device has its main function at symbol {}; place that function instead	{}: apparatets hovedfunktion er ved symbol {}; placer den funktion i stedet
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: enheden har ingen hovedfunktion at placere i tavlelayoutet; brug place_panel_device
 {}: the device {} of PV array {} does not exist	{}: enheden {} for solcelleanlæg {} findes ikke
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: udstyret på samleskinnesystemet {} trækker {} A med samtidighedsfaktoren {}, over dets mærkestrøm {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordskinnen {} for solcellefelt {} findes ikke
 {}: the freestanding PV array {} stands on {}	{}: det jordmonterede solcellefelt {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de jordmonterede solcellefelter {} og {} overlapper hinanden
+{}: the function is already placed as {} in enclosure {}	{}: funktionen er allerede placeret som {} i kapsling {}
 {}: the function is already placed as {} on page {}	{}: funktionen er allerede placeret som {} på side {}
 {}: the function is in no representation that can hold the main function	{}: funktionen er ikke i nogen repræsentation, der kan indeholde hovedfunktionen
 {}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: selve funktionen kan ikke tegnes på oversigtsside {}; placér den der med place_function
