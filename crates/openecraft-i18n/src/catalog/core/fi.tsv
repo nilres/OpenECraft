@@ -1271,6 +1271,7 @@ No subproject {}	Aliprojektia {} ei ole
 No such page or level	Sellaista sivua tai kerrosta ei ole
 No such reference drawing on the page	Sivulla ei ole sellaista viitepiirustusta
 No surge protective device at the supply (IEC 60364-4-44)	Syötössä ei ole ylijännitesuojaa (IEC 60364-4-44)
+No symbol {} in the project	Projektissa ei ole symbolia {}
 No template of the user is named {}	Käyttäjän malleista mikään ei ole nimeltään {}
 No terminal {}	Ei riviliitintä {}
 No window {}	Ei ikkunaa {}
@@ -1444,6 +1445,7 @@ Page numbers used more than once	Useammin kuin kerran käytetyt sivunumerot
 Page order	Sivujärjestys
 Page property of the property database (by key)	Ominaisuustietokannan sivuominaisuus (avaimen perusteella)
 Page structure (=A1+CAB1)	Sivun rakenne (=A1+CAB1)
+Page types	Sivutyypit
 Page {} has no single-line symbols	Sivulla {} ei ole yksinapaisia symboleita
 Page {} is locked	Sivu {} on lukittu
 Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
@@ -1702,7 +1704,6 @@ Redundancy	Redundanssi
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Viitepiirustus (nimi tai id): sivu, jolla se on omissa koordinaateissaan, jotta toinen ala voi ottaa sen ulkoisena viitteenä
 Reference to another page	Viittaus toiselle sivulle
 Reflected light in the average	Heijastunut valo keskiarvossa
-Region	Alue
 Region {} and structure box {} on page {} overlap without one lying inside the other	Alue {} ja rakennelaatikko {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
 Region {} on page {} encloses no area	Alue {} sivulla {} ei rajaa pinta-alaa
 Region {} on page {} has a corner more than {} mm from the origin	Alueella {} sivulla {} on kulma yli {} mm:n päässä origosta
@@ -2655,6 +2656,7 @@ yellow	keltainen
 {} is not a variable for whole numbers	{} ei ole kokonaislukumuuttuja
 {} is not an approver of this project	{} ei ole tämän projektin hyväksyjä
 {} is not connected to the mains: place it without a protective device	{} ei liity verkkoon: sijoita se ilman suojalaitetta
+{} is not in the library {} of {}	{0} ei ole symbolin {2} kirjastossa {1}
 {} is not on the same level as {}	{} ei ole samalla tasolla kuin {}
 {} is not placed in the plant layout	{} ei ole sijoitettu laitoksen sijoituskuvaan
 {} is on page {}, which is released: renaming it would change the page	{} on vapautetulla sivulla {}: uudelleennimeäminen muuttaisi sivua

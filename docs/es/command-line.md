@@ -144,8 +144,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `OPENECRAFT_COMPANY_SETTINGS`; el editor y la línea de comandos los leen al iniciar, el
   proyecto nunca los guarda. Los ajustes son `project.warn_moved` (un aviso
   por línea en lugar de reconectar los dispositivos movidos),
-  `project.reopen_last_project` y `project.reopen_last_page`, que hacen que el editor vuelva
-  a abrir al iniciar el proyecto de la última sesión, en la última página mostrada
+  `project.reopen_last_project`, `project.reopen_last_page` y `project.reopen_dialogs`, que
+  hacen que el editor vuelva a abrir al iniciar el proyecto de la última sesión, en la
+  última página mostrada con los diálogos abiertos entonces
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
   abierto, y `set_setting` los rechaza), y los ajustes del usuario de arriba; otros del
   cuadro de ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y

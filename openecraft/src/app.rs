@@ -428,6 +428,7 @@ impl App {
                 Deferred::SecondPage(place, page) => {
                     self.open_second_page(place, page);
                 }
+                Deferred::Section(project, action) => self.with_project(project, |app| app.section_action(ctx, action)),
                 Deferred::Select(page, ids) => self.goto_items(page, ids),
                 Deferred::Show(pane) => self.show_pane(pane),
                 Deferred::Window(pane) => self.open_in_window(pane),
@@ -933,6 +934,13 @@ impl App {
         if let Some(page) = self.pending_page.as_ref().map(|p| p.page) {
             self.show_last_page(page);
         }
+        // The dialogs of the last session open again over the project reopened now, not over
+        // the demo that stands in for a stored copy that could not be read.
+        let stand_in = matches!(action, Action::Keep) && self.autosave.keeps_stored(&self.session);
+        if startup == Startup::ReopenLast && !stand_in && crate::startup::reopen_dialogs_setting() {
+            let kept = dialog::Kept::restored(&self.shell.open_dialogs);
+            self.reopen_dialogs(&kept);
+        }
         match action {
             Action::Keep => {}
             Action::ShowStart => {
@@ -1002,6 +1010,54 @@ impl App {
     /// taken; for any other project it is dropped.
     fn take_pending_page(&mut self, opened: &crate::startup::Target) -> Option<u64> {
         crate::startup::PendingPage::take_for(&mut self.pending_page, opened)
+    }
+
+    /// The dialogs open now that the next start can open again (`dialog::Kept`).
+    fn kept_dialogs(&self) -> Vec<dialog::Kept> {
+        use dialog::Kept;
+        let mut out = Vec::new();
+        if self.settings.open {
+            out.push(Kept::Settings(self.settings.node));
+        }
+        if self.show_project {
+            out.push(Kept::ProjectProperties);
+        }
+        if let Some(id) = self.section_props {
+            out.push(Kept::SectionProperties(id));
+        }
+        if self.numbering_ui.show_devices {
+            out.push(Kept::DeviceNumbering);
+        }
+        if self.numbering_ui.show_pages {
+            out.push(Kept::RenumberPages);
+        }
+        if self.maintenance.is_some() {
+            out.push(Kept::ProjectMaintenance);
+        }
+        out
+    }
+
+    /// Opens the dialogs `kept` of the last session; the properties of a section that is
+    /// gone stay closed.
+    fn reopen_dialogs(&mut self, kept: &[dialog::Kept]) {
+        use dialog::Kept;
+        for k in kept {
+            match *k {
+                Kept::Settings(node) => {
+                    self.settings.open = true;
+                    self.settings.node = node;
+                }
+                Kept::ProjectProperties => self.show_project = true,
+                Kept::SectionProperties(id) => {
+                    if openecraft_core::sections::get(&self.session.prj, id).is_some() {
+                        self.section_props = Some(id);
+                    }
+                }
+                Kept::DeviceNumbering => self.open_device_numbering(),
+                Kept::RenumberPages => self.numbering_ui.show_pages = true,
+                Kept::ProjectMaintenance => self.open_maintenance(),
+            }
+        }
     }
 
     /// Shows the page with the id `page` of the open project, when it has one. Not
@@ -2001,6 +2057,12 @@ impl eframe::App for App {
             _ if keep || self.pending_page.is_some() => self.shell.last_page,
             (false, true) => self.session.prj.pages.get(self.session.page).map_or(0, |p| p.id),
             _ => 0,
+        };
+        // As the page: a kept stored copy keeps them (its section ids), the browser keeps none.
+        shell.open_dialogs = match (self.closed, openecraft_ui::io::has_file_system()) {
+            _ if keep => self.shell.open_dialogs.clone(),
+            (false, true) => self.kept_dialogs().into_iter().map(|k| k.key()).collect(),
+            _ => Vec::new(),
         };
         shell.docks = self.docks.iter().map(|(w, t)| (w.key().to_string(), crate::dock::to_json(t))).collect();
         stored::set(storage, UI_KEY, &shell);

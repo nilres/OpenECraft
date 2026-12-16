@@ -327,7 +327,7 @@ impl App {
 
     /// Runs `f` with the project `project` in front; the project in front before comes
     /// back after it.
-    fn with_project<R>(&mut self, project: u32, f: impl FnOnce(&mut Self) -> R) -> R {
+    pub(super) fn with_project<R>(&mut self, project: u32, f: impl FnOnce(&mut Self) -> R) -> R {
         let before = self.current;
         self.activate(project);
         let r = f(self);

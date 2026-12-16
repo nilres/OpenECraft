@@ -134,9 +134,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/workstation.json` in its local data folder, and for the company the file
   `OPENECRAFT_COMPANY_SETTINGS` names; the editor and the command line read them at
   start, the project never stores them. The settings are `project.warn_moved`
-  (a warning per line instead of reconnecting moved devices), `project.reopen_last_project` and
-  `project.reopen_last_page`, which make the editor reopen the project of the last session at
-  start, on the page shown last (only the levels of this computer count for them: no
+  (a warning per line instead of reconnecting moved devices), `project.reopen_last_project`,
+  `project.reopen_last_page` and `project.reopen_dialogs`, which make the editor reopen the
+  project of the last session at start, on the page shown last with the dialogs open
+  then (only the levels of this computer count for them: no
   project is open yet, and `set_setting` refuses them), and the settings of the user
   above; further ones of the settings dialog follow. In the browser only the program default and the project count.
 - **Workspaces**: the saved workspaces of the editor go to a file with *View ›

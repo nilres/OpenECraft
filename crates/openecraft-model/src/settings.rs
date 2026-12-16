@@ -24,6 +24,10 @@ pub const REOPEN_PROJECT: &str = "project.reopen_last_project";
 /// A project reopened at the start shows the page that was shown when the editor ended.
 pub const REOPEN_PAGE: &str = "project.reopen_last_page";
 
+/// A project reopened at the start opens the dialogs again that were open when the editor
+/// ended.
+pub const REOPEN_DIALOGS: &str = "project.reopen_dialogs";
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 
@@ -290,9 +294,9 @@ const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
 
 /// A setting of this computer alone: the project level neither takes nor gives a value
 /// ([`IDENTITY`]: a project file must not sign for its users; [`REOPEN_PROJECT`],
-/// [`REOPEN_PAGE`] and [`RECENT_PROJECTS`]: asked before a project is open).
+/// [`REOPEN_PAGE`], [`REOPEN_DIALOGS`] and [`RECENT_PROJECTS`]: asked before a project is open).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | REOPEN_DIALOGS | IDENTITY | RECENT_PROJECTS)
 }
 
 /// A setting of the user alone: the company and workstation files neither give nor take a

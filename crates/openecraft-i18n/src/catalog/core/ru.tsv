@@ -1271,6 +1271,7 @@ No subproject {}	Нет подпроекта {}
 No such page or level	Нет такой страницы или такого уровня
 No such reference drawing on the page	Нет такого опорного чертежа на странице
 No surge protective device at the supply (IEC 60364-4-44)	Нет устройства защиты от перенапряжений на вводе питания (IEC 60364-4-44)
+No symbol {} in the project	Нет символа {} в проекте
 No template of the user is named {}	Нет пользовательского шаблона с именем {}
 No terminal {}	Нет клеммы {}
 No window {}	Нет окна {}
@@ -1444,6 +1445,7 @@ Page numbers used more than once	Номера страниц, использов
 Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
+Page types	Типы листов
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} is locked	Лист {} заблокирован
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
@@ -1702,7 +1704,6 @@ Redundancy	Резервирование
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорный чертёж (имя или id): страница, которая содержит его в своих координатах, чтобы другая специальность приняла его как внешнюю ссылку
 Reference to another page	Ссылка на другой лист
 Reflected light in the average	Отражённый свет в среднем
-Region	Область
 Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} и рамка структуры {} на листе {} перекрываются, но ни одна не лежит внутри другой
 Region {} on page {} encloses no area	Область {} на листе {} не охватывает никакой площади
 Region {} on page {} has a corner more than {} mm from the origin	У области {} на листе {} есть угол дальше {} мм от начала координат
@@ -2653,6 +2654,7 @@ yellow	жёлтый
 {} is not a variable for whole numbers	{} не является целочисленной переменной
 {} is not an approver of this project	{} не является утверждающим в этом проекте
 {} is not connected to the mains: place it without a protective device	{} не подключается к сети: разместите его без защитного устройства
+{} is not in the library {} of {}	{} не входит в библиотеку {} символа {}
 {} is not on the same level as {}	{} находится не на том же уровне, что {}
 {} is not placed in the plant layout	{} не размещён на плане установки
 {} is on page {}, which is released: renaming it would change the page	{} находится на листе {}, который выпущен: переименование изменило бы лист

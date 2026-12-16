@@ -1271,6 +1271,7 @@ No subproject {}	Nu există subproiectul {}
 No such page or level	Nu există o astfel de pagină sau un astfel de nivel
 No such reference drawing on the page	Nu există un astfel de desen de referință pe pagină
 No surge protective device at the supply (IEC 60364-4-44)	Niciun dispozitiv de protecție la supratensiune la alimentare (IEC 60364-4-44)
+No symbol {} in the project	Niciun simbol {} în proiect
 No template of the user is named {}	Niciun șablon al utilizatorului nu se numește {}
 No terminal {}	Nicio bornă {}
 No window {}	Nicio fereastră {}
@@ -1444,6 +1445,7 @@ Page numbers used more than once	Numere de pagină folosite de mai multe ori
 Page order	Ordinea paginilor
 Page property of the property database (by key)	Proprietate de pagină din baza de date de proprietăți (după cheie)
 Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
+Page types	Tipuri de pagină
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
 Page {} is locked	Pagina {} este blocată
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
@@ -1702,7 +1704,6 @@ Redundancy	Redundanță
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desen de referință (nume sau id): pagina care îl are, în coordonatele ei, pentru ca cealaltă specialitate să îl preia ca referință externă
 Reference to another page	Trimitere la altă pagină
 Reflected light in the average	Lumină reflectată în medie
-Region	Regiune
 Region {} and structure box {} on page {} overlap without one lying inside the other	Regiunea {} și caseta de structură {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
 Region {} on page {} encloses no area	Regiunea {} de pe pagina {} nu delimitează nicio suprafață
 Region {} on page {} has a corner more than {} mm from the origin	Regiunea {} de pe pagina {} are un colț la mai mult de {} mm de origine
@@ -2653,6 +2654,7 @@ yellow	galben
 {} is not a variable for whole numbers	{} nu este o variabilă pentru numere întregi
 {} is not an approver of this project	{} nu este avizator al acestui proiect
 {} is not connected to the mains: place it without a protective device	{} nu se conectează la rețea: plasați-l fără dispozitiv de protecție
+{} is not in the library {} of {}	{} nu este în biblioteca {} a lui {}
 {} is not on the same level as {}	{} nu este pe același nivel cu {}
 {} is not placed in the plant layout	{} nu este plasat în planul de amplasare a instalației
 {} is on page {}, which is released: renaming it would change the page	{} se află pe pagina {}, care este aprobată: redenumirea ar modifica pagina
