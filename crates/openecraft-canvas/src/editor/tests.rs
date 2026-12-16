@@ -1707,6 +1707,32 @@ fn the_cross_references_of_a_coil_and_its_contacts_lead_to_each_other() {
     assert_eq!(ed.link_at(&prj, &idx, 1, contact[0].0.center()), Some((0, 7)));
 }
 
+#[test]
+fn a_cross_reference_of_a_function_drawn_more_than_once_leads_to_the_symbol_it_names() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Overview));
+    let symbol = |id: u64, sym: &str, tag: &str, x: f32, function: u64| SymbolInst { id, sym: sym.into(), pos: p(x, 100.0), tag: tag.into(), function, ..Default::default() };
+    prj.pages[0].symbols.extend([coil(7, p(60.0, 100.0), "-K1"), symbol(8, "no", "-K1", 140.0, 0), symbol(9, "no", "-K1", 220.0, 0)]);
+    prj.pages[1].symbols.extend([symbol(17, "coil", "-K1", 60.0, 7), symbol(19, "no", "-K1", 100.0, 9), symbol(18, "no", "-K1", 140.0, 8)]);
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let idx = Index::build(&prj);
+    let targets = |ed: &Editor, page: usize, id: u64| -> Vec<_> {
+        let s = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap();
+        let links = render::symbol_links(&prj, &idx, page, &prj.symbol(&s.sym).unwrap(), s);
+        links.iter().map(|(r, _)| ed.link_at(&prj, &idx, page, r.center())).collect()
+    };
+    assert_eq!(targets(&ed, 0, 7), [Some((1, 17)), Some((0, 8)), Some((0, 9))], "the tag block, then the contact image");
+    assert_eq!(targets(&ed, 0, 8), [Some((0, 7)), Some((1, 18))]);
+    assert_eq!(targets(&ed, 0, 9), [Some((0, 7)), Some((1, 19))]);
+    let mut shown = prj.clone();
+    frame(&mut ed, &ctx, &mut shown, 1, vec![]);
+    assert_eq!(targets(&ed, 1, 19), [Some((0, 9))], "not the coil");
+}
+
 /// A building with one room of 4 × 3 m, a socket outlet on a wall of it and the
 /// installation plan page of its level; the room, the socket and the page.
 fn planned_room() -> (Project, usize, u64, usize) {

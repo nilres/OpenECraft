@@ -160,13 +160,14 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
     use crate::symbols::{BlockAlign,PropertyBlock};
     let block = PropertyBlock { rows:vec![BlockRow::Field(FieldKind::FunctionText),BlockRow::Property(references::PROPERTY.into()),BlockRow::Text("Tail".into())],
         pos:p(2.,3.),step:p(0.,3.),size:2.,anchor:Anchor::Left,angle:90.,align:BlockAlign::End,color:None };
-    let refs = vec![references::Reference {text:"/11.4".into(),page:Some(0)},references::Reference {text:"/12.2".into(),page:Some(1)}];
+    let refs = vec![references::Reference {text:"/11.4".into(),page:Some(0),sym_id:11},references::Reference {text:"/12.2".into(),page:Some(1),sym_id:12}];
     for rot in 0..4 { for mirror in [false,true] {
         let mut s = SymbolInst {pos:p(40.,40.),rot,mirror,function_text:"Header".into(),..Default::default()};
         let mut draw = Rec::default();
         draw_property_block(&mut draw,&block,&s,Ink::Line,&|_|String::new(),&refs);
         assert_eq!(draw.styled.iter().map(|(_,t,_)|t.as_str()).collect::<Vec<_>>(),["Header","/11.4","/12.2","Tail"]);
         assert_eq!(draw.page_links.iter().map(|(_,_,page)|*page).collect::<Vec<_>>(),[0,1]);
+        assert_eq!(draw.link_symbols,[11,12]);
         for ((min,max,_),(pos,text,style)) in draw.page_links.iter().zip(draw.styled.iter().skip(1)) {
             let actual = text::bounds(&TextItem {pos:*pos,size:style.size,align:style.h,valign:style.v,angle:style.angle,..Default::default()},text);
             assert_eq!((*min,*max),(actual.min,actual.max));
@@ -177,6 +178,23 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
         assert_eq!(short.styled.len(),3);
         assert_eq!(short.styled[0].0,s.pos+block.row_pos(0,3).transform(rot,mirror));
     }}
+}
+
+#[test]
+fn neighbours_keep_the_references_to_their_own_placements() {
+    let mut prj = Project::default();
+    let symbol = |id: u64, sym: &str, x: f32, y: f32, function: u64| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: p(x, y), function, ..Default::default() };
+    prj.pages = vec![
+        Page { name: "1".into(), symbols: vec![symbol(7, "coil", 200., 200., 0), symbol(8, "no", 100., 100., 0), symbol(9, "no", 108., 100., 0)], ..Default::default() },
+        Page { name: "2".into(), kind: PageKind::Overview, symbols: vec![symbol(18, "no", 100., 60., 8), symbol(19, "no", 100., 100., 9)], ..Default::default() },
+    ];
+    let idx = Index::build(&prj);
+    let ids = |i: usize| {
+        let s = &prj.pages[0].symbols[i];
+        symbol_targets(&prj, &idx, 0, &prj.symbol(&s.sym).unwrap(), s).iter().map(|l| l.2).collect::<Vec<_>>()
+    };
+    // The reference to the coil stands at the first contact only.
+    assert_eq!((ids(1), ids(2)), (vec![7, 18], vec![19]));
 }
 
 #[test]
@@ -338,6 +356,7 @@ struct Rec {
     text_inks: Vec<(String, Ink)>,
     circles: Vec<(P, f32)>,
     inks: Vec<Ink>,
+    link_symbols: Vec<u64>,
 }
 
 impl Draw for Rec {
@@ -368,6 +387,7 @@ impl Draw for Rec {
         self.urls.push((min, max, url.into()));
     }
     fn link(&mut self, min:P, max:P, page:usize) { self.page_links.push((min,max,page)); }
+    fn link_symbol(&mut self, id: u64) { self.link_symbols.push(id); }
     fn layer(&mut self, name: Option<&str>) { self.now = name.map(String::from); }
     fn image_quad(&mut self, img: &ImageItem, corners: &[P; 4]) {
         self.images.push((img.file.name.clone(), *corners));

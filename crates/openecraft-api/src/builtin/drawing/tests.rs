@@ -2544,6 +2544,17 @@ fn one_function_on_a_schematic_page_in_single_line_and_in_the_panel_is_edited_on
 }
 
 #[test]
+fn cross_references_name_the_placements_of_a_function_but_no_panel_item() {
+    let (p, _) = setup();
+    let prj = step(&p, &with_enclosure(), "place_function", json!({"id": 100, "enclosure": "CAB", "x": 100, "y": 100}), true, &[]);
+    let ids = |id: u64| {
+        let rows = p.run(p.command("list_cross_references").unwrap(), &mut prj.clone(), json!({ "id": id }).as_object().unwrap()).unwrap();
+        rows[0]["references"].as_array().unwrap().iter().map(|r| r["id"].as_u64()).collect::<Vec<_>>()
+    };
+    assert_eq!((ids(100), ids(200)), (vec![Some(200)], vec![Some(100)]));
+}
+
+#[test]
 fn a_panel_item_shows_the_main_function_of_its_device() {
     let (p, _) = setup();
     let prj = step(&p, &with_enclosure(), "place_function", json!({"id": 400, "enclosure": "CAB", "x": 100, "y": 100}), true, &[]);

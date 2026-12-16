@@ -47,6 +47,9 @@ fn text_width(text: &str, size: f32) -> f32 {
     text.chars().count() as f32 * size * 0.62
 }
 
+/// The page and the symbol a cross reference leads to (0: only the page is known).
+type LinkTarget = (usize, u64);
+
 /// Links the area of a text (estimated from its length) to a page.
 fn link_text(d: &mut dyn Draw, pos: P, text: &str, size: f32, h: Anchor, page: usize) {
     let w = text_width(text, size);
@@ -647,21 +650,33 @@ fn draw_page_symbol(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: usize,
 
 /// The cross references a symbol of a page draws: their areas and the pages they lead to.
 pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize)> {
-    struct Links(Vec<(R, usize)>);
+    symbol_targets(prj, idx, page_i, def, s).into_iter().map(|(area, page, _)| (area, page)).collect()
+}
+
+/// [`symbol_links`] with the symbol each leads to (0: only the page is known).
+pub fn symbol_targets(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(R, usize, u64)> {
+    #[derive(Default)]
+    struct Links {
+        found: Vec<(R, usize, u64)>,
+        next: u64,
+    }
     impl Draw for Links {
         fn line(&mut self, _: P, _: P, _: f32, _: Ink, _: bool) {}
         fn poly(&mut self, _: &[P], _: bool, _: f32, _: Ink, _: bool) {}
         fn circle(&mut self, _: P, _: f32, _: f32, _: Ink, _: bool) {}
         fn text(&mut self, _: P, _: &str, _: f32, _: Anchor, _: VAnchor, _: Ink) {}
         fn link(&mut self, min: P, max: P, page: usize) {
-            self.0.push((R::from_points(min, max), page));
+            self.found.push((R::from_points(min, max), page, std::mem::take(&mut self.next)));
+        }
+        fn link_symbol(&mut self, id: u64) {
+            self.next = id;
         }
     }
     let page = &prj.pages[page_i];
     let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
-    let mut links = Links(Vec::new());
+    let mut links = Links::default();
     draw_page_symbol(&mut links, prj, idx, page_i, structured, false, true, def, s, Ink::Line);
-    links.0
+    links.found
 }
 
 /// Draws only the symbol graphics (used for canvas, ghost and library previews).
@@ -812,11 +827,11 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
 }
 
 fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, s: &SymbolInst, ink: Ink, property: &dyn Fn(&str) -> String, refs: &[references::Reference]) {
-    // Text, page of a cross reference, field.
-    let mut lines: Vec<(String, Option<usize>, Option<String>)> = Vec::new();
+    // Text, page and symbol of a cross reference, field.
+    let mut lines: Vec<(String, Option<LinkTarget>, Option<String>)> = Vec::new();
     for row in &block.rows {
         if matches!(row, BlockRow::Property(key) if key == references::PROPERTY) {
-            lines.extend(refs.iter().map(|r| (r.text.clone(), r.page, None)));
+            lines.extend(refs.iter().map(|r| (r.text.clone(), r.page.map(|page| (page, r.sym_id)), None)));
             continue;
         }
         let (value, field) = match row {
@@ -834,11 +849,12 @@ fn draw_property_block(d: &mut dyn Draw, block: &crate::symbols::PropertyBlock, 
         d.field(field.as_deref());
         draw_symbol_text(d, s, pos, line, &style, Some(block.angle), pen, &R::nothing);
         d.field(None);
-        if let Some(page) = target {
+        if let Some((page, id)) = target {
             let actual = symbol_text_style(s, style, block.angle);
             let item = TextItem { pos:s.pos + pos.transform(s.rot, s.mirror), size:actual.size,
                 align:actual.h, valign:actual.v, angle:actual.angle, ..Default::default() };
             let bounds = text::bounds(&item, line);
+            d.link_symbol(*id);
             d.link(bounds.min, bounds.max, *page);
         }
     }
@@ -1265,7 +1281,10 @@ fn draw_placed_references(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: 
         let shown = if pp.name && i == 0 { format!("{}: {}", tr("Cross references"), r.text) } else { r.text.clone() };
         let q = s.pos + pp.offset + p(0., i as f32 * pp.size * 1.35);
         d.text(q, &shown, pp.size, pp.anchor, VAnchor::Middle, Ink::CrossRef);
-        if let Some(page) = r.page { link_text(d, q, &shown, pp.size, pp.anchor, page); }
+        if let Some(page) = r.page {
+            d.link_symbol(r.sym_id);
+            link_text(d, q, &shown, pp.size, pp.anchor, page);
+        }
     }
 }
 
@@ -1297,7 +1316,8 @@ pub fn draw_annotations(d: &mut dyn Draw, prj: &Project, idx: &Index, page_i: us
             d.field(l.field);
             d.text(q, &l.text, l.size, anchor, VAnchor::Middle, ink);
             d.field(None);
-            if let Some(page) = l.page {
+            if let Some((page, id)) = l.target {
+                d.link_symbol(id);
                 link_text(d, q, &l.text, l.size, anchor, page);
             }
             y += l.size * 1.35;
@@ -1412,59 +1432,16 @@ struct TagLine {
     text: String,
     size: f32,
     reference: bool,
-    page: Option<usize>,
+    /// Page and symbol a cross reference leads to.
+    target: Option<LinkTarget>,
     /// Field of the symbol the line shows (see [`Draw::field`]).
     field: Option<&'static str>,
 }
 
 impl TagLine {
     fn text(text: String, size: f32, field: &'static str) -> TagLine {
-        TagLine { text, size, reference: false, page: None, field: Some(field) }
+        TagLine { text, size, reference: false, target: None, field: Some(field) }
     }
-}
-
-/// Cross references shown in the tag block of a placed symbol: text and target page
-/// (none where an authored field shows them or its display switch says never).
-fn block_references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> Vec<(String, Option<usize>)> {
-    if references::has_field(def, s) || references::display(prj, s) == references::Display::Never {
-        return Vec::new();
-    }
-    let mut refs: Vec<(String, Option<usize>)> = Vec::new();
-    let dev = idx.devices.get(&s.tag);
-    match s.func(def) {
-        Func::Aux(_) | Func::Auxiliary => match dev.map(|d| d.mains.as_slice()) {
-            Some([]) | None => refs.push(("?".into(), None)),
-            Some(mains) => refs.extend(references::per_type(prj, mains.iter()).into_iter().map(|m| (m.reference_from(prj, page_i), Some(m.page)))),
-        },
-        Func::Overview | Func::Plc => {
-            if let Some(dev) = dev {
-                refs.extend(references::per_type(prj, dev.mains.iter()).into_iter().map(|m| (m.reference_from(prj, page_i), Some(m.page))));
-            }
-        }
-        Func::Main { .. } if !s.box_role.is_device() => {
-            if let Some(dev) = dev {
-                refs.extend(references::per_type(prj, dev.mains.iter().filter(|m| m.page != page_i)).into_iter().map(|m| (m.reference_from(prj, page_i), Some(m.page))));
-            }
-        }
-        Func::Main { mirror: false } => {
-            if let Some(dev) = dev {
-                let auxs = references::aux_order(prj, &s.tag, &dev.auxs);
-                let boxes = references::per_type(prj, dev.boxes.iter().filter(|b| b.page != page_i));
-                refs.extend(auxs.iter().chain(&dev.plc_points).chain(boxes).map(|a| (a.reference_from(prj, page_i), Some(a.page))));
-            }
-        }
-        // Its contacts are in the contact image, its PLC points here.
-        Func::Main { mirror: true } => {
-            if let Some(dev) = dev {
-                refs.extend(dev.plc_points.iter().map(|p| (p.reference_from(prj, page_i), Some(p.page))));
-            }
-        }
-        _ => {}
-    }
-    if matches!(s.func(def), Func::Main { .. }) && !s.tag.is_empty() {
-        refs.extend(crate::electrofluid::cross_refs(prj, idx, page_i, &s.tag));
-    }
-    refs
 }
 
 /// Estimated area of tag block lines starting at `x`, `y`.
@@ -1523,7 +1500,7 @@ fn tag_field_boxes(def: &SymbolDef, s: &SymbolInst) -> Vec<R> {
 /// are.
 fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, s: &SymbolInst) -> (Vec<TagLine>, TagSide) {
     let mut lines: Vec<TagLine> = if def.has_function_text_field() { Vec::new() } else { prj.function_of(s).function_text.lines().map(|l| TagLine::text(l.to_string(), 2.0, "FUNCTION_TEXT")).collect() };
-    lines.extend(block_references(prj, idx, page_i, def, s).into_iter().map(|(text, page)| TagLine { text, size: 2.0, reference: true, page, field: None }));
+    lines.extend(references::in_tag_block(prj, idx, page_i, def, s).into_iter().map(|r| TagLine { text: r.text, size: 2.0, reference: true, target: r.page.map(|page| (page, r.sym_id)), field: None }));
     let tag = (!s.tag.is_empty() && !hides_tag(prj, page_i, def, s) && !def.has_tag_field()).then(|| TagLine::text(structure::relative_at(&prj.pages[page_i], s.pos, &s.tag), TAG_SIZE, "TAG"));
     let usual = TagSide::order(s)[0];
     if s.tag_offset.is_some() {
@@ -1548,8 +1525,10 @@ fn tag_block_layout(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
             // (a main contact beside an auxiliary one) keeps its own, so does one set
             // to show them always.
             if references::display(prj, s) != references::Display::Always {
-                let shown = block_references(prj, idx, page_i, od, o);
-                lines.retain(|l| !l.reference || !shown.iter().any(|(t, _)| *t == l.text));
+                let shown = references::in_tag_block(prj, idx, page_i, od, o);
+                // Two placements may stand in the same column: only the same one is shown already.
+                let own = |l: &TagLine| l.target.filter(|&(page, id)| references::joins_placement(prj, s, page, id));
+                lines.retain(|l| !l.reference || !shown.iter().any(|r| r.text == l.text && own(l).is_none_or(|(_, id)| id == r.sym_id)));
             }
         }
     }
@@ -1680,7 +1659,8 @@ pub struct ContactRow {
     pub kind: ContactKind,
     pub left: String,
     pub right: String,
-    pub reference: Option<(String, usize)>,
+    /// Its cross reference: text, page and symbol.
+    pub reference: Option<(String, usize, u64)>,
 }
 
 /// Rows of a contact image are this far apart.
@@ -1714,7 +1694,7 @@ impl ContactImage {
         let mut r = R::nothing();
         for (i, row) in self.rows.iter().enumerate() {
             let q = self.row_at(i);
-            let reference = row.reference.as_ref().map_or("reserve", |(t, _)| t.as_str());
+            let reference = row.reference.as_ref().map_or("reserve", |(t, ..)| t.as_str());
             r.extend(p(q.x - 3.6 - row_text_width(&row.left), q.y - CONTACT_ROW / 2.0));
             r.extend(p(self.reference_x(row) + row_text_width(reference), q.y + CONTACT_ROW / 2.0));
         }
@@ -1798,7 +1778,7 @@ fn contact_rows(prj: &Project, page_i: usize, tag: &str, auxs: &[Loc], contacts_
             None if contacts_only || inst.auxiliary => continue,
             None => ContactKind::No,
         };
-        rows.push(contact_row(kind, &inst.pins, Some((loc.reference_from(prj, page_i), loc.page))));
+        rows.push(contact_row(kind, &inst.pins, Some((loc.reference_from(prj, page_i), loc.page, loc.sym_id))));
     }
     // Unused contacts of the assigned parts (function templates) are shown as reserve.
     for f in parts::reserve_functions(prj, None, tag) {
@@ -1818,7 +1798,7 @@ fn contact_rows(prj: &Project, page_i: usize, tag: &str, auxs: &[Loc], contacts_
     rows
 }
 
-fn contact_row(kind: ContactKind, pins: &[String], reference: Option<(String, usize)>) -> ContactRow {
+fn contact_row(kind: ContactKind, pins: &[String], reference: Option<(String, usize, u64)>) -> ContactRow {
     let (left, right) = if kind == ContactKind::MainNo && pins.len() > 3 {
         // 3-pole main contacts: "1 3 5" / "2 4 6"
         let half = pins.len() / 2;
@@ -1862,9 +1842,10 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
         arranged_text(d, prj, export, at, p(c.x + 3.6, c.y), &row.right, size, Anchor::Left, VAnchor::Middle, text_ink);
         let rx = (c.x + 4.2 + row.right.chars().count() as f32 * size * 0.6).max(c.x + 7.5);
         match &row.reference {
-            Some((r, page)) => {
+            Some((r, page, id)) => {
                 arranged_text(d, prj, export, at, p(rx, c.y), r, size, Anchor::Left, VAnchor::Middle, Ink::CrossRef);
                 d.layer(layer);
+                d.link_symbol(*id);
                 link_text(d, p(rx, c.y), r, size, Anchor::Left, *page);
                 d.layer(None);
             }

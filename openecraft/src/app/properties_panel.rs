@@ -1054,7 +1054,7 @@ impl App {
                 ui.separator();
                 ui.label(RichText::new(tr("Cross references")).strong());
                 let mut jump = None;
-                for (kind, locs) in [(tr("Main"), &dev.mains), (tr("Aux"), &dev.auxs), ("", &dev.others)] {
+                for (kind, locs) in [(tr("Main"), &dev.mains), (tr("Aux"), &dev.auxs), ("", &dev.others), ("", &dev.overviews)] {
                     for loc in locs {
                         let inst = self.session.prj.pages[loc.page].symbols.iter().find(|x| x.id == loc.sym_id);
                         let Some(inst) = inst else { continue };

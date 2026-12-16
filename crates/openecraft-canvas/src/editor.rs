@@ -9,7 +9,7 @@ use openecraft_ui::part_editor::PartDrag;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::geom::{dist_to_segment, p, P, R, GRID};
 use openecraft_core::frame::PlotFrame;
-use openecraft_core::index::{Index, Loc};
+use openecraft_core::index::Index;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::model::*;
 use openecraft_core::ops::{self, Clip, PlaceCtx};
@@ -1373,20 +1373,16 @@ impl Editor {
         let tol = (2. / self.zoom).max(0.3);
         let counterpart = page.symbols.iter().find_map(|s| {
             let def = prj.symbol(&s.sym)?;
-            let links = render::symbol_links(prj, idx, page_i, &def, s);
-            let (i, &(_, to)) = links.iter().enumerate().find(|(_, (r, _))| r.expand(tol).contains(q))?;
-            if def.func == Func::Interruption {
+            let links = render::symbol_targets(prj, idx, page_i, &def, s);
+            let &(_, to, id) = links.iter().find(|(r, ..)| r.expand(tol).contains(q))?;
+            // The text beside an interruption point joins all counterparts; a field has a line for each.
+            if id == 0 && def.func == Func::Interruption {
                 let others = idx.interruption_targets(prj, &s.interruption_key(), s.id);
-                return others.iter().find(|l| l.page == to).or(others.first()).copied();
+                return others.iter().find(|l| l.page == to).or(others.first()).map(|l| (l.page, l.sym_id));
             }
-            // A coil and its contacts (and the other functions of a device) refer to each
-            // other: the n-th reference to a page is the n-th function of the device there.
-            let d = idx.devices.get(&s.tag).filter(|_| !s.tag.is_empty())?;
-            let there: Vec<&Loc> = d.mains.iter().chain(&d.auxs).chain(&d.others).chain(&d.boxes).chain(&d.overviews).filter(|l| l.page == to && l.sym_id != s.id).collect();
-            let nth = links[..i].iter().filter(|l| l.1 == to).count();
-            there.get(nth).or(there.first()).map(|l| **l)
+            Some((to, id))
         });
-        Some(counterpart.map_or((target, 0), |l| (l.page, l.sym_id)))
+        Some(counterpart.unwrap_or((target, 0)))
     }
 
     /// Hit test: returns the id of the item under `q` (world), preferring texts and

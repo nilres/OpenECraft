@@ -1000,8 +1000,10 @@ Las vistas previas de biblioteca y las fantasma sin contexto de proyecto dejan v
 fila de referencia.
 
 El comando compartido `list_cross_references` devuelve de cada función su `id`, `page`,
-`tag`, el `text` de varias líneas y las `references` (texto y página de destino, null para
-los destinos ausentes). Los filtros opcionales `id` y `page` usan identificadores nativos
+`tag`, el `text` de varias líneas y las `references` (`text`, página de destino `page`, null para
+los destinos ausentes, e `id`, el símbolo al que lleva, null para un dispositivo de fluidos
+vinculado). Una función dibujada varias veces lista sus colocaciones adicionales después de las
+otras funciones, por tipo de representación (una de cada uno con `first_only`); una colocación remite a su función. Los filtros opcionales `id` y `page` usan identificadores nativos
 de símbolo y nombres de página.
 La propiedad está disponible también mediante `get_properties` y los selectores de
 propiedades; `set_properties` rechaza los intentos de congelar su valor calculado.

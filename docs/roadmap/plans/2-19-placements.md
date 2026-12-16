@@ -65,8 +65,8 @@ all three, covered by a test.
    the device's main function. Changing the main function moves it. A panel item without a device stays a
    placement without a function (`has_function` false), like graphics.
 5. **Cross references and cross-probing read placements.**
-   - A cross reference lists the placements of types with `counts_for_cross_reference`, the first one per type by
-     `sort_key`.
+   - A cross reference lists the placements of types with `counts_for_cross_reference`, by type and in schematic
+     order; with the project setting `first_only` the first one per type.
    - Selecting in one view selects every placement of the same function: schematic, single-line, panel 2D and 3D,
      bill of materials, PLC. That is 1.8 "by ObjectId and placement".
 

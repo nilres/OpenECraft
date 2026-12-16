@@ -915,8 +915,10 @@ the automatic reference text; ordinary symbols retain automatic annotations.
 Library/ghost previews without project context leave the reference row empty.
 
 The shared `list_cross_references` command returns each function's `id`, `page`,
-`tag`, multiline `text` and `references` (text and target page, null for missing
-targets). Optional `id` and `page` filters use native symbol IDs and page names.
+`tag`, multiline `text` and `references` (`text`, target `page`, null for missing
+targets, and `id`, the symbol it leads to, null for a linked fluid device). A function
+drawn more than once lists its further placements after the other functions, by
+representation type (one of each with `first_only`); a placement refers to its function. Optional `id` and `page` filters use native symbol IDs and page names.
 The property is also available through `get_properties` and property pickers;
 `set_properties` rejects attempts to freeze its computed value.
 

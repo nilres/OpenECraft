@@ -987,8 +987,10 @@ den automatischen Verweistext; gewöhnliche Symbole behalten automatische Anmerk
 Bibliotheks-/Geistervorschauen ohne Projektkontext lassen die Verweiszeile leer.
 
 Der gemeinsame Befehl `list_cross_references` liefert für jede Funktion `id`, `page`,
-`tag`, mehrzeiligen `text` und `references` (Text und Zielseite, null für fehlende
-Ziele). Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
+`tag`, mehrzeiligen `text` und `references` (`text`, Zielseite `page`, null für fehlende
+Ziele, und `id`, das Symbol, zu dem er führt, null bei einem verknüpften Fluidgerät). Eine
+mehrfach gezeichnete Funktion listet ihre weiteren Platzierungen nach den anderen Funktionen,
+nach Darstellungsart (je eine mit `first_only`); eine Platzierung verweist auf ihre Funktion. Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
 Seitennamen. Die Eigenschaft ist auch über `get_properties` und Eigenschaftsauswahlen
 verfügbar; `set_properties` weist Versuche zurück, ihren berechneten Wert einzufrieren.
 
