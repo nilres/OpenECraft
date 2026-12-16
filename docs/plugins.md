@@ -197,6 +197,35 @@ devices get them as they get the built-in ones, from the class set for them (pro
 `device.letter_class`), from a user symbol or from the product group of their part; the
 check reports a device of a class the project does not know.
 
+A **view** is a navigator or list of objects as a definition: the objects of one kind
+(`root`, devices so far) that `filter` keeps, grouped level by level, with a text per
+column. It is data only; the host evaluates it:
+
+```rust
+use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef, ViewLevel};
+
+reg.view(ViewDef {
+    name: "devices_by_location".into(),
+    title: "Devices by location".into(),
+    root: ReportRoot::Device,
+    levels: vec![ViewLevel { by: LevelKey::Format("device.location".into()) }],
+    ..Default::default()
+});
+```
+
+A level groups by the structure (`LevelKey::Structure`, as JSON `{"by": "structure"}`), by
+the type (`{"by": "type"}`) or by the value of a format (`{"by": {"format": "…"}}`); without
+levels the view is a list. `leaf` is the title of an object as a format, `sorts` give the
+order, and each of the `inputs` is a text that keeps the objects where one of its formats
+(`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
+`devices_by_type`; a project keeps views of its own (`forms.view_defs`), which `define_view`
+stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
+then those of the project (`Plugins::view_of` finds one by name); a name already listed is
+left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
+it, each with its `path` and its number of objects, and the objects directly in it (from
+`offset`, at most `limit`). A `path` given as `group` shows that group. An external plugin
+declares them with `views` in its answer to `describe`.
+
 A **device model** tells the simulation what a placed symbol is in the circuit: the
 paths between its connection points (contacts, loads, sources) and what moves its
 device. It is a function from the placed symbol to its `Shape`, `None` for a symbol it
@@ -267,7 +296,7 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing. A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
@@ -952,7 +981,7 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 `list_library_items` (plugin `library`, read only) lists the library items of the project
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `report_definition`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `report_definition`, `view_definition`; another name is an error that
 lists these.
 
 The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the

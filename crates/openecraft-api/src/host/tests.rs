@@ -1077,3 +1077,36 @@ mod batches {
         assert_eq!(refused(json!({ "args": {} })), crate::ErrorKind::Failed);
     }
 }
+
+/// A plugin with the view `mine`.
+struct Viewer(&'static str);
+
+impl Plugin for Viewer {
+    fn info(&self) -> Info {
+        Info { id: self.0.into(), name: Text::Borrowed("Viewer"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.view(ViewDef { name: "mine".into(), title: "Of the plugin".into(), ..Default::default() });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_plugin_view_is_listed_before_those_of_the_project_and_keeps_its_name() {
+    let mut p = Plugins::default();
+    p.add(&Viewer("viewer"), Origin::BuiltIn).unwrap();
+    assert!(p.add(&Viewer("second"), Origin::BuiltIn).unwrap_err().contains("mine"), "the name is taken");
+    let mut prj = Project::default();
+    for (name, title) in [("own", "Own"), ("mine", "Of the project"), ("", "Nameless"), ("own", "Again")] {
+        prj.forms.view_defs.push(ViewDef { name: name.into(), title: title.to_string().into(), ..Default::default() });
+    }
+    let listed = |p: &Plugins| p.views_of(&prj).into_iter().map(|v| v.title.to_string()).collect::<Vec<_>>();
+    assert_eq!(listed(&p), ["Of the plugin", "Own"]);
+    for v in p.views_of(&prj) {
+        assert_eq!(p.view_of(&prj, &v.name), Some(v));
+    }
+    assert_eq!(p.view_of(&prj, ""), None);
+    p.set_enabled("viewer", false);
+    assert_eq!(listed(&p), ["Own", "Of the project"], "a disabled plugin hides no view");
+}
