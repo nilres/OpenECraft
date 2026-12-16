@@ -11,6 +11,7 @@ OpenECraft s'étend par la crate `openecraft-api`. Un plugin ajoute
 | Importateur | fichier de projet d'un autre programme, lu comme nouveau projet | *Fichier › Import › Importer le projet d'un autre programme…* et *Fichier › Ouvrir* | `import_project` |
 | Merger | fichier d'un autre système dont les enregistrements sont importés dans le projet ouvert, montrés d'abord comme proposition | *Fichier › Import › Importer dans le projet ouvert* | `import_into` |
 | Invite | tâche pour un assistant IA, rédigée à partir du projet et de ses paramètres | `/name` dans le volet *Assistant IA* | `list_prompts`, `get_prompt` ; MCP `prompts/list`, `prompts/get` |
+| Bouton du ruban | bouton avec un titre dans un groupe, qui lance une commande du même plugin (`Registry::ribbon_button`) | onglet *Plugins* | listé par `plugins` |
 
 Un importateur lit les octets d'un fichier et répond par un projet à part entière et, en
 phrases, par ce que le fichier contient et que le projet ne contient pas
@@ -255,15 +256,49 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien. Un contrôle qui déclare `"pages": true` dans `describe` est local et est interrogé avec `"pages": [<page index>, …]` par une exécution sur certaines pages, en une requête : il répond avec les messages de ces pages (l'hôte ne garde que ceux-là) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
+| `{"method": "pane", "name", "project"}` | comme `report` : le tableau que le panneau affiche |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything"}` | toute réponse ; une `error` est affichée, la modification reste |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texte ; `changed` facultatif : les noms que le plugin a modifiés parce que la cible ne les accepte pas, comme le déclare `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`) ; les interfaces les affichent ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier ; `charset`, les caractères d'un profil d'exportation, à un exportateur avec `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – demandé seulement à un importateur décrit avec `"notes": true` : ce qu'il faut savoir du fichier avant de l'importer, en phrases ; une phrase peut être suivie de lignes de détails (après `\n`), que l'éditeur liste en dessous |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – demandé seulement à un merger listé sous `mergers` ; `source` (facultatif) : les colonnes de l'enregistrement telles que le fichier les nomme, lues par un schéma d'importation ; `left_out` (facultatif) comme pour `import` |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "la requête pour le modèle"}` – demandé seulement pour une invite de `describe` |
+
+Un bouton du ruban de `ribbon` est une donnée : la `command` du plugin qu'il lance (une
+commande que le plugin décrit, sinon le plugin n'est pas chargé), son `title` (par défaut : le
+nom de la commande) et son `group` (par défaut : le nom du plugin). L'éditeur montre les
+boutons dans l'onglet Plugins du ruban ; `plugins` les liste. Aucune requête ne suit.
+
+Un panneau de `panes` est un tableau du projet ouvert : son `name`, son `title` (par défaut :
+le nom) et son `help` (ce qu'il montre). L'éditeur le montre dans Affichage › Panneaux ›
+Panneaux de plugin et le redemande après chaque modification du projet (`pane`, répondu comme
+`report`) ; `plugin_pane` le lit en ligne de commande et dans MCP. Un plugin intégré en ajoute
+un avec `reg.pane(name, title, help, |prj| …)`.
+
+Un symbole de `symbols` est un symbole utilisateur tel qu'un fichier de projet le stocke
+(`UserSymbol` : `key`, `name`, `library`, `letter`, `prims`, …) ; sa clé commence par `user:`
+et aucun autre plugin ne l'a. Une commande qui le nomme comme `symbol` (`place_symbol`) met la
+définition dans la bibliothèque du projet dans la même étape, et Ajouter les symboles des
+plugins dans l'onglet Plugins les ajoute tous, de sorte que le projet les dessine sans le
+plugin. Le projet garde sa définition : ni une version ultérieure du plugin ni un symbole du
+plugin sous une clé que le projet a ne la remplace ; choisissez donc des clés propres
+(`user:<plugin>_…`). `plugins` liste leurs clés. Un plugin intégré en ajoute un avec `reg.symbol(…)`.
+
+Un événement de `events` signale au plugin que le projet a changé : `changed` est le seul pour
+l'instant (un autre nom empêche de charger le plugin). Il arrive une fois la modification
+validée, un pour une étape, un lot ou une annulation, depuis l'éditeur, la ligne de commande et
+MCP de la même façon, et un projet ouvert n'est pas une modification. Il nomme ce qui a changé,
+jamais les valeurs : les identifiants cachés des `pages` et des `enclosures`, les autres `areas`
+(`pages`, `layout` ou un champ du projet), ou `everything`. Il ne porte pas de projet, pour qu'un
+événement coûte peu ; le plugin lit le projet avec sa commande suivante. Une erreur que le
+plugin répond est affichée et la modification reste. L'éditeur n'attend pas le plugin : ce qui
+change pendant qu'il travaille forme un seul événement ensuite. La ligne de commande et MCP
+attendent. Un programme qui n'a pas répondu à un événement après 30 secondes est arrêté. Un plugin intégré ajoute un gestionnaire
+avec `reg.on_change(name, |prj, event| …)`, qui lit le projet et ne peut pas le modifier.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON), `list` (tableau JSON ; un hôte
@@ -1011,6 +1046,10 @@ Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`.
 
 Régions (feuille de route 2.37) : le plugin intégré `regions` a les commandes `add_region` (`page`, `points`, `name`, `kind`, les six aspects, `values`), `update_region`, `delete_region`, `list_regions` et `get_regions_at` (`x` et `y` ou `symbol`). `define_property` prend `inherit_from_region` : un objet sans valeur propre prend la valeur de la région la plus intérieure autour de lui qui en a une. Omis, une redéfinition garde l'indicateur ; demandé, il est refusé pour les classes autres qu'appareil, fonction, borne et point de raccordement d'automate, pour un format et pour une définition qui n'autorise aucune valeur par objet, et une redéfinition qui le garde là où il ne peut plus s'appliquer l'abandonne. `list_property_definitions` affiche `inherit_from_region`, `get_properties` affiche `origin` `region`, et `get_page` liste les `regions` de la page. Une valeur vide dans `values` supprime toujours la valeur ; un tableau ou un objet comme valeur est refusé. `points` peut répéter le premier sommet à la fin (il est omis) ; un sommet à plus de 1000000 mm de l'origine est refusé. `assign_model_option` omet les régions (elles suivent leur page) et répond avec `skipped_regions` et une `note`. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangé.
 
+Mots manquants (feuille de route 2.35) : le plugin intégré `languages` a la commande `missing_words` (`language` facultatif) : pour chaque langue cible du projet (ou celle donnée) `language` et `words`, les lignes distinctes des textes du projet sans traduction, chacune avec ses `places` (`kind` : `project`, `page`, `symbol`, `text`, `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop` ou `revision` ; `page` ; `object`, son id ou son repère ; `field`). `define_property` prend `translate` : les valeurs d'une propriété texte ou texte multiligne sont des textes dans la langue source, que le dictionnaire traduit dans les sorties d'une autre langue et que `missing_words` liste. Le demander pour un autre type est refusé, une redéfinition sans lui garde l'indicateur, et une définition passée à un autre type le perd. `list_property_definitions` affiche `translate`. Le contrôle `translations` déclare ce qu'il lit. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangée.
+
+Dictionnaire système (feuille de route 3.11) : un dictionnaire partagé par tous les projets d'un ordinateur, au format CSV de l'export du dictionnaire (première colonne la ligne source, une colonne par code de langue, points-virgules ou tabulations), dans le fichier que nomme `OPENECRAFT_DICTIONARY`, sinon `dictionary.csv` dans le dossier de données de l'éditeur ; l'éditeur et la ligne de commande le lisent au démarrage. `OPENECRAFT_DICTIONARY` doit nommer un chemin absolu ; une écriture remplace le fichier en entier par un renommage, de sorte qu'un programme qui le lit au même moment voit l'ancien ou le nouveau dictionnaire. Le code de langue en tête de la première colonne reste avec chaque ligne (`import_system_dictionary` compte des lignes dans `imported`) : une ligne que le dictionnaire a dans une autre langue et pas dans la langue source du projet ne reçoit aucune traduction. Il ne modifie aucun projet de lui-même : `missing_words` donne à chaque ligne la traduction qu'il en a dans `system` (un code avec région, `de-de`, sert `de` et inversement), et la commande `take_system_translations` de `languages` les copie dans le dictionnaire du projet en une seule étape d'annulation (`taken`). Les outils de ligne de commande `import_system_dictionary` (`path` ou `csv`, `file` facultatif) y ajoutent les traductions d'un CSV, les nouvelles l'emportant, et `system_dictionary` (`file` facultatif) affiche son `file`, ses `entries` et ses `languages` ; le serveur MCP de l'éditeur laisse les deux au serveur sans interface. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangée.
+
 Textes de propriétés placés : la commande `remove_placed_property` (`id`, `key`) du plugin intégré `properties` supprime le texte de la clé, chaque copie de celle-ci, et répond avec `removed` et `placed` ; une clé non placée sur le symbole et une clé à laquelle un autre texte du symbole est ancré sont refusées. `get_page` liste les `placed_properties` de chaque symbole : `key`, `dx`, `dy`, `size`, `hidden` et `dock_to`. `place_property` et `remove_placed_property` ignorent les espaces autour de `key`. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangé.
 
 ### Normes ordonnées
@@ -1024,7 +1063,7 @@ Le plugin intégré `standards` a les commandes `list_standards`, `set_standards
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type` ; un autre
 nom est une erreur qui les énumère.
 
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
@@ -1061,6 +1100,10 @@ change pas.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Types de page
+
+Chaque page a un type de page, un élément de bibliothèque (type `page_type`) qui décide du comportement de la page : `list_page_types` liste les types intégrés (un par genre de page : `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) et ceux du projet avec `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` et `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) ajoute ou modifie un type du projet basé sur un type intégré (un nouveau type commence avec les indicateurs de sa base ; un type portant la clé d'un type intégré prend sa place ; une modification que les pages du type ne pourraient pas prendre est refusée) ; `set_page_type` (`page`, `type`) donne à une page un type basé sur le type intégré de son genre et refuse un type graphique pour une page avec des fonctions. La liste des réseaux ne prend que les pages d'un type `analysed`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 ### Source et cible des connexions
 

@@ -865,7 +865,7 @@ fn a_save_after_a_failed_open_keeps_the_half_merged_file() {
     SEEN.lock().unwrap().remove(&(0, manifest.clone()));
     let mut edited = prj.clone();
     edited.info.name.push_str(" (edited)");
-    let saved = ProjectFolderStore::save_to(&manifest, &edited).unwrap();
+    let saved = ProjectFolderStore::save_to(&manifest, &edited, None).unwrap();
     assert!(saved.foreign >= 2, "{saved:?}");
     assert_eq!(std::fs::read_to_string(&page).unwrap(), merged);
     assert_eq!(std::fs::read_to_string(dir.join(INDEX_FILE)).unwrap(), "{");
@@ -1429,7 +1429,7 @@ fn save_as_gives_a_new_project_id_and_starts_as_client_0() {
     prj.pages.push(Page::new(given, "9", "New", PageKind::Schematic));
     assert_ne!(prj.client, 0);
     let path = dir.join("copy/Plant copy.oecproj");
-    ProjectFolderStore::save_to(&path, &prj).unwrap();
+    ProjectFolderStore::save_to(&path, &prj, None).unwrap();
     let copy = ProjectFolder::open(&path).unwrap();
     assert!(!copy.manifest.id.is_empty());
     assert_ne!(copy.manifest.id, source.manifest.id, "never the ID of the source");
@@ -2473,6 +2473,32 @@ fn an_archive_of_a_folder_with_labeling_schemes_needs_archive_version_6() {
     let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
     assert!(names.iter().any(|n| n.starts_with("library/general/labeling_scheme/")), "{names:?}");
     assert!(archive::restore(&bytes).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
+fn page_types_need_folder_layout_12_and_archive_version_7() {
+    // Builds of folder layout 11 read archives up to version 6, and would read both without the page types.
+    const { assert!(FOLDER_LAYOUT >= 12 && archive::ARCHIVE_VERSION >= 7) };
+    let base = temp_dir("layout-12");
+    let dir = base.join("plant");
+    let mut prj = demo_project();
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    // A folder of layout 11 opens, and its next save raises it.
+    std::fs::write(&manifest, r#"{"layout": 11}"#).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert!(folder.load().unwrap().project == prj);
+    prj.page_types.push(crate::model::page_types::PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages[1].type_key = "draft".into();
+    folder.save(&prj).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, FOLDER_LAYOUT);
+    assert!(disk(&dir).keys().any(|rel| rel.starts_with("library/general/page_type/")));
+    let read = folder.load().unwrap().project;
+    assert_eq!((&read.page_types, read.pages[1].type_key.as_str()), (&prj.page_types, "draft"));
+    let bytes = folder.archive_with(&read, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    assert_eq!(archive::restore(&bytes).unwrap().0.page_types, prj.page_types);
     let _ = std::fs::remove_dir_all(&base);
 }
 

@@ -84,9 +84,11 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 
 #[test]
 fn definitions_the_target_lacks_come_with_the_page() {
-    let (src, page) = source();
+    let (mut src, page) = source();
+    src.symbols.move_symbol("user:only_source", Some("user:shared")).unwrap();
     let mut to = target();
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(to.symbols.iter().all(|s| s.sort_key.is_empty()), "a place of the source says nothing here");
     // A symbol only the source has.
     assert_eq!(r.symbols, vec!["user:only_source".to_string()]);
     assert_eq!(to.symbol("user:only_source").unwrap().name, "Only in the source");
@@ -796,4 +798,21 @@ fn connection_classes_the_target_lacks_come_with_their_wires() {
     let mut names = r.connection_classes.clone();
     names.sort();
     assert_eq!(names, ["Safety", "Shared"]);
+}
+
+#[test]
+fn a_page_type_the_target_lacks_comes_with_its_page() {
+    use crate::model::page_types::PageType;
+    let (mut src, page) = source();
+    src.page_types.push(PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    src.pages.iter_mut().find(|pg| pg.id == page).unwrap().type_key = "draft".into();
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert_eq!(r.page_types, ["draft"]);
+    let copy = to.pages.iter().find(|pg| pg.id == r.pages[0]).unwrap();
+    assert!(!to.analysed(copy), "a draft page stays out of the target's netlist");
+    // The target has the type now: a further copy takes it.
+    let r = copy_pages(&src, &[page], &mut to, 2).unwrap();
+    assert!(r.page_types.is_empty());
+    assert_eq!(to.page_types.len(), 1);
 }
