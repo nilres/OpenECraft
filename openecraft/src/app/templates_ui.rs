@@ -246,7 +246,10 @@ impl App {
             }
         } else if export {
             let file = templates::file_name(&s.name);
-            self.export(ctx, file, (tr("OpenECraft project template"), "oec"), t.to_json());
+            match t.checked_json() {
+                Ok(json) => self.export(ctx, file, (tr("OpenECraft project template"), "oec"), json),
+                Err(e) => self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
+            }
         } else if open && !cancel {
             self.templates_ui.save = Some(s);
         }
