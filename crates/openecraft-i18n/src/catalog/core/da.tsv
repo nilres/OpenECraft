@@ -395,6 +395,7 @@ Copper bar {}: {} segments need {} bends	Kobberskinne {}: {} afsnit kræver {} b
 Copper-bonded steel	Forkobret stål
 Copy ({}) of the archive of {}	Kopi ({}) af arkivet fra {}
 Copy ({}) of the archive of {}: {}	Kopi ({}) af arkivet fra {}: {}
+Core {}	Leder {}
 Core {} occurs more than once on cable {}	Leder {} forekommer mere end én gang i kabel {}
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
@@ -1520,6 +1521,7 @@ Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
 Plug male pin	Stik hanben
 Plug pin and socket	Stikben og bøsning
+Plug pin {}	Stikben {}
 Plug tag, e.g. -X10 (default: all plugs)	Stikbetegnelse, f.eks. -X10 (standard: alle stik)
 Plug, socket outlet	Stik, stikkontakt
 Plug-in jumper	Stikbro
@@ -2080,6 +2082,7 @@ Terminal parts	Artikler til ender
 Terminal strip data of {} without terminals	Klemrækkedata for {} uden klemmer
 Terminal strip overview	Klemrækkeoversigt
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
+Terminal {}	Klemme {}
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)

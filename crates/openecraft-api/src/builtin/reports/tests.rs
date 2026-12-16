@@ -194,6 +194,21 @@ fn run_report_definition_lists_the_connections_of_the_analysis() {
     assert!(rows.iter().all(|r| r[0].as_str().unwrap().contains('-') && !r[1].as_str().unwrap().is_empty()), "{rows:?}");
 }
 
+#[test]
+fn run_report_definition_lists_the_reserve_cores_and_open_connection_points() {
+    let (p, mut prj) = setup();
+    // Terminal 3 without its wires is open, and its core a reserve.
+    prj.pages[1].wires.retain(|w| w.a.x != 76.0 || w.a.y < 116.0);
+    let run = |def: serde_json::Value| read_answer(&p, &prj, "run_report_definition", json!({ "definition": def.to_string() }))["rows"].as_array().unwrap().clone();
+    let cores = run(json!({ "root": "cable_core", "columns": [{ "header": "Cable", "format": "cable_core.cable" }, { "header": "Core", "format": "core" }, { "header": "Reserve", "format": "reserve" }, { "header": "Source", "format": "source" }] }));
+    assert!(!cores.is_empty() && cores.iter().all(|r| !r[0].as_str().unwrap().is_empty() && (r[2] == "true") == r[3].as_str().unwrap().is_empty()), "{cores:?}");
+    assert!(cores.contains(&json!(["-W1", "GY", "true", ""])), "{cores:?}");
+    let open = run(json!({ "root": "terminal", "filter": "if(terminal.target, \"\", \"open\")", "columns": [{ "header": "Strip", "format": "strip" }, { "header": "Terminal", "format": "terminal.terminal" }] }));
+    let wired = run(json!({ "root": "terminal", "filter": "target", "columns": [{ "header": "Strip", "format": "strip" }, { "header": "Side", "format": "side" }] }));
+    assert!(!wired.is_empty() && wired.iter().all(|r| ["External", "Internal"].contains(&r[1].as_str().unwrap())), "{wired:?}");
+    assert_eq!(open, vec![json!(["-X1", "3"])]);
+}
+
 /// The demo project with terminal diagram blocks at =A1, =A1.P2, =A10 and =B1+CAB1, their pages
 /// generated (one step, undone exactly).
 fn blocks_at_levels() -> (crate::Plugins, Project) {

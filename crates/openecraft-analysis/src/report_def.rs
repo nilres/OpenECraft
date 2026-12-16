@@ -18,6 +18,7 @@ use openecraft_i18n::tr_fmt;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+mod points;
 mod shipped;
 pub use shipped::shipped;
 
@@ -30,8 +31,8 @@ pub fn root_areas(root: ReportRoot) -> &'static [Area] {
         ReportRoot::Net | ReportRoot::PlcChannel => &[Area::Netlist],
         ReportRoot::Hose | ReportRoot::Tubing => &[Area::Open],
         ReportRoot::PctLoop => &[Area::Index],
-        ReportRoot::Marker => &[Area::Index, Area::Connections],
-        ReportRoot::Connection => &[Area::Connections],
+        ReportRoot::Marker | ReportRoot::ConnectionPoint => &[Area::Index, Area::Connections],
+        ReportRoot::Connection | ReportRoot::Terminal | ReportRoot::PlugPin | ReportRoot::CableCore => &[Area::Connections],
         ReportRoot::Page | ReportRoot::Device | ReportRoot::Function | ReportRoot::Cable | ReportRoot::Part => &[],
     }
 }
@@ -126,37 +127,54 @@ pub fn run_alone(prj: &Project, def: &ReportDef) -> Result<Table, String> {
 /// The table of a report definition without its code step; a format that does not parse is
 /// refused. `an` is the analysis of `prj`, read by roots that are [`ReportRoot::analysed`].
 pub fn run(prj: &Project, an: &Analysis, def: &ReportDef) -> Result<Table, String> {
-    table(prj, derived(prj, def.root, &Reader::plain(prj, an)), def)
+    table(prj, derived(prj, def, &Reader::plain(prj, an)), def)
 }
 
 /// [`run`] through a reader of the queries: the project as [`PROJECT`] has it and the areas of
 /// the analysis the root reads.
 fn run_in(rd: &Reader, def: &ReportDef) -> Result<Table, String> {
     let prj = rd.view(&PROJECT);
-    table(&prj, derived(&prj, def.root, rd), def)
+    table(&prj, derived(&prj, def, rd), def)
 }
 
 /// The rows of an analysed root from the areas of the analysis `rd` reads; none for a root of the project.
-fn derived(prj: &Project, root: ReportRoot, rd: &Reader) -> Option<DerivedRows> {
-    match root {
+fn derived(prj: &Project, def: &ReportDef, rd: &Reader) -> Option<DerivedRows> {
+    match def.root {
         ReportRoot::Net => Some(DerivedRows::nets(prj, rd.netlist())),
         ReportRoot::PlcChannel => Some(DerivedRows::plc(prj, rd.netlist())),
         ReportRoot::Hose => Some(DerivedRows::hoses(prj, rd.open())),
         ReportRoot::Tubing => Some(DerivedRows::tubing(prj, rd.open())),
         ReportRoot::PctLoop => Some(DerivedRows::loops(prj, rd.index())),
         ReportRoot::Marker => Some(DerivedRows::markers(prj, rd.index(), rd.connections())),
-        ReportRoot::Connection => Some(DerivedRows::connections(prj, rd.connections())),
+        ReportRoot::Connection => Some(DerivedRows::connections_with(prj, rd.connections(), |name| formats(def).any(|f| f.contains(name)))),
+        ReportRoot::Terminal => Some(DerivedRows::terminals(prj, rd.connections())),
+        ReportRoot::PlugPin => Some(DerivedRows::plug_pins(prj, rd.connections())),
+        ReportRoot::ConnectionPoint => Some(DerivedRows::connection_points(prj, rd.index(), rd.connections())),
+        ReportRoot::CableCore => Some(DerivedRows::cores(prj, rd.connections())),
         ReportRoot::Page | ReportRoot::Device | ReportRoot::Function | ReportRoot::Cable | ReportRoot::Part => None,
     }
 }
 
+/// The formats of a definition.
+fn formats(def: &ReportDef) -> impl Iterator<Item = &String> {
+    [&def.filter, &def.each].into_iter().chain(def.sorts.iter().map(|s| &s.format)).chain(&def.groups).chain(def.columns.iter().map(|c| &c.format))
+}
+
 /// The table of a definition from its formats on `prj`, with the rows of an analysed root.
 fn table(prj: &Project, derived: Option<DerivedRows>, def: &ReportDef) -> Result<Table, String> {
-    let formats = [&def.filter, &def.each].into_iter().chain(def.sorts.iter().map(|s| &s.format)).chain(&def.groups).chain(def.columns.iter().map(|c| &c.format));
-    for f in formats.filter(|f| !f.trim().is_empty()) {
+    for f in formats(def).filter(|f| !f.trim().is_empty()) {
         block_format::parse(f).map_err(|e| describe(f, &e))?;
     }
+    // A format that only names a property of an analysed row is that value: most columns of the
+    // shipped definitions, which the evaluator would run for every row.
+    let plain: HashMap<&str, Vec<String>> = formats(def)
+        .filter(|f| derived.is_some() && f.split('.').all(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_lowercase() || c == '_')))
+        .map(|f| (f.as_str(), f.split('.').map(String::from).collect()))
+        .collect();
     let eval = |obj: &Object, text: &str| -> Value {
+        if let Some(v) = derived.as_ref().zip(plain.get(text)).and_then(|(d, names)| d.value(obj, names)) {
+            return v;
+        }
         match evaluate_text_in(prj, derived.as_ref().map(|d| d as &dyn Derived), obj, text) {
             Ok(c) => c.value,
             Err(e) => Value::Error(describe(text, &e)),
@@ -213,7 +231,10 @@ fn table(prj: &Project, derived: Option<DerivedRows>, def: &ReportDef) -> Result
         let values = || objs.iter().map(|o| eval_at(o, &c.format));
         match c.aggregate {
             None if total => String::new(),
-            None => objs.first().map(|o| eval_at(o, &c.format).text()).unwrap_or_default(),
+            None => match objs.first().map(|o| eval_at(o, &c.format)) {
+                Some(Value::Text(t)) => t,
+                v => v.map(|v| v.text()).unwrap_or_default(),
+            },
             Some(Aggregate::Count) => objs.len().to_string(),
             Some(Aggregate::List) => {
                 let mut seen: Vec<String> = Vec::new();
@@ -298,7 +319,17 @@ fn objects(prj: &Project, root: ReportRoot, derived: Option<&DerivedRows>) -> Ve
             })
             .collect(),
         ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
-        ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection => derived
+        ReportRoot::Net
+        | ReportRoot::PlcChannel
+        | ReportRoot::Hose
+        | ReportRoot::Tubing
+        | ReportRoot::PctLoop
+        | ReportRoot::Marker
+        | ReportRoot::Connection
+        | ReportRoot::Terminal
+        | ReportRoot::PlugPin
+        | ReportRoot::ConnectionPoint
+        | ReportRoot::CableCore => derived
             .map(|d| match d.kind {
                 Some(kind) => (0..d.rows.len()).map(|i| (Object::Derived(kind, i as u32), d.rows[i].1)).collect(),
                 None => d.keys.iter().zip(&d.rows).map(|(k, r)| (Object::Connection(*k), r.1)).collect(),
@@ -317,13 +348,22 @@ pub struct DerivedRows {
     /// The key of each connection row and the row of each key.
     keys: Vec<ConnectionKey>,
     row_of: HashMap<ConnectionKey, usize>,
+    /// The connection read last: the columns of a row ask for the same one.
+    last: std::cell::Cell<Option<(ConnectionKey, usize)>>,
 }
 
 impl Derived for DerivedRows {
     fn value(&self, obj: &Object, names: &[String]) -> Option<Value> {
         let (i, prefix) = match (obj, self.kind) {
             (Object::Derived(kind, i), Some(k)) if *kind == k => (*i as usize, kind.key()),
-            (Object::Connection(key), None) => (*self.row_of.get(key)?, "connection"),
+            (Object::Connection(key), None) => {
+                let i = match self.last.get() {
+                    Some((k, i)) if k == *key => i,
+                    _ => *self.row_of.get(key)?,
+                };
+                self.last.set(Some((*key, i)));
+                (i, "connection")
+            }
             _ => return None,
         };
         let name = match names {
@@ -428,17 +468,27 @@ impl DerivedRows {
     /// connections (parallel cables between the same connection points), the rows are
     /// [`DerivedKind::Connection`] by position, so that each reads its own values.
     pub fn connections(prj: &Project, conns: &[Connection]) -> Self {
+        Self::connections_with(prj, conns, |_| true)
+    }
+
+    /// [`Self::connections`] with the properties the connection list does not show only where `wanted`.
+    fn connections_with(prj: &Project, conns: &[Connection], wanted: impl Fn(&str) -> bool) -> Self {
+        type More = fn(&Project, &Connection) -> Value;
+        let more: [(&'static str, More); 5] = [
+            ("key", |_, c| Value::Text(c.key.to_string())),
+            ("from_device", |prj, c| text_value(&crate::reports::device_of(prj, c.a))),
+            ("to_device", |prj, c| text_value(&crate::reports::device_of(prj, c.b))),
+            ("to_page", |prj, c| text_value(&crate::reports::loc_str(prj, c.b.page, prj.pages[c.b.page].symbols[c.b.sym].pos))),
+            ("harness", |_, c| text_value(&c.harness)),
+        ];
+        let more: Vec<_> = more.into_iter().filter(|(name, _)| wanted(name)).collect();
         let rows = conns
             .iter()
             .map(|c| {
-                let mut values = crate::reports::connection_cells(prj, c).to_vec();
-                values.extend([
-                    ("key", Value::Text(c.key.to_string())),
-                    ("from_device", text_value(&crate::reports::device_of(prj, c.a))),
-                    ("to_device", text_value(&crate::reports::device_of(prj, c.b))),
-                    ("to_page", text_value(&crate::reports::loc_str(prj, c.b.page, prj.pages[c.b.page].symbols[c.b.sym].pos))),
-                    ("harness", text_value(&c.harness)),
-                ]);
+                let cells = crate::reports::connection_cells(prj, c);
+                let mut values = Vec::with_capacity(cells.len() + more.len());
+                values.extend(cells);
+                values.extend(more.iter().map(|(name, value)| (*name, value(prj, c))));
                 (values, crate::reports::connection_target(prj, c))
             })
             .collect();
@@ -450,7 +500,7 @@ impl DerivedRows {
         if row_of.len() < keys.len() {
             return DerivedRows { kind: Some(DerivedKind::Connection), rows, ..DerivedRows::default() };
         }
-        DerivedRows { kind: None, rows, keys, row_of }
+        DerivedRows { rows, keys, row_of, ..DerivedRows::default() }
     }
 }
 

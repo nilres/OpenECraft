@@ -508,12 +508,20 @@ pub enum ReportRoot {
     Marker,
     /// The point-to-point connections of the analysis, as the connection list lists them.
     Connection,
+    /// The terminals with what is connected on each side, as the terminal connections list them.
+    Terminal,
+    /// The plug pins with what is connected on each side, as the pin connections list them.
+    PlugPin,
+    /// The connection points of the devices with their connections, as the device connections list them.
+    ConnectionPoint,
+    /// The cores of the cables with both ends, as the cable connections list them.
+    CableCore,
 }
 
 impl ReportRoot {
     /// The rows come from an analysis of the project, not from the project alone.
     pub fn analysed(self) -> bool {
-        matches!(self, ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection)
+        !matches!(self, ReportRoot::Page | ReportRoot::Device | ReportRoot::Function | ReportRoot::Cable | ReportRoot::Part)
     }
 }
 

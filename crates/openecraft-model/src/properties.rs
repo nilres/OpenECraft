@@ -1092,6 +1092,10 @@ pub enum DerivedKind {
     Tubing,
     Loop,
     Marker,
+    Terminal,
+    PlugPin,
+    ConnectionPoint,
+    CableCore,
     /// A connection whose key names another connection of the run too.
     Connection,
 }
@@ -1106,6 +1110,10 @@ impl DerivedKind {
             DerivedKind::Tubing => "tubing",
             DerivedKind::Loop => "loop",
             DerivedKind::Marker => "marker",
+            DerivedKind::Terminal => "terminal",
+            DerivedKind::PlugPin => "plug_pin",
+            DerivedKind::ConnectionPoint => "connection_point",
+            DerivedKind::CableCore => "cable_core",
             DerivedKind::Connection => "connection",
         }
     }
@@ -1132,6 +1140,10 @@ impl Object {
             Object::Derived(DerivedKind::Tubing, i) => tr_fmt!("Tubing {}", i + 1),
             Object::Derived(DerivedKind::Loop, i) => tr_fmt!("PCT loop {}", i + 1),
             Object::Derived(DerivedKind::Marker, i) => tr_fmt!("Marker {}", i + 1),
+            Object::Derived(DerivedKind::Terminal, i) => tr_fmt!("Terminal {}", i + 1),
+            Object::Derived(DerivedKind::PlugPin, i) => tr_fmt!("Plug pin {}", i + 1),
+            Object::Derived(DerivedKind::ConnectionPoint, i) => tr_fmt!("Connection point {}", i + 1),
+            Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
             Object::Derived(DerivedKind::Connection, i) => tr_fmt!("Connection {}", i + 1),
             Object::Connection(key) => tr_fmt!("Connection {}", key),
         }

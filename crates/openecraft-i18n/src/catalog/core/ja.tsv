@@ -381,6 +381,7 @@ Copper bar {}: {} segments need {} bends	銅バー {}: {} 区間には {} 箇所
 Copper-bonded steel	銅覆鋼
 Copy ({}) of the archive of {}	{1} のアーカイブのコピー（{0}）
 Copy ({}) of the archive of {}: {}	{1} のアーカイブのコピー（{0}）：{2}
+Core {}	心線 {}
 Core {} occurs more than once on cable {}	ケーブル {1} に心線 {0} が複数あります
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
@@ -1481,6 +1482,7 @@ Plug data of {} without pins	ピンのない {} のプラグデータ
 Plug female socket	プラグ メスソケット
 Plug male pin	プラグ オスピン
 Plug pin and socket	プラグピンとソケット
+Plug pin {}	プラグピン {}
 Plug tag, e.g. -X10 (default: all plugs)	プラグのタグ、例: -X10 (既定: すべてのプラグ)
 Plug, socket outlet	プラグ、コンセント
 Plug-in jumper	プラグインジャンパー
@@ -2038,6 +2040,7 @@ Terminal parts	端末部品
 Terminal strip data of {} without terminals	端子のない {} の端子台データ
 Terminal strip overview	端子台概要
 Terminal strips and PLC addresses	端子台と PLC アドレス
+Terminal {}	端子 {}
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）

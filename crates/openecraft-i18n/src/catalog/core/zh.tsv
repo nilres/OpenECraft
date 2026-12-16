@@ -377,6 +377,7 @@ Copper bar {}: {} segments need {} bends	铜排 {}：{} 个段需要 {} 个折�
 Copper-bonded steel	铜包钢
 Copy ({}) of the archive of {}	{1} 的归档的副本（{0}）
 Copy ({}) of the archive of {}: {}	{1} 的归档的副本（{0}）：{2}
+Core {}	芯线 {}
 Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
@@ -1457,6 +1458,7 @@ Plug data of {} without pins	{} 的插头数据没有插针
 Plug female socket	插头插孔
 Plug male pin	插头插针
 Plug pin and socket	插头插针和插孔
+Plug pin {}	插头插针 {}
 Plug tag, e.g. -X10 (default: all plugs)	插头标识，例如 -X10（默认：所有插头）
 Plug, socket outlet	插头、插座
 Plug-in jumper	插入式跳线
@@ -2011,6 +2013,7 @@ Terminal parts	端子物料
 Terminal strip data of {} without terminals	{} 的端子排数据没有端子
 Terminal strip overview	端子排概览
 Terminal strips and PLC addresses	端子排和 PLC 地址
+Terminal {}	端子 {}
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）

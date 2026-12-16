@@ -395,6 +395,7 @@ Copper bar {}: {} segments need {} bends	Медная шина {}: для уча
 Copper-bonded steel	Омеднённая сталь
 Copy ({}) of the archive of {}	Копия ({}) архива от {}
 Copy ({}) of the archive of {}: {}	Копия ({}) архива от {}: {}
+Core {}	Жила {}
 Core {} occurs more than once on cable {}	Жила {} встречается в кабеле {} более одного раза
 Cores used	Занято жил
 Cores × cross-section	Жилы × сечение
@@ -1520,6 +1521,7 @@ Plug data of {} without pins	Данные штекера {} без контак�
 Plug female socket	Гнездо штекера
 Plug male pin	Штырь штекера
 Plug pin and socket	Контакт штекера: штырь и гнездо
+Plug pin {}	Контакт штекера {}
 Plug tag, e.g. -X10 (default: all plugs)	Обозначение разъёма, напр. -X10 (по умолчанию: все разъёмы)
 Plug, socket outlet	Вилка, розетка
 Plug-in jumper	Вставная перемычка
@@ -2080,6 +2082,7 @@ Terminal parts	Артикулы наконечников
 Terminal strip data of {} without terminals	Данные клеммной колодки {} без клемм
 Terminal strip overview	Обзор клеммных колодок
 Terminal strips and PLC addresses	Клеммники и адреса ПЛК
+Terminal {}	Клемма {}
 Terminal, square (CH)	Клемма, квадратная (CH)
 Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)

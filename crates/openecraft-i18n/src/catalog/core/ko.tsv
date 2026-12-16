@@ -381,6 +381,7 @@ Copper bar {}: {} segments need {} bends	동바 {}: 구간 {}개에는 굽힘 {}
 Copper-bonded steel	동피복강
 Copy ({}) of the archive of {}	{1} 아카이브의 사본({0})
 Copy ({}) of the archive of {}: {}	{1} 아카이브의 사본({0}): {2}
+Core {}	심선 {}
 Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
@@ -1465,6 +1466,7 @@ Plug data of {} without pins	핀이 없는 {}의 플러그 데이터
 Plug female socket	플러그 암 소켓
 Plug male pin	플러그 수 핀
 Plug pin and socket	플러그 핀 및 소켓
+Plug pin {}	플러그 핀 {}
 Plug tag, e.g. -X10 (default: all plugs)	플러그 태그, 예: -X10 (기본값: 모든 플러그)
 Plug, socket outlet	플러그, 콘센트
 Plug-in jumper	플러그인 점퍼
@@ -2018,6 +2020,7 @@ Terminal parts	단말 부품
 Terminal strip data of {} without terminals	단자가 없는 {}의 단자대 데이터
 Terminal strip overview	단자대 개요
 Terminal strips and PLC addresses	단자대 및 PLC 주소
+Terminal {}	단자 {}
 Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
 Termination (to)	마감(끝)

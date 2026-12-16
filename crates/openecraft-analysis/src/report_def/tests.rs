@@ -535,6 +535,7 @@ fn connection_list() -> ReportDef {
 
 #[test]
 fn the_connection_list_runs_from_a_definition_equal_to_its_function() {
+    assert!(shipped(ReportKind::ConnectionList).is_none(), "the connection list keeps its function");
     assert!(assert_same(&connection_list(), ReportKind::ConnectionList) > 0, "some project has connections");
 }
 
@@ -603,7 +604,7 @@ fn connections_of_one_key_read_their_own_rows() {
 
 #[test]
 fn every_definition_without_a_code_step_declares_its_reads() {
-    const ROOTS: [ReportRoot; 12] = [
+    const ROOTS: [ReportRoot; 16] = [
         ReportRoot::Page,
         ReportRoot::Device,
         ReportRoot::Function,
@@ -616,6 +617,10 @@ fn every_definition_without_a_code_step_declares_its_reads() {
         ReportRoot::PctLoop,
         ReportRoot::Marker,
         ReportRoot::Connection,
+        ReportRoot::Terminal,
+        ReportRoot::PlugPin,
+        ReportRoot::ConnectionPoint,
+        ReportRoot::CableCore,
     ];
     let mut prj = demo_project();
     let def = |i: usize, root: ReportRoot| ReportDef { name: format!("def_{i}"), root, columns: vec![col("Name", "name", 1.0)], ..ReportDef::default() };

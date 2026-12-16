@@ -395,6 +395,7 @@ Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} b
 Copper-bonded steel	Förkopprat stål
 Copy ({}) of the archive of {}	Kopia ({}) av arkivet från {}
 Copy ({}) of the archive of {}: {}	Kopia ({}) av arkivet från {}: {}
+Core {}	Ledare {}
 Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
@@ -1520,6 +1521,7 @@ Plug data of {} without pins	Kontaktdonsdata för {} utan stift
 Plug female socket	Kontaktdon honhylsa
 Plug male pin	Kontaktdon hanstift
 Plug pin and socket	Kontaktdonsstift och hylsa
+Plug pin {}	Kontaktstift {}
 Plug tag, e.g. -X10 (default: all plugs)	Kontaktbeteckning, t.ex. -X10 (standard: alla kontakter)
 Plug, socket outlet	Kontaktdon, vägguttag
 Plug-in jumper	Insticksbygel
@@ -2080,6 +2082,7 @@ Terminal parts	Artiklar för ändar
 Terminal strip data of {} without terminals	Plintradsdata för {} utan plintar
 Terminal strip overview	Plintradsöversikt
 Terminal strips and PLC addresses	Plintrader och PLC-adresser
+Terminal {}	Plint {}
 Terminal, square (CH)	Plint, kvadratisk (CH)
 Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)

@@ -395,6 +395,7 @@ Copper bar {}: {} segments need {} bends	Kuparikisko {}: {} osuutta tarvitsee {}
 Copper-bonded steel	Kuparipinnoitettu teräs
 Copy ({}) of the archive of {}	Kopio ({}) arkistosta {}
 Copy ({}) of the archive of {}: {}	Kopio ({}) arkistosta {}: {}
+Core {}	Johdin {}
 Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
@@ -1520,6 +1521,7 @@ Plug data of {} without pins	Pistoliittimen {} tiedot ilman nastoja
 Plug female socket	Pistoliittimen naarasholkki
 Plug male pin	Pistoliittimen urosnasta
 Plug pin and socket	Pistoliittimen nasta ja holkki
+Plug pin {}	Pistoliittimen nasta {}
 Plug tag, e.g. -X10 (default: all plugs)	Liittimen tunnus, esim. -X10 (oletus: kaikki liittimet)
 Plug, socket outlet	Pistoliitin, pistorasia
 Plug-in jumper	Pistosilta
@@ -2080,6 +2082,7 @@ Terminal parts	Päätteiden nimikkeet
 Terminal strip data of {} without terminals	Riviliitinriman {} tiedot ilman riviliittimiä
 Terminal strip overview	Riviliitinrimojen yleiskatsaus
 Terminal strips and PLC addresses	Riviliitinrimat ja PLC-osoitteet
+Terminal {}	Riviliitin {}
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)

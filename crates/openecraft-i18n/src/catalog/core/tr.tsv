@@ -395,6 +395,7 @@ Copper bar {}: {} segments need {} bends	Bakır bara {}: {} segment için {} bü
 Copper-bonded steel	Bakır kaplı çelik
 Copy ({}) of the archive of {}	{1} tarihli arşivin kopyası ({0})
 Copy ({}) of the archive of {}: {}	{1} tarihli arşivin kopyası ({0}): {2}
+Core {}	Damar {}
 Core {} occurs more than once on cable {}	{1} kablosunda {0} damarı birden fazla kez var
 Cores used	Kullanılan damarlar
 Cores × cross-section	Damar × kesit
@@ -1520,6 +1521,7 @@ Plug data of {} without pins	Pini olmayan {} fiş verileri
 Plug female socket	Fiş dişi soketi
 Plug male pin	Fiş erkek pini
 Plug pin and socket	Fiş pini ve soketi
+Plug pin {}	Fiş pini {}
 Plug tag, e.g. -X10 (default: all plugs)	Konnektör etiketi, ör. -X10 (varsayılan: tüm konnektörler)
 Plug, socket outlet	Fiş, priz
 Plug-in jumper	Geçme köprü
@@ -2079,6 +2081,7 @@ Terminal parts	Uç parçaları
 Terminal strip data of {} without terminals	Klemensi olmayan {} klemens şeridi verileri
 Terminal strip overview	Klemens şeridi genel bakışı
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
+Terminal {}	Klemens {}
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)

@@ -9,16 +9,13 @@
 check cable_sizing 1199.6
 report bill_of_materials 692.8
 report marking 260.1
-report terminal_connections 205.9
 report project_statistics 157.9
 report cable_sizing 91.6
 report board_overview 56.5
 check harnesses 45.8
-report cable_connections 41.7
 report cable_diagram 40.7
 report cable_overview 39.8
 check clamp_wires 35.4
-report connection_list 34.4
 check short_circuit 30.3
 check busbar_ratings 30.0
 check assembly_ratings 30.0
@@ -36,7 +33,6 @@ report load_calculation 5.3
 report power_supply_budget 4.8
 report plug_diagram 2.7
 check emc 2.4
-report pin_connections 2.4
 report inspection_sources 1.4
 report table_of_contents 0.7
 check title_blocks 0.4

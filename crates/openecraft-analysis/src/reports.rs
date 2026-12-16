@@ -40,17 +40,13 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open, conns),
         ReportKind::TerminalLineup => diagrams::terminal_lineup(prj),
         ReportKind::TerminalStripOverview => diagrams::strip_overview(prj, netlist, open),
-        ReportKind::TerminalConnections => diagrams::terminal_connections(prj, conns),
         ReportKind::PlugDiagram => plug_diagram(prj, netlist, open),
-        ReportKind::PinConnections => diagrams::pin_connections(prj, conns),
         ReportKind::ConnectionList => connection_list(prj, conns),
-        ReportKind::DeviceConnections => diagrams::device_connections(prj, idx, conns),
         ReportKind::RevisionOverview => revision_overview(prj),
         ReportKind::PotentialList => potential_list(prj, netlist),
         ReportKind::PanelWiring => panel_wiring(prj, &an.wiring, &an.open_wires),
         ReportKind::CableOverview => cable_overview(prj, conns),
         ReportKind::CableDiagram => cable_diagram(prj, conns),
-        ReportKind::CableConnections => diagrams::cable_connections_report(prj, conns),
         ReportKind::CableSizing => cable_sizing(prj, conns),
         ReportKind::HarnessData => harness_data(prj, an),
         ReportKind::DuctFill => duct_fill_report(prj, &an.duct_fill),
@@ -87,7 +83,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::AssemblyRatings => openecraft_core::assembly::plate(prj, netlist, conns),
-        k @ (ReportKind::PlcAssignment | ReportKind::TubingList | ReportKind::PctLoops) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_default(),
+        k @ (ReportKind::PlcAssignment | ReportKind::TubingList | ReportKind::PctLoops | ReportKind::TerminalConnections | ReportKind::PinConnections | ReportKind::DeviceConnections | ReportKind::CableConnections) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_default(),
     }
 }
 
@@ -141,10 +137,10 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::Lighting => layout_and_parts(openecraft_core::lighting::report::table),
         ReportKind::TerminalDiagram => Some((vec![Pages, Rest, Netlist, Open, Connections], Arc::new(move |rd: &Reader| Ok(terminal_diagram(&rd.view(&project), rd.netlist(), rd.open(), rd.connections()))))),
         ReportKind::TerminalStripOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(diagrams::strip_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
-        ReportKind::DeviceConnections => Some((vec![Pages, Rest, Index, Connections], Arc::new(move |rd: &Reader| Ok(diagrams::device_connections(&rd.view(&project), rd.index(), rd.connections()))))),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
         ReportKind::PotentialList => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(potential_list(&rd.view(&project), rd.netlist()))))),
+        ReportKind::ConnectionList => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(connection_list(&rd.view(&project), rd.connections()))))),
         ReportKind::TerminalLineup => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(diagrams::terminal_lineup(&rd.view(&project)))))),
         // The property columns read the project information when a format shows it (`project.name`).
         ReportKind::DeviceList => Some((vec![Pages, Rest, Info, Index], Arc::new(move |rd: &Reader| Ok(device_list(&rd.view(&[Pages, Rest, Info]), rd.index(), &openecraft_core::tables::ViewUnits::new()))))),
@@ -1182,8 +1178,8 @@ pub(crate) fn device_of(prj: &Project, pin: PinRef) -> String {
 
 /// Connections of a cable, oriented alike: the end at the device where the first
 /// connection starts comes first.
-fn cable_connections(prj: &Project, conns: &[Connection], cable: &str) -> Vec<Connection> {
-    let mut v: Vec<Connection> = conns.iter().filter(|c| c.cable == cable).cloned().collect();
+pub(crate) fn cable_connections<'a>(prj: &Project, conns: impl IntoIterator<Item = &'a Connection>, cable: &str) -> Vec<Connection> {
+    let mut v: Vec<Connection> = conns.into_iter().filter(|c| c.cable == cable).cloned().collect();
     if let Some(first) = v.first() {
         let (from, to) = (device_of(prj, first.a), device_of(prj, first.b));
         for c in &mut v {
@@ -1195,7 +1191,7 @@ fn cable_connections(prj: &Project, conns: &[Connection], cable: &str) -> Vec<Co
     v
 }
 
-fn sorted_cables(prj: &Project) -> Vec<&Cable> {
+pub(crate) fn sorted_cables(prj: &Project) -> Vec<&Cable> {
     let mut v: Vec<&Cable> = prj.cables.iter().collect();
     v.sort_by(|a, b| natural_cmp(&a.tag, &b.tag));
     v

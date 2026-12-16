@@ -126,7 +126,7 @@ fn a_report_asked_for_by_a_report_does_not_lock_up() {
     assert_eq!(*an.report(&prj, ReportId::new("outer")).unwrap(), *an.report(&prj, ReportId::new(&inner)).unwrap());
 }
 
-const DIAGRAMS: [ReportKind; 3] = [ReportKind::TerminalDiagram, ReportKind::TerminalStripOverview, ReportKind::DeviceConnections];
+const DIAGRAMS: [ReportKind; 3] = [ReportKind::TerminalDiagram, ReportKind::TerminalStripOverview, ReportKind::ConnectionList];
 
 /// An example with strips: the terminal diagram has rows.
 fn with_strips() -> (&'static str, Project) {
@@ -695,6 +695,10 @@ fn defs() -> Vec<openecraft_core::forms::ReportDef> {
         def("loops", ReportRoot::PctLoop, &["name", "devices"]),
         def("markers", ReportRoot::Marker, &["text", "count", "group"]),
         def("connections", ReportRoot::Connection, &["key", "from", "to_device", "cross_section"]),
+        def("terminals", ReportRoot::Terminal, &["strip", "side", "target", "page"]),
+        def("plug_pins", ReportRoot::PlugPin, &["plug", "pin", "target"]),
+        def("points", ReportRoot::ConnectionPoint, &["device", "point", "function", "target"]),
+        def("cores", ReportRoot::CableCore, &["cable", "core", "source", "potential", "reserve"]),
     ]
 }
 
@@ -767,6 +771,10 @@ fn what_the_formats_of_a_definition_read_is_in_its_areas() {
                             "loop" => root_areas(ReportRoot::PctLoop).to_vec(),
                             "marker" => root_areas(ReportRoot::Marker).to_vec(),
                             "connection" => root_areas(ReportRoot::Connection).to_vec(),
+                            "terminal" => root_areas(ReportRoot::Terminal).to_vec(),
+                            "plug_pin" => root_areas(ReportRoot::PlugPin).to_vec(),
+                            "connection_point" => root_areas(ReportRoot::ConnectionPoint).to_vec(),
+                            "cable_core" => root_areas(ReportRoot::CableCore).to_vec(),
                             other => panic!("{}: a read of an unknown kind {other:?} ({read:?}) on {on}", d.name),
                         };
                         if read.key.starts_with("project.") {
