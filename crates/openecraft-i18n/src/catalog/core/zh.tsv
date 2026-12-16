@@ -2538,7 +2538,6 @@ yellow	黄色
 {} is a colour code of IEC 60757	{} 是 IEC 60757 的颜色代码
 {} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
 {} is a setting of the user: only the settings file of the user holds it	{} 是用户的设置：只有用户的设置文件包含它
-{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} 是此计算机的设置：请在 设置 › 启动时 中或用 set_setting_level 设置
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} 是这台计算机的设置：请在设置对话框中或用 set_setting_level 设置
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中

@@ -132,6 +132,23 @@ fn a_name_the_project_server_knows_signs_before_the_identity() {
 }
 
 #[test]
+fn the_user_of_an_open_shared_project_signs_also_after_the_sign_in_expired() {
+    use openecraft_core::collab::{Opened, Session, Shared};
+    use openecraft_core::settings::{account_name, with_levels, IDENTITY};
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(Context::default()));
+    // Named on the server as the account of this computer, the sign-in not valid any more.
+    app.remote.user = account_name();
+    app.remote.sign_in.signed_in = false;
+    let opened = Opened { session: Session { user: "bob".into(), session: "s1".into() }, ..Default::default() };
+    app.remote.shared = Some(Shared::open("plant", opened).0);
+    with_levels(user_levels(&[(IDENTITY, "Alice")]), || {
+        assert_eq!(app.user_name(), "bob");
+        app.remote.shared = None;
+        assert_eq!(app.user_name(), "Alice", "a local project again");
+    });
+}
+
+#[test]
 fn projects_of_a_new_window_get_the_identity_as_creator() {
     use openecraft_core::settings::{account_name, with_levels, IDENTITY};
     let ctx = Context::default();

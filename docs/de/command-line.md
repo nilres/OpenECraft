@@ -113,7 +113,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Einstellungen des Benutzers**: `project.identity` ist der Name, der als Ersteller
   eines neuen Projekts, als Autor einer neuen Revision und von Kommentaren, Markierungen
   und Freigaben geschrieben und mit den Freigebenden verglichen wird, solange kein Name
-  vom Projektserver bekannt ist: ein Name, den der Server kennt (der Aufrufer, den ein
+  vom Projektserver bekannt ist: ein Name, den der Server kennt (der Benutzer des geöffneten gemeinsamen Projekts, der Aufrufer, den ein
   Server hinter Cloudflare Access nennt, der angemeldete Benutzer, ein für den Server
   eingegebener Benutzername), zeichnet zuerst, dann `project.identity`, dann der Name des
   Kontos oder der Ersteller des Projekts. Eine zum Bearbeiten geöffnete Vorlage zeichnet

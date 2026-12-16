@@ -106,7 +106,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Settings of the user**: `project.identity` is the name written as creator of a new
   project, as author of a new revision and of comments, markups and approvals, and the
   name checked against the approvers, while no name is known from the project server:
-  a name the server knows (the caller a server behind Cloudflare Access names, the
+  a name the server knows (the user of the open shared project, the caller a server behind Cloudflare Access names, the
   signed-in user, a user name typed for the server) signs first, then `project.identity`,
   then the account name or the project's creator. A template opened to be edited is
   signed by no one. `project.undo_steps` are the undo steps kept (200 without a value,

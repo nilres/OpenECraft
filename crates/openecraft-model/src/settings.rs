@@ -347,9 +347,9 @@ pub fn identity_or(fallback: &str) -> String {
 
 /// Who signs a record (comments, markups, approvals, revisions, the creator of a new
 /// project): a name the project server or the sign-in knows (`known`, in this order: the
-/// caller the server names, the signed-in user, the typed sign-in name), else the override
-/// identity, else `fallback` (the account name or the project's creator). Every front end
-/// asks it.
+/// user of the open shared project, the caller the server names, the signed-in user, the
+/// typed sign-in name), else the override identity, else `fallback` (the account name or
+/// the project's creator). Every front end asks it.
 pub fn signer(known: &[&str], fallback: &str) -> String {
     match known.iter().map(|k| k.trim()).find(|k| !k.is_empty()) {
         Some(name) => name.to_string(),

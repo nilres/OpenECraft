@@ -483,7 +483,6 @@ impl Session {
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.restart_history("replace_project");
-        self.follow_undo_steps();
         self.committed_writes = self.prj.writes();
         self.mark_saved();
         self.replaced = true;
@@ -612,7 +611,6 @@ impl Session {
     /// must not take back the changes of others. The result counts as saved.
     pub fn take_over(&mut self, from: &Project, names: &std::collections::BTreeSet<String>, tracked: Tracked) {
         self.rebase(|p| openecraft_core::storage::take_over(p, from, names));
-        self.follow_undo_steps();
         self.tracked = Some(tracked);
         self.page = self.page.min(self.prj.pages.len().saturating_sub(1));
         self.mark_saved();
@@ -624,7 +622,6 @@ impl Session {
     /// own, so undo never brings back an edit the server refused. An edit still open stays open.
     pub fn sync(&mut self, f: impl Fn(&Project) -> Project) {
         self.rebase(f);
-        self.follow_undo_steps();
         self.clamp_page();
     }
 
@@ -1025,8 +1022,9 @@ impl Session {
     }
 
     /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
-    /// any level): after the settings of this computer changed or a rebase. A new step
-    /// reads it by itself (`History::limit_by`); undo and redo never drop a step.
+    /// any level): after the settings of this computer changed. A new step, a project put
+    /// in place and a rebase read it by themselves (`History::limit_by`); undo and redo
+    /// never drop a step.
     pub fn follow_undo_steps(&mut self) {
         self.history.follow_limit();
     }
