@@ -36,3 +36,24 @@ fn a_move_names_symbols_of_the_project_and_of_one_library() {
     assert!(list.move_symbol("user:a", Some("user:x")).unwrap_err().contains("user:x"));
     assert!(list.iter().all(|s| s.sort_key.is_empty()), "a refused move changes nothing");
 }
+
+#[test]
+fn a_step_among_the_shown_symbols_passes_only_the_shown_one() {
+    let mut list = SymbolList::default();
+    list.extend(["A1", "B", "A2", "C", "D"].map(|n| sym(&format!("user:{n}"), n, "L")));
+    for key in ["user:A1", "user:B", "user:A2", "user:C", "user:D"] {
+        list.move_symbol(key, None).unwrap();
+    }
+    // A search shows A1 and A2 only: down goes right after A2, not to the end.
+    let shown = ["user:A1", "user:A2"];
+    let (key, before) = list.move_step("user:A1", &shown, false).unwrap();
+    assert_eq!(before.as_deref(), Some("user:C"));
+    list.move_symbol(&key, before.as_deref()).unwrap();
+    assert_eq!(names(&list, "L"), ["B", "A2", "A1", "C", "D"]);
+    let shown = ["user:A2", "user:A1"];
+    assert_eq!(list.move_step("user:A1", &shown, true), Some(("user:A1".into(), Some("user:A2".into()))));
+    assert_eq!(list.move_step("user:A1", &shown, false), None);
+    assert_eq!(list.move_step("user:A2", &shown, true), None);
+    // Below the last symbol of the library: the end.
+    assert_eq!(list.move_step("user:C", &["user:C", "user:D"], false), Some(("user:C".into(), None)));
+}

@@ -63,6 +63,31 @@ impl SymbolList {
         }
         Ok(())
     }
+
+    /// Where Move up and Move down put the symbol `key` among the `shown` ones of its library, which
+    /// may lack some (a search): right before the one shown above it, right after the one below.
+    /// The symbol and the one to put it before (None: the end); None when it cannot move that way.
+    pub fn move_step(&self, key: &str, shown: &[&str], up: bool) -> Option<(String, Option<String>)> {
+        let at = shown.iter().position(|k| *k == key)?;
+        if up {
+            let above = *shown.get(at.checked_sub(1)?)?;
+            return Some((key.to_string(), Some(above.to_string())));
+        }
+        let below = *shown.get(at + 1)?;
+        let order = self.library_order(&self.iter().find(|s| s.key == below)?.library);
+        let next = order.iter().position(|&i| self[i].key == below)? + 1;
+        Some((key.to_string(), order.get(next).map(|&i| self[i].key.clone())))
+    }
+}
+
+impl UserSymbol {
+    /// Becomes `new`, its definition read again, and keeps its place in the library it stays in.
+    pub fn replace_with(&mut self, mut new: UserSymbol) {
+        if new.library == self.library {
+            new.sort_key = std::mem::take(&mut self.sort_key);
+        }
+        *self = new;
+    }
 }
 
 /// The order of two symbols of a library: by sort key, those without one after, by name.

@@ -170,7 +170,8 @@ fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeS
             continue;
         }
         if let Some(def) = from.symbols.iter().find(|s| s.key == key) {
-            to.symbols.push(def.clone());
+            // Its place in the order of the source says nothing here.
+            to.symbols.push(crate::symlib::UserSymbol { sort_key: String::new(), ..def.clone() });
             copied.symbols.push(key.to_string());
         }
     }

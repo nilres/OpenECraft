@@ -84,9 +84,11 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 
 #[test]
 fn definitions_the_target_lacks_come_with_the_page() {
-    let (src, page) = source();
+    let (mut src, page) = source();
+    src.symbols.move_symbol("user:only_source", Some("user:shared")).unwrap();
     let mut to = target();
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(to.symbols.iter().all(|s| s.sort_key.is_empty()), "a place of the source says nothing here");
     // A symbol only the source has.
     assert_eq!(r.symbols, vec!["user:only_source".to_string()]);
     assert_eq!(to.symbol("user:only_source").unwrap().name, "Only in the source");
