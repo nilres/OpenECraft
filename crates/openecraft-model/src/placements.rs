@@ -441,6 +441,34 @@ pub enum Fault {
     Data,
 }
 
+impl Fault {
+    /// The fault of the placement with the device tag `tag`, as text.
+    pub fn message(self, tag: &str) -> String {
+        match self {
+            Fault::Missing => tr_fmt!("The function shown by {} is not in the project", tag),
+            Fault::Away => tr_fmt!("The function shown by {} is in an inactive option or outside this subproject", tag),
+            Fault::Chain => tr_fmt!("{} is a further placement of a placement, not of a function", tag),
+            Fault::Tag => tr_fmt!("{} is a further placement of a function with another device tag", tag),
+            Fault::Data => tr_fmt!("{} is a further placement with data of its own that is not shown", tag),
+        }
+    }
+}
+
+/// Why [`Project::function_place`] gives no function for the placement `s`; None where it gives one.
+pub fn link_fault(prj: &Project, s: &SymbolInst) -> Option<Fault> {
+    if !s.is_placement() || prj.function_place(s).is_some() {
+        return None;
+    }
+    let functions = by_id(prj, &HashSet::from([s.function]));
+    Some(match functions.get(&s.function) {
+        None if prj.subprojects.parent.is_some() => Fault::Away,
+        None => Fault::Missing,
+        Some(f) if f.is_placement() => Fault::Chain,
+        Some(_) if astray(&functions, s) => Fault::Tag,
+        Some(_) => Fault::Away,
+    })
+}
+
 /// The placements something is wrong with, each with the place of its page and its id.
 pub fn faults(prj: &Project) -> Vec<(usize, u64, Fault)> {
     let functions = functions(prj);

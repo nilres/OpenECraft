@@ -487,7 +487,8 @@ pub fn to_multiline(prj: &mut Project, from: usize) -> Result<Generated, String>
     for (s, multi, extra) in &todo {
         let Some(def) = prj.symbol(multi) else { continue };
         let pos = place(s.pos);
-        let inst = new_inst(prj, &def, pos, s.rot, s.mirror, &s.tag, &s.function_text);
+        let text = prj.function_of(s).function_text.clone();
+        let inst = new_inst(prj, &def, pos, s.rot, s.mirror, &s.tag, &text);
         prj.pages[at].symbols.push(inst);
         placed.insert(s.id, (def, pos, s.rot, s.mirror));
         out.symbols += 1;

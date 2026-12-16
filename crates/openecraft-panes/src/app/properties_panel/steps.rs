@@ -41,7 +41,8 @@ fn same_label(a: &WireLabel, b: &WireLabel) -> bool {
         && a.color == b.color
 }
 
-/// The fields of a symbol the pane edits by typing, besides its tag and its turn.
+/// The fields of a symbol the pane edits by typing, besides its tag and its turn. The label and
+/// the text of a further placement are those of its function.
 #[derive(Clone, Debug)]
 pub struct SymbolFields {
     pub label: String,
@@ -52,6 +53,12 @@ pub struct SymbolFields {
 }
 
 impl SymbolFields {
+    /// The fields of `s` as the pane shows them.
+    pub fn shown(prj: &Project, s: &SymbolInst) -> SymbolFields {
+        let f = prj.function_of(s);
+        SymbolFields { label: f.label.clone(), function_text: f.function_text.clone(), ..SymbolFields::of(s) }
+    }
+
     pub fn of(s: &SymbolInst) -> SymbolFields {
         SymbolFields { label: s.label.clone(), function_text: s.function_text.clone(), pins: s.pins.clone(), pin_label: s.pin_label, pin_ends: s.pin_ends.clone() }
     }
@@ -69,12 +76,18 @@ impl SymbolFields {
             }
     }
 
-    fn put(self, s: &mut SymbolInst) {
-        s.label = self.label;
-        s.function_text = self.function_text;
+    /// Writes what differs from `before` to the symbol, the label and the text to its function.
+    fn put(self, before: &SymbolFields, prj: &mut Project, pi: usize, si: usize) -> Result<(), String> {
+        if self.label != before.label || self.function_text != before.function_text {
+            let f = function_mut(prj, pi, si)?;
+            f.label = self.label;
+            f.function_text = self.function_text;
+        }
+        let s = &mut prj.pages[pi].symbols[si];
         s.pins = self.pins;
         s.pin_label = self.pin_label;
         s.pin_ends = self.pin_ends;
+        Ok(())
     }
 }
 
@@ -256,6 +269,17 @@ fn symbol_at(prj: &Project, page: PageRef, id: u64) -> Result<(usize, usize), St
     prj.pages[pi].symbols.iter().position(|s| s.id == id).map(|si| (pi, si)).ok_or_else(|| tr_fmt!("No symbol with id {}", id))
 }
 
+/// The function an edit of the label or the text of a symbol goes to: the symbol itself, at its
+/// place (an old file can have its id twice), or the function of a further placement.
+fn function_mut(prj: &mut Project, pi: usize, si: usize) -> Result<&mut SymbolInst, String> {
+    let (id, placement) = (prj.pages[pi].symbols[si].id, prj.pages[pi].symbols[si].is_placement());
+    if !placement {
+        return Ok(&mut prj.pages[pi].symbols[si]);
+    }
+    let function = prj.editable_function(id)?;
+    prj.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == function).ok_or_else(|| tr_fmt!("No symbol with id {}", id))
+}
+
 fn wire_at(prj: &Project, page: PageRef, id: u64) -> Result<(usize, usize), String> {
     let pi = page_at(prj, page)?;
     prj.pages[pi].wires.iter().position(|w| w.id == id).map(|wi| (pi, wi)).ok_or_else(|| tr_fmt!("No wire with id {}", id))
@@ -282,7 +306,7 @@ impl Open {
             Open::FunctionText { page, symbols, text } => {
                 for id in symbols {
                     let (pi, si) = symbol_at(prj, page, id)?;
-                    prj.pages[pi].symbols[si].function_text.clone_from(&text);
+                    function_mut(prj, pi, si)?.function_text.clone_from(&text);
                 }
             }
             Open::Mirror { page, symbols, mirror } => {
@@ -320,11 +344,11 @@ impl Open {
             Open::ConnectionHarness { a, b, tag } => assign_harness(prj, &[(a, b)], &tag)?,
             Open::Symbol { page, symbol, before, after } => {
                 let (pi, si) = symbol_at(prj, page, symbol)?;
-                if !SymbolFields::of(&prj.pages[pi].symbols[si]).same(&before) {
+                if !SymbolFields::shown(prj, &prj.pages[pi].symbols[si]).same(&before) {
                     return Err(changed().to_string());
                 }
                 let turned = before.pin_ends != after.pin_ends;
-                after.put(&mut prj.pages[pi].symbols[si]);
+                after.put(&before, prj, pi, si)?;
                 if turned {
                     openecraft_core::netlist::ends::align_routes(prj);
                 }
@@ -343,7 +367,8 @@ impl Open {
                 if prj.pages[pi].symbols[si].tag != tag {
                     return Err(changed().to_string());
                 }
-                panel::set_terminal_key(prj, &tag, symbol, &key)?;
+                let terminal = if prj.pages[pi].symbols[si].is_placement() { prj.editable_function(symbol)? } else { symbol };
+                panel::set_terminal_key(prj, &tag, terminal, &key)?;
             }
             Open::TerminalLevel { page, symbol, tag, level } => {
                 let (pi, si) = symbol_at(prj, page, symbol)?;

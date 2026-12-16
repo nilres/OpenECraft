@@ -39,6 +39,20 @@ fn a_dangling_chained_or_retagged_link_resolves_to_the_symbol_itself() {
 }
 
 #[test]
+fn a_link_that_does_not_hold_says_why() {
+    let fault = |prj: &Project| link_fault(prj, &prj.pages[1].symbols[0]);
+    assert_eq!(fault(&project()), None);
+    assert_eq!(link_fault(&project(), &project().pages[0].symbols[0]), None, "a function has no link");
+    for (function, tag, expected) in [(999, "-Q1", Fault::Missing), (300, "-Q1", Fault::Chain), (100, "-Q2", Fault::Tag)] {
+        let mut prj = project();
+        prj.pages[0].symbols.push(symbol(300, "-Q1", 100, ""));
+        prj.pages[1].symbols[0] = symbol(200, tag, function, "");
+        assert_eq!(fault(&prj), Some(expected));
+        assert_eq!(faults(&prj).into_iter().find(|f| f.1 == 200), Some((1, 200, expected)), "as the verification has it");
+    }
+}
+
+#[test]
 fn lookups_stay_right_after_symbols_and_pages_move() {
     let mut prj = project();
     let text = |prj: &Project| {

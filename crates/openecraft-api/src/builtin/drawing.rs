@@ -765,27 +765,32 @@ fn pin_list(text: &str) -> Vec<String> {
     text.split(',').map(|s| s.trim().to_string()).collect()
 }
 
-/// Applies the optional symbol parameters shared by `place_symbol` and `update_symbol`;
-/// a label that touches the level of a terminal is given by [`terminal_label`] instead.
-fn apply_symbol_params(s: &mut SymbolInst, a: &Args, terminal: bool) -> Result<(), String> {
-    let own = s.own_level().is_some();
-    let by_key = |l: &str| terminal && (openecraft_core::strips::parse_key(l).1.is_some() || own);
+/// Applies the optional symbol parameters shared by `place_symbol` and `update_symbol`, besides
+/// those of [`apply_function_params`].
+fn apply_symbol_params(s: &mut SymbolInst, a: &Args) -> Result<(), String> {
     if let Some(rot) = rotation(a)? {
         s.rot = rot;
     }
     if let Some(m) = a.value("mirror").and_then(Value::as_bool) {
         s.mirror = m;
     }
+    if let Some(pins) = a.str("pins") {
+        s.pins = pin_list(pins);
+    }
+    Ok(())
+}
+
+/// Applies the label and the function text, data of the function: `s` is no further placement;
+/// a label that touches the level of a terminal is given by [`terminal_label`] instead.
+fn apply_function_params(s: &mut SymbolInst, a: &Args, terminal: bool) {
+    let own = s.own_level().is_some();
+    let by_key = |l: &str| terminal && (openecraft_core::strips::parse_key(l).1.is_some() || own);
     if let Some(l) = a.str("label").filter(|l| !by_key(l)) {
         s.label = l.into();
     }
     if let Some(t) = a.str("function_text") {
         s.function_text = t.into();
     }
-    if let Some(pins) = a.str("pins") {
-        s.pins = pin_list(pins);
-    }
-    Ok(())
 }
 
 /// The label given for a terminal symbol where it touches its level goes through
@@ -984,7 +989,8 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         sym.set_tag(tag);
     }
     let terminal = def.func == Func::Terminal;
-    apply_symbol_params(&mut sym, a, terminal)?;
+    apply_symbol_params(&mut sym, a)?;
+    apply_function_params(&mut sym, a, terminal);
     let plc_tag = def.plc_channel.as_ref().map(|_| sym.tag.clone());
     let (id, tag) = (sym.id, sym.tag.clone());
     prj.pages[i].symbols.push(sym);
@@ -995,7 +1001,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
             return Err(e);
         }
     }
-    let mut out = symbol_json(&symbols, prj.pages[i].symbols.last().expect("placed"));
+    let mut out = symbol_json(prj, &symbols, prj.pages[i].symbols.last().expect("placed"));
     let cut = routing::insert_into_wires(prj, i, &BTreeSet::from([id]));
     if cut > 0 {
         out["wires_cut"] = json!(cut);
@@ -1144,7 +1150,7 @@ fn place_part(prj: &mut Project, a: &Args) -> Result<Value, String> {
         sym.pins = pins;
     }
     let id = sym.id;
-    let mut out = symbol_json(&prj.symbol_table(), &sym);
+    let mut out = symbol_json(prj, &prj.symbol_table(), &sym);
     out["part"] = json!(number);
     prj.pages[i].symbols.push(sym);
     parts::assign_placed_function_part(prj, &db, i, id, &number);
@@ -1182,13 +1188,19 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => None,
     };
     let rot = rotation(a)?;
+    // The label and the text of a further placement are those of its function.
+    let placement = prj.pages[i].symbols.iter().any(|x| x.id == id && x.is_placement());
+    let function = match placement && (a.str("label").is_some() || a.str("function_text").is_some()) {
+        true => Some(prj.editable_function(id)?),
+        false => None,
+    };
     if let Some(key) = a.str("symbol") {
         ops::replace_symbol(prj, i, id, key)?;
     }
     // A terminal whose key is refused is left as it was; one with a level of its own moves
     // to another strip only where its level is free there.
     let at = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
-    let terminal = symbols.get(&prj.pages[i].symbols[at].sym).is_some_and(|d| d.func == Func::Terminal);
+    let terminal = !placement && symbols.get(&prj.pages[i].symbols[at].sym).is_some_and(|d| d.func == Func::Terminal);
     if let (true, Some(tag)) = (terminal, &tag) {
         openecraft_core::strips::check_strip_change(prj, i, at, tag)?;
     }
@@ -1211,7 +1223,17 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(tag) = tag {
         sym.set_tag(tag);
     }
-    apply_symbol_params(sym, a, terminal)?;
+    apply_symbol_params(sym, a)?;
+    if !placement {
+        apply_function_params(sym, a, terminal);
+    } else if let Some(function) = function {
+        let (page, at) = prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|x| x.id == function).map(|at| (page, at))).expect("the function is on a page");
+        let terminal = symbols.get(&prj.pages[page].symbols[at].sym).is_some_and(|d| d.func == Func::Terminal);
+        apply_function_params(&mut prj.pages[page].symbols[at], a, terminal);
+        if terminal {
+            terminal_label(prj, page, function, a)?;
+        }
+    }
     if terminal {
         if let Err(e) = terminal_label(prj, i, id, a) {
             if let Some(b) = backup {
@@ -1221,7 +1243,7 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     }
     let sym = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
-    Ok(symbol_json(&symbols, sym))
+    Ok(symbol_json(prj, &symbols, sym))
 }
 
 fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {

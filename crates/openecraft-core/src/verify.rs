@@ -129,14 +129,13 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     for (pi, id, fault) in crate::placements::faults(prj) {
         use crate::placements::Fault;
         let tag = prj.pages[pi].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
-        let (severity, message, repairable) = match fault {
-            Fault::Missing => (Severity::Error, tr_fmt!("The function shown by {} is not in the project", tag), true),
-            Fault::Away => (Severity::Info, tr_fmt!("The function shown by {} is in an inactive option or outside this subproject", tag), false),
-            Fault::Chain => (Severity::Error, tr_fmt!("{} is a further placement of a placement, not of a function", tag), true),
-            Fault::Tag => (Severity::Warning, tr_fmt!("{} is a further placement of a function with another device tag", tag), false),
-            Fault::Data => (Severity::Warning, tr_fmt!("{} is a further placement with data of its own that is not shown", tag), true),
+        let (severity, repairable) = match fault {
+            Fault::Missing | Fault::Chain => (Severity::Error, true),
+            Fault::Away => (Severity::Info, false),
+            Fault::Tag => (Severity::Warning, false),
+            Fault::Data => (Severity::Warning, true),
         };
-        push(severity, message, Some((pi, id)), repairable);
+        push(severity, fault.message(&tag), Some((pi, id)), repairable);
     }
     // Parked pages of model options are written like the pages: they can name a lost row too.
     for pg in prj.model_options.options.iter().flat_map(|o| &o.parked).filter_map(|p| match &p.item {
