@@ -2778,6 +2778,7 @@ yellow	黄
 {}: the further designation {} is not a reference designation	{}: 追加の指定 {} は参照指定ではありません
 {}: the further designation {} is the tag of another device	{}: 追加の指定 {} は別のデバイスのタグです
 {}: the generator junction box {} of PV array {} does not exist	{0}：PVアレイ {2} の接続箱 {1} は存在しません
+{}: the labels of the two symbols differ	{}: 2 つのシンボルのラベルが異なります
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません

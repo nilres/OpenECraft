@@ -2846,6 +2846,7 @@ yellow	giallo
 {}: the further designation {} is not a reference designation	{}: la designazione aggiuntiva {} non è una designazione di riferimento
 {}: the further designation {} is the tag of another device	{}: la designazione aggiuntiva {} è la sigla di un altro dispositivo
 {}: the generator junction box {} of PV array {} does not exist	{}: il quadro di campo {} del campo FV {} non esiste
+{}: the labels of the two symbols differ	{}: le etichette dei due simboli sono diverse
 {}: the lightning protection has no earth electrode	{}: la protezione contro i fulmini non ha dispersore
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: la protezione contro i fulmini non ha muri da seguire: l'edificio non ha locali né tetti
 {}: the module {} of PV array {} has no electrical data	{}: il modulo {} del campo fotovoltaico {} non ha dati elettrici

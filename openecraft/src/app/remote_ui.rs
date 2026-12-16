@@ -298,6 +298,11 @@ impl App {
                 self.notify_warning(ctx, tr_fmt!("Not changed: {}. Your version is kept in the Project server pane.", who.join(", ")));
             }
         }
+        // What went back with the refused changes needs no lock.
+        let free: Vec<Target> = match &self.remote.shared {
+            Some(sh) if !held.is_empty() => sh.unlocked_changes(&self.session.prj).into_iter().filter(|t| free.contains(t)).collect(),
+            _ => free,
+        };
         if !free.is_empty() {
             self.remote.lock(free);
         }

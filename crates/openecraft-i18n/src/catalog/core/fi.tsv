@@ -2848,6 +2848,7 @@ yellow	keltainen
 {}: the further designation {} is not a reference designation	{}: lisätunnus {} ei ole viitetunnus
 {}: the further designation {} is the tag of another device	{}: lisätunnus {} on toisen laitteen tunnus
 {}: the generator junction box {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} generaattorin liitäntäkoteloa {1} ei ole
+{}: the labels of the two symbols differ	{}: kahden symbolin tunnisteet eroavat
 {}: the lightning protection has no earth electrode	{}: ukkossuojauksella ei ole maadoituselektrodia
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ukkossuojauksella ei ole seiniä, joita seurata: rakennuksessa ei ole huoneita eikä kattoja
 {}: the module {} of PV array {} has no electrical data	{0}: aurinkopaneelikentän {2} moduulilla {1} ei ole sähkötietoja

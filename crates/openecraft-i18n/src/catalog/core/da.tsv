@@ -2845,6 +2845,7 @@ yellow	gul
 {}: the further designation {} is not a reference designation	{}: den yderligere betegnelse {} er ikke en referencebetegnelse
 {}: the further designation {} is the tag of another device	{}: den yderligere betegnelse {} er mærkningen af en anden enhed
 {}: the generator junction box {} of PV array {} does not exist	{}: generatortilslutningsboksen {} for solcellefelt {} findes ikke
+{}: the labels of the two symbols differ	{}: de to symbolers etiketter er forskellige
 {}: the lightning protection has no earth electrode	{}: lynbeskyttelsen har ingen jordelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data

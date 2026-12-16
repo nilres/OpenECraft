@@ -2748,6 +2748,7 @@ yellow	黄色
 {}: the further designation {} is not a reference designation	{}：其他代号 {} 不是参照代号
 {}: the further designation {} is the tag of another device	{}：其他代号 {} 是另一设备的标识符
 {}: the generator junction box {} of PV array {} does not exist	{0}：光伏阵列 {2} 的光伏汇流箱 {1} 不存在
+{}: the labels of the two symbols differ	{}: 两个符号的标签不同
 {}: the lightning protection has no earth electrode	{}：防雷没有接地极
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: the module {} of PV array {} has no electrical data	{0}：光伏阵列 {2} 的组件 {1} 没有电气数据

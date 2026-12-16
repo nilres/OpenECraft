@@ -146,7 +146,9 @@ fn a_link_takes_the_function_of_the_same_device_only() {
     assert_eq!((prj.pages[0].symbols[0].function_text.as_str(), prj.pages[1].symbols[0].function_text.as_str()), ("Own", ""));
 
     type Change = fn(&mut Project);
-    let refused: [(&str, Change); 6] = [
+    let refused: [(&str, Change); 8] = [
+        ("two labels", |p| p.pages[1].symbols[0].label = "7".into()),
+        ("a P&ID symbol, whose label names its loop", |p| p.pages[1].symbols[0].sym = "pid_instrument".into()),
         ("another device", |p| p.pages[0].symbols[0].set_tag("-Q2")),
         ("a multi-line symbol", |p| p.pages[1].symbols[0].sym = "cb3".into()),
         ("two texts", |p| p.pages[1].symbols[0].function_text = "Own".into()),
@@ -255,4 +257,198 @@ fn verify_finds_and_repairs_broken_links() {
             assert_eq!(prj.pages[0].symbols[0].function_text, "Feed pump");
         }
     }
+}
+
+/// The step from `before` to `prj` with what the placements follow.
+fn follow(prj: &mut Project, before: &Project) {
+    placements::changes(prj, before).apply(prj, before);
+}
+
+/// [`project`] with `id` in an option that is switched off.
+fn parked(id: u64) -> Project {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.model_options.options.push(openecraft_core::options::ModelOption { name: "A".into(), active: true, ..Default::default() });
+    openecraft_core::options::assign(&mut prj, "A", &[id]).unwrap();
+    openecraft_core::options::set_active(&mut prj, "A", false).unwrap();
+    prj
+}
+
+#[test]
+fn a_parked_placement_follows_its_function() {
+    for deleted in [false, true] {
+        let before = parked(PLACEMENT);
+        let mut prj = before.clone();
+        if deleted {
+            prj.pages[0].symbols.clear();
+        } else {
+            prj.pages[0].symbols[0].set_tag("-Q7");
+        }
+        follow(&mut prj, &before);
+        openecraft_core::options::set_active(&mut prj, "A", true).unwrap();
+        let s = &prj.pages[1].symbols[0];
+        assert_eq!((s.function, s.tag.as_str()), if deleted { (0, "-Q1") } else { (FUNCTION, "-Q7") });
+        assert_eq!(prj.function_of(s).function_text, "Feed pump");
+    }
+}
+
+#[test]
+fn a_placement_of_a_parked_function_keeps_its_tag() {
+    let before = parked(FUNCTION);
+    let mut prj = before.clone();
+    prj.pages[1].symbols[0].set_tag("-Q8");
+    assert!(placements::refused(&before, &prj).is_some(), "or the option could not be switched on again");
+    assert_eq!(placements::faults(&before).into_iter().map(|f| f.2).collect::<Vec<_>>(), [placements::Fault::Away]);
+}
+
+#[test]
+fn the_heir_has_the_keys_and_properties_of_the_function_only() {
+    let mut before = project("sl_cb", PageKind::Schematic);
+    for (key, object) in [("a", FUNCTION), ("b", PLACEMENT)] {
+        before.foreign_keys.put("ERP", key, Some(object));
+    }
+    for key in ["user.note", "user.old"] {
+        properties::define(&mut before, PropDef { key: key.into(), name: key.into(), class: ObjectClass::Function, ..PropDef::default() }).unwrap();
+    }
+    set(&mut before, FUNCTION, "user.note", "checked").unwrap();
+    // A value from before it became a placement.
+    before.pages[1].symbols[0].function = 0;
+    set(&mut before, PLACEMENT, "user.old", "old").unwrap();
+    let mut linked = before.clone();
+    before.pages[1].symbols[0].function = FUNCTION;
+    let mut prj = before.clone();
+    prj.pages[0].symbols.clear();
+    follow(&mut prj, &before);
+    let get = |prj: &Project, key: &str| properties::get(prj, &Object::Function(PLACEMENT), key);
+    assert_eq!((get(&prj, "user.note"), get(&prj, "user.old")), ("checked".into(), String::new()));
+    assert_eq!((prj.foreign_keys.foreign("ERP", PLACEMENT), prj.foreign_keys.object("ERP", "b")), (Some("a"), None));
+    // A link made by the program leaves none behind.
+    placements::link(&mut linked, PLACEMENT, FUNCTION).unwrap();
+    placements::link(&mut linked, PLACEMENT, 0).unwrap();
+    assert_eq!((get(&linked, "user.note"), get(&linked, "user.old")), ("checked".into(), String::new()));
+}
+
+#[test]
+fn a_placement_copied_out_of_a_structure_box_takes_the_data_along() {
+    use openecraft_core::structure::Dt;
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.pages[0].location = "A2".into();
+    prj.pages[1].location = "A1".into();
+    let b = openecraft_core::structure_boxes::new_box(&mut prj, p(200.0, 200.0), p(50.0, 50.0), Dt::parse_structure("+A2"), "");
+    prj.pages[1].structure_boxes.push(b);
+    for page in [0, 1] {
+        prj.pages[page].symbols[0].set_tag("+A2-Q1");
+    }
+    assert_eq!(prj.function_id(PLACEMENT), Ok(FUNCTION));
+    let clip = ops::copy_with_data(&prj, 1, &BTreeSet::from([PLACEMENT]));
+    assert_eq!((clip.symbols[0].function, clip.symbols[0].function_text.as_str()), (0, "Feed pump"));
+}
+
+#[test]
+fn a_placement_offers_the_definitions_of_its_function() {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.pages[0].symbols[0].sym = "cb1".into();
+    let keys = |page: usize| openecraft_core::functions::fitting(&prj, &prj.pages[page].symbols[0]).iter().map(|d| d.key.to_string()).collect::<Vec<_>>();
+    assert_eq!(keys(1), keys(0));
+    assert!(keys(1).contains(&"fn.cb1".to_string()));
+}
+
+#[test]
+fn a_terminal_number_set_at_a_placement_is_a_step_of_the_terminal() {
+    let set_at = |id: u64| {
+        let mut prj = project("sl_cb", PageKind::Schematic);
+        prj.pages[0].symbols[0] = SymbolInst { label: "3".into(), ..symbol(FUNCTION, "term", "-X1") };
+        prj.pages[1].symbols[0].set_tag("-X1");
+        for number in ["3@2", "5"] {
+            openecraft_core::tables::set_property(&mut prj, &Object::Function(id), "terminal.number", number).unwrap();
+        }
+        prj
+    };
+    assert_eq!(set_at(PLACEMENT), set_at(FUNCTION));
+}
+
+#[test]
+fn renumbered_functions_keep_their_placements() {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.pages.insert(0, Page { texts: vec![TextItem { id: FUNCTION, text: "same id".into(), ..Default::default() }], ..Page::new(50, "0", "", PageKind::Schematic) });
+    verify::repair(&mut prj);
+    let s = &prj.pages[2].symbols[0];
+    assert_eq!((s.function, prj.function_of(s).function_text.as_str()), (prj.pages[1].symbols[0].id, "Feed pump"));
+    assert_ne!(s.function, FUNCTION);
+}
+
+#[test]
+fn pages_taken_over_keep_links_between_them_and_data_without_them() {
+    let from = project("sl_cb", PageKind::Schematic);
+    for (items, linked) in [(vec![1, 2], true), (vec![2, 1], true), (vec![2], false)] {
+        // The number of the function is a text here.
+        let mut to = Project { pages: vec![Page { texts: vec![TextItem { id: FUNCTION, ..Default::default() }], ..Page::new(50, "9", "", PageKind::Schematic) }], next_id: 60, ..Default::default() };
+        compare::take_all(&mut to, &from, &items.iter().map(|id| compare::Item::Page(*id)).collect::<Vec<_>>());
+        let s = to.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.sym == "sl_cb").unwrap();
+        assert_eq!((s.is_placement(), to.function_of(s).function_text.as_str()), (linked, "Feed pump"), "{items:?}");
+        assert!(placements::faults(&to).is_empty(), "{items:?}");
+    }
+}
+
+#[test]
+fn a_macro_update_keeps_the_links_of_the_replaced_function() {
+    use openecraft_core::macro_boxes;
+    use openecraft_core::macros::{from_selection, MacroLibrary};
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.pages[0].symbols[0].set_tag("-Q5");
+    prj.pages[1].symbols[0].set_tag("-Q5");
+    let m = from_selection(&prj.pages[0], &BTreeSet::from([FUNCTION]), "Unit");
+    macro_boxes::record(&mut prj, 0, &m, &Default::default(), &BTreeSet::from([FUNCTION]));
+    // The library macro gets a single-line placement of the breaker.
+    let mut newer = m.clone();
+    newer.clip.symbols.push(SymbolInst { function: FUNCTION, pos: p(200.0, 100.0), ..symbol(7, "sl_cb", "-Q5") });
+    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![newer] }).updated, 1);
+    let f = prj.pages[0].symbols.iter().find(|s| s.sym == "cb3").unwrap();
+    assert_ne!(f.id, FUNCTION);
+    for s in [prj.pages[0].symbols.iter().find(|s| s.sym == "sl_cb").unwrap(), &prj.pages[1].symbols[0]] {
+        assert_eq!((prj.function_of(s).id, s.tag.as_str()), (f.id, f.tag.as_str()));
+    }
+}
+
+#[test]
+fn a_placement_saved_with_a_macro_box_takes_the_data_along() {
+    use openecraft_core::macro_boxes;
+    use openecraft_core::macros::{from_selection, MacroLibrary};
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    let m = from_selection(&prj.pages[1], &BTreeSet::from([PLACEMENT]), "Unit");
+    let id = macro_boxes::record(&mut prj, 1, &m, &Default::default(), &BTreeSet::from([PLACEMENT]));
+    let mut lib = MacroLibrary::default();
+    macro_boxes::save_to_library(&mut prj, 1, id, &mut lib).unwrap();
+    let s = &lib.get("Unit").unwrap().clip.symbols[0];
+    assert_eq!((s.function, s.function_text.as_str()), (0, "Feed pump"));
+}
+
+#[test]
+fn a_function_and_its_placement_go_back_together_in_a_shared_project() {
+    use openecraft_core::collab::{merge, with_tied, Owned, Target};
+    let base = project("sl_cb", PageKind::Schematic);
+    let (schematic, feeder) = (Target::Page(1), Target::Page(2));
+    let mut deleted = base.clone();
+    deleted.pages[0].symbols.clear();
+    let mut retagged = base.clone();
+    retagged.pages[0].symbols[0].set_tag("-Q7");
+    for mut mine in [deleted, retagged] {
+        follow(&mut mine, &base);
+        for held in [schematic, feeder] {
+            let mut targets = with_tied(&base, &mine, &[held]);
+            let back = merge(&base, &mine, &Owned::all_but(&mine, &targets));
+            assert_eq!(back.pages, base.pages);
+            targets.sort();
+            assert_eq!(targets, [schematic, feeder]);
+        }
+    }
+    // Its page deleted: a change of the project itself.
+    let mut mine = base.clone();
+    mine.pages.remove(0);
+    follow(&mut mine, &base);
+    assert!(with_tied(&base, &mine, &[feeder]).contains(&Target::Project));
+    // Other edits stay apart.
+    let mut mine = base.clone();
+    mine.pages[0].symbols[0].function_text = "Other".into();
+    mine.pages[1].description = "Other".into();
+    assert_eq!(with_tied(&base, &mine, &[feeder]), [feeder]);
 }

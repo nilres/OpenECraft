@@ -508,7 +508,9 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
 /// A symbol of no known kind (a user symbol, a copy of a built-in one) can take every
 /// definition of a device function, a contact symbol every contact: the one picked
 /// says what it does, in the simulation too.
+/// A further placement takes those of its function, which holds the definition.
 pub fn fitting<'a>(prj: &'a Project, s: &SymbolInst) -> Vec<&'a FunctionDef> {
+    let s = prj.function_of(s);
     let own = default_for_symbol(prj, &s.sym);
     let func = if own.key == "fn.generic" { prj.symbol(&s.sym).map(|def| def.func) } else { None };
     let open = |d: &FunctionDef| match func {

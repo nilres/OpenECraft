@@ -243,6 +243,8 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
     prj.fix_next_id();
     let mut seen: BTreeSet<u64> = prj.ids_off_pages().into_iter().collect();
     let mut renumbered = 0;
+    // The new ids of renumbered symbols, for their further placements.
+    let mut new = std::collections::BTreeMap::new();
     let client = prj.client;
     for pi in 0..prj.pages.len() {
         let mut fresh = |id: &mut u64, next: &mut u64| {
@@ -257,9 +259,14 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         let mut next = prj.next_id.max(prj.id_floor.0);
         let pg = &mut prj.pages[pi];
         fresh(&mut pg.id, &mut next);
+        let old: Vec<u64> = pg.symbols.iter().map(|s| s.id).collect();
         crate::options::item_ids_mut(pg, |id| fresh(id, &mut next));
+        for (old, s) in old.into_iter().zip(&pg.symbols).filter(|(old, s)| *old != s.id) {
+            new.entry(old).or_insert(s.id);
+        }
         prj.next_id = next;
     }
+    crate::placements::renumbered(prj, &new);
     if renumbered > 0 {
         done.push(tr_fmt!("{} duplicate ids renumbered", renumbered));
     }

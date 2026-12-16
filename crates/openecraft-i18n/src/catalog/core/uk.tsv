@@ -2846,6 +2846,7 @@ yellow	жовтий
 {}: the further designation {} is not a reference designation	{}: додаткове позначення {} не є референсним позначенням
 {}: the further designation {} is the tag of another device	{}: додаткове позначення {} є позначенням іншого пристрою
 {}: the generator junction box {} of PV array {} does not exist	{}: генераторної з'єднувальної коробки {} фотоелектричного поля {} не існує
+{}: the labels of the two symbols differ	{}: мітки двох символів різняться
 {}: the lightning protection has no earth electrode	{}: у блискавкозахисту немає заземлювача
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: блискавкозахист не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
 {}: the module {} of PV array {} has no electrical data	{}: модуль {} фотоелектричного поля {} не має електричних даних

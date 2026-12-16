@@ -10,9 +10,10 @@
 use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
 use crate::model::{Page, Project, SymbolInst};
+use crate::model::options::Item;
 use crate::symbols::{Category, Func, SymbolDef};
 use openecraft_i18n::tr_fmt;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
 /// The property values a further placement has of its own.
@@ -68,7 +69,7 @@ impl Project {
         if !s.is_placement() {
             return None;
         }
-        let (page, f) = self.placed_symbol(s.function)?;
+        let (page, f) = self.linked_symbol(s.function)?;
         (!f.is_placement() && f.tag == s.tag).then_some((page, f))
     }
 
@@ -96,23 +97,84 @@ impl Project {
 
     /// The symbol with hidden id `id` on the pages, and its page.
     fn placed_symbol(&self, id: u64) -> Option<(usize, &SymbolInst)> {
-        let at = |(page, i): (usize, usize)| self.pages.get(page).and_then(|p| p.symbols.get(i)).filter(|s| s.id == id).map(|s| (page, s));
-        let mut places = self.function_places.0.lock().unwrap_or_else(|e| e.into_inner());
-        if let Some(found) = places.get(&id).copied().and_then(at) {
+        self.known_place(id).or_else(|| {
+            let (page, i) = self.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|s| s.id == id).map(|i| (page, i)))?;
+            self.places().insert(id, (page, i));
+            Some((page, &self.pages[page].symbols[i]))
+        })
+    }
+
+    /// [`Self::placed_symbol`] for the function `id` a placement names. A place that moved moves others
+    /// with it (a page inserted, the first lookup of all), so one pass finds those of all placements.
+    fn linked_symbol(&self, id: u64) -> Option<(usize, &SymbolInst)> {
+        if let Some(found) = self.known_place(id) {
             return Some(found);
         }
-        let place = self.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|s| s.id == id).map(|i| (page, i)));
-        match place {
-            Some(place) => {
-                places.insert(id, place);
-                at(place)
-            }
-            None => {
-                places.remove(&id);
-                None
+        // A parked function is on no page: asked again for each drawing of its placements.
+        if parked(self).any(|s| s.id == id) {
+            return None;
+        }
+        let found = self.placed_symbol(id)?;
+        let named: HashSet<u64> = self.pages.iter().flat_map(|p| &p.symbols).map(|s| s.function).filter(|f| *f != 0).collect();
+        let mut places = HashMap::new();
+        for (page, p) in self.pages.iter().enumerate() {
+            for (i, s) in p.symbols.iter().enumerate().filter(|(_, s)| named.contains(&s.id)) {
+                places.entry(s.id).or_insert((page, i));
             }
         }
+        self.places().extend(places);
+        Some(found)
     }
+
+    /// The symbol `id` where it was last found, if it is still there.
+    fn known_place(&self, id: u64) -> Option<(usize, &SymbolInst)> {
+        let (page, i) = *self.places().get(&id)?;
+        self.pages.get(page)?.symbols.get(i).filter(|s| s.id == id).map(|s| (page, s))
+    }
+
+    fn places(&self) -> std::sync::MutexGuard<'_, HashMap<u64, (usize, usize)>> {
+        self.function_places.0.lock().unwrap_or_else(|e| e.into_inner())
+    }
+}
+
+/// The symbols parked in inactive options, alone or with their page.
+fn parked(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
+    prj.model_options.options.iter().flat_map(|o| &o.parked).flat_map(|p| match &p.item {
+        Item::Symbol(s) => std::slice::from_ref(&**s),
+        Item::Page(pg) => &pg.symbols[..],
+        _ => &[],
+    })
+}
+
+/// The symbols on the pages, then the parked ones.
+fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
+    prj.pages.iter().flat_map(|p| &p.symbols).chain(parked(prj))
+}
+
+/// [`every`] to change them.
+fn every_mut(prj: &mut Project) -> impl Iterator<Item = &mut SymbolInst> {
+    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).flat_map(|p| match &mut p.item {
+        Item::Symbol(s) => std::slice::from_mut(&mut **s),
+        Item::Page(pg) => &mut pg.symbols[..],
+        _ => &mut [],
+    });
+    prj.pages.iter_mut().flat_map(|p| &mut p.symbols).chain(parked)
+}
+
+/// The symbols with the hidden ids `ids`, on the pages or parked, in one pass.
+fn by_id<'a>(prj: &'a Project, ids: &HashSet<u64>) -> HashMap<u64, &'a SymbolInst> {
+    let mut out = HashMap::new();
+    if !ids.is_empty() {
+        for s in every(prj).filter(|s| ids.contains(&s.id)) {
+            out.entry(s.id).or_insert(s);
+        }
+    }
+    out
+}
+
+/// The functions the further placements of `prj` name, on the pages or parked.
+fn functions(prj: &Project) -> HashMap<u64, &SymbolInst> {
+    by_id(prj, &every(prj).map(|s| s.function).filter(|f| *f != 0).collect())
 }
 
 // ------------------------------------------------------- the function data
@@ -138,7 +200,7 @@ fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
     to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.clone(), v.clone())));
 }
 
-/// Copies the property rows of `from` in `source` to the object `to`.
+/// Copies the property rows of `from` in `source` to the object `to`, which has none.
 fn take_rows(prj: &mut Project, to: u64, source: &Project, from: u64) {
     for (prop, index, value) in source.property_rows.of_object(from) {
         prj.property_rows.set(to, prop, index, Some(value.clone()));
@@ -166,6 +228,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
             return Ok(());
         };
         let source = prj.clone();
+        prj.property_rows.remove_where(|o| o == placement);
         take_rows(prj, placement, &source, from.id);
         if let Some(s) = symbol_mut(prj, placement) {
             take_data(s, &from);
@@ -176,7 +239,8 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
     let (target_page, f) = prj.placed_symbol(function).ok_or_else(|| missing(function))?;
     let kind = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| (d.func, d.category));
     let single = |s: &SymbolInst| kind(s).is_some_and(|(_, c)| c == Category::SingleLine);
-    if !single(s) && !kind(s).is_some_and(|(func, _)| func == Func::Overview) {
+    // The label of a P&ID symbol names its PCT loop, which is not a text of the function.
+    if !single(s) && !kind(s).is_some_and(|(func, c)| func == Func::Overview && c != Category::Process) {
         return Err(tr_fmt!("{}: only a single-line or overview symbol can be a further placement", s.tag));
     }
     let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && kind(f).is_some_and(|(func, _)| func.has_tag() && func != Func::Overview);
@@ -192,6 +256,9 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
     if !s.function_text.is_empty() && !f.function_text.is_empty() && s.function_text != f.function_text {
         return Err(tr_fmt!("{}: the function texts of the two symbols differ", s.tag));
     }
+    if !s.label.is_empty() && s.label != f.label {
+        return Err(tr_fmt!("{}: the labels of the two symbols differ", s.tag));
+    }
     if let Some(refusal) = released(&[page, target_page]) {
         return Err(refusal);
     }
@@ -199,6 +266,8 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
     if let Some(f) = symbol_mut(prj, function).filter(|f| f.function_text.is_empty()) {
         f.function_text = text;
     }
+    // Its own values would be hidden, and come back when it becomes a function again.
+    prj.property_rows.remove_where(|o| o == placement);
     if let Some(s) = symbol_mut(prj, placement) {
         take_data(s, &SymbolInst::default());
         s.function = function;
@@ -230,24 +299,23 @@ pub struct Follow {
 
 /// What the further placements have to follow between `before` and `prj`: the new device tag of
 /// their function, and a function that was deleted, which lives on in its first placement in
-/// page order. A function parked in an inactive option is not gone.
+/// page order. Functions and placements parked in an inactive option take part: a parked function
+/// is not gone, and a parked placement takes over where none is on a page.
 pub fn changes(prj: &Project, before: &Project) -> Follow {
     let mut out = Follow::default();
-    let placed: Vec<&SymbolInst> = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()).collect();
-    for s in placed {
-        match prj.placed_symbol(s.function) {
-            Some((_, f)) => {
-                let retagged = || before.placed_symbol(f.id).is_some_and(|(_, old)| old.tag == s.tag);
-                if f.tag != s.tag && !f.is_placement() && retagged() {
-                    out.tags.push((s.id, f.tag.clone()));
-                }
-            }
-            None if out.heirs.contains_key(&s.function) => {}
+    let now = functions(prj);
+    // The placements whose function is gone or has another tag, usually none.
+    let off: Vec<&SymbolInst> = every(prj).filter(|s| s.is_placement() && now.get(&s.function).is_none_or(|f| f.tag != s.tag && !f.is_placement())).collect();
+    let old = by_id(before, &off.iter().map(|s| s.function).collect());
+    for s in off {
+        // What did not hold before is left as it is.
+        if !old.get(&s.function).is_some_and(|f| !f.is_placement() && f.tag == s.tag) {
+            continue;
+        }
+        match now.get(&s.function) {
+            Some(f) => out.tags.push((s.id, f.tag.clone())),
             None => {
-                let was = before.placed_symbol(s.function).is_some_and(|(_, f)| !f.is_placement() && f.tag == s.tag);
-                if was && !prj.model_options.ids().contains(&s.function) {
-                    out.heirs.insert(s.function, s.id);
-                }
+                out.heirs.entry(s.function).or_insert(s.id);
             }
         }
     }
@@ -261,47 +329,57 @@ impl Follow {
 
     /// Makes the changes; the data of the functions that are gone comes from `before`.
     pub fn apply(&self, prj: &mut Project, before: &Project) {
-        for (id, tag) in &self.tags {
-            if let Some(s) = symbol_mut(prj, *id) {
-                s.set_tag(tag.clone());
+        if self.is_empty() {
+            return;
+        }
+        let tags: HashMap<u64, &String> = self.tags.iter().map(|(id, tag)| (*id, tag)).collect();
+        let gone = by_id(before, &self.heirs.keys().copied().collect());
+        for s in every_mut(prj).filter(|s| s.is_placement()) {
+            if let Some(tag) = tags.get(&s.id) {
+                s.set_tag((*tag).clone());
+            }
+            let (Some(&heir), Some(from)) = (self.heirs.get(&s.function), gone.get(&s.function)) else { continue };
+            if s.id == heir {
+                take_data(s, from);
+                s.function = 0;
+            } else {
+                s.function = heir;
             }
         }
+        let heirs: HashSet<u64> = self.heirs.values().copied().collect();
+        prj.property_rows.remove_where(|o| heirs.contains(&o));
         for (&gone, &heir) in &self.heirs {
-            let Some((_, from)) = before.placed_symbol(gone) else { continue };
-            if let Some(s) = symbol_mut(prj, heir) {
-                take_data(s, from);
-            }
-            for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.function == gone) {
-                s.function = if s.id == heir { 0 } else { heir };
-            }
             take_rows(prj, heir, before, gone);
-            let keys: Vec<(String, String)> = before.foreign_keys.iter().filter(|k| k.object == gone).map(|k| (k.system.to_string(), k.foreign.to_string())).collect();
-            for (system, foreign) in keys {
-                prj.foreign_keys.put(&system, &foreign, Some(heir));
+        }
+        // The keys other systems gave the function; an object has one of each system.
+        let keys: Vec<(String, String, u64)> = before.foreign_keys.iter().filter_map(|k| self.heirs.get(&k.object).map(|heir| (k.system.to_string(), k.foreign.to_string(), *heir))).collect();
+        for (system, foreign, heir) in keys {
+            if let Some(own) = prj.foreign_keys.foreign(&system, heir).map(str::to_string) {
+                prj.foreign_keys.put(&system, &own, None);
             }
+            prj.foreign_keys.put(&system, &foreign, Some(heir));
         }
     }
 }
 
-/// Whether the placement has another device tag than the symbol its link names.
-fn astray(prj: &Project, s: &SymbolInst) -> bool {
-    prj.placed_symbol(s.function).is_some_and(|(_, f)| f.tag != s.tag)
+/// Whether the placement has another device tag than the symbol its link names, one of `functions`.
+fn astray(functions: &HashMap<u64, &SymbolInst>, s: &SymbolInst) -> bool {
+    functions.get(&s.function).is_some_and(|f| f.tag != s.tag)
 }
 
 /// Why the step from `before` to `after` is refused: it gives a further placement data of its
 /// own, which nothing would show, or another device tag than its function's. What an older
 /// version left that way does not stop other edits.
 pub fn refused(before: &Project, after: &Project) -> Option<String> {
-    after.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()).find_map(|s| {
-        let (data, tag) = (holds_data(s), astray(after, s));
-        if !data && !tag {
-            return None;
-        }
-        let old = before.placed_symbol(s.id).map(|(_, o)| o).filter(|o| o.function == s.function);
-        if data && !old.is_some_and(holds_data) {
+    let now = functions(after);
+    let wrong: Vec<(&SymbolInst, bool, bool)> = every(after).filter(|s| s.is_placement()).map(|s| (s, holds_data(s), astray(&now, s))).filter(|(_, data, tag)| *data || *tag).collect();
+    let old = by_id(before, &wrong.iter().flat_map(|(s, ..)| [s.id, s.function]).collect());
+    wrong.into_iter().find_map(|(s, data, tag)| {
+        let own = old.get(&s.id).copied().filter(|o| o.function == s.function);
+        if data && !own.is_some_and(holds_data) {
             return Some(tr_fmt!("{} is a further placement: its data is changed at its function", s.tag));
         }
-        (tag && old.is_some_and(|o| !astray(before, o))).then(|| tr_fmt!("{} is a further placement: its device tag is changed at its function", s.tag))
+        (tag && own.is_some_and(|o| !astray(&old, o))).then(|| tr_fmt!("{} is a further placement: its device tag is changed at its function", s.tag))
     })
 }
 
@@ -314,12 +392,29 @@ pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     }
 }
 
+/// After symbols got new hidden ids (`new`: the new id of each old one): their placements name the new
+/// ids, unless another symbol has the old one now, and take the device tags of their functions.
+pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
+    let taken: HashSet<u64> = every(prj).map(|s| s.id).filter(|id| new.contains_key(id)).collect();
+    for s in every_mut(prj).filter(|s| s.is_placement() && !taken.contains(&s.function)) {
+        s.function = new.get(&s.function).copied().unwrap_or(s.function);
+    }
+    let tags: HashMap<u64, String> = by_id(prj, &new.values().copied().collect()).into_iter().map(|(id, s)| (id, s.tag.clone())).collect();
+    for s in every_mut(prj).filter(|s| s.is_placement()) {
+        if let Some(tag) = tags.get(&s.function).filter(|tag| **tag != s.tag) {
+            s.set_tag(tag.clone());
+        }
+    }
+}
+
 /// Makes the placements among the copied `symbols` whose function is not copied with them functions of
 /// their own, with the data of the function in `from`; its property rows come as text in the values (`properties::row_texts`).
 pub fn detach_lone(symbols: &mut [&mut SymbolInst], from: &Project, row_texts: fn(&Project, u64) -> Vec<(String, String)>) {
     let copied: BTreeSet<u64> = symbols.iter().map(|s| s.id).collect();
     for s in symbols.iter_mut().filter(|s| s.is_placement() && !copied.contains(&s.function)) {
-        if let Some(f) = from.function_place(s).map(|(_, f)| f.clone()) {
+        // A copy out of a structure box can have another tag already: the link holds where it was copied.
+        let source = from.placed_symbol(s.id).map(|(_, o)| o).filter(|o| o.function == s.function);
+        if let Some(f) = from.function_place(source.unwrap_or(s)).map(|(_, f)| f.clone()) {
             take_data(s, &f);
             for (key, text) in row_texts(from, f.id) {
                 s.values.entry(key).or_insert(text);
@@ -348,14 +443,16 @@ pub enum Fault {
 
 /// The placements something is wrong with, each with the place of its page and its id.
 pub fn faults(prj: &Project) -> Vec<(usize, u64, Fault)> {
-    let parked: BTreeSet<u64> = prj.model_options.ids().into_iter().collect();
+    let functions = functions(prj);
+    let parked: HashSet<u64> = parked(prj).map(|s| s.id).collect();
     let mut out = Vec::new();
     for (page, s) in prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.is_placement()) {
-        match prj.placed_symbol(s.function) {
-            None if parked.contains(&s.function) || prj.subprojects.parent.is_some() => out.push((page, s.id, Fault::Away)),
+        match functions.get(&s.function) {
+            None if prj.subprojects.parent.is_some() => out.push((page, s.id, Fault::Away)),
             None => out.push((page, s.id, Fault::Missing)),
-            Some((_, f)) if f.is_placement() => out.push((page, s.id, Fault::Chain)),
-            Some(_) if astray(prj, s) => out.push((page, s.id, Fault::Tag)),
+            Some(f) if f.is_placement() => out.push((page, s.id, Fault::Chain)),
+            Some(_) if astray(&functions, s) => out.push((page, s.id, Fault::Tag)),
+            Some(_) if parked.contains(&s.function) => out.push((page, s.id, Fault::Away)),
             Some(_) if holds_data(s) => out.push((page, s.id, Fault::Data)),
             Some(_) => {}
         }
