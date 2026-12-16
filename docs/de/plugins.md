@@ -11,6 +11,7 @@ OpenECraft wird über das Crate `openecraft-api` erweitert. Ein Plugin fügt hin
 | Importer | Projektdatei eines anderen Programms, als neues Projekt gelesen | *Datei › Import › Projekt eines anderen Programms importieren…* und *Datei › Öffnen* | `import_project` |
 | Merger | Datei eines anderen Systems, deren Datensätze in das offene Projekt importiert werden, zuerst als Vorschlag gezeigt | *Datei › Import › In offenes Projekt importieren* | `import_into` |
 | Prompt | Aufgabe für einen KI-Assistenten, aus dem Projekt und den Parametern geschrieben | `/name` im Bereich *KI-Assistent* | `list_prompts`, `get_prompt`; MCP `prompts/list`, `prompts/get` |
+| Menüband-Schaltfläche | Schaltfläche mit einem Titel in einer Gruppe, die einen Befehl desselben Plugins startet (`Registry::ribbon_button`) | Registerkarte *Plugins* | aufgelistet von `plugins` |
 
 Ein Importer liest die Bytes einer Datei und antwortet mit einem eigenen Projekt und, in
 Sätzen, mit dem, was die Datei enthält und das Projekt nicht (`Registry::importer`, mit
