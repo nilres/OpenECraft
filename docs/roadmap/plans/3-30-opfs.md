@@ -156,6 +156,8 @@ Project files: unchanged.
   also when a batch finds it stopped (not at the batch's own first change, which would pass a barrier handed out
   before), and refuses a load, failing the mirror: changes handed out may not have reached the worker, and a
   snapshot without them would drop them unnoticed. So the editor turns read-only and no change is lost silently.
+  A batch lost without a mirror to fail (its head cannot be read, the Web Lock refused) stops the worker itself:
+  it answers `{error}`, makes no later batch and refuses every load.
   Dropping the glue sends `{end: true}`: the worker makes the batches sent before and then ends with its locks
   (`terminate` would cut a batch off between a write and its flush). The messages of a stopped worker (its own
   failure, or a browser error) are details like the system's text of an `io::Error`: the journal's sentence around
@@ -165,7 +167,9 @@ Project files: unchanged.
 - **The Web Lock** is `openecraft-opfs:<path>` (the path as `wire` spells it), waited for at most two seconds, so a
   tab reloaded or opened again gets the lock the worker of the page before it gives back as it ends, and a second
   tab learns soon that it does not hold it (`held` false: the folder opens read-only; `ifAvailable` where
-  `AbortSignal.timeout` is missing). A folder locked twice in one tab is held until it was unlocked twice; a browser
+  `AbortSignal.timeout` is missing). A folder locked twice in one tab is held until it was unlocked twice; the worker
+  answers every lock and unlock with whether it holds the folder, and `held` waits for all of them, so a late answer
+  of a lock given back meanwhile is never taken for the next one; a browser
   without `navigator.locks` never holds one. The lock only advises: the worker makes the changes of any batch, and
   a load makes its folder when it is missing (the mirror does not log a folder it loaded, so the disk needs it
   before the first change below it), also for a tab without the lock. Slice 3 sends no changes of a folder the

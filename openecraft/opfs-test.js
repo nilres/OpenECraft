@@ -211,7 +211,7 @@ function check(what, ok, detail) { console.log(`${ok ? "ok  " : "FAIL"} ${what}$
     await idle();
     tabB.send({ lock: "/r" });
     await idle();
-    check("two locks of one tab: both held", tabA.answers.filter(a => a.lock === "/r").length === 2 && tabA.answers.filter(a => a.lock === "/r").every(a => a.held === true), JSON.stringify(tabA.answers.filter(a => a.lock)));
+    check("two locks of one tab: both held", tabA.answers.filter(a => a.lock === "/r").length === 3 && tabA.answers.filter(a => a.lock === "/r").every(a => a.held === true), JSON.stringify(tabA.answers.filter(a => a.lock)));
     check("two locks of one tab: one unlock keeps it from the other tab", tabB.answers.filter(a => a.lock === "/r").length === 0, JSON.stringify(tabB.answers.filter(a => a.lock)));
     // A tab that opens a folder while the tab before it (a reload) is still ending waits
     // for its lock instead of opening the folder read-only.
@@ -229,39 +229,63 @@ function check(what, ok, detail) { console.log(`${ok ? "ok  " : "FAIL"} ${what}$
     await idle(200);
     check("end: the batch before it is made", node("/s/a") && text(node("/s/a").durable) === "a", "not made");
 
-    // Appends (version 2): only the bytes added, after the end of the file, also of a file
-    // written or appended to before in the batch; the barrier flushes them.
+    {
+        // Appends (version 2): only the bytes added, after the end of the file, also of a file
+        // written or appended to before in the batch; the barrier flushes them.
+        const tabE = startWorker();
+        const D = (1n << 62n) + 40n;
+        const show = a => JSON.stringify(a, (k, v) => typeof v === "bigint" ? String(v) : v);
+        tabE.send({ batch: batch(D, 1, [[5, "/t"], [1, "/t/j.jsonl", "line 1\n"]]) });
+        await idle();
+        tabE.send({ batch: batch(D, 3, [[7, "/t/j.jsonl", "line 2\n"], [7, "/t/j.jsonl", "line 3\n"], [7, "/t/new.jsonl", "first\n"], [1, "/t/k", "x"], [7, "/t/k", "y"], [6, "/t"]]) });
+        await idle();
+        check("append: done", tabE.answers.at(-1).done === 8n, show(tabE.answers.at(-1)));
+        check("append: the lines added after the file's", text(node("/t/j.jsonl").durable) === "line 1\nline 2\nline 3\n", JSON.stringify(text(node("/t/j.jsonl").data)));
+        check("append: a missing file is made", text(node("/t/new.jsonl").durable) === "first\n", JSON.stringify(text(node("/t/new.jsonl").data)));
+        check("append: after a write of the batch", text(node("/t/k").durable) === "xy", JSON.stringify(text(node("/t/k").data)));
+        // An append that fails part way is cut back: the file keeps whole lines.
+        quota = node("/t/j.jsonl").data.length + 3;
+        tabE.send({ batch: batch(D, 9, [[7, "/t/j.jsonl", "line 4 is long\n"]]) });
+        await idle();
+        quota = Infinity;
+        check("append: the quota fails it", tabE.answers.at(-1).failed === 9n, show(tabE.answers.at(-1)));
+        check("append: cut back to the lines before", text(node("/t/j.jsonl").data) === "line 1\nline 2\nline 3\n", JSON.stringify(text(node("/t/j.jsonl").data)));
+        // Version 1 has no append; a version after 2 is not taken.
+        const E = (1n << 62n) + 50n;
+        tabE.send({ batch: batch(E, 1, [[5, "/u"], [7, "/u/a", "a"]], 1) });
+        await idle();
+        check("append: refused in a batch of version 1", tabE.answers.at(-1).failed === 1n && !node("/u"), show(tabE.answers.at(-1)));
+        const tabF = startWorker();
+        const F = (1n << 62n) + 60n;
+        tabF.send({ batch: batch(F, 1, [[5, "/v"]], 3) });
+        await idle();
+        check("a batch of version 3 is refused before its head is read", /no batch of this version/.test(tabF.answers.at(-1).error) && !node("/v"), show(tabF.answers.at(-1)));
+        const G = (1n << 62n) + 70n;
+        tabE.send({ batch: batch(G, 1, [[5, "/w"], [1, "/w/a", "a"]], 2) });
+        await idle();
+        check("a batch of version 2 without an append is taken", tabE.answers.at(-1).done === 2n && text(node("/w/a").data) === "a", show(tabE.answers.at(-1)));
+    }
+
+    // Each unlock is answered: the page knows when the folder is given back.
     const tabD = startWorker();
+    tabD.send({ lock: "/t" });
+    tabD.send({ unlock: "/t" });
+    tabD.send({ unlock: "/t" });
+    await idle();
+    check("an unlock is answered with whether the folder is still held", tabD.answers.map(a => a.held).join() === "true,false,false", JSON.stringify(tabD.answers));
+
+    // A batch lost without a mirror to fail stops the worker: no later batch is made and no
+    // folder is read without it.
     const D = (1n << 62n) + 40n;
-    const show = a => JSON.stringify(a, (k, v) => typeof v === "bigint" ? String(v) : v);
-    tabD.send({ batch: batch(D, 1, [[5, "/t"], [1, "/t/j.jsonl", "line 1\n"]]) });
+    const unknown = batch(D, 1, [[5, "/u"]]);
+    new Uint8Array(unknown)[4] = 99;
+    tabD.send({ batch: unknown });
+    tabD.send({ batch: batch(D, 2, [[5, "/v"]]) });
+    tabD.send({ mirror: D, load: "/v", handed: 2n });
     await idle();
-    tabD.send({ batch: batch(D, 3, [[7, "/t/j.jsonl", "line 2\n"], [7, "/t/j.jsonl", "line 3\n"], [7, "/t/new.jsonl", "first\n"], [1, "/t/k", "x"], [7, "/t/k", "y"], [6, "/t"]]) });
-    await idle();
-    check("append: done", tabD.answers.at(-1).done === 8n, show(tabD.answers.at(-1)));
-    check("append: the lines added after the file's", text(node("/t/j.jsonl").durable) === "line 1\nline 2\nline 3\n", JSON.stringify(text(node("/t/j.jsonl").data)));
-    check("append: a missing file is made", text(node("/t/new.jsonl").durable) === "first\n", JSON.stringify(text(node("/t/new.jsonl").data)));
-    check("append: after a write of the batch", text(node("/t/k").durable) === "xy", JSON.stringify(text(node("/t/k").data)));
-    // An append that fails part way is cut back: the file keeps whole lines.
-    quota = node("/t/j.jsonl").data.length + 3;
-    tabD.send({ batch: batch(D, 9, [[7, "/t/j.jsonl", "line 4 is long\n"]]) });
-    await idle();
-    quota = Infinity;
-    check("append: the quota fails it", tabD.answers.at(-1).failed === 9n, show(tabD.answers.at(-1)));
-    check("append: cut back to the lines before", text(node("/t/j.jsonl").data) === "line 1\nline 2\nline 3\n", JSON.stringify(text(node("/t/j.jsonl").data)));
-    // Version 1 has no append; a version after 2 is not taken.
-    const E = (1n << 62n) + 50n;
-    tabD.send({ batch: batch(E, 1, [[5, "/u"], [7, "/u/a", "a"]], 1) });
-    await idle();
-    check("append: refused in a batch of version 1", tabD.answers.at(-1).failed === 1n && !node("/u"), show(tabD.answers.at(-1)));
-    const F = (1n << 62n) + 60n;
-    tabD.send({ batch: batch(F, 1, [[5, "/v"]], 3) });
-    await idle();
-    check("a batch of version 3 is refused before its head is read", /no batch of this version/.test(tabD.answers.at(-1).error) && !node("/v"), show(tabD.answers.at(-1)));
-    const G = (1n << 62n) + 70n;
-    tabD.send({ batch: batch(G, 1, [[5, "/w"], [1, "/w/a", "a"]], 2) });
-    await idle();
-    check("a batch of version 2 without an append is taken", tabD.answers.at(-1).done === 2n && text(node("/w/a").data) === "a", show(tabD.answers.at(-1)));
+    check("a batch of another version stops the worker", tabD.answers.some(a => a.error && a.mirror === undefined), "no error");
+    check("a stopped worker makes no later batch", !root.children.has("v") && !tabD.answers.some(a => a.done !== undefined), "made");
+    check("a stopped worker refuses a load", tabD.answers.at(-1).load === "/v" && !!tabD.answers.at(-1).error && !tabD.answers.at(-1).snapshot, "loaded");
     console.log(failures ? `${failures} failed` : "all passed");
     process.exit(failures ? 1 : 0);
 })();
