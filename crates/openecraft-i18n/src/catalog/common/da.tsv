@@ -1,7 +1,9 @@
 # English<TAB>Dansk – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(alle)
 (no entries)	(ingen poster)
+(no part)	(ingen artikel)
 (no structure)	(ingen struktur)
+(none)	(ingen)
 (optional)	(valgfri)
 --json needs a JSON object	--json kræver et JSON-objekt
 3D	3D

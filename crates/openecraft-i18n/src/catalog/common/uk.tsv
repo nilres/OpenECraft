@@ -1,7 +1,9 @@
 # English<TAB>Українська – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(усі)
 (no entries)	(немає записів)
+(no part)	(без виробу)
 (no structure)	(без структури)
+(none)	(немає)
 (optional)	(необов’язково)
 --json needs a JSON object	--json потребує об’єкта JSON
 3D	3D

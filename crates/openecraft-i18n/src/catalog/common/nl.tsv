@@ -1,7 +1,9 @@
 # English<TAB>Nederlands – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(alle)
 (no entries)	(geen items)
+(no part)	(geen artikel)
 (no structure)	(geen structuur)
+(none)	(geen)
 (optional)	(optioneel)
 --json needs a JSON object	--json verwacht een JSON-object
 3D	3D

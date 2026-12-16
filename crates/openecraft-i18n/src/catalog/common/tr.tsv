@@ -1,7 +1,9 @@
 # English<TAB>Türkçe – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(tümü)
 (no entries)	(girdi yok)
+(no part)	(parça yok)
 (no structure)	(yapı yok)
+(none)	(yok)
 (optional)	(isteğe bağlı)
 --json needs a JSON object	--json bir JSON nesnesi gerektirir
 3D	3D

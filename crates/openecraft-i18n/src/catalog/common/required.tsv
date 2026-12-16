@@ -2,7 +2,9 @@
 '{}' is not an identifying letter	'{}' ist kein Kennbuchstabe	'{}' n'est pas une lettre repère	'{}' no es una letra de código
 (all)	(alle)	(tous)	(todos)
 (no entries)	(keine Einträge)	(aucune entrée)	(sin entradas)
+(no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 (no structure)	(keine Struktur)	(sans structure)	(sin estructura)
+(none)	(keines)	(aucun)	(ninguno)
 (optional)	(optional)	(facultatif)	(opcional)
 --json needs a JSON object	--json erwartet ein JSON-Objekt	--json attend un objet JSON	--json necesita un objeto JSON
 2D view	2D-Ansicht	Vue 2D	Vista 2D

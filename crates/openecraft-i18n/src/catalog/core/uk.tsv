@@ -24,6 +24,7 @@
 9 · Electrical room	9 · Електрощитова
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Сонцезахист опущено на 0–1 висоти його вікна
+A column of a view has only a header, a format and a width	Стовпець подання має лише заголовок, формат і ширину
 A corner of the region is no finite number	Кут області не є скінченним числом
 A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коефіцієнт денного світла лежить між 0 і 100 %; 0 бере значення призначення
@@ -32,6 +33,7 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	Т�
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
 A let line is a variable, not an element	Рядок let — це змінна, а не елемент
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
+A level, a sort and an input of a view need a format	Рівню, сортуванню та полю введення подання потрібен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Межа оцінки засліплення лежить між 10 і 40; 0 бере значення призначення
 A luminaire turns in steps of 90°	Світильник повертається кроками по 90°
 A name expected at the end of the program	У кінці програми очікується ім’я
@@ -59,6 +61,7 @@ A title block needs a name	Основному напису потрібна на
 A value expected at the end of the program	У кінці програми очікується значення
 A value expected instead of {}	Замість {} очікується значення
 A variable needs a name	Змінній потрібне ім'я
+A view cannot list this kind of object yet	Подання ще не може показувати об'єкти цього виду
 A whole number expected instead of {}	Замість {} очікується ціле число
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провід, символ кабелю, визначення з’єднання або визначення кабелю показує позначення, відмінне від імені свого кабелю
 A0 landscape	A0 альбомна
@@ -499,6 +502,8 @@ Device tag {} must start with -, =, + or #	Позначення {} має поч
 Device {} already exists	Пристрій {} вже існує
 Device {} does not exist	Пристрій {} не існує
 Devices and connection points	Пристрої та точки підключення
+Devices by structure	Пристрої за структурою
+Devices by type	Пристрої за типом
 Devices should have a part (IEC 60204-1, 17.2: parts list)	Пристрої повинні мати виріб (IEC 60204-1, 17.2: перелік елементів)
 Devices without power loss	Пристрої без втрат потужності
 Dew point (°C)	Точка роси (°C)
@@ -2139,6 +2144,7 @@ The function definition needs a key and a name	Визначенню функці
 The glare from the windows at the seat with the most: DGP {}, {}	Засліплення від вікон на місці з найбільшим значенням: DGP {}, {}
 The illuminance outside is above 0	Зовнішня освітленість більша за 0
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
+The inputs of a view need names of their own	Полям введення подання потрібні власні назви
 The item is no frame in an opening of a side wall	Елемент не є рамкою в отворі бічної стінки
 The key {} is no ID of the form client.counter	Ключ {} не є ID вигляду client.counter
 The key {} is written more than once	Ключ {} записано більше одного разу
@@ -2215,6 +2221,7 @@ The symbol has no connection points.	Символ не має точок під�
 The symbol has no name.	Символ не має назви.
 The time of day is 0 to 24 hours	Час доби становить від 0 до 24 годин
 The time zone is -12 to 14 hours from UTC	Часовий пояс становить від -12 до 14 годин відносно UTC
+The view {} has no input named {}	У поданні {} немає поля введення з назвою {}
 The wall zone and the distance of the points cannot be negative	Пристінна зона та відстань між точками не можуть бути від’ємними
 The weather file has {} of the 8760 hours of a year	Файл погоди має {} із 8760 годин року
 The weather file states no latitude and longitude	Файл погоди не вказує широти та довготи

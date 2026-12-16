@@ -1,7 +1,9 @@
 # English<TAB>简体中文 – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	（全部）
 (no entries)	（无条目）
+(no part)	（无部件）
 (no structure)	（无结构）
+(none)	（无）
 (optional)	（可选）
 --json needs a JSON object	--json 需要一个 JSON 对象
 3D	3D

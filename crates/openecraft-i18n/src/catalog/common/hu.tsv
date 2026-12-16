@@ -1,7 +1,9 @@
 # English<TAB>Magyar – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(összes)
 (no entries)	(nincsenek bejegyzések)
+(no part)	(nincs alkatrész)
 (no structure)	(nincs struktúra)
+(none)	(nincs)
 (optional)	(nem kötelező)
 --json needs a JSON object	A --json JSON-objektumot vár
 2D view	2D nézet

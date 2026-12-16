@@ -1,7 +1,9 @@
 # English<TAB>Polski – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(wszystkie)
 (no entries)	(brak wpisów)
+(no part)	(brak artykułu)
 (no structure)	(brak struktury)
+(none)	(brak)
 (optional)	(opcjonalnie)
 --json needs a JSON object	--json wymaga obiektu JSON
 3D	3D

@@ -1,7 +1,9 @@
 # English<TAB>한국어 – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(모두)
 (no entries)	(항목 없음)
+(no part)	(부품 없음)
 (no structure)	(구조 없음)
+(none)	(없음)
 (optional)	(선택 사항)
 --json needs a JSON object	--json에는 JSON 개체가 필요합니다
 3D	3D
