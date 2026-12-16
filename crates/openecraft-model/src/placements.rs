@@ -301,7 +301,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         return Err(no_placement(&s.tag));
     }
     // A function can be left in single-line alone, where its multi-line symbol was removed.
-    let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && prj.symbol(&f.sym).map(|d| d.func).is_some_and(|func| func.has_tag() && (func != Func::Overview || main_candidates(prj, &f.tag).contains(&f.id)));
+    let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && prj.symbol(&f.sym).is_some_and(|d| d.func.has_tag() && (f.func(&d) != Func::Overview || main_candidates(prj, &f.tag).contains(&f.id)));
     if !is_function || f.tag != s.tag {
         return Err(tr_fmt!("{}: symbol {} is no function of this device", s.tag, function));
     }
