@@ -1,7 +1,7 @@
 //! Reports built from formats (roadmap 3.20, `docs/roadmap/plans/3-20-report-definitions.md`):
 //! a [`ReportDef`] gives the same [`Table`] as a report function.
 
-use openecraft_core::block_format::{self, describe, evaluate_text_in, Derived};
+use openecraft_core::block_format::{self, compare, describe, evaluate_text_in, Derived};
 use openecraft_core::format_lang::Value;
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::model::{natural_cmp, Project};
@@ -507,14 +507,6 @@ impl DerivedRows {
 /// A text as the value of a property: empty when it is.
 pub(crate) fn text_value(s: &str) -> Value {
     if s.is_empty() { Value::Empty } else { Value::Text(s.to_string()) }
-}
-
-/// Numbers by value, everything else by its text in natural order.
-fn compare(a: &Value, b: &Value) -> Ordering {
-    match (a.num(), b.num()) {
-        (Ok(x), Ok(y)) => x.total_cmp(&y),
-        _ => natural_cmp(&a.text(), &b.text()),
-    }
 }
 
 #[cfg(test)]
