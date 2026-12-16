@@ -615,6 +615,7 @@ Engineered	설계 완료
 Engineering unit	공학 단위
 Entire project	전체 프로젝트
 Entire project without reports	보고서를 제외한 전체 프로젝트
+Entries in the list of recent projects	최근 프로젝트 목록의 항목 수
 Environment	환경
 Equipment accessible for operation, inspection and maintenance	조작, 점검 및 유지보수를 위해 기기에 접근 가능
 Equipment and protective measures suit the external influences	기기와 보호 조치가 외부 영향에 적합
@@ -1183,6 +1184,7 @@ NO contact, on-delay KT (GOST)	a접점, 온 딜레이 KT(GOST)
 NO contact, on-delay TLR (JIS)	a접점, 온 딜레이 TLR(JIS)
 NO contact, timed closing (NFPA)	a접점, 지연 닫힘(NFPA)
 Nailboard {}	네일보드 {}
+Name written as creator and editor	작성자와 편집자로 기록되는 이름
 Names building level {}, which the files do not have	파일에 없는 층 {}을(를) 가리킵니다
 Names enclosure {}, which the files do not have	파일에 없는 외함 {}을(를) 가리킵니다
 Names panel item {}, which the files do not have	파일에 없는 패널 항목 {}을(를) 가리킵니다
@@ -1224,6 +1226,7 @@ No subproject {}	하위 프로젝트 {}이(가) 없습니다
 No such page or level	해당 페이지 또는 층이 없습니다
 No such reference drawing on the page	페이지에 해당 참조 도면이 없습니다
 No surge protective device at the supply (IEC 60364-4-44)	전원 공급부에 서지 보호 장치가 없습니다(IEC 60364-4-44)
+No symbol {} in the project	프로젝트에 심볼 {}이(가) 없습니다
 No template of the user is named {}	이름이 {}인 사용자 템플릿이 없습니다
 No terminal {}	단자 {} 없음
 No window {}	창문 {} 없음
@@ -1270,6 +1273,7 @@ Number of rows of the plot frame	플롯 프레임의 행 수
 Number of sheets	시트 수
 Number of switch positions	스위치 위치 수
 Number of symbols	심볼 수
+Number of undo steps	실행 취소 단계 수
 Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	개체는 회로도, 개요 또는 그래픽 페이지에만 복사됩니다. 페이지 {}은(는) 그중 어느 것도 아닙니다
@@ -1388,6 +1392,7 @@ Page numbers used more than once	두 번 이상 사용된 페이지 번호
 Page order	페이지 순서
 Page property of the property database (by key)	속성 데이터베이스의 페이지 속성(키 기준)
 Page structure (=A1+CAB1)	페이지 구조(=A1+CAB1)
+Page types	페이지 유형
 Page {} has no single-line symbols	{} 페이지에 단선 심볼이 없습니다
 Page {} is locked	페이지 {}이(가) 잠겨 있습니다
 Page {} is out in subproject {}: insert or discard the subproject first	페이지 {}이(가) 하위 프로젝트 {}(으)로 분리되어 있습니다: 먼저 하위 프로젝트를 다시 삽입하거나 취소하십시오
@@ -1642,7 +1647,6 @@ Redundancy	이중화
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	참조 도면(이름 또는 ID): 그것을 가진 페이지를 해당 페이지의 좌표로, 다른 공종이 외부 참조로 가져갈 수 있도록
 Reference to another page	다른 페이지에 대한 참조
 Reflected light in the average	평균에 포함된 반사광
-Region	영역
 Region {} and structure box {} on page {} overlap without one lying inside the other	영역 {}과(와) 구조 박스 {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
 Region {} on page {} encloses no area	페이지 {1}의 영역 {0}이(가) 면적을 둘러싸지 않습니다
 Region {} on page {} has a corner more than {} mm from the origin	페이지 {1}의 영역 {0}에 원점에서 {2} mm를 넘게 떨어진 꼭짓점이 있습니다
@@ -1821,6 +1825,8 @@ Service unit (filter, regulator, lubricator)	서비스 유닛(필터, 레귤레�
 Setpoint	설정값
 Setting range	설정 범위
 Setting range of the motor protection switch	모터 보호 스위치의 설정 범위
+Setting {} takes a single value, not a list or an object: its value is left out	설정 {}은(는) 목록이나 개체가 아닌 단일 값을 받습니다: 값은 생략됩니다
+Setting {} takes a whole number from {} to {}: {} is read as {}	설정 {}은(는) {}에서 {} 사이의 정수를 받습니다: {}은(는) {}(으)로 읽힙니다
 Sheath colour	시스 색상
 Sheath material	시스 재질
 Shed roof	외쪽지붕
@@ -2090,6 +2096,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	라이브러리에 매크로가 {}개 있습니다. 하나를 지정하세요
 The light transmittance of a glass is above 0 and at most 1	유리의 빛 투과율은 0 초과 1 이하입니다
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	사무실 층의 조명: 오픈 플랜 사무실, 복도, 회의실과 각각의 용도, 자체 배광을 가진 LED 패널, 각 용도가 요구하는 조도에 맞춰 조명 영역이 배치하는 배열로서의 다운라이트. 레벨의 룩스 지도, 방이 요구하는 값과 도달한 값의 보고서, 설치 도면의 조명기구.
+The lock {} was left by a program that stopped and was taken over	잠금 {}은(는) 중지된 프로그램이 남긴 것으로, 인계되었습니다
 The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 않습니다
 The luminaire can hang 0 to {} mm below the ceiling	조명기구는 천장 아래 0~{} mm에 매달 수 있습니다
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
@@ -2479,7 +2486,6 @@ pink	분홍
 pressure	압력
 red	빨강
 released	릴리스됨
-removed	제거됨
 rerouted (frozen route no longer possible)	경로 재지정됨(고정된 경로가 더 이상 불가능)
 resolved	해결됨
 return	리턴
@@ -2541,7 +2547,8 @@ yellow	노랑
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is a colour code of IEC 60757	{}은(는) IEC 60757의 색상 코드입니다
 {} is a name the file system keeps for a device	{}은(는) 파일 시스템이 장치용으로 예약한 이름입니다
-{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{}은(는) 이 컴퓨터의 설정입니다. 설정 › 시작할 때 또는 set_setting_level로 설정하십시오
+{} is a setting of the user: only the settings file of the user holds it	{}은(는) 사용자 설정입니다: 사용자의 설정 파일만 이를 보관합니다
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{}는 이 컴퓨터의 설정입니다: 설정 대화 상자나 set_setting_level로 설정하십시오
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{}은(는) 드라이브의 루트에 있습니다: 옆에 원본의 복사본을 유지할 수 없습니다. 먼저 프로젝트를 별도의 폴더로 옮기세요
 {} is damaged: {}	{}이(가) 손상되었습니다: {}
@@ -2564,6 +2571,7 @@ yellow	노랑
 {} is not a variable for whole numbers	{}은(는) 정수 변수가 아닙니다
 {} is not an approver of this project	{}은(는) 이 프로젝트의 승인자가 아닙니다
 {} is not connected to the mains: place it without a protective device	{}은(는) 전원에 연결되지 않습니다: 보호 장치 없이 배치하십시오
+{} is not in the library {} of {}	{0}은(는) {2}의 라이브러리 {1}에 없습니다
 {} is not on the same level as {}	{}은(는) {}와(과) 같은 레벨에 있지 않습니다
 {} is not placed in the plant layout	{}이(가) 플랜트 레이아웃에 배치되지 않았습니다
 {} is on page {}, which is released: renaming it would change the page	{}은(는) 릴리스된 페이지 {}에 있습니다: 이름을 바꾸면 페이지가 변경됩니다
@@ -2597,12 +2605,14 @@ yellow	노랑
 {} protective devices of the mains have no breaking capacity data	전원의 보호 장치 {}개에 차단 용량 데이터가 없습니다
 {} regions were left out: a region cannot belong to a model option	영역 {}개를 제외했습니다: 영역은 모델 옵션에 속할 수 없습니다
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
+{} revision lines of library items could not be written to the history of the project folder and were given up	라이브러리 항목의 개정 줄 {}개를 프로젝트 폴더의 기록에 쓸 수 없어 버렸습니다
 {} rooms, doors and devices of floor plans that found no place in the layout	평면도의 방, 문, 장치 {}개가 레이아웃 공간에서 자리를 찾지 못했습니다
 {} s	{}초
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	시트 {}개가 평면도입니다: 방 {}개, 문 {}개, 장치 {}개
 {} single part assignments converted to part lists	단일 부품 할당 {}개를 부품 목록으로 변환했습니다
 {} stands outside the plot boundary	{}이(가) 부지 경계 밖에 있습니다
 {} symbols, {} wires, {} texts / graphics	심볼 {}개, 전선 {}개, 텍스트 / 그래픽 {}개
+{} takes a whole number from {} to {}	{}에는 {}부터 {}까지의 정수가 필요합니다
 {} takes {} values	{}은(는) 값 {}개를 받습니다
 {} texts are not translated into {}	텍스트 {0}개가 {1}(으)로 번역되지 않았습니다
 {} unused device data records removed	사용하지 않는 장치 데이터 레코드 {}개를 제거했습니다

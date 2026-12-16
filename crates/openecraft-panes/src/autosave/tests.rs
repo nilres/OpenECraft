@@ -295,3 +295,27 @@ fn a_cable_length_that_is_not_a_number_does_not_count_as_a_change_of_the_link() 
     assert!(session.has_open_ops(), "the typing is not cut into two steps");
     assert_eq!(session.history.rev, rev);
 }
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+#[test]
+fn a_project_with_a_drawing_that_cannot_be_read_leaves_no_copy_without_it() {
+    let mut prj = Project::new_default();
+    prj.pages[0].put_on_disk(Arc::new(Damaged), "h".into(), Default::default());
+    assert_eq!(packed(&prj, true), "", "the start reads the folder again");
+    assert!(openecraft_core::archive::unpack(&packed(&prj, false)).is_err_and(|e| e.contains("damaged")));
+    let mut autosave = arrived("damaged");
+    let mut session = Session::new(named("start"), None);
+    autosave.poll(&mut session, &mut PartsDb::default());
+    session.replace(prj, None, None);
+    autosave.save(&session, &PartsDb::default());
+    autosave.finish();
+    assert!(autosave.backup().is_none(), "no recovery copy is claimed");
+}
