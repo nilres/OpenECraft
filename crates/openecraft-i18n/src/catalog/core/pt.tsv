@@ -1269,6 +1269,7 @@ No subproject {}	Nenhum subprojeto {}
 No such page or level	Página ou nível inexistente
 No such reference drawing on the page	Nenhum desenho de referência desse tipo na página
 No surge protective device at the supply (IEC 60364-4-44)	Nenhum dispositivo de proteção contra surtos na alimentação (IEC 60364-4-44)
+No symbol {} in the project	Nenhum símbolo {} no projeto
 No template of the user is named {}	Nenhum modelo do usuário se chama {}
 No terminal {}	Nenhum borne {}
 No window {}	Nenhuma janela {}
@@ -1441,6 +1442,7 @@ Page numbers used more than once	Números de página usados mais de uma vez
 Page order	Ordem das páginas
 Page property of the property database (by key)	Propriedade de página do banco de dados de propriedades (pela chave)
 Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
+Page types	Tipos de página
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
 Page {} is locked	A página {} está bloqueada
 Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
@@ -2646,6 +2648,7 @@ yellow	amarelo
 {} is not a variable for whole numbers	{} não é uma variável para números inteiros
 {} is not an approver of this project	{} não é um aprovador deste projeto
 {} is not connected to the mains: place it without a protective device	{} não é ligado à rede: coloque-o sem dispositivo de proteção
+{} is not in the library {} of {}	{} não está na biblioteca {} de {}
 {} is not on the same level as {}	{} não está no mesmo nível que {}
 {} is not placed in the plant layout	{} não está posicionado no layout da planta
 {} is on page {}, which is released: renaming it would change the page	{} está na página {}, que está liberada: renomeá-lo alteraria a página

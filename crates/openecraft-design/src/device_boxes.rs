@@ -12,7 +12,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::{dist_to_segment, p, P, R, GRID};
-use crate::model::{DeviceBoxRole, Page, PageKind, Project, SymbolInst};
+use crate::model::{DeviceBoxRole, Page, Project, SymbolInst};
 use crate::ops;
 use crate::symbols::{Func, DEVICE_BOX, DEVICE_POINT};
 use std::collections::BTreeSet;
@@ -113,7 +113,7 @@ pub fn names_device_pins(func: Func) -> bool {
 /// functions and device connection points, without what pin views show again.
 pub fn device_pins(prj: &Project, tag: &str) -> Vec<String> {
     let mut pins: Vec<String> = Vec::new();
-    for page in prj.pages.iter().filter(|pg| pg.kind == PageKind::Schematic) {
+    for page in prj.pages.iter().filter(|pg| prj.analysed(pg)) {
         let views = view_outlines(prj, page);
         for s in page.symbols.iter().filter(|s| s.tag == tag && !(is_point(prj, s) && on_view(&views, s))) {
             if !prj.symbol(&s.sym).is_some_and(|d| names_device_pins(d.func)) {

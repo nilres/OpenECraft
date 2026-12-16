@@ -11,6 +11,7 @@ OpenECraft wird über das Crate `openecraft-api` erweitert. Ein Plugin fügt hin
 | Importer | Projektdatei eines anderen Programms, als neues Projekt gelesen | *Datei › Import › Projekt eines anderen Programms importieren…* und *Datei › Öffnen* | `import_project` |
 | Merger | Datei eines anderen Systems, deren Datensätze in das offene Projekt importiert werden, zuerst als Vorschlag gezeigt | *Datei › Import › In offenes Projekt importieren* | `import_into` |
 | Prompt | Aufgabe für einen KI-Assistenten, aus dem Projekt und den Parametern geschrieben | `/name` im Bereich *KI-Assistent* | `list_prompts`, `get_prompt`; MCP `prompts/list`, `prompts/get` |
+| Menüband-Schaltfläche | Schaltfläche mit einem Titel in einer Gruppe, die einen Befehl desselben Plugins startet (`Registry::ribbon_button`) | Registerkarte *Plugins* | aufgelistet von `plugins` |
 
 Ein Importer liest die Bytes einer Datei und antwortet mit einem eigenen Projekt und, in
 Sätzen, mit dem, was die Datei enthält und das Projekt nicht (`Registry::importer`, mit
@@ -1044,7 +1045,7 @@ Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standar
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
 Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
-`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`; ein
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
 Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
@@ -1082,6 +1083,10 @@ abwärtskompatibel; `API_VERSION` bleibt unverändert.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Seitentypen
+
+Jede Seite hat einen Seitentyp, ein Bibliothekselement (Art `page_type`), das bestimmt, wie sich die Seite verhält: `list_page_types` listet die eingebauten Typen (einer je Seitenart: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) und die des Projekts mit `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` und `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) fügt einen Typ des Projekts auf Basis eines eingebauten hinzu oder ändert ihn (ein neuer Typ beginnt mit den Merkmalen seiner Basis; ein Typ mit dem Schlüssel eines eingebauten tritt an dessen Stelle; eine Änderung, mit der die Seiten des Typs ihn nicht annehmen könnten, wird abgelehnt); `set_page_type` (`page`, `type`) gibt einer Seite einen Typ auf Basis des eingebauten Typs ihrer Art und lehnt einen Grafiktyp für eine Seite mit Funktionen ab. Die Netzliste nimmt nur die Seiten eines Typs mit `analysed`. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Quelle und Ziel von Verbindungen
 

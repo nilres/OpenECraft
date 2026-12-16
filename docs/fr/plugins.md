@@ -11,6 +11,7 @@ OpenECraft s'étend par la crate `openecraft-api`. Un plugin ajoute
 | Importateur | fichier de projet d'un autre programme, lu comme nouveau projet | *Fichier › Import › Importer le projet d'un autre programme…* et *Fichier › Ouvrir* | `import_project` |
 | Merger | fichier d'un autre système dont les enregistrements sont importés dans le projet ouvert, montrés d'abord comme proposition | *Fichier › Import › Importer dans le projet ouvert* | `import_into` |
 | Invite | tâche pour un assistant IA, rédigée à partir du projet et de ses paramètres | `/name` dans le volet *Assistant IA* | `list_prompts`, `get_prompt` ; MCP `prompts/list`, `prompts/get` |
+| Bouton du ruban | bouton avec un titre dans un groupe, qui lance une commande du même plugin (`Registry::ribbon_button`) | onglet *Plugins* | listé par `plugins` |
 
 Un importateur lit les octets d'un fichier et répond par un projet à part entière et, en
 phrases, par ce que le fichier contient et que le projet ne contient pas
@@ -1047,7 +1048,7 @@ Le plugin intégré `standards` a les commandes `list_standards`, `set_standards
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type` ; un autre
 nom est une erreur qui les énumère.
 
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
@@ -1084,6 +1085,10 @@ change pas.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Types de page
+
+Chaque page a un type de page, un élément de bibliothèque (type `page_type`) qui décide du comportement de la page : `list_page_types` liste les types intégrés (un par genre de page : `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) et ceux du projet avec `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` et `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) ajoute ou modifie un type du projet basé sur un type intégré (un nouveau type commence avec les indicateurs de sa base ; un type portant la clé d'un type intégré prend sa place ; une modification que les pages du type ne pourraient pas prendre est refusée) ; `set_page_type` (`page`, `type`) donne à une page un type basé sur le type intégré de son genre et refuse un type graphique pour une page avec des fonctions. La liste des réseaux ne prend que les pages d'un type `analysed`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 ### Source et cible des connexions
 

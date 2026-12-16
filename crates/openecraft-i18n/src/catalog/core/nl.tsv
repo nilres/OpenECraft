@@ -1268,6 +1268,7 @@ No subproject {}	Geen deelproject {}
 No such page or level	Geen zodanige pagina of dergelijk niveau
 No such reference drawing on the page	Geen zodanige referentietekening op de pagina
 No surge protective device at the supply (IEC 60364-4-44)	Geen overspanningsbeveiliging bij de voeding (IEC 60364-4-44)
+No symbol {} in the project	Geen symbool {} in het project
 No template of the user is named {}	Geen sjabloon van de gebruiker heet {}
 No terminal {}	Geen klem {}
 No window {}	Geen raam {}
@@ -1442,6 +1443,7 @@ Page numbers used more than once	Meermaals gebruikte paginanummers
 Page order	Paginavolgorde
 Page property of the property database (by key)	Pagina-eigenschap van de eigenschappendatabase (via de sleutel)
 Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
+Page types	Paginatypen
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
 Page {} is locked	Pagina {} is vergrendeld
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
@@ -2647,6 +2649,7 @@ yellow	geel
 {} is not a variable for whole numbers	{} is geen variabele voor gehele getallen
 {} is not an approver of this project	{} is geen goedkeurder van dit project
 {} is not connected to the mains: place it without a protective device	{} wordt niet op het net aangesloten: plaats het zonder beveiligingsapparaat
+{} is not in the library {} of {}	{} staat niet in de bibliotheek {} van {}
 {} is not on the same level as {}	{} staat niet op hetzelfde niveau als {}
 {} is not placed in the plant layout	{} is niet geplaatst in de installatielay-out
 {} is on page {}, which is released: renaming it would change the page	{} staat op pagina {}, die is vrijgegeven: hernoemen zou de pagina wijzigen

@@ -1280,6 +1280,7 @@ No subproject {}	Brak podprojektu {}
 No such page or level	Brak takiej strony lub takiego poziomu
 No such reference drawing on the page	Brak takiego rysunku referencyjnego na stronie
 No surge protective device at the supply (IEC 60364-4-44)	Brak ogranicznika przepięć na zasilaniu (IEC 60364-4-44)
+No symbol {} in the project	Brak symbolu {} w projekcie
 No template of the user is named {}	Żaden szablon użytkownika nie nazywa się {}
 No terminal {}	Brak zacisku {}
 No window {}	Brak okna {}
@@ -1452,6 +1453,7 @@ Page numbers used more than once	Numery stron użyte więcej niż raz
 Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
+Page types	Typy stron
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
 Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is locked	Strona {} jest zablokowana
@@ -2664,6 +2666,7 @@ yellow	żółty
 {} is not a variable for whole numbers	{} nie jest zmienną dla liczb całkowitych
 {} is not an approver of this project	{} nie jest zatwierdzającym tego projektu
 {} is not connected to the mains: place it without a protective device	{} nie jest podłączone do sieci: umieść je bez urządzenia zabezpieczającego
+{} is not in the library {} of {}	{} nie jest w bibliotece {} symbolu {}
 {} is not on the same level as {}	{} nie jest na tym samym poziomie co {}
 {} is not placed in the plant layout	{} nie jest umieszczone na planie instalacji
 {} is on page {}, which is released: renaming it would change the page	{} znajduje się na stronie {}, która jest wydana: zmiana nazwy zmieniłaby stronę
