@@ -7,8 +7,11 @@ A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Gyakor
 A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szükséges
 A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
+A new page type needs the built-in type it is based on: {}	Egy új oldaltípushoz kell a beépített típus, amelyre épül: {}
 A page named {} already exists	Már létezik {} nevű oldal
 A page needs a name	Az oldalnak nevet kell adni
+A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa kisbetűkből, számjegyekből és _ jelből áll: {}
+A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
 A segment cannot be moved below itself	Egy szegmens nem helyezhető át önmaga alá
 A segment needs two different nodes	A szakaszhoz két különböző csomópont szükséges
 A standard cannot hold {} yet: only {}	Egy szabvány még nem tartalmazhat {} elemet: csak {}
@@ -50,6 +53,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds an installation plan page for every level with rooms that has none yet; the pages are drawn from the rooms, and what is dragged on them moves in the layout	Telepítési terv oldalt ad minden helyiségekkel rendelkező szinthez, amelynek még nincs; az oldalak a helyiségekből rajzolódnak, és ami rajtuk húzva van, a szerelési térben mozdul
 Adds or changes a labeling scheme of the project, removes it, or selects the scheme used for the marking export	Hozzáad vagy módosít egy projektbeli feliratozási sémát, eltávolítja, vagy kiválasztja a feliratozási exporthoz használt sémát
 Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it	Hozzáad vagy módosít egy projektgépet (az azonos azonosítójú beépített gépet lecseréli), vagy eltávolítja
+Adds or changes a page type of the project based on a built-in one; a type with the key of a built-in one takes its place	Hozzáad vagy módosít egy beépítetten alapuló oldaltípust a projektben; a beépített kulcsával rendelkező típus annak helyére lép
 Adds the devices of a template to a segment	Egy sablon készülékeit adja hozzá egy szegmenshez
 Adds the outline of a machine, building or area to the plant layout	Egy gép, épület vagy terület körvonalát adja a létesítmény-elrendezéshez
 Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced	Egy KiCad szimbólumkönyvtár szimbólumait hozzáadja a projekt szimbólumaihoz; a korábban beolvasott szimbólumokat lecseréli
@@ -198,6 +202,7 @@ Copies a library item into a standard other than General, as the project resolve
 Copies function texts between the single-line diagram and the schematic where one side is empty	Funkciószövegeket másol az egyvonalas rajz és a kapcsolási rajz között, ahol az egyik oldal üres
 Copies items several times at a fixed distance with the data of their devices (parts, cables, terminal strips, PLC cards); devices get new tags, terminals new numbers	Többször lemásolja az elemeket rögzített távolságra a készülékeik adataival (cikkek, kábelek, sorkapocslécek, PLC-kártyák); a készülékek új azonosítót, a sorkapcsok új számot kapnak
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Elemeket másol a rájuk szerelt elemekkel együtt egy felület x / y pontjára, másik szekrénybe is; a készülékek kimaradnak (egy készüléket csak egyszer lehet elhelyezni)
+Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language	Átmásolja a rendszerszótár fordításait a projektszótárba azokhoz a sorokhoz, amelyek egy célnyelven hiányoznak
 Copper bar cutting list	Rézsínek szabási listája
 Core designation	Ér megnevezése
 Core designation to put it before; without it: at the end	Annak az érnek a megnevezése, amely elé kerül; nélküle: a végére
@@ -390,6 +395,7 @@ First row with the column names	Első sor az oszlopnevekkel
 Fits the plastic covers of all panels of the field grid of an enclosure, or of every enclosure, or takes them all off	Felhelyezi egy szekrény vagy minden szekrény mezőrácsa összes mezőjének műanyag burkolatát, vagy mindet leveszi
 Fix the errors	Hibák javítása
 Fixes the errors of the project check one after the other	Egymás után kijavítja a projektellenőrzés hibáit
+Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Vesszővel elválasztott jelzők: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Lapostetők és szabadföldi mezők: az irány, amerre a modulok néznek, fokban, felülről nézve az óramutató járásával ellentétesen (0: +z felé)
 Forgets the manual order of the pins of a plug: they follow their designations	Elfelejti a csatlakozódugó lábainak kézi sorrendjét: a megnevezésük szerint következnek
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	A készüléknév formátuma: {letter}, {n} (számláló), {page}, {column}, {row}; alapértelmezés: {letter}{n}
@@ -441,6 +447,7 @@ Give x and y or a symbol	Adja meg x-et és y-t vagy egy szimbólumot
 Give x and z together	Adja meg együtt az x és z értéket
 Give x and z with the number of one point: the point that is moved or the point a new one is added after	Adja meg az x és z értéket egy pont számával: az áthelyezendő pontét vagy azét, amely után új pont adódik hozzá
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Villámvédelmet ad egy épületnek vagy módosítja: osztály, a levezetők száma és a vezetők alkatrésze; felfogó vezetők a gerinceken és élgerinceken (háló a lapostetőkön), levezetők mérési csatlakozókkal a földelőkig; vagy eltávolítja
+Gives a page a type based on the built-in type of its kind; a graphic type is refused for a page with functions	Az oldalnak a fajtája beépített típusán alapuló típust ad; funkciókat tartalmazó oldalhoz a grafikus típust elutasítja
 Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part	Egy alkatrésznek a projektben megadja a gyártója fényeloszlását egy EULUMDAT (.ldt) vagy IES (.ies) fájl szövegéből, vagy elveszi tőle; a világításszámítás ezt használja minden ilyen alkatrészű lámpatesthez
 Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds	Árnyékolót ad egy falban lévő ablaknak vagy egy tetőablaknak – vagy egy helyiség minden ablakának – a nappali fényhez egy időpontban, vagy megváltoztatja a meglévőt: szövetet a fény átengedett hányadával és a nyílások hányadával, vagy lamellákat a szélességükkel, távolságukkal, dőlésszögükkel és reflexiós tényezőjükkel, és hogy mennyire van leengedve. Az új árnyékoló teljesen lent van. Az ablaknak az a része, amelyet az árnyékolója fed, a napot és az eget csak úgy engedi át, ahogy az árnyékoló, és szétszórja a helyiségbe az árnyékoló által átengedett többit; a nappali fénytényező árnyékolók nélkül számítódik
 Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground	Egy időjárási évet ad a teleknek a helyiségek egy évnyi nappali fényéhez (calculate_daylight_year): egy időjárási fájl (EPW) szövegét a nap és az ég sugárzásával az év 8760 órájának mindegyikében, vagy, ha nincs kéznél a helyre vonatkozó fájl, egy évet derült, részben felhős és borult napokból egy szélességen és hosszúságon, amely egyetlen hely időjárása sem. A megvilágítás, amelyet az év nappali óráinak fele elér, a telek értéke lesz (set_daylight). Megadja a telek nappali fényét az év helyével, napsütéses óráival és azzal, amit a talajon lévő síkra küld
@@ -534,8 +541,12 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	A projekt mutatói: oldalak, szimbólumok, vezetékek, készülékek, alkatrészek, kábelek és ellenőrzési eredmények
+Key of a project symbol (list_symbols)	Projektszimbólum kulcsa (list_symbols)
+Key of the built-in type whose pages may take it (list_page_types)	Annak a beépített típusnak a kulcsa, amelynek oldalai felvehetik (list_page_types)
 Key of the item: its name; project for the plot style table	Az elem kulcsa: a neve; a nyomtatási stílustáblánál project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	A fektetett elem kulcsa: a kábel jele, cső esetén hose:honnan|hová, vezeték esetén honnan|hová
+Key of the type	A típus kulcsa
+Key of the type (list_page_types)	A típus kulcsa (list_page_types)
 Key, e.g. user.coupling_relay	Kulcs, pl. user.coupling_relay
 Key, e.g. user.customer_code	Kulcs, pl. user.customer_code
 Keys of the routes, comma separated (all if missing)	A nyomvonalak kulcsai vesszővel elválasztva (ha hiányzik: az összes)
@@ -619,9 +630,11 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Felsorolja a feliratozóprogramokhoz való feliratozási sémákat (beépítetteket és a projekt sémáit), valamint a kiválasztottat
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Felsorolja a betűkód-osztályokat a szimbólumaik betűivel és a projekt sémájában lévő kódjukkal
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Felsorolja a projekt könyvtárelemeit fajtával, kulccsal, azonosítóval és tartalom-hash-sel; a hash az elem minden változásával változik, átnevezéskor is, ha az elem tartalmazza a nevét
+Lists the lines of the project texts without a translation, for each target language, with the places they are used	Felsorolja a projektszövegek fordítás nélküli sorait célnyelvenként, a használatuk helyeivel
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Felsorolja a szekrények szerelősíkjait felületeikkel, lemezeikkel és távtartóikkal
 Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Felsorolja a könyvtárelemek számozási sémáit: fajta, szegmensek és a fa szintjei
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
+Lists the page types: the built-in ones and those of the project, with their flags	Felsorolja az oldaltípusokat: a beépítetteket és a projekt sajátjait, jelzőikkel
 Lists the pages of the project	Felsorolja a projekt oldalait
 Lists the placement schemes with their properties and the number of symbols using them	Felsorolja az elhelyezési sémákat a tulajdonságaikkal és az őket használó szimbólumok számával
 Lists the plot frames (paper format, orientation, columns and rows) and the project default	Felsorolja a rajzkereteket (papírformátum, tájolás, oszlopok és sorok) és a projekt alapértelmezését
@@ -717,6 +730,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Egy csatlakozódugó lábát egy másik láb elé helyezi; semmit sem számoz újra
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Egy kimutatásűrlap megjelenített oszlopát egy másik megjelenített oszlop elé helyezi; a rejtett oszlopok rejtve maradnak
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Áthelyez egy struktúraazonosítót a saját szintjének azonosítói között, vagy egy oldalaspektus kódját a kódok között; semmi sem számozódik át
+Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	A projektkönyvtár egy szimbólumát a könyvtára egy másik szimbóluma elé helyezi a beszúrási központban; csak a rendezési kulcsok változnak
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Egy sorkapcsot a léce egy másik sorkapcsa elé helyez; olyan lécen, amelynek szimbólumain szintek vannak, az egész blokk mozog; semmit sem számoz újra
 Moves an air-termination rod, changes its height, renames or removes it	Áthelyez egy felfogórudat, módosítja a magasságát, átnevezi vagy eltávolítja
 Moves an enclosure or a room in the order of the tree of enclosures and rooms: before or after another one (a bayed enclosure within its line-up, bayed again, or with its line-up; a room among the rooms, onto the level of the other one)	Áthelyez egy szekrényt vagy helyiséget a szekrények és helyiségek fájának sorrendjében: egy másik elé vagy mögé (a sorolt szekrényt a szekrénysorán belül, újra sorolva, vagy a szekrénysorral együtt; a helyiséget a helyiségek között, a másik szintjére)
@@ -775,6 +789,7 @@ New value	Új érték
 No PCT loop {}	Nincs {} PCT-kör
 No air-termination rod {} on building {}	Nincs {} felfogórúd a(z) {} épületen
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nincs {} nevű beépített ellenőrzés: a beállítás egy ilyen nevű bővítmény ellenőrzésére vonatkozik (list_checks)
+No built-in page type {}	Nincs {} beépített oldaltípus
 No bus system {}	Nincs {} buszrendszer
 No connection class {}	Nincs {} összeköttetési osztály
 No connection point {} on this page	Nincs {} csatlakozási pont ezen az oldalon
@@ -795,6 +810,7 @@ No motion named {}	Nincs {} nevű mozgás
 No page belongs to the structure node {}	Egyetlen oldal sem tartozik a(z) {} struktúracsomóponthoz
 No page item with id {}	Nincs {} azonosítójú oldalelem
 No page template named {}	Nincs {} nevű oldalsablon
+No page type {}	Nincs {} oldaltípus
 No panel item with id {}	Nincs {} azonosítójú elrendezési elem
 No plot frame named {}	Nincs {} nevű rajzkeret
 No potential definition {}	Nincs {} potenciáldefiníció
@@ -914,6 +930,8 @@ Page name (default: all pages)	Lapnév (alapértelmezés: minden lap)
 Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	A cél oldala: full (alapértelmezett) vagy local (szakaszon belüli szám, ha mindkét oldal ugyanabban a szakaszban van)
 Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
+Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
+Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
 Page {} is generated and cannot be edited	A(z) {} oldal generált, nem szerkeszthető
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Az utótaggal rendelkező oldalak (3.a) az előző oldal aloldalai maradnak (alapértelmezés: true)
 Panel layout checks	Szekrényelrendezési ellenőrzések
@@ -984,6 +1002,9 @@ Plugin {} is loaded twice	A(z) {} bővítmény kétszer van betöltve
 Plugin {} needs a newer OpenECraft (API {})	A(z) {} bővítményhez újabb OpenECraft szükséges (API {})
 Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Bővítmény {}: a(z) {} parancsnak nem kell projekt, de módosíthatja azt; projekt nélkül csak read hatású parancs futhat
 Plugin {}: the name '{}' is invalid or already taken	{} bővítmény: a(z) '{}' név érvénytelen vagy már foglalt
+Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	{0} bővítmény: a(z) {1} menüszalag-gomb a(z) {2} parancsot indítja, amely a bővítményben nincs
+Plugin {}: the symbol key '{}' must start with user: and be its own	{0} bővítmény: a(z) '{1}' szimbólumkulcsnak user: előtaggal kell kezdődnie és sajátnak kell lennie
+Plugin {}: unknown event {}	{} bővítmény: ismeretlen esemény: {}
 Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]
@@ -1060,6 +1081,7 @@ Remove the entry of upstream and downstream	Az upstream és downstream bejegyzé
 Remove the parts assigned so far	Az eddig hozzárendelt alkatrészek eltávolítása
 Remove the profile	A profil eltávolítása
 Remove the scheme from the project	A séma eltávolítása a projektből
+Remove the type: its pages take the built-in type of their kind	Típus eltávolítása: oldalai a fajtájuk beépített típusát kapják
 Remove unused definitions (default: false)	A nem használt definíciók eltávolítása (alapértelmezés: false)
 Removes a connection class; its wires and connection definition points lose the class and take their values from the potential or the project default again	Eltávolít egy összeköttetési osztályt; vezetékei és összeköttetés-definíciós pontjai elveszítik az osztályt, és értékeiket ismét a potenciáltól vagy a projekt alapértékétől veszik át
 Removes a control point of the route of a wire, cable or tube, or all of them	Eltávolítja egy vezeték, kábel vagy cső nyomvonalának egy vagy összes támpontját
@@ -1283,6 +1305,7 @@ Symbol id	Szimbólumazonosító
 Symbol ids	Szimbólumazonosítók
 Symbol key from list_symbols	Szimbólumkulcs a list_symbols kimenetéből
 Symbol to place: an imported EPLAN variant of the part or a symbol of the project with the connection points of a function of the part	Elhelyezendő szimbólum: az alkatrész importált EPLAN-változata vagy a projekt egy szimbóluma az alkatrész egy funkciójának csatlakozási pontjaival
+Symbol to put it before; without it: at the end of its library	Szimbólum, amely elé kerül; nélküle: a könyvtára végére
 Symbol {} draws no contact image	A(z) {} szimbólum nem rajzol érintkezőtükröt
 Symbol {} has no connection point {}	A(z) {} szimbólumnak nincs {} csatlakozási pontja
 Symbols, wires, texts, cable and connection definitions on schematic pages	Szimbólumok, vezetékek, szövegek, kábel- és összeköttetés-definíciók a kapcsolási rajz oldalain
@@ -1392,6 +1415,7 @@ The two arms of a corner, vertical and horizontal, e.g. down left (default: from
 The value must be a number	Az értéknek számnak kell lennie
 The value of {} must be a text, a number or true/false	A(z) {} értékének szövegnek, számnak vagy true/false értéknek kell lennie
 The value; empty removes the project's value	Az érték; üresen a projekt értékét eltávolítja
+The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Az értékek forrásnyelvű szövegek: a szótár lefordítja őket, a missing_words felsorolja őket (csak szöveges tulajdonságok; elhagyva az újradefiniálás megtartja a jelölést)
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
 The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal
@@ -1472,6 +1496,7 @@ Unknown method {}	Ismeretlen módszer: {}
 Unknown numbering scheme: {}	Ismeretlen számozási séma: {}
 Unknown object class: {}	Ismeretlen objektumosztály: {}
 Unknown order: {}	Ismeretlen sorrend: {}
+Unknown page type flag {} (use analysed, autoconnect, report, graphic, planning, topology)	Ismeretlen oldaltípus-jelző: {} (használja: analysed, autoconnect, report, graphic, planning, topology)
 Unknown page type: {}	Ismeretlen oldaltípus: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Ismeretlen oldaltípus: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan vagy egy list_reports szerinti kimutatás)
 Unknown paper format: {}	Ismeretlen papírformátum: {}
@@ -1621,6 +1646,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} and {} are needed together	{} és {} csak együtt adható meg
 {} cannot be bayed to itself	{} nem sorolható önmagához
 {} cannot be mounted on the {}	{0} nem szerelhető erre: {1}
+{} cannot be translated: only the values of text properties can	{} nem fordítható: csak szöveges tulajdonságok értékei fordíthatók
 {} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} nem kaphatja meg egy tartomány értékét: erre csak a formátum nélküli, objektumonkénti értéket engedő készülék-, funkció-, sorkapocs- és PLC-csatlakozópont-tulajdonságok képesek
 {} exists already: pass merge to make both one identifier	A(z) {} már létezik: adja meg a merge paramétert a kettő egyesítéséhez
 {} has no enclosure bayed to its right side	{} jobb oldalához nincs szekrény sorolva

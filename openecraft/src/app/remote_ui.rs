@@ -40,7 +40,7 @@ impl App {
         // The server's id counter, which opening moved on (`normalize`): no change of the user.
         self.session.sync(|p| openecraft_core::model::Project { next_id, ..p.clone() });
         // Undo must not go back to the project opened before.
-        self.session.history.replace(&self.session.prj, "open_remote");
+        self.session.restart_history("open_remote");
         let rev = self.session.history.rev;
         self.session.mark_saved();
         self.remote.checked_rev = rev;

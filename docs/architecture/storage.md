@@ -113,7 +113,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`), the dictionary (`dictionary`) and the labeling schemes (`labeling_scheme`)
+  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`) and the page types (`page_type`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -174,6 +174,10 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   (`library/*/*.order.json merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or
   commit), so two branches that each add an item of a kind merge without a conflict. Older builds refuse a folder of
   layout 11 by its layout and an archive of it by the archive version 6 (3 to 5 are still read).
+- Page types (2.38, folder layout 12): the page types of the project (`Project::page_types`) are a list keyed by
+  `key`, a field of `project.json` no version before had. Older builds refuse a folder of layout 12 by its layout and
+  an archive of it by the archive version 7 (3 to 6 are still read), since they would skip the files and analyse the
+  pages of a type that is not analysed.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -556,8 +560,8 @@ journal at once; the files are written through the save journal (changed files b
 names them, then the renames), so after a crash or power cut the project is as it was before the save or after it,
 and the operation journal replays what was not folded yet. For a power cut this needs the order of a durable fold:
 the new files and the save journal are flushed to the disk before the renames, and the folder after them, before
-any journal line is dropped (plan [3.26](../roadmap/plans/3-26-operation-journal.md#folding); `arch/next` flushes
-nothing yet, so today only a crash of the app is covered). Library files are written to a temporary file and
+any journal line is dropped (plan [3.26](../roadmap/plans/3-26-operation-journal.md#folding); built with 3.26 PR 2
+for the commits of a project folder; the replay of lines not folded comes with PR 3). Library files are written to a temporary file and
 renamed. What can still damage a project is outside the software: a failing disk, a share that reports a write as
 done before it is, a bad text merge, or a project copied while it is open. Against these:
 
@@ -614,8 +618,24 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   on every save and would drop it. A journal with a segment or a number file that cannot be read from the disk (a
   file held by another program) or a number file that does not parse is not opened. Limit: one writer per folder;
   two programs on one folder (the editor and the command line) count from the same number, and reading keeps the
-  lines of both and lists the numbers they share (plan PR 5 makes the second program a client of the first). No
-  session feeds it yet, so the files are still written by saves alone.
+  lines of both and lists the numbers they share (plan PR 5 makes the second program a client of the first).
+  Built (3.26 PR 2): the session of a project folder hands every entry of its history's log to the journal (an undo
+  or redo with the command `undo` or `redo`) and folds them into the files after 2 s without a commit, after at most
+  10 s of commits that keep coming, and at once on Save, close and replacement (`Session::fold_now`, `fold_committed`, `FoldTimes`);
+  the editor wakes for the next fold (`Session::fold_due_in`). A fold writes the files of the pages the folded
+  transactions touched (the history's change sets, `Changeset::touched_in`: the other pages are neither compared
+  nor split, the fields beside the pages are compared) and the record of the hashes and `journal/seq.json` after
+  them, as one step of the save journal `store::fold` (`.save/fold.json`: every new file beside its place and
+  flushed, then the journal, then the renames, the removals and the flushes of their folders; a rename or removal
+  refused by another program is tried again with a growing wait; the next open or commit finishes a step a crash
+  stopped after its journal, and the fold counts on from that step). The save journal names the BLAKE3 hashes of the
+  new files and of those they replace: a file another program changed after the crash (a `git pull`) stays as it is,
+  and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
+  attached compares the whole project, as the commits before did. A journal that cannot be opened or written
+  makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
+  is tried again after 1 s, doubled up to 30 s, and at once after the next commit. Limits until PR 3: the lines of
+  an earlier session that stopped are not replayed (a kill loses at most the last 10 s in the files, though the
+  lines are in the journal), and the times are no settings of the editor yet.
 
 ## Speed of the storage layer
 
