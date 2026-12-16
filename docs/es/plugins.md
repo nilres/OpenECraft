@@ -1037,7 +1037,7 @@ El plugin integrado `standards` tiene los comandos `list_standards`, `set_standa
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`; otro
 nombre es un error que los enumera.
 
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
@@ -1074,6 +1074,10 @@ versiones anteriores; `API_VERSION` no cambia.
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Tipos de página
+
+Cada página tiene un tipo de página, un elemento de biblioteca (tipo `page_type`) que decide cómo se comporta la página: `list_page_types` lista los tipos integrados (uno por clase de página: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) y los del proyecto con `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` y `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) añade o cambia un tipo del proyecto basado en uno integrado (un tipo nuevo empieza con los indicadores de su base; un tipo con la clave de uno integrado ocupa su lugar; se rechaza un cambio que las páginas del tipo no podrían tomar); `set_page_type` (`page`, `type`) da a una página un tipo basado en el tipo integrado de su clase y rechaza un tipo gráfico para una página con funciones. La lista de redes solo toma las páginas de un tipo `analysed`. Las ampliaciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Origen y destino de las conexiones
 

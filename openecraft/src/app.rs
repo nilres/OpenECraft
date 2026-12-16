@@ -428,6 +428,7 @@ impl App {
                 Deferred::SecondPage(place, page) => {
                     self.open_second_page(place, page);
                 }
+                Deferred::Section(project, action) => self.with_project(project, |app| app.section_action(ctx, action)),
                 Deferred::Select(page, ids) => self.goto_items(page, ids),
                 Deferred::Show(pane) => self.show_pane(pane),
                 Deferred::Window(pane) => self.open_in_window(pane),
