@@ -341,6 +341,31 @@ fn a_batch_for_a_stopped_worker_fails_at_the_first_change_not_confirmed() {
     assert_eq!(mirror.confirmed(), 0, "the barrier sent before is not confirmed");
 }
 
+/// The answer of a lock given back meanwhile says nothing of the folder: it is not held
+/// until the worker answered every lock and unlock.
+#[test]
+fn a_lock_counts_only_once_every_answer_arrived() {
+    let mut state = Opfs::default();
+    assert_eq!(state.held("/p"), None, "never asked for");
+    state.ask("/p".into());
+    state.ask("/p".into());
+    state.locked("/p".into(), true);
+    assert_eq!(state.held("/p"), None, "locked and given back: the answer of the lock comes late");
+    state.ask("/p".into());
+    state.locked("/p".into(), false);
+    assert_eq!(state.held("/p"), None, "the second lock is not answered");
+    state.locked("/p".into(), false);
+    assert_eq!(state.held("/p"), Some(false), "another tab has it");
+    // Locked twice and unlocked once, the worker still holds it.
+    for _ in 0..3 {
+        state.ask("/q".into());
+    }
+    for _ in 0..3 {
+        state.locked("/q".into(), true);
+    }
+    assert_eq!(state.held("/q"), Some(true));
+}
+
 /// After the worker stopped a load is refused and fails the mirror: changes handed out
 /// may never have reached it, and a snapshot without them would drop them unnoticed.
 #[test]

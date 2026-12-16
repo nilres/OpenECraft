@@ -13,6 +13,10 @@ pub(crate) struct Control {
     pub stopped: RefCell<Option<String>>,
     /// Batches fail with this message (the quota, a browser without `move`).
     pub failing: RefCell<Option<String>>,
+    /// Batches are taken, and neither made nor answered (the worker ends before).
+    pub silent: Cell<bool>,
+    /// The changes made, in order.
+    pub log: RefCell<Vec<mirror::Change>>,
     /// The unlocks of the folder asked for.
     pub unlocks: Cell<usize>,
 }
@@ -47,9 +51,13 @@ impl Worker for Disk {
             mirror.fail(batch.mirror, batch.first, &why);
             return;
         }
+        if self.control.silent.get() {
+            return;
+        }
         for change in &batch.changes {
             mirror::apply(&*self.disk, change).unwrap();
         }
+        self.control.log.borrow_mut().extend(batch.changes.iter().cloned());
         mirror.confirm(batch.mirror, batch.last());
     }
 
