@@ -292,6 +292,8 @@ impl Session {
         // Another project: a writer of its own (the lines of the one before are written as it goes).
         if path != self.path {
             self.writer.replace(Writer::cli());
+        } else {
+            self.writer.log_restarted();
         }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
@@ -501,9 +503,10 @@ impl Session {
         if let Some((_, true)) = self.working {
             base.clients.0.retain(|c| c.number != prj.client);
         }
-        // The line names the command of the last step.
-        self.writer.set_origin(self.origin);
-        self.writer.command = self.history.as_ref().and_then(|h| h.log().entries().last()).map(|e| e.txn.command.clone()).unwrap_or_default();
+        // The line names the last step that changed library items.
+        if let Some(history) = &self.history {
+            self.writer.follow(history.log(), self.origin);
+        }
         self.writer.client = prj.client;
         let writer = &mut self.writer;
         let done = ProjectFolderStore::open(&path).and_then(|mut store| {

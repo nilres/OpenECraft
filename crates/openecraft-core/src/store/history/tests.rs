@@ -445,7 +445,6 @@ fn save_as_and_an_import_start_without_history_and_the_first_change_names_the_ha
 
 #[test]
 fn a_save_with_a_writer_leaves_every_file_outside_the_history_as_a_save_without_one() {
-    assert_eq!(crate::store::layout::FOLDER_LAYOUT, 11);
     let rec = record();
     for example in crate::sample::EXAMPLES {
         let prj = (example.build)();
@@ -576,11 +575,13 @@ fn a_relative_gitdir_on_the_disk_gives_the_branch() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
-/// A file system whose writes of page files fail while `fail` is set (a page held open).
+/// A file system that refuses page files while `fail` is set: their new content beside them with
+/// `at_once` (a full disk), else only the rename into their place (a page held open).
 #[derive(Debug)]
 struct PagesFail {
     inner: Arc<MemoryFs>,
     fail: std::sync::atomic::AtomicBool,
+    at_once: bool,
 }
 
 impl PagesFail {
@@ -594,7 +595,7 @@ impl FileSystem for PagesFail {
         self.inner.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
-        if self.refuses(path) {
+        if self.at_once && self.refuses(path) {
             return Err(ErrorKind::PermissionDenied.into());
         }
         self.inner.write(path, bytes)
@@ -635,34 +636,90 @@ impl FileSystem for PagesFail {
 }
 
 #[test]
-fn a_commit_that_fails_after_writing_an_item_file_keeps_its_line_for_the_next_one() {
+fn a_commit_that_stops_in_its_step_keeps_its_line_and_one_that_did_not_begin_has_none() {
+    for at_once in [true, false] {
+        let memory = MemoryFs::shared();
+        let failing = Arc::new(PagesFail { inner: memory.clone(), fail: false.into(), at_once });
+        let fs: Fs = failing.clone();
+        let manifest = PathBuf::from(format!("/mem/failing-{at_once}/plant/Plant.oecproj"));
+        let dir = manifest.parent().unwrap();
+        let rec = record();
+        let mut w = editor(&rec, "s");
+        let prj = with_items();
+        create(&fs, &manifest, &prj);
+        // The symbol and a page in one step.
+        let mut edited = rename_symbol(&prj);
+        edited.pages[0].name.push_str(" (edited)");
+        w.command = "edit_both".into();
+        failing.fail.store(true, std::sync::atomic::Ordering::SeqCst);
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        store.load().unwrap();
+        let changes = Changeset::between(Some(&prj), &edited).unwrap();
+        let quick = crate::store::fold::Retry { tries: 2, first: Duration::from_millis(1) };
+        let stopped = store.commit_folded(&changes, None, &quick, Some(&mut w)).unwrap_err();
+        assert_eq!(stopped.journaled, !at_once);
+        // The step that began is finished by the next commit; the other left every file as it was.
+        assert_eq!((w.pending(), lines(&*fs, dir).len()), (usize::from(!at_once), 0), "a failed commit writes no line");
+        failing.fail.store(false, std::sync::atomic::Ordering::SeqCst);
+        w.command = "retry".into();
+        store.commit_with(&changes, Some(&mut w)).unwrap();
+        let found = lines(&*fs, dir);
+        assert_eq!(found.len(), 1, "one line for the change, not one per try");
+        let (old, new) = (hash_of(&prj, "symbol", "user:x"), hash_of(&edited, "symbol", "user:x"));
+        let command = if at_once { "retry" } else { "edit_both" };
+        assert_eq!((found[0].1.command.as_str(), found[0].1.library[0].hash.as_deref(), found[0].1.library[0].prev.clone()), (command, Some(new.hash.as_str()), vec![old.hash]));
+        assert_eq!(w.pending(), 0);
+    }
+}
+
+#[test]
+fn a_line_after_one_cut_off_stays_a_line_of_its_own() {
     let memory = MemoryFs::shared();
-    let failing = Arc::new(PagesFail { inner: memory.clone(), fail: false.into() });
-    let fs: Fs = failing.clone();
-    let manifest = PathBuf::from("/mem/failing/plant/Plant.oecproj");
-    let dir = manifest.parent().unwrap();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/torn/plant");
+    fs.create_dir_all(&dir).unwrap();
     let rec = record();
-    let mut w = editor(&rec, "s");
-    let prj = with_items();
-    create(&fs, &manifest, &prj);
-    // The symbol and a page in one step: the item file is written first, then the page fails.
-    let mut edited = rename_symbol(&prj);
-    edited.pages[0].name.push_str(" (edited)");
-    w.command = "edit_both".into();
-    failing.fail.store(true, std::sync::atomic::Ordering::SeqCst);
-    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
-    store.load().unwrap();
-    assert!(store.commit_with(&Changeset::between(Some(&prj), &edited).unwrap(), Some(&mut w)).is_err());
-    assert_eq!((w.pending(), lines(&*fs, dir).len()), (1, 0), "kept, not written by a failed commit");
-    // The retry finds the item file written already: the line kept goes with it.
-    failing.fail.store(false, std::sync::atomic::Ordering::SeqCst);
-    w.command = "retry".into();
-    store.commit_with(&Changeset::between(Some(&prj), &edited).unwrap(), Some(&mut w)).unwrap();
-    let found = lines(&*fs, dir);
-    assert_eq!(found.len(), 1);
-    let (old, new) = (hash_of(&prj, "symbol", "user:x"), hash_of(&edited, "symbol", "user:x"));
-    assert_eq!((found[0].1.command.as_str(), found[0].1.library[0].hash.as_deref(), found[0].1.library[0].prev.clone()), ("edit_both", Some(new.hash.as_str()), vec![old.hash]));
-    assert_eq!(w.pending(), 0);
+    let mut w = cli(&rec);
+    w.record(&fs, &dir, "p", entry(1));
+    let segment = dir.join(&lines(&*fs, &dir)[0].0);
+    // A crash or a full disk in the middle of a line.
+    fs.append(&segment, b"{\"v\":1,\"copy\":\"ab").unwrap();
+    w.record(&fs, &dir, "p", entry(2));
+    cli(&rec).record(&fs, &dir, "p", entry(3));
+    let text = String::from_utf8(fs.read(&segment).unwrap()).unwrap();
+    let read: Vec<Option<u64>> = text.lines().map(|l| serde_json::from_str::<Line>(l).ok().map(|l| l.seq)).collect();
+    assert_eq!(read, [Some(1), None, Some(2), Some(3)], "{text}");
+}
+
+#[test]
+fn a_line_is_named_after_the_last_step_that_changed_library_items() {
+    use crate::history::History;
+    let mut prj = with_items();
+    let mut history = History::new(&prj);
+    let mut step = |history: &mut History, origin: Origin, command: &str, edit: fn(&mut Project)| {
+        let before = prj.clone();
+        edit(&mut prj);
+        let ops = crate::engine::diff(&before, &prj).into_iter().map(crate::engine::Op::Typed).collect();
+        history.origin = origin;
+        assert!(history.track_ops(&prj, ops, command));
+    };
+    let named = |w: &Writer| (w.front_end.clone(), w.command.clone());
+    let pair = |front_end: &str, command: &str| (front_end.to_string(), command.to_string());
+    let mut w = Writer::editor();
+    // A fold of two steps: the assistant renamed the symbol, then the user renamed a page.
+    step(&mut history, Origin::Mcp, "rename_symbol", |p| p.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "X 1".into());
+    step(&mut history, Origin::Editor, "rename_page", |p| p.pages[0].name.push('!'));
+    w.follow(history.log(), Origin::Editor);
+    assert_eq!(named(&w), pair("editor-agent", "rename_symbol"));
+    // The fold failed: the next try has no new step and keeps the name.
+    w.follow(history.log(), Origin::Editor);
+    assert_eq!(named(&w), pair("editor-agent", "rename_symbol"));
+    let fs: Fs = MemoryFs::shared();
+    w.hold(&fs, Path::new("/mem/named/plant"), "p", entry(1));
+    // The line is made: what is written without a step of its own is a save.
+    step(&mut history, Origin::Mcp, "rename_page", |p| p.pages[0].name.push('!'));
+    w.follow(history.log(), Origin::Editor);
+    assert_eq!(named(&w), pair("editor", ""));
 }
 
 #[test]

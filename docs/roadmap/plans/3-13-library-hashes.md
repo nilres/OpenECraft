@@ -338,10 +338,14 @@ over and lines given up are told by the front ends with their other notes (the e
 answer). The branch is read at every write: a program open across a `git switch` writes to the segment of the new
 branch (the editor to a new session name); a reftable repository, whose `HEAD` file names no branch, writes to `cli`.
 A save that fails after writing item files keeps their line pending for the next save; while lines are pending the
-lock is tried once without waiting. The sequence number is raised from the last lines of the working copy's segments
-of the newest day only. A save that records edits of two origins writes one
-line named after the last step's origin: the editor and the command line write per operation, so a save holds one
-step. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
+lock is tried once without waiting. A commit takes its files into place as one step (3.26 PR 2) and the line follows the
+step: one that did not begin gives no line, one that stopped keeps its line pending for the commit that finishes it. A
+crash between the step and its line, or before a stopped step is finished by the next open, leaves a gap ("changed
+outside the history"). A line after one cut off by a crash starts on a line of its own. The sequence number is raised from the last lines of the working copy's segments
+of the newest day only. A fold of the editor
+holds the steps of up to 10 s (3.26 PR 2) and writes one line, with the hashes before and after the fold, named after
+the last of its steps that changed library items (`undo` and `redo` as in the journal); a line per step comes with
+3.26 PR 4. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
 behind the segments) and as a record lost (a new working copy, whose numbers never meet the old ones).
 
 **PR 3 (M). Revisions shown.** `store::history::library` (section 4) with the order, gaps and skipped lines; the

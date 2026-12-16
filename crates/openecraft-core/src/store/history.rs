@@ -22,14 +22,15 @@
 //! [`Writer::wait`] is waited for no longer: the line stays in memory and goes with the next
 //! save, which tries the lock once without waiting while lines are pending, or when the writer
 //! is closed. A save that fails after writing item files keeps their line pending the same
-//! way. A lock file older than [`STALE`] was left by a killed program: it is taken over and
-//! reported once ([`Writer::take_notes`], shown by the front ends with their other notes), as
-//! are the lines given up when the writer closes. A line that cannot be written never fails the
-//! save.
+//! way; a commit, whose files take their places as one step (`store::fold`), does so only when
+//! its step began and the next one finishes it. A lock file older than [`STALE`] was left by a
+//! killed program: it is taken over and reported once ([`Writer::take_notes`], shown by the
+//! front ends with their other notes), as are the lines given up when the writer closes. A line
+//! that cannot be written never fails the save.
 //! shortcut: a writer of its own until the operation journal writes the history (plan 3.26 PR 4 takes the entries over)
 
 use crate::engine::journal::utc_time;
-use crate::engine::Origin;
+use crate::engine::{Kind, Log, Origin};
 use crate::fsys::{self, FileSystem, Fs, Lock};
 use crate::storage::library::{self, Item};
 use crate::working_copy::{self, Computer, CopyRecord};
@@ -232,6 +233,10 @@ pub struct Writer {
     pub command: String,
     /// The client number of the working copy, the folder of its segments.
     pub client: u16,
+    /// The last entry of the log [`Writer::follow`] looked at.
+    followed: u64,
+    /// The front end and the command are those of a step no line was made for yet.
+    named: bool,
     name: Name,
     record: Record,
     /// How long a lock held by another writer is waited for ([`WAIT`]).
@@ -256,6 +261,8 @@ impl Writer {
             author: login_name(),
             command: String::new(),
             client: 0,
+            followed: 0,
+            named: false,
             name,
             record: Record::Installed(Arc::default()),
             wait: WAIT,
@@ -292,6 +299,35 @@ impl Writer {
             (Origin::Editor, _) => "editor".into(),
             (_, origin) => origin_name(origin).into(),
         };
+    }
+
+    /// Names the next line after the steps of `log` since the last call: the front end and the
+    /// command of the last one that changed library items (`undo`, `redo` as in the journal),
+    /// since a fold holds several steps. Without one (a folder of an older layout, a restored
+    /// project) the line is a `save` of `origin`.
+    pub fn follow(&mut self, log: &Log, origin: Origin) {
+        let last = log.entries().last().map_or(0, |e| e.seq);
+        // A log with a lower number started anew.
+        let followed = std::mem::replace(&mut self.followed, last);
+        let followed = if last < followed { 0 } else { followed };
+        let step = log.entries().iter().rev().take_while(|e| e.seq > followed).find(|e| e.txn.changes_library());
+        if let Some(step) = step {
+            self.set_origin(step.txn.origin);
+            self.command = match step.kind {
+                Kind::Do => step.txn.command.clone(),
+                Kind::Undo => "undo".into(),
+                Kind::Redo => "redo".into(),
+            };
+            self.named = true;
+        } else if !self.named {
+            self.set_origin(origin);
+            self.command.clear();
+        }
+    }
+
+    /// The log starts anew (the project was replaced under the same writer).
+    pub fn log_restarted(&mut self) {
+        self.followed = 0;
     }
 
     /// The lines not written yet.
@@ -349,6 +385,7 @@ impl Writer {
             let command = if self.command.is_empty() { "save".to_string() } else { self.command.clone() };
             let line = Line { v: VERSION, copy: String::new(), seq: 0, client: self.client.to_string(), session: String::new(), time: utc_time((self.now_ms)()), front_end: self.front_end.clone(), author: self.author.clone(), command, library: entries };
             self.pending.push(line);
+            self.named = false;
         }
     }
 
@@ -401,7 +438,10 @@ impl Writer {
             let Ok(json) = serde_json::to_string(&*line) else { break };
             let folder = dir.join(DIR).join(&line.client);
             let segment = folder.join(format!("{}-{}.jsonl", line.time.get(..10).unwrap_or_default(), line.session));
-            if fs.create_dir_all(&folder).and_then(|()| fs.append(&segment, format!("{json}\n").as_bytes())).is_err() {
+            // After a line a crash or a full disk cut off: not glued to it, or both are lost.
+            let torn = fs.read(&segment).is_ok_and(|bytes| bytes.last().is_some_and(|b| *b != b'\n'));
+            let text = format!("{}{json}\n", if torn { "\n" } else { "" });
+            if fs.create_dir_all(&folder).and_then(|()| fs.append(&segment, text.as_bytes())).is_err() {
                 // Not written: the next try draws number, copy and segment again, since another
                 // writer of the copy may take this number meanwhile.
                 (line.seq, line.copy, line.session) = (0, String::new(), String::new());

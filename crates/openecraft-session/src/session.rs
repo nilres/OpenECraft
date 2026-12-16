@@ -586,6 +586,7 @@ impl Session {
     /// plugins are told of what changes from here.
     pub fn restart_history(&mut self, command: &str) {
         self.history.replace(&self.prj, command);
+        self.writer.log_restarted();
         self.told = Told::at(&self.history);
     }
 
@@ -932,11 +933,8 @@ impl Session {
         let (checked, committed) = (self.stored_checked, self.history.committed());
         let touched = self.folded_rev.map(|rev| self.history.changes_since(rev));
         // The folder as read may name other rows than the project has (an older format, rows that loading joined): the first write puts them right.
-        // The line names the front end and the command of the last step (an undo: `undo`).
-        if let Some(last) = self.history.log().entries().last() {
-            self.writer.set_origin(last.txn.origin);
-            self.writer.command = last.txn.command.clone();
-        }
+        // The revision line names the last step of the fold that changed library items.
+        self.writer.follow(self.history.log(), openecraft_core::engine::Origin::Editor);
         self.writer.client = self.prj.client;
         let writer = &mut self.writer;
         let write = |mut store: ProjectFolderStore| {
