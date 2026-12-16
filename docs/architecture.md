@@ -22,7 +22,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                            └─► project-server, view, session, ... (no acadrust, no fonts)
                            │                 ▲
 openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
-openecraft-core ─► openecraft-view (read-only project views) ─► editor, project-server
+openecraft-core ─► openecraft-view (read-only project views, view definitions) ─► openecraft-api, editor, project-server
 openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP packages)
 openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, colours) ─┐
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
@@ -71,7 +71,10 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
   project server's web page both show: the pages grouped by structure, the devices
   grouped by structure with their places, the icons of the page kinds and the
   serializable `ProjectView` the web page reads. The editor's navigator draws them with
-  egui; nothing in it depends on a window.
+  egui; nothing in it depends on a window. It also evaluates view definitions
+  (`forms::ViewDef`: built-in, of plugins, of the project) to rows and trees and holds the
+  built-in ones (`shipped`); `openecraft-api` registers these and runs views for the
+  command line and the MCP server.
 - `openecraft-web` holds what the web pages of the two servers share: `common.js`
   (texts, requests, language, sign-in, the rights of the session), `access.js` (the
   administration of roles, grants, directories and the grants on one scope),

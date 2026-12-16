@@ -50,7 +50,7 @@ Targets at 5,000 pages:
 3. **The evaluator goes into `openecraft-view`.** The grouping functions are there, and the editor, the website and the project server already depend on it. `openecraft-analysis` may not depend on it (`openecraft/src/conventions/tests.rs:577-581`), so an evaluator there would copy them. `openecraft-api` gains the dependency.
 4. **A level is a built-in key or a format.** `structure` nests to any depth, lists a device under its further designations and follows the structure management. `type` follows `type_designation`. Anything else is `{"format": "…"}`. Built-in keys never run the interpreter. Later keys: `page_tree`, `section`, `panel_layout`.
 5. **Two stages.** `rows` runs the formats once per object. `tree` filters by inputs and work area and groups, running none. Typing in the filter box evaluates nothing.
-6. **Inputs and the work area are arguments,** not stored values. A definition names its inputs and the formats each looks in.
+6. **Inputs and the work area are arguments,** not stored values. A definition names its inputs and the formats each looks in. `run_view` takes both, and the group to show as `group`: the front ends treat a parameter named `path` as a file.
 7. **A row carries its `Object`,** never `Object::Derived`, which is valid only within one run (PROPS:1078-1080). A root is added only with a stable key. Devices stay keyed by tag, as today.
 8. **Actions stay in code,** bound to the kind of object: menus, drag, marks, locks. A project's own device view gets the device menu.
 9. **No query per device.** A memo's dependencies are cloned and checked one by one (`crates/openecraft-query/src/db.rs:291-323`). The query engine stays at page level; the view takes the changed tags.
