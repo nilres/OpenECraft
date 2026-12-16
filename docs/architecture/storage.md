@@ -113,8 +113,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`) and the report definitions
-  (`report_definition`)
+  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the report definitions
+  (`report_definition`) and the view definitions (`view_definition`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -185,6 +185,13 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   for the report forms, so the known limit of the kinds of `data/forms.json` applies (a removal on a branch of an
   earlier layout while the other branch moved the item into a file brings it back). Older builds refuse a folder of
   layout 12 by its layout and an archive of it by the archive version 7 (versions 1 to 6 are still read).
+- Fifth slice (folder layout 13): the view definitions of the project (`forms.view_defs`, its navigators, trees and
+  lists, roadmap 2.41) are a kind of their own, `view_definition`, keyed by their name, as one file each in
+  `library/general/view_definition/<stem>.json` with the order in `library/general/view_definition.order.json`. No
+  earlier version knew them, so a folder of layout 12 has nothing to move: the first save or commit only raises its
+  layout, and the mark of the index stays `"library": 2`. Like the report definitions they are not traced in the
+  index. Older builds refuse a folder of layout 13 by its layout and an archive of it by the archive version 8
+  (versions 1 to 7 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -195,8 +202,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
   changed it conflicts on it.
-- Not library items: views (navigator, tree, list filter, property
-  overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
+- Not library items: stored scripts, which the model has no kind for yet (their files come with the feature that makes
   them); the project template (`Project::template`), which is what makes this project a template (its name,
   parameters and formulas), one per project and part of no library a project could share.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
