@@ -47,7 +47,7 @@ use crate::model::structure_refs::{self, Rows};
 use crate::model::{Page, Project};
 use crate::objectid;
 use graphics::Graphics;
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::Shared;
 use serde::ser::{Impossible, SerializeMap, SerializeStruct};
 use serde::{Deserialize, Serialize, Serializer};
@@ -1558,8 +1558,12 @@ fn join_group(files: &Files, folder: &str) -> Result<Option<Raw>, String> {
 
 /// The drawing of the graphics file `content` of a page on disk (plan 3.27, section 6), its
 /// embedded files taken from `embedded` (`files/<name>`); an error names what is missing or
-/// cannot be read.
+/// cannot be read, or a field that is none of the graphics: the open of the project keeps it
+/// with the page (`graphics::unknown_fields`), here it would be lost.
 pub(crate) fn read_drawing(content: &[u8], embedded: &Files) -> Result<crate::model::page_graphics::Drawing, String> {
+    if graphics::unknown_fields(content) {
+        return Err(tr("It holds data of a newer version of OpenECraft: open the project again").to_string());
+    }
     let encoded: BTreeMap<String, Shared<String>> = embedded.iter().map(|(path, bytes)| (path.clone(), base64_encode(bytes).into())).collect();
     let missing = Rc::new(RefCell::new(None::<String>));
     let noted = missing.clone();

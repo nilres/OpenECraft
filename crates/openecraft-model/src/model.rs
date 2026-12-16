@@ -3635,10 +3635,16 @@ impl Project {
     /// Content of a project file: the store form, the pages name their structure identifiers by row
     /// ([`structure_refs`]).
     pub fn to_json(&self) -> String {
+        self.checked_json().unwrap_or_default()
+    }
+
+    /// [`Project::to_json`] for whoever writes it to a file, a server or a vault: an error naming
+    /// the page whose drawing cannot be read (`Page::graphics_checked`), never an empty text.
+    pub fn checked_json(&self) -> Result<String, String> {
         let prj = self.complete();
-        let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj).unwrap_or_default());
+        let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj)).map_err(|e| e.to_string())?;
         let (stored, written) = (format!("\"format\": {},", prj.format), format!("\"format\": {},", prj.file_format()));
-        if stored == written { text } else { text.replacen(&stored, &written, 1) }
+        Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
     /// File format the project is written in: [`NEWEST_FORMAT`] while a page (parked pages of

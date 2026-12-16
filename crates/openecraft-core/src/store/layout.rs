@@ -612,11 +612,19 @@ impl ProjectFolder {
         self.manifest.layout >= FOLDER_LAYOUT
     }
 
+    /// Finishes a step that stopped after its journal was written ([`fold::recover`]): returns how
+    /// many files another program changed meanwhile and kept.
+    fn finish_step(&self, retry: &fold::Retry) -> Result<usize, String> {
+        let kept = fold::recover(&*self.fs, self.dir(), retry)?.map_or(0, |kept| kept.len());
+        self.graphics().set_stopped(false);
+        Ok(kept)
+    }
+
     /// The project from the open cache, or from the files; `write`: a miss writes the cache.
     fn read_cached(&self, write: bool) -> Result<((Loaded, Seen), Opened), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         // A fold a crash stopped is finished before the files are read.
-        fold::recover(fs, dir, &fold::Retry::default())?;
+        self.finish_step(&fold::Retry::default())?;
         let Some(ctx) = self.cache.context() else { return Ok((self.read_listed(None, None, write)?.0, Opened::Files)) };
         // A folder of an older layout has no cache: its open writes nothing, the first save
         // makes it of this layout.
@@ -1065,7 +1073,7 @@ impl ProjectFolder {
     fn save_touching(&self, prj: &Project, touched: &mut Touched) -> Result<Saved, String> {
         // A step a crash or a refused rename stopped is finished first: later it would take its
         // files over those of this save.
-        let theirs = fold::recover(&*self.fs, self.dir(), &fold::Retry::default())?.map_or(0, |kept| kept.len());
+        let theirs = self.finish_step(&fold::Retry::default())?;
         storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let mut prj = prj.clone();
         prj.sync_device_ids();
@@ -1233,7 +1241,7 @@ impl ProjectFolder {
     fn commit_touching(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry, touched: &mut Touched) -> Result<Saved, fold::Stopped> {
         let (dir, fs) = (self.dir(), &*self.fs);
         // A step a crash stopped is finished first; files another program changed since stay.
-        let theirs = fold::recover(fs, dir, retry)?.map_or(0, |kept| kept.len());
+        let theirs = self.finish_step(retry)?;
         storage::refuse_newer_index(self.fs.read(&dir.join(INDEX_FILE)).ok().as_deref())?;
         let _ = self.backup_at(now());
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
@@ -1341,6 +1349,7 @@ impl ProjectFolder {
             // files: they are known as the step leaves them, not as another program's.
             if stopped.journaled {
                 remember(self.key(), seen);
+                drawing.set_stopped(true);
             }
             return Err(stopped);
         }
@@ -1498,7 +1507,7 @@ impl ProjectFolder {
 
     /// Writes the project as a project file (`.oec`), the exchange and git format.
     pub fn export(&self, file: &Path) -> Result<(), String> {
-        let json = self.peek()?.project.to_json();
+        let json = self.peek()?.project.checked_json()?;
         self.fs.write(file, json.as_bytes()).map_err(|e| tr_fmt!("Cannot write {}: {}", file.display(), io_error(&e)))
     }
 }

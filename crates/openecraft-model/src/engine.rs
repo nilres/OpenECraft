@@ -86,6 +86,11 @@ impl Engine {
         self.prj.unload_graphics(of, keep)
     }
 
+    /// [`Project::retry_graphics`] of the committed project.
+    pub fn retry_graphics(&mut self, page: u64) -> bool {
+        self.prj.retry_graphics(page)
+    }
+
     pub fn log(&self) -> &Log {
         &self.log
     }

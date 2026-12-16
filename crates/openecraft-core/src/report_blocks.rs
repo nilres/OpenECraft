@@ -883,7 +883,7 @@ pub fn output_to_file(src: &Project, an: &Analysis, pages: &[usize], target: &st
     // Not `Project::from_json`: that registers the symbols of the other project.
     let mut prj = Project::read_json(target)?;
     let n = output_to_project(src, an, pages, &mut prj)?;
-    Ok((prj.to_json(), n))
+    Ok((prj.checked_json()?, n))
 }
 
 /// A structure level of the report blocks: a function (`=`) and a location (`+`)

@@ -5,6 +5,7 @@ use openecraft_core::arrange::Align;
 use openecraft_core::lighting::SceneKind;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
+use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
 pub(crate) use openecraft_panes::app::commands_ui::*;
@@ -413,7 +414,11 @@ impl App {
             Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
-            Cmd::CheckInVault => self.check_in_project(),
+            Cmd::CheckInVault => {
+                if let Err(e) = self.check_in_project() {
+                    self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            }
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
             Cmd::InsertRefDrawing => self.io.open(ctx, Purpose::RefDrawing(crate::io::RefTarget::New(openecraft_core::ref_drawing::Owner::Page(self.session.page)))),
             Cmd::ReloadRefDrawings => self.reload_ref_drawings(ctx, None),
@@ -431,8 +436,9 @@ impl App {
             Cmd::PrintAll | Cmd::PrintPage => {
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
-                let html = openecraft_core::svg::print_document_pages(&self.session.prj, &self.session.analysis, &sel, Default::default());
-                if let Err(e) = openecraft_ui::io::print_html(&html) {
+                let (prj, an) = (&self.session.prj, &self.session.analysis);
+                let html = drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
+                if let Err(e) = html.and_then(|html| openecraft_ui::io::print_html(&html)) {
                     self.notify_error(ctx, tr_fmt!("Printing failed: {}", e));
                 }
             }

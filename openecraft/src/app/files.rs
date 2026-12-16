@@ -53,7 +53,9 @@ impl App {
         }
         // A project opened from the vault (and not saved locally since) goes back to it.
         if main && self.vault.origin.is_some() && self.vault.signed_in && self.session.file_name.is_none() && !save_as {
-            self.check_in_project();
+            if let Err(e) = self.check_in_project() {
+                self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+            }
             return;
         }
         // Opened in the browser with a file or folder to write back to.
@@ -69,7 +71,7 @@ impl App {
                 Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
                 None => Ok(None),
             },
-            _ => self.io.save_as(&self.save_name(ext), filter, &self.session.prj.to_json()).map(|path| path.map(|p| (p, 0))),
+            _ => self.session.prj.checked_json().and_then(|json| self.io.save_as(&self.save_name(ext), filter, &json)).map(|path| path.map(|p| (p, 0))),
         };
         self.saved(ctx, result);
     }
@@ -361,7 +363,7 @@ impl App {
                 let original = file.as_deref().map(|f| openecraft_core::project_copy::Original { path: std::path::Path::new(f), archive: None });
                 openecraft_core::project_copy::write_at(&copy, original.as_ref(), c.scope, std::path::Path::new(&path), &opts, &reports).map(|p| Some(p.display().to_string()))
             }
-            None => self.io.save_as(&c.file_name(io::PROJECT_EXT), (tr("OpenECraft project"), io::PROJECT_EXT), &copy.to_json()),
+            None => copy.checked_json().and_then(|json| self.io.save_as(&c.file_name(io::PROJECT_EXT), (tr("OpenECraft project"), io::PROJECT_EXT), &json)),
         };
         match result {
             Ok(Some(path)) => self.notify_ok(ctx, tr_fmt!("Copied the project to {}", io::short_name(&path))),
@@ -655,7 +657,11 @@ impl App {
     /// public one where the editor is no web page (`openecraft_core::share`).
     pub(super) fn copy_share_link(&mut self, ctx: &egui::Context) {
         let editor = openecraft_ui::io::page_address().unwrap_or_else(|| openecraft_core::share::PUBLIC_EDITOR.to_string());
-        let link = openecraft_core::share::link(&editor, &self.session.prj);
+        let prj = &self.session.prj;
+        let link = match openecraft_core::model::page_graphics::drawings_read(|| openecraft_core::share::link(&editor, prj)) {
+            Ok(link) => link,
+            Err(e) => return self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
+        };
         let n = link.len();
         ctx.copy_text(link);
         if n > openecraft_core::share::LONG {

@@ -738,7 +738,7 @@ impl App {
             KeptAction::TakeOver => {}
             KeptAction::Export => {
                 let name = format!("{} r{}.{}", k.name, k.revision, crate::io::PROJECT_EXT);
-                match self.io.save_as(&name, (tr("OpenECraft project"), crate::io::PROJECT_EXT), &k.project.to_json()) {
+                match k.project.checked_json().and_then(|json| self.io.save_as(&name, (tr("OpenECraft project"), crate::io::PROJECT_EXT), &json)) {
                     Ok(Some(path)) => self.notify_ok(&ctx, tr_fmt!("Saved {}", crate::io::short_name(&path))),
                     Ok(None) => {}
                     Err(e) => self.notify_error(&ctx, e),

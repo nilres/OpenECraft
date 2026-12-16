@@ -812,3 +812,21 @@ fn a_scoped_run_asks_a_per_page_check_of_a_plugin_about_its_pages_only() {
     assert_eq!(got.len(), 2);
     assert!(got.contains(&("per_page".into(), "p1".into())) && got.contains(&("older".into(), "p1".into())), "{got:?}");
 }
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+#[test]
+fn a_plugin_is_not_sent_a_project_with_a_drawing_that_cannot_be_read() {
+    let mut prj = demo_project();
+    assert!(project_value(&prj).unwrap().is_object());
+    let summary = prj.pages[0].graphics().summary();
+    prj.pages[0].put_on_disk(Arc::new(Damaged), "h".into(), summary);
+    assert!(project_value(&prj).is_err_and(|e| e.contains("damaged")), "it would get null");
+}

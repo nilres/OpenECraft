@@ -393,9 +393,10 @@ fn ask(transport: &Transport, mut request: Value) -> Result<Value, String> {
 }
 
 /// The project as plugins get it: the structures in the text form (the defined identifiers,
-/// `entries`), without the hidden ids, which stay with the host.
-fn project_value(prj: &Project) -> Value {
-    let mut v = serde_json::to_value(prj).unwrap_or_default();
+/// `entries`), without the hidden ids, which stay with the host. An error for a project with a
+/// drawing that cannot be read: the plugin would work on one without it.
+fn project_value(prj: &Project) -> Result<Value, String> {
+    let mut v = serde_json::to_value(prj).map_err(|e| e.to_string())?;
     if let Some(map) = v.as_object_mut() {
         if prj.structures.is_default() {
             map.remove("structures");
@@ -403,7 +404,7 @@ fn project_value(prj: &Project) -> Value {
             map.insert("structures".into(), serde_json::to_value(prj.structures.template()).unwrap_or_default());
         }
     }
-    v
+    Ok(v)
 }
 
 /// The project a command answered with: the hidden ids of the structure identifiers come
@@ -461,7 +462,7 @@ impl Plugin for External {
         for c in desc.commands {
             let (t, name) = (self.transport.clone(), c.name.clone());
             reg.command_ctx(c.name.clone(), text(c.help, &c.name), c.params, move |ctx, args| {
-                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(ctx.project()) }))?;
+                let mut answer = ask(&t, json!({ "method": "command", "name": name, "params": args.0, "project": project_value(ctx.project())? }))?;
                 if let Some(changed) = answer.get_mut("project").map(Value::take) {
                     // The project the plugin answers is the typed ops of what differs (set whole where old files repeat ids).
                     crate::host::edit_copy(ctx, |p| {
@@ -478,12 +479,12 @@ impl Plugin for External {
         }
         for c in desc.checks {
             let (t, name) = (self.transport.clone(), c.name.clone());
-            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj) }))?, prj.pages.len()))
+            reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj)? }))?, prj.pages.len()))
                 .scope(c.scope);
             if c.pages {
                 let (t, name) = (self.transport.clone(), c.name.clone());
                 reg.check_pages(move |prj, _, pages| {
-                    let found = check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj), "pages": pages }))?, prj.pages.len())?;
+                    let found = check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj)?, "pages": pages }))?, prj.pages.len())?;
                     // Only what lies on the pages asked about.
                     Ok(found.into_iter().filter(|i| i.target.is_some_and(|t| pages.contains(&t.0))).collect())
                 });
@@ -493,27 +494,27 @@ impl Plugin for External {
                 let (t, name, declared) = (self.transport.clone(), c.name.clone(), areas.clone());
                 reg.check_reads(&areas, move |rd| {
                     let view = rd.view(&declared);
-                    check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(&view) }))?, view.pages.len())
+                    check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(&view)? }))?, view.pages.len())
                 });
             }
         }
         for r in desc.reports {
             let (t, name) = (self.transport.clone(), r.name.clone());
-            reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj) }))?, prj.pages.len()))
+            reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj)? }))?, prj.pages.len()))
                 .keywords(r.keywords);
             // Declared reads: the plugin gets the project with only those areas, and the table is kept while they stay.
             if let Some(areas) = project_areas(&r.reads) {
                 let (t, name, declared) = (self.transport.clone(), r.name.clone(), areas.clone());
                 reg.reads(&areas, None, move |rd| {
                     let view = rd.view(&declared);
-                    report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(&view) }))?, view.pages.len())
+                    report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(&view)? }))?, view.pages.len())
                 });
             }
         }
         for e in desc.exporters {
             let (t, name) = (self.transport.clone(), e.name.clone());
             reg.exporter_with(e.name.clone(), text(e.title, &e.name), e.extension, false, e.params, move |prj, _, args| {
-                let answer = ask(&t, json!({ "method": "export", "name": name, "params": args.0, "project": project_value(prj) }))?;
+                let answer = ask(&t, json!({ "method": "export", "name": name, "params": args.0, "project": project_value(prj)? }))?;
                 let content = answer.get("content").and_then(Value::as_str).map(|s| Export::Text(s.to_string())).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "content"))?;
                 let changed = match answer.get("changed") {
                     None | Some(Value::Null) => Vec::new(),
@@ -584,7 +585,7 @@ impl Plugin for External {
         for p in desc.panes {
             let (t, name) = (self.transport.clone(), p.name.clone());
             reg.pane(p.name.clone(), text(p.title, &p.name), Text::Owned(p.help), move |prj| {
-                report_table(ask(&t, json!({ "method": "pane", "name": name, "project": project_value(prj) }))?, prj.pages.len())
+                report_table(ask(&t, json!({ "method": "pane", "name": name, "project": project_value(prj)? }))?, prj.pages.len())
             });
         }
         for b in desc.ribbon {
@@ -594,7 +595,7 @@ impl Plugin for External {
         for p in desc.prompts {
             let (t, name) = (self.transport.clone(), p.name.clone());
             reg.prompt(p.name.clone(), text(p.title, &p.name), text(p.help, &p.name), p.params, move |prj, args| {
-                let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj) }))?;
+                let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj)? }))?;
                 answer.get("text").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "text"))
             });
         }

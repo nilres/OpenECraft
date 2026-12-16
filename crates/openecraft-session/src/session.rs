@@ -37,6 +37,12 @@ pub struct Prj {
     generation: u64,
 }
 
+/// So many graphics files read let go the drawings of the pages not shown last, not sooner
+/// than [`DRAWINGS_PAUSE_MS`] after the last time: what reads every page again and again does not
+/// read the files each time.
+const DRAWINGS_READ: usize = 100;
+const DRAWINGS_PAUSE_MS: u64 = 60_000;
+
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
@@ -88,6 +94,16 @@ impl Prj {
     /// (`Project::unload_graphics`): no change of the project, which stays equal.
     pub fn unload_graphics(&mut self, of: &Arc<dyn GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
         self.project.unload_graphics(of, keep)
+    }
+
+    /// Tries the graphics file of a page that could not be read again (`Page::retry_graphics`): no
+    /// change of the project, but a copy a view keeps holds the error.
+    fn retry_graphics(&mut self, page: u64) -> bool {
+        let retried = self.project.retry_graphics(page);
+        if retried {
+            self.changed();
+        }
+        retried
     }
 
     /// Adds `op`, applied to the project already, to the open ones; setting a property or a field or replacing an
@@ -219,6 +235,8 @@ pub struct Session {
     /// are noted once ([`Session::take_notes`]).
     drawings: Option<Arc<layout::FolderGraphics>>,
     drawings_changed: Vec<String>,
+    /// The graphics files read and the time (`clock`) when drawings were last let go.
+    drawings_dropped: (usize, u64),
     /// The files of the folder were compared with `stored` since it was attached: they are of this
     /// layout and format and name the rows it has (`ProjectStore::pages_stale`; otherwise the first
     /// write writes every file); until then the first write checks.
@@ -497,6 +515,7 @@ impl Session {
             stored: None,
             drawings: None,
             drawings_changed: Vec::new(),
+            drawings_dropped: (0, 0),
             stored_at: None,
             folded_rev: None,
             journal: None,
@@ -1363,15 +1382,28 @@ impl Session {
 
     /// Keeps the drawings of the pages shown last loaded and drops those of the others that
     /// are on disk and unchanged (plan 3.27, section 6: the 32 most recent), in the project, its
-    /// history and the copy of the folder (`stored`, which shares the pages' cells).
+    /// history and the copy of the folder (`stored`, which shares the pages' cells). A page shown
+    /// anew whose drawing could not be read is tried again in all three.
     fn keep_shown_drawings(&mut self) {
         let Some(id) = self.prj.pages.get(self.page).map(|pg| pg.id) else { return };
         let Some(drawings) = self.drawings.clone() else { return };
+        if self.shown_pages.last() != Some(id) && self.prj.retry_graphics(id) {
+            self.history.retry_graphics(id);
+            if let Some(stored) = &mut self.stored {
+                stored.retry_graphics(id);
+            }
+        }
         let mut dropped = false;
         for page in self.shown_also.iter().copied().chain([id]) {
             dropped |= self.shown_pages.show(page);
         }
+        // An export or a check that read many pages loaded them all without showing one.
+        let read = drawings.loaded();
+        if !dropped && read.abs_diff(self.drawings_dropped.0) > DRAWINGS_READ {
+            dropped = (self.clock)() >= self.drawings_dropped.1 + DRAWINGS_PAUSE_MS;
+        }
         if dropped {
+            self.drawings_dropped = (read, (self.clock)());
             // Only drawings of the folder saved to go: one of another folder (the project was
             // saved as, or the page copied) is not read there again.
             let (shown, of): (_, Arc<dyn GraphicsSource>) = (&self.shown_pages, drawings.clone());

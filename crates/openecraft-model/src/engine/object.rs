@@ -97,6 +97,7 @@ macro_rules! page_objects {
                 }
                 $(Object::$V(x) => {
                     let pg = page_mut(p, at.parent)?;
+                    readable(pg, ObjectKind::$V)?;
                     if at.index > pg.$($get)+.len() {
                         return Err(bad());
                     }
@@ -118,6 +119,7 @@ macro_rules! page_objects {
                 }
                 $(Object::$V(x) => {
                     let pg = page_mut(p, at.parent)?;
+                    readable(pg, ObjectKind::$V)?;
                     if pg.$($get)+.get(at.index) != Some(&**x) {
                         return Err(stale());
                     }
@@ -646,6 +648,15 @@ impl TypedOp {
 /// drawing does not hold the id ([`Page::may_hold_drawn`]) instead of loading it.
 fn drawn(kind: ObjectKind) -> bool {
     matches!(kind, ObjectKind::Shape | ObjectKind::Dimension | ObjectKind::Image | ObjectKind::RefDrawing)
+}
+
+/// Refuses a change of an object drawn on a page whose graphics file cannot be read: the file is
+/// never written, the change would be lost.
+fn readable(pg: &Page, kind: ObjectKind) -> Result<(), EngineError> {
+    if drawn(kind) {
+        pg.graphics_checked().map_err(EngineError::Invalid)?;
+    }
+    Ok(())
 }
 
 fn count(pg: &Page, kind: ObjectKind) -> usize {

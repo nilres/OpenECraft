@@ -2048,7 +2048,7 @@ impl eframe::App for App {
             storage.set_string("parts_db", String::new());
         } else {
             if !keep {
-                storage.set_string("project_packed", openecraft_core::archive::pack(&self.session.prj));
+                storage.set_string("project_packed", crate::autosave::packed(&self.session.prj, crate::autosave::in_folder(&self.session)));
             }
             storage.set_string("parts_db", self.parts_db.to_json());
         }

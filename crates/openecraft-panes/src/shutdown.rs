@@ -27,6 +27,7 @@ impl Shutdown {
         let progress = step.clone();
         // A stored copy this version could not read stays (`Autosave::keeps_stored`).
         let project = (!autosave.keeps_stored(session)).then(|| session.prj.clone());
+        let folder = crate::autosave::in_folder(session);
         let (previous, store, ready) = autosave.closing();
         let (parts, macros) = (parts.clone(), macros.clone());
         let job = Job::start(String::new(), ctx, move || {
@@ -36,7 +37,7 @@ impl Shutdown {
             progress.store(1, Ordering::Relaxed);
             let mut prepared = Prepared::default();
             if let Some(project) = project {
-                let packed = openecraft_core::archive::pack(&project);
+                let packed = crate::autosave::packed(&project, folder);
                 if ready {
                     store.store("project", packed.as_bytes().to_vec());
                 }

@@ -51,7 +51,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     assert!(back == prj && !archive && !conv.converted());
     assert!(read_project(&dir.join("none.oecp").display().to_string(), b"").is_err());
 
-    let zip = openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new());
+    let zip = openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new()).unwrap();
     let (back, _, archive) = read_project("demo.oecz", &zip).unwrap();
     assert!(back == prj && archive);
 }
@@ -200,12 +200,12 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
     let (opened, _, target) = open_folder_target("plant.oecp", files, handle).unwrap();
     assert!(matches!(&target, WebTarget::Folder { dir, index, .. } if dir == "plant/" && index == "plant.oecp"));
     // Unchanged: nothing to write.
-    let (write, _) = target.write(&opened, Vec::new).unwrap();
+    let (write, _) = target.write(&opened, || Ok(Vec::new())).unwrap();
     assert!(matches!(&write, Write::Folder { writes, removes, .. } if writes.is_empty() && removes.is_empty()));
     let mut edited = opened.clone();
     edited.info.description = "Saved back".into();
     edited.pages.pop();
-    let (write, after) = target.write(&edited, Vec::new).unwrap();
+    let (write, after) = target.write(&edited, || Ok(Vec::new())).unwrap();
     let Write::Folder { writes, removes, guards } = &write else { panic!("a folder is written file by file") };
     // The index under its own name, after the files it lists.
     assert_eq!(writes.last().map(|(path, _)| path.as_str()), Some("plant/plant.oecp"));
@@ -229,9 +229,9 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
     assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), folder::save_stopped());
     // A project file is written whole, an archive as an archive.
     let file = WebTarget::File { handle, archive: false };
-    assert!(matches!(file.write(&edited, Vec::new).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));
+    assert!(matches!(file.write(&edited, || Ok(Vec::new())).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));
     let archive = WebTarget::File { handle, archive: true };
-    assert!(matches!(archive.write(&edited, || b"PK".to_vec()).unwrap(), (Write::File(bytes), None) if bytes == b"PK"));
+    assert!(matches!(archive.write(&edited, || Ok(b"PK".to_vec())).unwrap(), (Write::File(bytes), None) if bytes == b"PK"));
 }
 
 #[test]

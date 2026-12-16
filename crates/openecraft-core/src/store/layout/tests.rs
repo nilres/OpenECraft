@@ -134,7 +134,7 @@ fn old_files_become_a_folder_with_a_backup() {
     assert!(folder.load().unwrap().project == prj);
     // .oecz of this version and of version 1 (one project file, format 2).
     let oecz = dir.join("new.oecz");
-    std::fs::write(&oecz, archive::archive_with(&prj, &Default::default(), Vec::new())).unwrap();
+    std::fs::write(&oecz, archive::archive_with(&prj, &Default::default(), Vec::new()).unwrap()).unwrap();
     let (folder, conv, _) = ProjectFolder::import(&oecz, &dir.join("from-oecz")).unwrap();
     assert!(!conv.converted() && folder.load().unwrap().project.pages.len() == prj.pages.len());
     let mut zip = ZipWriter::new("2026-01-01");
@@ -358,7 +358,7 @@ fn unpacking_skips_directory_entries_and_refuses_a_newer_archive() {
 #[test]
 fn older_archives_are_still_read() {
     let prj = demo_project();
-    let bytes = archive::archive_with(&prj, &ArchiveOptions::default(), Vec::new());
+    let bytes = archive::archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
     assert_eq!(archive::manifest(&bytes).unwrap().version, 2);
     assert!(archive::restore(&bytes).unwrap().0 == prj);
     let v1 = zip_of(&[("project.oec", prj.to_json().as_bytes())]);

@@ -523,7 +523,7 @@ fn archive_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     // A project folder is archived as the files of the folder.
     let bytes = match s.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file()) {
         Some(folder) => ProjectFolder::open(folder)?.archive_with(prj, &opts, reports)?,
-        None => archive::archive_with(prj, &opts, reports),
+        None => archive::archive_with(prj, &opts, reports)?,
     };
     let path = Path::new(a.req("path"));
     write(path, &bytes)?;
@@ -593,10 +593,10 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         }
         ARCHIVE_EXT => {
             let opts = ArchiveOptions { date: today(), ..Default::default() };
-            let bytes = if layout::is_manifest(path) { ProjectFolder::open(path)?.archive_with(&prj, &opts, openecraft_analysis::reports::builtin())? } else { archive::archive_with(&prj, &opts, openecraft_analysis::reports::builtin()) };
+            let bytes = if layout::is_manifest(path) { ProjectFolder::open(path)?.archive_with(&prj, &opts, openecraft_analysis::reports::builtin())? } else { archive::archive_with(&prj, &opts, openecraft_analysis::reports::builtin())? };
             write(&output, &bytes)?
         }
-        _ => write(&output, prj.to_json().as_bytes())?,
+        _ => write(&output, prj.checked_json()?.as_bytes())?,
     }
     // The open project read from that file no longer writes over an older format.
     s.converted_on_disk(&output);
@@ -703,7 +703,7 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
         (1, out, err) if out.is_empty() && err.is_empty() => None,
         (_, _, err) => return Err(tr_fmt!("git {} failed: {}", "merge-base", String::from_utf8_lossy(&err).trim())),
     };
-    let json = |prj: &openecraft_core::model::Project| serde_json::from_str::<Value>(&prj.to_json()).map_err(|e| e.to_string());
+    let json = |prj: &openecraft_core::model::Project| serde_json::from_str::<Value>(&prj.checked_json()?).map_err(|e| e.to_string());
     let args = json!({
         "theirs": json(&theirs)?,
         "base": base.as_ref().map(json).transpose()?,
@@ -802,10 +802,11 @@ fn extract_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut edited = prj.clone();
     let sub = subproject::extract(&mut edited, a.req("name"), a.str("description").unwrap_or_default(), &pages, &today())?;
     let path = Path::new(a.req("path"));
+    let json = sub.checked_json()?;
     // The step first: a refused one (a protected page) writes no file. A file that cannot be written fails the tool,
     // which takes the step back (`tools::call`).
     s.edit_typed("extract_subproject", |_| Ok((edited, ())))?;
-    write(path, sub.to_json().as_bytes())?;
+    write(path, json.as_bytes())?;
     Ok(json!({ "path": path.display().to_string(), "pages": sub.pages.iter().map(|p| p.name.clone()).collect::<Vec<_>>(), "devices": sub.devices.len() }))
 }
 

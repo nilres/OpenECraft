@@ -3513,3 +3513,41 @@ fn a_batch_is_one_undo_step_written_once_and_a_failing_one_changes_nothing() {
     assert!(s.history.can_redo(), "the batch undone before can still be redone");
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn a_page_shown_anew_tries_its_damaged_drawing_again() {
+    let (dir, manifest, mut s) = drawn_folder("drawn-retry");
+    let page = s.prj.pages[1].id;
+    let path = manifest.parent().unwrap().join(openecraft_core::storage::graphics::path(page));
+    let good = std::fs::read(&path).unwrap();
+    std::fs::write(&path, b"{\"shapes\": [").unwrap();
+    show(&mut s, [1]);
+    assert!(s.prj.pages[1].graphics().is_empty() && s.prj.pages[1].graphics_failed().is_some());
+    std::fs::write(&path, good).unwrap();
+    show(&mut s, [2, 1]);
+    assert_eq!(s.prj.pages[1].graphics().shapes().len(), 1);
+    assert!(s.history.committed().pages[1].graphics_failed().is_none(), "an edit of it reaches the committed project");
+    assert!(s.stored.as_ref().unwrap().pages[1].graphics_failed().is_none(), "and the folder");
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn the_drawings_an_export_loaded_go_again() {
+    let (dir, _manifest, mut s) = drawn_folder("drawn-export");
+    s.set_clock(|| 1_000_000);
+    show(&mut s, [0]);
+    let export = |s: &Session| {
+        for _ in 0..3 {
+            s.prj.pages.iter().for_each(|pg| pg.with_graphics(|_| ()));
+        }
+        s.prj.pages.iter().for_each(|pg| { pg.graphics(); });
+    };
+    export(&s);
+    s.keep_shown_drawings();
+    assert!(s.prj.pages[0].graphics_if_loaded().is_some(), "the page shown stays");
+    assert!(s.prj.pages[1..].iter().all(|pg| pg.graphics_if_loaded().is_none()));
+    export(&s);
+    s.keep_shown_drawings();
+    assert!(s.prj.pages[1].graphics_if_loaded().is_some(), "not again within a minute");
+    let _ = std::fs::remove_dir_all(dir);
+}

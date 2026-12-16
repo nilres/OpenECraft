@@ -279,6 +279,12 @@ impl History {
         self.engine.unload_graphics(of, keep)
     }
 
+    /// Tries the graphics file of the page `page` again in the committed project
+    /// (`Page::retry_graphics`).
+    pub fn retry_graphics(&mut self, page: u64) -> bool {
+        self.engine.retry_graphics(page)
+    }
+
     /// The transactions applied so far (steps, undos, redos and rebases), oldest first.
     pub fn log(&self) -> &Log {
         self.engine.log()
