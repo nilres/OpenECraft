@@ -107,6 +107,30 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un modèle fourni prend sa place. `new_project --edit` ouvre un modèle lui-même,
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
+- **Réglages de l'utilisateur** : `project.identity` est le nom inscrit comme créateur
+  d'un nouveau projet, comme auteur d'une nouvelle révision et des commentaires,
+  annotations et approbations, et le nom comparé aux approbateurs, tant qu'aucun nom
+  n'est connu du serveur de projets : un nom que le serveur connaît (l'utilisateur du projet partagé ouvert, l'appelant qu'un
+  serveur derrière Cloudflare Access nomme, l'utilisateur connecté, un nom d'utilisateur
+  saisi pour le serveur) signe d'abord, puis `project.identity`, puis le nom du compte ou
+  le créateur du projet. Un modèle ouvert pour être modifié n'est signé par personne.
+  `project.undo_steps` est le nombre d'étapes d'annulation gardées (200 sans valeur, de
+  1 à 10 000, aussi par projet) : une nouvelle limite s'applique à la modification
+  suivante et quand le réglage change, annuler et rétablir ne suppriment aucune étape.
+  `project.recent_projects` est le nombre d'entrées non épinglées de la liste des projets
+  récents (12 sans valeur, de 0 à 100) ; tant qu'un fichier de réglages ne peut pas être
+  lu, la liste n'est pas raccourcie. Les valeurs hors de la plage sont refusées quand
+  elles sont définies (aussi par `import_settings`) ; dans un fichier de réglages, elles
+  sont ramenées dans la plage, avec une remarque, et un nombre entier écrit `50.0` est
+  lu comme `50`. Ce sont des réglages des niveaux ci-dessous : `set_setting_level --level
+  user --key identity --value "J. Doe"` en garde un pour chaque projet, et *Paramètres ›
+  Général* de l'éditeur écrit le même fichier. `project.identity` et
+  `project.recent_projects` sont des réglages de cet ordinateur : `set_setting` les
+  refuse pour le projet et `set_project_defaults` les nomme sous `skipped` avec la
+  raison. `project.identity` n'est lu que dans le fichier de réglages de l'utilisateur :
+  un fichier de l'entreprise ou du poste de travail qui le contient reçoit une remarque,
+  et `set_setting_level` l'y refuse. L'éditeur affiche au démarrage les remarques de la
+  lecture des fichiers de réglages.
 - **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
   de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
   précis l'emporte. `list_settings` liste les réglages avec leur valeur et le niveau dont
@@ -117,13 +141,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/user.json` dans le dossier de données de l'utilisateur,
   `settings/workstation.json` dans son dossier de données local, et pour la société le
   fichier que nomme `OPENECRAFT_COMPANY_SETTINGS` ; l'éditeur et la ligne de commande les
-  lisent au démarrage, le projet ne les enregistre jamais. Le premier réglage est
+  lisent au démarrage, le projet ne les enregistre jamais. Les réglages sont
   `project.warn_moved` (un avertissement par ligne au lieu de reconnecter les appareils
-  déplacés) ; `project.reopen_last_project` et `project.reopen_last_page` font rouvrir
-  à l'éditeur le projet de la dernière session au démarrage, sur la dernière page
-  affichée (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
-  encore ouvert, et `set_setting` les refuse) ; d'autres de la boîte de dialogue des
-  paramètres suivront. Dans le navigateur,
+  déplacés), `project.reopen_last_project`, `project.reopen_last_page` et
+  `project.reopen_dialogs`, qui font rouvrir à l'éditeur le projet de la dernière session au
+  démarrage, sur la dernière page affichée avec les boîtes de dialogue alors ouvertes
+  (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
+  encore ouvert, et `set_setting` les refuse), et les réglages de l'utilisateur
+  ci-dessus ; d'autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.
 - **Espaces de travail** : les espaces de travail enregistrés de l'éditeur vont dans un
   fichier avec *Affichage › Espaces de travail › Exporter les espaces de travail…* et
@@ -197,7 +222,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un jour suivant ; la sauvegarde prise quand une autre version (une mise à niveau ou un
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
-  archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. Une modification faite dans l'éditeur ne le met pas encore à jour : la première ouverture après une modification lit les fichiers et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
+  archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. Une modification faite dans l'éditeur ne le met pas encore à jour : la première ouverture après une modification, comme celle après un git checkout ou pull, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
 - **Maintenance du projet :** `compress_project` liste ce que le projet n'utilise plus :
   articles que rien ne nomme, identifiants de structure et codes de page que rien
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que

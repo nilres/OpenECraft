@@ -110,6 +110,30 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- **Einstellungen des Benutzers**: `project.identity` ist der Name, der als Ersteller
+  eines neuen Projekts, als Autor einer neuen Revision und von Kommentaren, Markierungen
+  und Freigaben geschrieben und mit den Freigebenden verglichen wird, solange kein Name
+  vom Projektserver bekannt ist: ein Name, den der Server kennt (der Benutzer des geöffneten gemeinsamen Projekts, der Aufrufer, den ein
+  Server hinter Cloudflare Access nennt, der angemeldete Benutzer, ein für den Server
+  eingegebener Benutzername), zeichnet zuerst, dann `project.identity`, dann der Name des
+  Kontos oder der Ersteller des Projekts. Eine zum Bearbeiten geöffnete Vorlage zeichnet
+  niemand. `project.undo_steps` sind die gehaltenen Rückgängig-Schritte (200 ohne Wert,
+  1 bis 10.000, auch je Projekt): eine neue Grenze gilt bei der nächsten Änderung und
+  wenn die Einstellung geändert wird, Rückgängig und Wiederholen verwerfen keinen
+  Schritt. `project.recent_projects` sind die nicht angehefteten Einträge der Liste der
+  zuletzt verwendeten Projekte (12 ohne Wert, 0 bis 100); solange eine Einstellungsdatei
+  nicht gelesen werden kann, wird die Liste nicht gekürzt. Werte außerhalb des Bereichs
+  werden beim Setzen abgelehnt (auch von `import_settings`); in einer Einstellungsdatei
+  werden sie mit einem Hinweis in den Bereich geholt, und eine als `50.0` geschriebene
+  ganze Zahl wird als `50` gelesen. Es sind Einstellungen der Ebenen unten:
+  `set_setting_level --level user --key identity --value "J. Doe"` hält einen Wert für
+  jedes Projekt, und *Einstellungen › Allgemein* des Editors schreibt dieselbe Datei.
+  `project.identity` und `project.recent_projects` sind Einstellungen dieses Computers:
+  `set_setting` lehnt sie für das Projekt ab und `set_project_defaults` nennt sie unter
+  `skipped` mit dem Grund. `project.identity` wird nur aus der Einstellungsdatei des
+  Benutzers gelesen: eine Firmen- oder Arbeitsplatzdatei, die sie enthält, bekommt einen
+  Hinweis, und `set_setting_level` lehnt sie dort ab. Die Hinweise beim Lesen der
+  Einstellungsdateien zeigt der Editor beim Start.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
   `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt
@@ -119,13 +143,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --level user|workstation|company` schreibt eine Datei dieses Computers:
   `settings/user.json` im Datenordner des Benutzers, `settings/workstation.json` in seinem
   lokalen Datenordner und für die Firma die Datei, die `OPENECRAFT_COMPANY_SETTINGS` nennt;
-  Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die erste
-  Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
-  neu zu verbinden); `project.reopen_last_project` und `project.reopen_last_page`
-  lassen den Editor beim Start das Projekt der letzten Sitzung wieder öffnen, auf der
-  zuletzt gezeigten Seite (für sie zählen nur die Ebenen dieses Computers: noch ist kein
-  Projekt geöffnet, und `set_setting` lehnt sie ab); weitere des Einstellungsdialogs
-  sollen folgen. Im Browser zählen nur
+  Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die
+  Einstellungen sind `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
+  neu zu verbinden), `project.reopen_last_project`, `project.reopen_last_page` und
+  `project.reopen_dialogs`, die den Editor beim Start das Projekt der letzten Sitzung
+  wieder öffnen lassen, auf der zuletzt gezeigten Seite mit den damals offenen Dialogen
+  (für sie zählen nur die Ebenen dieses Computers: noch ist kein
+  Projekt geöffnet, und `set_setting` lehnt sie ab), und die Einstellungen des Benutzers
+  oben; weitere des Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - **Arbeitsbereiche**: Die gespeicherten Arbeitsbereiche des Editors kommen mit
   *Ansicht › Arbeitsbereiche › Arbeitsbereiche exportieren…* in eine Datei und auf einem
@@ -197,7 +222,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `backup.oecz`, die bei der ersten Änderung eines späteren Tages ersetzt wird; die
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
-  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest die Dateien und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest, wie eines nach einem git checkout oder pull, nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
