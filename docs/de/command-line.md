@@ -125,7 +125,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   lassen den Editor beim Start das Projekt der letzten Sitzung wieder öffnen, auf der
   zuletzt gezeigten Seite (für sie zählen nur die Ebenen dieses Computers: noch ist kein
   Projekt geöffnet, und `set_setting` lehnt sie ab); weitere des Einstellungsdialogs
-  sollen folgen. Im Browser zählen nur
+  sollen folgen. `project.active_representation_types` nennt die Darstellungsarten, die das
+  Projekt verwendet, ihre Schlüssel durch Kommas getrennt (`multi_line,single_line`; leer:
+  alle): Ein Symbol einer anderen Art lässt sich nicht mit `place_function` oder
+  `move_placement` platzieren, und eine Prüfung meldet die schon gezeichneten. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - **Arbeitsbereiche**: Die gespeicherten Arbeitsbereiche des Editors kommen mit
   *Ansicht › Arbeitsbereiche › Arbeitsbereiche exportieren…* in eine Datei und auf einem

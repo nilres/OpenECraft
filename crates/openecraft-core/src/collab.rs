@@ -768,10 +768,11 @@ pub fn save_plan(mine: &BTreeSet<Target>, theirs: &BTreeSet<Target>, locks: &[Lo
 
 /// `targets` of the changes from `base` to `mine` with those they cannot be separated from: a function
 /// that was deleted, retagged or given the text of a new placement has its other half on the pages of its further placements
-/// (`openecraft_core::placements`), so when one of these pages is taken back the others are too.
+/// (`openecraft_core::placements`), and a symbol moved to another page is on both, so when one of these pages is
+/// taken back the others are too.
 pub fn with_tied(base: &Project, mine: &Project, targets: &[Target]) -> Vec<Target> {
     let mut out: Vec<Target> = targets.to_vec();
-    if targets.is_empty() || !base.pages.iter().chain(&mine.pages).any(|p| p.symbols.iter().any(|s| s.is_placement())) {
+    if targets.is_empty() {
         return out;
     }
     let place = |prj: &Project| -> std::collections::HashMap<u64, u64> { prj.pages.iter().flat_map(|p| p.symbols.iter().map(move |s| (s.id, p.id))).collect() };
@@ -798,6 +799,10 @@ pub fn with_tied(base: &Project, mine: &Project, targets: &[Target]) -> Vec<Targ
         if before.is_none_or(|o| o.function != s.function) {
             tie(s.function, [s.function, s.id]);
         }
+    }
+    // A symbol moved to another page would be on both pages or on none.
+    for (id, _) in is.iter().filter(|(id, page)| was.get(id).is_some_and(|p| p != *page)) {
+        tie(*id, [*id, *id]);
     }
     while let Some(set) = sets.values().find(|set| set.iter().any(|t| out.contains(t)) && !set.iter().all(|t| out.contains(t))) {
         let more: Vec<Target> = set.iter().filter(|t| !out.contains(t)).copied().collect();

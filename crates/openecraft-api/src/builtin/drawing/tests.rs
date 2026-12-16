@@ -2207,3 +2207,202 @@ fn the_label_of_a_terminals_placement_goes_to_the_terminal_with_its_level() {
     assert_eq!((function.label.as_str(), function.own_level()), ("93", Some(2)));
     assert_eq!(after.pages.last(), prj.pages.last(), "the placement holds nothing of it");
 }
+
+/// -Q1 (id 100) on page 1, its single-line symbol (200) on page 2, pages of the other kinds and -K1 with two coils (400, 401)
+/// and a contact (402).
+fn placements_project() -> Project {
+    let page = |id: u64, kind: PageKind| Page::new(id, &id.to_string(), "", kind);
+    let mut prj = Project { pages: vec![page(1, PageKind::Schematic), page(2, PageKind::Schematic), page(3, PageKind::Overview), page(4, PageKind::Graphic), page(5, PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    let symbol = |id: u64, sym: &str, tag: &str, x: f32| {
+        let def = symbols::builtin(sym).unwrap();
+        let mut s = SymbolInst { id, sym: sym.into(), pos: p(x, 100.0), pins: def.pins.iter().map(|x| x.label.to_string()).collect(), ..Default::default() };
+        s.set_tag(tag);
+        s
+    };
+    prj.pages[0].symbols.push(SymbolInst { function_text: "Feed pump".into(), ..symbol(100, "cb3", "-Q1", 100.0) });
+    prj.pages[0].symbols.extend([symbol(400, "coil", "-K1", 160.0), symbol(401, "coil", "-K1", 200.0), symbol(402, "no", "-K1", 240.0)]);
+    prj.pages[1].symbols.push(SymbolInst { function: 100, ..symbol(200, "sl_cb", "-Q1", 100.0) });
+    prj.normalize();
+    prj
+}
+
+fn sym(prj: &Project, id: u64) -> (String, SymbolInst) {
+    let (page, s) = openecraft_core::properties::find_symbol(prj, id).unwrap_or_else(|| panic!("no symbol {id}"));
+    (prj.pages[page].name.clone(), s.clone())
+}
+
+fn active(prj: &mut Project, types: &str) {
+    openecraft_core::properties::set(prj, &openecraft_core::properties::Object::Project, representation::ACTIVE_TYPES, types).unwrap();
+}
+
+#[test]
+fn placement_commands_make_only_typed_ops() {
+    let mut prj = placements_project();
+    let plugins = setup().0;
+    let go = |prj: &mut Project, name: &str, args: Value| *prj = step(&plugins, prj, name, args, true, &[]);
+    go(&mut prj, "place_function", json!({"id": 100, "page": "3", "symbol": "cb3", "x": 60, "y": 60}));
+    let overview = prj.pages[2].symbols[0].clone();
+    assert_eq!((overview.function, overview.tag.as_str(), overview.function_text.as_str()), (100, "-Q1", ""));
+    // A placement names its function too, and an overview page takes several.
+    go(&mut prj, "place_function", json!({"id": 200, "page": "3", "symbol": "cb3", "x": 100, "y": 60, "rotation": 90}));
+    assert_eq!((prj.pages[2].symbols[1].function, prj.pages[2].symbols[1].rot), (100, 1));
+    go(&mut prj, "move_placement", json!({"id": 200, "x": 80, "y": 80, "page": "5"}));
+    go(&mut prj, "replace_symbol", json!({"id": 401, "symbol": "coil_on"}));
+    go(&mut prj, "set_main_function", json!({"id": 401}));
+    go(&mut prj, "remove_placement", json!({"id": 100}));
+    assert_eq!(sym(&prj, 200).1.function_text, "Feed pump");
+    assert!(prj.pages[2].symbols.iter().all(|s| s.function == 200));
+    // The function drawn in single-line gets its multi-line symbol again.
+    go(&mut prj, "place_function", json!({"id": 200, "page": "1", "symbol": "cb3", "x": 100, "y": 100}));
+    assert_eq!(openecraft_core::placements::faults(&prj), []);
+}
+
+#[test]
+fn place_function_refuses_what_the_type_does_not_allow() {
+    use crate::builtin::step_testing::refused;
+    let (p, _) = setup();
+    let at = |page: &str, symbol: &str| json!({"id": 100, "page": page, "symbol": symbol, "x": 60, "y": 60});
+    let mut prj = placements_project();
+    assert!(refused(&p, &prj, "place_function", at("4", "cb3")).contains("graphics"));
+    assert!(refused(&p, &prj, "place_function", at("5", "sl_cb")).contains("already placed as single_line on page 2"));
+    assert!(refused(&p, &prj, "place_function", at("5", "cb3")).contains("already placed as multi_line on page 1"));
+    let on = |id: u64| json!({"id": id, "page": "3", "symbol": "cb3", "x": 60, "y": 60});
+    assert!(refused(&p, &prj, "place_function", on(999)).contains("No symbol"));
+    prj.pages[2].locked = true;
+    refused(&p, &prj, "place_function", on(100));
+    prj.pages[2].locked = false;
+    // The function's own page may be released: it does not change.
+    prj.pages[0].locked = true;
+    step(&p, &prj, "place_function", on(100), true, &[3]);
+    prj.pages[0].locked = false;
+    active(&mut prj, "multi_line, single_line");
+    assert!(refused(&p, &prj, "place_function", at("3", "cb3")).contains("overview is not active"));
+}
+
+#[test]
+fn place_function_gives_a_single_line_function_its_multi_line_symbol() {
+    use crate::builtin::step_testing::{attempt, refused};
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    prj.pages[0].symbols.retain(|s| s.id != 100);
+    let s = &mut prj.pages[1].symbols[0];
+    (s.function, s.function_text) = (0, "Feed pump".into());
+    let args = json!({"id": 200, "page": "5", "symbol": "cb3", "x": 100, "y": 100});
+    let (out, after, steps) = attempt(&p, &prj, "place_function", args.clone());
+    let out = out.unwrap();
+    let new = out["id"].as_u64().unwrap();
+    assert_eq!((out["function_moved"].clone(), out["type"].as_str(), steps), (json!({"from": 200, "to": new}), Some("multi_line"), 1));
+    assert_eq!((sym(&after, new).1.function_text.as_str(), sym(&after, new).1.function), ("Feed pump", 0));
+    assert_eq!((sym(&after, 200).1.function_text.as_str(), sym(&after, 200).1.function), ("", new));
+    prj.pages[1].locked = true;
+    refused(&p, &prj, "place_function", args);
+}
+
+#[test]
+fn move_placement_keeps_the_id_and_the_links_on_another_page() {
+    let (plugins, _) = setup();
+    let prj = placements_project();
+    for id in [100, 200] {
+        let after = step(&plugins, &prj, "move_placement", json!({"id": id, "x": 60, "y": 80, "page": "5"}), true, &[5]);
+        let (page, s) = sym(&after, id);
+        assert_eq!((page.as_str(), s.pos, s.tag.as_str()), ("5", p(60.0, 80.0), "-Q1"));
+        assert_eq!(after.function_id(200), Ok(100));
+        assert_eq!(after.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.id == id).count(), 1);
+    }
+    let after = step(&plugins, &prj, "move_placement", json!({"id": 200, "x": 60, "y": 80}), true, &[2]);
+    assert_eq!(sym(&after, 200).0, "2", "without a page it stays on its page");
+}
+
+#[test]
+fn move_placement_refuses_what_place_function_refuses() {
+    use crate::builtin::step_testing::refused;
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    let to = |id: u64, page: &str| json!({"id": id, "x": 60, "y": 80, "page": page});
+    assert!(refused(&p, &prj, "move_placement", to(200, "4")).contains("graphics"));
+    assert!(refused(&p, &prj, "move_placement", to(100, "3")).contains("place_function"), "the function itself on an overview page");
+    // A multi-line symbol is a placement on an overview page only, also where the function is drawn in single-line.
+    let lone = step(&p, &step(&p, &prj, "place_function", json!({"id": 100, "page": "3", "symbol": "cb3", "x": 60, "y": 60}), true, &[3]), "remove_placement", json!({"id": 100}), true, &[1]);
+    assert!(refused(&p, &lone, "move_placement", to(lone.pages[2].symbols[0].id, "5")).contains("further placement"));
+    refused(&p, &prj, "move_placement", json!({"id": 200, "x": 6000, "y": 80}));
+    active(&mut prj, "multi_line");
+    assert!(refused(&p, &prj, "move_placement", to(200, "5")).contains("single_line is not active"));
+    active(&mut prj, "");
+    for locked in [1, 4] {
+        prj.pages[locked].locked = true;
+        refused(&p, &prj, "move_placement", to(200, "5"));
+        prj.pages[locked].locked = false;
+    }
+}
+
+#[test]
+fn remove_placement_hands_the_function_on_or_keeps_the_only_main_one() {
+    use crate::builtin::step_testing::{attempt, refused};
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    let (out, after, _) = attempt(&p, &prj, "remove_placement", json!({"id": 100}));
+    assert_eq!(out.unwrap(), json!({"removed": 100, "tag": "-Q1", "function": 200}));
+    assert_eq!((sym(&after, 200).1.function, sym(&after, 200).1.function_text.as_str()), (0, "Feed pump"));
+    // The single-line symbol is the only one left.
+    assert!(refused(&p, &after, "remove_placement", json!({"id": 200})).contains("delete_device"));
+    // An overview cannot be the main function.
+    let after = step(&p, &after, "place_function", json!({"id": 200, "page": "3", "symbol": "cb3", "x": 60, "y": 60}), true, &[3]);
+    refused(&p, &after, "remove_placement", json!({"id": 200}));
+    let (out, _, _) = attempt(&p, &after, "remove_placement", json!({"id": after.pages[2].symbols[0].id}));
+    assert_eq!(out.unwrap()["function"], 200);
+    // A contact without another drawing goes with its function.
+    let (out, _, _) = attempt(&p, &prj, "remove_placement", json!({"id": 402}));
+    assert!(out.unwrap()["function"].is_null());
+    prj.pages[1].locked = true;
+    refused(&p, &prj, "remove_placement", json!({"id": 100}));
+}
+
+#[test]
+fn set_main_function_moves_the_role_in_one_step() {
+    use crate::builtin::step_testing::{attempt, refused};
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    let (out, after, steps) = attempt(&p, &prj, "set_main_function", json!({"id": 401}));
+    assert_eq!((out.unwrap(), steps), (json!({"tag": "-K1", "main": 401, "auxiliary": [400]}), 1));
+    assert_eq!([400, 401, 402].map(|id| sym(&after, id).1.auxiliary), [true, false, false]);
+    // Again nothing changes, and back it is the other way round.
+    assert_eq!(attempt(&p, &after, "set_main_function", json!({"id": 401})).2, 0);
+    let back = step(&p, &after, "set_main_function", json!({"id": 400}), true, &[1]);
+    assert_eq!([400, 401].map(|id| sym(&back, id).1.auxiliary), [false, true]);
+    // The auxiliary one may go, the main one is the only one left.
+    assert!(refused(&p, &after, "remove_placement", json!({"id": 401})).contains("set_main_function"));
+    step(&p, &after, "remove_placement", json!({"id": 400}), true, &[1]);
+
+    assert!(refused(&p, &prj, "set_main_function", json!({"id": 402})).contains("draws no main function"));
+    prj.pages[0].symbols.retain(|s| s.id != 100);
+    prj.pages[1].symbols.clear();
+    let mut lone = prj.pages[0].symbols[0].clone();
+    lone.id = 500;
+    lone.set_tag("-Q9");
+    prj.pages[2].symbols.push(lone);
+    assert!(refused(&p, &prj, "set_main_function", json!({"id": 500})).contains("in no representation"));
+}
+
+#[test]
+fn replace_symbol_refuses_another_number_of_connection_points() {
+    use crate::builtin::step_testing::refused;
+    let (p, _) = setup();
+    let prj = placements_project();
+    assert!(refused(&p, &prj, "replace_symbol", json!({"id": 100, "symbol": "cb1"})).contains("connection points"));
+    // A further placement stays one, also by update_symbol.
+    for name in ["replace_symbol", "update_symbol"] {
+        refused(&p, &prj, name, json!({"id": 200, "page": "2", "symbol": "cb1"}));
+    }
+}
+
+#[test]
+fn placement_commands_name_the_panel_commands_for_a_panel_item() {
+    use crate::builtin::step_testing::refused;
+    let (p, demo) = setup();
+    let item = demo.layout.enclosures.iter().flat_map(|e| &e.items).next().expect("a panel item").id;
+    for (name, args) in [("move_placement", json!({"id": item, "x": 0, "y": 0})), ("remove_placement", json!({"id": item})), ("set_main_function", json!({"id": item}))] {
+        assert!(refused(&p, &demo, name, args).contains("set_panel_item"), "{name}");
+    }
+    let potential = demo.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag.is_empty()).unwrap().id;
+    assert!(refused(&p, &demo, "remove_placement", json!({"id": potential})).contains("belongs to no device"));
+}

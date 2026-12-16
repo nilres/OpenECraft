@@ -258,7 +258,9 @@ fn list_placements_names_the_representation_type_of_every_place_of_a_device() {
         assert_eq!(r["type"], "multi_line");
         assert!(r["page"].is_string() && r["enclosure"].is_null());
         assert_eq!(r["main_allowed"], true);
+        assert!(r["function"] == r["id"] && r["main"].is_boolean());
     }
+    assert!(rows.iter().any(|r| r["main"] == true));
     assert!(run(&mut s, "list_placements", json!({ "tag": "-NOPE" })).is_err());
 }
 

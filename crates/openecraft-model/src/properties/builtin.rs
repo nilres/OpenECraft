@@ -576,4 +576,5 @@ pub(super) const ROWS: &[Row] = &[
     r("function.interruption_direction", tr_const!("Interruption direction"), Function, General, Choice, "").of(&["Incoming", "Outgoing"]),
     r("function.xref_display", tr_const!("Cross reference display"), Function, General, Choice, "").of(&["Automatic", "Never", "Always"]),
     r("device.xref_display", tr_const!("Cross reference display"), Device, General, Choice, "").of(&["Automatic", "Never", "Always"]),
+    r("project.active_representation_types", tr_const!("Active representation types"), Project, General, Text, "").setting(),
 ];

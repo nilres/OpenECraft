@@ -1794,7 +1794,8 @@ fn contact_rows(prj: &Project, page_i: usize, tag: &str, auxs: &[Loc], contacts_
         let (Some(def), Some(inst)) = (find_symbol(prj, loc), find_inst(prj, loc)) else { continue };
         let kind = match def.contact_kind() {
             Some(kind) => kind,
-            None if contacts_only => continue,
+            // A second coil that is not the main function is no contact.
+            None if contacts_only || inst.auxiliary => continue,
             None => ContactKind::No,
         };
         rows.push(contact_row(kind, &inst.pins, Some((loc.reference_from(prj, page_i), loc.page))));

@@ -1178,7 +1178,7 @@ fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Co
 /// The symbols of a device, main functions first.
 fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()).map(move |s| (pi, s))).collect();
-    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| d.func), Some(Func::Main { .. })));
+    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. })));
     v
 }
 
@@ -1932,7 +1932,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 CROSS_REFERENCES => CROSS_REFERENCE_TEXT.get().map(|f| f(prj, pi, s)).unwrap_or_default(),
                 "function.definition" => functions::of_symbol(prj, s).map(|f| f.title()).unwrap_or_default(),
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
-                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| d.func), Some(Func::Main { .. }))),
+                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| f.func(&d)), Some(Func::Main { .. }))),
                 "terminal.strip" | "plc.card" => s.tag.clone(),
                 _ => return None,
             })

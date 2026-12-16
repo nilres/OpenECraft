@@ -74,11 +74,9 @@ all three, covered by a test.
 
 ### PR 1: Representation types and the placements query (M)
 
-- The registry of decision 1. The project setting `active_representation_types` (default: all built-in), as a
-  property of the project record (3.23).
+- The registry of decision 1. The project setting for the active types and its check came with PR 3.
 - The query `placements(prj, function_or_device)` gives the type, container and position of each placement. The
   command `list_placements` (`device` or `symbol`) uses it.
-- A check for placements of inactive types.
 - No change to the file format.
 - Done when: the placements of a device on a schematic and a mounting page are listed with their types, covered by a
   test.
@@ -99,17 +97,20 @@ all three, covered by a test.
 
 - The five operations of decision 3 as typed operations, with their refusals, as commands of the built-in plugin
   `drawing`:
-  - `place_function`: a symbol key and a position on a page, or a panel item;
+  - `place_function`: a symbol key and a position on a page (panel items: PR 4);
   - `move_placement`;
   - `remove_placement`;
   - `set_main_function`;
   - `replace_symbol`, which extends `update_symbol --symbol`.
+- The project setting `project.active_representation_types` (default: all built-in), as a property of the project
+  record (3.23), and the check `representation_types` for symbols of inactive types.
 - Texts in four languages, docs/plugins.md, a changelog fragment.
 - Done when: each refusal of domain-model.md's table is tested.
 
 ### PR 4: Panel layout and cross references (M)
 
-- Decision 4: a panel item of a device is the `panel_2d` placement of its main function.
+- Decision 4: a panel item of a device is the `panel_2d` placement of its main function. `place_function` takes
+  a panel item too.
 - Decision 5: cross references from placements.
 - The done-when test of 2.19: one function on a schematic page, as a single-line symbol and in the panel layout.
   Editing its function text, tag and a property updates all three.

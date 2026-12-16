@@ -9,8 +9,9 @@
 
 use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
-use crate::model::{Page, Project, SymbolInst};
+use crate::model::{Page, PageKind, Project, SymbolInst};
 use crate::model::options::Item;
+use crate::representation;
 use crate::symbols::{Category, Func, SymbolDef};
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -25,13 +26,14 @@ impl SymbolInst {
         self.function != 0
     }
 
-    /// What the symbol is in the evaluation: the function of its definition, or an overview
-    /// for a further placement.
+    /// What the symbol is in the evaluation: the function of its definition, an overview
+    /// for a further placement, or an auxiliary function where the symbol of a main function is
+    /// not the main function of its device ([`SymbolInst::auxiliary`]).
     pub fn func(&self, def: &SymbolDef) -> Func {
-        if self.is_placement() {
-            Func::Overview
-        } else {
-            def.func
+        match def.func {
+            _ if self.is_placement() => Func::Overview,
+            Func::Main { .. } if self.auxiliary => Func::Auxiliary,
+            f => f,
         }
     }
 }
@@ -186,7 +188,7 @@ fn is_own(key: &str) -> bool {
 
 /// Whether the symbol holds function data itself, which a further placement never does.
 fn holds_data(s: &SymbolInst) -> bool {
-    !s.label.is_empty() || !s.function_text.is_empty() || !s.function_def.is_empty() || !s.plc_bindings.is_empty() || s.level.is_some() || s.values.keys().any(|k| !is_own(k))
+    s.auxiliary || !s.label.is_empty() || !s.function_text.is_empty() || !s.function_def.is_empty() || !s.plc_bindings.is_empty() || s.level.is_some() || s.values.keys().any(|k| !is_own(k))
 }
 
 /// Gives `to` the function data of `from`; the values of the placement `to` stay.
@@ -196,6 +198,7 @@ fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
     to.function_def = from.function_def.clone();
     to.plc_bindings = from.plc_bindings.clone();
     to.level = from.level;
+    to.auxiliary = from.auxiliary;
     to.values.retain(|k, _| is_own(k));
     to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.clone(), v.clone())));
 }
@@ -209,6 +212,53 @@ fn take_rows(prj: &mut Project, to: u64, source: &Project, from: u64) {
 
 fn symbol_mut(prj: &mut Project, id: u64) -> Option<&mut SymbolInst> {
     prj.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id)
+}
+
+/// Whether the symbol `sym` can be a further placement on page `page`: drawn in single-line or as an overview, on an
+/// overview page whatever its symbol is. The label of a P&ID symbol names its PCT loop, which is not a text of the function.
+pub fn can_be_placement(prj: &Project, page: usize, sym: &str) -> bool {
+    prj.symbol(sym).is_some_and(|d| d.category != Category::Process) && matches!(representation::symbol_type(prj, page, sym).key, "single_line" | "overview")
+}
+
+/// The refusal of a symbol that cannot be a further placement ([`can_be_placement`]).
+pub fn no_placement(tag: &str) -> String {
+    tr_fmt!("{}: only a single-line or overview symbol can be a further placement", tag)
+}
+
+/// Whether the type `s` is drawn in on page `page` may hold the main function of a device.
+pub fn may_be_main(prj: &Project, page: usize, s: &SymbolInst) -> bool {
+    representation::symbol_type(prj, page, &s.sym).main_allowed
+}
+
+/// The functions of the device `tag` that carry or could carry its main role, in page order: the symbols of
+/// a main function on schematic pages, without one the functions drawn in single-line and the like.
+pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
+    let mine = || prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let func = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| s.func(&d));
+    let mains: Vec<u64> = mine().filter(|(_, s)| matches!(func(s), Some(Func::Main { .. }))).map(|(_, s)| s.id).collect();
+    if !mains.is_empty() {
+        return mains;
+    }
+    mine().filter(|(page, s)| func(s) == Some(Func::Overview) && may_be_main(prj, *page, s)).map(|(_, s)| s.id).collect()
+}
+
+/// The placement that takes the function `function` of the device `tag` over when its symbol goes: one of a type
+/// that may be the main function before the others, then page order, then the parked ones.
+pub fn heir(prj: &Project, function: u64, tag: &str) -> Option<u64> {
+    let main = |s: &SymbolInst| prj.placed_symbol(s.id).is_some_and(|(page, s)| may_be_main(prj, page, s));
+    every(prj).filter(|s| s.function == function && s.tag == tag).min_by_key(|s| !main(s)).map(|s| s.id)
+}
+
+/// Makes the placement `to` the function and the function `from` one of its placements. The data, the property
+/// rows and the keys of other systems go with the function.
+pub fn exchange(prj: &mut Project, from: u64, to: u64) {
+    let before = prj.clone();
+    Follow { tags: Vec::new(), heirs: BTreeMap::from([(from, to)]) }.apply(prj, &before);
+    prj.property_rows.remove_where(|o| o == from);
+    if let Some(s) = symbol_mut(prj, from) {
+        take_data(s, &SymbolInst::default());
+        s.function = to;
+    }
 }
 
 /// Makes the symbol `placement` a further placement of `function`, or with 0 a function of its
@@ -237,29 +287,27 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         return Ok(());
     }
     let (target_page, f) = prj.placed_symbol(function).ok_or_else(|| missing(function))?;
-    let kind = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| (d.func, d.category));
-    let single = |s: &SymbolInst| kind(s).is_some_and(|(_, c)| c == Category::SingleLine);
-    // The label of a P&ID symbol names its PCT loop, which is not a text of the function.
-    if !single(s) && !kind(s).is_some_and(|(func, c)| func == Func::Overview && c != Category::Process) {
-        return Err(tr_fmt!("{}: only a single-line or overview symbol can be a further placement", s.tag));
+    if !can_be_placement(prj, page, &s.sym) {
+        return Err(no_placement(&s.tag));
     }
-    let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && kind(f).is_some_and(|(func, _)| func.has_tag() && func != Func::Overview);
+    // A function can be left in single-line alone, where its multi-line symbol was removed.
+    let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && prj.symbol(&f.sym).map(|d| d.func).is_some_and(|func| func.has_tag() && (func != Func::Overview || may_be_main(prj, target_page, f)));
     if !is_function || f.tag != s.tag {
         return Err(tr_fmt!("{}: symbol {} is no function of this device", s.tag, function));
     }
     if prj.pages.iter().flat_map(|p| &p.symbols).any(|o| o.function == placement) {
         return Err(tr_fmt!("{}: the symbol is the function of further placements", s.tag));
     }
-    if single(s) && prj.pages.iter().flat_map(|p| &p.symbols).any(|o| o.function == function && o.id != placement && single(o)) {
-        return Err(tr_fmt!("{}: the function has a single-line placement already", s.tag));
-    }
+    representation::check_place(prj, function, page, &s.sym, placement)?;
     if !s.function_text.is_empty() && !f.function_text.is_empty() && s.function_text != f.function_text {
         return Err(tr_fmt!("{}: the function texts of the two symbols differ", s.tag));
     }
     if !s.label.is_empty() && s.label != f.label {
         return Err(tr_fmt!("{}: the labels of the two symbols differ", s.tag));
     }
-    if let Some(refusal) = released(&[page, target_page]) {
+    // The function's page changes only when it takes the text.
+    let takes_text = f.function_text.is_empty() && !s.function_text.is_empty();
+    if let Some(refusal) = released(&[page, if takes_text { target_page } else { page }]) {
         return Err(refusal);
     }
     let text = s.function_text.clone();
@@ -298,8 +346,8 @@ pub struct Follow {
 }
 
 /// What the further placements have to follow between `before` and `prj`: the new device tag of
-/// their function, and a function that was deleted, which lives on in its first placement in
-/// page order. Functions and placements parked in an inactive option take part: a parked function
+/// their function, and a function that was deleted, which lives on in one of its placements
+/// ([`heir`]). Functions and placements parked in an inactive option take part: a parked function
 /// is not gone, and a parked placement takes over where none is on a page.
 pub fn changes(prj: &Project, before: &Project) -> Follow {
     let mut out = Follow::default();
@@ -315,7 +363,7 @@ pub fn changes(prj: &Project, before: &Project) -> Follow {
         match now.get(&s.function) {
             Some(f) => out.tags.push((s.id, f.tag.clone())),
             None => {
-                out.heirs.entry(s.function).or_insert(s.id);
+                out.heirs.entry(s.function).or_insert_with(|| heir(prj, s.function, &s.tag).unwrap_or(s.id));
             }
         }
     }

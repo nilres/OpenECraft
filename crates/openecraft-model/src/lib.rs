@@ -27,6 +27,7 @@ pub mod parts;
 pub mod placements;
 pub mod properties;
 pub mod props;
+pub mod representation;
 pub mod schema;
 pub mod sections;
 pub mod settings;

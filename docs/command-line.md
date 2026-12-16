@@ -117,7 +117,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.reopen_last_page` make the editor reopen the project of the last session at
   start, on the page shown last (only the levels of this computer count for them: no
   project is open yet, and `set_setting` refuses them); more of the settings dialog are
-  to follow. In the browser only the program default and the project count.
+  to follow. `project.active_representation_types` lists the representation types the project uses, their
+  keys separated by commas (`multi_line,single_line`; empty: all): a symbol of another type cannot be
+  placed with `place_function` or `move_placement`, and a check reports those already drawn.
+  In the browser only the program default and the project count.
 - **Workspaces**: the saved workspaces of the editor go to a file with *View ›
   Workspaces › Export workspaces…* and come back on another computer with *Import
   workspaces…* (a name in use gets a number). The command line works on such a file

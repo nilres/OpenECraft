@@ -1,5 +1,5 @@
 use super::*;
-use crate::model::{Page, SymbolInst};
+use crate::model::{Page, PageKind, SymbolInst};
 use crate::panel::{Enclosure, PanelItem};
 use crate::sample::demo_project;
 

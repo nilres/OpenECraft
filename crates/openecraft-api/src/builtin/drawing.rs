@@ -18,7 +18,7 @@ use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
-use openecraft_core::{cabledef, conndef, graphics, macro_boxes, render, routing};
+use openecraft_core::{cabledef, conndef, graphics, macro_boxes, placement_ops, render, representation, routing};
 use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -36,6 +36,7 @@ macro_rules! on_its_page {
     }};
 }
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
+const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
 const SHAPE_SWEEP: Param = optional("sweep", Kind::Num, tr_const!("Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)"));
@@ -175,7 +176,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "place_symbol",
-        help: tr_const!("Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device"),
+        help: tr_const!("Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device"),
         params: &[
             PAGE,
             param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
@@ -189,6 +190,49 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             PINS,
         ],
         run: |c, a| c.edit(|p| place_symbol(p, a)),
+    },
+    CtxSpec {
+        name: "place_function",
+        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Item id of the symbol of the function or of one of its placements (list_placements)")),
+            PAGE,
+            param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            ROTATION,
+            MIRROR,
+        ],
+        run: |c, a| c.edit(|p| place_function(p, a)),
+    },
+    CtxSpec {
+        name: "move_placement",
+        help: tr_const!("Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items"),
+        params: &[
+            PLACEMENT_ID,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("page", Kind::Str, tr_const!("Page to move it to (default: its page)")),
+        ],
+        run: |c, a| c.edit(|p| move_placement(p, a)),
+    },
+    CtxSpec {
+        name: "remove_placement",
+        help: tr_const!("Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device)"),
+        params: &[PLACEMENT_ID],
+        run: |c, a| c.edit(|p| remove_placement(p, a)),
+    },
+    CtxSpec {
+        name: "set_main_function",
+        help: tr_const!("Makes a function the main function of its device: its other symbols of a main function become auxiliary"),
+        params: &[PLACEMENT_ID],
+        run: |c, a| c.edit(|p| set_main_function(p, a)),
+    },
+    CtxSpec {
+        name: "replace_symbol",
+        help: tr_const!("Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number"),
+        params: &[PLACEMENT_ID, param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols"))],
+        run: |c, a| c.edit(|p| replace_symbol(p, a)),
     },
     CtxSpec {
         name: "place_part",
@@ -1010,6 +1054,89 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
     }
     Ok(out)
+}
+
+/// The symbol the argument `id` names and its page, which may be edited.
+fn placed(prj: &Project, a: &Args) -> Result<(usize, u64), String> {
+    let id = placed_id(prj, a)?;
+    let (page, ..) = placement_ops::drawn(prj, id)?;
+    if !prj.pages[page].kind.is_drawing() {
+        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    }
+    Ok((page, id))
+}
+
+/// The symbol the argument `id` names, on whatever page.
+fn placed_id(prj: &Project, a: &Args) -> Result<u64, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    if openecraft_core::properties::find_symbol(prj, id).is_none() {
+        if prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|item| item.id == id) {
+            return Err(tr_fmt!("Item {} is in the panel layout: change it with set_panel_item or place_panel_device", id));
+        }
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)));
+    }
+    Ok(id)
+}
+
+/// The placement `id` as the answer of a command, with its page and its representation type.
+fn placement_json(prj: &Project, id: u64) -> Result<Value, String> {
+    let (page, s, _) = placement_ops::drawn(prj, id)?;
+    let mut out = symbol_json(prj, &prj.symbol_table(), s);
+    out["page"] = prj.pages[page].name.as_str().into();
+    out["type"] = representation::symbol_type(prj, page, &s.sym).key.into();
+    Ok(out)
+}
+
+fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let page = editable(prj, a.req("page"))?;
+    let def = symbol_def(prj, a.req("symbol"))?;
+    let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let placed = placement_ops::place(prj, id, page, &def.key, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
+    let mut out = placement_json(prj, placed.id)?;
+    if placed.wires_cut > 0 {
+        out["wires_cut"] = placed.wires_cut.into();
+    }
+    if let Some(from) = placed.moved_from {
+        out["function_moved"] = json!({ "from": from, "to": placed.id });
+    }
+    Ok(out)
+}
+
+fn move_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (from, id) = placed(prj, a)?;
+    let page = match a.str("page") {
+        Some(name) => editable(prj, name)?,
+        None => from,
+    };
+    let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let cut = placement_ops::move_to(prj, id, page, pos)?;
+    let mut out = placement_json(prj, id)?;
+    if cut > 0 {
+        out["wires_cut"] = cut.into();
+    }
+    Ok(out)
+}
+
+fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (page, id) = placed(prj, a)?;
+    let tag = prj.pages[page].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone());
+    let function = placement_ops::remove(prj, id)?;
+    Ok(json!({ "removed": id, "tag": tag, "function": function }))
+}
+
+fn set_main_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let (main, auxiliary) = placement_ops::set_main(prj, id)?;
+    let (_, s, _) = placement_ops::drawn(prj, main)?;
+    Ok(json!({ "tag": s.tag, "main": main, "auxiliary": auxiliary }))
+}
+
+fn replace_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (_, id) = placed(prj, a)?;
+    let def = symbol_def(prj, a.req("symbol"))?;
+    placement_ops::replace_symbol(prj, id, &def.key)?;
+    placement_json(prj, id)
 }
 
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {

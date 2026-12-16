@@ -30,11 +30,14 @@ pub fn machine_only(key: &str) -> bool {
 }
 
 /// Refuses a value of a setting of this computer for the project (`key` the full key; ""
-/// removes nothing and passes). Every path that writes project settings asks it before it
-/// writes anything.
+/// removes nothing and passes) and one that names an unknown representation type. Every path
+/// that writes project settings asks it before it writes anything.
 pub fn check_project(key: &str, value: &str) -> Result<(), String> {
     if machine_only(key) && !value.trim().is_empty() {
         return Err(tr_fmt!("{} is a setting of this computer: set it in Settings › On startup or with set_setting_level", key));
+    }
+    if key == crate::representation::ACTIVE_TYPES {
+        crate::representation::check_active(value)?;
     }
     Ok(())
 }

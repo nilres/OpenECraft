@@ -125,7 +125,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   a abrir al iniciar el proyecto de la última sesión, en la última página mostrada
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
   abierto, y `set_setting` los rechaza); otros del cuadro de ajustes
-  seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  seguirán. `project.active_representation_types` enumera los tipos de representación que
+  usa el proyecto, sus claves separadas por comas (`multi_line,single_line`; vacío: todos):
+  un símbolo de otro tipo no se puede colocar con `place_function` ni `move_placement`, y una
+  comprobación avisa de los ya dibujados. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
 - **Espacios de trabajo**: los espacios de trabajo guardados del editor van a un archivo
   con *Ver › Espacios de trabajo › Exportar espacios de trabajo…* y vuelven en otro

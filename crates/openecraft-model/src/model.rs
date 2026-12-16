@@ -1626,6 +1626,10 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
+    /// `set_main_function`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub auxiliary: bool,
     /// Function, terminal and PLC connection point property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
@@ -1832,6 +1836,7 @@ impl Default for SymbolInst {
             contact_text: None,
             function_def: String::new(),
             function: 0,
+            auxiliary: false,
             values: BTreeMap::new(),
             plc_bindings: BTreeMap::new(),
             size: None,
