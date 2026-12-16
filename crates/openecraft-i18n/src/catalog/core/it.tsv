@@ -1441,6 +1441,7 @@ Page numbers used more than once	Numeri di pagina usati più volte
 Page order	Ordine delle pagine
 Page property of the property database (by key)	Proprietà di pagina del database delle proprietà (tramite la chiave)
 Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
+Page types	Tipi di pagina
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
 Page {} is locked	La pagina {} è bloccata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto

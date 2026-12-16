@@ -272,6 +272,33 @@ fn a_page_type_of_the_project_changes_how_its_pages_are_analysed() {
     assert!(removed.pages.iter().all(|pg| pg.type_key.is_empty()) && nets(&removed) > 0);
 }
 
+/// A change of a type refuses what `set_page_type` refuses on the pages that have the type.
+#[test]
+fn a_page_type_in_use_keeps_its_base_and_turns_graphic_only_without_functions() {
+    let (p, prj) = setup();
+    let page = prj.pages.iter().find(|pg| pg.kind == PageKind::Schematic && pg.symbols.iter().any(|s| s.device.id().is_some())).unwrap();
+    let (name, id) = (page.name.clone(), page.id);
+    let defined = step(&p, &prj, "define_page_type", json!({ "key": "draft", "base": "schematic", "flags": "" }), true, &[]);
+    // Not in use: free to change.
+    let moved = step(&p, &defined, "define_page_type", json!({ "key": "draft", "base": "overview" }), true, &[]);
+    assert_eq!(moved.page_types[0].base, "overview");
+    let typed = step(&p, &defined, "set_page_type", json!({ "page": name, "type": "draft" }), true, &[id]);
+    assert!(changes_err(&p, &typed, "define_page_type", json!({ "key": "draft", "base": "overview" })).contains("not based"));
+    assert!(changes_err(&p, &typed, "define_page_type", json!({ "key": "draft", "flags": "graphic" })).contains("functions"));
+    // Nor a type in place of the built-in one of the page.
+    assert!(changes_err(&p, &prj, "define_page_type", json!({ "key": "schematic", "flags": "graphic" })).contains("functions"));
+}
+
+#[test]
+fn a_page_type_shows_the_name_the_project_gives_it() {
+    let (p, prj) = setup();
+    let named = step(&p, &prj, "define_page_type", json!({ "key": "schematic", "name": "Plant schematic" }), true, &[]);
+    let both = step(&p, &named, "define_page_type", json!({ "key": "draft", "base": "schematic" }), true, &[]);
+    let list = changes_ok(&p, &both, "list_page_types");
+    let shown = |key: &str| list.as_array().unwrap().iter().find(|t| t["key"] == key).unwrap()["name"].clone();
+    assert_eq!((shown("schematic"), shown("draft")), (json!("Plant schematic"), json!("draft")));
+}
+
 fn changes_err(p: &crate::Plugins, prj: &Project, name: &str, args: Value) -> String {
     let mut work = prj.clone();
     let mut h = History::new(&work);

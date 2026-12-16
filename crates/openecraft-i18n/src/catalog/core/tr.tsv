@@ -1441,6 +1441,7 @@ Page numbers used more than once	Birden fazla kullanılan sayfa numaraları
 Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)
 Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
+Page types	Sayfa tipleri
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
 Page {} is locked	Sayfa {} kilitli
 Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}, {} alt projesine çıkarıldı: önce alt projeyi geri ekleyin veya vazgeçin

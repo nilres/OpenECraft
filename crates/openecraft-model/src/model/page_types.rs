@@ -108,10 +108,12 @@ pub fn builtin(key: &str) -> Option<PageType> {
 }
 
 impl PageType {
-    /// Shown name (built-in types translated).
+    /// Shown name: the name of a built-in type translated, also for a project type in its place that
+    /// keeps it; the key of a type without a name.
     pub fn title(&self) -> String {
-        match BUILTIN.iter().find(|(k, ..)| *k == self.key && self.base.is_empty()) {
+        match BUILTIN.iter().find(|(k, name, ..)| *k == self.key && self.base.is_empty() && (self.name.is_empty() || self.name == *name)) {
             Some((_, name, ..)) => tr(name).to_string(),
+            None if self.name.is_empty() => self.key.clone(),
             None => self.name.clone(),
         }
     }

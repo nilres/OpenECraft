@@ -1388,6 +1388,7 @@ Page numbers used more than once	두 번 이상 사용된 페이지 번호
 Page order	페이지 순서
 Page property of the property database (by key)	속성 데이터베이스의 페이지 속성(키 기준)
 Page structure (=A1+CAB1)	페이지 구조(=A1+CAB1)
+Page types	페이지 유형
 Page {} has no single-line symbols	{} 페이지에 단선 심볼이 없습니다
 Page {} is locked	페이지 {}이(가) 잠겨 있습니다
 Page {} is out in subproject {}: insert or discard the subproject first	페이지 {}이(가) 하위 프로젝트 {}(으)로 분리되어 있습니다: 먼저 하위 프로젝트를 다시 삽입하거나 취소하십시오

@@ -849,7 +849,7 @@ fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
             None => return Err(tr_fmt!("A new page type needs the built-in type it is based on: {}", key)),
         },
     };
-    let mut t = prj.page_types.iter().find(|t| t.key == key).cloned().or_else(|| builtin.clone()).unwrap_or_else(|| page_types::builtin(&base).expect("built-in base"));
+    let mut t = prj.page_types.iter().find(|t| t.key == key).cloned().or_else(|| builtin.clone()).unwrap_or_else(|| page_types::PageType { name: key.to_string(), ..page_types::builtin(&base).expect("built-in base") });
     t.key = key.to_string();
     t.base = base;
     if let Some(name) = a.str("name") {
@@ -873,6 +873,16 @@ fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         (t.analysed, t.autoconnect, t.report, t.graphic, t.planning, t.topology) = (an, au, re, gr, pl, to);
     }
+    // What `set_page_type` refuses, a change of the type does not bring to the pages that have it.
+    let turns_graphic = t.graphic && !prj.page_types.iter().find(|x| x.key == key).cloned().or(builtin).is_some_and(|x| x.graphic);
+    for page in prj.pages.iter().filter(|p| prj.page_type(p).key == key) {
+        if page_types::key_of(page.kind) != t.base_key() {
+            return Err(not_based(page, key));
+        }
+        if turns_graphic {
+            refuse_functions(page)?;
+        }
+    }
     let shown = page_type_json(&t);
     match prj.page_types.iter_mut().find(|x| x.key == key) {
         Some(x) => *x = t,
@@ -881,19 +891,29 @@ fn define_page_type(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(shown)
 }
 
+fn not_based(page: &Page, key: &str) -> String {
+    tr_fmt!("Page {} cannot take the page type {}: it is not based on the type of its kind ({})", page.name, key, page_types::key_of(page.kind))
+}
+
+/// Refuses a page that holds functions, for a graphic type.
+fn refuse_functions(page: &Page) -> Result<(), String> {
+    let functions: Vec<String> = page.symbols.iter().filter(|s| s.device.id().is_some() || !s.tag.is_empty()).map(|s| s.id.to_string()).collect();
+    if functions.is_empty() {
+        return Ok(());
+    }
+    Err(tr_fmt!("Page {} holds functions, which a graphic page type does not take: {}", page.name, functions.join(", ")))
+}
+
 fn set_page_type(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let prj = ctx.project();
     let i = page_index(prj, a.req("page"))?;
     let key = a.req("type").trim();
     let page = &prj.pages[i];
     let Some(t) = prj.page_types_for(page.kind).into_iter().find(|t| t.key == key) else {
-        return Err(tr_fmt!("Page {} cannot take the page type {}: it is not based on the type of its kind ({})", page.name, key, page_types::key_of(page.kind)));
+        return Err(not_based(page, key));
     };
     if t.graphic {
-        let functions: Vec<String> = page.symbols.iter().filter(|s| s.device.id().is_some() || !s.tag.is_empty()).map(|s| s.id.to_string()).collect();
-        if !functions.is_empty() {
-            return Err(tr_fmt!("Page {} holds functions, which a graphic page type does not take: {}", page.name, functions.join(", ")));
-        }
+        refuse_functions(page)?;
     }
     let stored = if key == page_types::key_of(page.kind) { String::new() } else { key.to_string() };
     let name = page.name.clone();
