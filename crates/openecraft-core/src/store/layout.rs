@@ -641,9 +641,9 @@ impl ProjectFolder {
                 cache::unmake(fs, dir);
             }
         };
-        let ((mut loaded, seen), apart) = self.read_listed(clock.map(|(taken, _)| taken), listed).inspect_err(|_| unmake())?;
-        let written = match clock {
-            Some(_) if apart && !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, &mut loaded.project, &seen),
+        let ((loaded, seen), encoded) = self.read_listed(clock.map(|(taken, _)| taken), listed).inspect_err(|_| unmake())?;
+        let written = match (clock, encoded) {
+            (Some(_), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, &seen),
             _ => Ok(false),
         };
         cache::log(dir, &format!("written: {written:?}"));
@@ -808,22 +808,23 @@ impl ProjectFolder {
         Ok((Loaded { project, conversion: Conversion { from, steps: Vec::new() }, changed }, seen))
     }
 
-    /// Writes the open cache of `prj`, which the files `seen` hold; best effort: an error is
-    /// no error of the open or save.
-    fn write_cache(&self, ctx: &Context, prj: &mut Project, seen: &Seen) -> Result<bool, String> {
+    /// Writes the open cache of the sections `encoded` of the files `seen`; best effort: an
+    /// error is no error of the open or save.
+    fn write_cache(&self, ctx: &Context, encoded: sections::Encoded, seen: &Seen) -> Result<bool, String> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        cache::write(fs, dir, ctx, FOLDER_LAYOUT, prj, cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new() })
+        cache::write(fs, dir, ctx, FOLDER_LAYOUT, encoded, cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new() })
     }
 
-    /// The project of the files, the files seen and whether its sections give the project as
-    /// the files do (`storage::sections::fit`, checked only for a read whose stamps have the
-    /// time `taken`: that of an open that writes the cache).
-    fn read(&self, taken: Option<std::time::SystemTime>) -> Result<((Loaded, Seen), bool), String> {
+    /// The project of the files, the files seen and their sections for the open cache
+    /// (`storage::sections::of_files`: none when they do not give the project as the files do;
+    /// made only for a read whose stamps have the time `taken`: that of an open that writes
+    /// the cache).
+    fn read(&self, taken: Option<std::time::SystemTime>) -> Result<((Loaded, Seen), Option<sections::Encoded>), String> {
         self.read_listed(taken, None)
     }
 
     /// [`ProjectFolder::read`] of the files `listed` when they were listed already.
-    fn read_listed(&self, taken: Option<std::time::SystemTime>, listed: Option<Vec<stamps::Listed>>) -> Result<((Loaded, Seen), bool), String> {
+    fn read_listed(&self, taken: Option<std::time::SystemTime>, listed: Option<Vec<stamps::Listed>>) -> Result<((Loaded, Seen), Option<sections::Encoded>), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let (mut files, mut seen) = (Files::new(), Seen::default());
         let recorded = integrity::read_hashes(fs, dir);
@@ -871,8 +872,8 @@ impl ProjectFolder {
             }
         }
         let (project, conversion) = storage::join(&files).map_err(name_damaged)?;
-        let fit = taken.is_some() && named_as_now && storage::sections::fit(&files, &project);
-        Ok(((Loaded { project, conversion, changed }, seen), fit))
+        let encoded = if taken.is_some() && named_as_now { sections::of_files(files, &project) } else { None };
+        Ok(((Loaded { project, conversion, changed }, seen), encoded))
     }
 
     /// Takes the daily backup ([`integrity::backup_due`]) from the files of the folder as
@@ -1096,7 +1097,8 @@ impl ProjectFolder {
             if let Some((taken, _)) = clock {
                 restamp(fs, dir, &mut seen, taken);
             }
-            let written = self.write_cache(&ctx, &mut prj, &seen);
+            // The files were written from this project: its sections are theirs.
+            let written = sections::encode(&mut prj, cache::CODEC).and_then(|encoded| encoded.map_or(Ok(false), |encoded| self.write_cache(&ctx, encoded, &seen)));
             cache::log(dir, &format!("written after a save: {written:?}"));
             if written != Ok(true) && clock.is_some_and(|(_, made)| made) {
                 cache::unmake(fs, dir);

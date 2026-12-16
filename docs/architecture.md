@@ -264,7 +264,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::sections` is the project in sections, the engineering of each page file and the rest of the project
-   as the converted model in the store form, encoded in JSON and decoded on all threads), `store` (`ProjectStore`: a project
+   in the store form as the files hold them, in JSON and decoded on all threads), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/cache` is the open cache of a project folder, `.cache/open-<key>.bin` (a file per user, `.cache/` ignoring itself): a header
    with the cache format, program version, build ID (`OPENECRAFT_BUILD_ID`), layouts, codec and folder, a hash keyed

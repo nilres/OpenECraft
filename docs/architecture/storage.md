@@ -779,12 +779,14 @@ and converting its files:
   file is the section of its page as it stands (the files and the sections share the store form in JSON), a graphics
   file the drawing of its page, the index gives the order of the pages, and any other file (the index, `data/`, the
   library) gives the section of the rest, read from all of those files (`storage::join_rest`) but never from the
-  pages, since the rest is one section; the identifiers are resolved on the assembled project, so a structure row
+  pages, since the rest is one section. Every section in the cache is what its own files hold, also the first time
+  (`storage::sections::of_files`): the normalised project lacks what nothing uses at that moment (structure rows, ids,
+  property values), which a file changed later may use again. The identifiers are resolved on the assembled project, so a structure row
   renamed in its file reaches every page without reading one. The changed files are checked for merge markers as the
   open of the files checks them. The cache is then written anew with the sections taken (not by a read-only open).
   A file that cannot be taken alone (an index of another layout or format or holding the pages, a page file with its
-  graphics or not named after its page, an embedded file under another name than its content gives) reads every
-  file, as a miss does. Anything else, a cut or changed byte included, is a miss: the files are read as before and
+  graphics or not named after its page, a drawing with a field this version does not know, an embedded file under a
+  name this version does not give) reads every file, as a miss does. Anything else, a cut or changed byte included, is a miss: the files are read as before and
   the cache is written anew, with the listing and the time the check took (the folder is listed once). A miss is never an error. A file hashed again with its hash unchanged gets its new stamp in the cache when
   that spares the next open the hash: its size or times changed, or it holds now and did not before. A stamp that
   differs only in its time (a file dated after the time taken, or without a time, hashed at every open) does not
@@ -801,7 +803,7 @@ and converting its files:
   for a save that follows at once (`load_to_save`: `convert_project` in place, `vault_open`; the save writes it), a
   folder of an older layout, one whose page
   files still hold their graphics (the merge of an older layout), whose pages are held in the index, whose page
-  files are not named after their pages, or that holds an embedded file under another name than its content gives.
+  files are not named after their pages, or that names an embedded file as this version does not.
   `.cache/` is made only for a cache that is written (an open that writes none removes it again), and nothing is
   written through a link: `.cache` itself a link means no cache, its temporary files have a name of their own made
   anew (`create_new`), so another program writing the same cache has its own, and the clock is made anew after what
