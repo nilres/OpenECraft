@@ -2192,3 +2192,34 @@ fn macros_carry_the_preferred_designation_sides_of_their_symbols() {
         assert_eq!(place["side"], "below", "{place}");
     }
 }
+
+/// Review of #849: splines from the command line and by agents, as the Spline tool draws them.
+#[test]
+fn polylines_and_polygons_become_splines_by_an_option() {
+    let pl = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let (page, pg) = (prj.pages[0].id, prj.pages[0].name.clone());
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "polyline", "points": [[20, 40], [60, 80], [100, 40]], "spline": true }), true, &[page]);
+    let s = prj.pages[0].graphics().shapes()[0].clone();
+    assert!(s.kind == ShapeKind::Polyline && graphics::is_spline(&s));
+    // New points keep it a spline; `false` gives the straight lines back.
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": s.id, "points": [[20, 40], [60, 100], [100, 40]] }), true, &[page]);
+    assert!(prj.pages[0].graphics().shapes()[0].spline);
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": s.id, "spline": false }), true, &[page]);
+    assert!(!prj.pages[0].graphics().shapes()[0].spline);
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "polygon", "points": [[20, 140], [60, 140], [40, 180]], "spline": true, "fill": true }), true, &[page]);
+    let s = &prj.pages[0].graphics().shapes()[1];
+    assert!(graphics::is_spline(s) && s.fill);
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id, kind: ShapeKind::named("Hatch"), pts: vec![p(20.0, 20.0), p(40.0, 20.0)], ..Default::default() });
+    for (cmd, args, text) in [
+        // The curve bulges beyond the points it runs through.
+        ("add_shape", json!({ "page": pg, "kind": "polygon", "points": [[0, 40], [0, 80], [40, 60]], "spline": true }), "would leave the page"),
+        ("add_shape", json!({ "page": pg, "kind": "line", "points": [[20, 20], [40, 20]], "spline": true }), "spline does not apply"),
+        ("update_shape", json!({ "page": pg, "id": id, "points": [[20, 40], [40, 40]] }), "points does not apply"),
+    ] {
+        let mut p = prj.clone();
+        let e = pl.run(pl.command(cmd).unwrap(), &mut p, args.as_object().unwrap()).unwrap_err();
+        assert!(e.contains(text), "{args}: {e}");
+    }
+}

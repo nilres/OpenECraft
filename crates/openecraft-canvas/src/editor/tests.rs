@@ -2845,3 +2845,55 @@ fn the_spline_tool_draws_a_curve_through_the_clicked_points() {
     assert_eq!((s.kind, s.spline, s.pts.as_slice()), (ShapeKind::Polyline, true, pts.as_slice()));
     assert_eq!(ed.tool, Tool::Spline, "the tool stays for the next spline");
 }
+
+/// Review of #849: with the keyboard cursor (#848) Enter on the last point ended every other
+/// drawing but the spline.
+#[test]
+fn enter_at_the_keyboard_cursor_draws_and_ends_a_spline() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Spline);
+    for q in [p(40.0, 40.0), p(80.0, 40.0), p(80.0, 80.0), p(80.0, 80.0)] {
+        cursor_at(&mut ed, &prj, q);
+        frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::Enter)]);
+    }
+    let s = &prj.pages[0].shapes[0];
+    assert_eq!((s.kind, s.spline, s.pts.clone()), (ShapeKind::Polyline, true, vec![p(40.0, 40.0), p(80.0, 40.0), p(80.0, 80.0)]));
+    assert!(!ed.busy());
+}
+
+/// Review of #849: a filled spline was cut into triangles from a point every half
+/// millimetre, at any zoom and in every frame.
+#[test]
+fn a_filled_spline_takes_the_points_its_zoom_needs() {
+    // A star of 20 points, so that the area is not convex.
+    let star: Vec<P> = (0..20)
+        .map(|i| {
+            let (r, t) = (if i % 2 == 0 { 40.0 } else { 30.0 }, i as f32 * std::f32::consts::TAU / 20.0);
+            p(60.0 + r * t.cos(), 60.0 + r * t.sin())
+        })
+        .collect();
+    let pieces = openecraft_core::geom::catmull_rom(&star, true);
+    let vertices = |zoom: f32| {
+        let ctx = egui::Context::default();
+        let mut n = 0usize;
+        let input = RawInput { screen_rect: Some(SCREEN), ..Default::default() };
+        ctx.run_ui(input, |ui| {
+            let pal = Palette::new(false);
+            let painter = ui.painter().clone();
+            let mut d = EguiDraw { painter: &painter, origin: Pos2::ZERO, zoom, pal: &pal, force: None, mirror: None, textures: None, links: Vec::new() };
+            d.curve(&pieces, true, 0.0, Ink::Line, true);
+            let layer = ui.layer_id();
+            let shapes: Vec<EShape> = ui.ctx().graphics(|g| g.get(layer).map(|l| l.all_entries().map(|c| c.shape.clone()).collect()).unwrap_or_default());
+            n = shapes.iter().map(|s| if let EShape::Mesh(m) = s { m.vertices.len() } else { 0 }).sum();
+        })
+        .drop_without_applying_deltas();
+        n
+    };
+    let every_half = openecraft_core::geom::cubic_points(&pieces).len();
+    let (near, far) = (vertices(40.0), vertices(1.0));
+    assert!(far >= 40 && far * 2 < every_half, "{far} of {every_half}");
+    assert!(near > far, "finer when zoomed in: {near} {far}");
+}

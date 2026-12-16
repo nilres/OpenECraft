@@ -282,6 +282,22 @@ pub fn cubic_at(c: &Cubic, t: f32) -> P {
 /// points about every half millimetre (8 to 64 per piece) up to the end of each piece.
 /// Pieces of no length add nothing.
 pub fn cubic_points(pieces: &[Cubic]) -> Vec<P> {
+    flatten(pieces, |_, len| (len / 0.5).ceil().clamp(8.0, 64.0) as usize)
+}
+
+/// [`cubic_points`] with as few points as keep the line between them within `tol` mm of
+/// the curve (at most 64 per piece): for a view, whose scale says how exact is enough.
+pub fn cubic_points_within(pieces: &[Cubic], tol: f32) -> Vec<P> {
+    flatten(pieces, |c, _| {
+        // The chord over a step h leaves the curve by at most h² / 8 of its second derivative,
+        // which is at most six times the larger second difference of the control points.
+        let bend = (c[0] - c[1] * 2.0 + c[2]).len().max((c[1] - c[2] * 2.0 + c[3]).len());
+        (0.75 * bend / tol.max(1e-6)).sqrt().ceil().clamp(1.0, 64.0) as usize
+    })
+}
+
+/// The points of the pieces, `steps` of each (from the piece and the length of its control line).
+fn flatten(pieces: &[Cubic], steps: impl Fn(&Cubic, f32) -> usize) -> Vec<P> {
     let mut v = Vec::new();
     for c in pieces {
         if v.is_empty() {
@@ -291,7 +307,7 @@ pub fn cubic_points(pieces: &[Cubic]) -> Vec<P> {
         if len < 1e-6 {
             continue;
         }
-        let steps = (len / 0.5).ceil().clamp(8.0, 64.0) as usize;
+        let steps = steps(c, len);
         v.extend((1..=steps).map(|i| cubic_at(c, i as f32 / steps as f32)));
     }
     v

@@ -89,3 +89,24 @@ fn points_along_a_spline_start_at_its_start_and_end_at_its_end() {
     assert!(pts.contains(&p(10.0, 5.0)), "the middle point is on it");
     assert!(pts.windows(2).all(|w| w[0].dist(w[1]) < 1.0), "dense enough");
 }
+
+#[test]
+fn points_within_a_tolerance_stay_on_the_curve_and_get_fewer() {
+    let pieces = catmull_rom(&[p(0.0, 0.0), p(10.0, 5.0), p(12.0, 20.0), p(-5.0, 15.0)], true);
+    let fine = cubic_points(&pieces);
+    let mut last = usize::MAX;
+    for tol in [0.0025, 0.025, 0.1] {
+        let pts = cubic_points_within(&pieces, tol);
+        assert!(pts.len() < last, "{tol}: {} points", pts.len());
+        last = pts.len();
+        for q in &fine {
+            let off = pts.windows(2).map(|w| dist_to_segment(*q, w[0], w[1])).fold(f32::INFINITY, f32::min);
+            assert!(off <= tol + 1e-3, "{tol}: {off} at {q:?}");
+        }
+    }
+    assert!(last * 2 < fine.len(), "{last} of {}", fine.len());
+    // A straight piece needs its ends only, whatever the tolerance.
+    let straight = catmull_rom(&[p(0.0, 0.0), p(10.0, 0.0)], false);
+    assert_eq!(cubic_points_within(&straight, 0.1).len(), 2);
+    assert_eq!(cubic_points_within(&straight, 0.0).last(), Some(&p(10.0, 0.0)));
+}

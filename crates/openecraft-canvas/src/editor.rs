@@ -7,7 +7,7 @@ use crate::gestures::{MouseAction, Role};
 use crate::shortcuts::Action;
 use openecraft_ui::part_editor::PartDrag;
 use openecraft_i18n::{tr, tr_fmt};
-use openecraft_core::geom::{dist_to_segment, p, P, R, GRID};
+use openecraft_core::geom::{cubic_points_within, dist_to_segment, p, Cubic, P, R, GRID};
 use openecraft_core::frame::PlotFrame;
 use openecraft_core::index::{Index, Loc};
 use openecraft_core::engine::CopyOnWrite;
@@ -402,6 +402,16 @@ impl Draw for EguiDraw<'_> {
                 Runs::Open(runs) => self.painter.extend(runs.into_iter().map(|run| EShape::line(run, st))),
             }
         }
+    }
+
+    /// As few points as the curve needs at this zoom (a tenth of a point on the screen): the
+    /// filled area is cut into triangles in every frame.
+    fn curve(&mut self, pieces: &[Cubic], closed: bool, width: f32, ink: Ink, fill: bool) {
+        let mut pts = cubic_points_within(pieces, 0.1 / self.zoom.max(1e-3));
+        if closed && pts.len() > 1 {
+            pts.pop();
+        }
+        self.poly(&pts, closed, width, ink, fill);
     }
 
     fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {

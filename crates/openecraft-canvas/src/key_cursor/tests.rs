@@ -113,3 +113,12 @@ fn the_cursor_is_toggled_and_belongs_to_one_page() {
     c.toggle();
     assert_eq!(c, KeyCursor::default());
 }
+
+/// Review of #849: the cursor crept along a spline half a millimetre a jump.
+#[test]
+fn a_spline_gives_the_points_it_runs_through() {
+    let mut prj = Project::default();
+    let pts = vec![p(50.0, 50.0), p(60.0, 70.0), p(90.0, 50.0)];
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id: 3, kind: ShapeKind::Polyline, pts: pts.clone(), spline: true, ..Default::default() });
+    assert_eq!(page_points(&prj, &prj.pages[0]), pts);
+}

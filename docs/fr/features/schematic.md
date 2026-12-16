@@ -479,7 +479,8 @@ d'implantation et des plans d'étage simples dessinés à l'échelle.
 Ligne de commande / MCP : `add_shape` dessine une ligne, un rectangle, un cercle, une
 ellipse, un arc, un secteur, une polyligne ou un polygone avec ses points, son type de
 trait (continu ou pointillé), son épaisseur de ligne, sa couleur, son remplissage et son
-calque, et renvoie son ID ; `update_shape` modifie ses points et son stylo. Une forme est
+calque, et renvoie son ID ; `update_shape` modifie ses points et son stylo. `spline`
+fait d'une polyligne ou d'un polygone la courbe lisse passant par ses points. Une forme est
 dessinée en trait mixte sur un calque de ce type de trait.
 
 ## Croisements de fils et connexions en T

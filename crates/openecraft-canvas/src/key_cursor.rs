@@ -163,6 +163,8 @@ pub fn page_points(prj: &Project, page: &Page) -> Vec<P> {
         match s.kind {
             ShapeKind::Circle | ShapeKind::Arc => out.extend([s.a, s.b]),
             ShapeKind::Ellipse => out.push(p((s.a.x + s.b.x) / 2.0, (s.a.y + s.b.y) / 2.0)),
+            // The points it runs through, not the many the curve is drawn with.
+            _ if graphics::is_spline(s) => out.extend(s.pts.iter().copied()),
             _ => out.extend(graphics::outline(s).0),
         }
     }

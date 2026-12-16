@@ -456,3 +456,15 @@ fn a_project_with_splines_round_trips_byte_for_byte() {
     assert_eq!(again.pages[0].shapes[7..], prj.pages[0].shapes[7..]);
     assert_eq!(again.file_format(), format, "a spline needs no newer file format");
 }
+
+/// Review of #849: a closed spline of equal points had no outline, so it could not be picked.
+#[test]
+fn a_spline_of_equal_points_keeps_a_place_on_the_page() {
+    for kind in [ShapeKind::Polyline, ShapeKind::Polygon] {
+        let s = Shape { kind, pts: vec![p(5.0, 5.0); 3], spline: true, ..Default::default() };
+        assert_eq!(outline(&s).0, vec![p(5.0, 5.0)], "{kind:?}");
+        assert!(shape_bounds(&s).width() == 0.0 && shape_bounds(&s).min == p(5.0, 5.0));
+    }
+    let ring = Shape { kind: ShapeKind::Polygon, pts: vec![p(5.0, 5.0); 3], spline: true, ..Default::default() };
+    assert!(shape_hit(&ring, p(5.2, 5.0), 0.5));
+}

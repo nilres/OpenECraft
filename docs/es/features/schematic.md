@@ -475,7 +475,8 @@ planos de implantación y planos de planta sencillos dibujados a escala.
 Línea de comandos / MCP: `add_shape` dibuja una línea, un rectángulo, un círculo, una
 elipse, un arco, un sector, una polilínea o un polígono con sus puntos, tipo de línea
 (continuo o discontinuo), grosor de línea, color, relleno y capa, y devuelve su ID;
-`update_shape` cambia sus puntos y su pluma. Una forma se dibuja en trazo y punto en una
+`update_shape` cambia sus puntos y su pluma. `spline` convierte una polilínea o un polígono
+en la curva suave que pasa por sus puntos. Una forma se dibuja en trazo y punto en una
 capa de ese tipo de línea.
 
 ## Cruces de hilos y conexiones en T

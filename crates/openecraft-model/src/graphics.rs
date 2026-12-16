@@ -290,7 +290,8 @@ fn flat_outline(s: &Shape) -> (Vec<P>, bool) {
         ShapeKind::Polyline | ShapeKind::Polygon if is_spline(s) && s.pts.len() > 1 => {
             let closed = s.kind == ShapeKind::Polygon;
             let mut v = crate::geom::cubic_points(&spline_pieces(s));
-            if closed {
+            // Equal points give one point, which stays: the shape can be picked and deleted.
+            if closed && v.len() > 1 {
                 v.pop();
             }
             (v, closed)
