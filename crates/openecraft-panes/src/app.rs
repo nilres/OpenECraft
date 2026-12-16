@@ -304,6 +304,8 @@ pub enum Deferred {
     GotoPage(usize, u64, bool),
     /// A page (id) opened as a second page.
     SecondPage(crate::page_views::Place, u64),
+    /// A page or a section of project `.0` moved in the page list, which changes the order of the pages.
+    Section(u32, sections_ui::SectionAction),
     /// A page shown with items on it selected (the first one shown).
     Select(usize, Vec<u64>),
     Show(Pane),
