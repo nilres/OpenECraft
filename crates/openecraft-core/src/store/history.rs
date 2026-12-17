@@ -22,12 +22,13 @@
 //! [`Writer::wait`] is waited for no longer: the line stays in memory and goes with the next
 //! save, which tries the lock once without waiting while lines are pending, or when the writer
 //! is closed. A save that fails after writing item files keeps their line pending the same
-//! way. A lock file older than [`STALE`] was left by a killed program: it is taken over and
-//! reported once ([`Writer::take_notes`], shown by the front ends with their other notes), as
-//! are the lines given up when the writer closes. A line that cannot be written never fails the
-//! save. The author of a line is the login name unless the front end names another: the
-//! setting of this computer (`openecraft_session::session::default_author`), or the command
-//! line's `--author` per run.
+//! way; a commit, whose files take their places as one step (`store::fold`), does so only when
+//! its step began and the next one finishes it. A lock file older than [`STALE`] was left by a
+//! killed program: it is taken over and reported once ([`Writer::take_notes`], shown by the
+//! front ends with their other notes), as are the lines given up when the writer closes. A line
+//! that cannot be written never fails the save. The author of a line is the login name unless
+//! the front end names another: the identity the user set (`openecraft_session::session::default_author`),
+//! or the command line's `--author` per run.
 //!
 //! Reading (3.13 PR 3): [`library`] reads the entries of every segment on demand, by item and
 //! in the order of their chain ([`order`]); [`LibraryHistory::of`] gives an item's revisions,
@@ -37,7 +38,7 @@
 //! shortcut: a writer of its own until the operation journal writes the history (plan 3.26 PR 4 takes the entries over)
 
 use crate::engine::journal::utc_time;
-use crate::engine::Origin;
+use crate::engine::{Kind, Log, Origin};
 use crate::fsys::{self, FileSystem, Fs, Lock};
 use crate::storage::library::{self, Item};
 use crate::working_copy::{self, Computer, CopyRecord};
@@ -242,6 +243,10 @@ pub struct Writer {
     pub command: String,
     /// The client number of the working copy, the folder of its segments.
     pub client: u16,
+    /// The last entry of the log [`Writer::follow`] looked at.
+    followed: u64,
+    /// The front end and the command are those of a step no line was made for yet.
+    named: bool,
     name: Name,
     record: Record,
     /// How long a lock held by another writer is waited for ([`WAIT`]).
@@ -286,6 +291,8 @@ impl Writer {
             author: login_name(),
             command: String::new(),
             client: 0,
+            followed: 0,
+            named: false,
             name,
             record: Record::Installed(Arc::default()),
             wait: WAIT,
@@ -323,6 +330,35 @@ impl Writer {
             (Origin::Editor, _) => "editor".into(),
             (_, origin) => origin_name(origin).into(),
         };
+    }
+
+    /// Names the next line after the steps of `log` since the last call: the front end and the
+    /// command of the last one that changed library items (`undo`, `redo` as in the journal),
+    /// since a fold holds several steps. Without one (a folder of an older layout, a restored
+    /// project) the line is a `save` of `origin`.
+    pub fn follow(&mut self, log: &Log, origin: Origin) {
+        let last = log.entries().last().map_or(0, |e| e.seq);
+        // A log with a lower number started anew.
+        let followed = std::mem::replace(&mut self.followed, last);
+        let followed = if last < followed { 0 } else { followed };
+        let step = log.entries().iter().rev().take_while(|e| e.seq > followed).find(|e| e.txn.changes_library());
+        if let Some(step) = step {
+            self.set_origin(step.txn.origin);
+            self.command = match step.kind {
+                Kind::Do => step.txn.command.clone(),
+                Kind::Undo => "undo".into(),
+                Kind::Redo => "redo".into(),
+            };
+            self.named = true;
+        } else if !self.named {
+            self.set_origin(origin);
+            self.command.clear();
+        }
+    }
+
+    /// The log starts anew (the project was replaced under the same writer).
+    pub fn log_restarted(&mut self) {
+        self.followed = 0;
     }
 
     /// The lines not written yet.
@@ -417,10 +453,12 @@ impl Writer {
             let command = if self.command.is_empty() { "save".to_string() } else { self.command.clone() };
             let line = self.line(command, own);
             self.pending.push((line, None));
+            self.named = false;
         }
         if !taken.is_empty() {
             let line = self.line(SYNC_COMMAND.into(), taken);
             self.pending.push((line, None));
+            self.named = false;
         }
     }
 
@@ -482,7 +520,10 @@ impl Writer {
             let Ok(json) = json else { break };
             let folder = dir.join(DIR).join(&line.client);
             let segment = folder.join(format!("{}-{}.jsonl", line.time.get(..10).unwrap_or_default(), line.session));
-            if fs.create_dir_all(&folder).and_then(|()| fs.append(&segment, format!("{json}\n").as_bytes())).is_err() {
+            // After a line a crash or a full disk cut off: not glued to it, or both are lost.
+            let torn = fs.read(&segment).is_ok_and(|bytes| bytes.last().is_some_and(|b| *b != b'\n'));
+            let text = format!("{}{json}\n", if torn { "\n" } else { "" });
+            if fs.create_dir_all(&folder).and_then(|()| fs.append(&segment, text.as_bytes())).is_err() {
                 // Not written: the next try draws number, copy and segment again, since another
                 // writer of the copy may take this number meanwhile.
                 (line.seq, line.copy, line.session) = (0, String::new(), String::new());
@@ -559,7 +600,6 @@ fn origin_name(origin: Origin) -> &'static str {
         Origin::Import => "import",
     }
 }
-
 
 /// The login name of the user (none in the browser).
 pub fn login_name() -> String {
@@ -667,6 +707,12 @@ pub struct LibraryHistory {
     pub damaged: usize,
     /// Lines of a newer version of the line form, skipped.
     pub newer: usize,
+    /// Segments and folders that could not be read.
+    pub unread: usize,
+    /// The project has changes its folder does not hold yet (an edit before the next fold, a
+    /// dry run), set by the reader: an item whose hash no revision has may be one of them, so
+    /// none is called changed outside the history.
+    pub unsaved: bool,
 }
 
 /// What the history says of one item of the project.
@@ -696,7 +742,7 @@ impl LibraryHistory {
     pub fn of(&self, item: &Item) -> ItemHistory {
         let revisions = self.revisions(&item.kind, &item.id).to_vec();
         let changed = revisions.iter().rev().find(|r| r.hash.as_deref() == Some(item.hash.as_str())).map(|r| r.time.clone());
-        let outside = !revisions.is_empty() && changed.is_none();
+        let outside = !self.unsaved && !revisions.is_empty() && changed.is_none();
         ItemHistory { kind: item.kind.clone(), key: item.key.clone(), id: item.id.clone(), hash: item.hash.clone(), changed, outside, revisions }
     }
 
@@ -706,7 +752,7 @@ impl LibraryHistory {
     }
 
     /// What the check of the history reports for the project's `items`, translated: lines
-    /// skipped, items changed outside the history.
+    /// skipped, files that could not be read, items changed outside the history.
     pub fn check(&self, items: &[Item]) -> Vec<String> {
         let mut notes = Vec::new();
         if self.damaged > 0 {
@@ -714,6 +760,9 @@ impl LibraryHistory {
         }
         if self.newer > 0 {
             notes.push(tr_fmt!("{} lines of the history of the project folder were written by a newer version and were skipped", self.newer));
+        }
+        if self.unread > 0 {
+            notes.push(tr_fmt!("{} files or folders of the history of the project folder could not be read", self.unread));
         }
         let outside = items.iter().filter(|i| self.of(i).outside).count();
         if outside > 0 {
@@ -726,7 +775,8 @@ impl LibraryHistory {
 /// Reads the library entries of every segment of the history of the folder `dir`,
 /// de-duplicated by (`copy`, `seq`) and item, the revisions of each item in their order ([`order`]).
 /// A line that does not read is counted in [`LibraryHistory::damaged`], one of a newer
-/// version in [`LibraryHistory::newer`]; both are skipped. A line copied from another folder
+/// version in [`LibraryHistory::newer`]; both are skipped. A file or folder that cannot be
+/// read is counted in [`LibraryHistory::unread`]. A line copied from another folder
 /// (`{"v", "copy", "seq", "copied": <line>}`) counts as the line it copies with the entries
 /// it holds: several partial copies of one line and the line itself add up. Read on demand
 /// (the pane, the tools), never at open.
@@ -734,13 +784,25 @@ pub fn library(fs: &dyn FileSystem, dir: &Path) -> LibraryHistory {
     let mut out = LibraryHistory::default();
     let mut seen = BTreeSet::new();
     let mut found: BTreeMap<(String, String), Vec<Revision>> = BTreeMap::new();
-    let mut clients = fs.list(&dir.join(DIR)).unwrap_or_default();
-    clients.sort_by(|a, b| a.name.cmp(&b.name));
-    for client in clients.into_iter().filter(|e| e.stat.is_dir) {
-        let mut segments = fs.list(&client.path).unwrap_or_default();
-        segments.sort_by(|a, b| a.name.cmp(&b.name));
-        for segment in segments.into_iter().filter(|e| !e.stat.is_dir && e.name.ends_with(".jsonl")) {
-            let Ok(bytes) = fs.read(&segment.path) else { continue };
+    // What is not there is no error: a folder without history, a segment a merge took away.
+    let failed = |e: &std::io::Error| usize::from(e.kind() != ErrorKind::NotFound);
+    let listed = |path: &Path, unread: &mut usize| {
+        let mut entries = fs.list(path).unwrap_or_else(|e| {
+            *unread += failed(&e);
+            Vec::new()
+        });
+        entries.sort_by(|a, b| a.name.cmp(&b.name));
+        entries
+    };
+    for client in listed(&dir.join(DIR), &mut out.unread).into_iter().filter(|e| e.stat.is_dir) {
+        for segment in listed(&client.path, &mut out.unread).into_iter().filter(|e| !e.stat.is_dir && e.name.ends_with(".jsonl")) {
+            let bytes = match fs.read(&segment.path) {
+                Ok(bytes) => bytes,
+                Err(e) => {
+                    out.unread += failed(&e);
+                    continue;
+                }
+            };
             for text in bytes.split(|b| *b == b'\n').filter(|t| !t.iter().all(u8::is_ascii_whitespace)) {
                 match read_line(text) {
                     Read::Line(line) => {
@@ -790,28 +852,46 @@ fn read_line(text: &[u8]) -> Read {
 /// names another's `hash` follows it), then by `seq` within one working copy, and by time
 /// only between revisions that neither link nor share a working copy, so that a clock that
 /// is wrong on one computer can only misplace unlinked revisions. Revisions linked both ways
-/// (a revert on two working copies) are taken by time.
+/// (a revert on two working copies) are taken by time, those of one working copy still by
+/// their number. The working copies are merged by their next revisions: the cost follows the
+/// revisions, the links between working copies and the number of working copies.
 pub fn order(revisions: Vec<Revision>) -> Vec<Revision> {
-    let n = revisions.len();
-    let mut before: Vec<BTreeSet<usize>> = vec![BTreeSet::new(); n];
-    for (a, ra) in revisions.iter().enumerate() {
-        for (b, rb) in revisions.iter().enumerate() {
-            let same_copy = ra.copy == rb.copy;
-            let linked = ra.hash.as_ref().is_some_and(|h| rb.prev.contains(h)) && !(same_copy && ra.seq > rb.seq);
-            if a != b && (linked || (same_copy && ra.seq < rb.seq)) {
-                before[b].insert(a);
+    let mut with_hash: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+    // The revisions left of every working copy, the next one last.
+    let mut copies: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+    for (i, r) in revisions.iter().enumerate() {
+        if let Some(hash) = &r.hash {
+            with_hash.entry(hash).or_default().push(i);
+        }
+        copies.entry(&r.copy).or_default().push(i);
+    }
+    for copy in copies.values_mut() {
+        copy.sort_by_key(|&i| std::cmp::Reverse(revisions[i].seq));
+    }
+    // How many revisions of other working copies come first, and which wait for each.
+    let mut waits = vec![0_usize; revisions.len()];
+    let mut followers: Vec<Vec<usize>> = vec![Vec::new(); revisions.len()];
+    for (b, rb) in revisions.iter().enumerate() {
+        for &a in rb.prev.iter().filter_map(|p| with_hash.get(p.as_str())).flatten() {
+            if revisions[a].copy != rb.copy {
+                waits[b] += 1;
+                followers[a].push(b);
             }
         }
     }
-    let key = |i: usize| (revisions[i].at.unwrap_or(i64::MAX), revisions[i].copy.clone(), revisions[i].seq);
-    let mut left: BTreeSet<usize> = (0..n).collect();
-    let mut sorted = Vec::with_capacity(n);
-    while !left.is_empty() {
-        let ready = left.iter().copied().filter(|&i| before[i].iter().all(|a| !left.contains(a))).min_by_key(|&i| key(i));
-        // Linked both ways: the earliest of those left.
-        let Some(next) = ready.or_else(|| left.iter().copied().min_by_key(|&i| key(i))) else { break };
-        left.remove(&next);
-        sorted.push(next);
+    let key = |i: &usize| (revisions[*i].at.unwrap_or(i64::MAX), revisions[*i].copy.as_str());
+    let mut sorted = Vec::with_capacity(revisions.len());
+    loop {
+        let next = || copies.values().filter_map(|c| c.last().copied());
+        // Linked both ways: the earliest of the next ones.
+        let Some(i) = next().filter(|&i| waits[i] == 0).min_by_key(key).or_else(|| next().min_by_key(key)) else { break };
+        if let Some(copy) = copies.get_mut(revisions[i].copy.as_str()) {
+            copy.pop();
+        }
+        for &b in &followers[i] {
+            waits[b] -= 1;
+        }
+        sorted.push(i);
     }
     let mut slots: Vec<Option<Revision>> = revisions.into_iter().map(Some).collect();
     sorted.into_iter().filter_map(|i| slots[i].take()).collect()
@@ -903,6 +983,7 @@ pub fn history_json(history: Option<&LibraryHistory>, items: &[Item], select: Op
     };
     out["history"] = json!(history.is_some());
     out["skipped_lines"] = json!(h.damaged + h.newer);
+    out["unread_files"] = json!(h.unread);
     out["notes"] = json!(h.check(items));
     Ok(out)
 }

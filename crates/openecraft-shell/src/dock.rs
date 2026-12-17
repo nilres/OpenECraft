@@ -112,12 +112,16 @@ pub enum ToolPane {
     /// The library items of the project with their hashes and revisions.
     LibraryItems,
     ReportBlocks,
+    /// The report designer: report definitions of the project (roadmap 3.20).
+    ReportDesigner,
     Parts,
     DataPortal,
     ProjectServer,
     Vault,
     Plugins,
     PluginCommands,
+    /// The tables of the panes of the plugins (`openecraft_api::PluginPane`).
+    PluginPanes,
     Assistant,
     /// The devices of the running simulation and the scenarios of the project.
     Simulation,
@@ -135,7 +139,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 49] = [
+    pub const ALL: [ToolPane; 51] = [
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
@@ -172,12 +176,14 @@ impl ToolPane {
         ToolPane::Forms,
         ToolPane::LibraryItems,
         ToolPane::ReportBlocks,
+        ToolPane::ReportDesigner,
         ToolPane::Parts,
         ToolPane::DataPortal,
         ToolPane::ProjectServer,
         ToolPane::Vault,
         ToolPane::Plugins,
         ToolPane::PluginCommands,
+        ToolPane::PluginPanes,
         ToolPane::Assistant,
         ToolPane::Simulation,
         ToolPane::Timing,
@@ -616,11 +622,11 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::ConnectionClasses, T::Harnesses, T::FieldWiring])),
         (
             tr_const!("Project data"),
-            tools(&[T::Reports, T::ReportBlocks, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
+            tools(&[T::Reports, T::ReportBlocks, T::ReportDesigner, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
         (tr_const!("Tools"), tools(&[T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::Forms, T::LibraryItems, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
-        (tr_const!("Plugins"), tools(&[T::PluginCommands, T::Plugins])),
+        (tr_const!("Plugins"), tools(&[T::PluginCommands, T::PluginPanes, T::Plugins])),
         (tr_const!("Help"), tools(&[T::Help])),
     ]
 }
