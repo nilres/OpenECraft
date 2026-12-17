@@ -1084,6 +1084,10 @@ fn the_3d_scene_is_built_again_only_when_what_it_shows_changes() {
     room_shapes(&mut ui, &mut prj, &an, 1.5);
     let selected = id(&ui);
     assert_ne!(selected, built);
+    ui.linked.insert(item + 1);
+    room_shapes(&mut ui, &mut prj, &an, 1.5);
+    assert_ne!(id(&ui), selected);
+    let selected = id(&ui);
     ui.hide_ceiling = true;
     room_shapes(&mut ui, &mut prj, &an, 1.5);
     assert_ne!(id(&ui), selected);

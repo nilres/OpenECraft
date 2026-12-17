@@ -1159,6 +1159,7 @@ impl PanelUi {
             pose.angle.to_bits().hash(&mut h);
         }
         self.selection.hash(&mut h);
+        self.linked.hash(&mut h);
         self.wire_index(an).hash(&mut h);
         (self.show_wires, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits(), self.frame_angle.to_bits()).hash(&mut h);
         (self.whole_site(), self.level_3d(), self.show_building, self.show_zones, self.open_walls).hash(&mut h);
@@ -1499,11 +1500,11 @@ impl PanelUi {
                 on_plates.push(seen(up_box(([lo[0], lo[1], lo[2].min(plate_z)], hi))));
             }
             for it in &e.items {
-                // Selected, at the end of the selected wire, with a problem or mounted:
+                // Selected, of the function selected, at the end of the selected wire, with a problem or mounted:
                 // the whole item in that colour, its model's own colours otherwise.
                 let highlight = if self.selection.contains(&it.id) && k == ei {
                     Some(Color32::from_rgb(255, 150, 40))
-                } else if wire_ends.map(|(a, b)| a == it.id || b == it.id).unwrap_or(false) {
+                } else if self.linked.contains(&it.id) || wire_ends.map(|(a, b)| a == it.id || b == it.id).unwrap_or(false) {
                     Some(WIRE_HIGHLIGHT)
                 } else if problems.contains(&it.id) {
                     Some(Color32::from_rgb(230, 70, 70))
