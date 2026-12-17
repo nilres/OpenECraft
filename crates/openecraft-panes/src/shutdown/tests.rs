@@ -110,6 +110,7 @@ fn committed_folder(tag: &str) -> (std::path::PathBuf, Session) {
             let page = session.page;
             session.prj.test_edit().pages[page].name.push_str(edit);
             session.commit(true);
+            session.fold_now();
         }
         assert!(session.closing_cache_write().is_some(), "the second commit is due");
         session

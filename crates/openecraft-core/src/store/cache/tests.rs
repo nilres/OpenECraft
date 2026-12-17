@@ -1487,9 +1487,9 @@ fn a_save_followed_by_an_open_reads_no_file() {
     let project_files: Vec<String> = reads
         .iter()
         .map(|path| path.strip_prefix(dir()).unwrap_or(path).to_string_lossy().replace('\\', "/"))
-        // The cache, the record of the hashes and the drawings (read with the sections until
-        // pages are loaded on demand, plan 3.27 section 6).
-        .filter(|rel| !rel.starts_with(&format!("{DIR}/")) && !rel.starts_with("journal/") && !rel.ends_with(graphics::EXT))
+        // The cache, the record of the hashes, the journal of a fold a crash stopped and the
+        // drawings (read with the sections until pages are loaded on demand, plan 3.27 section 6).
+        .filter(|rel| !rel.starts_with(&format!("{DIR}/")) && !rel.starts_with("journal/") && rel != crate::store::fold::JOURNAL && !rel.ends_with(graphics::EXT))
         .collect();
     assert!(project_files.is_empty(), "files read: {project_files:?}");
     assert!(writer.take_held().is_empty(), "nothing to write again");
