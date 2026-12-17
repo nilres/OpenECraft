@@ -132,3 +132,62 @@ fn label_lists_the_values() {
     let cd = ConnDef { number: "12".into(), cross_section: "2.5 mm²".into(), cable: "-W1".into(), core: "BN".into(), ..Default::default() };
     assert_eq!(label(&cd), "12  2.5 mm²  -W1:BN");
 }
+
+/// Where wires cross, the point reads and defines the connection of its line, not of the wire
+/// that comes first in the page.
+#[test]
+fn a_point_on_a_crossing_belongs_to_its_line() {
+    let mut prj = project();
+    prj.pages[0].wires.insert(0, Wire { id: 13, a: p(120.0, 0.0), b: p(120.0, 40.0), color: "BK".into(), ..Default::default() });
+    let open = Netlist::build(&prj, false);
+    assert_eq!(wire_at(&prj.pages[0], p(120.0, 20.0)).unwrap().id, 13);
+    let mut cd = adopt_on(&prj, &open, 0, 12, p(120.0, 20.0));
+    assert_eq!((cd.line, cd.t, cd.color.as_str()), (12, 0.5, ""));
+    (cd.id, cd.color) = (1, "RD".into());
+    prj.pages[0].conn_defs.push(cd);
+    assert_eq!(apply(&mut prj, &open, 0, 1), 1);
+    let color = |id: u64| prj.pages[0].wires.iter().find(|w| w.id == id).unwrap().color.clone();
+    assert_eq!((color(12).as_str(), color(13).as_str()), ("RD", "BK"));
+}
+
+#[test]
+fn the_share_of_a_bent_wire_is_that_of_its_drawn_length() {
+    let w = Wire { id: 1, a: p(40.0, 40.0), b: p(80.0, 40.0), bend: Some([p(0.0, 120.0), p(30.0, 90.0)]), ..Default::default() };
+    for t in [0.0, 0.13, 0.37, 0.5, 0.91, 1.0] {
+        let at = w.at_share(t);
+        assert!(w.distance_to(at) < 1e-3, "{t}: {at:?}");
+        assert!((w.share_at(at) - t).abs() < 1e-3, "{t}: {}", w.share_at(at));
+    }
+}
+
+/// A wire bent or stretched by an edit that places no points takes them along; one that got
+/// shorter leaves the point, which is an orphan.
+#[test]
+fn follow_keeps_points_on_a_bent_wire() {
+    let mut prj = project();
+    prj.pages[0].conn_defs.push(ConnDef { id: 1, pos: p(120.0, 20.0), ..Default::default() });
+    prj.normalize();
+    let before = prj.clone();
+    assert!(loose_pages(&prj, &before, None).is_empty());
+    prj.pages[0].wires[2].bend = Some([p(0.0, 20.0), p(0.0, 20.0)]);
+    let page = prj.pages[0].id;
+    assert!(loose_pages(&prj, &before, Some(&[page + 1])).is_empty(), "another page was changed");
+    assert_eq!(loose_pages(&prj, &before, None), [page]);
+    follow(&mut prj, &before, None);
+    let c = &prj.pages[0].conn_defs[0];
+    assert!(c.pos.dist(p(120.0, 35.0)) < 0.01 && c.line == 12 && (c.t - 0.5).abs() < 1e-3, "{c:?}");
+    assert!(orphans(&prj).is_empty());
+    let settled = prj.clone();
+    follow(&mut prj, &before, None);
+    assert_eq!(prj.pages[0].conn_defs, settled.pages[0].conn_defs, "nothing left to do");
+
+    let mut prj = before.clone();
+    prj.pages[0].wires[2].b = p(180.0, 20.0);
+    follow(&mut prj, &before, None);
+    assert_eq!((prj.pages[0].conn_defs[0].pos, prj.pages[0].conn_defs[0].t), (p(120.0, 20.0), 0.25), "the share follows");
+    let mut prj = before.clone();
+    prj.pages[0].wires[2].b = p(110.0, 20.0);
+    follow(&mut prj, &before, None);
+    assert_eq!(prj.pages[0].conn_defs[0].pos, p(120.0, 20.0));
+    assert_eq!(orphans(&prj).len(), 1);
+}

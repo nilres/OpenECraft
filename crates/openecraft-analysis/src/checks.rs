@@ -44,7 +44,7 @@ pub fn builtin() -> Vec<Check> {
         entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)).local(),
         reading("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::climate::rise::problems(prj)),
-        Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page { kind: *k, ..Default::default() }).collect(), ..Project::default() })).local(),
+        Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page::new(0, "1", "", *k)).collect(), ..Project::default() })).local(),
         entry("connection_definitions", tr_const!("Connection definitions"), |prj, an| openecraft_core::conndef::problems(prj, &an.open)),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
@@ -557,7 +557,7 @@ fn check_layout(prj: &Project) -> Vec<Issue> {
 fn check_open_wire_ends(prj: &Project) -> Vec<Issue> {
     const EDGE: f32 = 12.0;
     let mut v = Vec::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| pg.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.analysed(pg)) {
         let area = openecraft_core::frame::of_page(prj, pi).area();
         let at_edge = |x: f32| x - area.min.x <= EDGE || area.max.x - x <= EDGE;
         for (id, q) in openecraft_core::netlist::open_wire_ends(prj, pg).into_iter().filter(|(_, q)| !at_edge(q.x)) {
@@ -681,7 +681,7 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     }
     if !prj.potentials.is_empty() {
         let mut undefined: BTreeMap<String, (usize, u64)> = BTreeMap::new();
-        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for s in &pg.symbols {
                 let pot = prj.symbol(&s.sym).map(|d| d.func == Func::Potential).unwrap_or(false);
                 if pot && !s.label.is_empty() && prj.potential(&s.label).is_none() {

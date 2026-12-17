@@ -11,7 +11,8 @@ use std::str::FromStr;
 /// Names a connection by its two connection points, sorted, so that exchanging the
 /// source and target ends keeps the key. A connection point is `(symbol id, pin index)`
 /// until connection points get IDs of their own (roadmap 2.43); callers use only the
-/// type, its text form (`12:0-34:1`) and serde.
+/// type, its text form (`12:0-34:1`) and serde. Parallel cable cores between the same
+/// two points are connections with the same key.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ConnectionKey {
     lo: (u64, usize),
@@ -38,14 +39,15 @@ impl fmt::Display for ConnectionKey {
 impl FromStr for ConnectionKey {
     type Err = ();
 
-    /// Reads `<symbol id>:<pin>-<symbol id>:<pin>`, the ends in any order.
+    /// Reads `<symbol id>:<pin>-<symbol id>:<pin>`, the ends in any order; they are two different connection points.
     fn from_str(text: &str) -> Result<ConnectionKey, ()> {
         let end = |t: &str| -> Result<(u64, usize), ()> {
             let (s, p) = t.trim().split_once(':').ok_or(())?;
             Ok((s.trim().parse().map_err(|_| ())?, p.trim().parse().map_err(|_| ())?))
         };
         let (a, b) = text.split_once('-').ok_or(())?;
-        Ok(ConnectionKey::new(end(a)?, end(b)?))
+        let (a, b) = (end(a)?, end(b)?);
+        if a == b { Err(()) } else { Ok(ConnectionKey::new(a, b)) }
     }
 }
 

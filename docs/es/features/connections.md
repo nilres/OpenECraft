@@ -160,7 +160,7 @@ Un punto de definición de conexión sobre un hilo fija
 el número, el color y la sección de toda la conexión y el conductor de su hilo; una
 línea de definición de cable trazada sobre hilos los convierte en conductores de un
 cable (un cable nuevo con conductores numerados, o uno elegido). Un punto se queda en su
-tramo del hilo cuando el hilo se mueve, se estira, se vuelve a trazar, se divide por un
+tramo del hilo cuando el hilo se mueve, se estira, se curva, se vuelve a trazar, se divide por un
 símbolo insertado o se une con un hilo alineado. El número se lee del punto, así que se
 mantiene con estos cambios; un número escrito para la conexión pasa también al punto. La
 comprobación notifica los puntos contradictorios y las líneas de cables desconocidos; la

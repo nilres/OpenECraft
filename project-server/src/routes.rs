@@ -642,6 +642,9 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         return Err(AppError::new(StatusCode::UNPROCESSABLE_ENTITY, refusal));
     }
     server.sessions.touch(&name, &req.session, Instant::now())?;
+    // An older program sends definition points without their lines: bound as the stored ones are,
+    // so that only what its user changed counts as a change.
+    req.project.pages.iter_mut().for_each(|pg| pg.bind_points());
     let stored = server.store.get(&name).ok_or_else(|| not_found(&name))?.project.clone();
     if let Some(user) = &caller.user {
         openecraft_core::review::sign(&stored.review, &mut req.project.review, user);
