@@ -52,10 +52,9 @@ impl App {
                 let reports: Vec<_> = self.plugins.reports().cloned().collect();
                 let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
                 let packed = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok()).map(|f| f.archive_with(&self.session.prj, &opts, reports.clone()));
-                let bytes = match packed {
-                    Some(Ok(bytes)) => bytes,
-                    Some(Err(e)) => return self.notify(ctx, e),
-                    None => archive::archive_with(&self.session.prj, &opts, reports),
+                let bytes = match packed.unwrap_or_else(|| archive::archive_with(&self.session.prj, &opts, reports)) {
+                    Ok(bytes) => bytes,
+                    Err(e) => return self.notify(ctx, e),
                 };
                 self.export_bytes(ctx, self.suggested_name(archive::ARCHIVE_EXT), (tr("OpenECraft project archive"), archive::ARCHIVE_EXT), &bytes);
             }
@@ -412,7 +411,7 @@ impl App {
             Ok(s) => s,
             Err(e) => return self.notify_error(ctx, e),
         };
-        match self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
+        match sub.checked_json().and_then(|json| self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &json)) {
             Ok(Some(path)) => {
                 let step = Step::Extract { name: st.sub_name.clone(), description: st.sub_description.clone(), pages, date };
                 if let Err(e) = projects_step(&mut self.session, &self.plugins, step) {

@@ -2,7 +2,7 @@ use super::*;
 use crate::reports::table;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::forms::{ReportColumn, ReportSort};
-use openecraft_core::model::ReportKind;
+use openecraft_core::model::{Page, PageKind, ReportKind};
 use openecraft_core::sample::{demo_project, EXAMPLES};
 
 fn col(header: &str, format: &str, width: f32) -> ReportColumn {
@@ -132,4 +132,43 @@ fn quantities_add_up_in_the_unit_of_the_first_and_other_texts_are_errors() {
     assert_eq!(combine(Aggregate::Avg, vec![Value::Num(1.0), Value::Num(2.0)]).text(), "1.5");
     assert_eq!(combine(Aggregate::Min, Vec::new()), Value::Empty);
     assert!(matches!(combine(Aggregate::Sum, vec![Value::Num(1.0), Value::Text("x".into())]), Value::Error(_)));
+}
+
+#[test]
+fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
+    let prj = demo_project();
+    let name = || vec![col("Page", "page.name", 1.0)];
+    let sort = vec![ReportSort { format: "page.symbolz".into(), descending: false }];
+    let wrong = [
+        ReportDef { filter: "page.symbolz > 0".into(), columns: name(), ..ReportDef::default() },
+        ReportDef { sorts: sort, columns: name(), ..ReportDef::default() },
+        ReportDef { columns: vec![col("Devices", "page.symbolz", 1.0)], ..ReportDef::default() },
+        ReportDef { root: ReportRoot::Cable, columns: vec![col("Devices", "page.symbolz", 1.0)], ..ReportDef::default() },
+    ];
+    for def in wrong {
+        let error = run(&prj, &def).unwrap_err();
+        assert!(error.contains("page.symbolz"), "{error}");
+    }
+    // Only some functions are terminals: their properties are no mistake in a filter of functions.
+    let terminals = ReportDef { root: ReportRoot::Function, filter: "terminal.strip <> \"\"".into(), columns: vec![col("Strip", "terminal.strip", 1.0)], ..ReportDef::default() };
+    let t = run(&prj, &terminals).unwrap();
+    assert!(!t.rows.is_empty() && t.rows.iter().all(|r| r[0].starts_with(['-', '=', '+'])), "{:?}", t.rows);
+}
+
+#[test]
+fn a_sort_compares_all_rows_the_same_way() {
+    let mut prj = Project::default();
+    prj.pages = ["10", "2a", "1.10", "9", "1.9", "-5", "-4x", "-3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    let def = ReportDef { sorts: vec![ReportSort { format: "page.name".into(), descending: false }], columns: vec![col("Page", "page.name", 1.0)], ..ReportDef::default() };
+    let names: Vec<String> = run(&prj, &def).unwrap().rows.into_iter().map(|mut r| r.remove(0)).collect();
+    assert_eq!(names, ["-3", "-4x", "-5", "1.9", "1.10", "2a", "9", "10"]);
+
+    let power = |x: f64, unit: &str| Value::quantity(x, UnitGroup::Power.unit(unit).unwrap());
+    let (small, large) = (power(900.0, "W"), power(1.5, "kW"));
+    assert!(all_amounts([&large, &Value::Empty, &small].into_iter()));
+    assert_eq!(compare(&small, &large, true), Ordering::Less);
+    assert_eq!(compare(&Value::Empty, &small, true), Ordering::Less);
+    assert!(!all_amounts([&small, &Value::Num(1.0)].into_iter()), "a quantity and a number have no common value");
+    assert!(!all_amounts([&Value::Num(1.0), &Value::Text("2".into())].into_iter()));
+    assert!(!all_amounts([&Value::Empty].into_iter()));
 }

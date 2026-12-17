@@ -341,6 +341,7 @@ Length	Długość
 Letter-code class	Klasa kodu literowego
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litery od A do Z, dalsze dopuszczalne kody po | (QA|FC); puste: litery symboli
 Level	Poziom
+Library items	Elementy biblioteki
 Lifecycle	Cykl życia
 Light	Jasny
 Light distribution	Rozsył światła
@@ -408,6 +409,7 @@ NO contact	Styk zwierny
 Name	Nazwa
 Name (default: the name of the file)	Nazwa (domyślnie: nazwa pliku)
 Name of the block	Nazwa bloku
+Name of the copy	Nazwa kopii
 Name of the plot, e.g. the cadastral parcel	Nazwa działki, np. działka ewidencyjna
 Name of the point, e.g. a survey point	Nazwa punktu, np. punkt osnowy
 Name of the scheme	Nazwa wzorca
@@ -472,6 +474,7 @@ No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
 No user defined property {}	Brak właściwości zdefiniowanej przez użytkownika {}
 No wire with id {}	Brak przewodu o identyfikatorze {}
+No workspace named {}	Nie ma obszaru roboczego o nazwie {}
 Nominal size	Średnica nominalna
 None	Brak
 Not OK	Nie OK
@@ -499,7 +502,9 @@ OK	OK
 Off	Wył.
 On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
+Only the items of this kind, e.g. part, symbol or title_block	Tylko elementy tego rodzaju, np. part, symbol lub title_block
 Only web and e-mail addresses (http, https, mailto) are links	Tylko adresy internetowe i e-mail (http, https, mailto) są linkami
+Open the dialogs again that were open at exit in the reopened project	Otwórz ponownie w ponownie otwartym projekcie okna dialogowe otwarte przy zamykaniu
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
 Operating pressure	Ciśnienie robocze
@@ -840,6 +845,7 @@ To check	Do sprawdzenia
 Tools	Narzędzia
 Top	Góra
 Total	Razem
+Total weight	Masa całkowita
 Transformer	Transformator
 Tutorial	Samouczek
 Type	Typ
@@ -860,6 +866,7 @@ Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
+Unknown kind of library item: {} (kinds: {})	Nieznany rodzaj elementu biblioteki: {} (rodzaje: {})
 Unknown language: {}	Nieznany język: {}
 Unknown macro box	Nieznana ramka makra
 Unknown node: {}	Nieznany węzeł: {}
@@ -932,6 +939,7 @@ page {}	strona {}
 pcs	szt.
 portrait	pionowo
 rejected	odrzucona
+removed	usunięto
 right	w prawo
 spare	rezerwa
 strip {} mm, {}	odizolować {} mm, {}
