@@ -1313,8 +1313,11 @@ pub fn part_symbol_for_card(
     }
     let k = selected["symbol"]["key"].as_str()?;
     if !installed(project, selected) {
+        // A newer revision of a definition the project holds (a reimport that understood
+        // more pins) replaces it as an explicit reimport does: only an unedited one,
+        // and only when the wire ends of its placed instances stay.
         let v = Variant::deserialize(selected).ok()?;
-        install(&mut project.symbols, &[v]);
+        import_project(project, &[v]);
     }
     symbol_of(project, k)
 }

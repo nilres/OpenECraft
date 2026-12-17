@@ -621,6 +621,30 @@ fn reimport_preserves_placed_pin_overrides_when_new_contacts_precede_existing_on
 }
 
 #[test]
+fn a_reimport_that_adds_pins_reaches_the_project_symbol() {
+    // An older import did not understand the contact: the definition has no pins.
+    let pinless = decode(&MACRO.replace(r#"A1262="13""#, r#"A1262="998""#)).unwrap();
+    let with_pins = decode(MACRO).unwrap();
+    assert!(pinless[0].symbol.pins.is_empty() && with_pins[0].symbol.pins.len() == 1);
+    let part = |variants: &[Variant]| openecraft_parts::Part { number: "EK1100".into(), eplan_variants: variants.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
+    let mut project = openecraft_core::model::Project::new_default();
+    let (key, pins) = part_symbol(&mut project, &part(&pinless), None).unwrap();
+    assert!(pins.is_empty());
+    project.pages[0].symbols.push(openecraft_core::model::SymbolInst { sym: key.into(), ..Default::default() });
+    assert_eq!(part_symbol_ready(&project, &part(&with_pins), None), Ready::NeedsInstall);
+    let (key, pins) = part_symbol(&mut project, &part(&with_pins), None).unwrap();
+    assert_eq!((key, pins), (with_pins[0].symbol.key.as_str(), vec!["1".to_string()]));
+    assert_eq!(project.symbols.iter().find(|s| s.key == key).unwrap().pins, with_pins[0].symbol.pins);
+    // An edited definition stays as it was.
+    let mut edited = openecraft_core::model::Project::new_default();
+    part_symbol(&mut edited, &part(&pinless), None).unwrap();
+    edited.symbols[0].name = "Local edit".into();
+    let (_, pins) = part_symbol(&mut edited, &part(&with_pins), None).unwrap();
+    assert!(pins.is_empty());
+    assert_eq!(edited.symbols[0].name, "Local edit");
+}
+
+#[test]
 fn reimport_updates_source_graphics_and_preserves_changed_endpoints() {
     let v = decode(MACRO).unwrap();
     let mut symbols = Vec::new();
