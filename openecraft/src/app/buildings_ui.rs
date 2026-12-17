@@ -1,6 +1,7 @@
 use super::App;
 use egui::RichText;
 use openecraft_core::panel::{self, earthing, roofs, solar};
+use openecraft_ui::ui_kit;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 pub(crate) use openecraft_panes::app::buildings_ui::*;
@@ -106,8 +107,8 @@ impl App {
         let was = b.roofs[k].clone();
         let mut r = was.clone();
         let on = buildings_on(&self.plugins);
-        let asks = openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, &roof_title);
+        let asks = ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, &roof_title);
             ui.weak(&clicked_info);
             if !on {
                 ui.weak(plugin_off());

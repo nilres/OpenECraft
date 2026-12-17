@@ -11,6 +11,7 @@ use openecraft_core::panel::EnclosureExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::PartDrag;
+use openecraft_ui::ui_kit;
 use crate::commands::Cmd;
 use crate::editor::{EguiDraw, Palette};
 use crate::gestures::{MouseAction, Role};
@@ -1683,7 +1684,7 @@ impl PanelUi {
         let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part)| part.as_ref().is_none_or(parts::is_enclosure));
         let tree_max_h = (ui.available_height() * 0.5).max(140.0);
         // Right-clicked or dropped onto outside the rows: the background of the tree.
-        let r = panel_card(ui, |ui| {
+        let r = ui_kit::card(ui, |ui| {
             ui.scope_builder(egui::UiBuilder::new().sense(Sense::click()), |ui| {
                 ui.horizontal_wrapped(|ui| {
                     // Not selectable: a right click on it opens the menu of the tree.
@@ -1747,7 +1748,7 @@ impl PanelUi {
         if let Some((number, room)) = tree.dropped {
             self.part_dropped(prj, db, &number, room);
         }
-        panel_card(ui, |ui| self.navigator_devices(ui, prj, db));
+        ui_kit::card(ui, |ui| self.navigator_devices(ui, prj, db));
     }
 
     /// While an enclosure is dragged: the place at the end of the navigator's tree where
@@ -1977,16 +1978,16 @@ impl PanelUi {
     pub fn properties(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, db: &PartsDb) {
         let Some(ei) = self.enclosure_index(prj) else { return };
         if let Some(wi) = self.wire_index(an) {
-            panel_card(ui, |ui| self.wire_properties(ui, prj, an, wi));
+            ui_kit::card(ui, |ui| self.wire_properties(ui, prj, an, wi));
             return;
         }
         if self.selected_route.as_ref().is_some_and(|k| an.routing.item(k).is_some()) {
-            panel_card(ui, |ui| self.route_properties(ui, prj, an));
+            ui_kit::card(ui, |ui| self.route_properties(ui, prj, an));
             return;
         }
         let sel: Vec<u64> = self.selection.iter().copied().collect();
         if sel.len() > 1 {
-            panel_card(ui, |ui| {
+            ui_kit::card(ui, |ui| {
                 ui.label(RichText::new(tr_fmt!("{} items selected", sel.len())).strong());
                 ui.horizontal_wrapped(|ui| {
                     if icons::text_button(ui, Icon::Rotate, tr("Rotate")).clicked() {
@@ -2356,7 +2357,7 @@ impl PanelUi {
             return;
         }
         if prj.layout.enclosures[ei].is_room() {
-            panel_card(ui, |ui| self.room_properties(ui, prj, ei, an));
+            ui_kit::card(ui, |ui| self.room_properties(ui, prj, ei, an));
             return;
         }
         // Enclosure properties
@@ -5309,22 +5310,6 @@ pub struct Cut {
     pub clip: panel::PanelClip,
     /// The devices among the items cut: back to the devices to place.
     pub devices: usize,
-}
-
-/// Elevated tonal card matching `openecraft_panes::ui_kit::card`.
-fn panel_card<R>(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui) -> R) -> R {
-    let s = openecraft_shell::style::surface(ui.visuals());
-    egui::Frame::new()
-        .fill(s.card)
-        .stroke(Stroke::new(1.0, s.card_border))
-        .corner_radius(egui::CornerRadius::same(8))
-        .inner_margin(egui::Margin::symmetric(10, 8))
-        .show(ui, |ui| {
-            ui.set_min_width(ui.available_width());
-            ui.spacing_mut().item_spacing.y = 6.0;
-            body(ui)
-        })
-        .inner
 }
 
 #[cfg(test)]
