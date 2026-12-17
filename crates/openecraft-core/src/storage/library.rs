@@ -2,7 +2,7 @@
 //! one item (a part, a symbol, a title block, a plot frame, a macro, a report scheme, a
 //! property arrangement, a function definition, a property definition, a replacement
 //! table, a page template, a layer, the form of a report kind, a rule set, the plot style
-//! table, the dictionary, a labeling scheme) in a minimal envelope (format version, ID, kind, standard, key,
+//! table, the dictionary, a labeling scheme, a page type) in a minimal envelope (format version, ID, kind, standard, key,
 //! name, the item). The form of a report kind is keyed by its report (`parts_list`); the
 //! plot style table and the dictionary are one item each, keyed `project`; a labeling scheme,
 //! keyed by its name, is taken out of the marking settings of the index (`marking/schemes`). The
@@ -102,7 +102,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 17] = [
+const KINDS: [Kind; 18] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
@@ -120,6 +120,7 @@ const KINDS: [Kind; 17] = [
     Kind { name: "plot_style_table", source: Source::One { file: INDEX, field: "plot_table", key: ONE }, read: None, traced: false },
     Kind { name: "dictionary", source: Source::One { file: "data/languages.json", field: "dictionary", key: ONE }, read: None, traced: false },
     Kind { name: "labeling_scheme", source: Source::Whole { file: INDEX, field: "marking/schemes", key: "name" }, read: Some(read::<crate::model::marking::Scheme> as Read), traced: true },
+    Kind { name: "page_type", source: Source::Whole { file: INDEX, field: "page_types", key: "key" }, read: Some(read::<crate::model::page_types::PageType> as Read), traced: false },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
@@ -872,6 +873,22 @@ fn normal_form(value: &Value, out: &mut String) {
         },
         other => out.push_str(&other.to_string()),
     }
+}
+
+/// The item the library file `rel` holds (`content`), with its hash: none for an order file,
+/// a file of another standard, one that is no envelope or whose key is empty (such an entry is
+/// not listed by [`items_of`] either).
+pub fn item_of_file(rel: &str, content: &[u8]) -> Option<Item> {
+    // An order file is the only library file directly in the folder of the standard.
+    let in_kind = rel.strip_prefix(&format!("{DIR}/{STANDARD}/")).is_some_and(|rest| rest.contains('/'));
+    if !is_file(rel) || !in_kind {
+        return None;
+    }
+    let envelope: Envelope<Value> = serde_json::from_slice(content).ok()?;
+    if envelope.key.is_empty() || !KINDS.iter().any(|k| k.name == envelope.kind) {
+        return None;
+    }
+    Some(Item { hash: item_hash(&envelope.item), kind: envelope.kind, key: envelope.key, id: envelope.id })
 }
 
 /// The library items of the project with their hashes, from the files a project folder

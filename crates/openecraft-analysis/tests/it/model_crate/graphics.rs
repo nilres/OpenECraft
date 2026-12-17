@@ -534,3 +534,15 @@ fn a_line_too_short_for_its_heads_is_drawn_whole() {
     let long = Shape { b: p(10.0, 0.0), ..line };
     assert_eq!(arrow_cut(&long, 0.25), Some(vec![p(2.5, 0.0), p(7.5, 0.0)]));
 }
+
+/// Review of #849: a closed spline of equal points had no outline, so it could not be picked.
+#[test]
+fn a_spline_of_equal_points_keeps_a_place_on_the_page() {
+    for kind in [ShapeKind::Polyline, ShapeKind::Polygon] {
+        let s = Shape { kind, pts: vec![p(5.0, 5.0); 3], spline: true, ..Default::default() };
+        assert_eq!(outline(&s).0, vec![p(5.0, 5.0)], "{kind:?}");
+        assert!(shape_bounds(&s).width() == 0.0 && shape_bounds(&s).min == p(5.0, 5.0));
+    }
+    let ring = Shape { kind: ShapeKind::Polygon, pts: vec![p(5.0, 5.0); 3], spline: true, ..Default::default() };
+    assert!(shape_hit(&ring, p(5.2, 5.0), 0.5));
+}

@@ -94,6 +94,7 @@ pub enum Cmd {
     ConnDefTool,
     CableDefTool,
     StructureBoxTool,
+    RegionTool,
     JunctionTool,
     CornerTool,
     CrossingTool,
@@ -135,6 +136,7 @@ pub enum Cmd {
     ResetBasePoint,
     Increment,
     GridUnits,
+    KeyboardCursor,
     AutoConnectSelection,
     JoinCollinear,
     ApplyConnDefs,
@@ -267,6 +269,7 @@ pub enum Cmd {
     EditFormat,
     SymbolEditor,
     Forms,
+    LibraryItems,
     ReportBlocks,
     PartsManagement,
     DataPortal,
@@ -274,6 +277,8 @@ pub enum Cmd {
     Vault,
     ManagePlugins,
     PluginCommands,
+    PluginPanes,
+    AddPluginSymbols,
     Assistant,
     SimulationPane,
     SimulationTiming,
@@ -481,6 +486,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::ConnDefTool
             | Cmd::CableDefTool
             | Cmd::StructureBoxTool
+            | Cmd::RegionTool
             | Cmd::JunctionTool
             | Cmd::CornerTool
             | Cmd::CrossingTool
@@ -710,6 +716,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Cable definition: draw a line across the wires that are cores of a cable")),
     d(C::StructureBoxTool, "structure_box", tr_const!("Structure box"), I::StructureBox)
         .tip(tr_const!("Structure box: draw a rectangle around an area whose devices take other function (=) or location (+) identifiers than the page")),
+    d(C::RegionTool, "region_tool", tr_const!("Region"), I::Region)
+        .tip(tr_const!("Region: draw an outline of any shape whose devices take its structure identifiers and property values")),
     d(C::JunctionTool, "t_junction", tr_const!("T-junction"), I::Junction)
         .tip(tr_const!("Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets")),
     d(C::CornerTool, "corner", tr_const!("Corner"), I::Corner)
@@ -763,8 +771,12 @@ pub static ALL: &[Def] = &[
         .toggle()
         .tip(tr_const!("The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point")),
     d(C::ResetBasePoint, "reset_base_point", tr_const!("Reset base point"), I::Home).tip(tr_const!("The coordinates start from the page origin again")),
-    d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection: the grid size or a step of its own")),
+    d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own")),
     d(C::GridUnits, "grid_units", tr_const!("Coordinates in grid units"), I::Grid).toggle().tip(tr_const!("The status bar counts the coordinates in steps of the grid instead of mm")),
+    d(C::KeyboardCursor, "keyboard_cursor", tr_const!("Keyboard cursor"), I::Select)
+        .toggle()
+        .keys("F9")
+        .tip(tr_const!("A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),
@@ -969,6 +981,9 @@ pub static ALL: &[Def] = &[
     d(C::EditFormat, "edit_format", tr_const!("Format…"), I::Calculator).tip(tr_const!("Edits the format of a block property as text or as a list of elements")),
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
+    d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
+        .tool(ToolPane::LibraryItems)
+        .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)
@@ -982,6 +997,11 @@ pub static ALL: &[Def] = &[
     d(C::PluginCommands, "plugin_commands", tr_const!("Plugin commands"), I::Plugin)
         .tool(ToolPane::PluginCommands)
         .tip(tr_const!("The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab")),
+    d(C::PluginPanes, "plugin_panes", tr_const!("Plugin panes"), I::Plugin)
+        .tool(ToolPane::PluginPanes)
+        .tip(tr_const!("The tables the plugins show of the open project, up to date after every change")),
+    d(C::AddPluginSymbols, "add_plugin_symbols", tr_const!("Add plugin symbols"), I::Plugin)
+        .tip(tr_const!("Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins")),
     d(C::Assistant, "ai_assistant", tr_const!("AI assistant"), I::Assistant)
         .tool(ToolPane::Assistant)
         .keys("Ctrl+Alt+I")

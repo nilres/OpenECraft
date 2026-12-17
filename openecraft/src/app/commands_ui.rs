@@ -58,6 +58,7 @@ impl App {
         }
         match cmd {
             Cmd::Undo => self.session.can_undo(),
+            Cmd::AddPluginSymbols => self.plugins.symbols().any(|s| self.session.prj.symbol(&s.key).is_none()),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
@@ -143,6 +144,8 @@ impl App {
             Cmd::EnterCoordinates => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none() && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
             Cmd::SetBasePoint => pages > 0 && self.active_doc.is_page() && !self.closed,
             Cmd::ResetBasePoint => self.page_id().is_some_and(|id| self.editor.coords.base_on(id).is_some()),
+            // The keys reach the page of the main window, as for Enter coordinates.
+            Cmd::KeyboardCursor => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none(),
             _ => true,
         }
     }
@@ -192,6 +195,7 @@ impl App {
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::GridUnits => self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.active(),
             Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
             Cmd::FreezePage => self.page_frozen(),
@@ -228,6 +232,7 @@ impl App {
             Cmd::ConnDefTool => *tool == Tool::ConnDef,
             Cmd::CableDefTool => *tool == Tool::CableDef,
             Cmd::StructureBoxTool => *tool == Tool::StructureBox,
+            Cmd::RegionTool => *tool == Tool::Region,
             Cmd::JunctionTool => *tool == Tool::Junction(JunctionKind::Tee),
             Cmd::CornerTool => *tool == Tool::Junction(JunctionKind::Corner),
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
@@ -470,6 +475,10 @@ impl App {
                 }
             }
             Cmd::MultipleCopy => self.arrange_ui.show_copy = true,
+            Cmd::AddPluginSymbols => match super::plugins_ui::add_plugin_symbols(&mut self.session, &self.plugins) {
+                Ok(n) => self.notify(ctx, super::counted(n, tr("1 symbol of the plugins added to the project library"), tr_fmt!("{} symbols of the plugins added to the project library", n))),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Cmd::MoveBy => self.arrange_ui.show_move = true,
             Cmd::AlignCoreLabels => self.start_core_label_alignment(),
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
@@ -585,6 +594,7 @@ impl App {
             Cmd::ConnDefTool => self.set_tool(Tool::ConnDef),
             Cmd::CableDefTool => self.set_tool(Tool::CableDef),
             Cmd::StructureBoxTool => self.set_tool(Tool::StructureBox),
+            Cmd::RegionTool => self.set_tool(Tool::Region),
             Cmd::JunctionTool => self.set_tool(Tool::Junction(JunctionKind::Tee)),
             Cmd::CornerTool => self.set_tool(Tool::Junction(JunctionKind::Corner)),
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
@@ -625,6 +635,7 @@ impl App {
                 self.editor.coords.picking_base = false;
             }
             Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.toggle(),
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
@@ -779,13 +790,7 @@ impl App {
             Cmd::FullScreen => self.toggle_full_screen(ctx),
             Cmd::MinimizeRibbon => self.shell.ribbon_minimized = !self.shell.ribbon_minimized,
             // ------------------------------------------------------------ engineering
-            Cmd::DeviceNumbering => {
-                // The run starts from the format new devices get their tags by.
-                if self.session.prj.device_tags.by_format {
-                    self.numbering_ui.devices.format = self.session.prj.device_tags.format.clone();
-                }
-                self.numbering_ui.show_devices = true;
-            }
+            Cmd::DeviceNumbering => self.open_device_numbering(),
             Cmd::DeviceTags => self.settings.open_at(settings_ui::Node::DeviceTags),
             Cmd::WireNumbering => self.settings.open_at(settings_ui::Node::WireNumbering),
             Cmd::UpdateReportBlocks => self.generate_report_blocks(ctx),

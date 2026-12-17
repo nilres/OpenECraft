@@ -633,6 +633,7 @@ Engineered	Progettato
 Engineering unit	Unità fisica
 Entire project	Progetto intero
 Entire project without reports	Progetto intero senza report
+Entries in the list of recent projects	Voci nell'elenco dei progetti recenti
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Apparecchiature accessibili per esercizio, verifica e manutenzione
 Equipment and protective measures suit the external influences	Apparecchiature e misure di protezione adatte alle influenze esterne
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	Contatto NA, ritardato all'eccitazione KT (GOST)
 NO contact, on-delay TLR (JIS)	Contatto NA, ritardato all'eccitazione TLR (JIS)
 NO contact, timed closing (NFPA)	Contatto NA, chiusura ritardata (NFPA)
 Nailboard {}	Tavola chiodata {}
+Name written as creator and editor	Nome scritto come autore e redattore
 Names building level {}, which the files do not have	Nomina il piano {}, che i file non hanno
 Names enclosure {}, which the files do not have	Nomina l'armadio {}, che i file non hanno
 Names panel item {}, which the files do not have	Nomina l'elemento del quadro {}, che i file non hanno
@@ -1269,6 +1271,7 @@ No subproject {}	Nessun sottoprogetto {}
 No such page or level	Pagina o piano inesistente
 No such reference drawing on the page	Nessun disegno di riferimento di questo tipo nella pagina
 No surge protective device at the supply (IEC 60364-4-44)	Nessun limitatore di sovratensione sull'alimentazione (IEC 60364-4-44)
+No symbol {} in the project	Nessun simbolo {} nel progetto
 No template of the user is named {}	Nessun modello dell'utente si chiama {}
 No terminal {}	Nessun morsetto {}
 No window {}	Nessuna finestra {}
@@ -1321,6 +1324,7 @@ Number of rows of the plot frame	Numero di righe della cornice
 Number of sheets	Numero di fogli
 Number of switch positions	Numero di posizioni di commutazione
 Number of symbols	Numero di simboli
+Number of undo steps	Numero di passi di annullamento
 Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
@@ -1441,6 +1445,7 @@ Page numbers used more than once	Numeri di pagina usati più volte
 Page order	Ordine delle pagine
 Page property of the property database (by key)	Proprietà di pagina del database delle proprietà (tramite la chiave)
 Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
+Page types	Tipi di pagina
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
 Page {} is locked	La pagina {} è bloccata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
@@ -1699,7 +1704,6 @@ Redundancy	Ridondanza
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Disegno di riferimento (nome o id): la pagina che lo contiene, nelle sue coordinate, perché l'altro settore lo acquisisca come riferimento esterno
 Reference to another page	Rimando a un'altra pagina
 Reflected light in the average	Luce riflessa nella media
-Region	Regione
 Region {} and structure box {} on page {} overlap without one lying inside the other	La regione {} e il riquadro di struttura {} nella pagina {} si sovrappongono senza che uno sia dentro l'altro
 Region {} on page {} encloses no area	La regione {} nella pagina {} non racchiude alcuna area
 Region {} on page {} has a corner more than {} mm from the origin	La regione {} nella pagina {} ha un vertice a più di {} mm dall'origine
@@ -1879,6 +1883,8 @@ Service unit (filter, regulator, lubricator)	Gruppo di trattamento aria (filtro,
 Setpoint	Valore nominale
 Setting range	Campo di regolazione
 Setting range of the motor protection switch	Campo di regolazione del salvamotore
+Setting {} takes a single value, not a list or an object: its value is left out	L'impostazione {} accetta un solo valore, non un elenco né un oggetto: il valore viene omesso
+Setting {} takes a whole number from {} to {}: {} is read as {}	L'impostazione {} accetta un numero intero da {} a {}: {} viene letto come {}
 Sheath colour	Colore della guaina
 Sheath material	Materiale della guaina
 Shed roof	Tetto a una falda
@@ -2161,6 +2167,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	La libreria contiene {} macro; indicarne una
 The light transmittance of a glass is above 0 and at most 1	La trasmittanza luminosa di un vetro è superiore a 0 e al massimo 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	L'illuminazione di un piano di uffici: un ufficio open space, un corridoio e una sala riunioni con i loro usi, pannelli LED con una distribuzione luminosa propria e downlight come i campi che l'area Illuminazione dispone per l'illuminamento richiesto da ciascun uso; la mappa dei lux del livello, il report dei locali con ciò che richiedono e raggiungono, gli apparecchi di illuminazione sul piano di installazione.
+The lock {} was left by a program that stopped and was taken over	Il blocco {} lasciato da un programma terminato è stato rilevato
 The loop does not end within a cycle	Il loop non termina entro un ciclo
 The luminaire can hang 0 to {} mm below the ceiling	L'apparecchio di illuminazione può essere sospeso da 0 a {} mm sotto il soffitto
 The macro box has no items left	Il riquadro macro non ha più elementi
@@ -2558,7 +2565,6 @@ pink	rosa
 pressure	pressione
 red	rosso
 released	rilasciato
-removed	rimosso
 rerouted (frozen route no longer possible)	reinstradato (percorso congelato non più possibile)
 resolved	risolto
 return	ritorno
@@ -2623,7 +2629,8 @@ yellow	giallo
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
 {} is a colour code of IEC 60757	{} è un codice colore della IEC 60757
 {} is a name the file system keeps for a device	{} è un nome che il file system riserva a un dispositivo
-{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} è un'impostazione di questo computer: impostala in Impostazioni › All'avvio o con set_setting_level
+{} is a setting of the user: only the settings file of the user holds it	{} è un'impostazione dell'utente: solo il file di impostazioni dell'utente la contiene
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} è un'impostazione di questo computer: impostala nella finestra delle impostazioni o con set_setting_level
 {} is above the last step	{} è oltre l'ultimo gradino
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria
 {} is damaged: {}	{} è danneggiato: {}
@@ -2646,6 +2653,7 @@ yellow	giallo
 {} is not a variable for whole numbers	{} non è una variabile per numeri interi
 {} is not an approver of this project	{} non è un approvatore di questo progetto
 {} is not connected to the mains: place it without a protective device	{} non è collegato alla rete: posizionarlo senza dispositivo di protezione
+{} is not in the library {} of {}	{} non è nella libreria {} di {}
 {} is not on the same level as {}	{} non è allo stesso livello di {}
 {} is not placed in the plant layout	{} non è posizionato nel layout dell'impianto
 {} is on page {}, which is released: renaming it would change the page	{} si trova sulla pagina {}, che è rilasciata: rinominarlo modificherebbe la pagina
@@ -2679,12 +2687,14 @@ yellow	giallo
 {} protective devices of the mains have no breaking capacity data	{} dispositivi di protezione della rete non hanno dati sul potere di interruzione
 {} regions were left out: a region cannot belong to a model option	{} regioni sono state tralasciate: una regione non può appartenere a un'opzione di modello
 {} report references converted to report names	{} riferimenti ai report convertiti in nomi di report
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} righe di revisione di elementi della libreria non sono state scritte nella cronologia della cartella del progetto e sono state scartate
 {} rooms, doors and devices of floor plans that found no place in the layout	{} locali, porte e apparecchi di piante che non hanno trovato posto nello spazio di montaggio
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} fogli sono piante con {} locali, {} porte e {} apparecchi
 {} single part assignments converted to part lists	{} assegnazioni di singoli articoli convertite in elenchi di articoli
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
+{} takes a whole number from {} to {}	{} accetta un numero intero da {} a {}
 {} takes {} values	{} accetta {} valori
 {} texts are not translated into {}	{} testi non sono tradotti in {}
 {} unused device data records removed	{} record di dati dei dispositivi inutilizzati rimossi

@@ -758,6 +758,7 @@ Engineered	Projektiert	Étudiée	Diseñado
 Engineering unit	Physikalische Einheit	Unité physique	Unidad física
 Entire project	Gesamtes Projekt	Projet entier	Proyecto completo
 Entire project without reports	Gesamtes Projekt ohne Auswertungen	Projet entier sans rapports	Proyecto completo sin informes
+Entries in the list of recent projects	Einträge in der Liste der zuletzt verwendeten Projekte	Entrées de la liste des projets récents	Entradas de la lista de proyectos recientes
 Environment	Umgebung	Environnement	Entorno
 Equipment accessible for operation, inspection and maintenance	Betriebsmittel für Bedienung, Prüfung und Wartung zugänglich	Matériel accessible pour l'exploitation, la vérification et la maintenance	Equipos accesibles para el manejo, la inspección y el mantenimiento
 Equipment and protective measures suit the external influences	Betriebsmittel und Schutzmaßnahmen passend zu den äußeren Einflüssen	Matériel et mesures de protection adaptés aux influences externes	Equipos y medidas de protección adecuados a las influencias externas
@@ -1451,6 +1452,7 @@ NO contact, timed closing (NFPA)	Schließer, verzögert schließend (NFPA)	Conta
 Nailboard {}	Nagelbrett {}	Plan de clouage {}	Plano de clavos {}
 Name already used	Name bereits vergeben	Nom déjà utilisé	Nombre ya utilizado
 Name of the system the IDs of the file belong to, e.g. erp (default: csv)	Name des Systems, zu dem die IDs der Datei gehören, z. B. erp (Standard: csv)	Nom du système auquel appartiennent les ID du fichier, p. ex. erp (par défaut : csv)	Nombre del sistema al que pertenecen los ID del archivo, p. ej. erp (por defecto: csv)
+Name written as creator and editor	Als Ersteller und Bearbeiter geschriebener Name	Nom inscrit comme créateur et éditeur	Nombre escrito como creador y editor
 Names building level {}, which the files do not have	Nennt die Gebäudeebene {}, die die Dateien nicht haben	Nomme le niveau du bâtiment {}, que les fichiers n'ont pas	Nombra el nivel del edificio {}, que los archivos no tienen
 Names enclosure {}, which the files do not have	Nennt das Gehäuse {}, das die Dateien nicht haben	Nomme l'enveloppe {}, que les fichiers n'ont pas	Nombra la envolvente {}, que los archivos no tienen
 Names panel item {}, which the files do not have	Nennt das Aufbauelement {}, das die Dateien nicht haben	Nomme l'élément d'implantation {}, que les fichiers n'ont pas	Nombra el elemento de montaje {}, que los archivos no tienen
@@ -1483,6 +1485,7 @@ No internal separation	Keine innere Unterteilung	Pas de séparation interne	Sin 
 No known column in the header row	Keine bekannte Spalte in der Kopfzeile	Aucune colonne connue dans la ligne d'en-tête	Ninguna columna conocida en la fila de encabezado
 No layer {}	Keine Ebene {}	Aucun calque {}	No hay capa {}
 No level {}	Keine Etage {}	Pas de niveau {}	No hay nivel {}
+No library item {} of the kind {}	Kein Bibliothekselement {} der Art {}	Aucun élément de bibliothèque {} du type {}	Ningún elemento de biblioteca {} del tipo {}
 No light	Kein Licht	Pas de lumière	Sin luz
 No luminaire of the room shines	Keine Leuchte des Raums leuchtet	Aucun luminaire de la salle n'éclaire	Ninguna luminaria de la sala ilumina
 No luminaire {}	Keine Leuchte {}	Pas de luminaire {}	No hay luminaria {}
@@ -1511,6 +1514,7 @@ No such reference drawing on the page	Keine solche Referenzzeichnung auf der Sei
 No surge arrester in the main supply ({})	Kein Überspannungsableiter in der Hauptstromversorgung ({})	Pas de parafoudre dans l'alimentation principale ({})	Ningún descargador de sobretensiones en la alimentación principal ({})
 No surge protective device at the supply (IEC 60364-4-44)	Kein Überspannungsschutz an der Einspeisung (IEC 60364-4-44)	Pas de parafoudre à l'alimentation (IEC 60364-4-44)	Sin protector contra sobretensiones en la alimentación (IEC 60364-4-44)
 No symbol libraries in the EPLAN project export	Keine Symbolbibliotheken im EPLAN-Projektexport	Aucune bibliothèque de symboles dans l'export de projet EPLAN	No hay bibliotecas de símbolos en la exportación de proyecto de EPLAN
+No symbol {} in the project	Kein Symbol {} im Projekt	Aucun symbole {} dans le projet	Ningún símbolo {} en el proyecto
 No template of the user is named {}	Keine Vorlage des Benutzers heißt {}	Aucun modèle de l'utilisateur ne s'appelle {}	Ninguna plantilla del usuario se llama {}
 No terminal {}	Keine Klemme {}	Aucune borne {}	No hay borne {}
 No twin ferrule for {} at {} (wire to {})	Keine Zwillingsaderendhülse für {} an {} (Leitung nach {})	Aucun embout double pour {} en {} (fil vers {})	Ninguna puntera doble para {} en {} (cable hacia {})
@@ -1582,6 +1586,7 @@ Number of rows of the plot frame	Anzahl der Zeilen des Plotrahmens	Nombre de lig
 Number of sheets	Anzahl der Blätter	Nombre de feuilles	Número de hojas
 Number of switch positions	Anzahl Schaltstellungen	Nombre de positions	Número de posiciones
 Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
+Number of undo steps	Anzahl der Rückgängig-Schritte	Nombre d'étapes d'annulation	Número de pasos de deshacer
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
@@ -1722,6 +1727,7 @@ Page numbers used more than once	Mehrfach vergebene Seitennummern	Numéros de pa
 Page order	Seitenreihenfolge	Ordre des pages	Orden de páginas
 Page property of the property database (by key)	Seiteneigenschaft der Eigenschaftsdatenbank (über den Schlüssel)	Propriété de page de la base de propriétés (par clé)	Propiedad de página de la base de propiedades (por clave)
 Page structure (=A1+CAB1)	Seitenstruktur (=A1+CAB1)	Structure de la page (=A1+CAB1)	Estructura de la página (=A1+CAB1)
+Page types	Seitentypen	Types de page	Tipos de página
 Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page {} n'a pas de symboles unifilaires	La página {} no tiene símbolos unifilares
 Page {} has two PDM document links, the older one by its name is kept apart	Seite {} hat zwei PDM-Dokumentverknüpfungen, die ältere über ihren Namen wird getrennt aufbewahrt	La page {} a deux liens de document PDM, l'ancien par son nom est conservé à part	La página {} tiene dos vínculos de documento PDM, el antiguo por su nombre se guarda aparte
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada
@@ -2006,7 +2012,6 @@ Redundancy	Redundanz	Redondance	Redundancia
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referenzzeichnung (Name oder ID): die Seite, die sie hat, in ihren Koordinaten, damit das andere Gewerk sie als externe Referenz übernimmt	Dessin de référence (nom ou id) : la page qui le porte, dans ses coordonnées, pour que l'autre corps de métier la reprenne en référence externe	Dibujo de referencia (nombre o id): la página que lo tiene, en sus coordenadas, para que el otro oficio la incorpore como referencia externa
 Reference to another page	Verweis auf eine andere Seite	Renvoi vers une autre page	Referencia a otra página
 Reflected light in the average	Reflektiertes Licht im Mittel	Lumière réfléchie dans la moyenne	Luz reflejada en la media
-Region	Region	Région	Región
 Region {} and structure box {} on page {} overlap without one lying inside the other	Die Region {} und der Strukturkasten {} auf Seite {} überlappen sich, ohne dass eines im anderen liegt	La région {} et le cadre de structure {} de la page {} se chevauchent sans que l'un soit à l'intérieur de l'autre	La región {} y el recuadro de estructura {} de la página {} se solapan sin que uno esté dentro del otro
 Region {} on page {} encloses no area	Region {} auf Seite {} umschließt keine Fläche	La région {} de la page {} n'entoure aucune surface	La región {} de la página {} no encierra ninguna superficie
 Region {} on page {} has a corner more than {} mm from the origin	Region {} auf Seite {} hat eine Ecke mehr als {} mm vom Ursprung entfernt	La région {} de la page {} a un sommet à plus de {} mm de l'origine	La región {} de la página {} tiene una esquina a más de {} mm del origen
@@ -2201,6 +2206,8 @@ Setpoint	Sollwert	Consigne	Consigna
 Setting range	Einstellbereich	Plage de réglage	Rango de ajuste
 Setting range of the motor protection switch	Einstellbereich des Motorschutzschalters	Plage de réglage du disjoncteur moteur	Rango de ajuste del guardamotor
 Setting {} is given twice: its full key counts	Einstellung {} ist doppelt angegeben: ihr voller Schlüssel gilt	Le réglage {} est indiqué deux fois : sa clé complète compte	El ajuste {} se indica dos veces: cuenta su clave completa
+Setting {} takes a single value, not a list or an object: its value is left out	Einstellung {} nimmt einen einzelnen Wert, keine Liste und kein Objekt: ihr Wert wird ausgelassen	Le paramètre {} prend une seule valeur, ni liste ni objet : sa valeur est ignorée	El ajuste {} admite un solo valor, no una lista ni un objeto: su valor se omite
+Setting {} takes a whole number from {} to {}: {} is read as {}	Einstellung {} nimmt eine ganze Zahl von {} bis {}: {} wird als {} gelesen	Le paramètre {} prend un nombre entier de {} à {} : {} est lu comme {}	El ajuste {} admite un número entero de {} a {}: {} se lee como {}
 Several pages are named {}, give the full name: {}	Mehrere Seiten heißen {}, geben Sie den vollständigen Namen an: {}	Plusieurs pages s'appellent {}, indiquez le nom complet : {}	Varias páginas se llaman {}, indique el nombre completo: {}
 Several pages are named {}, rename one of them	Mehrere Seiten heißen {}, benennen Sie eine davon um	Plusieurs pages s'appellent {}, renommez l'une d'elles	Varias páginas se llaman {}, cambie el nombre de una de ellas
 Share of the calculated loop impedance the measured one may reach	Anteil der berechneten Schleifenimpedanz, den die gemessene erreichen darf	Part de l'impédance de boucle calculée que la mesurée peut atteindre	Parte de la impedancia de bucle calculada que puede alcanzar la medida
@@ -2568,6 +2575,7 @@ The library holds {} macros; name one	Die Bibliothek enthält {} Makros; nennen 
 The light transmittance of a glass is above 0 and at most 1	Der Lichttransmissionsgrad eines Glases liegt über 0 und bei höchstens 1	La transmission lumineuse d'un vitrage est supérieure à 0 et d'au plus 1	La transmitancia luminosa de un vidrio es superior a 0 y como máximo 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Die Beleuchtung einer Büroetage: ein Großraumbüro, ein Korridor und ein Besprechungsraum mit ihren Nutzungen, LED-Panels mit eigener Lichtverteilung und Downlights als die Felder, die der Bereich Beleuchtung für die Beleuchtungsstärke anordnet, die jede Nutzung fordert; die Lux-Karte der Etage, der Bericht der Räume mit dem, was sie fordern und erreichen, die Leuchten auf dem Installationsplan.	L'éclairage d'un étage de bureaux : un bureau paysager, un couloir et une salle de réunion avec leurs usages, des panneaux LED avec leur propre distribution lumineuse et des downlights comme les champs que l'espace Éclairage dispose pour l'éclairement que chaque usage demande ; la carte des lux du niveau, le rapport des salles avec ce qu'elles demandent et atteignent, les luminaires sur le plan d'installation.	La iluminación de una planta de oficinas: una oficina diáfana, un pasillo y una sala de reuniones con sus usos, paneles LED con su propia distribución luminosa y downlights como los campos que el área Iluminación distribuye para la iluminancia que pide cada uso; el mapa de lux del nivel, el informe de las salas con lo que piden y alcanzan, las luminarias en el plano de instalación.
 The link does not hold a project	Der Link enthält kein Projekt	Le lien ne contient pas de projet	El enlace no contiene ningún proyecto
+The lock {} was left by a program that stopped and was taken over	Die Sperre {} wurde von einem beendeten Programm hinterlassen und übernommen	Le verrou {} laissé par un programme arrêté a été repris	El bloqueo {} lo dejó un programa que se detuvo y se ha tomado
 The loop does not end within a cycle	Die Schleife endet nicht innerhalb eines Zyklus	La boucle ne se termine pas en un cycle	El bucle no termina dentro de un ciclo
 The lower limit {} is above the upper limit {}	Die untere Grenze {} liegt über der oberen Grenze {}	La limite inférieure {} dépasse la limite supérieure {}	El límite inferior {} es mayor que el límite superior {}
 The luminaire can hang 0 to {} mm below the ceiling	Die Leuchte kann 0 bis {} mm unter der Decke hängen	Le luminaire peut être suspendu de 0 à {} mm sous le plafond	La luminaria puede colgar de 0 a {} mm por debajo del techo
@@ -3052,7 +3060,6 @@ pink	rosa	rose	rosa
 pressure	Druck	pression	presión
 red	rot	rouge	rojo
 released	freigegeben	diffusée	liberada
-removed	entfernt	supprimé	eliminado
 rerouted (frozen route no longer possible)	neu verlegt (eingefrorene Verlegung nicht mehr möglich)	re-routé (tracé figé plus possible)	retendido (el recorrido congelado ya no es posible)
 resolved	erledigt	résolu	resuelto
 return	Rücklauf	retour	retorno
@@ -3112,6 +3119,7 @@ yellow	gelb	jaune	amarillo
 {} exists already: nothing was written over	{} existiert bereits: nichts wurde überschrieben	{} existe déjà : rien n'a été écrasé	{} ya existe: no se sobrescribió nada
 {} expected at the end of the program	Am Ende des Programms wird {} erwartet	{} est attendu à la fin du programme	Se espera {} al final del programa
 {} expected instead of {}	{} wird statt {} erwartet	{} est attendu à la place de {}	Se espera {} en lugar de {}
+{} files or folders of the history of the project folder could not be read	{} Dateien oder Ordner des Verlaufs des Projektordners konnten nicht gelesen werden	{} fichiers ou dossiers de l'historique du dossier de projet n'ont pas pu être lus	{} archivos o carpetas del historial de la carpeta de proyecto no se pudieron leer
 {} files were changed by another program and kept as they are	{} Dateien wurden von einem anderen Programm geändert und bleiben unverändert	{} fichiers ont été modifiés par un autre programme et restent tels quels	{} archivos fueron modificados por otro programa y se conservan como están
 {} fits none of the parts of {}	{} passt zu keinem Artikel von {}	{} ne convient à aucun article de {}	{} no es compatible con ningún artículo de {}
 {} for {} s	{} für {} s	{} pendant {} s	{} durante {} s
@@ -3149,7 +3157,8 @@ yellow	gelb	jaune	amarillo
 {} is a colour code of IEC 60757	{} ist ein Farbcode nach IEC 60757	{} est un code de couleur de l'IEC 60757	{} es un código de color de IEC 60757
 {} is a name the file system keeps for a device	{} ist ein Name, den das Dateisystem für ein Gerät reserviert	{} est un nom que le système de fichiers réserve à un périphérique	{} es un nombre que el sistema de archivos reserva para un dispositivo
 {} is a room and cannot stand in another room	{} ist ein Raum und kann nicht in einem anderen Raum stehen	{} est une salle et ne peut pas se trouver dans une autre salle	{} es una sala y no puede estar en otra sala
-{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie unter Einstellungen › Beim Start oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans Paramètres › Au démarrage ou avec set_setting_level	{} es un ajuste de este equipo: establézcalo en Ajustes › Al iniciar o con set_setting_level
+{} is a setting of the user: only the settings file of the user holds it	{} ist eine Einstellung des Benutzers: nur die Einstellungsdatei des Benutzers enthält sie	{} est un paramètre de l'utilisateur : seul le fichier de paramètres de l'utilisateur le contient	{} es un ajuste del usuario: solo el archivo de ajustes del usuario lo contiene
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} ist eine Einstellung dieses Computers: setzen Sie sie im Einstellungsdialog oder mit set_setting_level	{} est un paramètre de cet ordinateur : définissez-le dans la boîte de dialogue des paramètres ou avec set_setting_level	{} es un ajuste de este equipo: fíjelo en el cuadro de ajustes o con set_setting_level
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
 {} is ambiguous: {} and {}	{} ist mehrdeutig: {} und {}	{} est ambigu : {} et {}	{} es ambiguo: {} y {}
@@ -3195,6 +3204,7 @@ yellow	gelb	jaune	amarillo
 {} is not an approver of this project	{} ist kein Genehmiger dieses Projekts	{} n'est pas approbateur de ce projet	{} no es aprobador de este proyecto
 {} is not an index of {}	{} ist kein Index von {}	{} n'est pas un indice de {}	{} no es un índice de {}
 {} is not connected to the mains: place it without a protective device	{} wird nicht an das Netz angeschlossen: ohne Schutzorgan platzieren	{} n'est pas raccordé au réseau : placez-le sans appareil de protection	{} no se conecta a la red: colóquelo sin dispositivo de protección
+{} is not in the library {} of {}	{} ist nicht in der Bibliothek {} von {}	{} n'est pas dans la bibliothèque {} de {}	{} no está en la biblioteca {} de {}
 {} is not in the table	{} steht nicht in der Tabelle	{} n'est pas dans la table	{} no está en la tabla
 {} is not made for wall mounting: place a mounting rail on the wall first	{} ist nicht für Wandmontage vorgesehen: zuerst eine Tragschiene an die Wand setzen	{} n'est pas prévu pour le montage mural : placez d'abord un rail sur le mur	{} no está previsto para montaje mural: coloque primero un carril en la pared
 {} is not on the same level as {}	{} liegt nicht auf derselben Ebene wie {}	{} n'est pas au même niveau que {}	{} no está en el mismo nivel que {}
@@ -3212,8 +3222,11 @@ yellow	gelb	jaune	amarillo
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behält seine Struktur: seine Hauptfunktionen liegen in verschiedenen Strukturkästen oder Regionen ({})	{} garde sa structure : ses fonctions principales se trouvent dans des cadres de structure ou des régions différents ({})	{} conserva su estructura: sus funciones principales están en recuadros de estructura o regiones distintos ({})
 {} keeps its structure: {} exists already	{} behält seine Struktur: {} existiert bereits	{} garde sa structure : {} existe déjà	{} conserva su estructura: {} ya existe
 {} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)	{} Arten von Datensätzen oder Zeichnungen auf den Stromlaufplanseiten konnten nicht gelesen werden (fehlende Zeichnungen, unbekannte Datensätze)	{} types d'enregistrements ou de dessins sur les pages de schéma n'ont pas pu être lus (dessins manquants, enregistrements inconnus)	{} tipos de registros o dibujos de las páginas de esquema no se pudieron leer (dibujos que faltan, registros desconocidos)
+{} library items were changed outside the history (by an older version, a merge or by hand); their next change links them again	{} Bibliothekselemente wurden außerhalb des Verlaufs geändert (von einer älteren Version, einem Merge oder von Hand); ihre nächste Änderung verknüpft sie wieder	{} éléments de bibliothèque ont été modifiés hors de l'historique (par une version plus ancienne, une fusion ou à la main) ; leur prochaine modification les relie à nouveau	{} elementos de biblioteca se cambiaron fuera del historial (por una versión anterior, una fusión o a mano); su próximo cambio los vuelve a enlazar
 {} lies on the common edge of the regions {} and {}, which give it different values	{} liegt auf der gemeinsamen Kante der Regionen {} und {}, die ihm verschiedene Werte geben	{} se trouve sur le bord commun des régions {} et {}, qui lui donnent des valeurs différentes	{} está en el borde común de las regiones {} y {}, que le dan valores distintos
 {} lies outside page {}	{} liegt außerhalb von Seite {}	{} se trouve hors de la page {}	{} está fuera de la página {}
+{} lines of the history of the project folder could not be read and were skipped	{} Zeilen des Verlaufs des Projektordners konnten nicht gelesen werden und wurden übersprungen	{} lignes de l'historique du dossier de projet n'ont pas pu être lues et ont été ignorées	{} líneas del historial de la carpeta de proyecto no se pudieron leer y se omitieron
+{} lines of the history of the project folder were written by a newer version and were skipped	{} Zeilen des Verlaufs des Projektordners wurden von einer neueren Version geschrieben und übersprungen	{} lignes de l'historique du dossier de projet ont été écrites par une version plus récente et ont été ignorées	{} líneas del historial de la carpeta de proyecto fueron escritas por una versión más reciente y se omitieron
 {} lx with daylight, uniformity {}	{} lx mit Tageslicht, Gleichmäßigkeit {}	{} lx avec lumière du jour, uniformité {}	{} lx con luz diurna, uniformidad {}
 {} lx, UGR at most {}	{} lx, UGR höchstens {}	{} lx, UGR au plus {}	{} lx, UGR como máximo {}
 {} lx, at most {} : 1	{} lx, höchstens {} : 1	{} lx, au plus {} : 1	{} lx, como máximo {} : 1
@@ -3248,6 +3261,7 @@ yellow	gelb	jaune	amarillo
 {} protective devices of the mains have no breaking capacity data	{} Schutzorgane des Netzes haben keine Angabe zum Schaltvermögen	{} appareils de protection du réseau n'ont pas de pouvoir de coupure	{} dispositivos de protección de la red no tienen datos de poder de corte
 {} regions were left out: a region cannot belong to a model option	{} Regionen wurden ausgelassen: Eine Region kann nicht zu einer Modelloption gehören	{} régions ont été omises : une région ne peut pas appartenir à une option de modèle	Se omitieron {} regiones: una región no puede pertenecer a una opción de modelo
 {} report references converted to report names	{} Auswertungsverweise in Auswertungsnamen umgewandelt	{} références de rapport converties en noms de rapport	{} referencias de informe convertidas en nombres de informe
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} Revisionszeilen von Bibliothekselementen konnten nicht in die Historie des Projektordners geschrieben werden und wurden verworfen	{} lignes de révision d'éléments de bibliothèque n'ont pas pu être écrites dans l'historique du dossier de projet et ont été abandonnées	{} líneas de revisión de elementos de biblioteca no se pudieron escribir en el historial de la carpeta del proyecto y se descartaron
 {} rooms, doors and devices of floor plans that found no place in the layout	{} Räume, Türen und Geräte von Grundrissen, die im Layout keinen Platz gefunden haben	{} salles, portes et appareils de plans qui n'ont pas trouvé de place dans l'espace de montage	{} salas, puertas y aparatos de planos que no encontraron sitio en el espacio de montaje
 {} s	{} s	{} s	{} s
 {} schematic pages could not be drawn and were left out	{} Stromlaufplanseiten konnten nicht gezeichnet werden und wurden ausgelassen	{} pages de schéma n'ont pas pu être dessinées et ont été ignorées	{} páginas de esquema no se pudieron dibujar y se omitieron
@@ -3259,6 +3273,7 @@ yellow	gelb	jaune	amarillo
 {} structure identifiers of pages and structure boxes saved as row ids	{} Strukturkennzeichen von Seiten und Strukturboxen werden als Zeilen-IDs gespeichert	{} identifiants de structure des pages et des cadres de structure enregistrés comme identifiants de ligne	{} identificadores de estructura de páginas y cuadros de estructura guardados como identificadores de fila
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} Strukturkennzeichen von Berichtsblöcken und der Vorplanung werden als Zeilen-IDs gespeichert	{} identifiants de structure des blocs de rapport et de la pré-planification enregistrés comme identifiants de ligne	{} identificadores de estructura de bloques de informe y de la planificación previa guardados como identificadores de fila
 {} symbols, {} wires, {} texts / graphics	{} Symbole, {} Leitungen, {} Texte / Grafiken	{} symboles, {} fils, {} textes / graphiques	{} símbolos, {} hilos, {} textos / gráficos
+{} takes a whole number from {} to {}	{} nimmt eine ganze Zahl von {} bis {}	{} prend un nombre entier de {} à {}	{} admite un número entero de {} a {}
 {} takes no named values	{} nimmt keine benannten Werte	{} ne prend pas de valeurs nommées	{} no admite valores con nombre
 {} takes {} values	{} nimmt {} Werte an	{} prend {} valeurs	{} admite {} valores
 {} texts are not translated into {}	{} Texte sind nicht in {} übersetzt	{} textes ne sont pas traduits en {}	{} textos no están traducidos al {}

@@ -1643,6 +1643,32 @@ fn the_layer_commands_answer_with_the_layers_only_items_use() {
     assert_eq!(out["layers"], json!(["Notes", "A", "C"]));
 }
 
+#[test]
+fn project_symbols_keep_the_order_they_are_moved_to_in_their_library() {
+    let (p, _) = setup();
+    let mut prj = openecraft_core::sample::demo_project();
+    for (key, name, library) in [("user:k1", "K1", "Mine"), ("user:k2", "K2", "Mine"), ("user:k3", "K3", "Mine"), ("user:o", "O", "Other")] {
+        prj.symbols.push(openecraft_core::symlib::UserSymbol { key: key.into(), name: name.into(), library: library.into(), ..Default::default() });
+    }
+    let order = |prj: &Project| prj.symbols.library_order("Mine").into_iter().map(|i| prj.symbols[i].key.clone()).collect::<Vec<_>>();
+    let moved = step(&p, &prj, "move_symbol", json!({ "symbol": "user:k3", "before": "user:k1" }), true, &[]);
+    assert_eq!(order(&moved), ["user:k3", "user:k1", "user:k2"]);
+    let moved = step(&p, &moved, "move_symbol", json!({ "symbol": "user:k1" }), true, &[]);
+    assert_eq!(order(&moved), ["user:k3", "user:k2", "user:k1"]);
+    // Save and reload keep the place.
+    let back = openecraft_core::archive::unpack(&openecraft_core::archive::pack(&moved)).unwrap();
+    assert_eq!(order(&back), ["user:k3", "user:k2", "user:k1"]);
+    let folder = openecraft_core::storage::join(&openecraft_core::storage::split(&moved).unwrap()).unwrap().0;
+    assert_eq!(order(&folder), ["user:k3", "user:k2", "user:k1"]);
+    let mut s = crate::builtin::testing::with_project(prj);
+    let out = crate::builtin::testing::run(&mut s, "move_symbol", json!({ "symbol": "user:k2", "before": "user:k1" })).unwrap();
+    assert_eq!(out["symbols"], json!(["user:k2", "user:k1", "user:k3"]));
+    for (args, error) in [(json!({ "symbol": "user:none" }), "No symbol user:none"), (json!({ "symbol": "user:k1", "before": "user:o" }), "is not in the library")] {
+        let e = crate::builtin::testing::run(&mut s, "move_symbol", args).unwrap_err();
+        assert!(e.contains(error), "{e}");
+    }
+}
+
 fn wires_of(prj: &Project) -> Vec<(i64, i64, i64, i64)> {
     let mut w: Vec<_> = prj.pages[0].wires.iter().map(|w| {
         let (a, b) = if (w.a.x, w.a.y) <= (w.b.x, w.b.y) { (w.a, w.b) } else { (w.b, w.a) };
@@ -2185,5 +2211,36 @@ fn macros_carry_the_preferred_designation_sides_of_their_symbols() {
         let place = run(&mut s, "place_pin_label", json!({ "page": "1", "id": id, "pin": pin })).unwrap();
         // Right of the symbol turned a quarter clockwise is below on the page.
         assert_eq!(place["side"], "below", "{place}");
+    }
+}
+
+/// Review of #849: splines from the command line and by agents, as the Spline tool draws them.
+#[test]
+fn polylines_and_polygons_become_splines_by_an_option() {
+    let pl = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = Project::new_default();
+    let (page, pg) = (prj.pages[0].id, prj.pages[0].name.clone());
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "polyline", "points": [[20, 40], [60, 80], [100, 40]], "spline": true }), true, &[page]);
+    let s = prj.pages[0].graphics().shapes()[0].clone();
+    assert!(s.kind == ShapeKind::Polyline && graphics::is_spline(&s));
+    // New points keep it a spline; `false` gives the straight lines back.
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": s.id, "points": [[20, 40], [60, 100], [100, 40]] }), true, &[page]);
+    assert!(prj.pages[0].graphics().shapes()[0].spline);
+    prj = step(&pl, &prj, "update_shape", json!({ "page": pg, "id": s.id, "spline": false }), true, &[page]);
+    assert!(!prj.pages[0].graphics().shapes()[0].spline);
+    prj = step(&pl, &prj, "add_shape", json!({ "page": pg, "kind": "polygon", "points": [[20, 140], [60, 140], [40, 180]], "spline": true, "fill": true }), true, &[page]);
+    let s = &prj.pages[0].graphics().shapes()[1];
+    assert!(graphics::is_spline(s) && s.fill);
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id, kind: ShapeKind::named("Hatch"), pts: vec![p(20.0, 20.0), p(40.0, 20.0)], ..Default::default() });
+    for (cmd, args, text) in [
+        // The curve bulges beyond the points it runs through.
+        ("add_shape", json!({ "page": pg, "kind": "polygon", "points": [[0, 40], [0, 80], [40, 60]], "spline": true }), "would leave the page"),
+        ("add_shape", json!({ "page": pg, "kind": "line", "points": [[20, 20], [40, 20]], "spline": true }), "spline does not apply"),
+        ("update_shape", json!({ "page": pg, "id": id, "points": [[20, 40], [40, 40]] }), "points does not apply"),
+    ] {
+        let mut p = prj.clone();
+        let e = pl.run(pl.command(cmd).unwrap(), &mut p, args.as_object().unwrap()).unwrap_err();
+        assert!(e.contains(text), "{args}: {e}");
     }
 }
