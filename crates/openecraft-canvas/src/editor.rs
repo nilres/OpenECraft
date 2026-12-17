@@ -7,7 +7,7 @@ use crate::gestures::{MouseAction, Role};
 use crate::shortcuts::Action;
 use openecraft_ui::part_editor::PartDrag;
 use openecraft_i18n::{tr, tr_fmt};
-use openecraft_core::geom::{dist_to_segment, p, P, R, GRID};
+use openecraft_core::geom::{cubic_points_within, dist_to_segment, p, Cubic, P, R, GRID};
 use openecraft_core::frame::PlotFrame;
 use openecraft_core::index::{Index, Loc};
 use openecraft_core::engine::CopyOnWrite;
@@ -49,6 +49,8 @@ pub enum Tool {
     Sector,
     Polyline,
     Polygon,
+    /// Smooth curve through the clicked points.
+    Spline,
     Dimension(DimKind),
     /// Connection definition point on a wire.
     ConnDef,
@@ -96,6 +98,7 @@ impl Tool {
             Tool::Sector => ShapeKind::Arc,
             Tool::Polyline => ShapeKind::Polyline,
             Tool::Polygon => ShapeKind::Polygon,
+            Tool::Spline => ShapeKind::Polyline,
             _ => return None,
         })
     }
@@ -399,6 +402,16 @@ impl Draw for EguiDraw<'_> {
                 Runs::Open(runs) => self.painter.extend(runs.into_iter().map(|run| EShape::line(run, st))),
             }
         }
+    }
+
+    /// As few points as the curve needs at this zoom (a tenth of a point on the screen): the
+    /// filled area is cut into triangles in every frame.
+    fn curve(&mut self, pieces: &[Cubic], closed: bool, width: f32, ink: Ink, fill: bool) {
+        let mut pts = cubic_points_within(pieces, 0.1 / self.zoom.max(1e-3));
+        if closed && pts.len() > 1 {
+            pts.pop();
+        }
+        self.poly(&pts, closed, width, ink, fill);
     }
 
     fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
@@ -763,6 +776,8 @@ pub struct Editor {
     pub linked: BTreeSet<u64>,
     /// Base point, increment, grid units and the coordinate entry window.
     pub coords: crate::coords::Coords,
+    /// The keyboard cursor: the arrow keys move it, Enter clicks there.
+    pub key_cursor: crate::key_cursor::KeyCursor,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -899,6 +914,7 @@ impl Default for Editor {
             clip_page: None,
             linked: BTreeSet::new(),
             coords: crate::coords::Coords::default(),
+            key_cursor: crate::key_cursor::KeyCursor::default(),
         }
     }
 }
@@ -964,8 +980,8 @@ fn decode_image(ctx: &egui::Context, doc: &openecraft_core::document::Document) 
     openecraft_ui::pictures::decode(&doc.bytes().ok()?, openecraft_ui::pictures::max_side(ctx))
 }
 
-fn ghost_shape(g: &mut dyn Draw, kind: ShapeKind, a: P, b: P, pts: Vec<P>) {
-    let s = Shape { kind, a, b, pts, ..Default::default() };
+fn ghost_shape(g: &mut dyn Draw, kind: ShapeKind, a: P, b: P) {
+    let s = Shape { kind, a, b, ..Default::default() };
     render::draw_shape(g, &s, Ink::Ghost);
 }
 
@@ -1062,6 +1078,7 @@ impl Editor {
             Tool::Arc => tr("Click the centre, the start point and the end point (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Sector => tr("Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
+            Tool::Spline => tr_fmt!("Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish", self.key(finish)),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
             Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
             Tool::Junction(JunctionKind::Tee) => tr_fmt!(
@@ -1108,6 +1125,7 @@ impl Editor {
         self.forget_views();
         self.clip_page = None;
         self.coords.project_replaced();
+        self.key_cursor.hide();
     }
 
     /// True when `text` is the clip copied last (line ends and surrounding space aside).
@@ -1170,11 +1188,12 @@ impl Editor {
         self.coords.picking_base = false;
     }
 
-    /// Another page is shown: the operation in progress and the selection belonged to
-    /// the page before.
+    /// Another page is shown: the operation in progress, the selection and the keyboard
+    /// cursor belonged to the page before.
     pub fn leave_page(&mut self) {
         self.cancel();
         self.selection.clear();
+        self.key_cursor.hide();
     }
 
     fn s2w(&self, rect: Rect, s: Pos2) -> P {
@@ -1317,6 +1336,7 @@ impl Editor {
     pub fn hand_over(&mut self, to: &mut Editor) {
         // Picking the base point goes along; `cancel` would end it.
         let picking = std::mem::take(&mut self.coords.picking_base);
+        self.key_cursor.hide();
         self.cancel();
         to.cancel();
         to.take_settings(self);
@@ -1667,9 +1687,23 @@ impl Editor {
         // hits); a press or drag that started on the canvas keeps the pointer.
         let covered = |p: Pos2| ui.ctx().layer_id_at(p).is_some_and(|l| l != ui.layer_id()) && !resp.is_pointer_button_down_on();
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|p| rect.contains(*p) && !covered(*p));
-        let world = ptr.map(|s| self.s2w(rect, s));
+        // The keyboard cursor stands for the pointer while it is shown; the mouse moved or
+        // pressed over the page takes over again.
+        if ptr.is_some() && ui.input(|i| i.pointer.delta() != Vec2::ZERO || i.pointer.any_pressed()) {
+            self.key_cursor.at = None;
+        }
+        let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
+        // Enter that ends a field drawn before the page is still in the input though the field
+        // has given up the keys; a question over the window and a button held keep them too.
+        let typed_elsewhere = std::mem::replace(&mut self.key_cursor.typing, ui.ctx().egui_wants_keyboard_input());
+        let cursor_kb = kb && !typed_elsewhere && ui.ctx().memory(|m| m.top_modal_layer().is_none()) && !ui.input(|i| i.pointer.any_down());
+        self.cursor_keys(ui, prj, page_i, rect, ptr.map(|s| self.s2w(rect, s)), cursor_kb, &mut out);
+        let key_at = self.key_cursor.on(prj.pages[page_i].id);
+        // Where the mouse is, and where the tools work: at the keyboard cursor while it is shown.
+        let mouse_at = ptr.map(|s| self.s2w(rect, s)).filter(|_| key_at.is_none());
+        let world = key_at.or(mouse_at);
         if pointer_tools {
-            self.plan_page(ui, &resp, rect, prj, an, page_i, world, &mut out);
+            self.plan_page(ui, &resp, rect, prj, an, page_i, mouse_at, &mut out);
         }
         // Hit the actual galley drawn at this zoom/DPI, rather than an estimated
         // model text box. This also gives unselected texts their own drag target.
@@ -1700,7 +1734,7 @@ impl Editor {
         let needs_snap = !self.tool.is_review() && (self.tool != Tool::Select || resp.clicked_by(PointerButton::Primary) || drop_hover);
         let snapped = if needs_snap {
             // A part dragged in is placed at its origin: no object snaps either.
-            world.map(|w| if resp.dnd_hover_payload::<PartDrag>().is_some() { self.grid_snap_pointer(prj, page_i, an.id, w, placing) } else { self.snap_pointer(prj, page_i, an.id, w, placing) })
+            world.map(|w| if key_at.is_some() { w } else if resp.dnd_hover_payload::<PartDrag>().is_some() { self.grid_snap_pointer(prj, page_i, an.id, w, placing) } else { self.snap_pointer(prj, page_i, an.id, w, placing) })
         } else {
             None
         };
@@ -1719,7 +1753,6 @@ impl Editor {
         }
 
         // ------------------------------------------------------------ keyboard
-        let kb = self.keys_active && !ui.ctx().egui_wants_keyboard_input();
         if kb {
             self.keyboard(ui, prj, page_i, &mut out);
         }
@@ -1791,7 +1824,7 @@ impl Editor {
         let pointer_end = world.and_then(|w| self.wire_end_hit(prj, page_i, w)).is_some();
         let pointer_turn = ptr.is_some_and(|s| self.turn_handle(prj, page_i, rect).is_some_and(|(_, h, _)| h.distance(s) <= TURN_HANDLE_HIT));
         let pointer_grip = world.filter(|_| !pointer_turn).and_then(|w| self.grip_hit(prj, page_i, w)).map(|(id, g)| (g, grips::frame_angle(&prj.pages[page_i], id)));
-        self.cursor(ui, prj.pages[page_i].id, world, editable, pointer_hit, (pointer_prop.is_some(), pointer_end, pointer_grip, pointer_turn));
+        self.cursor(ui, prj.pages[page_i].id, mouse_at, editable, pointer_hit, (pointer_prop.is_some(), pointer_end, pointer_grip, pointer_turn));
 
         // ------------------------------------------------------------ drawing
         self.update_textures(ui.ctx(), prj, page_i);
@@ -1908,6 +1941,15 @@ impl Editor {
             clip.line_segment([at + vec2(-7.0, 0.0), at + vec2(7.0, 0.0)], stroke);
             clip.line_segment([at + vec2(0.0, -7.0), at + vec2(0.0, 7.0)], stroke);
         }
+        // The keyboard cursor: a square with arms, apart from the crosshair of the pointer.
+        if let Some(q) = key_at {
+            let (at, stroke) = (self.w2s(rect, q), Stroke::new(1.5, crate::style::snap()));
+            let clip = painter.with_clip_rect(rect);
+            clip.rect_stroke(Rect::from_center_size(at, vec2(10.0, 10.0)), 0.0, stroke, egui::StrokeKind::Middle);
+            for d in [vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0)] {
+                clip.line_segment([at + d * 5.0, at + d * 12.0], stroke);
+            }
+        }
         if let Drag::Box { start } = self.drag {
             if let Some(ptr) = ptr {
                 let r = Rect::from_two_pos(start, ptr);
@@ -2008,6 +2050,11 @@ impl Editor {
             };
             painter.text(rect.left_top() + vec2(10.0, 10.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.frame);
         }
+        // A graphics file that cannot be read: the page shows nothing drawn and keeps the file.
+        if let Some(failed) = prj.pages[page_i].graphics_failed() {
+            let msg = tr_fmt!("The drawing of this page cannot be read and is not saved until the file is repaired: {}", failed);
+            painter.text(rect.left_top() + vec2(10.0, 30.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.error);
+        }
 
         // Status line
         self.status = match world {
@@ -2017,7 +2064,7 @@ impl Editor {
                     let page = &prj.pages[page_i];
                     if let Some(sym) = page.symbols.iter().find(|s| s.id == id) {
                         let name = prj.symbol(&sym.sym).map(|d| tr(d.name)).unwrap_or("?");
-                        s += &format!("   |  {} {} {}", sym.tag, name, sym.label);
+                        s += &format!("   |  {} {} {}", sym.tag, name, prj.function_of(sym).label);
                     } else if let Some(net) = an.netlist.net_of_wire(id) {
                         s += &tr_fmt!("   |  Potential {}", net.name);
                     } else if let Some(dm) = page.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id)) {
@@ -2069,7 +2116,7 @@ impl Editor {
             }
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse => {
                 if let (Some(&a), Some(kind)) = (self.pts.first(), self.tool.shape_kind()) {
-                    ghost_shape(g, kind, a, sn, Vec::new());
+                    ghost_shape(g, kind, a, sn);
                 }
             }
             Tool::DeviceBox => {
@@ -2095,12 +2142,13 @@ impl Editor {
                 }
                 _ => {}
             },
-            Tool::Polyline | Tool::Polygon => {
+            Tool::Polyline | Tool::Polygon | Tool::Spline => {
                 if !self.pts.is_empty() {
                     let mut pts = self.pts.clone();
                     pts.push(sn);
                     let kind = self.tool.shape_kind().unwrap_or_default();
-                    ghost_shape(g, kind, P::default(), P::default(), pts);
+                    let s = Shape { kind, pts, spline: self.tool == Tool::Spline, ..Default::default() };
+                    render::draw_shape(g, &s, Ink::Ghost);
                 }
             }
             Tool::Region => {
@@ -2412,7 +2460,77 @@ impl Editor {
         }
     }
 
-    /// Enter: ends the wire, the polyline, the polygon or the region drawn.
+    /// The keys of the keyboard cursor, read before the pointer: the arrow keys move it by
+    /// the increment (also while the selection is kept: [`key_cursor::arrows`]), Shift
+    /// with an arrow jumps to the next point of the page that way, Enter clicks at it with
+    /// the tool, or ends the wire or shape when it is on the point placed last. Keys it
+    /// takes are taken from the input, so the selection does not move as well. `keys`:
+    /// the keys belong to the page (no text field has them, no mouse button is held).
+    ///
+    /// [`key_cursor::arrows`]: crate::key_cursor::arrows
+    #[allow(clippy::too_many_arguments)]
+    fn cursor_keys(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, page_i: usize, rect: Rect, pointer: Option<P>, keys: bool, out: &mut CanvasOutput) {
+        use crate::key_cursor::{self as kc, Arrows, Dir};
+        let page = prj.pages[page_i].id;
+        let size = p(self.frame.width(), self.frame.height());
+        let inc = self.coords.increment(self.grid);
+        let shown = self.key_cursor.on(page).is_some();
+        let route = kc::arrows(shown, !self.selection.is_empty());
+        let sc = &self.shortcuts;
+        let (steps, jumps, enter) = if keys {
+            ui.input_mut(|i| {
+                let mut take = |a: Action| sc.consume(i, a.id());
+                let steps: Vec<Dir> = if route == Arrows::Cursor {
+                    [(Action::NudgeLeft, Dir::Left), (Action::NudgeRight, Dir::Right), (Action::NudgeUp, Dir::Up), (Action::NudgeDown, Dir::Down)].into_iter().filter(|(a, _)| take(*a)).map(|(_, d)| d).collect()
+                } else {
+                    Vec::new()
+                };
+                let jumps: Vec<Dir> = [(Action::JumpLeft, Dir::Left), (Action::JumpRight, Dir::Right), (Action::JumpUp, Dir::Up), (Action::JumpDown, Dir::Down)].into_iter().filter(|(a, _)| take(*a)).map(|(_, d)| d).collect();
+                let enter = shown && take(Action::FinishPolyline);
+                (steps, jumps, enter)
+            })
+        } else {
+            (Vec::new(), Vec::new(), false)
+        };
+        let before = self.key_cursor.on(page);
+        let mut at = match before {
+            Some(q) => q,
+            None if std::mem::take(&mut self.key_cursor.show) || !steps.is_empty() || !jumps.is_empty() => {
+                kc::on_page(kc::start(pointer, self.last_point, size * 0.5, self.coords.origin(page), inc), self.coords.origin(page), inc, size)
+            }
+            None => return,
+        };
+        for d in steps {
+            at = kc::step(at, d, inc, size);
+        }
+        if !jumps.is_empty() {
+            let points = kc::page_points(prj, &prj.pages[page_i]);
+            for d in jumps {
+                at = kc::jump(at, d, &points).unwrap_or(at);
+            }
+        }
+        self.key_cursor.at = Some((page, at));
+        if enter {
+            let editable = prj.pages[page_i].is_editable() && !self.read_only;
+            let ends = editable && !self.coords.picking_base && matches!(self.tool, Tool::Wire | Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region);
+            if ends && (self.wire_start.is_some_and(|w| w.same(at)) || self.pts.last().is_some_and(|q| q.same(at))) {
+                self.finish_shape(prj, page_i, out);
+            } else {
+                // The application sees the click of the Select tool too (simulation, review).
+                if self.tool == Tool::Select && !self.coords.picking_base {
+                    out.clicked = Some(at);
+                }
+                self.typed = Some(at);
+            }
+        }
+        // The view follows a cursor that leaves it (its arms are 12 long; Fit page leaves 16).
+        let s = self.w2s(rect, at);
+        if before != Some(at) && !rect.shrink(12.0).contains(s) {
+            self.offset += rect.center() - s;
+        }
+    }
+
+    /// Enter: ends the wire, the polyline, the polygon, the spline or the region drawn.
     fn finish_shape(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
         if self.tool == Tool::Wire {
             self.wire_start = None;
@@ -2421,7 +2539,7 @@ impl Editor {
         }
     }
 
-    /// Ends a polyline / polygon (if it has enough points) or a region (if its outline is one:
+    /// Ends a polyline, polygon or spline (if it has enough points) or a region (if its outline is one:
     /// it is selected and its properties shown, else the reason is told and its corners stay).
     fn finish_poly(&mut self, prj: &mut CopyOnWrite<'_>, page_i: usize, out: &mut CanvasOutput) {
         if self.tool == Tool::Region {
@@ -2457,7 +2575,8 @@ impl Editor {
             let prj = prj.write();
             let id = prj.new_id();
             let layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Shape);
-            prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, pts, layer, ..Default::default() });
+            let spline = self.tool == Tool::Spline;
+            prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, pts, spline, layer, ..Default::default() });
         }
     }
 
@@ -2746,7 +2865,7 @@ impl Editor {
         let shift = self.gestures.held(Role::AddToSelection, mods);
         let finish = self.gestures.double_clicked(MouseAction::FinishByDoubleClick, resp, mods);
         if self.gestures.clicked(MouseAction::CancelTool, resp, mods) {
-            if matches!(self.tool, Tool::Polyline | Tool::Polygon | Tool::Region) && !self.pts.is_empty() {
+            if matches!(self.tool, Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region) && !self.pts.is_empty() {
                 self.finish_poly(prj, page_i, out);
             } else if self.wire_start.is_some() || !self.pts.is_empty() {
                 self.wire_start = None;
@@ -2852,7 +2971,7 @@ impl Editor {
                     }
                 }
             }
-            Tool::Polyline | Tool::Polygon | Tool::Region => {
+            Tool::Polyline | Tool::Polygon | Tool::Spline | Tool::Region => {
                 if let Some(sn) = click {
                     // The region drawn before was selected: the keys must not change it while the next one is drawn.
                     if self.tool == Tool::Region && self.pts.is_empty() {

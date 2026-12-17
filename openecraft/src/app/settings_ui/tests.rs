@@ -92,6 +92,7 @@ fn the_general_settings_of_the_user_change_the_editor() {
         assert_eq!(paths, ["p4.oec", "p3.oec", "p2.oec"]);
         app.user_settings_changed();
         assert_eq!(app.session.history.limit(), 2);
+        assert_eq!(app.session.writer.author, "J. Doe", "the revision lines name the same identity");
         app.settings.open_at(Node::General);
         ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
         assert_eq!(app.settings.node, Node::General);

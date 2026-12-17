@@ -113,7 +113,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`) and the page types (`page_type`)
+  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the page types
+  (`page_type`) and the report definitions (`report_definition`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -145,7 +146,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   item or a single value that the record holds otherwise than its file (a translation both changed, an item both
   branches added under one key) refuses to open, naming both files. Items are compared as the model reads them, so
   a field written out at its default is no difference; and a differing item refuses only beside an index this
-  version wrote (`"library": 1`, `library::INDEX_LIBRARY`) whose record keys are unique and not empty, the keys it
+  version wrote (`"library"`, `library::INDEX_LIBRARY`: at least the version the kind is in files from, 1 for these kinds) whose record keys are unique and not empty, the keys it
   would have moved: otherwise the record may be one an interrupted save left before the index was written, and the
   files win (a single value takes what the record holds beyond its file, the file's value where both hold one). A
   write marks the index only if the folder's index was marked before or the write covers every record of
@@ -178,6 +179,18 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   `key`, a field of `project.json` no version before had. Older builds refuse a folder of layout 12 by its layout and
   an archive of it by the archive version 7 (3 to 6 are still read), since they would skip the files and analyse the
   pages of a type that is not analysed.
+- Fourth slice (folder layout 13): the report definitions of the project (`forms.report_defs`, made of formats,
+  roadmap 3.20) are a kind of their own, `report_definition`, keyed by their name, as one file each in
+  `library/general/report_definition/<stem>.json` with the order in `library/general/report_definition.order.json`.
+  They leave `data/forms.json`, which keeps the rest of the forms. Folders of layout 12 and before keep the
+  definitions in `data/forms.json`; they are read as before and the first save or commit moves them, with the IDs
+  derived from their names. A write of layout 13 marks the index `"library": 2` (it was 1 from layout 11): beside an index of 1
+  a definition of `data/forms.json` gives way to its file, the other kinds are compared as before. The forms library
+  (`forms::FormLibrary`, also the company library of the parts server) carries the definitions. Unlike
+  the labeling schemes, the report definitions are not traced in the index: their record is `data/forms.json`, as
+  for the report forms, so the known limit of the kinds of `data/forms.json` applies (a removal on a branch of an
+  earlier layout while the other branch moved the item into a file brings it back). Older builds refuse a folder of
+  layout 13 by its layout and an archive of it by the archive version 8 (versions 1 to 7 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -188,7 +201,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
   changed it conflicts on it.
-- Not built yet: report definitions (3.20). Not library items: views (navigator, tree, list filter, property
+- Not library items: views (navigator, tree, list filter, property
   overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
   them); the project template (`Project::template`), which is what makes this project a template (its name,
   parameters and formulas), one per project and part of no library a project could share.
@@ -301,22 +314,25 @@ Before the graphics of a page can stay on disk until it is shown, every read and
 and a load requested while on disk), `graphics_if_loaded()` (never loads), `has_graphics()` and `with_graphics(f)`
 (whole-project readers: loads for one call). `PageGraphics::parts` is the one list of the five fields; comparison,
 `assign` and the graphics file (`storage::graphics::Graphics`) are built on it, and the test of the sides of `Page`
-fails for a drawn field that `PageGraphics::FIELDS` lacks. Until the last part of PR 7 the fields stay public and
-loaded and the accessors borrow them; the readers move crate by crate. `openecraft/src/conventions/graphics_fields.txt`
-counts the direct uses per file and only lets them fall: `.document`, `.shapes`, `.dimensions`, `.images` and
+fails for a drawn field that `PageGraphics::FIELDS` lacks. Since the last part of PR 7 the fields are private, still
+loaded, and the accessors borrow them: only `model/page_graphics` names them, there also `Page::same_engineering`
+(the engineering comparison of the split files, which names every field of `Page`). The readers moved crate by crate;
+`openecraft/src/conventions/graphics_fields.txt` counts the direct uses per file and only lets them fall (it lists
+`model/page_graphics` alone now): `.document`, `.shapes`, `.dimensions`, `.images` and
 `.ref_drawings` that are not a method call, outside comments and strings, and the five names passed to a macro of the
-same file (`take_list!` of `options`, `page_objects!` of the engine, which expand to `pg.shapes`; `verify` and
+same file (`take_list!` of `options` and `page_objects!` of the engine expanded to `pg.shapes` before they were given
+the accessors; `verify` and
 `subproject` renumber the drawn IDs through `graphics_mut()`). Fields of the same names of other types are not counted (`OTHER_HOLDERS`: the clipboard `Clip`
 of copy, macros and page templates, the reference drawings of levels, `ModelView::dimensions`, import results, the PDF
 writer's images, `self`). The uses of a page's fields when the accessors came:
 
 | Crate | Uses | Kind: files |
 | --- | --- | --- |
-| `openecraft-core` | 0 | Moved to the accessors in #666, 49 uses: `graphics()` for reading, `graphics_mut()` for edits and fresh IDs, `with_graphics` for the whole-project readers `revision::compare`, `compare::used_ids` and `verify::ids` (through `options::item_ids_with`). Left for later: drawing (`render`, `spatial`) reads through `graphics()` until the canvas takes `graphics_ready()` (PR 8), and `ref_drawing::all` (references to the drawings of every page) through `graphics()` until the last part of PR 7. Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` and the reference drawings named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs from `options::item_ids`). IDs: `verify` (the repair renumbers duplicate IDs), `subproject` (inserted pages renumbered) and `compare` (a page taken from another project), all three through `options::item_ids_mut`, which walks the lists of `item_ids` with `graphics_mut()`. Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
-| `openecraft-model` | 36 | Accessors: `model/page_graphics` (5). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` and `take_list!` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options; through the accessors in #666: `item_ids_with` reads the drawn lists from the graphics passed in, `item_ids_mut` renumbers). Engine: `engine/object` (object counts, the lists through `page_objects!`). `Page::is_empty` through the accessors |
+| `openecraft-core` | 0 | Moved to the accessors in #666, 49 uses: `graphics()` for reading, `graphics_mut()` for edits and fresh IDs, `with_graphics` for the whole-project readers `revision::compare`, `compare::used_ids` and `verify::ids` (through `options::item_ids_with`). Left for later: drawing (`render`, `spatial`) reads through `graphics()` until the canvas takes `graphics_ready()` (PR 8), and `ref_drawing::all` (references to the drawings of every page) through `graphics()` (the last part of PR 7 left it there: it returns references into the pages). Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` and the reference drawings named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs from `options::item_ids`). IDs: `verify` (the repair renumbers duplicate IDs), `subproject` (inserted pages renumbered) and `compare` (a page taken from another project), all three through `options::item_ids_mut`, which walks the lists of `item_ids` with `graphics_mut()`. Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
+| `openecraft-model` | 5 | Accessors: `model/page_graphics` (5, the accessors themselves). Moved in the last part of PR 7 (31 uses): editing: `graphics` (layers of drawn objects: find, rename, count) through `graphics()` / `graphics_mut()`, `options` (`put` and `take_list!` of parked content, `take_list!` given the list itself) through `graphics_mut()`. IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options; through the accessors in #666: `item_ids_with` reads the drawn lists from the graphics passed in, `item_ids_mut` renumbers). Engine: `engine/object` (object counts; the lists of `page_objects!`, given as a read and a write path, the drawn ones `graphics().shapes()` and `graphics_mut().shapes_mut()`). `Page::is_empty` through the accessors |
 | `openecraft-design` | 0 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document), moved to `graphics()` / `graphics_mut()` (21 uses); a move, turn, delete or copy takes the drawn fields only when the selection holds a drawn item (`selects_drawn`) |
 | `openecraft-canvas` | 0 | Drawing and editing: `editor` (hit tests, paste placement, draw tools, images under the cursor), moved (14 uses): the hit test of a frame (`hit`: hover, cursor, status line, simulation hover), the key of the spatial index, image textures, the status line (dimension text) and the hover frame (`ready_bounds`: `ops::item_bounds` while the drawn fields are loaded; while not, no frame for shapes, dimensions and images and the other items framed without them) through `graphics_ready()`; the hit test of a user action (`hit_for_action`: click, right click, drag start, simulation click) through `graphics()`; the draw tools through `graphics_mut()`; paste placement (`paste_at`: `holds_copy`) through `graphics()`, one user action, only when the clip holds drawn items; `show_item`, `select_items`, select all and the window selection through `ops::item_bounds` / `all_ids`, which read them through `graphics()` since #730 (one user action each); `ready_bounds` keeps its own list of the kinds not drawn by their own data until `item_bounds` takes the drawn fields as a parameter |
-| `openecraft` (editor) | 1 | Editing: `app/pages_ui` (save the document of a page; inserting the document moved to `openecraft-panes` `app/pages_ui`). `app/drawing_ui` (property panels of a shape, dimension, image) moved to `graphics_ready()`: the item is found in loaded fields only and edited as a copy, opened as an operation (`open_object`) only when it changed; `app/windows` (the document shown in the page properties) moved to `graphics_ready()` (4 uses) |
+| `openecraft` (editor) | 0 | Editing: `app/pages_ui` (save the document of a page, moved to `graphics()` in the last part of PR 7; inserting the document moved to `openecraft-panes` `app/pages_ui`). `app/drawing_ui` (property panels of a shape, dimension, image) moved to `graphics_ready()`: the item is found in loaded fields only and edited as a copy, opened as an operation (`open_object`) only when it changed; `app/windows` (the document shown in the page properties) moved to `graphics_ready()` (4 uses) |
 | `openecraft-session` | 0 | `Session::page_items` (what deleting a page loses), moved to `graphics()` for the command and `graphics_ready()` for its confirmation (4 uses); it counts every drawn field from `PageGraphics::parts`, reference drawings too |
 | `openecraft-api` | 0 | Moved to the accessors in #666, 2 uses (`graphics()`). Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
 | `openecraft-pdf` | 0 | Export: the document of a document page attached, moved to `with_graphics` for document pages only (1 use) |
@@ -325,9 +341,58 @@ writer's images, `self`). The uses of a page's fields when the accessors came:
 | `openecraft-epr` | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
 
 No check and no report reads a drawn field: inside the analysis only `revision::pending` (through `revision::compare`)
-reaches them, and the repair of `verify` renumbers the IDs of drawn objects through `graphics_mut()`; its check of
-duplicate IDs reads them through `options::item_ids_with` inside `with_graphics`. Both have to load the graphics
-of every page once they are on disk. Tests read the fields directly and are not counted.
+reaches them, and the repair of `verify` renumbers the IDs of drawn objects through `graphics_mut()`. Since PR 8 the
+check of duplicate IDs, `Project::object_ids` and `fix_next_id` take the drawn IDs from `Page::drawn_ids` (the
+summary of a page on disk, no load), and the revision marks compare the drawing of a page on disk by hash. Tests read
+the fields directly and are not counted.
+
+**Graphics on demand (plan [3.27](../roadmap/plans/3-27-open-cache.md#6-graphics-on-demand-33), PR 8).** A project
+folder opened by a session (`ProjectFolder::load`, from the files or the open cache, folder layout 11) keeps the
+drawing of every page whose page file holds the engineering only on disk: `Page::put_on_disk` gives the page a
+`DiskCell` (the page's graphics file through the folder's `FolderGraphics`, the BLAKE3 hash of its stamp and a
+`Summary`: the drawn IDs and counts, the layers of the drawn items and whether it holds a document; a file that
+cannot be parsed at the open is `Summary::unread`, not empty), shared by every clone of the page. The open
+still reads each graphics file once, for its stamp and the summary, but parses no drawing and reads no embedded file
+it names. `graphics()` loads (once, for all clones; `FolderGraphics::loaded` counts the loads), `graphics_mut()` takes
+the drawing into the page, `with_graphics` loads for one call, `graphics_if_loaded`, `has_graphics`, `drawn_ids`,
+`drawn_counts`, `drawn_layers` and `may_hold_drawn` never load; the layer lists (`layer_names`, `layer_count`,
+`item_layer`, the renames) read `drawn_layers` and load only a page whose layers a rename changes. Two clones of a page on disk are equal without loading; the engine's
+search by ID skips a page on disk whose summary lacks the ID, and its diff of two pages of the same file skips the drawn
+lists. `Serialize` of a page on disk writes its drawing (loaded for the call), except in its engineering file; one whose
+file cannot be read is an error (`Page::try_with_graphics`), as is its graphics file in the split files of any other
+save (`Page::graphics_checked`): no copy is written without the drawing.
+
+- **Saves:** inside `graphics_left_on(source)` (the whole save of the folder and `ProjectFolderStore::changes`) a
+  page on disk not loaded, or whose file is damaged, keeps its graphics file (`Page::graphics_stay`); any other save
+  (Save as into another folder, `.oec`, `.oecp`, archives) loads the drawing. Before a save removes or writes over a
+  graphics file, the pages on disk of that file still held (undo steps) are loaded (`FolderGraphics::keep`), so an
+  undo of a deleted page still has its drawing; a file such a page cannot read is not removed. While pages are on disk a whole save removes no embedded file.
+- **Foreign changes:** a load whose file differs from the stamp, or finds no file beside its page file (a branch without the drawing),
+  takes the file (no file: an empty drawing, editable), notes it once (`FolderGraphics::take_changed`, shown by the
+  session as a note) and records the file as seen, so the next save writes over it without counting it foreign. A file that cannot be parsed marks the
+  drawing failed (`Page::graphics_failed`, shown on the page by the editor), also when a whole-project reader met
+  it (`with_graphics`); its graphics file is never written. An export that reads such a drawing fails naming the page
+  (`page_graphics::drawings_read` around every exporter of `Plugins`, printing and the share link), every file of the whole
+  project is written from `Project::checked_json` (`to_json` gives an empty text), an operation on a drawn object of the
+  page is refused, and the revision marks mark no drawn change of
+  it (what changed is not known). A file gone with its page or the whole folder (moved, a drive unplugged), or one
+  with a field of a newer version, fails too. The session tries the file again when the page is shown anew
+  (`Page::retry_graphics`). The recovery copy of such a project holds the reason instead of the project
+  (`archive::not_packed`), or nothing when the folder has every change.
+- **Unloading:** the session keeps the drawings of the 32 pages shown last (`model::RecentPages`) and drops the
+  others' that are on disk in the folder it saves to, unchanged and still those of their files as the folder last read
+  or wrote them (`GraphicsSource::holds`), in the project, the history's committed copy and the copy of the folder
+  the session writes against (`Project::unload_graphics`); the pages a front end shows beside the one worked in
+  (second pages, `Session::show_also`) count as shown. A drawing of another folder (after Save as, or a page copied from another project)
+  stays loaded: it is not read again from a folder that may change or go. Drawings also go after many files were read
+  without a page shown (an export), at most once a minute, and none goes while a step of a fold is stopped. The copies
+  of a page take one cell again (`GraphicsSource::register`), so that they read the file once.
+- **Revision marks:** `revision::compare_drawn` compares a pair where either page is on disk by the hash of the
+  graphics file (`GraphicsSource::file_hash` of the folder: `storage::graphics_file`, as the split writes it;
+  that of the released pages computed once per revision) and loads the drawings, for one call, only where they
+  differ; the changes of the drawn lists are kept by the hashes of both sides (`revision::Drawn`), so a later
+  refresh loads them again only when a side changed.
+
 
 **Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
 split layout 5 and folder layout 8 (`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs
