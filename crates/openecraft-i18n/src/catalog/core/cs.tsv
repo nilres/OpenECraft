@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Kapacitní senzor, 2vodičový
 Capacitive sensor, 3-wire	Kapacitní senzor, 3vodičový
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizovaný
+Category tree of the part browser	Strom kategorií prohlížeče artiklů
 Ceiling	Strop
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Teploty článků: {} °C (U max), {} °C (U stř.), {} °C (U min)
 Centimetre	Centimetr
@@ -468,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Denní světlo {} lx se slun
 Daylight {} lx, {} lx at the darkest point	Denní světlo {} lx, {} lx v nejtmavším bodě
 Daylight: no window to the sky	Denní světlo: žádné okno k obloze
 Daylight: the room has no window to the sky, asked for {}	Denní světlo: místnost nemá okno k obloze, požadováno {}
+Default folder of libraries	Výchozí složka knihoven
+Default folder of projects	Výchozí složka projektů
+Default folder of templates	Výchozí složka šablon
 Default {} ({})	Výchozí {} ({})
 Definition	Definice
 Definition points on no line	Body definice mimo vedení
@@ -480,7 +484,6 @@ Delivery date	Termín dodání
 Delta	Trojúhelník
 Demand (diversity factor {})	Odběr (součinitel soudobosti {})
 Demand {} A above the usable {} A of the supply	Odběr {} A nad využitelnými {} A napájení
-Density	Hustota
 Description (since last revision)	Popis (od poslední revize)
 Description and part	Popis a artikl
 Description of the last revision	Popis poslední revize
@@ -988,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Propojky
 Junction box	Odbočná krabice
+Keep a backup of a project file when it is saved	Při uložení ponechat zálohu souboru projektu
 Keep free	Ponechat volné
 Kelvin	Kelvin
 Key switch NC	Spínač na klíč, rozpínací
@@ -1328,6 +1332,7 @@ Not connected	Nepřipojeno
 Not in the single-line diagram	Není v jednopólovém schématu
 Not of the form the reader takes: {}	Nemá tvar, který čtečka přijímá: {}
 Not reached	Nedosaženo
+Not undone: {} changed {} since this step	Nevráceno: {} od tohoto kroku změnil {}
 Nothing required	Nic nepožadováno
 Number of NC contacts	Počet rozpínacích kontaktů
 Number of NO contacts	Počet spínacích kontaktů

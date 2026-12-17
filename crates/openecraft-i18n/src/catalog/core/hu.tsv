@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
+Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
 Centimetre	Centiméter
@@ -468,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Nappali fény {} lx napsüt�
 Daylight {} lx, {} lx at the darkest point	Nappali fény {} lx, {} lx a legsötétebb ponton
 Daylight: no window to the sky	Nappali fény: nincs égre néző ablak
 Daylight: the room has no window to the sky, asked for {}	Nappali fény: a helyiségnek nincs égre néző ablaka, előírt: {}
+Default folder of libraries	A könyvtárak alapértelmezett mappája
+Default folder of projects	A projektek alapértelmezett mappája
+Default folder of templates	A sablonok alapértelmezett mappája
 Default {} ({})	Alapértelmezés {} ({})
 Definition	Definíció
 Definition points on no line	Vezetéken kívüli definíciós pontok
@@ -480,7 +484,6 @@ Delivery date	Szállítási határidő
 Delta	Delta
 Demand (diversity factor {})	Igény (egyidejűségi tényező: {})
 Demand {} A above the usable {} A of the supply	A(z) {} A igény meghaladja a betáplálás használható {} A-ét
-Density	Sűrűség
 Description (since last revision)	Leírás (az utolsó revízió óta)
 Description and part	Leírás és alkatrész
 Description of the last revision	Az utolsó revízió leírása
@@ -988,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
 Junction box	Kötődoboz
+Keep a backup of a project file when it is saved	Mentéskor a projektfájl biztonsági másolatának megtartása
 Keep free	Szabadon tartás
 Kelvin	Kelvin
 Key switch NC	Kulcsos kapcsoló, nyitóérintkező
@@ -1328,6 +1332,7 @@ Not connected	Nincs bekötve
 Not in the single-line diagram	Nincs az egyvonalas rajzon
 Not of the form the reader takes: {}	Nem az olvasó által elfogadott formájú: {}
 Not reached	Nincs elérve
+Not undone: {} changed {} since this step	Nincs visszavonva: {} módosította ezt: {} e lépés óta
 Nothing required	Semmi sincs előírva
 Number of NC contacts	Nyitóérintkezők száma
 Number of NO contacts	Záróérintkezők száma

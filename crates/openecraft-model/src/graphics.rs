@@ -82,11 +82,11 @@ impl LineTypeDef {
 
     /// The strokes of one pattern stretched to the pattern length `length` (see
     /// [`Self::drawn_length`]) on a line `width` mm wide, a dot as long as the line is
-    /// wide; None for a solid line, and for a pattern shorter than [`MIN_PATTERN`] or
-    /// with values that are not numbers.
+    /// wide; None for a solid line, and for a pattern of gaps alone, shorter than
+    /// [`MIN_PATTERN`] or with values that are not numbers.
     pub fn dashes(&self, length: f32, width: f32) -> Option<Dashes> {
         let own = self.own_length();
-        if !self.pattern.iter().any(|v| *v < 0.0) || !own.is_finite() || own <= 0.0 {
+        if !self.pattern.iter().any(|v| *v < 0.0) || !self.pattern.iter().any(|v| *v >= 0.0) || !own.is_finite() || own <= 0.0 {
             return None;
         }
         let period = self.drawn_length(length).min(MAX_PATTERN);
