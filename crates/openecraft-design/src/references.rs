@@ -195,17 +195,21 @@ impl Reference {
 /// The further placements of the function `function` of `device` in types that count for cross references (roadmap 2.19):
 /// by type, then in schematic order; with [`crate::model::CrossRefs::first_only`] the first of each type.
 pub fn placed<'a>(prj: &Project, device: &'a DeviceEntry, function: u64) -> Vec<&'a Loc> {
-    let mut found: Vec<(usize, &Loc)> = device
-        .overviews
-        .iter()
-        .filter_map(|loc| {
-            let s = prj.pages.get(loc.page)?.symbols.iter().find(|s| s.id == loc.sym_id).filter(|s| s.is_placement() && s.function == function)?;
-            let ty = representation::symbol_type(prj, loc.page, &s.sym);
+    // Each page once: a strip can have hundreds of overviews, and each of its functions asks in every frame.
+    let mut pages: Vec<usize> = device.overviews.iter().map(|loc| loc.page).collect();
+    pages.sort_unstable();
+    pages.dedup();
+    let mut found: Vec<(usize, &Loc)> = pages
+        .into_iter()
+        .flat_map(|page| prj.pages.get(page).into_iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement() && s.function == function).map(move |s| (page, s)))
+        .filter_map(|(page, s)| {
+            let loc = device.overviews.iter().find(|loc| loc.page == page && loc.sym_id == s.id)?;
+            let ty = representation::symbol_type(prj, page, &s.sym);
             let at = representation::TYPES.iter().position(|t| t.key == ty.key)?;
             ty.counts_for_cross_reference.then_some((at, loc))
         })
         .collect();
-    found.sort_by_key(|(ty, loc)| (*ty, loc.order(prj)));
+    found.sort_by_cached_key(|(ty, loc)| (*ty, loc.order(prj)));
     if prj.xref.first_only {
         found.dedup_by_key(|(ty, _)| *ty);
     }
