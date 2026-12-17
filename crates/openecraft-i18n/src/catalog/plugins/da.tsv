@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: linjens øverste / venstre ende går på tværs til højre / nederste arm · 2: til venstre / øverste arm (standard 2)
 A cable definition needs a start and an end point	En kabeldefinition kræver et start- og et slutpunkt
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	En almindelig solafskærmning: screen, roller_blind, blackout, venetian_25 eller louvres_80
+A connection needs two different connection points	En forbindelse kræver to forskellige tilslutningspunkter
 A copper bar needs at least one segment	En kobberskinne skal have mindst ét afsnit
 A mounting plane cannot be parallel to {}	Et monteringsplan kan ikke være parallelt med {}
 A new formula {} needs its formula	En ny formel {} skal have sin formel
@@ -12,6 +13,7 @@ A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
 A page type key is lower case letters, digits and _: {}	En sidetypenøgle består af små bogstaver, cifre og _: {}
 A page type that connects automatically must be analysed	En sidetype, der forbinder automatisk, skal analyseres
+A report definition named {} exists already	Der findes allerede en rapportdefinition med navnet {}
 A segment cannot be moved below itself	Et segment kan ikke flyttes ind under sig selv
 A segment needs two different nodes	Et afsnit skal have to forskellige knuder
 A standard cannot hold {} yet: only {}	En standard kan endnu ikke indeholde {}: kun {}
@@ -331,6 +333,7 @@ Draw wires in their colour	Tegn ledninger i deres farve
 Draw wires to the connection points facing its free arms	Tegn ledere til tilslutningspunkterne over for dets frie arme
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tegningsskala: faktisk længde pr. millimeter på siden, f.eks. 50 for 1 : 50 (størrelser af figurer, nye målsætninger)
 Draws a circuit from a description on a new page	Tegner en kreds ud fra en beskrivelse på en ny side
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Tegner en funktion i en enhed en gang til, f.eks. enstreget eller på en oversigtsside: det nye symbol viser funktionens data. En funktion, der kun er tegnet enstreget, får sit flerstregede symbol på denne måde. Repræsentationstypen følger af siden og symbolet. Med enclosure i stedet for page og symbol placerer den enheden for en hovedfunktion i tavlelayoutet
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Tegner en side som SVG, som forhåndsvisningen viser den; valg: i sort-hvid, centreret på elementer, med elementerne på lag, der ikke udskrives, uden krydsreferencer (hvert slået fra som standard)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tegner et område med et omrids af vilkårlig form: de enheder, hvis hovedfunktion ligger i det, får dets strukturbetegnelser i stedet for sidens
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tegner en ledning mellem to tilslutningspunkter, f.eks. -K1:A1 til -S1:14 (#id:pin for tvetydige, navnet for potentialer, 1, 2… for punkter uden betegnelse)
@@ -367,6 +370,7 @@ End holes from the bar end as a multiple of the width	Endehuller fra skinneenden
 End: device tag and connection point, e.g. -S1:14	Slut: enhedsmærkning og tilslutningspunkt, f.eks. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Flugtvej: dens id, som calculate_emergency_lighting viser den
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bytter kilde og mål for en forbindelse i ét trin; afslutningerne og de øvrige data for hver ende bliver ved dens tilslutningspunkt
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Udskifter symbolet for en placering med et med samme antal tilslutningspunkter; data og ledninger bevares. update_symbol accepterer også et med et andet antal
 Explain a page	Forklar en side
 Explains the circuits and devices of a page	Forklarer kredsene og enhederne på en side
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksporterer projektet i et format fra list_exports; binære formater (dwg, jt) kræver en outputfil
@@ -500,6 +504,7 @@ Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list
 Id of the path or reservation	Id for vejen eller reservationen
 Id of the region	Områdets id
 Id of the text	Tekstens id
+Id of the wire	Ledningens ID
 Identifier or code of the same level to put it before; empty: at the end	Betegnelse eller kode på samme niveau, som den skal placeres før; tom: til sidst
 Identifier, e.g. A1 or CAB1	Betegnelse, f.eks. A1 eller CAB1
 Ids of interruption points	Id'er for afbrydelsespunkter
@@ -533,8 +538,12 @@ Invalid value for {}: {}	Ugyldig værdi for {}: {}
 It goes back by itself while nothing moves it forward	Den går selv tilbage, så længe intet bevæger den fremad
 Item id	Element-id
 Item id of the frame	Element-id for rammen
+Item id of the symbol (list_placements)	Element-id for symbolet (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	Element-id for symbolet for funktionen eller for en af dens placeringer (list_placements)
+Item id of the symbol or the panel item (list_placements)	Element-id for symbolet eller elementet i tavlelayoutet (list_placements)
 Item ids	Element-id'er
 Item numbers	Elementnumre
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Element {} er i tavlelayoutet: ændr det med set_panel_item eller place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elementer tegnet som markerede, som centre_view viser (i editoren: som standard markeringen)
 Its name	Dets navn
 Jumper number	Bronummer
@@ -670,6 +679,7 @@ Lists the uses a room can have for the lighting calculation, with the illuminanc
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Viser de vinduesmakroer, der er placeret på siderne (makrobokse), med makro, variant, pladsholderværdier og antal elementer
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Viser, hvad kredsløbet bevæger i simuleringen: projektets bevægelser og dem, der er dannet for fluidskemaets cylindre, med de enheder, der bevæger dem, og deres positionsafbrydere
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Viser, hvad belysningsberegningen ved om rummene: anvendelse, krævet belysningsstyrke (lx), jævnhed, arbejdsplan, reflektanser og armaturerne med deres placering i rummets plantegning (x, z i mm), højde over gulvet, lysstrøm (lm), effekt (W) og hvor deres lysfordeling kommer fra (file, flux: kun lysstrømmen er kendt, none)
+Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d …)	Viser, hvor en enhed forekommer: dens symboler på sider og dens elementer i tavlelayoutet, hver med sin repræsentationstype (multi_line, single_line, overview, panel_2d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Viser, hvor en tilbehørsartikel passer i en kapsling: de frie felter i et måler- eller fordelingsskab (artikeldata Fields og Rows), de frie åbninger i dets sidevægge til en ramme, der forbinder kapslinger (artikeldata Opening og Side openings), siderne af kapslingen, den er tilbehør til, enhederne, hvis artikel den passer til
 Load losses of the transformer in W (0: typical)	Transformerens belastningstab i W (0: typisk)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Forsyningsnettets belastninger, belastningen af hver beskyttelsesenhed, behov med samtidighedsfaktoren, fasebalance og belastningsbudgetter for strømforsyninger
@@ -701,6 +711,7 @@ Machine of the copper bars	Maskine til kobberskinnerne
 Machine of the sheet metal faces	Maskine til pladefladerne
 Machine {} is in use	Maskine {} er i brug
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Vedligeholdelsesfaktor: den andel af lyset, der er tilbage med ældede lamper og snavsede flader, over 0 op til 1 (standard 0.8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Gør en funktion til hovedfunktion for sin enhed: enhedens andre symboler for en hovedfunktion bliver hjælpefunktioner
 Makes pages or page items content of a project option	Gør sider eller sideelementer til indhold i en projektoption
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Gør lederne ved et stiks ben til ledere i et fladkabel: ben n får leder n, som på IDC-stik
 Manufacturer to prefer	Foretrukken producent
@@ -733,6 +744,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Flytter et ben i et stik foran et andet ben; intet omnummereres
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Flytter en vist kolonne i en rapportformular foran en anden vist kolonne; skjulte kolonner forbliver skjulte
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Flytter en strukturbetegnelse blandt betegnelserne på dens niveau eller en kode for et sideaspekt blandt koderne; intet omnummereres
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Flytter et symbol for en enhed, også til en anden side: det beholder sit id, sin mærkning og sine links; ledninger på siden, det forlader, bliver der. På samme side flytter move_items flere elementer
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Flytter et symbol i projektbiblioteket foran et andet symbol i dets bibliotek i indsætningscenteret; kun sorteringsnøgler ændres
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flytter en klemme foran en anden klemme på dens klemrække; på en klemrække med etager på symbolerne flyttes hele blokken; intet omnummereres
 Moves an air-termination rod, changes its height, renames or removes it	Flytter en fangstang, ændrer dens højde, omdøber eller fjerner den
@@ -886,6 +898,7 @@ Only schematic, overview and graphics pages keep a grid size	Kun diagram-, overs
 Only shows the package, no job is recorded	Viser kun pakken, der registreres ingen ordre
 Only shows what would change	Viser kun, hvad der ville blive ændret
 Only the area around the items, in the middle	Kun området omkring elementerne, i midten
+Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block
 Only the items whose number starts with these segments, e.g. 1.10	Kun elementerne, hvis nummer begynder med disse segmenter, f.eks. 1.10
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Kun siderne i denne strukturknude, f.eks. =A1, +L1 eller =A1+L1
 Only the pages of this work area (list_structure)	Kun siderne i dette arbejdsområde (list_structure)
@@ -934,6 +947,7 @@ Page name (default: all pages)	Sidenavn (standard: alle sider)
 Page name (default: next number)	Sidenavn (standard: næste nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Målets side: full (standard) eller local (nummer i afsnittet, hvis begge sider er i samme afsnit)
 Page template (list_page_templates) instead of kind	Sideskabelon (list_page_templates) i stedet for kind
+Page to move it to (default: its page)	Side, det skal flyttes til (standard: dets side)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Side {} kan ikke tage sidetypen {}: den bygger ikke på typen for sidens art ({})
 Page {} holds functions, which a graphic page type does not take: {}	Side {} indeholder funktioner, som en grafisk sidetype ikke tager: {}
 Page {} is generated and cannot be edited	Side {} genereres og kan ikke redigeres
@@ -943,6 +957,7 @@ Panel manufacturing	Tavleproduktion
 Panel of a field grid: with its plastic cover (false: taken off)	Felt i et feltgitter: med sin plastafdækning (false: taget af)
 Paper height in mm (custom paper)	Papirhøjde i mm (brugerdefineret papir)
 Paper width in mm (custom paper)	Papirbredde i mm (brugerdefineret papir)
+Parameter {} does not go with {}	Parameteren {} passer ikke sammen med {}
 Parameters of the prompt	Promptens parametre
 Part lifecycle	Artiklens livscyklus
 Part number of a luminaire for the ceiling	Artikelnummer på en loftarmatur
@@ -976,12 +991,13 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Pla
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Pladsholderværdier KEY=værdi; KEY2=værdi (kan bruge {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Placerer et PLC-kort (I/O-modul) i en station: rack, slot, startadresser og enhedsbeskrivelse; genadresserer dets punkter
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerer en bro, hvor fire ledere mødes: forbindelsen kommer ind på én side og går til de tre andre, den modsatte først, derefter venstre / øverste, derefter højre / nederste
+Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Placerer et forbindelsesdefinitionspunkt på en ledning efter dens ID og andelen af dens længde fra starten; forbindelsen overtager dets nummer, farve, tværsnit og forbindelsesklasse
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Placerer et forbindelsesdefinitionspunkt på en ledning; forbindelsen overtager dets nummer, farve, tværsnit og forbindelsesklasse
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Placerer et hjørne: der mødes to ledere i ret vinkel, og tilslutningspunkter over for dets arme forbindes med det
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Placerer et rettet T-stykke, hvor tre ledere mødes: det angiver den enhed, forbindelsens to ledere udgår fra (kilden), og rækkefølgen af deres mål i stedet for diagrammets rækkefølge
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Placerer en rettet krydsning, hvor to ledere krydser hinanden: den forbinder dem, og hver ende af dens linje forbindes først ligeud og derefter til en arm på tværs
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Placerer en artikel på en side: symbolet for dens hovedfunktion med tilslutningsbetegnelserne, som en ny enhed, artiklen tildeles (projektartikler og eksempelkataloget)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Placerer et symbol på en side. Uden mærkning bruges den næste ledige; hjælpekontakter får de næste ledige kontaktnumre for deres enhed
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Placerer et symbol på en side som en selvstændig funktion; place_function tegner en eksisterende en gang til. Uden mærkning bruges den næste ledige; hjælpekontakter får de næste ledige kontaktnumre for deres enhed
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Placerer en kapsling (+CAB1), en enhed (-M1) eller en maskinplacering (+M1) ved en knude i føringsnettet
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Placerer kapslingstilbehør (ventilator, filter, kabelforskruning, lys, greb, PE-skinne) på en flade
 Places of the group (0 = not limited)	Gruppens pladser (0 = ubegrænset)
@@ -1103,6 +1119,7 @@ Removes a report block; the pages it generated stay	Fjerner en rapportblok; de s
 Removes a routing path or reservation	Fjerner en føringsvej eller reservation
 Removes a segment with everything below it	Fjerner et segment med alt under det
 Removes a station; its cards stay unassigned, its bus connections are removed	Fjerner en station; dens kort forbliver utildelte, dens busforbindelser fjernes
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Fjerner et symbol for en enhed. Hvis det indeholder sin funktions data, overtager en yderligere placering dem; den eneste placering af en hovedfunktion fjernes ikke (delete_device sletter enheden). Den fjerner også en enhed fra tavlelayoutet
 Removes a user property with all its values and placements	Fjerner en brugeregenskab med alle dens værdier og placeringer
 Removes the bus connection of a port	Fjerner busforbindelsen for en port
 Removes the bus system with its connections	Fjerner bussystemet med dets forbindelser
@@ -1208,6 +1225,7 @@ Settings levels	Indstillingsniveauer
 Settings of the project resolved through the program default, company, workstation, user and project levels	Projektets indstillinger, bestemt via niveauerne programmets standard, firma, arbejdsstation, bruger og projekt
 Share of the capacity kept free in percent	Andel af kapaciteten, der holdes fri, i procent
 Share of the opening that frame and bars take, 0 to less than 1	Andel af åbningen, som ramme og sprosser optager, 0 til mindre end 1
+Share of the wire's length from its start, 0 to 1	Andel af ledningens længde fra starten, 0 til 1
 Shield connected at: both, first, second or none	Skærm tilsluttet ved: both, first, second eller none
 Shift downwards in mm	Forskydning nedad i mm
 Shift to the right in mm	Forskydning mod højre i mm
@@ -1369,8 +1387,8 @@ The counters this computer kept for the project, by client number	Tællerne, som
 The counting step must be at least 1	Tællesteget skal være mindst 1
 The cross references (default: shown)	Krydsreferencerne (standard: vist)
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable eller part), filter, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
-The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable eller part), filter, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
 The drawing as DXF text	Tegningen som DXF-tekst
 The end: from or to	Enden: from eller to
@@ -1411,6 +1429,7 @@ The reference point of the plot has no latitude and longitude: give both	Grunden
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Områderne, der indeholder et punkt eller et symbol, det inderste først, og den struktur, der gælder der
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel af dagslyset, som snavs efterlader på vinduernes glas, over 0 op til 1 (standard 0.9)
+The share of the wire's length must be from 0 to 1	Andelen af ledningens længde skal være mellem 0 og 1
 The standard to copy it from (default: the one it resolves from)	Standarden, der kopieres fra (standard: den, den findes fra)
 The standard to copy it into	Standarden, der kopieres til
 The standard to remove it from	Standarden, det fjernes fra
@@ -1581,6 +1600,8 @@ Wire numbering and wiring marks	Ledningsnummerering og ledningsmarkeringer
 Wire type, e.g. H07V-K	Ledningstype, f.eks. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Ledninger, der krydser uden forbindelse: none, arc, bridge eller gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Ledninger, der er for tynde til deres beskyttelsesudstyr, og kablernes spændingsfald (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Med line 0: tilslutningspunktet, forbindelsen fører til, <symbol-id>:<benindeks>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Med line 0: tilslutningspunktet, forbindelsen udgår fra, <symbol-id>:<benindeks>
 With the daylight factor of every point of the grid	Med dagslysfaktoren for hvert punkt i gitteret
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord at søge efter i rapporternes titler, navne og søgeord (standarder som VDE 0100-600)
 Working area in x, mm	Arbejdsområde i x, mm

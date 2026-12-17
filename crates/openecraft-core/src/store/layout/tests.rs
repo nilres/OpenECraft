@@ -48,7 +48,7 @@ fn a_project_round_trips_through_a_folder() {
 
     let reopened = ProjectFolder::open(&manifest).unwrap();
     assert_eq!(reopened, folder);
-    assert_eq!((reopened.manifest.name.as_str(), reopened.manifest.format), (prj.info.name.as_str(), crate::model::FORMAT));
+    assert_eq!((reopened.manifest.name.as_str(), reopened.manifest.format), (prj.info.name.as_str(), prj.file_format()));
     assert_eq!(reopened.manifest.id.len(), 32);
     assert_eq!(reopened.manifest.standards, ["general"]);
     let loaded = reopened.load().unwrap();
@@ -63,7 +63,9 @@ fn a_project_round_trips_through_a_folder() {
     assert!(reopened.load().unwrap().project == edited);
     // The standards of the project and the items of IEC come back.
     assert!(!std::fs::read_to_string(dir.join("project.json")).unwrap().contains("\"standards\""));
+    // (Without the points placed for wire numbers, which need a newer format.)
     let mut standards = edited.clone();
+    standards.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
     standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
     standards.format = standards.file_format();
@@ -902,7 +904,10 @@ fn what_the_gitignore_lists_is_volatile_and_history_is_not() {
 #[test]
 fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too() {
     let dir = temp_dir("format-commit").join("plant");
-    let prj = demo_project();
+    // Without the points placed for wire numbers, which need the newest format.
+    let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    prj.format = prj.file_format();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     let format = || ProjectFolder::open(&folder.manifest_path).unwrap().manifest.format;
     assert_eq!(format(), crate::model::FORMAT);
@@ -2956,6 +2961,24 @@ fn a_commit_that_finishes_a_step_of_its_own_records_the_files_the_step_put_in_pl
     let project = reopened.load().unwrap().project;
     assert_eq!((project.pages[0].name.as_str(), project.pages[1].name.as_str()), ("Crashed", "Next"));
     assert_eq!(reopened.changed_since_fold(), Some(Vec::new()), "the record holds the files as they are");
+}
+
+/// Review of PR 9: an archive written beside the window takes the files beside the project as
+/// they were when it started; a save that removes or adds one meanwhile changes nothing of it.
+#[test]
+fn an_archive_takes_the_files_beside_the_project_as_they_were_when_it_started() {
+    let base = temp_dir("archive-beside");
+    let prj = demo_project();
+    let dir = base.join("plant");
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    std::fs::write(dir.join("models/part.stl"), b"solid").unwrap();
+    let beside = folder.beside_project().unwrap();
+    std::fs::remove_file(dir.join("models/part.stl")).unwrap();
+    std::fs::write(dir.join("models/new.stl"), b"solid").unwrap();
+    let bytes = folder.archive_beside(&prj, &ArchiveOptions::default(), Vec::new(), beside).unwrap();
+    let files = archive::manifest(&bytes).unwrap().files;
+    assert!(files.iter().any(|f| f == "models/part.stl"), "{files:?}");
+    assert!(!files.iter().any(|f| f == "models/new.stl"), "{files:?}");
 }
 
 /// In the browser std has no clock and no process (both panic there): the day of the
