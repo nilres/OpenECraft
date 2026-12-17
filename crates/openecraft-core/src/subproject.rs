@@ -106,7 +106,7 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
     // copy): above the ids of client 0 in use and the ranges reserved before, which the
     // project skips when it creates its own as client 0 (`Project::fix_next_id`, also
     // when a working copy took it out and wrote no counter of client 0).
-    let zero = prj.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == 0).map(|id| crate::objectid::counter_of(id) + 1).max().unwrap_or(1);
+    let zero = prj.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == 0).filter_map(|id| crate::objectid::given_counter(id).map(|n| n + 1)).max().unwrap_or(1);
     let reserved = prj.subprojects.children.iter().map(|c| c.first_id + ID_RANGE).max().unwrap_or(0);
     let mut first = zero.max(reserved);
     if prj.client == 0 {

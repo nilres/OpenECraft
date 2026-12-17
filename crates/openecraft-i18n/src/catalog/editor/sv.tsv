@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referensritning förlorade länken till sin fil: länka den igen.
 1 symbol of the plugins added to the project library	1 symbol från pluginerna har lagts till i projektbiblioteket
 1 window	1 fönster
-1. File › New creates a project (or open the demo from File › Start).	1. Arkiv › Nytt skapar ett projekt (eller öppna demon från Arkiv › Start).
+1. File › New creates a project (or open the demo from the welcome page).	1. Arkiv › Nytt skapar ett projekt (eller öppna demon från startsidan).
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} infogat
 3D macro {} saved	3D-makro {} sparat
@@ -544,7 +544,7 @@ Closed / filled	Sluten / fylld
 Closed curve	Sluten kurva
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
-Closes the project, asking to save unsaved changes, and shows the start page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
+Closes the project, asking to save unsaved changes, and shows the welcome page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Kodsteg
 Codes of the classes	Klassernas koder
@@ -993,6 +993,7 @@ Every command of the editor and of the plugins by name	Alla kommandon i redigera
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Varje start börjar utan projekt: senaste projekt, demo- och exempelprojekten och självstudien
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt
@@ -1055,8 +1056,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Filnamn
 File of another system (connector)	Fil från ett annat system (anslutning)
 File {}	Fil {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Arkiv › Start vid varje start: senaste projekt, demo- och exempelprojekten och projektserverns projekt
-File › Start: new, recent, demo and example projects and the tutorial	Arkiv › Start: nya, senaste, demo- och exempelprojekt och självstudien
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer från andra system (CSV, JSON, KiCad, FreeCAD)
 Fill	Fyll
 Filled	Fylld
@@ -2658,7 +2657,7 @@ Show the pane below its tabs	Visa panelen under dess flikar
 Show the pane beside its tabs	Visa panelen bredvid dess flikar
 Show the pane in a window of its own, to move to another monitor and maximize	Visa panelen i ett eget fönster som kan flyttas till en annan skärm och maximeras
 Show the ribbon	Visa menyfliksområdet
-Show the start page	Visa startsidan
+Show the welcome page	Visa startsidan
 Show this wire	Visa den här ledningen
 Show who may use the project	Visa vem som får använda projektet
 Shown	Visas
@@ -3298,6 +3297,7 @@ Weather	Väder
 Weather file …	Väderfil …
 Web at cutouts	Material vid urtag
 Web between holes	Material mellan hål
+Welcome page	Startsida
 Welcome to OpenECraft	Välkommen till OpenECraft
 What is new	Nyheter
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Det som är markerat i skåplayouten eller 3D-vyn, på dess sida i schemat: en apparats huvudfunktion, en förbindelses ledningar, en kabels ledare
@@ -3453,7 +3453,9 @@ e.g. round(POWER_KW * 2, 1)	t.ex. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	t.ex. ledningen för kort, plint saknas
 empty	tom
 female	hona
+from the definition point on page {}	från definitionspunkten på sidan {}
 from the parts	från artiklarna
+from the wire	från ledningen
 given	angiven
 horizontal	horisontell
 if	om
@@ -3797,14 +3799,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cirkel
 ☐ Rect	☐ Rektangel
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikter: ändrade i projektet och i det andra systemet sedan den senaste exporten; markerade konflikter skrivs över
-⚠ Problem	⚠ Problem
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Alla objekt är monterade.
 ✔ All wires are wired.	✔ Alla ledningar är inkopplade.
-✔ Mounted	✔ Monterad
 ✔ No problems found.	✔ Inga problem hittades.
 ✔ The project data is consistent.	✔ Projektdata är konsekventa.
-✔ Wired	✔ Inkopplad
 ➕ Default value	➕ Standardvärde
 ➕ Image	➕ Bild
 ➕ Insert (click into the page)	➕ Infoga (klicka på sidan)

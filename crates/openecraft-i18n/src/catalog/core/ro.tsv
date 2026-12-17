@@ -76,6 +76,7 @@ Accuracy class	Clasă de precizie
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the subproject first	Activați mai întâi opțiunea {} în subproiect
 Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
+Active representation types	Tipuri de reprezentare active
 Actuated by	Acționat de
 Actuation	Acționare
 Actuator type	Tip de element de acționare
@@ -338,7 +339,6 @@ Conductors selected for current-carrying capacity and voltage drop	Conductoare a
 Conduit	Tub de protecție
 Connected	Ocupat
 Connection definition point on page {} is not on a wire	Punctul de definire a conexiunii de pe pagina {} nu se află pe un conductor
-Connection definitions	Definiții de conexiune
 Connection list	Listă de conexiuni
 Connection point descriptions	Descrieri ale punctelor de conexiune
 Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
@@ -349,6 +349,7 @@ Connection symbols	Simboluri de conexiune
 Connection type	Tip de conexiune
 Connection {}	Conexiunea {}
 Connection {} has contradicting connection definition points	Conexiunea {} are puncte de definire a conexiunii contradictorii
+Connection {} is drawn: its planned definition point on page {} is not read	Conexiunea {} este desenată: punctul de definire planificat de pe pagina {} nu este citit
 Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
 Connector pin-outs: mating faces and pin tables (SVG)	Configurația pinilor conectorilor: fețe de cuplare și tabele de pini (SVG)
@@ -469,6 +470,7 @@ Daylight: the room has no window to the sky, asked for {}	Lumină naturală: în
 Default {} ({})	Implicit {} ({})
 Definition	Definiție
 Definition points on no line	Puncte de definire în afara unei linii
+Definition points that contradict each other	Puncte de definire care se contrazic
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -1473,6 +1475,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Pagina {
 Page {} is released: it cannot be changed	Pagina {} este aprobată: nu poate fi modificată
 Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
 Page {} shows an enclosure that no longer exists	Pagina {} afișează o carcasă care nu mai există
+Page {} takes no placements of functions: its symbols are graphics	Pagina {} nu acceptă plasări de funcții: simbolurile ei sunt grafică
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Pagina {}: un identificator de structură al paginii, al unei casete de structură sau al unei regiuni indică rândul {}, care lipsește din fișier: setați-l din nou
 Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
@@ -1761,6 +1764,7 @@ Report form	Formular de raport
 Report kind	Tip de raport
 Report pages	Pagini de raport
 Report {} is not available: the plugin that provides it is not loaded	Raportul {} nu este disponibil: pluginul care îl furnizează nu este încărcat
+Representation types	Tipuri de reprezentare
 Residual current circuit breaker 1-pole + N (RCBO)	Întrerupător automat diferențial monopolar + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Întrerupător automat diferențial bipolar (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Întrerupător automat diferențial tripolar + N (RCBO)
@@ -2089,6 +2093,7 @@ Switches / Sensors	Comutatoare / senzori
 Switches, pushbuttons	Comutatoare, butoane
 Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
+Symbol {} belongs to no device: it is no placement of a function	Simbolul {} nu aparține niciunui dispozitiv: nu este o plasare a unei funcții
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Simboluri ca linii și texte separate în loc de blocuri cu identificatorii echipamentelor și punctele de conexiune ca atribute
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
@@ -2251,6 +2256,7 @@ The reference drawing has no scale	Desenul de referință nu are scară
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Circuitul cu releu de la nivelul 2 montat într-un dulap pe două niveluri de montaj: întrerupător automat și șir de cleme pe placa de montaj, releul pe o placă pe distanțiere în fața ei, cu propria șină de montaj și propriul canal de cablu, butoane și lămpi în ușă; firele dintre cele două niveluri sunt rutate în 3D în jurul plăcii și își dau lungimile, placa are propriul plan de găurire, iar distanțierele ei sunt găurite în placa de montaj.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Definiția raportului folosește {}, pe care această versiune de OpenECraft nu îl cunoaște: poate necesita o versiune mai nouă
 The report step {} gave a row with {} values for {} columns	Pasul de raport {} a dat un rând cu {} valori pentru {} coloane
+The representation type {} is not active in this project	Tipul de reprezentare {} nu este activ în acest proiect
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Iluminarea necesară nu poate fi negativă, uniformitatea se află între 0 și 1
 The result of a format needs at least one part	Rezultatul unui format are nevoie de cel puțin o parte
 The revision is already released	Revizia este deja aprobată
@@ -2397,6 +2403,8 @@ Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown object: {}	Obiect necunoscut: {}
+Unknown report step: {}	Pas de raport necunoscut: {}
+Unknown representation type: {}	Tip de reprezentare necunoscut: {}
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'
@@ -2862,6 +2870,8 @@ yellow	galben
 {}: string {} of PV array {}: {} is no device with PV input data	{}: șirul {} al câmpului fotovoltaic {}: {} nu este un dispozitiv cu date de intrare fotovoltaică
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: marginea lui liberă ar lovi partea laterală a dulapului
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: {} de pe spatele lui ar lovi partea laterală a dulapului
+{}: symbol {} draws no main function; exchange the symbol first	{}: simbolul {} nu desenează o funcție principală; înlocuiți mai întâi simbolul
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: numărul de puncte de conexiune al simbolului {} este {}, al simbolului desenat este {}
 {}: symbol {} is no function of this device	{}: simbolul {} nu este o funcție a acestui dispozitiv
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
@@ -2876,12 +2886,17 @@ yellow	galben
 {}: the busbar {} of earth electrode {} does not exist	{}: bara {} a prizei de pământ {} nu există
 {}: the class {} has the letter code {} in {}	{}: clasa {} are codul de litere {} în {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: decupajul pentru {} trece peste îmbinarea dintre canaturile ușii și se face manual
+{}: the device has its main function at symbol {}; place that function instead	{}: funcția principală a dispozitivului este la simbolul {}; plasați acea funcție
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: dispozitivul nu are o funcție principală de plasat în amplasarea în tablou; folosiți place_panel_device
 {}: the device {} of PV array {} does not exist	{}: dispozitivul {} al câmpului fotovoltaic {} nu există
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: aparatele de pe sistemul de bare {} absorb {} A cu factorul de simultaneitate {}, peste curentul său nominal {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: bara de împământare {} a câmpului PV {} nu există
 {}: the freestanding PV array {} stands on {}	{}: câmpul PV la sol {} stă pe {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: câmpurile PV la sol {} și {} se suprapun
-{}: the function has a single-line placement already	{}: funcția are deja o plasare monofilară
+{}: the function is already placed as {} in enclosure {}	{}: funcția este deja plasată ca {} în carcasa {}
+{}: the function is already placed as {} on page {}	{}: funcția este deja plasată ca {} pe pagina {}
+{}: the function is in no representation that can hold the main function	{}: funcția nu are nicio reprezentare care poate conține funcția principală
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: funcția însăși nu poate fi desenată pe pagina de prezentare generală {}; plasați-o acolo cu place_function
 {}: the function texts of the two symbols differ	{}: textele de funcție ale celor două simboluri diferă
 {}: the further designation {} is not a reference designation	{}: denumirea suplimentară {} nu este o denumire de referință
 {}: the further designation {} is the tag of another device	{}: denumirea suplimentară {} este identificatorul altui dispozitiv
@@ -2891,12 +2906,14 @@ yellow	galben
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
 {}: the module {} of PV array {} has no electrical data	{}: modulul {} al câmpului fotovoltaic {} nu are date electrice
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: perechile prin care trece curentul nu se potrivesc cu punctele de conexiune ale definiției sale de funcție, calculele se opresc acolo
+{}: the representation type {} is not active in this project	{}: tipul de reprezentare {} nu este activ în acest proiect
 {}: the station has no port {}	{}: stația nu are portul {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: șirurile câmpului fotovoltaic {} conectează {} module, câmpul are {}
 {}: the symbol is the function of further placements	{}: simbolul este funcția unor plasări suplimentare
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) este mai mare decât zona de lucru a {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: aceasta este singura plasare a funcției principale; mutați rolul cu set_main_function sau ștergeți dispozitivul cu delete_device
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %
 {}: wire colour {} differs from the potential definition ({})	{}: culoarea conductorului {} diferă de definiția potențialului ({})
 {}: wire without core designation	{}: conductor fără denumire de fir

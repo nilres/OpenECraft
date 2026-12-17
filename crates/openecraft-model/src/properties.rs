@@ -1367,7 +1367,10 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
         parts.entry(p.number.clone()).or_insert(i);
     }
     for v in places.values_mut() {
-        v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
+        v.sort_by_key(|&(pi, i)| {
+            let s = &prj.pages[pi].symbols[i];
+            !matches!(table.get(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. }))
+        });
     }
     let kept = DeviceSymbols { project: prj, places, by_id, parts };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
@@ -1388,7 +1391,7 @@ fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst
         return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
     }
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()).map(move |s| (pi, s))).collect();
-    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| d.func), Some(Func::Main { .. })));
+    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. })));
     v
 }
 
@@ -2168,7 +2171,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 CROSS_REFERENCES => CROSS_REFERENCE_TEXT.get().map(|f| f(prj, pi, s)).unwrap_or_default(),
                 "function.definition" => functions::of_symbol(prj, s).map(|f| f.title()).unwrap_or_default(),
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
-                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| d.func), Some(Func::Main { .. }))),
+                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| f.func(&d)), Some(Func::Main { .. }))),
                 "terminal.strip" | "plc.card" => s.tag.clone(),
                 _ => return None,
             })

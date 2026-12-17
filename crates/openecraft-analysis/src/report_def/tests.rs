@@ -952,6 +952,7 @@ fn cable_table(prj: &Project, conns: &[Connection]) -> Table {
 /// A project with what the connection reports tell apart: strips and plugs over several pages, terminals with two clamps
 /// on a side, with levels, jumpers and without wires, pins of a plug drawn apart, pages of other types in and outside the
 /// analysis, and cables with reserve cores, with one tag twice and without a tag.
+#[allow(deprecated)]
 fn connection_values() -> Project {
     use openecraft_core::geom::p;
     use openecraft_core::model::page_types::PageType;

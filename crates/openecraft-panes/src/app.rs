@@ -130,7 +130,7 @@ pub struct ShellState {
     /// No project was open (File › Close project) when the app was closed.
     pub closed: bool,
     /// The unsaved changes were discarded when the app was closed: the autosaved
-    /// project is not kept open behind File › Start at the next start.
+    /// project is not kept open behind the welcome page at the next start.
     pub discarded: bool,
     /// The editor was started once.
     pub started: bool,
@@ -196,7 +196,9 @@ pub struct ShellState {
     pub wheel_source_policy_migrated: bool,
     /// What the editor opens when it starts.
     pub startup: crate::startup::Startup,
-    /// Reopen last project, the default of earlier versions, became File › Start.
+    /// The welcome page opens at the start and when the project is closed.
+    pub welcome: bool,
+    /// Reopen last project, the default of earlier versions, became the welcome page.
     pub startup_migrated: bool,
     /// The user picked a choice of Settings › On startup: it wins over a workstation or
     /// company value of `project.reopen_last_project`, also the start page. Stores of
@@ -248,6 +250,7 @@ impl Default for ShellState {
             nav: openecraft_ui::nav::Settings::default(),
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
+            welcome: true,
             startup_migrated: false,
             startup_chosen: false,
             seen_version: String::new(),
@@ -265,7 +268,7 @@ impl ShellState {
     }
 
     /// Earlier versions reopened the last project by default and stored that choice:
-    /// the editor starts on File › Start now (Settings › On startup brings it back).
+    /// the editor starts on the welcome page now (Settings › On startup brings it back).
     pub fn migrate_startup(&mut self) {
         if !self.startup_migrated {
             if self.startup == crate::startup::Startup::ReopenLast {
