@@ -588,11 +588,8 @@ pub fn pair_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Pairing
     let mut open = available_functions(prj, db, tag);
     let placed = placed_in_order(prj, tag);
     let mut paired: Vec<Option<FunctionTemplate>> = vec![None; placed.len()];
-    let passes: [&dyn Fn(&Placed, &FunctionTemplate) -> bool; 3] = [
-        &|f, t| !f.pins.is_empty() && t.pin_list() == f.pins,
-        &|f, t| t.pin_list().len() == f.points,
-        &|_, _| true,
-    ];
+    type Fits = fn(&Placed, &FunctionTemplate) -> bool;
+    let passes: [Fits; 3] = [|f, t| !f.pins.is_empty() && t.pin_list() == f.pins, |f, t| t.pin_list().len() == f.points, |_, _| true];
     for fits in passes {
         for (f, slot) in placed.iter().zip(paired.iter_mut()).filter(|(_, slot)| slot.is_none()) {
             if let Some(i) = open.iter().position(|t| t.kind == f.kind && fits(f, t)) {
