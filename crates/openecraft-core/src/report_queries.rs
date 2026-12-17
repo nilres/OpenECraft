@@ -475,14 +475,14 @@ impl ReportDb {
         if an.id == 0 {
             return None;
         }
-        Self::ask(&mut self.0.try_lock().ok()?, prj, an, r, Apart::No)
+        Self::ask(&mut *self.0.try_lock().ok()?, prj, an, r, Apart::No)
     }
 
     /// [`ReportDb::table`] for a report that declares its reads and may take its time (an external program): the
     /// table the queries hold, else one computed while they are free for others, which they hold then. With `true`
     /// the table read an area the report did not declare.
     pub(crate) fn table_apart(&self, prj: &Project, an: &Analysis, r: &Report) -> (Arc<Table>, bool) {
-        let held = || Self::ask(&mut self.0.lock().ok()?, prj, an, r, Apart::Probe);
+        let held = || Self::ask(&mut *self.0.lock().ok()?, prj, an, r, Apart::Probe);
         let Some(reads) = r.reads.as_ref().filter(|_| an.id != 0) else { return (Arc::new((r.run)(prj, an).unwrap_or_default()), false) };
         if let Some(table) = held() {
             return (table, false);
