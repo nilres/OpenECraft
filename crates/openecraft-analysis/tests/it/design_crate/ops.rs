@@ -384,6 +384,16 @@ fn merging_a_terminal_macro_fills_missing_modes_and_preserves_local_quantities_a
 }
 
 #[test]
+fn a_definition_that_differs_only_in_its_place_is_not_installed_twice() {
+    let symbol = |key: &str, sort_key: &str| openecraft_core::symlib::UserSymbol { key: key.into(), sort_key: sort_key.into(), ..Default::default() };
+    let mut project = Project::default();
+    project.symbols.push(symbol("user:moved", "V"));
+    let keys = openecraft_core::ops::merge_symbol_definitions(&mut project, &[symbol("user:moved", ""), symbol("user:moved", "k"), symbol("user:new", "k")]);
+    assert_eq!(keys, ["user:moved", "user:moved", "user:new"]);
+    assert_eq!(project.symbols.iter().map(|s| s.sort_key.as_str()).collect::<Vec<_>>(), ["V", ""], "the place of the project stays, a new one has none");
+}
+
+#[test]
 fn portable_clip_installs_definitions_without_overwriting_local_edits() {
     let mut project = Project::default();
     let definition = openecraft_core::symlib::UserSymbol { key: "user:portable".into(), name: "Incoming".into(), ..Default::default() };
