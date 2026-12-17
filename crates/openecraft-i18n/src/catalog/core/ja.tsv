@@ -306,6 +306,9 @@ Coils / Relays	コイル / リレー
 Coils and contacts	コイルと接点
 Coils, valves, lamps, heaters and motors	コイル、バルブ、ランプ、ヒーター、モーター
 Collision	干渉
+Colour of highlighted objects	強調表示されたオブジェクトの色
+Colour of new objects being placed	配置中の新しいオブジェクトの色
+Colour of selected objects	選択したオブジェクトの色
 Column Segment is missing	列 Segment がありません
 Column of the main function	主機能の列
 Column {} cannot be changed	列 {} は変更できません
@@ -523,6 +526,7 @@ Disconnector 3-pole, lockable	断路器 3 極 (施錠可能)
 Disconnector 4-pole	断路器 4 極
 Disconnector 4-pole, lockable	断路器 4 極 (施錠可能)
 Displacement	押しのけ容積
+Distance at which the pointer snaps to a key point	ポインターがキーポイントにスナップする距離
 Distribution board	分電盤
 Distribution board (IEC 61439)	分電盤 (IEC 61439)
 Division by zero in the formula	数式でゼロ除算が発生しました
@@ -830,6 +834,7 @@ Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
 Height of the room	部屋の高さ
 Hertz	ヘルツ
+Hide the axis triad of the 3D view	3D ビューの座標軸を隠す
 High-risk task area	高リスク作業領域
 Higher-level product (-)	上位製品 (-)
 Higher-level product of the page	ページの上位製品
@@ -1923,6 +1928,7 @@ Single-pole switching devices in the line conductors	相導体の単極開閉器
 Siren	サイレン
 Site address	設置場所の住所
 Size (mm)	サイズ (mm)
+Size of the grips of a selected item	選択した項目のグリップのサイズ
 Skipped	スキップ
 Slats	スラット
 Slats are above 0 and at most 500 mm wide and apart	スラットの幅と間隔は0より大きく500 mm以下です
@@ -2249,6 +2255,7 @@ Through-beam transmitter	透過形投光器
 Thyristor	サイリスター
 Tightening torque	締付トルク
 Tilted on a flat roof	陸屋根に傾斜設置
+Time a key point stays marked after the pointer left it	ポインターが離れた後もキーポイントがマークされたままの時間
 Time function	時間機能
 Time range	時間範囲
 Time relay coil KT (GB)	タイマーリレーコイル KT (GB)
@@ -2678,6 +2685,7 @@ yellow	黄
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
+{} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
 {} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません

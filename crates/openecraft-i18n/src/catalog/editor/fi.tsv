@@ -55,6 +55,7 @@
 1 symbol of the plugins added to the project library	1 laajennusten symboli lisätty projektikirjastoon
 1 window	1 ikkuna
 1. File › New creates a project (or open the demo from the welcome page).	1. Tiedosto › Uusi luo projektin (tai avaa esittely aloitussivulta).
+2D and 3D environment	2D- ja 3D-ympäristö
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} lisätty
 3D macro {} saved	3D-makro {} tallennettu
@@ -263,6 +264,8 @@ Archive project…	Arkistoi projekti…
 Arms	Haarat
 Arrange	Järjestä
 Array	Kenttä
+Arrow at the end	Nuoli lopussa
+Arrow at the start	Nuoli alussa
 As a click on the page: a switch changes over, a push button is pressed for a moment	Kuten napsautus sivulla: kytkin vaihtaa tilaa, painiketta painetaan hetken
 As defined by the check	Tarkistuksen määrittämä
 As set all year	Kuten asetettu koko vuoden
@@ -543,6 +546,7 @@ Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
 Close shared project	Sulje jaettu projekti
 Closed / filled	Suljettu / täytetty
+Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
@@ -1069,6 +1073,7 @@ File {}	Tiedosto {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedostot (CSV, JSON, KiCad, FreeCAD)
 Fill	Täytä
 Filled	Täytetty
+Filled arrow	Täytetty nuoli
 Filter connections…	Suodata yhteyksiä…
 Filter…	Suodatin…
 Find	Etsi
@@ -1416,6 +1421,7 @@ Keep this route when recalculating, as long as it is still possible	Säilytä t�
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
+Kept in the settings file of the user and used by every project.	Tallennetaan käyttäjän asetustiedostoon ja käytetään jokaisessa projektissa.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Tallennetaan käyttäjän asetustiedostoon. Projekti voi asettaa oman kumoamisvaiheiden määränsä; nimi ja viimeisimmät projektit ovat tämän tietokoneen asetuksia.
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
@@ -1755,6 +1761,7 @@ Next wire	Seuraava johto
 No PLC cards in the project.	Projektissa ei ole PLC-kortteja.
 No PLC inputs / outputs placed.	PLC-tuloja / -lähtöjä ei ole sijoitettu.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Ei tarvikkeita: läpiviennit, liittimet, suojavaippapuristimet … menevät osaluetteloon ja tarkistetaan kaapelia vasten.
+No arrow	Ei nuolta
 No blind	Ei kaihdinta
 No blinds	Ei kaihtimia
 No bus systems.	Ei väyläjärjestelmiä.
@@ -1901,6 +1908,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
 Open archive…	Avaa arkisto…
+Open arrow	Avoin nuoli
 Open as project	Avaa projektina
 Open cable ducts	Avaa johtokanavat
 Open demo project	Avaa esittelyprojekti
@@ -2268,6 +2276,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Lue toisen 
 Readdress card	Osoita kortti uudelleen
 Reading the folder…	Luetaan kansiota…
 Reading the parts file	Luetaan osatiedostoa
+Reading the project folder	Luetaan projektikansiota
 Reading the reference drawing failed: {}	Viitepiirustuksen lukeminen epäonnistui: {}
 Reading the reference drawings	Luetaan viitepiirustuksia
 Reading {}	Luetaan {}
@@ -2934,6 +2943,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The baselines changed meanwhile	Lähtötasot ovat muuttuneet sillä välin
+The browser keeps no settings file: the environment keeps the program default.	Selaimella ei ole asetustiedostoa: ympäristö säilyttää ohjelman oletuksen.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Selain ei säilytä asetustiedostoa: nimi ja viimeisimmät projektit pitävät ohjelman oletuksen; kumoamisvaiheiden määrä tulee projektista tai ohjelman oletuksesta.
 The browser's file system cannot be used	Selaimen tiedostojärjestelmää ei voi käyttää
 The change request is gone	Muutospyyntöä ei enää ole
@@ -3433,6 +3443,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
+Writing the cache of the project folder	Kirjoitetaan projektikansion välimuistia
 Writing…	Kirjoittaa…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP

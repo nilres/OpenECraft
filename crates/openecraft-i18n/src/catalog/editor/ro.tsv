@@ -55,6 +55,7 @@
 1 symbol of the plugins added to the project library	1 simbol al pluginurilor adăugat în biblioteca proiectului
 1 window	1 fereastră
 1. File › New creates a project (or open the demo from the welcome page).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din pagina de start).
+2D and 3D environment	Mediu 2D și 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro-ul 3D {} a fost inserat
 3D macro {} saved	Macro-ul 3D {} a fost salvat
@@ -263,6 +264,8 @@ Archive project…	Arhivare proiect…
 Arms	Brațe
 Arrange	Aranjare
 Array	Câmp
+Arrow at the end	Săgeată la sfârșit
+Arrow at the start	Săgeată la început
 As a click on the page: a switch changes over, a push button is pressed for a moment	Ca un clic în pagină: un comutator comută, un buton este apăsat scurt
 As defined by the check	Așa cum este definit de verificare
 As set all year	Așa cum sunt setate, tot anul
@@ -539,6 +542,7 @@ Close page tab	Închidere filă de pagină
 Close project	Închidere proiect
 Close shared project	Închidere proiect partajat
 Closed / filled	Închis / umplut
+Closed arrow	Săgeată închisă
 Closed curve	Curbă închisă
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
@@ -1058,6 +1062,7 @@ File {}	Fișierul {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Fișiere ale altor sisteme (CSV, JSON, KiCad, FreeCAD)
 Fill	Completare
 Filled	Umplut
+Filled arrow	Săgeată plină
 Filter connections…	Filtrare conexiuni…
 Filter…	Filtru…
 Find	Căutare
@@ -1403,6 +1408,7 @@ Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Kept changes	Modificări păstrate
+Kept in the settings file of the user and used by every project.	Păstrat în fișierul de setări al utilizatorului și folosit de fiecare proiect.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Păstrate în fișierul de setări al utilizatorului. Un proiect își poate stabili propriul număr de pași de anulare; numele și proiectele recente sunt setări ale acestui calculator.
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
@@ -1742,6 +1748,7 @@ Next wire	Conductorul următor
 No PLC cards in the project.	Nu există carduri PLC în proiect.
 No PLC inputs / outputs placed.	Nu sunt plasate intrări / ieșiri PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Niciun accesoriu: presetupele, conectorii, clemele de ecran … intră în lista de materiale și sunt verificate în raport cu cablul.
+No arrow	Fără săgeată
 No blind	Fără jaluzea
 No blinds	Fără jaluzele
 No bus systems.	Nu există sisteme de magistrală.
@@ -1884,6 +1891,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Deschide un anumit proiect
 Open and save shared projects, lock pages	Deschiderea și salvarea proiectelor partajate, blocarea paginilor
 Open archive…	Deschidere arhivă…
+Open arrow	Săgeată deschisă
 Open as project	Deschidere ca proiect
 Open cable ducts	Deschide canalele de cabluri
 Open demo project	Deschidere proiect demonstrativ
@@ -2247,6 +2255,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Citiți un 
 Readdress card	Readresare card
 Reading the folder…	Se citește folderul…
 Reading the parts file	Se citește fișierul de piese
+Reading the project folder	Se citește dosarul proiectului
 Reading the reference drawing failed: {}	Citirea desenului de referință a eșuat: {}
 Reading the reference drawings	Se citesc desenele de referință
 Reading {}	Se citește {}
@@ -2904,6 +2913,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The band of 500 mm around the task area, as far as it lies in the room	Banda de 500 mm din jurul zonei de lucru, în măsura în care se află în încăpere
 The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
+The browser keeps no settings file: the environment keeps the program default.	Browserul nu păstrează un fișier de setări: mediul păstrează valoarea implicită a programului.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
 The change request is gone	Cererea de modificare nu mai există
@@ -3390,6 +3400,7 @@ Wrap width (mm)	Lățime de rupere a rândurilor (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrieți fișierul pentru celălalt sistem; importurile ulterioare detectează conflictele față de acest export
 Writes the program into the project; a running simulation starts at rest with it	Scrie programul în proiect; o simulare în curs pornește din nou din repaus cu el
 Writes the saved workspaces to a file for another computer	Scrie spațiile de lucru salvate într-un fișier pentru alt calculator
+Writing the cache of the project folder	Se scrie memoria cache a dosarului proiectului
 Writing…	Se scrie…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-LL-ZZ

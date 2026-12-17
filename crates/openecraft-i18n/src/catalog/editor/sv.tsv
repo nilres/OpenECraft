@@ -55,6 +55,7 @@
 1 symbol of the plugins added to the project library	1 symbol från pluginerna har lagts till i projektbiblioteket
 1 window	1 fönster
 1. File › New creates a project (or open the demo from the welcome page).	1. Arkiv › Nytt skapar ett projekt (eller öppna demon från startsidan).
+2D and 3D environment	2D- och 3D-miljö
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} infogat
 3D macro {} saved	3D-makro {} sparat
@@ -263,6 +264,8 @@ Archive project…	Arkivera projekt…
 Arms	Armar
 Arrange	Ordna
 Array	Fält
+Arrow at the end	Pil i slutet
+Arrow at the start	Pil i början
 As a click on the page: a switch changes over, a push button is pressed for a moment	Som ett klick på sidan: en brytare slår om, en tryckknapp trycks in ett ögonblick
 As defined by the check	Som kontrollen definierar
 As set all year	Som inställt hela året
@@ -539,6 +542,7 @@ Close page tab	Stäng sidflik
 Close project	Stäng projekt
 Close shared project	Stäng delat projekt
 Closed / filled	Sluten / fylld
+Closed arrow	Sluten pil
 Closed curve	Sluten kurva
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
@@ -1058,6 +1062,7 @@ File {}	Fil {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer från andra system (CSV, JSON, KiCad, FreeCAD)
 Fill	Fyll
 Filled	Fylld
+Filled arrow	Fylld pil
 Filter connections…	Filtrera förbindelser…
 Filter…	Filtrera…
 Find	Sök
@@ -1403,6 +1408,7 @@ Keep the luminaires on the ceiling	Behåll armaturerna i taket
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
+Kept in the settings file of the user and used by every project.	Sparas i användarens inställningsfil och används av varje projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Sparas i användarens inställningsfil. Ett projekt kan ange ett eget antal ångra-steg; namnet och de senaste projekten är inställningar för den här datorn.
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
@@ -1742,6 +1748,7 @@ Next wire	Nästa ledning
 No PLC cards in the project.	Inga PLC-kort i projektet.
 No PLC inputs / outputs placed.	Inga PLC-ingångar / -utgångar placerade.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Inga tillbehör: förskruvningar, kontaktdon, skärmklämmor … ingår i stycklistan och kontrolleras mot kabeln.
+No arrow	Ingen pil
 No blind	Inget solskydd
 No blinds	Inga solskydd
 No bus systems.	Inga bussystem.
@@ -1884,6 +1891,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Öppna ett visst projekt
 Open and save shared projects, lock pages	Öppna och spara delade projekt, lås sidor
 Open archive…	Öppna arkiv…
+Open arrow	Öppen pil
 Open as project	Öppna som projekt
 Open cable ducts	Öppna kabelkanaler
 Open demo project	Öppna demoprojekt
@@ -2247,6 +2255,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Läs en fil
 Readdress card	Adressera om kort
 Reading the folder…	Läser mappen…
 Reading the parts file	Läser artikelfilen
+Reading the project folder	Läser projektmappen
 Reading the reference drawing failed: {}	Det gick inte att läsa referensritningen: {}
 Reading the reference drawings	Läser referensritningarna
 Reading {}	Läser {}
@@ -2904,6 +2913,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Assistenten vill ändra projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Bandet på 500 mm runt synuppgiftsområdet, så långt det ligger i rummet
 The baselines changed meanwhile	Baslinjerna har ändrats under tiden
+The browser keeps no settings file: the environment keeps the program default.	Webbläsaren har ingen inställningsfil: miljön behåller programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
 The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
 The change request is gone	Ändringsbegäran finns inte längre
@@ -3391,6 +3401,7 @@ Wrap width (mm)	Radbrytningsbredd (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen för det andra systemet; senare importer upptäcker konflikter mot den här exporten
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet till projektet; en pågående simulering börjar om i vila med det
 Writes the saved workspaces to a file for another computer	Skriver de sparade arbetsytorna till en fil för en annan dator
+Writing the cache of the project folder	Skriver projektmappens cache
 Writing…	Skriver…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD

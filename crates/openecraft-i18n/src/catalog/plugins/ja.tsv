@@ -900,6 +900,7 @@ Only schematic, overview and graphics pages keep a grid size	グリッドサイ�
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
 Only the area around the items, in the middle	要素の周りの領域のみ、中央に
+Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only the items whose number starts with these segments, e.g. 1.10	番号がこれらのセグメントで始まる項目のみ。例: 1.10
 Only the objects of this work area	この作業領域のオブジェクトのみ
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	この構造ノードのページのみ (例: =A1、+L1 または =A1+L1)
