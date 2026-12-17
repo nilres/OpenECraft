@@ -20,7 +20,7 @@ use super::split_folder::{self, Saved};
 use super::parts_index::{self, PartsIndex};
 use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
-use crate::changes::ChangeSet;
+use crate::changes::{ChangeSet, TouchedRows};
 use crate::fsys::{self, FileSystem, Fs, Stat};
 use crate::model::page_graphics::{graphics_left_on, GraphicsSource};
 use crate::model::{Page, Project};
@@ -2534,9 +2534,9 @@ impl ProjectStore for ProjectFolderStore {
         let source: std::sync::Arc<dyn GraphicsSource> = self.folder.graphics();
         graphics_left_on(&source, || Changeset::between_in(old, new, upgrade, &|path| self.read_file(path).is_ok_and(|file| file.is_some())))
     }
-    fn touched(&self, old: &Project, new: &Project, set: &ChangeSet) -> Result<Changeset, String> {
+    fn touched(&self, old: &Project, new: &Project, set: &ChangeSet, rows: &TouchedRows) -> Result<Changeset, String> {
         let source: std::sync::Arc<dyn GraphicsSource> = self.folder.graphics();
-        graphics_left_on(&source, || Changeset::touched_in(old, new, set, &|path| self.read_file(path).is_ok_and(|file| file.is_some())))
+        graphics_left_on(&source, || Changeset::touched_in(old, new, set, rows, &|path| self.read_file(path).is_ok_and(|file| file.is_some())))
     }
     // A folder of an older layout gets the files of this one with the first commit.
     fn pages_stale(&self, base: &Project) -> Result<bool, String> {

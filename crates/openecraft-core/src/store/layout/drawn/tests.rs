@@ -322,12 +322,12 @@ fn a_graphics_file_with_a_field_of_a_newer_version_is_joined_with_its_page_or_re
 
 #[test]
 fn a_fold_loads_no_drawing_and_writes_no_graphics_file() {
-    use crate::changes::{ChangeSet, Input};
+    use crate::changes::{ChangeSet, Input, TouchedRows};
     let prj = drawn_project();
     let (fs, manifest, mut store, loaded) = opened(&prj);
     let mut edited = loaded.clone();
     edited.pages[1].name.push_str(" (edited)");
-    let changes = store.touched(&loaded, &edited, &ChangeSet([Input::Page(edited.pages[1].id)].into())).unwrap();
+    let changes = store.touched(&loaded, &edited, &ChangeSet([Input::Page(edited.pages[1].id)].into()), &TouchedRows::default()).unwrap();
     assert_eq!(changes.pages.keys().cloned().collect::<Vec<_>>(), [format!("pages/{}.json", edited.pages[1].id)]);
     assert!(changes.removed.is_empty(), "{:?}", changes.removed);
     store.commit_counted(&changes).unwrap();
