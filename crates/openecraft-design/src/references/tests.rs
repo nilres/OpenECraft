@@ -338,7 +338,11 @@ fn the_column_of_an_interruption_point_follows_the_column_numbering_of_its_frame
 /// single-line, page 3 an overview.
 fn drawn_again() -> Project {
     let symbol = |id: u64, sym: &str, tag: &str, x: f32, function: u64| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, 100.), function, ..Default::default() };
-    let page = |name: &str, kind, symbols| Page { name: name.into(), kind, symbols, ..Default::default() };
+    let page = |name: &str, kind, symbols| {
+        let mut page = Page::new(0, name, "", kind);
+        page.symbols = symbols;
+        page
+    };
     use crate::model::PageKind::{Overview, Schematic};
     let pages = vec![
         page("1", Schematic, vec![symbol(100, "cb3", "-Q1", 60., 0), symbol(101, "no", "-Q1", 100., 0), symbol(110, "coil", "-K1", 160., 0), symbol(111, "no", "-K1", 220., 0)]),
