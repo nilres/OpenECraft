@@ -459,7 +459,7 @@ impl Plugins {
         let (result, ops, fixups) = run;
         // A step that changes a protected object or device is taken back (roadmap 2.36).
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name))) {
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -506,7 +506,7 @@ impl Plugins {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
         }
-        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name)) {
+        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj))) {
             if let Some(before) = before {
                 *prj = before;
             }
@@ -620,6 +620,14 @@ impl Plugins {
                         None => Ok(()),
                     })
                     .and_then(|()| body(&mut ctx, &Args(args)));
+                // Further placements follow their function (its tag, its data when it was deleted), before the ids are synced.
+                if result.is_ok() && openecraft_core::placements::touched(ctx.ops()) {
+                    let before = history.committed();
+                    let follow = openecraft_core::placements::changes(ctx.project(), before);
+                    if !follow.is_empty() {
+                        result = result.and_then(|v| ctx.edit(|p| { follow.apply(p, before); Ok(()) }).map(|_| v));
+                    }
+                }
                 // The ids of new devices are part of the step (`names`), not a leftover of it; they change the fields beside the pages only.
                 if sync_ids {
                     result = result.and_then(|v| ctx.beside_pages().edit(|p| { p.sync_device_ids(); Ok(()) }).map(|_| v));
@@ -678,7 +686,12 @@ impl Plugins {
                     }
                     None => Ok(()),
                 };
-                (started.and_then(|()| (command.run)(prj, &Args(args))), None)
+                let result = started.and_then(|()| (command.run)(prj, &Args(args)));
+                if result.is_ok() {
+                    let before = history.committed();
+                    openecraft_core::placements::changes(prj, before).apply(prj, before);
+                }
+                (result, None)
             }
         };
         (result, ops, fixups)

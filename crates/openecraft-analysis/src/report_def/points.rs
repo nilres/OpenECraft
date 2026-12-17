@@ -124,9 +124,10 @@ pub(super) fn connection_points(prj: &Project, idx: &Index, conns: &[Connection]
     }
     for tag in idx.sorted_tags() {
         for &(page, sym) in of_tag.get(tag.as_str()).into_iter().flatten() {
-            let symbol = prj.pages[page].symbols[sym].sym.as_str();
+            let s = &prj.pages[page].symbols[sym];
+            let symbol = s.sym.as_str();
             let Some(def) = prj.symbol(symbol) else { continue };
-            if matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Overview | Func::Potential | Func::Interruption) {
+            if matches!(s.func(&def), Func::Terminal | Func::Plug(_) | Func::Overview | Func::Potential | Func::Interruption) {
                 continue;
             }
             for pin in 0..def.pins.len() {

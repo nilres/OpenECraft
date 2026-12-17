@@ -1018,6 +1018,8 @@ System dictionary (roadmap 3.11): a dictionary shared by all projects of a compu
 
 Placed property texts: the command `remove_placed_property` (`id`, `key`) of the built-in plugin `properties` removes the text of the key, every copy of it, and answers `removed` and `placed`; a key not placed at the symbol and a key another text of the symbol is docked to are refused. `get_page` lists the `placed_properties` of each symbol: `key`, `dx`, `dy`, `size`, `hidden` and `dock_to`. `place_property` and `remove_placed_property` ignore blanks around `key`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
+Further placements: a symbol that shows a function drawn elsewhere (roadmap 2.19) has `placement_of`, the item id of the symbol of that function, in `get_page`; its `label` and `function_text` are those of the function. `update_symbol` with `label` or `function_text` and the property commands change the function, and are refused where it is drawn on a released page.
+
 ### Ordered standards
 
 Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template` and `plot_style_table`). A plot frame, 3D macro, page template or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards hold items is written in file format 9, one without in format 8. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.

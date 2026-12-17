@@ -367,7 +367,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             let mut pins: Option<Vec<String>> = None;
             for l in &dev.others {
                 let s = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id);
-                let func = s.and_then(|s| prj.symbol(&s.sym)).map(|d| d.func);
+                let func = s.and_then(|s| prj.symbol(&s.sym).map(|d| s.func(&d)));
                 if let Some(s) = s.filter(|_| !matches!(func, Some(Func::Plug(_)))) {
                     // Terminals by their key: the levels of one block are terminals of their own.
                     let designation = match func {
@@ -450,7 +450,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                 continue; // reported by the fluid check
             }
             // A free clamp beside a wired one on the same side of a terminal is no open end.
-            if let Some(def) = prj.symbol(&s.sym).filter(|d| d.func == Func::Terminal && pin < d.pins.len()) {
+            if let Some(def) = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len()) {
                 if def.side_pins(def.pins[pin].pos.y > 0.0).iter().any(|&o| !unconnected.contains(&(pi, sid, o))) {
                     continue;
                 }
@@ -472,7 +472,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
 fn check_function_parts(prj: &Project) -> Vec<Issue> {
     let mut issues = Vec::new();
     for (pi, page) in prj.pages.iter().enumerate() {
-        for s in &page.symbols {
+        for s in page.symbols.iter().filter(|s| !s.is_placement()) {
             if let Some(number) = s.values.get("function.part_number") {
                 if s.selected_part_number(prj).is_none() {
                     issues.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: selected part {} is no longer assigned to this device", s.tag, number));
@@ -687,7 +687,7 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
         let mut undefined: BTreeMap<String, (usize, u64)> = BTreeMap::new();
         for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for s in &pg.symbols {
-                let pot = prj.symbol(&s.sym).map(|d| d.func == Func::Potential).unwrap_or(false);
+                let pot = prj.symbol(&s.sym).map(|d| s.func(&d) == Func::Potential).unwrap_or(false);
                 if pot && !s.label.is_empty() && prj.potential(&s.label).is_none() {
                     undefined.entry(s.label.clone()).or_insert((pi, s.id));
                 }
@@ -1001,7 +1001,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
     for c in conns {
         for (end, far) in [(c.a, c.b), (c.b, c.a)] {
             let s = &prj.pages[end.page].symbols[end.sym];
-            if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| d.func) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
+            if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| s.func(&d)) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
                 continue;
             }
             wires.entry((end.page, end.sym, end.pin)).or_default().push(pin_designation(prj, far));

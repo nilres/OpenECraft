@@ -262,6 +262,7 @@ fn rebased(path: &str, folders: Folders) -> Option<String> {
 fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) -> Project {
     let mut stage = from.without_pages();
     stage.pages = pages.iter().map(|&i| from.pages[i].clone()).collect();
+    crate::placements::detach_lone(&mut stage.pages.iter_mut().flat_map(|p| &mut p.symbols).collect::<Vec<_>>(), from, crate::properties::row_texts);
     let tags = tags_of(&stage.pages);
     // A device with nothing but rows has no entry of its own.
     for t in &tags {
@@ -510,6 +511,8 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     let numbers: BTreeSet<String> = to.pages.iter().flat_map(|p| p.conn_defs.iter().map(|c| &c.number)).filter(|n| !n.is_empty()).cloned().collect();
     // The new ids of each copied page by the old ones (a page chosen twice is copied twice).
     let mut new = BTreeMap::new();
+    // Those of all copied pages, for the placements of a function on another one.
+    let mut pages_new: Vec<(u64, BTreeMap<u64, u64>)> = Vec::new();
     for (pg, &i) in stage.pages.iter().zip(chosen) {
         copy_page_forms(&stage, to, pg, &mut copied);
         copy_page_type(&stage, to, pg, &mut copied);
@@ -556,6 +559,12 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         copied.objects.extend(crate::options::item_ids(&page));
         at = ops::insert_page(to, at, page) + 1;
         copy_options(from, to, &new, &mut copied);
+        pages_new.push((copied.pages[copied.pages.len() - 1], new.clone()));
+    }
+    for (id, own) in &pages_new {
+        if let Some(page) = to.pages.iter_mut().find(|p| p.id == *id) {
+            crate::placements::remap(page, |f| own.get(&f).or_else(|| pages_new.iter().find_map(|(_, new)| new.get(&f))).copied());
+        }
     }
     to.move_values_to_rows();
     to.sync_device_ids();

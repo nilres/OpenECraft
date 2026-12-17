@@ -1344,3 +1344,31 @@ async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open
     assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
     assert!(!saved.project.standards.libraries.is_empty());
 }
+
+#[tokio::test]
+async fn a_function_is_not_deleted_where_its_placement_is_locked() {
+    use openecraft_core::model::SymbolInst;
+    let app = app(None);
+    let anna = create(&app, "anna").await;
+    let path = "/api/v1/projects/Plant%201";
+    let (p1, p2) = (anna.snapshot.project.pages[0].id, anna.snapshot.project.pages[1].id);
+    let save = |project: &Project, base_revision: u64| SaveRequest { session: anna.session.clone(), project: project.clone(), base_revision, ..Default::default() };
+    let mut a = anna.snapshot.project.clone();
+    let symbol = |id: u64, function: u64, text: &str| SymbolInst { id, sym: "coil".into(), tag: "-K901".into(), function, function_text: text.into(), ..Default::default() };
+    let (f, s) = (a.new_id(), a.new_id());
+    a.pages[0].symbols.push(symbol(f, 0, "Pump"));
+    a.pages[1].symbols.push(symbol(s, f, ""));
+    let saved: Snapshot = ok(&app, "PUT", path, &SaveRequest { release: vec![Target::Page(p2)], ..save(&a, anna.snapshot.revision) }).await;
+    let ben = open(&app, "ben").await;
+    let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: ben.session.clone(), targets: vec![Target::Page(p2)] }).await;
+    let mut a = saved.project.clone();
+    a.pages[0].symbols.retain(|s| s.id != f);
+    openecraft_core::placements::changes(&a, &saved.project).apply(&mut a, &saved.project);
+    let after: Snapshot = ok(&app, "PUT", path, &save(&a, saved.revision)).await;
+    assert_eq!(after.project.pages, saved.project.pages, "neither half is taken over");
+    let mut ignored = after.ignored.clone();
+    ignored.sort();
+    let mut both = vec![Target::Page(p1), Target::Page(p2)];
+    both.sort();
+    assert_eq!(ignored, both);
+}

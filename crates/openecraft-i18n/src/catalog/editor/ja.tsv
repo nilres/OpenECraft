@@ -1132,6 +1132,7 @@ Furniture	家具
 Furniture and task areas	家具と作業領域
 Furniture, task areas and observers	家具、作業領域、観測者
 Further devices	その他のデバイス
+Further placement of the function on page {}	ページ {} の機能の追加配置
 Further project settings	その他のプロジェクト設定
 Gap	間隔
 Gap between devices	デバイス間の間隔
@@ -1363,6 +1364,7 @@ Items on the layer	レイヤー上のアイテム
 Items pasted: {}	貼り付けた要素: {}
 Items with an anchor keep it; the others are inserted relative to the click.	アンカーを持つアイテムはそれを保持し、その他はクリック位置を基準に挿入されます。
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	コネクターのないシステム向けに、アイテム、デバイス、配置、接続、電線、ドキュメントを 1 つの JSON ファイルにまとめます
+Its label, function text and properties are those of the function; editing them here changes the function.	ラベル、機能テキスト、プロパティは機能のものです。ここで編集すると機能が変更されます。
 Its middle band is half as wide; a wider route is an open area or several routes	その中央帯は半分の幅です。これより広い経路は開放領域または複数の経路です
 Its middle in the floor plan of the room	部屋の平面図でのその中心
 Its pages and subsections go to the section above	そのページとサブセクションは上位のセクションに移ります

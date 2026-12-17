@@ -496,12 +496,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbols", &["geom"]),
     ("symlib", &["geom", "model", "symbols"]),
     // 3 the project file format (data only)
-    ("model", &["geom", "graphics", "objectid", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
+    ("model", &["geom", "graphics", "objectid", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
     ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
+    ("placements", &["engine", "model", "symbols"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
@@ -526,7 +527,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     // text: device.shown_function_text is the function text a page shows (3.20, E6).
-    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "units"]),
+    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "units"]),
     ("settings", &["history", "model", "properties"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "properties", "units"]),
@@ -580,12 +581,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
     ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols"]),
-    ("compare", &["model", "objectid", "options", "panel", "properties", "revision", "settings", "structure"]),
+    ("compare", &["model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
-    ("subproject", &["model", "objectid", "options", "properties", "schema", "structure", "symlib"]),
-    ("transfer", &["forms", "frame", "geom", "model", "ops", "options", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
+    ("subproject", &["model", "objectid", "options", "placements", "properties", "schema", "structure", "symlib"]),
+    ("transfer", &["forms", "frame", "geom", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
@@ -610,7 +611,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dwg", &["analysis", "dxf", "dxf_import", "frame", "model", "panel", "production", "structure"]),
     ("page_select", &["model", "structure"]),
     ("settings_scheme", &["model", "settings"]),
-    ("macro_boxes", &["geom", "macros", "model", "ops", "routing"]),
+    ("macro_boxes", &["geom", "macros", "model", "ops", "placements", "properties", "routing"]),
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macros", "model", "structure"]),
     ("dxf", &["analysis", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text"]),
@@ -640,7 +641,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure", "uuid"]),
-    ("verify", &["analysis", "issue", "model", "objectid", "options", "properties", "structure", "symbols"]),
+    ("verify", &["analysis", "issue", "model", "objectid", "options", "placements", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "model", "objectid"]),
     ("sample", &["checks", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
@@ -1735,4 +1736,73 @@ fn a_ratchet_list_names_its_file_and_takes_a_tab() {
     let panic = std::panic::catch_unwind(|| listed_writes("crates/x/src/a.rs", "graphics_fields.txt")).unwrap_err();
     let message = panic.downcast_ref::<String>().unwrap();
     assert!(message.starts_with("graphics_fields.txt: "), "{message}");
+}
+
+/// The ratchet of the function data read and written at a symbol (`function_fields.txt`, roadmap 2.19): a further placement
+/// keeps none, so a reader goes through `Project::function_of` and a writer through `editable_function`. Counted per file:
+/// `.function_text` and `.function_def` of any holder, `.values` of the holders [`SYMBOL_HOLDERS`].
+const FUNCTION_FIELD_USES: &str = include_str!("function_fields.txt");
+
+/// Names symbols usually go by (the last name before the field).
+const SYMBOL_HOLDERS: [&str; 6] = ["s", "sym", "symbol", "inst", "edited", "symbols"];
+
+/// The uses in a source text; `function_of(s).function_text` is read at the function and not counted.
+fn function_field_uses(text: &str) -> usize {
+    let uses = |code: &str, field: &str, holders: Option<&[&str]>| {
+        code.match_indices(field)
+            .filter(|(i, _)| !code[i + field.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_' || c == '('))
+            .filter(|(i, _)| !code[..*i].ends_with(')') && holders.is_none_or(|h| h.contains(&holder_name(code, *i))))
+            .count()
+    };
+    text.lines().map(code_of).map(|code| uses(&code, ".function_text", None) + uses(&code, ".function_def", None) + uses(&code, ".values", Some(&SYMBOL_HOLDERS))).sum()
+}
+
+fn function_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
+    let mut problems = Vec::new();
+    for path in found.keys().chain(listed.keys()).collect::<BTreeSet<_>>() {
+        let (n, l) = (found.get(path).copied().unwrap_or(0), listed.get(path).copied().unwrap_or(0));
+        if n > l {
+            problems.push(format!("{path}: {n} uses of function data at a symbol, {l} listed: a further placement holds none, so read through `Project::function_of(s)` and write to `Project::editable_function(id)`; a field of the same name of another type: raise the count in function_fields.txt"));
+        } else if n < l {
+            problems.push(format!("{path}: only {n} uses of function data at a symbol, {l} listed: lower the count in function_fields.txt (no line for 0)"));
+        }
+    }
+    problems
+}
+
+#[test]
+fn function_data_is_read_at_the_function_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), function_field_uses(&std::fs::read_to_string(&p).unwrap())))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = function_field_problems(&found, &listed_writes(FUNCTION_FIELD_USES, "function_fields.txt"));
+    assert!(problems.is_empty(), "function data guard (openecraft/src/conventions/function_fields.txt):\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_function_data_guard_counts_symbols_and_skips_resolved_ones() {
+    let text = "let t = &s.function_text;\nprj.pages[i].symbols[k].values.get(key);\nrow.function_def.clear();\n// s.function_text\nlet a = prj.function_of(s).function_text.clone();\ndevice.values.len();\ns.function_texts();";
+    assert_eq!(function_field_uses(text), 3);
+    let count = |n| BTreeMap::from([("a.rs".to_string(), n)]);
+    assert!(function_field_problems(&count(2), &count(2)).is_empty());
+    assert!(function_field_problems(&count(3), &count(2))[0].contains("3 uses"));
+    assert!(function_field_problems(&BTreeMap::new(), &count(2))[0].contains("lower the count"));
+}
+
+/// The symbol of a further placement is no function: whether one is an overview is asked of the placed symbol.
+#[test]
+fn overviews_are_asked_of_the_placed_symbol() {
+    let raw = |line: &str| line.contains("Func::Overview") && ["def.func", "d.func"].iter().any(|f| line.match_indices(f).any(|(i, _)| !line[..i].ends_with(|c: char| c.is_alphanumeric() || c == '_')));
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .flat_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            text.lines().enumerate().filter(|(_, l)| raw(&code_of(l)) && !l.contains(".func(&")).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(problems.is_empty(), "use `s.func(&def)` instead of `def.func` to find overviews:\n{}", problems.join("\n"));
 }

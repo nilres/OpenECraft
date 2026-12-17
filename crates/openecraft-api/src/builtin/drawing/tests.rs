@@ -2344,6 +2344,47 @@ fn macros_carry_the_preferred_designation_sides_of_their_symbols() {
     }
 }
 
+#[test]
+fn a_further_placement_shows_and_changes_the_text_of_its_function() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let (p, mut prj) = setup();
+    let (page, function) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-K1").map(|s| (i, s.id))).unwrap();
+    prj.pages[page].symbols.iter_mut().find(|s| s.id == function).unwrap().function_text = "Motor".into();
+    let (page_id, id) = (prj.new_id(), prj.new_id());
+    let mut overview = Page::new(page_id, "77", "Overview", PageKind::Schematic);
+    overview.symbols.push(SymbolInst { id, sym: "sl_contactor".into(), tag: "-K1".into(), function, pos: openecraft_core::geom::p(100.0, 100.0), ..Default::default() });
+    prj.pages.push(overview);
+    let shown = |prj: &Project| {
+        let v = crate::builtin::step_testing::attempt(&p, prj, "get_page", json!({ "page": "77" })).0.unwrap()["symbols"][0].clone();
+        (v["placement_of"].clone(), v["function_text"].clone())
+    };
+    assert_eq!(shown(&prj), (json!(function), json!("Motor")));
+    let args = json!({ "page": "77", "id": id, "function_text": "Fan", "x": 120 });
+    let after = step(&p, &prj, "update_symbol", args.clone(), true, &[page_id, prj.pages[page].id]);
+    let placed = &after.pages.last().unwrap().symbols[0];
+    assert_eq!((placed.pos.x, placed.function_text.as_str()), (120.0, ""));
+    assert_eq!(after.pages[page].symbols.iter().find(|s| s.id == function).unwrap().function_text, "Fan");
+    assert_eq!(shown(&after).1, json!("Fan"));
+    // The function on a released page stays as released.
+    prj.pages[page].locked = true;
+    crate::builtin::step_testing::refused(&p, &prj, "update_symbol", args);
+}
+
+#[test]
+fn the_label_of_a_terminals_placement_goes_to_the_terminal_with_its_level() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let (p, mut prj) = setup();
+    let (page, terminal, tag, sym) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-X1" && s.label == "1").map(|s| (i, s.id, s.tag.clone(), s.sym.clone()))).unwrap();
+    let (page_id, id) = (prj.new_id(), prj.new_id());
+    let mut overview = Page::new(page_id, "77", "Overview", PageKind::Schematic);
+    overview.symbols.push(SymbolInst { id, sym, tag, function: terminal, ..Default::default() });
+    prj.pages.push(overview);
+    let after = step(&p, &prj, "update_symbol", json!({ "page": "77", "id": id, "label": "93@2" }), true, &[prj.pages[page].id]);
+    let function = after.pages[page].symbols.iter().find(|s| s.id == terminal).unwrap();
+    assert_eq!((function.label.as_str(), function.own_level()), ("93", Some(2)));
+    assert_eq!(after.pages.last(), prj.pages.last(), "the placement holds nothing of it");
+}
+
 /// Review of #849: splines from the command line and by agents, as the Spline tool draws them.
 #[test]
 fn polylines_and_polygons_become_splines_by_an_option() {

@@ -757,6 +757,7 @@ Functional assignment (==)	Funktionel tilordning (==)
 Functional bonding	Funktionel udligning
 Furniture is at least 10 mm wide, deep and high	Møbler er mindst 10 mm brede, dybe og høje
 Furniture stands between the floor and the ceiling at {} mm	Møbler står mellem gulvet og loftet i {} mm højde
+Further placement of	Yderligere placering af
 Further reference designations	Yderligere referencebetegnelser
 Fuse (NFPA)	Sikring (NFPA)
 Fuse (single-line)	Sikring (enstreget)
@@ -2126,6 +2127,7 @@ Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Text file	Tekstfil
+Texts of further placements dropped, as their functions have others: {}	Tekster fra yderligere placeringer kasseret, da deres funktioner har andre: {}
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
@@ -2176,6 +2178,8 @@ The format ended with an error	Formatet endte med en fejl
 The formula ends too early	Formlen slutter for tidligt
 The frame takes 0 to less than 1 of a window	Rammen optager 0 til mindre end 1 af et vindue
 The function definition needs a key and a name	Funktionsdefinitionen skal have en nøgle og et navn
+The function shown by {} is in an inactive option or outside this subproject	Funktionen vist af {} er i en inaktiv option eller uden for dette delprojekt
+The function shown by {} is not in the project	Funktionen vist af {} er ikke i projektet
 The glare from the windows at the seat with the most: DGP {}, {}	Blændingen fra vinduerne på pladsen med den kraftigste: DGP {}, {}
 The illuminance outside is above 0	Belysningsstyrken udenfor er over 0
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
@@ -2639,6 +2643,7 @@ yellow	gul
 {} from the left	{} fra venstre
 {} from the right	{} fra højre
 {} frozen routes changed their length	{} fastlåste føringer har ændret længde
+{} further placements repaired	{} yderligere placeringer repareret
 {} has neither a light distribution nor a luminous flux	{} har hverken lysfordeling eller lysstrøm
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
 {} has no door or window {}	{} har ingen dør eller vindue {}
@@ -2654,6 +2659,11 @@ yellow	gul
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is a colour code of IEC 60757	{} er en farvekode i IEC 60757
+{} is a further placement of a function with another device tag	{} er en yderligere placering af en funktion med en anden enhedsmærkning
+{} is a further placement of a placement, not of a function	{} er en yderligere placering af en placering, ikke af en funktion
+{} is a further placement with data of its own that is not shown	{} er en yderligere placering med egne data, som ikke vises
+{} is a further placement: its data is changed at its function	{} er en yderligere placering: dens data ændres ved dens funktion
+{} is a further placement: its device tag is changed at its function	{} er en yderligere placering: dens enhedsmærkning ændres ved dens funktion
 {} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
 {} is a setting of the user: only the settings file of the user holds it	{} er en indstilling for brugeren: kun brugerens indstillingsfil indeholder den
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} er en indstilling for denne computer: angiv den i indstillingsdialogen eller med set_setting_level
@@ -2817,6 +2827,7 @@ yellow	gul
 {}: none for this cross-section	{}: ingen til dette tværsnit
 {}: not in the single-line diagram	{}: ikke i enstregsdiagrammet
 {}: not placed in the panel layout	{}: ikke placeret i tavlelayoutet
+{}: only a single-line or overview symbol can be a further placement	{}: kun et enstreget symbol eller et oversigtssymbol kan være en yderligere placering
 {}: only terminals on schematic pages have levels ({})	{}: kun klemmer på diagramsider har etager ({})
 {}: operations per year needed for the B10d of {}	{}: Antal koblinger pr. år kræves til B10d for {}
 {}: part {} is not in the project parts	{}: artikel {} er ikke blandt projektets artikler
@@ -2848,6 +2859,7 @@ yellow	gul
 {}: string {} of PV array {}: {} is no device with PV input data	{}: streng {} i solcelleanlæg {}: {} er ingen enhed med PV-indgangsdata
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: dens frie kant ville ramme skabets side
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: {} på dens bagside ville ramme skabets side
+{}: symbol {} is no function of this device	{}: symbol {} er ikke en funktion af denne enhed
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klemme {} har sin etage fra rækken; ændr den der (set_terminal uden id) eller sæt den først til 1
@@ -2866,15 +2878,19 @@ yellow	gul
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordskinnen {} for solcellefelt {} findes ikke
 {}: the freestanding PV array {} stands on {}	{}: det jordmonterede solcellefelt {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de jordmonterede solcellefelter {} og {} overlapper hinanden
+{}: the function has a single-line placement already	{}: funktionen har allerede en enstreget placering
+{}: the function texts of the two symbols differ	{}: de to symbolers funktionstekster er forskellige
 {}: the further designation {} is not a reference designation	{}: den yderligere betegnelse {} er ikke en referencebetegnelse
 {}: the further designation {} is the tag of another device	{}: den yderligere betegnelse {} er mærkningen af en anden enhed
 {}: the generator junction box {} of PV array {} does not exist	{}: generatortilslutningsboksen {} for solcellefelt {} findes ikke
+{}: the labels of the two symbols differ	{}: de to symbolers etiketter er forskellige
 {}: the lightning protection has no earth electrode	{}: lynbeskyttelsen har ingen jordelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parrene, som strømmen løber igennem, passer ikke til tilslutningspunkterne i dens funktionsdefinition, beregningerne stopper der
 {}: the station has no port {}	{}: Stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strengene i solcelleanlæg {} forbinder {} moduler, anlægget har {}
+{}: the symbol is the function of further placements	{}: symbolet er funktionen for yderligere placeringer
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) er større end arbejdsområdet for {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}

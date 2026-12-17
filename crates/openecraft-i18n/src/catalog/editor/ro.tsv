@@ -1149,6 +1149,7 @@ Furniture	Mobilier
 Furniture and task areas	Mobilier și zone de lucru
 Furniture, task areas and observers	Mobilier, zone de lucru și observatori
 Further devices	Alte dispozitive
+Further placement of the function on page {}	Plasare suplimentară a funcției de pe pagina {}
 Further project settings	Alte setări ale proiectului
 Gap	Distanță
 Gap between devices	Distanță între dispozitive
@@ -1382,6 +1383,7 @@ Items on the layer	Elemente pe strat
 Items pasted: {}	Elemente lipite: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elementele cu ancoră o păstrează; celelalte se inserează relativ la punctul de clic.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Articole, dispozitive, plasări, conexiuni, conductoare și documente într-un singur fișier JSON pentru sistemele fără conector
+Its label, function text and properties are those of the function; editing them here changes the function.	Eticheta, textul funcției și proprietățile sunt ale funcției; modificarea lor aici modifică funcția.
 Its middle band is half as wide; a wider route is an open area or several routes	Banda sa centrală are jumătate din lățime; o cale mai lată este o zonă anti-panică sau mai multe căi
 Its middle in the floor plan of the room	Mijlocul său în planul încăperii
 Its pages and subsections go to the section above	Paginile și subsecțiunile ei trec în secțiunea de deasupra

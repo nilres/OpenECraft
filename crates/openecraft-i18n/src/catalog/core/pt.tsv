@@ -757,6 +757,7 @@ Functional assignment (==)	Atribuição funcional (==)
 Functional bonding	Equipotencialização funcional
 Furniture is at least 10 mm wide, deep and high	A mobília tem pelo menos 10 mm de largura, profundidade e altura
 Furniture stands between the floor and the ceiling at {} mm	A mobília fica entre o piso e o teto, a {} mm
+Further placement of	Posicionamento adicional de
 Further reference designations	Outras designações de referência
 Fuse (NFPA)	Fusível (NFPA)
 Fuse (single-line)	Fusível (unifilar)
@@ -2126,6 +2127,7 @@ Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
 Text file	Arquivo de texto
+Texts of further placements dropped, as their functions have others: {}	Textos de posicionamentos adicionais descartados, pois suas funções têm outros: {}
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The DXF file contains nothing that can be imported	O arquivo DXF não contém nada que possa ser importado
@@ -2176,6 +2178,8 @@ The format ended with an error	O formato terminou com um erro
 The formula ends too early	A fórmula termina cedo demais
 The frame takes 0 to less than 1 of a window	O caixilho ocupa 0 a menos de 1 de uma janela
 The function definition needs a key and a name	A definição de função precisa de uma chave e de um nome
+The function shown by {} is in an inactive option or outside this subproject	A função mostrada por {} está em uma opção inativa ou fora deste subprojeto
+The function shown by {} is not in the project	A função mostrada por {} não está no projeto
 The glare from the windows at the seat with the most: DGP {}, {}	O ofuscamento causado pelas janelas no assento com mais ofuscamento: DGP {}, {}
 The illuminance outside is above 0	A iluminância externa é maior que 0
 The index of the project names no file layout: it was not written by OpenECraft	O índice do projeto não indica nenhuma estrutura de arquivos: ele não foi gravado pelo OpenECraft
@@ -2640,6 +2644,7 @@ yellow	amarelo
 {} from the left	{} visto da esquerda
 {} from the right	{} visto da direita
 {} frozen routes changed their length	{} rotas congeladas alteraram seu comprimento
+{} further placements repaired	{} posicionamentos adicionais reparados
 {} has neither a light distribution nor a luminous flux	{} não tem distribuição luminosa nem fluxo luminoso
 {} has no MTTFd, B10d, PL or PFHd	{} não tem MTTFd, B10d, PL nem PFHd
 {} has no door or window {}	{} não tem porta nem janela {}
@@ -2655,6 +2660,11 @@ yellow	amarelo
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
 {} is a colour code of IEC 60757	{} é um código de cor da IEC 60757
+{} is a further placement of a function with another device tag	{} é um posicionamento adicional de uma função com outro identificador de dispositivo
+{} is a further placement of a placement, not of a function	{} é um posicionamento adicional de um posicionamento, não de uma função
+{} is a further placement with data of its own that is not shown	{} é um posicionamento adicional com dados próprios que não são mostrados
+{} is a further placement: its data is changed at its function	{} é um posicionamento adicional: seus dados são alterados na sua função
+{} is a further placement: its device tag is changed at its function	{} é um posicionamento adicional: seu identificador de dispositivo é alterado na sua função
 {} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
 {} is a setting of the user: only the settings file of the user holds it	{} é uma configuração do usuário: só o arquivo de configurações do usuário a contém
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} é uma configuração deste computador: defina-a na caixa de configurações ou com set_setting_level
@@ -2818,6 +2828,7 @@ yellow	amarelo
 {}: none for this cross-section	{}: nenhum para esta seção
 {}: not in the single-line diagram	{}: fora do diagrama unifilar
 {}: not placed in the panel layout	{}: não posicionado no layout do painel
+{}: only a single-line or overview symbol can be a further placement	{}: só um símbolo unifilar ou de visão geral pode ser um posicionamento adicional
 {}: only terminals on schematic pages have levels ({})	{}: só os bornes em páginas de esquema têm níveis ({})
 {}: operations per year needed for the B10d of {}	{}: manobras por ano necessárias para o B10d de {}
 {}: part {} is not in the project parts	{}: a peça {} não está nas peças do projeto
@@ -2849,6 +2860,7 @@ yellow	amarelo
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} do sistema fotovoltaico {}: {} não é um dispositivo com dados de entrada FV
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: sua borda livre bateria na lateral do armário
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: {} na sua parte traseira bateria na lateral do armário
+{}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: o borne {} tem o nível da régua; altere-o lá (set_terminal sem id) ou ponha-o antes em 1
@@ -2867,15 +2879,19 @@ yellow	amarelo
 {}: the earthing busbar {} of PV array {} does not exist	{}: o barramento de aterramento {} do arranjo FV {} não existe
 {}: the freestanding PV array {} stands on {}	{}: o arranjo FV no solo {} fica sobre {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: os arranjos FV no solo {} e {} se sobrepõem
+{}: the function has a single-line placement already	{}: a função já tem um posicionamento unifilar
+{}: the function texts of the two symbols differ	{}: os textos de função dos dois símbolos são diferentes
 {}: the further designation {} is not a reference designation	{}: a designação adicional {} não é uma designação de referência
 {}: the further designation {} is the tag of another device	{}: a designação adicional {} é o identificador de outro dispositivo
 {}: the generator junction box {} of PV array {} does not exist	{}: a caixa de junção do gerador {} do arranjo FV {} não existe
+{}: the labels of the two symbols differ	{}: os rótulos dos dois símbolos são diferentes
 {}: the lightning protection has no earth electrode	{}: a proteção contra descargas atmosféricas não tem eletrodo de aterramento
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a proteção contra descargas atmosféricas não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: the module {} of PV array {} has no electrical data	{}: o módulo {} do sistema fotovoltaico {} não tem dados elétricos
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: os pares pelos quais a corrente passa não correspondem aos pontos de conexão de sua definição de função, os cálculos param ali
 {}: the station has no port {}	{}: a estação não tem a porta {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: as strings do sistema fotovoltaico {} ligam {} módulos, o sistema tem {}
+{}: the symbol is the function of further placements	{}: o símbolo é a função de posicionamentos adicionais
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) é maior que a área de trabalho de {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} tem {} mm de espessura, {} aceita no máximo {} mm
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}

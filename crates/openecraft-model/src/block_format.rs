@@ -186,7 +186,7 @@ fn most_landed(prj: &Project, pg: &crate::model::Page) -> u64 {
     }
     let mut landed: HashMap<usize, u64> = HashMap::new();
     for t in &pg.symbols {
-        let Some(d) = prj.symbol(&t.sym).filter(|d| d.func.has_tag() && !t.tag.is_empty()) else { continue };
+        let Some(d) = prj.symbol(&t.sym).filter(|d| t.func(d).has_tag() && !t.tag.is_empty()) else { continue };
         for j in (0..d.pins.len()).filter(|j| !d.pins[*j].internal) {
             if let Some(at) = index.get(&d.pin_world(j, t.pos, t.rot, t.mirror).key()).copied() {
                 *landed.entry(root(&mut parent, at)).or_default() += 1;

@@ -1149,6 +1149,7 @@ Furniture	Bútor
 Furniture and task areas	Bútorok és látási feladatok területei
 Furniture, task areas and observers	Bútorok, látási feladatok területei és megfigyelők
 Further devices	További készülékek
+Further placement of the function on page {}	A(z) {} oldalon lévő funkció további elhelyezése
 Further project settings	További projektbeállítások
 Gap	Hézag
 Gap between devices	Készülékek közötti távolság
@@ -1382,6 +1383,7 @@ Items on the layer	A réteg elemei
 Items pasted: {}	Beillesztett elemek: {}
 Items with an anchor keep it; the others are inserted relative to the click.	A horgonnyal rendelkező elemek megtartják azt; a többi a kattintáshoz képest kerül beszúrásra.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Tételek, készülékek, elhelyezések, összeköttetések, vezetékek és dokumentumok egyetlen JSON-fájlban az összekötő nélküli rendszerekhez
+Its label, function text and properties are those of the function; editing them here changes the function.	A felirat, a funkciószöveg és a tulajdonságok a funkcióé; itteni módosításuk a funkciót módosítja.
 Its middle band is half as wide; a wider route is an open area or several routes	Középső sávja feleakkora; a szélesebb útvonal nyílt terület vagy több útvonal
 Its middle in the floor plan of the room	Közepe a helyiség alaprajzán
 Its pages and subsections go to the section above	Oldalai és alszakaszai a fölötte lévő szakaszba kerülnek

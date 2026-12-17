@@ -1149,6 +1149,7 @@ Furniture	Meble
 Furniture and task areas	Meble i obszary zadania wzrokowego
 Furniture, task areas and observers	Meble, obszary zadania wzrokowego i obserwatorzy
 Further devices	Dalsze urządzenia
+Further placement of the function on page {}	Kolejne umieszczenie funkcji ze strony {}
 Further project settings	Dalsze ustawienia projektu
 Gap	Odstęp
 Gap between devices	Odstęp między urządzeniami
@@ -1383,6 +1384,7 @@ Items on the layer	Elementy na warstwie
 Items pasted: {}	Wklejone elementy: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elementy z zakotwiczeniem zachowują je; pozostałe są wstawiane względem miejsca kliknięcia.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Artykuły, urządzenia, umieszczenia, połączenia, przewody i dokumenty w jednym pliku JSON dla systemów bez konektora
+Its label, function text and properties are those of the function; editing them here changes the function.	Etykieta, tekst funkcji i właściwości należą do funkcji; ich zmiana tutaj zmienia funkcję.
 Its middle band is half as wide; a wider route is an open area or several routes	Jej pas środkowy jest o połowę węższy; szersza droga to strefa antypaniczna lub kilka dróg
 Its middle in the floor plan of the room	Jej środek na rzucie pomieszczenia
 Its pages and subsections go to the section above	Jej strony i podsekcje przechodzą do sekcji nadrzędnej

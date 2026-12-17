@@ -1133,6 +1133,7 @@ Furniture	家具
 Furniture and task areas	家具和任务区
 Furniture, task areas and observers	家具、任务区和观察者
 Further devices	其他设备
+Further placement of the function on page {}	第 {} 页上功能的附加放置
 Further project settings	其他项目设置
 Gap	间隙
 Gap between devices	设备间距
@@ -1364,6 +1365,7 @@ Items on the layer	图层上的元素
 Items pasted: {}	已粘贴的元素：{}
 Items with an anchor keep it; the others are inserted relative to the click.	带锚定的元素保留其锚定；其他元素相对于单击位置插入。
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	将物料、设备、放置、连接、导线和文档放在一个 JSON 文件中，供没有接口的系统使用
+Its label, function text and properties are those of the function; editing them here changes the function.	其标签、功能文本和属性均为该功能的；在此编辑会更改该功能。
 Its middle band is half as wide; a wider route is an open area or several routes	其中间带宽度为一半；更宽的路线是开放区域或多条路线
 Its middle in the floor plan of the room	其在房间平面图中的中心
 Its pages and subsections go to the section above	其页和子分节移到上级分节

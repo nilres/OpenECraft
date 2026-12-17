@@ -757,6 +757,7 @@ Functional assignment (==)	Toiminnallinen kohdistus (==)
 Functional bonding	Toiminnallinen potentiaalintasaus
 Furniture is at least 10 mm wide, deep and high	Kaluste on vähintään 10 mm leveä, syvä ja korkea
 Furniture stands between the floor and the ceiling at {} mm	Kaluste seisoo lattian ja katon välissä korkeudella {} mm
+Further placement of	Lisäsijoitus toiminnolle
 Further reference designations	Muut viitetunnukset
 Fuse (NFPA)	Sulake (NFPA)
 Fuse (single-line)	Sulake (yksinapainen esitys)
@@ -2126,6 +2127,7 @@ Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
 Text file	Tekstitiedosto
+Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mitään tuotavaa
@@ -2178,6 +2180,8 @@ The format ended with an error	Muotoilu päättyi virheeseen
 The formula ends too early	Kaava päättyy liian aikaisin
 The frame takes 0 to less than 1 of a window	Karmi vie 0 – alle 1 ikkunasta
 The function definition needs a key and a name	Toimintomäärittely tarvitsee avaimen ja nimen
+The function shown by {} is in an inactive option or outside this subproject	Symbolin {} näyttämä toiminto on passiivisessa vaihtoehdossa tai tämän aliprojektin ulkopuolella
+The function shown by {} is not in the project	Symbolin {} näyttämä toiminto ei ole projektissa
 The glare from the windows at the seat with the most: DGP {}, {}	Ikkunoiden häikäisy paikalla, jossa se on suurin: DGP {}, {}
 The illuminance outside is above 0	Ulkoinen valaistusvoimakkuus on yli 0
 The index of the project names no file layout: it was not written by OpenECraft	Projektin hakemisto ei ilmoita tiedostorakennetta: sitä ei ole kirjoittanut OpenECraft
@@ -2642,6 +2646,7 @@ yellow	keltainen
 {} from the left	{} vasemmalta
 {} from the right	{} oikealta
 {} frozen routes changed their length	{} lukittua reittiä muutti pituuttaan
+{} further placements repaired	{} lisäsijoitusta korjattu
 {} has neither a light distribution nor a luminous flux	{} ei ole valonjakoa eikä valovirtaa
 {} has no MTTFd, B10d, PL or PFHd	Kohteella {} ei ole MTTFd-, B10d-, PL- eikä PFHd-arvoa
 {} has no door or window {}	Kohteessa {} ei ole ovea tai ikkunaa {}
@@ -2657,6 +2662,11 @@ yellow	keltainen
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is a colour code of IEC 60757	{} on IEC 60757:n värikoodi
+{} is a further placement of a function with another device tag	{} on lisäsijoitus toiminnolle, jolla on toinen laitetunnus
+{} is a further placement of a placement, not of a function	{} on sijoituksen lisäsijoitus, ei toiminnon
+{} is a further placement with data of its own that is not shown	{} on lisäsijoitus, jolla on omia tietoja, joita ei näytetä
+{} is a further placement: its data is changed at its function	{} on lisäsijoitus: sen tiedot muutetaan sen toiminnossa
+{} is a further placement: its device tag is changed at its function	{} on lisäsijoitus: sen laitetunnus muutetaan sen toiminnossa
 {} is a name the file system keeps for a device	{} on nimi, jonka tiedostojärjestelmä varaa laitteelle
 {} is a setting of the user: only the settings file of the user holds it	{} on käyttäjän asetus: vain käyttäjän asetustiedosto sisältää sen
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} on tämän tietokoneen asetus: aseta se asetusikkunassa tai komennolla set_setting_level
@@ -2820,6 +2830,7 @@ yellow	keltainen
 {}: none for this cross-section	{}: ei tälle poikkipinnalle
 {}: not in the single-line diagram	{}: ei yksinapaisessa kaaviossa
 {}: not placed in the panel layout	{}: ei sijoitettu kaappiasennukseen
+{}: only a single-line or overview symbol can be a further placement	{}: vain yksinapainen symboli tai yleiskatsaussymboli voi olla lisäsijoitus
 {}: only terminals on schematic pages have levels ({})	{}: vain kaaviosivujen riviliittimillä on kerroksia ({})
 {}: operations per year needed for the B10d of {}	{}: tarvitaan kytkentäkerrat vuodessa kohteen {} B10d-arvoa varten
 {}: part {} is not in the project parts	{}: osa {} ei ole projektin osissa
@@ -2851,6 +2862,7 @@ yellow	keltainen
 {}: string {} of PV array {}: {} is no device with PV input data	{0}: aurinkopaneelikentän {2} merkkijono {1}: {3} ei ole laite, jolla on aurinkosähkötulon tiedot
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: sen vapaa reuna osuisi kaapin sivuun
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: {} sen takapuolella osuisi kaapin sivuun
+{}: symbol {} is no function of this device	{}: symboli {} ei ole tämän laitteen toiminto
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: riviliitin {} on jo olemassa; toinen symboli tässä kerroksessa olisi sama riviliitin
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: riviliittimellä {} on projektitiedostossa kerros, joka ei ole 1–9; sitä pidetään kerroksettomana
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: riviliitin {} saa kerroksensa riviltä; muuta se siellä (set_terminal ilman id:tä) tai aseta ensin 1
@@ -2869,15 +2881,19 @@ yellow	keltainen
 {}: the earthing busbar {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} maadoituskiskoa {1} ei ole
 {}: the freestanding PV array {} stands on {}	{}: maa-asennettu aurinkopaneelikenttä {} on kohteen {} päällä
 {}: the freestanding PV arrays {} and {} stand on each other	{}: maa-asennetut aurinkopaneelikentät {} ja {} ovat päällekkäin
+{}: the function has a single-line placement already	{}: toiminnolla on jo yksinapainen sijoitus
+{}: the function texts of the two symbols differ	{}: kahden symbolin toimintotekstit eroavat
 {}: the further designation {} is not a reference designation	{}: lisätunnus {} ei ole viitetunnus
 {}: the further designation {} is the tag of another device	{}: lisätunnus {} on toisen laitteen tunnus
 {}: the generator junction box {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} generaattorin liitäntäkoteloa {1} ei ole
+{}: the labels of the two symbols differ	{}: kahden symbolin tunnisteet eroavat
 {}: the lightning protection has no earth electrode	{}: ukkossuojauksella ei ole maadoituselektrodia
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ukkossuojauksella ei ole seiniä, joita seurata: rakennuksessa ei ole huoneita eikä kattoja
 {}: the module {} of PV array {} has no electrical data	{0}: aurinkopaneelikentän {2} moduulilla {1} ei ole sähkötietoja
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parit, joiden läpi virta kulkee, eivät sovi sen funktiomäärittelyn liitäntäpisteisiin, laskelmat päättyvät siihen
 {}: the station has no port {}	{}: asemalla ei ole porttia {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: aurinkopaneelikentän {} merkkijonot kytkevät {} moduulia, kentässä on {}
+{}: the symbol is the function of further placements	{}: symboli on lisäsijoitusten toiminto
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) on suurempi kuin koneen {} työalue
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} on {} mm paksu, {} ottaa enintään {} mm
 {}: there is no letter-code class {}	{}: kirjaintunnuksen luokkaa {} ei ole

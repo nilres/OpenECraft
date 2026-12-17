@@ -764,6 +764,7 @@ Functional assignment (==)	Przyporządkowanie funkcjonalne (==)
 Functional bonding	Połączenia wyrównawcze funkcjonalne
 Furniture is at least 10 mm wide, deep and high	Meble mają co najmniej 10 mm szerokości, głębokości i wysokości
 Furniture stands between the floor and the ceiling at {} mm	Meble stoją między podłogą a sufitem na wysokości {} mm
+Further placement of	Kolejne umieszczenie
 Further reference designations	Dalsze oznaczenia referencyjne
 Fuse (NFPA)	Bezpiecznik (NFPA)
 Fuse (single-line)	Bezpiecznik (jednokreskowy)
@@ -2141,6 +2142,7 @@ Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
 Text file	Plik tekstowy
+Texts of further placements dropped, as their functions have others: {}	Teksty dodatkowych umieszczeń odrzucone, bo ich funkcje mają inne: {}
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro 3D {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
 The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego, co można zaimportować
@@ -2193,6 +2195,8 @@ The format ended with an error	Format zakończył się błędem
 The formula ends too early	Formuła kończy się zbyt wcześnie
 The frame takes 0 to less than 1 of a window	Rama zajmuje od 0 do mniej niż 1 okna
 The function definition needs a key and a name	Definicja funkcji wymaga klucza i nazwy
+The function shown by {} is in an inactive option or outside this subproject	Funkcja pokazana przez {} jest w nieaktywnej opcji lub poza tym podprojektem
+The function shown by {} is not in the project	Funkcji pokazanej przez {} nie ma w projekcie
 The glare from the windows at the seat with the most: DGP {}, {}	Olśnienie od okien na miejscu z największym: DGP {}, {}
 The illuminance outside is above 0	Natężenie oświetlenia na zewnątrz jest powyżej 0
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
@@ -2658,6 +2662,7 @@ yellow	żółty
 {} from the left	{} – widok z lewej
 {} from the right	{} – widok z prawej
 {} frozen routes changed their length	Zamrożone trasy, które zmieniły długość: {}
+{} further placements repaired	Naprawione dodatkowe umieszczenia: {}
 {} has neither a light distribution nor a luminous flux	{} nie ma ani rozsyłu światła, ani strumienia świetlnego
 {} has no MTTFd, B10d, PL or PFHd	{} nie ma MTTFd, B10d, PL ani PFHd
 {} has no door or window {}	{} nie ma drzwi ani okna {}
@@ -2673,6 +2678,11 @@ yellow	żółty
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
 {} is a colour code of IEC 60757	{} jest kodem koloru wg IEC 60757
+{} is a further placement of a function with another device tag	{} to dodatkowe umieszczenie funkcji z innym oznaczeniem urządzenia
+{} is a further placement of a placement, not of a function	{} to dodatkowe umieszczenie umieszczenia, a nie funkcji
+{} is a further placement with data of its own that is not shown	{} to dodatkowe umieszczenie z własnymi danymi, które nie są pokazywane
+{} is a further placement: its data is changed at its function	{} to dodatkowe umieszczenie: jego dane zmienia się przy jego funkcji
+{} is a further placement: its device tag is changed at its function	{} to dodatkowe umieszczenie: jego oznaczenie urządzenia zmienia się przy jego funkcji
 {} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
 {} is a setting of the user: only the settings file of the user holds it	{} jest ustawieniem użytkownika: zawiera je tylko plik ustawień użytkownika
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} jest ustawieniem tego komputera: ustaw je w oknie ustawień lub poleceniem set_setting_level
@@ -2842,6 +2852,7 @@ yellow	żółty
 {}: none for this cross-section	{}: brak dla tego przekroju
 {}: not in the single-line diagram	{}: brak na schemacie jednokreskowym
 {}: not placed in the panel layout	{}: nie umieszczono w zabudowie szafy
+{}: only a single-line or overview symbol can be a further placement	{}: dodatkowym umieszczeniem może być tylko symbol jednokreskowy lub przeglądowy
 {}: only terminals on schematic pages have levels ({})	{}: piętra mają tylko zaciski na stronach schematu ({})
 {}: operations per year needed for the B10d of {}	{}: wymagana liczba cykli łączeniowych na rok dla B10d {}
 {}: part {} is not in the project parts	{}: artykułu {} nie ma wśród artykułów projektu
@@ -2873,6 +2884,7 @@ yellow	żółty
 {}: string {} of PV array {}: {} is no device with PV input data	{}: łańcuch {} instalacji PV {}: {} nie jest urządzeniem z danymi wejścia PV
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: rama uchylna {} nie może się wychylić: jej swobodna krawędź uderzyłaby w bok szafy
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: rama uchylna {} nie może się wychylić: {} na jej tylnej stronie uderzyłby w bok szafy
+{}: symbol {} is no function of this device	{}: symbol {} nie jest funkcją tego urządzenia
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: zacisk {} już istnieje; drugi symbol na tym piętrze byłby tym samym zaciskiem
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: zacisk {} ma piętro z listwy; zmień je tam (set_terminal bez id) albo najpierw ustaw 1
@@ -2891,15 +2903,19 @@ yellow	żółty
 {}: the earthing busbar {} of PV array {} does not exist	{}: szyna uziemiająca {} pola PV {} nie istnieje
 {}: the freestanding PV array {} stands on {}	{}: naziemne pole PV {} stoi na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: naziemne pola PV {} i {} nachodzą na siebie
+{}: the function has a single-line placement already	{}: funkcja ma już umieszczenie jednokreskowe
+{}: the function texts of the two symbols differ	{}: teksty funkcji obu symboli są różne
 {}: the further designation {} is not a reference designation	{}: dalsze oznaczenie {} nie jest oznaczeniem referencyjnym
 {}: the further designation {} is the tag of another device	{}: dalsze oznaczenie {} jest oznaczeniem innego urządzenia
 {}: the generator junction box {} of PV array {} does not exist	{}: skrzynka przyłączeniowa generatora {} pola PV {} nie istnieje
+{}: the labels of the two symbols differ	{}: etykiety obu symboli są różne
 {}: the lightning protection has no earth electrode	{}: ochrona odgromowa nie ma uziomu
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: the module {} of PV array {} has no electrical data	{}: moduł {} instalacji PV {} nie ma danych elektrycznych
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: pary, przez które przepływa prąd, nie pasują do punktów połączenia jego definicji funkcji, obliczenia zatrzymują się tam
 {}: the station has no port {}	{}: stacja nie ma portu {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: łańcuchy instalacji PV {} łączą {} modułów, instalacja ma {}
+{}: the symbol is the function of further placements	{}: symbol jest funkcją dodatkowych umieszczeń
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) jest większa niż obszar roboczy {}
 {}: the {} bars of copper bar {} are {} mm apart, at least {} mm required	{}: {} płaskowniki szyny miedzianej {} są oddalone o {} mm, wymagane co najmniej {} mm
 {}: the {} bars of copper bar {} collide with each other	{}: {} płaskowniki szyny miedzianej {} kolidują ze sobą

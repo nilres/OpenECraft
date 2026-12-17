@@ -1160,6 +1160,7 @@ Furniture	Kalusteet
 Furniture and task areas	Kalusteet ja tehtäväalueet
 Furniture, task areas and observers	Kalusteet, tehtäväalueet ja tarkkailijat
 Further devices	Muut laitteet
+Further placement of the function on page {}	Sivulla {} olevan toiminnon lisäsijoitus
 Further project settings	Muut projektin asetukset
 Gap	Väli
 Gap between devices	Laitteiden välinen rako
@@ -1393,6 +1394,7 @@ Items on the layer	Tason kohteet
 Items pasted: {}	Liitetyt kohteet: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Ankkuroidut kohteet säilyttävät ankkurinsa; muut lisätään suhteessa napsautukseen.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Nimikkeet, laitteet, sijoittelut, yhteydet, johdot ja asiakirjat yhdessä JSON-tiedostossa järjestelmille, joilla ei ole konnektoria
+Its label, function text and properties are those of the function; editing them here changes the function.	Nimiö, toimintoteksti ja ominaisuudet ovat toiminnon; muutos tässä muuttaa toimintoa.
 Its middle band is half as wide; a wider route is an open area or several routes	Sen keskikaista on puolet kapeampi; leveämpi reitti on avoin alue tai useita reittejä
 Its middle in the floor plan of the room	Sen keskikohta tilan pohjapiirroksessa
 Its pages and subsections go to the section above	Sen sivut ja alaosiot siirtyvät yläosioon

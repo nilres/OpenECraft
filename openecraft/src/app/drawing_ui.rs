@@ -54,7 +54,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
@@ -138,7 +138,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(Giver::Region(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();

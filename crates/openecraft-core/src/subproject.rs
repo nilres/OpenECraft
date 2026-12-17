@@ -184,6 +184,9 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
         fresh(&mut pg.id, prj);
         crate::options::item_ids_mut(pg, |id| fresh(id, prj));
     }
+    for pg in &mut pages {
+        crate::placements::remap(pg, |id| moved.get(&id).copied());
+    }
     let pages_inserted = pages.len();
     // The property values of the replaced pages go with them; those of the inserted ones
     // come from the subproject (below, once the definitions are merged).

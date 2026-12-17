@@ -387,11 +387,11 @@ fn element_place(prj: &Project, element: &Node) -> Target {
 }
 
 /// The objects of a kind in the order of the project, each with the place a row jumps to;
-/// `derived` are the rows of an analysed root.
+/// `derived` are the rows of an analysed root. A function with further placements is listed once.
 fn objects(prj: &Project, root: &ReportRoot, derived: Option<&DerivedRows>) -> Vec<(Object, Option<(usize, u64)>)> {
     match root {
         ReportRoot::Page => prj.pages.iter().enumerate().map(|(i, p)| (Object::Page(p.id), Some((i, 0)))).collect(),
-        ReportRoot::Function => prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (Object::Function(s.id), Some((i, s.id))))).collect(),
+        ReportRoot::Function => prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().filter(|s| !s.is_placement()).map(move |s| (Object::Function(s.id), Some((i, s.id))))).collect(),
         ReportRoot::Device => prj
             .all_tags()
             .into_iter()

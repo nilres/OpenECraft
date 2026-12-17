@@ -103,6 +103,11 @@ fn xy(q: P) -> String {
     format!("{:.0} / {:.0}", q.x, q.y)
 }
 
+/// The function a further placement shows, by its item id; empty for a function.
+fn placement_of(s: &SymbolInst) -> String {
+    if s.is_placement() { format!("#{}", s.function) } else { String::new() }
+}
+
 fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
     let mut d = changed(&[
         (tr_const!("Symbol"), o.sym.clone(), n.sym.clone()),
@@ -114,6 +119,7 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Position"), xy(o.pos), xy(n.pos)),
         (tr_const!("Rotation"), format!("{}°", o.rot as u32 * 90), format!("{}°", n.rot as u32 * 90)),
         (tr_const!("Mirrored"), o.mirror.to_string(), n.mirror.to_string()),
+        (tr_const!("Further placement of"), placement_of(o), placement_of(n)),
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
     ]);
     let keys: std::collections::BTreeSet<&String> = o.values.keys().chain(n.values.keys()).collect();

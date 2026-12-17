@@ -215,9 +215,13 @@ impl Session {
         let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;
         let (mut next, r) = build(prj)?;
+        if let Some(h) = &self.history {
+            // Further placements follow their function: its new device tag, or its data when it was deleted.
+            openecraft_core::placements::changes(&next, h.committed()).apply(&mut next, h.committed());
+        }
         fixups(&mut next, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
-            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command) {
+            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::placements::refused(h.committed(), &next)) {
                 return Err(reason);
             }
             let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();

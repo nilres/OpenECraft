@@ -328,6 +328,9 @@ pub struct Project {
     /// Lookup table of the user symbols (not stored, never compared).
     #[serde(skip)]
     pub symbol_cache: crate::symlib::SymbolCache,
+    /// Where the functions of further placements are drawn (not stored, never compared).
+    #[serde(skip)]
+    pub function_places: crate::placements::FunctionPlaces,
     /// Fields this version does not know, kept as they were read ([`extra::Extra`]).
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
@@ -337,7 +340,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -407,6 +410,7 @@ impl Project {
             client: *client,
             id_floor: *id_floor,
             symbol_cache: symbol_cache.clone(),
+            function_places: function_places.clone(),
             extra: extra.clone(),
         }
     }
@@ -483,6 +487,7 @@ impl Default for Project {
             client: 0,
             id_floor: IdFloor::default(),
             symbol_cache: Default::default(),
+            function_places: Default::default(),
             extra: Default::default(),
         };
         let id = prj.new_id();
@@ -1659,6 +1664,10 @@ pub struct SymbolInst {
     /// Function definition; empty = the symbol's built-in one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub function_def: String,
+    /// The hidden id of the symbol that is the function of this further placement (roadmap
+    /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub function: u64,
     /// Function, terminal and PLC connection point property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
@@ -1755,10 +1764,10 @@ impl SymbolInst {
 
     /// A cable marker follows its inventory; other explicit part references never fall back.
     pub fn selected_part_number<'a>(&self, prj: &'a Project) -> Option<&'a str> {
-        if let Some(tag)=self.values.get("function.cable").filter(|tag|!tag.is_empty()) {
+        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
             return prj.cable(tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
-        if let Some(number) = self.values.get("function.part_number") {
+        if let Some(number) = prj.function_of(self).values.get("function.part_number") {
             if let Some(device) = prj.devices.get(&self.tag) {
                 if let Some(part)=device.parts.iter().find(|p|p.number==*number) {return Some(part.number.as_str());}
             }
@@ -1769,7 +1778,7 @@ impl SymbolInst {
 
     pub fn assigned_part_number<'a>(&self, prj: &'a Project, index: usize) -> Option<&'a str> {
         let index = index.checked_sub(1)?;
-        if let Some(tag)=self.values.get("function.cable").filter(|tag|!tag.is_empty()) {
+        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
             return prj.cable(tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(device) = prj.devices.get(&self.tag) {
@@ -1864,6 +1873,7 @@ impl Default for SymbolInst {
             pin_text: None,
             contact_text: None,
             function_def: String::new(),
+            function: 0,
             values: BTreeMap::new(),
             plc_bindings: BTreeMap::new(),
             size: None,
@@ -3913,7 +3923,9 @@ impl Project {
     /// Makes `next_id` larger than the counter of every id of this client in use (and,
     /// for client 0, than the ids reserved for subprojects).
     pub fn fix_next_id(&mut self) {
-        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).filter_map(crate::objectid::given_counter).max();
+        // The targets of further placements too: a new object must not get the number of a missing one.
+        let links = self.pages.iter().flat_map(|p| &p.symbols).map(|s| s.function).filter(|id| *id != 0);
+        let max = self.object_ids().into_iter().chain(links).filter(|id| crate::objectid::client_of(*id) == self.client).filter_map(crate::objectid::given_counter).max();
         self.next_id = self.next_id.max(max.map_or(0, |m| m + 1));
         // Client 0 skips the ids reserved for subprojects: a working copy that took one
         // out keeps no counter of client 0 in the files.

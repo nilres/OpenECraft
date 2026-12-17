@@ -61,7 +61,7 @@ pub fn instruments(prj: &Project) -> Vec<Instrument> {
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.analysed(pg)) {
         for s in &pg.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if def.category != symbols::Category::Process || def.func != Func::Overview {
+            if def.category != symbols::Category::Process || s.func(&def) != Func::Overview {
                 continue;
             }
             let (letters, loop_name) = parse_label(&s.label).unwrap_or_default();

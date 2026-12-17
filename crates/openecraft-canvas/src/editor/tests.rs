@@ -2564,6 +2564,24 @@ fn the_status_line_names_the_region_under_the_pointer() {
 }
 
 #[test]
+fn the_status_line_names_a_further_placement_with_the_number_of_its_terminal() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    let symbol = |id: u64, x: f32| SymbolInst { id, sym: "term".into(), tag: "-X1".into(), pos: p(x, 60.0), ..Default::default() };
+    prj.pages[0].symbols = vec![SymbolInst { label: "47".into(), ..symbol(8, 60.0) }, SymbolInst { function: 8, ..symbol(9, 120.0) }];
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    for x in [60.0, 120.0] {
+        let at = ed.w2s(SCREEN, p(x, 60.0));
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        assert!(ed.status.contains("-X1") && ed.status.ends_with(" 47"), "{}", ed.status);
+    }
+}
+
+#[test]
 fn leaving_the_page_hides_the_keyboard_cursor_so_the_next_toggle_shows_it() {
     let mut ed = Editor::default();
     ed.key_cursor.toggle();

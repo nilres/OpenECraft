@@ -1440,6 +1440,22 @@ impl Session {
             self.flush_store();
             return Ok(false);
         }
+        // Further placements follow their function: its new device tag, or its data when it was deleted. Their changes
+        // are ops of this step too, on pages it may not have named.
+        let touched = openecraft_core::placements::touched(&self.prj.open);
+        if touched {
+            let committed = self.history.committed();
+            let follow = openecraft_core::placements::changes(&self.prj, committed);
+            if !follow.is_empty() {
+                let mut next = self.prj.project.clone();
+                follow.apply(&mut next, committed);
+                let ops = openecraft_core::engine::diff(&self.prj, &next);
+                if let Err(e) = self.apply_typed(ops) {
+                    self.drop_open();
+                    return Err(e.to_string());
+                }
+            }
+        }
         // The ops name the pages they changed, so the commit compares those and the fields beside the pages, not the
         // project (roadmap 1.2). Structure boxes and regions that give identifiers rename devices on other pages: with
         // them the whole project is compared for what the fixups did.
@@ -1481,7 +1497,8 @@ impl Session {
             }
             kept
         };
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command) {
+        let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed) {
             self.drop_open();
             return Err(reason);
         }

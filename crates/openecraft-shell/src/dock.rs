@@ -139,7 +139,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 49] = [
+    pub const ALL: [ToolPane; 51] = [
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
