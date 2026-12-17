@@ -45,7 +45,11 @@ pub fn builtin() -> Vec<Check> {
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)).local(),
         reading("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::climate::rise::problems(prj)),
         Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page::new(0, "1", "", *k)).collect(), ..Project::default() })).local(),
-        entry("connection_definitions", tr_const!("Connection definitions"), |prj, an| openecraft_core::conndef::problems(prj, &an.open)),
+        reading("conflicting_definition_points", tr_const!("Definition points that contradict each other"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| {
+            let mut v = openecraft_core::conndef::conflicts(prj, rd.open());
+            v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
+            v
+        }),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
@@ -93,6 +97,7 @@ pub fn builtin() -> Vec<Check> {
                 openecraft_core::names::problems(&Project { names: ids.clone(), cables, harnesses, structures: openecraft_core::model::structure::Structures { segments: segments.clone(), ..Default::default() }, ..Project::default() })
             },
         ),
+        Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)),
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
@@ -108,6 +113,28 @@ pub fn builtin() -> Vec<Check> {
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
         Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage()), |(db, used)| db.unused_schemes(used).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
     ]
+}
+
+/// Symbols of devices drawn in a representation type the project does not use
+/// ([`openecraft_core::representation::ACTIVE_TYPES`], which may come from the settings of this computer): page, id, tag and type.
+fn of_inactive_types(prj: &Project) -> Vec<(usize, u64, String, &'static str)> {
+    use openecraft_core::representation::{is_active, symbol_type, TYPES};
+    let inactive: Vec<&str> = TYPES.iter().filter(|ty| ty.has_function && !is_active(prj, ty)).map(|ty| ty.key).collect();
+    if inactive.is_empty() {
+        return Vec::new();
+    }
+    let mut v = Vec::new();
+    for (pi, s) in prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().map(move |s| (pi, s))).filter(|(_, s)| !s.tag.is_empty() && !s.is_cable_symbol()) {
+        let ty = symbol_type(prj, pi, &s.sym);
+        if inactive.contains(&ty.key) && prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()) {
+            v.push((pi, s.id, s.tag.clone(), ty.key));
+        }
+    }
+    v
+}
+
+fn check_representation_types(found: &[(usize, u64, String, &'static str)]) -> Vec<Issue> {
+    found.iter().map(|(page, id, tag, ty)| openecraft_core::issue!(Severity::Warning, Some((*page, *id)), "{}: the representation type {} is not active in this project", tag, ty)).collect()
 }
 
 /// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross
@@ -649,7 +676,9 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     for net in openecraft_core::wirenum::units(prj, open) {
         let numbers = openecraft_core::wirenum::numbers_in(prj, &points, &net);
         let at = net.wires.first().copied();
-        if numbers.len() > 1 {
+        // Those of points placed by hand are reported by `conflicting_definition_points`.
+        let by_hand = || openecraft_core::conndef::definition_points_of(&points, &net.wires).iter().any(|c| !c.hidden && !c.number.is_empty());
+        if numbers.len() > 1 && !by_hand() {
             v.push(openecraft_core::issue!(Severity::Warning, at, "Different wire numbers in one connection: {}", numbers.join(", ")));
         }
         let potential = net.pins.first().and_then(|p| nl.pin_net.get(&(prj.pages[p.page].symbols[p.sym].id, p.pin)).copied());
