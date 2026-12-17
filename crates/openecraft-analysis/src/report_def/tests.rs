@@ -365,15 +365,18 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
 #[test]
 fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
     let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };
+    let mut compared = 0;
+    // The office lighting example has no device on a page, so its device list is empty.
     for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
         let list = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
         let t = run_alone(&prj, &def).unwrap();
         let places: HashMap<&str, Target> = t.rows.iter().zip(&t.targets).map(|(r, target)| (r[0].as_str(), *target)).collect();
-        assert!(!list.rows.is_empty());
         for (row, target) in list.rows.iter().zip(&list.targets) {
             assert_eq!(places.get(row[0].as_str()), Some(target), "{}", row[0]);
+            compared += 1;
         }
     }
+    assert!(compared > 0);
 }
 
 #[test]
@@ -461,7 +464,9 @@ fn names_are_checked_at_the_elements_and_a_set_that_fails_is_said() {
     let def = |root, each: &str, format: &str| ReportDef { root, each: each.into(), columns: vec![col("Value", format, 1.0)], ..ReportDef::default() };
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number")).is_ok());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number -- of the point")).is_ok());
-    assert!(run_alone(&prj, &def(ReportRoot::Device, "", "number")).is_err(), "no property of a device");
+    // Not `number`: at a device that is the number of its part.
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "kind")).is_ok());
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "", "kind")).is_err(), "no property of a device");
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "nubmer")).is_err());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points[knid = 1]", "number")).is_err());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "device.tag", "device.tag")).is_err(), "a property is no set");
@@ -879,7 +884,8 @@ fn the_connection_reports_have_the_unused_points_and_leave_the_pages_outside_the
     assert_eq!(keys.iter().filter(|k| **k == "2").count(), 3, "two clamps outside, one wire inside: {keys:?}");
     assert!(keys.contains(&"98") && keys.contains(&"5") && keys.contains(&"5@2") && !keys.contains(&"99"), "{keys:?}");
     assert_eq!(cells(&terminals, "1", [0, 2, 3]), [["-X1", "", ""]], "a terminal without a wire");
-    assert_eq!(cells(&terminals, "10", [2, 3, 5]), [["External", "=+24V", ""], ["Internal", "-K1:A1", "-W1"]]);
+    // The connections leave potentials out (`netlist::chained_pins`), so the wire from +24V is no row of its own.
+    assert_eq!(cells(&terminals, "10", [2, 3, 5]), [["Internal", "-K1:A1", "-W1"]]);
     let pins = rows(ReportKind::PinConnections);
     assert_eq!(cells(&pins, "2", [0, 2, 3]), [["-X10", "Socket side", "-K7:A2"], ["-X10", "Pin side", "-K8:A1"]], "both halves of a pin");
     assert_eq!(cells(&pins, "3", [0, 2, 3]), [["-X10", "", ""]]);
@@ -1066,7 +1072,8 @@ fn hose_list() -> ReportDef {
             col("Medium", "medium", 1.1),
             col("Nominal size", "size", 0.8),
             col("Colour", "color", 0.6),
-            col("Length (m)", "if(length, format(value_of(length), \"0.00\"), \"–\")", 0.7),
+            // As the list rounds it: a format rounds a tie (7.895) the other way.
+            col("Length (m)", "length_text", 0.7),
             col("Page", "page", 0.6),
         ],
         ..ReportDef::default()

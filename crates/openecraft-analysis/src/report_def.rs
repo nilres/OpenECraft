@@ -527,7 +527,7 @@ impl DerivedRows {
             .iter()
             .map(|h| {
                 let c = &h.config;
-                let [number, from, to, medium, size, color, _, page] = crate::reports::hose_cells(prj, h);
+                let [number, from, to, medium, size, color, length_text, page] = crate::reports::hose_cells(prj, h);
                 let values = vec![
                     text_value(&number),
                     text_value(&from),
@@ -547,6 +547,7 @@ impl DerivedRows {
                     text_value(&c.fitting_b),
                     measured(c.pressure, UnitGroup::Pressure, "bar"),
                     h.routed.as_ref().map_or(Value::Empty, |r| Value::Num(r.bends as f64)),
+                    text_value(&length_text),
                 ];
                 (values, Some((h.a.page, prj.pages[h.a.page].symbols[h.a.sym].id)))
             })

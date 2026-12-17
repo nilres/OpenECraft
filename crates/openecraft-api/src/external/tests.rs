@@ -993,7 +993,10 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
                     rows.push(json!(["Parts", req["project"]["parts"].as_array().map_or(0, |p| p.len()).to_string()]));
                     let mut targets = req["targets"].as_array().unwrap().clone();
                     targets.push(Value::Null);
-                    json!({ "headers": req["headers"], "rows": rows, "targets": targets })
+                    // A row may not have more values than the table has columns.
+                    let mut headers = req["headers"].as_array().unwrap().clone();
+                    headers.push(json!("Count"));
+                    json!({ "headers": headers, "rows": rows, "targets": targets })
                 }
                 _ => json!({}),
             })
