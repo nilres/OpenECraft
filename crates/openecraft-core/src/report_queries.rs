@@ -240,6 +240,7 @@ thread_local! {
 
 /// A report that declares its reads, computed outside the queries.
 #[derive(Default)]
+#[allow(clippy::large_enum_variant)]
 enum Apart {
     /// The query computes the table.
     #[default]
