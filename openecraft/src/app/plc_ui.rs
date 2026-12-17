@@ -18,7 +18,7 @@ impl App {
         let ctx = &ui.ctx().clone();
         let mut actions = Vec::new();
         ui.scope(|ui| {
-            openecraft_panes::ui_kit::toolbar(ui, |ui| {
+            openecraft_ui::ui_kit::toolbar(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     if icons::text_button(ui, Icon::Settings, tr("Automatic configuration")).on_hover_text(tr("Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology")).clicked() {
                         actions.push(Action::Auto);
@@ -38,7 +38,7 @@ impl App {
                     }
                 });
             });
-            openecraft_panes::ui_kit::segmented_tabs(
+            openecraft_ui::ui_kit::segmented_tabs(
                 ui,
                 "plc_hw_tabs",
                 &[
@@ -54,7 +54,7 @@ impl App {
                 let max_h = (22.0 * problems.len().min(4) as f32).max(28.0);
                 egui::Panel::bottom("plc_problems_footer").frame(egui::Frame::NONE).show(ui, |ui| {
                     ui.add_space(4.0);
-                    openecraft_panes::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card(ui, |ui| {
                         egui::ScrollArea::vertical().id_salt("plcproblems").max_height(max_h).show(ui, |ui| {
                             let warn = ui.visuals().warn_fg_color;
                             for p in &problems {
@@ -89,7 +89,7 @@ impl App {
             self.plc_ui.rename = self.plc_ui.station.clone();
         }
         let unassigned: Vec<String> = plc::cards(&self.session.prj).into_iter().filter(|c| plc_hw::station_of(&self.session.prj, c).is_none()).collect();
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Station"));
                 for n in &names {
@@ -117,7 +117,7 @@ impl App {
             let controllers: Vec<String> = self.session.prj.plc.stations.iter().filter(|s| s.kind == StationKind::Controller).map(|s| s.name.clone()).collect();
             let mut st = self.session.prj.plc.stations[si].clone();
             let old_scheme = st.scheme;
-            openecraft_panes::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             egui::ScrollArea::horizontal().id_salt("plcstation_scroll").auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new("plcstation").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
                     ui.label(tr("Name"));
@@ -199,7 +199,7 @@ impl App {
         let descs = plc_hw::descriptions(&self.session.prj);
         let modules_desc: Vec<String> = descs.iter().filter(|d| !d.kind.head()).map(|d| d.id.clone()).collect();
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             let modules = plc_hw::modules(&self.session.prj, &station_name);
             if modules.is_empty() {
                 ui.weak(tr("No modules: plug in PLC cards of the schematic."));
@@ -259,8 +259,8 @@ impl App {
     }
 
     fn plc_bus(&mut self, ui: &mut egui::Ui, actions: &mut Vec<Action>) {
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header_with(ui, tr("Bus systems"), |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header_with(ui, tr("Bus systems"), |ui| {
                 if icons::text_button(ui, Icon::Plus, tr("Bus system")).clicked() {
                     actions.push(Action::AddNetwork);
                 }
@@ -293,9 +293,9 @@ impl App {
             }
         });
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             let open = self.session.prj.plc.connections.iter().filter(|c| c.cable.is_empty()).count();
-            openecraft_panes::ui_kit::card_header_with(ui, tr("Connections"), |ui| {
+            openecraft_ui::ui_kit::card_header_with(ui, tr("Connections"), |ui| {
                 if ui.add_enabled_ui(open > 0, |ui| icons::text_button(ui, Icon::Plus, tr("Create bus cables"))).inner.on_hover_text(tr("A cable of the bus type for every connection without cable")).clicked() {
                     actions.push(Action::CreateCables);
                 }
@@ -345,7 +345,7 @@ impl App {
             });
         });
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             egui::ScrollArea::horizontal().id_salt("plctopo_scroll").auto_shrink([false, true]).show(ui, |ui| {
                 self.plc_topology(ui);
             });
@@ -404,7 +404,7 @@ impl App {
     }
 
     fn plc_descriptions(&mut self, ui: &mut egui::Ui, actions: &mut Vec<Action>) {
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Upload, tr("Import GSDML / ESI…")).on_hover_text(tr("Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices")).clicked() {
                     actions.push(Action::ImportDescriptions);

@@ -150,7 +150,7 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
     let palette = Palette::new(&own);
     let uses: Vec<usize> = own.iter().map(|c| potentials::color_code_uses(&session.prj, &c.code)).collect();
     ui.scope(|ui| {
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Plus, tr("New potential")).clicked() {
                     steps.push(Step::Add);
@@ -173,7 +173,7 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
             ui.weak(tr("Wires without their own colour or cross-section take them from the potential of their connection; cable cores keep the values of the cable."));
         });
         egui::ScrollArea::vertical().id_salt("potentials_pane").auto_shrink([false, false]).show(ui, |ui| {
-            crate::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::ScrollArea::horizontal().id_salt("potentials_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("potentials").striped(true).num_columns(8).spacing([10.0, 4.0]).show(ui, |ui| {
                         for h in [tr("Potential"), tr("Type"), tr("Voltage"), tr("Colour"), tr("Cross-section"), tr("Description"), tr("Wires"), ""] {
@@ -201,8 +201,8 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
                 });
             });
             ui.add_space(6.0);
-            crate::ui_kit::card(ui, |ui| {
-                crate::ui_kit::card_header(ui, tr("Connections without a defined potential"));
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card_header(ui, tr("Connections without a defined potential"));
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Colour"));
                     color_field(ui, palette, &mut prj.wire_defaults.color, "", "", 60.0);
@@ -211,8 +211,8 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
                 });
             });
             ui.add_space(6.0);
-            crate::ui_kit::card(ui, |ui| {
-                crate::ui_kit::card_header_with(ui, tr("Colour codes of the project"), |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card_header_with(ui, tr("Colour codes of the project"), |ui| {
                     if icons::text_button(ui, Icon::Plus, tr("New colour code")).clicked() {
                         steps.push(Step::AddCode);
                     }

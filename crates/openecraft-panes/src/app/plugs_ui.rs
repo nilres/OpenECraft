@@ -110,7 +110,7 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
             ui.weak(tr("No plugs: place plug pins (symbol group Plugs) in a schematic first."));
             return;
         }
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Plug"));
                 egui::ComboBox::from_id_salt("plug").selected_text(&plug).show_ui(ui, |ui| {
@@ -136,7 +136,7 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
             });
         });
         egui::ScrollArea::vertical().id_salt("plugs_pane").auto_shrink([false, false]).show(ui, |ui| {
-            crate::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::CollapsingHeader::new(RichText::new(tr("Pin-out")).strong()).id_salt("pinout").default_open(true).show(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
                         match &po.layout {
@@ -168,7 +168,7 @@ pub fn plugs_pane(session: &mut Session, plugins: &Plugins, st: &mut PlugsUi, ui
                 });
             });
             ui.add_space(6.0);
-            crate::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::ScrollArea::horizontal().id_salt("plugpins_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("plugpins").striped(true).num_columns(9).spacing([10.0, 4.0]).show(ui, |ui| {
                         for h in ["", tr("Pin"), tr("Symbols"), tr("Socket side"), tr("Pin side"), tr("Potential"), tr("Cable core"), tr("Function text"), tr("Location")] {

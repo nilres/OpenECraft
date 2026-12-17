@@ -66,7 +66,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
     let structure = structure::page_structure(&session.prj.pages[session.page]);
     let mut cables = session.prj.cables.clone();
     ui.scope(|ui| {
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Plus, tr("New cable")).on_hover_text(tr("In the structure of the current page")).clicked() {
                     steps.push(Step::Add(structure.clone()));

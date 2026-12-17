@@ -50,7 +50,7 @@ pub fn connection_classes_pane(session: &mut Session, ui: &mut egui::Ui) -> Opti
     let mut classes = session.prj.connection_classes.clone();
     let own = session.prj.wire_defaults.colors.clone();
     let palette = Palette::new(&own);
-    crate::ui_kit::toolbar(ui, |ui| {
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("New connection class")).clicked() {
                 steps.push(Step::Add);

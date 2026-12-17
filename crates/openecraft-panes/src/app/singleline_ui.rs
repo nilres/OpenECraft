@@ -91,9 +91,9 @@ pub fn singleline_pane(session: &mut Session, st: &mut SingleLineUi, ui: &mut eg
         let page_id = session.prj.pages[page].id;
         let page_name = session.prj.pages[page].name.clone();
         let can_edit = !session.prj.pages[page].locked;
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                crate::ui_kit::chip_mono(ui, &page_name);
+                openecraft_ui::ui_kit::chip_mono(ui, &page_name);
                 let multi = ui
                     .add_enabled(can_edit, egui::Button::new(tr("Generate schematic from this page")))
                     .on_hover_text(tr("Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page"));

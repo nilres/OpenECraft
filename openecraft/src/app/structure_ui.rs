@@ -25,7 +25,7 @@ impl App {
         let structures = &mut structures;
         ui.scope(|ui| {
             egui::ScrollArea::vertical().id_salt("structure_pane").auto_shrink([false, false]).show(ui, |ui| {
-                openecraft_panes::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
                         ui.label(tr("Template"));
                         egui::ComboBox::from_id_salt("structure_template").selected_text(tr(TEMPLATES[st.template].name)).show_ui(ui, |ui| {
@@ -105,9 +105,9 @@ impl App {
                 });
                 ui.add_space(6.0);
 
-                openecraft_panes::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
-                        openecraft_panes::ui_kit::card_header(ui, tr("Identifiers"));
+                        openecraft_ui::ui_kit::card_header(ui, tr("Identifiers"));
                         ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter…")).desired_width(120.0));
                         if ui.button(tr("Define all used")).on_hover_text(tr("Adds the identifiers used on pages and in device tags")).clicked() {
                             action = Some(Action::Edit(Step::DefineUsed));
@@ -265,18 +265,18 @@ impl App {
                 ui.add_space(6.0);
                 let kinds: Vec<&'static PageAspectKind> = PAGE_ASPECTS.iter().filter(|k| structures.page_aspect(k.key).is_some() || codes.iter().any(|u| u.kind == *k)).collect();
                 for kind in kinds {
-                    openecraft_panes::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card(ui, |ui| {
                         code_list(ui, st, structures, kind, &codes, &mut action);
                     });
                     ui.add_space(6.0);
                 }
-                openecraft_panes::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     page_tree_settings(ui, structures, &mut action);
                 });
                 ui.add_space(6.0);
 
-                openecraft_panes::ui_kit::card(ui, |ui| {
-                    openecraft_panes::ui_kit::card_header(ui, tr("Work areas"));
+                openecraft_ui::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card_header(ui, tr("Work areas"));
                     ui.weak(tr("A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2."));
                     egui::ScrollArea::horizontal().id_salt("work_areas_scroll").auto_shrink([false, true]).show(ui, |ui| {
                         egui::Grid::new("work_areas").num_columns(Aspect::ALL.len() + 2).striped(true).show(ui, |ui| {

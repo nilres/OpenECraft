@@ -67,7 +67,7 @@ pub fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mut Prepl
     let mut pre = session.prj.preplanning.clone();
     let mut edited = Edited::default();
     ui.scope(|ui| {
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Plus, tr("Segment")).on_hover_text(tr("At the top level")).clicked() {
                     actions.push(Action::AddSegment(None));
@@ -95,10 +95,10 @@ pub fn preplanning_pane(session: &mut Session, plugins: &Plugins, st: &mut Prepl
                 ui.weak(&st.message);
             }
         });
-        egui::Panel::left("preplanning_tree").resizable(true).default_size(220.0).min_size(140.0).frame(egui::Frame::NONE).show(ui, |ui| {
-            crate::ui_kit::card(ui, |ui| preplanning_tree(session, st, ui));
+        egui::Panel::left("preplanning_tree").resizable(true).default_size(220.0).min_size(140.0).frame(egui::Frame::NONE.inner_margin(egui::Margin { right: 6, ..Default::default() })).show(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| preplanning_tree(session, st, ui));
         });
-        egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| {
+        egui::CentralPanel::default().frame(egui::Frame::NONE.inner_margin(egui::Margin { left: 6, ..Default::default() })).show(ui, |ui| {
             egui::ScrollArea::vertical().id_salt("pp_detail").auto_shrink([false, false]).show(ui, |ui| {
                 preplanning_segment(session, st, macros, &mut pre, &mut edited, &mut actions, ui);
             });
@@ -287,7 +287,7 @@ fn generate(session: &mut Session, macros: &MacroLibrary, root: Option<u64>) -> 
 }
 
 pub fn preplanning_tree(session: &Session, st: &mut PreplanningUi, ui: &mut egui::Ui) {
-    crate::ui_kit::card_header(ui, tr("Segments"));
+    openecraft_ui::ui_kit::card_header(ui, tr("Segments"));
     egui::ScrollArea::vertical().id_salt("pp_tree").auto_shrink([false, false]).show(ui, |ui| {
         let rows: Vec<(usize, u64, String, f32, usize)> =
             pp::tree(&session.prj).into_iter().map(|(d, s)| (d, s.id, s.name.clone(), pp::power(&session.prj, s.id), s.devices.len())).collect();
@@ -340,13 +340,14 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
     let (inh_f, inh_l) = pp::structure(prj, id);
     let templates: Vec<String> = prj.preplanning.templates.iter().map(|t| t.name.clone()).collect();
     let editable = exact(prj, id);
+    // Outside of what is greyed out, so the reason stays legible.
+    if let Err(e) = &editable {
+        ui.colored_label(crate::style::warning(), e);
+    }
     let Some(s) = pre.segments.iter_mut().find(|s| s.id == id) else { return };
     ui.add_enabled_ui(editable.is_ok(), |ui| {
-        crate::ui_kit::card(ui, |ui| {
-            crate::ui_kit::card_header(ui, &pp::path(prj, id));
-            if let Err(e) = &editable {
-                ui.colored_label(crate::style::warning(), e);
-            }
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, &pp::path(prj, id));
             egui::Grid::new("pp_seg").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                 ui.label(tr("Name"));
                 if let Some(t) = edited.text(typed_text(ui, ("pp_name", id), &s.name, trimmed, "", 200.0)) {
@@ -374,7 +375,7 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
             });
         });
         ui.add_space(6.0);
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             egui::ScrollArea::horizontal().id_salt("pp_devices").auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new("pp_dev").striped(true).num_columns(9).spacing([6.0, 3.0]).show(ui, |ui| {
                     for h in [tr("Tag"), tr("Kind"), tr("Description"), tr("kW"), tr("Voltage"), tr("Part"), tr("Page macro"), tr("State"), ""] {
@@ -421,7 +422,7 @@ pub fn preplanning_segment(session: &Session, st: &mut PreplanningUi, macros: &M
             }
         });
         ui.add_space(6.0);
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Template"));
                 egui::ComboBox::from_id_salt("pp_template").selected_text(st.template.as_str()).show_ui(ui, |ui| {

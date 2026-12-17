@@ -92,7 +92,7 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
     let structure = structure::page_structure(&session.prj.pages[session.page]);
     let mut after = session.prj.harnesses.clone();
     ui.scope(|ui| {
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Plus, tr("New harness")).on_hover_text(tr("In the structure of the current page")).clicked() {
                     steps.push(Step::Add(structure.clone()));
@@ -120,7 +120,7 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
             })
             .collect();
         egui::ScrollArea::vertical().id_salt("harness_pane").auto_shrink([false, false]).show(ui, |ui| {
-            crate::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::ScrollArea::horizontal().id_salt("harnesses_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("harnesses").striped(true).num_columns(8).spacing([8.0, 4.0]).show(ui, |ui| {
                         for h in [tr("Harness"), tr("Description"), tr("Field length"), tr("Part"), tr("Wires"), tr("Connectors"), tr("Bundle Ø"), ""] {
@@ -164,18 +164,18 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
                 ui.add_space(6.0);
                 let ws = harness::wires(&session.prj, an, &tag);
                 let total: f32 = ws.iter().map(|w| w.length).sum();
-                crate::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
-                        crate::ui_kit::card_header(ui, &tr_fmt!("{}: {} wires, {} m wire in total", tag, ws.len(), format!("{:.2}", total / 1000.0)));
+                        openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("{}: {} wires, {} m wire in total", tag, ws.len(), format!("{:.2}", total / 1000.0)));
                         if ui.add_enabled_ui(!ws.is_empty(), |ui| icons::text_button(ui, Icon::Dimension, tr("Nailboard (SVG)…"))).inner.on_hover_text(tr("Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors")).clicked() {
                             nailboard = Some(tag.clone());
                         }
                         for (name, label, hover) in [
-                            ("kbl", tr("⬇ KBL (XML)…"), tr("KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections and the 3D topology")),
-                            ("harness_json", tr("⬇ Harness interface (JSON)…"), tr("Complete harness data for machines and tools")),
-                            ("harness_gltf", tr("⬇ 3D (glTF)…"), tr("The bundle with protections, fixings and connectors in 3D")),
+                            ("kbl", tr("KBL (XML)…"), tr("KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections and the 3D topology")),
+                            ("harness_json", tr("Harness interface (JSON)…"), tr("Complete harness data for machines and tools")),
+                            ("harness_gltf", tr("3D (glTF)…"), tr("The bundle with protections, fixings and connectors in 3D")),
                         ] {
-                            if icons::text_button(ui, Icon::Download, label.trim_start_matches("⬇ ")).on_hover_text(hover).clicked() {
+                            if icons::text_button(ui, Icon::Download, label).on_hover_text(hover).clicked() {
                                 export = Some((name, Some(tag.clone())));
                             }
                         }
@@ -208,7 +208,7 @@ pub fn harness_pane(session: &mut Session, plugins: &Plugins, st: &mut HarnessUi
                     ui.collapsing(tr("3D topology"), |ui| topology_section(ui, &mut st.view, h, &t, problems, at, &mut steps));
                     ui.collapsing(tr_fmt!("Protections and fixings ({})", h.protections.len() + h.fixings.len()), |ui| protections_section(ui, h, &t, at, &mut steps));
                     ui.collapsing(tr("End treatment of the connectors"), |ui| ends_section(ui, h, &devices));
-                    crate::ui_kit::hairline(ui);
+                    openecraft_ui::ui_kit::hairline(ui);
                     ui.horizontal_wrapped(|ui| {
                         for c in harness::connectors(&ws) {
                             ui.group(|ui| {
@@ -424,7 +424,7 @@ pub fn topology_section(ui: &mut egui::Ui, view: &mut usize, h: &mut Harness, t:
             ui.colored_label(crate::style::lock(), tr_fmt!("{} problems: see the check results", problems));
         }
     });
-    crate::ui_kit::segmented_tabs(ui, "htopo_view", &[(0, tr("Front")), (1, tr("Top")), (2, tr("Side"))], view);
+    openecraft_ui::ui_kit::segmented_tabs(ui, "htopo_view", &[(0, tr("Front")), (1, tr("Top")), (2, tr("Side"))], view);
     preview(ui, *view, t);
     let editable = t.source == Source::Stored;
     egui::ScrollArea::vertical().id_salt("htopo").max_height(200.0).show(ui, |ui| {

@@ -1,2 +1,2 @@
-### Changed
-- Editor: applied the tonal-card and toolbar design system and fixed vertical/horizontal scrolling, responsive splits and missing table headers across Lighting, Devices (Terminal strips, Plugs, PLC overview, PLC hardware, Structure, Pre-planning, Single-line) and Connections (Cables, Potentials, Connection classes, Harnesses, Field wiring) panes.
+- **Panes of the engineering:** lighting, terminal strips, plugs, PLC, structure, pre-planning, single-line, cables, potentials, connection classes, harnesses and field wiring are divided into cards with their buttons at the top. Wide tables scroll sideways on their own, long panes as a whole.
+- **Pre-planning:** the width of the list of segments can be dragged.

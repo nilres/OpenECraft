@@ -284,67 +284,67 @@ pub fn code_list(ui: &mut egui::Ui, st: &mut StructureUi, structures: &mut Struc
     let defined: Vec<String> = rows.iter().filter(|u| u.defined).map(|u| u.id.clone()).collect();
     egui::ScrollArea::horizontal().id_salt(("structure_codes_scroll", kind.key)).auto_shrink([false, true]).show(ui, |ui| {
         egui::Grid::new(("structure_codes", kind.key)).num_columns(4).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
-        ui.strong(tr("Code"));
-        ui.strong(tr("Description"));
-        ui.strong(tr("Pages"));
-        ui.label("");
-        ui.end_row();
-        for r in rows {
-            match &mut st.renaming_code {
-                Some((k, old, new)) if *k == kind && *old == r.id => {
-                    ui.horizontal(|ui| {
-                        ui.label(kind.prefix);
-                        ui.add(egui::TextEdit::singleline(new).desired_width(70.0));
-                    });
-                }
-                _ => {
-                    ui.label(RichText::new(kind.format(&r.id)).monospace().strong());
-                }
-            }
-            match structures.page_aspects.iter_mut().find(|p| p.key == kind.key).and_then(|p| p.entries.iter_mut().find(|c| c.id == r.id)) {
-                Some(c) => {
-                    ui.add(egui::TextEdit::singleline(&mut c.description).min_size(egui::vec2(220.0, 0.0)));
-                }
-                None => {
-                    ui.colored_label(crate::style::lock(), tr("not defined"));
-                }
-            }
-            ui.label(r.pages.to_string());
-            ui.horizontal(|ui| {
-                if st.renaming_code.as_ref().is_some_and(|(k, old, _)| *k == kind && *old == r.id) {
-                    if ui.button(tr("Rename")).on_hover_text(tr("Renames the code on all pages")).clicked() {
-                        if let Some((k, old, new)) = st.renaming_code.take() {
-                            *action = Some(Action::Edit(Step::RenameCode(k, old, new)));
-                        }
-                    }
-                    if icons::button(ui, Icon::Close, tr("Cancel")).clicked() {
-                        st.renaming_code = None;
-                    }
-                    return;
-                }
-                if icons::button(ui, Icon::Markup, tr("Rename in the whole project")).clicked() {
-                    st.renaming_code = Some((kind, r.id.clone(), r.id.clone()));
-                }
-                if !r.defined {
-                    if icons::button(ui, Icon::Plus, tr("Define")).clicked() {
-                        *action = Some(Action::Edit(Step::DefineCode(kind, r.id.clone(), String::new())));
-                    }
-                    return;
-                }
-                let at = defined.iter().position(|d| *d == r.id).unwrap_or(0);
-                if ui.add_enabled_ui(at > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Earlier in the order of the pages"))).inner.clicked() {
-                    *action = Some(Action::Edit(Step::MoveCode(kind, r.id.clone(), Some(defined[at - 1].clone()))));
-                }
-                if ui.add_enabled_ui(at + 1 < defined.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Later in the order of the pages"))).inner.clicked() {
-                    *action = Some(Action::Edit(Step::MoveCode(kind, r.id.clone(), defined.get(at + 2).cloned())));
-                }
-                if icons::button(ui, Icon::Delete, tr("Remove the definition (pages and devices keep the identifier)")).clicked() {
-                    *action = Some(Action::Edit(Step::RemoveCode(kind, r.id.clone())));
-                }
-            });
+            ui.strong(tr("Code"));
+            ui.strong(tr("Description"));
+            ui.strong(tr("Pages"));
+            ui.label("");
             ui.end_row();
-        }
-    });
+            for r in rows {
+                match &mut st.renaming_code {
+                    Some((k, old, new)) if *k == kind && *old == r.id => {
+                        ui.horizontal(|ui| {
+                            ui.label(kind.prefix);
+                            ui.add(egui::TextEdit::singleline(new).desired_width(70.0));
+                        });
+                    }
+                    _ => {
+                        ui.label(RichText::new(kind.format(&r.id)).monospace().strong());
+                    }
+                }
+                match structures.page_aspects.iter_mut().find(|p| p.key == kind.key).and_then(|p| p.entries.iter_mut().find(|c| c.id == r.id)) {
+                    Some(c) => {
+                        ui.add(egui::TextEdit::singleline(&mut c.description).min_size(egui::vec2(220.0, 0.0)));
+                    }
+                    None => {
+                        ui.colored_label(crate::style::lock(), tr("not defined"));
+                    }
+                }
+                ui.label(r.pages.to_string());
+                ui.horizontal(|ui| {
+                    if st.renaming_code.as_ref().is_some_and(|(k, old, _)| *k == kind && *old == r.id) {
+                        if ui.button(tr("Rename")).on_hover_text(tr("Renames the code on all pages")).clicked() {
+                            if let Some((k, old, new)) = st.renaming_code.take() {
+                                *action = Some(Action::Edit(Step::RenameCode(k, old, new)));
+                            }
+                        }
+                        if icons::button(ui, Icon::Close, tr("Cancel")).clicked() {
+                            st.renaming_code = None;
+                        }
+                        return;
+                    }
+                    if icons::button(ui, Icon::Markup, tr("Rename in the whole project")).clicked() {
+                        st.renaming_code = Some((kind, r.id.clone(), r.id.clone()));
+                    }
+                    if !r.defined {
+                        if icons::button(ui, Icon::Plus, tr("Define")).clicked() {
+                            *action = Some(Action::Edit(Step::DefineCode(kind, r.id.clone(), String::new())));
+                        }
+                        return;
+                    }
+                    let at = defined.iter().position(|d| *d == r.id).unwrap_or(0);
+                    if ui.add_enabled_ui(at > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Earlier in the order of the pages"))).inner.clicked() {
+                        *action = Some(Action::Edit(Step::MoveCode(kind, r.id.clone(), Some(defined[at - 1].clone()))));
+                    }
+                    if ui.add_enabled_ui(at + 1 < defined.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Later in the order of the pages"))).inner.clicked() {
+                        *action = Some(Action::Edit(Step::MoveCode(kind, r.id.clone(), defined.get(at + 2).cloned())));
+                    }
+                    if icons::button(ui, Icon::Delete, tr("Remove the definition (pages and devices keep the identifier)")).clicked() {
+                        *action = Some(Action::Edit(Step::RemoveCode(kind, r.id.clone())));
+                    }
+                });
+                ui.end_row();
+            }
+        });
     });
     ui.horizontal_wrapped(|ui| {
         ui.add(egui::TextEdit::singleline(&mut st.new_code).hint_text(tr("Code")).desired_width(70.0));
