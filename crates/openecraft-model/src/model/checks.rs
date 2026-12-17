@@ -27,12 +27,14 @@ impl Level {
     }
 }
 
-/// A message accepted as checked: hidden from the open messages as long as it stays
-/// the same (same check, message, arguments and item).
+/// A finding accepted as checked, the state record of its key (roadmap 2.34): hidden from
+/// the open messages as long as the check finds it with the same key (same check, objects
+/// and discriminator, by default the arguments of the message).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct Accepted {
-    /// Fingerprint of the message (`Issue::fingerprint`).
+    /// Key of the finding (`Issue::finding_key`); the fingerprints of earlier versions are keys
+    /// of the same form, so they are taken as they are.
     pub id: String,
     /// The message as it was shown when it was accepted.
     pub message: String,

@@ -29,7 +29,7 @@ pub enum Upgrade {
     Agreed,
     /// `open_project` without `upgrade`: it is not written; opening it with `upgrade` agrees.
     Ask,
-    /// `--project`, which has no way to agree: `convert_project` upgrades the file.
+    /// `--project` without `--upgrade`: `convert_project` upgrades the file.
     Convert,
 }
 
@@ -70,6 +70,9 @@ pub struct Session {
     /// The file the project was read from when opening converted it from an older format:
     /// it is written over only with consent, after a backup of it (D-R5).
     older: Option<Older>,
+    /// Whether the file of the project may be raised to the newest file format when a change
+    /// needs it; none for a file this session wrote first, which is no older project.
+    raise: Option<Upgrade>,
     /// Files of the project folder changed since this app last wrote it, as [`Session::open`]
     /// or a save that met changes of another program found them (a git merge or pull): the
     /// project data is to be checked.
@@ -135,6 +138,7 @@ impl Session {
             #[cfg(test)]
             analyses: 0,
             older: None,
+            raise: Some(Upgrade::Ask),
             changed: Vec::new(),
             warnings: Vec::new(),
             server,
@@ -283,6 +287,7 @@ impl Session {
         self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
+        self.raise = Some(Upgrade::Ask);
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
             (key, registered)
@@ -347,6 +352,7 @@ impl Session {
             }
             (conv, is_archive)
         };
+        self.raise = Some(upgrade);
         // An archive is never written over.
         if conv.converted() && !is_archive {
             self.older = Some(Older { path: file, conv: conv.clone(), upgrade });
@@ -355,8 +361,26 @@ impl Session {
     }
 
     /// Before `target` is written: when it is the file of an older format the project was
-    /// read from, refuses without consent, otherwise keeps the original beside it first.
+    /// read from, or one the project now raises to the newest format, refuses without consent,
+    /// otherwise keeps the original beside it first.
     fn keep_original(&mut self, target: &Path) -> Result<(), String> {
+        self.keep_older(target)?;
+        let Some(from) = self.raised_from(target) else { return Ok(()) };
+        match self.raise {
+            None => Ok(()),
+            Some(Upgrade::Agreed) => openecraft_core::store::keep_original(target, from).map(|_| ()),
+            Some(_) => Err(not_raised(target, from)),
+        }
+    }
+
+    /// The format of the file of the project at `target` when writing it raises that to the newest one.
+    fn raised_from(&self, target: &Path) -> Option<u32> {
+        self.path.as_deref().filter(|p| same_file(p, target))?;
+        openecraft_core::store::raised_from(&openecraft_core::fsys::Native, target, self.project.as_ref()?)
+    }
+
+    /// [`Session::keep_original`] for a file opening converted from an older format.
+    fn keep_older(&mut self, target: &Path) -> Result<(), String> {
         let Some(o) = self.older.as_ref().filter(|o| same_file(&o.path, target)) else { return Ok(()) };
         if o.upgrade != Upgrade::Agreed {
             return Err(self.not_written().unwrap_or_default());
@@ -369,7 +393,10 @@ impl Session {
     /// Why the file of an older format the project was read from is not written, and what
     /// agrees to it; none when it may be written.
     pub fn not_written(&self) -> Option<String> {
-        let o = self.older.as_ref()?;
+        let Some(o) = self.older.as_ref() else {
+            let path = self.path.as_deref().filter(|_| !matches!(self.raise, None | Some(Upgrade::Agreed)))?;
+            return self.raised_from(path).map(|from| not_raised(path, from));
+        };
         let name = o.path.display();
         match o.upgrade {
             Upgrade::Ask => Some(tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT)),
@@ -388,6 +415,9 @@ impl Session {
     /// Agrees that the file of an older format the project was read from is written over
     /// (`save_project` with `upgrade`): the changes made since opening it stay.
     pub fn agree_upgrade(&mut self) {
+        if self.raise.is_some() {
+            self.raise = Some(Upgrade::Agreed);
+        }
         if let Some(o) = &mut self.older {
             o.upgrade = Upgrade::Agreed;
         }
@@ -419,6 +449,17 @@ impl Session {
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
         self.keep_original(&path)?;
+        // Another file than the one it was read from: the project is this session's there.
+        let new = !self.path.as_deref().is_some_and(|p| same_file(p, &path));
+        let saved = self.write_to(path, synced)?;
+        if new {
+            self.raise = None;
+        }
+        Ok(saved)
+    }
+
+    /// Writes the project to `path` ([`Session::save`]): as `synced`, if its devices got their ids.
+    fn write_to(&mut self, path: PathBuf, synced: Option<Project>) -> Result<PathBuf, String> {
         let prj = synced.as_ref().or(self.project.as_ref()).ok_or_else(no_project)?;
         // The record of the counter before the files that hold the new ids: without it they are not written.
         self.keep_counter_of(prj)?;
@@ -442,6 +483,7 @@ impl Session {
                 self.changed = changed;
             } else {
                 self.written(synced);
+                self.take_drawings(Some(&path));
                 self.changed.clear();
                 self.path = Some(path.clone());
                 self.work_on_copy();
@@ -455,6 +497,7 @@ impl Session {
             }
             std::fs::write(&path, prj.checked_json()?).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
             self.written(synced);
+            self.take_drawings(None);
             self.path = Some(path.clone());
             // A project file: no folder that could be a copy.
             self.copies.check(Some(&path));
@@ -472,6 +515,7 @@ impl Session {
             None
         };
         self.written(synced);
+        self.take_drawings(None);
         if let Some((names, disk, tracked)) = foreign {
             if let (Some(history), Some(prj)) = (&mut self.history, &mut self.project) {
                 history.rebase(prj, |p| openecraft_core::storage::take_over(p, &disk, &names));
@@ -574,7 +618,7 @@ impl Session {
     /// first: the folder it was copied from goes on with it. Returns the new ID.
     pub fn new_project_id(&mut self) -> Result<String, String> {
         if let Some(path) = self.path.clone() {
-            self.keep_original(&path)?;
+            self.keep_older(&path)?;
         }
         let id = copies::renew(self.path.as_deref(), || self.keep_counter())?;
         self.work_on_copy();
@@ -617,6 +661,24 @@ impl Session {
         self.saved = Some(prj.clone());
         if let Err(e) = self.edit_typed("sync_device_ids", |_| Ok((prj, ()))) {
             self.warnings.push(e);
+        }
+    }
+
+    /// The drawings of the pages after the project was saved to `folder` (plan 3.27, PR 9):
+    /// those on disk of another folder are read from its files from now on; saved to a file
+    /// that holds them all (none), they are loaded, so that the folder they came from may go.
+    /// The folder it was saved to before (`self.path`) counts too: its drawings may be held by
+    /// undo steps alone.
+    fn take_drawings(&mut self, folder: Option<&Path>) {
+        let Some(prj) = &self.project else { return };
+        let from = self.path.as_deref().filter(|p| layout::is_manifest(p) && Some(*p) != folder).and_then(|p| ProjectFolderStore::open(p).ok()).map(|store| store.graphics());
+        let failed = match folder.and_then(|f| ProjectFolderStore::open(f).ok()) {
+            Some(store) => store.graphics().adopt(prj, from.as_ref()).failed,
+            None => layout::hold_drawings(prj, from.as_ref()).failed,
+        };
+        // Drawings of undo steps the folder saved to before could not give: it is still needed.
+        if failed > 0 {
+            self.warnings.push(tr_fmt!("{} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder", failed));
         }
     }
 
@@ -886,6 +948,11 @@ fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut H
     let r = f(h);
     h.origin = own;
     r
+}
+
+/// Why the project at `path`, of the format `from`, is not written in the newest one.
+fn not_raised(path: &Path, from: u32) -> String {
+    tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, openecraft_core::model::NEWEST_FORMAT)
 }
 
 fn no_project() -> String {
