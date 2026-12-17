@@ -31,6 +31,35 @@ fn errors_are_shown_in_the_error_colour_not_as_success() {
     }
 }
 
+/// Fields at rest have a frame that stands out from the pane in both themes.
+#[test]
+fn fields_at_rest_have_a_visible_frame() {
+    for dark in [false, true] {
+        let mut v = if dark { egui::Visuals::dark() } else { egui::Visuals::light() };
+        frame_fields(&mut v);
+        let stroke = v.widgets.inactive.bg_stroke;
+        assert!(stroke.width >= 1.0);
+        assert!(contrast(stroke.color, v.panel_fill) > 1.4, "dark {dark}: {}", contrast(stroke.color, v.panel_fill));
+    }
+}
+
+/// The frame, the tab bars and the content of the panes can be told apart in both themes.
+#[test]
+fn the_zones_of_the_window_have_tones_of_their_own() {
+    for v in [egui::Visuals::light(), egui::Visuals::dark()] {
+        let t = tones(&v);
+        assert!(contrast(t.frame, t.header) > 1.15, "frame and header, dark {}", v.dark_mode);
+        assert!(contrast(t.header, t.content) > 1.08, "header and content, dark {}", v.dark_mode);
+        assert!(contrast(t.frame, t.content) > 1.1, "frame and content, dark {}", v.dark_mode);
+        // The titles of the tabs stay readable at both ends of the text contrast.
+        for amount in [0.0, 1.0] {
+            let mut v = v.clone();
+            contrast_visuals(&mut v, amount);
+            assert!(contrast(v.text_color(), t.header) >= 4.5, "tab title, dark {}: {}", v.dark_mode, contrast(v.text_color(), t.header));
+        }
+    }
+}
+
 /// A premultiplied colour (weak text) drawn over an opaque background.
 fn over(c: Color32, bg: Color32) -> Color32 {
     let a = c.a() as f32 / 255.0;
@@ -96,18 +125,35 @@ fn text_contrast_is_applied_to_both_themes() {
     assert_eq!(light, Color32::from_gray(STRONG_TEXT[1]));
 }
 
-/// Tonal cards, chips, active segmented tabs and accordion guide lines keep contrast in both themes.
+/// Texts on cards, chips, tabs and badges stay readable in both themes, at both ends of the
+/// text contrast.
 #[test]
-fn tonal_surfaces_and_indent_guides_keep_contrast() {
+fn the_tones_of_the_widgets_keep_contrast() {
     for base in [egui::Visuals::light(), egui::Visuals::dark()] {
-        let mut v = base.clone();
-        apply_indent_guides(&mut v);
-        assert!(v.indent_has_left_vline, "indent guide enabled, dark {}", v.dark_mode);
-        assert!(v.widgets.noninteractive.bg_stroke.width >= 1.0);
-        let s = surface(&v);
-        assert_ne!(s.card, v.panel_fill, "card surface distinct from panel, dark {}", v.dark_mode);
-        assert!(contrast(v.text_color(), s.card) >= 4.5, "body text on card, dark {}", v.dark_mode);
-        assert!(contrast(s.tab_active_fg, s.tab_active_bg) >= 4.5, "active tab contrast, dark {}", v.dark_mode);
-        assert!(contrast(s.chip_text, s.chip_bg) >= 4.5, "chip contrast, dark {}", v.dark_mode);
+        for amount in [0.0, 1.0] {
+            let mut v = base.clone();
+            contrast_visuals(&mut v, amount);
+            let (t, c, dark) = (tones(&v), colors(v.dark_mode), v.dark_mode);
+            assert_ne!(t.card, t.content, "card and content, dark {dark}");
+            let mut pairs = vec![
+                ("text on a card", v.text_color(), t.card),
+                ("text on a row", v.text_color(), t.row_alt),
+                ("text on the bar of the tabs", v.text_color(), t.header),
+                ("active tab", t.tab_active_fg, t.tab_active_bg),
+                ("chip", t.chip_text, t.chip_bg),
+                ("button of the main action", t.ok_button_text, t.ok_button),
+            ];
+            for below in [t.card, t.content] {
+                pairs.extend([
+                    ("badge", t.accent_fg, over(t.accent_soft, below)),
+                    ("error", c.error, over(t.error_bg, below)),
+                    ("warning", c.warning, over(t.warning_bg, below)),
+                    ("ok", c.ok, over(t.ok_bg, below)),
+                ]);
+            }
+            for (what, fg, bg) in pairs {
+                assert!(contrast(fg, bg) >= 4.5, "{what}, dark {dark}, text contrast {amount}: {:.2}", contrast(fg, bg));
+            }
+        }
     }
 }
