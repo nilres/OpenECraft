@@ -970,3 +970,25 @@ fn values_and_bounds_that_are_no_finite_number_are_refused() {
     }
     assert_eq!(parse_bounds("-1,5..").unwrap().map(|b| (b.min, b.max)), Some((Some(-1.5), None)));
 }
+
+#[test]
+fn the_properties_of_devices_are_the_same_while_their_symbols_are_kept() {
+    let prj = (openecraft_core::sample::EXAMPLES[0].build)();
+    let other = project();
+    let devices: Vec<Object> = prj.all_tags().into_iter().chain(["-none".to_string()]).map(Object::Device).collect();
+    let values = || -> Vec<String> {
+        let keys = ["device.functions", "device.main_position", "device.main_function", "device.main_reference", "device.aux_functions", "device.definition"];
+        devices.iter().flat_map(|d| keys.map(|k| get(&prj, d, k))).collect()
+    };
+    let plain = values();
+    let kept = keep_device_symbols(&prj);
+    assert_eq!(values(), plain);
+    assert_eq!(get(&other, &Object::Device("-M1".into()), "device.functions"), "1", "another project is read as it is");
+    let inner = keep_device_symbols(&other);
+    assert_eq!(get(&other, &Object::Device("-M1".into()), "device.functions"), "1");
+    assert_eq!(values(), plain);
+    drop(inner);
+    assert_eq!(values(), plain);
+    drop(kept);
+    assert_eq!(values(), plain);
+}

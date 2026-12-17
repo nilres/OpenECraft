@@ -1,5 +1,6 @@
 # English<TAB>Italiano – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(qualsiasi)
+(missing main function)	(funzione principale mancante)
 // branch not to scale	// diramazione non in scala
 1 · First circuit: push buttons and lamps	1 · Primo circuito: pulsanti e spie
 10 · Pump room	10 · Locale pompe
