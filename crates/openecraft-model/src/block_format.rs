@@ -309,7 +309,7 @@ pub fn check_def_with(prj: &Project, d: &PropDef, text: &str, sizes: &SetSizes) 
         let names: Vec<String> = segs.iter().map(|s| s.name.clone()).collect();
         // Read at the elements of a set: their properties first, then as everywhere.
         if !scope.is_empty() {
-            if is_pin_property(scope, &names) {
+            if is_element_property(scope, &names) {
                 continue;
             }
             if let Ok(Some((_, def))) = path::naming(prj, &scope_classes(scope, &classes).unwrap_or_default(), &names) {
@@ -369,10 +369,10 @@ fn scope_classes(scope: &str, own: &[ObjectClass]) -> Option<Vec<ObjectClass>> {
     }
 }
 
-/// Whether the names are a property of a connection point (read at the elements of
-/// `connection_points`), which no definition of the schema stands for.
-fn is_pin_property(scope: &str, names: &[String]) -> bool {
-    scope == "connection_points" && matches!(names, [n] if path::PIN_PROPERTIES.contains(&n.as_str()))
+/// Whether the names are a property the elements of the set have themselves (`kind` at `connection_points`,
+/// `quantity` at `device_parts`), which no definition of the schema stands for.
+fn is_element_property(scope: &str, names: &[String]) -> bool {
+    matches!(names, [n] if path::is_element_property(scope, n))
 }
 
 /// The classes of the objects a definition's value is computed for, with the classes such
@@ -426,7 +426,7 @@ pub fn bind(prj: &Project, d: &PropDef, text: &str, keep: &[Binding]) -> Result<
             continue;
         }
         let names: Vec<String> = segs.iter().map(|s| s.name.clone()).collect();
-        if is_pin_property(scope, &names) {
+        if is_element_property(scope, &names) {
             continue;
         }
         let Ok(Some((skipped, target))) = path::naming(prj, &scope_classes(scope, &classes).unwrap_or_default(), &names) else { continue };
@@ -775,6 +775,7 @@ impl<'a> Reader<'a> {
                 let title = o.title(self.prj);
                 Value::Text(if title.is_empty() { path::reference(self.prj, o) } else { title })
             }
+            Node::PartReference { .. } => Value::Text(node.object(self.prj).map(|o| o.title(self.prj)).unwrap_or_default()),
             Node::Pin { symbol, pin } => {
                 let tag = properties::find_symbol(self.prj, *symbol).map(|(_, s)| s.tag.clone()).unwrap_or_default();
                 let name = path::pin_value(self.prj, *symbol, *pin, "name").map(|v| v.to_text()).unwrap_or_default();
@@ -816,35 +817,30 @@ impl<'a> Reader<'a> {
         let prj = self.prj;
         let first = &steps[0];
         if let Some((_, def)) = bound.filter(|(k, _)| *k == at) {
-            let Node::Object(o) = node else { return Err(ResolveError::Unknown) };
+            let Some(o) = node.object(prj) else { return Err(ResolveError::Unknown) };
             let index = Self::index_of(steps)?;
-            let located = path::locate_def(prj, o, &[], def, index).map_err(ResolveError::Message)?.ok_or(ResolveError::Unknown)?;
+            let located = path::locate_def(prj, &o, &[], def, index).map_err(ResolveError::Message)?.ok_or(ResolveError::Unknown)?;
             self.note(Read { object: path::reference(prj, &located.object), key: located.key.clone() });
             return Ok(Found::Value(self.value_of(&located)));
         }
         // A relation that leads to a set wins over a property of the same name.
         let set_first = path::SET_HOPS.contains(&first.name.as_str()) && path::hop(prj, node, &first.name).is_some();
         if !set_first {
-            match node {
-                Node::Object(o) if steps[..steps.len() - 1].iter().all(|s| s.index.is_none()) => {
-                    let names: Vec<String> = steps.iter().map(|s| s.name.clone()).collect();
-                    let index = Self::index_of(steps)?;
-                    if let Some(located) = path::property_at(prj, o, &names, index).map_err(ResolveError::Message)? {
-                        self.note(Read { object: path::reference(prj, &located.object), key: located.key.clone() });
-                        return Ok(Found::Value(self.value_of(&located)));
-                    }
+            if let Some(v) = path::element_value(prj, node, &first.name).filter(|_| steps.len() == 1) {
+                self.note(Read { object: path::node_reference(prj, node), key: first.name.clone() });
+                return Ok(Found::Value(match v {
+                    PropValue::Int(n) => Value::Num(n as f64),
+                    PropValue::Text(t) if t.is_empty() => Value::Empty,
+                    other => Value::Text(other.to_text()),
+                }));
+            }
+            if let Some(o) = node.object(prj).filter(|_| steps[..steps.len() - 1].iter().all(|s| s.index.is_none())) {
+                let names: Vec<String> = steps.iter().map(|s| s.name.clone()).collect();
+                let index = Self::index_of(steps)?;
+                if let Some(located) = path::property_at(prj, &o, &names, index).map_err(ResolveError::Message)? {
+                    self.note(Read { object: path::reference(prj, &located.object), key: located.key.clone() });
+                    return Ok(Found::Value(self.value_of(&located)));
                 }
-                Node::Pin { symbol, pin } if steps.len() == 1 => {
-                    if let Some(v) = path::pin_value(prj, *symbol, *pin, &first.name) {
-                        self.note(Read { object: path::node_reference(prj, node), key: first.name.clone() });
-                        return Ok(Found::Value(match v {
-                            PropValue::Int(n) => Value::Num(n as f64),
-                            PropValue::Text(t) if t.is_empty() => Value::Empty,
-                            other => Value::Text(other.to_text()),
-                        }));
-                    }
-                }
-                _ => {}
             }
         }
         let Some(hopped) = path::hop(prj, node, &first.name) else {

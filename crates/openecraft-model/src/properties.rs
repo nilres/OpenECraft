@@ -1159,11 +1159,13 @@ fn find_symbol_mut(prj: &mut Project, id: u64) -> Option<&mut SymbolInst> {
     prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id)
 }
 
-/// The symbols of one project (page, position on it): of every device by tag, main functions first, and by id.
+/// The symbols of one project (page, position on it): of every device by tag, main functions first, and by id;
+/// the position of its parts by number.
 struct DeviceSymbols {
     project: *const Project,
     places: HashMap<String, Vec<(usize, usize)>>,
     by_id: HashMap<u64, (usize, usize)>,
+    parts: HashMap<String, usize>,
 }
 
 thread_local! {
@@ -1194,7 +1196,8 @@ fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Opt
 }
 
 /// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
-/// the symbols of a device and a symbol by its id (on this thread) without going through all pages for each.
+/// the symbols of a device, a symbol by its id and a part by its number (on this thread) without going through all
+/// pages or parts for each.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
     let table = prj.symbol_table();
     let mut places: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
@@ -1205,10 +1208,14 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
             by_id.entry(s.id).or_insert((pi, i));
         }
     }
+    let mut parts: HashMap<String, usize> = HashMap::new();
+    for (i, p) in prj.parts.iter().enumerate() {
+        parts.entry(p.number.clone()).or_insert(i);
+    }
     for v in places.values_mut() {
         v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
     }
-    let kept = DeviceSymbols { project: prj, places, by_id };
+    let kept = DeviceSymbols { project: prj, places, by_id, parts };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
 }
 
@@ -1809,16 +1816,28 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
     let _ = CROSS_REFERENCE_TEXT.set(f);
 }
 
+/// A part of the project by its number.
+fn project_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
+    match kept_symbols(prj, |k| k.parts.get(number).copied()) {
+        Some(i) => i.map(|i| &prj.parts[i]),
+        None => crate::parts::lookup(prj, None, number),
+    }
+}
+
 /// Part data: of a part, the selected part of a function, or all parts of a device.
 pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
+    // A part that is not in the project still has its number.
+    if let (Object::Part(number), "part.number") = (obj, key) {
+        return number.clone();
+    }
     if let Object::Function(id) = obj {
         let number = find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s));
         if key == "part.number" { return number.unwrap_or_default().to_string(); }
     }
     let parts: Vec<&Part> = match obj {
-        Object::Part(number) => crate::parts::lookup(prj, None, number).into_iter().collect(),
-        Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| crate::parts::lookup(prj, None, &r.number)).collect()).unwrap_or_default(),
-        Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| crate::parts::lookup(prj, None, number)).into_iter().collect(),
+        Object::Part(number) => project_part(prj, number).into_iter().collect(),
+        Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number)).collect()).unwrap_or_default(),
+        Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
         _ => Vec::new(),
     };
     let values: Vec<String> = parts.iter().map(|p| part_field(p, key)).collect();

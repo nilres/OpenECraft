@@ -1037,6 +1037,10 @@ fn the_parts_of_a_device_are_a_set_of_one_part_per_reference() {
     assert_eq!(text(&prj, &device, "count(device_parts)"), refs.len().to_string(), "a part referenced twice counts twice");
     let numbers: Vec<String> = refs.iter().map(|r| r.number.clone()).collect();
     assert_eq!(text(&prj, &device, "join(\",\", map(device_parts, part.number))"), numbers.join(","));
+    let total: u32 = refs.iter().map(|r| r.quantity()).sum();
+    assert_eq!(text(&prj, &device, "sum(device_parts.quantity)"), total.to_string());
+    assert_eq!(check(&prj, ObjectClass::Device, "sum(device_parts.quantity) & join(\",\", map(device_parts, quantity))").errors, Vec::<String>::new());
+    assert_eq!(check(&prj, ObjectClass::Device, "quantity").errors.len(), 1, "only at a part reference");
     // A function reads the parts of its device; a device without parts has none.
     let function = prj.pages.iter().flat_map(|p| p.symbols.iter()).find(|s| s.tag == tag).unwrap().id;
     assert_eq!(text(&prj, &Object::Function(function), "count(device_parts)"), refs.len().to_string());
