@@ -21,8 +21,12 @@ fn a_device_is_placed_on_a_schematic_page_as_a_single_line_symbol_on_an_overview
     let multi = placements(&prj, "-M1");
     assert!(!multi.is_empty() && multi.iter().all(|p| p.ty.key == "multi_line"), "{multi:?}");
     let sym = |id: u64, key: &str| SymbolInst { id, sym: key.into(), tag: "-M1".into(), ..SymbolInst::default() };
-    prj.pages.push(Page { name: "SL".into(), symbols: vec![sym(9001, "sl_motor")], ..Page::default() });
-    prj.pages.push(Page { name: "OV".into(), kind: PageKind::Overview, symbols: vec![sym(9002, "motor3")], ..Page::default() });
+    let mut page = Page::new(0, "SL", "", PageKind::Schematic);
+    page.symbols.push(sym(9001, "sl_motor"));
+    prj.pages.push(page);
+    let mut page = Page::new(0, "OV", "", PageKind::Overview);
+    page.symbols.push(sym(9002, "motor3"));
+    prj.pages.push(page);
     prj.layout.enclosures.push(Enclosure { items: vec![PanelItem { id: 9003, tag: "-M1".into(), x: 10.0, y: 20.0, ..PanelItem::default() }], ..Enclosure::default() });
     let all = placements(&prj, "-M1");
     let n = prj.pages.len();

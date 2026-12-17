@@ -893,7 +893,8 @@ fn paste_symbol_definitions<'a>(prj:&mut Project,clip:&'a Clip)->HashMap<&'a str
         .map(|(definition,key)|(definition.key.as_str(),key)).collect()
 }
 
-/// Installs definitions without replacing local revisions; returns a key per input.
+/// Installs definitions without replacing local revisions; returns a key per input. The manual
+/// order is the project's: it makes no definition differ, and a new one comes without a place.
 pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::UserSymbol])->Vec<String> {
     let mut library_keys = Vec::with_capacity(definitions.len());
     for definition in definitions {
@@ -901,12 +902,16 @@ pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::Us
         let mut suffix = 0;
         loop {
             match prj.symbols.iter().find(|s| s.key == incoming.key) {
-                Some(existing) if existing == &incoming => break,
-                Some(_) => {
+                Some(existing) => {
+                    incoming.sort_key.clone_from(&existing.sort_key);
+                    if *existing == incoming {
+                        break;
+                    }
                     suffix += 1;
                     incoming.key = format!("{}_import_{}", definition.key, suffix);
                 }
                 None => {
+                    incoming.sort_key.clear();
                     prj.symbols.push(incoming.clone());
                     break;
                 }

@@ -210,7 +210,7 @@ fn links_follow_the_new_ids_of_copied_pages() {
     // A subproject whose ids are in use, and a page taken from another project.
     let mut prj = project("sl_cb", PageKind::Schematic);
     let mut sub = subproject::extract(&mut prj, "Feeder", "", &[1, 2], "").unwrap();
-    prj.pages.push(Page { texts: vec![TextItem { id: FUNCTION, text: "taken".into(), ..Default::default() }], ..Page::new(50, "9", "", PageKind::Schematic) });
+    prj.pages.push(page_with_text("9", "taken"));
     sub.pages[0].texts.clear();
     subproject::insert(&mut prj, &sub, "").unwrap();
     let find = |prj: &Project, id: u64| prj.pages.iter().flat_map(|pg| pg.symbols.clone()).find(|s| s.id == id);
@@ -218,7 +218,7 @@ fn links_follow_the_new_ids_of_copied_pages() {
     assert_ne!(s.function, FUNCTION);
     assert_eq!(find(&prj, s.function).unwrap().function_text, "Feed pump");
 
-    let mut to = Project { pages: vec![Page { texts: vec![TextItem { id: FUNCTION, ..Default::default() }], ..Page::new(50, "9", "", PageKind::Schematic) }], next_id: 60, ..Default::default() };
+    let mut to = Project { pages: vec![page_with_text("9", "")], next_id: 60, ..Default::default() };
     compare::take(&mut to, &one_page(), &compare::Item::Page(1));
     let s = to.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.is_placement()).unwrap();
     assert_ne!(s.function, FUNCTION);
@@ -369,7 +369,7 @@ fn a_terminal_number_set_at_a_placement_is_a_step_of_the_terminal() {
 #[test]
 fn renumbered_functions_keep_their_placements() {
     let mut prj = project("sl_cb", PageKind::Schematic);
-    prj.pages.insert(0, Page { texts: vec![TextItem { id: FUNCTION, text: "same id".into(), ..Default::default() }], ..Page::new(50, "0", "", PageKind::Schematic) });
+    prj.pages.insert(0, page_with_text("0", "same id"));
     verify::repair(&mut prj);
     let s = &prj.pages[2].symbols[0];
     assert_eq!((s.function, prj.function_of(s).function_text.as_str()), (prj.pages[1].symbols[0].id, "Feed pump"));
@@ -381,7 +381,7 @@ fn pages_taken_over_keep_links_between_them_and_data_without_them() {
     let from = project("sl_cb", PageKind::Schematic);
     for (items, linked) in [(vec![1, 2], true), (vec![2, 1], true), (vec![2], false)] {
         // The number of the function is a text here.
-        let mut to = Project { pages: vec![Page { texts: vec![TextItem { id: FUNCTION, ..Default::default() }], ..Page::new(50, "9", "", PageKind::Schematic) }], next_id: 60, ..Default::default() };
+        let mut to = Project { pages: vec![page_with_text("9", "")], next_id: 60, ..Default::default() };
         compare::take_all(&mut to, &from, &items.iter().map(|id| compare::Item::Page(*id)).collect::<Vec<_>>());
         let s = to.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.sym == "sl_cb").unwrap();
         assert_eq!((s.is_placement(), to.function_of(s).function_text.as_str()), (linked, "Feed pump"), "{items:?}");
@@ -451,4 +451,11 @@ fn a_function_and_its_placement_go_back_together_in_a_shared_project() {
     mine.pages[0].symbols[0].function_text = "Other".into();
     mine.pages[1].description = "Other".into();
     assert_eq!(with_tied(&base, &mine, &[feeder]), [feeder]);
+}
+
+/// Page 50 named `name` with the text `text` of id FUNCTION.
+fn page_with_text(name: &str, text: &str) -> Page {
+    let mut page = Page::new(50, name, "", PageKind::Schematic);
+    page.texts.push(TextItem { id: FUNCTION, text: text.into(), ..Default::default() });
+    page
 }
