@@ -6,7 +6,7 @@ use crate::projects::{PageDrop, Projects};
 
 impl App {
     /// The other open projects a page or the selection can be copied into, with their names:
-    /// not the main window's while its project is closed (File › Start covers an empty one).
+    /// not the main window's while its project is closed (the panes are empty then).
     pub(super) fn copy_targets(&self) -> Vec<(u32, String)> {
         let open = |n: u32| n != crate::projects::MAIN || !self.closed;
         self.projects.ids().iter().copied().filter(|n| *n != self.current && open(*n) && self.parked.iter().any(|p| p.project == *n)).map(|n| (n, self.project_label(n))).collect()

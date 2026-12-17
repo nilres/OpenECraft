@@ -1054,7 +1054,7 @@ high currents run over the bars and only what can be bent with its radius is a w
 
 ## Meter cabinets: the wizard and the rules of the grid operators
 
-*File › New › Meter cabinet wizard…* (also on the start page) plans a meter cabinet and
+*File › New › Meter cabinet wizard…* (also on the welcome page) plans a meter cabinet and
 its distribution from a few answers and creates the project. It asks, step by step:
 
 - **Location:** the country, the address of the site and the grid operator. The postcode
