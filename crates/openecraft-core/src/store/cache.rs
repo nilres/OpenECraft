@@ -75,7 +75,7 @@ pub const DIR: &str = ".cache";
 pub(super) const IGNORE_ALL: &[u8] = b"*\n";
 const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
-pub const FORMAT: u32 = 2;
+pub const FORMAT: u32 = 3;
 /// The codec this build writes.
 pub const CODEC: Codec = Codec::Json;
 /// The context of the key derived from the user's secret (BLAKE3 `derive_key`).
@@ -395,10 +395,11 @@ impl Cached {
 /// Writes the cache of the sections `encoded` (in [`CODEC`]) of the files `files` of the folder
 /// `dir` (stamps and SHA-256 hashes; the embedded files are added), through a temporary file
 /// and a rename. Returns whether it was written: not when a section names an embedded file
-/// that is not among the files. The open-time indexes of `prj` are written after the
-/// sections (`storage::indexes`). Once `stop` says so (checked before every section and
+/// that is not among the files. The open-time indexes `built` (`storage::indexes::build` of
+/// the project the sections encode, none for sections of the files as they stand) are
+/// written after the sections. Once `stop` says so (checked before every section and
 /// before the rename), the write ends with [`STOPPED`] and the cache before stays.
-pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, prj: &Project, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
     // A document the folder does not hold under the name of the section: the cache would
     // look for it.
     let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
@@ -406,7 +407,6 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32,
         return Ok(false);
     }
     let files = Files { documents: encoded.documents, ..files };
-    let built = indexes::build(prj);
     let parts: Vec<(&str, &[u8])> = encoded.sections.iter().chain(&built).map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
     write_parts(fs, dir, ctx, folder_layout, CODEC, &files, &parts, stop)?;
     Ok(true)
