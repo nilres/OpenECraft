@@ -77,6 +77,7 @@ Accuracy class	Nauwkeurigheidsklasse
 Activate option {} first: it hides content of these pages	Activeer eerst optie {}: deze verbergt inhoud van deze pagina's
 Activate option {} in the subproject first	Activeer eerst optie {} in het deelproject
 Activate option {} in the target project first	Activeer eerst optie {} in het doelproject
+Active representation types	Actieve weergavetypen
 Actuated by	Bediend door
 Actuation	Bediening
 Actuator type	Type bedieningselement
@@ -337,9 +338,7 @@ Conductor class	Geleiderklasse
 Conductors selected for current-carrying capacity and voltage drop	Geleiders gekozen op stroombelastbaarheid en spanningsval
 Conduit	Installatiebuis
 Connected	Aangesloten
-Connection definition point on page {} is not applied to its connection	Verbindingsdefinitiepunt op pagina {} is niet toegepast op zijn verbinding
 Connection definition point on page {} is not on a wire	Verbindingsdefinitiepunt op pagina {} ligt niet op een draad
-Connection definitions	Verbindingsdefinities
 Connection list	Verbindingslijst
 Connection point descriptions	Beschrijvingen van aansluitpunten
 Connection point {} is in more than one pair the current passes through	Aansluitpunt {} staat in meer dan één paar waar de stroom doorheen gaat
@@ -348,7 +347,9 @@ Connection point {} lies on another one.	Aansluitpunt {} ligt op een ander aansl
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Het verbindingssymbool op pagina {} bedraadt zijn verbinding in een lus: de symbolen van de verbinding geven haar meer draden dan haar apparaten nodig hebben
 Connection symbols	Verbindingssymbolen
 Connection type	Aansluittype
+Connection {}	Verbinding {}
 Connection {} has contradicting connection definition points	Verbinding {} heeft tegenstrijdige verbindingsdefinitiepunten
+Connection {} is drawn: its planned definition point on page {} is not read	Verbinding {} is getekend: het geplande definitiepunt op pagina {} wordt niet gelezen
 Connections of the conductors	Verbindingen van de geleiders
 Connector pin-outs and flat cables	Pinbezettingen van connectoren en platte kabels
 Connector pin-outs: mating faces and pin tables (SVG)	Pinbezettingen: steekzijden en pintabellen (SVG)
@@ -398,6 +399,7 @@ Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} bu
 Copper-bonded steel	Verkoperd staal
 Copy ({}) of the archive of {}	Kopie ({}) van het archief van {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) van het archief van {}: {}
+Core {}	Ader {}
 Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
@@ -467,6 +469,8 @@ Daylight: no window to the sky	Daglicht: geen raam naar de hemel
 Daylight: the room has no window to the sky, asked for {}	Daglicht: de ruimte heeft geen raam naar de hemel, gevraagd {}
 Default {} ({})	Standaard {} ({})
 Definition	Definitie
+Definition points on no line	Definitiepunten op geen lijn
+Definition points that contradict each other	Tegenstrijdige definitiepunten
 Degree	Graad
 Degree Celsius	Graad Celsius
 Degree Fahrenheit	Graad Fahrenheit
@@ -756,6 +760,7 @@ Functional assignment (==)	Functionele toewijzing (==)
 Functional bonding	Functionele potentiaalvereffening
 Furniture is at least 10 mm wide, deep and high	Meubilair is minstens 10 mm breed, diep en hoog
 Furniture stands between the floor and the ceiling at {} mm	Meubilair staat op {} mm tussen de vloer en het plafond
+Further placement of	Verdere plaatsing van
 Further reference designations	Verdere referentieaanduidingen
 Fuse (NFPA)	Zekering (NFPA)
 Fuse (single-line)	Zekering (eenlijnig)
@@ -867,6 +872,7 @@ Hose	Slang
 Hose configuration	Slangconfiguratie
 Hose defaults	Standaardwaarden voor slangen
 Hose list	Slangenlijst
+Hose {}	Slang {}
 Hose {} – {} without length	Slang {} – {} zonder lengte
 Hose {} – {}: length {} m shorter than the routed {} m	Slang {} – {}: lengte {} m korter dan de gerouteerde {} m
 Hose {}: different media on its wires ({})	Slang {}: verschillende media op de draden ervan ({})
@@ -874,6 +880,7 @@ Hose {}: different nominal sizes on its wires ({})	Slang {}: verschillende nomin
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: lengte {} m korter dan de 3D-route van {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: drukleiding {} verbonden met retour / ontluchting {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: geschikt voor {} bar, werkdruk {} bar
+Hoses	Slangen
 Hour	Uur
 Hour meter	Bedrijfsurenteller
 House connection box	Huisaansluitkast
@@ -1039,6 +1046,7 @@ Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
+List of values	Lijst met waarden
 Literal braces	Accolades (letterlijk)
 Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
@@ -1104,11 +1112,13 @@ Manual switch NO, latching	Handschakelaar maakcontact, vergrendelend
 Manual work	Handwerk
 Manufacturer's table	Fabrikanttabel
 Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
+Marker {}	Markering {}
 Marking (CSV)	Markering (CSV)
 Marking (Excel)	Markering (Excel)
 Mass	Massa
 Mating faces	Steekzijden
 Max. pressure (bar)	Max. druk (bar)
+Maximum	Maximum
 Maximum ambient temperature	Maximale omgevingstemperatuur
 Maximum conductor cross-section	Maximale aderdoorsnede
 Maximum installation altitude	Maximale opstellingshoogte
@@ -1145,6 +1155,7 @@ Millibar	Millibar
 Millimetre	Millimeter
 Millisecond	Milliseconde
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimale omgevingstemperatuur
 Minimum bending radius	Minimale buigradius
 Minimum clearance	Minimale afstand
@@ -1240,6 +1251,8 @@ Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de 
 Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
+Net {}	Net {}
+Nets	Netten
 Network (m)	Net (m)
 Neutral (N)	Neutrale geleider (N)
 Neutral and protective conductors identified	Nul- en beschermingsleidingen gemarkeerd
@@ -1404,6 +1417,7 @@ Overvoltage relay	Overspanningsrelais
 Own item {}	Eigen punt {}
 P&ID / process (ISO 10628)	P&ID / proces (ISO 10628)
 P&ID number	P&ID-nummer
+PCT loop {}	PCT-lus {}
 PCT loop {} has no instrument in the P&ID	PCT-lus {} heeft geen instrument in het P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	PCT-lus {} staat in het P&ID maar niet in de voorplanning
 PCT loop {}: devices not in the schematic yet: {}	PCT-lus {}: apparaten nog niet in het schema: {}
@@ -1425,6 +1439,7 @@ PLC card 8 digital outputs	PLC-kaart 8 digitale uitgangen
 PLC card data of {} without PLC points	PLC-kaartgegevens van {} zonder PLC-aansluitingen
 PLC card {} is not assigned to a station	PLC-kaart {} is niet aan een station toegewezen
 PLC card {}: station {} does not exist	PLC-kaart {}: station {} bestaat niet
+PLC channel {}	PLC-kanaal {}
 PLC connection point	PLC-aansluitpunt
 PLC data	PLC-gegevens
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-operandcommentaren voor Mitsubishi GX Works (CSV)
@@ -1460,6 +1475,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Pagina {
 Page {} is released: it cannot be changed	Pagina {} is vrijgegeven: deze kan niet worden gewijzigd
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen
 Page {} shows an enclosure that no longer exists	Pagina {} toont een behuizing die niet meer bestaat
+Page {} takes no placements of functions: its symbols are graphics	Pagina {} accepteert geen plaatsingen van functies: de symbolen erop zijn grafisch
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Pagina {}: een structuuraanduiding van de pagina, van een structuurkader of van een gebied verwijst naar rij {}, die in het bestand ontbreekt: stel deze opnieuw in
 Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat niet meer
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
@@ -1537,6 +1553,8 @@ Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
 Plug male pin	Stekkerpen
 Plug pin and socket	Stekkerpen en -bus
+Plug pin {}	Stekkerpen {}
+Plug pins	Stekkerpennen
 Plug tag, e.g. -X10 (default: all plugs)	Connectorcode, bijv. -X10 (standaard: alle connectoren)
 Plug, socket outlet	Stekker, wandcontactdoos
 Plug-in jumper	Insteekbrug
@@ -1609,7 +1627,6 @@ Pressure switch NO	Drukschakelaar maakcontact
 Pressure switch NO (NFPA)	Drukschakelaar maakcontact (NFPA)
 Primary voltage	Primaire spanning
 Printed circuit board {}	Printplaat {}
-Problem	Probleem
 Process component	Procescomponent
 Process connection	Procesaansluiting
 Process function	Procesfunctie
@@ -1746,6 +1763,7 @@ Report form	Rapportformulier
 Report kind	Rapportsoort
 Report pages	Rapportpagina's
 Report {} is not available: the plugin that provides it is not loaded	Rapport {} is niet beschikbaar: de plug-in die het levert is niet geladen
+Representation types	Weergavetypen
 Residual current circuit breaker 1-pole + N (RCBO)	Aardlekautomaat 1-polig + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Aardlekautomaat 2-polig (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Aardlekautomaat 3-polig + N (RCBO)
@@ -2073,6 +2091,7 @@ Switches / Sensors	Schakelaars / sensoren
 Switches, pushbuttons	Schakelaars, drukknoppen
 Switching frequency	Schakelfrequentie
 Switching output	Schakeluitgang
+Symbol {} belongs to no device: it is no placement of a function	Symbool {} hoort bij geen apparaat: het is geen plaatsing van een functie
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symbolen als losse lijnen en teksten in plaats van blokken met hun apparaataanduidingen en aansluitpunten als attributen
 Syntax error in the formula at {}	Syntaxisfout in de formule bij {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
@@ -2109,10 +2128,12 @@ Terminal parts	Artikelen draadeinden
 Terminal strip data of {} without terminals	Klemmenstrookgegevens van {} zonder klemmen
 Terminal strip overview	Overzicht klemmenstroken
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
+Terminal {}	Klem {}
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
 Text file	Tekstbestand
+Texts of further placements dropped, as their functions have others: {}	Teksten van extra plaatsingen verwijderd, omdat hun functies andere hebben: {}
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets wat kan worden geïmporteerd
@@ -2163,6 +2184,8 @@ The format ended with an error	Het formaat eindigde met een fout
 The formula ends too early	De formule eindigt te vroeg
 The frame takes 0 to less than 1 of a window	Het kozijn neemt 0 tot minder dan 1 van een raam in
 The function definition needs a key and a name	De functiedefinitie heeft een sleutel en een naam nodig
+The function shown by {} is in an inactive option or outside this subproject	De functie die {} toont staat in een inactieve optie of buiten dit deelproject
+The function shown by {} is not in the project	De functie die {} toont staat niet in het project
 The glare from the windows at the seat with the most: DGP {}, {}	De verblinding door de ramen op de zitplaats met de meeste: DGP {}, {}
 The illuminance outside is above 0	De verlichtingssterkte buiten is boven 0
 The index of the project names no file layout: it was not written by OpenECraft	De index van het project noemt geen bestandsindeling: hij is niet door OpenECraft geschreven
@@ -2231,6 +2254,7 @@ The reference drawing has no scale	De referentietekening heeft geen schaal
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	De relaisschakeling van niveau 2 ingebouwd in een kast met twee montageniveaus: installatieautomaat en klemmenstrook op de montageplaat, het relais op een plaat op afstandsbouten ervoor met een eigen montagerail en kabelgoot, drukknoppen en lampen in de deur; de draden tussen de twee niveaus worden in 3D om de plaat heen gelegd en geven hun lengtes, de plaat heeft een eigen boorpatroon en de afstandsbouten worden in de montageplaat geboord.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	De rapportdefinitie gebruikt {}, dat deze versie van OpenECraft niet kent: mogelijk is een nieuwere versie nodig
 The report step {} gave a row with {} values for {} columns	De rapportstap {} gaf een rij met {} waarden voor {} kolommen
+The representation type {} is not active in this project	Het weergavetype {} is niet actief in dit project
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	De vereiste verlichtingssterkte kan niet negatief zijn, de gelijkmatigheid ligt tussen 0 en 1
 The result of a format needs at least one part	Het resultaat van een indeling heeft minstens één deel nodig
 The revision is already released	De revisie is al vrijgegeven
@@ -2335,7 +2359,9 @@ Tripping characteristic	Uitschakelkarakteristiek
 Trunking	Kabelgoot
 Tube	Buis (flexibel)
 Tubes	Slangen
+Tubing	Buizen
 Tubing / piping list	Buis- / leidinglijst
+Tubing {}	Buis {}
 Turned once (quarter landing)	Eenmaal gedraaid (kwartbordes)
 Turned twice (two quarter landings)	Tweemaal gedraaid (twee kwartbordessen)
 Twin ferrule	Dubbele adereindhuls
@@ -2375,6 +2401,7 @@ Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown macro	Onbekende macro
 Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown object: {}	Onbekend object: {}
+Unknown representation type: {}	Onbekend weergavetype: {}
 Unknown revision	Onbekende revisie
 Unknown settings level: {}	Onbekend instellingenniveau: {}
 Unknown symbol '{}'	Onbekend symbool '{}'
@@ -2627,6 +2654,7 @@ yellow	geel
 {} from the left	{} van links
 {} from the right	{} van rechts
 {} frozen routes changed their length	{} bevroren routes hebben hun lengte gewijzigd
+{} further placements repaired	{} extra plaatsingen hersteld
 {} has neither a light distribution nor a luminous flux	{} heeft noch een lichtverdeling noch een lichtstroom
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
 {} has no door or window {}	{} heeft geen deur of raam {}
@@ -2642,6 +2670,11 @@ yellow	geel
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
 {} is a colour code of IEC 60757	{} is een kleurcode van IEC 60757
+{} is a further placement of a function with another device tag	{} is een extra plaatsing van een functie met een andere apparaataanduiding
+{} is a further placement of a placement, not of a function	{} is een extra plaatsing van een plaatsing, niet van een functie
+{} is a further placement with data of its own that is not shown	{} is een extra plaatsing met eigen gegevens die niet worden getoond
+{} is a further placement: its data is changed at its function	{} is een extra plaatsing: de gegevens worden bij de functie gewijzigd
+{} is a further placement: its device tag is changed at its function	{} is een extra plaatsing: de apparaataanduiding wordt bij de functie gewijzigd
 {} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
 {} is a setting of the user: only the settings file of the user holds it	{} is een instelling van de gebruiker: alleen het instellingenbestand van de gebruiker bevat haar
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} is een instelling van deze computer: stel deze in het instellingenvenster of met set_setting_level in
@@ -2805,6 +2838,7 @@ yellow	geel
 {}: none for this cross-section	{}: geen voor deze doorsnede
 {}: not in the single-line diagram	{}: niet in het eenlijnschema
 {}: not placed in the panel layout	{}: niet in de kastlay-out geplaatst
+{}: only a single-line or overview symbol can be a further placement	{}: alleen een eenlijnig symbool of een overzichtssymbool kan een extra plaatsing zijn
 {}: only terminals on schematic pages have levels ({})	{}: alleen klemmen op schemapagina's hebben etages ({})
 {}: operations per year needed for the B10d of {}	{}: schakelcycli per jaar nodig voor de B10d van {}
 {}: part {} is not in the project parts	{}: artikel {} staat niet in de projectartikelen
@@ -2836,6 +2870,9 @@ yellow	geel
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} van PV-veld {}: {} is geen apparaat met PV-ingangsgegevens
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: de vrije rand zou tegen de zijkant van de kast stoten
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: {} op de achterzijde zou tegen de zijkant van de kast stoten
+{}: symbol {} draws no main function; exchange the symbol first	{}: symbool {} tekent geen hoofdfunctie; vervang eerst het symbool
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbool {} heeft {} aansluitpunten, het getekende symbool heeft er {}
+{}: symbol {} is no function of this device	{}: symbool {} is geen functie van dit apparaat
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klem {} bestaat al; een tweede symbool op die etage zou dezelfde klem zijn
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klem {} heeft in het projectbestand een etage die niet 1 tot 9 is; die telt als geen etage
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klem {} heeft zijn etage van de strook; wijzig die daar (set_terminal zonder id) of zet hem eerst op 1
@@ -2849,23 +2886,34 @@ yellow	geel
 {}: the busbar {} of earth electrode {} does not exist	{}: de rail {} van aardelektrode {} bestaat niet
 {}: the class {} has the letter code {} in {}	{}: de klasse {} heeft de lettercode {} in {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: de uitsparing voor {} reikt over de naad tussen de deurvleugels en wordt met de hand gemaakt
+{}: the device has its main function at symbol {}; place that function instead	{}: de hoofdfunctie van het apparaat staat bij symbool {}; plaats die functie
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: het apparaat heeft geen hoofdfunctie om in de kastlay-out te plaatsen; gebruik place_panel_device
 {}: the device {} of PV array {} does not exist	{}: het apparaat {} van PV-veld {} bestaat niet
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: de apparaten op het railsysteem {} nemen {} A op met de gelijktijdigheidsfactor {}, boven zijn nominale stroom {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: de aardrail {} van PV-veld {} bestaat niet
 {}: the freestanding PV array {} stands on {}	{}: het vrijstaande PV-veld {} staat op {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de vrijstaande PV-velden {} en {} overlappen elkaar
+{}: the function is already placed as {} in enclosure {}	{}: de functie is al geplaatst als {} in behuizing {}
+{}: the function is already placed as {} on page {}	{}: de functie is al geplaatst als {} op pagina {}
+{}: the function is in no representation that can hold the main function	{}: de functie staat in geen weergave die de hoofdfunctie kan bevatten
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: de functie zelf kan niet op overzichtspagina {} worden getekend; plaats haar daar met place_function
+{}: the function texts of the two symbols differ	{}: de functieteksten van de twee symbolen verschillen
 {}: the further designation {} is not a reference designation	{}: de verdere aanduiding {} is geen referentieaanduiding
 {}: the further designation {} is the tag of another device	{}: de verdere aanduiding {} is de aanduiding van een ander apparaat
 {}: the generator junction box {} of PV array {} does not exist	{}: de generatoraansluitkast {} van PV-veld {} bestaat niet
+{}: the labels of the two symbols differ	{}: de labels van de twee symbolen verschillen
 {}: the lightning protection has no earth electrode	{}: de bliksembeveiliging heeft geen aardelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
 {}: the module {} of PV array {} has no electrical data	{}: de module {} van PV-veld {} heeft geen elektrische gegevens
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: de paren waar de stroom doorheen gaat passen niet bij de aansluitpunten van zijn functiedefinitie, de berekeningen stoppen daar
+{}: the representation type {} is not active in this project	{}: het weergavetype {} is niet actief in dit project
 {}: the station has no port {}	{}: het station heeft geen poort {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: de strings van PV-veld {} verbinden {} modules, het veld heeft er {}
+{}: the symbol is the function of further placements	{}: het symbool is de functie van extra plaatsingen
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) is groter dan het werkbereik van {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} is {} mm dik, {} verwerkt maximaal {} mm
 {}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dit is de enige plaatsing van de hoofdfunctie; draag de rol over met set_main_function of verwijder het apparaat met delete_device
 {}: voltage drop {} V ({} %) above {} %	{}: spanningsval {} V ({} %) boven {} %
 {}: wire colour {} differs from the potential definition ({})	{}: draadkleur {} wijkt af van de potentiaaldefinitie ({})
 {}: wire without core designation	{}: draad zonder aderbenaming

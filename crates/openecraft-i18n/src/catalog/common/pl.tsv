@@ -42,6 +42,7 @@ At rest	W spoczynku
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
+Average	Średnia
 Average illuminance	Średnie natężenie oświetlenia
 Barrier	Osłona
 Below	Poniżej
@@ -120,6 +121,7 @@ Connecting…	Łączenie…
 Connection class	Klasa połączenia
 Connection class {} already exists	Klasa połączenia {} już istnieje
 Connection point	Punkt połączenia
+Connection point {}	Punkt połączenia {}
 Connection points	Punkty połączeń
 Connections	Połączenia
 Connector	Złącze
@@ -185,6 +187,7 @@ Diode	Dioda
 Direction	Kierunek
 Discard	Odrzuć
 Discard changes	Odrzuć zmiany
+Discard the unsaved changes of {}?	Odrzucić niezapisane zmiany w {}?
 Disconnector, main switch	Odłącznik, wyłącznik główny
 Display	Wyświetlanie
 Document	Dokument
@@ -380,6 +383,7 @@ Maintenance factor	Współczynnik utrzymania
 Manufacturer	Producent
 Manufacturers	Producenci
 Manufacturing	Produkcja
+Markers	Oznaczniki
 Marking	Oznaczanie
 Match case	Uwzględniaj wielkość liter
 Material	Materiał
@@ -527,6 +531,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Adres PLC {} użyty na kilku kartach: {}
 PLC address {} used {} times on card {}	Adres PLC {} użyty {} razy na karcie {}
 PLC card	Karta PLC
+PLC channels	Kanały PLC
 PV array	Instalacja PV
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ilość w opakowaniu
@@ -602,6 +607,7 @@ Previous page	Poprzednia strona
 Price	Cena
 Price unit	Jednostka ceny
 Privacy	Prywatność
+Problem	Problem
 Problems	Problemy
 Process engineering	Inżynieria procesowa
 Product	Produkt
@@ -765,7 +771,6 @@ Stand-offs	Kołki dystansowe
 Standard	Norma
 Standards	Normy
 Start	Początek
-Start page	Strona startowa
 Started	Rozpoczęto
 State	Stan
 Status	Stan
@@ -812,6 +817,7 @@ Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
 The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
+The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia
 The glare rating UGR {} is above its limit of {}	Wskaźnik olśnienia UGR {} przekracza swoją wartość graniczną {}

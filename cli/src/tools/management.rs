@@ -326,6 +326,7 @@ fn script_steps(s: &Session, a: &Args) -> Result<Vec<Step>, String> {
             return Err(tr_fmt!("Step {}: a dry run writes no project, not with save_project either", i));
         }
         let entry = super::lookup(s, name).ok_or_else(|| openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Step {}: unknown command {}", i, name)))?;
+        crate::mcp::check_step(s, name, &args).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
         openecraft_api::params::check(entry.params(), &openecraft_api::builtin::current_names(name, &args)).map_err(|e| openecraft_api::coded(openecraft_api::kind_of(&e), tr_fmt!("Step {} ({}): {}", i, name, e)))?;
         // The steps name their files as they would alone.
         if let Some(root) = &s.mcp_root {
@@ -639,7 +640,7 @@ fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if open {
         s.open(&path.display().to_string())?;
     }
-    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from, "to": openecraft_core::model::FORMAT, "files_changed": saved.changed, "check": check }))
+    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from, "to": loaded.project.file_format(), "files_changed": saved.changed, "check": check }))
 }
 
 fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {

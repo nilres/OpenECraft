@@ -57,7 +57,7 @@ fn pages_and_records_are_canonical_files() {
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
     assert_eq!(index["layout"], LAYOUT);
     assert_eq!(index["pages"].as_array().unwrap().len(), prj.pages.len());
-    assert_eq!(index["project"]["format"], crate::model::FORMAT);
+    assert_eq!(index["project"]["format"], prj.file_format());
     assert_eq!(index["project"]["info"]["name"], prj.info.name.as_str());
     for field in ["pages", "devices", "parts", "layout", "next_id", "clients"] {
         assert!(index["project"].get(field).is_none(), "{field}");
@@ -236,9 +236,17 @@ fn empty_data_has_no_files() {
     assert!(join(&files).unwrap().0 == prj);
 }
 
+/// The demo without its definition points: those placed for wire numbers need the newest format.
+fn without_points() -> Project {
+    let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    prj.format = prj.file_format();
+    prj
+}
+
 /// The demo with a plot frame of its own copied into IEC, IEC in front of General and a pin.
 fn with_standards() -> Project {
-    let mut prj = demo_project();
+    let mut prj = without_points();
     let frame = crate::frame::PlotFrame { name: "Client".into(), ..Default::default() };
     prj.forms.frames.push(frame.clone());
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
@@ -252,7 +260,7 @@ fn with_standards() -> Project {
 fn the_standards_of_a_project_are_kept_in_the_index() {
     // Nothing while General is alone (an older project: the same files as before, in the
     // format older builds read).
-    let plain = split(&demo_project()).unwrap();
+    let plain = split(&without_points()).unwrap();
     assert!(!plain.values().any(|f| String::from_utf8_lossy(f).contains("\"standards\"")));
     assert!(text(&plain, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT)));
     let prj = with_standards();
@@ -450,7 +458,7 @@ fn older_project_formats_are_converted() {
     index["project"]["format"] = 1.into();
     files.insert(INDEX.into(), line(&index).unwrap());
     let (prj, conv) = join(&files).unwrap();
-    assert_eq!((conv.from, prj.format), (1, crate::model::FORMAT));
+    assert_eq!((conv.from, prj.format), (1, demo_project().file_format()));
     assert!(conv.converted());
 }
 

@@ -35,8 +35,10 @@ pub type StampFn = dyn Fn() -> u64 + Send + Sync;
 pub type ReportSourceFn = dyn Fn(&Project, &ReportSteps) -> Vec<Report> + Send + Sync;
 /// A code step of a report definition: the table of the definition in, the table shown out.
 pub type ReportStepFn = dyn Fn(&Project, &Analysis, Table) -> Result<Table, String> + Send + Sync;
+/// A code step that declares what it reads ([`Registry::report_step_reads`]): the table of the definition in, the table shown out.
+pub type StepReadsFn = dyn Fn(&Reader, Table) -> Result<Table, String> + Send + Sync;
 /// The report steps of the enabled plugins by name.
-pub type ReportSteps = std::collections::BTreeMap<String, Arc<ReportStepFn>>;
+pub type ReportSteps = std::collections::BTreeMap<String, ReportStep>;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
 /// What a check of [`Check::declared`] reads of the project, compared by value.
@@ -150,7 +152,7 @@ pub struct Command {
     /// `Plugins::run_txn` records the ops as the step instead of finding the change by comparison.
     pub ctx: Option<Arc<CtxFn>>,
     /// The command reads the project (the default). One that only reads shipped data
-    /// ([`Registry::without_project`]) runs in the editor (File › Start), on the command line
+    /// ([`Registry::without_project`]) runs in the editor (without an open project), on the command line
     /// and in the MCP server before a project is open, on an empty project; only a command
     /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
     pub needs_project: bool,
@@ -343,6 +345,11 @@ pub struct Report {
     /// A number for what the report reads besides those (the device models of the simulation): the
     /// table is computed again when it changes.
     pub stamp: Option<Arc<StampFn>>,
+    /// What `run` and `reads` compute, for a report whose functions are made anew for each project
+    /// (a report source): the queries tell the report by this number instead of the addresses of its
+    /// functions, so its table is kept across analyses while the number stays. None: by the addresses, which a later
+    /// report may get again: a source whose `reads` hold more than the name of the report sets the number.
+    pub key: Option<u64>,
 }
 
 impl Report {
@@ -454,6 +461,19 @@ pub struct ReportStep {
     pub name: String,
     pub title: Text,
     pub run: Arc<ReportStepFn>,
+    /// What the step reads, when it declares it ([`Registry::report_step_reads`]); None: everything.
+    pub reads: Option<StepReads>,
+}
+
+/// The reads of a code step: `run` gets the table of the definition and a [`Reader`] of `areas`.
+#[derive(Clone)]
+pub struct StepReads {
+    pub areas: Vec<Area>,
+    /// A number of this registration of the step, never given twice in the process: the tables of the
+    /// definitions naming it are kept only while it stays, so a plugin loaded again with another function
+    /// never serves a table of the one before.
+    pub id: u64,
+    pub run: Arc<StepReadsFn>,
 }
 
 pub type PaneFn = dyn Fn(&Project) -> Result<Table, String> + Send + Sync;
@@ -609,7 +629,7 @@ impl Registry {
     }
 
     pub fn report(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
-        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run), reads: None, areas: Vec::new(), stamp: None });
+        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run), reads: None, areas: Vec::new(), stamp: None, key: None });
         self
     }
 
@@ -636,7 +656,19 @@ impl Registry {
     /// Adds a code step a report definition can name (`ReportDef::code`): it turns the
     /// table of the definition into the table shown.
     pub fn report_step(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis, Table) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
-        self.report_steps.push(ReportStep { name: name.into(), title: title.into(), run: Arc::new(run) });
+        self.report_steps.push(ReportStep { name: name.into(), title: title.into(), run: Arc::new(run), reads: None });
+        self
+    }
+
+    /// Adds a code step that declares what it reads: `run` turns the table of the definition into the
+    /// table shown from the `areas` of its [`Reader`], so a definition naming it is kept while those, its
+    /// own areas and the definition stay as they are. [`Registry::report_step`] reads everything.
+    pub fn report_step_reads(&mut self, name: impl Into<String>, title: impl Into<Text>, areas: &[Area], run: impl Fn(&Reader, Table) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let run: Arc<StepReadsFn> = Arc::new(run);
+        let plain = run.clone();
+        let reads = StepReads { areas: areas.to_vec(), id: NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed), run };
+        self.report_steps.push(ReportStep { name: name.into(), title: title.into(), run: Arc::new(move |prj, an, t| plain(&Reader::plain(prj, an), t)), reads: Some(reads) });
         self
     }
 

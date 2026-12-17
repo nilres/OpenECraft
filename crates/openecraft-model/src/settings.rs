@@ -11,6 +11,7 @@ use crate::properties::{self, Object, Origin};
 use openecraft_i18n::{tr_const, tr_fmt};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::RwLock;
 
@@ -72,7 +73,7 @@ impl SettingLevel {
 }
 
 /// The values of the levels of this computer, by setting key.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Hash)]
 pub struct Levels {
     pub company: Values,
     pub workstation: Values,
@@ -152,6 +153,9 @@ pub fn value_text(v: serde_json::Value) -> String {
 pub fn set_in(values: &mut Values, key: &str, value: &str) -> Result<&'static str, String> {
     let d = def(key).ok_or_else(|| tr_fmt!("Unknown setting: {}", key))?;
     let v = d.check(value)?;
+    if d.key == crate::representation::ACTIVE_TYPES {
+        crate::representation::check_active(&v)?;
+    }
     check_range(&d.key, &v)?;
     if v.is_empty() {
         values.remove(&d.key);
@@ -200,6 +204,14 @@ pub fn install(levels: Levels) {
 /// The levels in place.
 pub fn installed() -> Levels {
     OVERRIDE.with(|o| o.borrow().clone()).unwrap_or_else(|| LEVELS.read().unwrap_or_else(|e| e.into_inner()).clone())
+}
+
+/// A number for the levels in place, another one when a value of them changes: for a report that can show a setting
+/// (`Report::stamp`), since the levels are no part of the project.
+pub fn stamp() -> u64 {
+    let mut h = DefaultHasher::new();
+    installed().hash(&mut h);
+    h.finish()
 }
 
 /// Runs `f` with `levels` in place of the installed ones on this thread alone (tests: the
@@ -306,11 +318,14 @@ pub fn user_only(key: &str) -> bool {
 }
 
 /// Refuses a value of a setting of this computer for the project (`key` the full key; ""
-/// removes nothing and passes). Every path that writes project settings asks it before it
-/// writes anything.
+/// removes nothing and passes) and one that names an unknown representation type. Every path
+/// that writes project settings asks it before it writes anything.
 pub fn check_project(key: &str, value: &str) -> Result<(), String> {
     if machine_only(key) && !value.trim().is_empty() {
         return Err(tr_fmt!("{} is a setting of this computer: set it in the settings dialog or with set_setting_level", key));
+    }
+    if key == crate::representation::ACTIVE_TYPES {
+        crate::representation::check_active(value)?;
     }
     Ok(())
 }

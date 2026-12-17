@@ -146,7 +146,7 @@ fn a_host_counts_the_requests_of_guests_of_this_program_it_has_not_answered() {
     let dir = folder("awaited");
     let first = host(&dir);
     let Ok(Join::Joined(client)) = Client::join(&Native, &dir) else { panic!("joins the host") };
-    assert_eq!(client.host.pid, std::process::id());
+    assert_eq!(PROGRAM.get(), Some(&client.host.pid));
     assert_eq!(first.awaited(), 0);
     let (a, b) = (Awaited::new(&client.awaited_name()), Awaited::new(&client.awaited_name()));
     let elsewhere = Awaited::new("another host");
@@ -244,7 +244,7 @@ fn connections_that_have_not_proved_the_key_take_a_bounded_share_of_the_listener
     let handshakes: Handshakes = Arc::default();
     let address = |n: u8| IpAddr::V4(Ipv4Addr::new(10, 0, 0, n));
     let cut: Arc<Mutex<Vec<(u8, usize)>>> = Arc::default();
-    let t0 = Instant::now();
+    let t0 = std::time::SystemTime::now();
     let grace = HANDSHAKE_GRACE;
     let start = |handshakes: &Handshakes, n: u8, i: usize, at: Duration| {
         let cut = Arc::clone(&cut);
@@ -288,7 +288,7 @@ fn connections_that_have_not_proved_the_key_take_a_bounded_share_of_the_listener
 fn a_handshake_is_not_cut_off_by_peers_of_other_addresses_that_reconnect_while_it_is_young() {
     let handshakes: Handshakes = Arc::default();
     let address = |n: u8| IpAddr::V4(Ipv4Addr::new(10, 0, 0, n));
-    let t0 = Instant::now();
+    let t0 = std::time::SystemTime::now();
     let guest_cut = Arc::new(AtomicBool::new(false));
     let cutting = Arc::clone(&guest_cut);
     let guest = Shaking::start(&handshakes, address(200), t0, move || cutting.store(true, Ordering::SeqCst)).unwrap();
