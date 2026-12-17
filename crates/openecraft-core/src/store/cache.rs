@@ -34,6 +34,10 @@
 //!   that cannot be taken alone (another layout or format, a page with its graphics, an
 //!   embedded file of another name) reads every file. A file below `pages/` or `data/`
 //!   that is not `.json` (`.DS_Store`, the `*.orig` of a merge tool) is never read.
+//! - After the sections, the open-time indexes (`storage::indexes`, plan 3.27 section 4): what
+//!   the open derives from the files beyond the model, each a part named by its name and
+//!   version (`index/<name>/<version>`). An open from the cache takes them; one with
+//!   changed files rebuilds those the changed files feed.
 //!
 //! - Written as the files were saved, never a later edit (plan 3.27, section 5): an open or
 //!   save hands a [`Write`] of the project it read or wrote, with the stamps of those files,
@@ -51,7 +55,7 @@ use crate::fsys::FileSystem;
 use crate::model::{Project, FORMAT as MODEL_FORMAT};
 use crate::storage::sections::{self, Codec};
 use crate::storage::stamps::{self, Table};
-use crate::storage::{self, graphics};
+use crate::storage::{self, graphics, indexes};
 use crate::working_copy;
 use openecraft_jobs::{Runner, Slots};
 use serde::{Deserialize, Serialize};
@@ -68,7 +72,7 @@ pub const DIR: &str = ".cache";
 pub(super) const IGNORE_ALL: &[u8] = b"*\n";
 const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
-pub const FORMAT: u32 = 2;
+pub const FORMAT: u32 = 3;
 /// The codec this build writes.
 pub const CODEC: Codec = Codec::Json;
 /// The context of the key derived from the user's secret (BLAKE3 `derive_key`).
@@ -169,6 +173,8 @@ pub struct Cached {
     bytes: Vec<u8>,
     /// The sections: name and place in `bytes`.
     sections: Vec<(String, std::ops::Range<usize>)>,
+    /// The open-time indexes (`storage::indexes`): name and place in `bytes`.
+    indexes: Vec<(String, std::ops::Range<usize>)>,
 }
 
 /// The canonical path of the folder `dir`, as the header names it.
@@ -209,7 +215,8 @@ pub fn read(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32) 
         Some((name, range)) if name == FILES_PART => header.codec.decode::<Files>(&bytes[range])?,
         _ => return Err("no files".into()),
     };
-    Ok(Cached { files, codec: header.codec, bytes, sections: parts.collect() })
+    let (indexes, sections) = parts.partition(|(name, _)| name.starts_with(indexes::PREFIX));
+    Ok(Cached { files, codec: header.codec, bytes, sections, indexes })
 }
 
 /// The header of a cache of the folder `dir` written now, without its parts.
@@ -233,14 +240,21 @@ impl Cached {
     /// stamp. An embedded file that is not there is left out (`sections::decode` fails for
     /// one the project needs). Also gives the embedded files read (`documents/<name>`).
     /// `on_disk`: the graphics files are checked and given back ([`Decoded`]) instead of joined, for
-    /// pages kept on disk (plan 3.27, section 6).
+    /// pages kept on disk (plan 3.27, section 6). What normalising the project derives is taken
+    /// from its index when the cache has one (`storage::indexes::NORMALISED`).
     pub fn project(&self, fs: &dyn FileSystem, dir: &Path, on_disk: bool) -> Result<Decoded, String> {
-        self.project_of(fs, dir, &self.sections().collect::<Vec<_>>(), &self.files.stamps, &self.files.documents, on_disk)
+        let normalised = indexes::find(&self.indexes().collect::<Vec<_>>(), &indexes::NORMALISED);
+        self.project_with(fs, dir, &self.sections().collect::<Vec<_>>(), &self.files.stamps, &self.files.documents, on_disk, normalised)
     }
 
     /// The sections of this cache, by name, in their order: [`sections::REST`], then the pages.
     pub fn sections(&self) -> impl Iterator<Item = (&str, &[u8])> {
         self.sections.iter().map(|(name, range)| (name.as_str(), &self.bytes[range.clone()]))
+    }
+
+    /// The open-time indexes of this cache, by the names of their parts (`storage::indexes`).
+    pub fn indexes(&self) -> impl Iterator<Item = (&str, &[u8])> {
+        self.indexes.iter().map(|(name, range)| (name.as_str(), &self.bytes[range.clone()]))
     }
 
     /// The codec of the sections.
@@ -251,20 +265,28 @@ impl Cached {
     /// [`Cached::project`] of the sections `sections` (in the codec of this cache), the
     /// graphics files holding the hashes of the stamps `stamps`, the sections naming the
     /// embedded files `documents`: those of the cache with the files changed since applied
-    /// (plan 3.27, section 3).
+    /// (plan 3.27, section 3). The project is normalised: changed files feed every index.
     pub fn project_of(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>, on_disk: bool) -> Result<Decoded, String> {
+        self.project_with(fs, dir, sections, stamps, documents, on_disk, None)
+    }
+
+    /// [`Cached::project_of`], normalised unless the index `normalised` fits.
+    #[allow(clippy::too_many_arguments)]
+    fn project_with(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>, on_disk: bool, normalised: Option<&[u8]>) -> Result<Decoded, String> {
         let drawn: Vec<(String, String)> = sections
             .iter()
             .filter(|(name, _)| *name != sections::REST)
             .filter_map(|(name, _)| Some((name.to_string(), graphics::path(sections::page_id(name)?))))
             .filter(|(_, file)| stamps.contains_key(file))
             .collect();
-        let read = crate::parallel::par_map(&drawn, |(page, file)| -> Result<(String, Vec<u8>), String> {
-            let content = fs.read(&dir.join(file)).map_err(|e| e.to_string())?;
-            if stamps.get(file).is_none_or(|stamp| stamp.hash != stamps::hash(&content)) {
-                return Err(format!("{file} changed"));
-            }
-            Ok((page.clone(), content))
+        let read = crate::phases::time("graphics", || {
+            crate::parallel::par_map(&drawn, |(page, file)| -> Result<(String, Vec<u8>), String> {
+                let content = fs.read(&dir.join(file)).map_err(|e| e.to_string())?;
+                if stamps.get(file).is_none_or(|stamp| stamp.hash != stamps::hash(&content)) {
+                    return Err(format!("{file} changed"));
+                }
+                Ok((page.clone(), content))
+            })
         });
         let mut drawn: BTreeMap<String, Vec<u8>> = read.into_iter().collect::<Result<_, _>>()?;
         let mut apart = BTreeMap::new();
@@ -301,25 +323,31 @@ impl Cached {
                 documents.insert(path.clone(), content);
             }
         }
-        let project = sections::decode(sections, self.codec, &drawn, &documents)?;
+        let mut project = sections::decode_resolved(sections, self.codec, &drawn, &documents)?;
+        if !normalised.is_some_and(|index| crate::phases::time("indexes", || indexes::Normalised::take(index, &mut project))) {
+            project.normalize();
+        }
         let named = documents.keys().map(|path| path.strip_prefix(storage::EMBEDDED).unwrap_or(path).to_string()).collect();
         Ok(Decoded { project, named, drawn: apart })
     }
 
     /// Writes this cache again with the files `files` (stamps taken anew, the same hashes) and
-    /// the same sections; `stop` as for [`write`].
+    /// the same sections and indexes; `stop` as for [`write`].
     pub fn restamp(&self, fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, files: Files, stop: &dyn Fn() -> bool) -> Result<(), String> {
         let files = Files { documents: self.files.documents.clone(), ..files };
-        write_parts(fs, dir, ctx, folder_layout, self.codec, &files, &self.sections().collect::<Vec<_>>(), stop)
+        write_parts(fs, dir, ctx, folder_layout, self.codec, &files, &self.sections().chain(self.indexes()).collect::<Vec<_>>(), stop)
     }
 }
 
 /// Writes the cache of the sections `encoded` (in [`CODEC`]) of the files `files` of the folder
 /// `dir` (stamps and SHA-256 hashes; the embedded files are added), through a temporary file
 /// and a rename. Returns whether it was written: not when a section names an embedded file
-/// that is not among the files. Once `stop` says so (checked before every section and
+/// that is not among the files. The open-time indexes `built` (`storage::indexes::build` of
+/// the project the sections encode, none for sections of the files as they stand) are
+/// written after the sections. Once `stop` says so (checked before every section and
 /// before the rename), the write ends with [`STOPPED`] and the cache before stays.
-pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
+#[allow(clippy::too_many_arguments)]
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
     // A document the folder does not hold under the name of the section: the cache would
     // look for it.
     let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
@@ -327,13 +355,15 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32,
         return Ok(false);
     }
     let files = Files { documents: encoded.documents, ..files };
-    let sections: Vec<(&str, &[u8])> = encoded.sections.iter().map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
-    write_parts(fs, dir, ctx, folder_layout, CODEC, &files, &sections, stop)?;
+    let parts: Vec<(&str, &[u8])> = encoded.sections.iter().chain(&built).map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
+    write_parts(fs, dir, ctx, folder_layout, CODEC, &files, &parts, stop)?;
     Ok(true)
 }
 
 /// Writes the cache of the files `files` and the sections `sections` in `codec`: this one
-/// with the files changed since applied (plan 3.27, section 3); `stop` as for [`write`].
+/// with the files changed since applied (plan 3.27, section 3), followed by the indexes none of
+/// them feeds (`storage::indexes::kept`); the others are derived again at each open until the
+/// cache is written whole. `stop` as for [`write`].
 #[allow(clippy::too_many_arguments)]
 pub fn write_sections(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, codec: Codec, files: &Files, sections: &[(String, Vec<u8>)], stop: &dyn Fn() -> bool) -> Result<(), String> {
     let sections: Vec<(&str, &[u8])> = sections.iter().map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
@@ -680,9 +710,15 @@ pub fn unmake(fs: &dyn FileSystem, dir: &Path) {
     let _ = fs.remove_dir(&dir.join(DIR));
 }
 
-/// Says what the cache did when `OPENECRAFT_CACHE_LOG` is set (on the error output).
+/// Whether what the cache does is logged: `OPENECRAFT_CACHE_LOG` is set.
+pub fn logging() -> bool {
+    std::env::var_os("OPENECRAFT_CACHE_LOG").is_some()
+}
+
+/// Says what the cache did when `OPENECRAFT_CACHE_LOG` is set (on the error output), with
+/// the phases of each open (`crate::phases`).
 pub fn log(dir: &Path, what: &str) {
-    if std::env::var_os("OPENECRAFT_CACHE_LOG").is_some() {
+    if logging() {
         eprintln!("open cache of {}: {what}", dir.display());
     }
 }
