@@ -1070,8 +1070,9 @@ impl App {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 defaults = default_layers(ui, &self.session.prj.default_layers, &names);
             });
-            ui.separator();
-            type_edit = line_type_table(ui, &table);
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                type_edit = line_type_table(ui, &table);
+            });
         });
         let ctx = ui.ctx().clone();
         // The edits of the frame first, then the clicks.
