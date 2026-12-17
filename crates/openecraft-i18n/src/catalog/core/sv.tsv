@@ -336,7 +336,6 @@ Conductors selected for current-carrying capacity and voltage drop	Ledare valda 
 Conduit	Installationsrör
 Connected	Ansluten
 Connection definition point on page {} is not on a wire	Förbindelsedefinitionspunkten på sida {} ligger inte på en ledning
-Connection definitions	Förbindelsedefinitioner
 Connection list	Förbindelselista
 Connection point descriptions	Beskrivningar av anslutningspunkter
 Connection point {} is in more than one pair the current passes through	Anslutningspunkten {} ingår i mer än ett par som strömmen passerar
@@ -347,6 +346,7 @@ Connection symbols	Förbindelsesymboler
 Connection type	Anslutningstyp
 Connection {}	Förbindelse {}
 Connection {} has contradicting connection definition points	Förbindelse {} har motstridiga förbindelsedefinitionspunkter
+Connection {} is drawn: its planned definition point on page {} is not read	Förbindelse {} är ritad: dess planerade definitionspunkt på sida {} läses inte
 Connections of the conductors	Ledarnas anslutningar
 Connector pin-outs and flat cables	Kontakters stiftbeläggning och flatkablar
 Connector pin-outs: mating faces and pin tables (SVG)	Kontakters stiftbeläggning: anslutningssidor och stifttabeller (SVG)
@@ -467,6 +467,7 @@ Daylight: the room has no window to the sky, asked for {}	Dagsljus: rummet har i
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Definition points on no line	Definitionspunkter utan ledning
+Definition points that contradict each other	Definitionspunkter som motsäger varandra
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit

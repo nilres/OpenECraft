@@ -195,7 +195,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
   fields and files (`library/general/`). A project whose standards hold items is written in file format 9
-  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `NEWEST_FORMAT`): the builds of format 8 refuse it instead of drawing General's
+  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
   items in their place; every other project is written in format 8 as before. Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
@@ -486,6 +486,8 @@ Plan [3.25](../roadmap/plans/3-25-readable-files.md) builds this form.
 
 **Every object is keyed by a hidden ID.** No user-facing value is ever a key or a reference. In the files an ID is
 written `"client.counter"` (`"3.17"`: object 17 of client 3); in memory it is a 64-bit number ([ADR 0001](../adr/0001-object-ids.md)).
+The point placed for the number of a wire is not counted: its ID is that of the wire with the top bit of the counter
+set, so that two computers or branches that place it give it the same one, and the counter does not follow it.
 
 - Every object has a hidden ID: objects, geometry, connectivity, links, operations, snapshots, library items,
   documents and models. A record's file follows from its ID (its group's range, or the ID itself for a large record).
