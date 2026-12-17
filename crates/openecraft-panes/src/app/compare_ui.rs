@@ -132,12 +132,17 @@ impl CompareUi {
     /// The rows of the pane: the change records of one object together, each with the differences
     /// its tick takes over; then the differences no record names (the page order).
     pub fn rows(&self) -> Vec<Row<'_>> {
-        rows(&self.changes, &self.diffs)
+        rows(&self.changes, &self.diffs, self.source.as_ref().map(|s| &*s.1))
+    }
+
+    /// The differences the tick of `row` takes over.
+    pub fn items(&self, row: &Row) -> Vec<Item> {
+        row.items(&self.diffs, self.source.as_ref().map(|s| &*s.1))
     }
 }
 
 /// The rows of `changes` and `diffs`, as [`CompareUi::rows`].
-fn rows<'a>(changes: &'a [ObjectChange], diffs: &'a [Difference]) -> Vec<Row<'a>> {
+fn rows<'a>(changes: &'a [ObjectChange], diffs: &'a [Difference], source: Option<&Project>) -> Vec<Row<'a>> {
     {
         let mut rows: Vec<Row> = Vec::new();
         for c in changes {
@@ -146,7 +151,7 @@ fn rows<'a>(changes: &'a [ObjectChange], diffs: &'a [Difference]) -> Vec<Row<'a>
                 _ => rows.push(Row::Object(vec![c])),
             }
         }
-        let named: BTreeSet<Item> = changes.iter().flat_map(|c| items_of(c, diffs)).collect();
+        let named: BTreeSet<Item> = changes.iter().flat_map(|c| items_of(c, diffs, source)).collect();
         rows.extend(diffs.iter().filter(|d| !named.contains(&d.item)).map(Row::Difference));
         rows
     }
@@ -163,10 +168,10 @@ pub enum Row<'a> {
 
 impl Row<'_> {
     /// The differences the tick of the row takes over.
-    pub fn items(&self, diffs: &[Difference]) -> Vec<Item> {
+    pub fn items(&self, diffs: &[Difference], source: Option<&Project>) -> Vec<Item> {
         match self {
             Row::Object(records) => {
-                let mut items: Vec<Item> = records.iter().flat_map(|c| items_of(c, diffs)).collect();
+                let mut items: Vec<Item> = records.iter().flat_map(|c| items_of(c, diffs, source)).collect();
                 items.sort();
                 items.dedup();
                 items
@@ -180,25 +185,28 @@ fn same_object(a: &ObjectChange, b: &ObjectChange) -> bool {
     (a.kind, a.object, a.id, &a.name, a.page) == (b.kind, b.object, b.id, &b.name, b.page)
 }
 
-/// The comparison of the job: the differences, then the change records one kind of object after the
-/// other as partial results; it stops between them once cancelled.
+/// The comparison of the job: the change records one kind of object after the other as partial
+/// results, then the differences; it stops between them once cancelled.
 pub fn compare_job(ctx: &Ctx<Vec<ObjectChange>>, current: &Project, other: &Project) -> Vec<Difference> {
     let n = records::STEPS.len() as f32 + 1.0;
-    ctx.progress(0.0, tr("Differences"));
-    let diffs = compare::diff(current, other);
     for (i, label) in records::STEPS.iter().enumerate() {
         if ctx.cancelled() {
             return Vec::new();
         }
-        ctx.progress((i as f32 + 1.0) / n, tr(label));
+        ctx.progress(i as f32 / n, tr(label));
         ctx.partial(records::step(other, current, i));
     }
-    diffs
+    if ctx.cancelled() {
+        return Vec::new();
+    }
+    ctx.progress((n - 1.0) / n, tr("Differences"));
+    compare::diff(current, other)
 }
 
-/// The differences taking `c` over changes: those of its page for an object on a page, those of the
-/// object otherwise, and of a renamed one those of its old name too; only those of `diffs`.
-pub fn items_of(c: &ObjectChange, diffs: &[Difference]) -> Vec<Item> {
+/// The differences taking `c` over changes: those of its page for an object on a page (of a moved one
+/// also its page in the `source`, so that taking it over moves it back), those of the object
+/// otherwise, and of a renamed one those of its old name too; only those of `diffs`.
+pub fn items_of(c: &ObjectChange, diffs: &[Difference], source: Option<&Project>) -> Vec<Item> {
     let renamed = (c.property == "Device tag").then(|| c.old.clone());
     let by_name = |item: fn(String) -> Item| std::iter::once(c.name.clone()).chain(renamed.clone()).map(item).collect::<Vec<_>>();
     let mut items = match (c.object, c.page, c.id) {
@@ -217,6 +225,9 @@ pub fn items_of(c: &ObjectChange, diffs: &[Difference]) -> Vec<Item> {
         ("Settings", ..) => diffs.iter().filter(|d| matches!(d.item, Item::Section(_)) && d.name == c.name).map(|d| d.item.clone()).collect(),
         _ => Vec::new(),
     };
+    if let (Kind::Moved, Some(id), Some(source)) = (c.kind, c.id, source) {
+        items.extend(source.pages.iter().filter(|p| openecraft_core::options::item_ids(p).contains(&id)).map(|p| Item::Page(p.id)));
+    }
     items.retain(|i| diffs.iter().any(|d| d.item == *i));
     items
 }
@@ -369,14 +380,14 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
             });
         }
         let current = st.diff_rev == session.history.rev && st.progress().is_none();
-        let rows = rows(&st.changes, &st.diffs);
+        let rows = rows(&st.changes, &st.diffs, st.source.as_ref().map(|s| &*s.1));
         if rows.is_empty() {
             if current {
                 ui.label(tr_fmt!("No differences to {}.", name));
             }
             return;
         }
-        let row_items: Vec<Vec<Item>> = rows.iter().map(|r| r.items(&st.diffs)).collect();
+        let row_items: Vec<Vec<Item>> = rows.iter().map(|r| r.items(&st.diffs, st.source.as_ref().map(|s| &*s.1))).collect();
         let mut tick: Option<(Vec<Item>, bool)> = None;
         openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {

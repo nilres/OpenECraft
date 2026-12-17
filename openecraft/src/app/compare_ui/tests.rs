@@ -193,7 +193,7 @@ fn a_renamed_device_is_one_changed_row_whose_tick_takes_both_names() {
     let Row::Object(records) = renamed[0] else { unreachable!() };
     assert!(records.iter().all(|c| c.kind == Kind::Changed));
     assert!(records.iter().any(|c| c.property == "Device tag" && c.old == tag && c.new == "-Q99"), "{records:?}");
-    let items = renamed[0].items(&st.diffs);
+    let items = st.items(renamed[0]);
     assert!(items.contains(&Item::Device(tag.clone())) && items.contains(&Item::Device("-Q99".into())), "{items:?}");
 }
 
@@ -230,4 +230,31 @@ fn the_comparison_runs_as_a_job_that_can_be_stopped() {
     frame(&mut session, &mut st);
     assert_eq!((st.stopped(), st.diff_rev), (None, session.history.rev));
     assert!(!st.diffs.is_empty() && st.changes.iter().any(|c| c.object == "Page" && c.kind == Kind::Added));
+}
+
+#[test]
+fn taking_a_moved_symbol_over_moves_it_back() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let other = project(&session);
+    let (from, to) = (1, 2);
+    let at = other.pages[from].symbols.iter().position(|s| !s.is_placement()).unwrap();
+    let symbol = other.pages[from].symbols[at].id;
+    openecraft_panes::app::edit_copy(&mut session, "move_symbol", |prj| {
+        let sym = prj.pages[from].symbols.remove(at);
+        prj.pages[to].symbols.push(sym);
+        Ok(())
+    })
+    .unwrap();
+    let mut st = CompareUi::default();
+    st.set_source("other".into(), other.clone());
+    frame(&mut session, &mut st);
+    let rows = st.rows();
+    let moved = rows.iter().find(|r| matches!(r, Row::Object(c) if c[0].kind == Kind::Moved && c[0].id == Some(symbol))).expect("a moved row");
+    let items = st.items(moved);
+    assert!(items.contains(&Item::Page(other.pages[from].id)) && items.contains(&Item::Page(other.pages[to].id)), "{items:?}");
+    let rev = st.diff_rev;
+    compare_step(&mut session, &mut st, Step::TakeOver(rev, items)).unwrap();
+    // The symbol is back on its page (taken over with a new id, as its page comes before the one it left).
+    let count = |prj: &Project, i: usize| prj.pages[i].symbols.len();
+    assert_eq!((count(&session.prj, from), count(&session.prj, to)), (count(&other, from), count(&other, to)));
 }
