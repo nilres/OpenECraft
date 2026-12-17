@@ -57,6 +57,7 @@
 1 symbol of the plugins added to the project library	1 simbolo dei plugin aggiunto alla libreria del progetto
 1 window	1 finestra
 1. File › New creates a project (or open the demo from the welcome page).	1. File › Nuovo crea un progetto (oppure apri la demo dalla pagina iniziale).
+2D and 3D environment	Ambiente 2D e 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro 3D {} inserita
 3D macro {} saved	Macro 3D {} salvata
@@ -1409,6 +1410,7 @@ Keep the luminaires on the ceiling	Mantieni gli apparecchi di illuminazione a so
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Kept changes	Modifiche conservate
+Kept in the settings file of the user and used by every project.	Salvato nel file delle impostazioni dell'utente e usato da ogni progetto.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Salvate nel file delle impostazioni dell'utente. Un progetto può impostare un proprio numero di passi di annullamento; il nome e i progetti recenti sono impostazioni di questo computer.
 Key tips of the ribbon	Tasti di accesso della barra multifunzione
 Key: {}	Chiave: {}
@@ -2912,6 +2914,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
 The band of 500 mm around the task area, as far as it lies in the room	La fascia di 500 mm attorno all'area del compito visivo, per quanto si trovi nel locale
 The baselines changed meanwhile	Le baseline sono cambiate nel frattempo
+The browser keeps no settings file: the environment keeps the program default.	Il browser non ha un file delle impostazioni: l'ambiente mantiene il valore predefinito del programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
 The browser's file system cannot be used	Il file system del browser non può essere utilizzato
 The change request is gone	La richiesta di modifica non esiste più
