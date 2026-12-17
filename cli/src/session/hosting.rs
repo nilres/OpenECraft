@@ -53,6 +53,11 @@ pub(crate) struct Hosting {
     retry: Option<(Instant, u32)>,
     /// A step the journal refused: the files take it at the next chance.
     urgent: bool,
+    /// The fold would raise the folder to the newest file format without consent
+    /// ([`Session::not_written`]): not tried until another step, a save or a request.
+    held: bool,
+    /// The original is beside the folder already: the fold that raises it failed after the copy.
+    kept: bool,
 }
 
 impl Session {
@@ -74,7 +79,10 @@ impl Session {
                 // The files lack what was replayed or registered on reading: the first fold writes it.
                 let unfolded = self.project != self.saved;
                 let now = Instant::now();
-                self.hosting = Some(Hosting { journal, host, dir, journaled, unfolded_since: unfolded.then_some(now), last_edit: now, retry: None, urgent: false });
+                self.hosting = Some(Hosting { journal, host, dir, journaled, unfolded_since: unfolded.then_some(now), last_edit: now, retry: None, urgent: false, held: false, kept: false });
+                if unfolded {
+                    self.hold_fold();
+                }
             }
             Ok(None) => {
                 drop(journal);
@@ -144,13 +152,22 @@ impl Session {
         if let Some((at, _)) = &mut hosting.retry {
             *at = now;
         }
+        self.hold_fold();
     }
 
-    /// How long until the next fold is due; none when the files lack nothing. At once
-    /// while the journal cannot write its lines or refused one.
+    /// Whether the next fold waits for the consent to the newest file format.
+    fn hold_fold(&mut self) {
+        let held = self.not_written().is_some();
+        if let Some(h) = &mut self.hosting {
+            h.held = held;
+        }
+    }
+
+    /// How long until the next fold is due; none when the files lack nothing or the fold
+    /// waits for consent. At once while the journal cannot write its lines or refused one.
     pub fn fold_due_in(&self) -> Option<Duration> {
         let h = self.hosting.as_ref()?;
-        let since = h.unfolded_since?;
+        let since = h.unfolded_since.filter(|_| !h.held)?;
         let now = Instant::now();
         if let Some((at, _)) = h.retry {
             return Some(at.saturating_duration_since(now));
@@ -206,6 +223,7 @@ impl Session {
                 h.unfolded_since = None;
                 h.retry = None;
                 h.urgent = false;
+                (h.held, h.kept) = (false, false);
                 journal::drop_folded(&Native, &dir, client, &session, seq);
                 if let Some((segments, _)) = self.replayed.take() {
                     replay::drop_replayed(&Native, &dir, &segments, seq);
@@ -222,6 +240,7 @@ impl Session {
                 let failed = h.retry.map_or(0, |(_, n)| n);
                 let wait = RETRY.saturating_mul(1 << failed.min(5)).min(RETRY_MAX);
                 h.retry = Some((Instant::now() + wait, failed + 1));
+                self.hold_fold();
                 Err(e)
             }
         }
@@ -252,9 +271,17 @@ impl Session {
     }
 
     /// Writes what the project has and the files lack, with `seq` as the last folded number;
-    /// the number of files another program changed, which were kept as they are.
+    /// the number of files another program changed, which were kept as they are. A folder the
+    /// project raises to the newest file format is written with consent only, its original kept
+    /// beside it once, however often the write after it fails.
     fn write_folded(&mut self, seq: u64) -> Result<usize, String> {
         let path = self.path.clone().ok_or_else(super::no_project)?;
+        if self.hosting.as_ref().is_some_and(|h| !h.kept) && self.raised_from(&path).is_some() {
+            self.keep_original(&path)?;
+            if let Some(h) = &mut self.hosting {
+                h.kept = true;
+            }
+        }
         let (Some(prj), Some(saved)) = (&self.project, &self.saved) else { return Err(super::no_project()) };
         // The record of the counter before the files that hold the new ids.
         self.keep_counter_of(prj)?;
@@ -398,10 +425,11 @@ impl Session {
     }
 
     /// Whether steps are not safe yet while hosting: not journaled, a line the journal refused
-    /// or holds without its values (until a fold), or the journal cannot write them.
+    /// or holds without its values (until a fold), or the journal cannot write them; or they
+    /// wait for the consent to the newest file format.
     pub(super) fn hosting_unsafe(&self) -> Option<bool> {
         let h = self.hosting.as_ref()?;
-        Some(h.urgent || h.journal.is_read_only() || h.journaled < self.last_step())
+        Some(h.urgent || h.held || h.journal.is_read_only() || h.journaled < self.last_step())
     }
 
     /// Sets the fold times (the tests).

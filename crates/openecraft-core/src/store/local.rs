@@ -32,7 +32,7 @@
 use super::lease::{self, Held, LeaseError, SessionFile, Times};
 use super::share::{self, wire};
 use super::{journal, replay};
-use crate::engine::{Op, Txn};
+use crate::engine::{Object, Op, Txn, TypedOp};
 use crate::fsys::{FileSystem, Fs};
 use crate::uuid;
 use share::Admit;
@@ -817,8 +817,14 @@ impl Client {
         }
     }
 
-    /// Sends `txn` to the host, which applies and journals it; its number there.
+    /// Sends `txn` to the host, which applies and journals it; its number there. The drawings of
+    /// deleted pages are loaded first: the host removes their files, and an undo here needs them.
     pub fn apply(&self, txn: &Txn) -> Result<u64, Failed> {
+        for op in &txn.ops {
+            if let Op::Typed(TypedOp::Delete { object: Object::Page(page), .. }) = op {
+                page.graphics();
+            }
+        }
         match self.ask(Request::Apply(txn.clone()))? {
             Answer::Applied { seq } => Ok(seq),
             other => Err(self.failed(other)),

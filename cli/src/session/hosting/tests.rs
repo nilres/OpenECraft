@@ -570,3 +570,34 @@ fn a_run_over_projects_refuses_the_folder_the_mcp_server_hosts_and_runs_on_other
     assert!(s.hosts_path(&file), "the server still hosts its folder");
     assert_eq!(s.project().unwrap().info.name, "Hosted");
 }
+
+#[test]
+fn a_hosted_folder_is_raised_to_the_newest_format_only_with_upgrade() {
+    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    let dir = temp_dir("hosting-raise");
+    let file = dir.join("plant").join("plant.oecproj");
+    ProjectFolderStore::create(&file, &Project::default()).unwrap();
+    let format = || layout::format_on_disk(&Native, &file);
+    let copies = || std::fs::read_dir(&dir).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().ends_with(".bak")).count();
+    let mut s = mcp_on(&file);
+    s.set_fold_times(Duration::ZERO, Duration::ZERO);
+    // A main function keeps the other one auxiliary.
+    s.edit("raise", |p| p.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }))).unwrap();
+    s.commit();
+    assert!(s.is_host() && s.unsaved());
+    assert!(s.unwritten().is_some_and(|note| note.contains("pass upgrade")), "the answer of the tool says so");
+    assert!(s.take_warnings().is_empty() && s.between_calls().is_empty() && s.fold_due_in().is_none(), "not tried again and again");
+    assert!(s.save(None).unwrap_err().contains("pass upgrade"));
+    assert_eq!((format(), copies()), (Some(FORMAT), 0));
+    // Agreed, but the write fails: tried again, the original kept once.
+    s.agree_upgrade();
+    let manifest = std::fs::read(&file).unwrap();
+    std::fs::remove_file(&file).unwrap();
+    assert!(s.fold_now().is_err() && s.fold_due_in().is_some());
+    assert!(s.fold_now().is_err());
+    assert_eq!((format(), copies()), (Some(FORMAT), 1));
+    std::fs::write(&file, &manifest).unwrap();
+    s.save(None).unwrap();
+    assert!(!s.unsaved() && s.unwritten().is_none());
+    assert_eq!((format(), copies()), (Some(NEWEST_FORMAT), 1));
+}
