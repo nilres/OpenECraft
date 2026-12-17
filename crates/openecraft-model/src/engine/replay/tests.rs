@@ -19,6 +19,14 @@ fn text(id: u64, text: &str, size: f32) -> TextItem {
     TextItem { id, text: text.into(), size, ..Default::default() }
 }
 
+/// The page `id` with the symbols `symbols`.
+fn page(id: u64, symbols: Vec<SymbolInst>) -> Page {
+    let mut page = Page::default();
+    page.id = id;
+    page.symbols = symbols;
+    page
+}
+
 fn project() -> Project {
     let mut page = Page::default();
     page.id = PAGE;
@@ -165,7 +173,7 @@ fn an_object_placed_elsewhere_meanwhile_is_a_conflict_with_the_op_that_takes_it_
     assert_eq!(p.pages[0].symbols.iter().map(|s| s.id).collect::<Vec<_>>(), [13, 11, 12]);
     // The line moves 11 to another page; the project moved it to a third one meanwhile.
     let mut p = project();
-    p.pages.extend([Page { id: 200, ..Default::default() }, Page { id: 300, ..Default::default() }]);
+    p.pages.extend([page(200, Vec::new()), page(300, Vec::new())]);
     let s = p.pages[0].symbols.remove(0);
     p.pages[2].symbols.push(s);
     let moved = TypedOp::Move { object: 11, from: Place { parent: PAGE, index: 0 }, to: Place { parent: 200, index: 0 } };
@@ -210,7 +218,7 @@ fn merge_takes_the_change_of_each_side() {
 fn a_move_or_reorder_to_a_place_that_is_not_there_is_a_conflict_without_an_op() {
     // The line moves 11 to the fourth place of page 200, which holds one symbol; 11 is on page 300 meanwhile.
     let mut p = project();
-    p.pages.extend([Page { id: 200, symbols: vec![symbol(21, 0.0)], ..Default::default() }, Page { id: 300, ..Default::default() }]);
+    p.pages.extend([page(200, vec![symbol(21, 0.0)]), page(300, Vec::new())]);
     let s = p.pages[0].symbols.remove(0);
     p.pages[2].symbols.push(s);
     let moved = TypedOp::Move { object: 11, from: Place { parent: PAGE, index: 0 }, to: Place { parent: 200, index: 3 } };

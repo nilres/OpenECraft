@@ -74,7 +74,7 @@ macro_rules! page_objects {
         pub fn list_len(p: &Project, parent: u64, o: &Object) -> Option<usize> {
             match o {
                 Object::Page(_) => (parent == PROJECT).then_some(p.pages.len()),
-                $(Object::$V(_) => p.pages.iter().find(|x| x.id == parent).map(|pg| pg.$f.len()),)*
+                $(Object::$V(_) => p.pages.iter().find(|x| x.id == parent).map(|pg| pg.$($get)+.len()),)*
             }
         }
 
