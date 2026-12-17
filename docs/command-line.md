@@ -157,11 +157,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   of STEP files without a length unit and of STL and OBJ files;
   `project.import_bodies` (`all`, `largest`) keeps every body of a model or only its
   largest one (the parts that do not touch it are left out); `project.import_up_axis`
-  (`z`, `y`, `x`) names the axis the file points up and turns the model to stand on Z.
+  (`y`, `z`, `x`) names the axis the file points up and turns the model so that its
+  height lies along Y, as the 3D views have it; `y`, the default, keeps it as it is.
   They apply to the 3D models of parts and the STEP models of enclosure packages (ZIP)
   read afterwards; the 3D macros of EDZ archives keep their own geometry. They are
   settings of this computer: `set_setting_level --level user --key import_up_axis
-  --value y` keeps one, and *Settings › Import of 3D data* of the editor writes the same
+  --value z` keeps one, and *Settings › Import of 3D data* of the editor writes the same
   file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
