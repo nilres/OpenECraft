@@ -1,5 +1,6 @@
 # English<TAB>Svenska – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(valfri)
+(missing main function)	(huvudfunktion saknas)
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
 10 · Pump room	10 · Pumprum
@@ -294,6 +295,7 @@ Circuit breaker 3-pole QF (GB)	Effektbrytare 3-polig QF (GB)
 Circuit breaker 3-pole QF (GOST)	Effektbrytare 3-polig QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Effektbrytare 3-polig, termisk-magnetisk
 Circuit breaker 4-pole	Effektbrytare 4-polig
+Circuit breaker 4-pole, thermal-magnetic	Effektbrytare 4-polig, termisk-magnetisk
 Circuit breakers, fuses, disconnectors and overload relays	Dvärgbrytare, säkringar, frånskiljare och överlastreläer
 Circuit diagrams	Kretsscheman
 Circuits, protective devices, switches and terminals labelled	Kretsar, skyddsanordningar, brytare och plintar märkta
@@ -315,6 +317,7 @@ Coils and contacts	Spolar och kontakter
 Coils, valves, lamps, heaters and motors	Spolar, ventiler, lampor, värmare och motorer
 Collision	Kollision
 Column Segment is missing	Kolumnen Segment saknas
+Column of the main function	Kolumn för huvudfunktionen
 Column {} cannot be changed	Kolumnen {} kan inte ändras
 Commercial kitchen	Storkök
 Commissioning date	Driftsättningsdatum
@@ -522,6 +525,8 @@ Disconnector 3-pole DS (JIS)	Frånskiljare 3-polig DS (JIS)
 Disconnector 3-pole QS (GB)	Frånskiljare 3-polig QS (GB)
 Disconnector 3-pole QS (GOST)	Frånskiljare 3-polig QS (GOST)
 Disconnector 3-pole, lockable	Frånskiljare 3-polig, låsbar
+Disconnector 4-pole	Frånskiljare 4-polig
+Disconnector 4-pole, lockable	Frånskiljare 4-polig, låsbar
 Displacement	Deplacement
 Distribution board	Fördelningscentral
 Distribution board (IEC 61439)	Fördelningscentral (IEC 61439)
@@ -630,6 +635,7 @@ Engineered	Projekterad
 Engineering unit	Teknisk enhet
 Entire project	Hela projektet
 Entire project without reports	Hela projektet utan rapporter
+Entries in the list of recent projects	Poster i listan över senaste projekt
 Environment	Miljö
 Equipment accessible for operation, inspection and maintenance	Materiel åtkomlig för manövrering, kontroll och underhåll
 Equipment and protective measures suit the external influences	Materiel och skyddsåtgärder passar de yttre förhållandena
@@ -686,6 +692,7 @@ Filter fan with outlet filter	Filterfläkt med utloppsfilter
 Filter rating	Filterfinhet
 Fire barriers and protection against thermal effects	Brandavskiljningar och skydd mot termisk påverkan
 Firmware version	Firmwareversion
+First column of the page (continues over the project or the structure)	Sidans första kolumn (fortsätter över projektet eller strukturen)
 First end only	Endast första änden
 First floor	Våning 1
 Fitting	Koppling
@@ -740,6 +747,7 @@ Fullest stretch (mm)	Fullaste sträcka (mm)
 Function and location	Funktion och placering
 Function category	Funktionskategori
 Function of the page	Sidans funktion
+Function text shown	Visad funktionstext
 Function, installation site and location	Funktion, uppställningsplats och placering
 Functional assignment	Funktionell tillordning
 Functional assignment (==)	Funktionell tillordning (==)
@@ -865,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Slang {}: olika nominella sto
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: längden {} m är kortare än dess 3D-dragning på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: tryckledning {} ansluten till retur / avluft {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: dimensionerad för {} bar, drifttryck {} bar
+Hoses	Slangar
 Hour	Timme
 Hour meter	Drifttidsmätare
 House connection box	Anslutningsskåp
@@ -960,6 +969,7 @@ Inverter DC/AC	Växelriktare DC/AC
 Inverter, DC/DC converter, charge controller	Växelriktare, DC/DC-omvandlare, laddregulator
 Is UTF-16: save the file as UTF-8	Är UTF-16: spara filen som UTF-8
 Isolating and switching devices in the right places	Frånskiljande och manöverdon på rätt platser
+It holds data of a newer version of OpenECraft: open the project again	Den innehåller data från en nyare version av OpenECraft: öppna projektet igen
 Item	Objekt
 Item ID	Artikel-ID
 Items	Objekt
@@ -994,6 +1004,7 @@ LED	LED
 Labeling scheme (default: the scheme selected in the project)	Märkningsschema (standard: det schema som valts i projektet)
 Lamp voltage	Lampspänning
 Languages and dictionary	Språk och ordlista
+Last column of the page	Sidans sista kolumn
 Last edited by	Senast redigerad av
 Last inspection	Senaste besiktning
 Last revision	Senaste revision
@@ -1028,6 +1039,7 @@ Limit switch NO (NFPA)	Gränslägesbrytare slutande (NFPA)
 Line reactor	Nätreaktor
 Linear motor 3-phase	Linjärmotor 3-fas
 Lines of the type {} are drawn dashed.	Linjer av typen {} ritas streckade.
+List of values	Lista med värden
 Literal braces	Klammerparenteser (bokstavliga)
 Litre per minute	Liter per minut
 Litre per second	Liter per sekund
@@ -1074,6 +1086,7 @@ Main switch	Huvudbrytare
 Main switch 1-pole	Huvudbrytare 1-polig
 Main switch 2-pole	Huvudbrytare 2-polig
 Main switch 3-pole	Huvudbrytare 3-polig
+Main switch 4-pole	Huvudbrytare 4-polig
 Main switchboard	Huvudställverk
 Mains	Nät
 Mains and delta contactor	Nät- och triangelkontaktor
@@ -1097,6 +1110,7 @@ Marking (Excel)	Märkning (Excel)
 Mass	Massa
 Mating faces	Anslutningssidor
 Max. pressure (bar)	Max. tryck (bar)
+Maximum	Maximum
 Maximum ambient temperature	Högsta omgivningstemperatur
 Maximum conductor cross-section	Största ledararea
 Maximum installation altitude	Högsta installationshöjd
@@ -1134,6 +1148,7 @@ Millibar	Millibar
 Millimetre	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Lägsta omgivningstemperatur
 Minimum bending radius	Minsta böjradie
 Minimum clearance	Minsta avstånd
@@ -1222,6 +1237,7 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Name written as creator and editor	Namn som skrivs som skapare och redigerare
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
 Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
@@ -1229,6 +1245,7 @@ Names section {}, which the files do not have	Nämner avsnittet {}, som filerna 
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
 Names {}, which the files do not have	Nämner {}, som filerna inte har
 Net {}	Nät {}
+Nets	Nät
 Network (m)	Nät (m)
 Neutral (N)	Neutralledare (N)
 Neutral and protective conductors identified	Neutral- och skyddsledare märkta
@@ -1265,6 +1282,7 @@ No subproject {}	Inget delprojekt {}
 No such page or level	Ingen sådan sida eller våning
 No such reference drawing on the page	Ingen sådan referensritning på sidan
 No surge protective device at the supply (IEC 60364-4-44)	Inget överspänningsskydd vid matningen (IEC 60364-4-44)
+No symbol {} in the project	Ingen symbol {} i projektet
 No template of the user is named {}	Ingen av användarens mallar heter {}
 No terminal {}	Ingen plint {}
 No window {}	Inget fönster {}
@@ -1303,7 +1321,9 @@ Not reached	Ej uppnådd
 Nothing required	Inget krävs
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
+Number of auxiliary functions	Antal hjälpfunktioner
 Number of changeover contacts	Antal växlande kontakter
+Number of columns of the plot frame	Antal kolumner i ritningsramen
 Number of cores	Antal ledare
 Number of devices	Antal apparater
 Number of functions	Antal funktioner
@@ -1312,9 +1332,11 @@ Number of pages	Antal sidor
 Number of parts	Antal artiklar
 Number of phases	Antal faser
 Number of poles	Poltal
+Number of rows of the plot frame	Antal rader i ritningsramen
 Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
+Number of undo steps	Antal ångra-steg
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
@@ -1366,6 +1388,8 @@ Outputs to	Utgångar till
 Outside	Utanför
 Outside of wall {}	Utsidan av vägg {}
 Outside wall	Yttervägg
+Over the project	Över projektet
+Over the structure: {}	Över strukturen: {}
 Overcast sky	Mulen himmel
 Overload aux contact NC	Överlast hjälpkontakt brytande
 Overload auxiliary contact	Hjälpkontakt överlastskydd
@@ -1434,6 +1458,7 @@ Page numbers used more than once	Sidnummer som används mer än en gång
 Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
 Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
+Page types	Sidtyper
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
 Page {} is locked	Sida {} är låst
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
@@ -1458,6 +1483,8 @@ Panel layout in 3D (glTF)	Skåplayout i 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Skåplayout i 3D för FreeCAD (makro)
 Panel layout settings	Inställningar för skåplayout
 Panel legend	Teckenförklaring för skåp
+Paper format of the plot frame	Ritningsramens pappersformat
+Paper format, orientation and size of the plot frame	Ritningsramens pappersformat, orientering och storlek
 Paper size	Pappersformat
 Parallel to the roof on roof hooks	Parallellt med taket på takkrokar
 Parking garage	Parkeringsgarage
@@ -1508,6 +1535,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastkapsling
 Plate {}	Plåt {}
+Plot frame of the page	Sidans ritningsram
 Plot frame {} comes from standard {}, further down the list than {}	Ritningsramen {} kommer från standarden {}, längre ner i listan än {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Kontaktdon med sina artiklar: en givare på M12 och en ventil på M8, en fläkt och dess termostat på GX16- och GX12-kontakter, en summer på en D-sub 9 och en manöverpanel på en flatkabel mellan två IDC-hylsor; kontaktfönstret visar stiftbeläggningen för varje kontakt på dess anslutningssidor med ledarnas färger.
 Plug data of {} without pins	Kontaktdonsdata för {} utan stift
@@ -1689,7 +1717,6 @@ Redundancy	Redundans
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referensritning (namn eller id): sidan som har den i sina koordinater, för att den andra disciplinen ska ta in den som extern referens
 Reference to another page	Hänvisning till en annan sida
 Reflected light in the average	Reflekterat ljus i medelvärdet
-Region	Område
 Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} och strukturrutan {} på sidan {} överlappar utan att den ena ligger i den andra
 Region {} on page {} encloses no area	Området {} på sidan {} omsluter ingen yta
 Region {} on page {} has a corner more than {} mm from the origin	Området {} på sidan {} har ett hörn mer än {} mm från origo
@@ -1724,6 +1751,10 @@ Report form	Rapportformulär
 Report kind	Rapporttyp
 Report pages	Rapportsidor
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} är inte tillgänglig: insticksprogrammet som tillhandahåller den är inte inläst
+Residual current circuit breaker 1-pole + N (RCBO)	Personskyddsautomat 1-polig + N (RCBO)
+Residual current circuit breaker 2-pole (RCBO)	Personskyddsautomat 2-polig (RCBO)
+Residual current circuit breaker 3-pole + N (RCBO)	Personskyddsautomat 3-polig + N (RCBO)
+Residual current circuit breaker 4-pole (RCBO)	Personskyddsautomat 4-polig (RCBO)
 Residual current device	Jordfelsbrytare
 Residual current device 1-pole	Jordfelsbrytare 1-polig
 Residual current device 2-pole	Jordfelsbrytare 2-polig
@@ -1865,6 +1896,8 @@ Service unit (filter, regulator, lubricator)	Luftberedningsenhet (filter, regula
 Setpoint	Börvärde
 Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
+Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
+Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -1959,6 +1992,7 @@ Star	Stjärna
 Star contactor	Stjärnkontaktor
 Star time	Tid i stjärnkoppling
 Start / stop circuit with a relay: coil and contacts form one device with cross references and contact image, terminal strip, wire numbers, terminal diagram and connection list.	Start-/stoppkrets med ett relä: spole och kontakter bildar en apparat med korsreferenser och kontaktbild, plint, ledningsnummer, plintschema och förbindningslista.
+Start again on every page	Börja om på varje sida
 Start date	Startdatum
 Starting current ratio	Startströmsförhållande
 Starting torque	Startmoment
@@ -2030,10 +2064,16 @@ Switch, 1-pole (installation)	Strömställare, 1-polig (installation)
 Switch-disconnector (single-line)	Lastfrånskiljare (enlinje)
 Switch-disconnector 1-pole	Lastfrånskiljare 1-polig
 Switch-disconnector 1-pole, automatic tripping	Lastfrånskiljare 1-polig, automatisk utlösning
+Switch-disconnector 1-pole, rotary operated	Lastfrånskiljare 1-polig, vridmanövrerad
 Switch-disconnector 2-pole	Lastfrånskiljare 2-polig
 Switch-disconnector 2-pole, automatic tripping	Lastfrånskiljare 2-polig, automatisk utlösning
+Switch-disconnector 2-pole, rotary operated	Lastfrånskiljare 2-polig, vridmanövrerad
 Switch-disconnector 3-pole	Lastfrånskiljare 3-polig
 Switch-disconnector 3-pole, automatic tripping	Lastfrånskiljare 3-polig, automatisk utlösning
+Switch-disconnector 3-pole, rotary operated	Lastfrånskiljare 3-polig, vridmanövrerad
+Switch-disconnector 4-pole	Lastfrånskiljare 4-polig
+Switch-disconnector 4-pole, automatic tripping	Lastfrånskiljare 4-polig, automatisk utlösning
+Switch-disconnector 4-pole, rotary operated	Lastfrånskiljare 4-polig, vridmanövrerad
 Switches / Sensors	Brytare / givare
 Switches, pushbuttons	Brytare, tryckknappar
 Switching frequency	Kopplingsfrekvens
@@ -2111,6 +2151,7 @@ The coordinates of the reference point {} are not valid	Referenspunktens {} koor
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
+The drawing of page {} cannot be read: {}	Ritningen på sidan {} kan inte läsas: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Ritningen på {} blad är större än sidans ritområde: alternativet för anpassning förminskar den
 The embedded copy of the reference drawing is damaged	Referensritningens inbäddade kopia är skadad
 The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
@@ -2140,6 +2181,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Biblioteket innehåller {} makron; ange ett
 The light transmittance of a glass is above 0 and at most 1	Ett glas ljustransmittans är över 0 och högst 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Belysningen på ett kontorsplan: ett kontorslandskap, en korridor och ett mötesrum med sina användningar, LED-paneler med egen ljusfördelning och downlights som de fält som Belysningsområdet ordnar för den belysningsstyrka varje användning kräver; luxkartan för nivån, rapporten över rummen med vad de kräver och når, armaturerna på installationsplanen.
+The lock {} was left by a program that stopped and was taken over	Låset {} lämnades av ett program som stoppades och har tagits över
 The loop does not end within a cycle	Slingan avslutas inte inom en cykel
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hänga 0 till {} mm under taket
 The macro box has no items left	Makrorutan har inga objekt kvar
@@ -2192,6 +2234,8 @@ The record of the key {} has the ID {}	Posten för nyckeln {} har ID {}
 The record {} belongs in {}	Posten {} hör hemma i {}
 The reference drawing has no scale	Referensritningen har ingen skala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reläkretsen från nivå 2 inbyggd i ett skåp med två monteringsnivåer: dvärgbrytare och plintrad på monteringsplåten, reläet på en plåt på distanser framför den med egen monteringsskena och kabelkanal, tryckknappar och lampor i dörren; ledarna mellan de två nivåerna dras i 3D runt plåten och ger sina längder, plåten har sin egen borrbild och dess distanser borras i monteringsplåten.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Rapportdefinitionen använder {}, som den här versionen av OpenECraft inte känner till: den kan kräva en nyare version
+The report step {} gave a row with {} values for {} columns	Rapportsteget {} gav en rad med {} värden för {} kolumner
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Den krävda belysningsstyrkan kan inte vara negativ, jämnheten ligger mellan 0 och 1
 The result of a format needs at least one part	Resultatet av ett format behöver minst en del
 The revision is already released	Revisionen är redan frisläppt
@@ -2264,7 +2308,6 @@ Tonne	Ton
 Total length (m)	Total längd (m)
 Total length (mm)	Total längd (mm)
 Total price	Totalpris
-Total weight	Total vikt
 Touch sensor, 2-wire	Beröringsgivare, 2-tråds
 Touch sensor, 3-wire	Beröringsgivare, 3-tråds
 Trade	Fackområde
@@ -2297,6 +2340,7 @@ Tripping characteristic	Utlösningskarakteristik
 Trunking	Kabelkanal
 Tube	Rör
 Tubes	Slangar
+Tubing	Rör
 Tubing / piping list	Rör- / slanglista
 Tubing {}	Rör {}
 Turned once (quarter landing)	Svängd en gång (kvartsvilplan)
@@ -2540,7 +2584,6 @@ pink	rosa
 pressure	tryck
 red	röd
 released	frisläppt
-removed	borttagen
 rerouted (frozen route no longer possible)	omdragen (fryst dragning inte längre möjlig)
 resolved	löst
 return	retur
@@ -2605,7 +2648,8 @@ yellow	gul
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
-{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} är en inställning för den här datorn: ange den under Inställningar › Vid start eller med set_setting_level
+{} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
@@ -2628,6 +2672,7 @@ yellow	gul
 {} is not a variable for whole numbers	{} är ingen variabel för heltal
 {} is not an approver of this project	{} är inte godkännare för det här projektet
 {} is not connected to the mains: place it without a protective device	{} ansluts inte till nätet: placera den utan skyddsdon
+{} is not in the library {} of {}	{} finns inte i biblioteket {} för {}
 {} is not on the same level as {}	{} är inte på samma nivå som {}
 {} is not placed in the plant layout	{} är inte placerad i anläggningslayouten
 {} is on page {}, which is released: renaming it would change the page	{} finns på sidan {}, som är frisläppt: att byta namn skulle ändra sidan
@@ -2661,12 +2706,14 @@ yellow	gul
 {} protective devices of the mains have no breaking capacity data	{} skyddsdon i nätet saknar data om brytförmåga
 {} regions were left out: a region cannot belong to a model option	{} områden utelämnades: ett område kan inte höra till ett modellalternativ
 {} report references converted to report names	{} rapportreferenser konverterade till rapportnamn
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionsrader för biblioteksobjekt kunde inte skrivas till projektmappens historik och har förkastats
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, dörrar och apparater från planritningar som inte fick plats i monteringsutrymmet
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} blad är planritningar med {} rum, {} dörrar och {} apparater
 {} single part assignments converted to part lists	{} enskilda artikeltilldelningar konverterade till artikellistor
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
+{} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}
 {} unused device data records removed	{} oanvända apparatdataposter borttagna

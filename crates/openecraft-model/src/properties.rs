@@ -11,7 +11,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::functions::{self, FunctionDef};
 use crate::model::*;
-use crate::symbols::Func;
+use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
 pub use crate::model::properties::{AcceptProperties, Binding, Bounds, DataType, FormatDef, Group, Library, ObjectClass, PropDef, PropId, Protection, Replacement, ReplacementTable, Values};
@@ -735,6 +735,8 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
     // A definition that can no longer take region values drops the flag instead of being refused,
     // so that a draft carrying it along (the editor shows no control for it) still saves.
     d.inherit_from_region &= inherits_from_regions(&d) && format_text.trim().is_empty();
+    // Only texts are translated; a definition changed to another type drops the flag.
+    d.translate &= matches!(d.ty, DataType::Text | DataType::MultiLine);
     // The default is stored like a value: a quantity in SI, so the text API never mixes units.
     // The stored default itself is not read again (a re-save would take SI as the display unit).
     let old = prj.property_db.properties.iter().find(|x| x.key == d.key);
@@ -1099,6 +1101,30 @@ impl DerivedKind {
             DerivedKind::Tubing => "tubing",
         }
     }
+
+    /// The properties of a row, in the order its values are given in; formats read them as `name` or `net.name`.
+    /// A check of a definition takes the names from here.
+    pub fn names(self) -> &'static [&'static str] {
+        match self {
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
+            DerivedKind::PlcChannel => &[
+                "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
+                "slot", "byte", "bit",
+            ],
+            DerivedKind::Hose => &["number", "from", "to", "medium", "size", "color", "length", "page"],
+            DerivedKind::Tubing => &["type", "size", "medium", "part", "pieces", "length", "bends", "fittings"],
+        }
+    }
+
+    /// The property of a row that the names of a path stand for.
+    pub fn property(self, names: &[String]) -> Option<&'static str> {
+        let name = match names {
+            [name] => name,
+            [kind, name] if kind == self.key() => name,
+            _ => return None,
+        };
+        self.names().iter().find(|n| *n == name).copied()
+    }
 }
 
 impl Object {
@@ -1128,7 +1154,7 @@ impl Object {
         match self {
             Object::Project => true,
             Object::Page(id) => prj.pages.iter().any(|p| p.id == *id),
-            Object::Device(tag) => !tag.is_empty() && (prj.devices.contains_key(tag) || prj.all_tags().iter().any(|t| t == tag)),
+            Object::Device(tag) => !tag.is_empty() && (prj.devices.contains_key(tag) || prj.pages.iter().flat_map(|pg| pg.symbols.iter()).any(|s| s.tag == *tag)),
             Object::Function(id) => find_symbol(prj, *id).is_some(),
             Object::Cable(tag) => prj.cable(tag).is_some(),
             Object::Part(number) => prj.parts.iter().any(|p| p.number == *number),
@@ -1177,6 +1203,9 @@ impl Object {
 }
 
 pub fn find_symbol(prj: &Project, id: u64) -> Option<(usize, &SymbolInst)> {
+    if let Some(place) = kept_symbols(prj, |k| k.by_id.get(&id).copied()) {
+        return place.map(|(pi, i)| (pi, &prj.pages[pi].symbols[i]));
+    }
     prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| s.id == id).map(|s| (pi, s)))
 }
 
@@ -1184,8 +1213,80 @@ fn find_symbol_mut(prj: &mut Project, id: u64) -> Option<&mut SymbolInst> {
     prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id)
 }
 
+/// The symbols of one project (page, position on it): of every device by tag, main functions first, and by id;
+/// the position of its parts by number.
+struct DeviceSymbols {
+    project: *const Project,
+    places: HashMap<String, Vec<(usize, usize)>>,
+    by_id: HashMap<u64, (usize, usize)>,
+    parts: HashMap<String, usize>,
+}
+
+thread_local! {
+    static DEVICE_SYMBOLS: std::cell::RefCell<Option<DeviceSymbols>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Keeps the symbols of the devices while it lives ([`keep_device_symbols`]); it borrows the project, which
+/// cannot change meanwhile.
+#[must_use]
+pub struct KeptDeviceSymbols<'a> {
+    before: Option<DeviceSymbols>,
+    _project: std::marker::PhantomData<&'a Project>,
+}
+
+impl Drop for KeptDeviceSymbols<'_> {
+    fn drop(&mut self) {
+        let before = self.before.take();
+        DEVICE_SYMBOLS.with(|k| *k.borrow_mut() = before);
+    }
+}
+
+/// What `read` gives of the symbols kept for this project ([`keep_device_symbols`]); none when they are not kept.
+fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Option<T> {
+    DEVICE_SYMBOLS.with(|k| {
+        let kept = k.borrow();
+        kept.as_ref().filter(|k| std::ptr::eq(k.project, prj)).map(read)
+    })
+}
+
+/// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
+/// the symbols of a device, a symbol by its id and a part by its number (on this thread) without going through all
+/// pages or parts for each.
+pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
+    let table = prj.symbol_table();
+    let mut places: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
+    let mut by_id: HashMap<u64, (usize, usize)> = HashMap::new();
+    for (pi, pg) in prj.pages.iter().enumerate() {
+        for (i, s) in pg.symbols.iter().enumerate() {
+            places.entry(s.tag.clone()).or_default().push((pi, i));
+            by_id.entry(s.id).or_insert((pi, i));
+        }
+    }
+    let mut parts: HashMap<String, usize> = HashMap::new();
+    for (i, p) in prj.parts.iter().enumerate() {
+        parts.entry(p.number.clone()).or_insert(i);
+    }
+    for v in places.values_mut() {
+        v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
+    }
+    let kept = DeviceSymbols { project: prj, places, by_id, parts };
+    KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
+}
+
+/// The symbols of a device in the order of the project.
+pub(crate) fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolInst> {
+    if let Some(mut places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
+        places.sort_unstable();
+        return places.into_iter().map(|(pi, i)| &prj.pages[pi].symbols[i]).collect();
+    }
+    prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| s.tag == tag).collect()
+}
+
 /// The symbols of a device, main functions first.
-pub fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
+fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
+    if let Some(places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
+        return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
+    }
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag).map(move |s| (pi, s))).collect();
     v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| d.func), Some(Func::Main { .. })));
     v
@@ -1504,6 +1605,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
         crate::settings::check_project(&d.key, value)?;
     }
     let v = check(&d, value)?;
+    if d.setting {
+        crate::settings::check_range(&d.key, &v)?;
+    }
     if let Object::Function(id)=obj {
         if let Some((field,index))=crate::model::plc_hw::bindings::property(key) {
             crate::model::plc_hw::bindings::set(prj,*id,index,field,&v)?;
@@ -1579,6 +1683,9 @@ pub fn set_project_default(prj: &mut Project, key: &str, value: &str) -> Result<
         crate::settings::check_project(&d.key, value)?;
     }
     let v = d.check(value)?;
+    if d.setting {
+        crate::settings::check_range(&d.key, &v)?;
+    }
     if v.is_empty() {
         prj.property_db.project_defaults.remove(key);
     } else {
@@ -1763,16 +1870,28 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
     let _ = CROSS_REFERENCE_TEXT.set(f);
 }
 
+/// A part of the project by its number.
+fn project_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
+    match kept_symbols(prj, |k| k.parts.get(number).copied()) {
+        Some(i) => i.map(|i| &prj.parts[i]),
+        None => crate::parts::lookup(prj, None, number),
+    }
+}
+
 /// Part data: of a part, the selected part of a function, or all parts of a device.
 pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
+    // A part that is not in the project still has its number.
+    if let (Object::Part(number), "part.number") = (obj, key) {
+        return number.clone();
+    }
     if let Object::Function(id) = obj {
         let number = find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s));
         if key == "part.number" { return number.unwrap_or_default().to_string(); }
     }
     let parts: Vec<&Part> = match obj {
-        Object::Part(number) => crate::parts::lookup(prj, None, number).into_iter().collect(),
-        Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| crate::parts::lookup(prj, None, &r.number)).collect()).unwrap_or_default(),
-        Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| crate::parts::lookup(prj, None, number)).into_iter().collect(),
+        Object::Part(number) => project_part(prj, number).into_iter().collect(),
+        Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number)).collect()).unwrap_or_default(),
+        Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
         _ => Vec::new(),
     };
     let values: Vec<String> = parts.iter().map(|p| part_field(p, key)).collect();
@@ -1894,6 +2013,14 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 "device.part_type" => crate::structure::part_type(prj, tag).unwrap_or_default(),
                 "device.main_position" => syms.first().map(|(pi, s)| position(prj, *pi, s)).unwrap_or_default(),
                 "device.functions" => syms.len().to_string(),
+                "device.main_function" => {
+                    let listed = listed_functions(prj, &syms);
+                    let count = |rank: u8| listed.iter().filter(|f| f.0 == rank).count();
+                    listed.first().map(|(_, _, s)| main_function_text(prj, s, count(0), count(1))).unwrap_or_default()
+                }
+                "device.shown_function_text" => listed_functions(prj, &syms).first().map(|(_, pi, s)| crate::text::function_text(prj, *pi, s).replace('\n', " ")).unwrap_or_default(),
+                "device.main_reference" => listed_functions(prj, &syms).first().map(|(_, pi, s)| crate::frame::reference(prj, *pi, s.pos)).unwrap_or_default(),
+                "device.aux_functions" => listed_functions(prj, &syms).iter().filter(|f| f.0 == 2).count().to_string(),
                 "device.definition" => function_def(prj, obj).map(|f| f.title()).unwrap_or_default(),
                 "device.parts" => join(dev.map(|d| d.parts.iter().map(|r| r.number.as_str()).collect()).unwrap_or_default()),
                 "device.type_numbers" => join(parts.iter().map(|(p, _)| p.type_number.as_str()).collect()),
@@ -1949,6 +2076,83 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         }
         Object::Part(_) | Object::Derived(..) => None,
     }
+}
+
+/// What a placed symbol is to its device in the project index, the device list and the cross references.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DeviceRole {
+    Main,
+    Aux,
+    Plc,
+    /// A terminal, a plug pin or a device connection point: neither a main nor an auxiliary function.
+    Other,
+    Overview,
+    /// A device box that extends the device or shows its connection points.
+    Box,
+}
+
+/// The role of a symbol on a page of `kind`; none without a device tag, for a symbol that is no function of a
+/// device, and on a page that does not count: only schematic pages and the overview symbols of overview pages do.
+pub fn device_role(kind: PageKind, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
+    if s.tag.is_empty() || !matches!(kind, PageKind::Schematic | PageKind::Overview) || (kind == PageKind::Overview && def.func != Func::Overview) {
+        return None;
+    }
+    Some(match def.func {
+        Func::Main { .. } if s.box_role != DeviceBoxRole::Device => DeviceRole::Box,
+        Func::Main { .. } => DeviceRole::Main,
+        Func::Aux(_) | Func::Auxiliary => DeviceRole::Aux,
+        Func::Plc => DeviceRole::Plc,
+        Func::Terminal | Func::Plug(_) | Func::Connection => DeviceRole::Other,
+        Func::Overview => DeviceRole::Overview,
+        Func::Interruption | Func::Potential | Func::Junction | Func::Graphic => return None,
+    })
+}
+
+/// The order of the auxiliary functions and PLC points of a device: page, x, y.
+pub fn by_place(a: (usize, f32, f32), b: (usize, f32, f32)) -> std::cmp::Ordering {
+    a.0.cmp(&b.0).then(a.1.total_cmp(&b.1)).then(a.2.total_cmp(&b.2))
+}
+
+/// The main function of a device as the device list names it: the symbol name of its first listed function `s`,
+/// with their number for a device of `others` (terminals, PLC points, plug pins) without one of `mains`.
+pub fn main_function_text(prj: &Project, s: &SymbolInst, mains: usize, others: usize) -> String {
+    let name = prj.symbol(&s.sym).map(|d| tr(d.name)).unwrap_or("?");
+    match (mains, others) {
+        (0, 0) => tr("(missing main function)").to_string(),
+        (0, n) => format!("{name} ×{n}"),
+        _ => name.to_string(),
+    }
+}
+
+/// Where a row about a device leads (page index, symbol): the function the device list and `device.main_function`
+/// show, else its first symbol.
+pub fn device_place(prj: &Project, tag: &str) -> Option<(usize, u64)> {
+    let symbols = device_symbols(prj, tag);
+    let listed = listed_functions(prj, &symbols).first().map(|(_, page, s)| (*page, s.id));
+    listed.or_else(|| symbols.first().map(|(page, s)| (*page, s.id)))
+}
+
+/// The functions the device list counts among the `symbols` of a device, as the project index sorts them (rank,
+/// page, symbol): rank 0 main functions, 1 PLC points, terminals, plug pins and connection points, 2 auxiliary
+/// functions, 3 overview symbols; device boxes left out.
+fn listed_functions<'a>(prj: &Project, symbols: &[(usize, &'a SymbolInst)]) -> Vec<(u8, usize, &'a SymbolInst)> {
+    let mut v: Vec<(u8, usize, &'a SymbolInst)> = Vec::new();
+    for &(pi, s) in symbols {
+        let Some(def) = prj.symbol(&s.sym) else { continue };
+        let rank = match device_role(prj.pages[pi].kind, &def, s) {
+            Some(DeviceRole::Main) => 0,
+            Some(DeviceRole::Plc | DeviceRole::Other) => 1,
+            Some(DeviceRole::Aux) => 2,
+            Some(DeviceRole::Overview) => 3,
+            Some(DeviceRole::Box) | None => continue,
+        };
+        v.push((rank, pi, s));
+    }
+    v.sort_by(|a, b| {
+        let place = |f: &(u8, usize, &SymbolInst)| (f.1, f.2.pos.x, f.2.pos.y);
+        a.0.cmp(&b.0).then_with(|| if a.0 == 2 { by_place(place(a), place(b)) } else { std::cmp::Ordering::Equal })
+    });
+    v
 }
 
 fn position(prj: &Project, page_i: usize, s: &SymbolInst) -> String {
