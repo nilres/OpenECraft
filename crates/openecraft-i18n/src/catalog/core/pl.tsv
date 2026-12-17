@@ -2039,6 +2039,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Na wprost
 Strain relief	Odciążenie
 Stretched	Rozciągnięte
 Strip (mm)	Odizolowanie (mm)
+Strip element {}	Element listwy zaciskowej {}
+Strip elements	Elementy listwy zaciskowej
 Strip {} already has {} spare terminals	Listwa {} ma już {} zacisków rezerwowych
 Stripping from (mm)	Odizolowanie od (mm)
 Stripping to (mm)	Odizolowanie do (mm)
@@ -2135,6 +2137,7 @@ Terminal of the motor circuit	Zacisk obwodu silnika
 Terminal parts	Części końcówek
 Terminal strip data of {} without terminals	Dane listwy zaciskowej {} bez zacisków
 Terminal strip overview	Przegląd listew zaciskowych
+Terminal strip {}	Listwa zaciskowa {}
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Terminal {}	Zacisk {}
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
@@ -2411,7 +2414,6 @@ Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown macro	Nieznane makro
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown object: {}	Nieznany obiekt: {}
-Unknown report step: {}	Nieznany krok raportu: {}
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}
 Unknown symbol '{}'	Nieznany symbol '{}'

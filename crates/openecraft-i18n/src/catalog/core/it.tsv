@@ -2024,6 +2024,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Dritto da
 Strain relief	Fermacavo
 Stretched	Esteso
 Strip (mm)	Spelatura (mm)
+Strip element {}	Elemento della morsettiera {}
+Strip elements	Elementi della morsettiera
 Strip {} already has {} spare terminals	La morsettiera {} ha già {} morsetti di riserva
 Stripping from (mm)	Spelatura da (mm)
 Stripping to (mm)	Spelatura a (mm)
@@ -2120,6 +2122,7 @@ Terminal of the motor circuit	Morsetto del circuito motore
 Terminal parts	Articoli delle estremità
 Terminal strip data of {} without terminals	Dati della morsettiera di {} senza morsetti
 Terminal strip overview	Panoramica morsettiere
+Terminal strip {}	Morsettiera {}
 Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
 Terminal {}	Morsetto {}
 Terminal, square (CH)	Morsetto, quadrato (CH)
@@ -2393,7 +2396,6 @@ Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown macro	Macro sconosciuta
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown object: {}	Oggetto sconosciuto: {}
-Unknown report step: {}	Passo di report sconosciuto: {}
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'

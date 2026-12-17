@@ -2024,6 +2024,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Em linha 
 Strain relief	Alívio de tração
 Stretched	Esticado
 Strip (mm)	Decapagem (mm)
+Strip element {}	Elemento da régua de bornes {}
+Strip elements	Elementos da régua de bornes
 Strip {} already has {} spare terminals	A régua {} já tem {} bornes de reserva
 Stripping from (mm)	Decapagem de (mm)
 Stripping to (mm)	Decapagem para (mm)
@@ -2120,6 +2122,7 @@ Terminal of the motor circuit	Borne do circuito do motor
 Terminal parts	Peças das pontas
 Terminal strip data of {} without terminals	Dados de régua de bornes de {} sem bornes
 Terminal strip overview	Visão geral de réguas de bornes
+Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
 Terminal, square (CH)	Borne, quadrado (CH)
@@ -2393,7 +2396,6 @@ Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown macro	Macro desconhecida
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
-Unknown report step: {}	Etapa de relatório desconhecida: {}
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'

@@ -2024,6 +2024,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Suoraan {
 Strain relief	Vedonpoisto
 Stretched	Venytetty
 Strip (mm)	Kuorinta (mm)
+Strip element {}	Riviliitinriman osa {}
+Strip elements	Riviliitinriman osat
 Strip {} already has {} spare terminals	Riviliitinrimalla {} on jo {} varariviliitintä
 Stripping from (mm)	Kuorinta alkaen (mm)
 Stripping to (mm)	Kuorinta päättyen (mm)
@@ -2120,6 +2122,7 @@ Terminal of the motor circuit	Moottoripiirin riviliitin
 Terminal parts	Päätteiden nimikkeet
 Terminal strip data of {} without terminals	Riviliitinriman {} tiedot ilman riviliittimiä
 Terminal strip overview	Riviliitinrimojen yleiskatsaus
+Terminal strip {}	Riviliitinrima {}
 Terminal strips and PLC addresses	Riviliitinrimat ja PLC-osoitteet
 Terminal {}	Riviliitin {}
 Terminal, square (CH)	Riviliitin, neliö (CH)
@@ -2395,7 +2398,6 @@ Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
-Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown symbol '{}'	Tuntematon symboli '{}'

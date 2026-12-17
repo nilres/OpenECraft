@@ -2023,6 +2023,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Düz {} i
 Strain relief	Çekme kuvveti giderici
 Stretched	Uzatılmış
 Strip (mm)	Soyma (mm)
+Strip element {}	Klemens şeridi elemanı {}
+Strip elements	Klemens şeridi elemanları
 Strip {} already has {} spare terminals	{} klemens şeridinde zaten {} yedek klemens var
 Stripping from (mm)	Soyma başlangıç (mm)
 Stripping to (mm)	Soyma bitiş (mm)
@@ -2119,6 +2121,7 @@ Terminal of the motor circuit	Motor devresinin klemensi
 Terminal parts	Uç parçaları
 Terminal strip data of {} without terminals	Klemensi olmayan {} klemens şeridi verileri
 Terminal strip overview	Klemens şeridi genel bakışı
+Terminal strip {}	Klemens şeridi {}
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Terminal {}	Klemens {}
 Terminal, square (CH)	Klemens, kare (CH)
@@ -2392,7 +2395,6 @@ Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown macro	Bilinmeyen makro
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
-Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'

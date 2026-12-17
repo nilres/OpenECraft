@@ -151,6 +151,20 @@ Each PR moves its reports, proves them equal by decision 5, deletes their old fu
 `reads_everything.txt`, and adds no new text unless a definition's title changes. A report that turns out not to fit
 the formats moves to PR 8, and the PR says why.
 
+PR 6 moved the terminal strip overview and the terminal line-up (roots `terminal_strip` and `strip_element`). Eight
+of its reports move to PR 8 and keep their functions:
+
+- Slower than twice their functions as definitions (debug build, `bench_project(400)` and the examples): copper bars
+  (2.1×), panel legend (3.6×), hose configuration (about 5× on the examples with hoses). To measure again in a release
+  build before PR 8.
+- Not expressible by the evaluator: the table of contents (its level columns follow the structure settings, also when
+  they are empty), the cable totals and the installation circuits (a total row that says `Total` in a column without an
+  aggregate; lengths with `+ ?` or `~` for those without a known one), the harness data (a summary row per harness) and
+  the fluid device groups (a heading row per group before its members).
+
+All but the harness data and the installation circuits (they read the whole analysis: harness ends, 3D routing) now
+declare their reads.
+
 ## Order and parallelism
 
 - PR 1a first, then PR 1b. PR 2 and PR 3 can run in parallel after PR 1b.

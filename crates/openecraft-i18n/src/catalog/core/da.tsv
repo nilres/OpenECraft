@@ -2024,6 +2024,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Ligeud fr
 Strain relief	Trækaflastning
 Stretched	Strakt
 Strip (mm)	Afisolering (mm)
+Strip element {}	Klemrækkeelement {}
+Strip elements	Klemrækkeelementer
 Strip {} already has {} spare terminals	Klemrækken {} har allerede {} reserveklemmer
 Stripping from (mm)	Afisolering fra (mm)
 Stripping to (mm)	Afisolering til (mm)
@@ -2120,6 +2122,7 @@ Terminal of the motor circuit	Klemme i motorkredsen
 Terminal parts	Artikler til ender
 Terminal strip data of {} without terminals	Klemrækkedata for {} uden klemmer
 Terminal strip overview	Klemrækkeoversigt
+Terminal strip {}	Klemrække {}
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
 Terminal, square (CH)	Klemme, kvadratisk (CH)
@@ -2392,7 +2395,6 @@ Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
-Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown symbol '{}'	Ukendt symbol '{}'

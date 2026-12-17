@@ -2024,6 +2024,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Egyenesen
 Strain relief	Húzásmentesítő
 Stretched	Nyújtott
 Strip (mm)	Csupaszolás (mm)
+Strip element {}	{}. sorkapocsléc-elem
+Strip elements	Sorkapocsléc-elemek
 Strip {} already has {} spare terminals	A(z) {} sorkapocslécnek már {} tartalék sorkapcsa van
 Stripping from (mm)	Csupaszítás kezdete (mm)
 Stripping to (mm)	Csupaszítás vége (mm)
@@ -2120,6 +2122,7 @@ Terminal of the motor circuit	A motoráramkör sorkapcsa
 Terminal parts	Végződések cikkszámai
 Terminal strip data of {} without terminals	{} sorkapocsléc-adatai sorkapcsok nélkül
 Terminal strip overview	Sorkapocsléc-áttekintés
+Terminal strip {}	{}. sorkapocsléc
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Terminal {}	{}. sorkapocs
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
@@ -2393,7 +2396,6 @@ Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
-Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
