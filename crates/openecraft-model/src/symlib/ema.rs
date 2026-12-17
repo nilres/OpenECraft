@@ -413,7 +413,7 @@ impl Reader<'_> {
         match (corners, bytes) {
             (Some(corners), Some(bytes)) if bytes.len() <= MAX_IMAGE => {
                 let name = path.rsplit(['\\', '/']).next().unwrap_or(path);
-                let data = crate::document::Document::new(name, &bytes).data;
+                let data = openecraft_parts::base64::encode(&bytes).into();
                 self.result.symbol.prims.push(Prim::Image { name: name.into(), data, corners });
             }
             (Some(_), Some(_)) => {
