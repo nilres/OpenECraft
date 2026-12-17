@@ -242,6 +242,9 @@ pub struct Project {
     /// Layers of graphics, texts, dimensions and images (visibility, locking, print).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub layers: Vec<graphics::Layer>,
+    /// The line-type table: line types beside the built-in ones (`graphics::find_line_type`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub line_types: Vec<graphics::LineTypeDef>,
     /// Layers that new graphics, texts, dimensions and images land on.
     #[serde(skip_serializing_if = "graphics::DefaultLayers::is_default")]
     pub default_layers: graphics::DefaultLayers,
@@ -348,7 +351,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -390,6 +393,7 @@ impl Project {
             page_templates: page_templates.clone(),
             page_types: page_types.clone(),
             layers: layers.clone(),
+            line_types: line_types.clone(),
             default_layers: default_layers.clone(),
             plot_table: plot_table.clone(),
             workflow: workflow.clone(),
@@ -467,6 +471,7 @@ impl Default for Project {
             page_templates: Vec::new(),
             page_types: Vec::new(),
             layers: Vec::new(),
+            line_types: Vec::new(),
             default_layers: Default::default(),
             plot_table: None,
             workflow: Default::default(),
@@ -3248,6 +3253,14 @@ pub struct Shape {
     pub b: P,
     #[serde(skip_serializing_if = "stored_default")]
     pub dashed: bool,
+    /// An entry of the line-type table (`graphics::find_line_type`) that replaces `dashed`
+    /// and the line type of the layer; `dashed` then holds whether older versions draw
+    /// it dashed. Empty = `dashed`, otherwise the line type of the layer.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub line_type: String,
+    /// Length in mm of one pattern of the line type; 0 = the length of the line type.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub pattern_length: f32,
     /// Corner points of polylines and polygons.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub pts: Vec<P>,

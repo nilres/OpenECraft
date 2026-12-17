@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Kapacitív érzékelő, 2 vezetékes
 Capacitive sensor, 3-wire	Kapacitív érzékelő, 3 vezetékes
 Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
+Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
 Centimetre	Centiméter
@@ -468,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Nappali fény {} lx napsüt�
 Daylight {} lx, {} lx at the darkest point	Nappali fény {} lx, {} lx a legsötétebb ponton
 Daylight: no window to the sky	Nappali fény: nincs égre néző ablak
 Daylight: the room has no window to the sky, asked for {}	Nappali fény: a helyiségnek nincs égre néző ablaka, előírt: {}
+Default folder of libraries	A könyvtárak alapértelmezett mappája
+Default folder of projects	A projektek alapértelmezett mappája
+Default folder of templates	A sablonok alapértelmezett mappája
 Default {} ({})	Alapértelmezés {} ({})
 Definition	Definíció
 Definition points on no line	Vezetéken kívüli definíciós pontok
@@ -987,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
 Junction box	Kötődoboz
+Keep a backup of a project file when it is saved	Mentéskor a projektfájl biztonsági másolatának megtartása
 Keep free	Szabadon tartás
 Kelvin	Kelvin
 Key switch NC	Kulcsos kapcsoló, nyitóérintkező
@@ -1273,7 +1278,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Nincs ilyen bútor és látási feladat területe: {}
 No identifying letter for the device tag.	Nincs kódbetű a készülékazonosítóhoz.
 No known column in the header row	A fejlécsorban nincs ismert oszlop
-No layer {}	Nincs {} réteg
 No level {}	Nincs ilyen szint: {}
 No light	Nincs fény
 No luminaire of the room shines	A helyiség egyetlen lámpatestje sem világít

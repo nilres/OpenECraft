@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Sensor capacitivo, 2 fios
 Capacitive sensor, 3-wire	Sensor capacitivo, 3 fios
 Capacitor	Capacitor
 Capacitor, polarized	Capacitor, polarizado
+Category tree of the part browser	Árvore de categorias do navegador de peças
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
 Centimetre	Centímetro
@@ -468,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Luz do dia {} lx com sol, {}
 Daylight {} lx, {} lx at the darkest point	Luz do dia {} lx, {} lx no ponto mais escuro
 Daylight: no window to the sky	Luz do dia: nenhuma janela para o céu
 Daylight: the room has no window to the sky, asked for {}	Luz do dia: a sala não tem janela para o céu, exigido {}
+Default folder of libraries	Pasta padrão de bibliotecas
+Default folder of projects	Pasta padrão de projetos
+Default folder of templates	Pasta padrão de modelos
 Default {} ({})	Padrão {} ({})
 Definition	Definição
 Definition points on no line	Pontos de definição fora de uma linha
@@ -987,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Pontes
 Junction box	Caixa de derivação
+Keep a backup of a project file when it is saved	Manter um backup do arquivo de projeto ao salvá-lo
 Keep free	Manter livre
 Kelvin	Kelvin
 Key switch NC	Chave com fechadura NF
@@ -1273,7 +1278,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Nenhuma mobília e nenhuma área de tarefa {}
 No identifying letter for the device tag.	Nenhuma letra de identificação para o identificador de dispositivo.
 No known column in the header row	Nenhuma coluna conhecida na linha de cabeçalho
-No layer {}	Nenhuma camada {}
 No level {}	Nenhum nível {}
 No light	Sem luz
 No luminaire of the room shines	Nenhuma luminária da sala brilha

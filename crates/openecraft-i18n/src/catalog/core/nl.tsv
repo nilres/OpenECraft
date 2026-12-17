@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads
 Capacitor	Condensator
 Capacitor, polarized	Condensator, gepolariseerd
+Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
 Centimetre	Centimeter
@@ -468,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Daglicht {} lx met zon, {} l
 Daylight {} lx, {} lx at the darkest point	Daglicht {} lx, {} lx in het donkerste punt
 Daylight: no window to the sky	Daglicht: geen raam naar de hemel
 Daylight: the room has no window to the sky, asked for {}	Daglicht: de ruimte heeft geen raam naar de hemel, gevraagd {}
+Default folder of libraries	Standaardmap van bibliotheken
+Default folder of projects	Standaardmap van projecten
+Default folder of templates	Standaardmap van sjablonen
 Default {} ({})	Standaard {} ({})
 Definition	Definitie
 Definition points on no line	Definitiepunten op geen lijn
@@ -987,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
 Junction box	Aftakdoos
+Keep a backup of a project file when it is saved	Een back-up van een projectbestand bewaren bij het opslaan
 Keep free	Vrijhouden
 Kelvin	Kelvin
 Key switch NC	Sleutelschakelaar verbreekcontact
@@ -1272,7 +1277,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Geen meubilair en geen taakgebied {}
 No identifying letter for the device tag.	Geen kenletter voor de apparaataanduiding.
 No known column in the header row	Geen bekende kolom in de koprij
-No layer {}	Geen laag {}
 No level {}	Geen niveau {}
 No light	Geen licht
 No luminaire of the room shines	Geen armatuur van de ruimte brandt

@@ -488,6 +488,7 @@ impl Plugins {
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
             openecraft_core::conndef::follow(prj, history.committed(), None);
+            openecraft_core::checks::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
             if sync_ids {
                 prj.sync_device_ids();
@@ -657,6 +658,8 @@ impl Plugins {
                     let edited = ctx.edit(|p| {
                         let kept = if named.is_some() { Vec::new() } else { openecraft_core::structure_boxes::follow(p, before) };
                         let glands = openecraft_core::routing3d::glands::follow(p, before, named.as_deref());
+                        // The accepted messages of what the step deleted go with it (beside the pages).
+                        openecraft_core::checks::follow(p, before, named.as_deref());
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();
