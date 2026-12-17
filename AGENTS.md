@@ -326,7 +326,9 @@ violations. Do not weaken or delete that test to make a change pass.
   (`crates/openecraft-shell/src/ribbon.rs`); a tool is a pane (`ToolPane` in `crates/openecraft-shell/src/dock.rs`)
   shown by a command. The tests of both modules fail for a command without a place
   or a pane without a command. Icons are vector paths in `openecraft_ui::icons`
-  (no new glyphs); state colours come from `crates/openecraft-shell/src/style.rs`.
+  (no new glyphs); state colours, the tones of the surfaces
+  and the density come from `crates/openecraft-ui/src/style.rs`, cards, chips and segmented tabs from
+  `openecraft_ui::ui_kit`.
 - **Translated documentation:** the documents the website shows (`DOCUMENTS` of
   `crates/openecraft-site/src/docs.rs`: tutorial, installation, features, command
   line, plugins, servers) have a translation in `docs/de/`, `docs/fr/` and `docs/es/`

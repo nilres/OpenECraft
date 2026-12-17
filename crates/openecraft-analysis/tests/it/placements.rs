@@ -1,6 +1,6 @@
 //! Further placements of a function (roadmap 2.19 PR 2): one function, drawn twice.
 
-use openecraft_analysis::{builtin_analysis, page_svg};
+use openecraft_analysis::{builtin_analysis, checked_analysis, page_svg};
 use openecraft_core::geom::p;
 use openecraft_core::index::query::IndexDb;
 use openecraft_core::index::Index;
@@ -114,7 +114,7 @@ fn lists_name_a_function_once() {
     // A second drawing adds no finding the function alone does not have.
     let mut alone = prj.clone();
     alone.pages[1].symbols.clear();
-    let issues = |prj: &Project| builtin_analysis(prj).issues.iter().map(|i| i.message()).collect::<Vec<_>>();
+    let issues = |prj: &Project| checked_analysis(prj).issues.iter().map(|i| i.message()).collect::<Vec<_>>();
     assert_eq!(issues(&prj), issues(&alone));
 }
 
@@ -152,7 +152,11 @@ fn a_link_takes_the_function_of_the_same_device_only() {
         ("another device", |p| p.pages[0].symbols[0].set_tag("-Q2")),
         ("a multi-line symbol", |p| p.pages[1].symbols[0].sym = "cb3".into()),
         ("two texts", |p| p.pages[1].symbols[0].function_text = "Own".into()),
-        ("a released page", |p| p.pages[0].locked = true),
+        ("a released page that would take the text", |p| {
+            p.pages[0].symbols[0].function_text.clear();
+            p.pages[1].symbols[0].function_text = "Own".into();
+            p.pages[0].locked = true;
+        }),
         ("a second single-line placement", |p| p.pages[1].symbols.push(SymbolInst { function: FUNCTION, ..symbol(201, "sl_cb", "-Q1") })),
         ("a placement as function", |p| p.pages[0].symbols[0].function = 50),
     ];
@@ -453,9 +457,158 @@ fn a_function_and_its_placement_go_back_together_in_a_shared_project() {
     assert_eq!(with_tied(&base, &mine, &[feeder]), [feeder]);
 }
 
+#[test]
+fn a_function_on_a_released_page_is_placed_elsewhere() {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.pages[1].symbols[0].function = 0;
+    prj.pages[0].locked = true;
+    assert_eq!(placements::link(&mut prj, PLACEMENT, FUNCTION), Ok(()));
+}
+
+/// -K1 with two coils and a contact on page 1, their connection points wired to each other.
+fn two_coils() -> Project {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    let at = |id: u64, sym: &str, x: f32| SymbolInst { pos: p(x, 200.0), ..symbol(id, sym, "-K1") };
+    prj.pages[0].symbols.extend([at(400, "coil", 100.0), at(401, "coil", 140.0), at(402, "no", 180.0)]);
+    let coil = openecraft_core::symbols::builtin("coil").unwrap();
+    let pin = |x: f32| coil.pin_world(0, p(x, 200.0), 0, false);
+    prj.pages[0].wires.push(Wire { id: 500, a: pin(100.0), b: pin(140.0), ..Default::default() });
+    prj
+}
+
+#[test]
+fn a_device_with_a_chosen_main_function_has_no_finding_of_two() {
+    let mut prj = two_coils();
+    let twice = |prj: &Project| checked_analysis(prj).issues.iter().filter(|i| i.message().contains("-K1") && i.message().contains("main function placed")).count();
+    assert_eq!(twice(&prj), 1);
+    assert_eq!(openecraft_core::placement_ops::set_main(&mut prj, 401), Ok((401, vec![400])));
+    assert_eq!(twice(&prj), 0);
+}
+
+#[test]
+fn both_indexes_file_an_auxiliary_function_alike() {
+    let mut prj = two_coils();
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    let idx = Index::build(&prj);
+    let ids = |l: &[openecraft_core::index::Loc]| l.iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    assert_eq!((ids(&idx.devices["-K1"].mains), ids(&idx.devices["-K1"].auxs)), (vec![401], vec![400, 402]));
+    assert_eq!(idx, IndexDb::default().build(&prj));
+}
+
+#[test]
+fn nets_stay_the_same_after_the_main_role_moved() {
+    let mut prj = two_coils();
+    let before = Netlist::build(&prj, true);
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    let after = Netlist::build(&prj, true);
+    assert!(after.pin_net == before.pin_net && after.wire_net == before.wire_net && after.unconnected == before.unconnected);
+}
+
+#[test]
+fn an_auxiliary_coil_is_no_contact_in_the_contact_image() {
+    let mut prj = two_coils();
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    let idx = Index::build(&prj);
+    let rows = |id: u64| {
+        let s = prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap();
+        let def = prj.symbol(&s.sym).unwrap();
+        openecraft_core::render::contact_image(&prj, &idx, 0, &def, s).map(|image| image.rows.len())
+    };
+    assert_eq!((rows(401), rows(400)), (Some(1), None), "the contact alone, at the main function alone");
+}
+
+#[test]
+fn placements_of_inactive_types_are_reported() {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    let found = |prj: &Project| checked_analysis(prj).issues.iter().filter(|i| i.message().contains("representation type")).map(|i| i.target).collect::<Vec<_>>();
+    assert_eq!(found(&prj), []);
+    properties::set(&mut prj, &Object::Project, openecraft_core::representation::ACTIVE_TYPES, "multi_line").unwrap();
+    assert_eq!(found(&prj), [Some((1, PLACEMENT))]);
+    // A cable symbol is no device.
+    properties::set(&mut prj, &Object::Project, openecraft_core::representation::ACTIVE_TYPES, "single_line").unwrap();
+    let s = &mut prj.pages[0].symbols[0];
+    s.set_tag("-W1");
+    s.values.insert("function.cable".into(), "-W1".into());
+    assert_eq!(found(&prj), []);
+}
+
+#[test]
+fn the_main_role_goes_back_whole_in_a_shared_project() {
+    use openecraft_core::collab::{merge, with_tied, Owned, Target};
+    let mut base = two_coils();
+    let coil = base.pages[0].symbols.iter().position(|s| s.id == 401).unwrap();
+    let coil = base.pages[0].symbols.remove(coil);
+    base.pages[1].symbols.push(coil);
+    let mut chosen = base.clone();
+    openecraft_core::placement_ops::set_main(&mut chosen, 401).unwrap();
+    // The main function deleted: the auxiliary one takes the role.
+    let mut deleted = chosen.clone();
+    deleted.pages[1].symbols.retain(|s| s.id != 401);
+    follow(&mut deleted, &chosen);
+    // The role given back: both flags change.
+    let mut back = chosen.clone();
+    openecraft_core::placement_ops::set_main(&mut back, 400).unwrap();
+    for (from, to) in [(&chosen, &back), (&chosen, &deleted)] {
+        for held in [Target::Page(1), Target::Page(2)] {
+            let targets = with_tied(from, to, &[held]);
+            assert_eq!(merge(from, to, &Owned::all_but(to, &targets)).pages, from.pages, "{held:?}");
+        }
+    }
+    let mut other = chosen.clone();
+    other.pages[0].symbols[0].function_text = "Other".into();
+    assert_eq!(with_tied(&chosen, &other, &[Target::Page(2)]), [Target::Page(2)]);
+}
+
+#[test]
+fn a_macro_update_keeps_an_auxiliary_function() {
+    use openecraft_core::macro_boxes;
+    use openecraft_core::macros::{from_selection, MacroLibrary};
+    let mut prj = two_coils();
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    let m = from_selection(&prj.pages[0], &BTreeSet::from([400]), "Unit");
+    macro_boxes::record(&mut prj, 0, &m, &Default::default(), &BTreeSet::from([400]));
+    let mut newer = m.clone();
+    newer.clip.symbols[0].function_text = "New".into();
+    assert_eq!(macro_boxes::update(&mut prj, &MacroLibrary { macros: vec![newer] }).updated, 1);
+    let coils: Vec<bool> = prj.pages[0].symbols.iter().filter(|s| s.sym == "coil").map(|s| s.auxiliary).collect();
+    assert_eq!(coils.iter().filter(|a| !**a).count(), 1, "{coils:?}");
+}
+
+#[test]
+fn a_symbol_moved_to_another_page_goes_back_whole_in_a_shared_project() {
+    use openecraft_core::collab::{merge, with_tied, Owned, Target};
+    let mut base = project("sl_cb", PageKind::Schematic);
+    base.pages[1].symbols.clear();
+    let mut mine = base.clone();
+    openecraft_core::placement_ops::move_to(&mut mine, FUNCTION, 1, p(60.0, 60.0)).unwrap();
+    for held in [Target::Page(1), Target::Page(2)] {
+        let targets = with_tied(&base, &mine, &[held]);
+        assert_eq!(merge(&base, &mine, &Owned::all_but(&mine, &targets)).pages, base.pages, "{held:?}");
+    }
+    // An id that an old file repeats ties no pages.
+    let again = SymbolInst { pos: p(80.0, 80.0), ..base.pages[0].symbols[0].clone() };
+    base.pages[1].symbols.push(again);
+    let mut mine = base.clone();
+    mine.pages[1].symbols.clear();
+    assert_eq!(with_tied(&base, &mine, &[Target::Page(1)]), [Target::Page(1)]);
+}
+
 /// Page 50 named `name` with the text `text` of id FUNCTION.
 fn page_with_text(name: &str, text: &str) -> Page {
     let mut page = Page::new(50, name, "", PageKind::Schematic);
     page.texts.push(TextItem { id: FUNCTION, text: text.into(), ..Default::default() });
     page
+}
+
+#[test]
+fn the_kept_symbols_of_a_device_begin_with_the_chosen_main_function() {
+    let mut prj = two_coils();
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    let values = || ["device.main_position", "device.main_reference", "device.main_function"].map(|key| properties::get(&prj, &Object::Device("-K1".into()), key));
+    let plain = values();
+    let kept = properties::keep_device_symbols(&prj);
+    assert_eq!(values(), plain);
+    drop(kept);
+    prj.pages[0].symbols.retain(|s| s.id != 400);
+    assert_eq!(properties::get(&prj, &Object::Device("-K1".into()), "device.main_position"), plain[0], "the place of the chosen one");
 }
