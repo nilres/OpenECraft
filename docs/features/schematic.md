@@ -178,7 +178,7 @@ it. Commands: `define_structure` (aspect `document`),
 Contacts show where their coil is (`/3.4`), coils show a
 contact image with all contacts and their locations, interruption points reference their
 counterparts on other pages. *Connections › Cross references…* sets the format (prefix,
-separator, row: `/3.4`, `3-4`, `/3.4.B`), when the structure of the target page is
+separator, row, row separator: `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), when the structure of the target page is
 shown (when it differs, always, never), how the target page is named (its full name,
 or only its number within the section when it is in the section of the page the
 reference is on: `/19.4` instead of `/1.4.19.4` on page `1.4.14`), what interruption points refer to (all other points, star from the first
@@ -220,7 +220,8 @@ functions one too, listing their contacts. *Below the symbol* or *At the bottom 
 page* sets where it goes; a symbol can have its own place in *Property placement*, and
 dragging the contact image of a selected symbol places it by hand (*Reset* puts it back).
 *Contacts with connection points* draws a row per contact with its connection points and
-its cross reference; *Cross with cross references* draws the classic cross instead: a
+its cross reference, and a row with its own symbol for an auxiliary function that is no
+contact (a shunt trip, a motor operator), which the cross leaves to the tag block; *Cross with cross references* draws the classic cross instead: a
 normally open and a normally closed contact above a line (the main contacts left of them,
 if there are any) and the cross references of the contacts below it in their columns, a
 changeover contact in both. Commands:
@@ -610,7 +611,7 @@ project of that window. In the browser only files can be dropped (a folder opens
 back. On Linux dropping needs X11 or XWayland until the window library supports it under
 Wayland: start the program with `WAYLAND_DISPLAY` unset (`env -u WAYLAND_DISPLAY
 openecraft`), the Flatpak with `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *File › Open* works everywhere. The recent
-projects of *File › Open* and the start page show the day each was last opened and how
+projects of *File › Open* (grouped by that day) and the welcome page show the day each was last opened and how
 it is stored (project folder, project file, split project, archive); the star pins one
 to the top of the list. *File › Copy project…* saves a copy under another name with what
 it is to hold: the entire project, the entire project without reports, the header data
