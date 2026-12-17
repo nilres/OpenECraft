@@ -18,8 +18,8 @@ pub mod params {
     pub use openecraft_core::params::*;
 }
 
-pub use host::{accepted_check, run_check, run_checks, Batch, run_checks_in, run_checks_until, Loaded, Origin, Plugins, PLUGIN_PATH_VAR, START_REVISION};
-pub use openecraft_core::ext::{title, Check, CheckRun, Command, Effect, Export, Exported, Exporter, Imported, Importer, LetterScheme, Merger, Prompt, Reads, Registry, Report, RunScope, Scope};
+pub use host::{accepted_check, run_check, run_checks, Batch, run_checks_in, run_checks_until, tell, Loaded, Origin, Plugins, ReportList, Told, PLUGIN_PATH_VAR, START_REVISION};
+pub use openecraft_core::ext::{title, Check, CheckRun, Command, Effect, EventHandler, Export, Exported, Exporter, Imported, Importer, LetterScheme, Merger, PluginPane, ProjectEvent, Prompt, Reads, Registry, Report, ReportStep, ReportSteps, RibbonButton, RunScope, Scope, StepReads};
 pub use openecraft_core::charset::{Changed, Charset};
 pub use openecraft_core::engine::Ctx;
 /// The kinds of the errors of commands (`locked`, `not_found`, …): a command names one with [`coded`], a front end reads it with [`kind_of`].
@@ -51,7 +51,6 @@ pub trait Plugin {
     fn register(&self, reg: &mut Registry) -> Result<(), String>;
 }
 
-/// Name rule of plugin ids, commands, checks, reports and exporters.
 /// Names the creator of a project a command makes new, as the editor does without a
 /// project server: the override identity, else the account name (`settings::sign_new`).
 /// Every command that makes a new project calls it.
@@ -59,6 +58,7 @@ pub fn sign_new_project(prj: &mut openecraft_core::model::Project) {
     openecraft_core::settings::sign_new(prj, &[]);
 }
 
+/// Name rule of plugin ids, commands, checks, reports and exporters.
 pub fn is_snake_case(name: &str) -> bool {
     name.starts_with(|c: char| c.is_ascii_lowercase()) && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
 }

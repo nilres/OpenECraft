@@ -253,7 +253,8 @@ impl App {
     }
 
     /// Under *Reopen last project*: the level the choice comes from and whether the last
-    /// page is shown too, kept as the user's setting (desktop: the browser has no levels).
+    /// page and the dialogs open at exit are shown too, kept as the user's settings
+    /// (desktop: the browser has no levels).
     fn reopen_page_row(&mut self, ui: &mut egui::Ui, level: Option<openecraft_core::settings::SettingLevel>, files: bool) {
         use openecraft_core::settings;
         if let Some(level) = level {
@@ -262,18 +263,24 @@ impl App {
         if !files {
             return;
         }
-        let (mut on, page_level) = match settings::outer(settings::REOPEN_PAGE) {
-            Some((v, l)) => (v == "true", l),
-            None => (false, settings::SettingLevel::Default),
-        };
-        ui.horizontal(|ui| {
-            if ui.checkbox(&mut on, tr("Show the page that was open last in the reopened project")).changed() {
-                if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PAGE, if on { "true" } else { "false" }) {
-                    self.notify_error(ui.ctx(), e);
+        let rows = [
+            (settings::REOPEN_PAGE, tr("Show the page that was open last in the reopened project")),
+            (settings::REOPEN_DIALOGS, tr("Open the dialogs again that were open at exit in the reopened project")),
+        ];
+        for (key, text) in rows {
+            let (mut on, row_level) = match settings::outer(key) {
+                Some((v, l)) => (v == "true", l),
+                None => (false, settings::SettingLevel::Default),
+            };
+            ui.horizontal(|ui| {
+                if ui.checkbox(&mut on, text).changed() {
+                    if let Err(e) = crate::io::set_user_setting(key, if on { "true" } else { "false" }) {
+                        self.notify_error(ui.ctx(), e);
+                    }
                 }
-            }
-            ui.weak(origin_text(page_level));
-        });
+                ui.weak(origin_text(row_level));
+            });
+        }
     }
 
     fn appearance_settings(&mut self, ui: &mut egui::Ui) {
@@ -950,12 +957,14 @@ impl App {
         }
     }
 
-    /// The settings of this computer changed: the undo steps of every open project and
-    /// the recent projects take the new values at once.
+    /// The settings of this computer changed: the undo steps and the author of the revision
+    /// lines of every open project and the recent projects take the new values at once, its reports
+    /// with the next analysis.
     pub(super) fn user_settings_changed(&mut self) {
-        self.session.follow_undo_steps();
-        for p in &mut self.parked {
-            p.session.follow_undo_steps();
+        for s in std::iter::once(&mut self.session).chain(self.parked.iter_mut().map(|p| &mut p.session)) {
+            s.follow_undo_steps();
+            s.follow_author();
+            s.invalidate();
         }
         crate::recent::keep(&mut self.recent, crate::recent::kept());
     }
