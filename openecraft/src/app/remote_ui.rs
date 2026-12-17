@@ -40,7 +40,7 @@ impl App {
         // The server's id counter, which opening moved on (`normalize`): no change of the user.
         self.session.sync(|p| openecraft_core::model::Project { next_id, ..p.clone() });
         // Undo must not go back to the project opened before.
-        self.session.history.replace(&self.session.prj, "open_remote");
+        self.session.restart_history("open_remote");
         let rev = self.session.history.rev;
         self.session.mark_saved();
         self.remote.checked_rev = rev;
@@ -738,7 +738,7 @@ impl App {
             KeptAction::TakeOver => {}
             KeptAction::Export => {
                 let name = format!("{} r{}.{}", k.name, k.revision, crate::io::PROJECT_EXT);
-                match self.io.save_as(&name, (tr("OpenECraft project"), crate::io::PROJECT_EXT), &k.project.to_json()) {
+                match k.project.checked_json().and_then(|json| self.io.save_as(&name, (tr("OpenECraft project"), crate::io::PROJECT_EXT), &json)) {
                     Ok(Some(path)) => self.notify_ok(&ctx, tr_fmt!("Saved {}", crate::io::short_name(&path))),
                     Ok(None) => {}
                     Err(e) => self.notify_error(&ctx, e),

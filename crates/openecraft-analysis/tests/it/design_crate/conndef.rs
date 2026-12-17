@@ -96,7 +96,7 @@ fn the_point(prj: &Project, id: u64) -> &ConnDef {
 #[allow(deprecated)]
 fn read(prj: &Project, q: &mut NetQueries, id: u64, number: &str, step: &str) -> Vec<Connection> {
     let c = the_point(prj, id);
-    assert!(c.on_line(&prj.pages[0].wires), "{step}: {c:?}");
+    assert!(prj.pages[0].wires.iter().any(|w| w.id == c.line && c.lies_on(w)), "{step}: {c:?}");
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let full = connections(prj, &nl, &open);
     q.sync(prj);
@@ -458,5 +458,74 @@ fn the_point_nearer_the_source_the_connection_names_wins() {
         assert_eq!(conns[0].number, near_source, "{case}");
         let unit = &open.nets[open.wire_net[&line]];
         assert_eq!(wirenum::number_of(&prj, unit), near_source, "the label agrees, {case}");
+    }
+}
+
+/// Two connections, each from a contact to a lamp, with the wires `(first, second)`.
+fn two_connections() -> (Project, [u64; 2]) {
+    let mut prj = Project::default();
+    let lines = [40.0, 120.0].map(|x| {
+        let top = sym(&mut prj, "no", p(x, 20.0));
+        let lamp = sym(&mut prj, "lamp", p(x, 100.0));
+        let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+        wire(&mut prj, a, b)
+    });
+    (prj, lines)
+}
+
+fn renumber(prj: &mut Project, overwrite: bool) -> [String; 2] {
+    let (open, nl) = (Netlist::build(prj, false), Netlist::build(prj, true));
+    wirenum::renumber(prj, &open, &nl, overwrite);
+    let mut v: Vec<_> = prj.pages[0].wires.iter().map(|w| (w.id, wirenum::number_of(prj, &wirenum::unit_of_wire(prj, &open, w.id).unwrap()))).collect();
+    v.sort();
+    [v[0].1.clone(), v[1].1.clone()]
+}
+
+/// Regression: the automatic number of a connection a point numbers goes to another one, so
+/// it has to leave the wires under the point.
+#[test]
+fn the_number_a_point_overrides_is_free_again() {
+    let (mut prj, [first, _]) = two_connections();
+    let before = renumber(&mut prj, false);
+    let id = point(&mut prj, p(40.0, 40.0), "W7");
+    let after = renumber(&mut prj, false);
+    assert_eq!((after[0].as_str(), &after[1]), ("W7", &before[0]), "the first number is given to the second connection");
+    assert!(prj.pages[0].conn_defs.iter().all(|c| c.id == id || c.line != first), "not on two wires");
+    prj.pages[0].conn_defs.retain(|c| c.id != id);
+    let last = renumber(&mut prj, false);
+    assert_ne!(last[0], last[1]);
+}
+
+/// Regression: overwriting the numbers set by hand gives automatic ones, which the next
+/// numbering changes again; a point does not hold them.
+#[test]
+fn overwriting_leaves_no_automatic_number_on_a_point() {
+    let (mut prj, _) = two_connections();
+    let id = point(&mut prj, p(40.0, 40.0), "W7");
+    let numbers = renumber(&mut prj, true);
+    assert!(numbers.iter().all(|n| !n.is_empty() && n != "W7"), "{numbers:?}");
+    assert_eq!(the_point(&prj, id).number, "");
+    prj.wire_numbering.prefix = "N".into();
+    assert!(renumber(&mut prj, false)[0].starts_with('N'), "still numbered automatically");
+}
+
+/// Regression: a point placed for it holds the number of the point too (placed by an older
+/// version); a cut above the point leaves it on one connection only.
+#[test]
+fn a_cut_leaves_the_number_of_a_point_on_one_connection() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 140.0));
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let line = wire(&mut prj, a, b);
+    prj.fix_next_id();
+    conndef::set_number(&mut prj, &[(0, line)], "W7", true);
+    let id = point(&mut prj, p(40.0, 120.0), "W7");
+    let sensor = sym(&mut prj, "prox", p(40.0, 60.0));
+    assert_eq!(routing::insert_into_wires(&mut prj, 0, &BTreeSet::from([sensor])), 1);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let of = the_point(&prj, id).line;
+    for c in connections(&prj, &nl, &open) {
+        assert_eq!(c.number, if c.wires.contains(&(0, of)) { "W7" } else { "" }, "{line}: {c:?}");
     }
 }

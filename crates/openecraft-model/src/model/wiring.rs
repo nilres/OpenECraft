@@ -59,7 +59,7 @@ impl WireLabel {
     }
 
     /// The value set on the wire itself; colour and cross-section are drawn with the
-    /// resulting value when there is one (`render`).
+    /// resulting value when there is one, the number with that of a definition point (`render`).
     pub fn text<'a>(&self, wire: &'a Wire) -> &'a str {
         match self.kind {
             WireLabelKind::Core => &wire.core,

@@ -276,7 +276,7 @@ fn names(prj: &Project) -> HashMap<u64, String> {
             let name = if s.tag.is_empty() { &s.sym } else { &s.tag };
             names.insert(s.id, tr_fmt!("{} on page {}", name, pg.name));
         }
-        for (w, number) in pg.wires.iter().filter_map(|w| numbers.get(&w.id).map(|n| (w, n))) {
+        for (w, number) in pg.wires.iter().filter_map(|w| Some((w, numbers.get(&w.id)?))) {
             names.insert(w.id, tr_fmt!("wire {} on page {}", number, pg.name));
         }
         names.insert(pg.id, page);

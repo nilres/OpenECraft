@@ -125,6 +125,120 @@ impl App {
         let ctx = ui.ctx().clone();
         self.open_object(&ctx, pi, Object::StructureBox(Box::new(before)), Object::StructureBox(Box::new(drawn)));
     }
+
+    /// Region: its name, type and the identifiers it gives (empty aspects are inherited) as an
+    /// open edit like a structure box; the values of the properties that take region values,
+    /// each through `update_region` when its field is left; its outline and the devices in it.
+    fn region_properties(&mut self, ui: &mut egui::Ui, pi: usize, id: u64) {
+        use structure::{Aspect, Giver};
+        let prj = &self.session.prj;
+        let pg = &prj.pages[pi];
+        let Some(r) = pg.regions.iter().find(|r| r.id == id) else { return };
+        let symbols = prj.symbol_table();
+        let devices: Vec<String> = pg
+            .symbols
+            .iter()
+            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| structure::listed_under(pg, s.pos) == Some(Giver::Region(id)))
+            .map(|s| structure::relative_at(pg, s.pos, &s.tag))
+            .collect();
+        let used = prj.structures.page_aspects();
+        let aspects: Vec<Aspect> = Aspect::ALL.into_iter().filter(|a| used.contains(a) || !r.assigns.get(*a).is_empty()).collect();
+        let effective = structure::region_scope(pg, r).structure();
+        let defs: Vec<(String, String, bool)> = properties::all_defs(prj)
+            .filter(|d| d.inherit_from_region && properties::inherits_from_regions(d) && d.indices == 0)
+            .map(|d| (d.key.clone(), d.title(), d.locked()))
+            .collect();
+        let before = r.clone();
+        let mut drawn = before.clone();
+        let mut values: Vec<Step> = Vec::new();
+        let r = &mut drawn;
+        ui.label(RichText::new(tr("Region")).strong());
+        ui.add(egui::Label::new(RichText::new(tr("Devices whose main function lies in the region take the identifiers set here; empty aspects are inherited from the page or an enclosing region or box.")).weak()).wrap());
+        egui::Grid::new("regprops").num_columns(2).show(ui, |ui| {
+            ui.label(tr("Name"));
+            ui.add(egui::TextEdit::singleline(&mut r.name).desired_width(160.0));
+            ui.end_row();
+            ui.label(tr("Type"));
+            let mut kinds: Vec<&str> = REGION_KINDS.iter().map(|(k, _)| *k).collect();
+            if !kinds.contains(&r.kind()) {
+                kinds.push(r.kind());
+            }
+            let kinds: Vec<String> = kinds.into_iter().map(str::to_string).collect();
+            let mut kind = r.kind().to_string();
+            egui::ComboBox::from_id_salt("regkind").selected_text(region_kind_title(&kind)).show_ui(ui, |ui| {
+                for k in &kinds {
+                    ui.selectable_value(&mut kind, k.clone(), region_kind_title(k));
+                }
+            });
+            r.kind = if kind == openecraft_core::model::region::STRUCTURE_BOX { String::new() } else { kind };
+            ui.end_row();
+            for a in aspects {
+                ui.label(format!("{} ({})", a.title(), a.prefix()));
+                let value = r.assigns.get_mut(a);
+                if ui.add(egui::TextEdit::singleline(value).hint_text(tr("inherited")).desired_width(120.0).font(egui::TextStyle::Monospace)).changed() {
+                    *value = structure::clean_aspect(value);
+                }
+                ui.end_row();
+            }
+            ui.label(tr("Structure in the region"));
+            ui.label(RichText::new(if effective.is_empty() { "–".to_string() } else { effective.clone() }).monospace());
+            ui.end_row();
+            for (key, title, locked) in &defs {
+                ui.label(title);
+                let stored = r.values.get(key).cloned().unwrap_or_default();
+                // Typed into a copy kept only while the field has the focus, like the tag of a
+                // device: a focus lost in a frame without the panel leaves no stale copy.
+                let typed = region_value_id(id, key);
+                let mut text = ui.data(|m| m.get_temp::<String>(typed)).unwrap_or_else(|| stored.clone());
+                let resp = ui.add_enabled(!locked, egui::TextEdit::singleline(&mut text).hint_text(tr("none")).desired_width(120.0));
+                if resp.lost_focus() && text.trim() != stored {
+                    values.push(Step::RegionValue { page: pi, id, key: key.clone(), value: text.trim().to_string() });
+                }
+                if resp.has_focus() {
+                    ui.data_mut(|m| m.insert_temp(typed, text));
+                } else {
+                    ui.data_mut(|m| m.remove::<String>(typed));
+                }
+                ui.end_row();
+            }
+            ui.label(tr("Corners"));
+            ui.label(r.polygon.len().to_string());
+            ui.end_row();
+        });
+        if defs.is_empty() {
+            ui.weak(tr("Properties defined with inherit_from_region (command define_property) take their values here."));
+        }
+        ui.separator();
+        if devices.is_empty() {
+            ui.weak(tr("No device takes its identifiers from the region."));
+        } else {
+            ui.label(tr_fmt!("Devices in the region: {}", devices.join(", ")));
+        }
+        let ctx = ui.ctx().clone();
+        self.open_object(&ctx, pi, Object::Region(Box::new(before)), Object::Region(Box::new(drawn)));
+        if !values.is_empty() {
+            self.drawing_steps(&ctx, values);
+        }
+    }
+}
+
+/// Where the typed copy of a region's property value is kept while its field has the focus.
+fn region_value_id(region: u64, key: &str) -> egui::Id {
+    egui::Id::unique(("region_value", region, key))
+}
+
+/// The region types the properties offer (`kind`, as the help of the region commands lists them).
+const REGION_KINDS: [(&str, &str); 4] = [
+    (openecraft_core::model::region::STRUCTURE_BOX, tr_const!("Structure box")),
+    ("device_box", tr_const!("Device box")),
+    ("macro_box", tr_const!("Macro box")),
+    ("mounting_panel", tr_const!("Mounting panel")),
+];
+
+/// The title of a region type; a key of a company's own is shown as it is.
+fn region_kind_title(kind: &str) -> String {
+    REGION_KINDS.iter().find(|(k, _)| *k == kind).map_or_else(|| kind.to_string(), |(_, t)| tr(t).to_string())
 }
 
 impl App {
@@ -160,6 +274,10 @@ impl App {
             self.structure_box_properties(ui, pi, id);
             return true;
         }
+        if self.session.prj.pages[pi].regions.iter().any(|r| r.id == id) {
+            self.region_properties(ui, pi, id);
+            return true;
+        }
         let names = graphics::layer_names(&self.session.prj);
         let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
         let scale = graphics::page_scale(&self.session.prj.pages[pi]);
@@ -187,6 +305,7 @@ impl App {
                 ui.label(tr("Dashed"));
                 ui.checkbox(&mut s.dashed, "");
                 ui.end_row();
+                spline_closed_row(ui, s);
                 if graphics::shape_closed(s) {
                     ui.label(tr("Filled"));
                     ui.checkbox(&mut s.fill, "");
@@ -204,7 +323,7 @@ impl App {
             });
             color_field(ui, &mut s.color);
             if matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) {
-                ui.weak(tr_fmt!("{} corner points", s.pts.len()));
+                ui.weak(if s.spline { tr_fmt!("Runs through {} points", s.pts.len()) } else { tr_fmt!("{} corner points", s.pts.len()) });
             }
             if scale != 1.0 {
                 ui.weak(tr_fmt!("Sizes at the scale of the page, {}", graphics::scale_text(scale)));
@@ -420,7 +539,7 @@ impl App {
         ui.label(RichText::new(tr("Connection definition point")).strong());
         let pg = &self.session.prj.pages[pi];
         let Some(before) = pg.conn_defs.iter().find(|c| c.id == id).cloned() else { return };
-        let on_wire = conndef::wire_at(pg, before.pos).map(|w| w.id);
+        let on_wire = conndef::wire_of(pg, &before).map(|w| w.id);
         if let Some(net) = on_wire.and_then(|w| self.session.analysis.open.net_of_wire(w)) {
             let mut v: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             v.sort_by(|a, b| natural_cmp(a, b));
@@ -1303,6 +1422,20 @@ fn core_wires<'a>(list: &[String], used: &'a [(String, usize, u64)]) -> Vec<Vec<
         .enumerate()
         .map(|(i, core)| if list[..i].contains(core) { Vec::new() } else { used.iter().filter(|u| u.0 == *core).collect() })
         .collect()
+}
+
+/// The row that closes a spline (a polygon) or opens it (a polyline); a closed curve
+/// needs three points.
+fn spline_closed_row(ui: &mut egui::Ui, s: &mut Shape) {
+    if !graphics::is_spline(s) {
+        return;
+    }
+    ui.label(tr("Closed curve"));
+    let mut closed = s.kind == ShapeKind::Polygon;
+    if ui.add_enabled(closed || s.pts.len() > 2, egui::Checkbox::without_text(&mut closed)).changed() {
+        s.kind = if closed { ShapeKind::Polygon } else { ShapeKind::Polyline };
+    }
+    ui.end_row();
 }
 
 #[cfg(test)]

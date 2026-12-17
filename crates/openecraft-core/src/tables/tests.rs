@@ -134,7 +134,7 @@ fn a_table_edit_writes_to_the_points_of_the_connection() {
     let placed = on(&prj);
     assert_eq!(placed.len(), 1, "a point placed for the number");
     let point = placed.iter().find(|c| c.number == "W78").unwrap();
-    assert!(point.hidden && point.fixed && point.on_line(&prj.pages.iter().find(|pg| pg.wires.iter().any(|w| w.id == point.line)).unwrap().wires));
+    assert!(point.hidden && point.fixed && prj.pages.iter().flat_map(|pg| &pg.wires).any(|w| w.id == point.line && point.lies_on(w)));
     // A point placed by hand that gives the colour gives the new one, beside the wires.
     let (pi, line) = net.wires[0];
     let w = prj.pages[pi].wires.iter().find(|w| w.id == line).unwrap().clone();

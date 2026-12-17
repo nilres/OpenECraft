@@ -553,7 +553,8 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
             // cable and core go onto the wire under every point, so all of them take those.
             for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {
                 let pg = &mut prj.pages[pi];
-                for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && c.on_line(&pg.wires)) {
+                let Some(w) = pg.wires.iter().find(|w| w.id == line) else { continue };
+                for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && c.lies_on(w)) {
                     let now = match column {
                         4 => &c.color,
                         5 => &c.cross_section,

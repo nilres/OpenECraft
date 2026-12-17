@@ -536,10 +536,14 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
 }
 
 /// Moves the wire ends and junctions at the first point of each of `moves` to its second;
-/// the definition points on those wires keep their share of them.
+/// the definition points on those wires keep their share of the drawn length.
 fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);
-    let held: Vec<usize> = (0..page.conn_defs.len()).filter(|&i| page.conn_defs[i].on_line(&page.wires)).collect();
+    let lines: HashMap<u64, usize> = page.wires.iter().enumerate().map(|(i, w)| (w.id, i)).collect();
+    let held: Vec<(usize, f32)> = page.conn_defs.iter().enumerate().filter_map(|(i, c)| {
+        let w = &page.wires[*lines.get(&c.line)?];
+        c.lies_on(w).then(|| (i, w.share_at(c.pos)))
+    }).collect();
     for w in &mut page.wires {
         if let Some(b) = to(w.a) {
             w.a = b;
@@ -553,10 +557,10 @@ fn follow_points(page: &mut Page, moves: &[(P, P)]) {
             j.pos = b;
         }
     }
-    for i in held {
+    for (i, share) in held {
         let c = &mut page.conn_defs[i];
-        if let Some(w) = page.wires.iter().find(|w| w.id == c.line) {
-            c.pos = w.point_at(c.t);
+        if let Some(w) = lines.get(&c.line).map(|&at| &page.wires[at]) {
+            (c.pos, c.t) = (w.at_share(share), share);
         }
     }
 }
@@ -703,7 +707,7 @@ pub fn mirror(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>) {
 pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     let drawn = selects_drawn(page, sel);
     page.symbols.retain(|s| !sel.contains(&s.id));
-    keep_fixed_numbers(page, sel);
+    keep_numbers(page, sel);
     page.wires.retain(|w| !sel.contains(&w.id));
     page.texts.retain(|t| !sel.contains(&t.id));
     if drawn {
@@ -711,7 +715,7 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
         page.graphics_mut().dimensions_mut().retain(|s| !sel.contains(&s.id));
         page.graphics_mut().images_mut().retain(|s| !sel.contains(&s.id));
     }
-    // A point placed for a number goes with its wire.
+    // A point placed for a number goes with its wire, when no other took it.
     page.conn_defs.retain(|s| !sel.contains(&s.id) && !(s.hidden && sel.contains(&s.line)));
     page.cable_defs.retain(|s| !sel.contains(&s.id));
     page.junctions.retain(|s| !sel.contains(&s.id));
@@ -739,38 +743,61 @@ pub fn restack(page: &mut Page, sel: &BTreeSet<u64>, front: bool) -> usize {
     n
 }
 
-/// Moves the points that fix a number ([`ConnDef::fixes_number`]) placed for it on the wires
-/// `gone`, about to be removed, onto a wire that stays and touches an end of theirs and holds
-/// no such point yet: before numbers were kept on points, the other wires kept it.
-fn keep_fixed_numbers(page: &mut Page, gone: &BTreeSet<u64>) {
+/// Moves the points placed for a number on the wires `gone`, about to be removed, onto a wire that
+/// stays, touches an end of theirs and holds no such point yet: before numbers were kept on points,
+/// the other wires kept it. One of an automatic number only where the wires left with it hold none.
+fn keep_numbers(page: &mut Page, gone: &BTreeSet<u64>) {
     let ends: HashMap<u64, [P; 2]> = page.wires.iter().filter(|w| gone.contains(&w.id)).map(|w| (w.id, [w.a, w.b])).collect();
+    if ends.is_empty() {
+        return;
+    }
     let mut held: HashSet<u64> = page.conn_defs.iter().filter(|c| c.hidden && !gone.contains(&c.line)).map(|c| c.line).collect();
-    for c in page.conn_defs.iter_mut().filter(|c| c.hidden && c.fixes_number()) {
-        let Some(ends) = ends.get(&c.line) else { continue };
-        let stays = |w: &&Wire| !gone.contains(&w.id) && !held.contains(&w.id) && !w.a.same(w.b) && ends.iter().any(|&e| w.distance_to(e) < crate::model::ON_WIRE);
-        if let Some(w) = page.wires.iter().find(stays) {
-            (c.line, c.t, c.pos) = (w.id, 0.5, w.point_at(0.5));
-            held.insert(w.id);
+    let Page { wires, conn_defs, .. } = page;
+    let left: Vec<&Wire> = wires.iter().filter(|w| !gone.contains(&w.id) && !w.a.same(w.b)).collect();
+    // Those set by hand first.
+    for fixed in [true, false] {
+        for c in conn_defs.iter_mut().filter(|c| c.hidden && !c.number.is_empty() && c.fixed == fixed) {
+            let Some(ends) = ends.get(&c.line) else { continue };
+            let Some(w) = left.iter().find(|w| !held.contains(&w.id) && ends.iter().any(|&e| w.distance_to(e) < crate::model::ON_WIRE)) else { continue };
+            if fixed || !holds_number(&left, w, &held) {
+                (c.line, c.t, c.pos) = (w.id, 0.5, w.at_share(0.5));
+                held.insert(w.id);
+            }
         }
     }
 }
 
-/// Removes zero length wires and merges exact duplicates; the definition points of a
-/// duplicate go to the wire kept.
+/// Whether one of the wires `wires` joined to `from`, end on wire, is among `held`.
+fn holds_number(wires: &[&Wire], from: &Wire, held: &HashSet<u64>) -> bool {
+    let touch = |a: &Wire, b: &Wire| [a.a, a.b].iter().any(|&e| b.distance_to(e) < crate::model::ON_WIRE);
+    let mut seen = HashSet::from([from.id]);
+    let mut open = vec![from];
+    while let Some(w) = open.pop() {
+        if held.contains(&w.id) {
+            return true;
+        }
+        open.extend(wires.iter().copied().filter(|x| (touch(x, w) || touch(w, x)) && seen.insert(x.id)));
+    }
+    false
+}
+
+/// Removes zero length wires and merges exact duplicates; the definition points of a duplicate
+/// go to the wire that stays.
 pub fn cleanup_wires(page: &mut Page) {
     let empty: BTreeSet<u64> = page.wires.iter().filter(|w| w.a.same(w.b)).map(|w| w.id).collect();
-    keep_fixed_numbers(page, &empty);
+    keep_numbers(page, &empty);
     page.wires.retain(|w| !w.a.same(w.b));
+    page.conn_defs.retain(|c| !(c.hidden && empty.contains(&c.line)));
     let mut seen:HashMap<_,Vec<usize>> = HashMap::new();
     let mut kept: Vec<Wire> = Vec::new();
-    let mut merged: HashMap<u64, u64> = HashMap::new();
+    let mut gone: Vec<(u64, u64)> = Vec::new();
     for w in std::mem::take(&mut page.wires) {
         let (a, b) = (w.a.key(), w.b.key());
         let k = if a <= b { (a, b) } else { (b, a) };
         let group=seen.entry(k).or_default();
         if let Some(&index) = group.iter().find(|&&index| w.same_properties(&kept[index])) {
             let target = &mut kept[index];
-            merged.insert(w.id, target.id);
+            gone.push((w.id, target.id));
             for mut label in w.labels.clone() {
                 label.rebase(&w, target.a, target.b);
                 if !target.labels.contains(&label) {target.labels.push(label);}
@@ -779,8 +806,12 @@ pub fn cleanup_wires(page: &mut Page) {
     }
     page.wires = kept;
     for c in &mut page.conn_defs {
-        c.line = merged.get(&c.line).copied().unwrap_or(c.line);
+        if let Some(&(_, id)) = gone.iter().find(|g| g.0 == c.line) {
+            c.line = id;
+            c.bind(&page.wires);
+        }
     }
+    crate::model::connection::join_numbers(&mut page.conn_defs, &gone.iter().map(|g| g.1).collect());
 }
 
 const CLIP_MAGIC: &str = "openecraft-clipboard-v1";
@@ -928,7 +959,8 @@ fn paste_symbol_definitions<'a>(prj:&mut Project,clip:&'a Clip)->HashMap<&'a str
         .map(|(definition,key)|(definition.key.as_str(),key)).collect()
 }
 
-/// Installs definitions without replacing local revisions; returns a key per input.
+/// Installs definitions without replacing local revisions; returns a key per input. The manual
+/// order is the project's: it makes no definition differ, and a new one comes without a place.
 pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::UserSymbol])->Vec<String> {
     let mut library_keys = Vec::with_capacity(definitions.len());
     for definition in definitions {
@@ -936,12 +968,16 @@ pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::Us
         let mut suffix = 0;
         loop {
             match prj.symbols.iter().find(|s| s.key == incoming.key) {
-                Some(existing) if existing == &incoming => break,
-                Some(_) => {
+                Some(existing) => {
+                    incoming.sort_key.clone_from(&existing.sort_key);
+                    if *existing == incoming {
+                        break;
+                    }
                     suffix += 1;
                     incoming.key = format!("{}_import_{}", definition.key, suffix);
                 }
                 None => {
+                    incoming.sort_key.clear();
                     prj.symbols.push(incoming.clone());
                     break;
                 }

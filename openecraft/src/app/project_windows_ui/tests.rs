@@ -238,7 +238,7 @@ fn checking_in_to_the_vault_takes_the_main_project_whichever_window_is_in_front(
     app.activate(n);
     assert_ne!(app.session.history.rev, rev);
     app.vault.origin = Some(crate::vault::Origin { folder: "1".into(), name: "plant.ecp".into() });
-    app.check_in_project();
+    app.check_in_project().unwrap();
     assert_eq!(app.vault_ui.saving_rev, rev, "the main project is checked in, and marked saved by the answer");
     assert_eq!(app.current, n);
 }
@@ -259,4 +259,33 @@ fn the_locks_of_the_shared_project_stay_off_the_pages_of_another_project() {
     app.remote.shared.as_mut().unwrap().locks[0].session = "s2".into();
     app.activate(n);
     assert!(!app.page_held_by_other(0) && app.page_locked_by().is_none(), "its page stays editable");
+}
+
+/// The report designer has a draft for each project, which goes with it.
+#[test]
+fn a_draft_of_the_report_designer_does_not_come_into_another_project() {
+    let (mut app, _ctx) = app();
+    let n = second(&mut app, "Second");
+    app.activate(MAIN);
+    app.report_designer_ui.edit(MAIN, &app.session.prj).draft.title = "Of the first".into();
+    assert!(!app.report_designer_ui.edit(n, &app.session.prj).changed(), "the project of another window has its own");
+    assert!(app.report_designer_ui.edit(MAIN, &app.session.prj).changed());
+    app.replace_project(Project::new_default(), None);
+    assert!(!app.report_designer_ui.edit(MAIN, &app.session.prj).changed());
+}
+
+/// The main project is a folder another tab of the browser edits: it is read only, the project
+/// of another window is not.
+#[test]
+fn a_main_folder_another_tab_edits_leaves_the_project_of_another_window_editable() {
+    let (mut app, _ctx) = app();
+    app.browser_read_only = true;
+    assert!(app.view_only());
+    let n = second(&mut app, "Second");
+    app.activate(n);
+    assert!(!app.view_only(), "another project");
+    assert!(app.cmd_enabled(crate::commands::Cmd::NewTerminalStrip));
+    assert!(app.copy_refused(MAIN, None).is_some(), "the main project still takes nothing");
+    app.activate(MAIN);
+    assert!(app.view_only());
 }

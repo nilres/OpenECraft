@@ -141,9 +141,10 @@ A connection definition point on a wire sets
 number, colour and cross-section of the whole connection and the core of its wire; a
 cable definition line drawn across wires makes them cores of a cable (new cable with
 numbered cores, or a chosen one). A point stays on its piece of the wire when the wire
-is moved, stretched, rerouted, split by an inserted symbol or joined with a wire in line.
+is moved, stretched, bent, rerouted, split by an inserted symbol or joined with a wire in line.
 The number is read from the point, so it holds through these edits; a number typed for
-the connection is the point's too. Wires carry no number: numbering a connection without a
+the connection is the point's too, and automatic numbers written over those set by hand
+take them off the points. Wires carry no number: numbering a connection without a
 point places one for its number, drawn only as the wire number and moved with its wire, and
 the wire numbers of an older project move onto such points when it is opened. When two
 points of one connection give different values, as after joining two wires, the point

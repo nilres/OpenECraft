@@ -169,10 +169,11 @@ Ein Verbindungsdefinitionspunkt auf einer Leitung legt
 Nummer, Farbe und Querschnitt der ganzen Verbindung und die Ader seiner Leitung fest; eine
 Kabeldefinitionslinie, die über Leitungen gezeichnet wird, macht sie zu Adern eines Kabels
 (neues Kabel mit nummerierten Adern oder ein gewähltes). Ein Punkt bleibt auf seinem Stück
-der Leitung, wenn die Leitung verschoben, gestreckt, neu geführt, durch ein eingefügtes
+der Leitung, wenn die Leitung verschoben, gestreckt, gebogen, neu geführt, durch ein eingefügtes
 Symbol geteilt oder mit einer Leitung in einer Flucht verbunden wird. Die Nummer wird vom
 Punkt gelesen und bleibt so bei diesen Änderungen erhalten; eine für die Verbindung
-eingegebene Nummer erhält auch der Punkt. Leitungen tragen keine Nummer: Das Nummerieren
+eingegebene Nummer erhält auch der Punkt, und automatische Nummern, die von Hand gesetzte
+überschreiben, nehmen diese von den Punkten. Leitungen tragen keine Nummer: Das Nummerieren
 einer Verbindung ohne Punkt setzt einen Punkt für ihre Nummer, der nur als Leitungsnummer
 gezeichnet wird und mit seiner Leitung wandert, und die Leitungsnummern eines älteren
 Projekts gehen beim Öffnen auf solche Punkte über. Geben zwei Punkte einer Verbindung

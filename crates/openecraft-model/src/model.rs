@@ -26,6 +26,7 @@ pub mod fluid;
 pub mod process;
 pub mod options;
 pub mod page_templates;
+pub mod page_types;
 pub mod graphics;
 pub mod potentials;
 pub mod checks;
@@ -87,7 +88,7 @@ pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
-pub use page_graphics::{PageGraphics, PageGraphicsMut};
+pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
 /// ([`crate::properties::rows`]), 5 a row with a hidden id for each level of a
@@ -227,6 +228,9 @@ pub struct Project {
     /// Page templates defined for the project.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub page_templates: Vec<page_templates::PageTemplate>,
+    /// The page types of the project (roadmap 2.38): its own and those taking the place of a built-in one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub page_types: Vec<page_types::PageType>,
     /// Layers of graphics, texts, dimensions and images (visibility, locking, print).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub layers: Vec<graphics::Layer>,
@@ -333,7 +337,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -373,6 +377,7 @@ impl Project {
             preplanning: preplanning.clone(),
             structures: structures.clone(),
             page_templates: page_templates.clone(),
+            page_types: page_types.clone(),
             layers: layers.clone(),
             default_layers: default_layers.clone(),
             plot_table: plot_table.clone(),
@@ -448,6 +453,7 @@ impl Default for Project {
             languages: Default::default(),
             structures: Default::default(),
             page_templates: Vec::new(),
+            page_types: Vec::new(),
             layers: Vec::new(),
             default_layers: Default::default(),
             plot_table: None,
@@ -945,8 +951,10 @@ impl<'de> Deserialize<'de> for ReportId {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
+// The derived forms are `Page::serialize` and `Page::deserialize`; the traits (`page_graphics`)
+// load the drawn fields of a page on disk before they write it.
+#[serde(default, remote = "Self")]
 pub struct Page {
     pub id: u64,
     /// Page number / name as shown in cross references, e.g. "3".
@@ -1003,9 +1011,12 @@ pub struct Page {
     pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
-    pub document: Option<document::Document>,
+    document: Option<document::Document>,
     #[serde(skip_serializing_if = "is_schematic")]
     pub kind: PageKind,
+    /// The page type (roadmap 2.38, [`page_types`]); empty: the built-in type of its kind.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub type_key: String,
     /// What an installation plan page shows.
     #[serde(default, skip_serializing_if = "PlanView::is_default")]
     pub plan: PlanView,
@@ -1023,14 +1034,14 @@ pub struct Page {
     #[serde(skip_serializing_if = "stored_default")]
     pub texts: Vec<TextItem>,
     #[serde(skip_serializing_if = "graphics_left_out")]
-    pub shapes: Vec<Shape>,
+    shapes: Vec<Shape>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub dimensions: Vec<Dimension>,
+    dimensions: Vec<Dimension>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub images: Vec<ImageItem>,
+    images: Vec<ImageItem>,
     /// Reference drawings under the page: drawings of other trades (DXF / DWG).
     #[serde(skip_serializing_if = "graphics_without")]
-    pub ref_drawings: Vec<RefDrawing>,
+    ref_drawings: Vec<RefDrawing>,
     /// Connection definition points: define number, colour, cross-section and
     /// cable core of the connection they sit on.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1063,6 +1074,10 @@ pub struct Page {
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
+    /// The drawn fields while they are on disk (`page_graphics`): none while the fields above
+    /// hold them.
+    #[serde(skip)]
+    disk: Option<std::sync::Arc<page_graphics::DiskCell>>,
 }
 
 /// An end of a wire that a move left where it was.
@@ -1442,27 +1457,29 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
-    /// Binds the definition points that are not on their line (written by an older build,
-    /// moved by an edit that does not bind, or their wire is gone) by their place
-    /// ([`ConnDef::bind`]); a point on its line stays as it is. A point placed for a number
-    /// ([`ConnDef::hidden`]) goes back onto its line at its share `t`, and goes with it.
+    /// The definition points of a file written before points had a line (plan 2.20) that give
+    /// another number than their wire, with the number to give instead. There the number on
+    /// the wires was the one shown, the point's only where it was applied last: the point
+    /// takes one set by hand and gives none beside an automatic one.
+    #[allow(deprecated)]
+    fn outdated_numbers(&self) -> Vec<(usize, String)> {
+        let of = |c: &ConnDef| {
+            let w = self.wires.iter().find(|w| c.lies_on(w)).filter(|w| !w.number.is_empty() && w.number != c.number)?;
+            Some(if w.number_fixed { w.number.clone() } else { String::new() })
+        };
+        let old = |c: &ConnDef| c.line == 0 && c.from.is_none() && !c.number.is_empty();
+        self.conn_defs.iter().enumerate().filter(|(_, c)| old(c)).filter_map(|(i, c)| Some((i, of(c)?))).collect()
+    }
+
+    fn take_wire_numbers(&mut self) {
+        for (i, number) in self.outdated_numbers() {
+            self.conn_defs[i].number = number;
+        }
+    }
+
+    /// [`bind_points`] for the points and wires of the page.
     pub fn bind_points(&mut self) {
-        let wires: BTreeMap<u64, &Wire> = self.wires.iter().map(|w| (w.id, w)).collect();
-        let on_line = |c: &ConnDef| wires.get(&c.line).is_some_and(|w| w.distance_to(c.pos) < ON_WIRE);
-        let loose: Vec<usize> = (0..self.conn_defs.len()).filter(|&i| self.conn_defs[i].planned().is_none() && !on_line(&self.conn_defs[i])).collect();
-        if loose.is_empty() {
-            return;
-        }
-        let mut gone = BTreeSet::new();
-        for i in loose {
-            let c = &mut self.conn_defs[i];
-            match wires.get(&c.line).filter(|_| c.hidden) {
-                Some(w) => c.pos = w.point_at(c.t.clamp(0.0, 1.0)),
-                None if c.hidden => _ = gone.insert(c.id),
-                None => c.bind(&self.wires),
-            }
-        }
-        self.conn_defs.retain(|c| !gone.contains(&c.id));
+        bind_points(&mut self.conn_defs, &self.wires);
     }
 
     /// The grid sizes in mm a page can keep, the editor offers and `set_page --grid` takes: EPLAN's
@@ -1508,6 +1525,7 @@ impl Page {
             grid: 0.0,
             document: None,
             kind,
+            type_key: String::new(),
             plan: PlanView::default(),
             model: ModelView::default(),
             report: None,
@@ -1527,6 +1545,7 @@ impl Page {
             regions: Vec::new(),
             moved_lines: Vec::new(),
             extra: Default::default(),
+            disk: None,
         }
     }
 
@@ -1534,9 +1553,8 @@ impl Page {
         self.symbols.is_empty()
             && self.wires.is_empty()
             && self.texts.is_empty()
-            && self.graphics().shapes().is_empty()
-            && self.graphics().dimensions().is_empty()
-            && self.graphics().images().is_empty()
+            && self.drawn_counts()[..3].iter().all(|n| *n == 0)
+            && !self.drawn_unread()
             && self.conn_defs.is_empty()
             && self.cable_defs.is_empty()
             && self.junctions.is_empty()
@@ -2190,6 +2208,41 @@ impl Wire {
     pub fn distance_to(&self, q: P) -> f32 {
         if self.bend.is_none() { return crate::geom::dist_to_segment(q, self.a, self.b); }
         self.drawn_points().windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
+    }
+
+    /// The share of its drawn length from its end `a` at the place nearest to `q`, 0 to 1.
+    pub fn share_at(&self, q: P) -> f32 {
+        if self.bend.is_none() {
+            return (self.a.dist(q) / self.a.dist(self.b).max(1e-4)).clamp(0.0, 1.0);
+        }
+        let (mut nearest, mut at, mut length) = (f32::INFINITY, 0.0, 0.0);
+        for s in self.drawn_points().windows(2) {
+            let (len, off) = (s[0].dist(s[1]), crate::geom::dist_to_segment(q, s[0], s[1]));
+            if off < nearest {
+                let (ab, aq) = (s[1] - s[0], q - s[0]);
+                let along = ((aq.x * ab.x + aq.y * ab.y) / len.max(1e-4)).clamp(0.0, len);
+                (nearest, at) = (off, length + along);
+            }
+            length += len;
+        }
+        (at / length.max(1e-4)).clamp(0.0, 1.0)
+    }
+
+    /// The place on the drawn wire at the share `t` of its length ([`Wire::share_at`]).
+    pub fn at_share(&self, t: f32) -> P {
+        if self.bend.is_none() {
+            return self.point_at(t);
+        }
+        let points = self.drawn_points();
+        let mut rest = points.windows(2).map(|s| s[0].dist(s[1])).sum::<f32>() * t.clamp(0.0, 1.0);
+        for s in points.windows(2) {
+            let len = s[0].dist(s[1]);
+            if rest <= len {
+                return s[0] + (s[1] - s[0]) * (rest / len.max(1e-4));
+            }
+            rest -= len;
+        }
+        self.b
     }
 
     /// Parameter of the sampled point nearest the pointer.
@@ -3014,7 +3067,7 @@ fn unit() -> f32 {
     1.0
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum ShapeKind {
     #[default]
     Line,
@@ -3025,10 +3078,61 @@ pub enum ShapeKind {
     Ellipse,
     /// Centre `a`, start point `b`, `sweep` degrees counter-clockwise.
     Arc,
-    /// Open line through `pts`.
+    /// Open line through `pts` (a curve with [`Shape::spline`]).
     Polyline,
-    /// Closed area through `pts`.
+    /// Closed area through `pts` (a curve with [`Shape::spline`]).
     Polygon,
+    /// A kind of a later version, by its name: read, drawn as the line through `pts`
+    /// and written back unchanged, so a save here keeps it.
+    Other(&'static str),
+}
+
+impl ShapeKind {
+    /// The kinds this version knows, by the names they are stored with.
+    const KNOWN: [ShapeKind; 7] = [ShapeKind::Line, ShapeKind::Rect, ShapeKind::Circle, ShapeKind::Ellipse, ShapeKind::Arc, ShapeKind::Polyline, ShapeKind::Polygon];
+
+    /// The name the kind is stored with.
+    pub fn name(self) -> &'static str {
+        match self {
+            ShapeKind::Line => "Line",
+            ShapeKind::Rect => "Rect",
+            ShapeKind::Circle => "Circle",
+            ShapeKind::Ellipse => "Ellipse",
+            ShapeKind::Arc => "Arc",
+            ShapeKind::Polyline => "Polyline",
+            ShapeKind::Polygon => "Polygon",
+            ShapeKind::Other(name) => name,
+        }
+    }
+
+    /// The kind stored as `name`; [`ShapeKind::Other`] for a name this version does not
+    /// know. Such names are kept for the life of the program, once each.
+    pub fn named(name: &str) -> ShapeKind {
+        if let Some(k) = Self::KNOWN.into_iter().find(|k| k.name() == name) {
+            return k;
+        }
+        static OTHER: std::sync::Mutex<Vec<&'static str>> = std::sync::Mutex::new(Vec::new());
+        let mut other = OTHER.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(n) = other.iter().find(|n| **n == name) {
+            return ShapeKind::Other(n);
+        }
+        let n: &'static str = Box::leak(name.into());
+        other.push(n);
+        ShapeKind::Other(n)
+    }
+}
+
+impl Serialize for ShapeKind {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(self.name())
+    }
+}
+
+impl<'de> Deserialize<'de> for ShapeKind {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let name = std::borrow::Cow::<'de, str>::deserialize(d)?;
+        Ok(ShapeKind::named(&name))
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -3054,6 +3158,12 @@ pub struct Shape {
     /// into an arc for good when they save.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub pie: bool,
+    /// Polylines and polygons: the smooth curve through `pts` ([`crate::geom::catmull_rom`])
+    /// instead of straight lines, a spline. Stored beside the kind `Polyline` or
+    /// `Polygon`: versions before this field show a spline as the straight lines through
+    /// its points.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub spline: bool,
     /// Rectangles and ellipses: turned about the middle of `a` – `b` by this many
     /// degrees, counter-clockwise. Other shapes turn their points.
     #[serde(skip_serializing_if = "is_zero")]
@@ -3173,7 +3283,7 @@ pub struct ConnDef {
     /// The wire it sits on, 0 when it is on none (or names a pre-planned connection, `from` / `to`).
     #[serde(skip_serializing_if = "is_zero")]
     pub line: u64,
-    /// Where on `line`: the share of its length from its end `a`, 0 to 1.
+    /// Where on `line`: the share of its drawn length from its end `a`, 0 to 1.
     #[serde(skip_serializing_if = "is_zero")]
     pub t: f32,
     #[serde(skip_serializing_if = "is_zero")]
@@ -3514,10 +3624,10 @@ impl ConnDef {
         if self.planned().is_some() {
             return;
         }
-        let on = |w: &&Wire| !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE;
-        if let Some(w) = wires.iter().filter(on).find(|w| w.id == self.line).or_else(|| wires.iter().find(on)) {
+        let own = wires.iter().find(|w| w.id == self.line && self.lies_on(w));
+        if let Some(w) = own.or_else(|| wires.iter().find(|w| self.lies_on(w))) {
             self.line = w.id;
-            self.t = (w.a.dist(self.pos) / w.a.dist(w.b).max(1e-4)).clamp(0.0, 1.0);
+            self.t = w.share_at(self.pos);
         }
     }
 
@@ -3526,9 +3636,9 @@ impl ConnDef {
         self.from.zip(self.to).filter(|_| self.line == 0)
     }
 
-    /// Whether it lies on its line.
-    pub fn on_line(&self, wires: &[Wire]) -> bool {
-        self.line != 0 && wires.iter().any(|w| w.id == self.line && w.distance_to(self.pos) < ON_WIRE)
+    /// Whether it lies on `w`.
+    pub fn lies_on(&self, w: &Wire) -> bool {
+        !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE
     }
 
     /// Whether it gives a number set by hand, which automatic numbering keeps: a point
@@ -3536,6 +3646,39 @@ impl ConnDef {
     pub fn fixes_number(&self) -> bool {
         !self.number.is_empty() && (self.fixed || !self.hidden)
     }
+}
+
+/// Brings the binding of `points` up to date with `wires`: a point on its line gets its share
+/// there, one that is not (written by an older build, moved, its wire changed or gone) is bound
+/// by its place ([`ConnDef::bind`]). One placed for a number ([`ConnDef::hidden`]) goes back onto its
+/// line at its share, and goes when that is gone and no wire is at its place. Binding again changes
+/// nothing.
+pub fn bind_points(points: &mut Vec<ConnDef>, wires: &[Wire]) {
+    if points.is_empty() {
+        return;
+    }
+    let mut lines: BTreeMap<u64, &Wire> = BTreeMap::new();
+    for w in wires {
+        lines.entry(w.id).or_insert(w);
+    }
+    points.retain_mut(|c| {
+        let line = lines.get(&c.line);
+        match line {
+            _ if c.from.is_some() => {}
+            Some(w) if c.lies_on(w) => c.t = w.share_at(c.pos),
+            Some(w) if c.hidden => c.pos = w.at_share(c.t.clamp(0.0, 1.0)),
+            _ => c.bind(wires),
+        }
+        !c.hidden || line.is_some() || lines.get(&c.line).is_some_and(|w| c.lies_on(w))
+    });
+}
+
+/// The IDs of the points [`Project::migrate_wire_numbers`] places: that of each wire (page ID,
+/// wire ID), and those in use.
+#[derive(Default)]
+struct PointIds {
+    of_wire: std::collections::HashMap<(u64, u64), u64>,
+    used: std::collections::HashSet<u64>,
 }
 
 /// How near to a wire a definition point lies on it, in millimetres.
@@ -3672,10 +3815,16 @@ impl Project {
     /// Content of a project file: the store form, the pages name their structure identifiers by row
     /// ([`structure_refs`]).
     pub fn to_json(&self) -> String {
+        self.checked_json().unwrap_or_default()
+    }
+
+    /// [`Project::to_json`] for whoever writes it to a file, a server or a vault: an error naming
+    /// the page whose drawing cannot be read (`Page::graphics_checked`), never an empty text.
+    pub fn checked_json(&self) -> Result<String, String> {
         let prj = self.complete();
-        let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj).unwrap_or_default());
+        let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj)).map_err(|e| e.to_string())?;
         let (stored, written) = (format!("\"format\": {},", prj.format), format!("\"format\": {},", prj.file_format()));
-        if stored == written { text } else { text.replacen(&stored, &written, 1) }
+        Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
     /// File format the project is written in: [`NEWEST_FORMAT`] while a page (parked pages of
@@ -3697,10 +3846,29 @@ impl Project {
         self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty()
     }
 
+    /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, parked
+    /// options and baselines too, so that a revision still equals the pages it was made of.
+    fn take_wire_numbers(&mut self) {
+        self.pages.iter_mut().for_each(Page::take_wire_numbers);
+        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+            if let options::Item::Page(pg) = &mut p.item {
+                pg.take_wire_numbers();
+            }
+        }
+        let outdated = |pages: &[Page]| pages.iter().any(|pg| !pg.outdated_numbers().is_empty());
+        for r in self.revisions.iter_mut().filter(|r| outdated(&r.pages.0)) {
+            std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(Page::take_wire_numbers);
+        }
+        for b in self.baselines.iter_mut().filter(|b| outdated(&b.project.0.pages)) {
+            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(Page::take_wire_numbers);
+        }
+    }
+
     pub fn normalize(&mut self) {
         self.standards.normalize_names();
         self.format = self.file_format();
         self.fix_next_id();
+        self.take_wire_numbers();
         self.migrate_wire_numbers();
         // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
         let cs = &mut self.check_settings;
@@ -3745,7 +3913,7 @@ impl Project {
     /// Makes `next_id` larger than the counter of every id of this client in use (and,
     /// for client 0, than the ids reserved for subprojects).
     pub fn fix_next_id(&mut self) {
-        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max();
+        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).filter_map(crate::objectid::given_counter).max();
         self.next_id = self.next_id.max(max.map_or(0, |m| m + 1));
         // Client 0 skips the ids reserved for subprojects: a working copy that took one
         // out keeps no counter of client 0 in the files.
@@ -3758,14 +3926,20 @@ impl Project {
     /// ([`ConnDef::hidden`]), one in the middle of each numbered wire; the next
     /// renumbering leaves one per connection (plan 2.20, PR 4). The pages of revisions,
     /// parked options and baselines too: the point of a wire has the same ID in all of
-    /// them, so that a revision still equals the pages it was made of.
+    /// them, so that a revision still equals the pages it was made of, and on every computer
+    /// and in every branch that opens the file ([`crate::objectid::derived`]).
     fn migrate_wire_numbers(&mut self) {
-        let mut ids = std::collections::HashMap::new();
+        let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
+        let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| matches!(&p.item, options::Item::Page(pg) if legacy(pg)));
+        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(legacy));
+        if !self.pages.iter().any(legacy) && !parked() && !kept() {
+            return;
+        }
+        let mut ids = PointIds { used: self.object_ids().into_iter().collect(), ..Default::default() };
         let mut pages = std::mem::take(&mut self.pages);
         let mut options = std::mem::take(&mut self.model_options);
         let mut revisions = std::mem::take(&mut self.revisions);
         let mut baselines = std::mem::take(&mut self.baselines);
-        let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
         for pg in &mut pages {
             self.migrate_page_numbers(pg, &mut ids);
         }
@@ -3785,23 +3959,32 @@ impl Project {
         (self.pages, self.model_options, self.revisions, self.baselines) = (pages, options, revisions, baselines);
     }
 
-    /// [`Project::migrate_wire_numbers`] of one page; `ids` holds the ID of the point of
-    /// each wire (page ID, wire ID) placed before. A wire whose line holds a point placed
+    /// [`Project::migrate_wire_numbers`] of one page. A wire whose line holds a point placed
     /// for its number already (a clip or file that kept the point and wrote the number on
     /// the wire) gives that point its number instead, and its ID to the revisions.
     #[allow(deprecated)]
-    fn migrate_page_numbers(&mut self, pg: &mut Page, ids: &mut std::collections::HashMap<(u64, u64), u64>) {
+    fn migrate_page_numbers(&mut self, pg: &mut Page, ids: &mut PointIds) {
+        // The first point placed for a number on each line.
+        let mut placed: BTreeMap<u64, usize> = BTreeMap::new();
+        for (i, c) in pg.conn_defs.iter().enumerate().filter(|(_, c)| c.hidden) {
+            let first = placed.entry(c.line).or_insert(i);
+            if c.id < pg.conn_defs[*first].id {
+                *first = i;
+            }
+        }
         for w in pg.wires.iter_mut().filter(|w| w.has_legacy_number()) {
             if !w.number.is_empty() {
                 let number = std::mem::take(&mut w.number);
-                match pg.conn_defs.iter_mut().filter(|c| c.hidden && c.line == w.id).min_by_key(|c| c.id) {
-                    Some(c) => {
+                match placed.get(&w.id) {
+                    Some(&i) => {
+                        let c = &mut pg.conn_defs[i];
                         (c.number, c.fixed) = (number, w.number_fixed);
-                        ids.entry((pg.id, w.id)).or_insert(c.id);
+                        ids.of_wire.entry((pg.id, w.id)).or_insert(c.id);
                     }
                     None => {
-                        let id = *ids.entry((pg.id, w.id)).or_insert_with(|| self.new_id());
-                        pg.conn_defs.push(ConnDef { id, pos: w.point_at(0.5), line: w.id, t: 0.5, hidden: true, fixed: w.number_fixed, number, ..Default::default() });
+                        let PointIds { of_wire, used } = &mut *ids;
+                        let id = *of_wire.entry((pg.id, w.id)).or_insert_with(|| crate::objectid::derived(w.id).filter(|id| used.insert(*id)).unwrap_or_else(|| self.new_id()));
+                        pg.conn_defs.push(ConnDef { id, pos: w.at_share(0.5), line: w.id, t: 0.5, hidden: true, fixed: w.number_fixed, number, ..Default::default() });
                     }
                 }
             }

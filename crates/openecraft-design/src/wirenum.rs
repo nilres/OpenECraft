@@ -308,6 +308,7 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     let mut todo = Vec::new();
     let mut skipped = Vec::new();
     let mut kept = Vec::new();
+    let mut overridden = Vec::new();
     for st in order {
         let net = &units[st.net];
         let kind = potential_of(prj, net, bridged).filter(|p| p.named).and_then(|p| def_of(&p.name)).map(|d| d.kind);
@@ -319,6 +320,8 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
             let unlocked = net.wires.iter().all(|w| !prj.pages[w.0].locked);
             if unlocked && on.len() > 1 && on.iter().all(|c| c.hidden) && numbers_in(prj, &points, net).len() == 1 {
                 kept.push((st.net, number.clone()));
+            } else if unlocked && on.iter().any(|c| !c.hidden && c.number == number) {
+                overridden.push((st.net, number.clone()));
             }
             used.insert(number);
         } else if !net.fluid && kind.is_some_and(|k| settings.skip_kinds.contains(&k)) {
@@ -403,6 +406,10 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     crate::model::connection::set_numbers(prj, &all, false);
     let kept: Vec<(&[(usize, u64)], &str)> = kept.iter().map(|(ni, n)| (units[*ni].wires.as_slice(), n.as_str())).collect();
     crate::model::connection::set_numbers(prj, &kept, true);
+    // Another connection may have got the automatic number a point placed by hand overrides.
+    for (ni, given) in overridden {
+        crate::model::connection::remove_overridden(prj, &units[ni].wires, &given, false);
+    }
     count
 }
 

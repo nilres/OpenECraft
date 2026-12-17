@@ -508,6 +508,33 @@ async fn saves_with_a_base_revision_lock_free_changes_and_report_the_rest() {
     assert_eq!(snap.project.pages[0].description, "anna 1");
 }
 
+/// An older program drops the binding of the definition points: only the page its user changed
+/// counts as changed, and the points are stored bound.
+#[tokio::test]
+async fn a_save_without_the_lines_of_definition_points_changes_no_other_page() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{ConnDef, Wire};
+    let app = app(None);
+    let mut project = two_pages();
+    for pg in &mut project.pages {
+        pg.wires.push(Wire { id: 1000 + pg.id, a: p(20.0, 20.0), b: p(60.0, 20.0), ..Default::default() });
+        pg.conn_defs.push(ConnDef { id: 2000 + pg.id, pos: p(30.0, 20.0), ..Default::default() });
+    }
+    let req = CreateRequest { name: "Plant 1".into(), user: "anna".into(), project };
+    let anna: Opened = ok(&app, "POST", "/api/v1/projects", &req).await;
+    let mut a = anna.snapshot.project.clone();
+    for c in a.pages.iter_mut().flat_map(|pg| &mut pg.conn_defs) {
+        assert_ne!(c.line, 0, "bound by the server");
+        (c.line, c.t) = (0, 0.0);
+    }
+    a.pages[0].description = "changed".into();
+    let first = a.pages[0].id;
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
+    let saved: Snapshot = ok(&app, "PUT", "/api/v1/projects/Plant%201", &req).await;
+    assert_eq!(saved.locks.iter().map(|l| l.target).collect::<Vec<_>>(), [Target::Page(first)]);
+    assert!(saved.project.pages.iter().flat_map(|pg| &pg.conn_defs).all(|c| c.line != 0 && c.t == 0.25));
+}
+
 #[tokio::test]
 async fn changes_made_by_others_since_the_base_are_not_overwritten() {
     let app = app(None);

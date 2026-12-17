@@ -97,7 +97,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
     // thousands of pins on large projects).
     let mut by_net: HashMap<usize, Vec<(String, PinAt)>> = HashMap::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        if pg.kind != PageKind::Schematic {
+        if !prj.analysed(pg) {
             continue;
         }
         for (si, s) in pg.symbols.iter().enumerate() {

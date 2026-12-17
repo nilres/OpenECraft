@@ -4,5 +4,8 @@
   without a number), joined again, reconnected at one end or when a symbol at its end
   is scaled. A new point shows only a number set by hand, so placing it
   for a colour leaves the automatic number free. Placing or changing a point
-  no longer writes its number onto the wires, a number typed for the connection is the
-  point's too, and the check no longer reports points as not applied.
+  no longer writes its number onto the wires (other numbers leave them), a number typed for
+  the connection is the point's too, automatic numbers written over those set by hand take
+  them off the points, and the check no longer reports points as not applied. Projects of
+  older versions keep the numbers they show: a point that gives another number than its
+  wire takes that one when the project is opened.

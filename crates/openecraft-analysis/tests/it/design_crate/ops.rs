@@ -384,6 +384,16 @@ fn merging_a_terminal_macro_fills_missing_modes_and_preserves_local_quantities_a
 }
 
 #[test]
+fn a_definition_that_differs_only_in_its_place_is_not_installed_twice() {
+    let symbol = |key: &str, sort_key: &str| openecraft_core::symlib::UserSymbol { key: key.into(), sort_key: sort_key.into(), ..Default::default() };
+    let mut project = Project::default();
+    project.symbols.push(symbol("user:moved", "V"));
+    let keys = openecraft_core::ops::merge_symbol_definitions(&mut project, &[symbol("user:moved", ""), symbol("user:moved", "k"), symbol("user:new", "k")]);
+    assert_eq!(keys, ["user:moved", "user:moved", "user:new"]);
+    assert_eq!(project.symbols.iter().map(|s| s.sort_key.as_str()).collect::<Vec<_>>(), ["V", ""], "the place of the project stays, a new one has none");
+}
+
+#[test]
 fn portable_clip_installs_definitions_without_overwriting_local_edits() {
     let mut project = Project::default();
     let definition = openecraft_core::symlib::UserSymbol { key: "user:portable".into(), name: "Incoming".into(), ..Default::default() };
@@ -814,10 +824,11 @@ fn a_fixed_number_stays_when_its_wire_is_deleted() {
     prj.fix_next_id();
     openecraft_core::conndef::set_number(&mut prj, &[(0, 3)], "5", true);
     openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "6", false);
+    let on_line = |c: &openecraft_core::model::ConnDef, wires: &[Wire]| wires.iter().any(|w| w.id == c.line && c.lies_on(w));
     let page = &mut prj.pages[0];
     assert!(page.conn_defs.iter().all(|c| !all_ids(page).contains(&c.id)), "hidden points are not selected");
     delete(page, &BTreeSet::from([3]));
-    let points: Vec<(u64, &str, bool)> = page.conn_defs.iter().map(|c| (c.line, c.number.as_str(), c.on_line(&page.wires))).collect();
+    let points: Vec<(u64, &str, bool)> = page.conn_defs.iter().map(|c| (c.line, c.number.as_str(), on_line(c, &page.wires))).collect();
     assert_eq!(points, [(1, "5", true), (2, "6", true)], "onto a wire at its end that holds none");
     // Automatic numbers come back with the next numbering.
     delete(page, &BTreeSet::from([2]));
@@ -828,7 +839,7 @@ fn a_fixed_number_stays_when_its_wire_is_deleted() {
     page.wires.retain(|w| w.id != 1);
     page.wires.push(Wire { id: 5, a: p(0.0, 0.0), b: p(0.0, 30.0), ..Default::default() });
     cleanup_wires(page);
-    assert_eq!((page.conn_defs[0].line, page.conn_defs[0].on_line(&page.wires)), (5, true));
+    assert_eq!((page.conn_defs[0].line, on_line(&page.conn_defs[0], &page.wires)), (5, true));
 }
 
 #[test]
@@ -1331,4 +1342,50 @@ fn a_pasted_definition_point_keeps_its_line() {
     let pasted = paste_mapped(&mut prj, 0, &alone, alone.anchor.unwrap_or_else(|| alone.bounds().min));
     let point = prj.pages[0].conn_defs.iter().find(|c| c.id == pasted.ids[&12]).unwrap();
     assert_eq!(point.line, 10, "{point:?}");
+}
+
+/// The point of a wire dropped as a duplicate goes to the one that stays, not to a wire crossing both.
+#[test]
+fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 9, a: p(30., 0.), b: p(30., 40.), ..Default::default() });
+    for id in [10, 11] {
+        prj.pages[0].wires.push(Wire { id, a: p(20., 20.), b: p(60., 20.), ..Default::default() });
+    }
+    prj.pages[0].conn_defs.push(ConnDef { id: 12, pos: p(30., 20.), line: 11, t: 0.25, ..Default::default() });
+    cleanup_wires(&mut prj.pages[0]);
+    assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
+    assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
+}
+
+/// Regression: the wires left keep an automatic number when the wire that holds its point goes, but
+/// get no second one.
+#[test]
+fn an_automatic_number_stays_with_the_wires_left() {
+    let mut prj = Project::default();
+    let j = p(20.0, 0.0);
+    prj.pages[0].wires = vec![Wire { id: 1, a: p(0.0, 0.0), b: j, ..Default::default() }, Wire { id: 2, a: j, b: p(40.0, 0.0), ..Default::default() }, Wire { id: 3, a: j, b: p(20.0, 60.0), ..Default::default() }];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 1), (0, 2), (0, 3)], "5", false);
+    let points = |page: &Page| page.conn_defs.iter().map(|c| (c.line, c.number.clone())).collect::<Vec<_>>();
+    assert_eq!(points(&prj.pages[0]), [(3, "5".to_string())]);
+    delete(&mut prj.pages[0], &BTreeSet::from([3]));
+    assert_eq!(points(&prj.pages[0]), [(1, "5".to_string())]);
+    // Wire 2 gets a number of its own, as two connections joined since: that of wire 1 goes with it.
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "6", false);
+    delete(&mut prj.pages[0], &BTreeSet::from([1]));
+    assert_eq!(points(&prj.pages[0]), [(2, "6".to_string())]);
+}
+
+/// Regression: duplicates that become one wire leave one automatic number, not two that contradict.
+#[test]
+fn duplicates_merged_leave_one_automatic_number() {
+    let mut prj = Project::default();
+    let wire = Wire { id: 1, a: p(0.0, 0.0), b: p(40.0, 0.0), ..Default::default() };
+    prj.pages[0].wires = vec![wire.clone(), Wire { id: 2, ..wire }];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 1)], "1", false);
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "2", false);
+    cleanup_wires(&mut prj.pages[0]);
+    assert_eq!(prj.pages[0].conn_defs.iter().map(|c| (c.line, c.number.as_str())).collect::<Vec<_>>(), [(1, "1")]);
 }

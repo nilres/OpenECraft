@@ -51,8 +51,8 @@ fn ids(prj: &Project) -> Vec<(u64, Option<usize>)> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         v.push((pg.id, Some(pi)));
-        // The drawn ids through `with_graphics`: a reader of the whole project.
-        v.extend(pg.with_graphics(|g| crate::options::item_ids_with(pg, g)).into_iter().map(|id| (id, Some(pi))));
+        // The drawn ids of a page on disk without loading it (`Page::drawn_ids`).
+        v.extend(crate::options::item_ids(pg).into_iter().map(|id| (id, Some(pi))));
     }
     v.extend(prj.ids_off_pages().into_iter().map(|id| (id, None)));
     v
@@ -100,7 +100,7 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     let mut max = None;
     for (id, pi) in ids(prj) {
         if crate::objectid::client_of(id) == prj.client {
-            max = max.max(Some(crate::objectid::counter_of(id)));
+            max = max.max(crate::objectid::given_counter(id));
         }
         if seen.insert(id, pi).is_some() {
             push(Severity::Error, tr_fmt!("Id {} is used more than once", id), pi.map(|pi| (pi, id)), pi.is_some());
