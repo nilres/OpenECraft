@@ -29,15 +29,20 @@ pasos siguientes se pueden probar en él.
   muestran en los cajetines (nombre, cliente, autor) y el marco y el cajetín
   predeterminados.
 - El proyecto se guarda como un único archivo `.oec` (*Archivo › Guardar*, Ctrl+S). En el
-  navegador, el proyecto se conserva en el almacenamiento del navegador y se descarga con
-  *Archivo › Descargar proyecto*. Para el control de versiones (git), la versión de
+  navegador, el proyecto se conserva como carpeta de proyecto en el sistema de archivos
+  privado del navegador, escrita archivo por archivo (un proyecto que una versión anterior
+  guardaba en el almacenamiento del navegador se traslada allí), y se descarga con
+  *Archivo › Descargar proyecto*. Una carpeta de proyecto (`.oecproj`) abierta allí se copia
+  en ese sistema de archivos y se guarda con cada cambio (*Archivo › Guardar* no descarga nada
+  para ella); *Archivo › Abrir proyecto* la
+  lista. Para el control de versiones (git), la versión de
   escritorio lo guarda también como proyecto dividido (*Archivo › Guardar como proyecto
   dividido…*): una carpeta con el índice `<name>.oecp` y un archivo pequeño por página,
   dispositivo y artículo, de modo que un cambio solo toca los archivos a los que afecta.
 - El primer *Archivo › Guardar* de un proyecto nuevo escribe, en la versión de escritorio, una **carpeta de proyecto** `Name.oecproj` (la carpeta contiene el archivo `Name.oecproj` con el nombre, el formato
   de archivo, el ID del proyecto y las normas, `project.json`, las carpetas `pages`,
   `data`, `documents` para los archivos incrustados, `models` y, cuando el proyecto las
-  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe, conjunto de reglas y esquema de marcado, y uno para la tabla de estilos de trazado y otro para el diccionario, en
+  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe, conjunto de reglas, esquema de marcado y definición de informe, y uno para la tabla de estilos de trazado y otro para el diccionario, en
   `library/general/<kind>/`). Después, una carpeta de proyecto se guarda con cada cambio, también al deshacer y rehacer: ya no hay nada que guardar, y *Archivo › Guardar como…* escribe una
   carpeta nueva. Esa carpeta es un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano (en el gestor de archivos) conserva el ID de su original: si se abre mientras el original sigue donde este ordenador lo abrió por última vez, el editor pregunta si la copia recibe un nuevo ID de proyecto (*Dar nuevo ID*) o lo conserva (*Conservar*, para una copia que ha de continuar como el mismo proyecto); *Archivo › Información del proyecto › Nuevo ID de proyecto* da uno más tarde. Por una carpeta movida no se pregunta, ni por ninguna carpeta dentro de un árbol de trabajo de git, donde una copia no se distingue de un clon. La carpeta que este ordenador abrió primero cuenta como el original. *Archivar proyecto…* (`.oecz`) empaqueta la carpeta, con sus archivos
   `library`, en un solo archivo para enviar. Límites: un guardado escribe varios archivos

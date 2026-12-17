@@ -25,13 +25,17 @@ panel layout. Most steps below can be tried on it.
 - *Project data › Project properties…* holds the project data shown in the title
   blocks (name, customer, creator) and the default plot frame and title block.
 - The project is saved as one `.oec` file (*File › Save*, Ctrl+S). In the browser the
-  project is kept in the browser storage and downloaded with *File › Download project*.
+  project is kept as a project folder in the browser's private file system, written file by
+  file (a project an earlier version kept in the browser storage moves there), and
+  downloaded with *File › Download project*. A project folder (`.oecproj`) opened there is
+  copied into that file system and saved on every change (*File › Save* downloads nothing for
+  it); *File › Open project* lists it.
   For version control (git) the desktop version also saves it as a split project
   (*File › Save as split project…*): a folder with the index `<name>.oecp` and one
   small file per page, device and part, so a change touches only the files it concerns.
 - The first *File › Save* of a new project on the desktop writes a **project folder** `Name.oecproj` (the folder holds the file `Name.oecproj` with the name, file format, project ID and
   standards, `project.json`, the folders `pages`, `data`, `documents` for embedded
-  files, `models` and, once the project uses them, `library` with one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form, rule set and labeling scheme, and one each for the plot style table and the dictionary, in `library/general/<kind>/`). From then on a project folder is saved on every change, also undo and redo: there is nothing more to save, and *File › Save as…* writes a new folder. That folder is a project of its own with a new project ID. A folder copied by hand (in the file manager) keeps the ID of its original: opened while the original is still where this computer last opened it, the editor asks whether the copy gets a new project ID (*Give new ID*) or keeps it (*Keep*, for a copy that is to go on as the same project); *File › Project information › New project ID* gives one later. A moved folder is not asked about, nor is any folder inside a git work tree, where a copy cannot be told from a clone. The folder this computer opened first counts as the original. *Archive project…* (`.oecz`) packs the folder, with its
+  files, `models` and, once the project uses them, `library` with one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form, rule set, labeling scheme and report definition, and one each for the plot style table and the dictionary, in `library/general/<kind>/`). From then on a project folder is saved on every change, also undo and redo: there is nothing more to save, and *File › Save as…* writes a new folder. That folder is a project of its own with a new project ID. A folder copied by hand (in the file manager) keeps the ID of its original: opened while the original is still where this computer last opened it, the editor asks whether the copy gets a new project ID (*Give new ID*) or keeps it (*Keep*, for a copy that is to go on as the same project); *File › Project information › New project ID* gives one later. A moved folder is not asked about, nor is any folder inside a git work tree, where a copy cannot be told from a clone. The folder this computer opened first counts as the original. *Archive project…* (`.oecz`) packs the folder, with its
   `library` files, into one file to send. Limits: a save writes several files one after
   the other and is not journaled across them yet, so a crash in the middle of a save can
   leave a mix of old and new files; keep a copy or use git. Before the first change of a
