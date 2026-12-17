@@ -1398,13 +1398,19 @@ impl Session {
     /// Folds what the folder lacks into its files now (Save), also changes that are no
     /// transaction of this session (a project restored with unsaved changes).
     pub fn fold_now(&mut self) {
+        // Save asks again about the newest file format.
+        (self.raise.held, self.raise.told) = (false, false);
+        self.discarded = false;
+        self.fold_rest();
+    }
+
+    /// [`Session::fold_now`] without the user's Save: a fold that waits for the answer about the
+    /// newest file format waits on, and nothing is asked again.
+    fn fold_rest(&mut self) {
         if self.stored.is_none() {
             return;
         }
         self.feed_journal();
-        // Save asks again about the newest file format.
-        (self.raise.held, self.raise.told) = (false, false);
-        self.discarded = false;
         if self.unfolded() {
             self.fold();
         }

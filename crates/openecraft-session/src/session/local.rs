@@ -82,8 +82,9 @@ impl Session {
     }
 
     fn fold_for_client(&mut self) -> local::Answer {
-        self.fold_now();
-        if self.unfolded() {
+        self.fold_rest();
+        // A fold that waits for the user's answer about the file format wrote nothing.
+        if self.raise.held || self.discarded || self.unfolded() {
             let why = self.save_error.clone().unwrap_or_else(|| tr("The changes could not be written to the files of the project").to_string());
             return local::Answer::Refused(why);
         }
@@ -125,7 +126,7 @@ impl Session {
         if let Some(journal) = &mut self.journal {
             _ = journal.flush();
         }
-        self.fold_now();
+        self.fold_rest();
     }
 }
 

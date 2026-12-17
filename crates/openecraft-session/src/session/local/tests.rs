@@ -161,3 +161,31 @@ fn an_edit_still_open_makes_the_transaction_of_another_program_wait_then_it_is_a
     s.undo();
     assert_eq!((s.prj.pages[0].name.as_str(), s.prj.info.name.as_str()), (name.as_str(), "Typed here"), "the step of the other program alone is taken back");
 }
+
+/// A project folder of the file format 8 whose open project came to need the newest one: its
+/// fold waits for the user's answer, after Cancel in the question.
+fn held_folder(tag: &str) -> (PathBuf, Session) {
+    use openecraft_core::model::SymbolInst;
+    let dir = std::env::temp_dir().join(format!("openecraft-session-local-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &Project::default()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = open_folder(&manifest);
+    s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+    s.commit(true);
+    s.fold_committed();
+    assert!(s.take_raise() && s.raise.held && s.is_host());
+    (manifest, s)
+}
+
+#[test]
+fn a_fold_that_waits_for_the_answer_about_the_format_is_refused_to_another_program_and_asks_nothing() {
+    let (_manifest, mut s) = held_folder("held");
+    let Answer::Refused(_) = ask(&mut s, Request::Fold) else { panic!("the files lack the edit") };
+    assert!(!s.take_raise(), "asked once, not by the request of another program");
+    s.window_focused(true);
+    s.window_focused(false);
+    assert!(!s.take_raise() && s.raise.held, "nor when the window loses the focus");
+    s.fold_now();
+    assert!(s.take_raise(), "Save asks again");
+}
