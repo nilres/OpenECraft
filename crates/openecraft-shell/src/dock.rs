@@ -111,6 +111,8 @@ pub enum ToolPane {
     PropertyDatabase,
     SymbolEditor,
     Forms,
+    /// The library items of the project with their hashes and revisions.
+    LibraryItems,
     ReportBlocks,
     Parts,
     DataPortal,
@@ -118,6 +120,8 @@ pub enum ToolPane {
     Vault,
     Plugins,
     PluginCommands,
+    /// The tables of the panes of the plugins (`openecraft_api::PluginPane`).
+    PluginPanes,
     Assistant,
     /// The devices of the running simulation and the scenarios of the project.
     Simulation,
@@ -135,7 +139,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 49] = [
+    pub const ALL: [ToolPane; 51] = [
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
@@ -171,6 +175,7 @@ impl ToolPane {
         ToolPane::PropertyDatabase,
         ToolPane::SymbolEditor,
         ToolPane::Forms,
+        ToolPane::LibraryItems,
         ToolPane::ReportBlocks,
         ToolPane::Parts,
         ToolPane::DataPortal,
@@ -178,6 +183,7 @@ impl ToolPane {
         ToolPane::Vault,
         ToolPane::Plugins,
         ToolPane::PluginCommands,
+        ToolPane::PluginPanes,
         ToolPane::Assistant,
         ToolPane::Simulation,
         ToolPane::Timing,
@@ -204,7 +210,7 @@ impl ToolPane {
     pub fn window_size(self) -> [f32; 2] {
         use ToolPane as T;
         match self {
-            T::Reports | T::Tables | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::Forms | T::Parts | T::DataPortal => [960.0, 640.0],
+            T::Reports | T::Tables | T::PlcHardware | T::Harnesses | T::FieldWiring | T::Buildings | T::Compare | T::ImportPreview | T::ReplayConflicts | T::Preplanning | T::SingleLine | T::Process | T::Electrical | T::Inspection | T::Integration | T::Projects | T::SymbolEditor | T::Forms | T::LibraryItems | T::Parts | T::DataPortal => [960.0, 640.0],
             T::Help | T::Potentials | T::ConnectionClasses | T::Plugs | T::ProjectServer | T::Vault | T::Plugins | T::Assistant | T::Simulation | T::PlcProgram | T::Lighting => [480.0, 560.0],
             T::PageProperties => [480.0, 640.0],
             _ => [720.0, 500.0],
@@ -619,8 +625,8 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
             tools(&[T::Reports, T::ReportBlocks, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ReplayConflicts, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
         (tr_const!("Tools"), tools(&[T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
-        (tr_const!("Master data"), tools(&[T::SymbolEditor, T::Forms, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
-        (tr_const!("Plugins"), tools(&[T::PluginCommands, T::Plugins])),
+        (tr_const!("Master data"), tools(&[T::SymbolEditor, T::Forms, T::LibraryItems, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
+        (tr_const!("Plugins"), tools(&[T::PluginCommands, T::PluginPanes, T::Plugins])),
         (tr_const!("Help"), tools(&[T::Help])),
     ]
 }

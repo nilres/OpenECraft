@@ -43,10 +43,11 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // workspace tools read and write the workspace files of the editor, which belong to no
     // project; 129 and 130: `import_system_dictionary` and `system_dictionary` read and write
     // the system dictionary of this computer, which all projects share; 131: `fold_journal` asks
-    // the editor that hosts a project folder to fold, for the pre-commit hook; 132 and 133:
-    // `replay_conflicts` and `take_replayed` decide the conflicts the session's opening of
-    // a project folder replayed.
-    assert!(all().count() <= 133, "the project commands are plugin commands: {}", all().count());
+    // the editor that hosts a project folder to fold, for the pre-commit hook; 132: `plugin_pane`
+    // reads the panes of the plugins, which are no commands; 133: `library_history` reads the history
+    // segments of a project folder on disk; 134 and 135: `replay_conflicts` and `take_replayed`
+    // decide the conflicts the session's opening of a project folder replayed.
+    assert!(all().count() <= 135, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
