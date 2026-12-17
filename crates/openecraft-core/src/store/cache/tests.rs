@@ -168,9 +168,11 @@ fn with_document() -> Project {
     prj
 }
 
-/// The demo with a plot frame of the standard IEC in front of General: file format 9.
+/// The demo without definition points and with a plot frame of the standard IEC in front of
+/// General: file format 9.
 fn with_standards() -> Project {
     let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
     let frame = crate::frame::PlotFrame { name: "Client".into(), ..Default::default() };
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
     prj.standards.order = vec!["iec".into()];

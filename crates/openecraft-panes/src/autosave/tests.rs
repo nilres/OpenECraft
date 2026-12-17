@@ -165,7 +165,7 @@ fn a_project_the_start_up_replaced_keeps_a_recovery_copy_that_cannot_be_read() {
     store.store(PROJECT, b"oec-deflate-base64:a copy of a newer version".to_vec());
     let mut autosave = Autosave::start(store, &ctx, &PartsDb::default());
     let mut session = Session::new(named("start"), None);
-    // File › Start closes the project of the start: no change of the user.
+    // the welcome page closes the project of the start: no change of the user.
     session.replace(named("none"), None, None);
     autosave.started(&session);
     autosave.poll(&mut session, &mut PartsDb::default());
