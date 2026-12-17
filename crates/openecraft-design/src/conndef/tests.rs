@@ -227,3 +227,34 @@ fn a_number_on_a_point_takes_away_the_points_placed_for_others() {
     let shown = crate::wirenum::wire_numbers(&prj, &open, Some(0));
     assert_eq!([10, 11, 12].map(|id| shown[&id].as_str()), ["W7", "W7", "6"]);
 }
+
+/// Regression: applying the points of the project leaves the cable and core of a wire alone whose
+/// number is on a point placed for it.
+#[test]
+fn applying_all_points_keeps_the_cable_of_a_numbered_wire() {
+    let mut prj = project();
+    prj.pages[0].wires[2].set_cable("-W1");
+    prj.pages[0].wires[2].core = "2".into();
+    assert_eq!(set_number(&mut prj, &[(0, 12)], "7", false), 1);
+    assert_eq!(apply_all(&mut prj), 0);
+    let w = &prj.pages[0].wires[2];
+    assert_eq!((w.cable.as_str(), w.core.as_str()), ("-W1", "2"));
+}
+
+/// Regression: a point placed for a number goes back onto its wire when that is moved by an edit
+/// that places no points, and goes with it.
+#[test]
+fn a_point_placed_for_a_number_follows_its_wire_and_goes_with_it() {
+    let mut prj = project();
+    set_number(&mut prj, &[(0, 12)], "7", true);
+    let before = prj.clone();
+    (prj.pages[0].wires[2].a, prj.pages[0].wires[2].b) = (p(100.0, 80.0), p(140.0, 80.0));
+    follow(&mut prj, &before, None);
+    let c = &prj.pages[0].conn_defs[0];
+    assert_eq!((c.line, c.pos, c.number.as_str()), (12, p(120.0, 80.0), "7"));
+    let before = prj.clone();
+    prj.pages[0].wires.retain(|w| w.id != 12);
+    follow(&mut prj, &before, None);
+    assert!(prj.pages[0].conn_defs.is_empty());
+    assert!(orphans(&prj).is_empty());
+}

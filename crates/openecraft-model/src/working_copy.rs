@@ -702,7 +702,7 @@ impl Project {
     /// as their JSON, read once. `Ok(None)`: there is no clash; an error names why a clash
     /// cannot be resolved.
     pub fn resolve_clash(&mut self, theirs: &serde_json::Value, base: Option<&serde_json::Value>, own: &str, counters: &BTreeMap<u16, u64>, retired: &BTreeSet<u16>) -> Result<Option<Renumbered>, String> {
-        use crate::objectid::{client_of, counter_of, make};
+        use crate::objectid::{client_of, given_counter, make};
         use openecraft_i18n::{tr, tr_fmt};
         if own.is_empty() {
             return Err(tr("This computer has no ID in the project").into());
@@ -756,7 +756,7 @@ impl Project {
             }
             None => Default::default(),
         };
-        let used = ours_ids.iter().chain(&theirs_ids).filter(|id| client_of(**id) == to).map(|id| counter_of(*id) + 1).max();
+        let used = ours_ids.iter().chain(&theirs_ids).filter(|id| client_of(**id) == to).filter_map(|id| Some(given_counter(*id)? + 1)).max();
         let start = counters.get(&to).copied().unwrap_or(0).max(used.unwrap_or(0));
         let ids: BTreeMap<u64, u64> = ours_ids.iter().filter(|id| from.contains(&client_of(**id)) && !pushed.contains(id)).zip(start..).map(|(old, counter)| (*old, make(to, counter))).collect();
         let range = prop_range(to);

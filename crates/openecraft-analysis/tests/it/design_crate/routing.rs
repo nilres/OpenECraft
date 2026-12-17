@@ -1327,6 +1327,12 @@ fn a_symbol_put_onto_a_wire_is_inserted_into_it() {
     assert_eq!(insert_into_wires(&mut prj, 0, &BTreeSet::from([lamp])), 1);
     assert_eq!(number(&prj, lower), "W7");
     assert_eq!(prj.pages[0].conn_defs.iter().map(|c| (c.line, c.t)).collect::<Vec<_>>(), [(lower, 0.5)]);
+    // Regression: also where the symbol is nearer to the start and the point was on the new piece.
+    let next = wire(&mut prj, p(80.0, 104.0), p(80.0, 300.0));
+    openecraft_core::conndef::set_number(&mut prj, &[(0, next)], "W8", true);
+    let lamp = sym(&mut prj, "lamp", p(80.0, 124.0));
+    assert_eq!(insert_into_wires(&mut prj, 0, &BTreeSet::from([lamp])), 1);
+    assert_eq!(number(&prj, next), "W8");
 }
 
 /// Points on a wire cut by an inserted symbol: one before the cut stays on the kept

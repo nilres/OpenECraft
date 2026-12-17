@@ -3663,6 +3663,14 @@ pub fn bind_points(points: &mut Vec<ConnDef>, wires: &[Wire]) {
     });
 }
 
+/// The IDs of the points [`Project::migrate_wire_numbers`] places: that of each wire (page ID,
+/// wire ID), and those in use.
+#[derive(Default)]
+struct PointIds {
+    of_wire: std::collections::HashMap<(u64, u64), u64>,
+    used: std::collections::HashSet<u64>,
+}
+
 /// How near to a wire a definition point lies on it, in millimetres.
 pub const ON_WIRE: f32 = 0.01;
 
@@ -3883,7 +3891,7 @@ impl Project {
     /// Makes `next_id` larger than the counter of every id of this client in use (and,
     /// for client 0, than the ids reserved for subprojects).
     pub fn fix_next_id(&mut self) {
-        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max();
+        let max = self.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == self.client).filter_map(crate::objectid::given_counter).max();
         self.next_id = self.next_id.max(max.map_or(0, |m| m + 1));
         // Client 0 skips the ids reserved for subprojects: a working copy that took one
         // out keeps no counter of client 0 in the files.
@@ -3896,14 +3904,20 @@ impl Project {
     /// ([`ConnDef::hidden`]), one in the middle of each numbered wire; the next
     /// renumbering leaves one per connection (plan 2.20, PR 4). The pages of revisions,
     /// parked options and baselines too: the point of a wire has the same ID in all of
-    /// them, so that a revision still equals the pages it was made of.
+    /// them, so that a revision still equals the pages it was made of, and on every computer
+    /// and in every branch that opens the file ([`crate::objectid::derived`]).
     fn migrate_wire_numbers(&mut self) {
-        let mut ids = std::collections::HashMap::new();
+        let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
+        let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| matches!(&p.item, options::Item::Page(pg) if legacy(pg)));
+        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(legacy));
+        if !self.pages.iter().any(legacy) && !parked() && !kept() {
+            return;
+        }
+        let mut ids = PointIds { used: self.object_ids().into_iter().collect(), ..Default::default() };
         let mut pages = std::mem::take(&mut self.pages);
         let mut options = std::mem::take(&mut self.model_options);
         let mut revisions = std::mem::take(&mut self.revisions);
         let mut baselines = std::mem::take(&mut self.baselines);
-        let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
         for pg in &mut pages {
             self.migrate_page_numbers(pg, &mut ids);
         }
@@ -3923,23 +3937,32 @@ impl Project {
         (self.pages, self.model_options, self.revisions, self.baselines) = (pages, options, revisions, baselines);
     }
 
-    /// [`Project::migrate_wire_numbers`] of one page; `ids` holds the ID of the point of
-    /// each wire (page ID, wire ID) placed before. A wire whose line holds a point placed
+    /// [`Project::migrate_wire_numbers`] of one page. A wire whose line holds a point placed
     /// for its number already (a clip or file that kept the point and wrote the number on
     /// the wire) gives that point its number instead, and its ID to the revisions.
     #[allow(deprecated)]
-    fn migrate_page_numbers(&mut self, pg: &mut Page, ids: &mut std::collections::HashMap<(u64, u64), u64>) {
+    fn migrate_page_numbers(&mut self, pg: &mut Page, ids: &mut PointIds) {
+        // The first point placed for a number on each line.
+        let mut placed: BTreeMap<u64, usize> = BTreeMap::new();
+        for (i, c) in pg.conn_defs.iter().enumerate().filter(|(_, c)| c.hidden) {
+            let first = placed.entry(c.line).or_insert(i);
+            if c.id < pg.conn_defs[*first].id {
+                *first = i;
+            }
+        }
         for w in pg.wires.iter_mut().filter(|w| w.has_legacy_number()) {
             if !w.number.is_empty() {
                 let number = std::mem::take(&mut w.number);
-                match pg.conn_defs.iter_mut().filter(|c| c.hidden && c.line == w.id).min_by_key(|c| c.id) {
-                    Some(c) => {
+                match placed.get(&w.id) {
+                    Some(&i) => {
+                        let c = &mut pg.conn_defs[i];
                         (c.number, c.fixed) = (number, w.number_fixed);
-                        ids.entry((pg.id, w.id)).or_insert(c.id);
+                        ids.of_wire.entry((pg.id, w.id)).or_insert(c.id);
                     }
                     None => {
-                        let id = *ids.entry((pg.id, w.id)).or_insert_with(|| self.new_id());
-                        pg.conn_defs.push(ConnDef { id, pos: w.point_at(0.5), line: w.id, t: 0.5, hidden: true, fixed: w.number_fixed, number, ..Default::default() });
+                        let PointIds { of_wire, used } = &mut *ids;
+                        let id = *of_wire.entry((pg.id, w.id)).or_insert_with(|| crate::objectid::derived(w.id).filter(|id| used.insert(*id)).unwrap_or_else(|| self.new_id()));
+                        pg.conn_defs.push(ConnDef { id, pos: w.at_share(0.5), line: w.id, t: 0.5, hidden: true, fixed: w.number_fixed, number, ..Default::default() });
                     }
                 }
             }

@@ -261,3 +261,26 @@ fn a_wire_number_beside_its_point_goes_onto_the_point() {
     assert_eq!(points, [(20, true, "5")]);
     assert!(loaded.pages[0].wires.iter().all(|w| !w.has_legacy_number()));
 }
+
+/// Regression: two computers (or two branches) that open the same older file place the same points,
+/// and the ID of a new object does not follow theirs.
+#[test]
+fn the_points_of_an_older_file_are_the_same_on_every_computer() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 11, a: p(0.0, 0.0), b: p(40.0, 0.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 10, a: p(40.0, 0.0), b: p(40.0, 20.0), ..Default::default() });
+    prj.fix_next_id();
+    let mut old: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    for (w, number) in old["pages"][0]["wires"].as_array_mut().unwrap().iter_mut().zip(["5", "6"]) {
+        w["number"] = number.into();
+    }
+    let mut one = Project::from_json(&old.to_string()).unwrap();
+    old["next_id"] = 900.into();
+    let other = Project::from_json(&old.to_string()).unwrap();
+    assert_eq!(one.pages[0].conn_defs, other.pages[0].conn_defs);
+    let nets = openecraft_core::netlist::Netlist::build(&one, false);
+    assert_eq!(openecraft_core::wirenum::number_of(&one, &nets.nets[nets.wire_net[&10]]), "6", "the number of the lowest wire, as before");
+    assert!(one.next_id < 1 << 40, "{}", one.next_id);
+    let id = one.new_id();
+    assert!(!one.object_ids().contains(&id));
+}

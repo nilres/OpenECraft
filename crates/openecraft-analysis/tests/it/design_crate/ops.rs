@@ -1357,3 +1357,35 @@ fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
     assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
 }
+
+/// Regression: the wires left keep an automatic number when the wire that holds its point goes, but
+/// get no second one.
+#[test]
+fn an_automatic_number_stays_with_the_wires_left() {
+    let mut prj = Project::default();
+    let j = p(20.0, 0.0);
+    prj.pages[0].wires = vec![Wire { id: 1, a: p(0.0, 0.0), b: j, ..Default::default() }, Wire { id: 2, a: j, b: p(40.0, 0.0), ..Default::default() }, Wire { id: 3, a: j, b: p(20.0, 60.0), ..Default::default() }];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 1), (0, 2), (0, 3)], "5", false);
+    let points = |page: &Page| page.conn_defs.iter().map(|c| (c.line, c.number.clone())).collect::<Vec<_>>();
+    assert_eq!(points(&prj.pages[0]), [(3, "5".to_string())]);
+    delete(&mut prj.pages[0], &BTreeSet::from([3]));
+    assert_eq!(points(&prj.pages[0]), [(1, "5".to_string())]);
+    // Wire 2 gets a number of its own, as two connections joined since: that of wire 1 goes with it.
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "6", false);
+    delete(&mut prj.pages[0], &BTreeSet::from([1]));
+    assert_eq!(points(&prj.pages[0]), [(2, "6".to_string())]);
+}
+
+/// Regression: duplicates that become one wire leave one automatic number, not two that contradict.
+#[test]
+fn duplicates_merged_leave_one_automatic_number() {
+    let mut prj = Project::default();
+    let wire = Wire { id: 1, a: p(0.0, 0.0), b: p(40.0, 0.0), ..Default::default() };
+    prj.pages[0].wires = vec![wire.clone(), Wire { id: 2, ..wire }];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 1)], "1", false);
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "2", false);
+    cleanup_wires(&mut prj.pages[0]);
+    assert_eq!(prj.pages[0].conn_defs.iter().map(|c| (c.line, c.number.as_str())).collect::<Vec<_>>(), [(1, "1")]);
+}

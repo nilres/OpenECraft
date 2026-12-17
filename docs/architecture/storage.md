@@ -486,6 +486,8 @@ Plan [3.25](../roadmap/plans/3-25-readable-files.md) builds this form.
 
 **Every object is keyed by a hidden ID.** No user-facing value is ever a key or a reference. In the files an ID is
 written `"client.counter"` (`"3.17"`: object 17 of client 3); in memory it is a 64-bit number ([ADR 0001](../adr/0001-object-ids.md)).
+The point placed for the number of a wire is not counted: its ID is that of the wire with the top bit of the counter
+set, so that two computers or branches that place it give it the same one, and the counter does not follow it.
 
 - Every object has a hidden ID: objects, geometry, connectivity, links, operations, snapshots, library items,
   documents and models. A record's file follows from its ID (its group's range, or the ID itself for a large record).

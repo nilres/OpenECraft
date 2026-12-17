@@ -214,7 +214,9 @@ pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed
         });
     }
     for ((pi, line), pos, number) in placed {
-        let id = prj.new_id();
+        // The same on every computer and in every branch, as in `Project::migrate_wire_numbers`.
+        let own = crate::objectid::derived(line).filter(|id| !prj.pages[pi].conn_defs.iter().any(|c| c.id == *id));
+        let id = own.unwrap_or_else(|| prj.new_id());
         prj.pages[pi].conn_defs.push(ConnDef { id, pos, line, t: 0.5, hidden: true, fixed, number: number.to_string(), ..Default::default() });
         n += 1;
     }
@@ -234,6 +236,13 @@ pub fn remove_overridden(prj: &mut Project, wires: &[(usize, u64)], number: &str
     for &(pi, line) in wires {
         prj.pages[pi].conn_defs.retain(|c| !(c.hidden && c.line == line && c.number != number && (include_fixed || !c.fixed)));
     }
+}
+
+/// Keeps one point placed for a number on each of the lines `lines`, which several wires became:
+/// an automatic number goes where another point placed for a number is.
+pub fn join_numbers(points: &mut Vec<ConnDef>, lines: &HashSet<u64>) {
+    let mut held: HashSet<u64> = points.iter().filter(|c| c.hidden && c.fixed && lines.contains(&c.line)).map(|c| c.line).collect();
+    points.retain(|c| !c.hidden || c.fixed || !lines.contains(&c.line) || held.insert(c.line));
 }
 
 /// The page [`set_number`] places a point on for the number `number` of the connection of

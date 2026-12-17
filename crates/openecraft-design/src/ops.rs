@@ -539,9 +539,9 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
 /// the definition points on those wires keep their share of the drawn length.
 fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);
-    let line = |wires: &[Wire], id: u64| wires.iter().position(|w| w.id == id);
+    let lines: HashMap<u64, usize> = page.wires.iter().enumerate().map(|(i, w)| (w.id, i)).collect();
     let held: Vec<(usize, f32)> = page.conn_defs.iter().enumerate().filter_map(|(i, c)| {
-        let w = &page.wires[line(&page.wires, c.line)?];
+        let w = &page.wires[*lines.get(&c.line)?];
         c.lies_on(w).then(|| (i, w.share_at(c.pos)))
     }).collect();
     for w in &mut page.wires {
@@ -559,7 +559,7 @@ fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     }
     for (i, share) in held {
         let c = &mut page.conn_defs[i];
-        if let Some(w) = line(&page.wires, c.line).map(|at| &page.wires[at]) {
+        if let Some(w) = lines.get(&c.line).map(|&at| &page.wires[at]) {
             (c.pos, c.t) = (w.at_share(share), share);
         }
     }
@@ -707,7 +707,7 @@ pub fn mirror(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>) {
 pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     let drawn = selects_drawn(page, sel);
     page.symbols.retain(|s| !sel.contains(&s.id));
-    keep_fixed_numbers(page, sel);
+    keep_numbers(page, sel);
     page.wires.retain(|w| !sel.contains(&w.id));
     page.texts.retain(|t| !sel.contains(&t.id));
     if drawn {
@@ -715,7 +715,7 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
         page.graphics_mut().dimensions_mut().retain(|s| !sel.contains(&s.id));
         page.graphics_mut().images_mut().retain(|s| !sel.contains(&s.id));
     }
-    // A point placed for a number goes with its wire.
+    // A point placed for a number goes with its wire, when no other took it.
     page.conn_defs.retain(|s| !sel.contains(&s.id) && !(s.hidden && sel.contains(&s.line)));
     page.cable_defs.retain(|s| !sel.contains(&s.id));
     page.junctions.retain(|s| !sel.contains(&s.id));
@@ -743,28 +743,51 @@ pub fn restack(page: &mut Page, sel: &BTreeSet<u64>, front: bool) -> usize {
     n
 }
 
-/// Moves the points that fix a number ([`ConnDef::fixes_number`]) placed for it on the wires
-/// `gone`, about to be removed, onto a wire that stays and touches an end of theirs and holds
-/// no such point yet: before numbers were kept on points, the other wires kept it.
-fn keep_fixed_numbers(page: &mut Page, gone: &BTreeSet<u64>) {
+/// Moves the points placed for a number on the wires `gone`, about to be removed, onto a wire that
+/// stays, touches an end of theirs and holds no such point yet: before numbers were kept on points,
+/// the other wires kept it. One of an automatic number only where the wires left with it hold none.
+fn keep_numbers(page: &mut Page, gone: &BTreeSet<u64>) {
     let ends: HashMap<u64, [P; 2]> = page.wires.iter().filter(|w| gone.contains(&w.id)).map(|w| (w.id, [w.a, w.b])).collect();
+    if ends.is_empty() {
+        return;
+    }
     let mut held: HashSet<u64> = page.conn_defs.iter().filter(|c| c.hidden && !gone.contains(&c.line)).map(|c| c.line).collect();
-    for c in page.conn_defs.iter_mut().filter(|c| c.hidden && c.fixes_number()) {
-        let Some(ends) = ends.get(&c.line) else { continue };
-        let stays = |w: &&Wire| !gone.contains(&w.id) && !held.contains(&w.id) && !w.a.same(w.b) && ends.iter().any(|&e| w.distance_to(e) < crate::model::ON_WIRE);
-        if let Some(w) = page.wires.iter().find(stays) {
-            (c.line, c.t, c.pos) = (w.id, 0.5, w.at_share(0.5));
-            held.insert(w.id);
+    let Page { wires, conn_defs, .. } = page;
+    let left: Vec<&Wire> = wires.iter().filter(|w| !gone.contains(&w.id) && !w.a.same(w.b)).collect();
+    // Those set by hand first.
+    for fixed in [true, false] {
+        for c in conn_defs.iter_mut().filter(|c| c.hidden && !c.number.is_empty() && c.fixed == fixed) {
+            let Some(ends) = ends.get(&c.line) else { continue };
+            let Some(w) = left.iter().find(|w| !held.contains(&w.id) && ends.iter().any(|&e| w.distance_to(e) < crate::model::ON_WIRE)) else { continue };
+            if fixed || !holds_number(&left, w, &held) {
+                (c.line, c.t, c.pos) = (w.id, 0.5, w.at_share(0.5));
+                held.insert(w.id);
+            }
         }
     }
+}
+
+/// Whether one of the wires `wires` joined to `from`, end on wire, is among `held`.
+fn holds_number(wires: &[&Wire], from: &Wire, held: &HashSet<u64>) -> bool {
+    let touch = |a: &Wire, b: &Wire| [a.a, a.b].iter().any(|&e| b.distance_to(e) < crate::model::ON_WIRE);
+    let mut seen = HashSet::from([from.id]);
+    let mut open = vec![from];
+    while let Some(w) = open.pop() {
+        if held.contains(&w.id) {
+            return true;
+        }
+        open.extend(wires.iter().copied().filter(|x| (touch(x, w) || touch(w, x)) && seen.insert(x.id)));
+    }
+    false
 }
 
 /// Removes zero length wires and merges exact duplicates; the definition points of a duplicate
 /// go to the wire that stays.
 pub fn cleanup_wires(page: &mut Page) {
     let empty: BTreeSet<u64> = page.wires.iter().filter(|w| w.a.same(w.b)).map(|w| w.id).collect();
-    keep_fixed_numbers(page, &empty);
+    keep_numbers(page, &empty);
     page.wires.retain(|w| !w.a.same(w.b));
+    page.conn_defs.retain(|c| !(c.hidden && empty.contains(&c.line)));
     let mut seen:HashMap<_,Vec<usize>> = HashMap::new();
     let mut kept: Vec<Wire> = Vec::new();
     let mut gone: Vec<(u64, u64)> = Vec::new();
@@ -788,6 +811,7 @@ pub fn cleanup_wires(page: &mut Page) {
             c.bind(&page.wires);
         }
     }
+    crate::model::connection::join_numbers(&mut page.conn_defs, &gone.iter().map(|g| g.1).collect());
 }
 
 const CLIP_MAGIC: &str = "openecraft-clipboard-v1";

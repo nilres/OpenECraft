@@ -9,6 +9,7 @@ use crate::geom::P;
 use crate::model::*;
 use crate::netlist::{Net, Netlist};
 use crate::issue::{Issue, Severity};
+use std::collections::HashMap;
 pub use crate::model::connection::{definition_points_of, effective, placing_page, set_number, set_numbers, values_of, Index, Source, Value, Values};
 
 /// Wire of the page the point `q` lies on.
@@ -93,11 +94,11 @@ fn count_changed(before: &Project, after: &Project) -> usize {
         .sum()
 }
 
-/// Applies all connection definition points of the project. Returns the number of
-/// wires changed.
+/// Applies all connection definition points of the project but those placed for a number,
+/// which give nothing else. Returns the number of wires changed.
 pub fn apply_all(prj: &mut Project) -> usize {
     let open = Netlist::build(prj, false);
-    let ids: Vec<(usize, u64)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.conn_defs.iter().map(move |c| (pi, c.id))).collect();
+    let ids: Vec<(usize, u64)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.conn_defs.iter().filter(|c| !c.hidden).map(move |c| (pi, c.id))).collect();
     let before = prj.clone();
     for (pi, id) in ids {
         apply(prj, &open, pi, id);
@@ -171,10 +172,12 @@ fn loose(prj: &Project, before: &Project, pages: Option<&[u64]>) -> Vec<(usize, 
             continue;
         }
         let mut points = pg.conn_defs.clone();
+        let by_id = |pg: &Page| pg.wires.iter().enumerate().map(|(i, w)| (w.id, i)).collect::<HashMap<u64, usize>>();
+        let (lines, old_lines) = (by_id(pg), old.map(by_id).unwrap_or_default());
+        let old_points: HashMap<u64, &ConnDef> = old.iter().flat_map(|o| &o.conn_defs).map(|c| (c.id, c)).collect();
         for c in points.iter_mut().filter(|c| c.from.is_none()) {
-            let Some(old) = old.filter(|o| o.conn_defs.iter().any(|x| x.id == c.id && x.pos == c.pos && x.line == c.line)) else { continue };
-            let line = |wires: &[Wire]| wires.iter().position(|w| w.id == c.line);
-            let (Some(was), Some(now)) = (line(&old.wires), line(&pg.wires)) else { continue };
+            let Some(old) = old.filter(|_| old_points.get(&c.id).is_some_and(|x| x.pos == c.pos && x.line == c.line)) else { continue };
+            let (Some(&was), Some(&now)) = (old_lines.get(&c.line), lines.get(&c.line)) else { continue };
             let (was, now) = (&old.wires[was], &pg.wires[now]);
             // Its wire runs elsewhere now, not only shorter (cut, or with an end moved along it).
             let left = now.bend != was.bend || was.distance_to(now.a) >= ON_WIRE || was.distance_to(now.b) >= ON_WIRE;
