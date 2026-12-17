@@ -83,6 +83,8 @@ pub struct Session {
     /// Tools the MCP server offers: names or prefixes ending in `*`; empty = all
     /// (`OPENECRAFT_MCP_TOOLS`).
     pub mcp_tools: Vec<String>,
+    /// `OPENECRAFT_MCP_TOOLS` was set: the offer is a boundary, not only a short list.
+    pub mcp_tools_restricted: bool,
     /// Folder the files of the MCP tools must be in; `None` = anywhere (the command
     /// line). See `mcp::root_from_env`.
     pub mcp_root: Option<PathBuf>,
@@ -139,6 +141,7 @@ impl Session {
             vault,
             plugins,
             mcp_tools: Vec::new(),
+            mcp_tools_restricted: false,
             mcp_root: None,
             templates: None,
             origin: openecraft_core::engine::Origin::Cli,
@@ -158,6 +161,8 @@ impl Session {
         let vault = std::mem::replace(&mut self.vault, Vault::new(Box::new(Http)));
         let mut run = Session::with(server, vault, std::mem::take(&mut self.plugins));
         run.templates = self.templates.clone();
+        run.mcp_tools = self.mcp_tools.clone();
+        run.mcp_tools_restricted = self.mcp_tools_restricted;
         run.mcp_root = self.mcp_root.clone();
         run.origin = self.origin;
         run

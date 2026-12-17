@@ -298,6 +298,9 @@ impl App {
             let open_net = self.session.analysis.open.wire_net.get(&id).map(|&n| self.session.analysis.open.nets[n].clone());
             let numbered = wirenum::unit_of_wire(&self.session.prj, &self.session.analysis.open, id);
             let number_now = numbered.as_ref().map(|n| wirenum::number_of(&self.session.prj, n)).unwrap_or_default();
+            let manual = numbered.as_ref().is_some_and(|n| wirenum::fixed_in(&self.session.prj, &openecraft_core::conndef::Index::new(&self.session.prj, n.wires.iter().map(|w| w.0)), n));
+            let number_from = numbered.as_ref().and_then(|n| number_source(&self.session.prj, n));
+            let given = open_net.as_ref().map(|n| point_values(&self.session.prj, n, id)).unwrap_or_default();
             let mut number = number_now.clone();
             let here = Dt::of_page(&self.session.prj.pages[pi]);
             let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
@@ -336,8 +339,11 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
                         .on_hover_text(tr("Applies to all wires of this connection; automatic numbering keeps manual numbers"));
-                    if w.number_fixed {
+                    if manual {
                         ui.weak(tr("manual"));
+                    }
+                    if let Some(from) = &number_from {
+                        ui.weak(from.as_str());
                     }
                 });
                 ui.end_row();
@@ -385,6 +391,13 @@ impl App {
                 ui.text_edit_singleline(&mut w.wire_type);
                 ui.end_row();
                 potentials_ui::class_field(ui, &mut w.class, &self.session.prj.connection_classes);
+                for (name, value) in [(openecraft_i18n::tr_const!("Colour"), &given.color), (openecraft_i18n::tr_const!("Cross-section"), &given.cross_section), (openecraft_i18n::tr_const!("Connection class"), &given.class), (openecraft_i18n::tr_const!("Cable"), &given.cable), (openecraft_i18n::tr_const!("Core"), &given.core)] {
+                    if let Some(from) = open_net.as_ref().and_then(|n| point_source(&self.session.prj, n, value.source)) {
+                        ui.label(tr(name));
+                        ui.weak(from);
+                        ui.end_row();
+                    }
+                }
                 ui.label(tr("From"));
                 ui.label(format!("{:.0} / {:.0}", w.a.x, w.a.y));
                 ui.end_row();
@@ -1054,12 +1067,12 @@ impl App {
                 ui.separator();
                 ui.label(RichText::new(tr("Cross references")).strong());
                 let mut jump = None;
-                for (kind, locs) in [(tr("Main"), &dev.mains), (tr("Aux"), &dev.auxs), ("", &dev.others)] {
+                for (kind, locs) in [(tr("Main"), &dev.mains), (tr("Aux"), &dev.auxs), ("", &dev.others), ("", &dev.overviews)] {
                     for loc in locs {
                         let inst = self.session.prj.pages[loc.page].symbols.iter().find(|x| x.id == loc.sym_id);
                         let Some(inst) = inst else { continue };
                         let dname = self.session.prj.symbol(&inst.sym).map(|d| tr(d.name)).unwrap_or("?");
-                        let extra = if inst.label.is_empty() { inst.pins.join("-") } else { inst.label.clone() };
+                        let extra = function_name(&self.session.prj, inst);
                         let me = if loc.sym_id == s.id { " ◀" } else { "" };
                         if ui.link(format!("{} {kind} {dname} {extra}{me}", loc.reference(&self.session.prj))).clicked() {
                             jump = Some((loc.page, loc.sym_id));
@@ -1110,6 +1123,33 @@ impl App {
     }
 }
 
+/// Where the number of the connection `unit` comes from, when not from the points placed
+/// for it: a definition point placed by hand (with its page) or a wire of an older file.
+fn number_source(prj: &Project, unit: &openecraft_core::netlist::Net) -> Option<String> {
+    let index = openecraft_core::conndef::Index::new(prj, unit.wires.iter().map(|w| w.0));
+    match wirenum::number_value_in(prj, &index, unit).source {
+        openecraft_core::conndef::Source::Wire => Some(tr("from the wire").to_string()),
+        source => point_source(prj, unit, source),
+    }
+}
+
+/// The values the definition points placed by hand give the connection `net`: the one
+/// nearer the source where several give one; the cable and core of those on the wire `id`.
+fn point_values(prj: &Project, net: &openecraft_core::netlist::Net, id: u64) -> openecraft_core::conndef::Values {
+    let index = openecraft_core::conndef::Index::new(prj, net.wires.iter().map(|w| w.0));
+    let points: Vec<&ConnDef> = wirenum::points_in(prj, &index, net).into_iter().filter(|c| !c.hidden).collect();
+    let on_wire: Vec<&ConnDef> = points.iter().copied().filter(|c| c.line == id).collect();
+    let wire = openecraft_core::conndef::values_of(&on_wire);
+    openecraft_core::conndef::Values { cable: wire.cable, core: wire.core, ..openecraft_core::conndef::values_of(&points) }
+}
+
+/// "from the definition point on page …" for a value of the connection `net` given by a
+/// point placed by hand.
+fn point_source(prj: &Project, net: &openecraft_core::netlist::Net, source: openecraft_core::conndef::Source) -> Option<String> {
+    let openecraft_core::conndef::Source::Point(id) = source else { return None };
+    net.wires.iter().map(|w| &prj.pages[w.0]).find(|pg| pg.conn_defs.iter().any(|c| c.id == id && !c.hidden)).map(|pg| tr_fmt!("from the definition point on page {}", pg.name))
+}
+
 /// The open edits for what the user did in a property grid.
 fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) -> Vec<Open> {
     edits
@@ -1145,6 +1185,14 @@ fn pin_ends_field(ui: &mut egui::Ui, id: u64, pins: &[String], ends: &mut std::c
             };
         }
     });
+}
+
+/// What names a function in the list of its device: its label (of a further placement the one of its function), else
+/// its connection points (of a further placement those it shows, else those of its function).
+fn function_name(prj: &Project, s: &SymbolInst) -> String {
+    let f = prj.function_of(s);
+    let pins = if s.pins.iter().all(String::is_empty) { &f.pins } else { &s.pins };
+    if f.label.is_empty() { pins.join("-") } else { f.label.clone() }
 }
 
 #[cfg(test)]

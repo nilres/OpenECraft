@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: çizginin üst / sol ucu enine sağ / alt kola gider · 2: sol / üst kola (varsayılan 2)
 A cable definition needs a start and an end point	Kablo tanımı bir başlangıç ve bir bitiş noktası gerektirir
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Yaygın bir güneşlik: screen, roller_blind, blackout, venetian_25 veya louvres_80
+A connection needs two different connection points	Bir bağlantı iki farklı bağlantı noktası gerektirir
 A copper bar needs at least one segment	Bir bakır bara için en az bir segment gerekli
 A mounting plane cannot be parallel to {}	Bir montaj düzlemi şuna paralel olamaz: {}
 A new formula {} needs its formula	Yeni {} formülünün bir ifadesi olmalıdır
@@ -106,6 +107,7 @@ Bend radius of cables as a multiple of the diameter	Çapın katı olarak kablola
 Bend radius of tubes as a multiple of the diameter	Çapın katı olarak tüplerin bükme yarıçapı
 Bend radius of wires as a multiple of the diameter	Çapın katı olarak tellerin bükme yarıçapı
 Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10	Segmentler arasındaki bükümler: açı, dik büküm için e, r<yarıçap>, ör. 90; -90 e; 45 r10
+Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)	Satır gösterildiğinde sütun ile satır arasında (varsayılan: ayırıcı ile aynı; boş bırakılırsa bitişik yazılır, örn. /3.4B)
 Between page and column (default .)	Sayfa ile sütun arasında (varsayılan .)
 Black on white, as printed in black and white	Siyah beyaz yazdırılmış gibi beyaz üzerine siyah
 Bonding point	Kuşaklama noktası
@@ -332,6 +334,7 @@ Draw wires in their colour	Telleri kendi renklerinde çiz
 Draw wires to the connection points facing its free arms	Boş kollarına bakan bağlantı noktalarına tel çiz
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Çizim ölçeği: sayfadaki milimetre başına gerçek uzunluk, ör. 1 : 50 için 50 (şekillerin boyutları, yeni ölçülendirmeler)
 Draws a circuit from a description on a new page	Bir açıklamaya göre yeni bir sayfaya devre çizer
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Bir cihazın fonksiyonunu bir kez daha çizer, örn. tek hat olarak veya bir genel bakış sayfasında: yeni sembol onun verilerini gösterir. Yalnızca tek hat olarak çizilmiş bir fonksiyon çok hatlı sembolünü bu yolla alır. Gösterim türü sayfaya ve sembole göre belirlenir. page ve symbol yerine enclosure verilirse, bir ana fonksiyonun cihazını pano yerleşimine yerleştirir
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Bir sayfayı önizlemesinin gösterdiği gibi SVG olarak çizer; seçenekler: siyah beyaz, öğelere ortalanmış, yazdırılmayan katmanların öğeleriyle, çapraz referanslar olmadan (her biri varsayılan olarak kapalı)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Herhangi bir şekilde dış hattı olan bir bölge çizer: ana fonksiyonu içinde olan cihazlar sayfanınkiler yerine onun yapı tanımlayıcılarını alır
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	İki bağlantı noktası arasına tel çizer, ör. -K1:A1 ile -S1:14 arası (belirsiz olanlar için #id:pin, potansiyeller için ad, tanımı olmayan noktalar için 1, 2…)
@@ -368,6 +371,7 @@ End holes from the bar end as a multiple of the width	Genişliğin katı olarak 
 End: device tag and connection point, e.g. -S1:14	Bitiş: cihaz etiketi ve bağlantı noktası, ör. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Kaçış yolu: calculate_emergency_lighting'in gösterdiği şekliyle kimliği
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Bir bağlantının kaynağını ve hedefini tek adımda değiştirir; her ucun sonlandırmaları ve diğer verileri bağlantı noktasında kalır
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Bir yerleştirmenin sembolünü aynı sayıda bağlantı noktası olan bir sembolle değiştirir; veriler ve teller korunur. update_symbol farklı sayıda bağlantı noktası olan bir sembolü de kabul eder
 Explain a page	Sayfayı açıkla
 Explains the circuits and devices of a page	Bir sayfanın devrelerini ve cihazlarını açıklar
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Projeyi list_exports formatlarından birinde dışa aktarır; ikili formatlar (dwg, jt) için çıktı dosyası gerekir
@@ -535,8 +539,12 @@ Invalid value for {}: {}	{} için geçersiz değer: {}
 It goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
 Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
+Item id of the symbol (list_placements)	Sembolün öğe kimliği (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	Fonksiyonun sembolünün veya yerleştirmelerinden birinin sembolünün öğe kimliği (list_placements)
+Item id of the symbol or the panel item (list_placements)	Sembolün veya pano yerleşimindeki öğenin öğe kimliği (list_placements)
 Item ids	Öğe kimlikleri
 Item numbers	Öğe numaraları
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	{} öğesi pano yerleşiminde: set_panel_item veya place_panel_device ile değiştirin
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Seçili olarak çizilen öğeler, centre_view bunları gösterir (düzenleyicide: varsayılan olarak seçim)
 Its name	Adı
 Jumper number	Köprü numarası
@@ -704,6 +712,7 @@ Machine of the copper bars	Bakır baraların makinesi
 Machine of the sheet metal faces	Sac yüzeylerin makinesi
 Machine {} is in use	{} makinesi kullanımda
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Bakım faktörü: yaşlanmış lambalar ve kirli yüzeylerle geriye kalan ışık payı, 0'ın üzerinde 1'e kadar (varsayılan 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Bir fonksiyonu cihazının ana fonksiyonu yapar: cihazın diğer ana fonksiyon sembolleri yardımcı fonksiyon olur
 Makes pages or page items content of a project option	Sayfaları veya sayfa öğelerini bir proje seçeneğinin içeriği yapar
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Bir konnektörün pinlerindeki telleri yassı (şerit) kablonun damarları yapar: IDC konnektörlerdeki gibi pin n, damar n'yi alır
 Manufacturer to prefer	Tercih edilen üretici
@@ -725,6 +734,7 @@ Month of the moment the daylight is shown at, 1 to 12; give it with the day	Gün
 Month, 1 to 12; give it with the day	Ay, 1 ila 12; günle birlikte verin
 Motions of the simulation	Simülasyonun hareketleri
 Mounting height above the floor in mm (default: that of the part)	Zeminden mm cinsinden montaj yüksekliği (varsayılan: parçanınki)
+Mounting layout: the one face shown alone, larger and with the legend plates of its devices (plate, door, left, right, rear, roof or bottom); all: every face that carries items	Montaj yerleşimi: tek başına, daha büyük ve cihazlarının etiket plakalarıyla gösterilen yüz (plate, door, left, right, rear, roof veya bottom); all: eleman taşıyan tüm yüzler
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montaj düzlemi: adı veya panodaki numarası (1 ilkidir)
 Mounting plate size as width and height; empty object restores the centred plate	Montaj plakası boyutu genişlik ve yükseklik olarak; boş nesne ortalanmış plakayı geri getirir
 Mounting size must contain a positive width and height	Montaj boyutu pozitif bir genişlik ve yükseklik içermelidir
@@ -736,6 +746,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Bir fişin bir pinini başka bir pinin önüne taşır; hiçbir şey yeniden numaralandırılmaz
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Bir rapor formunun gösterilen bir sütununu gösterilen başka bir sütunun önüne taşır; gizli sütunlar gizli kalır
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Bir yapı tanımlayıcısını kendi seviyesindeki tanımlayıcılar arasında veya bir sayfa yönünün kodunu kodlar arasında taşır; hiçbir şey yeniden numaralandırılmaz
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Bir cihazın sembolünü taşır, başka bir sayfaya da: kimliğini, etiketini ve bağlantılarını korur; ayrıldığı sayfadaki teller orada kalır. Aynı sayfada move_items birden çok öğeyi taşır
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Proje kütüphanesindeki bir sembolü, ekleme merkezinde kendi kütüphanesindeki başka bir sembolün önüne taşır; yalnızca sıralama anahtarları değişir
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Bir klemensi şeridindeki başka bir klemensin önüne taşır; sembollerinde katları olan bir şeritte bloğun tamamı taşınır; hiçbir şey yeniden numaralandırılmaz
 Moves an air-termination rod, changes its height, renames or removes it	Bir paratoner çubuğunu taşır, yüksekliğini değiştirir, yeniden adlandırır veya kaldırır
@@ -938,15 +949,18 @@ Page name (default: all pages)	Sayfa adı (varsayılan: tüm sayfalar)
 Page name (default: next number)	Sayfa adı (varsayılan: sonraki numara)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Hedefin sayfası: full (varsayılan) veya local (iki sayfa aynı bölümdeyse bölüm içindeki numara)
 Page template (list_page_templates) instead of kind	kind yerine sayfa şablonu (list_page_templates)
+Page to move it to (default: its page)	Taşınacağı sayfa (varsayılan: bulunduğu sayfa)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	{} sayfası {} sayfa tipini alamaz: türünün tipine dayanmıyor ({})
 Page {} holds functions, which a graphic page type does not take: {}	{} sayfası, grafik sayfa tipinin kabul etmediği fonksiyonlar içeriyor: {}
 Page {} is generated and cannot be edited	Sayfa {} otomatik oluşturulur ve düzenlenemez
+Page {} is no mounting layout	{} sayfası bir montaj yerleşimi değil
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Ekli sayfalar (3.a) önceki sayfanın alt sayfaları olarak kalır (varsayılan true)
 Panel layout checks	Pano yerleşimi kontrolleri
 Panel manufacturing	Pano üretimi
 Panel of a field grid: with its plastic cover (false: taken off)	Alan ızgarasının paneli: plastik kapağıyla (false: çıkarılmış)
 Paper height in mm (custom paper)	mm cinsinden kâğıt yüksekliği (özel kâğıt)
 Paper width in mm (custom paper)	mm cinsinden kâğıt genişliği (özel kâğıt)
+Parameter {} does not go with {}	{} parametresi {} ile birlikte kullanılamaz
 Parameters of the prompt	İstemin parametreleri
 Part lifecycle	Parça yaşam döngüsü
 Part number of a luminaire for the ceiling	Bir tavan armatürünün parça numarası
@@ -986,7 +1000,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Üç telin birleştiği yere yönlü bir T parçası yerleştirir: şema sırası yerine bağlantının iki telinin çıktığı cihazı (kaynak) ve hedeflerinin sırasını belirler
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	İki telin kesiştiği yere yönlü bir kesişme yerleştirir: onları bağlar ve çizgisinin her ucu önce düz, sonra enine bir kola bağlanır
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Bir parçayı sayfaya yerleştirir: ana işlevinin sembolü bağlantı noktası tanımlarıyla, parçanın atandığı yeni bir cihaz olarak (proje parçaları ve örnek katalog)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Bir sayfaya sembol yerleştirir. Etiket verilmezse sonraki boş etiket kullanılır; yardımcı kontaklar cihazlarının sonraki boş kontak numaralarını alır
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Bir sayfaya kendi başına bir fonksiyon olarak sembol yerleştirir; place_function var olan bir fonksiyonu bir kez daha çizer. Etiket verilmezse sonraki boş etiket kullanılır; yardımcı kontaklar cihazlarının sonraki boş kontak numaralarını alır
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Saha güzergâh ağının bir düğümüne bir pano (+CAB1), bir cihaz (-M1) veya bir makine konumu (+M1) yerleştirir
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Bir yüzeye pano aksesuarı (fan, filtre, kablo rakoru, lamba, kol, PE barası) yerleştirir
 Places of the group (0 = not limited)	Grubun yerleri (0 = sınırsız)
@@ -1108,6 +1122,7 @@ Removes a report block; the pages it generated stay	Bir rapor bloğunu kaldırı
 Removes a routing path or reservation	Bir yönlendirme yolunu veya ayrılmış alanı kaldırır
 Removes a segment with everything below it	Bir segmenti altındaki her şeyle birlikte kaldırır
 Removes a station; its cards stay unassigned, its bus connections are removed	Bir istasyonu kaldırır; kartları atanmamış kalır, bus bağlantıları kaldırılır
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Bir cihazın sembolünü kaldırır. Sembol fonksiyonunun verilerini taşıyorsa, verileri bir ek yerleştirme devralır; bir ana fonksiyonun tek yerleştirmesi kaldırılmaz (delete_device cihazı siler). Bir cihazı pano yerleşiminden de kaldırır
 Removes a user property with all its values and placements	Bir kullanıcı özelliğini tüm değerleri ve yerleştirmeleriyle birlikte kaldırır
 Removes the bus connection of a port	Bir portun bus bağlantısını kaldırır
 Removes the bus system with its connections	Bus sistemini bağlantılarıyla birlikte kaldırır
@@ -1588,6 +1603,8 @@ Wire numbering and wiring marks	Tel numaralandırma ve kablolama işaretleri
 Wire type, e.g. H07V-K	Tel tipi, ör. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Bağlantısız kesişen teller: none, arc, bridge veya gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Koruma cihazlarına göre fazla ince teller ve kabloların gerilim düşümü (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 0 ile: bağlantının gittiği bağlantı noktası, <sembol kimliği>:<pin dizini>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 0 ile: bağlantının başladığı bağlantı noktası, <sembol kimliği>:<pin dizini>
 With the daylight factor of every point of the grid	Izgaranın her noktasının gün ışığı faktörüyle
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Raporların başlık, ad ve arama terimlerinde (VDE 0100-600 gibi standartlar) aranacak kelimeler
 Working area in x, mm	x yönünde çalışma alanı, mm

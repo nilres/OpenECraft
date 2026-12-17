@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: linjens övre / vänstra ände går tvärs över till höger / nedre arm · 2: till vänster / övre arm (standard 2)
 A cable definition needs a start and an end point	En kabeldefinition kräver en start- och en slutpunkt
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Ett vanligt solskydd: screen, roller_blind, blackout, venetian_25 eller louvres_80
+A connection needs two different connection points	En förbindelse behöver två olika anslutningspunkter
 A copper bar needs at least one segment	En kopparskena behöver minst ett avsnitt
 A mounting plane cannot be parallel to {}	Ett monteringsplan kan inte vara parallellt med {}
 A new formula {} needs its formula	En ny formel {} behöver sin formel
@@ -332,6 +333,7 @@ Draw wires in their colour	Rita ledningar i deras färg
 Draw wires to the connection points facing its free arms	Rita ledare till anslutningspunkterna som är vända mot dess fria armar
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Ritningsskala: verklig längd per millimeter på sidan, t.ex. 50 för 1 : 50 (storlekar på former, nya måttsättningar)
 Draws a circuit from a description on a new page	Ritar en krets utifrån en beskrivning på en ny sida
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Ritar en funktion hos en apparat en gång till, t.ex. i enlinje eller på en översiktssida: den nya symbolen visar funktionens data. En funktion som bara är ritad i enlinje får sin flerlinjesymbol på detta sätt. Representationstypen följer av sidan och symbolen. Med enclosure i stället för page och symbol placerar det apparaten för en huvudfunktion i skåplayouten
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Ritar en sida som SVG så som förhandsvisningen visar den; alternativ: i svartvitt, centrerad på objekt, med objekten på lager som inte skrivs ut, utan korsreferenser (vart och ett av som standard)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Ritar ett område med en kontur av valfri form: apparaterna vars huvudfunktion ligger i det får dess strukturbeteckningar i stället för sidans
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Ritar en ledning mellan två anslutningspunkter, t.ex. -K1:A1 till -S1:14 (#id:pin för tvetydiga, namnet för potentialer, 1, 2… för punkter utan beteckning)
@@ -368,6 +370,7 @@ End holes from the bar end as a multiple of the width	Ändhål från skenänden 
 End: device tag and connection point, e.g. -S1:14	Slut: apparatbeteckning och anslutningspunkt, t.ex. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Utrymningsväg: dess id som calculate_emergency_lighting visar det
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Byter källa och mål för en förbindelse i ett steg; avslutningarna och övriga data för varje ände stannar vid dess anslutningspunkt
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Byter symbolen för en placering mot en med samma antal anslutningspunkter; data och ledningar behålls. update_symbol tar även en med ett annat antal
 Explain a page	Förklara en sida
 Explains the circuits and devices of a page	Förklarar kretsarna och apparaterna på en sida
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporterar projektet i ett format från list_exports; binära format (dwg, jt) kräver en utdatafil
@@ -535,8 +538,12 @@ Invalid value for {}: {}	Ogiltigt värde för {}: {}
 It goes back by itself while nothing moves it forward	Den går tillbaka av sig själv så länge ingenting flyttar den framåt
 Item id	Objekt-ID
 Item id of the frame	Elementets id för ramen
+Item id of the symbol (list_placements)	Objekt-ID för symbolen (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	Objekt-ID för symbolen för funktionen eller för en av dess placeringar (list_placements)
+Item id of the symbol or the panel item (list_placements)	Objekt-ID för symbolen eller objektet i skåplayouten (list_placements)
 Item ids	Objekt-ID:n
 Item numbers	Objektnummer
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Objekt {} finns i skåpslayouten: ändra det med set_panel_item eller place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Objekt som ritas markerade och som centre_view visar (i redigeraren: som standard markeringen)
 Its name	Dess namn
 Jumper number	Bygelnummer
@@ -704,6 +711,7 @@ Machine of the copper bars	Maskin för kopparskenorna
 Machine of the sheet metal faces	Maskin för plåtytorna
 Machine {} is in use	Maskinen {} används
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Underhållsfaktor: den andel av ljuset som återstår med åldrade lampor och smutsiga ytor, över 0 upp till 1 (standard 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Gör en funktion till huvudfunktion för sin apparat: apparatens andra symboler för en huvudfunktion blir hjälpfunktioner
 Makes pages or page items content of a project option	Gör sidor eller sidobjekt till innehåll i ett projektalternativ
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Gör ledarna vid en kontakts stift till ledare i en flatkabel: stift n får ledare n, som på IDC-kontakter
 Manufacturer to prefer	Föredragen tillverkare
@@ -736,6 +744,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Flyttar ett stift i ett kontaktdon före ett annat stift; inget numreras om
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Flyttar en visad kolumn i ett rapportformulär före en annan visad kolumn; dolda kolumner förblir dolda
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Flyttar en strukturbeteckning bland beteckningarna på dess nivå eller en kod för en sidaspekt bland koderna; inget numreras om
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Flyttar en symbol för en apparat, även till en annan sida: den behåller sitt ID, sin beteckning och sina länkar; ledningar på sidan den lämnar blir kvar där. På samma sida flyttar move_items flera objekt
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Flyttar en symbol i projektbiblioteket före en annan symbol i dess bibliotek i infogningscentret; bara sorteringsnycklar ändras
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Flyttar en plint före en annan plint på dess plintrad; på en plintrad med våningar på symbolerna flyttas hela blocket; inget numreras om
 Moves an air-termination rod, changes its height, renames or removes it	Flyttar en spetsledare, ändrar dess höjd, byter namn på den eller tar bort den
@@ -938,6 +947,7 @@ Page name (default: all pages)	Sidnamn (standard: alla sidor)
 Page name (default: next number)	Sidnamn (standard: nästa nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Målets sida: full (standard) eller local (nummer inom avsnittet om båda sidorna ligger i samma avsnitt)
 Page template (list_page_templates) instead of kind	Sidmall (list_page_templates) i stället för kind
+Page to move it to (default: its page)	Sida att flytta den till (standard: dess sida)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sida {} kan inte ta sidtypen {}: den bygger inte på typen för sidans slag ({})
 Page {} holds functions, which a graphic page type does not take: {}	Sida {} innehåller funktioner, som en grafisk sidtyp inte tar emot: {}
 Page {} is generated and cannot be edited	Sida {} genereras och kan inte redigeras
@@ -947,6 +957,7 @@ Panel manufacturing	Skåptillverkning
 Panel of a field grid: with its plastic cover (false: taken off)	Fält i ett fältraster: med sin plastkåpa (false: borttagen)
 Paper height in mm (custom paper)	Papperets höjd i mm (anpassat papper)
 Paper width in mm (custom paper)	Papperets bredd i mm (anpassat papper)
+Parameter {} does not go with {}	Parametern {} kan inte användas tillsammans med {}
 Parameters of the prompt	Promptens parametrar
 Part lifecycle	Artikelns livscykel
 Part number of a luminaire for the ceiling	Artikelnummer för en takarmatur
@@ -986,7 +997,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Placerar ett riktat T-stycke där tre ledare möts: det anger den apparat som förbindelsens två ledare utgår från (källan) och ordningen på deras mål i stället för schemats ordning
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Placerar en riktad korsning där två ledare korsar varandra: den förbinder dem, och varje ände av dess linje kopplas först rakt fram och sedan till en arm tvärs över
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Placerar en artikel på en sida: symbolen för dess huvudfunktion med anslutningsbeteckningarna, som en ny apparat som artikeln tilldelas (projektartiklar och exempelkatalogen)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Placerar en symbol på en sida. Utan beteckning används nästa lediga; hjälpkontakter får nästa lediga kontaktnummer för sin apparat
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Placerar en symbol på en sida som en egen funktion; place_function ritar en befintlig en gång till. Utan beteckning används nästa lediga; hjälpkontakter får nästa lediga kontaktnummer för sin apparat
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Placerar en kapsling (+CAB1), en apparat (-M1) eller en maskinplacering (+M1) vid en nod i kabelvägsnätet
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Placerar ett kapslingstillbehör (fläkt, filter, kabelförskruvning, belysning, handtag, PE-skena) på en yta
 Places of the group (0 = not limited)	Gruppens platser (0 = obegränsat)
@@ -1108,6 +1119,7 @@ Removes a report block; the pages it generated stay	Tar bort ett rapportblock; d
 Removes a routing path or reservation	Tar bort en dragningsväg eller reservation
 Removes a segment with everything below it	Tar bort ett segment med allt under det
 Removes a station; its cards stay unassigned, its bus connections are removed	Tar bort en station; dess kort förblir otilldelade, dess bussanslutningar tas bort
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Tar bort en symbol för en apparat. Om den innehåller sin funktions data tar en ytterligare placering över dem; den enda placeringen av en huvudfunktion tas inte bort (delete_device tar bort apparaten). Tar även bort en apparat från skåplayouten
 Removes a user property with all its values and placements	Tar bort en användaregenskap med alla dess värden och placeringar
 Removes the bus connection of a port	Tar bort bussanslutningen för en port
 Removes the bus system with its connections	Tar bort bussystemet med dess anslutningar
@@ -1588,6 +1600,8 @@ Wire numbering and wiring marks	Ledningsnumrering och inkopplingsmarkeringar
 Wire type, e.g. H07V-K	Ledningstyp, t.ex. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Ledningar som korsar utan förbindelse: none, arc, bridge eller gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Ledningar som är för klena för sitt skyddsdon och kablarnas spänningsfall (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Med line 0: anslutningspunkten som förbindelsen leder till, <symbol-id>:<stiftindex>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Med line 0: anslutningspunkten som förbindelsen utgår från, <symbol-id>:<stiftindex>
 With the daylight factor of every point of the grid	Med dagsljusfaktorn för varje punkt i rutnätet
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Ord att söka i rapporternas titlar, namn och söktermer (standarder som VDE 0100-600)
 Working area in x, mm	Arbetsområde i x, mm
