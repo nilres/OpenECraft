@@ -285,7 +285,11 @@ fn a_read_that_was_not_declared_is_named_once_however_often_it_happens() {
 
 /// The example with strips, its pages on a frame of its own with other columns than the default one.
 pub fn with_frames() -> Project {
-    let (_, mut prj) = with_strips();
+    framed(with_strips().1)
+}
+
+/// `prj` with the frame of 3 columns and 2 rows on all its pages.
+fn framed(mut prj: Project) -> Project {
     let mut frame = openecraft_core::frame::find(&prj, openecraft_core::frame::DEFAULT);
     (frame.name, frame.columns, frame.rows) = ("Plant 3x2".into(), 3, 2);
     prj.forms.frames.push(frame);
@@ -1029,7 +1033,10 @@ fn a_definition_and_the_device_list_follow_the_settings_of_this_computer_a_forma
 fn the_connection_list_shows_the_columns_numbered_over_the_project_as_its_function() {
     let reports = builtin();
     let k = ReportKind::ConnectionList;
-    let mut prj = with_frames();
+    // Connections on several pages, which the numbering over the project tells apart.
+    let several = |prj: &Project| prj.pages.iter().filter(|p| p.wires.len() > 1).count() > 1;
+    let e = openecraft_core::sample::EXAMPLES.iter().find(|e| several(&(e.build)())).expect("an example with wires on several pages");
+    let mut prj = framed((e.build)());
     let each = analysis(&prj, &mut QueryDb::default(), &reports).report(&prj, k).unwrap();
     prj.forms.frames.last_mut().unwrap().column_numbering = openecraft_core::frame::ColumnNumbering::Project;
     let an = analysis(&prj, &mut QueryDb::default(), &reports);
