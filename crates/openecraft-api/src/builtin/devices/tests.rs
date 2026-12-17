@@ -138,7 +138,7 @@ mod typed {
     #[test]
     fn the_converted_commands_are_listed_and_have_a_context_body() {
         let p = Plugins::new(Vec::<String>::new());
-        for n in ["add_device_part", "set_device_part_quantity", "add_accessory"] {
+        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part"] {
             assert!(TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
         }
         for n in ["rename_device", "delete_device", "rename_symbol_device", "renumber_devices"] {
@@ -169,6 +169,21 @@ mod typed {
         let prj = demo_project();
         let after = step(&prj, "add_accessory", json!({ "tag": "-K1", "part": "GEN.AUX-1NO1NC" }), "devices");
         assert!(after.devices["-K1"].parts.iter().any(|r| r.number == "GEN.AUX-1NO1NC"));
+    }
+
+    #[test]
+    fn selecting_a_part_is_typed() {
+        let mut prj = demo_project();
+        // Scrambled designations, so that the part's templates fill them again.
+        for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == "-K1" && s.sym == "no") {
+            s.pins = vec!["x".into(), "y".into()];
+        }
+        let old = prj.devices["-K1"].parts[0].number.clone();
+        let coil = |p: &&parts::Part| !p.accessory && p.number != old && p.functions.iter().any(|f| f.kind == parts::FnKind::Coil) && p.functions.iter().filter(|f| f.kind == parts::FnKind::No).count() >= 3;
+        let number = parts::catalog().iter().find(coil).unwrap().number.clone();
+        let after = step(&prj, "select_part", json!({ "tag": "-K1", "part": number }), "devices");
+        assert_eq!(after.devices["-K1"].parts[0].number, number);
+        assert!(after.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == "-K1" && s.sym == "no" && s.pins != ["x", "y"]));
     }
 }
 
