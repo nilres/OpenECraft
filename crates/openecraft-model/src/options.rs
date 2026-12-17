@@ -103,7 +103,14 @@ pub fn item_ids_with(pg: &Page, g: page_graphics::PageGraphics<'_>) -> Vec<u64> 
 /// project, an inserted subproject).
 pub fn item_ids_mut(pg: &mut Page, mut f: impl FnMut(&mut u64)) {
     pg.symbols.iter_mut().for_each(|x| f(&mut x.id));
-    pg.wires.iter_mut().for_each(|x| f(&mut x.id));
+    let mut wires = std::collections::HashMap::new();
+    pg.wires.iter_mut().for_each(|x| {
+        let old = x.id;
+        f(&mut x.id);
+        wires.entry(old).or_insert(x.id);
+    });
+    // Definition points stay bound to their lines.
+    pg.conn_defs.iter_mut().for_each(|c| c.line = wires.get(&c.line).copied().unwrap_or(c.line));
     pg.texts.iter_mut().for_each(|x| f(&mut x.id));
     // The drawn ids are read first (`Page::drawn_ids`, in this order): the drawing is taken for
     // the edit only when one of them changes, so that a page on disk is not loaded for nothing.
@@ -225,7 +232,7 @@ pub fn unassign(prj: &mut Project, ids: &[u64]) -> usize {
                 n += 1;
             }
         }
-        let (out, keep): (Vec<Parked>, Vec<Parked>) = std::mem::take(&mut o.parked).into_iter().partition(|p| ids.contains(&p.item.id()));
+        let (out, keep): (Vec<Parked>, Vec<Parked>) = std::mem::take(&mut o.parked).into_iter().partition(|p| ids.contains(&p.item.id()) || numbered_line(p).is_some_and(|line| ids.contains(&line)));
         o.parked = keep;
         back.extend(out);
     }
@@ -244,7 +251,7 @@ pub fn set_active(prj: &mut Project, name: &str, active: bool) -> Result<usize, 
         let o = option_mut(prj, name)?;
         o.active = true;
         let parked = std::mem::take(&mut o.parked);
-        let n = parked.len();
+        let n = moved(&parked);
         put_back(prj, parked);
         Ok(n)
     } else {
@@ -255,7 +262,7 @@ pub fn set_active(prj: &mut Project, name: &str, active: bool) -> Result<usize, 
         let parked = take(prj, &members);
         let o = option_mut(prj, name)?;
         o.active = false;
-        let n = parked.len();
+        let n = moved(&parked);
         o.parked = parked;
         Ok(n)
     }
@@ -351,6 +358,19 @@ fn park_inactive(prj: &mut Project) {
     }
 }
 
+/// The wire of a parked point placed for its number, which is parked and put back with it.
+fn numbered_line(p: &Parked) -> Option<u64> {
+    match &p.item {
+        Item::ConnDef(c) if c.hidden => Some(c.line),
+        _ => None,
+    }
+}
+
+/// How many objects `parked` holds, without the points placed for numbers.
+fn moved(parked: &[Parked]) -> usize {
+    parked.iter().filter(|p| numbered_line(p).is_none()).count()
+}
+
 /// Takes the objects out of the pages (whole pages with their content).
 fn take(prj: &mut Project, ids: &BTreeSet<u64>) -> Vec<Parked> {
     let mut out = Vec::new();
@@ -392,7 +412,16 @@ fn take(prj: &mut Project, ids: &BTreeSet<u64>) -> Vec<Parked> {
             take_list!(pg.graphics_mut().dimensions_mut(), Dimension, std::convert::identity);
             take_list!(pg.graphics_mut().images_mut(), Image, std::convert::identity);
         }
-        take_list!(pg.conn_defs, ConnDef, std::convert::identity);
+        // The points placed for the numbers of the wires taken go with them.
+        let mut i = 0;
+        pg.conn_defs.retain(|c| {
+            let keep = !ids.contains(&c.id) && !(c.hidden && ids.contains(&c.line));
+            if !keep {
+                out.push(Parked { page, index: i, item: Item::ConnDef(c.clone()), order: Vec::new() });
+            }
+            i += 1;
+            keep
+        });
         take_list!(pg.cable_defs, CableDef, std::convert::identity);
         take_list!(pg.junctions, Junction, std::convert::identity);
     }

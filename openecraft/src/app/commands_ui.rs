@@ -8,6 +8,7 @@ use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
+use openecraft_core::symlib;
 pub(crate) use openecraft_panes::app::commands_ui::*;
 use super::plugins_ui::run_named;
 use serde_json::json;
@@ -84,6 +85,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
+            Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
             Cmd::NewTerminalStrip => !self.view_only(),
@@ -316,6 +318,12 @@ impl App {
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
     }
 
+    /// The user symbol of the project the selection is placed with, if any: its
+    /// definition is what the symbol editor edits.
+    pub(super) fn selected_symbol(&self) -> Option<String> {
+        symlib::selected(&self.session.prj, self.session.page, &self.editor.selection)
+    }
+
     /// Undoes `k` steps and refreshes the analysis: the panes drawn later in this frame
     /// (the circuits of the buildings pane) must not read the netlist of the state
     /// before, whose symbols may be gone; where the analysis is built beside the window
@@ -402,7 +410,11 @@ impl App {
         let page = self.session.page;
         match cmd {
             // ------------------------------------------------------------ file
-            Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(crate::ribbon::Page::Start) },
+            Cmd::Backstage => {
+                // With a project File opens on what it is, without one on where to begin.
+                let first = if self.closed { crate::ribbon::Page::Start } else { crate::ribbon::Page::Info };
+                self.backstage = if self.backstage.is_some() { None } else { Some(first) };
+            }
             Cmd::StartPage => self.backstage = Some(crate::ribbon::Page::Start),
             Cmd::NewProject => self.replace_project(self.new_project(), None),
             Cmd::CloseProject => self.close_project(),
@@ -479,7 +491,7 @@ impl App {
             Cmd::Paste if self.active_doc == Pane::LayoutView => self.panel_ui.paste(),
             Cmd::Cut | Cmd::Copy => {
                 let items = self.editor.items(&self.session.prj, page);
-                let clip = ops::copy_with_data(&self.session.prj, page, &items);
+                let clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
                 let text = clip.to_text();
                 ctx.copy_text(text.clone());
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
@@ -711,6 +723,16 @@ impl App {
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
                     self.parts_ui.select_for(&tag);
+                }
+            }
+            Cmd::EditSymbol => {
+                if let Some(key) = self.selected_symbol() {
+                    self.symed.stop_drag();
+                    self.symed.sel = Some(key);
+                    self.symed.hit = None;
+                    self.symed.start = None;
+                    self.symed.fit_pending = true;
+                    self.show_pane(Pane::Tool(ToolPane::SymbolEditor));
                 }
             }
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
