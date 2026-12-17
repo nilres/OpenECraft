@@ -261,6 +261,14 @@ pub fn insert_into_wires(prj: &mut Project, page: usize, ids: &BTreeSet<u64>) ->
         let pieces: Vec<Wire> = pg.wires.iter().filter(|w| w.id == of || added_to.contains(&(of, w.id))).cloned().collect();
         c.bind(&pieces);
     }
+    // The number goes with its point: the kept piece is the new connection then.
+    for &(of, new) in &added_to {
+        let gone: Vec<&str> = pg.conn_defs.iter().filter(|c| c.line == new && !c.number.is_empty()).map(|c| c.number.as_str()).collect();
+        if let Some(w) = pg.wires.iter_mut().find(|w| w.id == of && gone.contains(&w.number.as_str())) {
+            w.number.clear();
+            w.number_fixed = false;
+        }
+    }
     cuts.len()
 }
 

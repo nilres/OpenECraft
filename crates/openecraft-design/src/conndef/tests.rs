@@ -191,3 +191,22 @@ fn follow_keeps_points_on_a_bent_wire() {
     assert_eq!(prj.pages[0].conn_defs[0].pos, p(120.0, 20.0));
     assert_eq!(orphans(&prj).len(), 1);
 }
+
+/// A point that gives a number takes other numbers off the wires: what reads a wire alone
+/// and an older version do not show them.
+#[test]
+fn a_number_on_a_point_takes_others_off_the_wires() {
+    let mut prj = project();
+    for (w, number) in prj.pages[0].wires.iter_mut().zip(["5", "5", "6"]) {
+        (w.number, w.number_fixed) = (number.into(), true);
+    }
+    let mut cd = ConnDef { id: 1, pos: p(40.0, 20.0), number: "W7".into(), ..Default::default() };
+    cd.bind(&prj.pages[0].wires);
+    prj.pages[0].conn_defs.push(cd);
+    let open = Netlist::build(&prj, false);
+    assert_eq!(crate::wirenum::numbers_of(&prj, &open.nets[open.wire_net[&10]]), ["5", "W7"]);
+    assert_eq!(apply(&mut prj, &open, 0, 1, false), 2);
+    assert_eq!(prj.pages[0].wires.iter().map(|w| w.number.as_str()).collect::<Vec<_>>(), ["", "", "6"]);
+    let shown = crate::wirenum::wire_numbers(&prj, &open, Some(0));
+    assert_eq!([10, 11, 12].map(|id| shown[&id].as_str()), ["W7", "W7", "6"]);
+}

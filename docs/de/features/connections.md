@@ -172,7 +172,8 @@ Kabeldefinitionslinie, die über Leitungen gezeichnet wird, macht sie zu Adern e
 der Leitung, wenn die Leitung verschoben, gestreckt, gebogen, neu geführt, durch ein eingefügtes
 Symbol geteilt oder mit einer Leitung in einer Flucht verbunden wird. Die Nummer wird vom
 Punkt gelesen und bleibt so bei diesen Änderungen erhalten; eine für die Verbindung
-eingegebene Nummer erhält auch der Punkt. Die Prüfung meldet widersprüchliche Punkte und
+eingegebene Nummer erhält auch der Punkt, und automatische Nummern, die von Hand gesetzte
+überschreiben, nehmen diese von den Punkten. Die Prüfung meldet widersprüchliche Punkte und
 Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
 (`orphan_definition_point`) meldet Punkte neben
 Leitungen.

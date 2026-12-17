@@ -606,8 +606,11 @@ bis 1 oder für einen Leiter, der nicht auf der Seite liegt); es nimmt die Werte
 `add_connection_definition`.
 Die Nummer einer Verbindung wird vor ihren Leitern von ihren Definitionspunkten gelesen
 (die kleinste ID zuerst): Setzen oder Ändern eines Punkts schreibt seine übrigen Werte auf
-die Leiter (`wires_changed` zählt sie), nicht aber seine Nummer, und `update_wire number=`
-setzt auch die Nummer der Punkte der Verbindung des Leiters.
+die Leiter und nimmt andere Nummern von ihnen (`wires_changed` zählt die Leiter), schreibt
+seine eigene aber nicht dorthin, und `update_wire number=` setzt auch die Nummer der Punkte
+der Verbindung des Leiters. `get_page`, `trace_wire_routes` und `update_wire` antworten mit
+der Nummer der Punkte; im Projekt, das ein externes Plugin erhält, steht sie an den Punkten
+(`conn_defs`), nicht an den Leitern.
 Wenn `route_traced` false ist, ist die Leiterliste der bisherige netzweite
 Geltungsbereich der Eigenschaften, kein nachgewiesener Pfad von Punkt zu Punkt. Seiten
 mit expliziten Verbindungsknoten halten leiterlokale Eckpunkte getrennt, bis ein

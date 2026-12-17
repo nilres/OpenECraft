@@ -604,8 +604,10 @@ fichier ; rien ne les fixe ni ne les utilise encore. `place_definition_point` pl
 `add_connection_definition`.
 Le numéro d'une liaison est lu sur ses points de définition (le plus petit ID d'abord)
 avant ses fils : placer ou modifier un point met ses autres valeurs sur les fils
-(`wires_changed` les compte) mais pas son numéro, et `update_wire number=` fixe aussi le
-numéro des points de la liaison du fil.
+et en retire les autres numéros (`wires_changed` compte les fils) sans y écrire le sien, et
+`update_wire number=` fixe aussi le numéro des points de la liaison du fil. `get_page`,
+`trace_wire_routes` et `update_wire` répondent avec le numéro des points ; dans le projet
+qu'un plugin externe reçoit, il est sur les points (`conn_defs`), pas sur les fils.
 Lorsque `route_traced` vaut false, la liste des fils est la
 portée de propriétés existante à l'échelle du réseau, non un chemin démontré de point à
 point. Les pages à jonctions explicites gardent séparés les sommets propres à chaque fil

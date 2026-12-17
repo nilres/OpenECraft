@@ -611,8 +611,12 @@ fn routing_autoconnect_and_definitions() {
     assert_eq!((w.number.as_str(), w.color.as_str()), ("", "BU"), "the number stays on the point");
     let open = openecraft_core::netlist::Netlist::build(prj, false);
     assert_eq!(openecraft_core::wirenum::number_of(prj, &open.nets[open.wire_net[&wire]]), "W5");
+    // The answers give the number of the point.
+    assert_eq!(run(&mut s, "update_wire", json!({ "page": "1", "id": wire })).unwrap()["number"], "W5");
+    let page = run(&mut s, "get_page", json!({ "page": "1" })).unwrap();
+    assert!(page["wires"].as_array().unwrap().iter().any(|w| w["id"] == wire && w["number"] == "W5"), "{page}");
     // A number typed for the wire is the point's too.
-    run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "W6" })).unwrap();
+    assert_eq!(run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "W6" })).unwrap()["number"], "W6");
     let prj = s.project().unwrap();
     assert_eq!(openecraft_core::wirenum::number_of(prj, &open.nets[open.wire_net[&wire]]), "W6");
     assert!(run(&mut s, "add_connection_definition", json!({ "page": "1", "x": 300, "y": 10 })).is_err());

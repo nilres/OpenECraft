@@ -1457,6 +1457,25 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
+    /// The definition points of a file written before points had a line (plan 2.20) that give
+    /// another number than their wire, with the number to give instead. There the number on
+    /// the wires was the one shown, the point's only where it was applied last: the point
+    /// takes one set by hand and gives none beside an automatic one.
+    fn outdated_numbers(&self) -> Vec<(usize, String)> {
+        let of = |c: &ConnDef| {
+            let w = self.wires.iter().find(|w| c.lies_on(w)).filter(|w| !w.number.is_empty() && w.number != c.number)?;
+            Some(if w.number_fixed { w.number.clone() } else { String::new() })
+        };
+        let old = |c: &ConnDef| c.line == 0 && c.from.is_none() && !c.number.is_empty();
+        self.conn_defs.iter().enumerate().filter(|(_, c)| old(c)).filter_map(|(i, c)| Some((i, of(c)?))).collect()
+    }
+
+    fn take_wire_numbers(&mut self) {
+        for (i, number) in self.outdated_numbers() {
+            self.conn_defs[i].number = number;
+        }
+    }
+
     /// [`bind_points`] for the points and wires of the page.
     pub fn bind_points(&mut self) {
         bind_points(&mut self.conn_defs, &self.wires);
@@ -3774,10 +3793,29 @@ impl Project {
         self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty()
     }
 
+    /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, parked
+    /// options and baselines too, so that a revision still equals the pages it was made of.
+    fn take_wire_numbers(&mut self) {
+        self.pages.iter_mut().for_each(Page::take_wire_numbers);
+        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+            if let options::Item::Page(pg) = &mut p.item {
+                pg.take_wire_numbers();
+            }
+        }
+        let outdated = |pages: &[Page]| pages.iter().any(|pg| !pg.outdated_numbers().is_empty());
+        for r in self.revisions.iter_mut().filter(|r| outdated(&r.pages.0)) {
+            std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(Page::take_wire_numbers);
+        }
+        for b in self.baselines.iter_mut().filter(|b| outdated(&b.project.0.pages)) {
+            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(Page::take_wire_numbers);
+        }
+    }
+
     pub fn normalize(&mut self) {
         self.standards.normalize_names();
         self.format = self.file_format();
         self.fix_next_id();
+        self.take_wire_numbers();
         if self.clients.get(0).is_none() {
             self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
         }

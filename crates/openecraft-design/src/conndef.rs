@@ -53,15 +53,19 @@ pub fn adopt_on(prj: &Project, open: &Netlist, page: usize, line: u64, pos: P) -
 }
 
 /// Gives the connection under point `id` its values, the number too when `number`
-/// (a correction run: the number is read from the point). Returns the number of wires
-/// changed.
+/// (a correction run); else the number is read from the point, and other numbers leave the
+/// wires. Returns the number of wires changed.
 pub fn apply(prj: &mut Project, open: &Netlist, page: usize, id: u64, number: bool) -> usize {
     let Some(cd) = prj.pages[page].conn_defs.iter().find(|c| c.id == id).cloned() else { return 0 };
     let Some(net) = net_of(&prj.pages[page], open, &cd).cloned() else { return 0 };
     let before = prj.clone();
     let numbered = wire_of(&prj.pages[page], &cd).and_then(|w| crate::wirenum::unit_of_wire(prj, open, w.id));
-    if let Some(unit) = numbered.filter(|_| number && !cd.number.is_empty()) {
-        crate::wirenum::set_wires(prj, &unit, &cd.number, true);
+    if let Some(unit) = numbered.filter(|_| !cd.number.is_empty()) {
+        if number {
+            crate::wirenum::set_wires(prj, &unit, &cd.number, true);
+        } else {
+            crate::wirenum::clear_overridden(prj, &unit, &cd.number, true);
+        }
     }
     for (pi, wid) in &net.wires {
         if let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) {
