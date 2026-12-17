@@ -992,6 +992,7 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
+List of values	值列表
 Literal braces	大括号（原义）
 Litre per minute	升每分
 Litre per second	升每秒
@@ -1061,6 +1062,7 @@ Marking (Excel)	标记 (Excel)
 Mass	质量
 Mating faces	插合面
 Max. pressure (bar)	最大压力 (bar)
+Maximum	最大值
 Maximum ambient temperature	最高环境温度
 Maximum conductor cross-section	最大导体截面积
 Maximum installation altitude	最大安装海拔
@@ -1092,6 +1094,7 @@ Milliampere	毫安
 Millimetre	毫米
 Millisecond	毫秒
 Millivolt	毫伏
+Minimum	最小值
 Minimum ambient temperature	最低环境温度
 Minimum bending radius	最小弯曲半径
 Minimum clearance	最小间距

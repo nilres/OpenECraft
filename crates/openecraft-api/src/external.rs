@@ -205,22 +205,26 @@ fn report_table(answer: Value, pages: usize) -> Result<Table, String> {
     Ok(table)
 }
 
-/// The table of a `report_step` answer. The widths, the total rows and the columns they do not sum are those the answer
-/// gives, else those of the table `sent` as long as the columns are the same.
+/// The table of a `report_step` answer. The widths, the total rows, the columns they do not sum and those of device
+/// tags are those the answer gives, else those of the table `sent` as long as the columns are the same.
 fn step_table(sent: &Table, answer: Value, pages: usize) -> Result<Table, String> {
     fn given<T: for<'a> Deserialize<'a>>(answer: &Value, key: &str) -> Result<Option<T>, String> {
         answer.get(key).filter(|v| !v.is_null()).cloned().map(decode).transpose()
     }
     let widths: Option<Vec<f32>> = given(&answer, "widths")?;
     let sum_rows: Option<usize> = given(&answer, "sum_rows")?;
-    let not_summed: Option<Vec<usize>> = given(&answer, "not_summed")?;
+    let columns = |key: &str| given::<Vec<usize>>(&answer, key);
+    let (not_summed, tags, links) = (columns("not_summed")?, columns("tag_columns")?, columns("device_link_columns")?);
     let mut t = report_table(answer, pages)?;
     let same = t.header_texts() == sent.header_texts();
     if let Some(widths) = widths.or_else(|| same.then(|| sent.widths.clone())) {
         t.widths = widths;
     }
     t.sum_rows = sum_rows.unwrap_or(if same { sent.sum_rows } else { 0 });
-    t.not_summed = not_summed.unwrap_or_else(|| if same { sent.not_summed.clone() } else { Vec::new() });
+    let kept = |given: Option<Vec<usize>>, sent: &[usize]| given.unwrap_or_else(|| if same { sent.to_vec() } else { Vec::new() });
+    t.not_summed = kept(not_summed, &sent.not_summed);
+    t.tag_columns = kept(tags, &sent.tag_columns);
+    t.device_link_columns = kept(links, &sent.device_link_columns);
     Ok(t)
 }
 
@@ -581,7 +585,8 @@ impl Plugin for External {
                 let headers: Vec<&str> = table.headers.iter().map(crate::params::text).collect();
                 let request = json!({
                     "method": "report_step", "name": name, "headers": headers, "rows": table.rows, "targets": table_targets(&table),
-                    "widths": table.widths, "sum_rows": table.sum_rows, "not_summed": table.not_summed, "project": project_value(prj)?
+                    "widths": table.widths, "sum_rows": table.sum_rows, "not_summed": table.not_summed,
+                    "tag_columns": table.tag_columns, "device_link_columns": table.device_link_columns, "project": project_value(prj)?
                 });
                 step_table(&table, ask(&t, request)?, prj.pages.len())
             });

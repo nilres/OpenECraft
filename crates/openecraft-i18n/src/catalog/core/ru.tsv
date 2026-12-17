@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Концевой выключатель, замыкающ
 Line reactor	Сетевой дроссель
 Linear motor 3-phase	Линейный двигатель трёхфазный
 Lines of the type {} are drawn dashed.	Линии типа {} рисуются штриховыми.
+List of values	Список значений
 Literal braces	Фигурные скобки (буквально)
 Litre per minute	Литр в минуту
 Litre per second	Литр в секунду
@@ -1107,6 +1108,7 @@ Marking (Excel)	Маркировка (Excel)
 Mass	Масса
 Mating faces	Стороны сочленения
 Max. pressure (bar)	Макс. давление (bar)
+Maximum	Максимум
 Maximum ambient temperature	Максимальная температура окружающей среды
 Maximum conductor cross-section	Максимальное сечение проводника
 Maximum installation altitude	Максимальная высота установки
@@ -1144,6 +1146,7 @@ Millibar	Миллибар
 Millimetre	Миллиметр
 Millisecond	Миллисекунда
 Millivolt	Милливольт
+Minimum	Минимум
 Minimum ambient temperature	Минимальная температура окружающей среды
 Minimum bending radius	Минимальный радиус изгиба
 Minimum clearance	Минимальное расстояние

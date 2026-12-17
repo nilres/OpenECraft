@@ -995,6 +995,7 @@ Limit switch NO (NFPA)	리밋 스위치 a접점(NFPA)
 Line reactor	라인 리액터
 Linear motor 3-phase	3상 리니어 모터
 Lines of the type {} are drawn dashed.	{} 유형의 선은 파선으로 그려집니다.
+List of values	값 목록
 Literal braces	중괄호(리터럴)
 Litre per minute	분당 리터
 Litre per second	초당 리터
@@ -1064,6 +1065,7 @@ Marking (Excel)	마킹(Excel)
 Mass	질량
 Mating faces	결합면
 Max. pressure (bar)	최대 압력(bar)
+Maximum	최대
 Maximum ambient temperature	최대 주위 온도
 Maximum conductor cross-section	최대 도체 단면적
 Maximum installation altitude	최대 설치 고도
@@ -1100,6 +1102,7 @@ Millibar	밀리바
 Millimetre	밀리미터
 Millisecond	밀리초
 Millivolt	밀리볼트
+Minimum	최소
 Minimum ambient temperature	최소 주위 온도
 Minimum bending radius	최소 굽힘 반경
 Minimum clearance	최소 이격 거리

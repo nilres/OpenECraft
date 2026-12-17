@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Кінцевий вимикач, замикальний (
 Line reactor	Мережевий дросель
 Linear motor 3-phase	Лінійний двигун трифазний
 Lines of the type {} are drawn dashed.	Лінії типу {} малюються штриховими.
+List of values	Список значень
 Literal braces	Фігурні дужки (буквально)
 Litre per minute	Літр за хвилину
 Litre per second	Літр за секунду
@@ -1107,6 +1108,7 @@ Marking (Excel)	Маркування (Excel)
 Mass	Маса
 Mating faces	Боки з'єднання
 Max. pressure (bar)	Макс. тиск (bar)
+Maximum	Максимум
 Maximum ambient temperature	Максимальна температура навколишнього середовища
 Maximum conductor cross-section	Максимальний переріз провідника
 Maximum installation altitude	Максимальна висота встановлення
@@ -1144,6 +1146,7 @@ Millibar	Мілібар
 Millimetre	Міліметр
 Millisecond	Мілісекунда
 Millivolt	Мілівольт
+Minimum	Мінімум
 Minimum ambient temperature	Мінімальна температура навколишнього середовища
 Minimum bending radius	Мінімальний радіус згину
 Minimum clearance	Мінімальна відстань

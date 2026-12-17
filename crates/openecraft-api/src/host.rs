@@ -329,7 +329,8 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.report_steps)
     }
 
-    fn report_step_map(&self) -> ReportSteps {
+    /// The code steps by their names, as a report definition runs them.
+    pub fn report_step_map(&self) -> ReportSteps {
         self.report_steps().map(|s| (s.name.clone(), s.run.clone())).collect()
     }
 

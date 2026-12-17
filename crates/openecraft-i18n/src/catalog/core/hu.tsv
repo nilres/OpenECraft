@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
 Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
+List of values	Értékek listája
 Literal braces	Kapcsos zárójelek (szó szerint)
 Litre per minute	Liter percenként
 Litre per second	Liter másodpercenként
@@ -1107,6 +1108,7 @@ Marking (Excel)	Feliratozás (Excel)
 Mass	Tömeg
 Mating faces	Csatlakozó felületek
 Max. pressure (bar)	Max. nyomás (bar)
+Maximum	Maximum
 Maximum ambient temperature	Maximális környezeti hőmérséklet
 Maximum conductor cross-section	Maximális vezető-keresztmetszet
 Maximum installation altitude	Maximális telepítési magasság
@@ -1144,6 +1146,7 @@ Millibar	Millibar
 Millimetre	Milliméter
 Millisecond	Milliszekundum
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimális környezeti hőmérséklet
 Minimum bending radius	Minimális hajlítási sugár
 Minimum clearance	Minimális távolság

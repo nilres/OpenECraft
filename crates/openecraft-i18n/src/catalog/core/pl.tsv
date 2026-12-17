@@ -1047,6 +1047,7 @@ Limit switch NO (NFPA)	Wyłącznik krańcowy NO (NFPA)
 Line reactor	Dławik sieciowy
 Linear motor 3-phase	Silnik liniowy 3-fazowy
 Lines of the type {} are drawn dashed.	Linie typu {} są rysowane jako kreskowe.
+List of values	Lista wartości
 Literal braces	Nawiasy klamrowe (dosłownie)
 Litre per minute	Litr na minutę
 Litre per second	Litr na sekundę
@@ -1117,6 +1118,7 @@ Marking (Excel)	Oznaczenia (Excel)
 Mass	Masa
 Mating faces	Strony styku
 Max. pressure (bar)	Maks. ciśnienie (bar)
+Maximum	Maksimum
 Maximum ambient temperature	Maksymalna temperatura otoczenia
 Maximum conductor cross-section	Maksymalny przekrój przewodu
 Maximum installation altitude	Maksymalna wysokość ustawienia
@@ -1154,6 +1156,7 @@ Millibar	Milibar
 Millimetre	Milimetr
 Millisecond	Milisekunda
 Millivolt	Miliwolt
+Minimum	Minimum
 Minimum ambient temperature	Minimalna temperatura otoczenia
 Minimum bending radius	Minimalny promień gięcia
 Minimum clearance	Minimalny odstęp

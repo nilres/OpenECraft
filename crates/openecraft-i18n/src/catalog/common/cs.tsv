@@ -42,6 +42,7 @@ At rest	V klidu
 Automatic	Automaticky
 Automation	Automatizace
 Aux	Pomocné
+Average	Průměr
 Average illuminance	Průměrná osvětlenost
 Barrier	Kryt
 Below	Pod
@@ -184,6 +185,7 @@ Diode	Dioda
 Direction	Směr
 Discard	Zahodit
 Discard changes	Zahodit změny
+Discard the unsaved changes of {}?	Zahodit neuložené změny v {}?
 Disconnector, main switch	Odpojovač, hlavní vypínač
 Display	Zobrazení
 Document	Dokument
@@ -808,6 +810,7 @@ Texts	Texty
 The PLC plugin is switched off	Plugin PLC je vypnutý
 The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The doors shown closed (otherwise they are left out and the inside shows)	Dveře zobrazené zavřené (jinak jsou vynechány a je vidět vnitřek)
+The first {} of {} rows	Prvních {} z {} řádků
 The freestanding PV array {} stands outside the plot boundary	Pozemní FV pole {} stojí mimo hranice pozemku
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Oslnění se hodnotí na předpokládaných místech k sezení: v mřížce, vsedě, s pohledem podél obou os místnosti
 The glare rating UGR {} is above its limit of {}	Hodnocení oslnění UGR {} je nad svou mezní hodnotou {}

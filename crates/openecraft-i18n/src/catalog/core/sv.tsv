@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Gränslägesbrytare slutande (NFPA)
 Line reactor	Nätreaktor
 Linear motor 3-phase	Linjärmotor 3-fas
 Lines of the type {} are drawn dashed.	Linjer av typen {} ritas streckade.
+List of values	Lista med värden
 Literal braces	Klammerparenteser (bokstavliga)
 Litre per minute	Liter per minut
 Litre per second	Liter per sekund
@@ -1107,6 +1108,7 @@ Marking (Excel)	Märkning (Excel)
 Mass	Massa
 Mating faces	Anslutningssidor
 Max. pressure (bar)	Max. tryck (bar)
+Maximum	Maximum
 Maximum ambient temperature	Högsta omgivningstemperatur
 Maximum conductor cross-section	Största ledararea
 Maximum installation altitude	Högsta installationshöjd
@@ -1144,6 +1146,7 @@ Millibar	Millibar
 Millimetre	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Lägsta omgivningstemperatur
 Minimum bending radius	Minsta böjradie
 Minimum clearance	Minsta avstånd

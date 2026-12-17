@@ -1010,6 +1010,7 @@ Limit switch NO (NFPA)	リミットスイッチ a接点 (NFPA)
 Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
 Lines of the type {} are drawn dashed.	種類 {} の線は破線で描かれます。
+List of values	値のリスト
 Literal braces	波かっこ (リテラル)
 Litre per minute	リットル/分
 Litre per second	リットル/秒
@@ -1079,6 +1080,7 @@ Marking (Excel)	マーキング (Excel)
 Mass	質量
 Mating faces	嵌合面
 Max. pressure (bar)	最大圧力 (bar)
+Maximum	最大
 Maximum ambient temperature	最高周囲温度
 Maximum conductor cross-section	最大導体断面積
 Maximum installation altitude	最大設置高度
@@ -1115,6 +1117,7 @@ Millibar	ミリバール
 Millimetre	ミリメートル
 Millisecond	ミリ秒
 Millivolt	ミリボルト
+Minimum	最小
 Minimum ambient temperature	最低周囲温度
 Minimum bending radius	最小曲げ半径
 Minimum clearance	最小離隔距離
