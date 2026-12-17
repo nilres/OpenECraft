@@ -189,11 +189,20 @@ auch rechts*, *Spaltenbeschriftung auch unten*; `set_frame` mit `margin_y`,
 `right_strip`, `bottom_strip`). Ein Rahmen aus einer Norm des Projekts (*Normen* unten)
 wird mit seiner Norm aufgeführt und kann nicht bearbeitet werden: Kopieren Sie ihn, um ihn
 zu ändern.
+*Spaltennummerierung* (`set_frame` mit `column_numbering`) beginnt die Spalten auf jeder
+Seite neu (*Auf jeder Seite neu beginnen*), zählt sie über die Seiten des Projekts weiter (*Über das Projekt*)
+oder über die Seiten derselben Struktur (z. B. *Über die Struktur: Funktion*: Die Seiten von
+`=A1` zählen gemeinsam weiter, `=A2` beginnt wieder bei 1). Seiten ohne Leisten wie das
+Deckblatt fügen keine Spalten hinzu, und Querverweise nennen die Spalten, die die Leisten
+zeigen. Sondertexte des Rahmens: `{frame}`, `{frame.paper}`, `{frame.size}`,
+`{frame.columns}`, `{frame.rows}`, `{frame.column.first}` und `{frame.column.last}` in
+Schriftfeldern; Texte einer Rahmenzeichnung füllen alle Platzhalter der Schriftfelder und
+nehmen außerdem `{frame.column}` und `{frame.row}`, die Spalte und Zeile am Text.
 **Stempel**: ein großer Text quer über jede Seite, der dem Revisionsablauf folgt, z. B.
 ENTWURF, während eine Revision vorbereitet wird, ZUR FREIGABE in der Prüfung, nichts
 (oder WIE GEBAUT) nach der
 Freigabe (*Formulare › Schriftfelder › Stempel*, `set_stamp`).
-**Firmenbibliothek**: Die eigenen Schriftfelder, Berichtsschemata und Plotrahmen des
+**Firmenbibliothek**: Die eigenen Schriftfelder, Berichtsschemata, Auswertungsdefinitionen und Plotrahmen des
 Projekts werden
 auf dem Artikelserver veröffentlicht und in andere Projekte geladen (*Schriftfelder ›
 Firmenbibliothek*, `parts_company_forms` (`publish`); das Veröffentlichen braucht das
@@ -205,7 +214,7 @@ die Zeilen je Berichtsseite, die Ausrichtung jeder Spalte, Spalten, die in einer
 Summenzeile
 unter der letzten Zeile summiert werden (mit der Einheit ihrer Werte), und die Schattierung
 jeder zweiten Zeile.
-**Auswertungsdefinitionen** (Roadmap 3.20, erster Schritt): eine Auswertung aus Formaten – die Objekte einer Art (Seiten, Betriebsmittel, Funktionen, Kabel oder Artikel), die ein Filter behält, nach Formaten sortiert, mit einer Spalte je Format; eine als optional markierte Spalte entfällt, wenn sie in jeder Zeile leer ist. Gruppenformate fassen alle Objekte mit denselben Werten in einer Zeile zusammen; eine Spalte zeigt dann den Wert des ersten von ihnen oder eine Zusammenfassung (`count`, `sum`, `min`, `max`, `avg` oder `list` der verschiedenen Werte), und eine Summenzeile kann folgen. Eine Zeile führt zu ihrer Seite, Funktion, ihrem Betriebsmittel (seiner Hauptfunktion) oder Kabel (seiner Definitionslinie); eine mit `tags` markierte Spalte enthält Betriebsmittelkennzeichen, eine mit `device_links` markierte listet Kennzeichen, die auf Auswertungsseiten zu ihren Betriebsmitteln verweisen. `define_report` speichert eine Definition im Projekt (eine gleichen Namens wird ersetzt), `list_report_definitions` listet sie auf und `delete_report` löscht eine; jede gespeicherte Definition ist eine Auswertung ihres Namens im Bereich *Berichte*, in `list_reports`, `report --kind`, auf Berichtsseiten und in Auswertungsblöcken. Eine Definition kann einen Code-Schritt eines Plugins nennen (`code`, aufgelistet von `list_report_steps`), der ihre Tabelle in die angezeigte Tabelle verwandelt, für das, was Formate nicht ausdrücken können; ohne dieses Plugin ist die Auswertung nicht verfügbar (ihre Auswertungsseiten behalten ihren Inhalt), nie die Tabelle ohne den Schritt. `run_report_definition` führt eine als JSON gegebene Definition aus, ohne sie zu speichern (und ohne ihren Code-Schritt); das Inhaltsverzeichnis entsteht aus einer Definition mit denselben Zeilen wie die mitgelieferte Auswertung.
+**Auswertungsdefinitionen** (Roadmap 3.20, erster Schritt): eine Auswertung aus Formaten – die Objekte einer Art (Seiten, Betriebsmittel, Funktionen, Kabel oder Artikel), die ein Filter behält, nach Formaten sortiert, mit einer Spalte je Format; eine als optional markierte Spalte entfällt, wenn sie in jeder Zeile leer ist. Gruppenformate fassen alle Objekte mit denselben Werten in einer Zeile zusammen; eine Spalte zeigt dann den Wert des ersten von ihnen oder eine Zusammenfassung (`count`, `sum`, `min`, `max`, `avg` oder `list` der verschiedenen Werte), und eine Summenzeile kann folgen. Eine Zeile führt zu ihrer Seite, Funktion, ihrem Betriebsmittel (seiner Hauptfunktion) oder Kabel (seiner Definitionslinie); eine mit `tags` markierte Spalte enthält Betriebsmittelkennzeichen, eine mit `device_links` markierte listet Kennzeichen, die auf Auswertungsseiten zu ihren Betriebsmitteln verweisen. `define_report` speichert eine Definition im Projekt (eine gleichen Namens wird ersetzt), `list_report_definitions` listet sie auf und `delete_report` löscht eine, die kein Berichtsblock und keine Seite verwendet; jede gespeicherte Definition ist eine Auswertung ihres Namens im Bereich *Berichte*, in `list_reports`, `report --kind`, auf Berichtsseiten und in Auswertungsblöcken. Eine Definition kann einen Code-Schritt eines Plugins nennen (`code`, aufgelistet von `list_report_steps`), der ihre Tabelle in die angezeigte Tabelle verwandelt, für das, was Formate nicht ausdrücken können; ohne dieses Plugin oder wenn der Schritt fehlschlägt, sagt die Auswertung das, und ihre Auswertungsblöcke behalten ihre Seiten; sie zeigt nie die Tabelle ohne den Schritt. Eine Definition einer neueren Version (eine unbekannte Objektart oder Zusammenfassung) bleibt erhalten, wie sie ist, und sagt das ebenfalls. `run_report_definition` führt eine als JSON gegebene Definition aus, ohne sie zu speichern (und ohne ihren Code-Schritt); das Inhaltsverzeichnis entsteht aus einer Definition mit denselben Zeilen wie die mitgelieferte Auswertung.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern

@@ -1,30 +1,32 @@
 //! Reports built from formats (roadmap 3.20, `docs/roadmap/plans/3-20-report-definitions.md`):
 //! a [`ReportDef`] gives the same [`Table`] as a report function.
 
-use openecraft_core::block_format::{self, describe, evaluate_text};
-use openecraft_core::format_lang::Value;
+use openecraft_core::analysis::Analysis;
+use openecraft_core::block_format::{check_def_with, describe, evaluate_text, SetSizes};
+use openecraft_core::ext::{Report, ReportSteps};
+use openecraft_core::format_lang::{find_function, Value};
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::properties::Object;
-use openecraft_core::table::Table;
-use std::cmp::Ordering;
-use openecraft_core::analysis::Analysis;
-use openecraft_core::ext::{Report, ReportSteps};
 use openecraft_core::params::Text;
-use openecraft_i18n::tr_fmt;
-use std::collections::HashMap;
+use openecraft_core::properties::{keep_device_symbols, Object, PropDef};
+use openecraft_core::table::Table;
+use openecraft_core::units::UnitGroup;
+use openecraft_i18n::{tr_const, tr_fmt};
+use std::cmp::Ordering;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 /// The report definitions of a project as reports named by them, for
 /// [`openecraft_core::ext::Registry::report_source`]; `steps` are the code steps they may
-/// name; one that names a step none of them is is left out, as a report not available. A
-/// report looks its definition up by name in the project it runs on, so a later version of
-/// the project runs the later definition.
+/// name. A report looks its definition up by name in the project it runs on, so a later
+/// version of the project runs the later definition. One that does not run (its formats, its
+/// step that no plugin has or that failed) gives a table that says why ([`Table::failed`]):
+/// an error would be shown as an empty report.
 pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
     prj.forms
         .report_defs
         .iter()
-        .filter(|d| !d.name.is_empty() && (d.code.is_empty() || steps.contains_key(&d.code)))
+        .filter(|d| !d.name.is_empty())
         .map(|d| {
             let (name, steps) = (d.name.clone(), steps.clone());
             let title = if d.title.is_empty() { d.name.clone() } else { d.title.clone() };
@@ -32,9 +34,12 @@ pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
                 name: d.name.clone(),
                 title: Text::Owned(title),
                 keywords: Vec::new(),
-                run: Arc::new(move |prj: &Project, an: &Analysis| match prj.forms.report_defs.iter().find(|d| d.name == name) {
-                    Some(d) => run_with(prj, an, d, &steps),
-                    None => Err(tr_fmt!("Unknown report: {}", name)),
+                run: Arc::new(move |prj: &Project, an: &Analysis| {
+                    let table = match prj.forms.report_defs.iter().find(|d| d.name == name) {
+                        Some(d) => run_with(prj, an, d, &steps),
+                        None => Err(tr_fmt!("Unknown report: {}", name)),
+                    };
+                    Ok(table.unwrap_or_else(error_table))
                 }),
                 reads: None,
                 areas: Vec::new(),
@@ -42,6 +47,14 @@ pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
             }
         })
         .collect()
+}
+
+/// The table of a definition that does not run.
+fn error_table(error: String) -> Table {
+    let mut t = Table::new([tr_const!("Error")]);
+    t.push(vec![error], None);
+    t.failed = true;
+    t
 }
 
 /// The page index and item a row jumps to.
@@ -54,24 +67,53 @@ pub fn run_with(prj: &Project, an: &Analysis, def: &ReportDef, steps: &ReportSte
         return Ok(table);
     }
     match steps.get(&def.code) {
-        Some(step) => step(prj, an, table),
+        Some(step) => fitted(&def.code, step(prj, an, table)?, prj.pages.len()),
         None => Err(tr_fmt!("Unknown report step: {}", def.code)),
     }
 }
 
-/// The table of a report definition without its code step; a format that does not parse is refused.
-pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
-    let formats = std::iter::once(&def.filter).chain(def.sorts.iter().map(|s| &s.format)).chain(&def.groups).chain(def.columns.iter().map(|c| &c.format));
-    for f in formats.filter(|f| !f.trim().is_empty()) {
-        block_format::parse(f).map_err(|e| describe(f, &e))?;
+/// The table of code step `step` as the views may read it: every row as long as the headers (one with more values is
+/// refused: they would be lost), a width per column, a target per row on a page there is, and no column beyond the last.
+fn fitted(step: &str, mut t: Table, pages: usize) -> Result<Table, String> {
+    let n = t.headers.len();
+    if let Some(row) = t.rows.iter().find(|r| r.len() > n) {
+        return Err(tr_fmt!("The report step {} gave a row with {} values for {} columns", step, row.len(), n));
     }
+    t.rows.iter_mut().for_each(|r| r.resize(n, String::new()));
+    t.widths.resize(n, 1.0);
+    t.widths.iter_mut().filter(|w| !w.is_finite() || **w <= 0.0).for_each(|w| *w = 1.0);
+    t.targets.resize(t.rows.len(), None);
+    t.targets.iter_mut().filter(|t| t.is_some_and(|(page, _)| page >= pages)).for_each(|t| *t = None);
+    t.sum_rows = t.sum_rows.min(t.rows.len());
+    for columns in [&mut t.tag_columns, &mut t.device_link_columns, &mut t.on_demand, &mut t.not_summed] {
+        columns.retain(|c| *c < n);
+    }
+    t.units.retain(|(value, unit)| *value < n && *unit < n);
+    t.tree_column = t.tree_column.filter(|c| *c < n);
+    t.depth.resize(if t.tree_column.is_some() { t.rows.len() } else { 0 }, 0);
+    Ok(t)
+}
+
+/// The table of a report definition without its code step; a format that does not parse or names a property that
+/// the objects of the root do not have is refused.
+pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
+    if let Some(name) = def.unknown() {
+        return Err(tr_fmt!("The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version", name));
+    }
+    for f in def.formats().filter(|f| !f.trim().is_empty()) {
+        let of_root = PropDef { class: def.root.class(), ..PropDef::default() };
+        if let Some(error) = check_def_with(prj, &of_root, f, &SetSizes::default()).errors.into_iter().next() {
+            return Err(error);
+        }
+    }
+    let _kept = keep_device_symbols(prj);
     let eval = |obj: &Object, text: &str| -> Value {
         match evaluate_text(prj, obj, text) {
             Ok(c) => c.value,
             Err(e) => Value::Error(describe(text, &e)),
         }
     };
-    let mut rows = objects(prj, def.root)
+    let mut rows = objects(prj, &def.root)
         .into_iter()
         .filter(|(obj, _)| def.filter.trim().is_empty() || eval(obj, &def.filter).truth())
         .map(|(obj, target)| {
@@ -79,18 +121,21 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
             (obj, target, keys)
         })
         .collect::<Vec<(Object, Option<(usize, u64)>, Vec<Value>)>>();
+    let by_value: Vec<bool> = (0..def.sorts.len()).map(|i| all_amounts(rows.iter().map(|r| &r.2[i]))).collect();
     rows.sort_by(|a, b| {
-        def.sorts.iter().zip(a.2.iter().zip(&b.2)).map(|(s, (x, y))| if s.descending { compare(y, x) } else { compare(x, y) }).find(|o| o.is_ne()).unwrap_or(Ordering::Equal)
+        let keys = def.sorts.iter().zip(&by_value).zip(a.2.iter().zip(&b.2));
+        keys.map(|((s, by), (x, y))| if s.descending { compare(y, x, *by) } else { compare(x, y, *by) }).find(|o| o.is_ne()).unwrap_or(Ordering::Equal)
     });
     // Each row of the table: its target and the objects it stands for.
     let mut groups: Vec<(Target, Vec<&Object>)> = Vec::new();
     let mut by_key: HashMap<Vec<String>, usize> = HashMap::new();
+    let levels: Vec<&String> = def.groups.iter().filter(|g| !g.trim().is_empty()).collect();
     for (obj, target, _) in &rows {
-        if def.groups.is_empty() {
+        if levels.is_empty() {
             groups.push((*target, vec![obj]));
             continue;
         }
-        let key = def.groups.iter().map(|g| if g.trim().is_empty() { String::new() } else { eval(obj, g).text() }).collect();
+        let key = levels.iter().map(|g| key(&eval(obj, g))).collect();
         let i = *by_key.entry(key).or_insert_with(|| {
             groups.push((*target, Vec::new()));
             groups.len() - 1
@@ -98,29 +143,28 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
         groups[i].1.push(obj);
     }
     let cell = |c: &ReportColumn, objs: &[&Object], total: bool| -> String {
+        if c.aggregate == Some(Aggregate::Count) {
+            return objs.len().to_string();
+        }
         if c.format.trim().is_empty() {
             return String::new();
         }
         let values = || objs.iter().map(|o| eval(o, &c.format));
-        match c.aggregate {
+        match &c.aggregate {
             None if total => String::new(),
             None => objs.first().map(|o| eval(o, &c.format).text()).unwrap_or_default(),
-            Some(Aggregate::Count) => objs.len().to_string(),
             Some(Aggregate::List) => {
-                let mut seen: Vec<String> = Vec::new();
-                for t in values().map(|v| v.text()).filter(|t| !t.is_empty()) {
-                    if !seen.contains(&t) {
-                        seen.push(t);
-                    }
-                }
-                seen.join(", ")
+                let mut seen: HashSet<String> = HashSet::new();
+                items(values()).iter().filter(|v| seen.insert(key(v))).map(Value::text).collect::<Vec<_>>().join(", ")
             }
-            Some(a) => combine(a, values().filter(|v| *v != Value::Empty).collect()).text(),
+            Some(a) => combine(a.clone(), values().collect()).text(),
         }
     };
     let mut cells: Vec<Vec<String>> = groups.iter().map(|(_, objs)| def.columns.iter().map(|c| cell(c, objs, false)).collect()).collect();
     let mut targets: Vec<Option<(usize, u64)>> = groups.iter().map(|g| g.0).collect();
-    if def.total {
+    // A report without rows has nothing to add up.
+    let total = def.total && !rows.is_empty();
+    if total {
         let all: Vec<&Object> = rows.iter().map(|r| &r.0).collect();
         cells.push(def.columns.iter().map(|c| cell(c, &all, true)).collect());
         targets.push(None);
@@ -133,40 +177,56 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
     }
     t.tag_columns = shown.iter().enumerate().filter(|(_, &i)| def.columns[i].tags).map(|(k, _)| k).collect();
     t.device_link_columns = shown.iter().enumerate().filter(|(_, &i)| def.columns[i].device_links).map(|(k, _)| k).collect();
-    t.sum_rows = usize::from(def.total);
+    t.sum_rows = usize::from(total);
+    let no_sum = |c: &ReportColumn| matches!(c.aggregate, Some(Aggregate::Min | Aggregate::Max | Aggregate::Avg | Aggregate::List));
+    t.not_summed = shown.iter().enumerate().filter(|(_, &i)| no_sum(&def.columns[i])).map(|(k, _)| k).collect();
     Ok(t)
 }
 
-/// The sum, least, greatest or mean of values: quantities of one kind in the unit of the
-/// first, other values as numbers; nothing for no values.
+/// The sum, least, greatest or mean of values, as the functions of the format language give it
+/// for a set; nothing for no values, the first error of a value as it is.
 fn combine(a: Aggregate, values: Vec<Value>) -> Value {
-    let Some(first) = values.first() else { return Value::Empty };
-    let fold = |xs: Vec<f64>| -> f64 {
-        let n = xs.len() as f64;
-        match a {
-            Aggregate::Min => xs.into_iter().fold(f64::INFINITY, f64::min),
-            Aggregate::Max => xs.into_iter().fold(f64::NEG_INFINITY, f64::max),
-            Aggregate::Avg => xs.into_iter().sum::<f64>() / n,
-            _ => xs.into_iter().sum(),
-        }
+    let mut values = items(values);
+    if let Some(i) = values.iter().position(|v| matches!(v, Value::Error(_))) {
+        return values.swap_remove(i);
+    }
+    if values.is_empty() {
+        return Value::Empty;
+    }
+    let name = match a {
+        Aggregate::Min => "min",
+        Aggregate::Max => "max",
+        Aggregate::Avg => "avg",
+        _ => "sum",
     };
-    if let Value::Quantity { group, unit, .. } = first {
-        let si: Option<Vec<f64>> = values.iter().map(|v| match v {
-            Value::Quantity { si, group: g, .. } if g == group => Some(*si),
-            _ => None,
-        }).collect();
-        if let Some(si) = si {
-            return Value::Quantity { si: fold(si), group: *group, unit };
+    find_function(name).map_or(Value::Empty, |f| (f.code)(&[Value::List(values)]).unwrap_or_else(Value::Error))
+}
+
+/// The values that show something, with the items of the lists among them.
+fn items(values: impl IntoIterator<Item = Value>) -> Vec<Value> {
+    let mut out = Vec::new();
+    for v in values {
+        match v {
+            Value::List(list) => out.extend(items(list)),
+            v if v.is_empty() => {}
+            v => out.push(v),
         }
     }
-    match values.iter().map(Value::num).collect::<Result<Vec<f64>, String>>() {
-        Ok(xs) => Value::Num(fold(xs)),
-        Err(e) => Value::Error(e),
+    out
+}
+
+/// What equal values have in common: a quantity is the same in every unit (`1 kW`, `1000 W`; nine
+/// decimals leave out the rounding of converting it), other values by their text.
+fn key(v: &Value) -> String {
+    match v {
+        Value::Quantity { si, group, .. } => format!("{group:?} {:.9e}", si + 0.0),
+        Value::List(list) => list.iter().map(key).collect::<Vec<_>>().join(", "),
+        other => other.text(),
     }
 }
 
 /// The objects of a kind in the order of the project, each with the place a row jumps to.
-fn objects(prj: &Project, root: ReportRoot) -> Vec<(Object, Option<(usize, u64)>)> {
+fn objects(prj: &Project, root: &ReportRoot) -> Vec<(Object, Option<(usize, u64)>)> {
     match root {
         ReportRoot::Page => prj.pages.iter().enumerate().map(|(i, p)| (Object::Page(p.id), Some((i, 0)))).collect(),
         ReportRoot::Function => prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (Object::Function(s.id), Some((i, s.id))))).collect(),
@@ -188,14 +248,36 @@ fn objects(prj: &Project, root: ReportRoot) -> Vec<(Object, Option<(usize, u64)>
             })
             .collect(),
         ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
+        ReportRoot::Unknown(_) => Vec::new(),
     }
 }
 
-/// Numbers by value, everything else by its text in natural order.
-fn compare(a: &Value, b: &Value) -> Ordering {
-    match (a.num(), b.num()) {
-        (Ok(x), Ok(y)) => x.total_cmp(&y),
-        _ => natural_cmp(&a.text(), &b.text()),
+/// The number of a value that is sorted by value, with the kind of a quantity (in SI).
+fn amount(v: &Value) -> Option<(Option<UnitGroup>, f64)> {
+    match v {
+        Value::Num(x) => Some((None, *x)),
+        Value::Bool(b) => Some((None, f64::from(u8::from(*b)))),
+        Value::Quantity { si, group, .. } => Some((Some(*group), *si)),
+        _ => None,
+    }
+}
+
+/// Whether the values of a sort are all numbers or all quantities of one kind, the empty ones apart. One answer
+/// for all rows: a mix of both ways to compare would be no order.
+fn all_amounts<'a>(values: impl Iterator<Item = &'a Value>) -> bool {
+    let mut kinds = values.filter(|v| !v.is_empty()).map(|v| amount(v).map(|(kind, _)| kind));
+    let Some(Some(first)) = kinds.next() else { return false };
+    kinds.all(|k| k == Some(first))
+}
+
+/// Two values of a sort by value, the empty ones first, or by their text in natural order.
+fn compare(a: &Value, b: &Value, by_value: bool) -> Ordering {
+    if !by_value {
+        return natural_cmp(&a.text(), &b.text());
+    }
+    match (amount(a), amount(b)) {
+        (Some((_, x)), Some((_, y))) => x.total_cmp(&y),
+        (x, y) => x.is_some().cmp(&y.is_some()),
     }
 }
 

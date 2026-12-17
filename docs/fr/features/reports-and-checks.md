@@ -182,11 +182,20 @@ des renvois et leurs bandes, aussi répétées à droite de la zone de dessin et
 `margin_y`, `right_strip`, `bottom_strip`). Un cadre pris dans une norme du projet
 (*Normes* ci-dessous) est listé avec sa norme et ne peut pas être modifié : copiez-le pour
 le modifier.
+*Numérotation des colonnes* (`set_frame` avec `column_numbering`) recommence les colonnes
+à chaque page (*Recommencer à chaque page*), les poursuit sur les pages du projet (*Sur tout le projet*) ou
+sur les pages de la même structure (p. ex. *Sur la structure : Fonction* : les pages de
+`=A1` se suivent, `=A2` recommence à 1). Les pages sans bandes, comme la page de garde,
+n'ajoutent pas de colonnes, et les renvois nomment les colonnes que montrent les bandes.
+Textes spéciaux du cadre : `{frame}`, `{frame.paper}`, `{frame.size}`, `{frame.columns}`,
+`{frame.rows}`, `{frame.column.first}` et `{frame.column.last}` dans les cartouches ; les
+textes d'un dessin de cadre remplissent tous les champs des cartouches et prennent aussi
+`{frame.column}` et `{frame.row}`, la colonne et la ligne au niveau du texte.
 **Tampon** : un grand texte en travers de chaque page qui suit le circuit d'approbation
 des révisions, par exemple BROUILLON pendant qu'une révision est préparée, POUR
 APPROBATION en relecture, rien (ou TEL QUE CONSTRUIT) une fois validée (*Formulaires ›
 Cartouches › Tampon*, `set_stamp`).
-**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport et cadres propres
+**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport, définitions de rapport et cadres propres
 au projet sont publiés sur le serveur d'articles et chargés dans d'autres projets
 (*Cartouches › Bibliothèque de l'entreprise*, `parts_company_forms` (`publish`) ; la
 publication demande le droit de modifier les catalogues) ; les cadres qu'une norme du
@@ -195,7 +204,7 @@ choisissent les colonnes, leur ordre (commande `move_report_column` pour les rap
 intégrés), le titre et les lignes par page de rapport,
 l'alignement de chaque colonne, les colonnes totalisées dans une ligne de total sous la
 dernière ligne (avec l'unité de leurs valeurs) et une ligne sur deux ombrée.
-**Définitions de rapport** (feuille de route 3.20, première étape) : un rapport fait de formats – les objets d'un type (pages, appareils, fonctions, câbles ou articles) retenus par un filtre, triés par des formats, avec une colonne par format ; une colonne marquée facultative est omise lorsqu'elle est vide dans chaque ligne. Des formats de groupe réunissent en une ligne tous les objets qui donnent les mêmes valeurs ; une colonne montre alors la valeur du premier d'entre eux ou un agrégat (`count`, `sum`, `min`, `max`, `avg` ou `list` des valeurs différentes), et une ligne de total peut suivre. Une ligne mène à sa page, sa fonction, son appareil (sa fonction principale) ou son câble (sa ligne de définition) ; une colonne marquée `tags` contient des repères d'appareil, une colonne marquée `device_links` liste des repères qui mènent à leurs appareils sur les pages de rapport. `define_report` enregistre une définition dans le projet (une du même nom est remplacée), `list_report_definitions` les liste et `delete_report` en supprime une ; chaque définition enregistrée est un rapport de son nom dans le volet *Rapports*, `list_reports`, `report --kind`, les pages de rapport et les blocs de rapports. Une définition peut nommer une étape de code d'un plugin (`code`, listée par `list_report_steps`) qui transforme sa table en la table affichée, pour ce que les formats ne peuvent pas exprimer ; sans ce plugin, le rapport n'est pas disponible (ses pages de rapport gardent leur contenu), jamais la table sans l'étape. `run_report_definition` exécute une définition donnée en JSON sans l'enregistrer (et sans son étape de code) ; la table des matières est produite par une définition avec les mêmes lignes que le rapport intégré.
+**Définitions de rapport** (feuille de route 3.20, première étape) : un rapport fait de formats – les objets d'un type (pages, appareils, fonctions, câbles ou articles) retenus par un filtre, triés par des formats, avec une colonne par format ; une colonne marquée facultative est omise lorsqu'elle est vide dans chaque ligne. Des formats de groupe réunissent en une ligne tous les objets qui donnent les mêmes valeurs ; une colonne montre alors la valeur du premier d'entre eux ou un agrégat (`count`, `sum`, `min`, `max`, `avg` ou `list` des valeurs différentes), et une ligne de total peut suivre. Une ligne mène à sa page, sa fonction, son appareil (sa fonction principale) ou son câble (sa ligne de définition) ; une colonne marquée `tags` contient des repères d'appareil, une colonne marquée `device_links` liste des repères qui mènent à leurs appareils sur les pages de rapport. `define_report` enregistre une définition dans le projet (une du même nom est remplacée), `list_report_definitions` les liste et `delete_report` en supprime une qu'aucun bloc de rapport ni aucune page n'utilise ; chaque définition enregistrée est un rapport de son nom dans le volet *Rapports*, `list_reports`, `report --kind`, les pages de rapport et les blocs de rapports. Une définition peut nommer une étape de code d'un plugin (`code`, listée par `list_report_steps`) qui transforme sa table en la table affichée, pour ce que les formats ne peuvent pas exprimer ; sans ce plugin, ou lorsque l'étape échoue, le rapport le dit et ses blocs de rapports gardent leurs pages ; il ne montre jamais la table sans l'étape. Une définition d'une version plus récente (un type d'objet ou un agrégat inconnu) est conservée telle quelle et le dit aussi. `run_report_definition` exécute une définition donnée en JSON sans l'enregistrer (et sans son étape de code) ; la table des matières est produite par une définition avec les mêmes lignes que le rapport intégré.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de
 connecteurs ou de l'affectation API peut passer à sa forme graphique – le bornier dessiné
 avec une case par borne (étages marqués), les butées d'arrêt et les flasques d'extrémité,
