@@ -80,7 +80,6 @@ impl Node {
             Node::Servers => "servers",
             Node::Assistant => "assistant",
             Node::Updates => "updates",
-            Node::General => "general",
         }
     }
 
