@@ -1875,6 +1875,7 @@ On half of the working plane	Su metà del piano di lavoro
 On startup	All'avvio
 On the centre line, straight from the luminaires that shine in emergency operation	Sull'asse, direttamente dagli apparecchi di illuminazione accesi in funzionamento di emergenza
 On the roof, joined to the air-termination conductors; move it to its place	Sul tetto, collegata ai conduttori di captazione; spostarla al suo posto
+One category a line, shown first in this order	Una categoria per riga, mostrate per prime in quest'ordine
 One format per line: objects equal in all of them share a row	Un formato per riga: gli oggetti uguali in tutti condividono una riga
 One leaf	Un'anta
 One level down	Un livello più in basso
@@ -2076,6 +2077,7 @@ Paste	Incolla
 Patches of sunlight	Macchie di sole
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Percorso per cavi, tubi o conduttori sopra la piastra: fai clic sugli angoli, doppio clic o Enter per terminare
 Path function text	Testo di funzione del percorso
+Paths, categories and backup	Percorsi, categorie e backup
 Pattern	Matrice
 Pattern…	Matrice…
 Pause	Pausa
@@ -2257,6 +2259,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Leggi un fi
 Readdress card	Reindirizza scheda
 Reading the folder…	Lettura della cartella…
 Reading the parts file	Lettura del file degli articoli
+Reading the project folder	Lettura della cartella del progetto
 Reading the reference drawing failed: {}	Lettura del disegno di riferimento non riuscita: {}
 Reading the reference drawings	Lettura dei disegni di riferimento
 Reading {}	Lettura di {}
@@ -3402,6 +3405,7 @@ Wrap width (mm)	Larghezza di a capo (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrivi il file per l'altro sistema; le importazioni successive rilevano i conflitti rispetto a questa esportazione
 Writes the program into the project; a running simulation starts at rest with it	Scrive il programma nel progetto; una simulazione in corso riparte a riposo con esso
 Writes the saved workspaces to a file for another computer	Scrive le aree di lavoro salvate in un file per un altro computer
+Writing the cache of the project folder	Scrittura della cache della cartella del progetto
 Writing…	Scrittura…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-GG

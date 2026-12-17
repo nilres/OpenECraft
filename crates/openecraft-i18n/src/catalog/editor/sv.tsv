@@ -1875,6 +1875,7 @@ On half of the working plane	På hälften av arbetsplanet
 On startup	Vid start
 On the centre line, straight from the luminaires that shine in emergency operation	På mittlinjen, direkt från de armaturer som lyser vid nöddrift
 On the roof, joined to the air-termination conductors; move it to its place	På taket, förbunden med uppfångningsledarna; flytta den till sin plats
+One category a line, shown first in this order	En kategori per rad, visas först i denna ordning
 One format per line: objects equal in all of them share a row	Ett format per rad: objekt som är lika i alla delar en rad
 One leaf	Ett blad
 One level down	En nivå ned
@@ -2076,6 +2077,7 @@ Paste	Klistra in
 Patches of sunlight	Solfläckar
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Väg för kablar, slangar eller ledningar över plåten: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
 Path function text	Strömvägens funktionstext
+Paths, categories and backup	Sökvägar, kategorier och säkerhetskopia
 Pattern	Mönster
 Pattern…	Mönster…
 Pause	Paus
@@ -2257,6 +2259,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Läs en fil
 Readdress card	Adressera om kort
 Reading the folder…	Läser mappen…
 Reading the parts file	Läser artikelfilen
+Reading the project folder	Läser projektmappen
 Reading the reference drawing failed: {}	Det gick inte att läsa referensritningen: {}
 Reading the reference drawings	Läser referensritningarna
 Reading {}	Läser {}
@@ -3402,6 +3405,7 @@ Wrap width (mm)	Radbrytningsbredd (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen för det andra systemet; senare importer upptäcker konflikter mot den här exporten
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet till projektet; en pågående simulering börjar om i vila med det
 Writes the saved workspaces to a file for another computer	Skriver de sparade arbetsytorna till en fil för en annan dator
+Writing the cache of the project folder	Skriver projektmappens cache
 Writing…	Skriver…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD

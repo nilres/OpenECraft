@@ -1876,6 +1876,7 @@ On half of the working plane	Na połowie płaszczyzny roboczej
 On startup	Przy uruchomieniu
 On the centre line, straight from the luminaires that shine in emergency operation	Na osi, bezpośrednio od opraw świecących podczas pracy awaryjnej
 On the roof, joined to the air-termination conductors; move it to its place	Na dachu, połączona ze zwodami; przesuń ją na jej miejsce
+One category a line, shown first in this order	Jedna kategoria w wierszu, pokazywane najpierw w tej kolejności
 One format per line: objects equal in all of them share a row	Jeden format na wiersz: obiekty równe we wszystkich dzielą wiersz
 One leaf	Jedno skrzydło
 One level down	Poziom niżej
@@ -2077,6 +2078,7 @@ Paste	Wklej
 Patches of sunlight	Plamy słońca
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Ścieżka dla kabli, węży lub przewodów nad płytą: kliknij narożniki, dwukrotne kliknięcie lub Enter kończy
 Path function text	Tekst funkcji ścieżki
+Paths, categories and backup	Ścieżki, kategorie i kopia zapasowa
 Pattern	Wzór
 Pattern…	Wzór…
 Pause	Pauza
@@ -2258,6 +2260,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Odczytaj pl
 Readdress card	Zmień adresację karty
 Reading the folder…	Odczytywanie folderu…
 Reading the parts file	Odczyt pliku części
+Reading the project folder	Odczytywanie folderu projektu
 Reading the reference drawing failed: {}	Wczytanie rysunku referencyjnego nie powiodło się: {}
 Reading the reference drawings	Wczytywanie rysunków referencyjnych
 Reading {}	Odczyt {}
@@ -3404,6 +3407,7 @@ Wrap width (mm)	Szerokość zawijania (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapisz plik dla innego systemu; późniejsze importy wykrywają konflikty względem tego eksportu
 Writes the program into the project; a running simulation starts at rest with it	Zapisuje program w projekcie; działająca symulacja zaczyna z nim od stanu spoczynku
 Writes the saved workspaces to a file for another computer	Zapisuje zapisane obszary robocze do pliku dla innego komputera
+Writing the cache of the project folder	Zapisywanie pamięci podręcznej folderu projektu
 Writing…	Pisanie…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD

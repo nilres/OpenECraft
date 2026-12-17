@@ -164,6 +164,7 @@ Daylight factor	Gün ışığı faktörü
 Default value	Varsayılan değer
 Degree of protection	Koruma derecesi
 Delete	Sil
+Density	Yoğunluk
 Deny	Reddet
 Depth	Derinlik
 Descending	Azalan
@@ -437,6 +438,7 @@ No item with id {}	{} kimlikli öğe yok
 No item {}	{} öğesi yok
 No items to save in {}	{} içinde kaydedilecek öğe yok
 No labeling scheme named {}	{} adlı etiketleme şeması yok
+No layer {}	{} katmanı yok
 No machine {}	{} makinesi yok
 No macro named {}	{} adlı makro yok
 No observer {}	Gözlemci {} yok
