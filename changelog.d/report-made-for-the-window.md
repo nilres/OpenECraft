@@ -1,0 +1,1 @@
+- **Report pages:** a report page of a report definition no longer turns empty for a moment after an edit, while the table of the next analysis is made beside the window.

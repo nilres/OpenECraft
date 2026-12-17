@@ -266,6 +266,8 @@ fn a_report_made_for_the_window_keeps_its_reads_and_leaves_the_queries_free() {
     let mut next = analysed(&prj, &mut cache, &counting_pages(1));
     next.make_report(&prj, id);
     assert_eq!(next.report(&prj, id).unwrap().rows, [[prj.pages.len().to_string()]]);
+    // The analysis shown before still gives the table made for it, although the queries it shares hold the newer one.
+    assert_eq!(*kept.report(&prj, id).unwrap(), *first);
 }
 
 #[test]

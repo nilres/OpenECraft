@@ -59,6 +59,9 @@ pub struct Analysis {
     reports: Vec<Report>,
     /// The report tables as queries, kept with the [`QueryDb`] from analysis to analysis.
     report_db: ReportDb,
+    /// The tables [`Analysis::make_report`] made, by report name: this analysis gives them, whatever the queries
+    /// it shares with a later analysis computed since.
+    made: HashMap<String, Arc<Table>>,
     /// Findings of the layout checks per enclosure.
     layout: Mutex<HashMap<usize, Arc<Vec<panel::Finding>>>>,
 }
@@ -276,6 +279,7 @@ impl Analysis {
             field,
             reports: Vec::new(),
             report_db: kept_reports.share(),
+            made: HashMap::new(),
             layout: Mutex::default(),
         }
     }
@@ -289,6 +293,7 @@ impl Analysis {
     /// Takes the reports of the host's registry (built-in and of plugins).
     pub fn set_reports(&mut self, reports: impl IntoIterator<Item = Report>) {
         self.reports = reports.into_iter().collect();
+        self.made.clear();
         self.report_db.register(&self.reports);
     }
 
@@ -299,6 +304,9 @@ impl Analysis {
     pub fn report(&self, prj: &Project, id: impl Into<ReportId>) -> Option<Arc<Table>> {
         let id = id.into();
         let r = self.reports.iter().find(|r| r.name == id.as_str())?;
+        if let Some(table) = self.made.get(id.as_str()) {
+            return Some(table.clone());
+        }
         crate::frame::with_column_offsets(prj, || Some(self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default()))))
     }
 
@@ -316,6 +324,7 @@ impl Analysis {
         }
         let stamp = r.stamp.clone();
         let now = move || (openecraft_i18n::lang(), stamp.as_ref().map(|s| s()));
+        self.made.insert(r.name.clone(), table.clone());
         let (then, areas, given) = (now(), r.areas.clone(), table.clone());
         r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(Table::clone(&given)));
         r.reads = Some(Arc::new(move |rd: &Reader| {
