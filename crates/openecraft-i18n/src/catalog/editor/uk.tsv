@@ -1880,6 +1880,7 @@ On half of the working plane	На половині робочої площини
 On startup	Під час запуску
 On the centre line, straight from the luminaires that shine in emergency operation	На осьовій лінії, безпосередньо від світильників, які світять в аварійному режимі
 On the roof, joined to the air-termination conductors; move it to its place	На даху, з'єднаний з блискавкоприймальними провідниками; перемістіть його на місце
+One category a line, shown first in this order	Одна категорія на рядок, показуються першими в цьому порядку
 One format per line: objects equal in all of them share a row	Один формат на рядок: об'єкти, однакові в усіх, ділять рядок
 One leaf	Одна стулка
 One level down	На рівень нижче
@@ -2081,6 +2082,7 @@ Paste	Вставити з буфера
 Patches of sunlight	Плями сонячного світла
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Траса для кабелів, шлангів або проводів над панеллю: клацніть кути, подвійне клацання або Enter – завершити
 Path function text	Текст функції шляху
+Paths, categories and backup	Шляхи, категорії та резервна копія
 Pattern	Масив
 Pattern…	Масив…
 Pause	Пауза
@@ -2264,6 +2266,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Прочи�
 Readdress card	Переадресувати плату
 Reading the folder…	Читання папки…
 Reading the parts file	Читання файлу виробів
+Reading the project folder	Читання папки проєкту
 Reading the reference drawing failed: {}	Не вдалося прочитати опорне креслення: {}
 Reading the reference drawings	Читання опорних креслень
 Reading {}	Читання {}
@@ -3414,6 +3417,7 @@ Wrap width (mm)	Ширина перенесення (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записати файл для іншої системи; подальші імпорти виявлятимуть конфлікти щодо цього експорту
 Writes the program into the project; a running simulation starts at rest with it	Записує програму в проєкт; запущена симуляція починається з нею заново зі стану спокою
 Writes the saved workspaces to a file for another computer	Записує збережені робочі простори у файл для іншого комп'ютера
+Writing the cache of the project folder	Запис кешу папки проєкту
 Writing…	Пише…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	РРРР-ММ-ДД

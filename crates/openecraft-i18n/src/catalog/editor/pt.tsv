@@ -1881,6 +1881,7 @@ On half of the working plane	Em metade do plano de trabalho
 On startup	Ao iniciar
 On the centre line, straight from the luminaires that shine in emergency operation	Na linha central, diretamente das luminárias que brilham em operação de emergência
 On the roof, joined to the air-termination conductors; move it to its place	No telhado, ligado aos condutores de captação; mova-o para o seu lugar
+One category a line, shown first in this order	Uma categoria por linha, mostradas primeiro nesta ordem
 One format per line: objects equal in all of them share a row	Um formato por linha: objetos iguais em todos compartilham uma linha
 One leaf	Uma folha
 One level down	Um nível abaixo
@@ -2082,6 +2083,7 @@ Paste	Colar
 Patches of sunlight	Manchas de sol
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Caminho para cabos, tubos ou fios sobre a placa: clique nos cantos, clique duplo ou Enter para concluir
 Path function text	Texto de função do caminho
+Paths, categories and backup	Caminhos, categorias e backup
 Pattern	Padrão
 Pattern…	Padrão…
 Pause	Pausar
@@ -2265,6 +2267,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Ler um arqu
 Readdress card	Reendereçar cartão
 Reading the folder…	Lendo a pasta…
 Reading the parts file	Lendo o arquivo de peças
+Reading the project folder	Lendo a pasta do projeto
 Reading the reference drawing failed: {}	Falha ao ler o desenho de referência: {}
 Reading the reference drawings	Lendo os desenhos de referência
 Reading {}	Lendo {}
@@ -3415,6 +3418,7 @@ Wrap width (mm)	Largura de quebra (mm)
 Write the file for the other system; later imports detect conflicts against this export	Gravar o arquivo para o outro sistema; importações posteriores detectam conflitos em relação a esta exportação
 Writes the program into the project; a running simulation starts at rest with it	Grava o programa no projeto; uma simulação em andamento recomeça em repouso com ele
 Writes the saved workspaces to a file for another computer	Grava os espaços de trabalho salvos em um arquivo para outro computador
+Writing the cache of the project folder	Gravando o cache da pasta do projeto
 Writing…	Escrevendo…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-DD

@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Kapacitiv givare, 2-tråds
 Capacitive sensor, 3-wire	Kapacitiv givare, 3-tråds
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariserad
+Category tree of the part browser	Kategoriträd för artikelbläddraren
 Ceiling	Tak
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celltemperaturer: {} °C (U max), {} °C (U medel), {} °C (U min)
 Centimetre	Centimeter
@@ -468,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Dagsljus {} lx med sol, {} l
 Daylight {} lx, {} lx at the darkest point	Dagsljus {} lx, {} lx i den mörkaste punkten
 Daylight: no window to the sky	Dagsljus: inget fönster mot himlen
 Daylight: the room has no window to the sky, asked for {}	Dagsljus: rummet har inget fönster mot himlen, krävs {}
+Default folder of libraries	Standardmapp för bibliotek
+Default folder of projects	Standardmapp för projekt
+Default folder of templates	Standardmapp för mallar
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Definition points on no line	Definitionspunkter utan ledning
@@ -480,7 +484,6 @@ Delivery date	Leveransdatum
 Delta	Triangel
 Demand (diversity factor {})	Behov (sammanlagringsfaktor {})
 Demand {} A above the usable {} A of the supply	Behov {} A över matningens användbara {} A
-Density	Densitet
 Description (since last revision)	Beskrivning (sedan senaste revisionen)
 Description and part	Beskrivning och artikel
 Description of the last revision	Beskrivning av den senaste revisionen
@@ -988,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Byglar
 Junction box	Kopplingsdosa
+Keep a backup of a project file when it is saved	Behåll en säkerhetskopia av projektfilen när den sparas
 Keep free	Håll fritt
 Kelvin	Kelvin
 Key switch NC	Nyckelbrytare, brytande
@@ -1328,6 +1332,7 @@ Not connected	Inte ansluten
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
+Not undone: {} changed {} since this step	Inte ångrat: {} har ändrat {} sedan detta steg
 Nothing required	Inget krävs
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter

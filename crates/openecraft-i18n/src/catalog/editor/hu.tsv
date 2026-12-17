@@ -1881,6 +1881,7 @@ On half of the working plane	A munkasík felén
 On startup	Indításkor
 On the centre line, straight from the luminaires that shine in emergency operation	A középvonalon, közvetlenül a biztonsági üzemben világító lámpatestekből
 On the roof, joined to the air-termination conductors; move it to its place	A tetőn, a felfogó vezetőkhöz kötve; helyezze a helyére
+One category a line, shown first in this order	Soronként egy kategória, elsőként ebben a sorrendben
 One format per line: objects equal in all of them share a row	Soronként egy formátum: az összesben egyenlő objektumok egy sort osztanak meg
 One leaf	Egy szárny
 One level down	Egy szinttel lejjebb
@@ -2082,6 +2083,7 @@ Paste	Beillesztés
 Patches of sunlight	Napfoltok
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Út kábelek, csövek vagy vezetékek számára a lap fölött: kattintson a sarokpontokra, a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
 Path function text	Áramút-funkciószöveg
+Paths, categories and backup	Elérési utak, kategóriák és biztonsági másolat
 Pattern	Minta
 Pattern…	Minta…
 Pause	Szünet
@@ -2265,6 +2267,7 @@ Read a file of the other system (CSV or JSON) and review the changes	A másik re
 Readdress card	Kártya újracímzése
 Reading the folder…	A mappa olvasása…
 Reading the parts file	Alkatrészfájl beolvasása
+Reading the project folder	A projektmappa olvasása
 Reading the reference drawing failed: {}	A referenciarajz beolvasása nem sikerült: {}
 Reading the reference drawings	Referenciarajzok beolvasása
 Reading {}	{} beolvasása
@@ -3414,6 +3417,7 @@ Wrap width (mm)	Tördelési szélesség (mm)
 Write the file for the other system; later imports detect conflicts against this export	Fájl írása a másik rendszer számára; a későbbi importok ehhez az exporthoz képest észlelik az ütközéseket
 Writes the program into the project; a running simulation starts at rest with it	A programot a projektbe írja; a futó szimuláció ezzel nyugalmi állapotból indul újra
 Writes the saved workspaces to a file for another computer	A mentett munkaterületeket fájlba írja egy másik számítógéphez
+Writing the cache of the project folder	A projektmappa gyorsítótárának írása
 Writing…	Írás…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÉÉÉÉ-HH-NN

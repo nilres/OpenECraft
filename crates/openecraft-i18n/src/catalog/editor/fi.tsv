@@ -1898,6 +1898,7 @@ On half of the working plane	Työtason puolella
 On startup	Käynnistettäessä
 On the centre line, straight from the luminaires that shine in emergency operation	Keskilinjalla, suoraan hätäkäytössä palavista valaisimista
 On the roof, joined to the air-termination conductors; move it to its place	Katolla, yhdistetty sieppausjohtimiin; siirrä se paikalleen
+One category a line, shown first in this order	Yksi luokka riviä kohti, näytetään ensin tässä järjestyksessä
 One format per line: objects equal in all of them share a row	Yksi muoto riviä kohti: kohteet, jotka ovat kaikissa samat, jakavat rivin
 One leaf	Yksi lehti
 One level down	Taso alemmas
@@ -2102,6 +2103,7 @@ Paste	Liitä
 Patches of sunlight	Auringonvalolaikut
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Polku kaapeleille, putkille tai johdoille levyn yllä: napsauta kulmia, lopeta kaksoisnapsautuksella tai Enterillä
 Path function text	Polun toimintoteksti
+Paths, categories and backup	Polut, luokat ja varmuuskopio
 Pattern	Kuvio
 Pattern…	Kuvio…
 Pause	Tauko
@@ -2286,6 +2288,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Lue toisen 
 Readdress card	Osoita kortti uudelleen
 Reading the folder…	Luetaan kansiota…
 Reading the parts file	Luetaan osatiedostoa
+Reading the project folder	Luetaan projektikansiota
 Reading the reference drawing failed: {}	Viitepiirustuksen lukeminen epäonnistui: {}
 Reading the reference drawings	Luetaan viitepiirustuksia
 Reading {}	Luetaan {}
@@ -3457,6 +3460,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
+Writing the cache of the project folder	Kirjoitetaan projektikansion välimuistia
 Writing…	Kirjoittaa…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP

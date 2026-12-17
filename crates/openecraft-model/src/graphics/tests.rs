@@ -26,7 +26,8 @@ fn a_pattern_is_stretched_to_its_length_and_dots_are_as_long_as_the_line_is_wide
     let t = LineTypeDef { length: 3.0, ..t };
     assert_eq!(t.dashes(0.0, 0.5).unwrap().period, 3.0);
     assert_eq!(t.dashes(9.0, 0.5).unwrap().period, 9.0);
-    // Without a gap, too short or not numbers: solid.
+    // Without a gap, of gaps alone (it would draw nothing), too short or not numbers: solid.
+    assert!(LineTypeDef { pattern: vec![-2.0], ..Default::default() }.is_solid());
     assert!(LineTypeDef { pattern: vec![2.0, 1.0], ..Default::default() }.is_solid());
     assert!(LineTypeDef { pattern: vec![0.05, -0.05], ..Default::default() }.is_solid());
     assert!(LineTypeDef { pattern: vec![f32::NAN, -1.0], ..Default::default() }.is_solid());
