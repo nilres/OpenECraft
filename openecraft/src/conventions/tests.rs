@@ -605,7 +605,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
     ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
+    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "symlib", "text", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
     ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text"]),
     ("pdf_comments", &["geom", "model", "review"]),

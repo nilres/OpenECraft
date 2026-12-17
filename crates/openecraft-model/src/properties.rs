@@ -11,6 +11,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::functions::{self, FunctionDef};
 use crate::model::*;
+use crate::model::page_types::DeviceScope;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
@@ -2183,11 +2184,16 @@ pub enum DeviceRole {
     Box,
 }
 
-/// The role of a symbol on a page of `kind`; none without a device tag, for a symbol that is no function of a
-/// device, and on a page that does not count: only schematic pages and the overview symbols of overview pages do.
-pub fn device_role(kind: PageKind, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
+/// The role of a symbol on a page of which the devices have `scope` ([`Project::device_scope`]); none without a device
+/// tag, for a symbol that is no function of a device, and for one its page does not count.
+pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
     let func = s.func(def);
-    if s.tag.is_empty() || !matches!(kind, PageKind::Schematic | PageKind::Overview) || (kind == PageKind::Overview && func != Func::Overview) {
+    let counts = match scope {
+        DeviceScope::Functions => true,
+        DeviceScope::Overviews => func == Func::Overview,
+        DeviceScope::Nothing => false,
+    };
+    if s.tag.is_empty() || !counts {
         return None;
     }
     Some(match func {
@@ -2232,7 +2238,7 @@ fn listed_functions<'a>(prj: &Project, symbols: &[(usize, &'a SymbolInst)]) -> V
     let mut v: Vec<(u8, usize, &'a SymbolInst)> = Vec::new();
     for &(pi, s) in symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        let rank = match device_role(prj.pages[pi].kind, &def, s) {
+        let rank = match device_role(prj.device_scope(&prj.pages[pi]), &def, s) {
             Some(DeviceRole::Main) => 0,
             Some(DeviceRole::Plc | DeviceRole::Other) => 1,
             Some(DeviceRole::Aux) => 2,
