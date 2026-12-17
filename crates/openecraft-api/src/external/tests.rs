@@ -813,6 +813,65 @@ fn a_scoped_run_asks_a_per_page_check_of_a_plugin_about_its_pages_only() {
     assert!(got.contains(&("per_page".into(), "p1".into())) && got.contains(&("older".into(), "p1".into())), "{got:?}");
 }
 
+/// Plugin with one fixed report that offers a report per project it is asked about; it
+/// fails to list them for a project named `broken`.
+fn project_reporter() -> External {
+    let info = Info { id: "per_project".into(), name: Text::Owned("Per project".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(|req: &Value| {
+            let name = req["project"]["info"]["name"].as_str().unwrap_or_default().to_string();
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "reports": [{ "name": "fixed", "title": "Fixed" }], "report_source": true }),
+                "list_reports" if name == "broken" => json!({ "error": "cannot list" }),
+                "list_reports" => json!({ "reports": [{ "name": format!("of_{name}"), "title": name }, { "name": "fixed", "title": "Shadow" }, { "name": "Not Snake" }] }),
+                "report" => json!({ "headers": ["Report"], "rows": [[req["name"].clone()]] }),
+                _ => json!({}),
+            })
+        }),
+    )
+}
+
+#[test]
+fn a_report_run_asks_the_plugin_once_for_the_reports_of_the_project() {
+    let asked = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let (n, inner) = (asked.clone(), project_reporter().transport);
+    let counting = External::new(
+        project_reporter().info,
+        Arc::new(move |req: &Value| {
+            if req["method"] == "list_reports" {
+                n.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            }
+            inner(req)
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&counting, Origin::External("per_project".into())).unwrap();
+    let mut prj = Project::default();
+    prj.info.name = "line".into();
+    let args = json!({ "kind": "of_line" });
+    (crate::output::find("report").unwrap().run)(&p, Some(&prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    assert_eq!(asked.load(std::sync::atomic::Ordering::Relaxed), 1);
+}
+
+#[test]
+fn a_plugin_lists_reports_for_the_project_asked_about_beside_its_fixed_ones() {
+    let mut p = Plugins::default();
+    p.add(&project_reporter(), Origin::External("per_project".into())).unwrap();
+    let mut prj = Project::default();
+    prj.info.name = "line".into();
+    let names = |prj: &Project| p.reports_of(prj).into_iter().map(|r| r.name).collect::<Vec<_>>();
+    assert_eq!(names(&prj), ["fixed", "of_line"], "a name already listed and one that is not snake_case are left out");
+    assert_eq!(p.reports().map(|r| r.name.as_str()).collect::<Vec<_>>(), ["fixed"]);
+    let r = p.report_of(&prj, "of_line").unwrap();
+    assert_eq!(crate::params::text(&r.title), "line");
+    let table = (r.run)(&prj, &Analysis::build(&prj)).unwrap();
+    assert_eq!(table.rows, [["of_line"]]);
+    assert_eq!(crate::params::text(&p.report_of(&prj, "fixed").unwrap().title), "Fixed", "the fixed report wins");
+    prj.info.name = "broken".into();
+    assert_eq!(names(&prj), ["fixed"], "a plugin that fails to list them lists none");
+}
+
 /// A folder whose graphics files cannot be read.
 struct Damaged;
 

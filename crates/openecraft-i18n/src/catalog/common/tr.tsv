@@ -954,6 +954,7 @@ yes	evet
 {} is missing at this revision	{} bu revizyonda yok
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
 {} is not defined	{} tanımlı değil
+{} is used by: {}	{} şunlar tarafından kullanılıyor: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, düzgünlük {}
 {} mm	{} mm

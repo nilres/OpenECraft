@@ -954,6 +954,7 @@ yes	да
 {} is missing at this revision	{} отсутствует в этой ревизии
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
 {} is not defined	{} не определён
+{} is used by: {}	{} используется: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, равномерность {}
 {} mm	{} мм

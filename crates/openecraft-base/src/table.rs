@@ -33,6 +33,9 @@ pub struct Table {
     /// The last rows that sum the rows above them (the report's own totals, not data):
     /// a report form leaves them out and adds the total row of its columns instead.
     pub sum_rows: usize,
+    /// Columns whose value in those rows is no sum of the rows above (a mean, the greatest
+    /// value, a list): a form adds them up only when it names them in its totals.
+    pub not_summed: Vec<usize>,
     /// Columns whose values are in the unit that ends the cells of another column
     /// (value column, unit column): prices in the currency of their unit price. Totals
     /// add up the values of each unit apart.

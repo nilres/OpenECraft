@@ -3554,7 +3554,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the parts database yet: import it, then drag it here	{}이(가) 아직 부품 데이터베이스에 없습니다. 가져온 후 여기로 드래그하세요
 {} is set off by hand; the next click lets it go	{}이(가) 수동으로 꺼짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다
 {} is set on by hand; the next click lets it go	{}이(가) 수동으로 켜짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다
-{} is used by: {}	{}을(를) 사용하는 항목: {}
 {} items copied	항목 {}개를 복사했습니다
 {} items deleted	항목 {}개 삭제됨
 {} items selected	항목 {}개 선택됨

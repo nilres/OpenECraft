@@ -8,7 +8,7 @@ use openecraft_core::error_kind::{self, ErrorKind};
 use openecraft_core::history::History;
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
-use openecraft_core::ext::CheckQueries;
+use openecraft_core::ext::{CheckQueries, ReportSourceFn};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use serde_json::{Map, Value};
@@ -56,6 +56,29 @@ impl Told {
 /// per handler.
 pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
     handlers.iter().filter_map(|(id, h)| (h.run)(prj, event).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
+}
+
+/// The reports of the enabled plugins ([`Plugins::report_list`]): a job asks them for those of its project
+/// on its own thread, since a source of an external plugin gets the whole project and may take its time.
+#[derive(Clone, Default)]
+pub struct ReportList {
+    fixed: Vec<Report>,
+    sources: Vec<std::sync::Arc<ReportSourceFn>>,
+}
+
+impl ReportList {
+    /// The reports for a project: the fixed ones, then those the report sources give for
+    /// it ([`Registry::report_source`]). A name already listed is left out, so a
+    /// project's report never hides a fixed one.
+    pub fn of(&self, prj: &Project) -> Vec<Report> {
+        let mut out = self.fixed.clone();
+        for r in self.sources.iter().flat_map(|source| source(prj)) {
+            if !out.iter().any(|o| o.name == r.name) {
+                out.push(r);
+            }
+        }
+        out
+    }
 }
 
 #[derive(Default)]
@@ -227,6 +250,25 @@ impl Plugins {
 
     pub fn report(&self, name: &str) -> Option<&Report> {
         self.reports().find(|r| r.name == name)
+    }
+
+    /// The fixed reports and the report sources, to ask for the reports of a project on another thread.
+    pub fn report_list(&self) -> ReportList {
+        ReportList { fixed: self.reports().cloned().collect(), sources: self.enabled().flat_map(|r| &r.report_sources).cloned().collect() }
+    }
+
+    /// The reports for a project ([`ReportList::of`]). It waits for external plugins: not for every frame or
+    /// edit on the thread of a window.
+    pub fn reports_of(&self, prj: &Project) -> Vec<Report> {
+        self.report_list().of(prj)
+    }
+
+    /// A report of [`Plugins::reports_of`] by its name.
+    pub fn report_of(&self, prj: &Project, name: &str) -> Option<Report> {
+        match self.report(name) {
+            Some(r) => Some(r.clone()),
+            None => self.enabled().flat_map(|r| &r.report_sources).flat_map(|source| source(prj)).find(|r| r.name == name),
+        }
     }
 
     /// The event handlers of the enabled plugins, with the id of their plugin.

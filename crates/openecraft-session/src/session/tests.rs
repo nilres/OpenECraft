@@ -1654,6 +1654,53 @@ fn the_structure_and_the_checks_of_an_edit_run_beside_the_window() {
     assert_eq!(named(&s), vec!["Edited".to_string()]);
 }
 
+/// A plugin that tells on which thread it was asked for the reports of a project, and offers one named after it.
+struct Listing(Calls);
+
+impl openecraft_api::Plugin for Listing {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "listing".into(), name: openecraft_api::Text::Borrowed("Listing"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let calls = self.0.clone();
+        reg.report_source(move |prj| {
+            calls.lock().unwrap().push((std::thread::current().id(), prj.info.name.clone()));
+            let mut own = openecraft_api::Registry::default();
+            own.report(format!("of_{}", prj.info.name), "Own", |_, _| Ok(Default::default()));
+            own.reports
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn the_reports_of_a_project_are_asked_for_beside_the_window_once_per_edit() {
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Listing(calls.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    calls.lock().unwrap().clear();
+    // A page less: the analysis shown is emptied until the build is there.
+    s.edit(openecraft_core::engine::Origin::default(), "delete_page", |p| {
+        p.info.name = "edited".into();
+        p.pages.pop();
+    });
+    s.refresh(&plugins, false);
+    assert!(calls.lock().unwrap().is_empty(), "the window does not wait for the plugin");
+    assert!(s.analysis.reports().iter().any(|r| r.name == "device_list"), "the reports stay listed meanwhile");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.analysis.reports().iter().any(|r| r.name == "of_edited"));
+    let here = std::thread::current().id();
+    let calls = calls.lock().unwrap();
+    assert!(calls.len() == 1 && calls.iter().all(|(t, name)| *t != here && name == "edited"), "{calls:?}");
+}
+
 #[test]
 fn an_edit_during_the_build_cancels_it_and_the_next_result_is_the_newest() {
     let (plugins, calls) = counting_plugins();

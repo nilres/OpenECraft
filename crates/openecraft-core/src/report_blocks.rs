@@ -493,12 +493,12 @@ pub fn total_row(table: &Table, rows: &[usize], cols: &[usize], summed: &[String
 
 /// The columns a form sums: those of its `totals` and, unless it hides them
 /// ([`ReportForm::hide_sums`]), those the report sums itself in its total rows
-/// ([`Table::sum_rows`]).
+/// ([`Table::sum_rows`], without [`Table::not_summed`]).
 pub fn form_totals(report: &Table, form: &ReportForm) -> Vec<String> {
     let mut out = form.totals.clone();
     if !form.hide_sums {
         let sums = &report.rows[report.rows.len().saturating_sub(report.sum_rows)..];
-        for (c, header) in report.headers.iter().enumerate() {
+        for (c, header) in report.headers.iter().enumerate().filter(|(c, _)| !report.not_summed.contains(c)) {
             let summed = sums.iter().any(|r| r.get(c).is_some_and(|v| v.trim() == "?" || cell_number(v).is_some()));
             if summed && !out.iter().any(|t| forms::find_column(std::slice::from_ref(header), t).is_some()) {
                 out.push(header.to_string());

@@ -3631,7 +3631,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} er ikke beregnet til vægmontage: placer den på en skinne
 {} is set off by hand; the next click lets it go	{} er slået fra manuelt; næste klik frigiver den
 {} is set on by hand; the next click lets it go	{} er slået til manuelt; næste klik frigiver den
-{} is used by: {}	{} bruges af: {}
 {} items copied	{} elementer kopieret
 {} items deleted	{} elementer slettet
 {} items selected	{} elementer markeret
