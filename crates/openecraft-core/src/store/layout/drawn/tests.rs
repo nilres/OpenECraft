@@ -251,6 +251,16 @@ fn a_drawing_its_folder_wrote_again_since_its_load_stays_loaded() {
 }
 
 #[test]
+fn a_drawing_whose_file_another_program_removed_stays_loaded() {
+    let (fs, manifest, store, mut loaded) = opened(&drawn_project());
+    let of: Arc<dyn GraphicsSource> = graphics_of(&store);
+    loaded.pages[0].graphics();
+    fs.remove_file(&file(&manifest, loaded.pages[0].id)).unwrap();
+    assert!(!loaded.pages[0].unload_graphics(&of));
+    assert!(!loaded.pages[0].graphics().is_empty());
+}
+
+#[test]
 fn a_damaged_graphics_file_of_a_deleted_page_stays_while_the_page_is_held() {
     let prj = drawn_project();
     let fs: Fs = fsys::MemoryFs::shared();
@@ -605,5 +615,26 @@ fn no_drawing_goes_while_a_step_of_a_fold_is_stopped() {
     let mut edited = loaded.clone();
     edited.pages[1].name.push_str(" (edited)");
     commit(&mut store, &loaded, &edited);
+    assert!(shown.pages[0].unload_graphics(&of));
+}
+
+#[test]
+fn no_drawing_goes_while_a_staged_step_waits_for_its_host() {
+    let (fs, manifest, store, loaded) = opened(&drawn_project());
+    let source = graphics_of(&store);
+    let of: Arc<dyn GraphicsSource> = source.clone();
+    let mut shown = loaded.clone();
+    shown.pages[0].graphics();
+    let dir = manifest.parent().unwrap();
+    let staged = dir.join(super::super::fold::STAGED);
+    fs.create_dir_all(&super::super::lease::fence(dir, 1)).unwrap();
+    fs.write(&staged, br#"{"stage":1}"#).unwrap();
+    source.set_stopped(true);
+    // A read (the refresh of the open cache) leaves the step to its host.
+    store.load().unwrap();
+    assert!(fs.exists(&staged));
+    assert!(!shown.pages[0].unload_graphics(&of), "its file is not in place yet");
+    fs.remove_file(&staged).unwrap();
+    store.load().unwrap();
     assert!(shown.pages[0].unload_graphics(&of));
 }

@@ -557,6 +557,7 @@ impl Session {
             self.sync(all);
         }
         self.replayed = pending.segments().to_vec();
+        self.confirmed.extend(pending.seqs());
         report
     }
 
@@ -694,19 +695,18 @@ impl Session {
     /// through here: it answers the guests of this program first ([`Session::answer_last_requests`])
     /// and folds what they sent into the folder they edit, then drops the host and the requests
     /// it holds (a guest of another program asks its next host again). A host that lost the
-    /// lease of a share leaves through [`Session::leave_lost_host`]. Whether it folded: only
-    /// steps, as [`Session::fold_committed`] (the project of the start stays out).
-    pub(super) fn leave_host(&mut self) -> bool {
-        let folded = self.host.is_some() && {
+    /// lease of a share leaves through [`Session::leave_lost_host`]. It folds only steps, as
+    /// [`Session::fold_committed`] (the project of the start stays out).
+    pub(super) fn leave_host(&mut self) {
+        if self.host.is_some() {
             self.answer_last_requests();
-            self.fold_committed()
-        };
+            self.fold_committed();
+        }
         self.requests.clear();
         // The lease of a share went with the host (handed over, unless lost).
         if self.host.take().is_some_and(|host| host.on_share()) {
             self.lease = None;
         }
-        folded
     }
 
     /// Before a host closes: answers what guests of this program sent it that it has not
@@ -724,9 +724,9 @@ impl Session {
     }
 
     fn fold_for_client(&mut self) -> local::Answer {
-        self.fold_now();
+        self.fold_rest();
         // A fold that waits for the user's answer about the file format wrote nothing.
-        if self.raise.held || self.unfolded() {
+        if self.raise.held || self.discarded || self.unfolded() {
             let why = self.save_error.clone().unwrap_or_else(|| tr("The changes could not be written to the files of the project").to_string());
             return local::Answer::Refused(why);
         }
@@ -749,15 +749,18 @@ impl Session {
         let lease = |s: &Self| s.host.as_ref().map_or(Ok(()), local::Host::confirm);
         let apply = |s: &mut Self| {
             let command = if txn.command.is_empty() { "client" } else { txn.command.as_str() };
+            let before = s.journal.as_ref().map_or(0, |j| j.seq());
             s.edit_ops(txn.origin, command, txn.ops).map_err(|e| e.to_string())?;
             // The guest's step, not this session's own ([`Session::leave_lost_host`]).
             let step = s.history.log().entries().last().map_or(0, |e| e.seq);
             s.own_lines.retain(|(_, own, _)| *own != step);
             // A journal that cannot write keeps the line in memory and the folds write the change: applied all the same.
-            Ok(s.journal.as_mut().map_or(0, |j| {
+            let seq = s.journal.as_mut().map_or(0, |j| {
                 _ = j.flush();
                 j.seq()
-            }))
+            });
+            s.confirmed.extend(before + 1..=seq);
+            Ok(seq)
         };
         match share::confirmed(self, lease, apply) {
             share::Confirmed::Applied(seq) => Some(local::Answer::Applied { seq }),
@@ -782,7 +785,7 @@ impl Session {
         if let Some(journal) = &mut self.journal {
             _ = journal.flush();
         }
-        self.fold_now();
+        self.fold_rest();
     }
 }
 

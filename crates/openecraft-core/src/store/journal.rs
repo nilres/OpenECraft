@@ -369,6 +369,32 @@ pub(crate) fn remove_kept(fs: &dyn FileSystem, project_dir: &Path, folded: &[(St
     folded.iter().filter(|(name, _)| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).count()
 }
 
+/// Removes the segments `goes` takes by name whose lines are all above `after`: the user
+/// discarded them, so they are not replayed. One with lines of other programs (`theirs`) keeps
+/// these alone. A segment with an earlier line or one that cannot be read in full stays.
+/// Returns the names of those that went.
+pub fn discard(fs: &dyn FileSystem, project_dir: &Path, after: u64, goes: impl Fn(&str) -> bool, theirs: impl Fn(&Line) -> bool) -> Vec<String> {
+    let mut gone = Vec::new();
+    for (name, bytes) in segment_files(fs, project_dir).unwrap_or_default() {
+        let Some(bytes) = bytes.ok().filter(|_| goes(&name)) else { continue };
+        let read = lines::lines(&bytes);
+        if read.error.is_some() || read.lines.iter().any(|l| l.seq <= after) {
+            continue;
+        }
+        let path = project_dir.join(DIR).join(&name);
+        match read.lines.iter().filter(|l| theirs(l)).map(Line::encode).collect::<Result<String, String>>() {
+            Ok(left) if left.is_empty() => {
+                if fs.remove_file(&path).is_ok() {
+                    gone.push(name);
+                }
+            }
+            Ok(left) => _ = fs.write_atomic(&path, left.as_bytes()),
+            Err(_) => {}
+        }
+    }
+    gone
+}
+
 /// The highest sequence number of the journal of `project_dir`: of its segments (every line
 /// but a torn last one, lines that cannot be read in full included; the ops are not read)
 /// and of [`SEQ_FILE`]; 0 without either. An error when a segment, the folder or the number
