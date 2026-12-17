@@ -1875,6 +1875,7 @@ On half of the working plane	Na polovině pracovní roviny
 On startup	Při spuštění
 On the centre line, straight from the luminaires that shine in emergency operation	Na ose, přímo ze svítidel svítících v nouzovém provozu
 On the roof, joined to the air-termination conductors; move it to its place	Na střeše, spojená s jímacím vedením; přesuňte ji na její místo
+One category a line, shown first in this order	Jedna kategorie na řádek, zobrazené jako první v tomto pořadí
 One format per line: objects equal in all of them share a row	Jeden formát na řádek: objekty shodné ve všech sdílejí řádek
 One leaf	Jedno křídlo
 One level down	O úroveň níž
@@ -2076,6 +2077,7 @@ Paste	Vložit ze schránky
 Patches of sunlight	Sluneční skvrny
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Trasa pro kabely, trubky nebo vodiče nad deskou: klikněte na rohy, poklikáním nebo Enter ukončíte
 Path function text	Text funkce cesty
+Paths, categories and backup	Cesty, kategorie a záloha
 Pattern	Vzor
 Pattern…	Vzor…
 Pause	Pozastavit
@@ -2257,6 +2259,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Načíst so
 Readdress card	Přeadresovat kartu
 Reading the folder…	Čtení složky…
 Reading the parts file	Čtení souboru dílů
+Reading the project folder	Čtení složky projektu
 Reading the reference drawing failed: {}	Načtení referenčního výkresu selhalo: {}
 Reading the reference drawings	Načítání referenčních výkresů
 Reading {}	Čtení {}
@@ -3402,6 +3405,7 @@ Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writes the saved workspaces to a file for another computer	Zapíše uložené pracovní prostory do souboru pro jiný počítač
+Writing the cache of the project folder	Zápis mezipaměti složky projektu
 Writing…	Píše…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD

@@ -257,6 +257,7 @@ Capacitive sensor, 2-wire	Czujnik pojemnościowy, 2-przewodowy
 Capacitive sensor, 3-wire	Czujnik pojemnościowy, 3-przewodowy
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, spolaryzowany
+Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
 Centimetre	Centymetr
@@ -475,6 +476,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Światło dzienne {} lx ze s
 Daylight {} lx, {} lx at the darkest point	Światło dzienne {} lx, {} lx w najciemniejszym punkcie
 Daylight: no window to the sky	Światło dzienne: brak okna skierowanego na niebo
 Daylight: the room has no window to the sky, asked for {}	Światło dzienne: pomieszczenie nie ma okna skierowanego na niebo, wymagane {}
+Default folder of libraries	Domyślny folder bibliotek
+Default folder of projects	Domyślny folder projektów
+Default folder of templates	Domyślny folder szablonów
 Default {} ({})	Domyślnie {} ({})
 Definition	Definicja
 Definition points on no line	Punkty definicji poza linią
@@ -487,7 +491,6 @@ Delivery date	Termin dostawy
 Delta	Trójkąt
 Demand (diversity factor {})	Zapotrzebowanie (współczynnik jednoczesności {})
 Demand {} A above the usable {} A of the supply	Zapotrzebowanie {} A powyżej dostępnych {} A zasilania
-Density	Gęstość
 Description (since last revision)	Opis (od ostatniej rewizji)
 Description and part	Opis i artykuł
 Description of the last revision	Opis ostatniej rewizji
@@ -998,6 +1001,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
 Junction box	Puszka rozgałęźna
+Keep a backup of a project file when it is saved	Zachowaj kopię zapasową pliku projektu przy zapisie
 Keep free	Zachowaj wolne
 Kelvin	Kelwin
 Key switch NC	Przełącznik kluczykowy, rozwierny
@@ -1339,6 +1343,7 @@ Not connected	Niepodłączony
 Not in the single-line diagram	Brak na schemacie jednokreskowym
 Not of the form the reader takes: {}	Nie ma postaci, którą przyjmuje czytnik: {}
 Not reached	Nieosiągnięte
+Not undone: {} changed {} since this step	Nie cofnięto: {} zmienił {} od tego kroku
 Nothing required	Nic nie jest wymagane
 Number of NC contacts	Liczba styków rozwiernych
 Number of NO contacts	Liczba styków zwiernych

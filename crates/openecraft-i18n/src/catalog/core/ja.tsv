@@ -466,7 +466,6 @@ Delivery date	納期
 Delta	デルタ
 Demand (diversity factor {})	需要 (分散率 {})
 Demand {} A above the usable {} A of the supply	需要 {} A が電源供給の使用可能な {} A を超えています
-Density	密度
 Description (since last revision)	説明 (最終リビジョン以降)
 Description and part	説明と部品
 Description of the last revision	最終リビジョンの説明
@@ -1291,6 +1290,7 @@ Not connected	未接続
 Not in the single-line diagram	単線結線図にありません
 Not of the form the reader takes: {}	読み取りが受け付ける形式ではありません: {}
 Not reached	未達
+Not undone: {} changed {} since this step	元に戻せません: {} がこの手順の後に {} を変更しました
 Nothing required	必要値なし
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数

@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads
 Capacitor	Condensator
 Capacitor, polarized	Condensator, gepolariseerd
+Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
 Centimetre	Centimeter
@@ -468,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Daglicht {} lx met zon, {} l
 Daylight {} lx, {} lx at the darkest point	Daglicht {} lx, {} lx in het donkerste punt
 Daylight: no window to the sky	Daglicht: geen raam naar de hemel
 Daylight: the room has no window to the sky, asked for {}	Daglicht: de ruimte heeft geen raam naar de hemel, gevraagd {}
+Default folder of libraries	Standaardmap van bibliotheken
+Default folder of projects	Standaardmap van projecten
+Default folder of templates	Standaardmap van sjablonen
 Default {} ({})	Standaard {} ({})
 Definition	Definitie
 Definition points on no line	Definitiepunten op geen lijn
@@ -480,7 +484,6 @@ Delivery date	Leverdatum
 Delta	Driehoek
 Demand (diversity factor {})	Vraag (gelijktijdigheidsfactor {})
 Demand {} A above the usable {} A of the supply	Vraag {} A boven de bruikbare {} A van de voeding
-Density	Dichtheid
 Description (since last revision)	Beschrijving (sinds laatste revisie)
 Description and part	Beschrijving en artikel
 Description of the last revision	Beschrijving van de laatste revisie
@@ -988,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
 Junction box	Aftakdoos
+Keep a backup of a project file when it is saved	Een back-up van een projectbestand bewaren bij het opslaan
 Keep free	Vrijhouden
 Kelvin	Kelvin
 Key switch NC	Sleutelschakelaar verbreekcontact
@@ -1329,6 +1333,7 @@ Not connected	Niet aangesloten
 Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
+Not undone: {} changed {} since this step	Niet ongedaan gemaakt: {} heeft {} sinds deze stap gewijzigd
 Nothing required	Niets vereist
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten
