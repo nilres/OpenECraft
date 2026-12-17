@@ -56,6 +56,25 @@ fn definition_points_follow_their_wire_in_the_step_that_changes_it() {
     assert!(!s.dirty());
 }
 
+/// Roadmap 2.34: an object deleted in the editor takes the accepted message about it along in the same undo step; undo
+/// brings both back.
+#[test]
+fn an_accepted_message_goes_with_its_object_in_one_undo_step() {
+    let mut prj = demo_project();
+    let (page, sym) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.first().map(|s| (i, s.id))).unwrap();
+    let key = format!("devices.3f9a1c:0000abcd:{sym}");
+    prj.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: key.clone(), ..Default::default() });
+    let mut s = Session::new(prj, None);
+    s.prj.test_edit().pages[page].symbols.retain(|x| x.id != sym);
+    s.commit(true);
+    assert!(s.prj.check_settings.accepted.is_empty());
+    s.undo();
+    assert_eq!(s.prj.check_settings.accepted.iter().map(|a| a.id.as_str()).collect::<Vec<_>>(), [key.as_str()]);
+    assert!(s.prj.pages[page].symbols.iter().any(|x| x.id == sym));
+    s.redo();
+    assert!(s.prj.check_settings.accepted.is_empty());
+}
+
 #[test]
 fn a_commit_writes_the_change_to_the_project_folder_and_undo_writes_it_back() {
     let (_dir, manifest) = project_folder("per-op");

@@ -91,3 +91,34 @@ pub fn issues_csv(prj: &Project, issues: &[Issue]) -> String {
     }
     out
 }
+
+/// Drops the accepted messages whose last object the step from `before` deleted (roadmap 2.34):
+/// the state of a finding goes in the step that deletes what it is about, so that undo brings it
+/// back. One with an object left, one about no object and one whose objects were gone before stay
+/// (maintenance removes those, `maintenance::remove_resolved_state`). The objects are pages and
+/// what they hold; `pages`: the pages the step changed, `None` for all. Gives how many it dropped.
+pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> usize {
+    use std::collections::HashSet;
+    if prj.check_settings.accepted.is_empty() {
+        return 0;
+    }
+    let held = |p: &Project| -> HashSet<u64> {
+        p.pages.iter().filter(|pg| pages.is_none_or(|ids| ids.contains(&pg.id))).flat_map(|pg| std::iter::once(pg.id).chain(crate::options::item_ids(pg))).collect()
+    };
+    let (was, is) = (held(before), held(prj));
+    if was.is_subset(&is) {
+        return 0;
+    }
+    // An object not on the pages compared is looked for in the whole project, only for a message about an object gone from them.
+    let exists = |id: u64| is.contains(&id) || prj.pages.iter().any(|pg| pg.id == id || crate::options::item_ids(pg).contains(&id));
+    let gone = |key: &str| {
+        let ids = crate::issue::parse_key(key).map(|(_, _, ids)| ids).unwrap_or_default();
+        ids.iter().any(|id| was.contains(id) && !is.contains(id)) && !ids.iter().any(|id| exists(*id))
+    };
+    let n = prj.check_settings.accepted.len();
+    prj.check_settings.accepted.retain(|a| !gone(&a.id));
+    n - prj.check_settings.accepted.len()
+}
+
+#[cfg(test)]
+mod tests;

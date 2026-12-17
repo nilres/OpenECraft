@@ -913,6 +913,7 @@ fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
     if let Some(h) = history {
         prj.follow_library_ids(h.committed());
         openecraft_core::conndef::follow(prj, h.committed(), None);
+        openecraft_core::checks::follow(prj, h.committed(), None);
     }
 }
 
