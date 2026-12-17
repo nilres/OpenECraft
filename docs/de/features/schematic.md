@@ -588,6 +588,12 @@ Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen,
 und Bezeichnungen zu platzieren. Befehl:
 `list_unplaced`.
 
+Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
+Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), ihrer
+Position und der Angabe, ob ihre Anschlüsse ausgewertet werden (`analysed`); ein
+Betriebsmittel, das nirgends platziert ist, hat eine leere Liste.
+
 ## Sprachen
 
 Englisch, Deutsch, Französisch, Spanisch, Portugiesisch (Brasilien), Italienisch,

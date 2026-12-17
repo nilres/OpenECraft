@@ -5,6 +5,7 @@ use openecraft_core::arrange::Align;
 use openecraft_core::lighting::SceneKind;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
+use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
 pub(crate) use openecraft_panes::app::commands_ui::*;
@@ -83,16 +84,16 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
-            Cmd::ExchangeConnectionEnds => !self.remote.viewer() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
-            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer() && self.can_rename_cable(),
-            Cmd::NewTerminalStrip => !self.remote.viewer(),
-            Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
+            Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
+            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
+            Cmd::NewTerminalStrip => !self.view_only(),
+            Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
             Cmd::LightingArrange => self.lighting.can_arrange(),
             Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver | Cmd::LightingEscapeRoute => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
-            Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
+            Cmd::DeleteCompletely => has_sel && !self.view_only(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
             Cmd::View3dInWindow => self.own_windows,
             Cmd::PageInWindow => {
@@ -116,7 +117,7 @@ impl App {
             Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. } | crate::updater::State::Downloaded { .. }),
             Cmd::SkipUpdate => self.updater.skippable().is_some(),
             Cmd::InsertRefDrawing => pages > 0,
-            Cmd::ReloadRefDrawings => !openecraft_core::ref_drawing::all(&self.session.prj).is_empty(),
+            Cmd::ReloadRefDrawings => openecraft_core::ref_drawing::any(&self.session.prj),
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
             Cmd::NewProjectId => self.session.saves_per_operation(),
@@ -150,11 +151,28 @@ impl App {
         }
     }
 
+    /// The project in front may only be viewed here: a viewer of a shared project, or a folder of
+    /// the browser another tab edits.
+    pub(super) fn view_only(&self) -> bool {
+        self.remote.viewer() || self.edited_in_another_tab()
+    }
+
+    /// The main project is a folder of the browser another tab edits.
+    pub(super) fn main_view_only(&self) -> bool {
+        self.remote.viewer() || self.browser_read_only
+    }
+
+    /// The project in front is the main one, a folder of the browser another tab edits; the project
+    /// of another window is not.
+    pub(super) fn edited_in_another_tab(&self) -> bool {
+        self.browser_read_only && self.current == crate::projects::MAIN
+    }
+
     /// Whether the current page can be edited by this user (no page while the
     /// simulation runs).
     pub(super) fn page_editable(&self) -> bool {
         let page = self.session.page;
-        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.remote.viewer())
+        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.view_only())
     }
 
     /// The grid size of the session's page: its own or the user's. Worked out from the session, not
@@ -413,7 +431,11 @@ impl App {
             Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
-            Cmd::CheckInVault => self.check_in_project(),
+            Cmd::CheckInVault => {
+                if let Err(e) = self.check_in_project() {
+                    self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            }
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
             Cmd::InsertRefDrawing => self.io.open(ctx, Purpose::RefDrawing(crate::io::RefTarget::New(openecraft_core::ref_drawing::Owner::Page(self.session.page)))),
             Cmd::ReloadRefDrawings => self.reload_ref_drawings(ctx, None),
@@ -431,8 +453,9 @@ impl App {
             Cmd::PrintAll | Cmd::PrintPage => {
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
-                let html = openecraft_core::svg::print_document_pages(&self.session.prj, &self.session.analysis, &sel, Default::default());
-                if let Err(e) = openecraft_ui::io::print_html(&html) {
+                let (prj, an) = (&self.session.prj, &self.session.analysis);
+                let html = drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
+                if let Err(e) = html.and_then(|html| openecraft_ui::io::print_html(&html)) {
                     self.notify_error(ctx, tr_fmt!("Printing failed: {}", e));
                 }
             }

@@ -29,8 +29,12 @@ sich daran ausprobieren.
   Schriftfeldern stehen (Name, Kunde, Ersteller), sowie den Standard-Plotrahmen und das
   Standard-Schriftfeld.
 - Das Projekt wird als eine `.oec`-Datei gespeichert (*Datei › Speichern*, Strg+S). Im
-  Browser liegt das Projekt im Browserspeicher und wird mit *Datei › Projekt
-  herunterladen* heruntergeladen. Für die Versionsverwaltung (git) speichert die
+  Browser liegt das Projekt als Projektordner im privaten Dateisystem des Browsers, Datei
+  für Datei geschrieben (ein Projekt, das eine frühere Version im Browserspeicher hielt,
+  zieht dorthin um), und wird mit *Datei › Projekt herunterladen* heruntergeladen. Ein dort
+  geöffneter Projektordner (`.oecproj`) wird in dieses Dateisystem kopiert und bei jeder
+  Änderung gespeichert (*Datei › Speichern* lädt dafür nichts herunter); *Datei › Projekt
+  öffnen* listet ihn. Für die Versionsverwaltung (git) speichert die
   Desktop-Version es auch als geteiltes Projekt (*Datei › Als geteiltes Projekt
   speichern…*): ein Ordner mit dem Index `<name>.oecp` und einer kleinen Datei je Seite,
   Betriebsmittel und Artikel, sodass eine Änderung nur die Dateien berührt, die sie
@@ -38,7 +42,7 @@ sich daran ausprobieren.
 - Das erste *Datei › Speichern* eines neuen Projekts schreibt in der Desktop-Version einen **Projektordner** `Name.oecproj` (der
   Ordner enthält die Datei `Name.oecproj` mit Name, Dateiformat, Projekt-ID und Normen,
   `project.json`, die Ordner `pages`, `data`, `documents` für eingebettete Dateien,
-  `models` und, sobald das Projekt sie nutzt, `library` mit einer Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular, Regelwerk und Beschriftungsschema sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`). Danach wird ein Projektordner bei jeder Änderung gespeichert, auch bei Rückgängig und Wiederholen: Es gibt nichts mehr zu speichern, und *Datei › Speichern unter…* schreibt einen neuen Ordner. Dieser Ordner ist ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand (im Dateimanager) kopierter Ordner behält die ID seines Originals: Wird er geöffnet, solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, fragt der Editor, ob die Kopie eine neue Projekt-ID bekommt (*Neue ID vergeben*) oder sie behält (*Behalten*, für eine Kopie, die als dasselbe Projekt weitergeführt werden soll); *Datei › Projektinformationen › Neue Projekt-ID* vergibt später eine. Bei einem verschobenen Ordner wird nicht gefragt, ebenso bei keinem Ordner in einem git-Arbeitsverzeichnis, wo sich eine Kopie nicht von einem Klon unterscheiden lässt. Als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. *Projekt
+  `models` und, sobald das Projekt sie nutzt, `library` mit einer Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular, Regelwerk, Beschriftungsschema und Auswertungsdefinition sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`). Danach wird ein Projektordner bei jeder Änderung gespeichert, auch bei Rückgängig und Wiederholen: Es gibt nichts mehr zu speichern, und *Datei › Speichern unter…* schreibt einen neuen Ordner. Dieser Ordner ist ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand (im Dateimanager) kopierter Ordner behält die ID seines Originals: Wird er geöffnet, solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, fragt der Editor, ob die Kopie eine neue Projekt-ID bekommt (*Neue ID vergeben*) oder sie behält (*Behalten*, für eine Kopie, die als dasselbe Projekt weitergeführt werden soll); *Datei › Projektinformationen › Neue Projekt-ID* vergibt später eine. Bei einem verschobenen Ordner wird nicht gefragt, ebenso bei keinem Ordner in einem git-Arbeitsverzeichnis, wo sich eine Kopie nicht von einem Klon unterscheiden lässt. Als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. *Projekt
   archivieren…* (`.oecz`) packt den Ordner mit seinen `library`-Dateien in eine Datei zum
   Versenden. Grenzen: Ein Speichern schreibt mehrere Dateien nacheinander und ist über
   sie hinweg noch nicht journalisiert, sodass ein Absturz mitten im Speichern eine

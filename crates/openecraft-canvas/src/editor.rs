@@ -2050,6 +2050,11 @@ impl Editor {
             };
             painter.text(rect.left_top() + vec2(10.0, 10.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.frame);
         }
+        // A graphics file that cannot be read: the page shows nothing drawn and keeps the file.
+        if let Some(failed) = prj.pages[page_i].graphics_failed() {
+            let msg = tr_fmt!("The drawing of this page cannot be read and is not saved until the file is repaired: {}", failed);
+            painter.text(rect.left_top() + vec2(10.0, 30.0), Align2::LEFT_TOP, msg, FontId::proportional(13.0), pal.error);
+        }
 
         // Status line
         self.status = match world {
@@ -2059,7 +2064,7 @@ impl Editor {
                     let page = &prj.pages[page_i];
                     if let Some(sym) = page.symbols.iter().find(|s| s.id == id) {
                         let name = prj.symbol(&sym.sym).map(|d| tr(d.name)).unwrap_or("?");
-                        s += &format!("   |  {} {} {}", sym.tag, name, sym.label);
+                        s += &format!("   |  {} {} {}", sym.tag, name, prj.function_of(sym).label);
                     } else if let Some(net) = an.netlist.net_of_wire(id) {
                         s += &tr_fmt!("   |  Potential {}", net.name);
                     } else if let Some(dm) = page.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id)) {

@@ -98,6 +98,7 @@ pub mod requests_ui;
 pub mod review_ui;
 pub mod revisions_ui;
 pub mod report_blocks_ui;
+pub mod report_designer_ui;
 pub mod report_page_ui;
 pub mod symbol_editor;
 pub mod update_ui;
@@ -332,6 +333,9 @@ pub enum Replace {
     Template(Box<Project>, String),
     /// A project file to load (recent list, file given at the start).
     Path(String),
+    /// The manifest of a project folder kept on the browser's private file system
+    /// (`browser_projects`).
+    Browser(String),
     /// A project file or folder dropped onto a window: the number of the project it
     /// replaces (of the window it landed on), the file to open (on the desktop the one
     /// found in a dropped folder) and the dropped file (read in the browser).

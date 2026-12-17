@@ -16,6 +16,7 @@ pub use landing::landings;
 use crate::geom::P;
 use crate::device_boxes;
 use crate::model::{Page, Project, SymbolInst};
+pub use crate::model::connection::ConnectionKey;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
@@ -193,7 +194,7 @@ impl PageScan {
         // terminal jumper rail); other pins need a wire end.
         for s in &page.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(def.func, Func::Overview | Func::Graphic) {
+            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
                 continue;
             }
             for i in (0..def.pins.len()).filter(|&i| def.pins[i].internal) {
@@ -219,7 +220,7 @@ impl PageScan {
         }
         for (si, s) in page.symbols.iter().enumerate() {
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if matches!(def.func, Func::Overview | Func::Graphic) {
+            if matches!(s.func(&def), Func::Overview | Func::Graphic) {
                 continue;
             }
             let mut nodes = Vec::new();
@@ -323,7 +324,7 @@ fn device_points(prj: &Project, page: &Page) -> HashSet<(i64, i64)> {
     let mut points = HashSet::new();
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        if matches!(def.func, Func::Overview) || !def.func.has_tag() {
+        if matches!(s.func(&def), Func::Overview) || !def.func.has_tag() {
             continue;
         }
         for (i, pin) in def.pins.iter().enumerate() {
@@ -563,6 +564,9 @@ impl Netlist {
 /// A point-to-point connection between two device connection points.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Connection {
+    /// Identity: the two connection points, whichever end is the source
+    /// ([`connection_key`]). Parallel cable cores between them have the same key.
+    pub key: ConnectionKey,
     /// Potential (from the netlist with bridged terminals).
     pub net: String,
     /// The source of the connection ([`ends`]).
@@ -598,6 +602,7 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
     let tees = junctions::Tees::new(prj);
     let paths = paths::Paths::new(prj, open);
     let pos = crate::panel::positions(&prj.layout);
+    let points = crate::model::connection::Index::all(prj);
     for net in open.nets.iter().filter(|n| !n.fluid) {
         let on = tees.on_net(prj, net);
         let traced = paths.trace(prj, open, net, &on);
@@ -630,6 +635,9 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
         };
         // Numbered per wire: the number of the wire between the pair as drawn.
         let parts = (traced.is_none() && prj.wire_numbering.per == crate::model::NumberPer::Wire).then(|| crate::wirenum::split(prj, net));
+        // A traced route takes the points of the part that carries its number, as the
+        // label, the tables and renumbering read it.
+        let numbered = traced.is_some().then(|| crate::wirenum::units_of(prj, net));
         for (i,pair) in pairs.iter().enumerate() {
             // A pair joined without a wire of its own keeps the properties of its net.
             let route = traced.as_ref().map(|t| &t.wire_routes[i]);
@@ -646,13 +654,16 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
             let core_wire=own.as_ref().map_or_else(||wires.iter().copied().find(|w|!w.cable.is_empty()),|v|v[i]).filter(|_|route.is_none_or(|r|!r.is_empty()));
             let (cable,core) = core_wire.map(|w| (w.cable.clone(),w.core.clone())).unwrap_or_default();
             let color=core_wire.filter(|w|!w.color.is_empty()).map(|w|w.color.clone()).unwrap_or(color);
-            let number = core_wire.filter(|w|!w.number.is_empty()).map(|w|w.number.clone()).unwrap_or_else(|| {
-                let part = parts.as_ref().and_then(|v| v.iter().find(|u| u.pins.contains(&pair[0]) && u.pins.contains(&pair[1])));
-                crate::wirenum::number_of(prj, part.unwrap_or(physical))
-            });
+            let part = parts.as_ref().and_then(|v| v.iter().find(|u| u.pins.contains(&pair[0]) && u.pins.contains(&pair[1])));
+            let unit = part.unwrap_or(physical);
+            let number = core_wire.filter(|w|!w.number.is_empty()).map(|w|w.number.clone()).unwrap_or_else(|| crate::wirenum::wire_number(prj, unit));
+            let held = numbered.as_ref().zip(scoped.as_ref()).and_then(|(units, s)| units.iter().find(|u| u.wires.contains(&s.wires[0])));
+            let given = crate::model::connection::values_of(&crate::model::connection::definition_points_of(&points, &held.map_or(unit, |u| &**u).wires));
+            let number = crate::model::connection::effective(&given.number, number).text;
             let harness = crate::harness::of(prj, &pin_designation(prj, pair[0]), &pin_designation(prj, pair[1]));
             let [a, b] = ends::orient(prj, *pair, stated);
             out.push(Connection {
+                key: connection_key(prj, a, b),
                 net: potential.clone(),
                 a,
                 b,
@@ -669,6 +680,12 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
         }
     }
     out
+}
+
+/// The key of the connection between two connection points, the same in either order.
+pub fn connection_key(prj: &Project, from: PinRef, to: PinRef) -> ConnectionKey {
+    let end = |p: PinRef| (prj.pages[p.page].symbols[p.sym].id, p.pin);
+    ConnectionKey::new(end(from), end(to))
 }
 
 /// The cable wire of each connection `pairs` of a net whose wires belong to several
@@ -813,7 +830,7 @@ pub fn chained_pins(prj: &Project, net: &Net) -> Vec<PinRef> {
         .iter()
         .filter(|p| {
             let s = &prj.pages[p.page].symbols[p.sym];
-            prj.symbol(&s.sym).map(|d| d.func.has_tag()).unwrap_or(false)
+            prj.symbol(&s.sym).map(|d| s.func(&d).has_tag()).unwrap_or(false)
         })
         .copied()
         .collect();
