@@ -134,9 +134,13 @@ fn the_drawing_of_a_page_deleted_at_the_host_is_kept_for_the_undo() {
     use crate::store::{ProjectFolderStore, ProjectStore};
     let dir = folder("deleted-page");
     let manifest = dir.join("Plant.oecproj");
-    ProjectFolderStore::create(&manifest, &crate::sample::demo_project()).unwrap();
+    // A page with a drawing of its own, so that it has a graphics file to remove.
+    let mut drawn = crate::sample::demo_project();
+    let id = drawn.new_id();
+    drawn.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
+    ProjectFolderStore::create(&manifest, &drawn).unwrap();
     let prj = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
-    let index = prj.pages.iter().position(|pg| pg.graphics_on_disk().is_some()).unwrap();
+    let index = prj.pages.iter().position(|pg| pg.graphics_on_disk().is_some() && pg.id == drawn.pages[0].id).unwrap();
     let page = prj.pages[index].clone();
     assert!(page.graphics_if_loaded().is_none());
     let delete = TypedOp::Delete { at: crate::engine::Place { parent: crate::engine::PROJECT, index }, object: Object::Page(Box::new(page.clone())) };
