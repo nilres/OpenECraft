@@ -92,6 +92,7 @@ fn the_general_settings_of_the_user_change_the_editor() {
         assert_eq!(paths, ["p4.oec", "p3.oec", "p2.oec"]);
         app.user_settings_changed();
         assert_eq!(app.session.history.limit(), 2);
+        assert_eq!(app.session.writer.author, "J. Doe", "the revision lines name the same identity");
         app.settings.open_at(Node::General);
         ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
         assert_eq!(app.settings.node, Node::General);
@@ -129,6 +130,23 @@ fn a_name_the_project_server_knows_signs_before_the_identity() {
     app.remote.user = "bob".into();
     app.remote.sign_in.signed_in = true;
     with_levels(alice(), || assert_eq!(app.new_project().info.creator, "bob", "a new project by the same order"));
+}
+
+#[test]
+fn the_user_of_an_open_shared_project_signs_also_after_the_sign_in_expired() {
+    use openecraft_core::collab::{Opened, Session, Shared};
+    use openecraft_core::settings::{account_name, with_levels, IDENTITY};
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(Context::default()));
+    // Named on the server as the account of this computer, the sign-in not valid any more.
+    app.remote.user = account_name();
+    app.remote.sign_in.signed_in = false;
+    let opened = Opened { session: Session { user: "bob".into(), session: "s1".into() }, ..Default::default() };
+    app.remote.shared = Some(Shared::open("plant", opened).0);
+    with_levels(user_levels(&[(IDENTITY, "Alice")]), || {
+        assert_eq!(app.user_name(), "bob");
+        app.remote.shared = None;
+        assert_eq!(app.user_name(), "Alice", "a local project again");
+    });
 }
 
 #[test]

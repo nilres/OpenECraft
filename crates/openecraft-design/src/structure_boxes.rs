@@ -62,7 +62,7 @@ pub fn follow(prj: &mut Project, before: &Project) -> Vec<String> {
             continue;
         }
         let was: HashMap<u64, _> = old.symbols.iter().map(|s| (s.id, s)).collect();
-        for s in &page.symbols {
+        for s in page.symbols.iter().filter(|s| !s.is_placement()) {
             let Some(o) = was.get(&s.id).filter(|o| !s.tag.is_empty() && o.tag == s.tag) else { continue };
             let to = moved_tag(old, o.pos, page, s.pos, &s.tag);
             if to != s.tag {
