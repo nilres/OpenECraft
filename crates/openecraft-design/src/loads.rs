@@ -139,6 +139,11 @@ pub fn demand(p: &Part, kind: FnKind, u: f32, three_phase: bool) -> Option<(f32,
     let root = if three_phase { 3f32.sqrt() } else { 1.0 };
     match kind {
         FnKind::PowerSupply => {
+            // The rated output as apparent power ("5000 VA"), like a transformer's.
+            if let Some(va) = parse_apparent(&p.power) {
+                let s = va / eta;
+                return Some((s * cos, s));
+            }
             let out = parse_power(&p.power).or_else(|| Some(output_voltage(&p.voltage)? * parse_current(&p.current)?))?;
             let w = out / eta;
             Some((w, w / cos))
@@ -201,7 +206,7 @@ fn is_consumer(prj: &Project, tag: &str) -> bool {
 fn switches(prj: &Project, s: &SymbolInst) -> bool {
     passes_current(prj, s)
         || is_protective(&s.sym)
-        || prj.symbol(&s.sym).is_some_and(|d| matches!(d.func, Func::Aux(_)))
+        || prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Aux(_)))
         || matches!(
             kind_of_symbol(&s.sym),
             Some(
@@ -226,7 +231,7 @@ fn switches(prj: &Project, s: &SymbolInst) -> bool {
 /// output through contacts and protective devices.
 fn budgets(prj: &Project, nl: &Netlist) -> Vec<Budget> {
     let mut out: Vec<Budget> = Vec::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in &pg.symbols {
             if kind_of_symbol(&s.sym) != Some(FnKind::PowerSupply) || s.tag.is_empty() || out.iter().any(|b| b.device == s.tag) {
                 continue;
@@ -256,7 +261,7 @@ fn budgets(prj: &Project, nl: &Netlist) -> Vec<Budget> {
                     if switches(prj, o) {
                         todo.extend((0..o.pins.len()).filter(|&j| j != pr.pin).filter_map(|j| nl.pin_net.get(&(o.id, j)).copied()));
                     }
-                    if prj.symbol(&o.sym).is_some_and(|d| !d.func.is_feedthrough()) && !is_protective(&o.sym) {
+                    if prj.symbol(&o.sym).is_some_and(|d| !o.func(&d).is_feedthrough()) && !is_protective(&o.sym) {
                         tags.insert(o.tag.clone());
                     }
                 }
@@ -285,7 +290,7 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
     let cs = circuits(prj, nl);
     let mut calc = LoadCalc::default();
     let mut seen = BTreeSet::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in &pg.symbols {
             let Some(kind) = kind_of_symbol(&s.sym).filter(|k| MAINS_LOADS.contains(k)) else { continue };
             let nets: Vec<usize> = (0..s.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
@@ -295,7 +300,8 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
             }
             let Some(part) = part_with(prj, &s.tag, kind) else { continue };
             let three_phase = matches!(kind, FnKind::Motor3 | FnKind::FrequencyConverter | FnKind::SoftStarter) || phases.len() >= 3;
-            let u = if three_phase { el.supply.voltage } else { el.supply.u0() };
+            // Between two phases: the line-to-line voltage; it counts on both.
+            let u = if three_phase || phases.len() == 2 { el.supply.voltage } else { el.supply.u0() };
             let Some((w, va)) = demand(part, kind, u, three_phase) else { continue };
             let root = if three_phase { 3f32.sqrt() } else { 1.0 };
             let feeder = cs.iter().find(|c| nets.iter().any(|n| c.nets.contains(n))).map(|c| c.device.clone()).unwrap_or_default();
@@ -337,14 +343,17 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
         if loads.is_empty() {
             continue;
         }
-        let sum: f32 = loads.iter().map(|l| l.current).sum();
-        calc.feeders.push(Feeder {
-            device: c.device.clone(),
-            target: (c.page, c.symbol),
-            rated: c.protection.rated,
-            loads: loads.len(),
-            current: sum * if loads.len() > 1 { diversity(loads.len()) } else { 1.0 },
-        });
+        // The current of its most loaded phase: single-phase loads on different phases
+        // add up only on their own phase, with the diversity of the loads on it.
+        let mut phases: BTreeMap<&str, (f32, usize)> = BTreeMap::new();
+        for l in &loads {
+            for p in &l.phases {
+                let e = phases.entry(p.as_str()).or_default();
+                *e = (e.0 + l.current, e.1 + 1);
+            }
+        }
+        let current = phases.values().map(|&(sum, n)| sum * if n > 1 { diversity(n) } else { 1.0 }).fold(0.0, f32::max);
+        calc.feeders.push(Feeder { device: c.device.clone(), target: (c.page, c.symbol), rated: c.protection.rated, loads: loads.len(), current });
     }
     // The sum of no loads is -0.0, shown as "-0.00": fold from +0.0.
     calc.installed = (calc.loads.iter().map(|l| l.power).fold(0.0, |a, b| a + b), calc.loads.iter().map(|l| l.apparent).fold(0.0, |a, b| a + b));
@@ -352,11 +361,7 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
     calc.demand = calc.installed.1 * calc.diversity;
     calc.demand_current = calc.demand * 1000.0 / (3f32.sqrt() * el.supply.voltage.max(1.0));
     for l in &calc.loads {
-        if l.three_phase {
-            for p in &l.phases {
-                *calc.phases.entry(p.clone()).or_default() += l.current;
-            }
-        } else if let Some(p) = l.phases.iter().next() {
+        for p in &l.phases {
             *calc.phases.entry(p.clone()).or_default() += l.current;
         }
     }

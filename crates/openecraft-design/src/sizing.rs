@@ -12,6 +12,7 @@ pub use crate::units::{check_rating, parse_current, parse_voltage};
 use crate::netlist::{Connection, Netlist, PinRef};
 use crate::parts::{kind_of_symbol, FnKind, Part};
 use crate::potentials::props_of;
+pub use crate::functions::{declared_partner, primary_partner};
 use crate::issue::{Issue, Severity};
 use crate::symbols::{ContactKind, Func};
 use std::collections::{BTreeSet, HashSet, VecDeque};
@@ -82,7 +83,7 @@ pub fn passes_current(prj: &Project, s: &SymbolInst) -> bool {
         kind_of_symbol(&s.sym),
         Some(FnKind::MainContacts3 | FnKind::MainContacts4 | FnKind::MainContact | FnKind::Overload | FnKind::Disconnector3 | FnKind::ResidualCurrent)
     )
-        || prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Aux(ContactKind::MainNo))
+        || prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Aux(ContactKind::MainNo))
         || (is_protective(&s.sym) && isolates_only(prj, &s.tag))
 }
 
@@ -182,10 +183,22 @@ pub fn designation_number(s: &SymbolInst, pin: usize) -> Option<u32> {
     s.pins.get(pin)?.trim().parse().ok()
 }
 
-/// The other end of the primary of a current transformer (P1 ↔ P2): the conductor
-/// passes through it.
-pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
-    (pin < 2 && s.pins.len() >= 2 && kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)).then(|| 1 - pin)
+/// The function definition of the symbol passes the current and has pairs of its own that
+/// do not fit it ([`crate::functions::fitting_pairs`]): they are not used.
+pub fn unfitting_pairs(prj: &Project, s: &SymbolInst) -> bool {
+    crate::functions::of_symbol(prj, s).is_some_and(|d| crate::functions::passes_through(d.kind) && !crate::functions::fitting_pairs(prj, d))
+}
+
+/// The conductor passes through from `pin` to this one, whatever the kind of the device:
+/// the other end of the primary of a current transformer, a pair declared by the
+/// function definition ([`declared_partner`]).
+pub fn conductor_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    primary_partner(s, pin).or_else(|| declared_partner(prj, s, pin))
+}
+
+/// [`partner_pin`] with the pairs declared by the function definition first.
+pub fn through_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    conductor_partner(prj, s, pin).or_else(|| partner_pin(s, pin))
 }
 
 /// Pin of the other side of a pass-through or protective device (1 ↔ 2, 3 ↔ 4 …),
@@ -212,10 +225,10 @@ pub fn fed_at_even(prj: &Project, nl: &Netlist) -> BTreeSet<u64> {
     while let Some(n) = queue.pop_front() {
         for p in &nl.nets[n].pins {
             let s = &prj.pages[p.page].symbols[p.sym];
-            if !passes_current(prj, s) && !is_protective(&s.sym) && primary_partner(s, p.pin).is_none() {
+            if !passes_current(prj, s) && !is_protective(&s.sym) && conductor_partner(prj, s, p.pin).is_none() {
                 continue;
             }
-            let Some(j) = partner_pin(s, p.pin) else { continue };
+            let Some(j) = through_partner(prj, s, p.pin) else { continue };
             if let Some(d) = designation_number(s, p.pin) {
                 if entered.insert(s.id) && d % 2 == 0 {
                     out.insert(s.id);
@@ -254,7 +267,7 @@ pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize, turn
             if other.id == s.id {
                 continue;
             }
-            if let Some(&m) = primary_partner(other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
+            if let Some(&m) = conductor_partner(prj, other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
                 todo.push(m);
                 continue;
             }
@@ -305,7 +318,7 @@ fn protected_at_end(prj: &Project, net: &crate::netlist::Net, tag: &str, turned:
         if is_protective(&s.sym) && !isolates_only(prj, &s.tag) && !s.tag.is_empty() {
             let r = rated_current(prj, &s.tag, Some(&s.sym))?;
             rated = Some(rated.map_or(r, |x| x.max(r)));
-        } else if passes_current(prj, s) && !is_protective(&s.sym) {
+        } else if (passes_current(prj, s) || declared_partner(prj, s, p.pin).is_some()) && !is_protective(&s.sym) {
             return None;
         }
     }
@@ -318,7 +331,7 @@ fn protected_at_end(prj: &Project, net: &crate::netlist::Net, tag: &str, turned:
 pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
     let mut out = Vec::new();
     let turned = fed_at_even(prj, nl);
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for (si, s) in pg.symbols.iter().enumerate() {
             if !is_protective(&s.sym) || s.tag.is_empty() {
                 continue;
@@ -398,7 +411,7 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
                 }
                 continue;
             }
-            let func = prj.symbol(&s.sym).map(|d| d.func);
+            let func = prj.symbol(&s.sym).map(|d| s.func(&d));
             let measuring = matches!(kind_of_symbol(&s.sym), Some(FnKind::Meter | FnKind::CurrentTransformer));
             if func.is_some_and(|f| f.is_feedthrough()) || is_protective(&s.sym) || measuring || tags.contains(&s.tag.as_str()) {
                 continue;

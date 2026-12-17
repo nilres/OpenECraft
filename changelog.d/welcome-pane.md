@@ -1,7 +1,7 @@
 - **Welcome page:** File › Start became the welcome page, a pane beside the page (Help ›
   Welcome page, View › Panes): new and recent projects, the demo and the examples (a line
   each, what they show on hover), the tutorial chapters and what is new, under the logo
-  drawn as a part of a schematic. It opens at the start and when the project is closed;
+  drawn as a part of a schematic. It opens when the editor starts without a project and when the project is closed;
   *Show the welcome page at start* (on the page and in Settings › On startup) switches
   that off.
 - **Without a project** the workspace keeps its panes, empty, instead of File standing

@@ -203,6 +203,12 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   fois) ; les armoires à la pièce. La légende de l'armoire liste chaque rail, goulotte
   et jeu de barres après les appareils avec sa référence d'article, sa section
   (largeur × hauteur) et sa longueur de coupe.
+- Une page d'implantation peut montrer une seule face (`set_page --mounting_face door`,
+  `all` pour toutes les faces) : seulement la partie de la face qu'occupent ses
+  appareils, avec 40 mm autour, tracée en tirets à la plus grande échelle qui tient, et
+  sous chaque appareil son porte-étiquette avec le texte de la propriété *Texte de
+  l'étiquette* (`device.legend`, lignes séparées par `|`), pour imprimer une porte
+  avec ses voyants et commutateurs et des étiquettes lisibles.
 - Pages de vue du modèle (*Nouvelle page de vue du modèle*) : l'armoire, ou avec
   *Juxtaposition entière* les armoires juxtaposées avec elle, dessinée en 3D en polygones
   à ombrage plat, pour que le PDF, le SVG et le DXF montrent l'armoire construite. Une
@@ -393,6 +399,23 @@ ventilateurs et les climatiseurs les atténuent.
 
 ![Carte thermique d'une plaque de montage à côté du calcul de climatisation de l'armoire](../../images/heat-map.png)
 
+## Poids
+
+Dans les propriétés de l'armoire, *Poids total* : le poids des pièces propres de
+l'armoire (corps, parois latérales, paroi arrière et socle de son système ; aucune pour
+un montage ouvert) et de ce qui y est monté, en kg tel que les articles stockent leur
+poids. Un appareil compte une fois avec les articles que lui donne la nomenclature, quel
+que soit le nombre d'éléments qui le montrent : un bornier chacune de ses bornes, ses
+flasques d'extrémité, butées d'arrêt et ponts ; les accessoires et les plaques de montage comptent leur
+article ; les rails, goulottes et jeux de barres leur longueur coupée (au mètre pour un
+article vendu au mètre, sinon en pièces de la longueur de l'article). Les articles sans
+poids et les éléments sans article comptent pour 0 kg et sont listés sous la valeur,
+de même qu'une armoire sans article. Le
+poids est recalculé quand un article d'un appareil de l'armoire change. La commande
+`enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
+supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
+armoires compte entièrement dans chacune.
+
 ## Armoires juxtaposées
 
 Des armoires juxtaposées côte à côte avec des passages de câbles entre elles (découpes
@@ -473,7 +496,8 @@ glisser (un coin déplace les deux murs qui s'y rejoignent) ou reçoivent une lo
   Il liste
   les articles génériques du catalogue (`GEN.SOCKET-F-UP`, `GEN.SW-2WAY-UP`, …,
   collecteurs `GEN.HCM-2` … `GEN.HCM-12`, le nombre de circuits étant choisi dans le
-  menu, `GEN.RTL-BOX`) et ceux de la base d'articles et des catalogues fournis `gira`
+  menu, `GEN.RTL-BOX`, les prises suisses selon SN 441011 `GEN.SOCKET-T13-UP` …
+  `GEN.SOCKET-T25-5P-UP`) et ceux de la base d'articles et des catalogues fournis `gira`
   (System 55), `mdt` (boutons-poussoirs KNX, bouton-poussoir en verre, régulateur de
   température ambiante) et `cosmo` (collecteurs Standard et Balance, boîtiers de
   régulation) ; un article d'un catalogue fourni entre dans le projet lorsqu'il est
@@ -1228,8 +1252,11 @@ L'assistant détermine d'abord ce dont l'installation a besoin sans fabricant : 
 emplacements de compteur et la fixation des compteurs, un disjoncteur de branchement
 sélectif avant chaque compteur, un interrupteur principal après lui là où les règles
 l'exigent, un comptage sur transformateurs au-delà de la limite du comptage direct, les
-circuits derrière des interrupteurs différentiels et les modules qu'ils occupent. Puis
-il cherche les articles dans les catalogues des fabricants choisis. Le projet reçoit une
+circuits derrière des interrupteurs différentiels et les modules qu'ils occupent. Puis il
+cherche les articles dans les catalogues des fabricants choisis. Les disjoncteurs des circuits
+(pas encore le disjoncteur de branchement sélectif) sont
+choisis selon le courant de court-circuit de l'alimentation : un du fabricant qui le
+coupe, sinon le meilleur du fabricant, que la vérification signale. Le projet reçoit une
 page de garde, le schéma unifilaire, l'alimentation principale avec les compteurs, une
 page par interrupteur différentiel, les armoires avec leurs panneaux de comptage, de
 distribution et multimédia (les disjoncteurs de branchement sélectifs sur le jeu de

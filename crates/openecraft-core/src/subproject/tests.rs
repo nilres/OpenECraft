@@ -160,7 +160,7 @@ fn a_subproject_keeps_its_reserved_ids_through_a_project_folder_and_an_archive()
     let folder = ProjectFolder::create(&dir, &sub).unwrap();
     let from_folder = folder.load().unwrap().project;
     assert_eq!(from_folder.next_id, sub.next_id);
-    let archive = crate::archive::archive_with(&from_folder, &Default::default(), Vec::new());
+    let archive = crate::archive::archive_with(&from_folder, &Default::default(), Vec::new()).unwrap();
     let (mut back, _, _) = crate::archive::restore(&archive).unwrap();
     assert_eq!(back.next_id, sub.next_id, "the counter of the reserved range is kept");
     let id = back.new_id();
@@ -213,4 +213,38 @@ fn the_tags_of_pages_take_cables_of_connection_definitions_and_no_empty_tag() {
     pg.conn_defs.push(ConnDef { id: 2, cable: "-W7".into(), ..Default::default() });
     pg.cable_defs.push(CableDef { id: 3, ..Default::default() });
     assert_eq!(tags_of(&[pg]), BTreeSet::from(["-W7".to_string()]));
+}
+
+/// The function definitions of a subproject are checked against the symbols it brings,
+/// and pairs that do not fit stay as written (#644).
+#[test]
+fn inserted_pairs_are_checked_against_the_symbols_of_the_subproject() {
+    use crate::model::symlib::{UserPin, UserSymbol};
+    let symbol = |labels: &[&str]| UserSymbol { key: "user:meter".into(), name: "Meter".into(), pins: labels.iter().map(|l| UserPin { label: l.to_string(), ..Default::default() }).collect(), ..Default::default() };
+    let mut prj = demo_project();
+    prj.symbols.push(symbol(&["1", "2"]));
+    let ids = select_pages(&prj, &["2".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "Meter", "", &ids, "").unwrap();
+    sub.symbols = Default::default();
+    sub.symbols.push(symbol(&["L", "L'"]));
+    let def = |key: &str, through: &str| crate::functions::FunctionDef { key: key.into(), name: key.into(), kind: crate::parts::FnKind::Meter, symbol: "user:meter".into(), through: Some(through.into()), ..Default::default() };
+    sub.property_db.functions.push(def("user.meter", "L:L'"));
+    sub.property_db.functions.push(def("user.stale", "1:2"));
+    insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(crate::functions::get(&prj, "user.meter").unwrap().through.as_deref(), Some("L:L'"));
+    assert_eq!(crate::functions::get(&prj, "user.stale").unwrap().through.as_deref(), Some("1:2"));
+}
+
+#[test]
+fn a_page_type_defined_in_the_subproject_comes_with_its_pages() {
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["2".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "Power", "", &ids, "").unwrap();
+    for key in ["draft", "unused"] {
+        sub.page_types.push(crate::model::page_types::PageType { key: key.into(), base: "schematic".into(), ..Default::default() });
+    }
+    sub.pages[0].type_key = "draft".into();
+    insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(prj.page_types.iter().map(|t| t.key.as_str()).collect::<Vec<_>>(), ["draft"]);
+    assert!(!prj.analysed(prj.pages.iter().find(|p| p.type_key == "draft").unwrap()));
 }

@@ -163,7 +163,7 @@ fn undo_restores_geometry_and_assignment_together() {
     let start = prj.clone();
     move_to(&mut prj, coil, 150.0, 150.0);
     follow(&mut prj, &start);
-    assert!(history.track(&prj, true));
+    assert!(commit(&mut history, &prj));
     assert_eq!(tag(&prj, coil), "=SYS+FIELD-K1");
     history.undo(&mut prj);
     assert_eq!(prj, start);
@@ -428,4 +428,22 @@ fn regions_of_one_name_and_boxes_without_identifiers_are_told_apart() {
         r.name.clear();
     }
     assert_eq!(messages(&prj), ["Regions [1, 301] and [51, 301] on page 1 overlap without one lying inside the other"]);
+}
+
+/// Makes what `prj` changed since the committed project one step of `h`, as the typed ops of the change.
+fn commit(h: &mut openecraft_model::history::History, prj: &Project) -> bool {
+    let ops = openecraft_model::engine::diff(h.committed(), prj).into_iter().map(openecraft_model::engine::Op::Typed).collect();
+    h.track_ops(prj, ops, "")
+}
+
+#[test]
+fn a_placement_in_a_structure_box_renames_nothing() {
+    let mut prj = project();
+    let coil = sym(&mut prj, "coil", 20.0, 20.0, "=SYS+CAB1-K1");
+    let placement = sym(&mut prj, "coil", 40.0, 20.0, "=SYS+CAB1-K1");
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == placement).unwrap().function = coil;
+    let before = prj.clone();
+    move_to(&mut prj, placement, 150.0, 150.0);
+    assert!(follow(&mut prj, &before).is_empty());
+    assert_eq!((tag(&prj, coil), tag(&prj, placement)), ("=SYS+CAB1-K1".to_string(), "=SYS+CAB1-K1".to_string()));
 }

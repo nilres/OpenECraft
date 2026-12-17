@@ -295,7 +295,9 @@ fn wire_numbers_and_tags_are_checked() {
     let numbered: Vec<&openecraft_core::netlist::Net> = open.nets.iter().filter(|n| n.wires.len() > 1 && !n.pins.is_empty()).collect();
     // Two numbers in one connection
     let (pi, id) = numbered[0].wires[0];
-    prj.pages[pi].wires.iter_mut().find(|w| w.id == id).unwrap().number = "X99".into();
+    let pos = prj.pages[pi].wires.iter().find(|w| w.id == id).unwrap().point_at(0.5);
+    let point = ConnDef { id: prj.new_id(), pos, line: id, t: 0.5, hidden: true, number: "X99".into(), ..Default::default() };
+    prj.pages[pi].conn_defs.push(point);
     assert!(find(&messages(&prj), "Different wire numbers in one connection").is_some());
     // The same number on two potentials
     let pot = |n: &openecraft_core::netlist::Net| {
@@ -498,6 +500,21 @@ fn board_overview_lists_the_devices_of_each_board() {
     assert!(keywords(ReportKind::BoardOverview).contains(&"Panel schedule"));
 }
 
+/// An RCBO drawn with its own symbol is one without a residual current function in
+/// its part; it protects its own circuit, so no other device is named for it.
+#[test]
+fn board_overview_names_an_rcbo_by_its_symbol() {
+    use openecraft_core::parts::FnKind;
+    let mut k = openecraft_core::testkit::Kit::new();
+    let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
+    let f1 = k.sym("rcbo1n", 100.0, 40.0, "+UV1-F1", "");
+    k.wire((l1, ""), (f1, "1"));
+    k.part("+UV1-F1", FnKind::Breaker2, "1 N 2 N'", |p| p.current = "16 A".into());
+    let t = crate::checked_analysis(&k.prj).report(&k.prj, ReportKind::BoardOverview).unwrap();
+    let row = t.rows.iter().find(|r| r[1] == "+UV1-F1").unwrap();
+    assert_eq!((row[2].as_str(), row[5].as_str()), ("RCBO", ""));
+}
+
 /// The part says what the board overview shows: its tech data `Arc fault detection: yes`
 /// (or its description for parts without it) and `Distribution board overview: Show |
 /// Hide`, which the device property overrides.
@@ -625,4 +642,55 @@ fn a_load_calculation_without_loads_shows_no_negative_zero() {
     assert!(t.rows.iter().flatten().all(|c| !c.starts_with("-0")), "{:?}", t.rows);
     let c = openecraft_core::loads::calculate(&prj, &openecraft_core::netlist::Netlist::build(&prj, true));
     assert!(c.installed.0.is_sign_positive() && c.demand.is_sign_positive());
+}
+
+#[test]
+fn the_bom_shows_the_part_data_its_forms_name() {
+    use openecraft_core::forms::{self, ReportForm, ReportScheme};
+    let mut prj = demo_project();
+    let plain = crate::checked_analysis(&prj).report(&prj, ReportKind::BillOfMaterials).unwrap();
+    assert_eq!(plain.headers.len(), 10);
+    let number = prj.devices.values().find_map(|d| d.parts.first().map(|r| r.number.clone())).unwrap();
+    let part = prj.parts.iter_mut().find(|p| p.number == number).unwrap();
+    part.identifier = "12345678".into();
+    part.supplier = "Wholesaler".into();
+    // The names of the issue (the field, order number and supplier in German) and an unknown one.
+    let columns = ["Pos", "identifier", "Bestellnummer", "Lieferant", "Lagerort"].map(String::from).to_vec();
+    let form = ReportForm { columns, ..Default::default() };
+    prj.forms.schemes.push(ReportScheme { name: "ERP".into(), kind: ReportKind::BillOfMaterials.into(), form: form.clone() });
+    let bom = crate::checked_analysis(&prj).report(&prj, ReportKind::BillOfMaterials).unwrap();
+    assert_eq!(bom.header_keys()[10..], ["Identifying letter", "Order number", "Supplier"]);
+    assert_eq!(bom.on_demand, [10, 11, 12]);
+    assert!(bom.rows.iter().all(|r| r.len() == bom.headers.len()), "every row, also the sums, has the cells");
+    let row = bom.rows.iter().find(|r| r[3] == number).unwrap();
+    assert_eq!((row[10].as_str(), row[12].as_str()), ("12345678", "Wholesaler"));
+    // The standard form does not show them, the scheme only them and the columns it names.
+    assert_eq!(forms::report_columns(None, &bom), (0..10).collect::<Vec<_>>());
+    assert_eq!(forms::report_columns(Some(&form), &bom), [0, 10, 11, 12]);
+    assert_eq!(forms::unknown_columns(&form, &bom), ["Lagerort"]);
+    // "Artikelnummer" is the German name of its own part number column.
+    assert_eq!(forms::find_column(&bom.headers, "Artikelnummer"), Some(3));
+}
+
+/// The number of a definition point on a second potential is found although no wire has it.
+#[test]
+fn a_number_of_a_point_is_checked_against_the_other_potentials() {
+    let mut prj = demo_project();
+    let (open, bridged) = (Netlist::build(&prj, false), Netlist::build(&prj, true));
+    let pot = |n: &openecraft_core::netlist::Net| {
+        let p = n.pins[0];
+        bridged.pin_net[&(prj.pages[p.page].symbols[p.sym].id, p.pin)]
+    };
+    let mut nets = open.nets.iter().filter(|n| !n.wires.is_empty() && !n.pins.is_empty());
+    let first = nets.next().unwrap().clone();
+    let other = nets.find(|n| pot(n) != pot(&first)).unwrap().clone();
+    let (pi, line) = other.wires[0];
+    openecraft_core::wirenum::set(&mut prj, &first, "Q77", true);
+    assert!(find(&messages(&prj), "Wire number Q77 is used").is_none());
+    let w = prj.pages[pi].wires.iter().find(|w| w.id == line).unwrap();
+    let (pos, id) = (w.point_at(0.5), prj.next_id + 1);
+    let mut cd = openecraft_core::model::ConnDef { id, pos, line, number: "Q77".into(), ..Default::default() };
+    cd.bind(&prj.pages[pi].wires);
+    prj.pages[pi].conn_defs.push(cd);
+    assert!(find(&messages(&prj), "Wire number Q77 is used for 2 different potentials").is_some());
 }

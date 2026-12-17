@@ -9,8 +9,8 @@ pub(crate) use openecraft_panes::app::plugins_ui::*;
 
 impl App {
     /// The commands of the plugins act on the open project: without one they are greyed out
-    /// (File › Start), except those that need none (`Command::needs_project`), which run on
-    /// the empty project behind File › Start.
+    /// (the welcome page), except those that need none (`Command::needs_project`), which run on
+    /// the empty project behind the welcome page.
     pub(super) fn plugin_command_enabled(&self, c: &Command) -> bool {
         !self.closed || !c.needs_project
     }
@@ -53,7 +53,7 @@ impl App {
 
     /// Plugins whose checks, reports or menu entries changed: the analysis is rebuilt.
     fn plugins_changed(&mut self) {
-        self.session.invalidate();
+        self.session.plugins_changed();
     }
 
     pub(super) fn plugins_windows(&mut self, ctx: &egui::Context) {

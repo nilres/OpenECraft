@@ -34,6 +34,23 @@ fn requests_of_the_api() {
 }
 
 #[test]
+fn submission_requests() {
+    let e = endpoint();
+    assert_eq!((e.submissions().method, e.submissions().url.as_str()), (ehttp::Method::GET, "http://host:8090/api/v1/submissions"));
+    let wish = Submission { kind: openecraft_parts::portal::SubmissionKind::Removal, number: "A/1".into(), reason: "licence".into(), ..Default::default() };
+    let submit = e.submit(&wish);
+    assert_eq!((&submit.method, submit.url.as_str()), (&ehttp::Method::POST, "http://host:8090/api/v1/submissions"));
+    assert_eq!(serde_json::from_slice::<Submission>(&submit.body).unwrap(), wish);
+    let approve = e.approve_submission("ab 1");
+    assert_eq!((&approve.method, approve.url.as_str()), (&ehttp::Method::POST, "http://host:8090/api/v1/submissions/ab%201/approval"));
+    let reject = e.reject_submission("ab1");
+    assert_eq!((&reject.method, reject.url.as_str()), (&ehttp::Method::DELETE, "http://host:8090/api/v1/submissions/ab1"));
+    for request in [e.submissions(), submit, approve, reject] {
+        assert_eq!(request.headers.get("Authorization"), Some("Bearer secret"));
+    }
+}
+
+#[test]
 fn portal_requests() {
     let e = endpoint();
     let q = PartQuery { attributes: vec![("Poles".into(), "3".into())], ..Default::default() };
@@ -178,4 +195,25 @@ fn a_refused_upload_gets_the_answer_of_the_server() {
     assert!(error.contains("missing or wrong access token"), "{error}");
     // A small body is sent at once.
     assert_eq!(Endpoint::default().import(b"x".to_vec(), "text/plain").headers.get("Expect"), None);
+}
+
+#[test]
+fn refusals_of_the_server_have_their_kind() {
+    use openecraft_core::error_kind::{kind_of, ErrorKind};
+    for (status, kind) in [(401, ErrorKind::Refused), (403, ErrorKind::Refused), (404, ErrorKind::NotFound), (409, ErrorKind::Failed), (500, ErrorKind::Failed)] {
+        let e = check(response(status, &format!(r#"{{"error": "answer {status}"}}"#))).unwrap_err();
+        assert_eq!(kind_of(&e), kind, "{status}");
+    }
+    // A 409 is a taken name or a lock: the code of the answer tells which; one the client does not know is left to the status.
+    for (code, kind) in [("locked", ErrorKind::Locked), ("name_conflict", ErrorKind::NameConflict), ("exploded", ErrorKind::Failed)] {
+        let e = check(response(409, &format!(r#"{{"error": "conflict {code}", "code": "{code}"}}"#))).unwrap_err();
+        assert_eq!(kind_of(&e), kind, "{code}");
+    }
+}
+
+#[test]
+fn the_codes_of_the_servers_are_kinds_of_errors() {
+    for code in api::error_codes::ALL {
+        assert_eq!(openecraft_core::error_kind::ErrorKind::from_code(code).code(), code);
+    }
 }

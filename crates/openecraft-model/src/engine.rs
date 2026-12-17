@@ -4,6 +4,7 @@
 //! hidden id, and sets the other fields of the project; [`diff`] finds the ops between two
 //! states. `Ctx` is what a command works on: its methods make typed ops.
 
+pub mod cow;
 pub mod ctx;
 pub mod journal;
 pub mod log;
@@ -17,6 +18,7 @@ use std::collections::BTreeMap;
 
 use crate::model::Project;
 
+pub use cow::CopyOnWrite;
 pub use ctx::{diff, diff_pages, project_ops, Ctx};
 pub use tables::table_ops;
 pub use object::{copy_objects, find, id_count, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
@@ -43,9 +45,24 @@ impl Engine {
 
     /// Keeps at most `steps` undo steps per client (the oldest are dropped).
     pub fn with_limit(mut self, steps: usize) -> Engine {
+        self.set_limit(steps);
+        self
+    }
+
+    /// Changes the most undo steps kept per client from the next recorded step on; the
+    /// steps there are now stay until then ([`Engine::trim`]).
+    pub fn set_limit(&mut self, steps: usize) {
         self.limit = steps;
         self.log.limit = steps.saturating_mul(2);
-        self
+    }
+
+    /// Keeps at most `steps` undo steps of `client`, the oldest dropped; its redo steps
+    /// stay (`History` keeps one step beyond its own limit in the engine until it knows
+    /// whether the next change joins the last step).
+    pub fn trim(&mut self, client: ClientId, steps: usize) {
+        if let Some(stack) = self.undo.get_mut(&client) {
+            cap(stack, steps);
+        }
     }
 
     /// Replaces the list of typed commands: in debug and test builds a transaction of one
@@ -62,6 +79,16 @@ impl Engine {
 
     pub fn project(&self) -> &Project {
         &self.prj
+    }
+
+    /// [`Project::unload_graphics`] of the committed project.
+    pub fn unload_graphics(&mut self, of: &std::sync::Arc<dyn crate::model::page_graphics::GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
+        self.prj.unload_graphics(of, keep)
+    }
+
+    /// [`Project::retry_graphics`] of the committed project.
+    pub fn retry_graphics(&mut self, page: u64) -> bool {
+        self.prj.retry_graphics(page)
     }
 
     pub fn log(&self) -> &Log {
@@ -132,19 +159,34 @@ impl Engine {
         let seq = self.log.push(Kind::Do, txn.clone());
         let stack = self.undo.entry(txn.client).or_default();
         stack.push(txn);
-        if stack.len() > self.limit {
-            stack.remove(0);
-        }
+        cap(stack, self.limit);
         seq
     }
 
     /// Joins the newest undo step of `client` into the one before it, so that undo takes
-    /// both back at once (a change that follows from the last one, `History::amend`).
+    /// both back at once (a change that follows from the last one, `History::join_last`).
     pub fn join_last(&mut self, client: ClientId) {
         if let Some(stack) = self.undo.get_mut(&client).filter(|s| s.len() > 1) {
             let last = stack.pop().expect("two steps");
             stack.last_mut().expect("one step").ops.extend(last.ops);
         }
+    }
+
+    /// Names the newest undo step of `client` `command` (a batch of steps joined into one).
+    pub fn name_last(&mut self, client: ClientId, command: &str) {
+        if let Some(t) = self.undo.get_mut(&client).and_then(|s| s.last_mut()) {
+            t.command = command.into();
+        }
+    }
+
+    /// The redo steps of `client`, oldest first.
+    pub fn redo_stack(&self, client: ClientId) -> &[Txn] {
+        self.redo.get(&client).map_or(&[], Vec::as_slice)
+    }
+
+    /// Sets the redo steps of `client` (those [`Engine::redo_stack`] gave before a change that was taken back).
+    pub fn set_redo(&mut self, client: ClientId, steps: Vec<Txn>) {
+        self.redo.insert(client, steps);
     }
 
     pub fn undo_steps(&self, client: ClientId) -> usize {
@@ -161,6 +203,16 @@ impl Engine {
 
     pub fn can_redo(&self, client: ClientId) -> bool {
         self.redo.get(&client).is_some_and(|s| !s.is_empty())
+    }
+
+    /// The step [`Engine::undo`] of `client` takes back next.
+    pub fn next_undo(&self, client: ClientId) -> Option<&Txn> {
+        self.undo.get(&client).and_then(|s| s.last())
+    }
+
+    /// The step [`Engine::redo`] of `client` applies next.
+    pub fn next_redo(&self, client: ClientId) -> Option<&Txn> {
+        self.redo.get(&client).and_then(|s| s.last())
     }
 
     /// Takes back the last transaction of `client`; `Ok(None)` when there is none.
@@ -249,4 +301,10 @@ impl Engine {
     fn run(&mut self, txn: &Txn) -> Result<(), EngineError> {
         self.prj.apply_step(&txn.ops)
     }
+}
+
+/// Drops the oldest entries of an undo stack beyond `steps`.
+fn cap<T>(stack: &mut Vec<T>, steps: usize) {
+    let over = stack.len().saturating_sub(steps);
+    stack.drain(..over);
 }

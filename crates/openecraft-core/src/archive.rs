@@ -21,8 +21,10 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// library files of the twelve kinds (roadmap 3.4), which the versions before miss; 5 those
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
 /// (folder layout 10), which version 4 would read without them; 6 those of the labeling schemes
-/// (folder layout 11), which version 5 would read without them.
-pub const ARCHIVE_VERSION: u32 = 6;
+/// (folder layout 11), which version 5 would read without them; 7 those of the page types (folder
+/// layout 12), which version 6 would read without them; 8 those of
+/// the report definitions (folder layout 13), which version 7 would read without them.
+pub const ARCHIVE_VERSION: u32 = 8;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -143,7 +145,7 @@ pub fn refuse_newer(format: u32) -> Result<(), String> {
     if format <= NEWEST_FORMAT {
         return Ok(());
     }
-    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), NEWEST_FORMAT))
+    Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NeedsUpgrade, tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), NEWEST_FORMAT)))
 }
 
 /// D-R5 for a project file that is written over: one another program rewrote in a
@@ -273,8 +275,9 @@ pub(crate) fn pdf_with(pdf: PdfWriter, prj: &Project, reports: Reports) -> Strin
 }
 
 /// Writes the project into an archive; its PDF has the reports of a registry
-/// (built-in and of plugins), as the host shows the report pages.
-pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ext::Report>) -> Vec<u8> {
+/// (built-in and of plugins), as the host shows the report pages. An error for a project with
+/// a drawing that cannot be read (`Project::checked_json`).
+pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ext::Report>) -> Result<Vec<u8>, String> {
     let mut prj = prj.clone();
     prj.sync_device_ids();
     prj.format = prj.file_format();
@@ -296,7 +299,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
         }
         // Never an archive without the project: as one project file (version 1).
         Err(_) => {
-            zip.add(PROJECT_FILE, prj.to_json().as_bytes());
+            zip.add(PROJECT_FILE, prj.checked_json()?.as_bytes());
             files.push(PROJECT_FILE.to_string());
             1
         }
@@ -319,7 +322,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
         keep_until: String::new(),
     };
     zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&manifest).unwrap_or_default().as_bytes());
-    zip.finish()
+    Ok(zip.finish())
 }
 
 /// Reads the project of an archive.
@@ -328,7 +331,7 @@ pub fn restore(bytes: &[u8]) -> Result<(Project, Manifest, Conversion), String> 
     let get = |name: &str| entries.iter().find(|(n, _)| n == name).map(|(_, b)| b);
     let manifest: Manifest = get(MANIFEST_FILE).and_then(|m| serde_json::from_slice(m).ok()).unwrap_or_default();
     if manifest.version > ARCHIVE_VERSION {
-        return Err(tr_fmt!("The archive was written by a newer version (archive version {})", manifest.version));
+        return Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NeedsUpgrade, tr_fmt!("The archive was written by a newer version (archive version {})", manifest.version)));
     }
     let folder = folder_files(&entries)?;
     let (prj, conv) = match get(PROJECT_FILE) {
@@ -381,16 +384,30 @@ pub fn manifest(bytes: &[u8]) -> Result<Manifest, String> {
 
 /// Prefix of a packed project (see [`pack`]).
 const PACKED: &str = "oec-deflate-base64:";
+/// Prefix of the reason why a project could not be packed ([`pack`]).
+const NOT_PACKED: &str = "oec-error:";
 
 /// The project file compressed (deflate) and as base64 text: about a tenth of the
-/// JSON, for stores with a size limit such as the browser's local storage.
+/// JSON, for stores with a size limit such as the browser's local storage. A project with a
+/// drawing that cannot be read is not packed without it: [`unpack`] gives the reason then.
 pub fn pack(prj: &Project) -> String {
-    let json = prj.to_json();
+    let json = match prj.checked_json() {
+        Ok(json) => json,
+        Err(e) => return format!("{NOT_PACKED}{e}"),
+    };
     format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(json.as_bytes(), 6)))
+}
+
+/// Whether [`pack`] gave the reason instead of the project.
+pub fn not_packed(text: &str) -> bool {
+    text.starts_with(NOT_PACKED)
 }
 
 /// A project packed by [`pack`].
 pub fn unpack(text: &str) -> Result<Project, String> {
+    if let Some(reason) = text.strip_prefix(NOT_PACKED) {
+        return Err(reason.to_string());
+    }
     let data = text.strip_prefix(PACKED).ok_or_else(|| tr("Not a packed project").to_string())?;
     let bytes = crate::document::base64_decode(data).ok_or_else(|| tr("Not a packed project").to_string())?;
     let json = miniz_oxide::inflate::decompress_to_vec_with_limit(&bytes, crate::zip::MAX_UNPACKED).map_err(|_| tr("Not a packed project").to_string())?;

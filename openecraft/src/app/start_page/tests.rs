@@ -76,10 +76,10 @@ fn changes_discarded_at_close_do_not_come_back_behind_the_welcome_page() {
 fn reopen_last_project_keeps_the_project() {
     let (mut app, _) = app();
     app.shell.startup = crate::startup::Startup::ReopenLast;
-    app.shell.welcome = false;
     let app = app.start(false, false, None);
     assert!(!app.closed);
     assert_eq!(app.backstage_page(), None);
+    assert!(!welcome_shown(&app), "the welcome page does not cover the project");
 }
 
 #[test]

@@ -90,7 +90,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             NUMBER,
             param("path", Kind::Str, tr_const!("File to upload")),
-            optional("kind", Kind::Str, tr_const!("Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)")),
+            optional("kind", Kind::Str, tr_const!("Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)")),
         ],
         needs_project: false,
         run: attach,
@@ -481,7 +481,7 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
     let json = s.server.library(openecraft_parts::api::FORMS_LIBRARY)?.ok_or_else(|| tr("The parts server has no form library yet").to_string())?;
     let lib = FormLibrary::from_json(&json).map_err(|e| tr_fmt!("Not a title block file: {}", e))?;
     let n = edit_copy(s, "parts_company_forms", |prj| Ok(forms::merge(prj, lib)))?;
-    Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "frames": n.frames, "shadowed": n.shadowed }))
+    Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "report_definitions": n.report_defs, "frames": n.frames, "shadowed": n.shadowed }))
 }
 
 fn publish_company_forms(s: &mut Session) -> Result<Value, String> {
@@ -491,7 +491,7 @@ fn publish_company_forms(s: &mut Session) -> Result<Value, String> {
     }
     let json = serde_json::to_string(&lib).unwrap_or_default();
     s.server.save_library(openecraft_parts::api::FORMS_LIBRARY, &json)?;
-    Ok(json!({ "title_blocks": lib.title_blocks.len(), "schemes": lib.schemes.len(), "frames": lib.frames.len(), "bytes": json.len() }))
+    Ok(json!({ "title_blocks": lib.title_blocks.len(), "schemes": lib.schemes.len(), "report_definitions": lib.report_defs.len(), "frames": lib.frames.len(), "bytes": json.len() }))
 }
 
 fn grid_profiles(s: &mut Session, a: &Args) -> Result<Value, String> {

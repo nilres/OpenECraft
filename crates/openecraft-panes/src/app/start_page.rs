@@ -96,7 +96,7 @@ pub fn ecad_logo(ui: &mut egui::Ui, version: &str) -> egui::Response {
     for x in &split[1..3] {
         p.line_segment([egui::pos2(*x, block.top()), egui::pos2(*x, block.bottom())], thin);
     }
-    let cells = [(tr("Project"), tr("OpenECraft")), (tr("Version"), version), (tr("Sheet"), "1 / 1")];
+    let cells = [(tr("Project"), "OpenECraft"), (tr("Version"), version), (tr("Sheet"), "1 / 1")];
     for (i, (k, v)) in cells.iter().enumerate() {
         let left = split[i] + 4.0;
         p.text(egui::pos2(left, block.top() + 8.0), egui::Align2::LEFT_CENTER, k, egui::FontId::proportional(8.0), faint);
@@ -111,7 +111,7 @@ pub fn action_card(ui: &mut egui::Ui, icon: Icon, title: &str) -> egui::Response
     let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, title));
     let v = ui.visuals();
-    let stroke = if resp.hovered() { egui::Stroke::new(1.0, v.selection.stroke.color) } else { v.widgets.noninteractive.bg_stroke };
+    let stroke = if resp.hovered() || resp.has_focus() { egui::Stroke::new(1.0, v.selection.stroke.color) } else { v.widgets.noninteractive.bg_stroke };
     let fill = if resp.hovered() { v.widgets.hovered.weak_bg_fill } else { v.extreme_bg_color };
     ui.painter().rect(rect, 6.0, fill, stroke, egui::StrokeKind::Inside);
     icons::paint(ui.painter(), egui::Rect::from_center_size(egui::pos2(rect.left() + 26.0, rect.center().y), egui::Vec2::splat(24.0)), icon, v.selection.stroke.color);

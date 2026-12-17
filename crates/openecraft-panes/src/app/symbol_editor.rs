@@ -11,7 +11,7 @@ use openecraft_core::model::SymbolInst;
 use openecraft_core::model::Project;
 use openecraft_core::properties::{self, ObjectClass};
 use openecraft_core::render::{self, Draw, Ink, VAnchor};
-use openecraft_core::symbols::{self, Anchor, BlockAlign, BlockRow, FieldKind, Func, PictureSource, PlcPoint, Prim, PropertyBlock};
+use openecraft_core::symbols::{self, Anchor, BlockAlign, BlockRow, FieldKind, Func, LabelSide, PictureSource, PlcPoint, Prim, PropertyBlock};
 use openecraft_core::symlib::{self, Hit, UserPin, UserSymbol, DRAW_SNAP};
 use crate::handles::{Handle, Handles, Turn};
 use egui::{pos2, vec2, Key, PointerButton, Pos2, RichText, Sense, Stroke};
@@ -67,23 +67,54 @@ pub struct SymbolEditor {
     pub zoom: f32,
     /// Where the symbol origin lies from the middle of the canvas, in pixels.
     pub pan: egui::Vec2,
+    /// Where the canvas was drawn last: the room the symbol list, the properties, the tools and the
+    /// hint leave (`CANVAS` at the origin before the first frame).
+    pub view: egui::Rect,
+    /// Where the symbol list was drawn last.
+    pub list: egui::Rect,
+    /// Where the properties column was drawn last.
+    pub props: egui::Rect,
+    /// The selected symbol is fitted to the canvas when it is drawn next (its size is known then).
+    pub fit_pending: bool,
 }
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false }
     }
 }
 
-/// Size of the drawing canvas in pixels.
+/// Size of the drawing canvas in pixels before it has been drawn.
 pub const CANVAS: egui::Vec2 = vec2(400.0, 340.0);
+
+/// The size of the canvas in the room `available` leaves, `reserve` pixels of height kept for what
+/// stands below it: all of it (never more, so that it does not cover the properties in a narrow pane).
+pub fn canvas_size(available: egui::Vec2, reserve: f32) -> egui::Vec2 {
+    vec2(available.x, available.y - reserve).max(egui::Vec2::splat(1.0))
+}
+
+/// The width range of the properties column and the width it starts with, in pixels.
+pub const PROPS_WIDTH: (f32, f32, f32) = (200.0, 270.0, 600.0);
+
+/// The width of the symbol list.
+pub const LIST_WIDTH: f32 = 180.0;
+/// The least width the canvas keeps before the properties take more.
+const CANVAS_USABLE: f32 = 120.0;
+
+/// The widest the properties column becomes in a pane `available` pixels wide: what the symbol list and
+/// a usable canvas leave, but not less than its own least width.
+pub fn props_max(available: f32, spacing: f32) -> f32 {
+    let (min, _, max) = PROPS_WIDTH;
+    (available - LIST_WIDTH - 2.0 * spacing - CANVAS_USABLE).clamp(min, max)
+}
 
 impl SymbolEditor {
     /// Zooms and pans the canvas so that the symbol `u` fills most of it.
     pub fn fit(&mut self, u: &UserSymbol) {
         let b = symbols::bounds_of(&u.prims, u.pins.iter().map(|pin| pin.pos));
         let (w, h) = (b.max.x - b.min.x, b.max.y - b.min.y);
-        self.zoom = (CANVAS.x * 0.8 / w.max(1.0)).min(CANVAS.y * 0.8 / h.max(1.0)).clamp(3.0, 60.0);
+        let view = self.view.size();
+        self.zoom = (view.x * 0.8 / w.max(1.0)).min(view.y * 0.8 / h.max(1.0)).clamp(3.0, 60.0);
         self.pan = -vec2(b.min.x + b.max.x, b.min.y + b.max.y) * 0.5 * self.zoom;
     }
 
@@ -144,6 +175,7 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Opt
             let mut copy = symbol_at(prj, index, &key)?.clone();
             copy.name = format!("{} (copy)", copy.name);
             copy.key = symlib::new_key(&prj.symbols, &copy.name);
+            copy.sort_key.clear();
             shown = Some(copy.key.clone());
             prj.symbols.push(copy);
             Ok(())
@@ -175,6 +207,31 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Opt
     Ok(shown)
 }
 
+/// Whether `a` and `b` are the same symbol, a measure that is not a number too (`==` never finds such a
+/// value equal to itself, so that a symbol holding one would be written every frame).
+pub fn same_symbol(a: &UserSymbol, b: &UserSymbol) -> bool {
+    // Debug writes every float as its own text (NaN, inf, -inf, -0 apart): one that is not a number equals itself there.
+    a == b || format!("{a:?}") == format!("{b:?}")
+}
+
+/// The symbol at `index` with the key of `after` becomes `after`, as an edit that stays open while the user
+/// drags or types: one undo step at the commit after the gesture. A symbol no longer there is refused.
+/// In another library it has no place in the manual order yet.
+pub fn open_symbol(session: &mut crate::session::Session, index: usize, mut after: UserSymbol) -> Result<(), String> {
+    let prj: &Project = &session.prj;
+    let now = symbol_at(prj, index, &after.key)?;
+    if same_symbol(now, &after) {
+        return Ok(());
+    }
+    if now.library != after.library {
+        after.sort_key.clear();
+    }
+    let mut symbols = prj.symbols.clone();
+    symbols[index] = after;
+    let op = openecraft_core::engine::TypedOp::set_field(openecraft_core::engine::FieldValue::symbols(prj.symbols.clone()), openecraft_core::engine::FieldValue::symbols(symbols));
+    session.apply_ops(vec![openecraft_core::engine::Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
 pub enum Action {
     Import,
     Export,
@@ -196,13 +253,13 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
     ui.label(RichText::new(tr("Symbol")).strong());
     egui::Grid::new("symprops_grid").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
         ui.label(tr("Name"));
-        ui.text_edit_singleline(&mut u.name);
+        ui.add(egui::TextEdit::singleline(&mut u.name).desired_width(180.0));
         ui.end_row();
         ui.label(tr("Library"));
-        ui.text_edit_singleline(&mut u.library).on_hover_text(tr("Group in the symbol list, e.g. your company"));
+        ui.add(egui::TextEdit::singleline(&mut u.library).desired_width(180.0)).on_hover_text(tr("Group in the symbol list, e.g. your company"));
         ui.end_row();
         ui.label(tr("Function"));
-        egui::ComboBox::from_id_salt("symfunc").selected_text(u.func.title()).width(200.0).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt("symfunc").selected_text(u.func.title()).width(180.0).show_ui(ui, |ui| {
             for f in Func::ALL {
                 ui.selectable_value(&mut u.func, f, f.title());
             }
@@ -211,7 +268,7 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
         if u.func == Func::Plc && u.plc_channel.is_none() && u.plc_channels.is_empty() {
             ui.label(tr("Signal type"));
             let shown = u.plc_point.unwrap_or(PlcPoint::DigitalInput);
-            egui::ComboBox::from_id_salt("symplcpoint").selected_text(shown.title()).width(200.0).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("symplcpoint").selected_text(shown.title()).width(180.0).show_ui(ui, |ui| {
                 for point in PlcPoint::ALL {
                     if ui.selectable_label(shown == point, point.title()).clicked() {
                         u.plc_point = Some(point);
@@ -227,7 +284,7 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
         let shown = if u.class.is_empty() { tr("None").to_string() } else { letter_codes::class_title_in(prj, &u.class) };
         egui::ComboBox::from_id_salt("symclass")
             .selected_text(shown)
-            .width(200.0)
+            .width(180.0)
             .show_ui(ui, |ui| {
                 ui.selectable_value(&mut u.class, String::new(), tr("None"));
                 for (key, title) in letter_codes::classes(prj) {
@@ -241,18 +298,19 @@ pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
         ui.add(egui::TextEdit::singleline(&mut u.default_label).desired_width(80.0)).on_hover_text(tr("Terminal number, PLC address, potential name …"));
         ui.end_row();
         ui.label(tr("Default function text"));
-        ui.text_edit_multiline(&mut u.default_function_text);
+        ui.add(egui::TextEdit::multiline(&mut u.default_function_text).desired_width(180.0));
         ui.end_row();
     });
     ui.checkbox(&mut u.show_tag, tr("Show device tag and cross references"));
     ui.collapsing(tr("Default properties"), |ui| {
         let mut changes = Vec::new();
+        let width = ui.available_width().min(280.0);
         for (key, value) in &mut u.default_values {
-            ui.horizontal(|ui| {
+            ui.horizontal_wrapped(|ui| {
                 let mut next_key = key.clone();
                 let title = properties::valid_key(prj, key).map(|d| d.title_of(key)).unwrap_or_else(|| key.clone());
                 if let Some(key) = super::properties_ui::key_picker(ui, prj, &[ObjectClass::Function, ObjectClass::Terminal, ObjectClass::PlcPoint], true, &title) { next_key = key; }
-                ui.text_edit_multiline(value);
+                ui.add(egui::TextEdit::multiline(value).desired_width(width));
                 if ui.small_button(tr("Delete")).clicked() { next_key.clear(); }
                 if next_key != *key { changes.push((key.clone(), next_key, value.clone())); }
             });
@@ -305,6 +363,27 @@ pub fn pin_contact_directions(ui:&mut egui::Ui,u:&mut UserSymbol,i:usize) {
     if mask==15 {u.pin_directions.remove(&i);} else {u.pin_directions.insert(i,mask);}
 }
 
+/// The side the automatic placement tries first for the designation of connection
+/// point `i`, in the symbol's own orientation as the editor draws it.
+pub fn pin_label_side(ui: &mut egui::Ui, u: &mut UserSymbol, i: usize) {
+    use super::drawing_ui::side_title;
+    let mut side = u.pin_label_sides.get(&i).copied();
+    ui.horizontal(|ui| {
+        ui.label(tr("Designation side"))
+            .on_hover_text(tr("Side of the connection point designation that the automatic placement tries first; it turns with the symbol, and other texts or wires there still push the designation aside"));
+        egui::ComboBox::from_id_salt(("pin_label_side", i)).selected_text(side_title(side)).show_ui(ui, |ui| {
+            ui.selectable_value(&mut side, None, side_title(None));
+            for x in LabelSide::ALL {
+                ui.selectable_value(&mut side, Some(x), side_title(Some(x)));
+            }
+        });
+    });
+    match side {
+        Some(side) => { u.pin_label_sides.insert(i, side); }
+        None => { u.pin_label_sides.remove(&i); }
+    }
+}
+
 /// The properties of an attribute block; gives the key of a property whose format is to be edited.
 pub fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBlock) -> Option<String> {
     let mut format = None;
@@ -340,8 +419,19 @@ pub fn block_properties(ui: &mut egui::Ui, prj: &Project, block: &mut PropertyBl
                     if let Some(picked) = super::properties_ui::key_picker(ui, prj, &[ObjectClass::Function, ObjectClass::Terminal, ObjectClass::PlcPoint, ObjectClass::Part, ObjectClass::Cable, ObjectClass::Page, ObjectClass::Project], false, &title) { *key = picked; }
                     if super::format_ui::formattable(prj).any(|d| d.key == *key) && ui.small_button(tr("Format…")).on_hover_text(tr("Edits the format of a block property as text or as a list of elements")).clicked() { format = Some(key.clone()); }
                 }
-                BlockRow::Text(text) => { ui.text_edit_multiline(text); }
-                BlockRow::Field(kind) => { ui.push_id(i, |ui| { field_kind_edit(ui, kind); }); }
+                BlockRow::Text(text) => { ui.add(egui::TextEdit::multiline(text).desired_width(140.0)); }
+                BlockRow::Field(kind) => {
+                    field_kind_combo(ui, ("block_field_kind", i), kind);
+                    match kind {
+                        FieldKind::Product(levels) => {
+                            ui.add(egui::DragValue::new(levels).range(1..=usize::MAX).clamp_existing_to_range(false).speed(1));
+                        }
+                        FieldKind::Pin(index) => {
+                            ui.add(egui::DragValue::new(index).speed(1));
+                        }
+                        _ => {}
+                    }
+                }
             }
             if ui.small_button(tr("Delete")).clicked() { remove = Some(i); }
         });
@@ -364,7 +454,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
             ui.label(RichText::new(tr_fmt!("Connection point {}", i + 1)).strong());
             egui::Grid::new("pinprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Designation"));
-                ui.text_edit_singleline(&mut u.pins[i].label);
+                ui.add(egui::TextEdit::singleline(&mut u.pins[i].label).desired_width(120.0));
                 ui.end_row();
                 point_edit(ui, tr("Position"), &mut u.pins[i].pos, GRID);
             });
@@ -381,6 +471,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
                 }
             }
             pin_contact_directions(ui,u,i);
+            pin_label_side(ui, u, i);
             if u.domain != openecraft_core::symbols::SymbolDomain::Electrical {
                 let mut kind = u.fluid_ports.get(&i).copied();
                 egui::ComboBox::from_label(tr("Port function")).selected_text(kind.map_or_else(|| tr("Automatic"), |k| k.title())).show_ui(ui, |ui| {
@@ -445,7 +536,7 @@ pub fn element_properties(ui: &mut egui::Ui, prj: &Project, se: &mut SymbolEdito
                 }
                 Prim::Text { pos, text, size, anchor, .. } => {
                     ui.label(tr("Text"));
-                    ui.text_edit_singleline(text);
+                    ui.add(egui::TextEdit::singleline(text).desired_width(160.0));
                     ui.end_row();
                     point_edit(ui, tr("Position"), pos, 0.1);
                     ui.label(tr("Size"));
@@ -529,11 +620,12 @@ pub fn part_picture_properties(ui: &mut egui::Ui, source: &mut PictureSource, na
     }
     ui.label(tr("Without picture"));
     let mut choose = false;
-    ui.horizontal(|ui| {
+    ui.vertical(|ui| {
+        ui.set_max_width(160.0);
         if data.is_empty() {
             ui.weak(tr("None"));
         } else {
-            ui.label(name.as_str());
+            ui.add(egui::Label::new(name.as_str()).truncate());
         }
         choose = ui.button(tr("Choose image…")).on_hover_text(tr("Image drawn when the part has no picture")).clicked();
         if !data.is_empty() && ui.small_button(tr("Remove")).clicked() {
@@ -571,17 +663,33 @@ pub fn size_rows(ui: &mut egui::Ui, prim: &mut Prim) {
     }
 }
 
-pub fn field_kind_edit(ui: &mut egui::Ui, kind: &mut FieldKind) {
-    ui.label(tr("Shows"));
-    ui.horizontal(|ui| {
+fn field_kind_title(kind: FieldKind) -> &'static str {
+    match kind {
+        FieldKind::Tag => tr("Device tag"),
+        FieldKind::TagName => tr("Device name only"),
+        FieldKind::Product(_) => tr("Product designation levels"),
+        FieldKind::Label => tr("Label"),
+        FieldKind::FunctionText => tr("Function text"),
+        FieldKind::Pin(_) => tr("Connection point"),
+    }
+}
+
+fn field_kind_combo(ui: &mut egui::Ui, id: impl std::hash::Hash + std::fmt::Debug, kind: &mut FieldKind) {
+    let product = if let FieldKind::Product(n) = *kind { n } else { 2 };
+    let pin = if let FieldKind::Pin(n) = *kind { n } else { 0 };
+    egui::ComboBox::from_id_salt(id).selected_text(field_kind_title(*kind)).width(160.0).show_ui(ui, |ui| {
         ui.selectable_value(kind, FieldKind::Tag, tr("Device tag"));
         ui.selectable_value(kind, FieldKind::TagName, tr("Device name only"));
-        let product = if let FieldKind::Product(n) = *kind { n } else { 2 };
         ui.selectable_value(kind, FieldKind::Product(product), tr("Product designation levels"));
         ui.selectable_value(kind, FieldKind::Label, tr("Label"));
         ui.selectable_value(kind, FieldKind::FunctionText, tr("Function text"));
-        ui.selectable_value(kind, FieldKind::Pin(0), tr("Connection point"));
+        ui.selectable_value(kind, FieldKind::Pin(pin), tr("Connection point"));
     });
+}
+
+pub fn field_kind_edit(ui: &mut egui::Ui, kind: &mut FieldKind) {
+    ui.label(tr("Shows"));
+    field_kind_combo(ui, "field_kind", kind);
     ui.end_row();
     match kind {
         FieldKind::Product(levels) => {
@@ -668,9 +776,13 @@ pub fn handles(se: &SymbolEditor, u: &UserSymbol, to_screen: impl Fn(P) -> Pos2)
     Handles::new(symbol_grips::grips(prim), turn, symbol_grips::frame(prim).map_or(0.0, |f| f.angle), to_screen)
 }
 
-pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol) {
+pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size: egui::Vec2) {
     let pal = Palette::new(ui.visuals().dark_mode);
-    let (resp, painter) = ui.allocate_painter(CANVAS, Sense::click_and_drag());
+    let (resp, painter) = ui.allocate_painter(size, Sense::click_and_drag());
+    se.view = resp.rect;
+    if std::mem::take(&mut se.fit_pending) {
+        se.fit(u);
+    }
     let rect = resp.rect;
     painter.rect_filled(rect, 4.0, pal.paper);
     let navigating = navigate(ui, se, &resp);
@@ -876,3 +988,6 @@ pub fn add_pin(se: &mut SymbolEditor, u: &mut UserSymbol, pos: P) {
         se.hit = Some(Hit::Pin(u.pins.len() - 1));
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -3,6 +3,21 @@ use super::*;
 use eframe::Storage as _;
 
 #[test]
+fn page_tabs_follow_the_order_of_the_pages() {
+    let mut prj = Project {
+        pages: ["1", "2", "2.1", "3", "10"].iter().enumerate().map(|(i, n)| Page::new(i as u64 + 1, n, "", PageKind::Schematic)).collect(),
+        ..Default::default()
+    };
+    // Opened last page first; a tab of a deleted page is left out.
+    let opened = vec![5, 1, 3, 99];
+    assert_eq!(ordered_page_tabs(&prj, &opened), [1, 3, 5]);
+    // Move page up / down changes the order of the tabs too.
+    prj.pages.swap(0, 4);
+    assert_eq!(ordered_page_tabs(&prj, &opened), [5, 3, 1]);
+    assert!(ordered_page_tabs(&prj, &[]).is_empty());
+}
+
+#[test]
 fn tablet_mode_of_a_wiring_start_is_not_stored() {
     let mut shell = ShellState { tablet_once: true, ..Default::default() };
     assert!(shell.tablet());
@@ -276,7 +291,7 @@ fn the_startup_setting_is_stored_with_the_shell() {
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
     assert_eq!(stored.startup, startup);
     let old: ShellState = serde_json::from_str("{}").unwrap();
-    assert_eq!(old.startup, Startup::ProjectManager, "the editor starts on File › Start");
+    assert_eq!(old.startup, Startup::ProjectManager, "the editor starts on the welcome page");
 }
 
 #[test]
@@ -418,7 +433,7 @@ fn a_stored_copy_that_cannot_be_read_and_its_file_are_kept_until_the_project_cha
     eframe::App::save(&mut app, &mut storage);
     assert_eq!((storage.get_string("project_packed"), storage.get_string("file_name")), (Some(packed.clone()), Some(file_name.clone())));
     // An edit makes the project the user's.
-    app.session.prj.legacy_mut().info.name = "edited".into();
+    app.session.prj.test_edit().info.name = "edited".into();
     app.session.commit(true);
     eframe::App::save(&mut app, &mut storage);
     assert_ne!(storage.get_string("project_packed"), Some(packed));
@@ -456,7 +471,7 @@ fn a_stored_copy_that_cannot_be_read_and_its_file_stay_after_the_start_up() {
     storage.set_string("file_name", file_name.clone());
     let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
     cc.storage = Some(&storage);
-    // The default start-up (File › Start) closes the project: no change of the user.
+    // The default start-up (the welcome page) closes the project: no change of the user.
     let mut app = App::new(&cc).start(false, false, None);
     eframe::App::save(&mut app, &mut storage);
     assert_eq!((storage.get_string("project_packed"), storage.get_string("file_name")), (Some(packed), Some(file_name)));
@@ -647,7 +662,7 @@ fn placing_a_plc_channel_links_its_card_in_the_undo_step_of_the_placing() {
     let (mut app, channel, _) = placing_app();
     let before = (*app.session.prj).clone();
     // The page editor's write of the frame, not committed yet.
-    app.session.prj.legacy_mut().pages[0].symbols.push(channel.clone());
+    app.session.prj.test_edit().pages[0].symbols.push(channel.clone());
     dock_ui::link_placed_channel(&mut app.session, &app.parts_db, 0, channel.id).unwrap();
     assert!(app.session.commit(true));
     assert_eq!(app.session.prj.devices["-A3"].parts[0].number, "BEC.EL3174");
@@ -659,7 +674,7 @@ fn placing_a_plc_channel_links_its_card_in_the_undo_step_of_the_placing() {
 fn placing_with_a_part_assigns_it_in_the_undo_step_of_the_placing() {
     let (mut app, _, relay) = placing_app();
     let before = (*app.session.prj).clone();
-    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    app.session.prj.test_edit().pages[0].symbols.push(relay.clone());
     app.placed(&egui::Context::default(), 0, relay.id, "REL.1");
     assert!(app.session.commit(true));
     let placed = app.session.prj.pages[0].symbols.iter().find(|s| s.id == relay.id).unwrap();
@@ -673,7 +688,8 @@ fn placing_with_a_part_assigns_it_in_the_undo_step_of_the_placing() {
 fn a_refused_follow_up_of_a_placing_changes_nothing() {
     let (mut app, channel, relay) = placing_app();
     let before = (*app.session.prj).clone();
-    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    app.session.prj.test_edit().pages[0].symbols.push(relay.clone());
+    assert!(app.session.commit(true));
     let placed = (*app.session.prj).clone();
     // A stale symbol or page, a channel not placed: no ops, the placing stays as it was.
     app.placed(&egui::Context::default(), 0, relay.id + 50, "REL.1");
@@ -681,7 +697,7 @@ fn a_refused_follow_up_of_a_placing_changes_nothing() {
     dock_ui::link_placed_channel(&mut app.session, &app.parts_db, 0, channel.id).unwrap();
     assert!(!app.session.has_open_ops());
     assert!(app.session.prj == placed);
-    assert!(app.session.commit(true));
+    assert!(!app.session.commit(true));
     assert!(app.session.prj.pages[0].symbols.iter().any(|s| s.id == relay.id));
     app.session.undo();
     assert!(app.session.prj == before);
@@ -694,9 +710,10 @@ fn a_part_that_cannot_be_assigned_is_told_and_the_symbol_stays_placed() {
     // the history takes no step while it is there; the follow-up is refused and told, the symbol stays placed.
     let mut prj = (*app.session.prj).clone();
     prj.parts.push(openecraft_core::parts::Part { number: "ODD.1".into(), price: f32::NAN, ..Default::default() });
+    let symbols = prj.pages[0].symbols.clone();
+    // Placed before the session is made: no step could record it.
+    prj.pages[0].symbols.push(relay.clone());
     app.session = crate::session::Session::new(prj, None);
-    let symbols = app.session.prj.pages[0].symbols.clone();
-    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
     app.placed(&egui::Context::default(), 0, relay.id, "REL.1");
     assert!(!app.session.has_open_ops());
     assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error), "the user is told");
@@ -734,10 +751,10 @@ fn adding_plan_pages_is_one_named_step_and_an_unknown_building_changes_nothing()
     let (mut app, ctx) = demo_app();
     let at = {
         let prj = &mut app.session.prj;
-        let b = openecraft_core::panel::buildings::add_building(prj.legacy_mut(), "+H1").unwrap();
+        let b = openecraft_core::panel::buildings::add_building(&mut prj.test_edit(), "+H1").unwrap();
         let level = prj.layout.buildings[b].levels[0].id;
-        let id = prj.legacy_mut().new_id();
-        prj.legacy_mut().layout.enclosures.push(openecraft_core::model::panel::Enclosure { id, name: "+ROOM1".into(), kind: openecraft_core::model::panel::EnclosureKind::Room, level, ..Default::default() });
+        let id = prj.test_edit().new_id();
+        prj.test_edit().layout.enclosures.push(openecraft_core::model::panel::Enclosure { id, name: "+ROOM1".into(), kind: openecraft_core::model::panel::EnclosureKind::Room, level, ..Default::default() });
         prj.pages.len()
     };
     app.session.commit(true);
@@ -802,7 +819,153 @@ fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
     app.parts_db = db;
     app.replace_project(prj, Some(index.display().to_string()));
     app.session.commit(true);
+    // The operation journal's transactions reach the files with a fold.
+    app.session.fold_now();
     let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
     assert_eq!(stored.devices["-A3"].parts[0].number, "BEC.EL3174", "the folder holds the link");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A kept folder of the browser opened read only (another tab holds its lock) takes no edit on
+/// opening: its PLC parts are not linked, nothing is written to its folder and it opens saved.
+#[test]
+fn a_folder_another_tab_edits_is_opened_without_writing_it() {
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let manifest = std::path::PathBuf::from("/openecraft/projects/plant-1/Plant.oecproj");
+    let (prj, db) = with_unassigned_plc_part();
+    openecraft_core::store::ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
+    let dir = manifest.parent().unwrap();
+    let before = openecraft_core::fsys::mirror::snapshot(&*fs, dir).unwrap();
+    let (mut app, ctx) = demo_app();
+    app.parts_db = db;
+    let project = openecraft_core::store::ProjectFolderStore::open_in(&fs, &manifest).unwrap().without_copies().load().unwrap().project;
+    app.browser_opened(&ctx, crate::browser_projects::Opened { project, manifest: manifest.clone(), fs: fs.clone(), read_only: true, written: None });
+    app.session.commit(true);
+    assert!(app.view_only() && !app.session.saves_per_operation());
+    assert!(!app.session.dirty(), "nothing to save for a project only shown");
+    assert!(!app.session.can_undo(), "no step on opening");
+    assert!(openecraft_core::fsys::mirror::snapshot(&*fs, dir).unwrap() == before, "the folder of the other tab is not written");
+}
+
+#[test]
+fn an_edit_of_the_last_seconds_in_a_project_folder_asks_nothing_and_is_kept() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-fold-ask", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant").join("Plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&index, &openecraft_core::sample::demo_project()).unwrap();
+    let prj = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
+    let (mut app, ctx) = demo_app();
+    app.replace_project(prj, Some(index.display().to_string()));
+    app.session.commit(true);
+    app.fold_projects();
+    app.session.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Just now".into());
+    app.request_replace(&ctx, Replace::Project(Box::new(Project::new_default()), None));
+    assert!(app.discard.pending().is_none());
+    let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
+    assert_eq!(stored.info.name, "Just now");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_open_dialogs_are_stored_with_the_shell() {
+    let shell = ShellState { open_dialogs: vec!["project_properties".into()], ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.open_dialogs, ["project_properties"]);
+    let old: ShellState = serde_json::from_str(r#"{"startup": "ReopenLast"}"#).unwrap();
+    assert!(old.open_dialogs.is_empty(), "stores written before name no dialogs");
+}
+
+/// The editor started from `storage` (what an earlier one saved), reopening the last
+/// project with the user level `user`.
+fn restarted(storage: &Memory, user: &[(&str, &str)]) -> App {
+    use openecraft_core::settings;
+    let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
+    cc.storage = Some(storage);
+    let mut app = App::new(&cc);
+    let levels = settings::Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
+    settings::with_levels(levels, || app.open_first(None, false));
+    app
+}
+
+#[test]
+fn the_dialogs_open_at_exit_open_again_at_the_start_with_the_setting_on() {
+    use super::dialog::Kept;
+    use openecraft_core::settings::REOPEN_DIALOGS;
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    let mut prj = openecraft_core::sample::demo_project();
+    let section = openecraft_core::sections::add(&mut prj, 0, "A");
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    app.shell.startup = crate::startup::Startup::ReopenLast;
+    app.settings.open = true;
+    app.settings.node = settings_ui::Node::Startup;
+    app.show_project = true;
+    app.section_props = Some(section);
+    app.open_maintenance();
+    let open = vec![Kept::Settings(settings_ui::Node::Startup), Kept::ProjectProperties, Kept::SectionProperties(section), Kept::ProjectMaintenance];
+    assert_eq!(app.kept_dialogs(), open);
+    let mut storage = Memory::default();
+    eframe::App::save(&mut app, &mut storage);
+
+    let on = restarted(&storage, &[(REOPEN_DIALOGS, "true")]);
+    assert!(!on.closed);
+    assert_eq!(on.kept_dialogs(), open, "the same dialogs open again");
+    assert_eq!(on.settings.node, settings_ui::Node::Startup);
+    let off = restarted(&storage, &[]);
+    assert!(off.kept_dialogs().is_empty(), "without the setting the editor starts as before");
+    // Only with the last project: the start page opens none of them.
+    let mut shell: ShellState = serde_json::from_str(&storage.get_string(UI_KEY).unwrap()).unwrap();
+    shell.startup = crate::startup::Startup::ProjectManager;
+    shell.startup_chosen = true;
+    let mut elsewhere = Memory(storage.0.clone());
+    elsewhere.set_string(UI_KEY, serde_json::to_string(&shell).unwrap());
+    assert!(restarted(&elsewhere, &[(REOPEN_DIALOGS, "true")]).kept_dialogs().is_empty());
+}
+
+#[test]
+fn the_properties_of_a_section_that_is_gone_stay_closed_at_the_start() {
+    use super::dialog::Kept;
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    app.reopen_dialogs(&[Kept::SectionProperties(9_999_999), Kept::DeviceNumbering, Kept::RenumberPages]);
+    assert_eq!(app.section_props, None);
+    assert_eq!(app.kept_dialogs(), [Kept::DeviceNumbering, Kept::RenumberPages]);
+}
+
+#[test]
+fn the_device_numbering_opened_again_starts_from_the_format_of_the_project() {
+    use super::dialog::Kept;
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.device_tags.by_format = true;
+    prj.device_tags.format = "{letter}{page}_{n}".into();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    app.session = crate::session::Session::new(prj, None);
+    app.reopen_dialogs(&[Kept::DeviceNumbering]);
+    assert!(app.numbering_ui.show_devices);
+    assert_eq!(app.numbering_ui.devices.format, "{letter}{page}_{n}", "as the command opens it");
+}
+
+#[test]
+fn no_dialogs_open_over_the_demo_in_place_of_a_stored_copy_that_could_not_be_read() {
+    use super::dialog::Kept;
+    use openecraft_core::settings;
+    let start = |foreign_copy: bool| {
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+        app.closed = false;
+        app.autosave.foreign_copy = foreign_copy;
+        app.autosave.started(&app.session);
+        app.shell.startup = crate::startup::Startup::ReopenLast;
+        app.shell.open_dialogs = vec![Kept::RenumberPages.key()];
+        let user = [(settings::REOPEN_DIALOGS.to_string(), "true".to_string())].into_iter().collect();
+        settings::with_levels(settings::Levels { user, ..Default::default() }, || app.open_first(None, false));
+        app
+    };
+    assert_eq!(start(false).kept_dialogs(), [Kept::RenumberPages]);
+    let mut refused = start(true);
+    assert!(refused.kept_dialogs().is_empty());
+    // They stay stored with the copy, for the version that reads it.
+    let mut storage = Memory::default();
+    eframe::App::save(&mut refused, &mut storage);
+    let shell: ShellState = serde_json::from_str(&storage.get_string(UI_KEY).unwrap()).unwrap();
+    assert_eq!(shell.open_dialogs, [Kept::RenumberPages.key()]);
 }

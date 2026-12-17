@@ -2,7 +2,6 @@
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 lingue, da cambiare mentre lavorate: menu, report generati e messaggi di verifica seguono subito.
 2009, one letter	2009, una lettera
 2009, two letters	2009, due lettere
-3D	3D
 3D models	Modelli 3D
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Un clic in un locale li posiziona sulla parete più vicina alla loro altezza di montaggio o sul soffitto, disegnati con i simboli dei piani di installazione secondo IEC 60617-11.
 A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Un codice ha fino a tre lettere: la classe principale, una sottoclasse e una classe al di sotto di essa, come B, BG e BGB per un interruttore di posizione. Una sigla può usare il livello sufficientemente preciso.
@@ -41,7 +40,6 @@ Building installation	Impianti negli edifici
 Built for scripts and AI agents	Fatto per script e agenti IA
 Cable diagrams	Schemi cavi
 Cable length and voltage drop	Lunghezza dei cavi e caduta di tensione
-Calculate	Calcola
 Calculate the voltage drop	Calcola la caduta di tensione
 Can OpenECraft open EPLAN projects?	OpenECraft può aprire progetti EPLAN?
 Can scripts and AI agents work with OpenECraft?	Script e agenti IA possono lavorare con OpenECraft?
@@ -426,7 +424,6 @@ The examples include building services with water supply and PV storage, transfo
 The exports run in your browser as well. Nothing is uploaded.	Anche le esportazioni vengono eseguite nel vostro browser. Nulla viene caricato su un server.
 The first examples are a lamp circuit, a self-holding relay and a star-delta motor starter; later ones add a PLC, electro-pneumatics, structure identifiers, revisions, control cabinets, rooms and buildings.	I primi esempi sono un circuito di lampade, un relè con autoritenuta e un avviatore stella-triangolo; quelli successivi aggiungono un PLC, l'elettropneumatica, gli identificatori di struttura, le revisioni, i quadri elettrici, i locali e gli edifici.
 The first {} of {} parts	I primi {} di {} articoli
-The first {} of {} rows	Le prime {} di {} righe
 The full editor as a web application. Nothing to install, your projects stay on your computer.	L'editor completo come applicazione web. Niente da installare, i vostri progetti restano sul vostro computer.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Gli elementi diventano dispositivi con sigle nei loro locali, e una pagina unifilare generata mostra ogni circuito con il suo dispositivo di protezione e il suo cavo.
 The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	La lettera N indica gli oggetti di copertura, e gli spazi come i locali hanno una classificazione propria.

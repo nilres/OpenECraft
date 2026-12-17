@@ -23,17 +23,30 @@ pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send
 /// The body of a command that works through a [`Ctx`] and so makes typed ops only.
 pub type CtxFn = dyn Fn(&mut Ctx, &Args) -> Result<Value, String> + Send + Sync;
 pub type CheckFn = dyn Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync;
+/// The issues of a local check on some pages (their indices): the entry of a scoped run ([`Check::pages`]).
+pub type PageCheckFn = dyn Fn(&Project, &Analysis, &[usize]) -> Result<Vec<Issue>, String> + Send + Sync;
 pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync;
 /// A report that declares what it reads ([`Report::reads`]).
 pub type ReadsFn = dyn Fn(&Reader) -> Result<Table, String> + Send + Sync;
 /// What a report reads that is neither the project nor its analysis: a number that is another when it changed.
 pub type StampFn = dyn Fn() -> u64 + Send + Sync;
+/// The reports a plugin offers for a project, which depend on it ([`Registry::report_source`]).
+/// It gets the report steps of all plugins ([`Registry::report_step`]) for the reports it gives to use.
+pub type ReportSourceFn = dyn Fn(&Project, &ReportSteps) -> Vec<Report> + Send + Sync;
+/// A code step of a report definition: the table of the definition in, the table shown out.
+pub type ReportStepFn = dyn Fn(&Project, &Analysis, Table) -> Result<Table, String> + Send + Sync;
+/// A code step that declares what it reads ([`Registry::report_step_reads`]): the table of the definition in, the table shown out.
+pub type StepReadsFn = dyn Fn(&Reader, Table) -> Result<Table, String> + Send + Sync;
+/// The report steps of the enabled plugins by name.
+pub type ReportSteps = std::collections::BTreeMap<String, ReportStep>;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
 /// What a check of [`Check::declared`] reads of the project, compared by value.
 pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
 /// A check that declares what it reads ([`Declared`]).
 pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync;
+/// Reads a file into records to import into the open project ([`Merger`]).
+pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 
@@ -139,7 +152,7 @@ pub struct Command {
     /// `Plugins::run_txn` records the ops as the step instead of finding the change by comparison.
     pub ctx: Option<Arc<CtxFn>>,
     /// The command reads the project (the default). One that only reads shipped data
-    /// ([`Registry::without_project`]) runs in the editor (File › Start), on the command line
+    /// ([`Registry::without_project`]) runs in the editor (without an open project), on the command line
     /// and in the MCP server before a project is open, on an empty project; only a command
     /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
     pub needs_project: bool,
@@ -158,6 +171,61 @@ pub struct Check {
     pub run: Arc<CheckFn>,
     pub scope: Scope,
     pub reads: Reads,
+    /// The issues on some pages, for a local check: a run on some pages calls it once with
+    /// those pages. Without it a scoped run runs the check whole and keeps the issues in
+    /// the scope ([`CheckRun`]).
+    pub pages: Option<Arc<PageCheckFn>>,
+}
+
+/// What a check run covers (roadmap F15.3): the whole project, pages, or objects on
+/// pages (a selection, the objects of a function); the front ends turn a structure node
+/// or a device tag into pages or objects.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum RunScope {
+    #[default]
+    Project,
+    /// Page indices.
+    Pages(Vec<usize>),
+    /// Objects as (page index, item id).
+    Items(Vec<(usize, u64)>),
+}
+
+/// A check run: its scope, "apply to the entire project" (the scope is ignored, the
+/// whole project is checked) and "check only completed findings" (only the findings
+/// accepted as checked are checked again, see `openecraft_api::Plugins::check_run`).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct CheckRun {
+    pub scope: RunScope,
+    pub entire_project: bool,
+    pub completed_only: bool,
+}
+
+impl CheckRun {
+    /// The scope that applies: the whole project with [`CheckRun::entire_project`].
+    pub fn scope(&self) -> &RunScope {
+        if self.entire_project { &RunScope::Project } else { &self.scope }
+    }
+
+    /// The pages a local check is asked about; `None` for all.
+    pub fn pages(&self) -> Option<std::collections::BTreeSet<usize>> {
+        match self.scope() {
+            RunScope::Project => None,
+            RunScope::Pages(p) => Some(p.iter().copied().collect()),
+            RunScope::Items(items) => Some(items.iter().map(|i| i.0).collect()),
+        }
+    }
+
+    /// The issue lies in the scope: every issue for the whole project, otherwise one
+    /// whose target is on a page or is an object of the scope (an issue without a target
+    /// belongs to no scope).
+    pub fn covers(&self, issue: &Issue) -> bool {
+        match (self.scope(), issue.target) {
+            (RunScope::Project, _) => true,
+            (_, None) => false,
+            (RunScope::Pages(p), Some((page, _))) => p.contains(&page),
+            (RunScope::Items(items), Some(t)) => items.contains(&t),
+        }
+    }
 }
 
 /// Whether the findings of a check depend only on the objects it is asked about and their
@@ -226,6 +294,7 @@ impl Check {
             title: title.into(),
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
+            pages: None,
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
     }
@@ -239,6 +308,7 @@ impl Check {
             title: title.into(),
             run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
             scope: Scope::Global,
+            pages: None,
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
     }
@@ -246,6 +316,13 @@ impl Check {
     /// Marks the check as local.
     pub fn local(mut self) -> Check {
         self.scope = Scope::Local;
+        self
+    }
+
+    /// Marks the check as local with `run` as its entry for some pages ([`Check::pages`]).
+    pub fn on_pages(mut self, run: impl Fn(&Project, &Analysis, &[usize]) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> Check {
+        self.scope = Scope::Local;
+        self.pages = Some(Arc::new(run));
         self
     }
 }
@@ -268,6 +345,11 @@ pub struct Report {
     /// A number for what the report reads besides those (the device models of the simulation): the
     /// table is computed again when it changes.
     pub stamp: Option<Arc<StampFn>>,
+    /// What `run` and `reads` compute, for a report whose functions are made anew for each project
+    /// (a report source): the queries tell the report by this number instead of the addresses of its
+    /// functions, so its table is kept across analyses while the number stays. None: by the addresses, which a later
+    /// report may get again: a source whose `reads` hold more than the name of the report sets the number.
+    pub key: Option<u64>,
 }
 
 impl Report {
@@ -337,6 +419,28 @@ impl Importer {
     }
 }
 
+/// Reads a file of another system into records that are imported into the open project
+/// (command line and MCP: `import_into`): it never writes; the records are matched to the
+/// objects of the project by foreign key, then by key, and shown as a proposal before they
+/// are applied (`crate::interchange`).
+#[derive(Clone)]
+pub struct Merger {
+    pub name: String,
+    pub title: Text,
+    /// File extensions without the dot, in lower case.
+    pub extensions: Vec<String>,
+    pub params: Vec<Param>,
+    pub run: Arc<MergeFn>,
+}
+
+impl Merger {
+    /// Whether the merger reads files with this name.
+    pub fn reads(&self, file: &str) -> bool {
+        let extension = file.rsplit_once('.').map_or("", |(_, e)| e).to_lowercase();
+        self.extensions.contains(&extension)
+    }
+}
+
 /// A task for an AI assistant: the text of a request, written from the project and the
 /// parameters (editor: `/name` in the AI assistant, MCP: `prompts/get`, command line:
 /// `get_prompt`). The text is for the model and stays English; the model answers in
@@ -351,6 +455,75 @@ pub struct Prompt {
     pub run: Arc<PromptFn>,
 }
 
+/// A code step of report definitions ([`Registry::report_step`]).
+#[derive(Clone)]
+pub struct ReportStep {
+    pub name: String,
+    pub title: Text,
+    pub run: Arc<ReportStepFn>,
+    /// What the step reads, when it declares it ([`Registry::report_step_reads`]); None: everything.
+    pub reads: Option<StepReads>,
+}
+
+/// The reads of a code step: `run` gets the table of the definition and a [`Reader`] of `areas`.
+#[derive(Clone)]
+pub struct StepReads {
+    pub areas: Vec<Area>,
+    /// A number of this registration of the step, never given twice in the process: the tables of the
+    /// definitions naming it are kept only while it stays, so a plugin loaded again with another function
+    /// never serves a table of the one before.
+    pub id: u64,
+    pub run: Arc<StepReadsFn>,
+}
+
+pub type PaneFn = dyn Fn(&Project) -> Result<Table, String> + Send + Sync;
+
+/// What changed in the project since the last event of the front end (docs/architecture/automation.md): sent after
+/// the commit, a batch or several steps as one event, with the ids of what changed and never its values.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct ProjectEvent {
+    /// The revision of the project the event brings the plugin to.
+    pub revision: u64,
+    /// Hidden ids of the pages added, removed or edited.
+    pub pages: Vec<u64>,
+    /// Hidden ids of the enclosures of the panel layout added, removed or edited.
+    pub enclosures: Vec<u64>,
+    /// Other parts of the project that changed: `pages` (the list or its order), `layout`, or the name of a field.
+    pub areas: Vec<String>,
+    /// The front end no longer knows what changed (a long history): anything may have.
+    pub everything: bool,
+}
+
+pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync;
+
+/// A handler of a plugin called after the project changed: it reads the project and cannot change it.
+#[derive(Clone)]
+pub struct EventHandler {
+    pub name: String,
+    pub run: Arc<EventFn>,
+}
+
+/// A pane of a plugin: a table of the open project that the editor shows in the pane Plugin panes and computes
+/// again after every change; the command line and the MCP server give it with `plugin_pane`.
+#[derive(Clone)]
+pub struct PluginPane {
+    pub name: String,
+    pub title: Text,
+    /// What the pane shows, in the list of panes.
+    pub help: Text,
+    pub run: Arc<PaneFn>,
+}
+
+/// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
+#[derive(Clone, Debug, PartialEq)]
+pub struct RibbonButton {
+    /// The command the button starts, one of the plugin's own.
+    pub command: String,
+    pub title: Text,
+    /// The group the button is in; empty: the group named after the plugin.
+    pub group: Text,
+}
+
 /// What one plugin adds. Names are snake_case and unique among all plugins (commands
 /// also among the built-in commands of the front ends), see `openecraft_api::Plugins::add`.
 #[derive(Clone, Default)]
@@ -358,13 +531,27 @@ pub struct Registry {
     pub commands: Vec<Command>,
     pub checks: Vec<Check>,
     pub reports: Vec<Report>,
+    /// Reports that depend on the project, such as its report definitions: listed beside
+    /// [`Registry::reports`] by `openecraft_api::Plugins::reports_of`.
+    pub report_sources: Vec<Arc<ReportSourceFn>>,
+    /// Code steps a report definition names (`ReportDef::code`), by name.
+    pub report_steps: Vec<ReportStep>,
     pub exporters: Vec<Exporter>,
     pub importers: Vec<Importer>,
+    /// Imports into the open project.
+    pub mergers: Vec<Merger>,
     /// Letter codes of device tags a project can choose (`crate::letter_codes`).
     pub letter_schemes: Vec<LetterScheme>,
     pub prompts: Vec<Prompt>,
     /// How symbols behave in the simulation (`crate::simulation::models`).
     pub device_models: Vec<Model>,
+    /// Buttons in the ribbon that start commands of the plugin.
+    pub ribbon: Vec<RibbonButton>,
+    pub panes: Vec<PluginPane>,
+    /// Symbols of the plugin: user symbols (key `user:…`) that a project gets in its library when one is placed
+    /// (`place_symbol`) or when the editor adds them (Add plugin symbols), so that it draws them without the plugin.
+    pub symbols: Vec<crate::model::symlib::UserSymbol>,
+    pub events: Vec<EventHandler>,
 }
 
 impl Registry {
@@ -409,7 +596,7 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None });
         self
     }
 
@@ -431,8 +618,18 @@ impl Registry {
         self
     }
 
+    /// Makes the check added last local with `run` as its entry for some pages: a run on some
+    /// pages asks it about those pages only, in one call ([`Check::pages`]).
+    pub fn check_pages(&mut self, run: impl Fn(&Project, &Analysis, &[usize]) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.scope = Scope::Local;
+            c.pages = Some(Arc::new(run));
+        }
+        self
+    }
+
     pub fn report(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
-        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run), reads: None, areas: Vec::new(), stamp: None });
+        self.reports.push(Report { name: name.into(), title: title.into(), keywords: Vec::new(), run: Arc::new(run), reads: None, areas: Vec::new(), stamp: None, key: None });
         self
     }
 
@@ -446,6 +643,32 @@ impl Registry {
             r.areas = areas.to_vec();
             r.stamp = stamp;
         }
+        self
+    }
+
+    /// Adds reports that depend on the project: `source` gives them for the project asked
+    /// about. A report it gives under the name of a fixed report is not listed.
+    pub fn report_source(&mut self, source: impl Fn(&Project, &ReportSteps) -> Vec<Report> + Send + Sync + 'static) -> &mut Self {
+        self.report_sources.push(Arc::new(source));
+        self
+    }
+
+    /// Adds a code step a report definition can name (`ReportDef::code`): it turns the
+    /// table of the definition into the table shown.
+    pub fn report_step(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis, Table) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
+        self.report_steps.push(ReportStep { name: name.into(), title: title.into(), run: Arc::new(run), reads: None });
+        self
+    }
+
+    /// Adds a code step that declares what it reads: `run` turns the table of the definition into the
+    /// table shown from the `areas` of its [`Reader`], so a definition naming it is kept while those, its
+    /// own areas and the definition stay as they are. [`Registry::report_step`] reads everything.
+    pub fn report_step_reads(&mut self, name: impl Into<String>, title: impl Into<Text>, areas: &[Area], run: impl Fn(&Reader, Table) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let run: Arc<StepReadsFn> = Arc::new(run);
+        let plain = run.clone();
+        let reads = StepReads { areas: areas.to_vec(), id: NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed), run };
+        self.report_steps.push(ReportStep { name: name.into(), title: title.into(), run: Arc::new(move |prj, an, t| plain(&Reader::plain(prj, an), t)), reads: Some(reads) });
         self
     }
 
@@ -540,17 +763,58 @@ impl Registry {
         self
     }
 
+    /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
+    pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.events.push(EventHandler { name: name.into(), run: Arc::new(run) });
+        self
+    }
+
+    /// A symbol of the plugin; its key starts with `user:`.
+    pub fn symbol(&mut self, symbol: crate::model::symlib::UserSymbol) -> &mut Self {
+        self.symbols.push(symbol);
+        self
+    }
+
+    /// A pane that shows the table `run` makes of the open project.
+    pub fn pane(&mut self, name: impl Into<String>, title: impl Into<Text>, help: impl Into<Text>, run: impl Fn(&Project) -> Result<Table, String> + Send + Sync + 'static) -> &mut Self {
+        self.panes.push(PluginPane { name: name.into(), title: title.into(), help: help.into(), run: Arc::new(run) });
+        self
+    }
+
+    /// A button in the ribbon that starts the plugin's command `command`, in the group `group` (empty: the plugin's).
+    pub fn ribbon_button(&mut self, command: impl Into<String>, title: impl Into<Text>, group: impl Into<Text>) -> &mut Self {
+        self.ribbon.push(RibbonButton { command: command.into(), title: title.into(), group: group.into() });
+        self
+    }
+
+    /// A reader of files whose records are imported into the open project ([`Merger`]).
+    pub fn merger(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        run: impl Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
         let k = self.checks.iter().map(|x| ("check", x.name.as_str()));
         let r = self.reports.iter().map(|x| ("report", x.name.as_str()));
         let e = self.exporters.iter().map(|x| ("exporter", x.name.as_str()));
-        let i = self.importers.iter().map(|x| ("importer", x.name.as_str()));
+        let i = self.importers.iter().map(|x| ("importer", x.name.as_str())).chain(self.mergers.iter().map(|x| ("merger", x.name.as_str())));
         let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str()));
         let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
         let m = self.device_models.iter().map(|x| ("device_model", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m)
+        let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
+        let h = self.events.iter().map(|x| ("event", x.name.as_str()));
+        let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m).chain(v).chain(h).chain(s)
     }
 }
 

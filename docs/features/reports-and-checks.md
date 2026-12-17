@@ -104,6 +104,20 @@ every change; other report blocks with *Follows the project* too. Its pages stay
 they are when they are moved (e.g. the page of a board into the section of its floor);
 new pages come after the page before them.
 
+**Report blocks by structure level**: the function (`=`) and location (`+`) a report
+block gives its pages place it in the structure. `list_report_tree` lists the blocks as
+a tree by these levels (function levels first, `=A1` above `=A1.P2`, then locations, in
+the order of the structure management) with their pages; fixed pages output from
+another project are marked `frozen`, those of a block this project does not have stand at
+the level of their own structure. `update_report_level` generates the pages of the
+blocks at a level and below it again (`--function A1`: `=A1` and `=A1.P2`, not `=A10`;
+`--location` narrows it, neither: the whole project); the other blocks keep their pages
+and fixed pages stay as they are. `delete_report_level` deletes the blocks of a level
+with the pages they generated (`remove_report_block` removes one block and keeps its
+pages); a locked or protected page refuses it. Each is one undo step. The *Report
+blocks* pane shows the same tree, a block with the number of its pages and of its frozen
+ones, and each level has buttons to generate its blocks again and to delete them.
+
 ## Forms
 
 Title blocks are lists of lines, rectangles, texts with placeholders
@@ -147,10 +161,19 @@ references and their strips, also repeated right of the drawing area and below i
 (*Row labels also on the right*, *Column labels also at the bottom*; `set_frame` with
 `margin_y`, `right_strip`, `bottom_strip`). A frame taken from a standard of the project
 (*Standards* below) is listed with its standard and cannot be edited: copy it to change it.
+*Column numbering* (`set_frame` with `column_numbering`) starts the columns again on every
+page (*Start again on every page*), continues them over the pages of the project (*Over the project*) or over
+the pages of the same structure (e.g. *Over the structure: Function*: the pages of `=A1`
+count on together, `=A2` starts at 1 again). Pages without strips, such as the cover, add
+no columns, and cross references name the columns the strips show. Special texts of the
+frame: `{frame}`, `{frame.paper}`, `{frame.size}`, `{frame.columns}`, `{frame.rows}`,
+`{frame.column.first}` and `{frame.column.last}` in title blocks; texts of a frame drawing
+fill all title block placeholders and also take `{frame.column}` and `{frame.row}`, the
+column and row at the text.
 **Stamp**: a large text across every page that follows the revision workflow, e.g.
 DRAFT while a revision is prepared, FOR APPROVAL in review, nothing (or AS BUILT) when
 released (*Forms › Title blocks › Stamp*, `set_stamp`).
-**Company library**: the project's own title blocks, report schemes and plot frames are
+**Company library**: the project's own title blocks, report schemes, report definitions and plot frames are
 published to the parts server and loaded into other projects (*Title blocks › Company
 library*, `parts_company_forms` (`publish`); publishing needs the
 right to edit catalogs); plot frames a standard of the project has are left out of a load
@@ -158,6 +181,7 @@ and named. Report forms choose the columns, their order (command `move_report_co
 built-in reports), the heading and
 the rows per report page, the alignment of each column, columns summed in a total row
 below the last row (with the unit of their values) and shaded every second row.
+**Report definitions** (roadmap 3.20, first step): a report made of formats – the objects of one kind (pages, devices, functions, cables, parts, or the nets, PLC channels, hoses, tubing rows, PCT loops, markers, connections, terminals, plug pins, connection points or cable cores of the analysis) that a filter keeps, sorted by formats, with a column per format; a column marked optional is left out when it is empty in every row. Group formats make one row of all objects that give the same values; a column then shows the value of the first of them or an aggregate (`count`, `sum`, `min`, `max`, `avg`, or `list` of the different values), and a total row can follow. A set of each object (`each`, such as `connection_points`, `device_functions` or `device_parts`, a part per part reference of the device, with a filter if needed) gives a row per element instead (none for an object whose set is empty), where names are read at the element first and then at the object (at a part, `quantity` is that of the reference as entered: the bill of materials also counts the terminals of a strip and the components of an assembly and leaves parts out); the filter of the definition is read at the object. A row leads to its page, function, device (its main function) or cable (its definition line), that of an element to its function; a column marked `tags` holds device tags, one marked `device_links` lists tags that link to their devices on report pages. `define_report` stores a definition in the project (one of the same name is replaced), `list_report_definitions` lists them and `delete_report` deletes one that no report block or page uses; every stored definition is a report of its name in the *Reports* pane, `list_reports`, `report --kind`, report pages and report blocks. A definition can name a code step of a plugin (`code`, listed by `list_report_steps`) that turns its table into the table shown, for what formats cannot express; without that plugin, or when the step fails, the report says so and its report blocks keep their pages; it never shows the table without the step. A definition of a newer version (an unknown object kind or aggregate) is kept as it is and says so too. The *Report designer* pane (*Project data › Reports*) edits the same definitions: the objects, filter, rows per element, groups, sorts, columns and code step, with a preview of the first 50 rows; *Save* stores the definition as `define_report` does, one undo step. The preview is made beside the window once typing pauses, with the code step. The draft of a project window stays until the project is closed; a change of the stored definition by undo or another user is shown, or said when the draft has changes. A definition that report blocks or pages use keeps its name. `run_report_definition` runs one given as JSON without storing it (and without its code step); the table of contents runs from a definition with the same rows as the built-in report. A net (`"root": "net"`) has the properties `name`, `named` (a potential name), `type`, `kind`, `voltage`, `color`, `cross_section` (of its potential; `type` as it is shown, `kind` as it is stored: `L`, `N`, `Pe`, `DcPlus`, `DcMinus`, `Signal` or `Other`), `connection_points` and `pages`, besides the properties of the project (`project.name`), and leads to its potential symbol; with the filter `named` it gives the rows of the potential overview. A PLC channel (`"root": "plc_channel"`, read as `address` or `plc.address`) has the properties `card`, `address`, `type` (DI, DO, AI, AO or IO), `function_text`, `connected`, `location`, `symbolic`, `data_type`, `channel`, `terminal`, `station`, `controller`, `rack`, `slot`, `byte` and `bit` (the station of the card and the controller whose address space it uses; `byte` and `bit` are the numbers of the address), besides the properties of the project, and leads to its symbol; it gives the rows of the PLC assignment list. A hose (`"root": "hose"`) has the properties `number`, `from`, `to`, `medium`, `medium_code`, `size`, `color`, `length` (a length in metres, the set one or else that of the panel layout, empty when neither is known), `page`, `routed` (the length is that of the layout), `cut_length`, `type`, `kind`, `part`, `fitting_from`, `fitting_to`, `pressure` and `bends`, and leads to the symbol at its first end; it gives the rows of the hose list, whose total is the `sum` of `length`. A row of the tubing list (`"root": "tubing"`) has the properties `type`, `kind`, `size`, `medium`, `medium_code`, `part`, `pieces`, `length`, `length_text` (the length as the list shows it: `1.20`, `–` without one), `bends` and `fittings`. At both, `medium_code` (`compressed_air`) and `kind` (`hose`, `tube` or `pipe`) are the medium and the type in every language; `if(length, format(value_of(length), "0.00"), "–")` shows a length as the lists do. A PCT loop (`"root": "pct_loop"`, read as `name` or `loop.name`) has the properties `name`, `description`, `functions`, `variable`, `range`, `devices`, `status`, `status_code` (`planned`, `in_engineering` or `engineered`, in every language), `variable_code` (the function letter, `T`), `defined` (planned, not only found in the P&ID) and `missing` (its devices that are not in the schematic yet), and leads to its first instrument; `functions`, `devices` and `missing` are lists (`"-K1" in devices`); it gives the rows of the PCT loop list. A marker (`"root": "marker"`, read as `text` or `marker.text`) has the properties `material`, `category`, `category_code` (`device`, `terminal`, `wire` or `cable`, in every language), `text`, `count` (a number) and `enclosure`, and `group`, what it belongs to; it gives the rows of the marking report, and the `sum` of `count` grouped by `material` gives the pieces of marker material. A connection (`"root": "connection"`, read as `from` or `connection.from`) has the properties `key` (its two connection points, as `list_connections` gives it; parallel cores or cables between the same points give rows with the same `key`, each with its own values), `number`, `potential`, `from` and `to` (the connection points), `from_device`, `to_device`, `page` and `to_page` (where its source and target ends are drawn), `color`, `cross_section`, `cable`, `core`, `wire_type`, `harness` and `route_traced` (its wires are drawn from end to end; otherwise, in a net of three or more points, the pair can come from the order of the pages alone), besides the properties of the project, and leads to the symbol at its source end; it gives the rows of the connection list. A terminal (`"root": "terminal"`, read as `strip` or `terminal.strip`) gives a row per connection on its external and internal side, or one row without a target when nothing is connected; it has the properties `strip`, `terminal`, `side`, `side_code` (`external` or `internal`, in every language), `target`, `number`, `cable`, `core`, `color`, `cross_section` and `page` (of the target), and leads to its symbol; it gives the rows of the terminal connection diagram. A plug pin (`"root": "plug_pin"`) has `plug` and `pin` in place of `strip` and `terminal` and the `side_code` `socket` or `pin`, and a connection point of a device (`"root": "connection_point"`) has `device`, `point` and `function` (the name of its symbol), `symbol` (its key, in every language) and no `side`; they give the rows of the pin and the device connection diagram. A core (`"root": "cable_core"`, read as `core` or `cable_core.core`) has the properties `cable`, `type`, `length` (of the cable, a length in metres, empty when not set), `length_text` (as the report shows it), `source`, `core`, `target`, `number`, `potential`, `cross_section` and `reserve` (true for a core with nothing connected, whose `potential` is `Reserve` in the language of the report), and leads to the symbol at its source; it gives the rows of the cable connection diagram.
 **Graphical forms**: a report form of the terminal, cable or plug diagram or the PLC
 assignment can switch to its graphical form – the strip drawn with a box per terminal (levels marked), end
 brackets and end plates, jumper bridges and the external and internal targets with
@@ -196,9 +220,54 @@ levels are exchanged as a **check scheme** file (JSON) between projects. Command
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
 
+**In the web editor** the check runs in a worker beside the page, so the page keeps
+answering while it runs; *Cancel* beside *Checking the project* in the status bar stops
+it at once. The results shown are then those of an earlier state: the counts in the
+status bar and the title of the Messages pane carry a "?", the pane does not export
+them, and *Check again* checks the project as it is now. After pages, devices or wires
+were added or deleted, messages that point at a place are hidden until the project is
+checked again. On every platform, while a check runs or after it was cancelled, the
+check settings do not tell whether an accepted message is still reported.
+
+**Scoped check runs**: *Check part of the project* in the *Messages* pane checks the entire
+project again, and while the messages are of an earlier state (the check was cancelled or
+still runs) also this page, the selection or only the accepted messages: the messages of
+that part are those of the project as it is now, the others stay as they were until the next
+check of the whole project. The tool `check` takes the same scope: `pages`, `structure` (the
+pages of a structure node such as `=A1+L1` or `==PRD`), `device` (the symbols of a device or
+the cable definitions of a cable) or `ids` (objects), `entire_project` (the whole project
+whatever the scope), `completed_only` (only the accepted messages: those still found stay,
+those of the scope no longer found are listed as `resolved`) and `scheme` (a check scheme
+file or its JSON for this run only). A local check that has an entry for some pages
+(`readability`) is computed only for the pages of the scope;
+every other check runs whole and
+keeps its messages on the pages or objects of the scope,
+so a message without a page is only part of a run of the whole project.
+
+**Page numbers and interruption points.** The check *Page numbers used more than once*
+(`page_numbers`) warns about a page whose full name, its designation and number, an earlier
+page has: cross references cannot tell the pages apart. Pages of different designations
+may share a number (`&EFS/1`, `&EMA/1`). The check
+*Directions of interruption points* (`interruption_directions`) warns, when interruption
+points run from page to page, about a point set to incoming on the first page of its name
+or to outgoing on the last, and about one whose next (or previous) page of the name has no
+point that comes in (goes out) there; the points of the first page count as going out and
+those of the last as coming in, whatever their arrows. Interruption points without a counterpart and
+symbols that are not defined are reported by the check *Devices and connection points*.
+
 **Standards** (check `standards`): a project can look its plot frames, 3D macros, page
 templates and plot style table up in an ordered list of standards in front of General
 (`set_standards`). The check warns when a plot frame the pages use comes from a standard
 further down the list than the first that has items of its kind, so
 that a frame of a lower standard is not taken by mistake; an item pinned to a standard
 (`pin_library_item`), also to General, is taken on purpose and not reported.
+
+**Readability** (check `readability`, *Readability of the pages*): the schematic, overview
+and graphics pages are drawn as they are printed, one at a time, and the check warns
+where a text of one item overlaps a text of another (two tag blocks), or lies on a wire,
+a line or the graphics of another symbol. The texts are measured with the widths of
+the PDF export, from the baseline to the height of the capitals. The texts and lines of
+one item never count against each other: a symbol draws its connection point
+designations at its pins and its texts inside it by design. The message names the
+item (its tag or its text) and what it runs into: a text, a symbol, a wire by its
+number, or a line by where it is; a click selects the item.

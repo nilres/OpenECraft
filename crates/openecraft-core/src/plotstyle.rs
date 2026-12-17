@@ -268,6 +268,10 @@ impl Draw for PlotDraw<'_> {
         let (ink, _) = self.map(ink, 0.0);
         self.inner.fan(c, pts, ink);
     }
+    fn curve(&mut self, pieces: &[crate::geom::Cubic], closed: bool, width: f32, ink: Ink, fill: bool) {
+        let (ink, width) = self.map(ink, width);
+        self.inner.curve(pieces, closed, width, ink, fill);
+    }
     fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
         let (ink, width) = self.map(ink, width);
         self.inner.circle(c, r, width, ink, fill);
@@ -282,6 +286,12 @@ impl Draw for PlotDraw<'_> {
     }
     fn link(&mut self, min: P, max: P, page: usize) {
         self.inner.link(min, max, page);
+    }
+    fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
+        self.inner.link_at(min, max, page, at);
+    }
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        self.inner.measure(part, text, size)
     }
     fn link_url(&mut self, min: P, max: P, url: &str) {
         self.inner.link_url(min, max, url);

@@ -66,7 +66,8 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 
     // New ids of the target: none was in use there, every one from its counter.
     let ids = ids_of(pg);
-    assert_eq!(ids.len(), ids_of(&original).len());
+    let automatic = original.conn_defs.iter().filter(|c| c.hidden && !c.fixes_number()).count();
+    assert_eq!(ids.len(), ids_of(&original).len() - automatic, "the points of automatic numbers stay behind");
     assert!(ids.iter().all(|id| !used.contains(id) && crate::objectid::counter_of(*id) >= first));
     let all = to.object_ids();
     assert_eq!(all.len(), all.iter().collect::<BTreeSet<_>>().len(), "no id twice in the target");
@@ -84,9 +85,11 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 
 #[test]
 fn definitions_the_target_lacks_come_with_the_page() {
-    let (src, page) = source();
+    let (mut src, page) = source();
+    src.symbols.move_symbol("user:only_source", Some("user:shared")).unwrap();
     let mut to = target();
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(to.symbols.iter().all(|s| s.sort_key.is_empty()), "a place of the source says nothing here");
     // A symbol only the source has.
     assert_eq!(r.symbols, vec!["user:only_source".to_string()]);
     assert_eq!(to.symbol("user:only_source").unwrap().name, "Only in the source");
@@ -295,6 +298,25 @@ fn a_report_scheme_is_found_by_its_kind_and_name() {
     assert_eq!(r.schemes, ["Workshop"]);
     assert!(to.forms.schemes.iter().any(|s| s.name == "Workshop" && s.kind == terminals));
     assert_eq!(to.forms.schemes.len(), 2);
+}
+
+#[test]
+fn a_copied_report_page_brings_its_definition() {
+    use crate::model::forms::ReportDef;
+    let mut src = Project::new_default();
+    let def = |title: &str| ReportDef { name: "parts_by_number".into(), title: title.into(), ..Default::default() };
+    src.forms.report_defs = vec![def("Parts"), ReportDef { name: "unused".into(), ..Default::default() }];
+    let id = src.new_id();
+    src.pages.push(Page::new(id, "2", "Parts", PageKind::Report(ReportId::new("parts_by_number"))));
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &[id], &mut to, 1).unwrap();
+    assert_eq!((r.report_defs.as_slice(), r.definitions()), (["parts_by_number".to_string()].as_slice(), 1));
+    assert_eq!(to.forms.report_defs, [def("Parts")]);
+    // The definition of that name the target has stays.
+    let mut to = Project::new_default();
+    to.forms.report_defs = vec![def("Own")];
+    assert!(copy_pages(&src, &[id], &mut to, 1).unwrap().report_defs.is_empty());
+    assert_eq!(to.forms.report_defs, [def("Own")]);
 }
 
 #[test]
@@ -689,4 +711,162 @@ fn property_definitions_the_target_lacks_come_with_the_values_that_use_them() {
     assert!(r.properties.contains(&"user.note".to_string()));
     let new = *r.objects.iter().next().unwrap();
     assert_eq!(text(&to, new, "user.note").as_deref(), Some("row of the symbol"));
+}
+
+#[test]
+fn duplicated_pages_get_free_names_and_new_tags_that_refer_to_each_other() {
+    let (mut prj, _) = across_pages();
+    let part = prj.parts.first().map(|p| p.number.clone()).unwrap_or_else(|| "P-1".into());
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: part.clone(), ..Default::default() });
+    let names: Vec<String> = prj.pages.iter().map(|p| p.name.clone()).collect();
+    let r = duplicate_pages(&mut prj, &[0, 1], None).unwrap();
+    assert_eq!(prj.pages.len(), 4);
+    assert_eq!(r.pages, vec![prj.pages[2].id, prj.pages[3].id]);
+    // Free page names, the originals unchanged.
+    assert_eq!(prj.pages[..2].iter().map(|p| p.name.clone()).collect::<Vec<_>>(), names);
+    let all: BTreeSet<String> = prj.pages.iter().map(|p| p.name.clone()).collect();
+    assert_eq!(all.len(), 4, "{all:?}");
+    // The coil and its contact on the copies share a new tag, the cable too.
+    let (coil, contact) = (&prj.pages[2].symbols[0].tag, &prj.pages[3].symbols[0].tag);
+    assert_eq!(coil, contact);
+    assert_ne!(coil, "-K1");
+    assert!(coil.starts_with("-K"), "{coil}");
+    assert_eq!(prj.pages[0].symbols[0].tag, "-K1");
+    let cables: BTreeSet<&String> = prj.pages[2..].iter().flat_map(|p| p.wires.iter().map(|w| &w.cable)).collect();
+    assert_eq!(cables.len(), 1);
+    assert!(!cables.contains(&"-W1".to_string()));
+    assert!(prj.cables.iter().any(|c| cables.contains(&c.tag) && c.cores == "BN BK"));
+    // The device of the copies keeps its part.
+    assert_eq!(prj.devices[coil].parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), vec![part]);
+    let ids = prj.object_ids();
+    assert_eq!(ids.len(), ids.iter().collect::<BTreeSet<_>>().len(), "no id twice");
+}
+
+#[test]
+fn pages_of_old_projects_are_duplicated_by_their_place() {
+    let mut prj = Project::new_default();
+    for d in ["second", "third"] {
+        prj.pages.push(Page::new(0, "1", d, PageKind::Schematic));
+    }
+    for pg in &mut prj.pages {
+        pg.id = 0;
+        pg.name = "1".into();
+    }
+    let r = duplicate_pages(&mut prj, &[2], Some(3)).unwrap();
+    assert_eq!(r.pages.len(), 1);
+    assert_eq!(prj.pages[3].description, "third");
+    assert_ne!(prj.pages[3].id, 0);
+    assert!(prj.pages[3].name != "1");
+    assert!(duplicate_pages(&mut prj, &[9], Some(0)).is_err());
+    assert!(duplicate_pages(&mut prj, &[], None).is_err());
+}
+
+#[test]
+fn duplicated_pages_keep_the_links_of_their_reference_drawings() {
+    let mut prj = Project::new_default();
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().ref_drawings_mut().push(RefDrawing { id, path: "plans/floor.dxf".into(), ..Default::default() });
+    let r = duplicate_pages(&mut prj, &[0], None).unwrap();
+    assert!(r.unlinked.is_empty());
+    assert_eq!(prj.pages[1].graphics().ref_drawings()[0].path, "plans/floor.dxf");
+}
+
+/// Fixed wire numbers the project uses already are not duplicated: they would name two
+/// potentials (as with pasted objects); into a project without them they stay.
+#[test]
+fn duplicated_pages_drop_the_fixed_wire_numbers_the_project_uses() {
+    let (mut prj, _) = across_pages();
+    let line = prj.pages[0].wires[0].id;
+    crate::conndef::set_number(&mut prj, &[(0, line)], "W7", true);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, pos: p(65.0, 40.0), number: "W7".into(), ..Default::default() });
+    prj.pages[0].bind_points();
+    let source = prj.clone();
+    duplicate_pages(&mut prj, &[0], None).unwrap();
+    let numbers = |pg: &Page| pg.conn_defs.iter().map(|c| (c.number.clone(), c.hidden)).collect::<Vec<_>>();
+    assert_eq!(numbers(&prj.pages[1]), [(String::new(), false)], "the point placed for the number stays behind");
+    assert_eq!(numbers(&prj.pages[0]), [("W7".into(), true), ("W7".into(), false)]);
+    let mut to = Project::new_default();
+    let r = copy_pages(&source, &[source.pages[0].id], &mut to, 1).unwrap();
+    let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert_eq!(numbers(pg), [("W7".into(), true), ("W7".into(), false)]);
+}
+
+/// A definition point of a duplicated page is bound to the copy of its line.
+#[test]
+fn duplicated_definition_points_are_bound_to_the_copies_of_their_lines() {
+    let (mut prj, _) = across_pages();
+    let mut c = ConnDef { id: prj.new_id(), pos: p(60.0, 40.0), ..Default::default() };
+    c.bind(&prj.pages[0].wires);
+    let line = c.line;
+    assert_ne!(line, 0);
+    prj.pages[0].conn_defs.push(c);
+    duplicate_pages(&mut prj, &[0], None).unwrap();
+    let i = prj.pages[0].wires.iter().position(|w| w.id == line).unwrap();
+    assert_ne!(prj.pages[1].wires[i].id, line);
+    assert_eq!(prj.pages[1].conn_defs[0].line, prj.pages[1].wires[i].id);
+}
+
+#[test]
+fn connection_classes_the_target_lacks_come_with_their_wires() {
+    use crate::potentials::ConnectionClass;
+    let (mut src, page) = source();
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    src.connection_classes.push(ConnectionClass { name: "Safety".into(), color: "RD".into(), ..Default::default() });
+    src.connection_classes.push(ConnectionClass { name: "Shared".into(), color: "WH".into(), ..Default::default() });
+    let (a, b) = (src.pages[i].wires[0].id, src.pages[i].wires[1].id);
+    src.pages[i].wires[0].class = "Safety".into();
+    src.pages[i].wires[1].class = "Shared".into();
+    // The target has its own class of one name: it keeps it.
+    let mut to = target();
+    to.connection_classes.push(ConnectionClass { name: "Shared".into(), color: "BU".into(), ..Default::default() });
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert_eq!(r.connection_classes, ["Safety"]);
+    assert_eq!(to.connection_class("Safety").unwrap().color, "RD");
+    assert_eq!(to.connection_class("Shared").unwrap().color, "BU");
+    assert_eq!(to.connection_classes.len(), 2);
+    // Objects copied onto a page bring theirs too.
+    let mut to = target();
+    let target_page = to.new_id();
+    to.pages.push(Page::new(target_page, "1", "", PageKind::Schematic));
+    let r = copy_objects(&src, page, &[a, b].into(), &mut to, target_page, Some(p(200.0, 200.0))).unwrap();
+    let mut names = r.connection_classes.clone();
+    names.sort();
+    assert_eq!(names, ["Safety", "Shared"]);
+}
+
+#[test]
+fn a_page_type_the_target_lacks_comes_with_its_page() {
+    use crate::model::page_types::PageType;
+    let (mut src, page) = source();
+    src.page_types.push(PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    src.pages.iter_mut().find(|pg| pg.id == page).unwrap().type_key = "draft".into();
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert_eq!(r.page_types, ["draft"]);
+    let copy = to.pages.iter().find(|pg| pg.id == r.pages[0]).unwrap();
+    assert!(!to.analysed(copy), "a draft page stays out of the target's netlist");
+    // The target has the type now: a further copy takes it.
+    let r = copy_pages(&src, &[page], &mut to, 2).unwrap();
+    assert!(r.page_types.is_empty());
+    assert_eq!(to.page_types.len(), 1);
+}
+
+/// Regression: a connection planned between copied symbols is planned between the copies; one to a
+/// symbol that stays behind stays too.
+#[test]
+fn a_planned_connection_is_copied_with_both_its_symbols() {
+    use crate::model::connection::PinKey;
+    let (mut src, pages) = across_pages();
+    let [a, b] = [0, 1].map(|i| src.pages[i].symbols[0].id);
+    let id = src.new_id();
+    src.pages[0].conn_defs.push(ConnDef { id, from: Some(PinKey(a, 0)), to: Some(PinKey(b, 1)), ..Default::default() });
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages, &mut to, 1).unwrap();
+    let [one, two] = [0, 1].map(|i| to.pages.iter().find(|p| p.id == r.pages[i]).unwrap());
+    assert_eq!(one.conn_defs[0].planned(), Some((PinKey(one.symbols[0].id, 0), PinKey(two.symbols[0].id, 1))));
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let alone = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert!(alone.conn_defs.is_empty());
+    assert!(crate::conndef::orphans(&to).is_empty());
 }

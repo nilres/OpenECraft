@@ -473,6 +473,10 @@ pub struct Part {
     /// by pointer).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model_3d: Option<Shared<Mesh3d>>,
+    /// Light distribution of a luminaire, read from the manufacturer's LDT or IES file
+    /// ([`crate::photometry`]); it travels with the part like its 3D model.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub photometry: Option<Shared<crate::photometry::Photometry>>,
     /// Terminals for wiring in the panel layout; empty: generated from the function
     /// templates ([`Part::connection_points_or_default`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -499,6 +503,9 @@ pub struct Part {
     /// parts by this id, not by number).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub portal_id: String,
+    /// The licence or the source of the data, as whoever added the part states it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub licence: String,
 }
 
 /// The symbols of installation plans (IEC 60617-11) of the built-in symbol library:
@@ -589,6 +596,7 @@ impl Default for Part {
             components: Vec::new(),
             model_2d: None,
             model_3d: None,
+            photometry: None,
             connection_points: Vec::new(),
             catalog: String::new(),
             lifecycle: Lifecycle::Active,
@@ -597,6 +605,7 @@ impl Default for Part {
             revision: 0,
             modified: 0,
             portal_id: String::new(),
+            licence: String::new(),
         }
     }
 }

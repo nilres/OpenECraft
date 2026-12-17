@@ -201,6 +201,12 @@ los muestran.
   vez); las envolventes, por unidad. La leyenda del armario enumera, después de los
   dispositivos, cada carril, canaleta y sistema de barras con su número de artículo, su
   sección (anchura × altura) y su longitud de corte.
+- Una página de distribución de montaje puede mostrar una sola cara
+  (`set_page --mounting_face door`, `all` para todas de nuevo): solo la parte de la cara
+  que ocupan sus aparatos, con 40 mm alrededor, en trazos y a la mayor escala que cabe,
+  y bajo cada aparato su placa de rotulación con el texto de la propiedad *Texto de la
+  placa* (`device.legend`, líneas separadas por `|`), para imprimir una
+  puerta con sus pilotos y conmutadores y rótulos legibles.
 - Páginas de vista del modelo (*Nueva página de vista del modelo*): la envolvente, o con
   *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
   sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una
@@ -391,6 +397,23 @@ los equipos de refrigeración los debilitan.
 
 ![Mapa térmico de una placa de montaje junto al cálculo de climatización de la envolvente](../../images/heat-map.png)
 
+## Peso
+
+En las propiedades de la envolvente, *Peso total*: el peso de las piezas propias de la
+envolvente (cuerpo, paredes laterales, pared trasera y zócalo de su sistema; ninguna en
+un montaje abierto) y de lo que está montado en ella, en kg tal como los artículos
+guardan su peso. Un dispositivo cuenta una vez con los artículos que le da la lista de
+materiales, por muchos elementos que lo muestren: una regleta de bornes cada uno de sus bornes,
+tapas finales, soportes finales y puentes; los accesorios y las placas de montaje cuentan su
+artículo; los carriles, canaletas y barras colectoras su longitud de corte (por metros
+para un artículo que se vende por metros, si no en piezas de la longitud del artículo).
+Los artículos sin peso y los elementos sin artículo cuentan como 0 kg y se enumeran bajo
+el valor, igual que una envolvente sin artículo. El peso se vuelve a calcular cuando cambia un artículo de un dispositivo de la
+envolvente. El comando `enclosure_weight` da el mismo valor. La tornillería, los
+separadores de los carriles, los soportes de las barras colectoras y los hilos y cables
+de su interior no se cuentan, y un
+dispositivo colocado en varias envolventes cuenta entero en cada una.
+
 ## Alineaciones
 
 Envolventes acopladas una junto a otra con pasos de cables entre ellas (recortes en las
@@ -466,7 +489,8 @@ reciben una longitud en las propiedades de la sala (comandos `set_room_outline`,
   (*Colocar en la pared* o un doble clic lo coloca). Enumera
   los artículos genéricos del catálogo (`GEN.SOCKET-F-UP`, `GEN.SW-2WAY-UP`, …,
   colectores `GEN.HCM-2` … `GEN.HCM-12`, con el número de circuitos elegido en el menú,
-  `GEN.RTL-BOX`) y los de la base de datos de artículos y de los catálogos suministrados
+  `GEN.RTL-BOX`, las bases de enchufe suizas según SN 441011 `GEN.SOCKET-T13-UP` …
+  `GEN.SOCKET-T25-5P-UP`) y los de la base de datos de artículos y de los catálogos suministrados
   `gira` (System 55), `mdt` (pulsadores KNX, pulsador de cristal, regulador de
   temperatura ambiente) y `cosmo` (colectores Standard y Balance, cajas de regulación);
   un artículo de un catálogo suministrado entra en el proyecto cuando se elige. Un
@@ -1174,7 +1198,7 @@ puede doblar con su radio.
 
 ## Armarios de contadores: el asistente y las reglas de las distribuidoras
 
-*Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de inicio)
+*Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de bienvenida)
 planifica un armario de contadores y su distribución a partir de unas pocas respuestas y
 crea el proyecto. Pregunta paso a paso:
 
@@ -1203,8 +1227,11 @@ puestos de contador y la fijación de los contadores, un interruptor selectivo d
 acometida antes de cada contador, un interruptor principal después donde las reglas lo
 piden, medida indirecta por encima del límite de la medida directa, los circuitos tras
 interruptores diferenciales y los módulos que ocupan. Luego busca los artículos en los
-catálogos de los fabricantes elegidos. El proyecto recibe una portada, el esquema
-unifilar, la alimentación principal con los contadores, una página por interruptor
+catálogos de los fabricantes elegidos. Los interruptores automáticos de los circuitos (aún no
+el interruptor selectivo de acometida) se eligen por la
+corriente de cortocircuito de la alimentación: uno del fabricante que la corte o, si no,
+el mejor del fabricante, que la comprobación indica. El proyecto recibe una portada, el
+esquema unifilar, la alimentación principal con los contadores, una página por interruptor
 diferencial, los armarios con sus paneles de contadores, distribución y multimedia (los
 interruptores selectivos de acometida sobre el embarrado del espacio de conexión antes
 del contador, los interruptores principales sobre el carril del espacio de conexión

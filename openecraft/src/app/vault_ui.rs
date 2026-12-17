@@ -7,7 +7,7 @@ use openecraft_api::params::text;
 use openecraft_client::vault::{item_records, Entry, FileVersion};
 use openecraft_integration::integration::CONNECTORS;
 use openecraft_i18n::{tr, tr_fmt};
-use openecraft_ui::part_editor::{self as pe, ModelKind};
+use openecraft_ui::part_editor::ModelKind;
 use serde_json::Map;
 pub(crate) use openecraft_panes::app::vault_ui::*;
 
@@ -65,11 +65,7 @@ impl App {
             Use::Model => {
                 let number = self.vault_ui.model_part.clone();
                 let kind = if file.name.to_lowercase().ends_with(".svg") { ModelKind::Front2d } else { ModelKind::Mesh3d };
-                let part = self.session.prj.legacy_mut().parts.iter_mut().chain(self.parts_db.parts.iter_mut()).find(|p| p.number == number);
-                let msg = match part {
-                    Some(part) => pe::apply_model(part, kind, &file.name, &bytes).unwrap_or_else(|e| tr_fmt!("Model import failed: {}", e)),
-                    None => tr_fmt!("Model import failed: {}", tr_fmt!("part {} not found", number)),
-                };
+                let msg = import_part_model(&mut self.session, &mut self.parts_db, &number, kind, &file.name, &bytes).unwrap_or_else(|e| tr_fmt!("Model import failed: {}", e));
                 self.notify(ctx, msg);
             }
             Use::Drawing => self.import_drawing(ctx, &loaded(Purpose::Drawing)),
@@ -344,7 +340,7 @@ impl App {
     /// Content of what is put into the vault.
     fn vault_content(&mut self, what: &What) -> Result<Vec<u8>, String> {
         match what {
-            What::Project => Ok(self.session.prj.to_json().into_bytes()),
+            What::Project => self.session.prj.checked_json().map(String::into_bytes),
             What::Export(name) => {
                 let e = self.plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
                 let mut extra = Map::new();
@@ -390,7 +386,11 @@ impl App {
                     Err(e) => self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
                 }
             }
-            Action::CheckIn => self.check_in_project(),
+            Action::CheckIn => {
+                if let Err(e) = self.check_in_project() {
+                    self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            }
             Action::SyncItems => {
                 let numbers = self.session.prj.parts.iter().map(|p| p.number.clone()).collect();
                 self.vault.lookup_items(numbers);
@@ -399,13 +399,15 @@ impl App {
     }
 
     /// Checks the main project in as a new version of the file it was opened from,
-    /// whichever window is in front.
-    pub(super) fn check_in_project(&mut self) {
+    /// whichever window is in front. An error: a drawing of it cannot be read.
+    pub(super) fn check_in_project(&mut self) -> Result<(), String> {
         self.with_main(|app| {
-            let Some(o) = app.vault.origin.clone() else { return };
+            let Some(o) = app.vault.origin.clone() else { return Ok(()) };
+            let data = app.session.prj.checked_json()?.into_bytes();
             app.vault_ui.saving_rev = app.session.history.rev;
             let comment = std::mem::take(&mut app.vault_ui.comment);
-            app.vault.upload(&o.folder, &o.name, app.session.prj.to_json().into_bytes(), &comment, true);
+            app.vault.upload(&o.folder, &o.name, data, &comment, true);
+            Ok(())
         })
     }
 }

@@ -253,3 +253,30 @@ fn the_standards_are_compared_and_taken_over_as_a_whole() {
     assert_eq!(to.standards, b.standards);
     assert!(!diff(&to, &b).iter().any(|d| d.item == Item::Section(Section::Standards)));
 }
+
+#[test]
+fn a_connection_class_taken_away_leaves_no_wire_referring_to_it() {
+    use crate::potentials::ConnectionClass;
+    let base = demo_project();
+    let mut cur = base.clone();
+    cur.connection_classes.push(ConnectionClass { name: "Safety".into(), color: "RD".into(), ..Default::default() });
+    let i = cur.pages.iter().position(|pg| !pg.wires.is_empty()).unwrap();
+    cur.pages[i].wires[0].class = "Safety".into();
+    let d = diff(&cur, &base);
+    assert!(d.iter().any(|x| x.item == Item::ConnectionClass("Safety".into()) && x.kind == ChangeKind::Added));
+    take(&mut cur, &base, &Item::ConnectionClass("Safety".into()));
+    assert!(cur.connection_classes.is_empty());
+    assert!(cur.pages[i].wires[0].class.is_empty());
+}
+
+#[test]
+fn page_types_are_compared_and_taken_over_as_a_whole() {
+    let a = Project::default();
+    let mut b = a.clone();
+    b.page_types.push(crate::model::page_types::PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    assert_eq!(diff(&a, &b).into_iter().map(|d| d.item).collect::<Vec<_>>(), [Item::Section(Section::PageTypes)]);
+    let mut to = a.clone();
+    take(&mut to, &b, &Item::Section(Section::PageTypes));
+    assert_eq!(to.page_types, b.page_types);
+    assert!(diff(&to, &b).is_empty());
+}

@@ -8,10 +8,16 @@ impl App {
     pub(super) fn start_page(&mut self, ui: &mut egui::Ui) {
         egui::ScrollArea::vertical().id_salt("welcome").auto_shrink([false, false]).show(ui, |ui| {
             let width = ui.available_width().min(CONTENT_WIDTH);
-            let margin = ((ui.available_width() - width) / 2.0).max(0.0) + 16.0;
-            egui::Frame::new().inner_margin(egui::Margin { left: margin as i8, right: 16, top: 16, bottom: 24 }).show(ui, |ui| {
-                ui.set_max_width(width - 32.0);
-                self.welcome_content(ui);
+            // Centred; a margin of a frame ends at 127 points.
+            let left = (ui.available_width() - width) / 2.0;
+            ui.horizontal_top(|ui| {
+                ui.add_space(left);
+                egui::Frame::new().inner_margin(egui::Margin { left: 16, right: 16, top: 16, bottom: 24 }).show(ui, |ui| {
+                    ui.vertical(|ui| {
+                        ui.set_max_width(width - 32.0);
+                        self.welcome_content(ui);
+                    });
+                });
             });
         });
     }
@@ -103,12 +109,13 @@ impl App {
             return;
         }
         let mut open = None;
-        for r in self.recent.iter().take(RECENT_SHOWN) {
+        for r in crate::recent::shown(&self.recent).take(RECENT_SHOWN) {
             ui.horizontal(|ui| {
                 icons::show(ui, if r.pinned { Icon::StarFilled } else { Icon::File }, 16.0);
                 if ui.link(io::short_name(&r.path)).on_hover_text(&r.path).clicked() {
                     open = Some(r.path.clone());
                 }
+                ui.weak(r.mode());
                 ui.weak(&r.date);
             });
         }

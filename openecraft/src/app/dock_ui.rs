@@ -197,6 +197,11 @@ impl App {
             Pane::Project(_) => self.page_pane(ui, idx),
             Pane::LayoutView => self.layout_view_pane(ui),
             Pane::WiringWorkbench => self.wiring_workbench_pane(ui),
+            Pane::LightingView => {
+                if let Some(e) = super::lighting_ui::lighting_view_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
             pane => {
                 egui::Frame::new().inner_margin(4).show(ui, |ui| {
                     ui.set_min_size(ui.available_size());
@@ -210,7 +215,7 @@ impl App {
                         Pane::LayoutProperties => self.layout_properties_pane(ui),
                         Pane::WiringChecklist => self.wiring_checklist_pane(ui),
                         Pane::Tool(t) => self.tool_pane(ui, t),
-                        Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench => {}
+                        Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench | Pane::LightingView => {}
                     }
                 });
             }
@@ -273,6 +278,13 @@ impl App {
                 if super::potentials_ui::potentials_pane(&mut self.session, ui) {
                     self.report_kind = ReportKind::PotentialList.into();
                     self.show_reports = true;
+                }
+            }
+            T::ConnectionClasses => {
+                use openecraft_panes::app::connection_classes_ui as classes;
+                if let Some(asked) = classes::connection_classes_pane(&mut self.session, ui) {
+                    let step = asked.step;
+                    self.ask_next_revision("edit_connection_classes", asked.refusal, move |prj| classes::apply_step(prj, &step));
                 }
             }
             T::TerminalStrips => self.strips_pane(ui),
@@ -347,6 +359,20 @@ impl App {
                 }
                 if let Some(pi) = out.jump {
                     self.goto(pi, 0);
+                }
+            }
+            T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
+            T::ImportPreview => {
+                let out = super::import_preview_ui::import_preview_pane(&mut self.session, &mut self.import_preview, ui);
+                let ctx = ui.ctx().clone();
+                if out.open_file {
+                    self.io.open(&ctx, Purpose::ImportInto);
+                }
+                if let Some(n) = out.notice {
+                    self.notify_ok(&ctx, n);
+                }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
                 }
             }
             T::ChangeRequests => {
@@ -441,11 +467,17 @@ impl App {
             T::PropertyDatabase => self.property_db_pane(ui),
             T::SymbolEditor => self.symbol_editor_pane(ui),
             T::Forms => self.forms_pane(ui),
+            T::ReportDesigner => {
+                let view_only = self.view_only();
+                if let Some((page, id)) = super::report_designer_ui::report_designer_pane(&mut self.session, &mut self.report_designer_ui, &self.plugins, self.current, view_only, ui) {
+                    self.goto(page, id);
+                }
+            }
             T::ReportBlocks => {
                 let reports = self.report_list("");
                 let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, ui);
                 let ctx = ui.ctx().clone();
-                let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i)));
+                let notice = out.notice.or_else(|| out.generate.map(|i| self.generate_report_block(i))).or_else(|| out.generate_level.as_ref().map(|l| self.generate_report_level(l)));
                 match notice {
                     Some(Ok(msg)) => self.notify(&ctx, msg),
                     Some(Err(e)) => self.notify_error(&ctx, e),
@@ -464,10 +496,29 @@ impl App {
             T::Vault => self.vault_pane(ui),
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
+            T::PluginPanes => {
+                if let Some((pg, id)) = super::plugins_ui::plugin_panes(ui, &mut self.plugins_ui, &self.plugins, self.current, &self.session.prj, self.session.prj.generation()) {
+                    self.goto(pg, id);
+                }
+            }
             T::Assistant => self.assistant_pane(ui),
             T::Simulation => self.simulation_pane(ui),
             T::Timing => self.simulation_timing_pane(ui),
             T::PlcProgram => self.simulation_plc_pane(ui),
+            T::Lighting => {
+                if let Some(e) = super::lighting_ui::lighting_data_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
+            T::LightingResults => {
+                if super::lighting_ui::lighting_results_pane(&mut self.session, &mut self.lighting, ui) {
+                    self.show_pane(Pane::LightingView);
+                }
+            }
+            T::LightingYear => {
+                let ask = super::lighting_ui::lighting_year_pane(&mut self.session, &self.plugins, &mut self.lighting, ui);
+                self.lighting_year_asked(ui.ctx(), ask);
+            }
         }
     }
 
@@ -489,7 +540,11 @@ impl App {
             Pane::Properties => tr("Properties").into(),
             Pane::Navigator(LeftTab::Check) => {
                 let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
-                if n > 0 {
+                // After a cancelled check the count is of an earlier state.
+                if self.session.issues_outdated() {
+                    let title = if n > 0 { tr_fmt!("Messages ({})", n) } else { tr("Messages").to_string() };
+                    RichText::new(format!("{title} ?")).weak().into()
+                } else if n > 0 {
                     RichText::new(tr_fmt!("Messages ({})", n)).color(crate::style::colors(self.dark).error).into()
                 } else {
                     tr("Messages").into()
@@ -515,16 +570,27 @@ impl App {
         self.page_tabs_bar(ui);
         let page = self.session.page;
         let locked_by = self.page_locked_by();
-        self.editor.read_only = locked_by.is_some() || self.remote.viewer();
+        self.editor.read_only = locked_by.is_some() || self.view_only();
         self.editor.read_only_reason = match locked_by {
             Some(user) => tr_fmt!("Locked by {} on the project server – read only", user),
             None if self.remote.viewer() => tr("You may only view this project.").to_string(),
+            None if self.edited_in_another_tab() => tr("Another tab of the browser edits this project – read only").to_string(),
             None => String::new(),
         };
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.simulation_on_page(page);
-        let out = self.editor.ui(ui, self.session.prj.legacy_mut(), page, idx, &self.session.analysis);
+        // The page is read where it lies; a frame that writes it gives its change as ops, an edit
+        // that stays open until the gesture ends (the commit after it makes it one undo step).
+        // A drag keeps the copy between its frames, so that a frame of it copies nothing.
+        let mut prj = openecraft_core::engine::CopyOnWrite::with_copy(&self.session.prj, self.page_copy.take(&self.session.prj));
+        let out = self.editor.ui(ui, &mut prj, page, idx, &self.session.analysis);
+        let ops = prj.ops();
+        let copy = prj.into_copy().filter(|_| self.editor.busy());
+        match self.session.apply_typed(ops) {
+            Ok(()) => self.page_copy.keep(&self.session.prj, copy),
+            Err(e) => self.notify_failure(&ctx, tr("The change could not be made an undo step and was not made"), e.to_string()),
+        }
         if out.open_properties && matches!(self.editor.tool, Tool::Junction(_)) {
             self.show_symbol_tool_properties();
         } else if out.open_properties && !(out.double_clicked && self.double_click_shows_layout(&ctx)) {
@@ -593,7 +659,8 @@ impl App {
         }
     }
 
-    /// Tabs of the pages opened lately; a click shows the page, the cross closes the tab.
+    /// Tabs of the pages opened lately, in the order of the pages; a click shows the page,
+    /// the cross closes the tab.
     fn page_tabs_bar(&mut self, ui: &mut egui::Ui) {
         let current = self.session.prj.pages.get(self.session.page).map(|p| p.id);
         let mut goto = None;
@@ -603,7 +670,7 @@ impl App {
         let (frozen, own_windows) = (self.page_frozen(), self.own_windows);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
-            for &id in &self.page_tabs {
+            for id in self.ordered_page_tabs() {
                 let Some((i, pg)) = self.session.prj.pages.iter().enumerate().find(|(_, p)| p.id == id) else { continue };
                 let name = structure::page_full_name(pg);
                 let full = if pg.description.is_empty() { name } else { format!("{name}  {}", pg.description) };
@@ -700,6 +767,17 @@ impl App {
                 for c in placed {
                     self.cmd_button(ui, c);
                 }
+            }
+            // The definition of the placed symbol, in the symbol editor.
+            let edit_symbol = self.cmd_enabled(Cmd::EditSymbol);
+            if edit_symbol {
+                self.cmd_button(ui, Cmd::EditSymbol);
+            }
+            if self.selected_tag().is_some() || edit_symbol {
+                ui.separator();
+            }
+            if self.cmd_enabled(Cmd::ExchangeConnectionEnds) {
+                self.cmd_button(ui, Cmd::ExchangeConnectionEnds);
                 ui.separator();
             }
             for c in [Cmd::Cut, Cmd::Copy, Cmd::Delete, Cmd::Rotate, Cmd::Mirror].into_iter().filter(|c| shown(*c)) {
@@ -1000,3 +1078,6 @@ impl Docked<'_> {
         tiles.tiles().filter(|t| matches!(t, egui_tiles::Tile::Pane(_))).count()
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -313,7 +313,7 @@ impl Assistant {
         self.agent.stop();
         self.run = None;
         for e in self.program_waiting.drain(..) {
-            refuse(e.incoming, "The user stopped the request.");
+            refuse(e.incoming, openecraft_api::ErrorKind::Cancelled, "The user stopped the request.");
         }
     }
 
@@ -325,7 +325,7 @@ impl Assistant {
             return;
         }
         if self.program_endpoint.is_none() {
-            self.program_token = openecraft_assistant::endpoint::new_token();
+            self.program_token = openecraft_ui::io::random_token();
             let c = ctx.clone();
             match Endpoint::start(0, self.program_token.clone(), Arc::new(move || c.request_repaint())) {
                 Ok(e) => self.program_endpoint = Some(e),
@@ -420,7 +420,7 @@ impl Assistant {
                 Event::Token(token) => {
                     if self.token.is_empty() && openecraft_ui::io::has_file_system() {
                         self.token = token.unwrap_or_else(|| {
-                            let token = openecraft_assistant::endpoint::new_token();
+                            let token = openecraft_ui::io::random_token();
                             let _ = assistant_keys::save_endpoint_token(&token);
                             token
                         });
@@ -432,7 +432,7 @@ impl Assistant {
 
     /// A new token for the endpoint: agents set up with the old one lose access.
     pub fn new_token(&mut self) {
-        self.token = openecraft_assistant::endpoint::new_token();
+        self.token = openecraft_ui::io::random_token();
         let _ = assistant_keys::save_endpoint_token(&self.token);
         self.endpoint = None;
     }
@@ -524,10 +524,11 @@ impl Assistant {
     }
 }
 
-/// Answers a call of an agent with an error result the agent reads.
-pub fn refuse(incoming: Incoming, text: &str) {
+/// Answers a call of an agent with an error result the agent reads, of the kind `kind` (`refused` where it may
+/// not change the project or the user did not allow it, `cancelled` where the user stopped the request).
+pub fn refuse(incoming: Incoming, kind: openecraft_api::ErrorKind, text: &str) {
     let id = incoming.message.get("id").cloned().unwrap_or(serde_json::Value::Null);
-    let refused = serde_json::json!({ "jsonrpc": "2.0", "id": id, "result": { "content": [{ "type": "text", "text": text }], "isError": true } });
+    let refused = serde_json::json!({ "jsonrpc": "2.0", "id": id, "result": openecraft_assistant::mcp::error_result(kind, text) });
     incoming.answer(Some(refused));
 }
 
