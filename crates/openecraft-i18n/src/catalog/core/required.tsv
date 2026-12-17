@@ -415,6 +415,9 @@ Coils and contacts	Spulen und Kontakte	Bobines et contacts	Bobinas y contactos
 Coils, valves, lamps, heaters and motors	Spulen, Ventile, Leuchten, Heizungen und Motoren	Bobines, vannes, voyants, chauffages et moteurs	Bobinas, válvulas, lámparas, calefactores y motores
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
+Colour of highlighted objects	Farbe hervorgehobener Objekte	Couleur des objets mis en évidence	Color de los objetos resaltados
+Colour of new objects being placed	Farbe neuer Objekte beim Platzieren	Couleur des nouveaux objets en cours de placement	Color de los objetos nuevos al colocarlos
+Colour of selected objects	Farbe ausgewählter Objekte	Couleur des objets sélectionnés	Color de los objetos seleccionados
 Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta la columna Segment
 Column of the main function	Spalte der Hauptfunktion	Colonne de la fonction principale	Columna de la función principal
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
@@ -651,6 +654,7 @@ Disconnector 4-pole	Trennschalter 4-polig	Sectionneur 4 pôles	Seccionador 4 pol
 Disconnector 4-pole, lockable	Trennschalter 4-polig, abschließbar	Sectionneur 4 pôles, cadenassable	Seccionador 4 polos, bloqueable
 Dishwasher	Geschirrspüler	Lave-vaisselle	Lavavajillas
 Displacement	Verdrängungsvolumen	Cylindrée	Cilindrada
+Distance at which the pointer snaps to a key point	Abstand, ab dem der Zeiger auf einen Fangpunkt springt	Distance à laquelle le pointeur s'accroche à un point clé	Distancia a la que el puntero se ajusta a un punto clave
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
@@ -1010,6 +1014,7 @@ Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
 Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
 Height of the room	Raumhöhe	Hauteur de la salle	Altura de la sala
 Hertz	Hertz	Hertz	Hercio
+Hide the axis triad of the 3D view	Achsenkreuz der 3D-Ansicht ausblenden	Masquer le trièdre des axes de la vue 3D	Ocultar el triedro de ejes de la vista 3D
 High-risk task area	Arbeitsplatz mit besonderer Gefährdung	Zone de travail à haut risque	Área de tarea de alto riesgo
 Higher-level product (-)	Übergeordnetes Produkt (-)	Produit de niveau supérieur (-)	Producto de nivel superior (-)
 Higher-level product of the page	Übergeordnetes Produkt der Seite	Produit de niveau supérieur de la page	Producto de nivel superior de la página
@@ -2294,6 +2299,7 @@ Single-pole switching devices in the line conductors	Einpolige Schaltgeräte in 
 Siren	Sirene	Sirène	Sirena
 Site address	Adresse des Aufstellorts	Adresse du site	Dirección del emplazamiento
 Size (mm)	Größe (mm)	Taille (mm)	Tamaño (mm)
+Size of the grips of a selected item	Größe der Griffe eines ausgewählten Elements	Taille des poignées d'un élément sélectionné	Tamaño de los tiradores de un elemento seleccionado
 Skipped	Übersprungen	Ignoré	Omitido
 Slats	Lamellen	Lames	Lamas
 Slats are above 0 and at most 500 mm wide and apart	Lamellen sind über 0 und höchstens 500 mm breit und voneinander entfernt	Les lames ont une largeur et un écartement supérieurs à 0 et d'au plus 500 mm	Las lamas tienen una anchura y una separación superiores a 0 y de 500 mm como máximo
@@ -2753,6 +2759,7 @@ Through-beam transmitter	Einweg-Lichtschranke Sender	Émetteur de barrière phot
 Thyristor	Thyristor	Thyristor	Tiristor
 Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Tilted on a flat roof	Aufgeständert auf einem Flachdach	Incliné sur un toit plat	Inclinado en una cubierta plana
+Time a key point stays marked after the pointer left it	Dauer, die ein Fangpunkt markiert bleibt, nachdem der Zeiger ihn verlassen hat	Durée pendant laquelle un point clé reste marqué après le départ du pointeur	Tiempo que un punto clave sigue marcado después de que el puntero lo deja
 Time function	Zeitfunktion	Fonction de temporisation	Función de tiempo
 Time range	Zeitbereich	Plage de temps	Rango de tiempo
 Time relay coil KT (GB)	Spule Zeitrelais KT (GB)	Bobine de relais temporisé KT (GB)	Bobina de relé temporizado KT (GB)
@@ -3328,6 +3335,7 @@ yellow	gelb	jaune	amarillo
 {} structure identifiers of pages and structure boxes saved as row ids	{} Strukturkennzeichen von Seiten und Strukturboxen werden als Zeilen-IDs gespeichert	{} identifiants de structure des pages et des cadres de structure enregistrés comme identifiants de ligne	{} identificadores de estructura de páginas y cuadros de estructura guardados como identificadores de fila
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} Strukturkennzeichen von Berichtsblöcken und der Vorplanung werden als Zeilen-IDs gespeichert	{} identifiants de structure des blocs de rapport et de la pré-planification enregistrés comme identifiants de ligne	{} identificadores de estructura de bloques de informe y de la planificación previa guardados como identificadores de fila
 {} symbols, {} wires, {} texts / graphics	{} Symbole, {} Leitungen, {} Texte / Grafiken	{} symboles, {} fils, {} textes / graphiques	{} símbolos, {} hilos, {} textos / gráficos
+{} takes a colour written #rrggbb, not {}	{} nimmt eine Farbe in der Form #rrggbb, nicht {}	{} prend une couleur écrite #rrggbb, pas {}	{} admite un color escrito #rrggbb, no {}
 {} takes a whole number from {} to {}	{} nimmt eine ganze Zahl von {} bis {}	{} prend un nombre entier de {} à {}	{} admite un número entero de {} a {}
 {} takes no named values	{} nimmt keine benannten Werte	{} ne prend pas de valeurs nommées	{} no admite valores con nombre
 {} takes {} values	{} nimmt {} Werte an	{} prend {} valeurs	{} admite {} valores

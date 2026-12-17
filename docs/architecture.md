@@ -113,7 +113,8 @@ module they test.
 holds the built-in check registry (`checks::builtin`, the implementations only it uses and
 `run_builtin`), the built-in report registry (`reports::builtin` with the report tables),
 the analysis built with them (`builtin_analysis`, `checked_analysis`) and the exports that
-need an analysis (`page_svg`, `pages_dxf`, `archive`, `verify`). Core code takes the
+need an analysis (`page_svg`, `pages_dxf`, `archive`, `verify`, and `incoming::verify_incoming`, the
+verification of an incoming project against a reference with `compare::changes`). Core code takes the
 analysis and the reports from its callers and never names the built-in registries (a
 convention test enforces it); the tests of core that need them live in the unit tests
 of the moved modules or in `crates/openecraft-analysis/tests/it`, which may use core's
