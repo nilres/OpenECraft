@@ -76,6 +76,7 @@ Accuracy class	Noggrannhetsklass
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the subproject first	Aktivera alternativet {} i delprojektet först
 Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
+Active representation types	Aktiva representationstyper
 Actuated by	Manövreras av
 Actuation	Manövrering
 Actuator type	Manöverdonstyp
@@ -336,7 +337,6 @@ Conductors selected for current-carrying capacity and voltage drop	Ledare valda 
 Conduit	Installationsrör
 Connected	Ansluten
 Connection definition point on page {} is not on a wire	Förbindelsedefinitionspunkten på sida {} ligger inte på en ledning
-Connection definitions	Förbindelsedefinitioner
 Connection list	Förbindelselista
 Connection point descriptions	Beskrivningar av anslutningspunkter
 Connection point {} is in more than one pair the current passes through	Anslutningspunkten {} ingår i mer än ett par som strömmen passerar
@@ -347,6 +347,7 @@ Connection symbols	Förbindelsesymboler
 Connection type	Anslutningstyp
 Connection {}	Förbindelse {}
 Connection {} has contradicting connection definition points	Förbindelse {} har motstridiga förbindelsedefinitionspunkter
+Connection {} is drawn: its planned definition point on page {} is not read	Förbindelse {} är ritad: dess planerade definitionspunkt på sida {} läses inte
 Connections of the conductors	Ledarnas anslutningar
 Connector pin-outs and flat cables	Kontakters stiftbeläggning och flatkablar
 Connector pin-outs: mating faces and pin tables (SVG)	Kontakters stiftbeläggning: anslutningssidor och stifttabeller (SVG)
@@ -467,6 +468,7 @@ Daylight: the room has no window to the sky, asked for {}	Dagsljus: rummet har i
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Definition points on no line	Definitionspunkter utan ledning
+Definition points that contradict each other	Definitionspunkter som motsäger varandra
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -1470,6 +1472,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Sidan {}
 Page {} is released: it cannot be changed	Sida {} är frisläppt: den kan inte ändras
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
+Page {} takes no placements of functions: its symbols are graphics	Sidan {} tar inte emot placeringar av funktioner: dess symboler är grafik
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sida {}: en strukturbeteckning för sidan, en strukturruta eller ett område anger rad {}, som saknas i filen: ange den igen
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
@@ -1758,6 +1761,7 @@ Report form	Rapportformulär
 Report kind	Rapporttyp
 Report pages	Rapportsidor
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} är inte tillgänglig: insticksprogrammet som tillhandahåller den är inte inläst
+Representation types	Representationstyper
 Residual current circuit breaker 1-pole + N (RCBO)	Personskyddsautomat 1-polig + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Personskyddsautomat 2-polig (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Personskyddsautomat 3-polig + N (RCBO)
@@ -2085,6 +2089,7 @@ Switches / Sensors	Brytare / givare
 Switches, pushbuttons	Brytare, tryckknappar
 Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
+Symbol {} belongs to no device: it is no placement of a function	Symbol {} hör inte till någon apparat: den är ingen placering av en funktion
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enskilda linjer och texter i stället för block med apparatbeteckningar och anslutningspunkter som attribut
 Syntax error in the formula at {}	Syntaxfel i formeln vid {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
@@ -2247,6 +2252,7 @@ The reference drawing has no scale	Referensritningen har ingen skala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reläkretsen från nivå 2 inbyggd i ett skåp med två monteringsnivåer: dvärgbrytare och plintrad på monteringsplåten, reläet på en plåt på distanser framför den med egen monteringsskena och kabelkanal, tryckknappar och lampor i dörren; ledarna mellan de två nivåerna dras i 3D runt plåten och ger sina längder, plåten har sin egen borrbild och dess distanser borras i monteringsplåten.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Rapportdefinitionen använder {}, som den här versionen av OpenECraft inte känner till: den kan kräva en nyare version
 The report step {} gave a row with {} values for {} columns	Rapportsteget {} gav en rad med {} värden för {} kolumner
+The representation type {} is not active in this project	Representationstypen {} är inte aktiv i det här projektet
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Den krävda belysningsstyrkan kan inte vara negativ, jämnheten ligger mellan 0 och 1
 The result of a format needs at least one part	Resultatet av ett format behöver minst en del
 The revision is already released	Revisionen är redan frisläppt
@@ -2393,6 +2399,8 @@ Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown macro	Okänt makro
 Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown object: {}	Okänt objekt: {}
+Unknown report step: {}	Okänt rapportsteg: {}
+Unknown representation type: {}	Okänd representationstyp: {}
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}
 Unknown symbol '{}'	Okänd symbol '{}'
@@ -2858,6 +2866,8 @@ yellow	gul
 {}: string {} of PV array {}: {} is no device with PV input data	{}: sträng {} i solcellsfält {}: {} är ingen enhet med PV-ingångsdata
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: dess fria kant skulle slå i skåpets sida
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: {} på dess baksida skulle slå i skåpets sida
+{}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} ritar ingen huvudfunktion; byt symbolen först
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} anslutningspunkter, den ritade symbolen har {}
 {}: symbol {} is no function of this device	{}: symbolen {} är ingen funktion hos denna apparat
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning
@@ -2872,12 +2882,17 @@ yellow	gul
 {}: the busbar {} of earth electrode {} does not exist	{}: skenan {} för jordtag {} finns inte
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: urtaget för {} sträcker sig över fogen mellan dörrbladen och görs för hand
+{}: the device has its main function at symbol {}; place that function instead	{}: apparatens huvudfunktion finns vid symbol {}; placera den funktionen i stället
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: apparaten har ingen huvudfunktion att placera i skåplayouten; använd place_panel_device
 {}: the device {} of PV array {} does not exist	{}: enheten {} för solcellsfält {} finns inte
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: apparaterna på samlingsskensystemet {} tar {} A med sammanlagringsfaktorn {}, över dess märkström {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordningsskenan {} för solcellsfält {} finns inte
 {}: the freestanding PV array {} stands on {}	{}: det markmonterade solcellsfältet {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de markmonterade solcellsfälten {} och {} överlappar varandra
-{}: the function has a single-line placement already	{}: funktionen har redan en enlinjeplacering
+{}: the function is already placed as {} in enclosure {}	{}: funktionen är redan placerad som {} i kapsling {}
+{}: the function is already placed as {} on page {}	{}: funktionen är redan placerad som {} på sidan {}
+{}: the function is in no representation that can hold the main function	{}: funktionen finns inte i någon representation som kan innehålla huvudfunktionen
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: själva funktionen kan inte ritas på översiktssidan {}; placera den där med place_function
 {}: the function texts of the two symbols differ	{}: de två symbolernas funktionstexter skiljer sig åt
 {}: the further designation {} is not a reference designation	{}: den ytterligare beteckningen {} är ingen referensbeteckning
 {}: the further designation {} is the tag of another device	{}: den ytterligare beteckningen {} är en annan apparats beteckning
@@ -2887,12 +2902,14 @@ yellow	gul
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: the module {} of PV array {} has no electrical data	{}: modulen {} i solcellsfält {} har inga elektriska data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: paren som strömmen passerar passar inte anslutningspunkterna i dess funktionsdefinition, beräkningarna stannar där
+{}: the representation type {} is not active in this project	{}: representationstypen {} är inte aktiv i det här projektet
 {}: the station has no port {}	{}: stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strängarna i solcellsfält {} kopplar {} moduler, fältet har {}
 {}: the symbol is the function of further placements	{}: symbolen är funktionen för ytterligare placeringar
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) är större än arbetsområdet för {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} är {} mm tjock, {} klarar högst {} mm
 {}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: detta är den enda placeringen av huvudfunktionen; flytta rollen med set_main_function eller ta bort apparaten med delete_device
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %
 {}: wire colour {} differs from the potential definition ({})	{}: ledarfärg {} avviker från potentialdefinitionen ({})
 {}: wire without core designation	{}: ledning utan ledarbeteckning

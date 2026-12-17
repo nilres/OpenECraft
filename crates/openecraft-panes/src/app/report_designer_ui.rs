@@ -21,9 +21,6 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::Arc;
 
-/// The job of a preview: the table it makes, the rows of the analysis it read.
-type PreviewJob = Job<Result<Preview, String>, Arc<DerivedRows>>;
-
 /// The rows the preview shows at most, the total row apart.
 pub const PREVIEW_ROWS: usize = 50;
 
@@ -67,7 +64,8 @@ pub struct Edit {
     pub error: Option<String>,
     /// The last preview and what it was made of.
     table: Option<(MadeOf, Result<Preview, String>)>,
-    job: Option<(MadeOf, PreviewJob)>,
+    #[allow(clippy::type_complexity)]
+    job: Option<(MadeOf, Job<Result<Preview, String>, Arc<DerivedRows>>)>,
     /// The rows of the analysis the last previews read, for a draft with the same root: the analysis is made once for a
     /// state of the project, not for every change of a format.
     derived: Option<(RowsOf, Arc<DerivedRows>)>,

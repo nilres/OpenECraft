@@ -4041,3 +4041,44 @@ fn the_drawings_an_export_loaded_go_again() {
     assert!(s.prj.pages[1].graphics_if_loaded().is_some(), "not again within a minute");
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// A project folder of the file format 8 whose project comes to need the newest one is not
+/// written before the user agrees; it stays unsaved, and an undo writes it again.
+#[test]
+fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
+    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    let dir = std::env::temp_dir().join(format!("openecraft-session-raise-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let manifest = dir.join("plant").join("plant.oecproj");
+    ProjectFolderStore::create(&manifest, &Project::default()).unwrap();
+    let on_disk = || layout::format_on_disk(&openecraft_core::fsys::Native, &manifest);
+    assert_eq!(on_disk(), Some(FORMAT));
+    let mut s = open_folder(&manifest);
+    // A main function keeps the other one auxiliary.
+    let raise = |s: &mut Session| {
+        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+        s.commit(true);
+    };
+    raise(&mut s);
+    assert!(s.dirty() && s.take_raise());
+    assert_eq!((on_disk(), s.raised_from(), s.fold_due_in()), (Some(FORMAT), Some(FORMAT), None));
+    // After Cancel another edit does not ask again, Save does.
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    assert!(s.dirty() && !s.take_raise());
+    s.fold_now();
+    assert!(s.dirty() && s.take_raise());
+    // Without what needs the format the folder is written as before.
+    s.undo();
+    s.undo();
+    s.commit(true);
+    assert!(!s.dirty() && !s.take_raise());
+    assert_eq!(on_disk(), Some(FORMAT));
+    raise(&mut s);
+    assert!(s.dirty() && s.take_raise());
+    s.agree_raise();
+    s.fold_now();
+    assert!(!s.dirty());
+    assert_eq!((on_disk(), s.raised_from()), (Some(NEWEST_FORMAT), None));
+    let _ = std::fs::remove_dir_all(&dir);
+}
