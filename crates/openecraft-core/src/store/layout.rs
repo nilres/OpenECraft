@@ -931,7 +931,6 @@ impl ProjectFolder {
                 restamped.map(|()| true)
             });
         }
-        let sha256 = cached.files.sha256.iter().filter(|(rel, _)| now.contains_key(*rel)).map(|(rel, h)| (rel.clone(), h.clone())).collect();
         let mut seen = Seen { stamps: now, sha256, ..Seen::default() };
         for name in named {
             seen.name(format!("{DOCUMENTS}/{name}"));
