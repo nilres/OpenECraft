@@ -346,6 +346,7 @@ impl Session {
                 self.sync(all);
             }
             self.replayed = pending.segments().to_vec();
+            self.confirmed.extend(pending.seqs());
         }
         // Its own, steps of the history already: only what the old host's lines put over them
         // goes back, as one change (replayed over the states before them, they would become
@@ -446,16 +447,15 @@ impl Session {
     /// Every way a session gives up its host (close, another project, another folder) goes
     /// through here: it answers the guests of this program first ([`Session::answer_last_requests`])
     /// and folds what they sent into the folder they edit, then drops the host and the requests
-    /// it holds (a guest of another program asks its next host again). Whether it folded: only
-    /// steps, as [`Session::fold_committed`] (the project of the start stays out).
-    pub(super) fn leave_host(&mut self) -> bool {
-        let folded = self.host.is_some() && {
+    /// it holds (a guest of another program asks its next host again). It folds only steps, as
+    /// [`Session::fold_committed`] (the project of the start stays out).
+    pub(super) fn leave_host(&mut self) {
+        if self.host.is_some() {
             self.answer_last_requests();
-            self.fold_committed()
-        };
+            self.fold_committed();
+        }
         self.requests.clear();
         self.host = None;
-        folded
     }
 
     /// Before a host closes: answers what guests of this program sent it that it has not
@@ -473,9 +473,9 @@ impl Session {
     }
 
     fn fold_for_client(&mut self) -> local::Answer {
-        self.fold_now();
+        self.fold_rest();
         // A fold that waits for the user's answer about the file format wrote nothing.
-        if self.raise.held || self.unfolded() {
+        if self.raise.held || self.discarded || self.unfolded() {
             let why = self.save_error.clone().unwrap_or_else(|| tr("The changes could not be written to the files of the project").to_string());
             return local::Answer::Refused(why);
         }
@@ -490,6 +490,7 @@ impl Session {
     /// it is confirmed (others act on it). An op whose value changed here meanwhile refuses it whole.
     fn apply_for_client(&mut self, txn: openecraft_core::engine::Txn) -> local::Answer {
         let command = if txn.command.is_empty() { "client" } else { txn.command.as_str() };
+        let before = self.journal.as_ref().map_or(0, |j| j.seq());
         if let Err(e) = self.edit_ops(txn.origin, command, txn.ops) {
             return local::Answer::Refused(e.to_string());
         }
@@ -498,6 +499,7 @@ impl Session {
             _ = j.flush();
             j.seq()
         });
+        self.confirmed.extend(before + 1..=seq);
         local::Answer::Applied { seq }
     }
 
@@ -517,7 +519,7 @@ impl Session {
         if let Some(journal) = &mut self.journal {
             _ = journal.flush();
         }
-        self.fold_now();
+        self.fold_rest();
     }
 }
 
