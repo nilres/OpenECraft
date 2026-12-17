@@ -42,6 +42,7 @@ At rest	В покое
 Automatic	Автоматически
 Automation	Автоматизация
 Aux	Вспом.
+Average	Среднее
 Average illuminance	Средняя освещённость
 Barrier	Ограждение
 Below	Снизу
@@ -120,6 +121,7 @@ Connecting…	Подключение…
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
 Connection point	Точка подключения
+Connection point {}	Точка подключения {}
 Connection points	Точки подключения
 Connections	Соединения
 Connector	Разъём
@@ -184,6 +186,7 @@ Diode	Диод
 Direction	Направление
 Discard	Отменить
 Discard changes	Отменить изменения
+Discard the unsaved changes of {}?	Отменить несохранённые изменения {}?
 Disconnector, main switch	Разъединитель, главный выключатель
 Display	Отображение
 Document	Документ
@@ -376,6 +379,7 @@ Maintenance factor	Коэффициент эксплуатации
 Manufacturer	Производитель
 Manufacturers	Производители
 Manufacturing	Изготовление
+Markers	Маркеры
 Marking	Маркировка
 Match case	С учётом регистра
 Material	Материал
@@ -522,6 +526,7 @@ PLC	ПЛК
 PLC address {} used on several cards: {}	Адрес ПЛК {} используется на нескольких платах: {}
 PLC address {} used {} times on card {}	Адрес ПЛК {} используется {} раз на плате {}
 PLC card	Плата ПЛК
+PLC channels	Каналы ПЛК
 PV array	Фотоэлектрическое поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Количество в упаковке
@@ -807,6 +812,7 @@ Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён
 The change could not be made an undo step and was not made	Изменение не удалось сделать шагом отмены, и оно не выполнено
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
+The first {} of {} rows	Первые {} из {} строк
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
 The glare rating UGR {} is above its limit of {}	Оценка блескости UGR {} выше предела {}
@@ -953,6 +959,7 @@ yes	да
 {} is missing at this revision	{} отсутствует в этой ревизии
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
 {} is not defined	{} не определён
+{} is used by: {}	{} используется: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, равномерность {}
 {} mm	{} мм

@@ -42,6 +42,7 @@ At rest	У спокої
 Automatic	Автоматично
 Automation	Автоматизація
 Aux	Доп.
+Average	Середнє
 Average illuminance	Середня освітленість
 Barrier	Огородження
 Below	Знизу
@@ -120,6 +121,7 @@ Connecting…	Підключення…
 Connection class	Клас з’єднання
 Connection class {} already exists	Клас з’єднання {} уже існує
 Connection point	Точка підключення
+Connection point {}	Точка підключення {}
 Connection points	Точки підключення
 Connections	З’єднання
 Connector	Роз’єм
@@ -184,6 +186,7 @@ Diode	Діод
 Direction	Напрямок
 Discard	Скасувати
 Discard changes	Скасувати зміни
+Discard the unsaved changes of {}?	Відхилити незбережені зміни {}?
 Disconnector, main switch	Роз’єднувач, головний вимикач
 Display	Відображення
 Document	Документ
@@ -376,6 +379,7 @@ Maintenance factor	Коефіцієнт обслуговування
 Manufacturer	Виробник
 Manufacturers	Виробники
 Manufacturing	Виготовлення
+Markers	Маркери
 Marking	Маркування
 Match case	Враховувати регістр
 Material	Матеріал
@@ -522,6 +526,7 @@ PLC	ПЛК
 PLC address {} used on several cards: {}	Адресу ПЛК {} використано на кількох платах: {}
 PLC address {} used {} times on card {}	Адресу ПЛК {} використано {} разів на платі {}
 PLC card	Плата ПЛК
+PLC channels	Канали ПЛК
 PV array	Фотоелектричне поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
@@ -807,6 +812,7 @@ Texts	Тексти
 The PLC plugin is switched off	Плагін ПЛК вимкнено
 The change could not be made an undo step and was not made	Зміну не вдалося зробити кроком скасування, і її не виконано
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
+The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення
 The glare rating UGR {} is above its limit of {}	Оцінка засліплення UGR {} перевищує свою межу {}
@@ -953,6 +959,7 @@ yes	так
 {} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
 {} is not defined	{} не визначено
+{} is used by: {}	{} використовується для: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, рівномірність {}
 {} mm	{} мм

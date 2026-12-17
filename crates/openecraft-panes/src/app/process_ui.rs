@@ -10,7 +10,7 @@ use openecraft_api::Plugins;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
 use openecraft_core::engine::{FieldValue, Object, Op, Origin, TypedOp};
 use openecraft_core::fluid::{self, Medium};
-use openecraft_core::model::{Project, ReportId, ReportKind, Wire};
+use openecraft_core::model::{ConnDef, Project, ReportId, ReportKind, Wire};
 use openecraft_core::netlist::Net;
 use openecraft_core::process::{self, PctLoop, Status};
 use openecraft_core::symbols::Category;
@@ -95,6 +95,20 @@ pub fn wire_ops(prj: &Project, net: &Net, f: impl Fn(&mut Wire)) -> Vec<Op> {
         f(&mut after);
         if after != *w {
             ops.push(Op::Typed(TypedOp::Update { object: w.id, page: pg.id, before: Object::Wire(Box::new(w.clone())), after: Object::Wire(Box::new(after)) }));
+        }
+    }
+    ops
+}
+
+/// The ops that give the definition points of `net` that give a number the hose number
+/// `number` (trimmed): it is read from them before the wires.
+pub fn point_ops(prj: &Project, net: &Net, number: &str) -> Vec<Op> {
+    let mut ops = Vec::new();
+    for c in openecraft_core::conndef::definition_points_of(&openecraft_core::conndef::Index::new(prj, net.wires.iter().map(|w| w.0)), &net.wires) {
+        let Some(pg) = prj.pages.iter().find(|pg| pg.conn_defs.iter().any(|x| std::ptr::eq(x, c))) else { continue };
+        if !c.number.is_empty() && c.number != number.trim() {
+            let after = ConnDef { number: number.trim().to_string(), ..c.clone() };
+            ops.push(Op::Typed(TypedOp::Update { object: c.id, page: pg.id, before: Object::ConnDef(Box::new(c.clone())), after: Object::ConnDef(Box::new(after)) }));
         }
     }
     ops
