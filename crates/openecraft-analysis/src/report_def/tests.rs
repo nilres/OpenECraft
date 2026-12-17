@@ -764,6 +764,44 @@ fn the_field_routing_and_the_bonding_run_from_definitions_equal_to_their_functio
     }
 }
 
+/// The times behind which reports of routes run from definitions: the routing and bundle lists on the example with the
+/// most routes, the field cable routing and the bonding on [`field_plant`] with 3000 cables and bonds. Median of three.
+/// `cargo test -p openecraft-analysis --lib route_reports_against -- --ignored --nocapture` (add `--release` for an
+/// optimised build).
+#[test]
+#[ignore = "timing, run by hand"]
+fn time_the_route_reports_against_their_functions() {
+    use std::time::Instant;
+    let ms = |f: &dyn Fn() -> Table| {
+        let mut times: Vec<f64> = (0..3).map(|_| {
+            let at = Instant::now();
+            drop(f());
+            at.elapsed().as_secs_f64() * 1000.0
+        }).collect();
+        times.sort_by(f64::total_cmp);
+        times[1]
+    };
+    let (prj, an) = EXAMPLES.iter().map(|e| {
+        let p = (e.build)();
+        let an = Analysis::build(&p);
+        (p, an)
+    }).max_by_key(|(_, an)| an.routing.items.len()).unwrap();
+    for k in [ReportKind::RoutingList, ReportKind::BundleList] {
+        let def = shipped(k).unwrap();
+        let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| expected(&prj, &an, k)));
+        println!("{k:?}: {} rows, definition {new:.1} ms, function {old:.1} ms, {:.2}x", expected(&prj, &an, k).rows.len(), new / old);
+    }
+    let mut prj = field_plant();
+    let bond = prj.field.bonds[0].clone();
+    prj.field.bonds = (0..3000).map(|i| openecraft_core::field::Bond { id: i + 1, ..bond.clone() }).collect();
+    let mut an = Analysis::build(&prj);
+    an.field.cables = vec![an.field.cables[0].clone(); 3000];
+    for (k, def) in [(ReportKind::FieldRouting, field_routing()), (ReportKind::Bonding, bonding())] {
+        let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| table(&prj, &an, k)));
+        println!("{k:?}: {} rows, definition {new:.1} ms, function {old:.1} ms, {:.2}x", table(&prj, &an, k).rows.len(), new / old);
+    }
+}
+
 /// The demo with a route network: a tray and a free run from +CAB1 to the motor -M1, which a field cable takes, a bond
 /// and a conductive outline that no bond reaches.
 fn field_plant() -> Project {

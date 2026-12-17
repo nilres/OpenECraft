@@ -29,8 +29,9 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
 /// more than twice as long. So does the panel wiring: its total row stands between the routed
 /// wires and the open ones and says `Total` in a column of texts, where the total row of a
 /// definition comes last and has only aggregates. The field cable routing and the equipotential
-/// bonding keep theirs too: their definitions take more than twice as long (3000 rows: 23 vs 4 ms
-/// and 26 vs 2 ms), the evaluator's cost of a cell against lists that only copy texts.
+/// bonding keep theirs too: their definitions take more than twice as long (3000 rows, debug build:
+/// 22-23 vs 4 ms and 25 vs 2 ms, `time_the_route_reports_against_their_functions`), the
+/// evaluator's cost of a cell against lists that only copy texts.
 pub fn shipped(k: ReportKind) -> Option<ReportDef> {
     let (root, filter, columns) = match k {
         ReportKind::PlcAssignment => (
