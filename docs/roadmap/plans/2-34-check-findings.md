@@ -35,8 +35,8 @@ A finding keeps its key across runs, an accepted finding stays accepted, and a s
   working copy rewrites ids inside it, and completed-only runs read the check name. This is the hash of queries.md
   written out in parts; the parts are what the design hashes.
 - **The default discriminator is the arguments**, as in today's fingerprint. A finding with one object and no
-  discriminator of its own therefore has exactly the key it has today, so stored acceptances stay valid, and an old
-  `id` converts on load by parsing alone (no check needs to run). A check gives a discriminator of its own
+  discriminator of its own therefore has exactly the key it has today, so stored acceptances stay valid: an old
+  `id` is already a key and is taken as it is (no check needs to run on load). A check gives a discriminator of its own
   (`Issue::discriminated`) where its arguments hold names or places; the key then survives a rename or a move of the
   object too. Until a check does that, its key survives runs and unrelated edits, not a rename of its object.
 - **Findings name all their objects** (`Issue::about`): a duplicate-tag finding names every device. The key, the
@@ -63,7 +63,9 @@ A finding keeps its key across runs, an accepted finding stays accepted, and a s
    (`loc_str`) give a discriminator and name their objects; page-level findings name the page; an old key matches
    once and is rewritten by an operation. Test: an accepted finding stays accepted after its device is renamed and
    moved.
-3. **(S) Scoped runs by objects.** `CheckRun::covers` asks every object of a finding; `RunScope::Items` from a
+3. **(S) Scoped runs by objects.** `CheckRun::covers` asks every object of a finding (PR 1 lists an accepted
+   finding as resolved by a scoped run only when all its objects are in the scope, so that it never says resolved for
+   a finding the run did not cover); `RunScope::Items` from a
    selection or a function in every front end. Test: a global finding about objects in and out of the scope is in it,
    one about objects out of it is not, and a scoped run changes nothing outside.
 4. **(M) Check schemes as library items** (`schemes/checks`): per check enabled, severity, category and parameters;
