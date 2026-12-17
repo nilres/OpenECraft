@@ -766,6 +766,46 @@ pub fn save_plan(mine: &BTreeSet<Target>, theirs: &BTreeSet<Target>, locks: &[Lo
     plan
 }
 
+/// `targets` of the changes from `base` to `mine` with those they cannot be separated from: a function
+/// that was deleted, retagged or given the text of a new placement has its other half on the pages of its further placements
+/// (`openecraft_core::placements`), so when one of these pages is taken back the others are too.
+pub fn with_tied(base: &Project, mine: &Project, targets: &[Target]) -> Vec<Target> {
+    let mut out: Vec<Target> = targets.to_vec();
+    if targets.is_empty() || !base.pages.iter().chain(&mine.pages).any(|p| p.symbols.iter().any(|s| s.is_placement())) {
+        return out;
+    }
+    let place = |prj: &Project| -> std::collections::HashMap<u64, u64> { prj.pages.iter().flat_map(|p| p.symbols.iter().map(move |s| (s.id, p.id))).collect() };
+    let (was, is) = (place(base), place(mine));
+    // Pages of the symbols that changed together, each as the targets of a set.
+    let mut sets: std::collections::BTreeMap<u64, BTreeSet<Target>> = Default::default();
+    let mut tie = |function: u64, symbols: [u64; 2]| {
+        let set = sets.entry(function).or_default();
+        for id in symbols.iter().flat_map(|s| [was.get(s), is.get(s)]).flatten() {
+            // A page only one of them has belongs to the project target.
+            let both = page(base, *id).is_some() && page(mine, *id).is_some();
+            set.insert(if both { Target::Page(*id) } else { Target::Project });
+        }
+    };
+    for s in base.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()) {
+        let Some((_, f)) = base.function_place(s) else { continue };
+        let tag = is.get(&f.id).and_then(|p| page(mine, *p)).and_then(|p| p.symbols.iter().find(|s| s.id == f.id)).map(|f| f.tag.as_str());
+        if tag != Some(f.tag.as_str()) {
+            tie(f.id, [f.id, s.id]);
+        }
+    }
+    for s in mine.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()) {
+        let before = was.get(&s.id).and_then(|p| page(base, *p)).and_then(|p| p.symbols.iter().find(|o| o.id == s.id));
+        if before.is_none_or(|o| o.function != s.function) {
+            tie(s.function, [s.function, s.id]);
+        }
+    }
+    while let Some(set) = sets.values().find(|set| set.iter().any(|t| out.contains(t)) && !set.iter().all(|t| out.contains(t))) {
+        let more: Vec<Target> = set.iter().filter(|t| !out.contains(t)).copied().collect();
+        out.extend(more);
+    }
+    out
+}
+
 /// What a session may change.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Owned {
@@ -942,6 +982,7 @@ fn with_data(out: &mut Project, src: &Project) {
         wiring_marks,
         structures,
         page_templates,
+        page_types,
         layers,
         line_types,
         default_layers,
@@ -976,6 +1017,7 @@ fn with_data(out: &mut Project, src: &Project) {
         client: _,
         id_floor: _,
         symbol_cache: _,
+        function_places: _,
     } = src;
     out.info = info.clone();
     out.sections = sections.clone();
@@ -1012,6 +1054,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.wiring_marks = wiring_marks.clone();
     out.structures = structures.clone();
     out.page_templates = page_templates.clone();
+    out.page_types = page_types.clone();
     out.layers = layers.clone();
     out.line_types = line_types.clone();
     out.default_layers = default_layers.clone();
@@ -1081,6 +1124,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         wiring_marks,
         structures,
         page_templates,
+        page_types,
         layers,
         line_types,
         default_layers,
@@ -1115,6 +1159,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         client: _,
         id_floor: _,
         symbol_cache: _,
+        function_places: _,
     } = a;
     pages.iter().map(|p| p.id).eq(b.pages.iter().map(|p| p.id))
         && *info == b.info
@@ -1150,6 +1195,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *wiring_marks == b.wiring_marks
         && structures.same_content(&b.structures)
         && *page_templates == b.page_templates
+        && *page_types == b.page_types
         && *layers == b.layers
         && *line_types == b.line_types
         && *default_layers == b.default_layers
@@ -1272,9 +1318,9 @@ impl Shared {
         self.base.review != prj.review || self.base.inspection != prj.inspection || changes(&self.base, prj).into_iter().any(|t| owned.contains(t))
     }
 
-    /// `prj` with `targets` set back to the server's version.
+    /// `prj` with `targets`, and what they cannot be separated from ([`with_tied`]), set back to the server's version.
     pub fn revert(&self, prj: &Project, targets: &[Target]) -> Project {
-        merge(&self.base, prj, &Owned::all_but(prj, targets))
+        merge(&self.base, prj, &Owned::all_but(prj, &with_tied(&self.base, prj, targets)))
     }
 
     /// Answer to a status, lock or release request. `granted` are the targets of a

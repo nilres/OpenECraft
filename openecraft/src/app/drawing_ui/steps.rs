@@ -64,6 +64,8 @@ pub(in crate::app) enum Step {
     NewCable(String),
     /// The device renamed.
     RenameDevice(String, String),
+    /// The value of a property (key, value; empty removes it) the region at page row and id gives, through `update_region`.
+    RegionValue { page: usize, id: u64, key: String, value: String },
 }
 
 /// What a step gives back.
@@ -126,7 +128,7 @@ fn page_name(prj: &Project, page: usize) -> Result<String, String> {
     Ok(full)
 }
 
-/// The point `before` as drawn replaced by `after`, and the wires of its connection take its values, as an open edit.
+/// The point `before` as drawn replaced by `after`, and the wires of its connection take its values but the number (read from the point), as an open edit.
 fn open_conn_def(session: &mut Session, page: usize, before: &ConnDef, after: &ConnDef) -> Result<(), String> {
     let prj: &Project = &session.prj;
     let now = check(prj, page, before.id, |pg| pg.conn_defs.as_slice(), |c| c.id)?;
@@ -138,7 +140,7 @@ fn open_conn_def(session: &mut Session, page: usize, before: &ConnDef, after: &C
         *c = after.clone();
     }
     let open_net = Netlist::build(&next, false);
-    conndef::apply(&mut next, &open_net, page, after.id);
+    conndef::apply(&mut next, &open_net, page, after.id, false);
     let ops = engine::diff(prj, &next);
     open(session, ops)
 }
@@ -238,7 +240,7 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
             edit_copy(session, "reapply_connection_definition", |prj| {
                 check(prj, page, id, |pg| pg.conn_defs.as_slice(), |c| c.id)?;
                 let open_net = Netlist::build(prj, false);
-                conndef::apply(prj, &open_net, page, id);
+                conndef::apply(prj, &open_net, page, id, false);
                 Ok(())
             })?;
             Ok(Done::Nothing)
@@ -336,7 +338,15 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
             run_named(session, plugins, "rename_device", json!({ "tag": old, "new_tag": new }))?;
             Ok(Done::Nothing)
         }
+        Step::RegionValue { page, id, key, value } => region_value(session, plugins, page, id, key, value),
     }
+}
+
+fn region_value(session: &mut Session, plugins: &Plugins, page: usize, id: u64, key: String, value: String) -> Result<Done, String> {
+    check(&session.prj, page, id, |pg| pg.regions.as_slice(), |r| r.id)?;
+    let args = json!({ "page": page_name(&session.prj, page)?, "id": id, "values": { (key): value } });
+    run_named(session, plugins, "update_region", args)?;
+    Ok(Done::Nothing)
 }
 
 #[cfg(test)]

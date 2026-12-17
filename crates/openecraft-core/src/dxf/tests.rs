@@ -214,9 +214,9 @@ fn page_on_plan() -> (crate::model::Project, usize, u64) {
 #[test]
 fn a_page_in_the_coordinates_of_its_reference_drawing() {
     let (mut prj, page, id) = page_on_plan();
-    let r = prj.pages[page].ref_drawings[0].clone();
+    let r = prj.pages[page].graphics().ref_drawings()[0].clone();
     let line = crate::model::Shape { id: prj.new_id(), kind: crate::model::ShapeKind::Line, a: r.place(P { x: 2000.0, y: 1000.0 }), b: r.place(P { x: 4000.0, y: 1000.0 }), ..Default::default() };
-    prj.pages[page].shapes.push(line);
+    prj.pages[page].graphics_mut().shapes_mut().push(line);
     let an = Analysis::build(&prj);
     let dxf = page_dxf_in_reference(&prj, &an, page, id, false, true).unwrap();
     let p = pairs(&dxf);
@@ -241,13 +241,13 @@ fn a_filled_sector_is_a_fan_of_solids() {
     let mut prj = crate::model::Project::default();
     let id = prj.new_id();
     let sector = crate::model::Shape { id, kind: crate::model::ShapeKind::Arc, a: P { x: 100.0, y: 100.0 }, b: P { x: 140.0, y: 100.0 }, sweep: 90.0, pie: true, fill: true, ..Default::default() };
-    prj.pages[0].shapes.push(sector);
+    prj.pages[0].graphics_mut().shapes_mut().push(sector);
     let count = |prj: &crate::model::Project| {
         let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
         pairs(&dxf).iter().filter(|x| **x == (0, "SOLID")).count()
     };
     let filled = count(&prj);
-    prj.pages[0].shapes[0].fill = false;
+    prj.pages[0].graphics_mut().shapes_mut()[0].fill = false;
     // One triangle from the centre per piece of the arc (90° in 5° steps).
     assert_eq!(filled - count(&prj), 18);
 }
@@ -257,13 +257,13 @@ fn a_spline_is_a_polyline_along_its_curve_in_dxf() {
     let mut prj = crate::model::Project::default();
     let id = prj.new_id();
     let pts = vec![P { x: 20.0, y: 20.0 }, P { x: 40.0, y: 30.0 }, P { x: 60.0, y: 20.0 }];
-    prj.pages[0].shapes.push(crate::model::Shape { id, kind: crate::model::ShapeKind::Polyline, pts, spline: true, ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, kind: crate::model::ShapeKind::Polyline, pts, spline: true, ..Default::default() });
     let vertices = |prj: &crate::model::Project| {
         let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
         pairs(&dxf).iter().filter(|x| **x == (0, "VERTEX")).count()
     };
     let curve = vertices(&prj);
-    prj.pages[0].shapes[0].spline = false;
+    prj.pages[0].graphics_mut().shapes_mut()[0].spline = false;
     let corners = vertices(&prj);
     // R12 has no SPLINE: the curve is the line through many points along it.
     assert!(curve >= corners + 2 * 8 - 1, "{curve} {corners}");
@@ -274,13 +274,13 @@ fn a_filled_arrow_head_is_a_solid_in_dxf() {
     let mut prj = crate::model::Project::default();
     let id = prj.new_id();
     let line = crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, ..Default::default() };
-    prj.pages[0].shapes.push(line);
+    prj.pages[0].graphics_mut().shapes_mut().push(line);
     let solids = |prj: &crate::model::Project| {
         let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
         pairs(&dxf).iter().filter(|x| **x == (0, "SOLID")).count()
     };
     assert_eq!(solids(&prj), 0);
-    prj.pages[0].shapes[0].end_arrow = crate::model::LineEnd::Filled;
+    prj.pages[0].graphics_mut().shapes_mut()[0].end_arrow = crate::model::LineEnd::Filled;
     assert_eq!(solids(&prj), 1);
 }
 
@@ -292,7 +292,7 @@ fn a_line_type_of_the_table_is_written_as_its_strokes_on_a_continuous_layer() {
     layer.set_line_type("Long", &prj.line_types);
     prj.layers.push(layer);
     let id = prj.new_id();
-    prj.pages[0].shapes.push(crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, layer: "Long lines".into(), ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, layer: "Long lines".into(), ..Default::default() });
     let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
     let pairs = pairs(&dxf);
     // Ten strokes of 3 mm, none of them dashed again by the layer.
@@ -315,7 +315,7 @@ fn a_shape_with_its_own_line_type_is_not_dashed_by_a_dashed_layer() {
         let id = prj.new_id();
         let mut s = crate::model::Shape { id, a: P { x: 20.0, y }, b: P { x: 60.0, y }, layer: "Hidden".into(), ..Default::default() };
         crate::graphics::set_shape_line_type(&mut s, line_type, &prj.line_types);
-        prj.pages[0].shapes.push(s);
+        prj.pages[0].graphics_mut().shapes_mut().push(s);
     }
     let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
     let pairs = pairs(&dxf);

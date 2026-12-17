@@ -98,9 +98,11 @@ that cross, touch or run over each other); regions that overlap without one lyin
 the other while they are of one type, give one aspect or give a value of one property;
 regions that overlap a structure box so while both set one aspect; devices on the common
 edge of two regions that give them different values; and devices inside a region whose
-tag has another value for an aspect the region gives. Regions are drawn with a dash-dot
-outline; they cannot be clicked yet, a selection window across their outline selects
-them, and drawing them in the editor follows. A project with regions is written in file
+tag has another value for an aspect the region gives. *Insert › Region* draws one: click its corners, end the outline with a double click,
+Enter or a right click, then set its name, type, identifiers and values in the
+*Properties*; a region is picked at its outline and its corners are dragged by their
+grips. Regions are drawn on screen with a dash-dot outline and their name and
+identifiers, and are left out of prints and exports. A project with regions is written in file
 format 10. Commands `add_region`, `update_region`, `delete_region`, `list_regions`,
 `get_regions_at`.
 
@@ -349,11 +351,28 @@ page pane has one base point: setting it on another page moves it there, and a s
 page pane has its own. The status bar then shows the position of the cursor on that page
 relative to it, marked Δ, until *Reset base point*. *Coordinates in grid units* counts
 the coordinates of the status bar in steps of the grid, marked with × and the grid size.
-*Increment* is the step of the arrow keys that move the selection: the grid size unless
+*Increment* is the step of the arrow keys that move the selection or the keyboard cursor: the grid size unless
 another step is chosen. Base point, increment and grid units belong to the editor, like
 zoom, and are not saved in the project; opening or creating a project forgets the base
 point. F8 and the window work for a page in the main window and are off while the page
 worked in is in a window of its own; there, use the coordinate field of the status bar.
+
+**Keyboard cursor** (*Edit › Coordinates › Keyboard cursor*, F9): a point on the page
+that the keys move, drawn as a square with four arms, apart from the crosshair of the
+pointer. The arrow keys move it by the increment. While something is selected and the
+cursor is hidden they move the selection as before; otherwise the first arrow key shows
+the cursor at the pointer (else at the last point or in the middle of the page), on the
+steps of the increment from the base point. Shift with an arrow key jumps to the next
+insertion or element point that way: insertion and connection points of symbols,
+junctions, wire ends, texts and the points of shapes, the nearest one within 45 degrees
+of the direction first (Alt with an arrow key stays *View back* and *View forward*).
+Enter clicks at the cursor with the tool in use: it selects, places a symbol or a text or
+adds a point to a wire or shape; Enter again on the point placed last ends the wire,
+polyline or polygon. The status bar shows the position of the cursor, relative to the
+base point, and the view follows the cursor when it leaves the page pane. Moving or
+pressing the mouse over the page gives the page back to the pointer; F9 shows or hides
+the cursor. The keys stay with a text field that has the keyboard; they can be changed in
+*File › Settings › Keys and gestures*.
 
 ## Texts
 
@@ -424,7 +443,8 @@ equipment layouts and floor plans drawn to scale.
 
 Command line / MCP: `add_shape` draws a line, rectangle, circle, ellipse, arc, sector,
 polyline or polygon with its points, line type (solid or dashed), line width, colour,
-fill and layer and returns its id; `update_shape` changes its points and pen. A shape
+fill and layer and returns its id; `update_shape` changes its points and pen. `spline`
+makes a polyline or polygon the smooth curve through its points. A shape
 draws dash-dot on a layer of that line type.
 
 ## Wire crossings and T-connections
@@ -510,6 +530,12 @@ channels of PLC cards with a device description that have no input / output symb
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
+
+Where a device appears, the command `list_placements` lists: its symbols on the pages and
+its items in the panel layout, each with its representation type (`multi_line`,
+`single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), its position and
+whether its connection points are evaluated (`analysed`); a device placed nowhere has an
+empty list.
 
 ## Languages
 
