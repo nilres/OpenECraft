@@ -209,7 +209,7 @@ fn the_table_of_a_code_step_fits_its_columns_or_is_refused() {
     let prj = demo_project();
     let an = Analysis::build(&prj);
     let def = ReportDef { name: "pages".into(), columns: vec![col("Page", "page.name", 1.0)], code: "odd".into(), ..ReportDef::default() };
-    let with = |step: Arc<ReportStepFn>| run_with(&prj, &an, &def, &ReportSteps::from([("odd".to_string(), ReportStep { name: "odd".into(), title: "Odd".into(), run: step, reads: None })]));
+    let with = |step: Arc<ReportStepFn>| run_with(&prj, &an, &def, &ReportSteps::from([("odd".to_string(), openecraft_core::ext::ReportStep { name: "odd".into(), title: "Odd".into(), run: step, reads: None })]));
     let t = with(Arc::new(|prj: &Project, _: &Analysis, mut t: Table| {
         t.headers.push("More".into());
         t.targets = vec![Some((prj.pages.len(), 0)), Some((0, 0))];
