@@ -497,9 +497,9 @@ fn a_pattern_edited_in_the_pane_updates_the_look_of_older_versions() {
         let id = prj.new_id();
         let mut s = Shape { id, a: openecraft_core::geom::p(20.0, 20.0), b: openecraft_core::geom::p(60.0, 20.0), ..Default::default() };
         graphics::set_shape_line_type(&mut s, "Long", &prj.line_types);
-        prj.pages[0].shapes.push(s);
+        prj.pages[0].graphics_mut().shapes_mut().push(s);
     });
-    let dashed = |session: &Session| (session.prj.pages[0].shapes.last().unwrap().dashed, graphics::layer(&session.prj, "Long lines").unwrap().line_type);
+    let dashed = |session: &Session| (session.prj.pages[0].graphics().shapes().last().unwrap().dashed, graphics::layer(&session.prj, "Long lines").unwrap().line_type);
     assert_eq!(dashed(&session), (true, graphics::LineType::Dashed));
     let mut rows = session.prj.line_types.clone();
     rows[0].pattern = vec![3.0];

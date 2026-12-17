@@ -2332,7 +2332,7 @@ fn a_layer_line_type_of_the_table_draws_its_dots_and_its_colour_index() {
     assert_eq!(layer.line_type, graphics::LineType::Dashed, "the nearest look for older versions");
     prj.layers.push(layer);
     let id = prj.new_id();
-    prj.pages[0].shapes.push(Shape { id, a: p(10.0, 10.0), b: p(30.0, 10.0), layer: "Signals".into(), ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id, a: p(10.0, 10.0), b: p(30.0, 10.0), layer: "Signals".into(), ..Default::default() });
     let mut draw = Rec::default();
     let an = Analysis::build(&prj);
     draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
@@ -2340,7 +2340,7 @@ fn a_layer_line_type_of_the_table_draws_its_dots_and_its_colour_index() {
     assert_eq!(dots.len(), 10, "{:?}", draw.polys);
     assert!(dots.iter().all(|(q, ink, _)| q[0].dist(q[1]) <= SYMBOL_W + 1e-3 && *ink == Ink::Color([255, 0, 0])));
     // A colour of its own wins over the colour index.
-    prj.pages[0].shapes[0].color = Some([0, 0, 255]);
+    prj.pages[0].graphics_mut().shapes_mut()[0].color = Some([0, 0, 255]);
     let mut draw = Rec::default();
     let an = Analysis::build(&prj);
     draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts::default());
