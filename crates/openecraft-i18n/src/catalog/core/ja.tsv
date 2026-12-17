@@ -1287,6 +1287,7 @@ Not connected	未接続
 Not in the single-line diagram	単線結線図にありません
 Not of the form the reader takes: {}	読み取りが受け付ける形式ではありません: {}
 Not reached	未達
+Not undone: {} changed {} since this step	元に戻せません: {} がこの手順の後に {} を変更しました
 Nothing required	必要値なし
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数

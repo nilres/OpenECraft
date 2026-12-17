@@ -1264,6 +1264,7 @@ Not connected	未连接
 Not in the single-line diagram	不在单线图中
 Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Not reached	未达到
+Not undone: {} changed {} since this step	未撤销：{} 在此步骤之后更改了 {}
 Nothing required	无要求
 Number of NC contacts	常闭触点数
 Number of NO contacts	常开触点数
