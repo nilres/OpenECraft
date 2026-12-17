@@ -51,7 +51,8 @@ reconnected to another pin.
   and process panes, the EPR import (`epr/convert.rs:1076-1084`) and the transfer clear. About 40 sites read it:
   render label, checks, search, revision, nailboard, wire list, marking, panel wiring, routing3d, rules, harness,
   connectors, KBL.
-- **Formats:** `FORMAT` 8, `STANDARDS_FORMAT` 9, `NEWEST_FORMAT` 10. `API_VERSION` 1.
+- **Formats:** `FORMAT` 8, `STANDARDS_FORMAT` 9, `REGIONS_FORMAT` 10, `NEWEST_FORMAT` 11 (points placed for a
+  number and planned connections, PR 4 and 5). `API_VERSION` 1.
 - **Tests today:** `conndef/tests.rs` has 4 tests. None covers a line edit.
 
 ## Design decisions
@@ -234,7 +235,8 @@ Total size L, as on the roadmap. PRs 1 to 3 meet the done-when; PRs 4 and 5 meet
 2. Is the key's identity the sorted pair (this plan) or the source and target order of ADR 0009, which changes when
    ends are exchanged? If the sorted pair, ADR 0009 gets an amendment.
 3. File format: keep `pos` beside `line` / `t` with no bump (this plan, deviating from the domain model's field
-   list), or write format 11 for projects with bound points?
+   list), or write format 11 for projects with bound points? Decided 2026-12-17: format 11 for projects with
+   points placed for a number or of planned connections; a bound point alone keeps the format.
 4. Do automatic numbers become points (EPLAN, ADR 0009, many points in the samples), or only numbers set by hand,
    with automatic numbers kept as a derived numbering result?
 5. Do hose numbers move to points in PR 4 or stay on `Wire` until the fluid lines of 2.29?

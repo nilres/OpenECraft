@@ -365,6 +365,7 @@ fn list_placements(prj: &Project, a: &Args) -> Result<Value, String> {
     if found.is_empty() && !prj.unplaced_tags().any(|t| t == tag) {
         return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)));
     }
+    let mains = openecraft_core::placements::main_candidates(prj, tag);
     Ok(Value::Array(
         found
             .iter()
@@ -373,7 +374,14 @@ fn list_placements(prj: &Project, a: &Args) -> Result<Value, String> {
                     Container::Page(i) => (Some(prj.pages[i].name.as_str()), None),
                     Container::Enclosure(e) => (None, Some(prj.layout.enclosures[e].name.as_str())),
                 };
-                json!({ "type": p.ty.key, "page": page, "enclosure": enclosure, "id": p.id, "x": p.x, "y": p.y, "main_allowed": p.ty.main_allowed, "analysed": p.analysed })
+                let mut v = json!({ "type": p.ty.key, "page": page, "enclosure": enclosure, "id": p.id, "x": p.x, "y": p.y, "main_allowed": p.ty.main_allowed, "analysed": p.analysed });
+                let function = match p.container {
+                    Container::Page(_) => Some(prj.function_id(p.id).unwrap_or(p.id)),
+                    Container::Enclosure(e) => prj.layout.enclosures[e].item(p.id).and_then(|it| openecraft_core::placements::item_function(prj, it)),
+                };
+                v["function"] = function.into();
+                v["main"] = function.is_some_and(|f| mains.contains(&f)).into();
+                v
             })
             .collect(),
     ))

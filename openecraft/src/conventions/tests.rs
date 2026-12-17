@@ -73,6 +73,38 @@ fn the_split_folder_facade_is_used_only_by_the_pinned_callers() {
 "));
 }
 
+/// Plan 2.20 PR 4: the number of a connection is on its definition points. `Wire::number` and
+/// `Wire::number_fixed` are deprecated, so a new write warns (and clippy fails); only these files
+/// may allow it: the load migration of older files and the wire fallback of the read funnel.
+/// This list may only shrink.
+const LEGACY_WIRE_NUMBER: &[&str] = &[
+    // the load migration (`Project::normalize`) and the clear of the wires of a pasted clip
+    "crates/openecraft-model/src/model.rs",
+    // the number a wire of a project not normalized gives (`wirenum::wire_number`, `fixed_in`, `numbers_in`)
+    "crates/openecraft-design/src/wirenum.rs",
+];
+
+#[test]
+fn wire_numbers_are_written_only_by_the_load_migration() {
+    let mut found = Vec::new();
+    for file in all_rust_files().into_iter().filter(|f| !is_test_file(f)) {
+        let name = display(&file);
+        if LEGACY_WIRE_NUMBER.contains(&name.as_str()) {
+            continue;
+        }
+        if allows_deprecated(&std::fs::read_to_string(&file).unwrap()) {
+            found.push(name);
+        }
+    }
+    assert_pins_in_use(LEGACY_WIRE_NUMBER, allows_deprecated);
+    let model = std::fs::read_to_string(root().join(LEGACY_WIRE_NUMBER[0])).unwrap().replace("\r\n", "\n");
+    for field in ["pub number: String,", "pub number_fixed: bool,"] {
+        let held = model.split("pub struct Wire {").nth(1).and_then(|w| w.split(field).next()).is_some_and(|before| before.trim_end().lines().last().is_some_and(|l| l.trim_start().starts_with("#[deprecated")));
+        assert!(held, "Wire::{field} stays deprecated");
+    }
+    assert!(found.is_empty(), "write the number of a connection on its definition points (`connection::set_number`), not on its wires, in:\n{}", found.join("\n"));
+}
+
 /// Files that still read and write a project folder through `ProjectFolder` itself (load,
 /// save, commit, archive, import) instead of the `ProjectStore` trait (`ProjectFolderStore`,
 /// roadmap 3.2). New code goes through the trait; this list may only shrink.
@@ -278,6 +310,26 @@ fn the_file_call_guard_finds_std_and_path_calls() {
     assert!(file_calls("let n = 1; // std::fs::read").is_empty(), "comments at the end pass");
 }
 
+/// Whether `text` allows or expects the lint `deprecated` (`allow(deprecated)`,
+/// `expect(unused, deprecated)`, …).
+fn allows_deprecated(text: &str) -> bool {
+    ["allow(", "expect("].iter().any(|open| {
+        text.match_indices(open).any(|(i, _)| {
+            let inner = &text[i + open.len()..];
+            inner[..inner.find(')').unwrap_or(inner.len())].split(',').any(|lint| lint.trim() == "deprecated")
+        })
+    })
+}
+
+#[test]
+fn every_way_to_allow_deprecated_is_found() {
+    let lint = "deprecated";
+    for text in [format!("#[allow({lint})]"), format!("#[expect({lint})]"), format!("#![allow({lint}, unused)]"), format!("#[allow(unused,\n {lint})]")] {
+        assert!(allows_deprecated(&text), "{text}");
+    }
+    assert!(!allows_deprecated(&format!("#[{lint}] #[allow(unused)] allow(not_{lint})")));
+}
+
 /// A pinned file that no longer uses the pinned API has to leave its list: the lists only shrink.
 fn assert_pins_in_use(pins: &[&str], uses: impl Fn(&str) -> bool) {
     let stale: Vec<_> = pins.iter().filter(|name| !uses(&std::fs::read_to_string(root().join(name)).unwrap())).collect();
@@ -450,7 +502,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
     ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
-    ("placements", &["engine", "model", "symbols"]),
+    ("placements", &["engine", "model", "representation", "symbols"]),
+    ("representation", &["model", "settings", "symbols"]),
+    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
@@ -476,12 +530,12 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     // text: device.shown_function_text is the function text a page shows (3.20, E6).
     ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "units"]),
-    ("settings", &["history", "model", "properties"]),
+    ("settings", &["history", "model", "properties", "representation"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "properties", "units"]),
     ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
     // 5 feature logic and page editing
-    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
+    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
     ("panel", &["climate", "electrofluid", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
     ("climate", &["issue", "model", "panel", "parts", "sizing", "table"]),
@@ -496,7 +550,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
     ("fluid", &["issue", "model", "netlist", "panel", "symbols", "wirenum"]),
-    ("references", &["frame", "functions", "index", "model", "netlist", "properties", "structure", "symbols"]),
+    ("references", &["frame", "functions", "index", "model", "netlist", "properties", "representation", "structure", "symbols"]),
     ("electrofluid", &["fluid", "index", "issue", "model", "references", "structure", "symbols"]),
     ("process", &["index", "model", "symbols"]),
     ("plc", &["charset", "frame", "model", "netlist", "plc_hw", "symbols", "symlib", "text"]),
@@ -544,7 +598,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
     ("analysis", &["changes", "ext", "field", "frame", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
-    ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "symbols"]),
+    ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "representation", "symbols"]),
     ("checks", &["issue", "model"]),
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "params", "report_queries", "simulation", "table"]),
@@ -566,7 +620,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "model", "ops", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["geom", "model", "symbols"]),
-    ("epj", &["frame", "geom", "macros", "model", "ops", "routing", "structure", "symbols", "symlib"]),
+    ("epj", &["cabledef", "frame", "geom", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("modelview", &["export3d", "model"]),
@@ -580,7 +634,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("solidcraft", &["zip"]),
     ("integration", &["analysis", "cross_select", "freecad", "interchange", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
-    ("collab", &["inspection", "model", "report_blocks", "review"]),
+    ("collab", &["inspection", "model", "placements", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
