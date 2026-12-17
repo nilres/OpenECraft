@@ -772,7 +772,6 @@ Connection definition point	Verbindungsdefinitionspunkt	Point de définition de 
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindungsdefinitionspunkt: legt Nummer, Farbe, Querschnitt und Kabelader einer Verbindung fest	Point de définition de liaison : définit le numéro, la couleur, la section et le conducteur de câble d'une liaison	Punto de definición de conexión: define número, color, sección y conductor de cable de una conexión
 Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Verbindung verloren: Der Server antwortet nicht. Alle 15 s wird es erneut versucht; Ihre Änderungen bleiben hier erhalten.	Connexion perdue : le serveur ne répond pas. Une nouvelle tentative a lieu toutes les 15 s ; vos modifications restent ici.	Conexión perdida: el servidor no responde. Se vuelve a intentar cada 15 s; sus cambios se conservan aquí.
 Connection point designations	Anschlussbezeichnungen	Désignations de connexion	Designaciones de conexión
-Connection point {}	Anschlusspunkt {}	Point de connexion {}	Punto de conexión {}
 Connection points 1 and 2 are connected inside	Anschlusspunkte 1 und 2 sind intern verbunden	Les points de connexion 1 et 2 sont reliés en interne	Los puntos de conexión 1 y 2 están conectados internamente
 Connection points shown	Gezeigte Anschlusspunkte	Points de connexion affichés	Puntos de conexión mostrados
 Connection to the project server restored	Verbindung zum Projektserver wiederhergestellt	Connexion au serveur de projets rétablie	Conexión con el servidor de proyectos restablecida
@@ -1452,6 +1451,7 @@ Furniture	Möbel	Mobilier	Mobiliario
 Furniture and task areas	Möbel und Bereiche der Sehaufgabe	Mobilier et zones de travail	Mobiliario y áreas de tarea
 Furniture, task areas and observers	Möbel, Bereiche der Sehaufgabe und Beobachter	Mobilier, zones de travail et observateurs	Mobiliario, áreas de tarea y observadores
 Further devices	Weitere Betriebsmittel	Autres appareils	Otros equipos
+Further placement of the function on page {}	Weitere Platzierung der Funktion auf Seite {}	Placement supplémentaire de la fonction à la page {}	Colocación adicional de la función en la página {}
 Further project settings	Weitere Projekteinstellungen	Autres paramètres du projet	Más ajustes del proyecto
 Gap	Abstand	Écart	Separación
 Gap between devices	Abstand zwischen Geräten	Écart entre appareils	Separación entre aparatos
@@ -1730,6 +1730,7 @@ Items on the layer	Objekte auf der Ebene	Éléments sur le calque	Elementos en l
 Items pasted: {}	Eingefügte Elemente: {}	Éléments collés : {}	Elementos pegados: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elemente mit Verankerung behalten sie; die anderen werden relativ zum Klick eingefügt.	Les éléments ancrés gardent leur ancrage ; les autres sont insérés par rapport au clic.	Los elementos anclados lo conservan; los demás se insertan respecto al clic.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Artikel, Betriebsmittel, Platzierungen, Verbindungen, Drähte und Dokumente in einer JSON-Datei für Systeme ohne Konnektor	Articles, appareils, placements, liaisons, fils et documents dans un fichier JSON pour les systèmes sans connecteur	Artículos, equipos, ubicaciones, conexiones, cables y documentos en un archivo JSON para sistemas sin conector
+Its label, function text and properties are those of the function; editing them here changes the function.	Beschriftung, Funktionstext und Eigenschaften sind die der Funktion; eine Änderung hier ändert die Funktion.	Son libellé, son texte de fonction et ses propriétés sont ceux de la fonction ; les modifier ici modifie la fonction.	Su etiqueta, texto de función y propiedades son los de la función; al cambiarlos aquí se cambia la función.
 Its middle band is half as wide; a wider route is an open area or several routes	Sein Mittelstreifen ist halb so breit; ein breiterer Weg ist ein Antipanikbereich oder mehrere Wege	Sa bande centrale est moitié moins large ; un chemin plus large est une zone antipanique ou plusieurs chemins	Su banda central tiene la mitad de ancho; una ruta más ancha es una zona antipánico o varias rutas
 Its middle in the floor plan of the room	Ihre Mitte im Grundriss des Raums	Son centre dans le plan de la salle	Su centro en la planta de la sala
 Its pages and subsections go to the section above	Seine Seiten und Unterabschnitte kommen in den übergeordneten Abschnitt	Ses pages et sous-sections passent dans la section parente	Sus páginas y subsecciones pasan a la sección superior

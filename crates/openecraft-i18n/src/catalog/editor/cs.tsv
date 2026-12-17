@@ -599,7 +599,6 @@ Connection classes	Třídy spojení
 Connection definition point	Bod definice spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
-Connection point {}	Přípojný bod {}
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
 Connection:	Spojení:
 Connections ({})	Spojení ({})
@@ -1150,6 +1149,7 @@ Furniture	Nábytek
 Furniture and task areas	Nábytek a oblasti zrakového úkolu
 Furniture, task areas and observers	Nábytek, oblasti zrakového úkolu a pozorovatelé
 Further devices	Další přístroje
+Further placement of the function on page {}	Další umístění funkce na stránce {}
 Further project settings	Další nastavení projektu
 Gap	Mezera
 Gap between devices	Mezera mezi přístroji
@@ -1383,6 +1383,7 @@ Items on the layer	Objekty ve vrstvě
 Items pasted: {}	Vložené prvky: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Prvky s ukotvením si je ponechají; ostatní se vloží relativně ke kliknutí.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Položky, přístroje, umístění, spojení, vodiče a dokumenty v jednom souboru JSON pro systémy bez konektoru
+Its label, function text and properties are those of the function; editing them here changes the function.	Popisek, text funkce a vlastnosti patří funkci; jejich úprava zde mění funkci.
 Its middle band is half as wide; a wider route is an open area or several routes	Její střední pás je poloviční šířky; širší cesta je protipanická oblast nebo několik cest
 Its middle in the floor plan of the room	Její střed v půdorysu místnosti
 Its pages and subsections go to the section above	Jeho stránky a pododdíly přejdou do nadřazeného oddílu

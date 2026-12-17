@@ -335,7 +335,6 @@ Conductor class	Класс проводника
 Conductors selected for current-carrying capacity and voltage drop	Проводники выбраны по допустимому току и падению напряжения
 Conduit	Электромонтажная труба
 Connected	Подключено
-Connection definition point on page {} is not applied to its connection	Точка определения соединения на листе {} не применена к своему соединению
 Connection definition point on page {} is not on a wire	Точка определения соединения на листе {} не лежит на проводе
 Connection definitions	Определения соединений
 Connection list	Список соединений
@@ -346,6 +345,7 @@ Connection point {} lies on another one.	Точка подключения {} л
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ соединения на странице {} соединяет своё соединение в петлю: символы соединения дают ему больше проводов, чем нужно его устройствам
 Connection symbols	Символы соединений
 Connection type	Тип подключения
+Connection {}	Соединение {}
 Connection {} has contradicting connection definition points	У соединения {} противоречивые точки определения соединения
 Connections of the conductors	Соединения проводников
 Connector pin-outs and flat cables	Распиновки разъёмов и плоские кабели
@@ -396,6 +396,7 @@ Copper bar {}: {} segments need {} bends	Медная шина {}: для уча
 Copper-bonded steel	Омеднённая сталь
 Copy ({}) of the archive of {}	Копия ({}) архива от {}
 Copy ({}) of the archive of {}: {}	Копия ({}) архива от {}: {}
+Core {}	Жила {}
 Core {} occurs more than once on cable {}	Жила {} встречается в кабеле {} более одного раза
 Cores used	Занято жил
 Cores × cross-section	Жилы × сечение
@@ -465,6 +466,7 @@ Daylight: no window to the sky	Дневной свет: нет окна на н�
 Daylight: the room has no window to the sky, asked for {}	Дневной свет: у помещения нет окна на небо, требуется {}
 Default {} ({})	По умолчанию {} ({})
 Definition	Определение
+Definition points on no line	Точки определения вне линии
 Degree	Градус
 Degree Celsius	Градус Цельсия
 Degree Fahrenheit	Градус Фаренгейта
@@ -754,6 +756,7 @@ Functional assignment (==)	Функциональная принадлежнос
 Functional bonding	Функциональное уравнивание потенциалов
 Furniture is at least 10 mm wide, deep and high	Мебель имеет ширину, глубину и высоту не менее 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Мебель стоит между полом и потолком на {} mm
+Further placement of	Дополнительное размещение
 Further reference designations	Другие референсные обозначения
 Fuse (NFPA)	Предохранитель (NFPA)
 Fuse (single-line)	Предохранитель (однолинейное изображение)
@@ -1544,6 +1547,8 @@ Plug data of {} without pins	Данные штекера {} без контак�
 Plug female socket	Гнездо штекера
 Plug male pin	Штырь штекера
 Plug pin and socket	Контакт штекера: штырь и гнездо
+Plug pin {}	Контакт штекера {}
+Plug pins	Контакты штекеров
 Plug tag, e.g. -X10 (default: all plugs)	Обозначение разъёма, напр. -X10 (по умолчанию: все разъёмы)
 Plug, socket outlet	Вилка, розетка
 Plug-in jumper	Вставная перемычка
@@ -2116,10 +2121,12 @@ Terminal parts	Артикулы наконечников
 Terminal strip data of {} without terminals	Данные клеммной колодки {} без клемм
 Terminal strip overview	Обзор клеммных колодок
 Terminal strips and PLC addresses	Клеммники и адреса ПЛК
+Terminal {}	Клемма {}
 Terminal, square (CH)	Клемма, квадратная (CH)
 Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Text file	Текстовый файл
+Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
 The DXF file contains nothing that can be imported	Файл DXF не содержит ничего, что можно импортировать
@@ -2170,6 +2177,8 @@ The format ended with an error	Формат завершился с ошибко
 The formula ends too early	Формула заканчивается слишком рано
 The frame takes 0 to less than 1 of a window	Рама занимает от 0 до менее 1 окна
 The function definition needs a key and a name	Для определения функции требуются ключ и имя
+The function shown by {} is in an inactive option or outside this subproject	Функция, показанная символом {}, находится в неактивной опции или вне этого подпроекта
+The function shown by {} is not in the project	Функции, показанной символом {}, нет в проекте
 The glare from the windows at the seat with the most: DGP {}, {}	Блескость от окон на месте с наибольшим значением: DGP {}, {}
 The illuminance outside is above 0	Освещённость снаружи больше 0
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
@@ -2633,6 +2642,7 @@ yellow	жёлтый
 {} from the left	{} – вид слева
 {} from the right	{} – вид справа
 {} frozen routes changed their length	Зафиксированных трасс, изменивших длину: {}
+{} further placements repaired	Исправлено дополнительных размещений: {}
 {} has neither a light distribution nor a luminous flux	У {} нет ни светораспределения, ни светового потока
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
 {} has no door or window {}	У {} нет двери или окна {}
@@ -2648,6 +2658,11 @@ yellow	жёлтый
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is a colour code of IEC 60757	{} — код цвета по IEC 60757
+{} is a further placement of a function with another device tag	{} — дополнительное размещение функции с другим обозначением устройства
+{} is a further placement of a placement, not of a function	{} — дополнительное размещение размещения, а не функции
+{} is a further placement with data of its own that is not shown	{} — дополнительное размещение с собственными данными, которые не показываются
+{} is a further placement: its data is changed at its function	{} — дополнительное размещение: его данные изменяются у его функции
+{} is a further placement: its device tag is changed at its function	{} — дополнительное размещение: его обозначение устройства изменяется у его функции
 {} is a name the file system keeps for a device	{} — имя, которое файловая система резервирует для устройства
 {} is a setting of the user: only the settings file of the user holds it	{} — настройка пользователя: её содержит только файл настроек пользователя
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} является настройкой этого компьютера: задайте её в окне настроек или командой set_setting_level
@@ -2811,6 +2826,7 @@ yellow	жёлтый
 {}: none for this cross-section	{}: нет для этого сечения
 {}: not in the single-line diagram	{}: нет на однолинейной схеме
 {}: not placed in the panel layout	{}: не размещено в компоновке шкафа
+{}: only a single-line or overview symbol can be a further placement	{}: дополнительным размещением может быть только однолинейный или обзорный символ
 {}: only terminals on schematic pages have levels ({})	{}: ярусы есть только у клемм на страницах схемы ({})
 {}: operations per year needed for the B10d of {}	{}: для B10d {} нужно число срабатываний в год
 {}: part {} is not in the project parts	{}: изделия {} нет среди изделий проекта
@@ -2842,6 +2858,7 @@ yellow	жёлтый
 {}: string {} of PV array {}: {} is no device with PV input data	{}: цепочка {} фотоэлектрического поля {}: {} не является устройством с данными входа ФЭ
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: её свободный край ударился бы о бок шкафа
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: {} на её задней стороне ударился бы о бок шкафа
+{}: symbol {} is no function of this device	{}: символ {} не является функцией этого устройства
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеммы {} задан колодкой; измените его там (set_terminal без id) или сначала поставьте 1
@@ -2860,15 +2877,19 @@ yellow	жёлтый
 {}: the earthing busbar {} of PV array {} does not exist	{}: шины заземления {} фотоэлектрического поля {} не существует
 {}: the freestanding PV array {} stands on {}	{}: наземное фотоэлектрическое поле {} стоит на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземные фотоэлектрические поля {} и {} накладываются друг на друга
+{}: the function has a single-line placement already	{}: у функции уже есть однолинейное размещение
+{}: the function texts of the two symbols differ	{}: тексты функций двух символов различаются
 {}: the further designation {} is not a reference designation	{}: дополнительное обозначение {} не является референсным обозначением
 {}: the further designation {} is the tag of another device	{}: дополнительное обозначение {} является обозначением другого устройства
 {}: the generator junction box {} of PV array {} does not exist	{}: генераторной соединительной коробки {} фотоэлектрического поля {} не существует
+{}: the labels of the two symbols differ	{}: метки двух символов различаются
 {}: the lightning protection has no earth electrode	{}: у молниезащиты нет заземлителя
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
 {}: the module {} of PV array {} has no electrical data	{}: у модуля {} фотоэлектрического поля {} нет электрических данных
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: пары, через которые проходит ток, не соответствуют точкам подключения его определения функции, расчёты останавливаются там
 {}: the station has no port {}	{}: у станции нет порта {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: цепочки фотоэлектрического поля {} соединяют {} модулей, в поле {}
+{}: the symbol is the function of further placements	{}: символ является функцией дополнительных размещений
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) больше рабочей зоны {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: толщина {} – {} мм, {} обрабатывает не более {} мм
 {}: there is no letter-code class {}	{}: класса буквенного кода {} нет

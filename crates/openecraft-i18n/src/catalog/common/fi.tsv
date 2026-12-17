@@ -121,6 +121,7 @@ Connecting…	Yhdistetään…
 Connection class	Yhteysluokka
 Connection class {} already exists	Yhteysluokka {} on jo olemassa
 Connection point	Liitäntäpiste
+Connection point {}	Liitäntäpiste {}
 Connection points	Liitäntäpisteet
 Connections	Yhteydet
 Connector	Liitin

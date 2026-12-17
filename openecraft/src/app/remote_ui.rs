@@ -298,6 +298,11 @@ impl App {
                 self.notify_warning(ctx, tr_fmt!("Not changed: {}. Your version is kept in the Project server pane.", who.join(", ")));
             }
         }
+        // What went back with the refused changes needs no lock.
+        let free: Vec<Target> = match &self.remote.shared {
+            Some(sh) if !held.is_empty() => sh.unlocked_changes(&self.session.prj).into_iter().filter(|t| free.contains(t)).collect(),
+            _ => free,
+        };
         if !free.is_empty() {
             self.remote.lock(free);
         }
@@ -396,15 +401,20 @@ impl App {
         sh.owns(Target::Page(id)).then(|| ("✏".to_string(), crate::style::ok()))
     }
 
-    /// The user holding the lock of the current page (another session).
     /// Page `page` is locked by another user of the shared project.
     pub(super) fn page_held_by_other(&self, page: usize) -> bool {
         let Some(id) = self.session.prj.pages.get(page).map(|p| p.id) else { return false };
         self.front_shared().is_some_and(|sh| sh.holder(Target::Page(id)).is_some())
     }
 
+    /// The user holding the lock of the current page (another session).
     pub(super) fn page_locked_by(&self) -> Option<String> {
-        let id = self.session.prj.pages.get(self.session.page)?.id;
+        self.page_holder(self.session.page)
+    }
+
+    /// The other user holding the lock of page `page`.
+    pub(super) fn page_holder(&self, page: usize) -> Option<String> {
+        let id = self.session.prj.pages.get(page)?.id;
         Some(self.front_shared()?.holder(Target::Page(id))?.user.clone())
     }
 

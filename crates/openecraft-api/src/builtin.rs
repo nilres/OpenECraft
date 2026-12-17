@@ -297,7 +297,7 @@ pub const TYPED: &[&str] = &[
     "insert_macro", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "list_symbols", "place_symbol", "place_part", "update_symbol", "place_pin_label", "place_contact_image", "add_wire", "connect", "update_wire",
     "add_text", "update_text", "add_shape", "update_shape", "move_layer", "move_symbol", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "bring_to_front", "send_to_back", "place_interruption_texts", "copy_items", "delete_items",
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
-    "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
+    "add_connection_definition", "place_definition_point", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
     "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_racks", "list_report_blocks", "list_report_schemes", "run_report_definition", "list_report_definitions", "list_single_line", "get_template",
     "connect_flat_cable", "move_plug_pin", "sort_plug_pins",
@@ -345,7 +345,7 @@ pub const TYPED: &[&str] = &[
     // terminals
     "list_strips", "add_strip", "add_spare_terminal", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers",
     // config, device boxes, devices
-    "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_accessories", "list_unplaced",
+    "list_macro_boxes", "get_configuration", "list_device_boxes", "list_devices", "list_placements", "list_accessories", "list_unplaced",
     "set_option", "delete_option", "add_rule", "delete_rule", "add_device_box", "update_device_box", "show_device_pins", "add_device_connections", "update_device_connection",
     "rename_device", "delete_device", "rename_symbol_device", "renumber_devices", "device_tags", "next_device_tag",
     // electrical, field, grid, installation

@@ -54,7 +54,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
@@ -138,7 +138,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(Giver::Region(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
@@ -539,7 +539,7 @@ impl App {
         ui.label(RichText::new(tr("Connection definition point")).strong());
         let pg = &self.session.prj.pages[pi];
         let Some(before) = pg.conn_defs.iter().find(|c| c.id == id).cloned() else { return };
-        let on_wire = conndef::wire_at(pg, before.pos).map(|w| w.id);
+        let on_wire = conndef::wire_of(pg, &before).map(|w| w.id);
         if let Some(net) = on_wire.and_then(|w| self.session.analysis.open.net_of_wire(w)) {
             let mut v: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             v.sort_by(|a, b| natural_cmp(a, b));
@@ -1098,8 +1098,9 @@ impl App {
         // Number, connected points, first wire and all wires (page, id).
         type Row = (String, String, (usize, u64), Vec<(usize, u64)>);
         let mut rows: Vec<Row> = Vec::new();
+        let points = openecraft_core::conndef::Index::all(&self.session.prj);
         for net in wirenum::units(&self.session.prj, &self.session.analysis.open).iter().filter(|n| !n.wires.is_empty()) {
-            let number = wirenum::number_of(&self.session.prj, net);
+            let number = wirenum::number_in(&self.session.prj, &points, net);
             let mut pins: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             pins.sort_by(|a, b| natural_cmp(a, b));
             pins.dedup();

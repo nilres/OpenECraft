@@ -122,6 +122,7 @@ Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
 Connection point	Csatlakozási pont
+Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
 Connections	Összeköttetések
 Connector	Csatlakozó

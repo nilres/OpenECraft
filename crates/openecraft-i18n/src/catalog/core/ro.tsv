@@ -335,7 +335,6 @@ Conductor class	Clasa conductorului
 Conductors selected for current-carrying capacity and voltage drop	Conductoare alese după curentul admisibil și căderea de tensiune
 Conduit	Tub de protecție
 Connected	Ocupat
-Connection definition point on page {} is not applied to its connection	Punctul de definire a conexiunii de pe pagina {} nu este aplicat conexiunii sale
 Connection definition point on page {} is not on a wire	Punctul de definire a conexiunii de pe pagina {} nu se află pe un conductor
 Connection definitions	Definiții de conexiune
 Connection list	Listă de conexiuni
@@ -346,6 +345,7 @@ Connection point {} lies on another one.	Punctul de conexiune {} se suprapune pe
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Simbolul de conexiune de pe pagina {} cablează conexiunea sa în buclă: simbolurile conexiunii îi dau mai multe fire decât au nevoie aparatele sale
 Connection symbols	Simboluri de conexiune
 Connection type	Tip de conexiune
+Connection {}	Conexiunea {}
 Connection {} has contradicting connection definition points	Conexiunea {} are puncte de definire a conexiunii contradictorii
 Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
@@ -396,6 +396,7 @@ Copper bar {}: {} segments need {} bends	Bara de cupru {}: {} segmente necesită
 Copper-bonded steel	Oțel cuprat
 Copy ({}) of the archive of {}	Copie ({}) a arhivei din {}
 Copy ({}) of the archive of {}: {}	Copie ({}) a arhivei din {}: {}
+Core {}	Fir {}
 Core {} occurs more than once on cable {}	Firul {} apare de mai multe ori pe cablul {}
 Cores used	Fire utilizate
 Cores × cross-section	Conductoare × secțiune
@@ -465,6 +466,7 @@ Daylight: no window to the sky	Lumină naturală: nicio fereastră către cer
 Daylight: the room has no window to the sky, asked for {}	Lumină naturală: încăperea nu are nicio fereastră către cer, cerut {}
 Default {} ({})	Implicit {} ({})
 Definition	Definiție
+Definition points on no line	Puncte de definire în afara unei linii
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -754,6 +756,7 @@ Functional assignment (==)	Alocare funcțională (==)
 Functional bonding	Legătură echipotențială funcțională
 Furniture is at least 10 mm wide, deep and high	Mobilierul are cel puțin 10 mm lățime, adâncime și înălțime
 Furniture stands between the floor and the ceiling at {} mm	Mobilierul se află între podea și tavan, la {} mm
+Further placement of	Plasare suplimentară a
 Further reference designations	Alte denumiri de referință
 Fuse (NFPA)	Siguranță fuzibilă (NFPA)
 Fuse (single-line)	Siguranță fuzibilă (monofilar)
@@ -1544,6 +1547,8 @@ Plug data of {} without pins	Date de conector pentru {} fără pini
 Plug female socket	Mufă mamă de conector
 Plug male pin	Pin tată de conector
 Plug pin and socket	Pin de conector și mufă
+Plug pin {}	Pin de conector {}
+Plug pins	Pini de conector
 Plug tag, e.g. -X10 (default: all plugs)	Identificatorul conectorului, de ex. -X10 (implicit: toți conectorii)
 Plug, socket outlet	Conector, priză
 Plug-in jumper	Punte de inserție
@@ -2116,10 +2121,12 @@ Terminal parts	Articole capete
 Terminal strip data of {} without terminals	Date de șir de borne pentru {} fără borne
 Terminal strip overview	Prezentare șiruri de borne
 Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
+Terminal {}	Bornă {}
 Terminal, square (CH)	Bornă, pătrată (CH)
 Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
 Text file	Fișier text
+Texts of further placements dropped, as their functions have others: {}	Textele unor plasări suplimentare au fost eliminate, deoarece funcțiile lor au altele: {}
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro 3D {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
 The DXF file contains nothing that can be imported	Fișierul DXF nu conține nimic ce poate fi importat
@@ -2170,6 +2177,8 @@ The format ended with an error	Formatul s-a încheiat cu o eroare
 The formula ends too early	Formula se termină prea devreme
 The frame takes 0 to less than 1 of a window	Rama ocupă de la 0 la mai puțin de 1 dintr-o fereastră
 The function definition needs a key and a name	Definiția de funcție necesită o cheie și un nume
+The function shown by {} is in an inactive option or outside this subproject	Funcția afișată de {} este într-o opțiune inactivă sau în afara acestui subproiect
+The function shown by {} is not in the project	Funcția afișată de {} nu este în proiect
 The glare from the windows at the seat with the most: DGP {}, {}	Orbirea provocată de ferestre la locul cu valoarea cea mai mare: DGP {}, {}
 The illuminance outside is above 0	Iluminarea exterioară este peste 0
 The index of the project names no file layout: it was not written by OpenECraft	Indexul proiectului nu indică nicio structură a fișierelor: nu a fost scris de OpenECraft
@@ -2633,6 +2642,7 @@ yellow	galben
 {} from the left	{} văzut din stânga
 {} from the right	{} văzut din dreapta
 {} frozen routes changed their length	{} trasee fixate și-au modificat lungimea
+{} further placements repaired	{} plasări suplimentare reparate
 {} has neither a light distribution nor a luminous flux	{} nu are nici distribuție luminoasă, nici flux luminos
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
 {} has no door or window {}	{} nu are ușa sau fereastra {}
@@ -2648,6 +2658,11 @@ yellow	galben
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
 {} is a colour code of IEC 60757	{} este un cod de culoare IEC 60757
+{} is a further placement of a function with another device tag	{} este o plasare suplimentară a unei funcții cu alt identificator de dispozitiv
+{} is a further placement of a placement, not of a function	{} este o plasare suplimentară a unei plasări, nu a unei funcții
+{} is a further placement with data of its own that is not shown	{} este o plasare suplimentară cu date proprii care nu sunt afișate
+{} is a further placement: its data is changed at its function	{} este o plasare suplimentară: datele sale se modifică la funcția sa
+{} is a further placement: its device tag is changed at its function	{} este o plasare suplimentară: identificatorul său de dispozitiv se modifică la funcția sa
 {} is a name the file system keeps for a device	{} este un nume pe care sistemul de fișiere îl rezervă unui dispozitiv
 {} is a setting of the user: only the settings file of the user holds it	{} este o setare a utilizatorului: doar fișierul de setări al utilizatorului o conține
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} este o setare a acestui calculator: setați-o în fereastra de setări sau cu set_setting_level
@@ -2811,6 +2826,7 @@ yellow	galben
 {}: none for this cross-section	{}: niciunul pentru această secțiune
 {}: not in the single-line diagram	{}: nu este în schema monofilară
 {}: not placed in the panel layout	{}: nu este plasat în amplasarea în tablou
+{}: only a single-line or overview symbol can be a further placement	{}: doar un simbol monofilar sau de prezentare generală poate fi o plasare suplimentară
 {}: only terminals on schematic pages have levels ({})	{}: doar bornele de pe paginile de schemă au niveluri ({})
 {}: operations per year needed for the B10d of {}	{}: sunt necesare manevrele pe an pentru B10d al lui {}
 {}: part {} is not in the project parts	{}: articolul {} nu se află în articolele proiectului
@@ -2842,6 +2858,7 @@ yellow	galben
 {}: string {} of PV array {}: {} is no device with PV input data	{}: șirul {} al câmpului fotovoltaic {}: {} nu este un dispozitiv cu date de intrare fotovoltaică
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: marginea lui liberă ar lovi partea laterală a dulapului
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: {} de pe spatele lui ar lovi partea laterală a dulapului
+{}: symbol {} is no function of this device	{}: simbolul {} nu este o funcție a acestui dispozitiv
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: borna {} are nivelul de la șir; schimbați-l acolo (set_terminal fără id) sau setați-l întâi la 1
@@ -2860,15 +2877,19 @@ yellow	galben
 {}: the earthing busbar {} of PV array {} does not exist	{}: bara de împământare {} a câmpului PV {} nu există
 {}: the freestanding PV array {} stands on {}	{}: câmpul PV la sol {} stă pe {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: câmpurile PV la sol {} și {} se suprapun
+{}: the function has a single-line placement already	{}: funcția are deja o plasare monofilară
+{}: the function texts of the two symbols differ	{}: textele de funcție ale celor două simboluri diferă
 {}: the further designation {} is not a reference designation	{}: denumirea suplimentară {} nu este o denumire de referință
 {}: the further designation {} is the tag of another device	{}: denumirea suplimentară {} este identificatorul altui dispozitiv
 {}: the generator junction box {} of PV array {} does not exist	{}: cutia de joncțiune a generatorului {} a câmpului PV {} nu există
+{}: the labels of the two symbols differ	{}: etichetele celor două simboluri diferă
 {}: the lightning protection has no earth electrode	{}: protecția contra trăsnetului nu are priză de pământ
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
 {}: the module {} of PV array {} has no electrical data	{}: modulul {} al câmpului fotovoltaic {} nu are date electrice
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: perechile prin care trece curentul nu se potrivesc cu punctele de conexiune ale definiției sale de funcție, calculele se opresc acolo
 {}: the station has no port {}	{}: stația nu are portul {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: șirurile câmpului fotovoltaic {} conectează {} module, câmpul are {}
+{}: the symbol is the function of further placements	{}: simbolul este funcția unor plasări suplimentare
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) este mai mare decât zona de lucru a {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
 {}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}

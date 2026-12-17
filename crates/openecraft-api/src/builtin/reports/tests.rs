@@ -187,6 +187,31 @@ fn run_report_definition_lists_the_markers_of_the_analysis() {
     assert!(rows[0][1].as_str().unwrap().parse::<u32>().unwrap() > 1, "{rows:?}");
 }
 
+#[test]
+fn run_report_definition_lists_the_connections_of_the_analysis() {
+    let (p, prj) = setup();
+    let def = json!({ "root": "connection", "filter": "cable", "columns": [{ "header": "Key", "format": "connection.key" }, { "header": "Cable", "format": "cable" }] }).to_string();
+    let out = read_answer(&p, &prj, "run_report_definition", json!({ "definition": def }));
+    let rows = out["rows"].as_array().unwrap();
+    assert!(!rows.is_empty(), "{rows:?}");
+    assert!(rows.iter().all(|r| r[0].as_str().unwrap().contains('-') && !r[1].as_str().unwrap().is_empty()), "{rows:?}");
+}
+
+#[test]
+fn run_report_definition_lists_the_reserve_cores_and_open_connection_points() {
+    let (p, mut prj) = setup();
+    // Terminal 3 without its wires is open, and its core a reserve.
+    prj.pages[1].wires.retain(|w| w.a.x != 76.0 || w.a.y < 116.0);
+    let run = |def: serde_json::Value| read_answer(&p, &prj, "run_report_definition", json!({ "definition": def.to_string() }))["rows"].as_array().unwrap().clone();
+    let cores = run(json!({ "root": "cable_core", "columns": [{ "header": "Cable", "format": "cable_core.cable" }, { "header": "Core", "format": "core" }, { "header": "Reserve", "format": "reserve" }, { "header": "Source", "format": "source" }] }));
+    assert!(!cores.is_empty() && cores.iter().all(|r| !r[0].as_str().unwrap().is_empty() && (r[2] == "true") == r[3].as_str().unwrap().is_empty()), "{cores:?}");
+    assert!(cores.contains(&json!(["-W1", "GY", "true", ""])), "{cores:?}");
+    let open = run(json!({ "root": "terminal", "filter": "if(terminal.target, \"\", \"open\")", "columns": [{ "header": "Strip", "format": "strip" }, { "header": "Terminal", "format": "terminal.terminal" }] }));
+    let wired = run(json!({ "root": "terminal", "filter": "target", "columns": [{ "header": "Strip", "format": "strip" }, { "header": "Side", "format": "side" }] }));
+    assert!(!wired.is_empty() && wired.iter().all(|r| ["External", "Internal"].contains(&r[1].as_str().unwrap())), "{wired:?}");
+    assert_eq!(open, vec![json!(["-X1", "3"])]);
+}
+
 /// The demo project with terminal diagram blocks at =A1, =A1.P2, =A10 and =B1+CAB1, their pages
 /// generated (one step, undone exactly).
 fn blocks_at_levels() -> (crate::Plugins, Project) {
@@ -464,4 +489,74 @@ fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs(
     report_blocks::generate_all_with(&mut placed, reports).unwrap();
     let done = read_answer(&p, &placed, "update_report_level", json!({}));
     assert_eq!(done["skipped"], json!(["Parts"]), "{done}");
+}
+
+/// A plugin with a code step that declares it reads the printing area: it adds a row with the number of revisions.
+struct Revisions;
+
+impl crate::Plugin for Revisions {
+    fn info(&self) -> crate::Info {
+        crate::Info { id: "revisions".into(), name: crate::Text::Borrowed("Revisions"), version: "1".into(), description: crate::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+        use openecraft_core::report_queries::Area;
+        reg.report_step_reads("count_revisions", "Count revisions", &[Area::Printing], |rd, mut t| {
+            let n = rd.view(&[Area::Printing]).revisions.len();
+            t.push(vec!["Revisions".into(), n.to_string()], None);
+            Ok(t)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_definition_with_a_declared_step_is_kept_by_an_unrelated_edit_and_computed_again_by_a_read_one() {
+    use openecraft_core::analysis::{Analysis, QueryDb};
+    use openecraft_core::model::ReportId;
+    let (mut p, prj) = setup();
+    p.add(&Revisions, crate::Origin::BuiltIn).unwrap();
+    p.add(&Stepper, crate::Origin::BuiltIn).unwrap();
+    let tool = crate::output::find("list_report_steps").unwrap();
+    let listed = (tool.run)(&p, None, &crate::Args(&serde_json::Map::new()), &mut crate::output::NoFiles).unwrap();
+    assert_eq!(listed, json!([{ "name": "count_revisions", "title": "Count revisions", "reads": ["printing"] }, { "name": "count_rows", "title": "Count rows" }]));
+
+    let mut declared = parts_by_number();
+    declared["code"] = json!("count_revisions");
+    let mut undeclared = parts_by_number();
+    undeclared["name"] = json!("parts_counted");
+    undeclared["code"] = json!("count_rows");
+    let prj = step(&p, &prj, "define_report", json!({ "definition": declared.to_string() }), true, &[]);
+    let mut prj = step(&p, &prj, "define_report", json!({ "definition": undeclared.to_string() }), true, &[]);
+    let reports = p.reports_of(&prj);
+    let of = |name: &str| reports.iter().find(|r| r.name == name).unwrap();
+    assert!(of("parts_by_number").reads.is_some() && of("parts_by_number").areas.contains(&openecraft_core::report_queries::Area::Printing));
+    assert!(of("parts_counted").reads.is_none() && of("parts_counted").key.is_none(), "an undeclared step keeps the definition reading everything");
+    assert_eq!(p.reports_of(&prj).iter().map(|r| r.key).collect::<Vec<_>>(), reports.iter().map(|r| r.key).collect::<Vec<_>>());
+
+    let analyse = |prj: &openecraft_core::model::Project, cache: &mut QueryDb| -> Analysis {
+        let mut an = cache.analyse(prj);
+        an.set_reports(p.reports_of(prj));
+        an
+    };
+    let id = ReportId::new("parts_by_number");
+    let mut cache = QueryDb::default();
+    let first = analyse(&prj, &mut cache);
+    let before = first.report(&prj, id).unwrap();
+    assert_eq!(before.rows.last().unwrap(), &vec!["Revisions".to_string(), prj.revisions.len().to_string()]);
+    assert_eq!(first.reports_computed(), 1);
+
+    prj.report_blocks.push(Default::default());
+    let an = analyse(&prj, &mut cache);
+    assert!(std::sync::Arc::ptr_eq(&before, &an.report(&prj, id).unwrap()), "kept after an unrelated edit");
+    assert_eq!(an.reports_computed(), 1);
+    assert!(an.reports_undeclared().is_empty(), "{:?}", an.reports_undeclared());
+
+    prj.revisions.push(Default::default());
+    let an = analyse(&prj, &mut cache);
+    let after = an.report(&prj, id).unwrap();
+    assert_eq!(after.rows.last().unwrap(), &vec!["Revisions".to_string(), prj.revisions.len().to_string()], "computed again: the step reads the revisions");
+    assert_eq!(an.reports_computed(), 2);
+    assert!(an.reports_undeclared().is_empty(), "{:?}", an.reports_undeclared());
+    assert_eq!(*after, (p.report_of(&prj, "parts_by_number").unwrap().run)(&prj, &an).unwrap(), "the same table as its run");
 }

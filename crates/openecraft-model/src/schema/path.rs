@@ -254,6 +254,7 @@ pub fn objects(prj: &Project, kind: ObjectClass) -> Vec<Object> {
             .pages
             .iter()
             .flat_map(|p| p.symbols.iter())
+            .filter(|s| !s.is_placement())
             .map(|s| Object::Function(s.id))
             .filter(|o| o.classes(prj).contains(&kind))
             .collect(),
@@ -354,7 +355,7 @@ fn function_symbols(prj: &Project, tag: &str) -> Vec<Node> {
     }
     properties::placed_symbols(prj, tag)
         .into_iter()
-        .filter(|s| prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()))
+        .filter(|s| prj.symbol(&s.sym).is_some_and(|d| s.func(&d).has_tag()))
         .map(|s| Node::Object(Object::Function(s.id)))
         .collect()
 }
@@ -379,7 +380,7 @@ fn targets(prj: &Project, symbol: u64, pin: usize) -> Vec<Node> {
     let start = def.pin_world(pin, s.pos, s.rot, s.mirror).key();
     let mut landed: HashMap<(i64, i64), Vec<(u64, usize)>> = HashMap::new();
     for t in &page.symbols {
-        let Some(d) = prj.symbol(&t.sym).filter(|d| d.func.has_tag() && !t.tag.is_empty()) else { continue };
+        let Some(d) = prj.symbol(&t.sym).filter(|d| t.func(d).has_tag() && !t.tag.is_empty()) else { continue };
         for j in (0..d.pins.len()).filter(|j| !d.pins[*j].internal) {
             landed.entry(d.pin_world(j, t.pos, t.rot, t.mirror).key()).or_default().push((t.id, j));
         }
@@ -521,6 +522,7 @@ pub fn reference(prj: &Project, obj: &Object) -> String {
         Object::Function(id) => format!("function:{id}"),
         Object::Cable(tag) => format!("cable:{tag}"),
         Object::Part(number) => format!("part:{number}"),
+        Object::Connection(key) => format!("connection:{key}"),
         Object::Derived(kind, i) => format!("{}:{i}", kind.key()),
     }
 }

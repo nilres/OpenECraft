@@ -321,7 +321,6 @@ Conductor class	導体クラス
 Conductors selected for current-carrying capacity and voltage drop	許容電流と電圧降下に基づいて導体を選定
 Conduit	電線管
 Connected	接続済み
-Connection definition point on page {} is not applied to its connection	ページ {} の接続定義ポイントが接続に適用されていません
 Connection definition point on page {} is not on a wire	ページ {} の接続定義ポイントが電線上にありません
 Connection definitions	接続定義
 Connection list	接続リスト
@@ -332,6 +331,7 @@ Connection point {} lies on another one.	接続ポイント {} が別の接続�
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	ページ {} の接続シンボルがその接続をループ状に配線しています：接続のシンボルが機器に必要な数より多い電線を与えています
 Connection symbols	接続シンボル
 Connection type	接続タイプ
+Connection {}	接続 {}
 Connection {} has contradicting connection definition points	接続 {} に矛盾する接続定義ポイントがあります
 Connections of the conductors	導体の接続
 Connector pin-outs and flat cables	コネクタのピン配置とフラットケーブル
@@ -382,6 +382,7 @@ Copper bar {}: {} segments need {} bends	銅バー {}: {} 区間には {} 箇所
 Copper-bonded steel	銅覆鋼
 Copy ({}) of the archive of {}	{1} のアーカイブのコピー（{0}）
 Copy ({}) of the archive of {}: {}	{1} のアーカイブのコピー（{0}）：{2}
+Core {}	心線 {}
 Core {} occurs more than once on cable {}	ケーブル {1} に心線 {0} が複数あります
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
@@ -451,6 +452,7 @@ Daylight: no window to the sky	昼光: 空に面する窓なし
 Daylight: the room has no window to the sky, asked for {}	昼光: 部屋に空に面する窓がありません。求められた値 {}
 Default {} ({})	既定値 {} ({})
 Definition	定義
+Definition points on no line	線上にない定義ポイント
 Degree	度
 Degree Celsius	セルシウス度
 Degree Fahrenheit	ファーレンハイト度
@@ -735,6 +737,7 @@ Functional assignment (==)	機能割り当て (==)
 Functional bonding	機能等電位ボンディング
 Furniture is at least 10 mm wide, deep and high	家具は幅、奥行き、高さが10 mm以上です
 Furniture stands between the floor and the ceiling at {} mm	家具は床と天井の間、{} mm の高さに置かれます
+Further placement of	追加配置の元の機能
 Further reference designations	その他の参照指定
 Fuse (NFPA)	ヒューズ (NFPA)
 Fuse (single-line)	ヒューズ (単線)
@@ -1504,6 +1507,8 @@ Plug data of {} without pins	ピンのない {} のプラグデータ
 Plug female socket	プラグ メスソケット
 Plug male pin	プラグ オスピン
 Plug pin and socket	プラグピンとソケット
+Plug pin {}	プラグピン {}
+Plug pins	プラグピン
 Plug tag, e.g. -X10 (default: all plugs)	プラグのタグ、例: -X10 (既定: すべてのプラグ)
 Plug, socket outlet	プラグ、コンセント
 Plug-in jumper	プラグインジャンパー
@@ -2073,10 +2078,12 @@ Terminal parts	端末部品
 Terminal strip data of {} without terminals	端子のない {} の端子台データ
 Terminal strip overview	端子台概要
 Terminal strips and PLC addresses	端子台と PLC アドレス
+Terminal {}	端子 {}
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
@@ -2118,6 +2125,8 @@ The format ended with an error	書式がエラーで終了しました
 The formula ends too early	数式が不完全です
 The frame takes 0 to less than 1 of a window	枠は窓の0以上1未満を占めます
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
+The function shown by {} is in an inactive option or outside this subproject	{} が示す機能は無効なオプション内、またはこのサブプロジェクトの外にあります
+The function shown by {} is not in the project	{} が示す機能はプロジェクトにありません
 The glare from the windows at the seat with the most: DGP {}, {}	最も条件の悪い席での窓からのグレア: DGP {}、{}
 The illuminance outside is above 0	屋外照度は0より大きい値です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
@@ -2571,6 +2580,7 @@ yellow	黄
 {} from the left	{} (左から)
 {} from the right	{} (右から)
 {} frozen routes changed their length	{} 件の固定されたルートの長さが変わりました
+{} further placements repaired	{} 件の追加の配置を修復しました
 {} has neither a light distribution nor a luminous flux	{} には配光も光束もありません
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
@@ -2584,6 +2594,11 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a colour code of IEC 60757	{} は IEC 60757 の色コードです
+{} is a further placement of a function with another device tag	{} は別のデバイスタグを持つ機能の追加の配置です
+{} is a further placement of a placement, not of a function	{} は機能ではなく配置の追加の配置です
+{} is a further placement with data of its own that is not shown	{} は表示されない独自のデータを持つ追加の配置です
+{} is a further placement: its data is changed at its function	{} は追加の配置です: データはその機能で変更します
+{} is a further placement: its device tag is changed at its function	{} は追加の配置です: デバイスタグはその機能で変更します
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
 {} is a setting of the user: only the settings file of the user holds it	{} はユーザーの設定です: ユーザーの設定ファイルだけがこれを保持します
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
@@ -2746,6 +2761,7 @@ yellow	黄
 {}: none for this cross-section	{}：この断面積用はありません
 {}: not in the single-line diagram	{}: 単線結線図にありません
 {}: not placed in the panel layout	{}: 盤レイアウトに配置されていません
+{}: only a single-line or overview symbol can be a further placement	{}: 追加の配置にできるのは単線シンボルまたは概要シンボルだけです
 {}: only terminals on schematic pages have levels ({})	{}: 段があるのは回路図ページの端子だけです（{}）
 {}: operations per year needed for the B10d of {}	{}: {} の B10d に必要な年間動作回数
 {}: part {} is not in the project parts	{}: 部品 {} はプロジェクトの部品にありません
@@ -2775,6 +2791,7 @@ yellow	黄
 {}: string {} of PV array {}: {} is no device with PV input data	{0}：PVアレイ {2} のストリング {1}：{3} はPV入力データのある機器ではありません
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 空いている端がエンクロージャーの側面に当たります
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 背面の {} がエンクロージャーの側面に当たります
+{}: symbol {} is no function of this device	{}: シンボル {} はこのデバイスの機能ではありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 端子 {} の段は端子台から来ます。そこで変更する（id なしの set_terminal）か、先に 1 にしてください
@@ -2790,15 +2807,19 @@ yellow	黄
 {}: the earthing busbar {} of PV array {} does not exist	{0}：PVアレイ {2} の接地ブスバー {1} は存在しません
 {}: the freestanding PV array {} stands on {}	{}: 野立てPVアレイ {} が {} の上にあります
 {}: the freestanding PV arrays {} and {} stand on each other	{}: 野立てPVアレイ {} と {} が重なっています
+{}: the function has a single-line placement already	{}: この機能にはすでに単線の配置があります
+{}: the function texts of the two symbols differ	{}: 2 つのシンボルの機能テキストが異なります
 {}: the further designation {} is not a reference designation	{}: 追加の指定 {} は参照指定ではありません
 {}: the further designation {} is the tag of another device	{}: 追加の指定 {} は別のデバイスのタグです
 {}: the generator junction box {} of PV array {} does not exist	{0}：PVアレイ {2} の接続箱 {1} は存在しません
+{}: the labels of the two symbols differ	{}: 2 つのシンボルのラベルが異なります
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 電流が通過するペアが機能定義の接続ポイントに合わないため、計算はそこで止まります
 {}: the station has no port {}	{}: ステーションにポート {} がありません
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：PVアレイ {} のストリングは {} 枚のモジュールを接続していますが、アレイには {} 枚です
+{}: the symbol is the function of further placements	{}: このシンボルは追加の配置の機能です
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) は {} の加工範囲より大きいです
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません

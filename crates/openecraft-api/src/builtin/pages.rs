@@ -350,15 +350,17 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
-    let pg = &prj.pages[page_index(prj, a.req("page"))?];
+    let pi = page_index(prj, a.req("page"))?;
+    let pg = &prj.pages[pi];
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let numbers = openecraft_core::wirenum::wire_numbers(prj, &open, Some(pi));
     let mut v = page_json(pg);
     let symbols = prj.symbol_table();
     v["symbols"] = pg
         .symbols
         .iter()
         .map(|s| {
-            let mut v = symbol_json(&symbols, s);
+            let mut v = symbol_json(prj, &symbols, s);
             v["placed_properties"] = s.props.iter().map(|pp| json!({ "key": pp.key, "dx": pp.offset.x, "dy": pp.offset.y, "size": pp.size, "hidden": pp.text.hidden, "dock_to": pp.position.dock.as_ref().map(|d| d.to.as_str()) })).collect();
             v
         })
@@ -372,7 +374,7 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
                 "id": w.id,
                 "from": xy(w.a),
                 "to": xy(w.b),
-                "number": w.number,
+                "number": numbers.get(&w.id).cloned().unwrap_or_default(),
                 "color": w.color,
                 "cross_section": w.cross_section,
                 "class": w.class,
