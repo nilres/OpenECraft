@@ -906,13 +906,14 @@ and converting its files:
   anew (`create_new`), so another program writing the same cache has its own, and the clock is made anew after what
   is at its name was removed (under a name of its own while another program holds that one).
 - **Open-time indexes** (PR 5, `storage::indexes`): what an open derives from the files beyond the model is kept
-  after the sections as parts named by the index and its version (`index/<name>/<version>`; cache format 2). Each
+  after the sections as parts named by the index and its version (`index/<name>/<version>`; cache format 3). Each
   index says which files feed it (`Feeds`: the pages with `project.json`, which orders them, and `data/` and
   `documents/`, whose rows and files a page names and its read resolves; the rest; all); an open with changed files rebuilds the indexes
   they feed and the cache it writes keeps only the others; a part of another version or an unknown index is not
   taken. The first is `normalised`, what `Project::normalize` derives (the counter of ids, with the number of pages
-  and device IDs that tell its sections): written only when normalising the project changes nothing (an open of the
-  files always; a save of a project whose ids are out of step has none), and taken by an open from the cache instead
+  and device IDs that tell its sections): written by a save, only when normalising the project changes nothing (a project whose ids are
+  out of step has none; an open of the files writes the files' sections as they stand, which need not be
+  normalised, and no index), and taken by an open from the cache instead
   of normalising. The references of symbols, wires, layout and harnesses to devices and cables and the ids the rows
   of the device tables are kept under are not written and take no part in `==`: taking the index keeps the rows
   under the ids of their devices (`Project::adopt_device_ids`) and binds the references (`Project::bind_devices`),

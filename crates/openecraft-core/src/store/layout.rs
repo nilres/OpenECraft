@@ -682,7 +682,8 @@ impl ProjectFolder {
         let ((loaded, seen), encoded) = self.read_listed(clock.map(|(taken, _)| taken), listed, true).inspect_err(|_| unmake())?;
         // Handed to the writer (none: written at once, with this result).
         let written = match (clock, encoded) {
-            (Some((_, made)), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, loaded.project.clone(), &seen, made),
+            // Sections of the files as they stand, which need not be normalised: no index.
+            (Some((_, made)), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, Vec::new(), loaded.project.clone(), &seen, made),
             _ => {
                 unmake();
                 Some(Ok(false))
@@ -877,14 +878,15 @@ impl ProjectFolder {
         cache::submit_to(self.writer.as_ref(), cache::Write::new(&*self.fs, self.dir(), work))
     }
 
-    /// Writes the open cache of the sections `encoded` of the files `seen`, read with stamps of a
-    /// time; `made`: `.cache/` was made for it and goes again when no cache is written.
-    fn write_cache(&self, ctx: &Context, encoded: sections::Encoded, prj: Project, seen: &Seen, made: bool) -> Option<Result<bool, String>> {
+    /// Writes the open cache of the sections `encoded` of the files `seen`, with the open-time
+    /// indexes `built`, read with stamps of a time; `made`: `.cache/` was made for it and goes
+    /// again when no cache is written. `prj`: the project of the sections, for its drawings.
+    fn write_cache(&self, ctx: &Context, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, prj: Project, seen: &Seen, made: bool) -> Option<Result<bool, String>> {
         let mut files = cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new(), drawings: BTreeMap::new() };
         let (fs, dir, ctx, source) = (self.fs.clone(), self.dir().to_path_buf(), ctx.clone(), self.graphics());
         self.hand_over(move |stop| {
             files.drawings = source.drawings(&prj, &files.stamps);
-            let written = cache::write(&*fs, &dir, &ctx, FOLDER_LAYOUT, encoded, &prj, files, stop);
+            let written = cache::write(&*fs, &dir, &ctx, FOLDER_LAYOUT, encoded, built, files, stop);
             cache::log(&dir, &format!("written: {written:?}"));
             // A write that stopped leaves `.cache/` to the newer one, which may have begun in it.
             if written != Ok(true) && made && !stop() {
@@ -2034,8 +2036,9 @@ fn write_saved(fs: &dyn FileSystem, dir: &Path, ctx: &Context, mut prj: Project,
     }
     let drawings = source.drawings(&prj, &seen.stamps);
     let files = cache::Files { stamps: seen.stamps, sha256: seen.sha256, documents: BTreeSet::new(), drawings };
-    // The files were written from this project: its sections are theirs.
-    let written = sections::encode(&mut prj, cache::CODEC).and_then(|encoded| encoded.map_or(Ok(false), |encoded| cache::write(fs, dir, ctx, FOLDER_LAYOUT, encoded, &prj, files, stop)));
+    // The files were written from this project: its sections are theirs, and so are
+    // its open-time indexes.
+    let written = sections::encode(&mut prj, cache::CODEC).and_then(|encoded| encoded.map_or(Ok(false), |encoded| cache::write(fs, dir, ctx, FOLDER_LAYOUT, encoded, storage::indexes::build(&prj), files, stop)));
     cache::log(dir, &format!("written after a save: {written:?}"));
     if written != Ok(true) && clock.is_some_and(|(_, made)| made) && !stop() {
         cache::unmake(fs, dir);

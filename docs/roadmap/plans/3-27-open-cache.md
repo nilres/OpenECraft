@@ -182,10 +182,11 @@ normalise, session indexes, analysis) and caches what is a pure function of the 
 benchmark, tests, `OPENECRAFT_CACHE_LOG`). At 1,000 pages on the memory file system an open from the cache took about
 260 ms, of it normalising 58 ms, the largest phase that is a pure function of the files (decode 30 ms, resolve 25 ms;
 the rest is reading, listing and checking). The indexes are parts of the cache after the sections, named
-`index/<name>/<version>` (`storage::indexes`, cache format 2), each saying which files feed it (`Feeds`); an open with
+`index/<name>/<version>` (`storage::indexes`, cache format 3), each saying which files feed it (`Feeds`); an open with
 changed files keeps only the indexes none of them feeds. The first, `normalised`, holds the counter of ids and what
-tells its sections (pages, device IDs); it is written only when normalising the project changes nothing, and an open
-from the cache that takes it does not normalise. The references to devices and cables (`DeviceRef`, `CableRef`) are
+tells its sections (pages, device IDs); it is written by a save, only when normalising the project changes nothing (an open
+of the files writes the files' sections as they stand and no index), and an open from the cache that takes it does
+not normalise. The references to devices and cables (`DeviceRef`, `CableRef`) are
 not in the sections and take no part in `==`, nor do the ids the rows of the device tables are kept under: taking the
 index keeps the rows under the ids of their devices (`Project::adopt_device_ids`) and binds the references
 (`Project::bind_devices`), and the index is written only when that gives them as normalising does
