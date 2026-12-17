@@ -1,1 +1,2 @@
-- **Properties, Page properties and Settings layout:** redesigned the Properties pane and floating double-click window, Page properties, and all 15 Settings categories with elevated tonal cards, segmented tabs, aligned two-column label/value grids, collapsible per-pin Source/target overrides, and a resizable Settings window with a unified sidebar.
+- **Properties and page properties:** what is selected stands at the top with its symbol, place and tag; the fields below are aligned in cards, and the sides of the connection points (source or target) open on a click.
+- **Settings:** the dialog can be made larger, its pages are divided into cards.

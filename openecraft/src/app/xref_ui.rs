@@ -10,7 +10,7 @@ impl App {
         let mut edited = self.session.prj.xref.clone();
         let x = &mut edited;
         ui.scope(|ui| {
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::Grid::new("xref").num_columns(2).min_col_width(110.0).spacing([14.0, 6.0]).show(ui, |ui| {
                     ui.label(tr("Prefix"));
                     ui.add(egui::TextEdit::singleline(&mut x.prefix).desired_width(60.0));
@@ -21,23 +21,31 @@ impl App {
                     ui.label(tr("Row"));
                     ui.checkbox(&mut x.row, tr("Show the row after the column"));
                     ui.end_row();
+                    ui.label(tr("Row separator"));
+                    let mut row_sep = x.effective_row_separator().to_string();
+                    let resp = ui.add_enabled(x.row, egui::TextEdit::singleline(&mut row_sep).desired_width(60.0))
+                        .on_hover_text(tr("Leave empty to join column and row without a separator (/3.4B)"));
+                    if resp.changed() {
+                        x.row_separator = if row_sep == x.separator { None } else { Some(row_sep) };
+                    }
+                    ui.end_row();
                 });
-                let sample = format!("{}3{}4{}", x.prefix, x.separator, if x.row { format!("{}B", x.separator) } else { String::new() });
+                let sample = format!("{}3{}4{}", x.prefix, x.separator, if x.row { format!("{}B", x.effective_row_separator()) } else { String::new() });
                 ui.label(RichText::new(tr_fmt!("Example: {}", sample)).monospace());
                 ui.checkbox(&mut x.first_only, tr("Show only the first cross reference to each representation type"))
                     .on_hover_text(tr("The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed"));
             });
-            openecraft_panes::ui_kit::card(ui, |ui| {
-                openecraft_panes::ui_kit::card_header(ui, tr("Structure of the target page"));
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card_header(ui, tr("Structure of the target page"));
                 for s in [XrefStructure::Different, XrefStructure::Always, XrefStructure::Never] {
                     ui.radio_value(&mut x.structure, s, structure_title(s));
                 }
-                openecraft_panes::ui_kit::hairline(ui);
-                openecraft_panes::ui_kit::card_header(ui, tr("Page of the target"));
+                openecraft_ui::ui_kit::hairline(ui);
+                openecraft_ui::ui_kit::card_header(ui, tr("Page of the target"));
                 for p in [XrefPage::Full, XrefPage::LocalInSection] {
                     ui.radio_value(&mut x.page, p, page_title(p));
                 }
-                openecraft_panes::ui_kit::hairline(ui);
+                openecraft_ui::ui_kit::hairline(ui);
                 egui::Grid::new("xref_default_grid").num_columns(2).min_col_width(160.0).spacing([14.0, 6.0]).show(ui, |ui| {
                     ui.label(RichText::new(tr("Default for new projects")).strong())
                         .on_hover_text(tr("User setting: the page of the target in projects created with New project"));
@@ -49,8 +57,8 @@ impl App {
                     ui.end_row();
                 });
             });
-            openecraft_panes::ui_kit::card(ui, |ui| {
-                openecraft_panes::ui_kit::card_header(ui, tr("Interruption points refer to"));
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card_header(ui, tr("Interruption points refer to"));
                 for m in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain] {
                     ui.radio_value(&mut x.interruptions, m, interruption_title(m));
                 }
@@ -61,7 +69,7 @@ impl App {
                     ui.end_row();
                 });
                 ui.label(RichText::new(tr("Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}")).small().weak());
-                let reference = format!("{}3{}2", x.prefix, x.separator);
+                let reference = format!("{}3{}2{}", x.prefix, x.separator, if x.row { format!("{}B", x.effective_row_separator()) } else { String::new() });
                 let sample = |name: &str| {
                     Some(match name {
                         "ref" => format!("=DIS+C1{reference}"),
@@ -77,7 +85,7 @@ impl App {
                 let pattern = if x.interruption_text.trim().is_empty() { DEFAULT_INTERRUPTION_TEXT } else { x.interruption_text.as_str() };
                 ui.label(RichText::new(tr_fmt!("Example: {}", references::fill(pattern, sample))).monospace());
             });
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 let mut image = !x.hide_contact_image;
                 if ui.checkbox(&mut image, tr("Contact image of coils and overload relays")).changed() {
                     x.hide_contact_image = !image;

@@ -11,6 +11,14 @@ impl App {
         self.page_numbering_window(ctx);
     }
 
+    /// Opens the device numbering: the run starts from the format new devices get their tags by.
+    pub(super) fn open_device_numbering(&mut self) {
+        if self.session.prj.device_tags.by_format {
+            self.numbering_ui.devices.format = self.session.prj.device_tags.format.clone();
+        }
+        self.numbering_ui.show_devices = true;
+    }
+
     fn device_numbering_window(&mut self, ctx: &egui::Context) {
         if !self.numbering_ui.show_devices {
             return;
@@ -140,7 +148,7 @@ impl App {
             Ok(tag) => ui.label(RichText::new(tr_fmt!("e.g. {}", tag)).weak()),
             Err(e) => ui.colored_label(ui.visuals().error_fg_color, e),
         };
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.checkbox(&mut t.draft.by_format, tr("Tag new devices by format"));
             ui.label(RichText::new(tr("Off: identifying letters and a counter per structure (-K1, -K2).")).weak());
             ui.add_enabled_ui(t.draft.by_format, |ui| {
@@ -181,7 +189,7 @@ impl App {
                 ui.label(RichText::new(tr("Fields: {letter} identifying letter, {n} counter, {page} page, {column} and {row} where the device is placed; a width writes leading zeros ({page:2} gives 09 for page 9). Without {n}, a second device in the same place gets .2.")).weak());
             });
         });
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             egui::Grid::new("device_tag_counter").num_columns(2).min_col_width(110.0).spacing([14.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Start at"));
                 ui.add(egui::DragValue::new(&mut t.draft.start).range(0..=1_000_000).clamp_existing_to_range(false));
@@ -190,7 +198,7 @@ impl App {
                 ui.add(egui::DragValue::new(&mut t.draft.step).range(1..=1000).clamp_existing_to_range(false));
                 ui.end_row();
             });
-            openecraft_panes::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             ui.radio_value(&mut t.draft.reuse, Reuse::Never, tr("A number once given is not given again"));
             ui.radio_value(&mut t.draft.reuse, Reuse::FillGaps, tr("Fill the gaps of deleted devices"));
             ui.label(RichText::new(tr("Moving a device never changes its tag: Device numbering brings the tags in line with their places again.")).weak());

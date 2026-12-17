@@ -794,7 +794,7 @@ impl App {
         let mut keys = Vec::new();
         let with_key: Vec<String> = self.assistant.settings.providers.iter().filter(|p| self.assistant.has_key(&p.id)).map(|p| p.id.clone()).collect();
         for p in self.assistant.settings.providers.iter_mut() {
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.radio_value(&mut self.assistant.settings.current, p.id.clone(), "");
                     ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(200.0));
@@ -887,8 +887,8 @@ impl App {
         });
         ui.weak(tr("In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS)."));
 
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Changes"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Changes"));
             let approvals = &mut self.assistant.settings.approvals;
             ui.checkbox(&mut approvals.everything, tr("Run every change of the assistant without asking"))
                 .on_hover_text(tr("Each request can still be taken back with one undo or Restore"));
@@ -916,8 +916,8 @@ impl App {
     /// The MCP endpoint for agents on this computer.
     fn endpoint_settings(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("AI agents on this computer (MCP)"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("AI agents on this computer (MCP)"));
             ui.weak(tr("Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it."));
             let s = &mut self.assistant.settings;
             let before = (s.endpoint, s.port);

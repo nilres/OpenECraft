@@ -222,15 +222,6 @@ pub fn options(ui: &mut egui::Ui, part: &mut ReportPart, info: &ReportInfo) -> O
 
 /// The switch of device `tag` for the distribution board overview: shown as its part
 /// says, always or never. Gives the value picked (empty: automatic).
-pub fn board_overview_row(ui: &mut egui::Ui, prj: &Project, tag: &str) -> Option<String> {
-    ui.horizontal(|ui| {
-        ui.label(tr("Distribution board overview"));
-        board_overview_field(ui, prj, tag)
-    })
-    .inner
-}
-
-/// Only the combo box of [`board_overview_row`], for aligned two-column grids.
 pub fn board_overview_field(ui: &mut egui::Ui, prj: &Project, tag: &str) -> Option<String> {
     use openecraft_core::properties::{self, Object};
     let obj = Object::Device(tag.to_string());

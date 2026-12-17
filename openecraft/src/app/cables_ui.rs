@@ -11,13 +11,14 @@ impl App {
         let (mut number, mut remove) = (false, false);
         let units = wirenum::units(&self.session.prj, &self.session.analysis.open);
         let nets: Vec<&openecraft_core::netlist::Net> = units.iter().map(|n| &**n).filter(|n| !n.wires.is_empty() && !n.pins.is_empty()).collect();
-        let numbered = nets.iter().filter(|n| !wirenum::number_of(&self.session.prj, n).is_empty()).count();
+        let points = openecraft_core::conndef::Index::all(&self.session.prj);
+        let numbered = nets.iter().filter(|n| !wirenum::number_in(&self.session.prj, &points, n).is_empty()).count();
         let total = nets.len();
         let mut settings = self.session.prj.wire_numbering.clone();
         let can_number = self.plugins.command("renumber_wires").is_some();
         ui.scope(|ui| {
             let s = &mut settings;
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 for per in NumberPer::ALL {
                     ui.radio_value(&mut s.per, per, per.title());
                 }
@@ -26,11 +27,11 @@ impl App {
                     NumberPer::Wire => tr("Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two."),
                 }).weak());
             });
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 for scheme in NumberScheme::ALL {
                     ui.radio_value(&mut s.scheme, scheme, scheme.title());
                 }
-                openecraft_panes::ui_kit::hairline(ui);
+                openecraft_ui::ui_kit::hairline(ui);
                 egui::Grid::new("numbering").num_columns(2).min_col_width(110.0).spacing([14.0, 6.0]).show(ui, |ui| {
                     ui.label(tr("Prefix"));
                     ui.add(egui::TextEdit::singleline(&mut s.prefix).desired_width(80.0).hint_text(tr("e.g. W")));
@@ -68,16 +69,14 @@ impl App {
                 }
                 ui.checkbox(&mut self.numbering_overwrite, tr("Include manually set numbers"));
             });
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(match s.per {
                         NumberPer::Connection => tr_fmt!("{} of {} connections numbered", numbered, total),
                         NumberPer::Wire => tr_fmt!("{} of {} wires numbered", numbered, total),
                     });
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        remove = ui.button(tr("Remove numbers")).clicked();
-                        number = ui.add_enabled(can_number, egui::Button::new(tr("Number wires"))).on_disabled_hover_text(tr("The plugin of wiring is switched off")).clicked();
-                    });
+                    number = ui.add_enabled(can_number, egui::Button::new(tr("Number wires"))).on_disabled_hover_text(tr("The plugin of wiring is switched off")).clicked();
+                    remove = ui.button(tr("Remove numbers")).clicked();
                 });
             });
         });

@@ -141,15 +141,15 @@ impl App {
     /// Settings › Updates.
     pub(super) fn update_settings(&mut self, ui: &mut egui::Ui) {
         if !crate::updater::supported() {
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.label(RichText::new(tr_fmt!("Version {}", VERSION)).strong());
                 ui.label(tr("The web version is updated on its server."));
             });
             return;
         }
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.label(RichText::new(tr_fmt!("Version {}", VERSION)).strong());
-            openecraft_panes::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             for policy in Policy::ALL {
                 ui.radio_value(&mut self.shell.updates, policy, policy.title());
             }
@@ -191,7 +191,7 @@ impl App {
                 });
             }
         });
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 self.cmd_button(ui, Cmd::CheckForUpdates);
                 match self.updater.state() {
