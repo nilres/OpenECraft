@@ -787,8 +787,8 @@ fn a_form_library_with_an_older_revision_of_a_title_block_keeps_the_projects_in_
     })
     .unwrap();
     app.session.commit(true);
-    // The revision line of the edit is written by the fold into the folder.
-    app.session.fold_now();
+    // The edit waits for its fold: the import folds it before it reads the history.
+    assert!(app.session.fold_due_in().is_some());
     let library = |width: f32| serde_json::to_string(&FormLibrary { title_blocks: vec![block(width)], ..Default::default() }).unwrap();
     // The first revision: left out and named, as the command line's filter does.
     app.messages.clear();

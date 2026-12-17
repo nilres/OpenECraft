@@ -27,8 +27,8 @@ fn a_property_library_with_an_older_revision_keeps_the_projects_definition_in_a_
     })
     .unwrap();
     session.commit(true);
-    // The revision line of the edit is written by the fold into the folder.
-    session.fold_now();
+    // The edit waits for its fold: the import folds it before it reads the history.
+    assert!(session.fold_due_in().is_some());
     let plugins = Plugins::new(Vec::<String>::new());
     let mut st = PropertiesUi::default();
     // The first revision: left out and named, as the command line's filter does.

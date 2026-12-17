@@ -1316,7 +1316,8 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, st: &mut Proper
             properties::freeze(prj, &obj, &key).map(|_| ())
         })?,
         Step::Import(library) => {
-            // The project's newer revisions of items stay (3.13), as on the command line.
+            // The project's newer revisions of items stay (3.13), as on the command line; the steps not folded yet count.
+            session.fold_committed();
             let mut library = *library;
             let folder = super::library_items_ui::folder(session);
             let older = openecraft_api::builtin::library::properties_without_older(&openecraft_core::fsys::Native, folder.as_deref(), &session.prj, &mut library)?;

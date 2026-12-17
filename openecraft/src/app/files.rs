@@ -509,7 +509,8 @@ impl App {
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
             Ok(mut lib) => {
-                // The project's newer revisions of items stay (3.13), as on the command line.
+                // The project's newer revisions of items stay (3.13), as on the command line; the steps not folded yet count.
+                self.session.fold_committed();
                 let folder = super::library_items_ui::folder(&self.session);
                 let older = match openecraft_api::builtin::library::forms_without_older(&openecraft_core::fsys::Native, folder.as_deref(), &self.session.prj, &mut lib) {
                     Ok(older) => older,
