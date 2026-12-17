@@ -227,7 +227,8 @@ pub fn passed_potential(prj: &Project, nl: &Netlist, start: usize) -> Option<Str
         let mut next = Vec::new();
         for &n in &level {
             for p in &nl.nets[n].pins {
-                let s = &prj.pages[p.page].symbols[p.sym];
+                // Gone when the symbol was deleted since the netlist was built.
+                let Some(s) = prj.pages.get(p.page).and_then(|page| page.symbols.get(p.sym)) else { continue };
                 let Some(other) = potential_partner(prj, s, p.pin) else { continue };
                 if let Some(&m) = nl.pin_net.get(&(s.id, other)) {
                     if seen.insert(m) {
@@ -496,7 +497,7 @@ pub fn runs(prj: &Project, net: &Net) -> Vec<Net> {
         .iter()
         .filter_map(|p| {
             let s = prj.pages.get(p.page)?.symbols.get(p.sym)?;
-            prj.symbol(&s.sym).filter(|d| d.func.is_interruption())?;
+            prj.symbol(&s.sym).filter(|d| s.func(d).is_interruption())?;
             Some((p.page, p.world(prj)?))
         })
         .collect();
