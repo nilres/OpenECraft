@@ -89,15 +89,15 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
                     if let Some(tag) = cable_tag_input(ui, c) {
                         steps.push(Step::Rename(c.id, tag));
                     }
-                    ui.add_sized([120.0, 20.0], egui::TextEdit::singleline(&mut c.cable_type));
+                    ui.add_sized([120.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cable_type));
                     egui::ComboBox::from_id_salt(("cablebus", i)).width(90.0).selected_text(c.bus.map(|b| b.title()).unwrap_or("–")).show_ui(ui, |ui| {
                         ui.selectable_value(&mut c.bus, None, "–").on_hover_text(tr("Ordinary cable"));
                         for b in openecraft_core::plc_hw::BusKind::ALL {
                             ui.selectable_value(&mut c.bus, Some(b), b.title());
                         }
                     });
-                    ui.add_sized([140.0, 20.0], egui::TextEdit::singleline(&mut c.cores)).on_hover_text(tr("Core designations separated by blanks"));
-                    ui.add_sized([70.0, 20.0], egui::TextEdit::singleline(&mut c.cross_section));
+                    ui.add_sized([140.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cores)).on_hover_text(tr("Core designations separated by blanks"));
+                    ui.add_sized([70.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.cross_section));
                     ui.add(egui::DragValue::new(&mut c.length).speed(0.5).range(0.0..=100000.0).clamp_existing_to_range(false).suffix(" m"));
                     ui.horizontal(|ui| {
                         ui.add(egui::TextEdit::singleline(&mut c.part).desired_width(120.0));
@@ -112,7 +112,7 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
                             }
                         });
                     });
-                    ui.add_sized([160.0, 20.0], egui::TextEdit::singleline(&mut c.description));
+                    ui.add_sized([160.0, ui.spacing().interact_size.y], egui::TextEdit::singleline(&mut c.description));
                     let links = bus_links.get(&c.tag).copied().unwrap_or(0);
                     if links > 0 {
                         ui.label(tr_fmt!("{} bus connections", links));

@@ -188,3 +188,35 @@ fn a_density_is_stored_by_its_name() {
     assert_eq!(serde_json::to_string(&Density::Comfortable).unwrap(), "\"comfortable\"");
     assert_eq!(serde_json::from_str::<Density>("\"touch\"").unwrap(), Density::Touch);
 }
+
+fn spacing_of(d: Density) -> egui::style::Spacing {
+    let mut s = egui::style::Spacing::default();
+    d.apply_to(&mut s);
+    s
+}
+
+#[test]
+fn the_rows_and_frames_of_the_shell_grow_with_the_density() {
+    let tokens = |d: Density| {
+        let s = spacing_of(d);
+        let (card, toolbar) = (card_margin(&s), toolbar_margin(&s));
+        [list_row(&s), large_row(&s), side_tab(&s), ribbon_row(&s), f32::from(card.left), f32::from(card.top), f32::from(toolbar.left), f32::from(toolbar.top)]
+    };
+    // Compact keeps the sizes the shell had before the densities.
+    assert_eq!(tokens(Density::Compact), [30.0, 44.0, 24.0, 22.0, 10.0, 8.0, 8.0, 5.0]);
+    for pair in Density::ALL.windows(2) {
+        let (a, b) = (tokens(pair[0]), tokens(pair[1]));
+        assert!(a.iter().zip(&b).all(|(a, b)| a < b), "{:?} {a:?} {:?} {b:?}", pair[0], pair[1]);
+    }
+}
+
+#[test]
+fn the_workbench_is_the_touch_density() {
+    let mut s = egui::style::Spacing::default();
+    workbench(&mut s);
+    let touch = spacing_of(Density::Touch);
+    assert_eq!((s.interact_size.y, s.button_padding, s.item_spacing), (touch.interact_size.y, touch.button_padding, touch.item_spacing));
+    assert_eq!(Density::Touch.sizes().interact, WORKBENCH_TARGET);
+    // As the workbench panes were before the densities.
+    assert_eq!((s.button_padding, s.item_spacing), (egui::vec2(12.0, 9.0), egui::vec2(8.0, 8.0)));
+}

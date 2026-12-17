@@ -69,3 +69,31 @@ fn cards_in_a_row_stand_side_by_side_with_their_contents_below_each_other() {
     assert!(rects[1].top() >= rects[0].bottom(), "below each other: {rects:?}");
     assert!(rects[2].left() >= rects[0].left() + 200.0 && rects[2].left() < rects[0].left() + 240.0, "side by side: {rects:?}");
 }
+
+#[test]
+fn cards_toolbars_and_toggles_grow_with_the_density() {
+    let heights = |d: style::Density| {
+        let ctx = egui::Context::default();
+        style::apply(&ctx);
+        style::density(&ctx, d);
+        let mut h = [0.0; 3];
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            h[0] = ui.scope(|ui| card(ui, |ui| ui.label("a"))).response.rect.height();
+            h[1] = ui.scope(|ui| toolbar(ui, |ui| ui.label("a"))).response.rect.height();
+            h[2] = collapse_toggle_rect(ui);
+        })
+        .textures_delta
+        .clear();
+        h
+    };
+    let all = style::Density::ALL.map(heights);
+    for pair in all.windows(2) {
+        assert!(pair[0].iter().zip(&pair[1]).all(|(a, b)| a < b), "{all:?}");
+    }
+}
+
+fn collapse_toggle_rect(ui: &mut Ui) -> f32 {
+    let top = ui.cursor().top();
+    collapse_toggle(ui, ui.make_persistent_id("toggle"), "Default", "", false);
+    ui.cursor().top() - top
+}

@@ -8,11 +8,12 @@ use crate::style::{self, Level};
 /// Elevated tonal card with a 1 px border and calm inner spacing.
 pub fn card<R>(ui: &mut Ui, body: impl FnOnce(&mut Ui) -> R) -> R {
     let s = style::tones(ui.visuals());
+    let margin = style::card_margin(ui.spacing());
     Frame::new()
         .fill(s.card)
         .stroke(Stroke::new(1.0, s.card_border))
         .corner_radius(CornerRadius::same(8))
-        .inner_margin(Margin::symmetric(10, 8))
+        .inner_margin(margin)
         .show(ui, |ui| {
             ui.set_min_width(ui.available_width());
             // Not below the density of the shell (`style::Density`).
@@ -65,9 +66,10 @@ pub fn identity_header<R>(
     let s = style::tones(ui.visuals());
     card(ui, |ui| {
         ui.horizontal(|ui| {
-            let (rect, _) = ui.allocate_exact_size(Vec2::splat(28.0), Sense::hover());
+            let side = ui.spacing().interact_size.y + 8.0;
+            let (rect, _) = ui.allocate_exact_size(Vec2::splat(side), Sense::hover());
             ui.painter().rect_filled(rect, CornerRadius::same(6), s.accent_soft);
-            icons::paint(ui.painter(), rect.shrink(6.0), icon, s.accent_fg);
+            icons::paint(ui.painter(), rect.shrink(side * 3.0 / 14.0), icon, s.accent_fg);
             ui.add_space(2.0);
             ui.vertical(|ui| {
                 ui.spacing_mut().item_spacing.y = 1.0;
@@ -198,17 +200,18 @@ pub fn segmented_tabs_with_tips<T: Copy + PartialEq>(
 /// Subtle tonal top toolbar container for list/table panes.
 pub fn toolbar<R>(ui: &mut Ui, body: impl FnOnce(&mut Ui) -> R) -> R {
     let s = style::tones(ui.visuals());
+    let margin = style::toolbar_margin(ui.spacing());
     let r = Frame::new()
         .fill(s.card)
         .stroke(Stroke::new(1.0, s.card_border))
         .corner_radius(CornerRadius::same(6))
-        .inner_margin(Margin::symmetric(8, 5))
+        .inner_margin(margin)
         .show(ui, |ui| {
             ui.set_min_width(ui.available_width());
             body(ui)
         })
         .inner;
-    ui.add_space(4.0);
+    ui.add_space(ui.spacing().item_spacing.y);
     r
 }
 
