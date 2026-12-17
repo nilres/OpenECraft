@@ -1,6 +1,7 @@
 use super::*;
 use crate::reports::table;
 use openecraft_core::block_format::evaluate_text;
+use openecraft_core::ext::ReportStep;
 use openecraft_core::forms::{ReportColumn, ReportSort};
 use openecraft_core::model::{Page, PageKind, ReportKind};
 use openecraft_core::netlist::{pin_designation, PinRef};
@@ -796,7 +797,9 @@ fn connection_values() -> Project {
     prj.info.name = "connections".into();
     for (name, kind, page_type) in [("2", PageKind::Schematic, ""), ("3", PageKind::Schematic, "draft"), ("4", PageKind::Overview, "wired")] {
         let id = prj.new_id();
-        prj.pages.push(Page { type_key: page_type.into(), ..Page::new(id, name, "", kind) });
+        let mut page = Page::new(id, name, "", kind);
+        page.type_key = page_type.into();
+        prj.pages.push(page);
     }
     prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
     prj.page_types.push(PageType { key: "wired".into(), base: "overview".into(), analysed: true, ..Default::default() });
