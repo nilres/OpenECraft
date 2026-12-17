@@ -10,10 +10,19 @@ fn line(ops: Vec<TypedOp>) -> Line {
     Line::at(1, 1, "a1b2", &txn, 0)
 }
 
+fn named_page(id: u64, name: &str) -> Page {
+    let mut page = Page::default();
+    page.id = id;
+    page.name = name.into();
+    page
+}
+
 fn project() -> Project {
     let symbol = SymbolInst { id: 11, tag: "-K1".into(), ..Default::default() };
     let text = TextItem { id: 17, text: "Pump".into(), ..Default::default() };
-    let page = Page { id: 100, name: "3".into(), symbols: vec![symbol], texts: vec![text], ..Default::default() };
+    let mut page = named_page(100, "3");
+    page.symbols = vec![symbol];
+    page.texts = vec![text];
     Project { pages: vec![page], ..Default::default() }
 }
 
@@ -78,7 +87,7 @@ fn a_create_that_cannot_be_put_names_its_place_and_a_move_shows_page_and_positio
     assert_eq!((r[0].property.as_str(), r[0].files.as_deref(), r[0].takes), ("Place", None, false));
     // Moved to a page while a pull put it elsewhere on its own.
     let mut p = project();
-    p.pages.push(Page { id: 200, name: "4".into(), ..Default::default() });
+    p.pages.push(named_page(200, "4"));
     p.pages[0].texts.push(TextItem { id: 18, ..Default::default() });
     let moved = TypedOp::Move { object: 17, from: Place { parent: 100, index: 0 }, to: Place { parent: 200, index: 0 } };
     let found = conflicts(&mut p, vec![TypedOp::Reorder { object: 17, parent: 100, from: 0, to: 1 }]);
@@ -114,7 +123,7 @@ fn take_ops_takes_two_conflicts_of_one_object_one_after_the_other() {
 fn take_ops_takes_a_conflict_that_needs_one_taken_before_it() {
     use openecraft_core::engine::object::Place;
     let p = project();
-    let page = Object::Page(Box::new(Page { id: 200, name: "4".into(), ..Default::default() }));
+    let page = Object::Page(Box::new(named_page(200, "4")));
     let create = TypedOp::Create { at: Place { parent: PROJECT, index: 1 }, object: page };
     let moved = TypedOp::Move { object: 17, from: Place { parent: 100, index: 0 }, to: Place { parent: 200, index: 0 } };
     let conflict = |target: &str, property: &str, op: &TypedOp| Conflict { seq: 1, target: target.into(), property: property.into(), ours: Some(op.clone()), line: op.clone() };
