@@ -1095,6 +1095,24 @@ impl DerivedKind {
             DerivedKind::Net => "net",
         }
     }
+
+    /// The properties of a row, in the order its values are given in; formats read them as `name` or `net.name`.
+    /// A check of a definition takes the names from here.
+    pub fn names(self) -> &'static [&'static str] {
+        match self {
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
+        }
+    }
+
+    /// The property of a row that the names of a path stand for.
+    pub fn property(self, names: &[String]) -> Option<&'static str> {
+        let name = match names {
+            [name] => name,
+            [kind, name] if kind == self.key() => name,
+            _ => return None,
+        };
+        self.names().iter().find(|n| *n == name).copied()
+    }
 }
 
 impl Object {

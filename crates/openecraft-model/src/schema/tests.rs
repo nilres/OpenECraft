@@ -141,6 +141,20 @@ fn rename_follows_into_the_set_of_a_report_definition_and_the_formats_at_its_ele
 }
 
 #[test]
+fn rename_leaves_the_names_of_the_rows_of_an_analysis_and_follows_at_the_project() {
+    use crate::model::forms::{ReportColumn, ReportDef, ReportRoot};
+    let mut prj = project();
+    define(&mut prj, user("user.voltage", ObjectClass::Project)).unwrap();
+    let id = Schema::of(&prj).by_name("user.voltage").unwrap().id;
+    let column = |format: &str| ReportColumn { format: format.into(), ..Default::default() };
+    let columns = vec![column("voltage"), column("net.voltage"), column("project.user.voltage")];
+    prj.forms.report_defs = vec![ReportDef { name: "nets".into(), root: ReportRoot::Net, columns, ..Default::default() }];
+    rename(&mut prj, id, "user.supply").unwrap();
+    let formats: Vec<&str> = prj.forms.report_defs[0].columns.iter().map(|c| c.format.as_str()).collect();
+    assert_eq!(formats, ["voltage", "net.voltage", "project.user.supply"]);
+}
+
+#[test]
 fn rename_is_refused_when_an_orphaned_value_holds_the_new_key() {
     let mut prj = project();
     define(&mut prj, user("user.a", ObjectClass::Device)).unwrap();

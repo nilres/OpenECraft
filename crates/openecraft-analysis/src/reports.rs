@@ -1295,9 +1295,16 @@ fn potential_list(prj: &Project, nl: &Netlist) -> Table {
         let (pins, pages) = potential_cells(prj, net);
         let def = prj.potential(&net.name).cloned().unwrap_or_default();
         let kind = if prj.potential(&net.name).is_some() { def.kind.title().to_string() } else { String::new() };
-        t.push(vec![net.name.clone(), kind, def.voltage, def.color, def.cross_section, pins, pages], None);
+        t.push(vec![net.name.clone(), kind, def.voltage, def.color, def.cross_section, pins, pages], net_place(prj, net));
     }
     t
+}
+
+/// Where a net is shown: at the potential or interruption point that names it, else at its first connection point or wire.
+pub(crate) fn net_place(prj: &Project, net: &Net) -> Option<(usize, u64)> {
+    let symbol = |p: &PinRef| &prj.pages[p.page].symbols[p.sym];
+    let naming = net.pins.iter().find(|p| prj.symbol(&symbol(p).sym).is_some_and(|d| matches!(d.func, Func::Potential | Func::Interruption)));
+    naming.or(net.pins.first()).map(|p| (p.page, symbol(p).id)).or(net.wires.first().copied())
 }
 
 /// The connection points (tagged pins) and the pages of a net, as the potential list shows them.

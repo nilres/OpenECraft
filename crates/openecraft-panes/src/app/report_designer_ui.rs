@@ -7,7 +7,7 @@ use super::edit_copy;
 use super::electrical_ui::table_grid;
 use crate::jobs::{Ctx, Job};
 use crate::session::Session;
-use openecraft_analysis::report_def;
+use openecraft_analysis::report_def::{self, DerivedRows};
 use openecraft_api::builtin::reports;
 use openecraft_api::Plugins;
 use openecraft_core::analysis::Analysis;
@@ -19,6 +19,7 @@ use openecraft_i18n::{lang, tr, tr_const, tr_fmt, with_lang, Lang};
 use openecraft_ui::icons::{self, Icon};
 use std::borrow::Cow;
 use std::collections::HashMap;
+use std::sync::Arc;
 
 /// The rows the preview shows at most, the total row apart.
 pub const PREVIEW_ROWS: usize = 50;
@@ -63,7 +64,10 @@ pub struct Edit {
     pub error: Option<String>,
     /// The last preview and what it was made of.
     table: Option<(MadeOf, Result<Preview, String>)>,
-    job: Option<(MadeOf, Job<Result<Preview, String>>)>,
+    job: Option<(MadeOf, Job<Result<Preview, String>, Arc<DerivedRows>>)>,
+    /// The rows of the analysis the last previews read, for a draft with the same root: the analysis is made once for a
+    /// state of the project, not for every change of a format.
+    derived: Option<(RowsOf, Arc<DerivedRows>)>,
     /// What a preview is wanted of, and since when (the time of the window, seconds).
     wanted: Option<(MadeOf, f64)>,
 }
@@ -76,6 +80,15 @@ struct MadeOf {
     generation: u64,
     lang: Lang,
     step: bool,
+}
+
+/// What the rows of an analysis were made of: the state of the project, the language and the root.
+type RowsOf = (u64, Lang, ReportRoot);
+
+impl MadeOf {
+    fn rows(&self) -> RowsOf {
+        (self.generation, self.lang, self.draft.root.clone())
+    }
 }
 
 /// The table of a draft cut to [`PREVIEW_ROWS`] and its total row, with the number of rows it has.
@@ -94,7 +107,7 @@ impl Edit {
         let from = stored.as_ref().map(|d| d.name.clone()).unwrap_or_default();
         let draft = stored.unwrap_or_else(|| new_definition(prj));
         // The job stays until it ends, so that only one runs at a time.
-        *self = Edit { base: draft.clone(), draft, from, job: self.job.take(), ..Edit::default() };
+        *self = Edit { base: draft.clone(), draft, from, job: self.job.take(), derived: self.derived.take(), ..Edit::default() };
     }
 
     /// Whether the draft has changes that are not stored.
@@ -144,7 +157,14 @@ impl Edit {
                 job.cancel();
             }
         }
-        if let Some(done) = self.job.as_ref().and_then(|(_, job)| job.take()) {
+        let done = self.job.as_ref().and_then(|(_, job)| job.take());
+        // Also those of a job that was cancelled after it had them.
+        if let Some((made_of, job)) = &self.job {
+            if let Some(rows) = job.take_partials().pop() {
+                self.derived = Some((made_of.rows(), rows));
+            }
+        }
+        if let Some(done) = done {
             if let Some((made_of, _)) = self.job.take().filter(|(_, job)| !job.is_cancelled()) {
                 self.table = Some((made_of, done.unwrap_or_else(Err)));
             }
@@ -161,19 +181,31 @@ impl Edit {
             return false;
         }
         let (prj, def, steps, lang) = (prj.clone(), of.draft.clone(), plugins.report_step_map(), of.lang);
-        let work = move |c: &Ctx| with_lang(lang, || preview(&prj, &def, &steps, &|| c.cancelled()));
+        let known = self.derived.take_if(|(rows_of, _)| *rows_of == of.rows()).map(|(_, rows)| rows);
+        self.derived = known.clone().map(|rows| (of.rows(), rows));
+        let work = move |c: &Ctx<Arc<DerivedRows>>| with_lang(lang, || preview(&prj, &def, &steps, known, &|rows| c.partial(rows), &|| c.cancelled()));
         self.job = Some((of, Job::start_with(tr("Preview").to_string(), ctx, work)));
         false
     }
 }
 
-/// The first rows of the report of `def`, after its code step, as a report page shows it.
-fn preview(prj: &Project, def: &ReportDef, steps: &ReportSteps, cancelled: &dyn Fn() -> bool) -> Result<Preview, String> {
+/// The first rows of the report of `def`, after its code step, as a report page shows it. `known` are the rows of the
+/// analysis an earlier preview made for its root; new ones are given to `keep`.
+fn preview(prj: &Project, def: &ReportDef, steps: &ReportSteps, known: Option<Arc<DerivedRows>>, keep: &dyn Fn(Arc<DerivedRows>), cancelled: &dyn Fn() -> bool) -> Result<Preview, String> {
+    report_def::check(prj, def)?;
     openecraft_core::frame::with_column_offsets(prj, || {
-        let mut table = report_def::run_until(prj, def, cancelled)?;
+        let needed = known.is_none() && def.root.analysed();
+        let an = needed.then(|| openecraft_analysis::builtin_analysis(prj));
+        let made = an.as_ref().and_then(|an| DerivedRows::of(prj, an, &def.root)).map(Arc::new);
+        if let Some(rows) = &made {
+            keep(rows.clone());
+        }
+        let derived = known.or(made);
+        let mut table = report_def::run_until(prj, derived.as_deref(), def, cancelled)?;
         if !def.code.is_empty() && !cancelled() {
-            // The analysis is for the step alone; without one the table says so.
-            let an = if steps.contains_key(&def.code) { openecraft_analysis::builtin_analysis(prj) } else { Analysis::default() };
+            // Without the step the table says so, whatever the analysis.
+            let has_step = steps.contains_key(&def.code);
+            let an = an.unwrap_or_else(|| if has_step { openecraft_analysis::builtin_analysis(prj) } else { Analysis::default() });
             table = report_def::after_step(prj, &an, def, table, steps)?;
         }
         let rows = table.rows.len().saturating_sub(table.sum_rows);
@@ -304,11 +336,15 @@ fn definition_ui(ui: &mut egui::Ui, d: &mut ReportDef, plugins: &Plugins) {
         ui.end_row();
         ui.label(tr("A row for"));
         let shown = d.root.title().to_string();
-        egui::ComboBox::from_id_salt("report_designer_root").selected_text(shown).show_ui(ui, |ui| {
+        let combo = egui::ComboBox::from_id_salt("report_designer_root").selected_text(shown).show_ui(ui, |ui| {
             for r in ReportRoot::ALL {
                 ui.selectable_value(&mut d.root, r.clone(), r.title());
             }
         });
+        // The rows of the analysis have names that no list of the properties shows.
+        if let Some(kind) = d.root.derived() {
+            combo.response.on_hover_text(kind.names().join(", "));
+        }
         ui.end_row();
         ui.label(tr("Filter"));
         field(ui, &mut d.filter).on_hover_text(tr("A format that gives true for the objects listed; empty: all of them"));

@@ -529,9 +529,9 @@ fn a_cancelled_run_stops_and_a_check_reads_no_rows() {
         asked.set(asked.get() + 1);
         asked.get() > 2
     };
-    assert!(run_until(&prj, &Analysis::default(), &def, &cancel).is_err());
+    assert!(run_until(&prj, None, &def, &cancel).is_err());
     assert_eq!(asked.get(), 3, "no page is read after the cancel");
-    assert_eq!(run_until(&prj, &Analysis::default(), &def, &|| false).unwrap().rows, run_alone(&prj, &def).unwrap().rows);
+    assert_eq!(run_until(&prj, None, &def, &|| false).unwrap().rows, run_alone(&prj, &def).unwrap().rows);
     assert!(check(&prj, &def).is_ok());
     for bad in [ReportDef { filter: "page.name &".into(), ..def.clone() }, ReportDef { root: ReportRoot::Unknown("galaxy".into()), ..def }] {
         assert_eq!(check(&prj, &bad).unwrap_err(), run_alone(&prj, &bad).unwrap_err());
@@ -572,15 +572,55 @@ fn a_net_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
     let all = run(&prj, &an, &ReportDef { filter: String::new(), ..def.clone() }).unwrap();
     assert_eq!(all.rows.len(), an.netlist.nets.len(), "without the filter a row per net");
-    let rows = DerivedRows::nets(&prj, &an.netlist);
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::Net).unwrap();
     let net = Object::Derived(DerivedKind::Net, 0);
     let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
     assert_eq!(read(&net, "net.name"), read(&net, "name"));
-    assert!(matches!(read(&net, "nonsense"), Value::Error(_)), "an unknown name is refused");
-    let nonsense = run_alone(&prj, &ReportDef { columns: vec![col("X", "nonsense", 1.0)], ..def.clone() }).unwrap();
-    assert_eq!(nonsense.rows[0][0], read(&net, "nonsense").text());
+    for text in ["nonsense", "device.tag", "pages[2]"] {
+        assert!(matches!(read(&net, text), Value::Error(_)), "{text}");
+    }
+    assert_eq!(read(&net, "project.name"), evaluate_text(&prj, &Object::Project, "project.name").unwrap().value);
+    // A definition is checked by the names of a net and the project, not by those of any object.
+    let with = |format: &str| check(&prj, &ReportDef { columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for name in DerivedKind::Net.names() {
+        assert!(with(name).is_ok() && with(&format!("net.{name}")).is_ok(), "{name}");
+    }
+    assert!(with("project.name").is_ok() && with("pi").is_ok());
+    for text in ["nonsense", "net.nonsense", "device.tag", "tag", "plc.address", "connection_points.number"] {
+        assert!(with(text).is_err(), "{text}");
+    }
+    assert!(check(&prj, &ReportDef { each: "connection_points".into(), ..def.clone() }).is_err(), "a net has no sets");
     let tag = prj.all_tags().into_iter().next().unwrap();
     assert!(matches!(read(&Object::Device(tag), "net.voltage"), Value::Error(_)), "a device has no net");
-    let on_device = run_alone(&prj, &ReportDef { root: ReportRoot::Device, filter: String::new(), columns: vec![col("Voltage", "net.voltage", 1.0)], ..def }).unwrap();
-    assert!(!on_device.rows.is_empty() && on_device.rows.iter().all(|r| !r[0].is_empty()), "every row an error message");
+    assert!(run_alone(&prj, &ReportDef { root: ReportRoot::Device, filter: String::new(), columns: vec![col("Voltage", "net.voltage", 1.0)], ..def }).is_err());
+}
+
+#[test]
+fn the_data_of_a_net_sorts_by_its_value_and_filters_the_same_in_every_language() {
+    use openecraft_core::model::potentials::{PotentialDef, PotentialKind};
+    use openecraft_i18n::{with_lang, Lang};
+    assert_eq!(quantity_value("2.5 mm²", UnitGroup::Area).text(), "2.5 mm²");
+    assert_eq!(quantity_value("1 kV", UnitGroup::Voltage).kind(), "quantity");
+    for text in ["400 V AC", "24V", "024 V", "2 x 1.5 mm²", "V", "x"] {
+        assert_eq!(quantity_value(text, UnitGroup::Voltage), Value::Text(text.into()), "shown as it was typed");
+    }
+    assert_eq!(quantity_value("", UnitGroup::Area), Value::Empty);
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let once = |name: &str| an.netlist.nets.iter().filter(|n| n.name == name).count() == 1;
+    let names: Vec<String> = an.netlist.nets.iter().filter(|n| n.named && once(&n.name)).map(|n| n.name.clone()).take(3).collect();
+    assert_eq!(names.len(), 3, "the demo has potentials");
+    prj.potentials = names.iter().zip(["1 kV", "24 V", "400 V"]).map(|(name, v)| PotentialDef { name: name.clone(), kind: PotentialKind::Signal, voltage: v.into(), ..Default::default() }).collect();
+    let def = ReportDef {
+        root: ReportRoot::Net,
+        filter: "named = true and kind = \"Signal\"".into(),
+        sorts: vec![ReportSort { format: "voltage".into(), descending: false }],
+        columns: vec![col("Voltage", "voltage", 1.0)],
+        ..ReportDef::default()
+    };
+    for lang in [Lang::En, Lang::De] {
+        let t = with_lang(lang, || run(&prj, &an, &def)).unwrap();
+        assert_eq!(t.rows, [["24 V"], ["400 V"], ["1 kV"]], "{lang:?}");
+        assert!(t.targets.iter().all(|t| t.is_some_and(|(page, id)| prj.pages[page].symbols.iter().any(|s| s.id == id))), "each leads to its symbol");
+    }
 }

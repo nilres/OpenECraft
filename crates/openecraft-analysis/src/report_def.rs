@@ -2,14 +2,14 @@
 //! a [`ReportDef`] gives the same [`Table`] as a report function.
 
 use openecraft_core::analysis::Analysis;
-use openecraft_core::block_format::{check_def_with, describe, elements, evaluate_at, evaluate_text_in, parse, Derived, SetSizes};
+use openecraft_core::block_format::{check_report_format, describe, elements, evaluate_at, evaluate_text_in, parse, Derived};
 use openecraft_core::ext::{Report, ReportSteps};
 use openecraft_core::format_lang::{find_function, Value};
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::params::Text;
-use openecraft_core::properties::{device_place, find_symbol, keep_device_symbols, Object, PropDef};
+use openecraft_core::properties::{device_place, find_symbol, keep_device_symbols, DerivedKind, Object};
 use openecraft_core::schema::path::Node;
 use openecraft_core::table::Table;
 use openecraft_core::units::UnitGroup;
@@ -113,7 +113,7 @@ pub fn run_alone(prj: &Project, def: &ReportDef) -> Result<Table, String> {
 /// the objects of the root do not have is refused. `an` is the analysis of `prj`, read by roots that are
 /// [`ReportRoot::analysed`].
 pub fn run(prj: &Project, an: &Analysis, def: &ReportDef) -> Result<Table, String> {
-    run_until(prj, an, def, &|| false)
+    run_until(prj, DerivedRows::of(prj, an, &def.root).as_ref(), def, &|| false)
 }
 
 /// Whether `def` can run: it names nothing this version does not know, its formats parse and name properties that the
@@ -122,10 +122,13 @@ pub fn check(prj: &Project, def: &ReportDef) -> Result<(), String> {
     if let Some(name) = def.unknown() {
         return Err(tr_fmt!("The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version", name));
     }
+    // The rows of an analysis have no sets.
+    if def.root.analysed() && !def.each.trim().is_empty() {
+        return Err(tr_fmt!("{} does not lead to a set of objects", def.each.trim()));
+    }
     for (i, f) in def.formats().enumerate().filter(|(_, f)| !f.trim().is_empty()) {
         parse(f).map_err(|e| describe(f, &e))?;
-        let of_root = PropDef { class: def.root.class(), ..PropDef::default() };
-        if let Some(error) = check_def_with(prj, &of_root, &def.at_object(i, f).0, &SetSizes::default()).errors.into_iter().next() {
+        if let Some(error) = check_report_format(prj, &def.root, &def.at_object(i, f).0).errors.into_iter().next() {
             return Err(error);
         }
     }
@@ -133,19 +136,17 @@ pub fn check(prj: &Project, def: &ReportDef) -> Result<(), String> {
 }
 
 /// [`run`] for a job beside the window: ends soon once `cancelled`, with an error or a table that is no use.
-pub fn run_until(prj: &Project, an: &Analysis, def: &ReportDef, cancelled: &dyn Fn() -> bool) -> Result<Table, String> {
+/// `derived` are the rows of the analysis for an analysed root ([`DerivedRows::of`]), which the caller may keep as long as
+/// the project and the language are the same.
+pub fn run_until(prj: &Project, derived: Option<&DerivedRows>, def: &ReportDef, cancelled: &dyn Fn() -> bool) -> Result<Table, String> {
     check(prj, def)?;
-    let derived = match def.root {
-        ReportRoot::Net => Some(DerivedRows::nets(prj, &an.netlist)),
-        _ => None,
-    };
     let _kept = keep_device_symbols(prj);
     let eval = |(obj, element): &At, text: &str| -> Value {
         if cancelled() {
             return Value::Empty;
         }
         let found = match element {
-            None => evaluate_text_in(prj, derived.as_ref().map(|d| d as &dyn Derived), obj, text),
+            None => evaluate_text_in(prj, derived.map(|d| d as &dyn Derived), obj, text),
             Some(element) => evaluate_at(prj, obj, element, text),
         };
         match found {
@@ -155,7 +156,7 @@ pub fn run_until(prj: &Project, an: &Analysis, def: &ReportDef, cancelled: &dyn 
     };
     let each = def.each.trim();
     let mut rows: Vec<(At, Target, Vec<Value>)> = Vec::new();
-    for (obj, target) in objects(prj, &def.root, derived.as_ref()) {
+    for (obj, target) in objects(prj, &def.root, derived) {
         if cancelled() {
             return Err(String::new());
         }
@@ -313,37 +314,46 @@ fn objects(prj: &Project, root: &ReportRoot, derived: Option<&DerivedRows>) -> V
             prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), lines.get(c.tag.as_str()).copied())).collect()
         }
         ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
-        ReportRoot::Unknown(_) => Vec::new(),
-        ReportRoot::Net => derived.map(|d| (0..d.rows.len()).map(|i| (Object::Derived(d.kind, i as u32), d.rows[i].1)).collect()).unwrap_or_default(),
+        // The rows of an analysis; nothing for a root of a newer version.
+        _ => derived.map(DerivedRows::objects).unwrap_or_default(),
     }
 }
 
-/// The rows of an analysed root, built once per run from the parts of the analysis it reads:
-/// the properties of each by name.
+/// The rows of an analysed root, made once per run from the part of the analysis it reads. The names of their
+/// properties are a table of the kind ([`DerivedKind::names`]); a new kind adds its arm in [`DerivedRows::of`].
 pub struct DerivedRows {
     kind: DerivedKind,
-    rows: Vec<(Vec<(&'static str, String)>, Target)>,
+    /// The values of each row in the order of the names, and the place it jumps to.
+    rows: Vec<(Vec<Value>, Target)>,
 }
 
 impl Derived for DerivedRows {
-    fn value(&self, obj: &Object, names: &[String]) -> Option<Value> {
-        let Object::Derived(kind, i) = obj else { return None };
-        let name = match names {
-            [k] => k,
-            [of, k] if *of == kind.key() => k,
-            _ => return None,
-        };
-        let (values, _) = self.rows.get(*i as usize).filter(|_| *kind == self.kind)?;
-        let (_, v) = values.iter().find(|(k, _)| *k == name.as_str())?;
-        Some(if v.is_empty() { Value::Empty } else { Value::Text(v.clone()) })
+    fn value(&self, kind: DerivedKind, row: u32, name: &str) -> Option<Value> {
+        let (values, _) = self.rows.get(row as usize).filter(|_| kind == self.kind)?;
+        values.get(kind.names().iter().position(|n| *n == name)?).cloned()
     }
 }
 
 impl DerivedRows {
-    /// The nets of a netlist in the natural order of their names: `name`, `named` (`true` or
-    /// empty), `type` (of a defined potential), `voltage`, `color`, `cross_section`,
-    /// `connection_points` (the tagged pins) and `pages`.
-    pub fn nets(prj: &Project, nl: &Netlist) -> Self {
+    /// The rows of `root` from `an`, the analysis of `prj`; none for a root that reads the project alone.
+    pub fn of(prj: &Project, an: &Analysis, root: &ReportRoot) -> Option<Self> {
+        Some(match root.derived()? {
+            DerivedKind::Net => Self::nets(prj, &an.netlist),
+        })
+    }
+
+    fn new(kind: DerivedKind, rows: Vec<(Vec<Value>, Target)>) -> Self {
+        debug_assert!(rows.iter().all(|(values, _)| values.len() == kind.names().len()), "a value per name of {kind:?}");
+        DerivedRows { kind, rows }
+    }
+
+    fn objects(&self) -> Vec<(Object, Target)> {
+        self.rows.iter().enumerate().map(|(i, (_, target))| (Object::Derived(self.kind, i as u32), *target)).collect()
+    }
+
+    /// The nets of a netlist in the natural order of their names, with the data of their potential: its `type` as it
+    /// is shown and its `kind` as it is stored, the same in every language.
+    fn nets(prj: &Project, nl: &Netlist) -> Self {
         let mut nets: Vec<_> = nl.nets.iter().collect();
         nets.sort_by(|a, b| natural_cmp(&a.name, &b.name));
         let rows = nets
@@ -353,20 +363,37 @@ impl DerivedRows {
                 let defined = prj.potential(&net.name);
                 let def = defined.cloned().unwrap_or_default();
                 let values = vec![
-                    ("name", net.name.clone()),
-                    ("named", if net.named { "true".into() } else { String::new() }),
-                    ("type", defined.map(|_| def.kind.title().to_string()).unwrap_or_default()),
-                    ("voltage", def.voltage),
-                    ("color", def.color),
-                    ("cross_section", def.cross_section),
-                    ("connection_points", pins),
-                    ("pages", pages),
+                    text_value(&net.name),
+                    Value::Bool(net.named),
+                    text_value(defined.map(|d| d.kind.title()).unwrap_or_default()),
+                    // The names of the variants are what the file has.
+                    text_value(&defined.map(|d| format!("{:?}", d.kind)).unwrap_or_default()),
+                    quantity_value(&def.voltage, UnitGroup::Voltage),
+                    text_value(&def.color),
+                    quantity_value(&def.cross_section, UnitGroup::Area),
+                    text_value(&pins),
+                    text_value(&pages),
                 ];
-                (values, None)
+                (values, crate::reports::net_place(prj, net))
             })
             .collect();
-        DerivedRows { kind: DerivedKind::Net, rows }
+        Self::new(DerivedKind::Net, rows)
     }
+}
+
+fn text_value(text: &str) -> Value {
+    if text.is_empty() {
+        Value::Empty
+    } else {
+        Value::Text(text.to_string())
+    }
+}
+
+/// A text typed for a quantity: a quantity where it shows as it was typed (`24 V`, `2.5 mm²`), so that it sorts and
+/// adds up by its value, else the text (`400 V AC`).
+fn quantity_value(text: &str, group: UnitGroup) -> Value {
+    let amount = text.split_once(' ').and_then(|(number, unit)| Some((number.parse::<f64>().ok().filter(|x| x.is_finite())?, group.unit(unit)?)));
+    amount.map(|(number, unit)| Value::quantity(number, unit)).filter(|v| v.text() == text).unwrap_or_else(|| text_value(text))
 }
 
 /// The number of a value that is sorted by value, with the kind of a quantity (in SI).

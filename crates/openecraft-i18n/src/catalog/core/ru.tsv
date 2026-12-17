@@ -1243,6 +1243,7 @@ Names section {}, which the files do not have	Ссылается на разде
 Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
 Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
 Net {}	Цепь {}
+Nets	Цепи
 Network (m)	Сеть (м)
 Neutral (N)	Нейтральный проводник (N)
 Neutral and protective conductors identified	Нулевые и защитные проводники обозначены

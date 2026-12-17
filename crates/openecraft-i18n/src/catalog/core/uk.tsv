@@ -1243,6 +1243,7 @@ Names section {}, which the files do not have	Посилається на роз
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
 Net {}	Мережа {}
+Nets	Мережі
 Network (m)	Мережа (м)
 Neutral (N)	Нейтральний провідник (N)
 Neutral and protective conductors identified	Нульові та захисні провідники позначені

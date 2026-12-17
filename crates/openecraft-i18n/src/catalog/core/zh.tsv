@@ -1190,6 +1190,7 @@ Names section {}, which the files do not have	引用了文件中不存在的分�
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
 Net {}	网络 {}
+Nets	网络
 Network (m)	网络 (m)
 Neutral (N)	中性线 (N)
 Neutral and protective conductors identified	中性线和保护导体已标识

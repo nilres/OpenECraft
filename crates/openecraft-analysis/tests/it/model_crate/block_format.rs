@@ -1052,8 +1052,8 @@ fn the_parts_of_a_device_are_a_set_of_one_part_per_reference() {
 struct OneNet;
 
 impl Derived for OneNet {
-    fn value(&self, obj: &Object, names: &[String]) -> Option<Value> {
-        (*obj == Object::Derived(properties::DerivedKind::Net, 0) && names == ["voltage"]).then(|| Value::Text("24 V".into()))
+    fn value(&self, kind: properties::DerivedKind, row: u32, name: &str) -> Option<Value> {
+        (kind == properties::DerivedKind::Net && row == 0 && name == "voltage").then(|| Value::Text("24 V".into()))
     }
 }
 

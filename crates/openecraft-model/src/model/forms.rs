@@ -5,6 +5,7 @@ use crate::geom::P;
 use super::ReportId;
 use super::document::Document;
 use super::properties::ObjectClass;
+use crate::properties::DerivedKind;
 use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -566,21 +567,30 @@ impl ReportRoot {
         }
     }
 
-    /// The kind of object whose properties the formats of a definition read.
-    pub fn class(&self) -> ObjectClass {
-        match self {
+    /// The kind of object whose properties the formats of a definition read; none for rows of the analysis, which have
+    /// names of their own ([`DerivedKind::names`]), and for a root of a newer version.
+    pub fn class(&self) -> Option<ObjectClass> {
+        Some(match self {
             ReportRoot::Page => ObjectClass::Page,
             ReportRoot::Device => ObjectClass::Device,
             ReportRoot::Function => ObjectClass::Function,
             ReportRoot::Cable => ObjectClass::Cable,
             ReportRoot::Part => ObjectClass::Part,
-            ReportRoot::Net | ReportRoot::Unknown(_) => ObjectClass::Project,
-        }
+            ReportRoot::Net | ReportRoot::Unknown(_) => return None,
+        })
     }
 
     /// The rows come from an analysis of the project, not from the project alone.
     pub fn analysed(&self) -> bool {
-        matches!(self, ReportRoot::Net)
+        self.derived().is_some()
+    }
+
+    /// The kind of rows of the analysis it stands for.
+    pub fn derived(&self) -> Option<DerivedKind> {
+        match self {
+            ReportRoot::Net => Some(DerivedKind::Net),
+            _ => None,
+        }
     }
 }
 
