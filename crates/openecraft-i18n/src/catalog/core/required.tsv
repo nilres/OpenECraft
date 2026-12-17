@@ -326,6 +326,7 @@ Cable {} is a {} cable on a {} connection	Kabel {} ist ein {}-Kabel an einer {}-
 Cable {} is used for {} bus connections	Kabel {} wird für {} Busverbindungen verwendet	Le câble {} est utilisé pour {} liaisons bus	El cable {} se usa para {} conexiones de bus
 Cable {} needs a bend radius of {} mm, drag chain {} has {} mm	Kabel {} braucht einen Biegeradius von {} mm, Energiekette {} hat {} mm	Le câble {} nécessite un rayon de courbure de {} mm, la chaîne {} a {} mm	El cable {} necesita un radio de curvatura de {} mm, la cadena {} tiene {} mm
 Cables and wire numbers	Kabel und Leitungsnummern	Câbles et numéros de fils	Cables y números de hilo
+Cables, harnesses and enclosures	Kabel, Kabelbäume und Gehäuse	Câbles, faisceaux et enveloppes	Cables, mazos y envolventes
 Calculation, IEC/TR 60890 (10.10.4.3)	Berechnung, IEC/TR 60890 (10.10.4.3)	Calcul, IEC/TR 60890 (10.10.4.3)	Cálculo, IEC/TR 60890 (10.10.4.3)
 Cam profile switch NC	Kurvenschalter Öffner	Interrupteur à profil de came NF	Interruptor de perfil de leva NC
 Cam profile switch NO	Kurvenschalter Schließer	Interrupteur à profil de came NO	Interruptor de perfil de leva NA
@@ -1806,6 +1807,7 @@ Partial	Teilweise	Partielle	Parcial
 Partition {}	Trennwand {}	Séparation {}	Pared de separación {}
 Partly cloudy sky	Teilweise bewölkter Himmel	Ciel partiellement nuageux	Cielo parcialmente nublado
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikel brauchen Verlustleistungsangaben für den Erwärmungsnachweis (IEC 61439-1, 10.10)	Les articles ont besoin de la puissance dissipée pour la vérification de l'échauffement (IEC 61439-1, 10.10)	Los artículos necesitan datos de pérdidas para la verificación del calentamiento (IEC 61439-1, 10.10)
+Parts, potentials and connection classes	Artikel, Potenziale und Verbindungsklassen	Articles, potentiels et classes de liaison	Artículos, potenciales y clases de conexión
 Pascal	Pascal	Pascal	Pascal
 Passing NO contact, both directions	Wischkontakt Schließer, in beiden Richtungen	Contact NO de passage, dans les deux sens	Contacto NA de paso, en ambos sentidos
 Passing NO contact, on actuation	Wischkontakt Schließer, beim Betätigen	Contact NO de passage, à l'actionnement	Contacto NA de paso, al accionar
@@ -2493,6 +2495,7 @@ Terminal parts	Artikel der Leitungsenden	Articles des extrémités	Artículos de
 Terminal strip data of {} without terminals	Klemmleistendaten von {} ohne Klemmen	Données du bornier {} sans bornes	Datos de la regleta {} sin bornes
 Terminal strip overview	Klemmenleistenübersicht	Vue d'ensemble des borniers	Vista general de regletas
 Terminal strips and PLC addresses	Klemmenleisten und SPS-Adressen	Borniers et adresses API	Regleteros y direcciones de PLC
+Terminal strips, plugs and PLC cards	Klemmenleisten, Stecker und SPS-Karten	Borniers, connecteurs et cartes API	Regletas de bornes, conectores y tarjetas PLC
 Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à quatre points de raccordement	Borna con cuatro puntos de conexión
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
 Terminal {}	Klemme {}	Borne {}	Borne {}

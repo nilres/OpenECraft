@@ -760,9 +760,11 @@ Comments and markup	Kommentare und Markierungen	Commentaires et annotations	Come
 Commercial units	Gewerbeeinheiten	Locaux commerciaux	Locales comerciales
 Company library	Firmenbibliothek	Bibliothèque de l'entreprise	Biblioteca de la empresa
 Compare	Vergleichen	Comparer	Comparar
+Compare again	Erneut vergleichen	Comparer à nouveau	Comparar de nuevo
 Compare and baselines	Vergleichen und Baselines	Comparer et références	Comparar y líneas base
 Compare with	Vergleichen mit	Comparer avec	Comparar con
 Compare with a baseline, a revision or another project file and take differences over	Mit einer Baseline, einer Revision oder einer anderen Projektdatei vergleichen und Unterschiede übernehmen	Comparer avec une référence, une révision ou un autre fichier de projet et reprendre les différences	Comparar con una línea base, una revisión u otro archivo de proyecto y adoptar diferencias
+Comparing the project	Projekt wird verglichen	Comparaison du projet	Comparando el proyecto
 Compartments: {}	Abteile: {}	Compartiments : {}	Compartimentos: {}
 Complete harness data for machines and tools	Vollständige Kabelbaumdaten für Maschinen und Werkzeuge	Données complètes du faisceau pour machines et outils	Datos completos del mazo para máquinas y herramientas
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Vollständiges Kennzeichen: {}\nFehlende Aspekte werden von der Seite (=Funktion +Ort) oder dem Strukturkasten übernommen, in dem das Symbol liegt.	Repère complet : {}\nLes aspects manquants sont repris de la page (=fonction +emplacement) ou du cadre de structure dans lequel se trouve le symbole.	Designación completa: {}\nLos aspectos que faltan se toman de la página (=función +ubicación) o del recuadro de estructura en el que está el símbolo.
@@ -1050,6 +1052,7 @@ Diameter / bends	Durchmesser / Biegungen	Diamètre / coudes	Diámetro / curvas
 Diameter of a round wire; 0: a flat strip 30 x 3.5 mm	Durchmesser eines Runddrahts; 0: ein Flachband 30 x 3,5 mm	Diamètre d'un fil rond ; 0 : un feuillard 30 x 3,5 mm	Diámetro de un alambre redondo; 0: una pletina 30 x 3,5 mm
 Diameter of the rod	Durchmesser der Stange	Diamètre de la tige	Diámetro de la punta
 Dictionary for translators: one column per language	Wörterbuch für Übersetzer: eine Spalte je Sprache	Dictionnaire pour les traducteurs : une colonne par langue	Diccionario para traductores: una columna por idioma
+Differences	Unterschiede	Différences	Diferencias
 Digits	Stellen	Chiffres	Dígitos
 Dimension	Bemaßung	Cotation	Cota
 Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets	Gerichtetes T-Stück: wo drei Verbindungslinien zusammentreffen, benennt es das Gerät, von dem die beiden Drähte der Verbindung ausgehen, und die Reihenfolge ihrer Ziele	Pièce en T dirigée : là où trois fils se rejoignent, elle nomme l'appareil d'où partent les deux fils de la liaison et l'ordre de leurs cibles	Pieza en T dirigida: donde se unen tres cables, indica el dispositivo del que parten los dos hilos de la conexión y el orden de sus destinos
@@ -3607,6 +3610,8 @@ The checks keep the distances between classes and let classes overlap as set in 
 The column holds device tags	Die Spalte enthält Betriebsmittelkennzeichen	La colonne contient des repères d'appareil	La columna contiene identificadores de dispositivo
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Die Befehle aller Plugins nach Plugin, mit Suche; der Stern heftet einen Befehl an die Registerkarte Plugins	Les commandes de tous les plugins par plugin, avec une recherche ; l'étoile épingle une commande dans l'onglet Plugins	Los comandos de todos los plugins por plugin, con búsqueda; la estrella fija un comando en la pestaña Plugins
 The comment or markup is no longer in the project	Der Kommentar oder die Markierung ist nicht mehr im Projekt	Le commentaire ou l'annotation n'est plus dans le projet	El comentario o la marca ya no está en el proyecto
+The comparison failed: {}	Der Vergleich ist fehlgeschlagen: {}	La comparaison a échoué : {}	La comparación falló: {}
+The comparison was stopped.	Der Vergleich wurde abgebrochen.	La comparaison a été interrompue.	La comparación se detuvo.
 The connection runs from {} to {} now	Die Verbindung läuft jetzt von {} nach {}	La liaison va maintenant de {} à {}	La conexión va ahora de {} a {}
 The coordinates start from the page origin again	Die Koordinaten beginnen wieder am Ursprung der Seite	Les coordonnées repartent de l'origine de la page	Las coordenadas vuelven a partir del origen de la página
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Die Kopie entsteht aus dem auf dem Projektserver gespeicherten Stand. Änderungen, die andere Benutzer noch nicht gespeichert haben, gehören nicht dazu. Sitzungen, Sperren und Zugriffsrechte werden nicht kopiert; das Original bleibt, wie es ist.	La copie est créée à partir de l'état enregistré sur le serveur de projets. Les modifications que d'autres utilisateurs n'ont pas encore enregistrées n'en font pas partie. Les sessions, les verrous et les droits d'accès ne sont pas copiés ; l'original reste tel quel.	La copia se crea a partir del estado guardado en el servidor de proyectos. Los cambios que otros usuarios aún no han guardado no forman parte de ella. Las sesiones, los bloqueos y los derechos de acceso no se copian; el original queda como está.
@@ -4298,6 +4303,7 @@ max. {} °C	max. {} °C	max. {} °C	máx. {} °C
 may overlap	dürfen überlappen	chevauchement admis	pueden solaparse
 min..max	min..max	min..max	mín..máx
 model	Modell	modèle	modelo
+moved	verschoben	déplacé	movido
 name	Name	nom	nombre
 no	nein	non	no
 no answer	keine Antwort	pas de réponse	sin respuesta
