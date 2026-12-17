@@ -257,6 +257,7 @@ Capacitive sensor, 2-wire	Czujnik pojemnościowy, 2-przewodowy
 Capacitive sensor, 3-wire	Czujnik pojemnościowy, 3-przewodowy
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, spolaryzowany
+Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
 Centimetre	Centymetr
@@ -320,6 +321,9 @@ Coils / Relays	Cewki / przekaźniki
 Coils and contacts	Cewki i styki
 Coils, valves, lamps, heaters and motors	Cewki, zawory, lampki, grzałki i silniki
 Collision	Kolizja
+Colour of highlighted objects	Kolor wyróżnionych obiektów
+Colour of new objects being placed	Kolor nowych obiektów podczas wstawiania
+Colour of selected objects	Kolor zaznaczonych obiektów
 Column Segment is missing	Brak kolumny Segment
 Column of the main function	Kolumna funkcji głównej
 Column {} cannot be changed	Nie można zmienić kolumny {}
@@ -472,6 +476,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Światło dzienne {} lx ze s
 Daylight {} lx, {} lx at the darkest point	Światło dzienne {} lx, {} lx w najciemniejszym punkcie
 Daylight: no window to the sky	Światło dzienne: brak okna skierowanego na niebo
 Daylight: the room has no window to the sky, asked for {}	Światło dzienne: pomieszczenie nie ma okna skierowanego na niebo, wymagane {}
+Default folder of libraries	Domyślny folder bibliotek
+Default folder of projects	Domyślny folder projektów
+Default folder of templates	Domyślny folder szablonów
 Default {} ({})	Domyślnie {} ({})
 Definition	Definicja
 Definition points on no line	Punkty definicji poza linią
@@ -484,7 +491,6 @@ Delivery date	Termin dostawy
 Delta	Trójkąt
 Demand (diversity factor {})	Zapotrzebowanie (współczynnik jednoczesności {})
 Demand {} A above the usable {} A of the supply	Zapotrzebowanie {} A powyżej dostępnych {} A zasilania
-Density	Gęstość
 Description (since last revision)	Opis (od ostatniej rewizji)
 Description and part	Opis i artykuł
 Description of the last revision	Opis ostatniej rewizji
@@ -539,6 +545,7 @@ Disconnector 3-pole, lockable	Odłącznik 3-biegunowy, z możliwością zamknię
 Disconnector 4-pole	Odłącznik 4-biegunowy
 Disconnector 4-pole, lockable	Odłącznik 4-biegunowy, z możliwością zamknięcia na kłódkę
 Displacement	Objętość robocza
+Distance at which the pointer snaps to a key point	Odległość, z której wskaźnik przyciąga się do punktu charakterystycznego
 Distribution board	Rozdzielnica
 Distribution board (IEC 61439)	Rozdzielnica (IEC 61439)
 Division by zero in the formula	Dzielenie przez zero w formule
@@ -854,6 +861,7 @@ Heating element three-phase	Element grzejny trójfazowy
 Heating, ventilation and air conditioning	Ogrzewanie, wentylacja i klimatyzacja
 Height of the room	Wysokość pomieszczenia
 Hertz	Herc
+Hide the axis triad of the 3D view	Ukryj trójścian osi widoku 3D
 High-risk task area	Stanowisko pracy o szczególnym zagrożeniu
 Higher-level product (-)	Produkt nadrzędny (-)
 Higher-level product of the page	Produkt nadrzędny strony
@@ -993,6 +1001,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
 Junction box	Puszka rozgałęźna
+Keep a backup of a project file when it is saved	Zachowaj kopię zapasową pliku projektu przy zapisie
 Keep free	Zachowaj wolne
 Kelvin	Kelwin
 Key switch NC	Przełącznik kluczykowy, rozwierny
@@ -1280,7 +1289,6 @@ No furniture and no task area {}	Brak mebla ani obszaru zadania wzrokowego {}
 No holes or cutouts in this enclosure	Brak otworów i wycięć w tej obudowie
 No identifying letter for the device tag.	Brak litery kodu dla oznaczenia urządzenia.
 No known column in the header row	Brak znanej kolumny w wierszu nagłówka
-No layer {}	Brak warstwy {}
 No level {}	Brak poziomu {}
 No light	Brak światła
 No luminaire of the room shines	Żadna oprawa pomieszczenia nie świeci
@@ -1335,6 +1343,7 @@ Not connected	Niepodłączony
 Not in the single-line diagram	Brak na schemacie jednokreskowym
 Not of the form the reader takes: {}	Nie ma postaci, którą przyjmuje czytnik: {}
 Not reached	Nieosiągnięte
+Not undone: {} changed {} since this step	Nie cofnięto: {} zmienił {} od tego kroku
 Nothing required	Nic nie jest wymagane
 Number of NC contacts	Liczba styków rozwiernych
 Number of NO contacts	Liczba styków zwiernych
@@ -1974,6 +1983,7 @@ Single-pole switching devices in the line conductors	Łączniki jednobiegunowe w
 Siren	Syrena
 Site address	Adres miejsca instalacji
 Size (mm)	Rozmiar (mm)
+Size of the grips of a selected item	Rozmiar uchwytów zaznaczonego elementu
 Skipped	Pominięto
 Slats	Lamele
 Slats are above 0 and at most 500 mm wide and apart	Lamele mają szerokość i odstęp powyżej 0 i co najwyżej 500 mm
@@ -2320,6 +2330,7 @@ Through-beam transmitter	Nadajnik bariery jednodrożnej
 Thyristor	Tyrystor
 Tightening torque	Moment dokręcania
 Tilted on a flat roof	Pochylony na dachu płaskim
+Time a key point stays marked after the pointer left it	Czas, przez jaki punkt charakterystyczny pozostaje oznaczony po opuszczeniu go przez wskaźnik
 Time function	Funkcja czasowa
 Time range	Zakres czasowy
 Time relay coil KT (GB)	Cewka przekaźnika czasowego KT (GB)
@@ -2753,6 +2764,7 @@ yellow	żółty
 {} single part assignments converted to part lists	Przekonwertowano pojedyncze przypisania artykułów na listy artykułów: {}
 {} stands outside the plot boundary	{} stoi poza granicą działki
 {} symbols, {} wires, {} texts / graphics	Symbole: {}, przewody: {}, teksty / grafiki: {}
+{} takes a colour written #rrggbb, not {}	{} przyjmuje kolor zapisany jako #rrggbb, a nie {}
 {} takes a whole number from {} to {}	{} przyjmuje liczbę całkowitą od {} do {}
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
 {} texts are not translated into {}	Teksty nieprzetłumaczone na {1}: {0}

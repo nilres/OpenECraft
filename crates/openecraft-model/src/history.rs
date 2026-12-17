@@ -279,6 +279,13 @@ impl History {
         self.engine.unload_graphics(of, keep)
     }
 
+    /// Puts the drawings of the committed project held in memory on disk where `binder` names
+    /// a file that holds them (`Project::bind_graphics`), as in the project, so that the pages
+    /// of both stay equal without loading.
+    pub fn bind_graphics(&mut self, binder: &crate::model::page_graphics::Binder<'_>) -> usize {
+        self.engine.bind_graphics(binder)
+    }
+
     /// Tries the graphics file of the page `page` again in the committed project
     /// (`Page::retry_graphics`).
     pub fn retry_graphics(&mut self, page: u64) -> bool {
@@ -354,8 +361,12 @@ impl History {
     }
 
     /// Takes the last step back; gives the reason when that would change a protected object or device
-    /// (roadmap 2.36), and then the project stays as it was.
+    /// (roadmap 2.36) or what another client changed since (2.40), and then the project stays as it was.
     pub fn undo(&mut self, prj: &mut Project) -> Option<String> {
+        let conflicts = if self.can_undo() { self.engine.undo_conflicts(self.client) } else { Vec::new() };
+        if !conflicts.is_empty() {
+            return Some(crate::engine::writes::notice(&conflicts, self.engine.project()));
+        }
         let before = self.protected_before();
         if !self.step_back(prj) {
             return None;

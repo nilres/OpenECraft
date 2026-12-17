@@ -255,6 +255,7 @@ Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярний
+Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
 Centimetre	Сантиметр
@@ -317,6 +318,9 @@ Coils / Relays	Котушки / реле
 Coils and contacts	Котушки та контакти
 Coils, valves, lamps, heaters and motors	Котушки, клапани, лампи, нагрівачі та двигуни
 Collision	Колізія
+Colour of highlighted objects	Колір виділених об'єктів
+Colour of new objects being placed	Колір нових об'єктів під час розміщення
+Colour of selected objects	Колір вибраних об'єктів
 Column Segment is missing	Відсутній стовпець Segment
 Column of the main function	Стовпець головної функції
 Column {} cannot be changed	Стовпець {} не можна змінити
@@ -465,6 +469,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Денне світло {} l
 Daylight {} lx, {} lx at the darkest point	Денне світло {} lx, {} lx у найтемнішій точці
 Daylight: no window to the sky	Денне світло: немає вікна, що виходить на небо
 Daylight: the room has no window to the sky, asked for {}	Денне світло: приміщення не має вікна, що виходить на небо, потрібно {}
+Default folder of libraries	Тека бібліотек за замовчуванням
+Default folder of projects	Тека проєктів за замовчуванням
+Default folder of templates	Тека шаблонів за замовчуванням
 Default {} ({})	Типово {} ({})
 Definition	Визначення
 Definition points on no line	Точки визначення поза лінією
@@ -477,7 +484,6 @@ Delivery date	Дата поставки
 Delta	Трикутник
 Demand (diversity factor {})	Потреба (коефіцієнт одночасності {})
 Demand {} A above the usable {} A of the supply	Потреба {} A перевищує допустимі {} A живлення
-Density	Густина
 Description (since last revision)	Опис (після останньої ревізії)
 Description and part	Опис і виріб
 Description of the last revision	Опис останньої ревізії
@@ -532,6 +538,7 @@ Disconnector 3-pole, lockable	Роз’єднувач, 3-полюсний, із 
 Disconnector 4-pole	Роз’єднувач, 4-полюсний
 Disconnector 4-pole, lockable	Роз’єднувач, 4-полюсний, із замком
 Displacement	Робочий об’єм
+Distance at which the pointer snaps to a key point	Відстань, на якій вказівник прив'язується до ключової точки
 Distribution board	Розподільчий щит
 Distribution board (IEC 61439)	Розподільчий щит (IEC 61439)
 Division by zero in the formula	Ділення на нуль у формулі
@@ -846,6 +853,7 @@ Heating element three-phase	Нагрівальний елемент трифаз
 Heating, ventilation and air conditioning	Опалення, вентиляція та кондиціонування
 Height of the room	Висота приміщення
 Hertz	Герц
+Hide the axis triad of the 3D view	Приховати осі координат 3D-виду
 High-risk task area	Зона зорової задачі підвищеної небезпеки
 Higher-level product (-)	Виріб вищого рівня (-)
 Higher-level product of the page	Виріб вищого рівня сторінки
@@ -983,6 +991,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін
 Key switch NC	Перемикач із ключем, розмикальний
@@ -1269,7 +1278,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Немає ні меблів, ні зони зорової задачі {}
 No identifying letter for the device tag.	Немає літерного коду для позначення пристрою.
 No known column in the header row	У рядку заголовка немає відомих стовпців
-No layer {}	Немає шару {}
 No level {}	Немає рівня {}
 No light	Немає світла
 No luminaire of the room shines	Жоден світильник приміщення не світить
@@ -1324,6 +1332,7 @@ Not connected	Не підключено
 Not in the single-line diagram	Немає в однолінійній схемі
 Not of the form the reader takes: {}	Не тієї форми, яку приймає читання: {}
 Not reached	Не досягнуто
+Not undone: {} changed {} since this step	Не скасовано: {} змінив {} після цього кроку
 Nothing required	Нічого не потрібно
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
@@ -1960,6 +1969,7 @@ Single-pole switching devices in the line conductors	Однополюсні ко
 Siren	Сирена
 Site address	Адреса місця встановлення
 Size (mm)	Розмір (мм)
+Size of the grips of a selected item	Розмір ручок вибраного елемента
 Skipped	Пропущено
 Slats	Ламелі
 Slats are above 0 and at most 500 mm wide and apart	Ламелі мають ширину та відстань понад 0 і не більше 500 mm
@@ -2302,6 +2312,7 @@ Through-beam transmitter	Однопроменевий датчик, переда
 Thyristor	Тиристор
 Tightening torque	Момент затягування
 Tilted on a flat roof	З нахилом на плоскому даху
+Time a key point stays marked after the pointer left it	Час, протягом якого ключова точка залишається позначеною після відходу вказівника
 Time function	Функція часу
 Time range	Діапазон часу
 Time relay coil KT (GB)	Котушка реле часу KT (GB)
@@ -2735,6 +2746,7 @@ yellow	жовтий
 {} single part assignments converted to part lists	Окремих призначень виробів, перетворених на списки виробів: {}
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
+{} takes a colour written #rrggbb, not {}	{} приймає колір у вигляді #rrggbb, а не {}
 {} takes a whole number from {} to {}	{} приймає ціле число від {} до {}
 {} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}

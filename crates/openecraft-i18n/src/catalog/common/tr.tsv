@@ -164,6 +164,7 @@ Daylight factor	Gün ışığı faktörü
 Default value	Varsayılan değer
 Degree of protection	Koruma derecesi
 Delete	Sil
+Density	Yoğunluk
 Deny	Reddet
 Depth	Derinlik
 Descending	Azalan
@@ -437,6 +438,7 @@ No item with id {}	{} kimlikli öğe yok
 No item {}	{} öğesi yok
 No items to save in {}	{} içinde kaydedilecek öğe yok
 No labeling scheme named {}	{} adlı etiketleme şeması yok
+No layer {}	{} katmanı yok
 No machine {}	{} makinesi yok
 No macro named {}	{} adlı makro yok
 No observer {}	Gözlemci {} yok
@@ -502,7 +504,6 @@ OK	Tamam
 Off	Kapalı
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
-Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
 Open the dialogs again that were open at exit in the reopened project	Yeniden açılan projede çıkışta açık olan iletişim kutularını yeniden aç
 OpenECraft	OpenECraft

@@ -164,6 +164,7 @@ Daylight factor	Fator de luz do dia
 Default value	Valor padrão
 Degree of protection	Grau de proteção
 Delete	Excluir
+Density	Densidade
 Deny	Negar
 Depth	Profundidade
 Descending	Decrescente
@@ -437,6 +438,7 @@ No item with id {}	Nenhum item com o ID {}
 No item {}	Nenhum item {}
 No items to save in {}	Nenhum item a salvar em {}
 No labeling scheme named {}	Nenhum esquema de etiquetagem com o nome {}
+No layer {}	Nenhuma camada {}
 No machine {}	Nenhuma máquina {}
 No macro named {}	Nenhuma macro chamada {}
 No observer {}	Nenhum observador {}
@@ -502,7 +504,6 @@ OK	OK
 Off	Desativado
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
-Only the items of this kind, e.g. part, symbol or title_block	Somente os itens deste tipo, p. ex. part, symbol ou title_block
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
 OpenECraft	OpenECraft

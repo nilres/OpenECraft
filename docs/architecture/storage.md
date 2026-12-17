@@ -328,7 +328,7 @@ writer's images, `self`). The uses of a page's fields when the accessors came:
 
 | Crate | Uses | Kind: files |
 | --- | --- | --- |
-| `openecraft-core` | 0 | Moved to the accessors in #666, 49 uses: `graphics()` for reading, `graphics_mut()` for edits and fresh IDs, `with_graphics` for the whole-project readers `revision::compare`, `compare::used_ids` and `verify::ids` (through `options::item_ids_with`). Left for later: drawing (`render`, `spatial`) reads through `graphics()` until the canvas takes `graphics_ready()` (PR 8), and `ref_drawing::all` (references to the drawings of every page) through `graphics()` (the last part of PR 7 left it there: it returns references into the pages). Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` and the reference drawings named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs from `options::item_ids`). IDs: `verify` (the repair renumbers duplicate IDs), `subproject` (inserted pages renumbered) and `compare` (a page taken from another project), all three through `options::item_ids_mut`, which walks the lists of `item_ids` with `graphics_mut()`. Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
+| `openecraft-core` | 0 | Moved to the accessors in #666, 49 uses: `graphics()` for reading, `graphics_mut()` for edits and fresh IDs, `with_graphics` for the whole-project readers `revision::compare`, `compare::used_ids` and `verify::ids` (through `options::item_ids_with`). Left for later: drawing (`render`, `spatial`) reads through `graphics()` until the canvas takes `graphics_ready()` (PR 8), and `ref_drawing::all` (references to the drawings of every page) through `graphics()` (the last part of PR 7 left it there: it returns references into the pages). Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` and the reference drawings named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs from `options::item_ids`). IDs: `verify` (the repair renumbers duplicate IDs), `subproject` (inserted pages renumbered) and `compare` (a page taken from another project), all three through `options::item_ids_mut`, which walks the lists of `item_ids` with `graphics_mut()`. Test helper: `store/conformance`. Never keeps loaded: `storage::graphics` (`file_of` and `same_drawing`, the save of the split files: graphics on disk of the folder saved keep their file, others are read for the call through `try_with_graphics`, PR 9); `combined` (a merge) through the accessors |
 | `openecraft-model` | 5 | Accessors: `model/page_graphics` (5, the accessors themselves). Moved in the last part of PR 7 (31 uses): editing: `graphics` (layers of drawn objects: find, rename, count) through `graphics()` / `graphics_mut()`, `options` (`put` and `take_list!` of parked content, `take_list!` given the list itself) through `graphics_mut()`. IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options; through the accessors in #666: `item_ids_with` reads the drawn lists from the graphics passed in, `item_ids_mut` renumbers). Engine: `engine/object` (object counts; the lists of `page_objects!`, given as a read and a write path, the drawn ones `graphics().shapes()` and `graphics_mut().shapes_mut()`). `Page::is_empty` through the accessors |
 | `openecraft-design` | 0 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document), moved to `graphics()` / `graphics_mut()` (21 uses); a move, turn, delete or copy takes the drawn fields only when the selection holds a drawn item (`selects_drawn`) |
 | `openecraft-canvas` | 0 | Drawing and editing: `editor` (hit tests, paste placement, draw tools, images under the cursor), moved (14 uses): the hit test of a frame (`hit`: hover, cursor, status line, simulation hover), the key of the spatial index, image textures, the status line (dimension text) and the hover frame (`ready_bounds`: `ops::item_bounds` while the drawn fields are loaded; while not, no frame for shapes, dimensions and images and the other items framed without them) through `graphics_ready()`; the hit test of a user action (`hit_for_action`: click, right click, drag start, simulation click) through `graphics()`; the draw tools through `graphics_mut()`; paste placement (`paste_at`: `holds_copy`) through `graphics()`, one user action, only when the clip holds drawn items; `show_item`, `select_items`, select all and the window selection through `ops::item_bounds` / `all_ids`, which read them through `graphics()` since #730 (one user action each); `ready_bounds` keeps its own list of the kinds not drawn by their own data until `item_bounds` takes the drawn fields as a parameter |
@@ -368,7 +368,8 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
 
 - **Saves:** inside `graphics_left_on(source)` (the whole save of the folder and `ProjectFolderStore::changes`) a
   page on disk not loaded, or whose file is damaged, keeps its graphics file (`Page::graphics_stay`); any other save
-  (Save as into another folder, `.oec`, `.oecp`, archives) loads the drawing. Before a save removes or writes over a
+  (Save as into another folder, `.oec`, `.oecp`, archives) reads the drawing for the call and keeps nothing loaded
+  (`storage::graphics::file_of` and `same_drawing` through `Page::try_with_graphics`, PR 9). Before a save removes or writes over a
   graphics file, the pages on disk of that file still held (undo steps) are loaded (`FolderGraphics::keep`), so an
   undo of a deleted page still has its drawing; a file such a page cannot read is not removed. While pages are on disk a whole save removes no embedded file.
 - **Foreign changes:** a load whose file differs from the stamp, or finds no file beside its page file (a branch without the drawing),
@@ -387,15 +388,45 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   others' that are on disk in the folder it saves to, unchanged and still those of their files as the folder last read
   or wrote them (`GraphicsSource::holds`), in the project, the history's committed copy and the copy of the folder
   the session writes against (`Project::unload_graphics`); the pages a front end shows beside the one worked in
-  (second pages, `Session::show_also`) count as shown. A drawing of another folder (after Save as, or a page copied from another project)
+  (second pages, `Session::show_also`) count as shown. A drawing of another folder (a page copied from another project)
   stays loaded: it is not read again from a folder that may change or go. Drawings also go after many files were read
   without a page shown (an export), at most once a minute, and none goes while a step of a fold is stopped. The copies
-  of a page take one cell again (`GraphicsSource::register`), so that they read the file once.
+  of a page take one cell again (`GraphicsSource::register`; a cell held already, rebound after Save as, is listed as
+  it is), so that they read the file once. Edited drawings the folder's files hold
+  again (saved) go back on disk when a page leaves the list (`FolderGraphics::binder`, `Project::bind_graphics`, in
+  the project, the history and the copy of the folder alike).
+- **Whole-project readers (PR 9):** `render::draw_page` (SVG, PDF, DXF, print, page pictures, the PDF of an archive)
+  reads a drawing on disk through `with_graphics`, so an export of every page holds one drawing at a time and leaves
+  loaded only the pages the editor shows (`draw_page_with_core_labels`, the canvas, keeps `graphics()`); the
+  archives and the other saves read through `storage::graphics::file_of`; the project comparison
+  (`revision::compare`) and the data check (`verify`: drawn IDs from the summaries) load none. The editor writes an
+  archive on a job, as it does exports. `FolderGraphics::held` counts the drawings of a folder held loaded.
+- **Save as:** a cell's file can change folder (`DiskCell::rebind`, for every clone). After a save into another
+  folder the session (`Session::attach_store`) and the command line call `FolderGraphics::adopt`: every cell of the
+  folders the pages were read from and of the folder saved to before (pages, undo steps, copies:
+  `GraphicsSource::cells`) whose drawing the new folder's
+  file holds (same hash, or read once and hashed) reads that file from now on, unloaded; one the new folder lacks
+  (an undo step of a deleted page) is loaded, so the old folder may go. Drawings held in memory go on disk where the
+  new files hold them (`binder`). Saved as `.oec` or `.oecp`, the drawings on disk are loaded
+  (`layout::hold_drawings`): the file holds them all; a project detached from its folder keeps them on disk. A read
+  that keeps nothing (`with_graphics`, on a job) and the load of a cell before a save writes its file take a lock of
+  the cell in turn: the job reads the file as it was. Equality of a page on disk not loaded and one in memory
+  compares the file's hash with that of the drawing in memory before it loads.
 - **Revision marks:** `revision::compare_drawn` compares a pair where either page is on disk by the hash of the
   graphics file (`GraphicsSource::file_hash` of the folder: `storage::graphics_file`, as the split writes it;
   that of the released pages computed once per revision) and loads the drawings, for one call, only where they
   differ; the changes of the drawn lists are kept by the hashes of both sides (`revision::Drawn`), so a later
   refresh loads them again only when a side changed.
+- **External plugins (PR 10):** an entry of an external plugin that declares `"graphics": false` (its own, or the
+  plugin's in `plugin.json`) gets the project in the engineering form (`graphics_apart` around all of it: also the
+  pages of revisions and baselines, which share the cells of the pages they were taken of, and the pages parked by
+  model options), so nothing is loaded for it. The pages of a command's answer keep the drawing of the page sent
+  with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and parked pages across both, the pages
+  of a revision or baseline with those of the one sent it stands for, by name in order, a renamed one by place among
+  those no name took, and those of a revision or baseline the command adds with the pages): one answered without a drawing
+  in the engineering form, or with the drawing of the page's graphics file by its hash (`DiskCell::hash_of`), takes
+  the sent page's cell, so it stays on disk and is not written; a drawing answered in the engineering form for a page
+  sent without one is refused. The engine's diff copies no drawn list of two pages of the same file (`copy_objects`).
 
 
 **Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
@@ -846,8 +877,8 @@ and converting its files:
   anew) and the temporary files of writes that failed, when they were not written for 30 days by the time of the file
   system (the change time of the cache just written), so the caches of co-workers who open the folder stay.
 - An open lists the folder and checks every file against its stamp (`storage::stamps`); when all match and the header
-  is that of this build, user and folder, the sections are decoded on all threads and the project is resolved and
-  normalised as an open of the files does. When files were added, changed or removed since (a checkout, a merge,
+  is that of this build, user and folder, the sections are decoded on all threads and the project is resolved, and
+  normalised as an open of the files does unless the cache's index of normalising holds (below). When files were added, changed or removed since (a checkout, a merge,
   another program, a commit of the editor), they are read alone and their sections taken from them (PR 3): a page
   file is the section of its page as it stands (the files and the sections share the store form in JSON), a graphics
   file the drawing of its page, the index gives the order of the pages, and any other file (the index, `data/`, the
@@ -897,6 +928,32 @@ and converting its files:
   written through a link: `.cache` itself a link means no cache, its temporary files have a name of their own made
   anew (`create_new`), so another program writing the same cache has its own, and the clock is made anew after what
   is at its name was removed (under a name of its own while another program holds that one).
+- **Open-time indexes** (PR 5, `storage::indexes`): what an open derives from the files beyond the model is kept
+  after the sections as parts named by the index and its version (`index/<name>/<version>`; cache format 3). Each
+  index says which files feed it (`Feeds`: the pages with `project.json`, which orders them, and `data/` and
+  `documents/`, whose rows and files a page names and its read resolves; the rest; all); an open with changed files rebuilds the indexes
+  they feed and the cache it writes keeps only the others; a part of another version or an unknown index is not
+  taken. The first is `normalised`, what `Project::normalize` derives (the counter of ids, with the number of pages
+  and device IDs that tell its sections): written by a save, only when normalising the project changes nothing (a project whose ids are
+  out of step has none; an open of the files writes the files' sections as they stand, which need not be
+  normalised, and no index), and taken by an open from the cache instead
+  of normalising. The references of symbols, wires, layout and harnesses to devices and cables and the ids the rows
+  of the device tables are kept under are not written and take no part in `==`: taking the index keeps the rows
+  under the ids of their devices (`Project::adopt_device_ids`) and binds the references (`Project::bind_devices`),
+  and the index is written only when that gives them as normalising does (`Project::bound_ids`,
+  `Project::device_tables_agree`). Every file feeds it, so an open with changed files normalises, and so does every open after it
+  until the cache is written whole again (a save; PR 4 writes it in the background). The symbol table has no index:
+  it costs nothing measurable and is built only when used; the indexes of 3.14 and 3.15 join as they are built.
+- **The open in phases** (`openecraft_base::phases`): the store marks list, read, join, convert (parse, resolve,
+  normalise), cache, check, graphics, decode, resolve and indexes; `OPENECRAFT_CACHE_LOG` prints them for every open
+  and the speed benchmark prints those of an open from the cache through the session and its analysis. Measured on
+  the benchmark plant at 1,000 pages on the memory file system (release, Windows, 2026-12-12), before the index of
+  normalising: an open from the cache took about 260 ms (read and check the cache 30 ms, list 65 ms, check the
+  stamps 20 ms, decode 30 ms, resolve 25 ms, normalise 58 ms: the ids 32 ms, part assignments and rail mounts 24 ms,
+  pins 2 ms, the symbol table 0 ms), the read of the files about 650 ms (list 80 ms, read 100 ms, join 72 ms,
+  convert 400 ms, of it normalise 66 ms).
+  Normalising was the largest phase that is a pure function of the files, so its index came first; the session
+  normalises the project once more when it takes it (`Session::new`, `replace`), about 45 ms.
 - An embedded file is read by the open of the files under any name of one plain component
   (`storage::is_document_name`), by the open of the cache only under a name `storage::embedded_path` gives
   (`storage::is_embedded_name`: a SHA-256 hash and an extension): a text that looks like a reference to another path

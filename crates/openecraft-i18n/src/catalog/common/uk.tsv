@@ -164,6 +164,7 @@ Daylight factor	Коефіцієнт денного світла
 Default value	Значення за замовчуванням
 Degree of protection	Ступінь захисту
 Delete	Видалити
+Density	Густина
 Deny	Заборонити
 Depth	Глибина
 Descending	За спаданням
@@ -437,6 +438,7 @@ No item with id {}	Немає елемента з ідентифікатором
 No item {}	Немає елемента {}
 No items to save in {}	Немає елементів для збереження в {}
 No labeling scheme named {}	Немає схеми маркування з назвою {}
+No layer {}	Немає шару {}
 No machine {}	Немає верстата {}
 No macro named {}	Немає макросу з назвою {}
 No observer {}	Немає спостерігача {}
@@ -502,7 +504,6 @@ OK	OK
 Off	Вимк.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
-Only the items of this kind, e.g. part, symbol or title_block	Лише елементи цього виду, наприклад part, symbol або title_block
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Знову відкривати в знову відкритому проєкті діалоги, відкриті під час виходу
 OpenECraft	OpenECraft

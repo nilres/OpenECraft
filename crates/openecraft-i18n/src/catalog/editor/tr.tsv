@@ -57,6 +57,7 @@
 1 symbol of the plugins added to the project library	Eklentilerin 1 sembolü proje kitaplığına eklendi
 1 window	1 pencere
 1. File › New creates a project (or open the demo from the welcome page).	1. Dosya › Yeni bir proje oluşturur (veya tanıtımı başlangıç sayfasından açın).
+2D and 3D environment	2B ve 3B ortam
 3D macro	3D makro
 3D macro {} inserted	3D makro {} eklendi
 3D macro {} saved	3D makro {} kaydedildi
@@ -265,6 +266,8 @@ Archive project…	Projeyi arşivle…
 Arms	Kollar
 Arrange	Düzenle
 Array	Dizi
+Arrow at the end	Sonda ok
+Arrow at the start	Başta ok
 As a click on the page: a switch changes over, a push button is pressed for a moment	Sayfadaki bir tıklama gibi: şalter konum değiştirir, butona kısa süre basılır
 As defined by the check	Kontrolün tanımladığı gibi
 As set all year	Yıl boyunca ayarlandığı gibi
@@ -541,6 +544,7 @@ Close page tab	Sayfa sekmesini kapat
 Close project	Projeyi kapat
 Close shared project	Paylaşılan projeyi kapat
 Closed / filled	Kapalı / dolu
+Closed arrow	Kapalı ok
 Closed curve	Kapalı eğri
 Closed {} on the project server	{} proje sunucusunda kapatıldı
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft'ı kapatır, indirilen güncellemeyi yükler ve yeniden başlatır
@@ -1060,6 +1064,7 @@ File {}	Dosya {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Diğer sistemlerin dosyaları (CSV, JSON, KiCad, FreeCAD)
 Fill	Doldur
 Filled	Dolu
+Filled arrow	Dolu ok
 Filter connections…	Bağlantıları filtrele…
 Filter…	Filtre…
 Find	Bul
@@ -1405,6 +1410,7 @@ Keep the luminaires on the ceiling	Armatürleri tavanda tut
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Kept changes	Saklanan değişiklikler
+Kept in the settings file of the user and used by every project.	Kullanıcının ayar dosyasında tutulur ve her proje tarafından kullanılır.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Kullanıcının ayar dosyasında tutulur. Bir proje kendi geri alma adımı sayısını belirleyebilir; ad ve son projeler bu bilgisayarın ayarlarıdır.
 Key tips of the ribbon	Şeridin erişim tuşları
 Key: {}	Anahtar: {}
@@ -1745,6 +1751,7 @@ Next wire	Sonraki tel
 No PLC cards in the project.	Projede PLC kartı yok.
 No PLC inputs / outputs placed.	Yerleştirilmiş PLC girişi / çıkışı yok.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Aksesuar yok: rakorlar, konnektörler, ekran kelepçeleri … malzeme listesine girer ve kabloya göre kontrol edilir.
+No arrow	Ok yok
 No blind	Güneşlik yok
 No blinds	Güneşlik yok
 No bus systems.	Bus sistemi yok.
@@ -1869,6 +1876,7 @@ On half of the working plane	Çalışma düzleminin yarısında
 On startup	Başlangıçta
 On the centre line, straight from the luminaires that shine in emergency operation	Orta çizgide, doğrudan acil durum işletiminde yanan armatürlerden
 On the roof, joined to the air-termination conductors; move it to its place	Çatıda, yakalama iletkenlerine bağlı; yerine taşıyın
+One category a line, shown first in this order	Satır başına bir kategori, bu sırayla önce gösterilir
 One format per line: objects equal in all of them share a row	Satır başına bir format: hepsinde eşit olan nesneler bir satırı paylaşır
 One leaf	Tek kanat
 One level down	Bir seviye aşağı
@@ -1887,6 +1895,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Belirli bir proje aç
 Open and save shared projects, lock pages	Paylaşılan projeleri aç ve kaydet, sayfaları kilitle
 Open archive…	Arşiv aç…
+Open arrow	Açık ok
 Open as project	Proje olarak aç
 Open cable ducts	Kablo kanallarını aç
 Open demo project	Demo projeyi aç
@@ -2069,6 +2078,7 @@ Paste	Yapıştır
 Patches of sunlight	Güneş lekeleri
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Plaka üzerinde kablolar, tüpler veya teller için yol: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Path function text	Yol fonksiyon metni
+Paths, categories and backup	Yollar, kategoriler ve yedek
 Pattern	Desen
 Pattern…	Desen…
 Pause	Duraklat
@@ -2909,6 +2919,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistan projeyi değiştirmek istiyor: {}
 The band of 500 mm around the task area, as far as it lies in the room	Görev alanının etrafındaki 500 mm'lik şerit, odanın içinde kaldığı kadarıyla
 The baselines changed meanwhile	Referans sürümler bu arada değişti
+The browser keeps no settings file: the environment keeps the program default.	Tarayıcı ayar dosyası tutmaz: ortam programın varsayılanını korur.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
 The browser's file system cannot be used	Tarayıcının dosya sistemi kullanılamıyor
 The change request is gone	Değişiklik talebi artık yok

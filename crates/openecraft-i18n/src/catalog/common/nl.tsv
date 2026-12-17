@@ -164,6 +164,7 @@ Daylight factor	Daglichtfactor
 Default value	Standaardwaarde
 Degree of protection	Beschermingsgraad
 Delete	Verwijderen
+Density	Dichtheid
 Deny	Weigeren
 Depth	Diepte
 Descending	Aflopend
@@ -437,6 +438,7 @@ No item with id {}	Geen element met id {}
 No item {}	Geen element {}
 No items to save in {}	Geen elementen om op te slaan in {}
 No labeling scheme named {}	Geen markeringsschema met de naam {}
+No layer {}	Geen laag {}
 No machine {}	Geen machine {}
 No macro named {}	Geen macro met de naam {}
 No observer {}	Geen waarnemer {}
@@ -502,7 +504,6 @@ OK	OK
 Off	Uit
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
-Only the items of this kind, e.g. part, symbol or title_block	Alleen de items van deze soort, bijv. part, symbol of title_block
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
 OpenECraft	OpenECraft

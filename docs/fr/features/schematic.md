@@ -461,6 +461,27 @@ l'affichage et ne change pas ce qui est dessiné au-dessus. *Exporter…* et *Im
 leurs paramètres à d'autres projets sous forme de schéma de paramètres (le schéma complet
 les contient aussi).
 
+**Extrémités en flèche :** les lignes, arcs, polylignes et splines ouvertes prennent une
+pointe de flèche à leur début et à leur fin (*Flèche au début* et *Flèche à la fin* dans
+leurs propriétés : pas de flèche, flèche ouverte, fermée ou pleine ; ligne de commande /
+MCP : `set_shape_arrows`). La pointe grandit avec l'épaisseur du trait (2,5 mm de long, dix
+fois l'épaisseur des traits plus larges), suit une courbe et se dessine de la même façon à
+l'écran et dans l'export PDF, SVG et DXF / DWG ; le trait s'arrête à la base d'une pointe
+fermée ou pleine.
+
+**Types de trait :** outre les traits intégrés continu, pointillé, trait mixte, pointé et
+trait double point, un projet a une **table des types de trait** (volet Calques, *Types de
+trait* ; ligne de commande / MCP : `list_line_types`, `set_line_type`, `remove_line_type`).
+Une entrée a un motif en mm (au-dessus de 0 un trait, en dessous de 0 un espace, 0 un
+point, p. ex. `6 -1.2 0.4 -1.2`), une longueur de motif qui l'étire, un indice de couleur
+(couleur AutoCAD 1 à 255) pour les traits sans couleur propre et une projection : à nouveau
+à chaque coin ou en continu sur tout le contour (les courbes continuent toujours). Une
+forme prend un type de trait et sa propre longueur de motif dans ses propriétés (*Type de
+trait*, *Longueur du motif* ; `set_shape_line_type`), un calque dans le volet Calques
+(`set_layer_line_type`). Les motifs sont dessinés en traits, de la même façon à l'écran et
+dans l'export PDF, SVG et DXF / DWG. Les projets sans la table s'écrivent comme avant ; les
+versions antérieures dessinent un tel trait en pointillé.
+
 Un élément sélectionné montre des **poignées** qui changent sa taille ou sa forme quand on
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
 cadres de structure et boîtes d'appareil, les coins des images (le rapport d'aspect est
