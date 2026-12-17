@@ -69,6 +69,9 @@ struct Description {
     prompts: Vec<PromptDesc>,
     /// Data only: what symbols are in the simulation, no requests.
     device_models: Vec<crate::DeclaredDeviceModel>,
+    /// The plugin answers `list_reports` with the reports it offers for the project asked
+    /// about ([`Registry::report_source`]).
+    report_source: bool,
     /// Data only: buttons in the ribbon for commands of the plugin.
     ribbon: Vec<RibbonDesc>,
     /// Answered by `pane`, a table like a report's.
@@ -77,6 +80,18 @@ struct Description {
     symbols: Vec<openecraft_core::model::symlib::UserSymbol>,
     /// The events the plugin is told of with an `event` request: `changed`.
     events: Vec<String>,
+    /// Code steps of report definitions: answered by `report_step` with the table.
+    report_steps: Vec<StepDesc>,
+}
+
+#[derive(Deserialize)]
+struct StepDesc {
+    name: String,
+    #[serde(default)]
+    title: String,
+    /// The parts of the project the step reads, as those of a report ([`ReportDesc::reads`]).
+    #[serde(default)]
+    reads: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -121,6 +136,40 @@ struct ReportDesc {
     reads: Vec<String>,
 }
 
+/// A report of the plugin, run by the request `report` with its name.
+fn add_report(reg: &mut Registry, transport: &Transport, r: ReportDesc) {
+    let (t, name) = (transport.clone(), r.name.clone());
+    reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj)? }))?, prj.pages.len()))
+        .keywords(r.keywords);
+    // Declared reads: the plugin gets the project with only those areas, and the table is kept while they stay.
+    if let Some(areas) = project_areas(&r.reads) {
+        let (t, name, declared) = (transport.clone(), r.name.clone(), areas.clone());
+        reg.reads(&areas, None, move |rd| {
+            let view = rd.view(&declared);
+            report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(&view)? }))?, view.pages.len())
+        });
+    }
+}
+
+/// The reports the plugin offers for a project (`list_reports`), each run like a fixed one;
+/// none when the plugin fails to answer, so that the other reports stay listed. Names that
+/// are not snake_case are left out.
+fn project_reports(transport: &Transport, prj: &Project) -> Vec<crate::Report> {
+    #[derive(Deserialize)]
+    struct Answer {
+        reports: Vec<ReportDesc>,
+    }
+    let answer = project_value(prj).and_then(|project| ask(transport, json!({ "method": "list_reports", "project": project })));
+    let Some(answer) = answer.ok().and_then(|a| serde_json::from_value::<Answer>(a).ok()) else {
+        return Vec::new();
+    };
+    let mut reg = Registry::default();
+    for r in answer.reports.into_iter().filter(|r| crate::is_snake_case(&r.name)) {
+        add_report(&mut reg, transport, r);
+    }
+    reg.reports
+}
+
 /// The areas of `names`, when every one is a part of the project the host sends.
 fn project_areas(names: &[String]) -> Option<Vec<Area>> {
     if names.is_empty() {
@@ -157,6 +206,29 @@ fn report_table(answer: Value, pages: usize) -> Result<Table, String> {
         table.push(row, target);
     }
     Ok(table)
+}
+
+/// The table of a `report_step` answer. The widths, the total rows, the columns they do not sum and those of device
+/// tags are those the answer gives, else those of the table `sent` as long as the columns are the same.
+fn step_table(sent: &Table, answer: Value, pages: usize) -> Result<Table, String> {
+    fn given<T: for<'a> Deserialize<'a>>(answer: &Value, key: &str) -> Result<Option<T>, String> {
+        answer.get(key).filter(|v| !v.is_null()).cloned().map(decode).transpose()
+    }
+    let widths: Option<Vec<f32>> = given(&answer, "widths")?;
+    let sum_rows: Option<usize> = given(&answer, "sum_rows")?;
+    let columns = |key: &str| given::<Vec<usize>>(&answer, key);
+    let (not_summed, tags, links) = (columns("not_summed")?, columns("tag_columns")?, columns("device_link_columns")?);
+    let mut t = report_table(answer, pages)?;
+    let same = t.header_texts() == sent.header_texts();
+    if let Some(widths) = widths.or_else(|| same.then(|| sent.widths.clone())) {
+        t.widths = widths;
+    }
+    t.sum_rows = sum_rows.unwrap_or(if same { sent.sum_rows } else { 0 });
+    let kept = |given: Option<Vec<usize>>, sent: &[usize]| given.unwrap_or_else(|| if same { sent.to_vec() } else { Vec::new() });
+    t.not_summed = kept(not_summed, &sent.not_summed);
+    t.tag_columns = kept(tags, &sent.tag_columns);
+    t.device_link_columns = kept(links, &sent.device_link_columns);
+    Ok(t)
 }
 
 #[derive(Deserialize)]
@@ -427,6 +499,23 @@ fn text(s: String, name: &str) -> Text {
     Text::Owned(if s.is_empty() { name.to_string() } else { s })
 }
 
+/// The targets of the rows of a table as the plugin answers them (`report_table`).
+fn table_targets(table: &Table) -> Vec<Value> {
+    table.targets.iter().map(|t| t.map_or(Value::Null, |(page, item)| json!({ "page": page, "item": item }))).collect()
+}
+
+/// The answer of the plugin to `report_step` for the table of a definition, sent with `prj`: the whole project or a
+/// view of it, which may hold none of its `pages`.
+fn ask_step(t: &Transport, name: &str, table: &Table, prj: &Project, pages: usize) -> Result<Table, String> {
+    let headers: Vec<&str> = table.headers.iter().map(crate::params::text).collect();
+    let request = json!({
+        "method": "report_step", "name": name, "headers": headers, "rows": table.rows, "targets": table_targets(table),
+        "widths": table.widths, "sum_rows": table.sum_rows, "not_summed": table.not_summed,
+        "tag_columns": table.tag_columns, "device_link_columns": table.device_link_columns, "project": project_value(prj)?
+    });
+    step_table(table, ask(t, request)?, pages)
+}
+
 /// Where a row of a report leads: a page (index in `pages`) and an item on it.
 #[derive(Deserialize)]
 struct TargetDesc {
@@ -499,16 +588,25 @@ impl Plugin for External {
             }
         }
         for r in desc.reports {
-            let (t, name) = (self.transport.clone(), r.name.clone());
-            reg.report(r.name.clone(), text(r.title, &r.name), move |prj, _| report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(prj)? }))?, prj.pages.len()))
-                .keywords(r.keywords);
+            add_report(reg, &self.transport, r);
+        }
+        if desc.report_source {
+            let t = self.transport.clone();
+            reg.report_source(move |prj, _| project_reports(&t, prj));
+        }
+        for s in desc.report_steps {
+            let (t, name) = (self.transport.clone(), s.name.clone());
             // Declared reads: the plugin gets the project with only those areas, and the table is kept while they stay.
-            if let Some(areas) = project_areas(&r.reads) {
-                let (t, name, declared) = (self.transport.clone(), r.name.clone(), areas.clone());
-                reg.reads(&areas, None, move |rd| {
+            if let Some(areas) = project_areas(&s.reads) {
+                let declared = areas.clone();
+                reg.report_step_reads(s.name.clone(), text(s.title, &s.name), &areas, move |rd, table| {
                     let view = rd.view(&declared);
-                    report_table(ask(&t, json!({ "method": "report", "name": name, "project": project_value(&view)? }))?, view.pages.len())
+                    // The pages a target may lead to; the definition reads them, so the step need not.
+                    let pages = rd.project(&[Area::Pages]).pages.len();
+                    ask_step(&t, &name, &table, &view, pages)
                 });
+            } else {
+                reg.report_step(s.name.clone(), text(s.title, &s.name), move |prj, _, table| ask_step(&t, &name, &table, prj, prj.pages.len()));
             }
         }
         for e in desc.exporters {

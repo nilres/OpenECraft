@@ -1,14 +1,14 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
 use openecraft_core::history::History;
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
-use openecraft_core::ext::CheckQueries;
+use openecraft_core::ext::{CheckQueries, ReportSourceFn};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
 use serde_json::{Map, Value};
@@ -56,6 +56,30 @@ impl Told {
 /// per handler.
 pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
     handlers.iter().filter_map(|(id, h)| (h.run)(prj, event).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
+}
+
+/// The reports of the enabled plugins ([`Plugins::report_list`]): a job asks them for those of its project
+/// on its own thread, since a source of an external plugin gets the whole project and may take its time.
+#[derive(Clone, Default)]
+pub struct ReportList {
+    fixed: Vec<Report>,
+    sources: Vec<std::sync::Arc<ReportSourceFn>>,
+    steps: ReportSteps,
+}
+
+impl ReportList {
+    /// The reports for a project: the fixed ones, then those the report sources give for
+    /// it ([`Registry::report_source`]). A name already listed is left out, so a
+    /// project's report never hides a fixed one.
+    pub fn of(&self, prj: &Project) -> Vec<Report> {
+        let mut out = self.fixed.clone();
+        for r in self.sources.iter().flat_map(|source| source(prj, &self.steps)) {
+            if !out.iter().any(|o| o.name == r.name) {
+                out.push(r);
+            }
+        }
+        out
+    }
 }
 
 #[derive(Default)]
@@ -229,6 +253,28 @@ impl Plugins {
         self.reports().find(|r| r.name == name)
     }
 
+    /// The fixed reports and the report sources, to ask for the reports of a project on another thread.
+    pub fn report_list(&self) -> ReportList {
+        ReportList { fixed: self.reports().cloned().collect(), sources: self.enabled().flat_map(|r| &r.report_sources).cloned().collect(), steps: self.report_step_map() }
+    }
+
+    /// The reports for a project ([`ReportList::of`]). It waits for external plugins: not for every frame or
+    /// edit on the thread of a window.
+    pub fn reports_of(&self, prj: &Project) -> Vec<Report> {
+        self.report_list().of(prj)
+    }
+
+    /// A report of [`Plugins::reports_of`] by its name.
+    pub fn report_of(&self, prj: &Project, name: &str) -> Option<Report> {
+        match self.report(name) {
+            Some(r) => Some(r.clone()),
+            None => {
+                let steps = self.report_step_map();
+                self.enabled().flat_map(|r| &r.report_sources).flat_map(|source| source(prj, &steps)).find(|r| r.name == name)
+            }
+        }
+    }
+
     /// The event handlers of the enabled plugins, with the id of their plugin.
     pub fn event_handlers(&self) -> Vec<(String, EventHandler)> {
         self.loaded.iter().filter(|l| l.enabled).flat_map(|l| l.registry.events.iter().map(|h| (l.info.id.clone(), h.clone()))).collect()
@@ -276,6 +322,16 @@ impl Plugins {
 
     pub fn pane(&self, name: &str) -> Option<&crate::PluginPane> {
         self.panes().find(|p| p.name == name)
+    }
+
+    /// The code steps report definitions can name ([`Registry::report_step`]).
+    pub fn report_steps(&self) -> impl Iterator<Item = &ReportStep> {
+        self.enabled().flat_map(|r| &r.report_steps)
+    }
+
+    /// The code steps by their names, as a report definition runs them.
+    pub fn report_step_map(&self) -> ReportSteps {
+        self.report_steps().map(|s| (s.name.clone(), s.clone())).collect()
     }
 
     pub fn exporters(&self) -> impl Iterator<Item = &Exporter> {
@@ -431,6 +487,7 @@ impl Plugins {
         }
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
+            openecraft_core::conndef::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
             if sync_ids {
                 prj.sync_device_ids();
@@ -582,6 +639,16 @@ impl Plugins {
                     // Without structure boxes or regions that give identifiers the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
                     let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
                     let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
+                    // Definition points follow their wires: an edit of their pages alone, most steps need none.
+                    let loose = openecraft_core::conndef::loose_pages(ctx.project(), before, named.as_deref());
+                    if !loose.is_empty() {
+                        let bound = ctx.on_pages(&loose).edit(|p| {
+                            openecraft_core::conndef::follow(p, before, Some(&loose));
+                            Ok(())
+                        });
+                        // Where old files repeat ids the points are bound at the next open.
+                        bound.unwrap_or_default();
+                    }
                     if named.is_some() {
                         ctx.beside_pages();
                     }

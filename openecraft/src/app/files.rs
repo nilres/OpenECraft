@@ -101,7 +101,7 @@ impl App {
         if self.web_saving.is_some() {
             return self.notify_warning(ctx, tr("The project is being saved."));
         }
-        let reports = self.plugins.reports().cloned().collect();
+        let reports = self.plugins.reports_of(&self.session.prj);
         let archive = || {
             let opts = openecraft_core::archive::ArchiveOptions { date: openecraft_ui::io::today(), ..Default::default() };
             openecraft_core::archive::archive_with(&self.session.prj, &opts, reports)
@@ -376,7 +376,7 @@ impl App {
                 // As the command line and the project database write a copy: an archive with
                 // a PDF of the reports of the plugins, the files beside a project folder kept.
                 let opts = openecraft_core::archive::ArchiveOptions { date: openecraft_ui::io::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
-                let reports: Vec<_> = self.plugins.reports().cloned().collect();
+                let reports = self.plugins.reports_of(&self.session.prj);
                 let file = self.session.file_name.clone();
                 let original = file.as_deref().map(|f| openecraft_core::project_copy::Original { path: std::path::Path::new(f), archive: None });
                 openecraft_core::project_copy::write_at(&copy, original.as_ref(), c.scope, std::path::Path::new(&path), &opts, &reports).map(|p| Some(p.display().to_string()))
@@ -418,13 +418,13 @@ impl App {
         self.export_bytes(ctx, name, filter, content.as_bytes());
     }
 
-    /// Adds title blocks, report schemes and plot frames of a form library (file or
+    /// Adds title blocks, report schemes, report definitions and plot frames of a form library (file or
     /// the company library of the parts server).
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
             Ok(lib) => match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
                 Ok(n) => {
-                    self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", n.title_blocks, n.schemes));
+                    self.notify(ctx, tr_fmt!("Imported {} title blocks, {} report schemes and {} report definitions", n.title_blocks, n.schemes, n.report_defs));
                     self.notify_shadowed(ctx, &n.shadowed);
                 }
                 Err(e) => self.notify_error(ctx, e),
@@ -553,7 +553,7 @@ impl App {
                     if job.cancelled() {
                         return Done::Export { name, title, extension, out: Err(String::new()) };
                     }
-                    export_in(&snapshot.prj, snapshot.reports.clone(), &e, l, &args)
+                    export_in(&snapshot.prj, snapshot.reports.of(&snapshot.prj), &e, l, &args)
                 }
                 None => {
                     let an = snapshot.analyse();
@@ -587,7 +587,7 @@ impl App {
         }
         let (name, args) = self.export_args(e, lang, extra, true);
         let result = match lang {
-            Some(l) => export_in(&self.session.prj, self.plugins.reports().cloned().collect(), e, l, &args),
+            Some(l) => export_in(&self.session.prj, self.plugins.reports_of(&self.session.prj), e, l, &args),
             None => (e.run)(&self.session.prj, &self.session.analysis, &Args(&args)),
         };
         result.map(|out| (name, out.into_bytes()))

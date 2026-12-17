@@ -1077,6 +1077,92 @@ pub enum Object {
     Cable(String),
     /// Part number.
     Part(String),
+    /// A point-to-point connection, a lookup key like `Function`: its properties come
+    /// from the analysis, where a report over the connections reads them
+    /// ([`DerivedKind::Connection`]).
+    Connection(crate::model::connection::ConnectionKey),
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core): its kind and its index among the rows of one
+    /// report run. Valid only within that run, never stored.
+    Derived(DerivedKind, u32),
+}
+
+/// The kind of an [`Object::Derived`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DerivedKind {
+    Net,
+    PlcChannel,
+    Hose,
+    Tubing,
+    Loop,
+    Marker,
+    /// A connection, by its place in the list: several can have one key.
+    Connection,
+    /// A connection at a terminal, or a terminal without one.
+    Terminal,
+    /// A connection at a pin of a plug, or a pin without one.
+    PlugPin,
+    /// A connection at a connection point of a device, or a point without one.
+    ConnectionPoint,
+    /// A connection on a core of a cable, or a core without one.
+    CableCore,
+}
+
+impl DerivedKind {
+    /// The name of the kind in paths and object references (`net:3`).
+    pub fn key(self) -> &'static str {
+        match self {
+            DerivedKind::Net => "net",
+            DerivedKind::PlcChannel => "plc",
+            DerivedKind::Hose => "hose",
+            DerivedKind::Tubing => "tubing",
+            DerivedKind::Loop => "loop",
+            DerivedKind::Marker => "marker",
+            DerivedKind::Connection => "connection",
+            DerivedKind::Terminal => "terminal",
+            DerivedKind::PlugPin => "plug_pin",
+            DerivedKind::ConnectionPoint => "connection_point",
+            DerivedKind::CableCore => "cable_core",
+        }
+    }
+
+    /// The properties of a row, in the order its values are given in; formats read them as `name` or `net.name`.
+    /// A check of a definition takes the names from here.
+    pub fn names(self) -> &'static [&'static str] {
+        match self {
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
+            DerivedKind::PlcChannel => &[
+                "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
+                "slot", "byte", "bit",
+            ],
+            DerivedKind::Hose => &[
+                "number", "from", "to", "medium", "medium_code", "size", "color", "length", "page", "routed", "cut_length", "type", "kind", "part", "fitting_from",
+                "fitting_to", "pressure", "bends",
+            ],
+            DerivedKind::Tubing => &["type", "kind", "size", "medium", "medium_code", "part", "pieces", "length", "length_text", "bends", "fittings"],
+            DerivedKind::Loop => &["name", "description", "functions", "variable", "range", "devices", "status", "status_code", "variable_code", "defined", "missing"],
+            DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
+            DerivedKind::Connection => &[
+                "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
+                "harness", "route_traced",
+            ],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::CableCore => &[
+                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
+            ],
+        }
+    }
+
+    /// The property of a row that the names of a path stand for.
+    pub fn property(self, names: &[String]) -> Option<&'static str> {
+        let name = match names {
+            [name] => name,
+            [kind, name] if kind == self.key() => name,
+            _ => return None,
+        };
+        self.names().iter().find(|n| *n == name).copied()
+    }
 }
 
 impl Object {
@@ -1094,6 +1180,18 @@ impl Object {
             },
             Object::Cable(tag) => tr_fmt!("Cable {}", tag),
             Object::Part(number) => tr_fmt!("Part {}", number),
+            Object::Connection(key) => tr_fmt!("Connection {}", key),
+            Object::Derived(DerivedKind::Net, i) => tr_fmt!("Net {}", i + 1),
+            Object::Derived(DerivedKind::PlcChannel, i) => tr_fmt!("PLC channel {}", i + 1),
+            Object::Derived(DerivedKind::Hose, i) => tr_fmt!("Hose {}", i + 1),
+            Object::Derived(DerivedKind::Tubing, i) => tr_fmt!("Tubing {}", i + 1),
+            Object::Derived(DerivedKind::Loop, i) => tr_fmt!("PCT loop {}", i + 1),
+            Object::Derived(DerivedKind::Marker, i) => tr_fmt!("Marker {}", i + 1),
+            Object::Derived(DerivedKind::Connection, i) => tr_fmt!("Connection {}", i + 1),
+            Object::Derived(DerivedKind::Terminal, i) => tr_fmt!("Terminal {}", i + 1),
+            Object::Derived(DerivedKind::PlugPin, i) => tr_fmt!("Plug pin {}", i + 1),
+            Object::Derived(DerivedKind::ConnectionPoint, i) => tr_fmt!("Connection point {}", i + 1),
+            Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
         }
     }
 
@@ -1106,6 +1204,10 @@ impl Object {
             Object::Function(id) => find_symbol(prj, *id).is_some(),
             Object::Cable(tag) => prj.cable(tag).is_some(),
             Object::Part(number) => prj.parts.iter().any(|p| p.number == *number),
+            // Both connection points are placed; whether they are connected is the analysis's
+            // to say (`Analysis::connection`).
+            Object::Connection(key) => key.ends().iter().all(|&(id, pin)| find_symbol(prj, id).is_some_and(|(_, s)| prj.symbol(&s.sym).is_some_and(|d| pin < d.pins.len()))),
+            Object::Derived(..) => false,
         }
     }
 
@@ -1125,11 +1227,14 @@ impl Object {
             }
             Object::Cable(_) => vec![ObjectClass::Cable],
             Object::Part(_) => vec![ObjectClass::Part],
+            Object::Connection(_) => Vec::new(),
+            Object::Derived(..) => vec![],
         }
     }
 
     /// Parses `project`, `page:<name>`, `device:<tag>`, `function:<symbol id>`,
-    /// `cable:<tag>`, `part:<number>` (command line).
+    /// `cable:<tag>`, `part:<number>`, `connection:<symbol id>:<pin>-<symbol id>:<pin>`
+    /// (command line).
     pub fn parse(prj: &Project, text: &str) -> Result<Object, String> {
         let (kind, arg) = text.split_once(':').map(|(k, a)| (k.trim(), a.trim())).unwrap_or((text.trim(), ""));
         let obj = match kind {
@@ -1139,6 +1244,7 @@ impl Object {
             "function" | "symbol" => Object::Function(arg.parse().map_err(|_| tr_fmt!("Not a symbol id: {}", arg))?),
             "cable" => Object::Cable(arg.into()),
             "part" => Object::Part(arg.into()),
+            "connection" => Object::Connection(arg.parse().map_err(|()| tr_fmt!("No such object: {}", text))?),
             _ => return Err(tr_fmt!("Unknown object: {}", text)),
         };
         if !obj.exists(prj) {
@@ -1149,6 +1255,9 @@ impl Object {
 }
 
 pub fn find_symbol(prj: &Project, id: u64) -> Option<(usize, &SymbolInst)> {
+    if let Some(place) = kept_symbols(prj, |k| k.by_id.get(&id).copied()) {
+        return place.map(|(pi, i)| (pi, &prj.pages[pi].symbols[i]));
+    }
     prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| s.id == id).map(|s| (pi, s)))
 }
 
@@ -1167,18 +1276,23 @@ fn function_at(prj: &Project, id: u64) -> Option<(usize, &SymbolInst)> {
 /// for what belongs to the placement.
 fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Cow<'a, Object> {
     match obj {
-        Object::Function(id) if !crate::placements::PLACEMENT_KEYS.contains(&key) => match prj.function_id(*id) {
-            Ok(function) if function != *id => std::borrow::Cow::Owned(Object::Function(function)),
-            _ => std::borrow::Cow::Borrowed(obj),
+        // Found like every other read of a list (`keep_device_symbols`), not by a search for each function.
+        Object::Function(id) if !crate::placements::PLACEMENT_KEYS.contains(&key) => match find_symbol(prj, *id).and_then(|(_, s)| prj.function_place(s)) {
+            Some((_, f)) => std::borrow::Cow::Owned(Object::Function(f.id)),
+            None => std::borrow::Cow::Borrowed(obj),
         },
         _ => std::borrow::Cow::Borrowed(obj),
     }
 }
 
-/// The symbols of every device of one project by tag (page, position on it), main functions first.
+/// The symbols of one project (page, position on it): of every device by tag, main functions first and without
+/// further placements, and by id;
+/// the position of its parts by number.
 struct DeviceSymbols {
     project: *const Project,
     places: HashMap<String, Vec<(usize, usize)>>,
+    by_id: HashMap<u64, (usize, usize)>,
+    parts: HashMap<String, usize>,
 }
 
 thread_local! {
@@ -1200,31 +1314,52 @@ impl Drop for KeptDeviceSymbols<'_> {
     }
 }
 
-/// For a list that reads properties of every device of `prj`: until the result is dropped, they find the symbols
-/// of a device (on this thread) without going through all pages for each.
+/// What `read` gives of the symbols kept for this project ([`keep_device_symbols`]); none when they are not kept.
+fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Option<T> {
+    DEVICE_SYMBOLS.with(|k| {
+        let kept = k.borrow();
+        kept.as_ref().filter(|k| std::ptr::eq(k.project, prj)).map(read)
+    })
+}
+
+/// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
+/// the symbols of a device, a symbol by its id and a part by its number (on this thread) without going through all
+/// pages or parts for each.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
     let table = prj.symbol_table();
     let mut places: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
+    let mut by_id: HashMap<u64, (usize, usize)> = HashMap::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        for (i, s) in pg.symbols.iter().enumerate().filter(|(_, s)| !s.is_placement()) {
-            places.entry(s.tag.clone()).or_default().push((pi, i));
+        for (i, s) in pg.symbols.iter().enumerate() {
+            if !s.is_placement() {
+                places.entry(s.tag.clone()).or_default().push((pi, i));
+            }
+            by_id.entry(s.id).or_insert((pi, i));
         }
+    }
+    let mut parts: HashMap<String, usize> = HashMap::new();
+    for (i, p) in prj.parts.iter().enumerate() {
+        parts.entry(p.number.clone()).or_insert(i);
     }
     for v in places.values_mut() {
         v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
     }
-    let kept = DeviceSymbols { project: prj, places };
+    let kept = DeviceSymbols { project: prj, places, by_id, parts };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
+}
+
+/// The symbols of a device in the order of the project, without further placements of its functions.
+pub(crate) fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolInst> {
+    if let Some(mut places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
+        places.sort_unstable();
+        return places.into_iter().map(|(pi, i)| &prj.pages[pi].symbols[i]).collect();
+    }
+    prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| s.tag == tag && !s.is_placement()).collect()
 }
 
 /// The symbols of a device, main functions first.
 fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
-    let kept: Option<Vec<(usize, usize)>> = DEVICE_SYMBOLS.with(|k| {
-        let kept = k.borrow();
-        let kept = kept.as_ref().filter(|k| std::ptr::eq(k.project, prj))?;
-        Some(kept.places.get(tag).cloned().unwrap_or_default())
-    });
-    if let Some(places) = kept {
+    if let Some(places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
         return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
     }
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()).map(move |s| (pi, s))).collect();
@@ -1265,7 +1400,7 @@ fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a Values> {
         Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values),
         Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values),
         Object::Cable(tag) => prj.cable(tag).map(|c| &c.values),
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1276,7 +1411,7 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut Values> 
         Object::Device(tag) => Some(&mut prj.devices.entry(tag.clone()).or_default().values),
         Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values),
         Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values),
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1293,7 +1428,7 @@ pub fn object_id(prj: &Project, obj: &Object) -> Option<rows::ObjectId> {
         Object::Page(id) | Object::Function(id) => Some(*id),
         Object::Device(tag) => prj.device_id(tag),
         Object::Cable(tag) => prj.cable(tag).map(|c| c.id),
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1822,16 +1957,28 @@ pub fn set_cross_reference_text(f: fn(&Project, usize, &SymbolInst) -> String) {
     let _ = CROSS_REFERENCE_TEXT.set(f);
 }
 
+/// A part of the project by its number.
+fn project_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
+    match kept_symbols(prj, |k| k.parts.get(number).copied()) {
+        Some(i) => i.map(|i| &prj.parts[i]),
+        None => crate::parts::lookup(prj, None, number),
+    }
+}
+
 /// Part data: of a part, the selected part of a function, or all parts of a device.
 pub fn part_value(prj: &Project, obj: &Object, key: &str) -> String {
+    // A part that is not in the project still has its number.
+    if let (Object::Part(number), "part.number") = (obj, key) {
+        return number.clone();
+    }
     if let Object::Function(id) = obj {
         let number = find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s));
         if key == "part.number" { return number.unwrap_or_default().to_string(); }
     }
     let parts: Vec<&Part> = match obj {
-        Object::Part(number) => crate::parts::lookup(prj, None, number).into_iter().collect(),
-        Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| crate::parts::lookup(prj, None, &r.number)).collect()).unwrap_or_default(),
-        Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| crate::parts::lookup(prj, None, number)).into_iter().collect(),
+        Object::Part(number) => project_part(prj, number).into_iter().collect(),
+        Object::Device(tag) => prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| project_part(prj, &r.number)).collect()).unwrap_or_default(),
+        Object::Function(id) => find_symbol(prj, *id).and_then(|(_, s)| selected_part_number(prj, s)).and_then(|number| project_part(prj, number)).into_iter().collect(),
         _ => Vec::new(),
     };
     let values: Vec<String> = parts.iter().map(|p| part_field(p, key)).collect();
@@ -2016,7 +2163,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 _ => return None,
             })
         }
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2065,6 +2212,14 @@ pub fn main_function_text(prj: &Project, s: &SymbolInst, mains: usize, others: u
         (0, n) => format!("{name} ×{n}"),
         _ => name.to_string(),
     }
+}
+
+/// Where a row about a device leads (page index, symbol): the function the device list and `device.main_function`
+/// show, else its first symbol.
+pub fn device_place(prj: &Project, tag: &str) -> Option<(usize, u64)> {
+    let symbols = device_symbols(prj, tag);
+    let listed = listed_functions(prj, &symbols).first().map(|(_, page, s)| (*page, s.id));
+    listed.or_else(|| symbols.first().map(|(page, s)| (*page, s.id)))
 }
 
 /// The functions the device list counts among the `symbols` of a device, as the project index sorts them (rank,
@@ -2179,7 +2334,7 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 _ => return Err(missing()),
             }
         }
-        Object::Part(_) => return Err(missing()),
+        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => return Err(missing()),
     }
     Ok(())
 }
