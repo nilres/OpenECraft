@@ -34,6 +34,23 @@ fn requests_of_the_api() {
 }
 
 #[test]
+fn submission_requests() {
+    let e = endpoint();
+    assert_eq!((e.submissions().method, e.submissions().url.as_str()), (ehttp::Method::GET, "http://host:8090/api/v1/submissions"));
+    let wish = Submission { kind: openecraft_parts::portal::SubmissionKind::Removal, number: "A/1".into(), reason: "licence".into(), ..Default::default() };
+    let submit = e.submit(&wish);
+    assert_eq!((&submit.method, submit.url.as_str()), (&ehttp::Method::POST, "http://host:8090/api/v1/submissions"));
+    assert_eq!(serde_json::from_slice::<Submission>(&submit.body).unwrap(), wish);
+    let approve = e.approve_submission("ab 1");
+    assert_eq!((&approve.method, approve.url.as_str()), (&ehttp::Method::POST, "http://host:8090/api/v1/submissions/ab%201/approval"));
+    let reject = e.reject_submission("ab1");
+    assert_eq!((&reject.method, reject.url.as_str()), (&ehttp::Method::DELETE, "http://host:8090/api/v1/submissions/ab1"));
+    for request in [e.submissions(), submit, approve, reject] {
+        assert_eq!(request.headers.get("Authorization"), Some("Bearer secret"));
+    }
+}
+
+#[test]
 fn portal_requests() {
     let e = endpoint();
     let q = PartQuery { attributes: vec![("Poles".into(), "3".into())], ..Default::default() };
@@ -146,4 +163,57 @@ fn origins_of_addresses() {
     assert!(!same_origin("https://vault.example.com.evil.example/next", "https://vault.example.com"));
     assert!(!same_origin("http://vault.example.com/next", "https://vault.example.com"));
     assert!(!same_origin("https://vault.example.com:8443/", "https://vault.example.com"));
+}
+
+/// A server that answers the first request with 401 as soon as it has read its head,
+/// without reading its body, and closes the connection (as the parts server refuses a
+/// wrong token).
+fn refusing_server() -> String {
+    use std::io::{Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        let (mut head, mut byte) = (Vec::new(), [0u8; 1]);
+        while !head.ends_with(b"\r\n\r\n") && stream.read(&mut byte).unwrap_or(0) == 1 {
+            head.push(byte[0]);
+        }
+        let body = r#"{"error":"missing or wrong access token"}"#;
+        let answer = format!("HTTP/1.1 401 Unauthorized\r\ncontent-type: application/json\r\ncontent-length: {}\r\nconnection: close\r\n\r\n{body}", body.len());
+        let _ = stream.write_all(answer.as_bytes());
+    });
+    url
+}
+
+#[test]
+fn a_refused_upload_gets_the_answer_of_the_server() {
+    // A body far larger than the buffers of the connection: sent at once, writing it
+    // failed ("Broken pipe") and the answer was lost.
+    let request = Endpoint { url: refusing_server(), token: "wrong".into() }.import(vec![b'x'; 16 << 20], "text/plain");
+    assert_eq!(request.headers.get("Expect"), Some("100-continue"));
+    let error = check(ehttp::fetch_blocking(&request)).unwrap_err();
+    assert!(error.contains("missing or wrong access token"), "{error}");
+    // A small body is sent at once.
+    assert_eq!(Endpoint::default().import(b"x".to_vec(), "text/plain").headers.get("Expect"), None);
+}
+
+#[test]
+fn refusals_of_the_server_have_their_kind() {
+    use openecraft_core::error_kind::{kind_of, ErrorKind};
+    for (status, kind) in [(401, ErrorKind::Refused), (403, ErrorKind::Refused), (404, ErrorKind::NotFound), (409, ErrorKind::Failed), (500, ErrorKind::Failed)] {
+        let e = check(response(status, &format!(r#"{{"error": "answer {status}"}}"#))).unwrap_err();
+        assert_eq!(kind_of(&e), kind, "{status}");
+    }
+    // A 409 is a taken name or a lock: the code of the answer tells which; one the client does not know is left to the status.
+    for (code, kind) in [("locked", ErrorKind::Locked), ("name_conflict", ErrorKind::NameConflict), ("exploded", ErrorKind::Failed)] {
+        let e = check(response(409, &format!(r#"{{"error": "conflict {code}", "code": "{code}"}}"#))).unwrap_err();
+        assert_eq!(kind_of(&e), kind, "{code}");
+    }
+}
+
+#[test]
+fn the_codes_of_the_servers_are_kinds_of_errors() {
+    for code in api::error_codes::ALL {
+        assert_eq!(openecraft_core::error_kind::ErrorKind::from_code(code).code(), code);
+    }
 }

@@ -1,19 +1,17 @@
-//! The status bar: position of the cursor (and typed coordinates), grid, layer, zoom,
-//! the hint of the tool, the work area, the language, the lock of the page, the state
-//! of the servers and the messages of the session. Segments open what they show.
-
 use super::*;
 use crate::commands::Cmd;
 use crate::remote::Link;
 use crate::server_save::State;
+pub(crate) use openecraft_panes::app::status_bar::*;
 
 impl App {
     #[allow(clippy::too_many_lines)]
     pub(super) fn status_bar(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         // Without an open project (File › Close project) no document is worked in.
-        let on_page = self.active_doc == Pane::Page && !self.closed;
+        let on_page = self.active_doc.is_page() && !self.closed;
         let in_layout = self.active_doc == Pane::LayoutView && !self.closed;
+        let in_lighting = self.active_doc == Pane::LightingView && !self.closed;
         // The hint fills the space between the left and the right segments; a tool
         // other than Select keeps its hint before what is under the pointer.
         let hint = if in_layout {
@@ -24,11 +22,14 @@ impl App {
                 (false, true) => tool.to_string(),
                 (false, false) => format!("{}   |   {}", tool, self.panel_ui.status),
             }
+        } else if in_lighting {
+            // The illuminance under the pointer, the place of a luminaire being moved.
+            self.lighting.view.status.clone()
         } else if !on_page {
             self.panel_ui.status.clone()
         } else if self.editor.status.is_empty() {
             self.editor.hint()
-        } else if self.editor.tool == Tool::Select {
+        } else if self.editor.tool == Tool::Select && !self.editor.coords.picking_base {
             self.editor.status.clone()
         } else {
             format!("{}   |   {}", self.editor.hint(), self.editor.status)
@@ -39,12 +40,17 @@ impl App {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 6.0;
             if on_page {
-                let pos = match self.editor.hover {
-                    Some(p) if width > 900.0 => format!("x {:>7.1}  y {:>7.1} mm", p.x, p.y),
-                    Some(p) => format!("{:.0} / {:.0}", p.x, p.y),
-                    None => "x –  y –".to_string(),
+                // Relative to the base point (marked Δ), in mm or in steps of the grid.
+                let page_id = self.page_id().unwrap_or_default();
+                let (coords, grid) = (&self.editor.coords, self.page_grid());
+                let pos = coords.readout(page_id, self.editor.hover, grid, width > 900.0);
+                let tip = match (coords.base_on(page_id).is_some(), coords.grid_units && grid > 0.0) {
+                    (true, true) => tr_fmt!("Position of the cursor from the base point, in steps of the grid ({} mm)", grid),
+                    (false, true) => tr_fmt!("Position of the cursor in steps of the grid ({} mm)", grid),
+                    (true, false) => tr("Position of the cursor from the base point").to_string(),
+                    (false, false) => tr("Position of the cursor").to_string(),
                 };
-                ui.monospace(pos).on_hover_text(tr("Position of the cursor"));
+                ui.monospace(pos).on_hover_text(tip);
                 if width > 1100.0 {
                     self.coordinate_field(ui);
                 } else {
@@ -54,7 +60,7 @@ impl App {
                 }
                 ui.separator();
                 if width > 800.0 {
-                    let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.editor.grid) } else { tr("Grid off").to_string() };
+                    let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.page_grid()) } else { tr("Grid off").to_string() };
                     let r = ui.add(egui::Button::new(grid).frame(false)).on_hover_text(tr("Grid size"));
                     egui::Popup::menu(&r).show(|ui| {
                         self.cmd_button(ui, Cmd::Grid);
@@ -162,8 +168,32 @@ impl App {
                     ui.separator();
                 }
                 if self.session.checking() {
-                    ui.label(RichText::new(tr("Checking the project")).small()).on_hover_text(tr("The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done."));
+                    let why = if self.session.checks_in_worker() {
+                        tr("The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.")
+                    } else {
+                        tr("The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.")
+                    };
+                    ui.label(RichText::new(tr("Checking the project")).small()).on_hover_text(why);
                     ui.add(egui::Spinner::new().size(12.0));
+                    if self.session.checks_in_worker() && ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stop the check at once; the results shown stay those of an earlier state until the next change")).clicked() {
+                        self.cancel_checks(&ctx);
+                    }
+                    ui.separator();
+                }
+                if let Some(label) = self.lighting.results.label() {
+                    ui.label(RichText::new(label).small()).on_hover_text(tr("The light of the rooms is calculated in the background; until then the lighting view shows their earlier results."));
+                    ui.add(egui::Spinner::new().size(12.0));
+                    if ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stops the calculation of the lighting; Calculate in the Lighting tab starts it again")).clicked() {
+                        self.lighting.results.stop();
+                    }
+                    ui.separator();
+                }
+                if let Some(done) = self.lighting.years.progress_of_all() {
+                    ui.label(RichText::new(tr("Calculating the daylight of a year")).small()).on_hover_text(tr("The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done."));
+                    ui.add(egui::ProgressBar::new(done).desired_width(60.0).desired_height(8.0));
+                    if ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stops the calculation of the lighting; Calculate in the Lighting tab starts it again")).clicked() {
+                        self.lighting.years.stop();
+                    }
                     ui.separator();
                 }
                 if self.session.routing() {
@@ -171,15 +201,24 @@ impl App {
                     ui.add(egui::Spinner::new().size(12.0));
                     ui.separator();
                 }
-                // The project check applies in every workspace.
-                let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
-                let w = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Warning && !i.accepted).count();
-                let c = crate::style::colors(self.dark);
-                let r = ui.add(egui::Button::new(RichText::new(super::errors_warnings(n, w)).color(if n > 0 { c.error } else if w > 0 { c.warning } else { ui.visuals().weak_text_color() })).frame(false));
-                if r.on_hover_text(tr("Results of the project check")).clicked() {
-                    self.show_tab(LeftTab::Check);
+                // The project check applies in every workspace, while a project is open.
+                if !self.closed {
+                    let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
+                    let w = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Warning && !i.accepted).count();
+                    let c = crate::style::colors(self.dark);
+                    // After a cancelled check the counts are of an earlier state, or of fewer messages.
+                    let outdated = self.session.issues_outdated();
+                    let (text, color) = if outdated { (format!("{} ?", super::errors_warnings(n, w)), ui.visuals().weak_text_color()) } else { (super::errors_warnings(n, w), if n > 0 { c.error } else if w > 0 { c.warning } else { ui.visuals().weak_text_color() }) };
+                    let r = ui.add(egui::Button::new(RichText::new(text).color(color)).frame(false));
+                    let why = if outdated { tr("Results of an earlier state: the project changed since it was last checked") } else { tr("Results of the project check") };
+                    if r.on_hover_text(why).clicked() {
+                        self.show_tab(LeftTab::Check);
+                    }
+                    if outdated && ui.add(egui::Button::new(RichText::new(tr("Check again")).small()).frame(false)).on_hover_text(tr("Check the project as it is now")).clicked() {
+                        self.session.plugins_changed();
+                    }
+                    ui.separator();
                 }
-                ui.separator();
                 if on_page {
                     // Work area: the navigators show its pages and devices.
                     let areas: Vec<String> = self.session.prj.structures.work_areas.iter().map(|w| w.name.clone()).collect();
@@ -241,6 +280,9 @@ impl App {
         let mut text = format!("{}{}", origin.label(), if self.session.dirty() { " *" } else { "" });
         if let Some(state) = state {
             text = format!("{text} – {}", state.label());
+        } else if self.session.awaiting_disk() {
+            // Written, not yet confirmed by the browser's file system.
+            text = format!("{text} – {}", tr("Saving…"));
         }
         let r = ui.add(egui::Button::new(RichText::new(text).color(color)).frame(false)).on_hover_text(tip);
         if let Some(icon) = icon {
@@ -249,27 +291,3 @@ impl App {
         r.clicked() && origin.is_server()
     }
 }
-
-/// The tools of the panel layout whose tooltip says what they expect.
-const LAYOUT_TOOLS: [Cmd; 20] = [
-    Cmd::LayoutPlotBoundary,
-    Cmd::LayoutReferencePoint,
-    Cmd::LayoutMeasure,
-    Cmd::LayoutSelect,
-    Cmd::LayoutRail,
-    Cmd::LayoutDuct,
-    Cmd::LayoutBusbar,
-    Cmd::LayoutCutout,
-    Cmd::LayoutPlatePlane,
-    Cmd::LayoutPartition,
-    Cmd::LayoutSwingFrame,
-    Cmd::LayoutRoutingPath,
-    Cmd::LayoutReservation,
-    Cmd::LayoutDrawWalls,
-    Cmd::LayoutInnerWalls,
-    Cmd::LayoutRoomDoor,
-    Cmd::LayoutRoomWindow,
-    Cmd::LayoutRoomPenetration,
-    Cmd::LayoutRoomEntry,
-    Cmd::LayoutPipeRun,
-];

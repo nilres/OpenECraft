@@ -58,7 +58,7 @@ fn document_kinds_name_count_and_sort_the_pages() {
 fn released_pages_are_not_deleted() {
     let mut s = new_session();
     run(&mut s, "add_page", json!({ "kind": "schematic" })).unwrap();
-    s.legacy_mut().unwrap().pages[1].locked = true;
+    s.edit("", |p| p.pages[1].locked = true).unwrap();
     assert_eq!(run(&mut s, "delete_page", json!({ "page": "2" })).unwrap_err(), "Released pages cannot be deleted");
     assert!(run(&mut s, "set_page", json!({ "page": "2", "name": "9" })).unwrap_err().contains("released pages 2"));
 }
@@ -156,14 +156,125 @@ fn pages_and_sections_move_before_others() {
     // Page 2.1 into section 1 before page 1.1: number 1 is taken there.
     assert_eq!(run(&mut s, "set_page", json!({ "page": "2.1", "before": "1.1" })).unwrap()["name"], "1.3");
     assert!(run(&mut s, "set_page", json!({ "page": "1", "section": "2", "before": "1.1" })).unwrap_err().contains("not in that section"));
-    // Section 2 before section 1: they swap their numbers, the pages follow.
+    // Section 2 before section 1: both keep their numbers and their pages' names (#830).
     run(&mut s, "set_section", json!({ "section": "2", "before": "1" })).unwrap();
-    assert_eq!(run(&mut s, "list_sections", json!({})).unwrap()[1]["pages"], json!(["2.2", "2.3", "2.1"]));
+    let list = run(&mut s, "list_sections", json!({})).unwrap();
+    assert_eq!((&list[0]["number"], &list[1]["number"]), (&json!("2"), &json!("1")));
+    assert_eq!(list[1]["pages"], json!(["1.2", "1.3", "1.1"]));
 }
 
 #[test]
 fn adding_a_page_continues_imported_numeric_subpage_names() {
-    let mut s=new_session();s.legacy_mut().unwrap().pages[0].name="20a".into();
+    let mut s=new_session();s.edit("",|p| p.pages[0].name="20a".into()).unwrap();
     assert_eq!(run(&mut s,"add_page",json!({"kind":"schematic"})).unwrap()["name"],"21");
     assert_eq!(run(&mut s,"list_pages",json!({})).unwrap()[0]["name"],"20a");
+}
+
+#[test]
+fn reference_drawings_are_linked_reloaded_and_exported_in_their_coordinates() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let dir = temp_dir("reference-drawings");
+    std::fs::create_dir_all(dir.join("architect")).unwrap();
+    let project = dir.join("hall.oec");
+    run(&mut s, "save_project", json!({ "path": project.to_str().unwrap() })).unwrap();
+    // The architect's plan: a DWG of a page of the demo stands in for it.
+    let plan = dir.join("architect").join("plan.dwg");
+    run(&mut s, "export", json!({ "format": "dwg", "page": "2", "path": plan.to_str().unwrap() })).unwrap();
+    let r = run(&mut s, "add_reference_drawing", json!({ "path": plan.to_str().unwrap(), "page": "1" })).unwrap();
+    assert_eq!((r["name"].as_str(), r["path"].as_str()), (Some("plan"), Some("architect/plan.dwg")));
+    assert!(r["elements"].as_u64().unwrap() > 10);
+    let id = r["id"].as_u64().unwrap();
+    assert_eq!(run(&mut s, "list_reference_drawings", json!({ "page": "1" })).unwrap()[0]["id"], id);
+    // Nothing changed: nothing is read again unless asked.
+    assert_eq!(run(&mut s, "reload_reference_drawings", json!({ "changed": true })).unwrap(), json!([]));
+    run(&mut s, "set_reference_drawing", json!({ "reference": "plan", "hide": "*" })).unwrap();
+    // A new revision: another page in its place.
+    run(&mut s, "export", json!({ "format": "dwg", "page": "3", "path": plan.to_str().unwrap() })).unwrap();
+    let reloaded = run(&mut s, "reload_reference_drawings", json!({ "reference": "plan" })).unwrap();
+    assert_eq!(reloaded[0]["id"], id, "{reloaded}");
+    assert_ne!(reloaded[0]["elements"], r["elements"]);
+    let layers = &s.project().unwrap().pages[0].graphics().ref_drawings()[0].layers;
+    assert!(layers.iter().filter(|l| r["layers"].as_array().unwrap().iter().any(|o| o["name"] == l.name)).all(|l| !l.visible), "hidden layers stay hidden");
+    // The page in the plan's coordinates, for the architect to take in as an external reference.
+    let out = dir.join("electrical.dxf");
+    run(&mut s, "export", json!({ "format": "dxf", "options": "reference=plan", "path": out.to_str().unwrap() })).unwrap();
+    assert!(std::fs::read_to_string(&out).unwrap().contains("ENTITIES"));
+    assert!(run(&mut s, "export", json!({ "format": "dwg", "options": "reference=nothing", "path": out.to_str().unwrap() })).is_err());
+    // A file that is gone is reported, the others are read.
+    std::fs::remove_file(&plan).unwrap();
+    assert!(run(&mut s, "reload_reference_drawings", json!({})).unwrap()[0]["error"].is_string());
+}
+
+#[test]
+fn the_import_tools_of_pages_are_named_steps() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let dir = temp_dir("pages-steps");
+    let (dxf, dwg) = (dir.join("old drawing.dxf"), dir.join("old drawing.dwg"));
+    run(&mut s, "export", json!({ "format": "dxf", "page": "2", "path": dxf.to_str().unwrap() })).unwrap();
+    run(&mut s, "export", json!({ "format": "dwg", "page": "2", "path": dwg.to_str().unwrap() })).unwrap();
+    let r = one_step(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "after": "1" }), "import_dxf");
+    assert_eq!(r["description"], "old drawing");
+    let r = one_step(&mut s, "import_dwg", json!({ "path": dwg.to_str().unwrap(), "description": "Plant" }), "import_dwg");
+    assert_eq!(r["description"], "Plant");
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "after": "Nope" }));
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "attributes": "broken" }));
+    std::fs::write(&dxf, "not a drawing").unwrap();
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap() }));
+
+    let file = dir.join("reviewed.pdf");
+    let body = "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n\
+3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Annots [4 0 R] >>\nendobj\n\
+4 0 obj\n<< /Type /Annot /Subtype /Text /Rect [72 500 92 520] /Contents (Check fuse) /T (Anna) >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n";
+    std::fs::write(&file, body).unwrap();
+    let r = one_step(&mut s, "import_pdf_comments", json!({ "path": file.to_str().unwrap(), "author": "me" }), "import_pdf_comments");
+    assert_eq!(r["comments"], 1);
+    // The same comments again change nothing and make no step.
+    let steps = s.steps();
+    assert_eq!(run(&mut s, "import_pdf_comments", json!({ "path": file.to_str().unwrap() })).unwrap()["skipped"], 1);
+    assert_eq!(s.steps(), steps);
+    std::fs::write(&file, "no pdf").unwrap();
+    refused(&mut s, "import_pdf_comments", json!({ "path": file.to_str().unwrap() }));
+}
+
+#[test]
+fn a_dxf_coordinate_that_is_not_a_number_is_read_as_zero_and_does_not_stop_the_import() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("dxf-nan").join("nan.dxf");
+    std::fs::write(&file, "0
+SECTION
+2
+ENTITIES
+0
+LINE
+8
+0
+10
+nan
+20
+0
+11
+100
+21
+inf
+0
+LINE
+8
+0
+10
+0
+20
+0
+11
+50
+21
+50
+0
+ENDSEC
+0
+EOF
+").unwrap();
+    one_step(&mut s, "import_dxf", json!({ "path": file.to_str().unwrap() }), "import_dxf");
 }

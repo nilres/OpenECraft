@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use openecraft_core::model::simulation::Fault;
+use openecraft_canvas::simulation::reading_ui;
+use openecraft_core::simulation::st::Value;
+use openecraft_core::simulation::{live, scenario};
 
 /// The editor with the self-holding relay open and analysed.
 fn app() -> (App, egui::Context) {
@@ -99,7 +104,7 @@ fn pause_step_reset_and_speed_act_on_the_running_simulation() {
 fn the_page_is_drawn_live_and_the_pane_lists_devices_and_scenarios() {
     let (mut app, ctx) = app();
     let steps = scenario::parse("press -S2; wait 0.2; release -S2; wait 0.5; expect -K1 on").expect("steps");
-    app.session.prj.legacy_mut().simulation.scenarios.push(openecraft_core::model::simulation::Scenario { name: "Start".into(), steps, ..Default::default() });
+    app.session.prj.test_edit().simulation.scenarios.push(openecraft_core::model::simulation::Scenario { name: "Start".into(), steps, ..Default::default() });
     app.run(&ctx, Cmd::SimulationRun);
     app.simulation_play("Start");
     assert!(on(&app, "-K1") && app.simulation.sim.paused);
@@ -157,6 +162,23 @@ fn a_project_just_opened_is_simulated_as_soon_as_its_analysis_is_there() {
     app.run(&ctx, Cmd::WorkspaceSchematic);
     app.replace_project(openecraft_core::sample::example("self_holding_relay").expect("example"), None);
     assert_eq!(app.cmd_checked(Cmd::SimulationRun), Some(false));
+}
+
+#[test]
+fn the_workspace_restored_at_startup_does_not_start_the_simulation() {
+    // #713: the app was closed in the workspace of the simulation.
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.workspace = Workspace::Simulation;
+    app.replace_project(openecraft_core::sample::example("self_holding_relay").expect("example"), None);
+    analysed(&mut app);
+    app.simulation_frame(&ctx);
+    assert!(!app.simulation.sim.running());
+    assert_eq!(app.cmd_checked(Cmd::SimulationRun), Some(false));
+    app.run(&ctx, Cmd::SimulationRun);
+    app.simulation_frame(&ctx);
+    assert!(app.simulation.sim.running());
+    assert_eq!(app.workspace, Workspace::Simulation);
 }
 
 /// The texts a pane draws.
@@ -265,7 +287,7 @@ fn the_plc_program_is_written_in_its_pane_and_its_points_are_set_on_the_page() {
 }
 
 #[test]
-fn a_fault_is_shown_in_the_pane_and_a_tripped_breaker_is_reported() {
+fn a_fault_is_shown_in_the_pane_and_its_short_circuit_and_the_tripped_breaker_are_reported() {
     let (mut app, ctx) = app();
     app.run(&ctx, Cmd::SimulationRun);
     let p2 = app.simulation.sim.devices().into_iter().find(|d| d.tag.ends_with("-K1")).expect("device");
@@ -281,9 +303,10 @@ fn a_fault_is_shown_in_the_pane_and_a_tripped_breaker_is_reported() {
     app.simulation.sim.tick(0.1);
     assert!(!on(&app, "-F1"));
     app.simulation.sim.paused = true;
+    let before = app.messages.len();
     app.simulation_frame(&ctx);
-    let told = &app.messages.last().expect("message").text;
-    assert!(told.contains("-F1 has tripped at "), "{told}");
+    let told: Vec<&str> = app.messages[before..].iter().map(|m| m.text.as_str()).collect();
+    assert!(told.len() == 2 && told[0].starts_with("Short circuit between ") && told[0].contains("-K1") && told[1].contains("-F1 has tripped at "), "{told:?}");
     let count = app.messages.len();
     app.simulation_frame(&ctx);
     assert_eq!(app.messages.len(), count, "told once");

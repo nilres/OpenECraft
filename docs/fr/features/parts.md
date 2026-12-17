@@ -45,6 +45,17 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   `GET /parts/{number}/accessories` ;
   colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
   `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.
+- **Liens** vers les pages et fichiers du fabricant (onglet *Liens*) : la fiche
+  technique et une liste de liens, chacun avec son type (page produit, fiche technique,
+  manuel, certificat, dessin, modèle 3D, données EPLAN (EDZ), description d'appareil
+  (GSD, ESI), page de téléchargement) et un nom facultatif. Les fichiers restent sur le
+  site du fabricant et sont donc toujours à jour ; les détails de l'article, le portail
+  de données et la page web du serveur d'articles les ouvrent dans le navigateur. Un
+  catalogue du serveur d'articles a ses propres liens (les pages de téléchargement du
+  fabricant). Les catalogues fournis donnent à leurs articles la page produit du
+  fabricant. Colonne CSV `Links` (`Type adresse [nom]`, ` | ` entre eux) ; les documents
+  BMEcat avec une adresse web et les documents externes d'EPLAN
+  (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et écrits comme liens.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
   liste sous l'ensemble (ensembles imbriqués résolus, prix considéré comme inclus).
@@ -77,8 +88,9 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
 Vue de face 2D (SVG) et modèle 3D par article :
 
 - **STL**, **OBJ** ;
-- **STEP** : solides et modèles surfaciques des fichiers AP203 / AP214 / AP242, placés
-  selon leur structure d'assemblage (aussi lorsque les corps d'une pièce dépendent d'une
+- **STEP** : solides et modèles surfaciques des fichiers AP203 / AP214 / AP242, y
+  compris les arêtes elliptiques et les polylignes, avec les couleurs de leurs surfaces,
+  placés selon leur structure d'assemblage (aussi lorsque les corps d'une pièce dépendent d'une
   autre représentation, comme dans les modèles CAO de CADENAS, par exemple ceux de
   Rittal), tessellés et convertis en mm ;
 - **IGES 5.3** : solides et surfaces limitées ;
@@ -114,8 +126,8 @@ bornes, les interrupteurs-sectionneurs à fusibles, compteurs et appareils modul
 Hager, les parafoudres DEHN avec leurs modules enfichables, les bornes EtherCAT
 Beckhoff, les alimentations Phoenix Contact, les disjoncteurs-moteurs et contacteurs
 Siemens. Les modèles générés sont peints (une couleur
-par triangle, `colors` du maillage) ; les modèles importés prennent la couleur que la vue
-3D donne à l'appareil. Les articles posés au sol se tiennent debout sur le sol d'une
+par triangle, `colors` du maillage), comme les modèles STEP avec des couleurs de
+surface ; les autres modèles importés prennent la couleur que la vue 3D donne à l'appareil. Les articles posés au sol se tiennent debout sur le sol d'une
 pièce.
 
 ## Articles dans le projet
@@ -130,6 +142,8 @@ pièce.
   « Appliquer les désignations » (numéros des points de connexion issus de l'article) et
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,
   articles manquants dans le projet).
+- **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
+  `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 
 ## Import et export
 
@@ -234,7 +248,7 @@ Les symboles de liaison d'une macro de fenêtre deviennent des objets natifs : l
 
 L'importateur lit les références locales d'emplacement de broche et les références de transfert de potentiel connecteur/désignation entre guillemets. Les références réciproques et sans ambiguïté entre des contacts statiques mis en correspondance sur le même appareil créent des ponts natifs. Les règles à sens unique, les cibles manquantes, les identités d'appareil incertaines et les comportements d'appareil non pris en charge restent des diagnostics. L'importateur conserve les coupures de connexion auto, les métadonnées de câble/blindage et les points de définition de liaison séparément des segments de fil. Le XML source ne contient pas nécessairement une liste de fils routés de la source à la cible. [Logique des points de connexion EPLAN](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
-Dépliez **Placements non résolus** pour une variante d'article afin de voir le maître, l'objet source et les désignations de connecteur et de borne. Pour un fichier ou tout un dossier de fabricant, `cargo run -p openecraft-edz --example inspect -- PATH --references` produit en flux des lignes JSON avec les broches natives, les références en attente, les contrôles de liaison et l'état de transfert par représentation. Les coordonnées des placements non résolus sont des points d'insertion. Une définition native vérifiée de clé `user:eplan-lib:LIBRARY:NUMBER:VARIANT` fournit des ancrages de broche explicites. Un placement unifilaire portant une désignation par pôle sur chaque point de la définition (`1;2;3;4;5;6` pour trois pôles sur deux points) reçoit une broche par pôle sur chaque point, dans l'ordre de ses désignations : `1` sur le premier point, `2` sur le second, `3` de nouveau sur le premier ; les désignations d'un même point s'écrivent `1/3/5`. Les dessins PDF non enregistrés peuvent être conservés sous `user:pdf-review:LIBRARY:NUMBER` pour comparaison et ne participent pas à la mise en correspondance.
+Dépliez **Placements non résolus** pour une variante d'article afin de voir le maître, l'objet source et les désignations de connecteur et de borne. Pour un fichier ou tout un dossier de fabricant, `cargo run -p openecraft-edz --example inspect -- PATH --references` produit en flux des lignes JSON avec les broches natives, les références en attente, les contrôles de liaison et l'état de transfert par représentation. Les coordonnées des placements non résolus sont des points d'insertion. Une définition native vérifiée de clé `user:eplan-lib:LIBRARY:NUMBER:VARIANT` fournit des ancrages de broche explicites. Un placement unifilaire portant une désignation par pôle sur chaque point de la définition (`1;2;3;4;5;6` pour trois pôles sur deux points) reçoit une broche par pôle sur chaque point, dans l'ordre de ses désignations : `1` sur le premier point, `2` sur le second, `3` de nouveau sur le premier ; les désignations d'un même point s'écrivent `1/3/5`. Un tel symbole est la représentation unifilaire de son appareil : une liaison unifilaire entre deux de ces points représente un conducteur par pôle, de la première désignation d'un point à la première de l'autre (`2`–`1`, `4`–`3`, `6`–`5`), et la vérification **Unifilaire / multifilaire** signale un conducteur que le schéma ne relie pas. Les dessins PDF non enregistrés peuvent être conservés sous `user:pdf-review:LIBRARY:NUMBER` pour comparaison et ne participent pas à la mise en correspondance.
 
 Les variantes partielles peuvent être inspectées et placées. Les symboles maîtres manquants, les propriétés non prises en charge, les états d'espace réservé et les autres objets non traités sont signalés. Les réglages de calque incorporés ainsi que les épaisseurs de plume explicites et les couleurs prédéfinies sont repris. Les palettes personnalisées, les motifs de tirets exacts et les remplissages peuvent différer d'EPLAN. La reconstruction automatique du câblage d'un projet EPLAN complet et la conversion de modèles 3D sont hors du champ du décodeur 2D. La réimportation actualise les graphiques non modifiés dont les extrémités sont compatibles. Les modifications locales et les géométries de broche existantes priment sur une révision en conflit.
 

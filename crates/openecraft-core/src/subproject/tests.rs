@@ -92,6 +92,19 @@ fn colliding_ids_are_renumbered() {
 }
 
 #[test]
+fn a_colliding_reference_drawing_id_is_renumbered() {
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["4".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "PLC", "", &ids, "").unwrap();
+    let other = prj.pages[1].symbols[0].id;
+    sub.pages[0].graphics_mut().ref_drawings_mut().push(crate::model::RefDrawing { id: other, name: "xref".into(), ..Default::default() });
+    let r = insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(r.renumbered, 1);
+    let x = prj.pages[3].graphics().ref_drawings().iter().find(|r| r.name == "xref").unwrap().id;
+    assert_ne!(x, other);
+}
+
+#[test]
 fn discarding_unlocks_the_pages() {
     let mut prj = demo_project();
     prj.pages[2].locked = true;
@@ -133,4 +146,105 @@ fn a_page_name_several_pages_share_is_refused() {
     prj.pages[1].function = "A2".into();
     assert!(select_pages(&prj, std::slice::from_ref(&a), "").unwrap_err().contains("=A2/"));
     assert_eq!(select_pages(&prj, &[format!("=A2/{a}")], "").unwrap(), vec![prj.pages[1].id]);
+}
+
+#[test]
+fn a_subproject_keeps_its_reserved_ids_through_a_project_folder_and_an_archive() {
+    use crate::store::ProjectFolder;
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
+    let sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();
+    // Saved as a project folder, then archived (both write the split files).
+    let dir = std::env::temp_dir().join(format!("openecraft-core-{}-subproject-folder", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let folder = ProjectFolder::create(&dir, &sub).unwrap();
+    let from_folder = folder.load().unwrap().project;
+    assert_eq!(from_folder.next_id, sub.next_id);
+    let archive = crate::archive::archive_with(&from_folder, &Default::default(), Vec::new()).unwrap();
+    let (mut back, _, _) = crate::archive::restore(&archive).unwrap();
+    assert_eq!(back.next_id, sub.next_id, "the counter of the reserved range is kept");
+    let id = back.new_id();
+    back.pages[0].texts.push(TextItem { id, text: "edited".into(), ..Default::default() });
+    let r = insert(&mut prj, &back, "2026-10-24").unwrap();
+    assert_eq!(r.renumbered, 0);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_subproject_of_a_working_copy_reserves_ids_of_client_0() {
+    use crate::objectid::{client_of, counter_of};
+    let mut prj = demo_project();
+    prj.work_as(&crate::working_copy::Computer::new(|| 1), "p", 4);
+    assert_ne!(prj.client, 0);
+    let top = prj.object_ids().into_iter().filter(|id| client_of(*id) == 0).map(counter_of).max().unwrap();
+    let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();
+    // The subproject creates ids of client 0, above those the project holds.
+    assert_eq!(sub.client, 0);
+    assert!(sub.next_id > top, "{} <= {top}", sub.next_id);
+    let id = sub.new_id();
+    assert_eq!(client_of(id), 0);
+    sub.pages[0].texts.push(TextItem { id, text: "edited".into(), ..Default::default() });
+    // Meanwhile the working copy goes on as its client.
+    let main = prj.new_id();
+    assert_eq!(client_of(main), prj.client);
+    let r = insert(&mut prj, &sub, "2026-10-24").unwrap();
+    assert_eq!(r.renumbered, 0);
+    assert_eq!(prj.new_id(), main + 1, "inserting moves no counter of the working copy");
+}
+
+#[test]
+fn client_0_skips_the_ids_a_working_copy_reserved_for_a_subproject() {
+    let mut prj = demo_project();
+    prj.work_as(&crate::working_copy::Computer::new(|| 1), "p", 4);
+    let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
+    let sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();
+    // The files of the working copy hold no counter of client 0: read again, the project
+    // is client 0 and counts on past the reserved range, not into it.
+    let mut back = crate::storage::join(&crate::storage::split(&prj).unwrap()).unwrap().0;
+    back.normalize();
+    assert_eq!(back.client, 0);
+    assert!(back.new_id() >= sub.next_id + ID_RANGE);
+}
+
+#[test]
+fn the_tags_of_pages_take_cables_of_connection_definitions_and_no_empty_tag() {
+    let mut pg = Page::new(1, "1", "", PageKind::Schematic);
+    pg.conn_defs.push(ConnDef { id: 2, cable: "-W7".into(), ..Default::default() });
+    pg.cable_defs.push(CableDef { id: 3, ..Default::default() });
+    assert_eq!(tags_of(&[pg]), BTreeSet::from(["-W7".to_string()]));
+}
+
+/// The function definitions of a subproject are checked against the symbols it brings,
+/// and pairs that do not fit stay as written (#644).
+#[test]
+fn inserted_pairs_are_checked_against_the_symbols_of_the_subproject() {
+    use crate::model::symlib::{UserPin, UserSymbol};
+    let symbol = |labels: &[&str]| UserSymbol { key: "user:meter".into(), name: "Meter".into(), pins: labels.iter().map(|l| UserPin { label: l.to_string(), ..Default::default() }).collect(), ..Default::default() };
+    let mut prj = demo_project();
+    prj.symbols.push(symbol(&["1", "2"]));
+    let ids = select_pages(&prj, &["2".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "Meter", "", &ids, "").unwrap();
+    sub.symbols = Default::default();
+    sub.symbols.push(symbol(&["L", "L'"]));
+    let def = |key: &str, through: &str| crate::functions::FunctionDef { key: key.into(), name: key.into(), kind: crate::parts::FnKind::Meter, symbol: "user:meter".into(), through: Some(through.into()), ..Default::default() };
+    sub.property_db.functions.push(def("user.meter", "L:L'"));
+    sub.property_db.functions.push(def("user.stale", "1:2"));
+    insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(crate::functions::get(&prj, "user.meter").unwrap().through.as_deref(), Some("L:L'"));
+    assert_eq!(crate::functions::get(&prj, "user.stale").unwrap().through.as_deref(), Some("1:2"));
+}
+
+#[test]
+fn a_page_type_defined_in_the_subproject_comes_with_its_pages() {
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["2".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "Power", "", &ids, "").unwrap();
+    for key in ["draft", "unused"] {
+        sub.page_types.push(crate::model::page_types::PageType { key: key.into(), base: "schematic".into(), ..Default::default() });
+    }
+    sub.pages[0].type_key = "draft".into();
+    insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(prj.page_types.iter().map(|t| t.key.as_str()).collect::<Vec<_>>(), ["draft"]);
+    assert!(!prj.analysed(prj.pages.iter().find(|p| p.type_key == "draft").unwrap()));
 }

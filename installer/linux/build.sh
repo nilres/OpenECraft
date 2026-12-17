@@ -46,6 +46,9 @@ die() { echo "error: $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null || die "$1 not found, needed for $2"; }
 
 [ -n "$version" ] || die "no version in [workspace.package] of Cargo.toml"
+# The build ID keys the open cache of project folders: the one given, otherwise that of the
+# working tree (installer/build-id.sh).
+export OPENECRAFT_BUILD_ID="${OPENECRAFT_BUILD_ID:-$(bash "$root/installer/build-id.sh")}"
 
 build_programs() {
     cargo build --release --locked --manifest-path "$root/Cargo.toml" \

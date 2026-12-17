@@ -69,12 +69,57 @@ impl Chain {
         self.done.push(name.into());
     }
 
-    pub fn covers(&self, specs: &[crate::builtin::CtxSpec]) {
-        for s in specs {
-            assert!(self.done.iter().any(|d| d == s.name), "{}: no typed step", s.name);
-            assert!(crate::builtin::TYPED.contains(&s.name), "{}: not in TYPED", s.name);
+    /// The commands of `specs` that only read ([`crate::builtin::effect`] `Read`) are those of `reads`, in
+    /// order, and each command of `reads` (also one of another table) runs on the project so far without a
+    /// step and without a change.
+    pub fn reads(&self, specs: &[crate::builtin::CtxSpec], reads: &[(&str, serde_json::Value)]) {
+        let read: Vec<&str> = specs.iter().map(|s| s.name).filter(|n| crate::builtin::effect(n) == crate::Effect::Read).collect();
+        let listed: Vec<&str> = reads.iter().map(|(n, _)| *n).filter(|n| specs.iter().any(|s| s.name == *n)).collect();
+        assert_eq!(read, listed, "the reads of the area");
+        for (name, args) in reads {
+            let (r, work, steps) = attempt(&self.plugins, &self.prj, name, args.clone());
+            r.unwrap_or_else(|e| panic!("{name}: {e}"));
+            assert!(steps == 0 && work == self.prj, "{name} made a step");
         }
     }
+
+    /// Every command of `specs` is in `TYPED`, and each that changes the project made a typed step
+    /// (the commands that only read, [`crate::builtin::effect`] `Read`, make none).
+    pub fn covers(&self, specs: &[crate::builtin::CtxSpec]) {
+        for s in specs {
+            assert!(crate::builtin::TYPED.contains(&s.name), "{}: not in TYPED", s.name);
+            if crate::builtin::effect(s.name) == crate::Effect::Change {
+                assert!(self.done.iter().any(|d| d == s.name), "{}: no typed step", s.name);
+            }
+        }
+    }
+}
+
+/// Runs `name` on a copy of `prj` as a transaction: its result, the project after it and the steps it made.
+pub fn attempt(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> (Result<serde_json::Value, String>, Project, usize) {
+    let mut work = prj.clone();
+    let mut h = History::new(&work);
+    let r = plugins.run_txn(plugins.command(name).unwrap(), &mut h, &mut work, EngineOrigin::Cli, true, args.as_object().unwrap()).map(|(v, _)| v);
+    let steps = h.log().entries().len();
+    (r, work, steps)
+}
+
+/// Runs `name`, a command that only reads, as a transaction on `prj`: it has a context body, makes no step and changes
+/// nothing; gives its answer.
+pub fn read(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+    assert!(plugins.command(name).unwrap().ctx.is_some(), "{name} has no context body");
+    assert_eq!(crate::builtin::effect(name), crate::Effect::Read, "{name} is no read");
+    let (r, work, steps) = attempt(plugins, prj, name, args);
+    assert!(steps == 0 && &work == prj, "{name} made a step or changed the project");
+    r
+}
+
+/// Runs `name` as a transaction on `prj`, which must fail: the project is as it was and no step is recorded. Gives the error.
+pub fn refused(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> String {
+    let (r, work, steps) = attempt(plugins, prj, name, args.clone());
+    let err = r.expect_err(&format!("{name} {args} did not fail"));
+    assert!(steps == 0 && &work == prj, "{name} {args}: a failing call changed the project or made a step");
+    err
 }
 
 /// The typed ops of the step of one command, and the project after it.

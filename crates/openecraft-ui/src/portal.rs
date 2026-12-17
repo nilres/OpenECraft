@@ -10,7 +10,7 @@ use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::icons::{self, Icon};
 use openecraft_parts::api::{Accessories, PartQuery};
-use openecraft_parts::portal::{check_updates, lifecycle_from_key, top_group_from_key, Catalog, Facet, HistoryEntry, Lifecycle, PartUpdate, SearchResult, Sort};
+use openecraft_parts::portal::{check_updates, lifecycle_from_key, top_group_from_key, Attachment, Catalog, Facet, HistoryEntry, Lifecycle, PartUpdate, SearchResult, Sort};
 use openecraft_parts::{date_from_unix, productgroups, Part, PRODUCT_GROUPS};
 use std::collections::BTreeSet;
 
@@ -295,6 +295,20 @@ fn facet_title(name: &str) -> String {
         "Rated current" => tr("Rated current").into(),
         "Characteristic" => tr("Characteristic").into(),
         "Coil voltage" => tr("Coil voltage").into(),
+        // Filters the parts server derives from what a part has
+        "Series" => tr("Series").into(),
+        "3D model" => tr("3D model").into(),
+        "2D view" => tr("2D view").into(),
+        "Datasheet" => tr("Datasheet").into(),
+        "EPLAN macro" => tr("EPLAN macro").into(),
+        other => other.to_string(),
+    }
+}
+
+/// Text of a technical value: the "yes" of the derived filters is shown translated.
+fn attribute_value_text(value: &str) -> String {
+    match value {
+        "yes" => tr("yes").into(),
         other => other.to_string(),
     }
 }
@@ -515,9 +529,11 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
         }
     });
     let h = ui.available_height();
+    let total_w = ui.available_width();
+    let facet_w = (total_w * 0.24).clamp(150.0, 230.0);
     ui.horizontal_top(|ui| {
         // Facets
-        ui.allocate_ui_with_layout(egui::vec2(230.0, h), egui::Layout::top_down(egui::Align::Min), |ui| {
+        ui.allocate_ui_with_layout(egui::vec2(facet_w, h), egui::Layout::top_down(egui::Align::Min), |ui| {
             egui::ScrollArea::vertical().id_salt("portal_facets").auto_shrink([false, false]).show(ui, |ui| {
                 if b.has_filters() && ui.button(tr("Clear filters")).clicked() {
                     b.clear_filters();
@@ -535,7 +551,7 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                 }
                 for f in &r.attributes {
                     let selected = b.attribute_filter(&f.name).map(str::to_string);
-                    if let Some(v) = facet_list(ui, f, facet_title(&f.name), selected.as_deref(), str::to_string) {
+                    if let Some(v) = facet_list(ui, f, facet_title(&f.name), selected.as_deref(), attribute_value_text) {
                         b.toggle_attribute(&f.name, &v);
                     }
                 }
@@ -543,7 +559,9 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
         });
         ui.separator();
         // Results; the details keep at least a readable width.
-        let width = (ui.available_width() * 0.55).min(ui.available_width() - 300.0).max(240.0);
+        let rem = ui.available_width();
+        let detail_min = (rem * 0.38).clamp(160.0, 300.0);
+        let width = (rem * 0.55).min((rem - detail_min).max(160.0)).max(160.0);
         ui.allocate_ui_with_layout(egui::vec2(width, h), egui::Layout::top_down(egui::Align::Min), |ui| {
             let Some(r) = b.result.clone() else {
                 ui.weak(tr("Connect to a parts server and search."));
@@ -596,7 +614,7 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
         ui.separator();
         // Details
         ui.vertical(|ui| {
-            ui.set_min_width(260.0);
+            ui.set_min_width(ui.available_width().min(260.0));
             egui::ScrollArea::vertical().id_salt("portal_detail").auto_shrink([false, false]).max_height(h).show(ui, |ui| {
                 let Some(brief) = b.selected_part().cloned() else {
                     ui.weak(tr("Select a part to see its details."));
@@ -626,6 +644,11 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                 if !p.lifecycle.is_active() {
                     ui.colored_label(lifecycle_color(p.lifecycle), tr(p.lifecycle.title()));
                 }
+                if let Some(c) = b.catalog(&p.catalog).filter(|c| c.links.iter().any(|l| l.is_web())) {
+                    ui.add_space(4.0);
+                    ui.strong(tr_fmt!("Links of the catalog {}", c.name));
+                    crate::part_editor::links_list(ui, &c.links);
+                }
                 ui.horizontal_wrapped(|ui| {
                     if ui.add_enabled_ui(!busy, |ui| icons::text_button(ui, Icon::Download, tr("Add to the parts database"))).inner.clicked() {
                         client.fetch(&ctx, std::slice::from_ref(&p.number));
@@ -652,7 +675,7 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                             if ui.link(RichText::new(&a.number).monospace()).clicked() {
                                 b.show_part(&a.number);
                             }
-                            ui.label(RichText::new(&a.description).weak());
+                            ui.add(egui::Label::new(RichText::new(&a.description).weak()).truncate());
                         });
                     }
                 }
@@ -673,25 +696,11 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                 if !p.attachments.is_empty() {
                     ui.add_space(6.0);
                     ui.strong(tr("Files"));
-                    for a in &p.attachments {
-                        ui.horizontal(|ui| {
-                            ui.label(RichText::new(tr(a.kind.title())).weak());
-                            ui.label(&a.name);
-                            if a.size > 0 {
-                                ui.label(RichText::new(size_text(a.size)).weak());
-                            }
-                            if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
-                                client.download_file(&ctx, &a.id, &a.name, FileUse::Save);
-                            }
-                            if a.kind == openecraft_parts::portal::AttachmentKind::Macro
-                                && ui.add_enabled(!busy, egui::Button::new(tr("Use macros")).small()).on_hover_text(tr("Adds the macros of the file to the macro library")).clicked()
-                            {
-                                client.download_file(&ctx, &a.id, &a.name, FileUse::Macros);
-                            }
-                            if let Some(link) = client.file_link(&a.id).filter(|l| openecraft_parts::api::is_web_link(l)) {
-                                ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
-                            }
-                        });
+                    for (i, a) in p.attachments.iter().enumerate() {
+                        let link = client.file_link(&a.id).filter(|l| openecraft_parts::api::is_web_link(l));
+                        if let Some(usage) = file_row(ui, i, a, link, busy) {
+                            client.download_file(&ctx, &a.id, &a.name, usage);
+                        }
                     }
                 }
                 ui.add_space(6.0);
@@ -721,6 +730,37 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
         client.catalogs(&ctx);
     }
     event
+}
+
+/// A file of a part: its kind and name, then its size, Save, Use macros and link at the
+/// right ([`crate::part_editor::row_with_buttons`]); `index` is its row.
+fn file_row(ui: &mut egui::Ui, index: usize, a: &Attachment, link: Option<String>, busy: bool) -> Option<FileUse> {
+    crate::part_editor::row_with_buttons(
+        ui,
+        (index, &a.id),
+        |ui| {
+            ui.label(RichText::new(tr(a.kind.title())).weak());
+            ui.label(&a.name);
+        },
+        |ui| {
+            let mut usage = None;
+            if a.size > 0 {
+                ui.label(RichText::new(size_text(a.size)).weak());
+            }
+            if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
+                usage = Some(FileUse::Save);
+            }
+            if a.kind == openecraft_parts::portal::AttachmentKind::Macro
+                && ui.add_enabled(!busy, egui::Button::new(tr("Use macros")).small()).on_hover_text(tr("Adds the macros of the file to the macro library")).clicked()
+            {
+                usage = Some(FileUse::Macros);
+            }
+            if let Some(link) = link {
+                ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
+            }
+            usage
+        },
+    )
 }
 
 #[cfg(test)]

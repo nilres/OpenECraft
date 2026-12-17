@@ -26,7 +26,26 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // Built-in tools are the ones that need the session or the machine (files, parts
     // server, Autodesk Vault, undo, the registry of the plugins); everything else is a
     // plugin command.
-    assert!(all().count() <= 105, "the project commands are plugin commands: {}", all().count());
+    // 106: `new_project_id` writes the manifest of the project folder; 108:
+    // `add_reference_drawing` and `reload_reference_drawings` read the linked files.
+    // 111: the file tools (`fmt`, `show_file`, `find_device`) read the files of a project on
+    // disk, which a plugin command never sees; 112: `set_setting_level` writes a settings
+    // file of this computer; 113: `resolve_client_clash` reads the other side of a merge
+    // from git and the record of this computer; 114: `copy_pages_from_project` reads
+    // another project file; 115: `copy_project` reads and writes project files on disk;
+    // 116: `check_files` reads the files of a project on disk too; 117: `reorganize_project`
+    // rewrites the files of a project folder after copying it beside the folder; 118:
+    // `import_into` reads a file on disk with the mergers of the plugins; 119:
+    // `import_photometry` reads the LDT or IES file of a luminaire (its text goes to the
+    // plugin command `set_part_photometry` otherwise); 120: `import_weather` reads the
+    // weather file of a place (its text goes to the plugin command `set_weather` otherwise); 121:
+    // `batch` runs plugin commands as one step of the session's undo history; 122 to 128: the
+    // workspace tools read and write the workspace files of the editor, which belong to no
+    // project; 129 and 130: `import_system_dictionary` and `system_dictionary` read and write
+    // the system dictionary of this computer, which all projects share; 131: `plugin_pane`
+    // reads the panes of the plugins, which are no commands; 132: `library_history` reads the history
+    // segments of a project folder on disk.
+    assert!(all().count() <= 132, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -45,13 +64,29 @@ fn schema_lists_types_and_required_parameters() {
 fn call_checks_the_parameters() {
     let mut s = session();
     let tool = find("open_project").unwrap();
-    assert_eq!(call(&mut s, tool, &args(json!({}))).unwrap_err(), "Missing parameter: path");
-    assert_eq!(call(&mut s, tool, &args(json!({ "path": 3 }))).unwrap_err(), "Parameter path has the wrong type");
-    assert_eq!(call(&mut s, tool, &args(json!({ "path": "a", "x": 1 }))).unwrap_err(), "Unknown parameter: x");
+    assert_eq!(call(&mut s, tool, &args(json!({}))).unwrap_err(), "Missing parameter: path (string)");
+    assert_eq!(call(&mut s, tool, &args(json!({ "path": 3 }))).unwrap_err(), "Parameter path must be string (got number)");
+    assert_eq!(call(&mut s, tool, &args(json!({ "path": "a", "x": 1 }))).unwrap_err(), "Unknown parameter: x (known: path, discard, upgrade)");
     let list_pages = lookup(&s, "list_pages").unwrap();
     assert!(matches!(list_pages, Entry::Plugin(_)), "project operations are plugin commands");
     let err = call(&mut s, list_pages, &Map::new()).unwrap_err();
     assert!(err.starts_with("No project is open"), "{err}");
+}
+
+/// Plugin commands that read only shipped data run before a project is open.
+#[test]
+fn library_commands_run_without_a_project() {
+    let mut s = session();
+    assert!(s.project().is_err());
+    for name in ["list_numbering_schemes", "library_items"] {
+        assert!(!lookup(&s, name).unwrap().needs_project(), "{name}");
+    }
+    let (items, schemes) = (lookup(&s, "library_items").unwrap(), lookup(&s, "list_numbering_schemes").unwrap());
+    let found = call(&mut s, items, &args(json!({ "kind": "symbol", "prefix": "1.10" }))).unwrap();
+    assert!(found["count"].as_u64().unwrap() > 0);
+    assert!(call(&mut s, schemes, &Map::new()).unwrap()["schemes"].is_array());
+    assert!(s.project().is_err(), "no project was opened");
+    assert!(help(lookup(&s, "library_items").unwrap()).lines().next().is_some_and(|l| !l.contains("--project")));
 }
 
 #[test]
@@ -136,4 +171,111 @@ fn tools_that_only_read_are_tools_and_leave_the_project_as_it_is() {
         }
     }
     assert!(ran > 40, "{ran}");
+}
+
+#[test]
+fn a_page_of_add_page_is_one_named_step_and_a_tool_that_reads_makes_none() {
+    use crate::testing::{new_session, one_step, refused, run};
+    let mut s = new_session();
+    let r = one_step(&mut s, "add_page", json!({ "name": "9", "description": "Added" }), "add_page");
+    assert_eq!(r["name"], "9");
+    refused(&mut s, "add_page", json!({ "kind": "nonsense" }));
+    refused(&mut s, "add_page", json!({ "frame": "No such frame" }));
+    let steps = s.steps();
+    run(&mut s, "check", json!({})).unwrap();
+    run(&mut s, "report", json!({ "kind": "device_list" })).unwrap();
+    assert_eq!(s.steps(), steps, "tools that only read make no step");
+}
+
+#[test]
+fn pages_a_report_block_follows_a_command_with_are_in_its_undo_step() {
+    use crate::testing::run;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "set_report_scheme", json!({ "name": "Short", "kind": "device_list", "form": { "rows": 2 } })).unwrap();
+    run(&mut s, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "scheme": "Short", "per_group": false })).unwrap();
+    run(&mut s, "generate_report_blocks", json!({})).unwrap();
+    run(&mut s, "add_page", json!({ "name": "S1" })).unwrap();
+    let first = run(&mut s, "list_report_blocks", json!({})).unwrap()[0]["pages"][0].clone();
+    run(&mut s, "set_report_page", json!({ "page": first, "follow": true })).unwrap();
+    let pages = |s: &Session| s.project().unwrap().pages.len();
+    // Two rows a page: one of two new devices starts a page.
+    let mut followed = false;
+    for y in [100, 140] {
+        let (before, n) = (s.project().unwrap().clone(), pages(&s));
+        run(&mut s, "place_symbol", json!({ "page": "S1", "symbol": "coil", "x": 100, "y": y })).unwrap();
+        if pages(&s) > n {
+            followed = true;
+            let after = s.project().unwrap().clone();
+            run(&mut s, "undo", json!({})).unwrap();
+            assert!(*s.project().unwrap() == before, "one undo takes back the device and the page");
+            run(&mut s, "redo", json!({})).unwrap();
+            assert!(*s.project().unwrap() == after);
+            break;
+        }
+    }
+    assert!(followed, "the block got a page");
+}
+
+#[test]
+fn report_blocks_that_still_fit_their_rows_cost_a_command_no_copy_of_the_project() {
+    use crate::testing::run;
+    use openecraft_core::engine::stats;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "per_group": false })).unwrap();
+    run(&mut s, "generate_report_blocks", json!({})).unwrap();
+    let first = run(&mut s, "list_report_blocks", json!({})).unwrap()[0]["pages"][0].clone();
+    run(&mut s, "set_report_page", json!({ "page": first, "follow": true })).unwrap();
+    let pg = s.project().unwrap().pages.iter().find(|pg| !pg.symbols.is_empty()).unwrap();
+    let (page, sym, pages) = (pg.name.clone(), pg.symbols[0].id, s.project().unwrap().pages.len());
+    stats::reset();
+    run(&mut s, "move_items", json!({ "page": page, "ids": [sym], "dx": 5.0, "dy": 0.0 })).unwrap();
+    assert_eq!(stats::counts().projects_cloned, 0, "the block fits: nothing to copy");
+    assert_eq!(s.project().unwrap().pages.len(), pages);
+}
+
+#[test]
+fn a_report_whose_file_was_written_stands_when_its_step_cannot_be_recorded() {
+    use crate::testing::{run, temp_dir};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(openecraft_core::model::Part { number: "ACME.NAN".into(), price: f32::NAN, ..Default::default() });
+    let mut s = session();
+    s.replace(prj, None);
+    let path = temp_dir("report-nan").join("devices.xlsx");
+    let r = run(&mut s, "report", json!({ "kind": "device_list", "format": "xlsx", "path": path.to_str().unwrap() })).unwrap();
+    assert_eq!(r["path"], path.to_str().unwrap());
+    assert!(path.is_file());
+    assert!(r["warning"].is_string(), "{r}");
+}
+
+#[test]
+fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
+    let mut s = crate::testing::new_session();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
+        prj.wire_colors = !prj.wire_colors;
+        prj.check_settings.disabled.push("cables".into());
+        Err("refused".into())
+    });
+    assert_eq!(r, Err("refused".to_string()));
+    assert!(*s.project().unwrap() == before, "the copy is dropped");
+    assert_eq!(s.steps(), steps, "a failure records no step");
+    edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
+    assert_eq!(s.steps(), steps, "no change, no step");
+}
+
+#[test]
+fn the_editor_offers_every_tool_or_says_why_not() {
+    use openecraft_assistant::host::{editor_tools, elsewhere, HEADLESS_ONLY};
+    let s = session();
+    let editor: Vec<String> = editor_tools(&s.plugins).into_iter().map(|t| t.name).collect();
+    for name in names() {
+        let offered = editor.iter().any(|n| n == name);
+        let why = elsewhere(HEADLESS_ONLY, name);
+        assert!(offered != why.is_some(), "{name}: the editor's MCP server offers it or HEADLESS_ONLY says why not, not both");
+    }
+    for (name, _) in HEADLESS_ONLY {
+        assert!(name.ends_with('*') || find(name).is_some(), "{name} is no tool of the headless server");
+    }
 }

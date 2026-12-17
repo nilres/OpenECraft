@@ -43,6 +43,17 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
   `Fits`; referencias BMEcat de los tipos `accessories` y `base_product`; XML de EPLAN
   `P_ARTICLE_ISACCESSORY`.
+- **Enlaces** a las páginas y archivos del fabricante (pestaña *Enlaces*): la hoja de
+  datos y una lista de enlaces, cada uno con su tipo (página del producto, hoja de
+  datos, manual, certificado, dibujo, modelo 3D, datos EPLAN (EDZ), descripción del
+  dispositivo (GSD, ESI), página de descargas) y un nombre opcional. Los archivos
+  permanecen en el sitio del fabricante, así que siempre están actualizados; los
+  detalles del artículo, el portal de datos y la página web del servidor de artículos
+  los abren en el navegador. Un catálogo del servidor de artículos tiene sus propios
+  enlaces (las páginas de descarga del fabricante). Los catálogos incluidos dan a sus
+  artículos la página del producto del fabricante. Columna CSV `Links` (`Tipo dirección
+  [nombre]`, ` | ` entre ellos); los documentos BMEcat con dirección web y los documentos
+  externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) se leen y escriben como enlaces.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
   los lista bajo el conjunto (los conjuntos anidados se resuelven, con el precio como
@@ -78,6 +89,7 @@ Vista frontal 2D (SVG) y modelo 3D por artículo:
 
 - **STL**, **OBJ**;
 - **STEP**: sólidos y modelos de superficies de archivos AP203 / AP214 / AP242,
+  incluidas las aristas elípticas y las polilíneas, con los colores de sus superficies,
   colocados según su estructura de ensamblaje (también cuando los cuerpos de una pieza
   dependen de otra representación, como en los modelos CAD de CADENAS, p. ej. los de
   Rittal), teselados y convertidos a mm;
@@ -113,8 +125,8 @@ las baterías de rack Pylontech con asas y bornes, los interruptores-seccionador
 fusibles, contadores y aparatos modulares Hager, los descargadores DEHN con sus módulos
 enchufables, los terminales EtherCAT de Beckhoff, las fuentes de alimentación Phoenix
 Contact, los guardamotores y contactores Siemens. Los modelos generados están pintados
-(un color por triángulo, `colors` de la malla); los importados toman el color que la
-vista 3D da al dispositivo. Los artículos de pie se apoyan en vertical sobre el suelo de
+(un color por triángulo, `colors` de la malla), igual que los modelos STEP con colores
+de superficie; los demás importados toman el color que la vista 3D da al dispositivo. Los artículos de pie se apoyan en vertical sobre el suelo de
 una sala.
 
 ## Artículos en el proyecto
@@ -129,6 +141,8 @@ una sala.
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
   proporcionan los artículos, artículos que faltan en el proyecto).
+- **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
+  `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 
 ## Importación y exportación
 
@@ -232,7 +246,7 @@ Los símbolos de conexión de una macro de ventana se convierten en objetos nati
 
 El importador lee las referencias locales de ranura de pin y las referencias entrecomilladas de transferencia de potencial de conector/designación. Las referencias recíprocas e inequívocas entre contactos estáticos asignados del mismo dispositivo crean puentes nativos. Las reglas unidireccionales, los destinos que faltan, las identidades de dispositivo inciertas y el comportamiento de dispositivo no compatible quedan como diagnósticos. El importador mantiene las interrupciones de autoconexión, los metadatos de cable/pantalla y los puntos de definición de conexión separados de los segmentos de hilo. El XML de origen no contiene necesariamente una lista de hilos tendidos de origen a destino. [Lógica de puntos de conexión de EPLAN](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
-Despliegue **Colocaciones sin resolver** en una variante de artículo para ver el maestro, el objeto de origen y las designaciones de conector y de borne. Para un archivo o una carpeta de proveedor entera, `cargo run -p openecraft-edz --example inspect -- PATH --references` emite líneas JSON con los pines nativos, las referencias pendientes, los controles de conexión y el estado de transferencia por representación. Las coordenadas de las colocaciones sin resolver son puntos de inserción. Una definición nativa verificada con la clave `user:eplan-lib:LIBRARY:NUMBER:VARIANT` proporciona anclajes de pin explícitos. Una colocación unifilar con una designación por polo en cada punto de la definición (`1;2;3;4;5;6` para tres polos en dos puntos) recibe un pin por polo en cada punto, en el orden de sus designaciones: `1` en el primer punto, `2` en el segundo, `3` de nuevo en el primero; las designaciones de un mismo punto se escriben como `1/3/5`. El material gráfico PDF no registrado se puede conservar bajo `user:pdf-review:LIBRARY:NUMBER` para comparar y no participa en la asignación.
+Despliegue **Colocaciones sin resolver** en una variante de artículo para ver el maestro, el objeto de origen y las designaciones de conector y de borne. Para un archivo o una carpeta de proveedor entera, `cargo run -p openecraft-edz --example inspect -- PATH --references` emite líneas JSON con los pines nativos, las referencias pendientes, los controles de conexión y el estado de transferencia por representación. Las coordenadas de las colocaciones sin resolver son puntos de inserción. Una definición nativa verificada con la clave `user:eplan-lib:LIBRARY:NUMBER:VARIANT` proporciona anclajes de pin explícitos. Una colocación unifilar con una designación por polo en cada punto de la definición (`1;2;3;4;5;6` para tres polos en dos puntos) recibe un pin por polo en cada punto, en el orden de sus designaciones: `1` en el primer punto, `2` en el segundo, `3` de nuevo en el primero; las designaciones de un mismo punto se escriben como `1/3/5`. Un símbolo así es la representación unifilar de su dispositivo: una conexión unifilar entre dos de estos puntos representa un conductor por polo, de la primera designación de un punto a la primera del otro (`2`–`1`, `4`–`3`, `6`–`5`), y la comprobación **Unifilar / multifilar** señala un conductor que el esquema no conecta. El material gráfico PDF no registrado se puede conservar bajo `user:pdf-review:LIBRARY:NUMBER` para comparar y no participa en la asignación.
 
 Las variantes parciales se pueden inspeccionar y colocar. Se notifican los símbolos maestros que faltan, las propiedades no compatibles, los estados de marcador de posición y otros objetos no tratados. Los ajustes de capa incrustados, los grosores de pluma explícitos y los colores predefinidos se trasladan. Las paletas personalizadas, los patrones de trazos exactos y los rellenos pueden diferir de EPLAN. La reconstrucción automática del cableado de un proyecto EPLAN completo y la conversión de modelos 3D quedan fuera del decodificador 2D. La reimportación actualiza los gráficos no editados con extremos compatibles. Las ediciones locales y las geometrías de pin existentes tienen prioridad sobre una revisión en conflicto.
 

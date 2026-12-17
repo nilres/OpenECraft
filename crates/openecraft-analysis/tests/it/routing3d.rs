@@ -79,7 +79,7 @@ fn cables_between_cabinets_in_no_room_run_to_their_entries() {
         assert!((end[1] - pos[k][1] - e.height).abs() < 10.0, "{:?} of {}", leg.points, e.name);
     }
     assert!(an.issues.iter().any(|i| i.severity == Severity::Info && i.message().contains("=MS1-W2") && i.message().contains("cable entries")));
-    let warnings: Vec<String> = an.issues.iter().filter(|i| i.severity <= Severity::Warning).map(|i| i.message()).collect();
+    let warnings: Vec<String> = an.issues.iter().filter(|i| i.severity <= Severity::Warning && !i.accepted).map(|i| i.message()).collect();
     assert!(warnings.is_empty(), "{warnings:?}");
     // Every cable through a cable entry of its own.
     let cables: Vec<&RoutedItem> = an.routing.items.iter().filter(|i| i.kind == RouteKind::Cable).collect();

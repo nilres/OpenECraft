@@ -1,7 +1,8 @@
+use openecraft_core::error_kind::{coded, ErrorKind};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::access::Policy;
 use openecraft_parts::api::{self, PartQuery, API_PREFIX, PUBLIC_URL};
-use openecraft_parts::portal::{AttachmentKind, Catalog, PartsRight};
+use openecraft_parts::portal::{AttachmentKind, Catalog, PartsRight, Submission};
 use openecraft_parts::Part;
 use serde::de::DeserializeOwned;
 
@@ -173,6 +174,26 @@ impl Endpoint {
         self.authorized(ehttp::Request::delete(&self.url(&api::user_path(name))))
     }
 
+    /// GET /api/v1/submissions: suggested parts and removals, newest first (administrator)
+    pub fn submissions(&self) -> ehttp::Request {
+        self.authorized(ehttp::Request::get(self.url(&format!("{API_PREFIX}/submissions"))))
+    }
+
+    /// POST /api/v1/submissions: suggests a new part or the removal of one (signed in)
+    pub fn submit(&self, submission: &Submission) -> ehttp::Request {
+        self.json(ehttp::Method::POST, &format!("{API_PREFIX}/submissions"), submission)
+    }
+
+    /// POST /api/v1/submissions/{id}/approval: applies a suggestion (administrator)
+    pub fn approve_submission(&self, id: &str) -> ehttp::Request {
+        self.authorized(ehttp::Request::post(self.url(&format!("{}/approval", api::submission_path(id))), Vec::new()))
+    }
+
+    /// DELETE /api/v1/submissions/{id}: rejects a suggestion (administrator)
+    pub fn reject_submission(&self, id: &str) -> ehttp::Request {
+        self.authorized(ehttp::Request::delete(&self.url(&api::submission_path(id))))
+    }
+
     /// GET /api/v1/access: roles, grants and directories (administrator)
     pub fn access(&self) -> ehttp::Request {
         self.authorized(ehttp::Request::get(self.url(&format!("{API_PREFIX}/access"))))
@@ -232,11 +253,22 @@ impl Endpoint {
     }
 }
 
+/// Bodies from this size on are sent once the server has asked for them
+/// (`Expect: 100-continue`); smaller ones fit into the buffers of the connection.
+const ASK_FIRST: usize = 64 * 1024;
+
 /// Sets the content type. `Headers::insert` would add a second one next to the
 /// `text/plain` ehttp sets for requests with a body, and the server uses the first.
+/// A large body waits for the server ([`ASK_FIRST`]): a server that refuses the
+/// request (a wrong token, too large) answers before the body is sent, and its answer
+/// reaches the user instead of a failure to write the body ("Broken pipe").
 pub(crate) fn with_content_type(mut req: ehttp::Request, content_type: &str) -> ehttp::Request {
     req.headers.headers.retain(|(k, _)| !k.eq_ignore_ascii_case("content-type"));
     req.headers.insert("Content-Type", content_type);
+    // Browsers drop it (a forbidden request header) and handle the request themselves.
+    if req.body.len() >= ASK_FIRST {
+        req.headers.insert("Expect", "100-continue");
+    }
     req
 }
 
@@ -289,12 +321,26 @@ pub fn same_origin(a: &str, b: &str) -> bool {
     origin(a).is_some_and(|o| Some(o) == origin(b))
 }
 
-/// Successful response or a readable error (server message, HTTP status, connection error).
+/// Successful response or a readable error (server message, HTTP status, connection error), of
+/// its kind ([`answer_kind`]).
 pub fn check(result: ehttp::Result<ehttp::Response>) -> Result<ehttp::Response, String> {
     match result {
         Err(e) => Err(tr_fmt!("connection failed: {}", crate::reason(&e))),
         Ok(resp) if resp.ok => Ok(resp),
-        Ok(resp) => Err(api::error_text(resp.status, &resp.status_text, &resp.bytes)),
+        Ok(resp) => Err(coded(answer_kind(&resp), api::error_text(resp.status, &resp.status_text, &resp.bytes))),
+    }
+}
+
+/// The kind of a failed answer (`openecraft_core::error_kind`): the `code` the server names
+/// ([`api::ApiError`]), otherwise its status: 401 and 403 a refusal by the rights, 404 something
+/// the server does not have. 409 says nothing more: the servers answer it to a taken name and to a lock.
+pub fn answer_kind(resp: &ehttp::Response) -> ErrorKind {
+    let named = serde_json::from_slice::<api::ApiError>(&resp.bytes).ok().and_then(|e| e.code).map(|c| ErrorKind::from_code(&c));
+    match (named, resp.status) {
+        (Some(kind), _) if kind != ErrorKind::Failed => kind,
+        (_, 401 | 403) => ErrorKind::Refused,
+        (_, 404) => ErrorKind::NotFound,
+        _ => ErrorKind::Failed,
     }
 }
 

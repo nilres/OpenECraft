@@ -1,105 +1,11 @@
-//! The simulation in the editor: the running simulation follows the project and the
-//! clock, the page shows its state, reads the values under the pointer and operates
-//! the devices clicked, the Simulation pane lists the devices and the scenarios of
-//! the project, the timing diagram shows what happened and the PLC program pane holds
-//! the program of the PLC with its variables. The rules are in
-//! `openecraft_session::simulator` and `openecraft_core::simulation`.
-
 use super::*;
+use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::simulation::{Fault, Step};
 use openecraft_canvas::simulation::{fault_title, reading_ui, rgb};
 use openecraft_core::simulation::st::{Type, Value};
-use openecraft_core::simulation::{live, motion, reports, scenario, snapshot, trace};
-use openecraft_session::simulator::{Operated, Simulator, Target, SPEEDS};
-
-/// The time spans the timing diagram offers, s; 0: everything since the start.
-const SPANS: [f64; 4] = [0.0, 60.0, 10.0, 1.0];
-/// Points of the screen per millimetre of the timing diagram.
-const DIAGRAM_ZOOM: f32 = 4.0;
-
-/// Example shown in the empty program of the PLC.
-const PROGRAM_EXAMPLE: &str = "Lamp := Start AND NOT Stop;";
-/// Cycle time shown for a PLC that has none set, ms.
-const CYCLE_MS: u32 = 10;
-
-/// Example shown in the empty steps of a scenario.
-const STEPS_EXAMPLE: &str = "press -S1; wait 0.2; release -S1; expect -K1 on";
-
-#[derive(Default)]
-pub(super) struct SimulationUi {
-    pub sim: Simulator,
-    /// To be started when the analysis of the project just opened is there.
-    wanted: bool,
-    /// Where the beads that mark the currents are on their way; stands still while
-    /// the simulation is paused.
-    phase: f32,
-    /// Index into `SPANS`.
-    span: usize,
-    edit: Option<Edit>,
-    program: ProgramEdit,
-    motion: Option<MotionEdit>,
-}
-
-/// A motion in the form of the pane.
-struct MotionEdit {
-    /// Its name in the project; none: a new one, or one made for a cylinder.
-    original: Option<String>,
-    name: String,
-    forward: String,
-    back: String,
-    time: f64,
-    returns: bool,
-    switches: String,
-    error: String,
-}
-
-impl MotionEdit {
-    fn of(m: &openecraft_core::model::simulation::Motion, original: Option<String>) -> MotionEdit {
-        MotionEdit {
-            original,
-            name: m.name.clone(),
-            forward: m.forward.join(" "),
-            back: m.back.join(" "),
-            time: if m.time > 0.0 { m.time } else { motion::STROKE },
-            returns: m.returns,
-            switches: motion::switches_text(&m.switches),
-            error: String::new(),
-        }
-    }
-}
-
-/// Example shown in the empty position switches of a motion.
-const SWITCHES_EXAMPLE: &str = "-BG1 95-100, -BG2 0-5";
-
-/// The program of the PLC in the editor of its pane.
-#[derive(Default)]
-struct ProgramEdit {
-    text: String,
-    cycle_ms: u32,
-    /// What the project had when the text was taken from it.
-    of: Option<(String, u32)>,
-    /// What is wrong with the program of the project, as the analysis `checked` has it.
-    problem: String,
-    checked: u64,
-}
-
-/// The scenario in the form of the pane.
-struct Edit {
-    /// Its name in the project; none: a new one.
-    original: Option<String>,
-    name: String,
-    description: String,
-    steps: String,
-    error: String,
-}
-
-/// What was clicked in the list of scenarios.
-enum Chosen {
-    Play(String),
-    Edit(usize),
-    Delete(String),
-    New,
-}
+use openecraft_core::simulation::{live, reports, scenario, snapshot, trace};
+use openecraft_session::simulator::{Operated, Target, SPEEDS};
+pub(crate) use openecraft_panes::app::simulation_ui::*;
 
 impl App {
     /// Once per frame: the simulation follows the project and the clock.
@@ -123,6 +29,10 @@ impl App {
             self.simulation.phase = ctx.input(|i| i.time).fract() as f32;
             ctx.request_repaint_after(std::time::Duration::from_millis(33));
         }
+        // A short circuit comes before the trip it causes.
+        for message in self.simulation.sim.shorted() {
+            self.notify_warning(ctx, message);
+        }
         for (tag, _, current) in self.simulation.sim.tripped() {
             self.notify_warning(ctx, tr_fmt!("{} has tripped at {} A", tag, scenario::rounded(current)));
         }
@@ -131,6 +41,7 @@ impl App {
     /// Starts the simulation of the project at rest; of a project just opened as
     /// soon as its analysis is there, the circuit is built from it.
     pub(super) fn simulation_start(&mut self) {
+        self.simulation.started = true;
         self.simulation.wanted = self.session.opening().is_some();
         if self.simulation.wanted {
             return;
@@ -171,12 +82,13 @@ impl App {
     }
 
     /// Another project: the simulation of the one before ends, and in the workspace
-    /// of the simulation the new one is simulated from rest.
+    /// of the simulation the new one is simulated from rest, once the simulation was
+    /// started in this session.
     pub(super) fn simulation_follows_project(&mut self) {
         self.simulation.sim.stop();
         self.simulation.edit = None;
         self.simulation.motion = None;
-        self.simulation.wanted = self.workspace == Workspace::Simulation;
+        self.simulation.wanted = self.workspace == Workspace::Simulation && self.simulation.started;
     }
 
     /// What the page shows of the running simulation; while it runs the page cannot
@@ -191,7 +103,7 @@ impl App {
     pub(super) fn simulation_click(&mut self, ctx: &egui::Context, page: usize, at: openecraft_core::geom::P) {
         self.editor.selection.clear();
         let (hold, probe) = ctx.input(|i| (i.modifiers.shift, i.modifiers.alt));
-        let hit = self.editor.hit(&self.session.prj, page, at);
+        let hit = self.editor.hit_for_action(&self.session.prj, page, at);
         if probe {
             let message = match hit.and_then(|id| self.simulation.sim.probe(&self.session.analysis, id)) {
                 Some(true) => tr("The timing diagram follows this value now"),
@@ -262,86 +174,90 @@ impl App {
         let (mut apply, mut discard, mut set) = (false, false, None);
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             let edit = &mut self.simulation.program;
-            ui.weak(tr("Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR."));
-            ui.add(egui::TextEdit::multiline(&mut edit.text).code_editor().desired_rows(12).desired_width(f32::INFINITY).hint_text(PROGRAM_EXAMPLE));
-            ui.horizontal(|ui| {
-                ui.label(tr("Cycle time"));
-                ui.add(egui::DragValue::new(&mut edit.cycle_ms).range(1..=10_000).clamp_existing_to_range(false).suffix(" ms"));
-                let changed = (edit.text.as_str(), edit.cycle_ms) != (shown.0.as_str(), shown.1);
-                apply = ui.add_enabled(changed, egui::Button::new(tr("Apply"))).on_hover_text(tr("Writes the program into the project; a running simulation starts at rest with it")).clicked();
-                discard = ui.add_enabled(changed, egui::Button::new(tr("Discard"))).clicked();
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                ui.weak(tr("Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR."));
+                ui.add(egui::TextEdit::multiline(&mut edit.text).code_editor().desired_rows(12).desired_width(f32::INFINITY).hint_text(PROGRAM_EXAMPLE));
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(tr("Cycle time"));
+                    ui.add(egui::DragValue::new(&mut edit.cycle_ms).range(1..=10_000).clamp_existing_to_range(false).suffix(" ms"));
+                    let changed = (edit.text.as_str(), edit.cycle_ms) != (shown.0.as_str(), shown.1);
+                    apply = ui.add_enabled(changed, egui::Button::new(tr("Apply"))).on_hover_text(tr("Writes the program into the project; a running simulation starts at rest with it")).clicked();
+                    discard = ui.add_enabled(changed, egui::Button::new(tr("Discard"))).clicked();
+                });
+                let plc = self.simulation.sim.run().map(|r| r.plc());
+                match (plc, plc.and_then(|p| p.error())) {
+                    (_, Some(e)) => {
+                        ui.colored_label(crate::style::error(), tr_fmt!("The PLC stopped in line {}: {}", e.line, e.message));
+                    }
+                    (Some(p), None) if p.running() => {
+                        ui.colored_label(crate::style::ok(), tr_fmt!("The PLC runs: {} cycles of {} ms", p.scans(), scenario::rounded(p.cycle() * 1000.0)));
+                    }
+                    (Some(_), None) => {
+                        ui.weak(tr("No program: the outputs are what is set by hand."));
+                    }
+                    (None, None) if !edit.problem.is_empty() => {
+                        ui.colored_label(crate::style::error(), &edit.problem);
+                    }
+                    (None, None) => {
+                        ui.weak(tr("Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand."));
+                    }
+                }
             });
-            let plc = self.simulation.sim.run().map(|r| r.plc());
-            match (plc, plc.and_then(|p| p.error())) {
-                (_, Some(e)) => {
-                    ui.colored_label(crate::style::error(), tr_fmt!("The PLC stopped in line {}: {}", e.line, e.message));
-                }
-                (Some(p), None) if p.running() => {
-                    ui.colored_label(crate::style::ok(), tr_fmt!("The PLC runs: {} cycles of {} ms", p.scans(), scenario::rounded(p.cycle() * 1000.0)));
-                }
-                (Some(_), None) => {
-                    ui.weak(tr("No program: the outputs are what is set by hand."));
-                }
-                (None, None) if !edit.problem.is_empty() => {
-                    ui.colored_label(crate::style::error(), &edit.problem);
-                }
-                (None, None) => {
-                    ui.weak(tr("Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand."));
-                }
-            }
             let rows = self.simulation.sim.watch();
             if rows.is_empty() {
                 return;
             }
-            ui.separator();
-            egui::ScrollArea::horizontal().id_salt("simulation_watch_scroll").show(ui, |ui| {
-                egui::Grid::new("simulation_watch").striped(true).num_columns(5).spacing([10.0, 3.0]).show(ui, |ui| {
-                    for h in [tr("Variable"), tr("Address"), tr("Type"), tr("Value"), tr("Set by hand")] {
-                        ui.label(RichText::new(h).strong());
-                    }
-                    ui.end_row();
-                    for w in &rows {
-                        ui.label(&w.name).on_hover_text(match w.input {
-                            Some(true) => tr("Input of the PLC"),
-                            Some(false) => tr("Output of the PLC"),
-                            None => tr("Variable of the program"),
-                        });
-                        ui.label(&w.address);
-                        ui.weak(w.type_name);
-                        let value = if w.block.is_empty() { w.value.text() } else { w.block.clone() };
-                        if w.forced {
-                            ui.colored_label(rgb(live::ACTUATED), value).on_hover_text(tr("This value is set by hand"));
-                        } else if w.ty == Type::Bool && w.value.truth() {
-                            ui.colored_label(crate::style::ok(), value);
-                        } else {
-                            ui.label(value);
+            ui.add_space(6.0);
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                egui::ScrollArea::horizontal().id_salt("simulation_watch_scroll").auto_shrink([false, true]).show(ui, |ui| {
+                    egui::Grid::new("simulation_watch").striped(true).num_columns(5).spacing([10.0, 3.0]).show(ui, |ui| {
+                        for h in [tr("Variable"), tr("Address"), tr("Type"), tr("Value"), tr("Set by hand")] {
+                            ui.label(RichText::new(h).strong());
                         }
-                        ui.horizontal(|ui| {
-                            // What a function block holds is its own.
-                            if !w.block.is_empty() {
-                                return;
+                        ui.end_row();
+                        for w in &rows {
+                            ui.label(&w.name).on_hover_text(match w.input {
+                                Some(true) => tr("Input of the PLC"),
+                                Some(false) => tr("Output of the PLC"),
+                                None => tr("Variable of the program"),
+                            });
+                            ui.label(&w.address);
+                            ui.weak(w.type_name);
+                            let value = if w.block.is_empty() { w.value.text() } else { w.block.clone() };
+                            if w.forced {
+                                ui.colored_label(rgb(live::ACTUATED), value).on_hover_text(tr("This value is set by hand"));
+                            } else if w.ty == Type::Bool && w.value.truth() {
+                                ui.colored_label(crate::style::ok(), value);
+                            } else {
+                                ui.label(value);
                             }
-                            if w.ty == Type::Bool {
-                                for value in [Value::Bool(true), Value::Bool(false)] {
-                                    if ui.selectable_label(w.forced && w.value == value, value.text()).clicked() {
-                                        set = Some((w.variable, Some(value)));
+                            ui.horizontal(|ui| {
+                                // What a function block holds is its own.
+                                if !w.block.is_empty() {
+                                    return;
+                                }
+                                if w.ty == Type::Bool {
+                                    for value in [Value::Bool(true), Value::Bool(false)] {
+                                        if ui.selectable_label(w.forced && w.value == value, value.text()).clicked() {
+                                            set = Some((w.variable, Some(value)));
+                                        }
+                                    }
+                                } else {
+                                    let mut number = w.value.number();
+                                    if ui.add(egui::DragValue::new(&mut number).speed(if w.ty == Type::Int { 1.0 } else { 0.1 })).changed() {
+                                        set = Some((w.variable, Some(Value::Real(number))));
                                     }
                                 }
-                            } else {
-                                let mut number = w.value.number();
-                                if ui.add(egui::DragValue::new(&mut number).speed(if w.ty == Type::Int { 1.0 } else { 0.1 })).changed() {
-                                    set = Some((w.variable, Some(Value::Real(number))));
+                                if w.forced && ui.small_button(tr("Let go")).on_hover_text(tr("The input reads its connection again, the output follows the program")).clicked() {
+                                    set = Some((w.variable, None));
                                 }
-                            }
-                            if w.forced && ui.small_button(tr("Let go")).on_hover_text(tr("The input reads its connection again, the output follows the program")).clicked() {
-                                set = Some((w.variable, None));
-                            }
-                        });
-                        ui.end_row();
-                    }
+                            });
+                            ui.end_row();
+                        }
+                    });
                 });
+                ui.weak(tr("An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once."));
             });
-            ui.weak(tr("An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once."));
         });
         if discard {
             self.simulation.program.of = None;
@@ -377,15 +293,17 @@ impl App {
             ui.weak(tr("Run the simulation to record its timing diagram."));
             return;
         };
-        ui.horizontal(|ui| {
-            ui.label(tr("Time span"));
-            let name = |span: f64| if span == 0.0 { tr("Everything").to_string() } else { tr_fmt!("Last {} s", span) };
-            egui::ComboBox::from_id_salt("simulation_span").selected_text(name(SPANS[self.simulation.span])).show_ui(ui, |ui| {
-                for (i, span) in SPANS.into_iter().enumerate() {
-                    ui.selectable_value(&mut self.simulation.span, i, name(span));
-                }
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(tr("Time span"));
+                let name = |span: f64| if span == 0.0 { tr("Everything").to_string() } else { tr_fmt!("Last {} s", span) };
+                egui::ComboBox::from_id_salt("simulation_span").selected_text(name(SPANS[self.simulation.span])).show_ui(ui, |ui| {
+                    for (i, span) in SPANS.into_iter().enumerate() {
+                        ui.selectable_value(&mut self.simulation.span, i, name(span));
+                    }
+                });
+                ui.label(tr_fmt!("Time: {} s", format!("{now:.2}")));
             });
-            ui.label(tr_fmt!("Time: {} s", format!("{now:.2}")));
         });
         let rec = self.simulation.sim.diagram();
         if rec.traces.is_empty() {
@@ -428,20 +346,23 @@ impl App {
         };
         let mut file = None;
         if ui.button(tr("This page in the simulated state (SVG)")).clicked() {
-            file = Some(("simulation.svg", ("SVG", "svg"), snapshot::page_svg(run, prj, an, page)));
+            file = Some(("simulation.svg", ("SVG", "svg"), drawings_read(|| snapshot::page_svg(run, prj, an, page))));
         }
         if ui.button(tr("All pages in the simulated state (PDF)")).clicked() {
             let all: Vec<usize> = (0..prj.pages.len()).collect();
-            file = Some(("simulation.pdf", ("PDF", "pdf"), openecraft_formats::simulation::pages_pdf(run, prj, an, &all)));
+            file = Some(("simulation.pdf", ("PDF", "pdf"), drawings_read(|| openecraft_formats::simulation::pages_pdf(run, prj, an, &all))));
         }
         if ui.button(tr("Timing diagram (SVG)")).clicked() {
-            file = Some(("timing_diagram.svg", ("SVG", "svg"), snapshot::timing_svg(&self.simulation.sim.diagram(), run.time())));
+            file = Some(("timing_diagram.svg", ("SVG", "svg"), Ok(snapshot::timing_svg(&self.simulation.sim.diagram(), run.time()))));
         }
         if ui.button(tr("Recorded values (CSV)")).clicked() {
-            file = Some(("simulation.csv", ("CSV", "csv"), self.simulation.sim.diagram().csv(run.time())));
+            file = Some(("simulation.csv", ("CSV", "csv"), Ok(self.simulation.sim.diagram().csv(run.time()))));
         }
         if let Some((name, filter, content)) = file {
-            self.export(&ctx, name.into(), filter, content);
+            match content {
+                Ok(content) => self.export(&ctx, name.into(), filter, content),
+                Err(e) => self.notify_error(&ctx, tr_fmt!("Export failed: {}", e)),
+            }
             ui.close();
         }
     }
@@ -467,34 +388,38 @@ impl App {
 
     pub(super) fn simulation_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        ui.horizontal_wrapped(|ui| {
-            for c in [Cmd::SimulationRun, Cmd::SimulationPause, Cmd::SimulationStep, Cmd::SimulationReset] {
-                self.cmd_button(ui, c);
-            }
-            if let Some(run) = self.simulation.sim.run() {
-                ui.label(tr_fmt!("Time: {} s", format!("{:.2}", run.time())));
-            }
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                for c in [Cmd::SimulationRun, Cmd::SimulationPause, Cmd::SimulationStep, Cmd::SimulationReset] {
+                    self.cmd_button(ui, c);
+                }
+                if let Some(run) = self.simulation.sim.run() {
+                    ui.label(tr_fmt!("Time: {} s", format!("{:.2}", run.time())));
+                }
+            });
         });
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            if self.simulation.sim.running() {
-                legend(ui);
-                ui.separator();
-                self.simulation_devices(ui, &ctx);
-            } else {
-                ui.weak(tr("Run the simulation to operate the push buttons and switches on the page and to see which wires are live."));
-            }
-            ui.separator();
-            let mut bounce = self.session.prj.simulation.bounce;
-            if ui.checkbox(&mut bounce, tr("Contacts bounce when they close")).changed() {
-                let args = Map::from_iter([("contact_bounce".to_string(), bounce.into())]);
-                if let Err(e) = self.simulation_command("set_simulation_options", &args) {
-                    self.notify_error(&ctx, e);
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                if self.simulation.sim.running() {
+                    legend(ui);
+                    openecraft_ui::ui_kit::hairline(ui);
+                    self.simulation_devices(ui, &ctx);
+                } else {
+                    ui.weak(tr("Run the simulation to operate the push buttons and switches on the page and to see which wires are live."));
                 }
-            }
-            ui.separator();
-            self.simulation_motions(ui, &ctx);
-            ui.separator();
-            self.simulation_scenarios(ui, &ctx);
+                openecraft_ui::ui_kit::hairline(ui);
+                let mut bounce = self.session.prj.simulation.bounce;
+                if ui.checkbox(&mut bounce, tr("Contacts bounce when they close")).changed() {
+                    let args = Map::from_iter([("contact_bounce".to_string(), bounce.into())]);
+                    if let Err(e) = self.simulation_command("set_simulation_options", &args) {
+                        self.notify_error(&ctx, e);
+                    }
+                }
+            });
+            ui.add_space(6.0);
+            openecraft_ui::ui_kit::card(ui, |ui| self.simulation_motions(ui, &ctx));
+            ui.add_space(6.0);
+            openecraft_ui::ui_kit::card(ui, |ui| self.simulation_scenarios(ui, &ctx));
         });
     }
 
@@ -800,28 +725,6 @@ impl App {
             }
         }
     }
-}
-
-/// What the colours on the page mean.
-fn legend(ui: &mut egui::Ui) {
-    ui.horizontal_wrapped(|ui| {
-        for (color, text) in [
-            (live::LIVE, tr("Live")),
-            (live::RETURN, tr("Return path")),
-            (live::DEAD, tr("Dead")),
-            (live::WORKING, tr("Working")),
-            (live::ACTUATED, tr("Actuated")),
-            (live::FAULT, tr("Fault")),
-        ] {
-            // One piece, so that a line never ends between the colour and its name.
-            let ink = ui.visuals().text_color();
-            let galley = ui.painter().layout_no_wrap(text.to_string(), egui::TextStyle::Body.resolve(ui.style()), ink);
-            let (rect, _) = ui.allocate_exact_size(egui::vec2(14.0 + galley.size().x, galley.size().y.max(10.0)), egui::Sense::hover());
-            let mark = egui::Rect::from_center_size(egui::pos2(rect.left() + 5.0, rect.center().y), egui::vec2(10.0, 10.0));
-            ui.painter().rect_filled(mark, 2.0, rgb(color));
-            ui.painter().galley(egui::pos2(rect.left() + 14.0, rect.top()), galley, ink);
-        }
-    });
 }
 
 #[cfg(test)]

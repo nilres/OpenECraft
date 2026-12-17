@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use openecraft_parts::changelog::{self};
 
 #[test]
 fn the_history_starts_with_this_version() {

@@ -6,6 +6,7 @@
 const ADMIN_TABS = [
   ["overview", "Overview", () => true, adminOverview],
   ["users", "Users", () => may("administer", "*"), adminUsers],
+  ["submissions", "Submissions", () => may("administer", "*"), adminSubmissions],
   ["access", "Access rights", () => may("administer", "*"), adminAccess],
   ["groups", "Groups", () => may("administer", "*"), adminGroups],
   ["directories", "Directories", () => may("administer", "*"), adminDirectories],
@@ -204,6 +205,48 @@ function userForm(u) {
   }
 }
 
+// Submissions: new parts and removals proposed by users, pending approval.
+
+/// All a suggested part says (the server keeps no other field), so that nothing is approved unseen.
+function suggestedPart(p) {
+  const value = (f, kind) => !p[f] ? "" : kind === "top_group" || kind === "lifecycle" ? esc(key(kind, p[f])) : esc(p[f]);
+  return rows(PART_FIELDS.flatMap(([, fields]) => fields.map(([f, label, kind]) => [label, value(f, kind)]))
+    .concat([["Functions", esc((p.functions || []).map(f => key("fn", f.kind) + (f.pins ? " " + f.pins : "")).join("\n"))]])) + rows(linkRows(p.links));
+}
+
+async function adminSubmissions() {
+  let list;
+  try { list = await api("/submissions"); }
+  catch (e) { adminBody('<p class="error">' + esc(e.message) + "</p>"); return; }
+  let html = '<div class="toolbar"><strong>' + esc(t("Submissions")) + "</strong></div>" +
+    '<div class="table-wrap"><table class="plain"><thead><tr><th>' + esc(t("Kind")) + "</th><th>" + esc(t("Part number")) + "</th><th>" + esc(t("Description")) + "</th>" +
+    '<th class="hide-narrow">' + esc(t("User name")) + "</th><th>" + esc(t("Submitted")) + '</th><th></th></tr></thead><tbody>';
+  list.forEach((s, i) => {
+    const isPart = s.kind === "NewPart";
+    const number = isPart ? s.part.number : s.number;
+    html += "<tr><td>" + esc(key("submission", s.kind)) + '</td><td>' + (isPart ? esc(number) : partLink(number)) + "</td><td>" + (isPart ? "<details><summary>" + esc(s.part.description) + "</summary>" + suggestedPart(s.part) + "</details>" : esc(s.reason)) +
+      '</td><td class="hide-narrow">' + esc(s.user) + "</td><td>" + esc(dateTime(s.time)) +
+      '</td><td class="actions"><button class="small primary" data-approve="' + i + '">' + esc(t("Approve")) + '</button><button class="small danger" data-reject="' + i + '">' + esc(t("Reject")) + "</button></td></tr>";
+  });
+  if (!list.length) html += '<tr><td colspan="6" class="muted">' + esc(t("No submissions")) + "</td></tr>";
+  adminBody(html + "</tbody></table></div><p id=\"submissions-msg\"></p>");
+  document.querySelectorAll("[data-approve]").forEach(b => b.onclick = async () => {
+    const s = list[+b.dataset.approve];
+    try {
+      await api("/submissions/" + encodeURIComponent(s.id) + "/approval", { method: "POST" });
+      await showAdmin();
+      message("submissions-msg", s.kind === "NewPart" ? tp("Part {} added", s.part.number) : tp("Part {} removed", s.number), true);
+    } catch (e) { message("submissions-msg", e.message); }
+  });
+  document.querySelectorAll("[data-reject]").forEach(b => b.onclick = async () => {
+    const s = list[+b.dataset.reject];
+    const number = s.kind === "NewPart" ? s.part.number : s.number;
+    if (!confirm(tp("Reject the suggestion for {}?", number))) return;
+    try { await api("/submissions/" + encodeURIComponent(s.id), { method: "DELETE" }); await showAdmin(); }
+    catch (e) { message("submissions-msg", e.message); }
+  });
+}
+
 // Access rights: anonymous access, defined roles, grants and directories.
 
 /// The scopes of the access settings (access.js): manufacturers and catalogs.
@@ -381,6 +424,7 @@ function catalogForm(c) {
   html += field("Manufacturer", '<input id="cf-maker" list="makers" value="' + v("manufacturer") + '">');
   html += field("Version", '<input id="cf-version" value="' + v("version") + '">');
   html += field("Description", '<textarea id="cf-desc" rows="3">' + v("description") + "</textarea>");
+  html += field("Links", linksEditor("cf-links", c ? c.links : []), t("The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts"));
   html += labelFor("Logo", '<input id="cf-logo">') + '<div><div class="with-logo"><span id="cf-logo-preview">' + (c ? logoImg(c, "logo-medium") : "") + '</span><input id="cf-logo" type="file" accept="' + LOGO_TYPES + '"></div>' +
     (c && c.logo ? '<label class="check"><input type="checkbox" id="cf-logo-remove"> ' + esc(t("Remove the logo")) + "</label>" : "") +
     '<div class="hint">' + esc(t("The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB")) + "</div></div>";
@@ -389,6 +433,7 @@ function catalogForm(c) {
   box.innerHTML = html;
   const el = id => document.getElementById(id);
   el("cf-cancel").onclick = () => { box.innerHTML = ""; };
+  bindLinks("cf-links");
   (c ? el("cf-name") : el("cf-id")).focus();
   // Shows the chosen file before it is saved.
   el("cf-logo").onchange = () => {
@@ -406,7 +451,8 @@ function catalogForm(c) {
     e.preventDefault();
     const id = c ? c.id : el("cf-id").value.trim();
     if (!id || /\s/.test(id)) { message("cf-msg", t("A catalog id must not be empty or contain blanks")); return; }
-    const catalog = { id, name: el("cf-name").value.trim(), manufacturer: el("cf-maker").value.trim(), version: el("cf-version").value.trim(), description: el("cf-desc").value.trim() };
+    const catalog = { id, name: el("cf-name").value.trim(), manufacturer: el("cf-maker").value.trim(), version: el("cf-version").value.trim(), description: el("cf-desc").value.trim(), links: readLinks("cf-links") };
+    if (!catalog.links) { message("cf-msg", t("Every link needs a web address (http, https)")); return; }
     const logo = el("cf-logo").files[0];
     if (logo && (logo.size > 512 * 1024 || !/\.(png|jpe?g|gif|webp|svg)$/i.test(logo.name))) { message("cf-msg", t("The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB")); return; }
     if (!c && catalogNames[id.toLowerCase()] && !confirm(tp("Catalog {} exists already. Change it?", id))) return;

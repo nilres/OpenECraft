@@ -1,0 +1,143 @@
+//! The reference of an object to a device or a cable by hidden id (roadmap 2.2b PR 3, plan 2.2
+//! decision 6): [`DeviceRef`] and [`CableRef`] are kept in memory beside the tag text, which is
+//! derived from the row of the id (`Project::names`, `Project::cables`) and set only through the
+//! setters of the holder ([`crate::model::SymbolInst::set_tag`], [`crate::model::panel::PanelItem::set_tag`] and
+//! `set_owner_device`, [`crate::model::panel::Enclosure::set_device_tag`] and `set_owner_device`, the `set_cable`
+//! of the cable holders).
+//!
+//! A reference is *bound* when it holds the id of the device or cable whose tag the holder shows,
+//! *unbound* (0) when the text was set and the id not looked up yet. [`crate::Project::bind_devices`]
+//! binds every holder by its tag text, so that entering a tag that exists joins that
+//! device and a new tag gets a row. A reference takes no part in `==` or in a written form:
+//! two holders are equal when their texts are, and the id comes from the project again
+//! when a file is read. That text and id agree is the check of [`crate::Project::refs_agree`]
+//! (`verify`).
+
+/// The id of the device a holder names, 0 when it is not bound.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct DeviceRef(pub u64);
+
+impl DeviceRef {
+    /// The id, `None` when not bound.
+    pub fn id(self) -> Option<u64> {
+        (self.0 != 0).then_some(self.0)
+    }
+}
+
+impl PartialEq for DeviceRef {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+impl Eq for DeviceRef {}
+
+/// The id of the cable (`Cable::id` in `Project::cables`) a cable symbol, a wire, a connection
+/// definition or a cable definition names, 0 when it is not bound. It works as [`DeviceRef`]:
+/// derived from the text, no part of `==` or of a written form, set to 0 by the setters of the
+/// holder (`SymbolInst::set_tag`, `Wire::set_cable`, `ConnDef::set_cable`, `CableDef::set_cable`)
+/// and looked up again by
+/// [`crate::Project::bind_devices`]. It never names a device, so a device and a cable that
+/// share one tag stay apart.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct CableRef(pub u64);
+
+impl CableRef {
+    /// The id, `None` when not bound.
+    pub fn id(self) -> Option<u64> {
+        (self.0 != 0).then_some(self.0)
+    }
+}
+
+impl PartialEq for CableRef {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
+}
+
+impl Eq for CableRef {}
+
+/// An element of a list that names a device: its text (a device tag, or a connection point
+/// `tag:pin` whose tag part is the device) and the [`DeviceRef`] of that device, in memory only.
+/// It is written as the text alone, so lists of them keep their file and exchange form; a new
+/// one is unbound, so elements pushed, removed or moved in a list never take the id of another.
+/// The text is set with [`DeviceText::set`] (the walks of `identity.rs` and `tag_fields.rs`
+/// borrow both through [`DeviceText::parts_mut`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(transparent)]
+pub struct DeviceText {
+    text: String,
+    #[serde(skip)]
+    device: DeviceRef,
+}
+
+impl DeviceText {
+    pub fn as_str(&self) -> &str {
+        &self.text
+    }
+
+    /// The id of the device, `None` when not bound.
+    pub fn id(&self) -> Option<u64> {
+        self.device.id()
+    }
+
+    /// Sets the text; the element is unbound until [`crate::Project::bind_devices`] looks it up.
+    pub fn set(&mut self, text: impl Into<String>) {
+        self.text = text.into();
+        self.device = Default::default();
+    }
+
+    /// The text and the reference, for the walks that bind, refresh and rename them.
+    pub(crate) fn parts_mut(&mut self) -> (&mut String, &mut DeviceRef) {
+        (&mut self.text, &mut self.device)
+    }
+}
+
+impl From<String> for DeviceText {
+    fn from(text: String) -> Self {
+        DeviceText { text, device: Default::default() }
+    }
+}
+
+impl From<&str> for DeviceText {
+    fn from(text: &str) -> Self {
+        text.to_string().into()
+    }
+}
+
+impl std::ops::Deref for DeviceText {
+    type Target = str;
+    fn deref(&self) -> &str {
+        &self.text
+    }
+}
+
+impl std::fmt::Display for DeviceText {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.text)
+    }
+}
+
+impl PartialEq<String> for DeviceText {
+    fn eq(&self, other: &String) -> bool {
+        self.text == *other
+    }
+}
+
+impl PartialEq<str> for DeviceText {
+    fn eq(&self, other: &str) -> bool {
+        self.text == other
+    }
+}
+
+impl PartialEq<&str> for DeviceText {
+    fn eq(&self, other: &&str) -> bool {
+        self.text == *other
+    }
+}
+
+/// The device tag of a connection point `tag:pin` (the whole text without a pin): a device tag
+/// holds no `:` ([`crate::ops::check_tag`]).
+pub fn point_tag(point: &str) -> &str {
+    point.split_once(':').map_or(point, |(tag, _)| tag)
+}

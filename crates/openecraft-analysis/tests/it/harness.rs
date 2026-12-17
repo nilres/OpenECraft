@@ -33,7 +33,7 @@ fn renamed_devices_keep_and_stale_assignments_are_reported() {
     assert_eq!(wires(&prj, &an, "-WH1").len(), before);
     assert!(stale(&prj, &an).is_empty());
     // An assignment of a connection that does not exist.
-    prj.harnesses[0].connections.push(key("-X9:1", "-K9:A1"));
+    prj.harnesses[0].connections.push(key("-X9:1", "-K9:A1").map(Into::into));
     let an = openecraft_analysis::checked_analysis(&prj);
     assert_eq!(stale(&prj, &an), vec![("-WH1".to_string(), key("-K9:A1", "-X9:1"))]);
     assert!(an.issues.iter().any(|i| i.message().contains("-K9:A1 – -X9:1 does not exist")));

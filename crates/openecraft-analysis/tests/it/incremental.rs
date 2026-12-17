@@ -139,7 +139,7 @@ fn run(name: &str, build: impl Fn() -> Project, seed: u64, steps: usize, change_
         assert_same(&prj, &mut kept, &mut fresh, &what);
         for c in &all {
             let own = (c.run)(&prj, &fresh).unwrap_or_default();
-            let incremental = db.checks_mut().issues(c, &prj).unwrap_or_else(|| (c.run)(&prj, &kept).unwrap_or_default());
+            let incremental = db.checks_mut().issues(c, &prj, &kept).unwrap_or_else(|| (c.run)(&prj, &kept).unwrap_or_default());
             assert!(own == incremental, "check {} after {what}", c.name);
         }
         let before = prj.clone();

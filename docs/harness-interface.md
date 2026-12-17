@@ -115,7 +115,7 @@ formats also give each row a unique name, its harness and number in the list
 The KBL file follows the KBL 2.4 SR-1 schema of prostep ivip (namespace
 `http://www.prostep.org/Car_electric_container/KBL2.3/KBLSchema`, `version_id`
 `2.4`): element order, required ids, enumerations and references are checked
-against the schema in `crates/openecraft-core/src/kbl/tests.rs`. A container holds
+against the schema in `crates/openecraft-harness-formats/src/kbl/tests.rs`. A container holds
 one harness. What the project fills:
 
 | KBL | From |

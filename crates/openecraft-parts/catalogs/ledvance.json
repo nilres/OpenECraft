@@ -3,9 +3,16 @@
     "id": "ledvance",
     "name": "LEDVANCE",
     "manufacturer": "LEDVANCE",
-    "version": "2026.1",
+    "version": "2026.2",
     "description": "LED luminaires for buildings: round surface-mounted ceiling lights SURFACE CIRCULAR, recessed downlights DOWNLIGHT SLIM, the recessed panel PANEL 600, the batten DAMP PROOF, a bulkhead light and an emergency bulkhead light with sensor. Curated from the manufacturer's public data sheets; check against the manufacturer data before ordering. Mounting heights are usual installation heights, not product data."
   },
+  "part_links": [
+    {
+      "kind": "Downloads",
+      "url": "https://www.ledvance.com/docs/{order_number}",
+      "title": "Documents of the product"
+    }
+  ],
   "parts": [
     {
       "number": "LDV.4058075110144",

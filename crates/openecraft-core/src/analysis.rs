@@ -10,7 +10,7 @@ pub use crate::parallel::{join, par_map, par_map_n, threads};
 use crate::model::{Project, ReportId};
 use crate::netlist::{Connection, NetQueries, Netlist};
 use crate::panel::{self, OpenWire, RoutedWire};
-use crate::report_queries::ReportDb;
+use crate::report_queries::{Reader, ReportDb};
 use crate::table::Table;
 pub use queries::PanelQueries;
 use openecraft_i18n::tr;
@@ -37,13 +37,16 @@ pub struct Analysis {
     pub open_wires: Vec<OpenWire>,
     /// Changes since the last revision (revision marks).
     pub changes: Vec<crate::revision::PageChanges>,
-    /// Point-to-point connections.
-    pub connections: Vec<Connection>,
+    /// Point-to-point connections: the same `Arc` from analysis to analysis of one [`QueryDb`] while they stay
+    /// equal.
+    pub connections: Arc<Vec<Connection>>,
     /// The wires at each connection point, for the termination of their ends (twin
     /// ferrules).
     pub ends: crate::production::Ends,
     /// Fill levels of the cable ducts the wiring runs through.
     pub duct_fill: Vec<panel::DuctFill>,
+    /// The weight of each enclosure, by index ([`panel::enclosure_weight`]).
+    pub weights: Vec<panel::Weight>,
     /// 3D routing of wires, cables and tubes.
     pub routing: crate::routing3d::Routing,
     /// `routing` is what is left of the routing of an earlier state until the routing
@@ -103,7 +106,8 @@ pub struct Progress {
 /// netlists and connections (a page is scanned again only when it or the symbol
 /// library changed) and the 3D routing while nothing it depends on changed are
 /// reused (see [`QueryDb::analyse`]). A clone is a snapshot of the query databases (it
-/// keeps their results and goes on on its own), except the report tables, which start again.
+/// keeps their results and goes on on its own), except the report tables, which the clone shares
+/// (a table computed by an analysis of either is kept for both).
 #[derive(Clone, Default)]
 pub struct QueryDb {
     queries: NetQueries,
@@ -187,6 +191,11 @@ impl Analysis {
         QueryDb::default().analyse(prj)
     }
 
+    /// The connection of a key ([`crate::netlist::connection_key`]), if the drawing has it: the first of several, as
+    /// the parallel cores of a cable, or two cables with the same source and target, join the same connection points.
+    pub fn connection(&self, key: &crate::netlist::ConnectionKey) -> Option<&Connection> {
+        self.connections.iter().find(|c| c.key == *key)
+    }
 }
 
 impl QueryDb {
@@ -235,8 +244,8 @@ impl Analysis {
         step(Step::Wiring);
         panels.sync_changed(prj, &conns, changes.as_ref());
         let (mut wiring, open_wires) = panels.wiring(prj, &conns);
-        // The queries are not shared between threads: these two run before the routing.
-        let (field, changes) = (panels.field(prj, &conns), panels.changes(prj));
+        // The queries are not shared between threads: these run before the routing.
+        let (field, changes, weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
         step(Step::Routing);
         let (routing, routes_pending) = match before {
             None => (crate::routing3d::analyse_cached(prj, &mut wiring, &conns, &open, kept, &|done, total| progress(Progress { step: Step::Routing, done, total })), false),
@@ -261,6 +270,7 @@ impl Analysis {
             ends: panels.ends(prj, &conns),
             connections: conns,
             duct_fill: fill,
+            weights,
             routing,
             routes_pending,
             field,
@@ -289,12 +299,44 @@ impl Analysis {
     pub fn report(&self, prj: &Project, id: impl Into<ReportId>) -> Option<Arc<Table>> {
         let id = id.into();
         let r = self.reports.iter().find(|r| r.name == id.as_str())?;
-        Some(self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default())))
+        crate::frame::with_column_offsets(prj, || Some(self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default()))))
+    }
+
+    /// Makes the table of report `id`, which declares its reads, for a window that is to find it: outside the
+    /// queries, which stay free for other tables while a plugin takes its time. A report with a [`Report::key`] then
+    /// gives this table for as long as the analysis is shown, also after the language or a setting changed: it is
+    /// not computed on the thread of the window, the next analysis has the new one.
+    pub fn make_report(&mut self, prj: &Project, id: impl Into<ReportId>) {
+        let id = id.into();
+        let Some(at) = self.reports.iter().position(|r| r.name == id.as_str() && r.reads.is_some()) else { return };
+        let (table, every) = crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, &self.reports[at]));
+        let r = &mut self.reports[at];
+        if r.key.is_none() || self.id == 0 {
+            return;
+        }
+        let stamp = r.stamp.clone();
+        let now = move || (openecraft_i18n::lang(), stamp.as_ref().map(|s| s()));
+        let (then, areas, given) = (now(), r.areas.clone(), table.clone());
+        r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(Table::clone(&given)));
+        r.reads = Some(Arc::new(move |rd: &Reader| {
+            // What the table was made from, so that the queries compute it again for a later analysis.
+            rd.project(&areas);
+            if every || now() != then {
+                rd.each_analysis();
+            }
+            Ok(Table::clone(&table))
+        }));
     }
 
     /// How many report tables the queries computed so far, for tests.
     pub fn reports_computed(&self) -> usize {
         self.report_db.recomputed()
+    }
+
+    /// The reports that read an area of the project or the analysis they did not declare, each once, for
+    /// tests: every entry is a bug of the report, the list must be empty.
+    pub fn reports_undeclared(&self) -> Vec<(String, crate::report_queries::Area)> {
+        self.report_db.undeclared()
     }
 
     /// Forgets the findings of the layout checks. The report tables follow the language
@@ -322,5 +364,23 @@ impl Analysis {
 }
 
 mod queries;
+impl crate::harness::Wired for Analysis {
+    fn connections(&self) -> &[Connection] {
+        &self.connections
+    }
+
+    fn open(&self) -> &Netlist {
+        &self.open
+    }
+
+    fn wiring(&self) -> &[RoutedWire] {
+        &self.wiring
+    }
+
+    fn routing(&self) -> &crate::routing3d::Routing {
+        &self.routing
+    }
+}
+
 #[cfg(test)]
 mod tests;

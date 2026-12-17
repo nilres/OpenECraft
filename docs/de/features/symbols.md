@@ -1,6 +1,6 @@
 # Symbole und Bibliotheken
 
-Die mitgelieferten Symbolbibliotheken (IEC, NFPA / JIC, GB, GOST, JIS, Fluidtechnik, R&I, einpolig) und der Symboleditor für eigene Symbole.
+Die mitgelieferten Symbolbibliotheken (IEC, NFPA / JIC, GB, GOST, JIS, CH, Fluidtechnik, R&I, einpolig) und der Symboleditor für eigene Symbole.
 
 ## Symbolbibliothek IEC 60617
 
@@ -51,11 +51,17 @@ die GUS (GOST) und Japan (JIS) tragen die Kennbuchstaben nach GB/T 7159 (`KM`, `
 (`MC`, `MCCB`, `PBS`, `PL`, `THR` …), sodass platzierte Betriebsmittel als `-KM1`,
 `-MCCB1` nummeriert werden; gezeichnet sind sie wie die IEC-Symbole, die GB/T 4728 und
 JIS C 0617 übernehmen
-(die ESKD-Proportionen der GOST-Zeichnungen werden nicht nachgebildet). Eigene Symbole werden im Symboleditor gezeichnet
+(die ESKD-Proportionen der GOST-Zeichnungen werden nicht nachgebildet). Der Schweizer Satz
+(CH) zeichnet die Klemme, die PE- und N-Klemme und die Klemme mit vier Anschlusspunkten
+quadratisch statt rund; sie behalten den Kennbuchstaben `X` und verhalten sich in
+Klemmenleisten, Nummerierung und Berichten wie die IEC-Klemmen. Eigene Symbole werden im Symboleditor gezeichnet
 (Linien, Rechtecke, Kreise, Texte, Kennzeichen- / Beschriftungsfelder, Anschlusspunkte im
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+**Symbol bearbeiten** im Kontextmenü eines platzierten Symbols oder, für das ausgewählte,
+unter *Stammdaten › Symbole* öffnet den Symboleditor mit seiner Definition: eine Änderung dort gilt für jede Platzierung des Symbols im
+Projekt.
 **Aus Bild…** macht aus einem Bild (PNG, JPEG) oder einer SVG-Zeichnung ein Symbol, das
 nach der Datei benannt ist: ein Bild wird zu einem Bild von 40 mm Breite in seinem
 Seitenverhältnis, eine SVG-Zeichnung zu ihren Linien, Formen und Texten; die linke obere
@@ -88,3 +94,23 @@ lässt sich größer oder kleiner zeichnen: **Maßstab** in seinen Eigenschaften
 skaliert seine Grafik und seine Anschlusspunkte, während seine Texte ihre Größe behalten,
 sodass importierte Symbole zur Zeichnung passen; die Leitungen an seinen Anschlusspunkten
 folgen.
+Ein platziertes Symbol lässt sich durch ein anderes Symbol der Bibliothek **ersetzen**
+(`update_symbol` mit `symbol`; im Editor über den Bereich *Plugin-Befehle*): sein
+Betriebsmittelkennzeichen, seine Bezeichnung (SPS-Adresse, Klemmennummer), sein
+Funktionstext, seine Anschlussbezeichnungen, die platzierten Eigenschaften und die
+Artikel bleiben, und die Leitungen an seinen Anschlusspunkten folgen denen des neuen
+Symbols in ihrer Reihenfolge. Ein Symbol der Bibliothek übernimmt den Maßstab des
+alten, sofern sein Schlüssel keinen anderen angibt (`user:x@0.5`). Anschlusspunkte, die
+das neue Symbol nicht hat, lassen ihre Leitungen offen; eine Funktionsdefinition, die
+nicht zum neuen Symbol passt, wird entfernt. Potenziale, Unterbrechungsstellen,
+Verbindungsknoten und Grafiken werden nur mit Symbolen ihrer eigenen Art getauscht, da
+ihre Bezeichnung das Netz benennt; Geräteboxen und Symbole, deren eigenes
+Bibliothekssymbol fehlt, werden nicht getauscht.
+Der Wert einer Zeile eines Attributblocks kann berechnet werden: Eine **Blockeigenschaft**
+des Projekts hat ein Format. **Format…** (in der Zeile des Attributblocks, in der
+**Eigenschaftsdatenbank** oder im Menüband) bearbeitet es als Text oder, auf der
+Registerkarte **Elemente**, als Liste seiner Teile und Variablen: Jede Zeile hat ihr Feld,
+eine Eigenschaftsauswahl für eine Eigenschaft und Knöpfe zum Verschieben und Löschen;
+**Eigenschaft hinzufügen** fügt eine Eigenschaft als neuen Teil an, und **Hinzufügen** bietet
+Texte, Funktionen, Bedingungen, einen **Trenntext** (in einem Join) und Variablen. Fehler und
+die geschätzten Schritte erscheinen bei jeder Änderung; ein Speichern ist ein Rückgängig-Schritt.

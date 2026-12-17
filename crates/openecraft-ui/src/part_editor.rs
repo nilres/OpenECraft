@@ -8,8 +8,8 @@ use egui::{vec2, Color32, Pos2, RichText, Sense, Shape, Stroke};
 use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
-    default_connection_points, distinct_values, parse_mesh, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
-    Component, Cutout, Mesh3d, Model2d, MountingData, Part, PartFilter, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    default_connection_points, distinct_values, parse_mesh, parse_photometry, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
+    Component, Cutout, LinkKind, Mesh3d, Model2d, MountingData, Part, PartFilter, PartLink, Photometry, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
@@ -47,6 +47,8 @@ pub enum ModelKind {
     Mesh3d,
     /// 3D model of the mounting plate of an enclosure: the size of its plate.
     MountingPlate,
+    /// Light distribution of a luminaire (LDT, IES).
+    Photometry,
 }
 
 impl FileKind for ModelKind {
@@ -54,6 +56,7 @@ impl FileKind for ModelKind {
         match self {
             ModelKind::Front2d => (tr("2D front view (SVG)"), &["svg"]),
             ModelKind::Mesh3d | ModelKind::MountingPlate => (tr("3D model (STL, OBJ, STEP, IGES, Parasolid, IFC, JT, SolidCraft)"), &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]),
+            ModelKind::Photometry => (tr("Light distribution (LDT, IES)"), &["ldt", "ies"]),
         }
     }
 }
@@ -76,6 +79,7 @@ pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<Mesh3d, String> {
 pub enum PartTab {
     General,
     Commercial,
+    Links,
     Technical,
     Mounting,
     Functions,
@@ -126,6 +130,25 @@ fn choice_row(ui: &mut egui::Ui, id: (&str, &str), label: &str, value: &mut Opti
 /// Filter of a part tree: text, manufacturer, supplier, product group and grouping,
 /// followed by the number of shown parts.
 pub fn part_filter(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFilter) {
+    filter_controls(ui, id, parts, f);
+    filter_count(ui, f, parts.iter().filter(|p| f.matches(p)).count(), parts.len());
+}
+
+/// [`part_filter`] whose shown parts are counted among `narrow(text)` of the filter text (the
+/// parts of `parts` that may hold it, as a search index tells), which it returns for the tree.
+pub fn part_filter_narrowed<'a>(ui: &mut egui::Ui, id: &str, parts: &[&'a Part], f: &mut PartFilter, narrow: impl FnOnce(&str) -> Vec<&'a Part>) -> Vec<&'a Part> {
+    filter_controls(ui, id, parts, f);
+    let candidates = narrow(&f.text);
+    filter_count(ui, f, candidates.iter().filter(|p| f.matches(p)).count(), parts.len());
+    candidates
+}
+
+fn filter_count(ui: &mut egui::Ui, f: &PartFilter, shown: usize, all: usize) {
+    let count = if f.is_active() { tr_fmt!("{} of {} parts", shown, all) } else { tr_fmt!("{} parts", all) };
+    ui.label(RichText::new(count).weak());
+}
+
+fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFilter) {
     ui.horizontal(|ui| {
         let reset = ui.add_enabled_ui(f.is_active(), |ui| icons::button(ui, Icon::Close, tr("Reset filter"))).inner;
         if reset.clicked() {
@@ -164,9 +187,6 @@ pub fn part_filter(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
             ui.end_row();
         });
     });
-    let shown = parts.iter().filter(|p| f.matches(p)).count();
-    let count = if f.is_active() { tr_fmt!("{} of {} parts", shown, parts.len()) } else { tr_fmt!("{} parts", parts.len()) };
-    ui.label(RichText::new(count).weak());
 }
 
 /// Part tree, grouped as the filter says (product group, manufacturer or supplier).
@@ -353,7 +373,7 @@ fn restricted_table(ui: &mut egui::Ui, list: &mut Vec<RestrictedArea>) {
     header.show(ui, |ui| {
         ui.weak(tr("Areas of the enclosure kept free of devices (placing) or of cutouts and holes (cut-out); place and size in the coordinates of the face, as its items have them."));
         let mut remove = None;
-        egui::ScrollArea::vertical().id_salt("prestricted_rows").max_height(260.0).show(ui, |ui| {
+        egui::ScrollArea::both().id_salt("prestricted_rows").max_height(260.0).show(ui, |ui| {
             egui::Grid::new("prestricted_grid").num_columns(7).striped(true).spacing([6.0, 4.0]).show(ui, |ui| {
                 for h in [tr("Kind"), tr("Face"), "X", "Y", tr("Width"), tr("Height"), ""] {
                     ui.label(RichText::new(h).strong());
@@ -402,47 +422,49 @@ fn cutout_size(v: &mut f32) -> egui::DragValue<'_> {
 fn cutout_table(ui: &mut egui::Ui, id: &str, list: &mut Vec<PlacedCutout>) {
     let mut remove = None;
     if !list.is_empty() {
-        egui::Grid::new(id).num_columns(8).striped(true).spacing([6.0, 4.0]).show(ui, |ui| {
-            for h in [tr("Shape"), tr("Width / Ø"), tr("Height"), "X", "Y", tr("Angle"), tr("Corner radius"), ""] {
-                ui.label(RichText::new(h).strong());
-            }
-            ui.end_row();
-            for (i, c) in list.iter_mut().enumerate() {
-                let mut round = matches!(c.shape, Cutout::Round { .. });
-                let was = round;
-                egui::ComboBox::from_id_salt((id, "shape", i)).selected_text(if round { tr("Round") } else { tr("Rectangular") }).width(90.0).show_ui(ui, |ui| {
-                    ui.selectable_value(&mut round, true, tr("Round"));
-                    ui.selectable_value(&mut round, false, tr("Rectangular"));
-                });
-                if round != was {
-                    let [w, h] = c.size();
-                    c.shape = if round { Cutout::Round { d: w.min(h) } } else { Cutout::Rect { w, h } };
-                }
-                match &mut c.shape {
-                    Cutout::Round { d } => {
-                        ui.add(cutout_size(d));
-                        ui.label("");
-                    }
-                    Cutout::Rect { w, h } => {
-                        ui.add(cutout_size(w));
-                        ui.add(cutout_size(h));
-                    }
-                }
-                for v in &mut c.offset {
-                    ui.add(egui::DragValue::new(v).speed(0.5).range(-5000.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
-                }
-                if round {
-                    ui.label("");
-                    ui.label("");
-                } else {
-                    ui.add(egui::DragValue::new(&mut c.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix("°"));
-                    ui.add(egui::DragValue::new(&mut c.radius).speed(0.25).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
-                }
-                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                    remove = Some(i);
+        egui::ScrollArea::horizontal().id_salt((id, "h")).auto_shrink([false, true]).show(ui, |ui| {
+            egui::Grid::new(id).num_columns(8).striped(true).spacing([6.0, 4.0]).show(ui, |ui| {
+                for h in [tr("Shape"), tr("Width / Ø"), tr("Height"), "X", "Y", tr("Angle"), tr("Corner radius"), ""] {
+                    ui.label(RichText::new(h).strong());
                 }
                 ui.end_row();
-            }
+                for (i, c) in list.iter_mut().enumerate() {
+                    let mut round = matches!(c.shape, Cutout::Round { .. });
+                    let was = round;
+                    egui::ComboBox::from_id_salt((id, "shape", i)).selected_text(if round { tr("Round") } else { tr("Rectangular") }).width(90.0).show_ui(ui, |ui| {
+                        ui.selectable_value(&mut round, true, tr("Round"));
+                        ui.selectable_value(&mut round, false, tr("Rectangular"));
+                    });
+                    if round != was {
+                        let [w, h] = c.size();
+                        c.shape = if round { Cutout::Round { d: w.min(h) } } else { Cutout::Rect { w, h } };
+                    }
+                    match &mut c.shape {
+                        Cutout::Round { d } => {
+                            ui.add(cutout_size(d));
+                            ui.label("");
+                        }
+                        Cutout::Rect { w, h } => {
+                            ui.add(cutout_size(w));
+                            ui.add(cutout_size(h));
+                        }
+                    }
+                    for v in &mut c.offset {
+                        ui.add(egui::DragValue::new(v).speed(0.5).range(-5000.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
+                    }
+                    if round {
+                        ui.label("");
+                        ui.label("");
+                    } else {
+                        ui.add(egui::DragValue::new(&mut c.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix("°"));
+                        ui.add(egui::DragValue::new(&mut c.radius).speed(0.25).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" mm"));
+                    }
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                        remove = Some(i);
+                    }
+                    ui.end_row();
+                }
+            });
         });
     }
     if let Some(i) = remove {
@@ -544,6 +566,7 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
         for (t, name) in [
             (PartTab::General, tr("General")),
             (PartTab::Commercial, tr("Prices / other")),
+            (PartTab::Links, tr("Links")),
             (PartTab::Technical, tr("Technical data")),
             (PartTab::Mounting, tr("Mounting data")),
             (PartTab::Functions, tr("Function template")),
@@ -632,11 +655,19 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 ui.add(egui::TextEdit::singleline(&mut part.quantity_unit).desired_width(60.0));
                 ui.end_row();
                 text_row(ui, tr("Certificates"), &mut part.certificates);
+            });
+        }
+        PartTab::Links => {
+            ui.weak(tr("Links to the manufacturer's pages and files: product page, manuals, certificates, 3D models, EPLAN data (EDZ), device descriptions. The files stay on the manufacturer's site and are always current."));
+            ui.add_space(4.0);
+            egui::Grid::new("pl").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 text_row(ui, tr("Datasheet (URL)"), &mut part.datasheet);
             });
             if openecraft_parts::api::is_web_link(&part.datasheet) {
-                ui.hyperlink_to(tr("Open datasheet"), &part.datasheet);
+                ui.hyperlink_to(tr("Open datasheet"), part.datasheet.trim());
             }
+            ui.add_space(6.0);
+            links_editor(ui, "plinks", &mut part.links);
         }
         PartTab::Technical => {
             egui::Grid::new("pt").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
@@ -877,14 +908,47 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
 
 /// Files of a part: kind, name and size.
 pub fn attachment_list(ui: &mut egui::Ui, attachments: &[Attachment]) {
-    egui::Grid::new(ui.next_auto_id()).num_columns(3).striped(true).show(ui, |ui| {
+    // A bounded column: a long file name is shortened instead of widening the window.
+    let names = (ui.available_width() * 0.6).max(80.0);
+    egui::Grid::new(ui.next_auto_id()).num_columns(3).striped(true).max_col_width(names).show(ui, |ui| {
         for a in attachments {
             ui.label(tr(a.kind.title()));
-            ui.label(&a.name);
+            // A shortened name shows the full one on hover (egui's tooltip of elided text).
+            ui.add(egui::Label::new(&a.name).truncate());
             ui.label(RichText::new(size_text(a.size)).weak());
             ui.end_row();
         }
     });
+}
+
+/// A row of a file or similar: `lead` (kind and name) takes the width the `buttons` at
+/// the right leave, its texts shortened, so that a long name neither widens the window
+/// nor runs under a button. The widgets are made left to right, as shown, so that Tab
+/// and screen readers meet them in that order; the width of the buttons is that of the
+/// last frame (kept by `id_salt`, unique among the rows: a file's id is the hash of its
+/// content, the same file can be attached twice), a frame that measures it first is
+/// discarded.
+pub fn row_with_buttons<R>(ui: &mut egui::Ui, id_salt: impl std::hash::Hash + std::fmt::Debug, lead: impl FnOnce(&mut egui::Ui), buttons: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    let id = ui.make_persistent_id(("buttons_width", id_salt));
+    ui.horizontal(|ui| {
+        let known: Option<f32> = ui.data(|d| d.get_temp(id));
+        let gap = ui.spacing().item_spacing.x;
+        let width = known.map_or(0.0, |w| (ui.available_width() - w - gap).max(0.0));
+        let height = ui.spacing().interact_size.y;
+        ui.allocate_ui_with_layout(vec2(width, height), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+            ui.set_min_width(width);
+            ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+            lead(ui);
+        });
+        let r = ui.horizontal(buttons);
+        let measured = r.response.rect.width();
+        if known.is_none_or(|w| (w - measured).abs() > 0.5) {
+            ui.data_mut(|d| d.insert_temp(id, measured));
+            ui.ctx().request_discard("width of the buttons of a row");
+        }
+        r.inner
+    })
+    .inner
 }
 
 /// File size as "12 kB" / "3.4 MB".
@@ -945,37 +1009,39 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
     });
     if own {
         let mut remove = None;
-        egui::Grid::new("pcp").num_columns(10).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
-            ui.label("");
-            for h in [tr("Designation"), "X", "Y", "Z", tr("Wire leaves")] {
-                ui.label(RichText::new(h).strong());
-            }
-            ui.label(RichText::new(tr("Min. mm²")).strong()).on_hover_text(tr("Smallest conductor the clamp takes (0: not known)"));
-            ui.label(RichText::new(tr("Max. mm²")).strong()).on_hover_text(tr("Largest conductor the clamp takes (0: not known)"));
-            ui.label(RichText::new(tr("Wires")).strong()).on_hover_text(tr("Most wires the clamp takes (0: not known)"));
-            ui.label("");
-            ui.end_row();
-            for (i, c) in part.connection_points.iter_mut().enumerate() {
-                if ui.radio(*selected == Some(i), "").on_hover_text(tr("Place by clicking into the view")).clicked() {
-                    *selected = Some(i);
+        egui::ScrollArea::horizontal().id_salt("pcp_h").auto_shrink([false, true]).show(ui, |ui| {
+            egui::Grid::new("pcp").num_columns(10).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+                ui.label("");
+                for h in [tr("Designation"), "X", "Y", "Z", tr("Wire leaves")] {
+                    ui.label(RichText::new(h).strong());
                 }
-                ui.add(egui::TextEdit::singleline(&mut c.pin).desired_width(60.0).font(egui::TextStyle::Monospace));
-                for v in &mut c.pos {
-                    ui.add(egui::DragValue::new(v).speed(0.5).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
-                }
-                egui::ComboBox::from_id_salt(("cpx", i)).selected_text(exit_title(c.exit)).width(110.0).show_ui(ui, |ui| {
-                    for e in Exit::ALL {
-                        ui.selectable_value(&mut c.exit, e, exit_title(e));
-                    }
-                });
-                ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
-                ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
-                ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99).clamp_existing_to_range(false));
-                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                    remove = Some(i);
-                }
+                ui.label(RichText::new(tr("Min. mm²")).strong()).on_hover_text(tr("Smallest conductor the clamp takes (0: not known)"));
+                ui.label(RichText::new(tr("Max. mm²")).strong()).on_hover_text(tr("Largest conductor the clamp takes (0: not known)"));
+                ui.label(RichText::new(tr("Wires")).strong()).on_hover_text(tr("Most wires the clamp takes (0: not known)"));
+                ui.label("");
                 ui.end_row();
-            }
+                for (i, c) in part.connection_points.iter_mut().enumerate() {
+                    if ui.radio(*selected == Some(i), "").on_hover_text(tr("Place by clicking into the view")).clicked() {
+                        *selected = Some(i);
+                    }
+                    ui.add(egui::TextEdit::singleline(&mut c.pin).desired_width(60.0).font(egui::TextStyle::Monospace));
+                    for v in &mut c.pos {
+                        ui.add(egui::DragValue::new(v).speed(0.5).range(0.0..=5000.0).clamp_existing_to_range(false).suffix(" mm"));
+                    }
+                    egui::ComboBox::from_id_salt(("cpx", i)).selected_text(exit_title(c.exit)).width(110.0).show_ui(ui, |ui| {
+                        for e in Exit::ALL {
+                            ui.selectable_value(&mut c.exit, e, exit_title(e));
+                        }
+                    });
+                    ui.add(egui::DragValue::new(&mut c.min_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
+                    ui.add(egui::DragValue::new(&mut c.max_cross_section).speed(0.05).range(0.0..=1000.0).clamp_existing_to_range(false).max_decimals(2));
+                    ui.add(egui::DragValue::new(&mut c.max_wires).range(0..=99).clamp_existing_to_range(false));
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                        remove = Some(i);
+                    }
+                    ui.end_row();
+                }
+            });
         });
         if let Some(i) = remove {
             part.connection_points.remove(i);
@@ -1121,6 +1187,35 @@ fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front
             }
         }
     }
+    ui.separator();
+    ui.label(RichText::new(tr("Light distribution")).strong());
+    ui.horizontal(|ui| {
+        match &part.photometry {
+            Some(p) => photometry_preview(ui, p, vec2(180.0, 160.0)),
+            None => {
+                ui.allocate_space(vec2(180.0, 40.0));
+            }
+        }
+        ui.vertical(|ui| {
+            match &part.photometry {
+                Some(p) => {
+                    if !p.name.is_empty() {
+                        ui.label(p.name.as_str());
+                    }
+                    ui.label(tr_fmt!("{} lm, up to {} cd, {} planes × {} angles", format!("{:.0}", p.flux()), format!("{:.0}", p.max_intensity()), p.c.len(), p.gamma.len()));
+                }
+                None => {
+                    ui.weak(tr("none – a luminaire is calculated from its luminous flux, shining evenly downwards"));
+                }
+            }
+            if ui.button(tr("Import LDT / IES…")).on_hover_text(tr("The file of the manufacturer with the light a luminaire sends in every direction; the lighting calculation uses it")).clicked() {
+                request = Some(ModelKind::Photometry);
+            }
+            if part.photometry.is_some() && icons::text_button(ui, Icon::Delete, tr("Remove")).clicked() {
+                part.photometry = None;
+            }
+        });
+    });
     if openecraft_parts::is_enclosure_body(part) {
         ui.separator();
         ui.label(RichText::new(tr("Mounting plate")).strong());
@@ -1143,11 +1238,13 @@ pub fn apply_model(part: &mut Part, kind: ModelKind, name: &str, bytes: &[u8]) -
     Ok(assign_model(part, name, read_model(kind, name, bytes)?))
 }
 
-/// A model read from a file: a 2D front view, a 3D model or that of a mounting plate.
+/// A model read from a file: a 2D front view, a 3D model, that of a mounting plate or
+/// a light distribution.
 pub enum Model {
     Front2d(Model2d),
     Mesh3d(Mesh3d),
     MountingPlate(Mesh3d),
+    Photometry(Photometry),
 }
 
 /// Parses the model file `name` (STEP, IGES and Parasolid files are tessellated, which
@@ -1157,6 +1254,7 @@ pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, St
         ModelKind::Front2d => Ok(Model::Front2d(parse_svg(&String::from_utf8_lossy(bytes))?)),
         ModelKind::Mesh3d => Ok(Model::Mesh3d(parse_model_3d(short_name(name), bytes)?)),
         ModelKind::MountingPlate => Ok(Model::MountingPlate(parse_model_3d(short_name(name), bytes)?)),
+        ModelKind::Photometry => Ok(Model::Photometry(parse_photometry(short_name(name), bytes)?)),
     }
 }
 
@@ -1188,6 +1286,11 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
                 Some([w, h]) => tr_fmt!("{}: mounting plate of {} × {} mm for {}", file, w, h, number),
                 None => tr_fmt!("{}: the model ({} × {} × {} mm) does not fit into {} as its mounting plate", file, format!("{:.1}", s[0]), format!("{:.1}", s[1]), format!("{:.1}", s[2]), number),
             }
+        }
+        Model::Photometry(p) => {
+            let msg = tr_fmt!("{}: light distribution with {} lm assigned to {}", file, format!("{:.0}", p.flux()), number);
+            part.photometry = Some(p.into());
+            msg
         }
     }
 }
@@ -1547,42 +1650,127 @@ fn clearance_summary(md: &MountingData) -> String {
     sides.join(", ")
 }
 
-/// Read only summary of a part.
-pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
-    ui.label(RichText::new(&p.number).monospace().strong());
-    ui.label(&p.description);
-    part_picture(ui, p, 200.0);
-    egui::Grid::new("sum").num_columns(2).show(ui, |ui| {
-        for (k, v) in [
-            (tr("Manufacturer"), p.manufacturer.clone()),
-            (tr("Type number"), p.type_number.clone()),
-            (tr("Order number"), p.order_number.clone()),
-            (tr("Product group"), format!("{} / {}", crate::portal::group_text(&p.group), crate::portal::group_text(&p.subgroup))),
-            (tr("Voltage / current"), format!("{} {}", p.voltage, p.current)),
-            (tr("Price"), if p.price > 0.0 { format!("{} {} / {} {}", openecraft_i18n::decimal(p.price.into(), 2), p.currency, p.price_unit, quantity_unit(&p.quantity_unit)) } else { String::new() }),
-            (tr("Dimensions"), if p.width > 0.0 || p.height > 0.0 || p.depth > 0.0 { tr_fmt!("{} × {} × {} mm", p.width, p.height, p.depth) } else { String::new() }),
-            (tr("Functions"), p.template_summary()),
-            (tr("Accessories"), p.accessories.join(", ")),
-            (tr("Fits"), p.fits.join(", ")),
-            (tr("Lifecycle"), if p.lifecycle.is_active() { String::new() } else { tr(p.lifecycle.title()).to_string() }),
-            (tr("Successor"), p.successor.clone()),
-            (tr("Wall mounting"), if p.wall_mountable() { tr("yes").to_string() } else { String::new() }),
-            (tr("Floor mounting"), if p.floor_standing() { tr("yes").to_string() } else { String::new() }),
-            (tr("Mounting"), p.mounting.clone()),
-            (tr("Mounting holes"), p.data_value("Mounting holes").unwrap_or_default()),
-            (tr("Cutout"), p.data_value("Cutout").unwrap_or_default()),
-            (tr("Door cutout"), p.data_value("Door cutout").unwrap_or_default()),
-            (tr("Front cutout"), p.data_value("Front cutout").unwrap_or_default()),
-            (tr("Clearances"), clearance_summary(&p.mounting_data)),
-            (tr("Wire connection"), wire_summary(p)),
-        ] {
-            if !v.trim().is_empty() && v.trim() != "/" {
-                ui.label(RichText::new(k).weak());
-                ui.label(v);
+/// The links of a part or a catalog to edit: kind, address and name; a new address
+/// without a kind gets the kind it suggests ([`LinkKind::guess`]).
+pub fn links_editor(ui: &mut egui::Ui, id: &str, links: &mut Vec<PartLink>) {
+    let hint = "https://…";
+    let mut remove = None;
+    if !links.is_empty() {
+        egui::Grid::new(id).num_columns(4).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
+            ui.label(RichText::new(tr("Kind")).strong());
+            ui.label(RichText::new(tr("Address")).strong());
+            ui.label(RichText::new(tr("Name")).strong());
+            ui.label("");
+            ui.end_row();
+            for (i, l) in links.iter_mut().enumerate() {
+                egui::ComboBox::from_id_salt((id, i)).selected_text(tr(l.kind.title())).width(190.0).show_ui(ui, |ui| {
+                    for k in LinkKind::ALL {
+                        ui.selectable_value(&mut l.kind, k, tr(k.title()));
+                    }
+                });
+                if ui.add(egui::TextEdit::singleline(&mut l.url).desired_width(280.0).hint_text(hint)).changed() && l.kind == LinkKind::Other {
+                    l.kind = LinkKind::guess(&l.url);
+                }
+                ui.add(egui::TextEdit::singleline(&mut l.title).desired_width(150.0).hint_text(tr(l.kind.title())));
+                ui.horizontal(|ui| {
+                    if l.is_web() {
+                        ui.hyperlink_to("🔗", l.url.trim()).on_hover_text(tr("Open in the browser"));
+                    } else if !l.url.trim().is_empty() {
+                        ui.colored_label(ui.visuals().warn_fg_color, "⚠").on_hover_text(tr("Only web and e-mail addresses (http, https, mailto) are links"));
+                    }
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                        remove = Some(i);
+                    }
+                });
                 ui.end_row();
             }
+        });
+    }
+    if let Some(i) = remove {
+        links.remove(i);
+    }
+    if icons::text_button(ui, Icon::Plus, tr("Add link")).clicked() {
+        links.push(PartLink::default());
+    }
+}
+
+/// Links to open in the browser: kind, then the name or the site of each.
+pub fn links_list(ui: &mut egui::Ui, links: &[PartLink]) {
+    for l in links.iter().filter(|l| l.is_web()) {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new(tr(l.kind.title())).weak());
+            let text = if l.title.trim().is_empty() { l.site().to_string() } else { l.title.trim().to_string() };
+            ui.hyperlink_to(text, l.url.trim()).on_hover_text(l.url.trim());
+        });
+    }
+}
+
+/// Read only summary of a part, top down whatever the layout of `ui` (in a row, its
+/// texts would not wrap and widen the window).
+pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
+    ui.vertical(|ui| {
+        ui.label(RichText::new(&p.number).monospace().strong());
+        ui.label(&p.description);
+        part_picture(ui, p, 200.0);
+        egui::Grid::new("sum").num_columns(2).show(ui, |ui| {
+            for (k, v) in [
+                (tr("Manufacturer"), p.manufacturer.clone()),
+                (tr("Type number"), p.type_number.clone()),
+                (tr("Order number"), p.order_number.clone()),
+                (tr("Product group"), format!("{} / {}", crate::portal::group_text(&p.group), crate::portal::group_text(&p.subgroup))),
+                (tr("Voltage / current"), format!("{} {}", p.voltage, p.current)),
+                (tr("Price"), if p.price > 0.0 { format!("{} {} / {} {}", openecraft_i18n::decimal(p.price.into(), 2), p.currency, p.price_unit, quantity_unit(&p.quantity_unit)) } else { String::new() }),
+                (tr("Dimensions"), if p.width > 0.0 || p.height > 0.0 || p.depth > 0.0 { tr_fmt!("{} × {} × {} mm", p.width, p.height, p.depth) } else { String::new() }),
+                (tr("Functions"), p.template_summary()),
+                (tr("Accessories"), p.accessories.join(", ")),
+                (tr("Fits"), p.fits.join(", ")),
+                (tr("Lifecycle"), if p.lifecycle.is_active() { String::new() } else { tr(p.lifecycle.title()).to_string() }),
+                (tr("Successor"), p.successor.clone()),
+                (tr("Wall mounting"), if p.wall_mountable() { tr("yes").to_string() } else { String::new() }),
+                (tr("Floor mounting"), if p.floor_standing() { tr("yes").to_string() } else { String::new() }),
+                (tr("Mounting"), p.mounting.clone()),
+                (tr("Mounting holes"), p.data_value("Mounting holes").unwrap_or_default()),
+                (tr("Cutout"), p.data_value("Cutout").unwrap_or_default()),
+                (tr("Door cutout"), p.data_value("Door cutout").unwrap_or_default()),
+                (tr("Front cutout"), p.data_value("Front cutout").unwrap_or_default()),
+                (tr("Clearances"), clearance_summary(&p.mounting_data)),
+                (tr("Wire connection"), wire_summary(p)),
+            ] {
+                if !v.trim().is_empty() && v.trim() != "/" {
+                    ui.label(RichText::new(k).weak());
+                    // A grid lays text out on one line: long values widened the window (#774).
+                    ui.add(egui::Label::new(v).wrap());
+                    ui.end_row();
+                }
+            }
+        });
+        let links = p.all_links();
+        if links.iter().any(PartLink::is_web) {
+            ui.add_space(4.0);
+            ui.strong(tr("Links"));
+            links_list(ui, &links);
         }
     });
+}
+
+/// Polar diagram of a light distribution: the light in the plane C0-C180 (strong line)
+/// and in the plane C90-C270 (thin line) around the luminaire, straight down at the
+/// bottom, the largest intensity on the outer circle.
+pub fn photometry_preview(ui: &mut egui::Ui, p: &Photometry, size: egui::Vec2) {
+    let (resp, painter) = ui.allocate_painter(size, Sense::hover());
+    let visuals = ui.visuals();
+    painter.rect_filled(resp.rect, 4.0, visuals.extreme_bg_color);
+    let centre = resp.rect.center();
+    let radius = size.x.min(size.y) / 2.0 - 8.0;
+    let grid = Stroke::new(1.0, visuals.weak_text_color().gamma_multiply(0.5));
+    painter.circle_stroke(centre, radius, grid);
+    painter.circle_stroke(centre, radius / 2.0, grid);
+    painter.line_segment([centre - vec2(radius, 0.0), centre + vec2(radius, 0.0)], grid);
+    painter.line_segment([centre - vec2(0.0, radius), centre + vec2(0.0, radius)], grid);
+    for (c, stroke) in [(90.0, Stroke::new(1.0, visuals.text_color())), (0.0, Stroke::new(2.0, visuals.strong_text_color()))] {
+        let outline: Vec<Pos2> = p.polar(c).into_iter().map(|q| centre + vec2(q[0], q[1]) * radius).collect();
+        painter.add(Shape::closed_line(outline, stroke));
+    }
 }
 
 #[cfg(test)]

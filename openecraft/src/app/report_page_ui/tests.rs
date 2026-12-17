@@ -1,4 +1,6 @@
 use super::*;
+// uses of the module
+use openecraft_core::model::report_blocks::ReportPart;
 
 #[test]
 fn looking_at_the_options_gives_a_page_no_report_part() {

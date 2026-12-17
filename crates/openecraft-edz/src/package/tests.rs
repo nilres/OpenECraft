@@ -1,3 +1,4 @@
+use openecraft_core::panel::EnclosureExt;
 use super::*;
 use openecraft_core::zip::ZipWriter;
 
@@ -217,5 +218,17 @@ fn rittal_package() {
     for a in areas {
         let (w, h) = e.face_size(openecraft_core::panel::Face::from_key(&a.face).unwrap());
         assert!(a.x >= -1.0 && a.y >= -1.0 && a.x + a.w <= w + 1.0 && a.y + a.h <= h + 1.0, "{} on {w} x {h}", a.text());
+    }
+}
+
+#[test]
+fn a_quantity_that_is_no_finite_number_counts_as_one() {
+    for bad in ["NaN", "inf", "-inf"] {
+        let bom = BOM.replace("2500100;2;", &format!("2500100;{bad};"));
+        let mut zip = ZipWriter::new("2026-11-11");
+        zip.add("CSV_article_list\\bill-of-material.csv", bom.as_bytes());
+        zip.add("EPLAN_Pro_Panel_data\\Configurated_Enclosure_1_1360000.ema", ema().as_bytes());
+        let edz = read(&zip.finish(), None).unwrap();
+        assert_eq!(edz.parts[0].components, vec![Component { number: "RIT.2500100".into(), quantity: 1.0 }], "{bad}");
     }
 }

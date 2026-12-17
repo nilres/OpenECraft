@@ -3,9 +3,27 @@
     "id": "weidmueller",
     "name": "Weidm\u00fcller",
     "manufacturer": "Weidm\u00fcller",
-    "version": "2026.1",
-    "description": "Terminal blocks W-Series (screw) and A-Series (push-in), end plate and bracket, relay module TERMSERIES, power supplies PRO ECO and slotted wiring ducts CD. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Terminal blocks W-Series (screw) and A-Series (push-in), end plate and bracket, relay module TERMSERIES, power supplies PRO ECO and slotted wiring ducts CD. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.weidmueller.com/int/service/engineering_data.jsp",
+        "title": "Engineering data"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://eshop.weidmueller.com/en/p/{order_number}"
+    },
+    {
+      "kind": "Downloads",
+      "url": "https://eshop.weidmueller.com/en/p/{order_number}/downloads",
+      "title": "CAD data, EPLAN data, documents"
+    }
+  ],
   "parts": [
     {
       "number": "WEI.1020000000",

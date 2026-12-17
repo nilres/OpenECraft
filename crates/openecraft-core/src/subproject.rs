@@ -9,20 +9,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
 use crate::model::prop_rows::PropRows;
 use std::collections::{BTreeMap, BTreeSet};
-pub use crate::model::subproject::{Child, Parent, Subprojects};
-
-/// Ids reserved for the new objects of one subproject.
-const ID_RANGE: u64 = 1 << 20;
-
-impl Subprojects {
-    pub fn is_empty(&self) -> bool {
-        self.parent.is_none() && self.children.is_empty()
-    }
-
-    pub fn child(&self, name: &str) -> Option<&Child> {
-        self.children.iter().find(|c| c.name == name)
-    }
-}
+pub use crate::model::subproject::{Child, Parent, Subprojects, ID_RANGE};
 
 /// Pages chosen by name and / or by structure (`=A1`, `=A1+CAB1`: pages whose
 /// structure starts with it).
@@ -43,10 +30,13 @@ pub fn select_pages(prj: &Project, names: &[String], structure: &str) -> Result<
     Ok(ids)
 }
 
-fn tags_of(pages: &[Page]) -> BTreeSet<String> {
+/// The device and cable tags of pages (also those of the cables named on connection
+/// and cable definitions only).
+pub(crate) fn tags_of(pages: &[Page]) -> BTreeSet<String> {
     let mut tags: BTreeSet<String> = pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.tag.is_empty()).map(|s| s.tag.clone()).collect();
     tags.extend(pages.iter().flat_map(|p| p.wires.iter()).filter(|w| !w.cable.is_empty()).map(|w| w.cable.clone()));
-    tags.extend(pages.iter().flat_map(|p| p.cable_defs.iter()).map(|c| c.cable.clone()));
+    tags.extend(pages.iter().flat_map(|p| p.cable_defs.iter()).filter(|c| !c.cable.is_empty()).map(|c| c.cable.clone()));
+    tags.extend(pages.iter().flat_map(|p| p.conn_defs.iter()).filter(|c| !c.cable.is_empty()).map(|c| c.cable.clone()));
     tags
 }
 
@@ -112,10 +102,21 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
     if !description.is_empty() {
         sub.info.description = description.into();
     }
-    // Reserve the ids the subproject creates.
-    prj.fix_next_id();
-    sub.next_id = prj.next_id;
-    prj.next_id += ID_RANGE;
+    // Reserve the ids the subproject creates. It creates them as client 0 (it is no working
+    // copy): above the ids of client 0 in use and the ranges reserved before, which the
+    // project skips when it creates its own as client 0 (`Project::fix_next_id`, also
+    // when a working copy took it out and wrote no counter of client 0).
+    let zero = prj.object_ids().into_iter().filter(|id| crate::objectid::client_of(*id) == 0).filter_map(|id| crate::objectid::given_counter(id).map(|n| n + 1)).max().unwrap_or(1);
+    let reserved = prj.subprojects.children.iter().map(|c| c.first_id + ID_RANGE).max().unwrap_or(0);
+    let mut first = zero.max(reserved);
+    if prj.client == 0 {
+        prj.fix_next_id();
+        first = first.max(prj.next_id);
+        prj.next_id = first + ID_RANGE;
+    }
+    sub.client = 0;
+    sub.id_floor = Default::default();
+    sub.next_id = first;
 
     let locked_before: Vec<u64> = prj.pages.iter().filter(|p| chosen.contains(&p.id) && p.locked).map(|p| p.id).collect();
     for pg in prj.pages.iter_mut().filter(|p| chosen.contains(&p.id)) {
@@ -161,7 +162,10 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
 
     // Ids used outside the replaced pages.
     let mut taken: BTreeSet<u64> = prj.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
-    prj.next_id = prj.next_id.max(sub.next_id);
+    // The ids of the subproject are of client 0: they move the counter of client 0 only.
+    if prj.client == 0 {
+        prj.next_id = prj.next_id.max(sub.next_id);
+    }
     prj.fix_next_id();
     let mut pages = sub.pages.clone();
     let mut renumbered = 0;
@@ -178,10 +182,10 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
             }
         };
         fresh(&mut pg.id, prj);
-        macro_rules! renumber {
-            ($($list:ident),*) => { $(for x in &mut pg.$list { fresh(&mut x.id, prj); })* };
-        }
-        renumber!(symbols, wires, texts, shapes, dimensions, images, conn_defs, cable_defs, junctions, structure_boxes);
+        crate::options::item_ids_mut(pg, |id| fresh(id, prj));
+    }
+    for pg in &mut pages {
+        crate::placements::remap(pg, |id| moved.get(&id).copied());
     }
     let pages_inserted = pages.len();
     // The property values of the replaced pages go with them; those of the inserted ones
@@ -230,9 +234,15 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
             None => prj.parts.push(p.clone()),
         }
     }
+    for key in sub.pages.iter().map(|p| &p.type_key).filter(|k| !k.is_empty()) {
+        if !prj.page_types.iter().any(|t| t.key == *key) {
+            prj.page_types.extend(sub.page_types.iter().find(|t| t.key == *key).cloned());
+        }
+    }
+    // The symbols first: the function definitions are checked against them.
+    crate::symlib::merge(&mut prj.symbols, crate::symlib::SymbolLibrary { symbols: sub.symbols.to_vec() });
     crate::properties::merge_library(prj, sub.property_db.clone());
     take_rows(prj, sub, &inserted_objects, &moved);
-    crate::symlib::merge(&mut prj.symbols, crate::symlib::SymbolLibrary { symbols: sub.symbols.to_vec() });
 
     // Option assignments of the inserted pages.
     let ids: BTreeSet<u64> = prj.pages.iter().skip(at).take(pages_inserted).flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();

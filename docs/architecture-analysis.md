@@ -153,8 +153,8 @@ Longest functions:
 
 | Lines | Function |
 | ---: | --- |
-| 841 | `symbols::build_library` (`crates/openecraft-core/src/symbols.rs:498`) |
-| 473 | `integration::records` (`crates/openecraft-core/src/integration.rs:645`) |
+| 841 | `symbols::build_library` (`crates/openecraft-model/src/symbols.rs:498`) |
+| 473 | `integration::records` (`crates/openecraft-integration/src/integration.rs:645`) |
 | 449 | `PanelUi::properties` (`openecraft/src/panel_ui.rs:715`) |
 | 426 | `PanelUi::view_3d` (`openecraft/src/panel_ui/view3d.rs:52`) |
 | 425 | `App::menu_bar` (`openecraft/src/app.rs:564`) |
@@ -162,7 +162,7 @@ Longest functions:
 | 349 | `PanelUi::front_view` (`openecraft/src/panel_ui.rs:1736`) |
 | 256 | `RevisionsUi::ui` (`openecraft/src/app/revisions_ui.rs:46`) |
 | 246 | `App::symbol_properties` (`openecraft/src/app.rs:1564`) |
-| 238 | `routing3d::analyse` (`crates/openecraft-core/src/routing3d.rs:634`) |
+| 238 | `routing3d::analyse` (`crates/openecraft-design/src/routing3d.rs:634`) |
 
 Most frequently changed files in git (the three hubs of finding F1 lead):
 `app.rs` 43 (31 as `src/app.rs` + 12), `reports.rs` 36, `lib.rs` 28, `model.rs` 33,
@@ -172,7 +172,7 @@ Most frequently changed files in git (the three hubs of finding F1 lead):
 
 ### F1. `openecraft-core` is a cyclic hub, not a layered model
 
-`Project` (`crates/openecraft-core/src/model.rs:25`) holds 44 fields, 30 of which are
+`Project` (`crates/openecraft-model/src/model.rs:25`) holds 44 fields, 30 of which are
 types owned by feature modules (`crate::potentials::PotentialDef`,
 `crate::field::Field`, `crate::integration::Integration`, `crate::review::Review`, …).
 Each of those modules in turn imports `model`, and most import `reports` for `Issue`,
@@ -193,7 +193,7 @@ Consequences:
 
 ### F2. Two extension systems; the built-in one is closed and partly stale
 
-`Analysis::build` (then `crates/openecraft-core/src/reports.rs:107`, now `crates/openecraft-analysis/src/reports.rs`) is a hand-written
+`Analysis::build` (then `crates/openecraft-analysis/src/reports.rs:107`, now `crates/openecraft-analysis/src/reports.rs`) is a hand-written
 orchestrator: a 41-arm `match` producing every report, followed by 25 `issues.extend`
 lines whose sources return six different shapes (`Vec<Issue>`,
 `Vec<(String, Option<_>)>`, `Vec<(Severity, String, Option<_>)>`,
@@ -206,7 +206,7 @@ through `PageKind::Report(ReportKind)`, so plugin reports can never become repor
 
 Export formats are listed twice by hand: the editor's File menu (`app.rs:564` onwards)
 and the CLI's `export` match (`cli/src/tools/output.rs:138`). Import kinds are the
-25-variant `Purpose` enum in `openecraft/src/io.rs` dispatched by a 172-line if-chain in
+25-variant `Purpose` enum in `crates/openecraft-panes/src/io.rs` dispatched by a 172-line if-chain in
 `App::poll_loaded`.
 
 Meanwhile `openecraft-api::Registry` offers exactly the abstractions needed (`Check`,
@@ -249,7 +249,7 @@ of one page.
 
 ### F4. Per-frame work scales with the whole project
 
-`History::track` (`crates/openecraft-core/src/history.rs:23`) runs once per frame
+`History::track` (`crates/openecraft-model/src/history.rs:23`) runs once per frame
 (`app.rs:2376`) and evaluates `*prj != self.committed`, a derived `PartialEq` over the
 entire `Project`; on a commit it clones the project and keeps up to 200 clones.
 
@@ -268,7 +268,7 @@ field has focus (`app.rs:2259`), and `symlib::register` runs every frame (`app.r
 
 ### F5. Global mutable symbol registry
 
-`symlib::register` (`crates/openecraft-core/src/symlib.rs:118`) leaks every changed
+`symlib::register` (`crates/openecraft-model/src/symlib.rs:118`) leaks every changed
 user symbol into a process-wide `RwLock<HashMap>` (`Box::leak`), and
 `symbols::get` (`symbols.rs:1346`) falls back to it. 89 call sites in 36 files resolve
 symbols by key with no context. Consequences:
@@ -369,7 +369,7 @@ touching the undo design. Each item is a separate PR.
     in `Arc` with the pointer-equality fast path already used by `compare::Stored` and
     `revision::Snapshot` (serde `rc` is enabled in core; enable it in
     `openecraft-parts`). Files: `crates/openecraft-parts/src/part.rs`,
-    `crates/openecraft-core/src/document.rs`, call sites that construct or replace
+    `crates/openecraft-model/src/document.rs`, call sites that construct or replace
     models and documents (parts UI, model import, document pages). Test: a project with
     a large mesh compares and clones in constant time (assert with a counter or by
     `Arc::ptr_eq` after `clone`).

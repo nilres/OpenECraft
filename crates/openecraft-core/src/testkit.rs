@@ -55,7 +55,7 @@ impl Kit {
     pub fn core(&mut self, a: (u64, &str), b: (u64, &str), cable: &str, core: &str) -> u64 {
         let id = self.wire(a, b);
         let w = self.prj.pages[0].wires.last_mut().unwrap();
-        w.cable = cable.into();
+        w.set_cable(cable);
         w.core = core.into();
         id
     }
@@ -83,7 +83,7 @@ pub fn with_cable(prj: &mut Project) {
     let net = an.open.nets.iter().find(|n| n.pins.contains(&c.a) && n.pins.contains(&c.b)).unwrap().clone();
     for (pi, id) in &net.wires {
         if let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *id) {
-            w.cable = "-W77".into();
+            w.set_cable("-W77");
             w.core = "1".into();
         }
     }

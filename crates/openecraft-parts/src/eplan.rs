@@ -17,8 +17,8 @@
 
 use crate::productgroups::{self, Classification};
 use crate::xml::{self, Element};
-use crate::{ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, Part, PlacedCutout};
-use std::collections::HashMap;
+use crate::{ConnectionPoint, Cutout, DrillingPattern, Exit, FnKind, FunctionTemplate, LinkKind, Part, PartLink, PlacedCutout};
+use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write;
 
 /// The text looks like an EPLAN parts XML file.
@@ -79,9 +79,9 @@ fn attr<'a>(el: &'a Element, name: &str) -> Option<&'a str> {
     el.attributes.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map(|(_, v)| v.as_str()).filter(|v| !v.trim().is_empty())
 }
 
-/// A number written by EPLAN (`45`, `45.5`, `45,5`); 0 if there is none.
+/// A number written by EPLAN (`45`, `45.5`, `45,5`); 0 if there is none or it is no finite number (`NaN`, `inf`).
 fn num(v: Option<&str>) -> f32 {
-    v.map(|s| s.trim().replace(',', ".")).and_then(|s| s.parse().ok()).unwrap_or(0.0)
+    v.map(|s| s.trim().replace(',', ".")).and_then(|s| s.parse::<f32>().ok()).filter(|v| v.is_finite()).unwrap_or(0.0)
 }
 
 /// Designation of a connection point, with its plug if it has one (`X10.1`).
@@ -127,7 +127,10 @@ fn function_template(el: &Element) -> Option<FunctionTemplate> {
     let description = attr(el, "connectiondescription").map(language_text).unwrap_or_default();
     let n = |name: &str| num(attr(el, name)) as u32;
     let kind = function_kind(n("functiondefcategory"), n("functiondefgroup"), n("functiondefid"), &description);
-    Some(FunctionTemplate { kind, pins: pin_name(attr(el, "terminalNr"), designation), description })
+    // Several connection points are one designation per line, all of the same plug.
+    let plug = attr(el, "terminalNr");
+    let pins: Vec<String> = designation.split_whitespace().map(|name| pin_name(plug, name)).collect();
+    Some(FunctionTemplate { kind, pins: pins.join(" "), description })
 }
 
 /// Cross-section in mm² of an AWG size (0 for 1/0, -1 for 2/0, …), rounded to 0.01 mm².
@@ -316,6 +319,102 @@ fn rail_mounting(snap_height: f32, center_offset: f32, description: &str, others
 fn part_of(el: &Element, variant: Option<&Element>) -> Option<Part> {
     // Values of the variant win over those of the part.
     let get = |name: &str| variant.and_then(|v| attr(v, name)).or_else(|| attr(el, name));
+    let templates: Vec<&Element> = variant.into_iter().flat_map(|v| v.all("functiontemplate")).collect();
+    let templates = if templates.is_empty() { el.all("functiontemplate").collect() } else { templates };
+    part_from(&get, templates)
+}
+
+/// The fields a part of an EPLAN project export (`O117` record) carries: the parts XML
+/// name and the number of its attribute in the `P11` element of the record.
+const PROJECT_FIELDS: &[(&str, &str)] = &[
+    ("P_ARTICLE_PARTNR", "P22001"),
+    ("P_ARTICLE_TYPENR", "P22002"),
+    ("P_ARTICLE_ORDERNR", "P22003"),
+    ("P_ARTICLE_DESCR1", "P22004"),
+    ("P_ARTICLE_DESCR2", "P22005"),
+    ("P_ARTICLE_MANUFACTURER", "P22007"),
+    ("P_ARTICLE_SUPPLIER", "P22008"),
+    ("P_ARTICLE_NOTE", "P22009"),
+    ("P_ARTICLE_HEIGHT", "P22012"),
+    ("P_ARTICLE_WIDTH", "P22013"),
+    ("P_ARTICLE_DEPTH", "P22014"),
+    ("P_ARTICLE_PRODUCTSUBGROUP", "P22028"),
+    ("P_ARTICLE_PRODUCTGROUP", "P22041"),
+    ("P_ARTICLE_QUANTITYUNIT", "P22042"),
+    ("P_ARTICLE_WEIGHT", "P22046"),
+    ("P_ARTICLE_CERTIFICATE", "P22048"),
+    ("P_ARTICLE_PRODUCTTOPGROUP", "P22138"),
+    ("P_ARTICLE_GROUPSYMBOLMACRO", "P22145"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_1", "P22149"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_2", "P22150"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_3", "P22151"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_4", "P22235"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_5", "P22236"),
+    ("P_ARTICLE_EXTERNAL_DOCUMENT_6", "P22237"),
+    ("P_ARTICLE_SPACING_LEFT", "P22152"),
+    ("P_ARTICLE_SPACING_RIGHT", "P22153"),
+    ("P_ARTICLE_SPACING_ABOVE", "P22154"),
+    ("P_ARTICLE_SPACING_BELOW", "P22155"),
+    ("P_ARTICLE_SNAPHEIGHT", "P22211"),
+    ("P_ARTICLE_MIDDLEOFFSET", "P22215"),
+];
+
+/// The values of the attributes `NAME_1`, `NAME_2` … of an element, in index order.
+fn indexed(el: Option<&Element>, name: &str) -> Vec<String> {
+    let attrs: &[(String, String)] = el.map(|e| e.attributes.as_slice()).unwrap_or_default();
+    let mut found: Vec<(usize, String)> =
+        attrs.iter().filter_map(|(k, v)| Some((k.strip_prefix(name)?.strip_prefix('_')?.parse::<usize>().ok()?, v.clone()))).collect();
+    found.sort_by_key(|(i, _)| *i);
+    found.into_iter().map(|(_, v)| v).collect()
+}
+
+/// One `S99x5` child of an `O117` record of an EPLAN project export as the
+/// `functiontemplate` element the parts XML holds: `A1381`, `A1382` and `A1383` are
+/// the function definition, the `P11` child of the record holds the connection point
+/// (`P21000_n` its designations and `P21007_n` their descriptions, each joined in index
+/// order as the parts XML joins them, `P20030` the plug of its points).
+fn template_of_s99x5(s99: &Element) -> Element {
+    let p11 = s99.child("P11");
+    let mut attributes: Vec<(String, String)> = Vec::new();
+    let mut add = |name: &str, value: Option<&str>| {
+        if let Some(v) = value {
+            attributes.push((name.into(), v.into()));
+        }
+    };
+    for (name, from) in [("functiondefcategory", "A1381"), ("functiondefgroup", "A1382"), ("functiondefid", "A1383")] {
+        add(name, attr(s99, from));
+    }
+    add("terminalNr", p11.and_then(|p| attr(p, "P20030")));
+    let designations = indexed(p11, "P21000");
+    match designations.first() {
+        Some(_) => add("connectionDesignation", Some(&designations.join("\n"))),
+        None => add("connectionDesignation", p11.and_then(|p| attr(p, "P21000"))),
+    }
+    let descriptions = indexed(p11, "P21007");
+    if !descriptions.is_empty() {
+        add("connectiondescription", Some(&descriptions.join("\n")));
+    }
+    Element { name: "functiontemplate".into(), attributes, ..Default::default() }
+}
+
+/// The function templates of one `O117` record of an EPLAN project export: every
+/// `S99x5` child becomes a `functiontemplate` element ([`template_of_s99x5`]), in the
+/// order of the record; empty when the record holds none.
+pub fn function_templates_from_export(el: &Element) -> Vec<Element> {
+    el.all("S99x5").map(template_of_s99x5).collect()
+}
+
+/// The part of the properties of one `O117` record of an EPLAN project export (its `P11`
+/// attributes by their numbers, [`PROJECT_FIELDS`]) and its function templates
+/// ([`function_templates_from_export`]); `None` when the record names no part number.
+pub fn from_project_properties(props: &BTreeMap<String, String>, templates: &[Element]) -> Option<Part> {
+    let get = |name: &str| {
+        PROJECT_FIELDS.iter().find(|(n, _)| *n == name).and_then(|(_, number)| props.get(*number)).map(String::as_str)
+    };
+    part_from(&get, templates.iter().collect())
+}
+
+fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>) -> Option<Part> {
     let text = |name: &str| get(name).map(language_text).unwrap_or_default();
     let number = text("P_ARTICLE_PARTNR");
     if number.is_empty() {
@@ -368,16 +467,19 @@ fn part_of(el: &Element, variant: Option<&Element>) -> Option<Part> {
         tech.push(format!("GTIN: {}", text("P_ARTICLE_IDENTCODE")));
     }
     part.tech_data = tech.join("\n");
-    // The first line of an external document is its address, the rest its name.
-    part.datasheet = get("P_ARTICLE_EXTERNAL_DOCUMENT_1").and_then(|d| d.lines().next()).map(str::trim).filter(|d| d.starts_with("http")).unwrap_or_default().to_string();
+    for l in (1..=MAX_DOCUMENTS).filter_map(|i| get(&format!("P_ARTICLE_EXTERNAL_DOCUMENT_{i}")).and_then(external_document)) {
+        if l.kind == LinkKind::Datasheet && part.datasheet.is_empty() {
+            part.datasheet = l.url;
+        } else {
+            part.add_link(l);
+        }
+    }
     let md = &mut part.mounting_data;
     md.clearance_top = num(get("P_ARTICLE_SPACING_ABOVE"));
     md.clearance_bottom = num(get("P_ARTICLE_SPACING_BELOW"));
     md.clearance_left = num(get("P_ARTICLE_SPACING_LEFT"));
     md.clearance_right = num(get("P_ARTICLE_SPACING_RIGHT"));
     md.clearance_front = num(get("P_ARTICLE_SPACING_FRONT"));
-    let templates: Vec<&Element> = variant.into_iter().flat_map(|v| v.all("functiontemplate")).collect();
-    let templates = if templates.is_empty() { el.all("functiontemplate").collect() } else { templates };
     part.functions = templates.into_iter().filter_map(function_template).collect();
     let c = Classification {
         top_group: num(get("P_ARTICLE_PRODUCTTOPGROUP")) as u16,
@@ -388,6 +490,25 @@ fn part_of(el: &Element, variant: Option<&Element>) -> Option<Part> {
     let texts = [part.description.clone(), part.note.clone()];
     crate::filter::complete_enclosure(&mut part, &[&texts[0], &texts[1]]);
     Some(part)
+}
+
+/// Most external documents of a part read and written.
+const MAX_DOCUMENTS: usize = 20;
+
+/// An external document of a part (`https://…&#10;en_US@@Datasheet;`): the first line
+/// is its address, the rest its name in several languages. Only web addresses.
+fn external_document(value: &str) -> Option<PartLink> {
+    let (url, name) = value.split_once('\n').unwrap_or((value, ""));
+    let url = url.trim();
+    if !crate::api::is_web_link(url) || !url.starts_with("http") {
+        return None;
+    }
+    let name = language_text(name);
+    // The name may start with the language of the document (`en@@Datasheet`).
+    let name = name.rsplit("@@").next().unwrap_or_default().trim_start_matches('@').trim();
+    let kind = LinkKind::guess_named(url, name);
+    let title = if name.eq_ignore_ascii_case(kind.title()) || name.eq_ignore_ascii_case(kind.key()) { "" } else { name };
+    Some(PartLink::new(kind, url).titled(title))
 }
 
 /// The elements named `name` (the root or below, not inside one another).
@@ -529,9 +650,13 @@ pub fn to_eplan_xml(parts: &[Part]) -> String {
             ("P_ARTICLE_PRODUCTSUBGROUP", c.subgroup.to_string()),
             ("P_ARTICLE_ISACCESSORY", if p.accessory { "1".into() } else { String::new() }),
         ];
+        let documents = p.all_links().into_iter().filter(PartLink::is_web).take(MAX_DOCUMENTS).enumerate().map(|(i, l)| {
+            let name = if l.title.is_empty() { l.kind.title() } else { &l.title };
+            (format!("P_ARTICLE_EXTERNAL_DOCUMENT_{}", i + 1), format!("{}\n{}", l.url.trim(), lang(name)))
+        });
         out.push_str("  <part");
-        for (k, v) in attrs.iter().filter(|(_, v)| !v.is_empty()) {
-            let _ = write!(out, " {k}=\"{}\"", esc(v));
+        for (k, v) in attrs.iter().map(|(k, v)| (k.to_string(), v.clone())).chain(documents).filter(|(_, v)| !v.is_empty()) {
+            let _ = write!(out, " {k}=\"{}\"", esc(&v));
         }
         out.push_str(" />\n");
     }

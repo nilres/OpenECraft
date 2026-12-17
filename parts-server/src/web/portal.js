@@ -12,6 +12,8 @@ let favorites = [];
 let catalogNames = {};
 let catalogManufacturers = {};
 let expanded = {};
+/// The part the removal form is prefilled with (`#remove=<number>`).
+let submitNumber = "";
 /// The server's `/info` (version, whether the dashboard is shown).
 let serverInfo = null;
 
@@ -38,6 +40,7 @@ function exportUrl() {
 function stateHash() {
   if (view === "catalogs") return "catalogs";
   if (view === "dashboard") return "dashboard";
+  if (view === "submit") return submitNumber ? "remove=" + encodeURIComponent(submitNumber) : "submit";
   if (view === "admin") return "admin/" + adminTab;
   const p = new URLSearchParams();
   if (view === "favorites") p.set("view", "favorites");
@@ -53,6 +56,8 @@ function readHash() {
   const h = location.hash.replace(/^#/, "");
   if (h === "catalogs") { view = "catalogs"; return; }
   if (h === "dashboard") { view = "dashboard"; return; }
+  if (h === "submit") { view = "submit"; submitNumber = ""; return; }
+  if (h.startsWith("remove=")) { view = "submit"; submitNumber = decodeURIComponent(h.slice(7)); return; }
   if (h === "admin" || h.startsWith("admin/")) { view = "admin"; adminTab = h.slice(6) || "overview"; return; }
   const p = new URLSearchParams(h);
   view = p.get("view") === "favorites" ? "favorites" : "parts";
@@ -76,6 +81,41 @@ function go() {
 function money(p) { return p.price ? p.price.toLocaleString(T.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + esc(p.currency) : ""; }
 /// Only web addresses become links (no javascript: or data: addresses of the data).
 function webLink(url) { return /^https?:\/\/[^\s]+$/i.test(String(url ?? "").trim()); }
+/// The kinds of links in the order of `openecraft_parts::LinkKind::ALL`.
+const LINK_KINDS = ["ProductPage", "Datasheet", "Manual", "Certificate", "Drawing", "Model3d", "Edz", "DeviceDescription", "Downloads", "Other"];
+/// The site of an address (`www.example.com`), shown for a link without a name.
+function site(url) { return String(url ?? "").trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split(/[/?#]/)[0]; }
+/// The links of a part or a catalog as rows: kind, then the name or the site, opened in a new tab.
+function linkRows(links) {
+  return (links || []).filter(l => webLink(l.url)).map(l => [key("link", l.kind || "Other"),
+    '<a href="' + esc(l.url.trim()) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.url.trim()) + '">' + esc((l.title || "").trim() || site(l.url)) + "</a>"]);
+}
+/// The datasheet field as the first datasheet link, then the links, each address once.
+function allLinks(p) {
+  const out = webLink(p.datasheet) ? [{ kind: "Datasheet", url: p.datasheet.trim() }] : [];
+  for (const l of p.links || []) if (!out.some(o => o.url.trim() === (l.url || "").trim())) out.push(l);
+  return out;
+}
+/// One row of the link editor: kind, address, name.
+function linkRow(l) {
+  return '<div class="link-row"><select aria-label="' + esc(t("Kind")) + '">' + LINK_KINDS.map(k => '<option value="' + k + '"' + (k === (l.kind || "Other") ? " selected" : "") + ">" + esc(key("link", k)) + "</option>").join("") +
+    '</select><input class="link-url" inputmode="url" placeholder="https://…" aria-label="' + esc(t("Address")) + '" value="' + esc(l.url || "") + '"><input class="link-title" placeholder="' + esc(t("Name")) +
+    '" aria-label="' + esc(t("Name")) + '" value="' + esc(l.title || "") + '"><button type="button" class="link-remove" title="' + esc(t("Remove")) + '">✕</button></div>';
+}
+/// The editor of the links of a part or a catalog (`id`: its element); `bindLinks` makes it work.
+function linksEditor(id, links) {
+  return '<div id="' + id + '" class="links">' + (links || []).map(linkRow).join("") + '</div><button type="button" id="' + id + '-add">' + esc(t("Add link")) + "</button>";
+}
+function bindLinks(id) {
+  const box = document.getElementById(id);
+  box.onclick = e => { if (e.target.classList.contains("link-remove")) e.target.closest(".link-row").remove(); };
+  document.getElementById(id + "-add").onclick = () => { box.insertAdjacentHTML("beforeend", linkRow({})); box.lastElementChild.querySelector(".link-url").focus(); };
+}
+/// The links of the editor; null if one is no web address.
+function readLinks(id) {
+  const links = Array.from(document.querySelectorAll("#" + id + " .link-row")).map(r => ({ kind: r.querySelector("select").value, url: r.querySelector(".link-url").value.trim(), title: r.querySelector(".link-title").value.trim() })).filter(l => l.url);
+  return links.every(l => webLink(l.url)) ? links : null;
+}
 function partLink(n) { return '<a href="#part=' + encodeURIComponent(n) + '">' + esc(n) + "</a>"; }
 /// Image files a catalog logo may be.
 const LOGO_TYPES = ".png,.jpg,.jpeg,.gif,.webp,.svg";
@@ -111,7 +151,7 @@ async function signedIn() { await loadFavorites(); }
 function signedOut(left) {
   favorites = [];
   if (!left) return;
-  if (view === "favorites" || view === "admin") view = "parts";
+  if (view === "favorites" || view === "admin" || view === "submit") view = "parts";
   go();
 }
 
@@ -147,11 +187,14 @@ async function search() {
   renderResults(r);
 }
 
+// The "yes" of the filters the server derives (3D model, datasheet, ...) is shown translated.
+function attrValue(v) { return v === "yes" ? t("yes") : v; }
+
 function renderFacets(r) {
   let html = "";
   const chips = [];
   for (const f of FIXED) if (query[f]) chips.push({ label: t(TITLES[f]) + ": " + shown(f, query[f]), clear: () => { query[f] = null; } });
-  query.attributes.forEach(([k, v], i) => chips.push({ label: k + ": " + v, clear: () => { query.attributes.splice(i, 1); } }));
+  query.attributes.forEach(([k, v], i) => chips.push({ label: t(k) + ": " + attrValue(v), clear: () => { query.attributes.splice(i, 1); } }));
   if (chips.length) {
     html += '<div class="chips">' + chips.map((c, i) => '<span class="chip" data-chip="' + i + '">' + esc(c.label) + " ✕</span>").join("") + '<span class="chip" data-chip="all">' + esc(t("Clear filters")) + "</span></div>";
   }
@@ -159,7 +202,7 @@ function renderFacets(r) {
     if (!values.length) return "";
     const open = expanded[name] || values.length <= 8;
     const list = (open ? values : values.slice(0, 8)).map((v, i) =>
-      '<li class="' + (selected === v.value ? "sel" : "") + '" data-facet="' + esc(name) + '" data-attr="' + (attribute ? 1 : 0) + '" data-i="' + i + '"><span>' + esc(attribute ? v.value : shown(name, v.value)) + '</span><span class="count">' + v.count + "</span></li>").join("");
+      '<li class="' + (selected === v.value ? "sel" : "") + '" data-facet="' + esc(name) + '" data-attr="' + (attribute ? 1 : 0) + '" data-i="' + i + '"><span>' + esc(attribute ? attrValue(v.value) : shown(name, v.value)) + '</span><span class="count">' + v.count + "</span></li>").join("");
     const more = open ? "" : '<li class="more" data-more="' + esc(name) + '">… ' + (values.length - 8) + "</li>";
     return '<div class="facet"><h3>' + esc(title) + "</h3><ul>" + list + more + "</ul></div>";
   };
@@ -198,7 +241,8 @@ function renderResults(r) {
     '</select></label><label><input type="checkbox" id="desc"' + (query.descending ? " checked" : "") + "> " + esc(t("Descending")) + "</label>" +
     "<label>" + esc(t("Per page")) + ' <select id="limit">' + LIMITS.map(n => '<option value="' + n + '"' + (query.limit === n ? " selected" : "") + ">" + n + "</option>").join("") + "</select></label>" +
     (view === "favorites" || query.attributes.length ? "" : '<a href="' + esc(exportUrl()) + '">' + esc(t("Export (CSV)")) + "</a>") +
-    (mayCreateParts() ? '<button class="primary" id="new-part">' + esc(t("New part")) + "</button>" : "") + "</span></div>";
+    (mayCreateParts() ? '<button class="primary" id="new-part">' + esc(t("New part")) + "</button>" : "") +
+    (session ? '<button id="suggest-part">' + esc(t("Suggest a new part")) + "</button>" : "") + "</span></div>";
   if (!r.parts.length) html += '<div class="status">' + esc(t("No parts found")) + "</div>";
   else {
     html += '<div class="table-wrap"><table><thead><tr><th></th><th>' + esc(t("Part number")) + "</th><th>" + esc(t("Description")) + '</th><th class="hide-narrow">' + esc(t("Manufacturer")) + '</th><th class="hide-narrow">' + esc(t("Product group")) + '</th><th class="num">' + esc(t("Price")) + "</th><th>" + esc(t("Lifecycle")) + "</th></tr></thead><tbody>";
@@ -220,6 +264,7 @@ function renderResults(r) {
   // The page that shows the first part of the current one.
   el("limit").onchange = e => { const n = +e.target.value; save("limit", n); query.offset = Math.floor(query.offset / n) * n; query.limit = n; go(); };
   if (el("new-part")) el("new-part").onclick = () => partForm(null);
+  if (el("suggest-part")) el("suggest-part").onclick = () => { view = "submit"; submitNumber = ""; go(); };
   if (el("prev")) el("prev").onclick = () => { query.offset = Math.max(0, query.offset - query.limit); go(); };
   if (el("next")) el("next").onclick = () => { query.offset += query.limit; go(); };
   document.querySelectorAll("tbody tr").forEach(tr => tr.onclick = async e => {
@@ -260,7 +305,8 @@ async function showPart(number) {
   const files = p.attachments || [];
   let html = '<div class="detail"><div class="head"><div class="with-logo">' + logoImg(p.catalog || "", "logo-medium") + '<div><a href="#" id="back">← ' + esc(t("Back to the results")) + "</a><h2>" + esc(p.number) + "</h2><div>" + esc(p.description) + " " +
     '<span class="badge ' + life + '">' + esc(key("lifecycle", life)) + "</span>" + (p.successor ? " " + tf("Replaced by {}", "\u0001") .replace("\u0001", partLink(p.successor)) : "") + "</div></div></div>";
-  const actions = (session ? '<button id="fav">' + (fav ? "★ " + esc(t("Remove from favorites")) : "☆ " + esc(t("Add to favorites"))) + "</button>" : "") +
+  const actions = (session ? '<button id="fav">' + (fav ? "★ " + esc(t("Remove from favorites")) : "☆ " + esc(t("Add to favorites"))) + "</button>" +
+    '<button id="suggest-removal">' + esc(t("Request removal")) + "</button>" : "") +
     (mayOnPart("edit_parts", p) ? '<button id="edit-part">' + esc(t("Edit")) + "</button>" : "") +
     (mayOnPart("delete_parts", p) ? '<button class="danger" id="delete-part">' + esc(t("Delete")) + "</button>" : "");
   html += actions ? '<div class="buttons" style="margin-top:0">' + actions + '<span id="part-msg"></span></div>' : "";
@@ -268,11 +314,11 @@ async function showPart(number) {
   html += box(t("General"), rows([
     ["Type number", esc(p.type_number)], ["Order number", esc(p.order_number)], ["Manufacturer", esc(p.manufacturer)], ["Supplier", esc(p.supplier)],
     ["Product top group", esc(key("top_group", p.top_group || "Electrical"))], ["Product group", esc(t(p.group))], ["Product subgroup", esc(t(p.subgroup))],
-    ["Catalog", esc(catalogNames[(p.catalog || "").toLowerCase()] || p.catalog || "")], ["Identifier", esc(p.identifier)], ["Note", esc(p.note)],
+    ["Catalog", esc(catalogNames[(p.catalog || "").toLowerCase()] || p.catalog || "")], ["Identifier", esc(p.identifier)], ["Note", esc(p.note)], ["Licence or source", esc(p.licence)],
     ["Last change", esc(date(p.modified))]]));
   html += box(t("Technical data"), rows([
     ["Voltage", esc(p.voltage)], ["Current", esc(p.current)], ["Power", esc(p.power)], ["Technical data", esc(p.tech_data)], ["Certificates", esc(p.certificates)],
-    ["Datasheet", webLink(p.datasheet) ? '<a href="' + esc(p.datasheet) + '" target="_blank" rel="noopener noreferrer">' + esc(p.datasheet) + "</a>" : esc(p.datasheet)],
+    ["Datasheet", webLink(p.datasheet) ? "" : esc(p.datasheet)],
     ["Functions", esc((p.functions || []).map(f => key("fn", f.kind) + (f.pins ? " " + f.pins : "")).join("\n"))]]));
   html += box(t("Commercial data") + " / " + t("Mounting data"), rows([
     ["Price", money(p) + (p.price_unit > 1 ? " / " + p.price_unit + " " + esc(p.quantity_unit) : "")], ["Width", mm(p.width)], ["Height", mm(p.height)], ["Depth", mm(p.depth)],
@@ -281,6 +327,7 @@ async function showPart(number) {
     ["Mounting holes", (md.holes || []).length ? esc((md.hole_thread || "") + ": " + md.holes.map(h => h[0] + "," + h[1]).join("; ")) : ""],
     ["Door cutout", cutout(md.door_cutout)], ["Cutout", cutout(md.cutout)]]));
   const relatedList = list => list.map(a => partLink(a.number) + (a.description ? ' <span class="muted">' + esc(a.description) + "</span>" : "")).join("<br>");
+  html += box(t("Links"), rows(linkRows(allLinks(p))));
   html += box(t("Accessories"), rows([
     ["Accessory", p.accessory ? esc(t("Yes")) + " · " + esc(key("mount", p.accessory_mount || "Auto")) : ""],
     ["Accessories", relatedList(related.accessories || [])], ["Fits", relatedList(related.fits || [])]]));
@@ -309,6 +356,8 @@ async function showPart(number) {
   if (fb) fb.onclick = async () => { await toggleFavorite(p.number); showPart(p.number); };
   const eb = document.getElementById("edit-part");
   if (eb) eb.onclick = () => partForm(p);
+  const rb = document.getElementById("suggest-removal");
+  if (rb) rb.onclick = () => { location.hash = "remove=" + encodeURIComponent(p.number); };
   const db = document.getElementById("delete-part");
   if (db) db.onclick = async () => {
     if (!confirm(tp("Delete part {}?", p.number))) return;
@@ -462,7 +511,7 @@ async function showCatalogs() {
   if (!list.length) { content('<div class="status">–</div>'); return; }
   list.forEach(rememberCatalog);
   content('<div class="cards">' + list.map((c, i) => '<div class="box">' + (c.logo ? '<div class="card-logo">' + logoImg(c, "logo-large") + "</div>" : "") + "<h3>" + esc(c.manufacturer) + "</h3><strong>" + esc(c.name) + "</strong>" +
-    rows([["Version", esc(c.version)], ["Parts", String(c.parts)], ["Last change", esc(date(c.modified))]]) + (c.description ? '<p class="muted">' + esc(c.description) + "</p>" : "") +
+    rows([["Version", esc(c.version)], ["Parts", String(c.parts)], ["Last change", esc(date(c.modified))]]) + (c.description ? '<p class="muted">' + esc(c.description) + "</p>" : "") + rows(linkRows(c.links)) +
     '<button data-c="' + i + '">' + esc(t("Show parts")) + "</button></div>").join("") + "</div>");
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
     const c = list[+b.dataset.c];
@@ -475,7 +524,7 @@ function route() {
   if (m) { showPart(decodeURIComponent(m[1])); return; }
   readHash();
   if (view === "dashboard" && !(serverInfo && serverInfo.dashboard)) view = "parts";
-  if (view === "catalogs") showCatalogs(); else if (view === "admin") showAdmin(); else if (view === "dashboard") showDashboard(); else search();
+  if (view === "catalogs") showCatalogs(); else if (view === "admin") showAdmin(); else if (view === "dashboard") showDashboard(); else if (view === "submit") submissionForm(); else search();
 }
 
 async function footer() {
@@ -495,6 +544,7 @@ async function footer() {
 function privacy() {
   return [
     t("The server records who changed a part and when (the history of the part)."),
+    t("The server records who suggested a part or asked for its removal."),
     t("The favorites of a user are stored with the account."),
   ];
 }
@@ -513,7 +563,7 @@ async function start() {
     e.preventDefault();
     query.q = document.getElementById("q").value.trim() || null;
     query.offset = 0;
-    if (view === "catalogs" || view === "admin" || view === "dashboard") view = "parts";
+    if (view === "catalogs" || view === "admin" || view === "dashboard" || view === "submit") view = "parts";
     go();
   };
   document.getElementById("home").onclick = e => { e.preventDefault(); home(); };

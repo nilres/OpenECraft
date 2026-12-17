@@ -3,9 +3,22 @@
     "id": "beckhoff",
     "name": "Beckhoff",
     "manufacturer": "Beckhoff",
-    "version": "2026.1",
-    "description": "EtherCAT coupler and EtherCAT terminals (digital and analog I/O, system terminals). Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "EtherCAT coupler and EtherCAT terminals (digital and analog I/O, system terminals). Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.beckhoff.com/en-en/support/download-finder/",
+        "title": "Beckhoff download finder"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://www.beckhoff.com/{type_number}"
+    }
+  ],
   "parts": [
     {
       "number": "BECK.EK1100",

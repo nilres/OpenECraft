@@ -6,6 +6,7 @@
 //! cables and tubes are laid out side by side on another thread ([`Layouts`]); until
 //! that is done the scene shows them as they were routed.
 
+use openecraft_core::panel::EnclosureExt;
 use super::routing_ui::RouteRef;
 use super::{door_swing, door_swing_dir, PanelUi, DOOR_OPEN_ANGLE, OUTER_WALLS, WIRE_HIGHLIGHT};
 use openecraft_core::analysis::Analysis;
@@ -550,6 +551,15 @@ impl Layouts {
 }
 
 static NEXT_SCENE: AtomicU64 = AtomicU64::new(1);
+
+impl Scene3d {
+    /// A scene of nothing but `faces`, with no layout behind it (see [`super::faces3d`]).
+    pub(super) fn of_faces(faces: Vec<SceneFace>) -> Scene3d {
+        let pts: Vec<V3> = faces.iter().flat_map(|f| f.pts[..f.n as usize].to_vec()).collect();
+        let bounds = if pts.is_empty() { ([0.0; 3], [0.0; 3]) } else { bounds(&pts) };
+        Scene3d { id: NEXT_SCENE.fetch_add(1, Ordering::Relaxed), bounds, faces, ..Default::default() }
+    }
+}
 
 /// Hash of a set whatever the order of its elements.
 fn unordered<T: Hash>(items: impl Iterator<Item = T>) -> u64 {
@@ -1398,7 +1408,12 @@ impl PanelUi {
                             add_box(&mut s, 0, side, None, min, max, color, None, None, false);
                         }
                         // The sheet of a swing frame turns with it.
-                        Role::Plane(id) => add_box(&mut s, 1, None, None, min, max, color, None, frame_of(Face::Plane(id, 0)), false),
+                        Role::Plane(id) => {
+                            // A barrier in the colour of insulating material.
+                            let barrier = panel::plane(e, id).is_some_and(|pl| pl.kind == panel::PlaneKind::Barrier);
+                            let color = if barrier { Color32::from_rgb(214, 170, 74) } else { color };
+                            add_box(&mut s, 1, None, None, min, max, color, None, frame_of(Face::Plane(id, 0)), false)
+                        }
                         Role::MountingPlate | Role::Body | Role::RackRails | Role::Standoffs(_) => add_box(&mut s, 1, None, None, min, max, color, None, None, false),
                         Role::Plinth | Role::BayingKit => add_box(&mut s, 0, None, None, min, max, color, None, None, false),
                     }
@@ -1629,7 +1644,9 @@ impl PanelUi {
                         (lo[across], hi[across]) = (b0[across] + side, b1[across] - side);
                         (lo[2], hi[2]) = (b0[2] + side, b0[2] + side + depth);
                         channels.push(Channel { inside: seen(up_box((lo, hi))), floor: pose.turn([0.0, 0.0, 1.0]), rim: panel::duct_walls(it).0 - side, wall: side });
-                        lids.push(seen(up_box(([b0[0], b0[1], b1[2]], [b1[0], b1[1], b1[2] + dpt]))));
+                        // Its cover and what is above it, down to the top of its walls: a way
+                        // into the duct comes in under the cover, through the slots.
+                        lids.push(seen(up_box(([b0[0], b0[1], b0[2] + panel::duct_walls(it).1], [b1[0], b1[1], b1[2] + dpt]))));
                         duct_parts.extend(panel::duct_boxes(e, it, false).into_iter().filter(|(_, _, finger)| !finger).map(|(bx, ..)| seen(up_box(bx))));
                     }
                     for (bx, [r, g, b], finger) in panel::duct_boxes(e, it, !self.open_ducts) {
@@ -1731,7 +1748,7 @@ impl PanelUi {
                 if !self.show_wires && !selected && !done {
                     continue;
                 }
-                let (color, stripe, width) = super::wire_look(&wire.color, selected, done, selected_wire.is_some());
+                let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, selected, done, selected_wire.is_some());
                 let diameter = openecraft_core::harness::outer_diameter(&wire.cross_section);
                 // Door ends run along the door and over the hinge loop; the part on the
                 // door swings with it (and how far each point turns with the door).

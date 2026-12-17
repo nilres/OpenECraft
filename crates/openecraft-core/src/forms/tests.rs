@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::ReportKind;
 use crate::sample::demo_project;
 
 #[test]
@@ -99,7 +100,7 @@ fn long_values_shrink_to_their_width() {
 
 #[test]
 fn report_columns_follow_the_form() {
-    let headers: Vec<Text> = ["Tag", "Name", "Part"].map(Text::Borrowed).to_vec();
+    let headers = three();
     assert_eq!(report_columns(None, &headers), vec![0, 1, 2]);
     let f = ReportForm { columns: vec!["Part".into(), "Unknown".into(), "Tag".into()], ..Default::default() };
     assert_eq!(report_columns(Some(&f), &headers), vec![2, 0]);
@@ -114,7 +115,7 @@ fn merging_title_blocks_replaces_by_name() {
     let mut own = builtin().remove(0);
     own.name = "Company".into();
     let mut lib = FormLibrary { title_blocks: vec![own.clone()], ..Default::default() };
-    assert_eq!(merge(&mut prj, FormLibrary::from_json(&serde_json::to_string(&lib).unwrap()).unwrap()), (1, 0));
+    assert_eq!(merge(&mut prj, FormLibrary::from_json(&serde_json::to_string(&lib).unwrap()).unwrap()), Merged { title_blocks: 1, ..Default::default() });
     own.items.clear();
     lib.title_blocks = vec![own];
     merge(&mut prj, lib);
@@ -129,7 +130,7 @@ fn merging_report_schemes_replaces_by_report_and_name() {
     let scheme = |kind: ReportKind, title: &str| ReportScheme { name: "Workshop".into(), kind: kind.into(), form: ReportForm { title: title.into(), ..Default::default() } };
     let lib = FormLibrary { schemes: vec![scheme(ReportKind::DeviceList, "a"), scheme(ReportKind::TerminalDiagram, "b")], ..Default::default() };
     let json = serde_json::to_string(&lib).unwrap();
-    assert_eq!(merge(&mut prj, FormLibrary::from_json(&json).unwrap()), (0, 2));
+    assert_eq!(merge(&mut prj, FormLibrary::from_json(&json).unwrap()), Merged { schemes: 2, ..Default::default() });
     merge(&mut prj, FormLibrary { schemes: vec![scheme(ReportKind::DeviceList, "c")], ..Default::default() });
     assert_eq!(prj.forms.schemes.len(), 2);
     assert_eq!(report_form(&prj, ReportKind::DeviceList, "Workshop").unwrap().title, "c");
@@ -423,7 +424,7 @@ fn title_blocks_by_page_type_and_plot_frame() {
     let mut frame = crate::frame::of_page(&prj, page);
     frame.name = "Mine".into();
     frame.title_block = NONE.into();
-    crate::frame::set(&mut prj, frame);
+    crate::frame::set(&mut prj, frame).unwrap();
     prj.pages[page].frame = "Mine".into();
     assert_eq!(title_block_name(&prj, page), NONE, "the frame's before the project default");
     prj.forms.page_type_title_blocks.insert("schematic".into(), STANDARD.into());
@@ -432,6 +433,49 @@ fn title_blocks_by_page_type_and_plot_frame() {
     assert_eq!(title_block_name(&prj, page), COMPACT, "the page's own first");
     assert_eq!(page_type(prj.pages[0].kind), "cover");
     assert!(PAGE_TYPES.iter().all(|(k, _)| PAGE_TYPES.iter().filter(|(x, _)| x == k).count() == 1));
+}
+
+#[test]
+fn renaming_and_deleting_a_title_block_follow_every_place_that_chooses_it() {
+    let mut prj = demo_project();
+    prj.forms.title_blocks.push(Form { name: " Mine ".into(), items: Vec::new() });
+    let mut frame = crate::frame::of_page(&prj, 1);
+    frame.name = "Frame".into();
+    frame.title_block = " Mine ".into();
+    crate::frame::set(&mut prj, frame).unwrap();
+    prj.page_templates.push(crate::page_templates::PageTemplate { name: "T".into(), title_block: " Mine ".into(), ..Default::default() });
+    prj.forms.page_type_title_blocks.insert("schematic".into(), " Mine ".into());
+    prj.forms.default_title_block = " Mine ".into();
+    prj.pages[1].title_block = " Mine ".into();
+    // A frame and a page template a standard holds.
+    let lib = prj.standards.libraries.entry("iec".into()).or_default();
+    lib.plot_frame.push(crate::model::frame::PlotFrame { name: "Iec".into(), title_block: " Mine ".into(), ..Default::default() });
+    lib.page_template.push(crate::page_templates::PageTemplate { name: "Iec".into(), title_block: " Mine ".into(), ..Default::default() });
+    // A page parked in a model option that is switched off.
+    let mut parked = prj.pages[2].clone();
+    parked.title_block = " Mine ".into();
+    let item = crate::model::options::Item::Page(Box::new(parked));
+    prj.model_options.options.push(crate::model::options::ModelOption { parked: vec![crate::model::options::Parked { page: 0, index: 0, item, order: Vec::new() }], ..Default::default() });
+    let before = prj.clone();
+    assert_eq!(rename_title_block(&mut prj, " Mine ", "  "), Err(tr("A title block needs a name").into()));
+    assert_eq!(rename_title_block(&mut prj, " Mine ", COMPACT), Err(tr_fmt!("{} exists already", COMPACT)));
+    assert_eq!(rename_title_block(&mut prj, "Other", "New"), Err(tr_fmt!("No title block of the project named {}", "Other")));
+    assert_eq!(prj, before);
+    // A name stored untrimmed by an older version is found as it is; the new one is trimmed.
+    assert_eq!(rename_title_block(&mut prj, " Mine ", " Ours "), Ok(()));
+    assert_eq!(prj.forms.title_blocks.last().unwrap().name, "Ours");
+    let chosen = |prj: &Project| {
+        let crate::model::options::Item::Page(parked) = &prj.model_options.options.last().unwrap().parked[0].item else { panic!("a parked page") };
+        let lib = &prj.standards.libraries["iec"];
+        [&prj.pages[1].title_block, &parked.title_block, &prj.page_templates.last().unwrap().title_block, &prj.forms.frames.last().unwrap().title_block, &prj.forms.default_title_block, &lib.plot_frame[0].title_block, &lib.page_template[0].title_block].map(String::clone)
+    };
+    assert_eq!(chosen(&prj), ["Ours"; 7].map(String::from));
+    assert_eq!(prj.forms.page_type_title_blocks["schematic"], "Ours");
+    assert!(!delete_title_block(&mut prj, " Mine "));
+    assert!(delete_title_block(&mut prj, "Ours"));
+    assert!(prj.forms.title_blocks.iter().all(|f| f.name != "Ours"));
+    assert_eq!(chosen(&prj), [""; 7].map(String::from));
+    assert!(!prj.forms.page_type_title_blocks.contains_key("schematic"), "the page type takes the default");
 }
 
 #[test]
@@ -481,17 +525,50 @@ fn the_stamp_follows_the_revision_workflow() {
 }
 
 #[test]
+fn form_libraries_carry_report_definitions() {
+    let def = |name: &str, title: &str| ReportDef { name: name.into(), title: title.into(), ..Default::default() };
+    let mut prj = Project::default();
+    prj.forms.title_blocks.clear();
+    prj.forms.report_defs = vec![def("a", "New"), def("b", "New")];
+    let lib = FormLibrary::of(&prj);
+    assert!(!lib.is_empty());
+    let mut other = Project::default();
+    other.forms.report_defs = vec![def("own", "Own"), def("a", "Old")];
+    let n = merge(&mut other, FormLibrary::from_json(&serde_json::to_string(&lib).unwrap()).unwrap());
+    assert_eq!(n.report_defs, 2);
+    assert_eq!(other.forms.report_defs, [def("own", "Own"), def("a", "New"), def("b", "New")]);
+}
+
+#[test]
 fn form_libraries_carry_plot_frames() {
     let mut prj = demo_project();
     let mut frame = crate::frame::find(&prj, crate::frame::DEFAULT);
     frame.name = "Company A3".into();
-    crate::frame::set(&mut prj, frame);
+    crate::frame::set(&mut prj, frame).unwrap();
     let lib = FormLibrary::of(&prj);
     assert!(!lib.is_empty() && FormLibrary::default().is_empty());
     let text = serde_json::to_string(&lib).unwrap();
     let mut other = demo_project();
-    merge(&mut other, FormLibrary::from_json(&text).unwrap());
+    let n = merge(&mut other, FormLibrary::from_json(&text).unwrap());
+    assert_eq!((n.frames, n.shadowed.len()), (1, 0));
     assert!(other.forms.frames.iter().any(|f| f.name == "Company A3"));
+    // A frame a standard of the project shadows is left out and named; the title blocks,
+    // schemes and other frames are taken all the same.
+    let mut shadowed = demo_project();
+    let mut iec = crate::frame::find(&prj, crate::frame::DEFAULT);
+    iec.name = "Company A3".into();
+    shadowed.standards.libraries.entry("iec".into()).or_default().plot_frame.push(iec);
+    shadowed.standards.order = vec!["iec".into()];
+    let mut lib = FormLibrary::from_json(&text).unwrap();
+    let mut other_frame = lib.frames[0].clone();
+    other_frame.name = "Company A2".into();
+    lib.frames.push(other_frame);
+    lib.title_blocks.push(Form { name: "Mine".into(), items: Vec::new() });
+    let blocks = lib.title_blocks.len();
+    let n = merge(&mut shadowed, lib);
+    assert_eq!((n.title_blocks, n.frames, n.shadowed), (blocks, 1, vec!["Company A3".to_string()]));
+    assert!(shadowed.forms.title_blocks.iter().any(|f| f.name == "Mine"));
+    assert!(shadowed.forms.frames.iter().any(|f| f.name == "Company A2") && shadowed.forms.frames.iter().all(|f| f.name != "Company A3"));
     // Files without frames still load.
     assert!(FormLibrary::from_json(r#"{"title_blocks": []}"#).unwrap().frames.is_empty());
 }
@@ -596,4 +673,161 @@ fn narrow_lettering_and_widths_of_the_drawn_font() {
     let mut d = Record::default();
     draw_at(&mut d, &Form { name: "x".into(), items: vec![text("A", 0.0, 0.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
     assert!(d.styled.is_empty());
+}
+
+fn three() -> Table {
+    Table::new(["Tag", "Name", "Part"])
+}
+
+#[test]
+fn moving_a_report_column_keeps_the_hidden_ones_hidden() {
+    let mut f = ReportForm { columns: vec!["Tag".into(), "Part".into()], ..Default::default() };
+    move_report_column(&mut f, &three(), "Part", Some("Tag")).unwrap();
+    assert_eq!(f.columns, vec!["Part", "Tag"]);
+    assert_eq!(report_columns(Some(&f), &three()), vec![2, 0]);
+    // A hidden column is no shown one to move or to move before.
+    assert!(move_report_column(&mut f, &three(), "Name", None).is_err());
+    assert!(move_report_column(&mut f, &three(), "Tag", Some("Name")).is_err());
+}
+
+#[test]
+fn moving_when_all_columns_are_shown_stores_an_explicit_order() {
+    let mut f = ReportForm::default();
+    move_report_column(&mut f, &three(), "Part", Some("Tag")).unwrap();
+    assert_eq!(f.columns, vec!["Part", "Tag", "Name"]);
+}
+
+#[test]
+fn moving_back_to_header_order_clears_the_columns() {
+    let mut f = ReportForm { columns: vec!["Name".into(), "Tag".into(), "Part".into()], ..Default::default() };
+    move_report_column(&mut f, &three(), "Name", Some("Part")).unwrap();
+    assert!(f.columns.is_empty());
+    // A part of the columns in header order stays a list: it hides the others.
+    let mut f = ReportForm { columns: vec!["Part".into(), "Tag".into()], ..Default::default() };
+    move_report_column(&mut f, &three(), "Part", None).unwrap();
+    assert_eq!(f.columns, vec!["Tag", "Part"]);
+}
+
+#[test]
+fn a_moved_report_column_survives_save_and_reload() {
+    let mut prj = Project::default();
+    let mut form = ReportForm::default();
+    move_report_column(&mut form, &three(), "Name", Some("Tag")).unwrap();
+    prj.forms.schemes.push(ReportScheme { name: "Workshop".into(), kind: ReportKind::DeviceList.into(), form });
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(report_columns(Some(&back.forms.schemes[0].form), &three()), vec![1, 0, 2]);
+}
+
+#[test]
+fn move_before_an_unknown_column_is_refused() {
+    let mut f = ReportForm::default();
+    let e = move_report_column(&mut f, &three(), "Tag", Some("Colour")).unwrap_err();
+    assert!(e.contains("Colour"), "{e}");
+    assert!(move_report_column(&mut f, &three(), "Colour", None).is_err());
+    assert!(f.columns.is_empty());
+}
+
+#[test]
+fn renaming_and_deleting_a_scheme_follow_its_blocks_and_report_pages_parked_ones_too() {
+    use crate::model::options::{Item, ModelOption, Parked};
+    use crate::model::report_blocks::{ReportBlock, ReportPart};
+    let kind = ReportId::from(ReportKind::DeviceList);
+    let mut prj = demo_project();
+    for name in ["S1", "S2"] {
+        prj.forms.schemes.push(ReportScheme { name: name.into(), kind, form: ReportForm::default() });
+    }
+    prj.report_blocks.push(ReportBlock { name: "B".into(), kind, scheme: "S1".into(), ..Default::default() });
+    let mut page = prj.pages[2].clone();
+    (page.kind, page.report) = (PageKind::Report(kind), Some(ReportPart { scheme: "S1".into(), ..Default::default() }));
+    prj.pages.push(page.clone());
+    prj.model_options.options.push(ModelOption { parked: vec![Parked { page: 0, index: 0, item: Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
+    let chosen = |prj: &Project| {
+        let Item::Page(parked) = &prj.model_options.options.last().unwrap().parked[0].item else { panic!("a parked page") };
+        [&prj.report_blocks.last().unwrap().scheme, &prj.pages.last().unwrap().report.as_ref().unwrap().scheme, &parked.report.as_ref().unwrap().scheme].map(String::clone)
+    };
+    assert!(rename_scheme(&mut prj, kind, "S1", "Workshop"));
+    assert_eq!(chosen(&prj), ["Workshop"; 3].map(String::from));
+    assert!(!delete_scheme(&mut prj, ReportKind::TerminalDiagram, "Workshop"), "a scheme of another report");
+    assert!(delete_scheme(&mut prj, kind, "Workshop"));
+    assert_eq!(chosen(&prj), [""; 3].map(String::from));
+    // A name a deleted scheme left behind is not taken over by a rename through it.
+    assert!(rename_scheme(&mut prj, kind, "S2", "Workshop"));
+    assert_eq!(chosen(&prj), [""; 3].map(String::from));
+}
+
+#[test]
+fn the_default_title_block_is_one_of_the_project_and_the_standard_one_is_kept_as_none() {
+    let mut prj = Project::new_default();
+    let other = names(&prj).into_iter().find(|n| n != STANDARD).unwrap();
+    set_default_title_block(&mut prj, &other).unwrap();
+    assert_eq!(prj.forms.default_title_block, other);
+    set_default_title_block(&mut prj, STANDARD).unwrap();
+    assert!(prj.forms.default_title_block.is_empty());
+    let before = prj.clone();
+    assert!(set_default_title_block(&mut prj, "Nothing").unwrap_err().contains("Nothing"));
+    assert_eq!(prj, before);
+}
+
+/// A report with the part data a form named as a column (`on_demand`), as the bill of materials makes it.
+fn with_identifier() -> Table {
+    let mut t = Table::new(["Tag", "Name", "Identifying letter"]);
+    t.on_demand = vec![2];
+    t
+}
+
+#[test]
+fn part_data_is_named_by_its_key_its_field_or_its_title_in_any_language() {
+    for name in ["part.identifier", "identifier", "Identifier", " identifier ", "Identifying letter"] {
+        assert_eq!(part_column(name).map(|d| d.key.as_str()), Some("part.identifier"), "{name}");
+    }
+    assert_eq!(part_column("order_number").map(|d| d.key.as_str()), Some("part.order_number"));
+    assert_eq!(part_column("supplier").map(|d| d.key.as_str()), Some("part.supplier"));
+    assert_eq!(part_column("Bestellnummer").map(|d| d.key.as_str()), Some("part.order_number"));
+    assert_eq!(part_column("weight").map(|d| d.key.as_str()), Some("part.weight"));
+    // Data the bill of materials shows in its own columns is no further one; other names no part data.
+    for name in ["part.number", "manufacturer", "description", "Artikelnummer", "", "part.colour"] {
+        assert!(part_column(name).is_none(), "{name}");
+    }
+    let t = with_identifier();
+    assert_eq!(find_column(&t.headers, "identifier"), Some(2));
+    assert_eq!(find_column(&t.headers, "part.identifier"), Some(2));
+    assert_eq!(find_column(&t.headers, "Name"), Some(1));
+    assert_eq!(find_column(&t.headers, "supplier"), None);
+}
+
+#[test]
+fn a_column_on_demand_is_shown_only_by_a_form_that_names_it() {
+    let t = with_identifier();
+    assert_eq!(report_columns(None, &t), vec![0, 1]);
+    assert_eq!(report_columns(Some(&ReportForm::default()), &t), vec![0, 1]);
+    let f = ReportForm { columns: vec!["Tag".into(), "identifier".into()], ..Default::default() };
+    assert_eq!(report_columns(Some(&f), &t), vec![0, 2]);
+    // The list naming it stays when all columns are shown in their order.
+    assert_eq!(column_list(&t, &[0, 1, 2]), vec!["Tag", "Name", "Identifying letter"]);
+    assert!(column_list(&t, &[0, 1]).is_empty());
+    let mut f = ReportForm { columns: vec!["Name".into(), "Tag".into(), "identifier".into()], ..Default::default() };
+    move_report_column(&mut f, &t, "Name", Some("identifier")).unwrap();
+    assert_eq!(f.columns, vec!["Tag", "Name", "Identifying letter"]);
+}
+
+#[test]
+fn unknown_columns_are_the_names_of_a_form_no_column_has() {
+    let t = with_identifier();
+    let f = ReportForm {
+        columns: vec!["Tag".into(), "identifier".into(), "Artikelnummer".into()],
+        sort: vec![SortKey { column: "Lieferant".into(), descending: false }],
+        totals: vec!["Tag".into()],
+        ..Default::default()
+    };
+    assert_eq!(unknown_columns(&f, &t), vec!["Artikelnummer", "Lieferant"]);
+    assert!(unknown_columns(&ReportForm::default(), &t).is_empty());
+}
+
+#[test]
+fn only_the_bill_of_materials_offers_part_data() {
+    let t = Table::new(["Pos", "Part number", "Identifying letter"]);
+    let offered: Vec<&str> = offered_columns(ReportKind::BillOfMaterials.into(), &t).iter().map(|d| d.key.as_str()).collect();
+    assert!(offered.contains(&"part.order_number") && offered.contains(&"part.supplier"), "{offered:?}");
+    assert!(!offered.contains(&"part.identifier"), "shown already");
+    assert!(offered_columns(ReportKind::DeviceList.into(), &t).is_empty());
 }

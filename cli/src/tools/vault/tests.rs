@@ -1,5 +1,6 @@
 use super::*;
 use crate::testing::*;
+use openecraft_core::model::{Project, ProjectInfo, FORMAT};
 
 fn connected(vault: &FakeVault) -> Session {
     let mut s = session_with_vault(vault);
@@ -103,6 +104,20 @@ fn exports_and_files_are_added() {
 }
 
 #[test]
+fn files_put_into_the_vault_are_named_after_the_project_as_the_editor_names_them() {
+    let vault = FakeVault::default();
+    let mut s = connected(&vault);
+    run(&mut s, "new_project", json!({ "name": "Plant 1.2", "demo": true })).unwrap();
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root", "format": "wire_list" })).unwrap();
+    assert_eq!(up["name"], openecraft_core::projects::file_name("Plant 1.2", "csv"));
+    assert_eq!(up["name"], "Plant 1.2.csv");
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root", "connector": "pdm" })).unwrap();
+    assert_eq!(up["name"], "Plant 1.2_pdm.json");
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root" })).unwrap();
+    assert_eq!(up["name"], "Plant 1.2.oec");
+}
+
+#[test]
 fn item_links_are_taken_over_from_vault_items() {
     let vault = FakeVault::default();
     let mut s = connected(&vault);
@@ -123,4 +138,88 @@ fn item_links_are_taken_over_from_vault_items() {
     let items = &s.project().unwrap().integration.items;
     assert_eq!((items[&numbers[0]].item_id.as_str(), items[&numbers[0]].revision.as_str()), (numbers[0].as_str(), "B"));
     assert_eq!((items[&numbers[1]].item_id.as_str(), items[&numbers[1]].lifecycle.as_str()), ("100023", "Work in Progress"));
+}
+
+/// A session with `vault_open` for a project in the vault: of format 0 (`old`) or of this format.
+fn vault_with(old: bool) -> (Session, String) {
+    let vault = FakeVault::default();
+    let current = Project { info: ProjectInfo { name: "Current".into(), ..Default::default() }, ..Default::default() }.to_json();
+    vault.add("7", "Plant.oec", if old { OLD.as_bytes() } else { current.as_bytes() });
+    let version = vault.files.borrow()[0].versions[0].0.clone();
+    (connected(&vault), version)
+}
+
+#[test]
+fn a_project_of_an_older_format_from_the_vault_opens_in_memory_without_consent() {
+    let (mut s, version) = vault_with(true);
+    let opened = run(&mut s, "vault_open", json!({ "version": version })).unwrap();
+    assert_eq!(opened["project"], "Old");
+    assert!(opened["conversion"].is_string());
+    // A local file of this format is written over as before.
+    let dir = temp_dir("vault-older-current");
+    let local = dir.join("plant.oec");
+    std::fs::write(&local, Project::default().to_json()).unwrap();
+    run(&mut s, "vault_open", json!({ "version": version, "path": local.to_str().unwrap() })).unwrap();
+    assert!(std::fs::read_to_string(&local).unwrap().contains("Old"));
+    assert!(!dir.join(format!("plant.oec.format{}.bak", FORMAT)).exists());
+}
+
+#[test]
+fn a_local_project_file_of_an_older_format_is_written_over_only_with_upgrade() {
+    // The format of the local file decides, also for a project of this format in the vault.
+    let (mut s, version) = vault_with(false);
+    let dir = temp_dir("vault-older-file");
+    let local = dir.join("old.oec");
+    std::fs::write(&local, OLD).unwrap();
+    let e = run(&mut s, "vault_open", json!({ "version": version, "path": local.to_str().unwrap() })).unwrap_err();
+    assert!(e.contains("old.oec") && e.contains("upgrade") && !e.contains("convert_project"), "{e}");
+    assert_eq!(std::fs::read_to_string(&local).unwrap(), OLD);
+    run(&mut s, "vault_open", json!({ "version": version, "path": local.to_str().unwrap(), "upgrade": true })).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), OLD);
+    assert!(std::fs::read_to_string(&local).unwrap().contains("Current"));
+}
+
+#[test]
+fn a_local_project_folder_or_split_project_of_an_older_format_is_kept_whole() {
+    for (name, data) in [("plant.oecproj", "project.json"), ("plant.oecp", "plant.oecp")] {
+        let (mut s, version) = vault_with(false);
+        let dir = temp_dir(&format!("vault-older-{name}"));
+        let target = dir.join("plant").join(name);
+        run(&mut s, "new_project", json!({ "name": "Mine", "demo": true, "path": target.to_str().unwrap() })).unwrap();
+        make_older(&dir.join("plant").join(data));
+        let before = relative_bytes(&dir.join("plant"));
+        let args = json!({ "version": version, "path": target.to_str().unwrap() });
+        assert!(run(&mut s, "vault_open", args.clone()).unwrap_err().contains("upgrade"), "{name}");
+        assert_eq!(relative_bytes(&dir.join("plant")), before, "{name}");
+        let mut args = args;
+        args["upgrade"] = json!(true);
+        run(&mut s, "vault_open", args).unwrap();
+        assert_eq!(relative_bytes(&dir.join(format!("plant.format{}.bak", FORMAT - 1))), before, "{name}");
+    }
+}
+
+#[test]
+fn the_vault_tools_that_change_the_project_are_named_steps() {
+    let vault = FakeVault::default();
+    let mut s = connected(&vault);
+    run(&mut s, "new_project", json!({ "name": "Demo", "demo": true })).unwrap();
+    // The export of a connector notes what it exported, as one step of the project.
+    let up = one_step(&mut s, "vault_upload", json!({ "folder": "root", "connector": "pdm" }), "vault_upload");
+    assert_eq!(up["name"], "Demo_pdm.json");
+    // The exchange file and the project itself only read.
+    let steps = s.steps();
+    run(&mut s, "vault_upload", json!({ "folder": "root", "connector": "exchange" })).unwrap();
+    run(&mut s, "vault_upload", json!({ "folder": "root", "name": "Plant.oec" })).unwrap();
+    assert_eq!(s.steps(), steps);
+    refused(&mut s, "vault_upload", json!({ "folder": "root", "connector": "sap" }));
+    // The baseline of an export is no step when nothing was uploaded.
+    refused(&mut s, "vault_upload", json!({ "file": "999", "connector": "pdm" }));
+
+    let numbers: Vec<String> = s.project().unwrap().parts.iter().map(|p| p.number.clone()).collect();
+    vault.items.borrow_mut().push(json!({ "id": "1", "number": numbers[0], "revision": "B", "state": "Released", "version": 3 }));
+    let steps = s.steps();
+    run(&mut s, "vault_sync_items", json!({})).unwrap();
+    assert_eq!(s.steps(), steps, "a preview records no step");
+    let applied = one_step(&mut s, "vault_sync_items", json!({ "apply": true, "date": "2026-10-25" }), "vault_sync_items");
+    assert!(applied["applied"].as_u64().unwrap() > 0);
 }

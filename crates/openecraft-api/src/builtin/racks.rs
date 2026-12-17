@@ -4,7 +4,7 @@
 use crate::builtin::common::{enclosure_index, int_in};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, rack};
 use openecraft_core::parts::mechanics;
@@ -19,22 +19,19 @@ impl Plugin for Racks {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_racks",
         help: tr_const!("Lists the 19-inch racks with their rack units, the parts on them from the top and the free units"),
         params: &[optional("rack", Kind::Str, RACK)],
-        run: list_racks,
+        run: |c, a| list_racks(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "add_rack",
         help: tr_const!("Adds a 19-inch rack: a frame with two pairs of 19-inch mounting rails, as many rack units high as fit (42 U in 2000 mm)"),
@@ -105,7 +102,7 @@ fn add_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name").trim().to_string();
         if prj.layout.enclosures.iter().any(|e| e.name == name) {
-            return Err(tr_fmt!("Enclosure {} exists already", name));
+            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Enclosure {} exists already", name)));
         }
         let size = (a.num("width").unwrap_or(RACK_SIZE.0), a.num("height").unwrap_or(RACK_SIZE.1), a.num("depth").unwrap_or(RACK_SIZE.2));
         let least = (panel::RACK_WIDTH + 2.0 * FRAME, 2.0 * mechanics::RACK_MARGIN + panel::RACK_UNIT, MIN_DEPTH);
@@ -132,7 +129,7 @@ fn mount_in_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let face = match a.str("side").map(|s| s.trim().to_lowercase()).as_deref() {
             None | Some("front") => panel::Face::Plate,
             Some("rear") => panel::Face::Rear,
-            Some(other) => return Err(tr_fmt!("Unknown side of a rack: {} (front or rear)", other)),
+            Some(other) => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown side of a rack: {} (front or rear)", other))),
         };
         let id = panel::mount_in_rack_on(prj, ri, a.req("device"), unit, face)?;
         let e = &prj.layout.enclosures[ri];
@@ -142,7 +139,7 @@ fn mount_in_rack(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_racks(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_racks(prj: &Project, a: &Args) -> Result<Value, String> {
     let list = match a.str("rack") {
         Some(name) => vec![rack_index(prj, name)?],
         None => (0..prj.layout.enclosures.len()).filter(|&i| panel::is_rack(&prj.layout.enclosures[i])).collect(),

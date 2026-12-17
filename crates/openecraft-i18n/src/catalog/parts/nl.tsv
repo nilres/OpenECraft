@@ -14,6 +14,8 @@ A project names who changed it last.	Een project vermeldt wie het als laatste he
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Een rol is een set rechten. Toekenningen geven een gebruiker of groep een rol op projecten (* en ? als jokertekens, * voor alle); een weigerende toekenning neemt de rechten van de rol weer weg, wat andere toekenningen ook geven.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Een rol is een set rechten. Toekenningen geven een gebruiker of groep een rol op de artikelen van een fabrikant (* en ? als jokertekens, * voor alle); een weigerende toekenning neemt de rechten van de rol weer weg, wat andere toekenningen ook geven.
 A user name must not be empty or contain blanks	Een gebruikersnaam mag niet leeg zijn of spaties bevatten
+A workspace named {} exists already	Er bestaat al een werkruimte met de naam {}
+A workspace needs a name	Een werkruimte heeft een naam nodig
 Accept any certificate (test installations only)	Elk certificaat accepteren (alleen testinstallaties)
 Access rights	Toegangsrechten
 Access settings saved	Toegangsinstellingen opgeslagen
@@ -75,7 +77,6 @@ Central lubrication power units	Centrale smeeraggregaten
 Centrifugal pumps	Centrifugaalpompen
 Centrifuge	Centrifuge
 Certificate	Certificaat
-Changed	Gewijzigd
 Changed last	Laatst gewijzigd
 Changes allowed	Wijzigingen toegestaan
 Check control valve	Terugslagarmatuur
@@ -123,7 +124,6 @@ DC-DC converter	DC/DC-omvormer
 Dashboard	Dashboard
 Data recorder	Meetwaardenschrijver
 Database backup	Databaseback-up
-Datasheet	Gegevensblad
 Defined roles	Gedefinieerde rollen
 Delete catalog {} from the server?	Catalogus {} van de server verwijderen?
 Delete catalog {}?	Catalogus {} verwijderen?
@@ -135,6 +135,7 @@ Delete parts	Artikelen verwijderen
 Delete user {}? Their open projects are closed.	Gebruiker {} verwijderen? De geopende projecten van deze gebruiker worden gesloten.
 Delete user {}? Their sessions and favorites are removed.	Gebruiker {} verwijderen? De sessies en favorieten van deze gebruiker worden verwijderd.
 Deleted	Verwijderd
+Device description (GSD, ESI)	Apparaatbeschrijving (GSD, ESI)
 Digital sensor, general	Digitale sensor, algemeen
 Directional control valves	Wegventielen
 Directional control valves, coaxial	Coaxiale wegventielen
@@ -144,11 +145,11 @@ Directory groups	Groepen van de directoryservice
 Directory {} exists already. Change it?	Directoryservice {} bestaat al. Wijzigen?
 Dirt trap	Vuilvanger
 Discard the changes	De wijzigingen negeren
-Discard the unsaved changes of {}?	De niet-opgeslagen wijzigingen van {} negeren?
 Discontinued	Niet meer leverbaar
 Display device	Weergaveapparaat
 Document holder	Documentenhouder
 Door handle	Deurgreep
+Download page	Downloadpagina
 Drawings box	Tekeningenhouder
 Drilling pattern: {} holes	Boorpatroon: {} gaten
 Dryer	Droger
@@ -158,6 +159,7 @@ Duration	Duur
 EDZ archive (7-Zip)	EDZ-archief (7-Zip)
 EDZ archive (ZIP)	EDZ-archief (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-gegevens (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-macro: {} weergaven, waarvan {} voor het schema
 EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Catalogus {} bewerken
@@ -184,6 +186,7 @@ Engine	Aandrijfmachine
 Enter the address of an openecraft-parts-server and click Connect.	Voer het adres van een openecraft-parts-server in en klik op Verbinden.
 Environment variable with the password of the service account	Omgevingsvariabele met het wachtwoord van het serviceaccount
 Evaporator	Verdamper
+Every link needs a web address (http, https)	Elke link heeft een webadres nodig (http, https)
 Everybody who may read the parts sees it.	Iedereen die de artikelen mag lezen, ziet het.
 Excel	Excel
 Exhaust valves	Ontluchtingsventielen
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Geen 2D-vooraanzicht: er wordt een 
 No 3D model: a box of the mounting dimensions is drawn	Geen 3D-model: er wordt een blok met de montageafmetingen getekend
 No devices found	Geen apparaten gevonden
 No ended sessions	Geen beëindigde sessies
+No file for the system dictionary: set {}	Geen bestand voor het systeemwoordenboek: stel {} in
 No grants: the rights by manufacturer apply	Geen toekenningen: de rechten per fabrikant gelden
 No grants: the roles of the users apply	Geen toekenningen: de rollen van de gebruikers gelden
 No grants: users have the rights of their role	Geen toekenningen: gebruikers hebben de rechten van hun rol
 No groups	Geen groepen
 No open sessions	Geen open sessies
 No projects found	Geen projecten gevonden
+No settings file for the level {}	Geen instellingenbestand voor het niveau {}
 No users	Geen gebruikers
 Nobody works on a project	Niemand werkt aan een project
 Non-return valves	Terugslagkleppen
 None (only grants)	Geen (alleen toekenningen)
+Not a workspace file: {}	Geen werkruimtebestand: {}
 Not mounted	Niet gemonteerd
 Not saved	Niet opgeslagen
 Nothing to save	Niets op te slaan
@@ -338,6 +344,7 @@ OpenECraft parts server	OpenECraft-artikelserver
 OpenECraft project server	OpenECraft-projectserver
 Other file	Ander bestand
 Other labels	Overige markeringen
+Other link	Andere link
 Others	Overige
 Outlet	Uitlaat
 Outlet filter	Uitlaatfilter
@@ -394,6 +401,7 @@ Pressure intensifiers	Drukomvormers
 Pressure switches	Drukschakelaars
 Pressure valves	Drukventielen
 Previous	Vorige
+Product page	Productpagina
 Progressive feeders	Progressieve verdelers
 Project {} not found	Project {} niet gevonden
 Projects	Projecten
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	De groepen zouden niemand overla
 The last administrator cannot lose the right to manage users	De laatste beheerder kan het recht om gebruikers te beheren niet verliezen
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Het logo van het bedrijf: PNG, JPEG, GIF, WebP of SVG, hoogstens 512 kB
 The macro {} was not read completely: {}	De macro {} is niet volledig gelezen: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Downloadpagina's, online catalogus en EPLAN-gegevens van de fabrikant voor de artikelen van de catalogus
 The password needs at least {} characters	Het wachtwoord moet minstens {} tekens hebben
 The passwords do not match	De wachtwoorden komen niet overeen
 The project has no devices	Het project heeft geen apparaten
 The project has no pages	Het project heeft geen pagina's
 The project has no parts	Het project heeft geen artikelen
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	De projectserver ({}) accepteert bestandsformaten tot en met {}; het project heeft formaat {}. Werk de server bij.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	De projecten waarvoor de rol geldt (* en ? als jokertekens), gescheiden door komma's; leeg: alle
 The registration is closed	De registratie is gesloten
 The registration is open	De registratie is open
@@ -594,7 +604,9 @@ Transmitter	Meetomvormer
 Transporter	Transporter
 Undefined	Niet gedefinieerd
 Under the part (base)	Onder het artikel (sokkel)
+Unknown conflict rule: {} (refuse or rename)	Onbekende conflictregel: {} (refuse of rename)
 Unknown format	Onbekend formaat
+Unknown workspace template: {} ({})	Onbekend werkruimtesjabloon: {} ({})
 Uploading {} to Vault ({} %)…	{} uploaden naar Vault ({} %)…
 Uploading {} to Vault…	{} uploaden naar Vault…
 User account	Gebruikersaccount

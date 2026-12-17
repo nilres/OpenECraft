@@ -204,6 +204,23 @@ Anreihungen, Räume des Gebäudes mit ihren bodenstehenden Geräten und Rohrtras
   Die Schaltschranklegende listet nach den Betriebsmitteln jede Schiene, jeden Kanal
   und jedes Sammelschienensystem mit Artikelnummer, Querschnitt (Breite × Höhe) und
   Zuschnittlänge auf.
+- Eine Aufbauplanseite kann eine Fläche allein zeigen (`set_page --mounting_face door`,
+  `all` wieder alle Flächen): nur den Teil der Fläche, den ihre Betriebsmittel
+  einnehmen, mit 40 mm Rand, gestrichelt und im größeren Maßstab, der passt, und unter
+  jedem Betriebsmittel sein Beschriftungsschild mit dem Text der Eigenschaft
+  *Schildtext* (`device.legend`, Zeilen durch `|` getrennt), damit eine
+  Tür mit Leuchtmeldern und Schaltern mit lesbaren Schildern gedruckt werden kann.
+- Seiten mit Modellansicht (*Neue Seite mit Modellansicht*): das Gehäuse, oder mit *Ganze
+  Anreihung* die daran angereihten Gehäuse, in 3D als flach schattierte Polygone
+  gezeichnet, so dass PDF, SVG und DXF den gebauten Schaltschrank zeigen. Eine Seite
+  trägt mehrere Ansichten nebeneinander in einem Maßstab (dem der Seite oder dem
+  größten, der passt): vorne, hinten, linke oder rechte Seite, oben oder isometrisch,
+  jede mit geschlossenen oder weggelassenen Türen (*Türen geschlossen*), bemaßter
+  Gesamtbreite und -höhe (*Gesamtmaße*) und, falls gewünscht, an einen Punkt der Seite
+  gesetzt (*Platziert*). Die erste Ansicht kann geschnitten, explodiert und mit
+  Handbemaßungen versehen werden. Befehle: `add_page --kind model_view`,
+  `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Sprung zwischen einem Betriebsmittel im Schaltplan und seinem Platz im
   Schaltschrankaufbau.
 
@@ -368,7 +385,14 @@ einer Reihe, frei stehend, an der Wand, mit abgedecktem Dach), Werkstoff
 Aufstellorts), Luft/Luft-Wärmetauscher (W/K, wenn die Schutzart erhalten bleiben muss)
 oder Leistung des Kühlgeräts, Heizleistung, die das Innere auch über dem Taupunkt der
 Umgebungsluft hält (relative Luftfeuchte); Auswertung *Gehäuseklimatisierung*, die
-Prüfung warnt, wenn Kühlung nötig ist.
+Prüfung warnt, wenn Kühlung nötig ist. Das Feld *Kühlungsabschätzung (IEC 60890)*
+legt Lüfter und Kühlgeräte mit einer linearen Wärmebilanz aus; es ist nicht der
+Nachweis der Erwärmung nach IEC 61439-1, 10.10.
+Diesen führt das Feld *Erwärmungsnachweis (IEC 61439-1)* daneben, mit den waagerechten
+Zwischenböden und den Lufteintritts- und -austrittsöffnungen des Gehäuses (IEC/TR 60890)
+und dem Ergebnis: die Verlustleistung bei 80 % der Bemessungsströme gegen die zulässige
+Verlustleistung des Gehäuseartikels oder die Lufterwärmung auf halber Höhe und oben mit
+den zu warmen Betriebsmitteln.
 
 Die Wärmekarte der Montageplatte schichtet die mittlere Temperatur und fügt über jedem
 Betriebsmittel mit Verlustleistungsdaten eine Wärmefahne hinzu; waagerechte Kanäle
@@ -377,6 +401,22 @@ schwächen sie ab.
 
 ![Wärmekarte einer Montageplatte neben der Klimaberechnung des Gehäuses](../../images/heat-map.png)
 
+## Gewicht
+
+In den Gehäuseeigenschaften, *Gesamtgewicht*: das Gewicht der eigenen Teile des Gehäuses
+(Korpus, Seitenwände, Rückwand und Sockel seines Systems; keine bei einem offenen
+Montageaufbau) und dessen, was darin eingebaut ist, in kg, wie die Artikel ihr Gewicht
+speichern. Ein Betriebsmittel zählt einmal mit den Artikeln, die ihm die Stückliste
+gibt, wie viele Elemente es auch zeigen: eine Klemmenleiste jede ihrer Klemmen,
+Abschlussdeckel, Endhalter und Brücken; Zubehör und Montageplatten zählen ihren
+Artikel; Tragschienen, Kabelkanäle und Sammelschienen ihre Schnittlänge (nach Metern bei
+einem Artikel, der nach Metern verkauft wird, sonst in Stücken der Länge des Artikels).
+Artikel ohne Gewicht und Elemente ohne Artikel zählen mit 0 kg und werden unter dem Wert
+aufgeführt, ebenso ein Gehäuse ohne Artikel. Das Gewicht wird neu berechnet, wenn sich ein Artikel eines Betriebsmittels
+im Gehäuse ändert. Der Befehl `enclosure_weight` liefert denselben Wert.
+Befestigungsmaterial, Abstandshalter der Tragschienen, Sammelschienenhalter sowie die
+Drähte und Kabel darin werden nicht gezählt, und ein Betriebsmittel in mehreren Gehäusen zählt in jedem ganz.
+
 ## Anreihungen
 
 Gehäuse, nebeneinander angereiht, mit Kabeldurchführungen dazwischen (Ausschnitte in den
@@ -384,6 +424,23 @@ einander zugewandten Seitenwänden oder zueinander offene Seiten); die 3D-Ansich
 die ganze Anreihung, Drähte laufen von einem Gehäuse in das nächste. Die Ansicht *Raum*
 zeigt alle Gehäuse nebeneinander an ihren Plätzen, jede Anreihung an ihrer Position und
 mit ihrer Drehung, von Hand gesetzt oder aus dem Anlagenlayout übernommen.
+
+## Bemessungswerte der Schaltgerätekombination
+
+Die Bemessungswerte einer Schaltgerätekombination (IEC 61439) sind Eigenschaften ihres
+Schranks, des linken Schranks einer Anreihung für die ganze Anreihung (Bereich
+*Bemessungswerte der Schaltgerätekombination (IEC 61439)*): Bemessungsstrom InA,
+Bemessungsbelastungsfaktor, Bemessungskurzzeitstromfestigkeit Icw mit ihrer Zeit,
+Bemessungsstoßstromfestigkeit Ipk, bedingter Bemessungskurzschlussstrom Icc mit der
+größten Schutzeinrichtung, für die er gilt, Schutzart (IP-Code); die Form der inneren Unterteilung ist die ihrer Felder. Die Prüfung *Bemessungswerte der Schaltgerätekombination
+(IEC 61439)* prüft sie gegen die Einspeisung, die Einspeise- und Abgangsstromkreise und
+die Kurzschlussströme an den Einspeiseklemmen (*Elektrische Dimensionierung,
+Berechnungen und Nachweise*); die gleichnamige Auswertung listet sie je
+Schaltgerätekombination wie ein Typenschild, mit Bemessungsspannung und Frequenz der
+Einspeisung, den Einspeisegeräten, den Abgängen mit dem Belastungsfaktor und den
+Kurzschlussströmen an den Einspeiseklemmen. Die Projektvorlage *Verteiler (IEC 61439)*
+beginnt mit einer solchen Schaltgerätekombination: dem Schrank +DB1 mit seinen
+Bemessungswerten, der Einspeisung, einer Eingangssicherung und drei Abgängen.
 
 ## Räume
 
@@ -435,7 +492,8 @@ Eigenschaften des Raums (Befehle `set_room_outline`, `set_room_wall`).
   ihn). Es listet
   die generischen Artikel des Katalogs (`GEN.SOCKET-F-UP`, `GEN.SW-2WAY-UP`, …,
   Verteiler `GEN.HCM-2` … `GEN.HCM-12`, die Anzahl der Kreise im Menü gewählt,
-  `GEN.RTL-BOX`) und die der Artikeldatenbank und der mitgelieferten Kataloge `gira`
+  `GEN.RTL-BOX`, die Schweizer Steckdosen nach SN 441011 `GEN.SOCKET-T13-UP` …
+  `GEN.SOCKET-T25-5P-UP`) und die der Artikeldatenbank und der mitgelieferten Kataloge `gira`
   (System 55), `mdt` (KNX-Taster, Glastaster, Raumtemperaturregler) und `cosmo`
   (Verteiler Standard und Balance, Regelboxen); ein Artikel eines mitgelieferten
   Katalogs kommt in das Projekt, wenn er gewählt wird. Ein Artikel mit einer
@@ -1160,8 +1218,11 @@ und die Befestigung der Zähler, einen selektiven Hauptleitungsschutzschalter vo
 Zähler, einen Hauptschalter danach, wo die Regeln ihn verlangen, eine Wandlermessung
 über der Grenze der direkten Messung, die Stromkreise hinter Fehlerstromschutzschaltern
 und die Teilungseinheiten, die sie belegen. Dann sucht er die Artikel in den Katalogen
-der gewählten Hersteller. Das Projekt erhält ein Deckblatt, den Übersichtsschaltplan,
-die Hauptstromversorgung mit den Zählern, eine Seite je Fehlerstromschutzschalter, die
+der gewählten Hersteller. Die Leitungsschutzschalter der Stromkreise (noch nicht den selektiven
+Hauptleitungsschutzschalter) wählt er nach dem Kurzschlussstrom der
+Einspeisung: einen des Herstellers, der ihn abschaltet, sonst den besten des Herstellers,
+den die Prüfung meldet. Das Projekt erhält ein Deckblatt, den Übersichtsschaltplan, die
+Hauptstromversorgung mit den Zählern, eine Seite je Fehlerstromschutzschalter, die
 Schränke mit ihren Zähler-, Verteiler- und Multimediafeldern (die selektiven
 Hauptleitungsschutzschalter auf der Sammelschiene des netzseitigen Anschlussraums, die
 Hauptschalter auf der Hutschiene des anlagenseitigen Anschlussraums, die Geräte der
@@ -1211,14 +1272,16 @@ Befehle `add_mounting_plane`, `set_mounting_plane`, `remove_mounting_plane` und
 - Eine **Trennwand** ist an den Wänden ringsum befestigt und unterteilt den Schrank: ein
   Blech parallel zu einer Seite zwischen zwei Abteilen oder ein Boden parallel zum
   Schrankboden.
+- Eine **Abdeckung** aus Isolierstoff unterteilt wie eine Trennwand, etwa vor
+  Sammelschienen oder zwischen Klemmen; die 3D-Ansicht zeichnet sie bernsteinfarben.
 - Ein **Schwenkrahmen** liegt parallel zur Front und ist an seiner linken oder rechten
   Kante angeschlagen. Die Prüfung meldet einen Rahmen, der nicht ausschwenken kann, weil
   seine freie Kante oder ein Betriebsmittel auf seiner Rückseite an die Seite des
   Schranks stoßen würde. *Layoutbereich › Anzeigen › Schwenkrahmen ausgeschwenkt*
   schwenkt die Rahmen in der 3D-Ansicht aus dem offenen Schrank, mit allem, was auf
   ihnen montiert ist, und ihren Drähten bis zum Scharnier.
-- Die Werkzeuge *Layoutbereich › Zeichnen › Platte auf Abstandsbolzen*, *Trennwand* und
-  *Schwenkrahmen* setzen eine Ebene mit der Maus: In der 3D-Ansicht setzt ein Klick auf
+- Die Werkzeuge *Layoutbereich › Zeichnen › Platte auf Abstandsbolzen*, *Trennwand*,
+  *Abdeckung* und *Schwenkrahmen* setzen eine Ebene mit der Maus: In der 3D-Ansicht setzt ein Klick auf
   die Montageplatte, eine Wand, das Dach oder den Boden des Schranks die Ebene vor
   diese Fläche (ihr Umriss folgt dem Mauszeiger), in einer Frontansicht setzt ein Klick
   sie parallel zur gezeigten Fläche. Ein Klick auf das Blech einer Ebene in der
@@ -1259,6 +1322,47 @@ haben keine. Ein Projekt mit Montageebenen wird im neuesten Dateiformat geschrie
 das Versionen vor ihnen nicht lesen können. Das Beispiel *Schaltschrank mit einer Platte auf Abstandsbolzen* zeigt
 ein Relais auf einer Platte vor der Montageplatte mit den Drähten zwischen den beiden
 Ebenen.
+
+## Innere Unterteilung (IEC 61439-2)
+
+Die Trennwände und Abdeckungen eines Schaltschranks unterteilen sein Inneres in
+**Abteile**: die Räume zwischen ihren Blechen und den Wänden. Ein Blech, das keine Wand
+und kein anderes Blech erreicht, oder ein Ausbruch darin lässt eine Lücke, die die Räume
+auf beiden Seiten verbindet. Die Frontansichten zeichnen die Trennwände und Abdeckungen,
+auf deren Kante man blickt, als volle Streifen. Ein Sammelschienensystem, ein
+Betriebsmittel oder eine Klemme liegt im Abteil der Mitte seines Quaders; ein
+Betriebsmittel auf einem Sammelschienensystem darf durch eine Trennwand oder Abdeckung
+reichen, sein eigenes Gehäuse schließt die Öffnung.
+
+Der Abschnitt *Montageebenen* in den Eigenschaften eines Schaltschranks setzt seine
+**Form der inneren Unterteilung** (IEC 61439-2, 8.101) und zeigt die Zahl seiner Abteile;
+auf der Kommandozeile nimmt `set_enclosure` sie als `separation` (`1`, `2a`, `2b`, `3a`,
+`3b`, `4a`, `4b`, leer: nicht angegeben), und `list_compartments` listet die Abteile mit
+ihrem Inhalt. Jeder Schrank einer Anreihung ist ein Feld mit eigener Form.
+
+| Form | Getrennt |
+| --- | --- |
+| 1 | nichts |
+| 2a | Sammelschienen von den Funktionseinheiten |
+| 2b | Sammelschienen von den Funktionseinheiten und den Anschlüssen |
+| 3a | Sammelschienen von den Funktionseinheiten, die Einheiten voneinander, die Anschlüsse von den Einheiten |
+| 3b | wie 3a, dazu die Anschlüsse von den Sammelschienen |
+| 4a | wie 3b, die Anschlüsse jeder Einheit in ihrem Abteil und getrennt von denen der anderen Einheiten |
+| 4b | wie 3b, die Anschlüsse jeder Einheit in einem eigenen Abteil |
+
+Eine **Funktionseinheit** ergibt sich aus dem Schaltplan: die Leistungsschalter,
+Sicherungen, Lasttrennschalter, Fehlerstrom-Schutzschalter und Hauptkontakte, die die
+Leiter ihres Hauptstromkreises (nicht die Schienen) verbinden, sofern einer von ihnen auf
+einem Sammelschienensystem sitzt oder an seinen Leitern liegt. Eine Klemme gehört zur
+Einheit, deren Leiter sie führt; Klemmen sind die Betriebsmittel, deren Funktionen alle
+Klemmen sind. Die Prüfung *Innere Unterteilung* meldet jedes Sammelschienensystem, jedes
+Betriebsmittel und jede Klemme in einem Abteil, das die Form nicht zulässt, am Element auf
+der Aufbauplan-Seite des Schranks.
+
+Das Beispiel `industrial_main_distribution` gibt für seinen Schrank `+HV2` die Form 2b
+an: Abdeckungen umschließen die Verteilschiene, die NH-Leisten reichen durch die
+vordere, die Zähler und Klemmen darüber und die Fehlerstrom-Schutzschalter darunter
+liegen außerhalb.
 
 ## 19-Zoll-Racks
 

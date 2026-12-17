@@ -148,8 +148,22 @@ oben, die Voreinstellung), *Neue Versionen melden, erst auf meinen Wunsch instal
 eine Version aus, bis eine neuere erscheint; *Diesmal nicht* hält ein heruntergeladenes
 Windows-Setup davon ab, beim Schließen des Editors zu laufen, es wird beim nächsten Start
 wieder angeboten. Die Umgebungsvariable `OPENECRAFT_NO_UPDATE_CHECK` (beliebiger Wert)
-schaltet die Prüfung beim Start für alle Benutzer eines Rechners ab. Die Web-Version hat
-kein eigenes Update.
+schaltet die Prüfung beim Start für alle Benutzer eines Rechners ab. Eine Datei
+`installation.json` entscheidet sie für alle Benutzer der Installation: unter macOS in
+`/Library/Application Support/OpenECraft` (eine Datei im signierten App-Bundle würde es
+beschädigen und mit dem nächsten Update verschwinden), sonst neben dem Programm (bei einem AppImage neben der
+`.AppImage`-Datei), unter Linux auch in `/etc/openecraft`; die erste gefundene Datei zählt.
+`{"update_check": false}` schaltet die Prüfung beim Start ab, `{"update_check": true}`
+sucht bei jedem Start, auch mit *Nicht nach Updates suchen*, das dann wie *Neue
+Versionen melden, erst auf meinen Wunsch installieren* wirkt. Der Wert ist `true`, `yes`, `1`, `on`, `x` oder
+`false`, `no`, `0`, `off`, in beliebiger Schreibung; die Datei ist UTF-8 oder UTF-16 mit
+Byte-Order-Mark (wie Windows PowerShell 5.1 sie schreibt). `OPENECRAFT_NO_UPDATE_CHECK` hat Vorrang vor der Datei.
+*Einstellungen › Updates* nennt die Datei, die entscheidet; eine Datei, die nicht gelesen
+werden kann, schaltet nichts und wird dort angezeigt, ebenso Schlüssel, die OpenECraft
+nicht kennt (ein falsch geschriebenes `update_check`); jeder andere Wert von
+`update_check` schaltet nichts und wird dort ebenfalls angezeigt. Flatpak und Snap sehen keinen der
+beiden Orte: dort zählen nur die Variable und die Einstellung. Die Web-Version hat kein
+eigenes Update.
 
 Beim ersten Start einer neuen Version zeigt das Fenster *Neu in OpenECraft* die
 Änderungen der Versionen seit der zuletzt verwendeten, wie `CHANGELOG.md` sie aufführt
@@ -241,7 +255,21 @@ unter Windows `licenses.ps1`, von trunk nach dem Build ausgeführt); diese Datei
 gehören beim Hosten der Seite dazu.
 
 Im Browser lädt „Speichern“ die Projektdatei herunter und „Öffnen“ verwendet die
-Dateiauswahl.
+Dateiauswahl. Das Projekt der Sitzung liegt als Projektordner im privaten Dateisystem des
+Browsers (OPFS), das der Worker `opfs.js` Datei für Datei schreibt; ein Projekt, das eine
+frühere Version in IndexedDB hielt, zieht einmal dorthin um. Ein zweiter Tab des Editors
+beginnt mit dem Projekt des Ordners und hält seine Sicherungen, wie ein Browser ohne
+dieses Dateisystem oder ohne Verschieben seiner Dateien, in IndexedDB; der nächste Start
+stellt die zuletzt geänderte Kopie wieder her, und ein Ordner, den die Seite nicht lesen
+konnte, behält sein Projekt. *Datei › Öffnen* eines Projektordners (`.oecproj`) fragt nach
+seinem Ordner und behält eine Kopie davon in diesem Dateisystem, wo sie wie auf dem Desktop
+bei jeder Änderung gespeichert und ihr Operationsjournal geschrieben wird; *Datei › Projekt
+öffnen* listet die aufbewahrten Ordner, um sie wieder zu öffnen. Ein Ordner, den ein anderer
+Tab bearbeitet, öffnet sich dort schreibgeschützt. Der Ordner auf Ihrem Computer bleibt, wie er
+ist: *Datei › Speichern unter…* lädt das Projekt mit den Änderungen aus dem Browser herunter, und
+den Ordner noch einmal zu öffnen legt eine neue Kopie ohne sie an. Die Liste entfernt eine Kopie
+auch mit ihren Änderungen, was nicht rückgängig gemacht werden kann; tun Sie das auf einem
+Computer, den auch andere benutzen.
 
 ### Impressum eines Web-Editors
 
@@ -316,8 +344,9 @@ an Browser, die danach fragen, was sie nur über HTTPS tun, sonst 12 MB mit gzip
 Ein eigener Server sollte solche Kopien ebenfalls senden, statt die Datei für jeden
 Besucher zu komprimieren. Für andere Rechner gehört ein
 TLS-Reverse-Proxy davor, wie bei den Servern. Neben der Seite liegen
-`worker.js`, ein Worker, der die 3D-Verlegung eines geöffneten Projekts sucht, damit die
-Seite währenddessen bedienbar bleibt, `routing/`, die Verlegungen der Beispiele aus dem
+`worker.js`, Worker, die die 3D-Verlegung eines geöffneten Projekts suchen und das Projekt
+prüfen, nachdem es geöffnet, bearbeitet oder in einer anderen Sprache gezeigt wurde, damit
+die Seite währenddessen bedienbar bleibt (*Abbrechen* in der Statusleiste hält eine Prüfung an), `opfs.js`, der Worker, der die Dateien des privaten Dateisystems des Browsers und ihre Sperren führt, damit nie zwei Tabs einen Ordner schreiben, `routing/`, die Verlegungen der Beispiele aus dem
 Build, damit ein Beispiel sofort öffnet, und `i18n/`, die Texte der anderen Sprachen
 als Englisch, Deutsch, Französisch und Spanisch (`<code>.tsv`): Die Seite holt die
 Datei einer Sprache, wenn sie verwendet wird, statt alle mitzuführen, und zeigt die

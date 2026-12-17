@@ -52,3 +52,20 @@ fn the_preplanning_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "remove_planned_device", json!({ "segment": "Plant/Area 2", "tag": "-M1" }), true, &[]);
     step(&p, &prj, "remove_segment", json!({ "segment": "Plant/Area 2" }), true, &[]);
 }
+
+#[test]
+fn the_preplanning_tree_reads_through_a_context_and_makes_no_step() {
+    use crate::builtin::step_testing::{read, setup, step};
+    let (p, mut prj) = setup();
+    prj.normalize();
+    assert_eq!(read(&p, &prj, "preplanning", json!({})).unwrap(), tree_json(&prj));
+    let prj = step(&p, &prj, "add_segment", json!({ "name": "Plant" }), true, &[]);
+    assert_eq!(read(&p, &prj, "preplanning", json!({})).unwrap(), tree_json(&prj));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let name = "preplanning";
+    assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+}

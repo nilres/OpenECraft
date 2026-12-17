@@ -7,7 +7,7 @@ Revisiones con páginas bloqueadas y cambios marcados, el flujo de aprobación, 
 Una revisión guarda una instantánea de todas las páginas y puede liberarlas (bloquearlas);
 las páginas bloqueadas son de solo lectura. Los cambios desde la última revisión liberada
 (símbolos, hilos, textos, gráficos, cotas, imágenes, definiciones de conexión y de cable,
-páginas y sus propiedades añadidos / modificados / eliminados) se enumeran, se marcan en
+piezas en T, regiones, páginas y sus propiedades añadidos / modificados / eliminados) se enumeran, se marcan en
 las páginas con un triángulo de revisión y se recogen en el *Resumen de revisiones*; los
 elementos modificados indican las propiedades modificadas con el valor antiguo y el nuevo
 (`Device tag: -K1 › -K2; Position`).
@@ -56,6 +56,15 @@ visor: notas, cuadros de texto, resaltados, formas, respuestas) se importan en l
 comentarios (*Comentarios › Importar comentarios PDF…*, comando `import_pdf_comments`);
 los rectángulos y las líneas se convierten además en marcado redline, y los comentarios
 importados anteriormente se omiten.
+
+El nombre de los comentarios, respuestas, marcas, aprobaciones y revisiones nuevas, que
+también se compara con los aprobadores, es un nombre que el servidor de proyectos conoce
+(el usuario del proyecto compartido abierto, también con la sesión caducada, el
+llamante que nombra un servidor detrás de Cloudflare Access, el usuario con la sesión
+iniciada, un nombre de usuario escrito para el servidor); sin él, el nombre de *Ajustes ›
+General* (también el creador de un proyecto nuevo), si no, el nombre de la cuenta de este
+equipo o el creador del proyecto. Un nombre fijado allí cambia el nombre con el que se
+comprueban las aprobaciones.
 
 ## Solicitudes de cambio
 

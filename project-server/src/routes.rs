@@ -13,12 +13,13 @@ use axum::{Json, Router};
 use openecraft_auth::admin::{self, DirectoryEntry, DirectoryTestRequest};
 use openecraft_auth::{AccessFile, ClientIp, Directory, SignInError, Throttle};
 use openecraft_core::collab::{
-    changes, copy_of, merge, save_plan, valid_name, Access, CopyRequest, CopySource, CreateRequest, CurrentAccount, Grant, Lock, LockRequest, LoginRequest, LoginResponse,
+    changes, copy_of, merge, save_plan, valid_name, with_tied, Access, CopyRequest, CopySource, CreateRequest, CurrentAccount, Grant, Lock, LockRequest, LoginRequest, LoginResponse,
     InspectionSheet, InspectionUpdate, OpenRequest, Opened, Owned, Policy, ProjectAccess, ProjectProperties, ProjectRight, ProjectRole, ProjectSummary, ProjectUser, PropertiesUpdate, Right, SaveRequest, ServerInfo, Session, SessionList, Settings, Snapshot, Status, Subject,
     Target, UserUpdate, API_PREFIX, SERVER,
 };
 use openecraft_core::inspection;
 use openecraft_core::model::Project;
+use openecraft_parts::api::error_codes;
 use openecraft_parts::api::{bearer_token, token_matches, ApiError, DirectoryTest};
 use openecraft_view::ProjectView;
 use openecraft_web::TextQuery;
@@ -103,7 +104,7 @@ impl Caller {
             None => {
                 let name = user(sent)?;
                 if self.kind == CallerKind::Anonymous && users.accounts.iter().any(|a| a.user.name.eq_ignore_ascii_case(&name)) {
-                    return Err(AppError(StatusCode::FORBIDDEN, format!("sign in to work as '{name}'")));
+                    return Err(AppError::new(StatusCode::FORBIDDEN, format!("sign in to work as '{name}'")));
                 }
                 Ok(name)
             }
@@ -113,7 +114,7 @@ impl Caller {
     /// A signed-in user may only use their own sessions.
     fn owns(&self, session: &Session) -> Result<()> {
         match &self.user {
-            Some(u) if !u.eq_ignore_ascii_case(&session.user) => Err(AppError(StatusCode::FORBIDDEN, "the session belongs to another user".into())),
+            Some(u) if !u.eq_ignore_ascii_case(&session.user) => Err(AppError::new(StatusCode::FORBIDDEN, "the session belongs to another user".into())),
             _ => Ok(()),
         }
     }
@@ -132,7 +133,7 @@ impl Caller {
         if self.may(project, right) {
             Ok(())
         } else {
-            Err(AppError(StatusCode::FORBIDDEN, format!("you lack the right '{}' on project '{project}'", right.name())))
+            Err(AppError::new(StatusCode::FORBIDDEN, format!("you lack the right '{}' on project '{project}'", right.name())))
         }
     }
 
@@ -141,12 +142,12 @@ impl Caller {
     /// first administrator.
     fn admin(&self, client: Option<std::net::IpAddr>) -> Result<()> {
         if self.kind == CallerKind::Open && client.is_some_and(|c| !c.is_loopback()) {
-            return Err(AppError(StatusCode::FORBIDDEN, "a server without access token or user accounts manages its users on its own machine only (or start it with --admin-user)".into()));
+            return Err(AppError::new(StatusCode::FORBIDDEN, "a server without access token or user accounts manages its users on its own machine only (or start it with --admin-user)".into()));
         }
         if self.may(SERVER, ProjectRight::Administer) {
             Ok(())
         } else {
-            Err(AppError(StatusCode::FORBIDDEN, "only administrators manage users and access".into()))
+            Err(AppError::new(StatusCode::FORBIDDEN, "only administrators manage users and access".into()))
         }
     }
 }
@@ -166,29 +167,47 @@ pub struct AppState {
     pub trusted_proxies: openecraft_auth::TrustedProxies,
 }
 
-pub struct AppError(StatusCode, String);
+/// An error answer: status, message and the kind of the error where the status does not tell it (`code` of
+/// [`ApiError`]).
+pub struct AppError {
+    status: StatusCode,
+    message: String,
+    code: Option<&'static str>,
+}
+
+impl AppError {
+    fn new(status: StatusCode, message: String) -> AppError {
+        AppError { status, message, code: None }
+    }
+
+    /// The error of the kind `code` (`openecraft_parts::api::error_codes`).
+    fn code(mut self, code: &'static str) -> AppError {
+        self.code = Some(code);
+        self
+    }
+}
 
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
-        (self.0, Json(ApiError { error: self.1 })).into_response()
+        (self.status, Json(ApiError { error: self.message, code: self.code.map(String::from) })).into_response()
     }
 }
 
 impl From<std::io::Error> for AppError {
     fn from(e: std::io::Error) -> Self {
         if e.kind() == std::io::ErrorKind::InvalidInput {
-            return AppError(StatusCode::UNPROCESSABLE_ENTITY, e.to_string());
+            return AppError::new(StatusCode::UNPROCESSABLE_ENTITY, e.to_string());
         }
         log::error!("storage error: {e}");
-        AppError(StatusCode::INTERNAL_SERVER_ERROR, format!("storage error: {e}"))
+        AppError::new(StatusCode::INTERNAL_SERVER_ERROR, format!("storage error: {e}"))
     }
 }
 
 impl From<LockError> for AppError {
     fn from(e: LockError) -> Self {
         match e {
-            LockError::Expired => AppError(StatusCode::GONE, "the session has expired, open the project again".into()),
-            LockError::Held(l) => AppError(StatusCode::CONFLICT, format!("{} is locked by {}", describe(l.target, None), l.user)),
+            LockError::Expired => AppError::new(StatusCode::GONE, "the session has expired, open the project again".into()),
+            LockError::Held(l) => AppError::new(StatusCode::CONFLICT, format!("{} is locked by {}", describe(l.target, None), l.user)).code(error_codes::LOCKED),
         }
     }
 }
@@ -196,7 +215,7 @@ impl From<LockError> for AppError {
 /// A lock error naming the page as the users see it.
 fn lock_error(e: LockError, project: Option<&Project>) -> AppError {
     match e {
-        LockError::Held(l) => AppError(StatusCode::CONFLICT, format!("{} is locked by {}", describe(l.target, project), l.user)),
+        LockError::Held(l) => AppError::new(StatusCode::CONFLICT, format!("{} is locked by {}", describe(l.target, project), l.user)).code(error_codes::LOCKED),
         e => e.into(),
     }
 }
@@ -226,7 +245,7 @@ fn redact(mut locks: Vec<Lock>, own: Option<&str>) -> Vec<Lock> {
 }
 
 fn bad(msg: impl Into<String>) -> AppError {
-    AppError(StatusCode::BAD_REQUEST, msg.into())
+    AppError::new(StatusCode::BAD_REQUEST, msg.into())
 }
 
 pub fn router(state: AppState) -> Router {
@@ -265,7 +284,8 @@ pub fn router(state: AppState) -> Router {
             .route(&format!("{project}/view"), get(view))
             .route(&format!("{project}/pages/{{id}}/svg"), get(page_svg));
     }
-    app.layer(DefaultBodyLimit::max(256 * 1024 * 1024))
+    app.layer(DefaultBodyLimit::max(MAX_BODY))
+        .layer(axum::middleware::from_fn_with_state(MAX_BODY, openecraft_auth::announced_size))
         .layer(axum::middleware::from_fn_with_state(state.clone(), known_callers))
         .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
         // Outside the check of Access, which needs it for X-Forwarded-Host.
@@ -275,6 +295,9 @@ pub fn router(state: AppState) -> Router {
         .layer(cors())
         .with_state(state)
 }
+
+/// Largest body of a request (a project saved or created whole).
+const MAX_BODY: usize = 256 * 1024 * 1024;
 
 /// Largest body of a sign-in.
 const SMALL_BODY: usize = 64 * 1024;
@@ -326,14 +349,14 @@ fn server<'a>(state: &'a AppState, headers: &HeaderMap) -> Result<(MutexGuard<'a
     } else if token.is_none() && !server.access.config.policy.anonymous_access().is_empty() {
         Caller { user: None, access: server.access.config.policy.anonymous_access(), kind: CallerKind::Anonymous }
     } else {
-        return Err(AppError(StatusCode::UNAUTHORIZED, "missing or wrong access token".into()));
+        return Err(AppError::new(StatusCode::UNAUTHORIZED, "missing or wrong access token".into()));
     };
     Ok((server, caller))
 }
 
 /// An administrator by the built-in role.
 fn not_found(name: &str) -> AppError {
-    AppError(StatusCode::NOT_FOUND, format!("project '{name}' not found"))
+    AppError::new(StatusCode::NOT_FOUND, format!("project '{name}' not found"))
 }
 
 /// Longest user name the server accepts.
@@ -453,17 +476,17 @@ async fn create(State(state): State<AppState>, headers: HeaderMap, Json(body): J
     if body.get("project").is_none_or(serde_json::Value::is_null) {
         return Err(bad("the request needs the project"));
     }
-    let req: CreateRequest = serde_json::from_value(body).map_err(|e| AppError(StatusCode::UNPROCESSABLE_ENTITY, format!("invalid request: {e}")))?;
+    let req: CreateRequest = serde_json::from_value(body).map_err(|e| AppError::new(StatusCode::UNPROCESSABLE_ENTITY, format!("invalid request: {e}")))?;
     let (mut server, mut caller) = server(&state, &headers)?;
     let user = caller.name(&req.user, &server.users)?;
     if !caller.may(&req.name, ProjectRight::Create) {
-        return Err(AppError(StatusCode::FORBIDDEN, format!("you may not create project '{}'", req.name)));
+        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not create project '{}'", req.name)));
     }
     if !valid_name(&req.name) {
         return Err(bad(format!("'{}' is not a valid project name", req.name)));
     }
     if let Some(existing) = server.store.taken(&req.name) {
-        return Err(AppError(StatusCode::CONFLICT, format!("project '{existing}' already exists")));
+        return Err(AppError::new(StatusCode::CONFLICT, format!("project '{existing}' already exists")).code(error_codes::NAME_CONFLICT));
     }
     let opened = server.create(&mut caller, &headers, &req.name, &user, req.project, None)?;
     Ok((StatusCode::CREATED, Json(opened)))
@@ -481,7 +504,7 @@ impl Server {
             policy.grants.push(owner_grant.clone());
             if let Err(e) = self.access.set_policy(policy) {
                 self.store.delete(name)?;
-                return Err(AppError(StatusCode::INTERNAL_SERVER_ERROR, e));
+                return Err(AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e));
             }
             caller.access = std::mem::take(&mut caller.access).with(Policy::default().access(&Default::default(), &[owner_grant]));
         }
@@ -507,7 +530,7 @@ impl Server {
 }
 
 fn changed(name: &str, revision: u64) -> AppError {
-    AppError(StatusCode::PRECONDITION_FAILED, format!("project '{name}' was changed meanwhile (revision {revision})"))
+    AppError::new(StatusCode::PRECONDITION_FAILED, format!("project '{name}' was changed meanwhile (revision {revision})"))
 }
 
 async fn properties(State(state): State<AppState>, headers: HeaderMap, Path(name): Path<String>) -> Result<Json<ProjectProperties>> {
@@ -527,7 +550,7 @@ async fn save_properties(State(state): State<AppState>, headers: HeaderMap, Path
     let user = caller.name(&req.user, &server.users)?;
     let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
     if let Some(l) = server.sessions.locks(&name).into_iter().find(|l| l.target == Target::Project) {
-        return Err(AppError(StatusCode::CONFLICT, format!("the project data is locked by {}", l.user)));
+        return Err(AppError::new(StatusCode::CONFLICT, format!("the project data is locked by {}", l.user)).code(error_codes::LOCKED));
     }
     if server.store.at(&name, req.revision).is_none_or(|base| base.info != entry.project.info) {
         return Err(changed(&name, entry.revision));
@@ -548,13 +571,13 @@ async fn copy(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
     caller.see(&name)?;
     let user = caller.name(&req.user, &server.users)?;
     if !caller.may(&req.name, ProjectRight::Create) {
-        return Err(AppError(StatusCode::FORBIDDEN, format!("you may not create project '{}'", req.name)));
+        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not create project '{}'", req.name)));
     }
     if !valid_name(&req.name) {
         return Err(bad(format!("'{}' is not a valid project name", req.name)));
     }
     if let Some(existing) = server.store.taken(&req.name) {
-        return Err(AppError(StatusCode::CONFLICT, format!("project '{existing}' already exists")));
+        return Err(AppError::new(StatusCode::CONFLICT, format!("project '{existing}' already exists")).code(error_codes::NAME_CONFLICT));
     }
     let entry = server.store.get(&name).ok_or_else(|| not_found(&name))?;
     if req.revision > 0 && req.revision != entry.revision {
@@ -574,14 +597,14 @@ async fn delete_project(State(state): State<AppState>, headers: HeaderMap, Path(
     server.exists(&name)?;
     let users = server.sessions.users(&name);
     if !users.is_empty() {
-        return Err(AppError(StatusCode::CONFLICT, format!("project '{name}' is open ({})", users.join(", "))));
+        return Err(AppError::new(StatusCode::CONFLICT, format!("project '{name}' is open ({})", users.join(", "))));
     }
     server.store.delete(&name)?;
     server.views.remove(&name);
     let mut policy = server.access.config.policy.clone();
     if !policy.grants_on(&name).is_empty() {
         policy.set_grants_on(&name, Vec::new());
-        server.access.set_policy(policy).map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e))?;
+        server.access.set_policy(policy).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?;
     }
     log::info!("{} deleted {name}", caller.user.as_deref().unwrap_or("token"));
     Ok(StatusCode::NO_CONTENT)
@@ -613,12 +636,15 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
     caller.owns(&req.session)?;
     let rights = caller.rights(&name);
     if ![ProjectRight::Review, ProjectRight::EditPages, ProjectRight::EditProject].iter().any(|r| rights.contains(r)) {
-        return Err(AppError(StatusCode::FORBIDDEN, format!("you may only view project '{name}'")));
+        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may only view project '{name}'")));
     }
-    if req.project.format > openecraft_core::model::FORMAT {
-        return Err(AppError(StatusCode::UNPROCESSABLE_ENTITY, format!("the project was written by a newer version (file format {}, this server reads up to {}): update the server", req.project.format, openecraft_core::model::FORMAT)));
+    if let Some(refusal) = crate::store::newer_refusal(req.project.format) {
+        return Err(AppError::new(StatusCode::UNPROCESSABLE_ENTITY, refusal));
     }
     server.sessions.touch(&name, &req.session, Instant::now())?;
+    // An older program sends definition points without their lines: bound as the stored ones are,
+    // so that only what its user changed counts as a change.
+    req.project.pages.iter_mut().for_each(|pg| pg.bind_points());
     let stored = server.store.get(&name).ok_or_else(|| not_found(&name))?.project.clone();
     if let Some(user) = &caller.user {
         openecraft_core::review::sign(&stored.review, &mut req.project.review, user);
@@ -628,10 +654,13 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         Some(base) => {
             let (mine, theirs) = (changes(&base, &req.project), changes(&base, &stored));
             let may = |t: Target| caller.may(&name, if t == Target::Project { ProjectRight::EditProject } else { ProjectRight::EditPages });
-            let plan = save_plan(&mine, &theirs, &server.sessions.locks(&name), &req.session.session, may);
+            let mut plan = save_plan(&mine, &theirs, &server.sessions.locks(&name), &req.session.session, may);
+            // What cannot be separated from a change left out is left out too.
+            plan.ignored = with_tied(&base, &req.project, &plan.ignored).into_iter().filter(|t| mine.contains(t)).collect();
+            plan.lock.retain(|t| !plan.ignored.contains(t));
             if req.strict && !plan.ignored.is_empty() {
                 let what: Vec<String> = plan.ignored.iter().map(|t| describe(*t, Some(&stored))).collect();
-                return Err(AppError(StatusCode::CONFLICT, format!("not saved: {} cannot be taken over (locked or changed by another user)", what.join(", "))));
+                return Err(AppError::new(StatusCode::CONFLICT, format!("not saved: {} cannot be taken over (locked or changed by another user)", what.join(", "))).code(error_codes::LOCKED));
             }
             if !plan.lock.is_empty() {
                 server.sessions.lock(&name, &req.session, &plan.lock, Instant::now()).map_err(|e| lock_error(e, Some(&stored)))?;
@@ -639,12 +668,15 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
             ignored = plan.ignored;
         }
         None if req.strict && req.base_revision > 0 => {
-            return Err(AppError(StatusCode::CONFLICT, format!("revision {} is no longer kept: load the project again", req.base_revision)));
+            return Err(AppError::new(StatusCode::CONFLICT, format!("revision {} is no longer kept: load the project again", req.base_revision)));
         }
         None => {}
     }
     let locks = server.sessions.locks(&name);
-    let owned = Owned::of(&locks, &req.session.session);
+    let mut owned = Owned::of(&locks, &req.session.session);
+    for t in &ignored {
+        owned.remove(*t);
+    }
     if owned.project {
         caller.need(&name, ProjectRight::EditProject)?;
         let removed = locks.iter().find(|l| match l.target {
@@ -652,13 +684,22 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
             Target::Project => false,
         });
         if let Some(l) = removed {
-            return Err(AppError(StatusCode::CONFLICT, format!("{} cannot be deleted, it is locked by {}", describe(l.target, Some(&stored)), l.user)));
+            return Err(AppError::new(StatusCode::CONFLICT, format!("{} cannot be deleted, it is locked by {}", describe(l.target, Some(&stored)), l.user)).code(error_codes::LOCKED));
         }
     }
     if !owned.pages.is_empty() {
         caller.need(&name, ProjectRight::EditPages)?;
     }
     let merged = merge(&stored, &req.project, &owned);
+    // A newer file format (standards that now hold items, regions, the first connection numbers) is taken only while no other session has
+    // the project open: a session of an older build would go on with it without a word.
+    let others = server.sessions.others(&name, &req.session.session);
+    if merged.file_format() > stored.file_format() && others > 0 {
+        return Err(AppError::new(
+            StatusCode::CONFLICT,
+            format!("not saved: the project would change to file format {}, which older versions cannot read; the {others} other open sessions of it must close first", merged.file_format()),
+        ));
+    }
     // The signed-in user, otherwise the user the session was opened as (not the one sent).
     let user = caller.user.clone().or_else(|| server.sessions.user(&req.session.session).map(String::from)).unwrap_or_default();
     let revision = server.store.save(&name, merged, &user, openecraft_auth::unix_now())?;
@@ -706,7 +747,7 @@ async fn lock(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         Target::Page(id) => !entry.project.pages.iter().any(|p| p.id == *id),
         Target::Project => false,
     }) {
-        return Err(AppError(StatusCode::NOT_FOUND, format!("{} does not exist on the server", describe(*missing, None))));
+        return Err(AppError::new(StatusCode::NOT_FOUND, format!("{} does not exist on the server", describe(*missing, None))));
     }
     let project = entry.project.clone();
     server.sessions.lock(&name, &req.session, &req.targets, Instant::now()).map_err(|e| lock_error(e, Some(&project)))?;
@@ -770,7 +811,7 @@ async fn viewed(state: &AppState, headers: &HeaderMap, name: String) -> Result<(
         (server.store.get(&answer.name).ok_or_else(|| not_found(&answer.name))?.project.clone(), answer)
     };
     let revision = answer.server_revision;
-    let viewed = tokio::task::spawn_blocking(move || Arc::new(Viewed::new(project, revision))).await.map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+    let viewed = tokio::task::spawn_blocking(move || Arc::new(Viewed::new(project, revision))).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
     lock_server(state).views.put(&answer.name, viewed.clone());
     Ok((viewed, answer))
 }
@@ -785,7 +826,7 @@ async fn view(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
 
 /// Work on a viewed project (its analysis) on another thread.
 async fn blocking<T: Send + 'static>(f: impl FnOnce() -> T + Send + 'static) -> Result<T> {
-    tokio::task::spawn_blocking(f).await.map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))
+    tokio::task::spawn_blocking(f).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))
 }
 
 /// The caller may enter results of the inspection: reviewers and editors.
@@ -834,7 +875,7 @@ async fn save_inspection(
     let (before, answer) = viewed(&state, &headers, name).await?;
     let name = answer.name.clone();
     if !records(&answer.rights) {
-        return Err(AppError(StatusCode::FORBIDDEN, format!("you may not enter inspection results in project '{name}'")));
+        return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not enter inspection results in project '{name}'")));
     }
     // What the update is about: a circuit, a source or the header.
     enum Record {
@@ -862,7 +903,7 @@ async fn save_inspection(
     };
     if !matches!(record, Record::Header) && !exists.await? {
         let tag = if req.circuit.trim().is_empty() { &req.source } else { &req.circuit };
-        return Err(AppError(StatusCode::NOT_FOUND, format!("circuit or source '{tag}' not found")));
+        return Err(AppError::new(StatusCode::NOT_FOUND, format!("circuit or source '{tag}' not found")));
     }
     {
         let (mut server, caller) = server(&state, &headers)?;
@@ -875,7 +916,7 @@ async fn save_inspection(
             Record::Header => stored.header.rev,
         };
         if rev != req.rev {
-            return Err(AppError(StatusCode::CONFLICT, format!("{what} were changed meanwhile: load them again")));
+            return Err(AppError::new(StatusCode::CONFLICT, format!("{what} were changed meanwhile: load them again")));
         }
         let mut project = entry.project.clone();
         match &record {
@@ -909,8 +950,8 @@ async fn save_inspection(
 /// `GET /api/v1/projects/{name}/pages/{id}/svg`: a page drawn as on paper.
 async fn page_svg(State(state): State<AppState>, headers: HeaderMap, Path((name, id)): Path<(String, u64)>) -> Result<Response> {
     let (viewed, _) = viewed(&state, &headers, name).await?;
-    let svg = tokio::task::spawn_blocking(move || viewed.page_svg(id)).await.map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
-    let svg = svg.ok_or_else(|| AppError(StatusCode::NOT_FOUND, format!("page {id} not found")))?;
+    let svg = tokio::task::spawn_blocking(move || viewed.page_svg(id)).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+    let svg = svg.ok_or_else(|| AppError::new(StatusCode::NOT_FOUND, format!("page {id} not found")))?;
     Ok(([(header::CONTENT_TYPE, "image/svg+xml"), (header::CACHE_CONTROL, "private, no-cache")], svg.to_string()).into_response())
 }
 
@@ -932,12 +973,12 @@ async fn save_project_access(State(state): State<AppState>, headers: HeaderMap, 
     let old = server.access.config.policy.grants_on(&name);
     for g in grants.iter().chain(&old) {
         if !allowed.iter().any(|r| r.eq_ignore_ascii_case(g.role.trim())) {
-            return Err(AppError(StatusCode::FORBIDDEN, format!("you may not give or take the role '{}'", g.role.trim())));
+            return Err(AppError::new(StatusCode::FORBIDDEN, format!("you may not give or take the role '{}'", g.role.trim())));
         }
     }
     // Managers of the project may deny more, but only administrators lift denials.
     if !caller.may(SERVER, ProjectRight::Administer) && !denials(&old, &name).is_subset(&denials(&grants, &name)) {
-        return Err(AppError(StatusCode::FORBIDDEN, "only administrators lift denials".into()));
+        return Err(AppError::new(StatusCode::FORBIDDEN, "only administrators lift denials".into()));
     }
     let mut policy = server.access.config.policy.clone();
     policy.set_grants_on(&name, grants);
@@ -962,12 +1003,12 @@ async fn password_matches(password: &str, hash: Option<&str>) -> bool {
 /// first sign-in.
 async fn login(State(state): State<AppState>, ClientIp(client): ClientIp, Json(req): Json<LoginRequest>) -> Result<Json<LoginResponse>> {
     if let Some(wait) = lock_server(&state).throttle.wait(&req.user, client, Instant::now()) {
-        return Err(AppError(StatusCode::TOO_MANY_REQUESTS, format!("too many failed sign-ins, try again in {wait} s")));
+        return Err(AppError::new(StatusCode::TOO_MANY_REQUESTS, format!("too many failed sign-ins, try again in {wait} s")));
     }
     let refused = || {
         lock_server(&state).throttle.failed(&req.user, client, Instant::now());
         log::warn!("failed sign-in of '{}'", req.user.trim());
-        AppError(StatusCode::UNAUTHORIZED, "wrong user name or password".into())
+        AppError::new(StatusCode::UNAUTHORIZED, "wrong user name or password".into())
     };
     let (local, directories) = {
         let mut server = lock_server(&state);
@@ -993,13 +1034,13 @@ async fn login(State(state): State<AppState>, ClientIp(client): ClientIp, Json(r
     }
     let identity = match openecraft_auth::sign_in(&directories, &req.provider, &req.user, &req.password).await {
         Ok(identity) => identity,
-        Err(SignInError::Unavailable(e)) => return Err(AppError(StatusCode::SERVICE_UNAVAILABLE, e)),
+        Err(SignInError::Unavailable(e)) => return Err(AppError::new(StatusCode::SERVICE_UNAVAILABLE, e)),
         Err(_) => return Err(refused()),
     };
     let mut server = lock_server(&state);
     let account = match server.users.find_mut(&identity.name) {
         Some(a) if a.user.provider.eq_ignore_ascii_case(&identity.provider) => a,
-        Some(_) => return Err(AppError(StatusCode::CONFLICT, format!("the name '{}' belongs to another account", identity.name))),
+        Some(_) => return Err(AppError::new(StatusCode::CONFLICT, format!("the name '{}' belongs to another account", identity.name)).code(error_codes::NAME_CONFLICT)),
         None => {
             let user = ProjectUser { name: identity.name.clone(), provider: identity.provider.clone(), ..Default::default() };
             server.users.accounts.push(Account { user, password: String::new(), sessions: Vec::new() });
@@ -1022,7 +1063,7 @@ async fn current_account(State(state): State<AppState>, headers: HeaderMap) -> R
     let server = lock_server(&state);
     let token = presented(&headers).filter(|t| !state.token.as_ref().is_some_and(|root| token_matches(t, root)));
     let user = token.and_then(|t| server.users.by_token(t)).map(|a| a.user.clone())
-        .ok_or_else(|| AppError(StatusCode::UNAUTHORIZED, "a signed-in user session is required".into()))?;
+        .ok_or_else(|| AppError::new(StatusCode::UNAUTHORIZED, "a signed-in user session is required".into()))?;
     let access = server.access_of(&user);
     Ok(([(header::CACHE_CONTROL, "no-store")], Json(CurrentAccount { user, access })).into_response())
 }
@@ -1058,7 +1099,7 @@ async fn save_user(State(state): State<AppState>, ClientIp(client): ClientIp, he
     let hash = match req.password.as_deref().filter(|p| !p.is_empty()) {
         Some(p) => {
             openecraft_auth::check_password(p).map_err(bad)?;
-            Some(openecraft_auth::hash_password(p).map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e))?)
+            Some(openecraft_auth::hash_password(p).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?)
         }
         None => None,
     };
@@ -1072,7 +1113,7 @@ async fn save_user(State(state): State<AppState>, ClientIp(client): ClientIp, he
         }
     }
     if server.loses_admin(&state.token, &server.access.config.policy, &after) {
-        return Err(AppError(StatusCode::CONFLICT, "the last administrator cannot be demoted".into()));
+        return Err(AppError::new(StatusCode::CONFLICT, "the last administrator cannot be demoted".into()));
     }
     let user = match server.users.find_mut(&name) {
         Some(a) => {
@@ -1112,12 +1153,12 @@ async fn delete_user(State(state): State<AppState>, ClientIp(client): ClientIp, 
     caller.admin(client)?;
     let after: Vec<ProjectUser> = server.user_list().into_iter().filter(|u| !u.name.eq_ignore_ascii_case(name.trim())).collect();
     if server.loses_admin(&state.token, &server.access.config.policy, &after) {
-        return Err(AppError(StatusCode::CONFLICT, "the last administrator cannot be deleted".into()));
+        return Err(AppError::new(StatusCode::CONFLICT, "the last administrator cannot be deleted".into()));
     }
     let before = server.users.accounts.len();
     server.users.accounts.retain(|a| !a.user.name.eq_ignore_ascii_case(name.trim()));
     if server.users.accounts.len() == before {
-        return Err(AppError(StatusCode::NOT_FOUND, format!("user '{name}' not found")));
+        return Err(AppError::new(StatusCode::NOT_FOUND, format!("user '{name}' not found")));
     }
     server.users.save()?;
     // A deleted user keeps no project open and no page locked.
@@ -1136,7 +1177,7 @@ async fn save_access(State(state): State<AppState>, ClientIp(client): ClientIp, 
     let (mut server, caller) = server(&state, &headers)?;
     caller.admin(client)?;
     if server.loses_admin(&state.token, &policy, &server.user_list()) {
-        return Err(AppError(StatusCode::CONFLICT, "the access settings would leave nobody who manages users".into()));
+        return Err(AppError::new(StatusCode::CONFLICT, "the access settings would leave nobody who manages users".into()));
     }
     server.access.set_policy(policy).map_err(bad)?;
     log::info!("access settings changed by {}", caller.user.as_deref().unwrap_or("token"));
@@ -1194,7 +1235,7 @@ async fn put_directory(State(state): State<AppState>, ClientIp(client): ClientIp
 async fn delete_directory(State(state): State<AppState>, ClientIp(client): ClientIp, headers: HeaderMap, Path(id): Path<String>) -> Result<StatusCode> {
     let (mut server, caller) = server(&state, &headers)?;
     caller.admin(client)?;
-    let list = admin::without_directory(&server.access.config.directories, &id).ok_or_else(|| AppError(StatusCode::NOT_FOUND, format!("directory '{id}' not found")))?;
+    let list = admin::without_directory(&server.access.config.directories, &id).ok_or_else(|| AppError::new(StatusCode::NOT_FOUND, format!("directory '{id}' not found")))?;
     server.access.set_directories(list).map_err(bad)?;
     log::info!("deleted directory {id} ({})", caller.user.as_deref().unwrap_or("token"));
     Ok(StatusCode::NO_CONTENT)

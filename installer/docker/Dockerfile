@@ -27,9 +27,13 @@ ARG NGINX_VERSION=1.28
 FROM rust:${RUST_VERSION}-bookworm AS tools
 RUN cargo install cargo-about@0.9.3 --locked --features cli
 
+# OPENECRAFT_BUILD_ID: the build ID of the programs and pages (CI passes the commit), which
+# keys the open cache of a project folder (crates/openecraft-core/src/store/cache.rs). It is
+# declared right before the compile steps, so that the layers before them stay cached.
 FROM rust:${RUST_VERSION}-bookworm AS build
 WORKDIR /src
 COPY . .
+ARG OPENECRAFT_BUILD_ID=
 RUN cargo build --release --locked -p openecraft-parts-server -p openecraft-project-server \
     && mkdir /out \
     && cp target/release/openecraft-parts-server target/release/openecraft-project-server /out/
@@ -84,6 +88,7 @@ RUN apt-get update \
     && cargo install trunk@0.22.1 --locked
 WORKDIR /src
 COPY . .
+ARG OPENECRAFT_BUILD_ID=
 RUN cargo fetch --locked \
     && cd openecraft \
     && trunk build --release
@@ -142,8 +147,9 @@ FROM web-build AS website-build
 ARG OPENECRAFT_TOUR_URL=https://github.com/nilres/OpenECraft/releases/download/website-media
 ARG OPENECRAFT_PAGES_URL=
 RUN OPENECRAFT_TOUR_URL="$OPENECRAFT_TOUR_URL" sh installer/web/tour.sh \
-    && OPENECRAFT_PAGES_URL="$OPENECRAFT_PAGES_URL" sh installer/web/pages.sh \
-    && cd website \
+    && OPENECRAFT_PAGES_URL="$OPENECRAFT_PAGES_URL" sh installer/web/pages.sh
+ARG OPENECRAFT_BUILD_ID=
+RUN cd website \
     && trunk build --release \
     && cd ../openecraft \
     && trunk build --release --public-url ./ --dist /src/target/website-editor \

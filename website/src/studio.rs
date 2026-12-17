@@ -30,13 +30,13 @@ pub const SYMBOLS: [(&str, &str); 6] = [("no", "no"), ("nc", "nc"), ("coil", "co
 /// The groups the page shows the exports in, each with the exporters it holds (the
 /// last one takes the rest).
 pub const EXPORT_GROUPS: [(&str, &[&str]); 9] = [
-    (tr_const!("Documents"), &["html", "pdf", "dictionary", "device_tags"]),
+    (tr_const!("Documents"), &["html", "pdf", "dictionary", "device_tags", "device_list", "lighting_report", "lighting_report_pdf"]),
     (tr_const!("Drawings"), &["dxf", "dwg", "kicad_symbols"]),
     (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "freecad"]),
     (tr_const!("PLC and automation"), &["plc_table", "plc_variables", "plc_tia", "plc_rockwell", "plc_step7", "plc_twincat", "plc_mitsubishi", "plc_schneider", "plc_plcnext", "aml"]),
     (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt", "harness_solidcraft"]),
     (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "manufacturing_package", "copper_bar_program"]),
-    (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx"]),
+    (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx", "lighting_stf", "lighting_ifc"]),
     (tr_const!("Simulation"), &["simulation_pdf", "simulation_timing", "simulation_traces"]),
     (tr_const!("Other"), &[]),
 ];
@@ -45,6 +45,8 @@ pub struct Studio {
     pub session: Session,
     pub plugins: Plugins,
     pub editor: Editor,
+    /// The copy of the project a drag on the page writes, kept between its frames.
+    pub page_copy: openecraft_session::session::HeldCopy,
     pub panel: PanelUi,
     pub parts: PartsDb,
     /// Key of the example that is open.
@@ -73,6 +75,7 @@ impl Default for Studio {
             session: Session::new((example.build)(), None),
             plugins: Plugins::new(Vec::<String>::new()),
             editor: Editor::default(),
+            page_copy: Default::default(),
             panel,
             parts: PartsDb::default(),
             example: example.key,
@@ -316,7 +319,7 @@ impl Studio {
     /// keeps a push button pressed.
     pub fn simulation_click(&mut self, at: P, hold: bool) {
         let prj = &self.session.prj;
-        match self.editor.hit(prj, self.session.page, at).and_then(|id| self.sim.target(prj, id, at)) {
+        match self.editor.hit_for_action(prj, self.session.page, at).and_then(|id| self.sim.target(prj, id, at)) {
             Some(Target::Point(point)) => {
                 if self.sim.run().is_some_and(|r| !r.circuit().points[point].analog()) {
                     self.sim.force_point(point);
@@ -405,7 +408,7 @@ impl Studio {
     /// The table of a report of the plugins.
     pub fn report(&self, name: &str) -> Result<Value, String> {
         self.loaded()?;
-        let report = self.plugins.report(name).ok_or_else(|| tr_fmt!("Unknown report: {}", name))?;
+        let report = self.plugins.report_of(&self.session.prj, name).ok_or_else(|| tr_fmt!("Unknown report: {}", name))?;
         let table = (report.run)(&self.session.prj, &self.session.analysis)?;
         let headers: Vec<&str> = table.headers.iter().map(params::text).collect();
         Ok(json!({
@@ -523,7 +526,8 @@ impl Studio {
             }
             "reports" => Ok(self
                 .plugins
-                .reports()
+                .reports_of(&self.session.prj)
+                .iter()
                 .map(|r| (r, params::text(&r.title).to_string()))
                 .filter(|(r, t)| r.matches(t, arg))
                 .map(|(r, t)| json!({ "name": r.name, "title": t }))

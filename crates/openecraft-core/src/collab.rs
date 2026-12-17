@@ -52,7 +52,7 @@
 //! (`openecraft_parts::access`); the scope of a grant is a project name. Errors are
 //! returned as `openecraft_parts::api::ApiError` JSON.
 
-use crate::model::{Page, Project, ProjectInfo};
+use crate::model::{Page, Project, ProjectInfo, SymbolInst};
 use openecraft_i18n::tr_const;
 pub use openecraft_parts::access::{Access, Grant, Identity, Policy, Right, Settings, Subject, SERVER};
 use openecraft_parts::api::encode_component;
@@ -766,6 +766,74 @@ pub fn save_plan(mine: &BTreeSet<Target>, theirs: &BTreeSet<Target>, locks: &[Lo
     plan
 }
 
+/// `targets` of the changes from `base` to `mine` with those they cannot be separated from: a function
+/// that was deleted, retagged or given the text of a new placement has its other half on the pages of its further placements
+/// (`openecraft_core::placements`), and a symbol moved to another page is on both, so when one of these pages is
+/// taken back the others are too.
+pub fn with_tied(base: &Project, mine: &Project, targets: &[Target]) -> Vec<Target> {
+    let mut out: Vec<Target> = targets.to_vec();
+    if targets.is_empty() {
+        return out;
+    }
+    let place = |prj: &Project| -> std::collections::HashMap<u64, u64> { prj.pages.iter().flat_map(|p| p.symbols.iter().map(move |s| (s.id, p.id))).collect() };
+    let (was, is) = (place(base), place(mine));
+    // Pages of the symbols that changed together, each as the targets of a set.
+    let mut sets: std::collections::BTreeMap<u64, BTreeSet<Target>> = Default::default();
+    let mut tie = |function: u64, symbols: [u64; 2]| {
+        let set = sets.entry(function).or_default();
+        for id in symbols.iter().flat_map(|s| [was.get(s), is.get(s)]).flatten() {
+            // A page only one of them has belongs to the project target.
+            let both = page(base, *id).is_some() && page(mine, *id).is_some();
+            set.insert(if both { Target::Page(*id) } else { Target::Project });
+        }
+    };
+    for s in base.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()) {
+        let Some((_, f)) = base.function_place(s) else { continue };
+        let tag = is.get(&f.id).and_then(|p| page(mine, *p)).and_then(|p| p.symbols.iter().find(|s| s.id == f.id)).map(|f| f.tag.as_str());
+        if tag != Some(f.tag.as_str()) {
+            tie(f.id, [f.id, s.id]);
+        }
+    }
+    for s in mine.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement()) {
+        let before = was.get(&s.id).and_then(|p| page(base, *p)).and_then(|p| p.symbols.iter().find(|o| o.id == s.id));
+        if before.is_none_or(|o| o.function != s.function) {
+            tie(s.function, [s.function, s.id]);
+        }
+    }
+    // The main role of a device and the function that had it: apart they leave two main functions or none.
+    let symbols = |prj: &'_ Project| -> std::collections::HashMap<u64, SymbolInst> { prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.id != 0 && crate::placements::draws_main(prj, s)).map(|s| (s.id, s.clone())).collect() };
+    if base.pages.iter().chain(&mine.pages).flat_map(|p| &p.symbols).any(|s| s.auxiliary) {
+        let (old, new) = (symbols(base), symbols(mine));
+        // What counts for the role: the tag, the symbol and the flag.
+        let role = |s: Option<&SymbolInst>| s.map(|s| (s.tag.clone(), s.sym.clone(), s.auxiliary));
+        let ids: BTreeSet<u64> = old.keys().chain(new.keys()).copied().filter(|id| role(old.get(id)) != role(new.get(id))).collect();
+        let tags = |id: &u64| [old.get(id), new.get(id)].into_iter().flatten().map(|s| s.tag.as_str()).collect::<BTreeSet<_>>();
+        for c in ids.iter().filter(|id| matches!((old.get(*id), new.get(*id)), (Some(o), Some(n)) if o.auxiliary != n.auxiliary)) {
+            for m in ids.iter().filter(|m| *m != c && !tags(m).is_disjoint(&tags(c))) {
+                tie(*c, [*c, *m]);
+            }
+        }
+    }
+    // A symbol moved to another page would be on both pages or on none. Ids that old files repeat tell nothing.
+    let moved: BTreeSet<u64> = is.iter().filter(|(id, page)| **id != 0 && was.get(id).is_some_and(|p| p != *page)).map(|(id, _)| *id).collect();
+    if !moved.is_empty() {
+        let once = |prj: &Project| {
+            let mut count: std::collections::HashMap<u64, usize> = Default::default();
+            prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| moved.contains(&s.id)).for_each(|s| *count.entry(s.id).or_default() += 1);
+            count
+        };
+        let (old, new) = (once(base), once(mine));
+        for id in moved.iter().filter(|id| old[*id] == 1 && new[*id] == 1) {
+            tie(*id, [*id, *id]);
+        }
+    }
+    while let Some(set) = sets.values().find(|set| set.iter().any(|t| out.contains(t)) && !set.iter().all(|t| out.contains(t))) {
+        let more: Vec<Target> = set.iter().filter(|t| !out.contains(t)).copied().collect();
+        out.extend(more);
+    }
+    out
+}
+
 /// What a session may change.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Owned {
@@ -912,12 +980,16 @@ fn with_data(out: &mut Project, src: &Project) {
         sections,
         parts,
         import_sources,
+        foreign_keys,
         devices,
         layout,
         cables,
         wire_numbering,
+        device_tags,
+        numbering,
         potentials,
         wire_defaults,
+        connection_classes,
         wire_colors,
         wire_settings,
         strips,
@@ -938,6 +1010,7 @@ fn with_data(out: &mut Project, src: &Project) {
         wiring_marks,
         structures,
         page_templates,
+        page_types,
         layers,
         default_layers,
         plot_table,
@@ -953,6 +1026,7 @@ fn with_data(out: &mut Project, src: &Project) {
         model_options,
         integration,
         check_settings,
+        protection,
         simulation,
         xref,
         mounting_marks,
@@ -962,23 +1036,31 @@ fn with_data(out: &mut Project, src: &Project) {
         clients,
         names,
         stored_names: _,
+        library_ids,
+        standards,
         property_rows,
         extra,
         next_id: _,
         client: _,
         id_floor: _,
         symbol_cache: _,
+        function_places: _,
     } = src;
     out.info = info.clone();
     out.sections = sections.clone();
     out.parts = parts.clone();
     out.import_sources = import_sources.clone();
+    out.foreign_keys = foreign_keys.clone();
     out.devices = devices.clone();
     out.layout = layout.clone();
     out.cables = cables.clone();
     out.wire_numbering = wire_numbering.clone();
+    out.device_tags = device_tags.clone();
+    // Counters only go on: a value one side gave is never given again by the other.
+    out.numbering.merge(numbering);
     out.potentials = potentials.clone();
     out.wire_defaults = wire_defaults.clone();
+    out.connection_classes = connection_classes.clone();
     out.wire_colors = *wire_colors;
     out.wire_settings = wire_settings.clone();
     out.strips = strips.clone();
@@ -999,6 +1081,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.wiring_marks = wiring_marks.clone();
     out.structures = structures.clone();
     out.page_templates = page_templates.clone();
+    out.page_types = page_types.clone();
     out.layers = layers.clone();
     out.default_layers = default_layers.clone();
     out.plot_table = plot_table.clone();
@@ -1014,9 +1097,12 @@ fn with_data(out: &mut Project, src: &Project) {
     out.integration = integration.clone();
     out.clients = clients.clone();
     out.names = names.clone();
+    out.library_ids = library_ids.clone();
+    out.standards = standards.clone();
     out.property_rows = property_rows.clone();
     out.extra = extra.clone();
     out.check_settings = check_settings.clone();
+    out.protection = protection.clone();
     out.simulation = simulation.clone();
     out.xref = xref.clone();
     out.mounting_marks = mounting_marks.clone();
@@ -1024,7 +1110,8 @@ fn with_data(out: &mut Project, src: &Project) {
 }
 
 /// Project-wide data equal (all but page contents, review and `next_id`; the page
-/// list counts). The review needs no lock, its records are merged one by one.
+/// list counts); a cable length or a frame measure that is not a number equals itself.
+/// The review needs no lock, its records are merged one by one.
 fn same_data(a: &Project, b: &Project) -> bool {
     let Project {
         info,
@@ -1032,12 +1119,17 @@ fn same_data(a: &Project, b: &Project) -> bool {
         sections,
         parts,
         import_sources,
+        foreign_keys,
         devices,
         layout,
         cables,
         wire_numbering,
+        device_tags,
+        // Counters need no lock: they are merged (`with_data`).
+        numbering: _,
         potentials,
         wire_defaults,
+        connection_classes,
         wire_colors,
         wire_settings,
         strips,
@@ -1058,6 +1150,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         wiring_marks,
         structures,
         page_templates,
+        page_types,
         layers,
         default_layers,
         plot_table,
@@ -1073,6 +1166,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         format: _,
         integration,
         check_settings,
+        protection,
         simulation,
         xref,
         mounting_marks,
@@ -1082,24 +1176,30 @@ fn same_data(a: &Project, b: &Project) -> bool {
         clients,
         names: _,
         stored_names: _,
+        library_ids: _,
+        standards,
         property_rows: _,
         extra,
         next_id: _,
         client: _,
         id_floor: _,
         symbol_cache: _,
+        function_places: _,
     } = a;
     pages.iter().map(|p| p.id).eq(b.pages.iter().map(|p| p.id))
         && *info == b.info
         && *sections == b.sections
         && *parts == b.parts
         && *import_sources == b.import_sources
+        && *foreign_keys == b.foreign_keys
         && *devices == b.devices
         && *layout == b.layout
-        && *cables == b.cables
+        && crate::model::Cable::same_list(cables, &b.cables)
         && *wire_numbering == b.wire_numbering
+        && *device_tags == b.device_tags
         && *potentials == b.potentials
         && *wire_defaults == b.wire_defaults
+        && *connection_classes == b.connection_classes
         && *wire_colors == b.wire_colors
         && *wire_settings == b.wire_settings
         && *strips == b.strips
@@ -1109,7 +1209,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *revisions == b.revisions
         && *harnesses == b.harnesses
         && *symbols == b.symbols
-        && *forms == b.forms
+        && forms.same(&b.forms)
         && *report_blocks == b.report_blocks
         && *configuration == b.configuration
         && *template == b.template
@@ -1120,6 +1220,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *wiring_marks == b.wiring_marks
         && structures.same_content(&b.structures)
         && *page_templates == b.page_templates
+        && *page_types == b.page_types
         && *layers == b.layers
         && *default_layers == b.default_layers
         && *plot_table == b.plot_table
@@ -1135,7 +1236,9 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *integration == b.integration
         && *clients == b.clients
         && *extra == b.extra
+        && *standards == b.standards
         && *check_settings == b.check_settings
+        && *protection == b.protection
         && *simulation == b.simulation
         && *xref == b.xref
         && *mounting_marks == b.mounting_marks
@@ -1239,9 +1342,9 @@ impl Shared {
         self.base.review != prj.review || self.base.inspection != prj.inspection || changes(&self.base, prj).into_iter().any(|t| owned.contains(t))
     }
 
-    /// `prj` with `targets` set back to the server's version.
+    /// `prj` with `targets`, and what they cannot be separated from ([`with_tied`]), set back to the server's version.
     pub fn revert(&self, prj: &Project, targets: &[Target]) -> Project {
-        merge(&self.base, prj, &Owned::all_but(prj, targets))
+        merge(&self.base, prj, &Owned::all_but(prj, &with_tied(&self.base, prj, targets)))
     }
 
     /// Answer to a status, lock or release request. `granted` are the targets of a

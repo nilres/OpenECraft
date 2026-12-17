@@ -6,7 +6,7 @@
 
 use super::{in_layout, in_schematic, LayoutPick};
 use crate::analysis::Analysis;
-use crate::integration::BomLine;
+use crate::cross_select::BomLine;
 use crate::model::Project;
 use crate::plc;
 use std::collections::BTreeSet;
@@ -61,6 +61,13 @@ impl Probe {
 
     pub fn from_plc(&mut self, point: &plc::Point) {
         self.tag = tag_of_point(point);
+    }
+
+    /// The symbols of the probed device on page `page`: its coil and its contacts, drawn
+    /// highlighted on every page while it is probed (View › Highlight device).
+    pub fn on_page(&self, prj: &Project, page: usize) -> BTreeSet<u64> {
+        let (Some(tag), Some(page)) = (self.tag.as_deref(), prj.pages.get(page)) else { return BTreeSet::new() };
+        page.symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect()
     }
 
     /// What the probed device is in every view; nothing when none is probed.

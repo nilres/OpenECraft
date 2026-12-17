@@ -175,33 +175,28 @@ impl PanelUi {
 
     /// Adds the enclosure of the dialog and shows it.
     fn create_enclosure(&mut self, prj: &mut Project, db: &PartsDb, ne: NewEnclosure) -> usize {
-        if !ne.part.is_empty() {
-            adopt_part(prj, db, &ne.part);
-        }
-        let mut e = panel::new_enclosure(prj, &ne.part, &ne.name);
-        if ne.part.is_empty() {
-            e.width = ne.width;
-            e.height = ne.height;
-            e.depth = ne.depth;
-            if !ne.filter.system.is_empty() {
-                panel::apply_system(&mut e, &ne.filter.system, None);
-            }
-        }
-        prj.layout.enclosures.push(e);
-        let ei = prj.layout.enclosures.len() - 1;
-        let room = ne.room.filter(|&r| prj.layout.enclosures.get(r).is_some_and(|e| e.is_room()));
-        self.status = match room.map(|r| panel::set_room(prj, ei, Some(r), None)) {
-            Some(Err(err)) => err,
-            Some(Ok(())) => tr_fmt!("Enclosure {} added in room {}", prj.layout.enclosures[ei].name, prj.layout.enclosures[room.unwrap()].name),
-            None => tr_fmt!("Enclosure {} added", prj.layout.enclosures[ei].name),
-        };
-        self.open_cabinet(ei);
+        let (ei, status) = make_enclosure(prj, db, ne);
+        self.enclosure_made(ei, status);
         ei
+    }
+
+    /// What the panel shows once enclosure `ei` was made: the message and the cabinet opened.
+    pub fn enclosure_made(&mut self, ei: usize, status: String) {
+        self.status = status;
+        self.open_cabinet(ei);
     }
 
     /// A part dropped into the navigator: an enclosure of the part, in room `room`
     /// (index) if it was dropped onto one. Its index, or why not.
     pub fn drop_part(&mut self, prj: &mut Project, db: &PartsDb, number: &str, room: Option<usize>) -> Result<usize, String> {
+        let (ei, status) = Self::drop_part_in(prj, db, number, room)?;
+        self.enclosure_made(ei, status);
+        Ok(ei)
+    }
+
+    /// The part of [`PanelUi::drop_part`] that changes the project: the index of the new enclosure and the
+    /// message to show once it is made ([`PanelUi::enclosure_made`]).
+    pub fn drop_part_in(prj: &mut Project, db: &PartsDb, number: &str, room: Option<usize>) -> Result<(usize, String), String> {
         let Some(p) = find_part(prj, db, number) else {
             return Err(tr_fmt!("{} is neither in the parts database nor on the parts server", number));
         };
@@ -217,20 +212,47 @@ impl PanelUi {
             depth: p.depth,
             room,
         };
-        Ok(self.create_enclosure(prj, db, ne))
+        Ok(make_enclosure(prj, db, ne))
     }
 
-    /// A part dropped into the navigator: made into an enclosure when a parts list of
-    /// the editor has it, otherwise asked of the application (`fetch_part`).
-    pub(super) fn part_dropped(&mut self, prj: &mut Project, db: &PartsDb, number: &str, room: Option<usize>) {
-        if find_part(prj, db, number).is_none() {
+    /// A part dropped into the navigator: asked of the application (`drop_enclosure`) to make it an enclosure when a
+    /// parts list of the editor has it, otherwise to import it first (`fetch_part`).
+    pub(super) fn part_dropped(&mut self, prj: &Project, db: &PartsDb, number: &str, room: Option<usize>) {
+        let Some(p) = find_part(prj, db, number) else {
             self.fetch_part = Some(PartDrop { number: number.to_string(), room });
             return;
-        }
-        if let Err(e) = self.drop_part(prj, db, number, room) {
-            self.status = e;
+        };
+        if parts::is_enclosure(p) {
+            self.drop_enclosure = Some(PartDrop { number: number.to_string(), room });
+        } else {
+            self.status = tr_fmt!("{} is not an enclosure: only enclosures can be dropped here", number);
         }
     }
+}
+
+/// Makes the enclosure of `ne` in the layout: its index and the message to show.
+fn make_enclosure(prj: &mut Project, db: &PartsDb, ne: NewEnclosure) -> (usize, String) {
+    if !ne.part.is_empty() {
+        adopt_part(prj, db, &ne.part);
+    }
+    let mut e = panel::new_enclosure(prj, &ne.part, &ne.name);
+    if ne.part.is_empty() {
+        e.width = ne.width;
+        e.height = ne.height;
+        e.depth = ne.depth;
+        if !ne.filter.system.is_empty() {
+            panel::apply_system(&mut e, &ne.filter.system, None);
+        }
+    }
+    prj.layout.enclosures.push(e);
+    let ei = prj.layout.enclosures.len() - 1;
+    let room = ne.room.filter(|&r| prj.layout.enclosures.get(r).is_some_and(|e| e.is_room()));
+    let status = match room.map(|r| panel::set_room(prj, ei, Some(r), None)) {
+        Some(Err(err)) => err,
+        Some(Ok(())) => tr_fmt!("Enclosure {} added in room {}", prj.layout.enclosures[ei].name, prj.layout.enclosures[room.unwrap()].name),
+        None => tr_fmt!("Enclosure {} added", prj.layout.enclosures[ei].name),
+    };
+    (ei, status)
 }
 
 /// Takes the size of the part chosen.

@@ -1,6 +1,6 @@
 # Símbolos y bibliotecas
 
-Las bibliotecas de símbolos integradas (IEC, NFPA / JIC, GB, GOST, JIS, técnica de fluidos, P&ID, unifilar) y el editor de símbolos para símbolos propios.
+Las bibliotecas de símbolos integradas (IEC, NFPA / JIC, GB, GOST, JIS, CH, técnica de fluidos, P&ID, unifilar) y el editor de símbolos para símbolos propios.
 
 ## Biblioteca de símbolos IEC 60617
 
@@ -55,11 +55,18 @@ las letras de dispositivo de GB/T 7159 (`KM`, `KA`,
 `QF`, `SB`, `HL` …), GOST 2.710 (`KM`, `KK`, `QF`, `SB`, `HL` …) y JIS C 0401
 (`MC`, `MCCB`, `PBS`, `PL`, `THR` …), de modo que los dispositivos colocados se numeran
 `-KM1`, `-MCCB1`; se dibujan como los símbolos IEC, que GB/T 4728 y JIS C 0617 adoptan
-(las proporciones ESKD de los dibujos GOST no se reproducen). Los símbolos propios se
+(las proporciones ESKD de los dibujos GOST no se reproducen). El juego suizo (CH) dibuja
+el borne, los bornes PE y N y la borna con cuatro puntos de conexión con un contorno
+cuadrado en lugar del círculo; conservan la letra `X` y funcionan como los bornes IEC en
+las regletas de bornes, la numeración y los informes. Los símbolos propios se
 dibujan en el editor de símbolos (líneas, rectángulos, círculos, textos, campos de
 identificador / etiqueta, puntos de conexión en la rejilla de 4 mm, función como función
 principal, contacto, borne, punto de PLC), o se copian de un símbolo integrado; se
 guardan en el proyecto y se intercambian como archivos de biblioteca.
+**Editar símbolo** en el menú contextual de un símbolo colocado o, para el seleccionado,
+en *Datos maestros › Símbolos* abre el editor de
+símbolos en su definición; un cambio en él vale para cada colocación del símbolo en el
+proyecto.
 **Desde imagen…** hace un símbolo de una imagen (PNG, JPEG) o de un dibujo SVG, con el
 nombre del archivo: una imagen se convierte en una imagen de 40 mm de ancho según su
 relación de aspecto, un dibujo SVG en sus líneas, formas y textos; la esquina superior
@@ -92,3 +99,23 @@ puede dibujar más grande o más pequeño: **Escala** en sus propiedades (o `upd
 con `scale`, de 0,1 a 10) escala sus gráficos y sus puntos de conexión, mientras que sus
 textos conservan su tamaño, para que los símbolos importados encajen en el dibujo; los
 hilos de sus puntos de conexión siguen.
+Un símbolo colocado se puede **sustituir** por otro símbolo de la biblioteca
+(`update_symbol` con `symbol`; en el editor desde el panel *Comandos de plugin*): su
+identificador del equipo, su designación (dirección de PLC, número de borne), su texto
+de función, las designaciones de sus puntos de conexión, las propiedades colocadas y los
+artículos se mantienen, y los hilos de sus puntos de conexión siguen a los del nuevo
+símbolo en su orden. Un símbolo de la biblioteca toma la escala del anterior, salvo que
+su clave indique otra (`user:x@0.5`). Los puntos de conexión que el nuevo símbolo no
+tiene dejan sus hilos abiertos; una definición de función que no encaja con el nuevo
+símbolo se elimina. Los potenciales, puntos de interrupción, nodos de conexión y
+gráficos solo se intercambian con símbolos de su propio tipo, ya que su designación
+nombra la red; las cajas de dispositivo y los símbolos cuyo propio símbolo de biblioteca
+falta no se intercambian.
+El valor de una fila de un bloque de atributos puede calcularse: una **propiedad de
+bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
+en la **Base de propiedades** o en la cinta) lo edita como texto o, en la pestaña
+**Elementos**, como lista de sus partes y variables: cada fila tiene su campo, un selector
+de propiedad para una propiedad y botones para moverla o eliminarla; **Añadir propiedad**
+añade una propiedad como parte nueva, y **Añadir** ofrece textos, funciones,
+condiciones, un **Texto separador** (en un join) y variables. Los errores y los pasos
+estimados se muestran con cada cambio; un guardado es un solo paso de deshacer.

@@ -2,9 +2,11 @@
 
 Terminal strips with multi-level terminals and accessories, plugs, PLC cards with the exchange to PLC programming tools, and the markers for the workshop.
 
+A new terminal joins the strip of the terminal placed or selected last with the next number; without one it starts a new strip with number 1 at the next free tag (`-X2` when `-X1` exists), named by the device tag format of the project.
+
 ## Terminal strip editor
 
-Terminal order (move up / down, sort), renumbering 1 … n,
+Terminal order (move up / down, sort; `move_terminal` puts a terminal before another, and a new terminal takes its place among its neighbours by designation), renumbering 1 … n,
 **jumpers** (bridged terminals share their potential), spare terminals (in the terminal
 diagram and the BOM);
 every terminal has its part: PE terminals take the strip's part with the tech data
@@ -61,8 +63,8 @@ have no points per level), and a wire between two levels of one designation is t
 like one between two terminals of the strip. **Jumper kinds**: plug-in
 jumpers (tech data `Jumper`), saddle jumpers (`Saddle jumper`) and wire jumpers (any
 level, no part); plug-in and saddle jumpers must stay on one level. Commands:
-`list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Terminal diagram: wiring, busbars, colours.** Beside every device of its potential the
 terminal diagram names the devices wired directly to each side with cable and core
@@ -95,6 +97,12 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Connection point designations** of a terminal (e.g. `a` / `b`, `a` … `d` on the
+terminal with four connection points) are entered in *Properties › Connection points*
+and drawn at the ends of its leads, placed like those of other symbols; the reports and
+lists name a connection point with a designation after the terminal number (`-X1:3:a`),
+one without as before (`-X1:3`) (#796).
+
 ## Plugs
 
 **Plugs** (*Devices › Plugs…*, symbol group *Plugs*): pin and socket (mated pair, two
@@ -102,7 +110,7 @@ connection points), male pin and female socket (one each); tag = plug (`-X10`),
 designation = pin. Male and female pins of the same designation are mated: the
 potential passes through, the two sides are separate connections (wire numbers,
 cables). Pins are numbered per plug when placed; the plug window and the *plug
-diagram* report list the pins in plug order with the socket side, the pin side and
+diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug
 parts have; the KBL export names the housing part of plug connectors with all
@@ -152,7 +160,10 @@ with another core count than the IDC connector has pins.
 **Strip and plug navigator** (navigator tab *Strips / plugs*): the terminal strips with
 their terminals in rail order (levels of multi-level blocks) and spares, the plugs with
 their pins and targets and the unused pins of the plug parts; a click shows a placed
-one, spares and unused pins are dragged into the page.
+one, spares and unused pins are dragged into the page. The button beside *Terminal
+strips* (or **New terminal strip…** in Devices › Terminals and in the strip list of the
+terminal strip window) makes a strip without terminals; **Add a spare terminal** in the
+menu of a strip adds one at its end, ready to be dragged into the page.
 
 ## PLC navigator
 
@@ -181,7 +192,10 @@ of **Siemens STEP 7 classic** (SDF), a global variable list for **Beckhoff TwinC
 with topological addresses), variables for **Phoenix Contact PLCnext Engineer**
 (PLCopen XML, `%IX` / `%QX`), device comments for **Mitsubishi GX Works** (CSV, `X` / `Y`
 in octal) and IEC 61131-3 global variables (CODESYS); addresses
-used on several cards are reported.
+used on several cards are reported. Each export writes the tag names in the characters and
+length its tool accepts (`ä` as `ae`, a space as `_`; at most 24 characters for STEP 7, 32 for
+Control Expert, 40 for Studio 5000, 128 for TIA Portal), keeps them unique and lists every
+symbolic name it changed after the export.
 
 ## Marking
 
@@ -198,4 +212,5 @@ header and one row per printed label, for CSV / text and Excel export; built-in
 import tables for Phoenix Contact CLIP PROJECT, Weidmüller M-Print PRO, Brady,
 Murrplastik and Partex (starting points – copy and adjust to the program version),
 own schemes are stored in the project (commands `marking_schemes`,
-`set_marking_scheme`, exporters `marking` / `marking_xlsx` with `scheme`).
+`set_marking_scheme`, `move_marking_column`, exporters `marking` / `marking_xlsx` with
+`scheme`).

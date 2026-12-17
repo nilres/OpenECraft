@@ -5,19 +5,103 @@
 //! The JSON is merged record by record instead of line by line: fields of a record,
 //! entries of a map and the records of a list that have an `id` are merged on their
 //! own, so two people who changed different symbols of a page, or different fields
-//! of one, do not conflict. What both sides changed differently is a conflict: the
+//! of one, do not conflict; nor do two who changed different records of one group file
+//! (`data/cables/0.16-31.json`). A part file (`data/parts/SIE/3RT2015-1BB41.json`, or its library
+//! file in a project folder) is merged field by field as a part. What both sides changed differently is a conflict: the
 //! file keeps the value of this side (`ours`) and the conflict is reported.
 //!
 //! Object ids are not coordinated between branches: two sides that each added an
 //! object may have given it the same id. Within one file this is reported as a
 //! conflict; across files only the project verification finds it
-//! (`crate::verify`, which also repairs it).
+//! (`crate::verify`, which also repairs it). Two working copies that took the same client
+//! number clash in its client file ([`client_clash`]): the local copy is renumbered as a
+//! whole before the merge (`resolve_client_clash` of the command line), which one file
+//! cannot do.
 
-use serde::de::{MapAccess, SeqAccess, Visitor};
-use serde::ser::{SerializeMap, SerializeSeq};
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use super::canonical::{written, Node};
+use super::graphics::{self, Graphics};
+use super::library::Envelope;
+use super::Group;
+use crate::model::structure_refs::{self, Rows};
+use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
+use openecraft_parts::Part;
+use serde::de::DeserializeOwned;
+use serde::Serialize;
 use serde_json::Value;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
+
+/// A file read through its model type and written again: with its values at their default
+/// written out (`split`: false) or left out as the split files have them.
+type Through = fn(&[u8], bool) -> Option<Node>;
+
+/// How the files of a kind are read: pages, the records and files of the model types the
+/// driver knows. Other files are merged as the JSON they hold.
+fn through_of(path: &str) -> Option<Through> {
+    let parts: Vec<&str> = path.split(['/', '\\']).collect();
+    let name = *parts.last()?;
+    if !name.ends_with(".json") || name == "order.json" || name.ends_with(".order.json") {
+        return None;
+    }
+    // A part in a project folder: the library file of the part (`library/<standard>/part/…`).
+    if parts.iter().rposition(|part| *part == super::library::DIR).is_some_and(|at| parts.get(at + 2) == Some(&"part") && parts.len() > at + 3) {
+        return Some(through::<Envelope<Part>>);
+    }
+    if parts.len() >= 2 && parts[parts.len() - 2] == "pages" {
+        return Some(if name.ends_with(graphics::EXT) { through::<Graphics<'static>> } else { page });
+    }
+    let data = parts.iter().rposition(|part| *part == "data")?;
+    // A field in one file (`data/<field>.json`).
+    if parts.len() == data + 2 {
+        return match name {
+            "revisions.json" => Some(through::<Vec<Revision>>),
+            "page_templates.json" => Some(through::<Vec<PageTemplate>>),
+            // An empty dictionary one side wrote (layout 9) and the other left out (its entries moved to
+            // the library file) is the same value, not a removal.
+            "languages.json" => Some(through::<crate::model::translation::Languages>),
+            _ => None,
+        };
+    }
+    // A record lies in a folder of its field (`data/<field>/<x>/<key>.json`); the records of a
+    // grouped kind in its group files (`data/<kind>/<range>.json`, [`group_file`]).
+    if parts.len() < data + 3 {
+        return None;
+    }
+    if parts.len() == data + 3 {
+        match parts[data + 1] {
+            "cables" => return Some(through::<Group<Cable>>),
+            "harnesses" => return Some(through::<Group<Harness>>),
+            _ => {}
+        }
+    }
+    Some(match parts[data + 1] {
+        "baselines" => through::<Baseline>,
+        "devices" => through::<BTreeMap<String, DeviceData>>,
+        "strips" => through::<BTreeMap<String, StripData>>,
+        "plugs" => through::<BTreeMap<String, PlugData>>,
+        "plc_cards" => through::<BTreeMap<String, PlcCard>>,
+        "cables" => through::<Cable>,
+        "harnesses" => through::<Harness>,
+        "parts" => through::<Part>,
+        _ => return None,
+    })
+}
+
+fn node_of<T: Serialize>(value: &T, split: bool) -> Option<Node> {
+    let text = if split { crate::model::split_form(|| serde_json::to_string(value)) } else { serde_json::to_string(value) };
+    serde_json::from_str(&text.ok()?).ok()
+}
+
+fn through<T: Serialize + DeserializeOwned>(bytes: &[u8], split: bool) -> Option<Node> {
+    node_of(&serde_json::from_slice::<T>(bytes).ok()?, split)
+}
+
+/// A page names its identifiers by the ids of rows the driver does not have: they are
+/// written as they were read.
+fn page(bytes: &[u8], split: bool) -> Option<Node> {
+    let pg: Page = serde_json::from_slice(bytes).ok()?;
+    let rows: Rows = structure_refs::rows_of_file(&pg);
+    structure_refs::store_form(&rows, || structure_refs::pages_scope(|| node_of(&pg, split)))
+}
 
 /// The merged file and what could not be merged.
 #[derive(Clone, Debug, PartialEq)]
@@ -27,103 +111,60 @@ pub struct Merged {
     pub conflicts: Vec<String>,
 }
 
-/// JSON with the order of the keys kept, so a merged file is written like a saved one.
-#[derive(Clone, Debug, PartialEq)]
-enum Node {
-    Value(Value),
-    List(Vec<Node>),
-    Map(Vec<(String, Node)>),
-}
-
-impl<'de> Deserialize<'de> for Node {
-    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Node, D::Error> {
-        struct V;
-        impl<'de> Visitor<'de> for V {
-            type Value = Node;
-            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-                f.write_str("JSON")
-            }
-            fn visit_bool<E>(self, v: bool) -> Result<Node, E> {
-                Ok(Node::Value(v.into()))
-            }
-            fn visit_i64<E>(self, v: i64) -> Result<Node, E> {
-                Ok(Node::Value(v.into()))
-            }
-            fn visit_u64<E>(self, v: u64) -> Result<Node, E> {
-                Ok(Node::Value(v.into()))
-            }
-            fn visit_f64<E>(self, v: f64) -> Result<Node, E> {
-                Ok(Node::Value(v.into()))
-            }
-            fn visit_str<E>(self, v: &str) -> Result<Node, E> {
-                Ok(Node::Value(v.into()))
-            }
-            fn visit_unit<E>(self) -> Result<Node, E> {
-                Ok(Node::Value(Value::Null))
-            }
-            fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Node, A::Error> {
-                let mut list = Vec::new();
-                while let Some(item) = seq.next_element()? {
-                    list.push(item);
-                }
-                Ok(Node::List(list))
-            }
-            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Node, A::Error> {
-                let mut entries = Vec::new();
-                while let Some(entry) = map.next_entry()? {
-                    entries.push(entry);
-                }
-                Ok(Node::Map(entries))
-            }
-        }
-        d.deserialize_any(V)
-    }
-}
-
-impl Serialize for Node {
-    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
-        match self {
-            Node::Value(v) => v.serialize(s),
-            Node::List(list) => {
-                let mut seq = s.serialize_seq(Some(list.len()))?;
-                for item in list {
-                    seq.serialize_element(item)?;
-                }
-                seq.end()
-            }
-            Node::Map(entries) => {
-                let mut map = s.serialize_map(Some(entries.len()))?;
-                for (key, value) in entries {
-                    map.serialize_entry(key, value)?;
-                }
-                map.end()
-            }
-        }
-    }
-}
-
 /// Merges the versions `ours` and `theirs` of the file `path` of a split project
 /// (path as in [`super::Files`]; only its name matters) that both come from `base`
 /// (empty: the file is new on both sides).
 pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result<Merged, String> {
     let parse = |side: &str, bytes: &[u8]| serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path} ({side}): {e}")));
-    let base = if base.iter().all(u8::is_ascii_whitespace) { None } else { Some(parse("base", base)?) };
-    let (ours, theirs) = (parse("ours", ours)?, parse("theirs", theirs)?);
+    let base_bytes = (!base.iter().all(u8::is_ascii_whitespace)).then_some(base);
+    let mut base_node = base_bytes.map(|bytes| parse("base", bytes)).transpose()?;
+    let (mut ours_node, mut theirs_node) = (parse("ours", ours)?, parse("theirs", theirs)?);
+    let through = through_of(path);
+    let typed = read_typed(through, base_bytes.zip(base_node.as_mut()).into_iter().chain([(ours, &mut ours_node), (theirs, &mut theirs_node)]).collect());
+    // A group file new on both sides holds the records each side added to its range; the file of a
+    // library item of which a project has one (the dictionary) is the same item on both sides.
+    let group = group_file(path);
+    let base_node = base_node.or_else(|| (group || super::library::one_item_file(path)).then(|| Node::Map(Vec::new())));
+    let (mut base, mut ours, mut theirs) = (base_node, ours_node, theirs_node);
+    // The order of a grouped kind of a side before layout 5 names the records by the number of
+    // their id: in the form of this layout (`client.counter`) for the merge.
+    let older_orders = if group_order(path) {
+        let mut sides: Vec<&mut Node> = base.iter_mut().chain([&mut ours, &mut theirs]).collect();
+        let older: Vec<bool> = sides.iter().map(|side| numbered_order(side)).collect();
+        let mixed = older.iter().any(|o| *o) && sides.iter().any(|side| keyed_order(side));
+        if mixed {
+            sides.iter_mut().for_each(|side| to_keys(side));
+        }
+        mixed.then(|| (older[older.len() - 2], older[older.len() - 1]))
+    } else {
+        None
+    };
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let mut m = Merge { order: name == "order.json", index: name.ends_with(&format!(".{}", super::INDEX_EXT)), at: Vec::new(), conflicts: Vec::new() };
-    if m.index {
-        // A side written with a layout this version does not know is not merged
-        // under the rules of this one. (Only the index names the layout: the driver
-        // of an older version cannot tell for the other files.)
+    // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
+    let index = name.ends_with(&format!(".{}", super::INDEX_EXT));
+    let page_order = index || name == "project.json";
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group, at: Vec::new(), conflicts: Vec::new() };
+    // The index of a split project, or `project.json` of a project folder (its pages are
+    // merged as the order of the pages like those of the index, `page_order`; `m.index`
+    // stays off for it).
+    if m.index || name == "project.json" {
+        // A side written with a layout or file format this version does not know is
+        // not merged under the rules of this one. (Only the index names them: the
+        // driver of an older version cannot tell for the other files.)
         for side in base.iter().chain([&ours, &theirs]) {
+            if let Some(layout) = layout_of(side) {
+                super::check_layout(layout)?;
+            }
             if let Node::Map(fields) = side {
-                if let Some((_, Node::Value(Value::Number(layout)))) = fields.iter().find(|(key, _)| key == "layout") {
-                    super::check_layout(layout.as_u64().unwrap_or(0) as u32)?;
+                if let Some((_, Node::Map(project))) = fields.iter().find(|(key, _)| key == "project") {
+                    if let Some((_, Node::Value(Value::Number(format)))) = project.iter().find(|(key, _)| key == "format") {
+                        crate::archive::refuse_newer(format.as_u64().unwrap_or(0) as u32)?;
+                    }
                 }
             }
         }
     }
-    let merged = match (&ours, &theirs) {
+    let mut merged = match (&ours, &theirs) {
         // The id counter: both sides counted on from the same value.
         (Node::Value(Value::Number(a)), Node::Value(Value::Number(b))) if name == "next_id.json" => Node::Value(a.as_u64().max(b.as_u64()).into()),
         // Two new files of the same name are two objects (two pages with the same
@@ -134,17 +175,326 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         }
         _ => m.merge(base.as_ref(), &ours, &theirs),
     };
+    if m.index {
+        // The files a side of an older layout added are in its form (git merges only what both
+        // changed): the merge takes the older layout, so that the next commit writes every file.
+        if let (Some(a), Some(b), Node::Map(fields)) = (layout_of(&ours), layout_of(&theirs), &mut merged) {
+            if let Some((_, layout)) = fields.iter_mut().find(|(key, _)| key == "layout") {
+                *layout = Node::Value(a.min(b).into());
+            }
+        }
+    }
+    // A record a side before layout 5 removed is still in the group file of the side of this
+    // layout: a conflict, so that the removal is not lost without a word.
+    if let (Some((ours_older, theirs_older)), Some(Node::List(base_keys))) = (older_orders, &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        for key in base_keys {
+            let lost = |older: &Node, is_older: bool, newer: &Node, is_newer: bool| is_older && !is_newer && !has(older, key) && has(newer, key);
+            if lost(&ours, ours_older, &theirs, theirs_older) || lost(&theirs, theirs_older, &ours, ours_older) {
+                if let Node::Value(Value::String(key)) = key {
+                    m.conflicts.push(format!("[{key}]"));
+                }
+            }
+        }
+    }
+    // A part a side before layout 6 removed may still be in its part file on the side that wrote
+    // the part files, which names it otherwise (an old name is a hash of the number): every part
+    // the older side removed and the newer side no longer names is a conflict, so that the
+    // removal is not lost without a word.
+    if let (true, Some(Node::List(base_keys))) = (part_order(path), &base) {
+        let has = |side: &Node, key: &Node| matches!(side, Node::List(list) if list.contains(key));
+        let lost = |older: &Node, newer: &Node, key: &Node| !part_stems(older) && part_stems(newer) && !has(older, key) && !has(newer, key);
+        for key in base_keys {
+            let Node::Value(Value::String(stem)) = key else { continue };
+            if !stem.contains('/') && (lost(&ours, &theirs, key) || lost(&theirs, &ours, key)) {
+                m.conflicts.push(format!("[{stem}]"));
+            }
+        }
+    }
+    // The labeling schemes one side removed while the other moved them into files (`lost_schemes`).
+    // The file format of the merged index: the newer of the two sides, and the standards format when the
+    // merged standards hold items (one side added them, the other wrote the older format).
+    if m.index || name == "project.json" {
+        lost_schemes(base.as_ref(), &ours, &theirs, &mut m.conflicts);
+        let newest = [&ours, &theirs].into_iter().filter_map(format_of).max();
+        let content = holds_standards(&merged).then_some(crate::model::STANDARDS_FORMAT);
+        if let (Some(format), Node::Map(fields)) = (newest.max(content), &mut merged) {
+            if let Some((_, Node::Map(project))) = fields.iter_mut().find(|(key, _)| key == "project") {
+                if let Some((_, value)) = project.iter_mut().find(|(key, _)| key == "format") {
+                    *value = Node::Value(format.into());
+                }
+            }
+        }
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
-    Ok(Merged { content: super::line(&merged)?, conflicts: m.conflicts })
+    Ok(Merged { content: rewritten(through, typed, merged), conflicts: m.conflicts })
+}
+
+/// The client number whose client file (`data/clients/<n>.json`) names another computer on
+/// each side, with the computer IDs of ours and theirs: two working copies took it before
+/// either pushed (resolved by `resolve_client_clash`, [`crate::working_copy::resolve_here`]).
+pub fn client_clash(path: &str, ours: &[u8], theirs: &[u8]) -> Option<(u16, String, String)> {
+    if !client_file(path) {
+        return None;
+    }
+    let read = |bytes: &[u8]| serde_json::from_slice::<crate::objectid::Client>(bytes).ok();
+    let (ours, theirs) = (read(ours)?, read(theirs)?);
+    (ours.number == theirs.number && !ours.computer.is_empty() && ours.computer != theirs.computer).then_some((ours.number, ours.computer, theirs.computer))
+}
+
+/// Whether `path` (in a project folder or split project) is a client file, `data/clients/<n>.json`.
+pub fn client_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    path.rfind("data/clients/").map(|at| &path[at + "data/clients/".len()..]).is_some_and(|rest| !rest.contains('/') && rest.ends_with(".json"))
+}
+
+/// The error for a client file that git merged as text with both versions left in it: two
+/// working copies took the same number, which taking one version would not resolve.
+pub fn client_conflict(path: &str) -> String {
+    openecraft_i18n::tr_fmt!("{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice", path)
+}
+
+/// A file of a split project (path as in [`merge_file`]) in the form the writer gives it, with
+/// the same meaning: one property per line and, for a file of a model type, the keys in the
+/// writer's order and the values at their default left out. For files edited by hand or by
+/// another program (`fmt` of the command line).
+pub fn canonical_file(path: &str, bytes: &[u8]) -> Result<Canonical, String> {
+    let mut node = serde_json::from_slice::<Node>(bytes).map_err(|e| openecraft_i18n::tr_fmt!("Not a valid project file: {}", format!("{path}: {e}")))?;
+    let through = through_of(path);
+    let typed = read_typed(through, vec![(bytes, &mut node)]);
+    Ok(Canonical { content: rewritten(through, typed, node), untyped: through.is_some() && !typed })
+}
+
+/// A file in the form the writer gives it ([`canonical_file`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Canonical {
+    pub content: Vec<u8>,
+    /// A file of a model type that does not read as it (a value of another kind, a key a type
+    /// without room for others does not know): written as the JSON it holds.
+    pub untyped: bool,
+}
+
+/// A file of a model type is merged with its defaults written out: a side that left one
+/// out (this version) and a side that wrote it (layout 2) hold the same value, and an
+/// emptied list is a list, not a field removed. Only if every side reads as the type and
+/// keeps every key: a side of a newer version may hold more. Otherwise every side is
+/// merged as the JSON it holds, without the values the type knows at their default.
+/// Returns whether the sides were read as the type.
+fn read_typed(through: Option<Through>, mut sides: Vec<(&[u8], &mut Node)>) -> bool {
+    let Some(through) = through else { return false };
+    let full: Vec<Option<Node>> = sides.iter().map(|(bytes, _)| through(bytes, false)).collect();
+    let typed = sides.iter().zip(&full).all(|((_, raw), full)| full.as_ref().is_some_and(|full| holds(full, raw)));
+    for ((bytes, node), full) in sides.iter_mut().zip(full) {
+        match (full, typed) {
+            (Some(full), true) => **node = full,
+            (Some(full), false) => {
+                if let Some(split) = through(bytes, true) {
+                    drop_defaults(node, &full, &split);
+                }
+            }
+            (None, _) => {}
+        }
+    }
+    typed
+}
+
+/// The content of a file: written by the model type again if it was read as one (the defaults
+/// left out, the keys in the writer's order).
+fn rewritten(through: Option<Through>, typed: bool, node: Node) -> Vec<u8> {
+    let node = through.filter(|_| typed).and_then(|through| through(&written(&node), true)).unwrap_or(node);
+    written(&node)
+}
+
+/// The file is a group file of a grouped kind, or the file of a large record of one
+/// (`data/cables/0.16-31.json`, `data/cables/0.52.json`): records keyed by id.
+fn group_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
+}
+
+/// The file is the order of a grouped kind (`data/cables/order.json`).
+fn group_order(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let Some(at) = path.rfind("data/") else { return false };
+    let rest = &path[at..];
+    super::group_kind(rest).is_some() && rest.ends_with("/order.json") && rest.matches('/').count() == 2
+}
+
+/// The file is the order of the parts (`data/parts/order.json`, `library/<standard>/part.order.json`).
+fn part_order(path: &str) -> bool {
+    let parts: Vec<&str> = path.split(['/', '\\']).collect();
+    matches!(parts[..], [.., "data", "parts", "order.json"] | [.., super::library::DIR, _, "part.order.json"])
+}
+
+/// The field `name` of an object.
+fn field_named<'a>(node: &'a Node, name: &str) -> Option<&'a Node> {
+    match node {
+        Node::Map(fields) => fields.iter().find(|(key, _)| key == name).map(|(_, value)| value),
+        _ => None,
+    }
+}
+
+/// The names of the labeling schemes the index of a project folder holds in the marking settings.
+fn held_schemes(index: &Node) -> BTreeSet<&str> {
+    let list = field_named(index, "project").and_then(|project| field_named(project, "marking")).and_then(|marking| field_named(marking, "schemes"));
+    let Some(Node::List(list)) = list else { return BTreeSet::new() };
+    list.iter()
+        .filter_map(|scheme| match field_named(scheme, "name") {
+            Some(Node::Value(Value::String(name))) => Some(name.as_str()),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The names of the labeling schemes the index of a project folder names as library files (`filed`).
+fn filed_schemes(index: &Node) -> BTreeSet<&str> {
+    match field_named(index, "filed").and_then(|filed| field_named(filed, "labeling_scheme")) {
+        Some(Node::List(keys)) => keys
+            .iter()
+            .filter_map(|key| match key {
+                Node::Value(Value::String(key)) => Some(key.as_str()),
+                _ => None,
+            })
+            .collect(),
+        _ => BTreeSet::new(),
+    }
+}
+
+/// The labeling schemes the base held in `project.json` (a folder before layout 11) that one side
+/// removed while the other moved them into library files: a conflict each, so that the removal is not
+/// lost without a word (git takes the library files the other side added, which bring them back).
+fn lost_schemes(base: Option<&Node>, ours: &Node, theirs: &Node, conflicts: &mut Vec<String>) {
+    let Some(base) = base else { return };
+    let (base_filed, sides) = (filed_schemes(base), [(held_schemes(ours), filed_schemes(ours)), (held_schemes(theirs), filed_schemes(theirs))]);
+    for name in held_schemes(base).into_iter().filter(|name| !base_filed.contains(name)) {
+        let gone = |(held, filed): &(BTreeSet<&str>, BTreeSet<&str>)| !held.contains(name) && !filed.contains(name);
+        let moved = |(_, filed): &(BTreeSet<&str>, BTreeSet<&str>)| filed.contains(name);
+        if (gone(&sides[0]) && moved(&sides[1])) || (gone(&sides[1]) && moved(&sides[0])) {
+            conflicts.push(format!("project.marking.schemes[{name}]"));
+        }
+    }
+}
+
+/// An order of the parts that names part files (`SIE/3RT2015-1BB41`, layout 6 and later), not
+/// only the files of the older names (`<name>~<hash>`).
+fn part_stems(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('/'))))
+}
+
+/// An order that names records by the number of their id (a grouped kind before layout 5).
+fn numbered_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if !key.contains('.') && key.parse::<u64>().is_ok())))
+}
+
+/// An order that names records by `client.counter`.
+fn keyed_order(node: &Node) -> bool {
+    matches!(node, Node::List(list) if list.iter().any(|key| matches!(key, Node::Value(Value::String(key)) if key.contains('.'))))
+}
+
+/// The order with every number of an id written as `client.counter`.
+fn to_keys(node: &mut Node) {
+    if let Node::List(list) = node {
+        for key in list.iter_mut() {
+            if let Node::Value(Value::String(text)) = key {
+                if let Ok(id) = text.parse::<u64>() {
+                    *text = super::id_key(id);
+                }
+            }
+        }
+    }
+}
+
+/// The file format an index names (`project.format`).
+fn format_of(index: &Node) -> Option<u32> {
+    let Node::Map(fields) = index else { return None };
+    let Some(Node::Map(project)) = get(fields, "project") else { return None };
+    match get(project, "format") {
+        Some(Node::Value(Value::Number(format))) => Some(format.as_u64().unwrap_or(0) as u32),
+        _ => None,
+    }
+}
+
+/// Whether a standard of the index holds an item (`project.standards.libraries`).
+fn holds_standards(index: &Node) -> bool {
+    let Node::Map(fields) = index else { return false };
+    let Some(Node::Map(project)) = get(fields, "project") else { return false };
+    let Some(Node::Map(standards)) = get(project, "standards") else { return false };
+    matches!(get(standards, "libraries"), Some(Node::Map(libraries)) if libraries.iter().any(|(_, library)| !empty(library)))
+}
+
+/// The layout an index names.
+fn layout_of(index: &Node) -> Option<u32> {
+    let Node::Map(fields) = index else { return None };
+    match fields.iter().find(|(key, _)| key == "layout") {
+        Some((_, Node::Value(Value::Number(layout)))) => Some(layout.as_u64().unwrap_or(0) as u32),
+        _ => None,
+    }
+}
+
+/// Whether `typed` (a file read through its model type) holds every key of `raw` (the file):
+/// the type lost no field it does not know. An empty value is none to lose.
+fn holds(typed: &Node, raw: &Node) -> bool {
+    match (typed, raw) {
+        (Node::Map(t), Node::Map(r)) => r.iter().all(|(key, value)| empty(value) || t.iter().find(|(k, _)| k == key).is_some_and(|(_, t)| holds(t, value))),
+        (Node::List(t), Node::List(r)) => t.len() == r.len() && t.iter().zip(r).all(|(t, r)| holds(t, r)),
+        _ => true,
+    }
+}
+
+fn empty(node: &Node) -> bool {
+    match node {
+        Node::Value(Value::Null | Value::Bool(false)) => true,
+        Node::Value(Value::String(text)) => text.is_empty(),
+        Node::Value(Value::Number(n)) => n.as_f64() == Some(0.0),
+        Node::List(list) => list.is_empty(),
+        Node::Map(map) => map.is_empty(),
+        Node::Value(_) => false,
+    }
+}
+
+fn get<'a>(map: &'a [(String, Node)], key: &str) -> Option<&'a Node> {
+    map.iter().find(|(k, _)| k == key).map(|(_, node)| node)
+}
+
+/// Removes from `raw` the fields the model type leaves out at their default: those `full` (the
+/// file read through the type, defaults written out) has and `split` (the same, defaults left
+/// out) has not.
+fn drop_defaults(raw: &mut Node, full: &Node, split: &Node) {
+    match (raw, full, split) {
+        (Node::Map(r), Node::Map(f), Node::Map(s)) => {
+            r.retain(|(key, _)| get(f, key).is_none() || get(s, key).is_some());
+            for (key, node) in r.iter_mut() {
+                if let (Some(f), Some(s)) = (get(f, key), get(s, key)) {
+                    drop_defaults(node, f, s);
+                }
+            }
+        }
+        (Node::List(r), Node::List(f), Node::List(s)) if r.len() == f.len() && f.len() == s.len() => {
+            for ((r, f), s) in r.iter_mut().zip(f).zip(s) {
+                drop_defaults(r, f, s);
+            }
+        }
+        _ => {}
+    }
 }
 
 struct Merge {
     /// The file is the order of the records of a list.
     order: bool,
-    /// The file is the index: its `pages` are the order of the pages.
+    /// The file is the index of a split project.
     index: bool,
+    /// The `pages` of the file are the order of the pages: the index, or `project.json` of a
+    /// project folder.
+    page_order: bool,
+    /// The file is the index or `project.json` of a project folder: the lists of its `filed` are
+    /// names (`storage::Filed`).
+    filed: bool,
+    /// The file is a group file: its entries are records ([`group_file`]).
+    group: bool,
     /// Path to what is merged.
     at: Vec<String>,
     conflicts: Vec<String>,
@@ -165,20 +515,27 @@ impl Merge {
             return theirs.clone();
         }
         match (ours, theirs) {
+            // A point is one value, as a list of numbers is: a place neither side chose is no merge.
+            (Node::Map(_), Node::Map(_)) if ours.is_point() && theirs.is_point() => {
+                self.conflict();
+                ours.clone()
+            }
             (Node::Map(o), Node::Map(t)) => {
                 let b = match base {
                     Some(Node::Map(b)) => fields(b),
                     _ => Vec::new(),
                 };
                 let sep = if self.at.is_empty() { "" } else { "." };
-                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), false))
+                // The records of a group file: the same id added on both sides is two objects.
+                let records = self.group && self.at.is_empty();
+                Node::Map(self.entries(b, fields(o), fields(t), |key| format!("{sep}{key}"), records))
             }
             (Node::List(o), Node::List(t)) => {
                 let base_list = match base {
                     Some(Node::List(b)) => b.as_slice(),
                     _ => &[],
                 };
-                let names = self.order || (self.index && self.at == ["pages"]);
+                let names = self.order || (self.page_order && self.at == ["pages"]) || (self.filed && self.at.len() == 2 && self.at[0] == "filed");
                 match (keyed(base_list, names), keyed(o, names), keyed(t, names)) {
                     (Some(b), Some(o), Some(t)) => Node::List(self.entries(b, o, t, |key| format!("[{key}]"), true).into_iter().map(|(_, node)| node).collect()),
                     _ => {
@@ -363,6 +720,43 @@ fn by_text(list: &[Node]) -> Option<Entries<'_>> {
             _ => None,
         })
         .collect()
+}
+
+/// Merges every file of two split projects that come from `base`, like git with the
+/// merge driver: files only one side changed are taken from it, a file one side removed
+/// and the other changed is a conflict (the changed file is kept). The graphics file of a
+/// page of `base` that both sides drew on first is merged from an empty one (git cannot
+/// tell the driver, which takes such files for two objects). Returns the files and the
+/// conflicts (`<file>: <place>`).
+pub fn merge_files(base: &super::Files, ours: &super::Files, theirs: &super::Files) -> (super::Files, Vec<String>) {
+    let mut out = super::Files::new();
+    let mut conflicts = Vec::new();
+    let names: BTreeSet<&String> = ours.keys().chain(theirs.keys()).collect();
+    for name in names {
+        let content = match (base.get(name), ours.get(name), theirs.get(name)) {
+            (_, Some(o), Some(t)) if o == t => Some(o.clone()),
+            (Some(b), Some(o), Some(t)) if b == o => Some(t.clone()),
+            (Some(b), Some(o), Some(t)) if b == t => Some(o.clone()),
+            (b, Some(o), Some(t)) => {
+                let drawn_first = b.is_none() && graphics::page_file(name).is_some_and(|page| base.contains_key(&page));
+                let b = if drawn_first { b"{}".as_slice() } else { b.map(Vec::as_slice).unwrap_or_default() };
+                let m = merge_file(name, b, o, t).unwrap();
+                conflicts.extend(m.conflicts.iter().map(|c| format!("{name}: {c}")));
+                Some(m.content)
+            }
+            (None, o, t) => o.or(t).cloned(),
+            (Some(b), Some(kept), None) | (Some(b), None, Some(kept)) if b != kept => {
+                conflicts.push(format!("{name}: modify/delete"));
+                Some(kept.clone())
+            }
+            // Removed by one side.
+            (Some(_), _, _) => None,
+        };
+        if let Some(content) = content {
+            out.insert(name.clone(), content);
+        }
+    }
+    (out, conflicts)
 }
 
 #[cfg(test)]

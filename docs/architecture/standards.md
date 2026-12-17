@@ -22,6 +22,26 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
 - **The same for every kind:** symbols, macros, plot frames, forms, title blocks, report definitions, tables,
   schemes, property arrangements and parts all resolve the same way. A kind can have a list of its own, for example
   the client's plot frames with IEC symbols; otherwise it uses the project's list.
+- **Built (3.6):** `Project::standards` holds the list (`order`), the lists of single kinds (`kinds`), the pins
+  and the items of the standards other than General; General's items are the project's own fields. A standard
+  other than General holds plot frames, 3D macros, page templates and the plot style table so far
+  (`standards::HELD`): every path reads them through `Project::resolve_with` and `Project::resolved_items`
+  (`openecraft_model::model::standards`), the pinned standard while it is in the kind's list and has the key,
+  else the first of the kind's list that has it, General last, and an edit of General's item a standard
+  shadows is refused (`Project::refuse_shadowed`). The other kinds stay General's alone until each is read
+  that way on every path; the commands refuse them. A project without a list resolves everything from General
+  as before. The commands of the built-in plugin `standards` (`list_standards`, `set_standards`,
+  `pin_library_item`, `copy_library_item`, `remove_library_item`, `resolve_library_item`) read and change
+  them. The check `standards` lists only items the project uses (the plot frames of its pages; the plot
+  style table has one key and always comes from the first standard holding it) that come from further down: in the ACME-over-NFPA setup above the NFPA items nobody places, and the
+  pinned ones, give no warning; macros and page templates are copied where they are used and are not listed.
+  A pin holds for every use of its key, not yet per placed object. A change of the list or a removal from a
+  standard that would leave a page without the plot frame it uses is refused, naming the pages; an import of
+  company forms or page templates takes everything but the items a standard shadows and names those. Renaming a
+  title block or a plot frame of General follows into the standards' frames and page templates and moves a pin.
+  The file format follows the content (`Project::file_format`): the project server, the requests of its client
+  and the manifest of a project folder carry 9 while a standard holds items, 8 otherwise, and unknown fields and
+  kinds of the standards are kept for a newer version (`extra`).
 - **Macros work like symbols.** A macro belongs to a standard and is found by its name, a path such as
   `motors/direct_on_line/3_kw`. Where a standard needs a different circuit, its library has a macro of the same name;
   a macro in General is drawn with whatever symbols the project's standards give it.
@@ -146,20 +166,22 @@ Public descriptions only; the exact content of each is **not confirmed**.
 | GB (China) | National standards that adopt the IEC graphics, with letter codes of their own | National device letters; drawing frame | [E-05-110](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/05-symbols.md), [E-01-072](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/01-project.md) |
 | GOST / ESKD (Russia, CIS) | National standards and the unified system of design documentation | Device letters, drawing frames and proportions (ESKD proportions are not drawn) | [E-01-072](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/01-project.md) (GOST sample project) |
 | JIS (Japan) | Japanese industrial standards that adopt the IEC graphics; older symbols remain in use | Device letters; older symbols | [E-05-004](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/05-symbols.md) |
+| CH (Switzerland) | Low-voltage installations (SN 411000) and the Swiss plug and socket system (SN 441011) | Terminals drawn with a square outline (symbol set `ch`), which item of a standard defines it: not confirmed; socket outlets of types 13, 23, 15 and 25 as generic parts with the ratings of the public ESTI information sheet on SN 441011; no meter cabinets of Swiss rules | – |
 
 ### What exists in the code on this branch
 
-- **Page document kind (IEC 61355).** `PageAspect` in `crates/openecraft-core/src/model/structure.rs` is a page aspect
+- **Page document kind (IEC 61355).** `PageAspect` in `crates/openecraft-model/src/model/structure.rs` is a page aspect
   (`document`, written after `&`) with the name of its classification (for example `IEC 61355-1 (DCC)`) and its codes;
   the order of the codes is the order of the pages. Forms and cross references name the kind.
 - **Configurable page tree.** `Structures::page_tree` (same file) is the project's ordered list of levels (for
   example `=`, `location`, `document`); `crates/openecraft-core/src/page_tree.rs` builds the tree and sorts pages from
   it, the command `set_page_tree` in `crates/openecraft-api/src/builtin/structure.rs` sets it, and PDF bookmarks follow
   it (`pdf.rs`).
-- **Symbol sets.** `crates/openecraft-core/src/symbols.rs` holds IEC, NFPA, GB / GOST / JIS, fluid power, P&ID and
-  single-line sets as built-in libraries. The ordered list of standards and its resolving, described above, is the
-  target and is not built.
-- **Rules.** `crates/openecraft-core/src/rules.rs` has the rule set `iec60204-1`; the user documentation also names
+- **Symbol sets.** `crates/openecraft-model/src/symbols.rs` holds IEC, NFPA, GB / GOST / JIS / CH, fluid power, P&ID and
+  single-line sets as built-in libraries. The ordered list of standards and its resolving, described above, is built
+  for plot frames, 3D macros, page templates and the plot style table (`crates/openecraft-model/src/model/standards.rs`);
+  the symbol sets are not yet items of standards.
+- **Rules.** `crates/openecraft-design/src/rules.rs` has the rule set `iec60204-1`; the user documentation also names
   IEC 61439-1 and UL 508A / NFPA 79 rule sets (`docs/features/calculations.md`; not verified in code).
 
 ### Open points

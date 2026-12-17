@@ -118,7 +118,8 @@ fn power(prj: &mut Project) {
     g.path(&[(148.0, 152.0), (228.0, 152.0), (228.0, 180.0)]);
     g.path(&[(156.0, 156.0), (236.0, 156.0), (236.0, 180.0)]);
     g.sym("main3", 220.0, 184.0, 0, "-K2", "", "Star");
-    g.path(&[(220.0, 188.0), (220.0, 196.0), (236.0, 196.0)]).w(228.0, 188.0, 228.0, 196.0).w(236.0, 188.0, 236.0, 196.0);
+    // The bridge in two halves meeting the middle one, so that its wire number is not on it.
+    g.path(&[(220.0, 188.0), (220.0, 196.0), (228.0, 196.0)]).path(&[(236.0, 188.0), (236.0, 196.0), (228.0, 196.0)]).w(228.0, 188.0, 228.0, 196.0);
     g.text(244.0, 197.0, "Star point", 2.5);
     // Terminals and motor: -X1:1-3 = U1 V1 W1, -X1:4-6 = W2 U2 V2.
     for (i, x) in [60.0, 68.0, 76.0, 140.0, 148.0, 156.0].into_iter().enumerate() {
@@ -197,7 +198,7 @@ fn motor_cable(prj: &mut Project, db: &PartsDb) {
     let cores = [(60.0, "1"), (68.0, "2"), (76.0, "3"), (140.0, "4"), (148.0, "5"), (156.0, "6"), (84.0, "GNYE")];
     for w in prj.pages[page].wires.iter_mut().filter(|w| w.a.y == 168.0) {
         if let Some((_, core)) = cores.iter().find(|c| c.0 == w.a.x) {
-            w.cable = "-W1".into();
+            w.set_cable("-W1");
             w.core = core.to_string();
         }
     }

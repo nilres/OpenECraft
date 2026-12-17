@@ -2112,3 +2112,99 @@ replace("N", "")
 table: colours = PE -> green-yellow ; N -> blue
 replace("N", empty, "colours")
 => blue
+
+## error ends the evaluation with its text
+error("Condition false")
+=> error: Condition false
+
+## error inside if is raised only by the branch taken
+if(1 = 1, "ok", error("never"))
+=> ok
+
+## error in the branch taken is the result
+if(1 = 2, "ok", error("Condition false"))
+=> error: Condition false
+
+## error is caught by on_error
+on_error(error("no"), "fallback")
+=> fallback
+
+## error with a text built from values
+error("Unknown " & upper("x"))
+=> error: Unknown X
+
+## error stops a join
+join(", ", "a", error("bad"), "c")
+=> error: bad
+
+## error with an empty text still says that the format failed
+error("")
+=> error: The format ended with an error
+
+## error takes one value
+error()
+=> error: Wrong number of values
+
+## address_byte and address_bit take an address apart
+address_byte("2.3") & "/" & address_bit("2.3")
+=> 2/3
+
+## an address without a bit is at bit 0
+address_byte("7") & "/" & address_bit("7")
+=> 7/0
+
+## a text that is no address is an error value
+address_byte("I 2.3")
+=> error: is not an address
+
+## a number with a fraction is no address
+address_add(1.10, 1)
+=> error: is not an address
+
+## the operand of a PLC address is kept
+join(" ", address_add("I0.6", 3), address_add("E1.7", 1), address_add("%IX1.7", 1), address_byte_add("Q0.0", 2))
+=> I1.1 E2.0 %IX2.0 Q2.0
+
+## address_add counts bit by bit
+address_add("0.0", 3) & " " & address_add("0.0", 11) & " " & address_add("0.7", 1)
+=> 0.3 1.3 1.0
+
+## address_add counts back and refuses an address before 0.0
+address_add("1.0", -1) & " " & on_error(address_add("0.0", -1), "before 0.0")
+=> 0.7 before 0.0
+
+## address_add with the bits of a byte in use
+address_add("0.0", 20, 0, 16) & " " & address_add("0.0", 5, 0, 4) & " " & address_add("0.4", 2, 4, 4) & " " & address_add("0.5", 5, 4, 4)
+=> 1.4 1.1 0.6 1.6
+
+## address_add with a start bit uses the bits to the end of the byte
+address_add("0.7", 1, 4) & " " & address_add("0.4", 6, 4)
+=> 1.4 1.6
+
+## address_add without a bit width refuses a start bit past the end of the byte
+address_add("0.0", 1, 9)
+=> error: the start bit is one of the bits of a byte, 0 to 7, not 9
+
+## address_add refuses a bit that is not in use
+address_add("0.3", 1, 4, 4)
+=> error: outside the bits 4 to 7
+
+## address_byte_add moves the byte and keeps the bit
+address_byte_add("2.3", 4)
+=> 6.3
+
+## address_word_add counts word by word
+address_word_add("0.0", 3) & " " & address_word_add("0.0", 20) & " " & address_word_add("1.2", 20)
+=> 0.3 2.4 3.6
+
+## address_word_add refuses a bit above 15
+address_word_add("0.16", 1)
+=> error: outside the bits 0 to 15
+
+## address_next_even_byte is always a later byte
+address_next_even_byte("0.0") & " " & address_next_even_byte("1.5") & " " & address_next_even_byte("2.7")
+=> 2.0 2.0 4.0
+
+## a counter steps an address
+join(" ", address_add("0.6", 0), address_add("0.6", 1), address_add("0.6", 2), address_add("0.6", 3))
+=> 0.6 0.7 1.0 1.1

@@ -36,6 +36,14 @@ data = "parts-db.sqlite"
 # the web page (Administration > Overview); it is shown by default.
 # dashboard = false
 
+# The search index (or OPENECRAFT_SEARCH_INDEX, --search-index true|false). Searches,
+# lists, the dashboard and the accessories of a part are answered from the parts reduced
+# to what a search reads, kept in memory: about 1.5 to 2 kB a part (some 0.5 to 0.7 GB for
+# 350,000 parts, a few MB for the bundled catalogs). On a host with little memory, false builds
+# it for each such request and drops it afterwards: little memory at rest, but every
+# search reads all parts (seconds to minutes for large catalogs).
+# search_index = false
+
 # Reverse proxies whose CF-Connecting-IP or X-Forwarded-For header names the client, so
 # that failed sign-ins are counted per client (or --trusted-proxy). For cloudflared on
 # this machine: ["127.0.0.1"]. Sign-in through Cloudflare Access itself is set up in the

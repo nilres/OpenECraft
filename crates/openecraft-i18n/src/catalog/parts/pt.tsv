@@ -14,6 +14,8 @@ A project names who changed it last.	Um projeto indica quem o alterou por últim
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Uma função é um conjunto de direitos. As concessões dão a um usuário ou grupo uma função sobre projetos (* e ? como curingas, * para todos); uma concessão de negação retira os direitos da função, independentemente do que outras concessões concedam.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Uma função é um conjunto de direitos. As concessões dão a um usuário ou grupo uma função sobre as peças de um fabricante (* e ? como curingas, * para todos); uma concessão de negação retira os direitos da função, independentemente do que outras concessões concedam.
 A user name must not be empty or contain blanks	Um nome de usuário não pode estar vazio nem conter espaços
+A workspace named {} exists already	Já existe um espaço de trabalho chamado {}
+A workspace needs a name	Um espaço de trabalho precisa de um nome
 Accept any certificate (test installations only)	Aceitar qualquer certificado (somente instalações de teste)
 Access rights	Direitos de acesso
 Access settings saved	Configurações de acesso salvas
@@ -75,7 +77,6 @@ Central lubrication power units	Unidades de lubrificação centralizada
 Centrifugal pumps	Bombas centrífugas
 Centrifuge	Centrífuga
 Certificate	Certificado
-Changed	Alterado
 Changed last	Alteradas por último
 Changes allowed	Alterações permitidas
 Check control valve	Válvula de retenção
@@ -123,7 +124,6 @@ DC-DC converter	Conversor CC-CC
 Dashboard	Painel
 Data recorder	Registrador de dados
 Database backup	Backup do banco de dados
-Datasheet	Folha de dados
 Defined roles	Funções definidas
 Delete catalog {} from the server?	Excluir o catálogo {} do servidor?
 Delete catalog {}?	Excluir o catálogo {}?
@@ -135,6 +135,7 @@ Delete parts	Excluir peças
 Delete user {}? Their open projects are closed.	Excluir o usuário {}? Os projetos abertos dele serão fechados.
 Delete user {}? Their sessions and favorites are removed.	Excluir o usuário {}? As sessões e os favoritos dele serão removidos.
 Deleted	Excluído
+Device description (GSD, ESI)	Descrição do dispositivo (GSD, ESI)
 Digital sensor, general	Sensor digital, geral
 Directional control valves	Válvulas direcionais
 Directional control valves, coaxial	Válvulas direcionais coaxiais
@@ -144,11 +145,11 @@ Directory groups	Grupos do serviço de diretório
 Directory {} exists already. Change it?	O serviço de diretório {} já existe. Alterá-lo?
 Dirt trap	Filtro de sujeira
 Discard the changes	Descartar as alterações
-Discard the unsaved changes of {}?	Descartar as alterações não salvas de {}?
 Discontinued	Descontinuado
 Display device	Dispositivo de exibição
 Document holder	Porta-documentos
 Door handle	Maçaneta
+Download page	Página de downloads
 Drawings box	Porta-documentos
 Drilling pattern: {} holes	Padrão de furação: {} furos
 Dryer	Secador
@@ -158,6 +159,7 @@ Duration	Duração
 EDZ archive (7-Zip)	Arquivo EDZ (7-Zip)
 EDZ archive (ZIP)	Arquivo EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Dados EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Macro EPLAN: {} representações, {} delas para o esquema elétrico
 EPLAN parts XML	XML de peças do EPLAN
 Edit catalog {}	Editar o catálogo {}
@@ -184,6 +186,7 @@ Engine	Máquina motriz
 Enter the address of an openecraft-parts-server and click Connect.	Digite o endereço de um openecraft-parts-server e clique em Conectar.
 Environment variable with the password of the service account	Variável de ambiente com a senha da conta de serviço
 Evaporator	Evaporador
+Every link needs a web address (http, https)	Todo link precisa de um endereço web (http, https)
 Everybody who may read the parts sees it.	Todos que podem ler as peças o veem.
 Excel	Excel
 Exhaust valves	Válvulas de exaustão
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Sem vista frontal 2D: é desenhado 
 No 3D model: a box of the mounting dimensions is drawn	Sem modelo 3D: é desenhada uma caixa com as dimensões de montagem
 No devices found	Nenhum dispositivo encontrado
 No ended sessions	Nenhuma sessão encerrada
+No file for the system dictionary: set {}	Nenhum arquivo para o dicionário do sistema: defina {}
 No grants: the rights by manufacturer apply	Nenhuma concessão: valem os direitos por fabricante
 No grants: the roles of the users apply	Nenhuma concessão: valem as funções dos usuários
 No grants: users have the rights of their role	Nenhuma concessão: os usuários têm os direitos da sua função
 No groups	Nenhum grupo
 No open sessions	Nenhuma sessão aberta
 No projects found	Nenhum projeto encontrado
+No settings file for the level {}	Nenhum arquivo de configurações para o nível {}
 No users	Nenhum usuário
 Nobody works on a project	Ninguém está trabalhando em um projeto
 Non-return valves	Válvulas de retenção
 None (only grants)	Nenhuma (somente concessões)
+Not a workspace file: {}	Não é um arquivo de espaços de trabalho: {}
 Not mounted	Não montado
 Not saved	Não salvo
 Nothing to save	Nada a salvar
@@ -338,6 +344,7 @@ OpenECraft parts server	Servidor de peças do OpenECraft
 OpenECraft project server	Servidor de projetos do OpenECraft
 Other file	Outro arquivo
 Other labels	Outras etiquetas
+Other link	Outro link
 Others	Outros
 Outlet	Saída
 Outlet filter	Filtro de saída
@@ -394,6 +401,7 @@ Pressure intensifiers	Intensificadores de pressão
 Pressure switches	Pressostatos
 Pressure valves	Válvulas de pressão
 Previous	Anterior
+Product page	Página do produto
 Progressive feeders	Distribuidores progressivos
 Project {} not found	Projeto {} não encontrado
 Projects	Projetos
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	Os grupos não deixariam ningué
 The last administrator cannot lose the right to manage users	O último administrador não pode perder o direito de gerenciar usuários
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	O logotipo da empresa: PNG, JPEG, GIF, WebP ou SVG, no máximo 512 kB
 The macro {} was not read completely: {}	A macro {} não foi lida por completo: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Páginas de download, catálogo online e dados EPLAN do fabricante para as peças do catálogo
 The password needs at least {} characters	A senha precisa de pelo menos {} caracteres
 The passwords do not match	As senhas não coincidem
 The project has no devices	O projeto não tem dispositivos
 The project has no pages	O projeto não tem páginas
 The project has no parts	O projeto não tem peças
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	O servidor de projetos ({}) aceita formatos de arquivo até {}; o projeto está no formato {}. Atualize o servidor.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Os projetos aos quais a função se aplica (* e ? como curingas), separados por vírgulas; vazio: todos
 The registration is closed	O cadastro está fechado
 The registration is open	O cadastro está aberto
@@ -594,7 +604,9 @@ Transmitter	Transmissor
 Transporter	Veículo de transporte
 Undefined	Indefinido
 Under the part (base)	Sob o artigo (base)
+Unknown conflict rule: {} (refuse or rename)	Regra de conflito desconhecida: {} (refuse ou rename)
 Unknown format	Formato desconhecido
+Unknown workspace template: {} ({})	Modelo de espaço de trabalho desconhecido: {} ({})
 Uploading {} to Vault ({} %)…	Enviando {} para o Vault ({} %)…
 Uploading {} to Vault…	Enviando {} para o Vault…
 User account	Conta de usuário

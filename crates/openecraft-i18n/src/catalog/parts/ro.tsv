@@ -14,6 +14,8 @@ A project names who changed it last.	Un proiect indică cine l-a modificat ultim
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Un rol este un set de drepturi. Atribuirile dau unui utilizator sau unui grup un rol pentru proiecte (* și ? ca metacaractere, * pentru toți); o atribuire de refuz retrage drepturile rolului, indiferent ce dau alte atribuiri.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Un rol este un set de drepturi. Atribuirile dau unui utilizator sau unui grup un rol pentru articolele unui producător (* și ? ca metacaractere, * pentru toți); o atribuire de refuz retrage drepturile rolului, indiferent ce dau alte atribuiri.
 A user name must not be empty or contain blanks	Un nume de utilizator nu poate fi gol sau conține spații
+A workspace named {} exists already	Există deja un spațiu de lucru numit {}
+A workspace needs a name	Un spațiu de lucru are nevoie de un nume
 Accept any certificate (test installations only)	Acceptare orice certificat (doar instalări de test)
 Access rights	Drepturi de acces
 Access settings saved	Setările de acces au fost salvate
@@ -75,7 +77,6 @@ Central lubrication power units	Agregate de ungere centralizată
 Centrifugal pumps	Pompe centrifuge
 Centrifuge	Centrifugă
 Certificate	Certificat
-Changed	Modificat
 Changed last	Modificate ultimele
 Changes allowed	Modificări permise
 Check control valve	Armătură de reținere
@@ -123,7 +124,6 @@ DC-DC converter	Convertor c.c.-c.c.
 Dashboard	Tablou de bord
 Data recorder	Înregistrator de date
 Database backup	Copie de rezervă a bazei de date
-Datasheet	Fișă tehnică
 Defined roles	Roluri definite
 Delete catalog {} from the server?	Ștergeți catalogul {} de pe server?
 Delete catalog {}?	Ștergeți catalogul {}?
@@ -135,6 +135,7 @@ Delete parts	Ștergere articole
 Delete user {}? Their open projects are closed.	Ștergeți utilizatorul {}? Proiectele sale deschise sunt închise.
 Delete user {}? Their sessions and favorites are removed.	Ștergeți utilizatorul {}? Sesiunile și favoritele sale sunt eliminate.
 Deleted	Șters
+Device description (GSD, ESI)	Descrierea dispozitivului (GSD, ESI)
 Digital sensor, general	Senzor digital, general
 Directional control valves	Distribuitoare
 Directional control valves, coaxial	Distribuitoare coaxiale
@@ -144,11 +145,11 @@ Directory groups	Grupele serviciului de director
 Directory {} exists already. Change it?	Serviciul de director {} există deja. Îl modificați?
 Dirt trap	Filtru de impurități
 Discard the changes	Renunțare la modificări
-Discard the unsaved changes of {}?	Renunțați la modificările nesalvate din {}?
 Discontinued	Scos din fabricație
 Display device	Aparat de afișare
 Document holder	Suport pentru documente
 Door handle	Mâner de ușă
+Download page	Pagină de descărcare
 Drawings box	Suport pentru desene
 Drilling pattern: {} holes	Șablon de găurire: {} găuri
 Dryer	Uscător
@@ -158,6 +159,7 @@ Duration	Durată
 EDZ archive (7-Zip)	Arhivă EDZ (7-Zip)
 EDZ archive (ZIP)	Arhivă EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Date EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Macro EPLAN: {} reprezentări, dintre care {} pentru schemă
 EPLAN parts XML	XML de articole EPLAN
 Edit catalog {}	Editare catalog {}
@@ -184,6 +186,7 @@ Engine	Mașină de antrenare
 Enter the address of an openecraft-parts-server and click Connect.	Introduceți adresa unui openecraft-parts-server și faceți clic pe Conectare.
 Environment variable with the password of the service account	Variabila de mediu cu parola contului de serviciu
 Evaporator	Evaporator
+Every link needs a web address (http, https)	Fiecare link are nevoie de o adresă web (http, https)
 Everybody who may read the parts sees it.	Îl vede oricine poate citi articolele.
 Excel	Excel
 Exhaust valves	Supape de evacuare
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Fără vedere frontală 2D: se dese
 No 3D model: a box of the mounting dimensions is drawn	Fără model 3D: se desenează un paralelipiped cu dimensiunile de montaj
 No devices found	Nu s-au găsit dispozitive
 No ended sessions	Nicio sesiune încheiată
+No file for the system dictionary: set {}	Niciun fișier pentru dicționarul de sistem: setați {}
 No grants: the rights by manufacturer apply	Nicio atribuire: se aplică drepturile pe producător
 No grants: the roles of the users apply	Nicio atribuire: se aplică rolurile utilizatorilor
 No grants: users have the rights of their role	Nicio atribuire: utilizatorii au drepturile rolului lor
 No groups	Nicio grupă
 No open sessions	Nicio sesiune deschisă
 No projects found	Nu s-au găsit proiecte
+No settings file for the level {}	Niciun fișier de setări pentru nivelul {}
 No users	Niciun utilizator
 Nobody works on a project	Nimeni nu lucrează la un proiect
 Non-return valves	Supape de reținere
 None (only grants)	Niciunul (doar atribuiri)
+Not a workspace file: {}	Nu este un fișier de spații de lucru: {}
 Not mounted	Nemontat
 Not saved	Nesalvat
 Nothing to save	Nimic de salvat
@@ -338,6 +344,7 @@ OpenECraft parts server	Server de articole OpenECraft
 OpenECraft project server	Server de proiecte OpenECraft
 Other file	Alt fișier
 Other labels	Alte etichete
+Other link	Alt link
 Others	Altele
 Outlet	Evacuare
 Outlet filter	Filtru de ieșire
@@ -394,6 +401,7 @@ Pressure intensifiers	Multiplicatoare de presiune
 Pressure switches	Presostate
 Pressure valves	Supape de presiune
 Previous	Anterior
+Product page	Pagina produsului
 Progressive feeders	Distribuitoare progresive
 Project {} not found	Proiectul {} nu a fost găsit
 Projects	Proiecte
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	Grupele nu ar mai lăsa pe nimen
 The last administrator cannot lose the right to manage users	Ultimul administrator nu poate pierde dreptul de a gestiona utilizatorii
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logoul companiei: PNG, JPEG, GIF, WebP sau SVG, cel mult 512 kB
 The macro {} was not read completely: {}	Macroul {} nu a fost citit complet: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Paginile de descărcare, catalogul online și datele EPLAN ale producătorului pentru articolele catalogului
 The password needs at least {} characters	Parola trebuie să aibă cel puțin {} caractere
 The passwords do not match	Parolele nu se potrivesc
 The project has no devices	Proiectul nu are dispozitive
 The project has no pages	Proiectul nu are pagini
 The project has no parts	Proiectul nu are articole
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Serverul de proiecte ({}) acceptă formate de fișier până la {}; proiectul este în formatul {}. Actualizați serverul.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Proiectele cărora li se aplică rolul (* și ? ca metacaractere), separate prin virgule; gol: toate
 The registration is closed	Înregistrarea este închisă
 The registration is open	Înregistrarea este deschisă
@@ -594,7 +604,9 @@ Transmitter	Traductor de măsurare
 Transporter	Vehicul de transport
 Undefined	Nedefinit
 Under the part (base)	Sub articol (bază)
+Unknown conflict rule: {} (refuse or rename)	Regulă de conflict necunoscută: {} (refuse sau rename)
 Unknown format	Format necunoscut
+Unknown workspace template: {} ({})	Șablon de spațiu de lucru necunoscut: {} ({})
 Uploading {} to Vault ({} %)…	Se încarcă {} în Vault ({} %)…
 Uploading {} to Vault…	Se încarcă {} în Vault…
 User account	Cont de utilizator

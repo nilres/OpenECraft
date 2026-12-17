@@ -58,7 +58,7 @@ Star-delta starter → reports and bill of materials → panel in 3D → wiring 
 | 2 | 0:08–0:25 | *Page Down* to page 3 *Control circuit fan motor*. Zoom to the coil of -K1: the contact image under it lists the contacts with their pages. Edit: *Insert › Insert center* (Insert key), search `lamp`, place a lamp beside -P2, *Wire* (W) from the +24V line through it to the 0V line. Device tag `-P3` appears; *Edit › Properties* → function text "Running". | Device-oriented: coil and contacts are one device, cross-referenced across pages. |
 | 3 | 0:25–0:40 | *Project data › Reports*: switch between *Bill of materials*, *Terminal diagram* and *Cable overview*. Then F4: the *Messages* pane with the project check. Click page 8 *Bill of materials* in the *Pages* navigator to show the report as a page. | Reports and bill of materials are generated from the schematic – live. |
 | 4 | 0:40–0:58 | *File › New › Open demo project*. Workspace chooser in the quick access row → *Panel layout*. *Layout space › 3D view*, orbit with the mouse, *Layout space › Show › Wires*, then *Duct fill*. Optionally *Open cable ducts*. | The panel in 3D: devices at real size, every wire routed through the ducts. |
-| 5 | 0:58–1:15 | Workspace *Wiring*. The *Checklist* pane, the *Workbench* with the current wire highlighted in 3D, its colour, cross-section, length, stripping length and ferrule. Click *✔ Wired*, then *▶* (next wire) twice; the progress counts up. Toggle *Wiring › Tablet mode*. | Wiring assistant: a tablet becomes a wiring station. |
+| 5 | 0:58–1:15 | Workspace *Wiring*. The *Checklist* pane, the *Workbench* with the current wire highlighted in 3D, its colour, cross-section, length, stripping length and ferrule. Click *Wired*, then *Next wire* twice; the progress counts up. Toggle *Wiring › Tablet mode*. | Wiring assistant: a tablet becomes a wiring station. |
 | 6 | 1:15–1:25 | Browser window at `https://editor.openecraft.org` with the same demo project, then the GitHub page. | Try it in the browser: editor.openecraft.org · github.com/nilres/OpenECraft · MIT / Apache-2.0 |
 
 Optional 5 s insert after scene 3 if time allows: *View › Language* → *Deutsch*, the
@@ -67,7 +67,7 @@ ribbon and the open report switch language at once; back to English.
 ## Check before recording
 
 - The command names above were taken from `crates/openecraft-shell/src/commands.rs`,
-  `ribbon.rs` and `openecraft/src/wiring_ui.rs` at ab8ee925. Click through once in the
+  `ribbon.rs` and `crates/openecraft-panes/src/wiring_ui.rs` at ab8ee925. Click through once in the
   build you record: names change quickly in this project.
 - In scene 2, make sure the placed lamp does not leave the project check with an error
   (connect both ends); if a warning shows, either fix it on screen or skip F4 in

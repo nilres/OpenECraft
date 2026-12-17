@@ -5,12 +5,25 @@
 use crate::session::Session;
 use crate::{args, mcp, parts_server, tools, vault};
 use openecraft_i18n::{tr, tr_fmt, Lang};
+use serde_json::json;
 
 /// Tools that only make sense in an MCP session, which keeps the project in memory.
 const SESSION_ONLY: [&str; 2] = ["undo", "redo"];
 
-/// Runs the command line `argv` (without the program name); returns what it prints.
+/// Runs the command line `argv` (without the program name); returns what it prints. A
+/// failure is written to the log file (`log_file`) with its kind.
 pub fn run(argv: &[String]) -> Result<String, String> {
+    openecraft_core::error_kind::clear();
+    let mut name = None;
+    let result = run_named(argv, &mut name);
+    if let Err(e) = &result {
+        crate::log_file::failed(name.as_deref().unwrap_or("openecraft-cli"), e);
+    }
+    result
+}
+
+/// [`run`]; `name` is the command, once it is known.
+fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, String> {
     let mut inv = args::parse(argv)?;
     let lang = inv.options.lang.clone();
     let lang = lang.as_deref();
@@ -22,6 +35,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
         return Ok(version());
     }
     let command = inv.command.clone().unwrap_or_else(|| "help".to_string());
+    *name = Some(command.clone());
     let command = command.as_str();
     if lang.is_none() && command != "mcp" {
         openecraft_i18n::init(None);
@@ -52,6 +66,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
     if inv.options.version {
         return Ok(version());
     }
+    session.set_author(inv.options.author.clone());
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),
@@ -65,7 +80,7 @@ pub fn run(argv: &[String]) -> Result<String, String> {
                 mcp::attach(&url, &token, std::io::stdin().lock(), std::io::stdout().lock(), |r| openecraft_client::ehttp::fetch_blocking(&r))?;
                 return Ok(String::new());
             }
-            session.mcp_tools = mcp::tools_from_env();
+            (session.mcp_tools, session.mcp_tools_restricted) = mcp::tools_from_env();
             session.mcp_root = mcp::root_from_env();
             mcp::serve(&mut session, std::io::stdin().lock(), std::io::stdout().lock())?;
             Ok(String::new())
@@ -88,8 +103,25 @@ pub fn run(argv: &[String]) -> Result<String, String> {
                 let path = inv.options.project.as_deref().ok_or_else(|| tr("This command needs a project: --project <file>").to_string())?;
                 session.open(path)?;
             }
+            // A folder changed since this app wrote it (a merge, a pull): the files and
+            // the data check as read, before the command writes the folder.
+            let mut changed = json!({});
+            tools::project::add_changed(&session, &mut changed)?;
             let mut result = tools::call(&mut session, tool, &params)?;
+            if name == "export" {
+                result = file_content(result);
+            }
+            // An unattended run that a project failed in ends with a non-zero exit status: 1, whatever the errors of
+            // its projects (their codes are in the answer, which goes along on stderr).
+            if name == "run_script" && result["failed"].as_u64().is_some_and(|n| n > 0) {
+                openecraft_core::error_kind::clear();
+                let summary = tr_fmt!("{} of {} projects failed", result["failed"], result["projects"]);
+                return Err(format!("{summary}\n{}", serde_json::to_string_pretty(&result).unwrap_or_default()));
+            }
+            // A folder copied by hand, unless the command gave it an ID or kept it.
+            tools::project::add_copy(&session, &mut changed);
             session.write_back()?;
+            add_found_changes(&mut result, changed);
             tools::tidy(&mut result);
             Ok(match result {
                 serde_json::Value::String(text) => format!("{text}\n"),
@@ -111,7 +143,7 @@ fn read_json_argument(value: Option<&str>) -> Result<Option<String>, String> {
 }
 
 fn unknown(name: &str) -> String {
-    tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name)
+    openecraft_api::coded(openecraft_api::ErrorKind::NotFound, tr_fmt!("Unknown command: {}. Run openecraft-cli help for a list.", name))
 }
 
 fn usage(session: &Session) -> String {
@@ -125,6 +157,47 @@ fn usage(session: &Session) -> String {
     for tool in entries {
         let mark = if SESSION_ONLY.contains(&tool.name()) { format!(" {}", tr("(MCP server only)")) } else { String::new() };
         out.push_str(&format!("  {:<width$}{}{mark}\n", tool.name(), tool.help_text()));
+    }
+    out
+}
+
+/// Adds the changed files and the data check found when the project was opened
+/// (`changed`) to the answer of a one-shot command; an answer that holds them already
+/// (`save_project` after it read changes in) keeps its own, the newer ones. An answer that
+/// is no object gets them on stderr.
+fn add_found_changes(result: &mut serde_json::Value, changed: serde_json::Value) {
+    let serde_json::Value::Object(found) = changed else { return };
+    if found.is_empty() {
+        return;
+    }
+    match result {
+        // The files and their check go together: the command's own pair stays whole.
+        serde_json::Value::Object(out) if out.contains_key("changed_files") => {}
+        serde_json::Value::Object(out) => out.extend(found),
+        _ => eprintln!("{}", serde_json::Value::Object(found)),
+    }
+}
+
+/// The answer of `export` without a path that lists changed names (`{content, changed}`)
+/// as the file alone, so that the output can still be redirected into one; the names go
+/// to stderr. Any other answer stays as it is.
+fn file_content(result: serde_json::Value) -> serde_json::Value {
+    let content = result.get("content").and_then(serde_json::Value::as_str).map(str::to_string);
+    match content {
+        Some(content) => {
+            eprint!("{}", changed_names(&result["changed"]));
+            serde_json::Value::String(content)
+        }
+        None => result,
+    }
+}
+
+/// The lines that tell the names an export changed (`changed` of its answer).
+fn changed_names(changed: &serde_json::Value) -> String {
+    let list = changed.as_array().map_or(&[][..], Vec::as_slice);
+    let mut out = format!("{}\n", tr_fmt!("Names changed because the target does not accept them: {}", list.len()));
+    for c in list {
+        out.push_str(&format!("{} -> {}\n", c["from"].as_str().unwrap_or_default(), c["to"].as_str().unwrap_or_default()));
     }
     out
 }

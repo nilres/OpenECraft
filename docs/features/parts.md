@@ -36,6 +36,16 @@ in the app storage (desktop) / local storage (browser).
   `list_accessories`, `add_accessory`; parts server: `GET /parts/{number}/accessories`;
   CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
   `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
+- **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
+  list of links, each with its kind (product page, datasheet, manual, certificate,
+  drawing, 3D model, EPLAN data (EDZ), device description (GSD, ESI), download page)
+  and an optional name. The files stay on the manufacturer's site, so they are always
+  current; the part details, the data portal and the parts server's web page open them
+  in the browser. A catalog of the parts server has links of its own (the
+  manufacturer's download pages). The bundled catalogs give their parts the
+  manufacturer's product page. CSV column `Links` (`Kind address [name]`, ` | ` between
+  them); BMEcat documents with a web address and the EPLAN external documents
+  (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
   them under the assembly (nested assemblies resolved, priced as included).
@@ -65,7 +75,8 @@ in the app storage (desktop) / local storage (browser).
 2D front view (SVG) and 3D model per part:
 
 - **STL**, **OBJ**;
-- **STEP**: solids and surface models of AP203 / AP214 / AP242 files, placed by their
+- **STEP**: solids and surface models of AP203 / AP214 / AP242 files, including
+  elliptical and polyline edges, with their surface colours, placed by their
   assembly structure (also where a part's solids hang on a further representation, as
   in the CAD models of CADENAS such as Rittal's), tessellated and converted to mm;
 - **IGES 5.3**: solids and trimmed surfaces;
@@ -98,8 +109,8 @@ batteries with handles and terminals, Hager fuse switch disconnectors, meters an
 modular devices, DEHN arresters with their plug-in modules, Beckhoff EtherCAT
 terminals, Phoenix Contact power supplies, Siemens motor protection switches and
 contactors. Generated models are painted (a colour
-per triangle, `colors` of the mesh); imported ones take the colour the 3D view gives
-the device. Floor-standing parts stand upright on the floor of a room.
+per triangle, `colors` of the mesh), and so are STEP models with surface colours;
+other imported ones take the colour the 3D view gives the device. Floor-standing parts stand upright on the floor of a room.
 
 ## Parts in the project
 
@@ -110,6 +121,8 @@ the device. Floor-standing parts stand upright on the floor of a room.
 - Function templates drive **reserve contacts** in the contact image, "Apply
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).
+- **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
+  `part_number_case` warns about them.
 
 ## Import and export
 
@@ -199,7 +212,7 @@ Connection symbols of a window macro become native objects: T-nodes (SPECIAL 64,
 
 The importer reads local pin-slot and quoted plug/designation potential-transfer references. Reciprocal, unambiguous references between mapped static contacts on the same device create native bridges. One-way rules, missing targets, uncertain device identities and unsupported device behavior remain diagnostics. The importer keeps autoconnect breaks, cable/shield metadata, and connection definition points separately from wire segments. The source XML does not necessarily contain a routed source-to-target wire list. [EPLAN connection point logic](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
-Expand **Unresolved placements** for a part variant to view the master, source object, plug and terminal designations. For a file or a whole vendor folder, `cargo run -p openecraft-edz --example inspect -- PATH --references` streams JSON lines with native pins, outstanding references, connection controls and transfer status per representation. Coordinates on unresolved placements are insertion points. A verified native definition with key `user:eplan-lib:LIBRARY:NUMBER:VARIANT` supplies explicit pin anchors. A single-line placement with one designation per pole on each point of the definition (`1;2;3;4;5;6` for three poles on two points) gets one pin per pole on every point, in the order of its designations: `1` on the first point, `2` on the second, `3` on the first again; the designations on one point are written as `1/3/5`. Unregistered PDF artwork can be kept under `user:pdf-review:LIBRARY:NUMBER` for comparison and does not participate in mapping.
+Expand **Unresolved placements** for a part variant to view the master, source object, plug and terminal designations. For a file or a whole vendor folder, `cargo run -p openecraft-edz --example inspect -- PATH --references` streams JSON lines with native pins, outstanding references, connection controls and transfer status per representation. Coordinates on unresolved placements are insertion points. A verified native definition with key `user:eplan-lib:LIBRARY:NUMBER:VARIANT` supplies explicit pin anchors. A single-line placement with one designation per pole on each point of the definition (`1;2;3;4;5;6` for three poles on two points) gets one pin per pole on every point, in the order of its designations: `1` on the first point, `2` on the second, `3` on the first again; the designations on one point are written as `1/3/5`. Such a symbol is the single-line representation of its device: a single-line wire between two of these points stands for one conductor per pole, from the first designation of one point to the first of the other (`2`–`1`, `4`–`3`, `6`–`5`), and the check **Single-line / multi-line** reports a conductor that the schematic does not connect. Unregistered PDF artwork can be kept under `user:pdf-review:LIBRARY:NUMBER` for comparison and does not participate in mapping.
 
 Partial variants can be inspected and placed. Missing master symbols, unsupported properties, placeholder states and other unhandled objects are reported. Embedded layer settings and explicit pen widths and predefined colors carry over. Custom palettes, exact dash patterns and fills can differ from EPLAN. Automatic reconstruction of a complete EPLAN project's wiring and 3D model conversion are outside the 2D decoder. Reimport refreshes unedited graphics with compatible endpoints. Local edits and existing pin geometries take precedence over a conflicting revision.
 

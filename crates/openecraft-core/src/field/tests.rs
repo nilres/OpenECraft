@@ -151,8 +151,8 @@ fn unplaced_ends_and_broken_references() {
 fn accessories_material_glands_and_shields() {
     let (mut prj, _, _) = plant();
     let d = crate::routing3d::cable_diameter(prj.cable("-W1").unwrap());
-    prj.field.accessories.push(Accessory { id: 1, cable: "-W1".into(), at: String::new(), kind: AccessoryKind::StrainRelief, part: "SR-1".into(), count: 1 });
-    prj.field.accessories.push(Accessory { id: 2, cable: "-W1".into(), at: "-X1".into(), kind: AccessoryKind::Gland, part: "GEN.GLAND-M32".into(), count: 1 });
+    prj.field.accessories.push(Accessory { id: 1, cable: "-W1".into(), at: String::new(), kind: AccessoryKind::StrainRelief, part: "SR-1".into(), count: 1, ..Default::default() });
+    prj.field.accessories.push(Accessory { id: 2, cable: "-W1".into(), at: "-X1".into(), kind: AccessoryKind::Gland, part: "GEN.GLAND-M32".into(), count: 1, ..Default::default() });
     assert_eq!(accessories::clamping_range(&prj, "GEN.GLAND-M32"), Some((13.0, 21.0)));
     let m = accessories::material(&prj);
     assert!(m.contains(&("SR-1".to_string(), 2.0, vec!["-W1".to_string()])));

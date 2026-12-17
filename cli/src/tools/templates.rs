@@ -69,10 +69,7 @@ pub fn find(s: &Session, name: &str) -> Result<Project, String> {
         let names: Vec<String> = lib.iter().map(|(t, _)| templates::shown(&templates::name(t))).collect();
         return Err(tr_fmt!("Unknown template {}: give a built-in one ({}) or a project file", name, names.join(", ")));
     }
-    let (prj, conv, _) = crate::session::read_project(Path::new(name))?;
-    if conv.newer() {
-        return Err(tr_fmt!("{} was written by a newer version (format {}): open it with that version", name, conv.from));
-    }
+    let (prj, _, _) = crate::session::read_project(Path::new(name))?;
     Ok(prj)
 }
 

@@ -35,13 +35,13 @@ fn archive_contains_project_files_and_manifest() {
     let mut prj = demo_project();
     let id = prj.new_id();
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
-    doc.document = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
+    *doc.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
     prj.baselines.push(Default::default());
     let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
-    let bytes = archive_with(&prj, &opts, Vec::new());
+    let bytes = archive_with(&prj, &opts, Vec::new()).unwrap();
     let m = manifest(&bytes).unwrap();
-    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", FORMAT));
+    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", NEWEST_FORMAT));
     assert_eq!(m.version, SPLIT_VERSION);
     // The files of a split project, its index first, and the PDF.
     assert_eq!((m.files.first().map(String::as_str), m.files.last().map(String::as_str)), (Some(storage::INDEX), Some("project.pdf")));
@@ -62,7 +62,7 @@ fn archive_contains_project_files_and_manifest() {
     let (again, _) = read_project(&bytes).unwrap();
     assert_eq!(again.pages.len(), prj.pages.len());
     // Without the compact option the archive holds the whole project.
-    let (whole, _, _) = restore(&archive_with(&prj, &ArchiveOptions::default(), Vec::new())).unwrap();
+    let (whole, _, _) = restore(&archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap()).unwrap();
     assert!(whole == prj);
 }
 
@@ -97,7 +97,7 @@ fn old_files_are_converted() {
         "next_id": 3 }"#;
     let (prj, conv) = convert(old).unwrap();
     assert_eq!(conv.from, 0);
-    assert!(conv.converted() && !conv.newer());
+    assert!(conv.converted());
     assert_eq!(conv.steps.len(), 5);
     assert!(conv.message().unwrap().contains("1"));
     assert_eq!(prj.format, FORMAT);
@@ -107,9 +107,8 @@ fn old_files_are_converted() {
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
     assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
     let newer = prj.to_json().replace(&format!("\"format\": {FORMAT}"), "\"format\": 99");
-    let (_, conv) = convert(&newer).unwrap();
-    assert!(conv.newer());
-    assert!(conv.message().is_some());
+    let err = convert(&newer).unwrap_err();
+    assert!(err.contains("format 99"), "{err}");
     assert!(convert("{ nope").is_err());
 }
 
@@ -184,7 +183,7 @@ fn every_old_fixture_upgrades_on_open() {
         for bytes in [text.as_bytes().to_vec(), archive_of_version_1(text)] {
             let (prj, conv) = read_project(&bytes).unwrap_or_else(|e| panic!("format {from}: {e}"));
             assert_eq!(conv.from, from);
-            assert!(conv.converted() && !conv.newer() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
+            assert!(conv.converted() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
             assert_eq!(prj.format, FORMAT);
             // Only the current format is written, and it is read without a step.
             let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
@@ -214,6 +213,27 @@ fn the_steps_of_each_fixture_are_reported() {
     assert_eq!(steps(6), vec!["13 structure identifiers of report blocks and pre-planning saved as row ids".to_string()]);
     let (prj, _) = convert(FIXTURES[3].1).unwrap();
     assert_eq!(prj.devices["-M1"].values.keys().map(String::as_str).collect::<Vec<_>>(), ["device.technical"]);
+}
+
+/// A file of a build before 2.20 has definition points without `line` / `t`: they are
+/// bound by their place when it is read, a point on no wire stays unbound, and the
+/// file written again keeps `pos` beside the binding for such a build.
+#[test]
+fn definition_points_without_a_line_are_bound_on_open() {
+    let (prj, conv) = read_project(include_bytes!("fixtures/unbound-points.oec")).unwrap();
+    assert!(conv.steps.is_empty(), "{:?}", conv.steps);
+    let points = &prj.pages[0].conn_defs;
+    assert_eq!((points[0].line, points[0].t), (2, 0.25));
+    assert_eq!(points[1].line, 0);
+    let text = prj.to_json();
+    assert!(text.contains("\"line\": 2") && text.contains("\"pos\""), "{text}");
+    let (again, conv) = read_project(text.as_bytes()).unwrap();
+    assert!(conv.steps.is_empty() && again == prj);
+    // An older build drops the binding: the next open binds the point again.
+    let mut old: serde_json::Value = serde_json::from_str(&text).unwrap();
+    old["pages"][0]["conn_defs"][0].as_object_mut().unwrap().retain(|k, _| k != "line" && k != "t");
+    let (rebound, _) = read_project(old.to_string().as_bytes()).unwrap();
+    assert_eq!(rebound.pages[0].conn_defs, prj.pages[0].conn_defs);
 }
 
 /// The JSON of a project with a field no version knows at every level that keeps
@@ -287,16 +307,12 @@ fn unknown_fields_survive_the_conversion_of_an_old_file() {
 }
 
 #[test]
-fn a_file_of_a_newer_format_keeps_what_this_version_does_not_know() {
-    let (_, original) = with_unknown_fields();
-    let mut newer = original.clone();
-    newer["format"] = serde_json::json!(FORMAT + 1);
-    let (read, conv) = convert(&newer.to_string()).unwrap();
-    assert!(conv.newer());
-    let mut saved = json_of(&read);
-    // The unknown fields are kept in memory; the format number is not part of this check.
-    saved["format"] = original["format"].clone();
-    assert_eq!(saved, original);
+fn a_file_with_unknown_fields_keeps_them_when_opened_and_saved() {
+    let (_, mut original) = with_unknown_fields();
+    original["format"] = serde_json::json!(NEWEST_FORMAT);
+    let (read, conv) = convert(&original.to_string()).unwrap();
+    assert_eq!(conv, Conversion { from: NEWEST_FORMAT, steps: vec![] });
+    assert_eq!(json_of(&read), original);
 }
 
 #[test]
@@ -325,25 +341,50 @@ fn the_identifiers_of_a_format_4_file_get_rows_with_ids_and_keep_their_texts() {
     assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() });
     assert_eq!(again.structures, prj.structures);
     // The same in an archive and in the files of a folder.
-    let (restored, _, _) = restore(&archive_with(&prj, &Default::default(), Vec::new())).unwrap();
+    let (restored, _, _) = restore(&archive_with(&prj, &Default::default(), Vec::new()).unwrap()).unwrap();
     assert_eq!(restored.structures, prj.structures);
     let (joined, _) = storage::join(&storage::split(&prj).unwrap()).unwrap();
     assert_eq!(joined.structures, prj.structures);
 }
 
 #[test]
-fn a_file_of_a_newer_format_this_version_cannot_read_says_so() {
+fn a_file_of_a_newer_format_is_refused_before_it_is_read() {
     // A face a later version might know, on an item of a cabinet.
     let mut prj = Project::default();
     prj.layout.enclosures.push(crate::panel::Enclosure { id: 1, ..Default::default() });
     prj.layout.enclosures[0].items.push(crate::panel::PanelItem { id: 2, face: crate::panel::Face::Door, ..Default::default() });
     let text = prj.to_json().replace("\"Door\"", "{ \"Hatch\": [7, 0] }");
-    let newer = text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", FORMAT + 1), 1);
+    let newer = text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     let err = convert(&newer).unwrap_err();
-    assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)) && err.contains("Hatch"), "{err}");
+    assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)) && !err.contains("Hatch"), "{err}");
+    // So is a recovery copy.
+    let packed = format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(newer.as_bytes(), 6)));
+    let err = unpack(&packed).unwrap_err();
+    assert!(err.contains("newer version") && !err.contains("Hatch"), "{err}");
     // In a file of a known format it is a broken file.
     let err = convert(&text).unwrap_err();
     assert!(!err.contains("newer version") && err.contains("Hatch"), "{err}");
+}
+
+#[test]
+fn every_reader_refuses_a_newer_format() {
+    let prj = demo_project();
+    let newer = |text: &str| text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let refused = |err: String| assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{err}");
+    let text = newer(&prj.to_json());
+    refused(convert(&text).unwrap_err());
+    refused(read_project(text.as_bytes()).unwrap_err());
+    refused(read_project(&archive_of_version_1(&text)).unwrap_err());
+    // The files of a split project: the index names the format.
+    let mut files = storage::split(&prj).unwrap();
+    let mut index: Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    index["project"]["format"] = (NEWEST_FORMAT + 1).into();
+    files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
+    refused(storage::join(&files).map(|_| ()).unwrap_err());
+    // A recovery copy.
+    let packed = format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(text.as_bytes(), 6)));
+    refused(unpack(&packed).unwrap_err());
+    assert_eq!(unpack(&pack(&prj)).unwrap().format, prj.file_format());
 }
 
 #[test]
@@ -408,4 +449,177 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     let (joined, conv) = crate::storage::join(&files).unwrap();
     assert_eq!(conv.from, 3);
     check(&joined);
+}
+
+#[test]
+fn file_format_reads_the_top_level_format() {
+    assert_eq!(file_format(br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#), 0);
+    assert_eq!(file_format(crate::model::Project::default().to_json().as_bytes()), crate::model::FORMAT);
+    assert_eq!(file_format(b"PK not json"), 0);
+    assert!(refuse_newer_file(format!("{{ \"format\": {} }}", crate::model::NEWEST_FORMAT + 1).as_bytes()).is_err());
+}
+
+#[test]
+fn a_project_with_regions_is_written_in_the_format_that_holds_them() {
+    use crate::model::{REGIONS_FORMAT, STANDARDS_FORMAT};
+    let region = || crate::model::region::Region { id: 900_001, polygon: vec![crate::geom::p(0.0, 0.0), crate::geom::p(10.0, 0.0), crate::geom::p(10.0, 10.0)], ..Default::default() };
+    // Without regions: the format before, opened without a conversion.
+    let mut prj = crate::model::Project::default();
+    assert_eq!(prj.file_format(), FORMAT);
+    let (_, conv) = convert(&prj.to_json()).unwrap();
+    assert!(!conv.converted());
+    // With a region: format 10, which a version of the format before refuses instead of
+    // dropping the rows of the region; read back by this one.
+    prj.pages[0].regions.push(region());
+    let text = prj.to_json();
+    assert!(text.contains(&format!("\"format\": {REGIONS_FORMAT},")), "{}", &text[..200]);
+    let (back, conv) = convert(&text).unwrap();
+    assert!(!conv.converted());
+    assert_eq!(back.pages[0].regions.len(), 1);
+    assert!(refuse_newer(NEWEST_FORMAT).is_ok() && refuse_newer(NEWEST_FORMAT + 1).is_err());
+    // The region gone, the format before again; a region on a parked page keeps format 10.
+    prj.pages[0].regions.clear();
+    assert_eq!(prj.file_format(), FORMAT);
+    let mut parked = prj.clone();
+    let mut page = parked.pages[0].clone();
+    page.regions.push(region());
+    parked.model_options.options.push(crate::model::options::ModelOption { name: "Off".into(), parked: vec![crate::model::options::Parked { page: page.id, index: 0, item: crate::model::options::Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
+    assert_eq!(parked.file_format(), REGIONS_FORMAT);
+    // Standards alone keep format 9, which the builds of that format open and this one reads;
+    // with a region besides, format 10.
+    let mut standards = prj.clone();
+    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    assert_eq!(standards.file_format(), STANDARDS_FORMAT);
+    let (back, conv) = convert(&standards.to_json()).unwrap();
+    assert!(!conv.converted() && !back.standards.libraries.is_empty());
+    standards.pages[0].regions.push(region());
+    assert_eq!(standards.file_format(), REGIONS_FORMAT);
+}
+
+/// Format 10 is read by 0.1.6, which knows no point placed for a number and no pre-planned
+/// connection: a project that holds one, wherever it is kept, is written in format 11.
+#[test]
+fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_format() {
+    use crate::model::connection::PinKey;
+    use crate::model::{compare, options, page_templates::PageTemplate, revision, ConnDef, REGIONS_FORMAT};
+    use std::sync::Arc;
+    assert!(NEWEST_FORMAT > REGIONS_FORMAT && refuse_newer(NEWEST_FORMAT).is_ok());
+    let number = ConnDef { id: 900_001, line: 900_000, t: 0.5, hidden: true, number: "5".into(), ..Default::default() };
+    let planned = ConnDef { id: 900_002, from: Some(PinKey(12, 0)), to: Some(PinKey(7, 1)), ..Default::default() };
+    // A point placed by hand is known to the older versions.
+    let mut plain = Project::default();
+    plain.pages[0].conn_defs.push(ConnDef { id: 900_003, number: "W1".into(), ..Default::default() });
+    assert_eq!(plain.file_format(), FORMAT);
+    for point in [number, planned] {
+        let mut page = plain.pages[0].clone();
+        page.conn_defs.push(point.clone());
+        let parked = |item: options::Item| options::ModelOption { name: "Off".into(), parked: vec![options::Parked { page: page.id, index: 0, item, order: Vec::new() }], ..Default::default() };
+        let mut held: Vec<(&str, Project)> = ["page", "parked page", "parked point", "revision", "baseline", "page template"].into_iter().map(|at| (at, plain.clone())).collect();
+        held[0].1.pages = vec![page.clone()];
+        held[1].1.model_options.options.push(parked(options::Item::Page(Box::new(page.clone()))));
+        held[2].1.model_options.options.push(parked(options::Item::ConnDef(point.clone())));
+        held[3].1.revisions.push(revision::Revision { name: "A".into(), pages: revision::Snapshot(Arc::new(vec![page.clone()])), ..Default::default() });
+        let whole = Arc::new(held[0].1.clone());
+        held[4].1.baselines.push(compare::Baseline { name: "B1".into(), project: compare::Stored(whole), ..Default::default() });
+        let mut template = PageTemplate { name: "T".into(), ..Default::default() };
+        template.content.conn_defs.push(point);
+        held[5].1.page_templates.push(template);
+        for (at, prj) in held {
+            assert_eq!(prj.file_format(), NEWEST_FORMAT, "{at}");
+            assert!(prj.to_json().contains(&format!("\"format\": {NEWEST_FORMAT},")), "{at}");
+        }
+    }
+}
+
+/// So is one with a further placement or an auxiliary function: 0.1.6 would take the placement
+/// for a function of its own.
+#[test]
+fn a_project_with_further_placements_is_written_in_the_newest_format() {
+    use crate::model::{options, page_templates::PageTemplate, revision, SymbolInst};
+    use std::sync::Arc;
+    let symbol = SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), ..Default::default() };
+    let mut plain = Project::default();
+    plain.pages[0].symbols.push(symbol.clone());
+    assert_eq!(plain.file_format(), FORMAT);
+    for symbol in [SymbolInst { id: 900_002, function: 900_001, ..symbol.clone() }, SymbolInst { id: 900_002, auxiliary: true, ..symbol }] {
+        let mut held = vec![("page", plain.clone()), ("parked symbol", plain.clone()), ("revision", plain.clone()), ("page template", plain.clone())];
+        held[0].1.pages[0].symbols.push(symbol.clone());
+        let pages = held[0].1.pages.clone();
+        held[1].1.model_options.options.push(options::ModelOption { name: "Off".into(), parked: vec![options::Parked { page: pages[0].id, index: 0, item: options::Item::Symbol(Box::new(symbol.clone())), order: Vec::new() }], ..Default::default() });
+        held[2].1.revisions.push(revision::Revision { name: "A".into(), pages: revision::Snapshot(Arc::new(pages)), ..Default::default() });
+        let mut template = PageTemplate { name: "T".into(), ..Default::default() };
+        template.content.symbols.push(symbol);
+        held[3].1.page_templates.push(template);
+        for (at, prj) in held {
+            assert_eq!(prj.file_format(), NEWEST_FORMAT, "{at}");
+        }
+    }
+}
+
+/// The wire numbers of an older file are on points once it is open: the project is stamped with
+/// the format it is then written in.
+#[test]
+#[allow(deprecated)]
+fn an_older_file_with_wire_numbers_is_stamped_with_the_newest_format() {
+    use crate::geom::p;
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(crate::model::Wire { id: 10, a: p(20.0, 20.0), b: p(60.0, 20.0), number: "5".into(), ..Default::default() });
+    prj.fix_next_id();
+    assert_eq!(prj.file_format(), FORMAT);
+    let (read, conv) = convert(&prj.to_json()).unwrap();
+    assert_eq!((conv.from, read.format, read.file_format()), (FORMAT, NEWEST_FORMAT, NEWEST_FORMAT));
+    let (again, _) = convert(&read.to_json()).unwrap();
+    assert!(again == read);
+}
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl crate::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(crate::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+#[test]
+fn a_project_with_a_drawing_that_cannot_be_read_is_not_packed_or_archived_without_it() {
+    let mut prj = demo_project();
+    assert!(!not_packed(&pack(&prj)));
+    let summary = prj.pages[0].graphics().summary();
+    prj.pages[0].put_on_disk(std::sync::Arc::new(Damaged), "h".into(), summary);
+    let packed = pack(&prj);
+    assert!(not_packed(&packed));
+    assert!(unpack(&packed).is_err_and(|e| e.contains("damaged")), "the reason is told");
+    assert!(archive_with(&prj, &ArchiveOptions::default(), Vec::new()).is_err_and(|e| e.contains("damaged")));
+}
+
+/// In a file written before points had a line the wires held the number shown: a point that
+/// says otherwise (renumbered or typed since) gives way, in the revisions too.
+#[test]
+#[allow(deprecated)]
+fn points_of_an_older_file_take_the_number_shown() {
+    use crate::geom::p;
+    use crate::model::{revision::{Revision, Snapshot}, ConnDef, Project, Wire};
+    let mut prj = Project::default();
+    // Wire number, set by hand, number of the point, number it has to give.
+    let cases = [("5", true, "W7", "5"), ("6", false, "W8", ""), ("", false, "W9", "W9"), ("W4", true, "W4", "W4")];
+    for (i, (wire, fixed, point, _)) in cases.into_iter().enumerate() {
+        let (id, y) = (10 + i as u64, 20.0 + 20.0 * i as f32);
+        prj.pages[0].wires.push(Wire { id, a: p(20.0, y), b: p(60.0, y), number: wire.into(), number_fixed: fixed, ..Default::default() });
+        prj.pages[0].conn_defs.push(ConnDef { id: 20 + i as u64, pos: p(40.0, y), number: point.into(), ..Default::default() });
+    }
+    prj.revisions.push(Revision { name: "A".into(), pages: Snapshot(std::sync::Arc::new(prj.pages.clone())), ..Default::default() });
+    let (read, _) = read_project(prj.to_json().as_bytes()).unwrap();
+    let want = cases.map(|c| c.3);
+    for page in [&read.pages[0], &read.revisions[0].pages.0[0]] {
+        assert_eq!(page.conn_defs.iter().filter(|c| !c.hidden).map(|c| c.number.as_str()).collect::<Vec<_>>(), want);
+    }
+    let open = crate::netlist::Netlist::build(&read, false);
+    let shown = crate::wirenum::wire_numbers(&read, &open, None);
+    assert_eq!([10, 11, 12, 13].map(|id| shown[&id].as_str()), ["5", "6", "W9", "W4"]);
+    // A bound point is read before its wire and stays as it is.
+    let mut bound = read.clone();
+    bound.pages[0].conn_defs[0].number = "W7".into();
+    let (again, _) = read_project(bound.to_json().as_bytes()).unwrap();
+    assert_eq!(again.pages[0].conn_defs[0].number, "W7");
 }

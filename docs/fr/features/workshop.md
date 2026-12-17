@@ -28,4 +28,4 @@ appareils, accessoires, puis porte et parois – avec l'élément courant mis en
 en 3D, son emplacement, sa taille et son article, et l'avancement. Les éléments sont
 marqués comme montés ou comme problème (avec une note) ; les éléments déplacés ou
 dotés d'un autre article après leur montage sont signalés par le contrôle. Commandes
-`mounting_list` et `mark_mounted` ; liste de contrôle avec état en CSV.
+`mounting_list`, `mark_mounted` et `remove_old_mounting_marks` ; liste de contrôle avec état en CSV.

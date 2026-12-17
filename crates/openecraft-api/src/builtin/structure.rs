@@ -5,7 +5,7 @@
 use crate::builtin::common::{editable, page_index, xy, PAGE};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::{p, P};
 use openecraft_core::engine::TypedOp;
 use openecraft_core::model::Project;
@@ -26,46 +26,43 @@ impl Plugin for Structure {
         for s in letter_codes::builtin() {
             reg.letter_scheme(s);
         }
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_structure",
         help: tr_const!("Lists the structure management: aspects of the pages, defined and used identifiers, work areas"),
         params: &[],
-        run: list_structure,
+        run: |c, a| list_structure(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_structure_boxes",
         help: tr_const!("Lists the structure boxes of a page (or of all pages) with the devices whose main function lies in them"),
         params: &[optional("page", Kind::Str, tr_const!("Page name; empty = all pages"))],
-        run: list_structure_boxes,
+        run: |c, a| list_structure_boxes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_type_designations",
         help: tr_const!("Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part"),
         params: &[],
-        run: list_type_designations,
+        run: |c, a| list_type_designations(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_letter_classes",
         help: tr_const!("Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme"),
         params: &[],
-        run: list_letter_classes,
+        run: |c, a| list_letter_classes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_letter_codes",
         help: tr_const!("Lists the letter-code classes with the letters of their symbols and their code in the project's scheme"),
         params: &[],
-        run: list_letter_codes,
+        run: |c, a| list_letter_codes(c.project(), a),
     },
-];
-
-/// The commands that change the structure management through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_letter_code",
         help: tr_const!("Sets the code new devices of a letter-code class get (e.g. relay KF, contactor QA); the scheme becomes the project's own, starting with the codes of the one chosen before, and a project template passes it on"),
@@ -104,6 +101,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("merge", Kind::Bool, tr_const!("Allow renaming onto an identifier in use: both become one")),
         ],
         run: rename_structure,
+    },
+    CtxSpec {
+        name: "move_structure",
+        help: tr_const!("Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered"),
+        params: &[
+            ASPECT,
+            param("id", Kind::Str, tr_const!("Identifier")),
+            optional("before", Kind::Str, tr_const!("Identifier or code of the same level to put it before; empty: at the end")),
+        ],
+        run: move_structure,
     },
     CtxSpec {
         name: "tidy_structure",
@@ -207,13 +214,13 @@ const ASPECT: super::Param = param("aspect", Kind::Str, tr_const!("assignment (=
 
 fn aspect(a: &Args) -> Result<Aspect, String> {
     let s = a.req("aspect");
-    Aspect::from_key(s).ok_or_else(|| tr_fmt!("Unknown aspect: {}", s))
+    Aspect::from_key(s).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s)))
 }
 
 /// An aspect or a page aspect.
 fn level(a: &Args) -> Result<Level, String> {
     let s = a.req("aspect");
-    Level::from_key(s).ok_or_else(|| tr_fmt!("Unknown aspect: {}", s))
+    Level::from_key(s).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", s)))
 }
 
 fn page_tree_json(prj: &Project) -> Value {
@@ -228,7 +235,7 @@ fn work_area_json(w: &WorkArea) -> Value {
     json!({ "name": w.name, "filter": w.filter.structure() })
 }
 
-fn list_structure(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_structure(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows: Vec<Value> = structure::overview(prj)
         .into_iter()
         .map(|u| {
@@ -265,13 +272,13 @@ fn list_structure(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(v)
 }
 
-fn list_type_designations(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_type_designations(prj: &Project, _: &Args) -> Result<Value, String> {
     let tags: Vec<String> = structure::device_tags(prj).into_iter().collect();
     let groups: Vec<Value> = structure::type_groups(prj, &tags).into_iter().map(|(ty, tags)| json!({ "type": ty, "devices": tags })).collect();
     Ok(Value::Array(groups))
 }
 
-fn list_letter_classes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_letter_classes(prj: &Project, _: &Args) -> Result<Value, String> {
     let scheme = letter_codes::scheme(prj);
     let devices: Vec<Value> = letter_codes::device_classes(prj)
         .into_iter()
@@ -289,7 +296,7 @@ fn letter_scheme_json(prj: &Project) -> Value {
     letter_codes::scheme(prj).map_or(Value::Null, |s| json!({ "name": s.name, "title": letter_codes::title(&s) }))
 }
 
-fn list_letter_codes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_letter_codes(prj: &Project, _: &Args) -> Result<Value, String> {
     let rows: Vec<Value> = letter_codes::code_rows(prj).into_iter().map(|r| json!({ "class": r.class, "title": r.title, "symbols": r.symbols, "code": r.code })).collect();
     Ok(json!({ "scheme": letter_scheme_json(prj), "classes": rows }))
 }
@@ -358,6 +365,28 @@ fn remove_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let before = a.str("before").filter(|b| !b.trim().is_empty());
+        if let Level::Page(kind) = level(a)? {
+            let id = structure::check_code(kind, a.req("id"))?;
+            let before = before.map(|b| structure::check_code(kind, b)).transpose()?;
+            if let Some(c) = std::iter::once(&id).chain(&before).find(|c| prj.structures.code(kind.key, c).is_none()) {
+                return Err(tr_fmt!("{} is not defined", kind.format(c)));
+            }
+            if before.as_deref() != Some(id.as_str()) {
+                prj.structures.move_code(kind.key, &id, before.as_deref());
+            }
+            return Ok(json!({ "moved": kind.format(&id), "before": before.map(|b| kind.format(&b)) }));
+        }
+        let aspect = aspect(a)?;
+        let id = structure::check_identifier(aspect, a.req("id"))?;
+        let before = before.map(|b| structure::check_identifier(aspect, b)).transpose()?;
+        prj.structures.move_segment(aspect, &id, before.as_deref())?;
+        Ok(json!({ "moved": aspect.format(&id), "before": before.map(|b| aspect.format(&b)) }))
+    })
+}
+
 fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     match level(a)? {
         Level::Page(kind) => ctx.edit(|prj| {
@@ -365,10 +394,10 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let known = structure::code_overview(prj);
             let exists = |id: &str| known.iter().any(|u| u.kind == kind && u.id == id);
             if !old.is_empty() && !exists(&old) {
-                return Err(tr_fmt!("No identifier {} in the project", kind.format(&old)));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No identifier {} in the project", kind.format(&old))));
             }
             if new != old && exists(&new) && !a.flag("merge") {
-                return Err(tr_fmt!("{} exists already: pass merge to make both one identifier", kind.format(&new)));
+                return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("{} exists already: pass merge to make both one identifier", kind.format(&new))));
             }
             let n = structure::rename_code(prj, kind, &old, &new)?;
             Ok(json!({ "renamed": n, "identifier": kind.format(&new) }))
@@ -378,10 +407,10 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let known = structure::overview(ctx.project());
             let exists = |id: &str| known.iter().any(|u| u.aspect == aspect && u.id == id);
             if !old.is_empty() && !exists(&old) {
-                return Err(tr_fmt!("No identifier {} in the project", aspect.format(&old)));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No identifier {} in the project", aspect.format(&old))));
             }
             if new != old && exists(&new) && !a.flag("merge") {
-                return Err(tr_fmt!("{} exists already: pass merge to make both one identifier", aspect.format(&new)));
+                return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("{} exists already: pass merge to make both one identifier", aspect.format(&new))));
             }
             let n = rename_levels(ctx, aspect, &old, &new)?;
             Ok(json!({ "renamed": n, "identifier": aspect.format(&new) }))
@@ -410,13 +439,13 @@ fn rename_levels(ctx: &mut Ctx, aspect: Aspect, old: &str, new: &str) -> Result<
     if let Some(id) = row {
         if ctx.apply(TypedOp::RenameSegment { id, before: old.clone(), after: new.clone() }).is_ok() {
             ctx.edit(|prj| {
-                prj.rename_level_devices(aspect, &old, &new, &plan);
+                openecraft_core::ops::rename_level_devices(prj, aspect, &old, &new, &plan);
                 Ok(())
             })?;
             return Ok(plan.count());
         }
     }
-    ctx.edit(|prj| structure::rename(prj, aspect, &old, &new))
+    ctx.edit(|prj| openecraft_core::ops::rename_level(prj, aspect, &old, &new))
 }
 
 fn tidy_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -432,7 +461,7 @@ fn set_aspects(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let mut aspects = Vec::new();
         let mut kinds = Vec::new();
         for key in crate::builtin::common::words(a.req("aspects")) {
-            match Level::from_key(key).ok_or_else(|| tr_fmt!("Unknown aspect: {}", key))? {
+            match Level::from_key(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", key)))? {
                 Level::Aspect(aspect) if !aspects.contains(&aspect) => aspects.push(aspect),
                 Level::Page(kind) if !kinds.contains(&kind) => kinds.push(kind),
                 _ => {}
@@ -452,7 +481,7 @@ fn set_page_tree(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(levels) = a.str("levels") {
             let mut keys: Vec<String> = Vec::new();
             for key in crate::builtin::common::words(levels) {
-                let level = Level::from_key(key).ok_or_else(|| tr_fmt!("Unknown aspect: {}", key))?;
+                let level = Level::from_key(key).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown aspect: {}", key)))?;
                 if !keys.iter().any(|k| k == level.key()) {
                     keys.push(level.key().to_string());
                 }
@@ -463,7 +492,7 @@ fn set_page_tree(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             prj.structures.page_numbers = match n.trim().to_ascii_lowercase().as_str() {
                 "per_section" | "section" => PageNumbers::PerSection,
                 "per_designation" | "designation" => PageNumbers::PerDesignation,
-                other => return Err(tr_fmt!("Unknown setting: {}", other)),
+                other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown setting: {}", other))),
             };
         }
         Ok(page_tree_json(prj))
@@ -508,12 +537,12 @@ fn line_key(l: BoxLine) -> &'static str {
 fn box_json(prj: &Project, page: usize, b: &StructureBox) -> Value {
     let symbols = prj.symbol_table();
     let pg = &prj.pages[page];
-    // Devices whose main function lies in the box (the innermost box of its place).
+    // Devices whose main function lies in the box (the innermost box or region of its place).
     let devices: Vec<&str> = pg
         .symbols
         .iter()
-        .filter(|s| !s.tag.is_empty() && structure::boxes_at(pg, s.pos).last().is_some_and(|i| i.id == b.id))
-        .filter(|s| matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+        .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
+        .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(b.id)))
         .map(|s| s.tag.as_str())
         .collect();
     json!({
@@ -530,12 +559,11 @@ fn box_json(prj: &Project, page: usize, b: &StructureBox) -> Value {
     })
 }
 
-fn list_structure_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_structure_boxes(prj: &Project, a: &Args) -> Result<Value, String> {
     let pages: Vec<usize> = match a.str("page").filter(|s| !s.is_empty()) {
         Some(name) => vec![page_index(prj, name)?],
         None => (0..prj.pages.len()).collect(),
     };
-    let prj = &*prj;
     let list: Vec<Value> = pages.into_iter().flat_map(|i| prj.pages[i].structure_boxes.iter().map(move |b| box_json(prj, i, b))).collect();
     Ok(Value::Array(list))
 }
@@ -560,10 +588,10 @@ fn apply_box(b: &mut StructureBox, a: &Args) -> Result<(), String> {
         b.label = [BoxCorner::TopLeft, BoxCorner::TopRight, BoxCorner::BottomLeft, BoxCorner::BottomRight]
             .into_iter()
             .find(|c| corner_key(*c) == l.trim())
-            .ok_or_else(|| tr_fmt!("Unknown corner: {}", l))?;
+            .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown corner: {}", l)))?;
     }
     if let Some(l) = a.str("line") {
-        b.line = [BoxLine::DashDot, BoxLine::Dashed, BoxLine::Solid].into_iter().find(|x| line_key(*x) == l.trim()).ok_or_else(|| tr_fmt!("Unknown line style: {}", l))?;
+        b.line = [BoxLine::DashDot, BoxLine::Dashed, BoxLine::Solid].into_iter().find(|x| line_key(*x) == l.trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown line style: {}", l)))?;
     }
     let r = b.rect();
     if r.width() <= 0.0 || r.height() <= 0.0 {
@@ -602,7 +630,7 @@ fn update_structure_box(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let i = editable(prj, a.req("page"))?;
         let id = a.int("id").unwrap_or_default() as u64;
         let before = prj.clone();
-        let b = prj.pages[i].structure_boxes.iter_mut().find(|b| b.id == id).ok_or_else(|| tr_fmt!("No structure box with id {}", id))?;
+        let b = prj.pages[i].structure_boxes.iter_mut().find(|b| b.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No structure box with id {}", id)))?;
         let (a1, b1) = (b.a, b.b);
         b.a = corner(a, 1, a1);
         b.b = corner(a, 2, b1);
@@ -618,7 +646,7 @@ fn delete_work_area(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let n = areas.len();
         areas.retain(|w| w.name != name);
         if areas.len() == n {
-            return Err(tr_fmt!("No work area named {}", name));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No work area named {}", name)));
         }
         Ok(json!({ "deleted": name }))
     })

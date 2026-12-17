@@ -48,7 +48,7 @@ fn a_kicad_board_is_added_as_a_device() {
 
 #[test]
 fn the_status_lists_page_links_by_page_and_older_links_apart() {
-    use openecraft_core::integration::DocLink;
+    use openecraft_integration::integration::DocLink;
     let mut s = new_session();
     let prj = s.project_mut().unwrap();
     let id = prj.new_id();
@@ -89,9 +89,102 @@ fn kicad_symbols_are_added_and_replaced() {
 }
 
 #[test]
+fn kicad_symbols_name_their_scale_and_the_line_styles_they_do_not_keep() {
+    let mut s = new_session();
+    let r = run(&mut s, "import_kicad_symbols", json!({ "symbols": SYMBOLS })).unwrap();
+    assert_eq!((r["scale"].as_f64(), r["problems"].as_array().map(Vec::len)), (Some(3.1496), Some(0)), "{r}");
+    let dotted = SYMBOLS.replace("(type default)", "(type dash_dot_dot)");
+    let r = run(&mut s, "import_kicad_symbols", json!({ "symbols": dotted })).unwrap();
+    let problems = r["problems"][0]["problems"].to_string();
+    assert!(problems.contains("dash_dot_dot"), "{r}");
+}
+
+#[test]
 fn an_integration_profile_is_a_typed_step_that_undoes() {
     use crate::builtin::step_testing::{setup, step};
     let (p, prj) = setup();
     let prj = step(&p, &prj, "set_integration_profile", json!({ "name": "SAP", "connector": "erp", "mapping": { "erp_number": "MATNR" } }), true, &[]);
     step(&p, &prj, "set_integration_profile", json!({ "name": "SAP", "remove": true }), true, &[]);
+}
+
+#[test]
+fn the_kicad_imports_are_one_named_step_with_exact_undo_and_a_failure_changes_nothing() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, prj) = setup();
+    let board = step(&p, &prj, "import_kicad_board", json!({ "netlist": NETLIST, "pcb": PCB, "tag": "-A50" }), true, &[]);
+    assert_eq!(board.pages.len(), prj.pages.len() + 1);
+    let symbols = step(&p, &prj, "import_kicad_symbols", json!({ "symbols": SYMBOLS, "library": "Device" }), true, &[]);
+    assert!(symbols.symbols.len() > prj.symbols.len());
+    refused(&p, &prj, "import_kicad_board", json!({ "netlist": "x" }));
+    refused(&p, &prj, "import_kicad_board", json!({ "netlist": NETLIST, "pcb": NETLIST }));
+    refused(&p, &prj, "import_kicad_board", json!({ "netlist": NETLIST, "after": "no such page" }));
+    refused(&p, &prj, "import_kicad_symbols", json!({ "symbols": NETLIST }));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["import_kicad_board", "import_kicad_symbols", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "list_import_schemes", "set_import_scheme", "remove_import_scheme", "list_export_profiles", "set_export_profile", "remove_export_profile"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}
+
+#[test]
+fn foreign_keys_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let (a, b) = (prj.pages[0].id, prj.pages[1].id);
+    let prj = step(&p, &prj, "set_foreign_key", json!({ "system": "eplan", "foreign": "P1", "object": a }), true, &[]);
+    assert_eq!(prj.foreign_keys.object("eplan", "P1"), Some(a));
+    // The key moves to another object; the object's own key of the system is replaced.
+    let prj = step(&p, &prj, "set_foreign_key", json!({ "system": "eplan", "foreign": "P1", "object": b }), true, &[]);
+    assert_eq!(prj.foreign_keys.foreign("eplan", b), Some("P1"));
+    let prj = step(&p, &prj, "set_foreign_key", json!({ "system": "eplan", "foreign": "P2", "object": b }), true, &[]);
+    assert_eq!((prj.foreign_keys.object("eplan", "P1"), prj.foreign_keys.object("eplan", "P2")), (None, Some(b)));
+    let mut work = prj.clone();
+    let list = p.command("list_foreign_keys").unwrap().clone();
+    let keys = p.run(&list, &mut work, json!({ "system": "eplan" }).as_object().unwrap()).unwrap();
+    assert_eq!(keys["keys"], json!([{ "system": "eplan", "foreign": "P2", "object": b }]));
+    let set = p.command("set_foreign_key").unwrap().clone();
+    assert!(p.run(&set, &mut work, json!({ "system": "eplan", "foreign": "P3", "object": 999_999_999 }).as_object().unwrap()).is_err(), "no such object");
+    let prj = step(&p, &prj, "remove_foreign_key", json!({ "system": "eplan", "foreign": "P2" }), true, &[]);
+    assert!(prj.foreign_keys.is_empty());
+}
+
+#[test]
+fn import_schemes_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "fields": [{ "field": "part", "column": "Artikel" }], "missing": "mark" });
+    let prj = step(&p, &prj, "set_import_scheme", json!({ "scheme": scheme }), true, &[]);
+    let s = &prj.integration.import_schemes[0];
+    assert_eq!((s.key.column.as_str(), s.fields[0].from.column.as_str()), ("Kennzeichen", "Artikel"));
+    let mut work = prj.clone();
+    let list = p.command("list_import_schemes").unwrap().clone();
+    assert_eq!(p.run(&list, &mut work, json!({}).as_object().unwrap()).unwrap()["schemes"][0]["missing"], "mark");
+    let set = p.command("set_import_scheme").unwrap().clone();
+    for bad in [json!({ "name": "X" }), json!({ "name": "X", "key": { "column": "A", "convert": "reverse" } }), json!({ "name": "X", "key": { "column": "A" }, "fields": [{ "field": "colour", "column": "B" }] })] {
+        assert!(p.run(&set, &mut work, json!({ "scheme": bad }).as_object().unwrap()).is_err(), "{bad}");
+    }
+    let prj = step(&p, &prj, "remove_import_scheme", json!({ "name": "ERP" }), true, &[]);
+    assert!(prj.integration.import_schemes.is_empty());
+}
+
+#[test]
+fn export_profiles_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let profile = json!({ "name": "S7", "exporter": "plc_table", "options": { "x": " " }, "charset": { "extra": "_", "max_len": 8, "no_leading_digit": true } });
+    let prj = step(&p, &prj, "set_export_profile", json!({ "profile": profile }), true, &[]);
+    let pr = &prj.integration.export_profiles[0];
+    assert_eq!((pr.exporter.as_str(), pr.options.len(), pr.charset.as_ref().and_then(|c| c.max_len)), ("plc_table", 0, Some(8)), "empty options are dropped");
+    let mut work = prj.clone();
+    let list = p.command("list_export_profiles").unwrap().clone();
+    assert_eq!(p.run(&list, &mut work, json!({}).as_object().unwrap()).unwrap()["profiles"][0]["name"], "S7");
+    let set = p.command("set_export_profile").unwrap().clone();
+    for bad in [json!({ "name": "X" }), json!({ "exporter": "plc_table" }), json!({ "name": "X", "exporter": "plc_table", "charset": { "extra": "", "replacement": "-" } })] {
+        assert!(p.run(&set, &mut work, json!({ "profile": bad }).as_object().unwrap()).is_err(), "{bad}");
+    }
+    let prj = step(&p, &prj, "remove_export_profile", json!({ "name": "S7" }), true, &[]);
+    assert!(prj.integration.export_profiles.is_empty());
 }

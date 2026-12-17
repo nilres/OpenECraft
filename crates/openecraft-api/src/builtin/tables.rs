@@ -3,7 +3,7 @@
 
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::netlist::Netlist;
 use openecraft_core::search::{self, Query};
@@ -19,31 +19,32 @@ impl Plugin for Tables {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name:"trace_wire_routes",
         help:tr_const!("Traces local drawn routes between exact connection points, including interruption points"),
         params:&[param("routes",Kind::Object,tr_const!("Object with pairs of from and to symbol IDs and zero-based pin indices"))],
-        run:trace_wire_routes,
+        run: |c, a| trace_wire_routes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_connections",
         help: tr_const!("Lists native point-to-point wiring connections by symbol ID and pin index"),
         params: &[],
-        run: list_connections,
+        run: |c, a| list_connections(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_nets",
         help: tr_const!("Lists native net membership by symbol ID and pin index"),
         params: &[optional("bridge_terminals", Kind::Bool, tr_const!("Include internal terminal bridges"))],
-        run: list_nets,
+        run: |c, a| list_nets(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "find",
         help: tr_const!("Finds text in the whole project: pages, device tags, function texts, free texts, wire numbers, terminals, cables, parts, descriptions and the values of defined properties"),
         params: &[
@@ -54,12 +55,8 @@ pub static COMMANDS: &[Spec] = &[
             optional("property", Kind::Str, tr_const!("Only the values of this property, by key or name")),
             optional("compare", Kind::Str, tr_const!("With property: operator and value in a unit of the property instead of the text, e.g. \"> 2 kW\"")),
         ],
-        run: find,
+        run: |c, a| find(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "replace_text",
         help: tr_const!("Replaces text in free texts, function texts, page, device and cable descriptions of the whole project; released pages stay"),
@@ -94,24 +91,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 
 pub const KIND: Param = param("table", Kind::Str, tr_const!("devices, connections, terminals, cables, plugs, plc, pages, parts, inspection or inspection_data"));
 
-fn list_connections(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_connections(prj: &Project, _: &Args) -> Result<Value, String> {
     let potentials = Netlist::build(prj, true);
     let open = Netlist::build(prj, false);
     let endpoint = |pin: openecraft_core::netlist::PinRef| {
         json!({"symbol":prj.pages[pin.page].symbols[pin.sym].id,"pin":pin.pin})
     };
     Ok(Value::Array(openecraft_core::netlist::connections(prj, &potentials, &open).iter().map(|c| {
-        json!({"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.net,"number":c.number,
+        json!({"key":c.key.to_string(),"from":endpoint(c.a),"to":endpoint(c.b),"potential":c.net,"number":c.number,
                "color":c.color,"cross_section":c.cross_section,"wire_type":c.wire_type,"cable":c.cable,"core":c.core,"route_traced":c.route_traced,"wires":c.wires.iter().map(|(page,id)|json!({"page":prj.pages[*page].id,"id":id})).collect::<Vec<_>>()})
     }).collect()))
 }
 
-fn trace_wire_routes(prj:&mut Project,a:&Args)->Result<Value,String> {
+fn trace_wire_routes(prj:&Project,a:&Args)->Result<Value,String> {
     let invalid=||openecraft_i18n::tr("Invalid local wire route query");
     let pairs=a.value("routes").and_then(|v|v.get("pairs")).and_then(Value::as_array).ok_or_else(invalid)?;
-    let prj=&*prj;
     let open=Netlist::build(prj,false);
     let routes=openecraft_core::netlist::LocalRoutes::new(prj,&open);
+    let numbers=openecraft_core::wirenum::wire_numbers(prj,&open,None);
     pairs.iter().map(|pair| {
         let endpoint=|side:&str|->Result<(u64,usize),String> {
             let symbol=pair.get(side).and_then(|v|v.get("symbol")).and_then(Value::as_u64).ok_or_else(invalid)?;
@@ -121,13 +118,13 @@ fn trace_wire_routes(prj:&mut Project,a:&Args)->Result<Value,String> {
         let route=routes.route(endpoint("from")?,endpoint("to")?);
         let wires=route.iter().flatten().filter_map(|(page,id)| {
             let p=&prj.pages[*page];let w=p.wires.iter().find(|w|w.id==*id)?;
-            Some(json!({"page":p.id,"id":id,"wire_type":w.wire_type,"color":w.color,"cross_section":w.cross_section,"number":w.number}))
+            Some(json!({"page":p.id,"id":id,"wire_type":w.wire_type,"color":w.color,"cross_section":w.cross_section,"number":numbers.get(id).cloned().unwrap_or_default()}))
         }).collect::<Vec<_>>();
         Ok(json!({"from":pair["from"],"to":pair["to"],"route_traced":route.is_some(),"wires":wires}))
     }).collect::<Result<Vec<_>,_>>().map(Value::Array)
 }
 
-fn list_nets(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_nets(prj: &Project, a: &Args) -> Result<Value, String> {
     let netlist = Netlist::build(prj, a.value("bridge_terminals").and_then(Value::as_bool).unwrap_or(true));
     let mut pins: Vec<_> = netlist.pin_net.iter().map(|(&(symbol, pin), &net)| (symbol, pin, net)).collect();
     pins.sort_unstable();
@@ -140,11 +137,11 @@ fn list_nets(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 pub fn kind(a: &Args) -> Result<TableKind, String> {
-    TableKind::from_key(a.req("table")).ok_or_else(|| tr_fmt!("Unknown table: {}", a.req("table")))
+    TableKind::from_key(a.req("table")).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown table: {}", a.req("table"))))
 }
 
 fn column(prj: &Project, kind: TableKind, name: &str) -> Result<usize, String> {
-    tables::column_index(prj, kind, name).ok_or_else(|| tr_fmt!("Unknown column: {}", name))
+    tables::column_index(prj, kind, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown column: {}", name)))
 }
 
 fn table_set(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -176,7 +173,7 @@ fn table_replace(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn query(a: &Args) -> Result<Query, String> {
     let mut kinds = Vec::new();
     for code in crate::builtin::common::words(a.str("kinds").unwrap_or_default()) {
-        kinds.push(search::Kind::from_code(code).ok_or_else(|| tr_fmt!("Unknown kind: {}", code))?);
+        kinds.push(search::Kind::from_code(code).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown kind: {}", code)))?);
     }
     // `find` searches `text`, `replace_text` replaces `find`.
     let text = a.str("find").or(a.str("text")).unwrap_or_default();
@@ -190,7 +187,7 @@ fn query(a: &Args) -> Result<Query, String> {
     Ok(Query { text: text.to_string(), case_sensitive: a.flag("case_sensitive"), whole_word: a.flag("whole_word"), kinds, property, compare })
 }
 
-fn find(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn find(prj: &Project, a: &Args) -> Result<Value, String> {
     let q = query(a)?;
     search::check(prj, &q)?;
     let hits = search::find(prj, &q);

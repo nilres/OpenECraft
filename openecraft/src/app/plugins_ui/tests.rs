@@ -1,4 +1,9 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use openecraft_api::params::Kind;
+use openecraft_i18n::tr_fmt;
+use serde_json::Value;
 use openecraft_api::{optional, param};
 use serde_json::json;
 
@@ -43,13 +48,62 @@ fn form_texts_become_typed_arguments() {
 fn plugin_commands_wait_for_a_project() {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    let command = app.plugin_groups().into_iter().flat_map(|(_, c)| c).find(|c| c.params.is_empty()).expect("a built-in command without parameters");
+    let command = app.plugin_groups().into_iter().flat_map(|(_, c)| c).find(|c| c.params.is_empty() && c.needs_project).expect("a built-in command without parameters");
     app.closed = true;
-    assert!(!app.plugin_commands_enabled());
+    assert!(!app.plugin_command_enabled(&command));
     app.start_plugin_command(command.clone());
-    assert!(app.plugins_ui.command.is_none() && app.plugins_ui.result.is_none(), "nothing runs on the empty project behind File › Start");
+    assert!(app.plugins_ui.command.is_none() && app.plugins_ui.result.is_none(), "nothing runs on the empty project behind the welcome page");
+    // A command that needs no project runs behind the welcome page too.
+    let free = app.plugins.command("list_numbering_schemes").cloned().expect("a command without a project");
+    assert!(app.plugin_command_enabled(&free));
+    app.start_plugin_command(free);
+    assert!(app.plugins_ui.result.as_ref().is_some_and(|r| r.as_ref().is_ok_and(|t| t.contains("schemes"))), "{:?}", app.plugins_ui.result);
     app.closed = false;
-    assert!(app.plugin_commands_enabled());
+    assert!(app.plugin_command_enabled(&command));
     app.start_plugin_command(command);
     assert!(app.plugins_ui.command.is_some());
+}
+
+#[test]
+fn a_command_run_by_name_is_one_step_and_a_missing_one_says_so() {
+    let mut s = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    let mut plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_terminal", json!({ "strip": "-X1", "terminal": "3", "before": "1" })).unwrap();
+    assert!(s.history.rev > rev);
+    assert_eq!(openecraft_core::strips::terminals(&s.prj, "-X1")[0].label, "3");
+    plugins.set_enabled("terminals", false);
+    let err = run_named(&mut s, &plugins, "move_terminal", json!({ "strip": "-X1", "terminal": "1" })).unwrap_err();
+    assert_eq!(err, tr_fmt!("Unknown command: {}", "move_terminal"));
+    assert_eq!(openecraft_core::strips::terminals(&s.prj, "-X1")[0].label, "3");
+}
+
+#[test]
+fn layers_and_cable_cores_are_moved_by_name() {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.layers = ["A", "B"].map(openecraft_core::graphics::Layer::new).to_vec();
+    let mut s = crate::session::Session::new(prj, None);
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_layer", json!({ "layer": "B", "before": "A" })).unwrap();
+    let moved = s.history.rev;
+    assert!(moved > rev);
+    assert_eq!(s.prj.layers[0].name, "B");
+    run_named(&mut s, &plugins, "move_cable_core", json!({ "cable": "-W1", "core": "GNYE", "before": "BN" })).unwrap();
+    assert!(s.history.rev > moved);
+    assert_eq!(s.prj.cable("-W1").unwrap().cores, "GNYE BN BK GY");
+}
+
+#[test]
+fn move_marking_column_runs_as_a_step_in_the_session() {
+    use openecraft_core::marking::{Column, Scheme};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.marking.schemes.push(Scheme { name: "Mine".into(), columns: vec![Column::Material, Column::Text], ..Scheme::default() });
+    prj.marking.scheme = "Mine".into();
+    let mut s = crate::session::Session::new(prj, None);
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let rev = s.history.rev;
+    run_named(&mut s, &plugins, "move_marking_column", move_args(json!({ "name": "Mine", "column": "Text" }), Some("Material".into()))).unwrap();
+    assert!(s.history.rev > rev);
+    assert_eq!(s.prj.marking.schemes[0].columns, vec![Column::Text, Column::Material]);
 }

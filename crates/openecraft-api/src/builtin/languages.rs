@@ -3,7 +3,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::translation::{self, normalize_code};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -17,31 +17,45 @@ impl Plugin for Languages {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_project_languages",
         help: tr_const!("Lists the source and target languages of the project texts with the number of untranslated lines"),
         params: &[],
-        run: list_languages,
+        run: |c, a| list_languages(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_dictionary",
         help: tr_const!("Lists the translation dictionary of the project texts (source line and translations)"),
         params: &[
             optional("missing", Kind::Str, tr_const!("Only lines without a translation into this language")),
             optional("query", Kind::Str, tr_const!("Text in the line or a translation")),
         ],
-        run: list_dictionary,
+        run: |c, a| list_dictionary(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "missing_words",
+        help: tr_const!("Lists the lines of the project texts without a translation, for each target language, with the places they are used"),
+        params: &[optional("language", Kind::Str, tr_const!("Target language code"))],
+        run: |c, a| missing_words(c.project(), a),
+    },
+    CtxSpec {
+        name: "take_system_translations",
+        help: tr_const!("Copies the translations of the system dictionary into the project dictionary for the lines missing in a target language"),
+        params: &[],
+        run: |c, _| c.edit(|prj| {
+            let taken = translation::take_system(prj);
+            let mut v = list(prj)?;
+            v["taken"] = taken.into();
+            Ok(v)
+        }),
+    },
     CtxSpec {
         name: "set_project_languages",
         help: tr_const!("Sets the source language of the project texts and the target languages (ISO 639-1 codes)"),
@@ -83,7 +97,7 @@ pub fn list(prj: &Project) -> Result<Value, String> {
     Ok(json!({ "source": prj.languages.source, "targets": targets, "dictionary_entries": prj.languages.dictionary.len() }))
 }
 
-fn list_languages(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_languages(prj: &Project, _: &Args) -> Result<Value, String> {
     list(prj)
 }
 
@@ -104,7 +118,7 @@ fn set_languages(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_dictionary(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_dictionary(prj: &Project, a: &Args) -> Result<Value, String> {
     let missing = a.str("missing").map(code).transpose()?;
     let query = a.str("query").unwrap_or_default().to_lowercase();
     let entries: Vec<Value> = prj
@@ -119,6 +133,23 @@ fn list_dictionary(prj: &mut Project, a: &Args) -> Result<Value, String> {
         })
         .collect();
     Ok(Value::Array(entries))
+}
+
+/// The missing-word query of each target language (or of `language`).
+fn missing_words(prj: &Project, a: &Args) -> Result<Value, String> {
+    let only = a.str("language").map(code).transpose()?;
+    let langs = prj.languages.targets.iter().filter(|l| only.as_ref().is_none_or(|o| o == *l));
+    Ok(Value::Array(
+        langs
+            .map(|l| {
+                let words: Vec<Value> = translation::missing_words(prj, l)
+                    .into_iter()
+                    .map(|m| json!({ "text": m.text, "system": m.system, "places": m.places.iter().map(|p| json!({ "kind": p.kind, "page": p.page, "object": p.object, "field": p.field })).collect::<Vec<_>>() }))
+                    .collect();
+                json!({ "language": l, "words": words })
+            })
+            .collect(),
+    ))
 }
 
 fn set_translation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

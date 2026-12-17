@@ -4,7 +4,7 @@
 use crate::builtin::common::{int_in, NO_LIMIT};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::plc_hw::{self, BusKind, BusSystem, DeviceDescription, PortRef, Scheme, Station, StationKind};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,33 +18,30 @@ impl Plugin for Plc {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name:"get_plc_points",
         help:tr_const!("Lists every PLC channel with its module, address, symbol name and physical pins"),
-        params:&[optional("representations",Kind::Bool,tr_const!("Include every graphical representation of each logical PLC channel"))],run:get_plc_points,
+        params:&[optional("representations",Kind::Bool,tr_const!("Include every graphical representation of each logical PLC channel"))],run: |c, a| get_plc_points(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_plc_hardware",
         help: tr_const!("Shows the PLC hardware configuration: stations with racks, slots, modules and address ranges, bus systems, port connections and the problems found"),
         params: &[],
-        run: get_plc_hardware,
+        run: |c, a| get_plc_hardware(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_device_descriptions",
         help: tr_const!("Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones"),
         params: &[optional("filter", Kind::Str, tr_const!("Text in id, name or order number"))],
-        run: list_device_descriptions,
+        run: |c, a| list_device_descriptions(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name:"set_plc_channel",
         help:tr_const!("Changes one channel of a complete PLC module symbol"),
@@ -131,6 +128,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: create_bus_cables,
     },
     CtxSpec {
+        name: "import_automationml",
+        help: tr_const!("Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments"),
+        params: &[param("text", Kind::Str, tr_const!("AutomationML content")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
+        run: import_automationml,
+    },
+    CtxSpec {
         name: "disconnect_port",
         help: tr_const!("Removes the bus connection of a port"),
         params: &[param("port", Kind::Str, tr_const!("Port as station:port"))],
@@ -212,11 +215,11 @@ pub fn hardware_json(prj: &Project) -> Value {
     })
 }
 
-fn get_plc_hardware(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn get_plc_hardware(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(hardware_json(prj))
 }
 
-fn get_plc_points(prj:&mut Project,a:&Args)->Result<Value,String> {
+fn get_plc_points(prj:&Project,a:&Args)->Result<Value,String> {
     let nl=openecraft_core::netlist::Netlist::build(prj,true);
     let points=if a.flag("representations") {openecraft_core::plc::representations(prj,&nl)} else {openecraft_core::plc::points(prj,&nl)};
     Ok(json!(points.iter().map(|p| {
@@ -234,7 +237,7 @@ fn set_plc_channel(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let id=int_in(a,"symbol",1,NO_LIMIT)?.unwrap_or(0) as u64;
         let index=int_in(a,"channel",0,NO_LIMIT)?.unwrap_or(0) as usize;
-        if index>=openecraft_core::plc::channels::definitions(prj,id).len() {return Err(tr_fmt!("No connection point {}",format!("{id}:{index}")));}
+        if index>=openecraft_core::plc::channels::definitions(prj,id).len() {return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection point {}",format!("{id}:{index}"))));}
         let mut changed=false;
         for (param,field) in [("address","address"),("symbolic","symbol"),("comment","comment"),("data_type","data_type")] {
             if let Some(value)=a.str(param) {changed|=openecraft_core::plc::channels::set(prj,id,index,field,value)?;}
@@ -254,20 +257,22 @@ fn configure_plc_hardware(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let name = a.req("name").trim().to_string();
-        if name.is_empty() {
+        // A station's own name as stored (an import keeps spaces) before the trimmed one of a new station.
+        let raw = a.req("name");
+        let name = if prj.plc.station(raw).is_some() { raw.to_string() } else { raw.trim().to_string() };
+        if name.is_empty() && prj.plc.station(&name).is_none() {
             return Err(tr_fmt!("Missing parameter: {}", "name"));
         }
-        let kind = a.str("kind").map(|k| StationKind::parse(k).ok_or_else(|| tr_fmt!("Unknown station kind: {}", k))).transpose()?;
-        let scheme = a.str("scheme").map(|k| Scheme::parse(k).ok_or_else(|| tr_fmt!("Unknown address scheme: {}", k))).transpose()?;
+        let kind = a.str("kind").map(|k| StationKind::parse(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown station kind: {}", k)))).transpose()?;
+        let scheme = a.str("scheme").map(|k| Scheme::parse(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown address scheme: {}", k)))).transpose()?;
         if let Some(d) = a.str("device").filter(|d| !d.is_empty()) {
             if plc_hw::find_description(prj, d).is_none() {
-                return Err(tr_fmt!("No device description {}", d));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device description {}", d)));
             }
         }
         let new_name = a.str("new_name").map(str::trim).filter(|n| !n.is_empty() && *n != name);
         if let Some(new) = new_name.filter(|n| prj.plc.station(n).is_some()) {
-            return Err(tr_fmt!("Station {} exists already", new));
+            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Station {} exists already", new)));
         }
         if prj.plc.station(&name).is_none() {
             prj.plc.stations.push(Station { name: name.clone(), ..Default::default() });
@@ -308,7 +313,7 @@ fn remove_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
         if prj.plc.station(name).is_none() {
-            return Err(tr_fmt!("No station {}", name));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No station {}", name)));
         }
         plc_hw::remove_station(prj, name);
         Ok(hardware_json(prj))
@@ -320,12 +325,12 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let card = a.req("card").to_string();
         if let Some(st) = a.str("station").filter(|st| !st.is_empty()) {
             if prj.plc.station(st).is_none() {
-                return Err(tr_fmt!("No station {}", st));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No station {}", st)));
             }
         }
         if let Some(d) = a.str("device").filter(|d| !d.is_empty()) {
             if plc_hw::find_description(prj, d).is_none() {
-                return Err(tr_fmt!("No device description {}", d));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device description {}", d)));
             }
         }
         let c = prj.plc_cards.entry(card.clone()).or_default();
@@ -358,15 +363,19 @@ fn set_plc_card(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
-        let name = a.req("name").trim().to_string();
+        let raw = a.req("name");
+        let name = if prj.plc.network(raw).is_some() { raw.to_string() } else { raw.trim().to_string() };
+        if name.is_empty() && prj.plc.network(&name).is_none() {
+            return Err(tr_fmt!("Missing parameter: {}", "name"));
+        }
         if a.flag("remove") {
             if prj.plc.network(&name).is_none() {
-                return Err(tr_fmt!("No bus system {}", name));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No bus system {}", name)));
             }
             plc_hw::remove_network(prj, &name);
             return Ok(hardware_json(prj));
         }
-        let kind = a.str("kind").map(|k| BusKind::parse(k).ok_or_else(|| tr_fmt!("Unknown bus system: {}", k))).transpose()?;
+        let kind = a.str("kind").map(|k| BusKind::parse(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown bus system: {}", k)))).transpose()?;
         if prj.plc.network(&name).is_none() {
             let kind = kind.unwrap_or_default();
             let subnet = if kind.ethernet() { "192.168.0.0".to_string() } else { String::new() };
@@ -421,7 +430,22 @@ fn disconnect_port(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_device_descriptions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+/// With `dry_run` the rows of what the import would change (`interchange::Proposal`,
+/// applied as a whole), otherwise the import with the hardware after it.
+fn import_automationml(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    if a.flag("dry_run") {
+        let p = openecraft_aml::aml::propose(ctx.project(), a.req("text"))?;
+        return serde_json::to_value(p).map_err(|e| e.to_string());
+    }
+    ctx.edit(|prj| {
+        let r = openecraft_aml::aml::import(prj, a.req("text"))?;
+        let mut v = hardware_json(prj);
+        v["imported"] = json!({ "stations": r.stations, "modules": r.modules, "bus_systems": r.networks, "connections": r.connections, "addresses_changed": r.addresses, "texts_changed": r.texts, "recognized_by_id": r.recognized });
+        Ok(v)
+    })
+}
+
+fn list_device_descriptions(prj: &Project, a: &Args) -> Result<Value, String> {
     let f = a.str("filter").unwrap_or("").to_lowercase();
     Ok(plc_hw::descriptions(prj)
         .iter()

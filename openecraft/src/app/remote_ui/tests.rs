@@ -1,7 +1,18 @@
 use super::*;
+// uses of the module
+use super::super::App;
+use crate::server_save::State;
+use crate::remote::{Link, Remote};
+use openecraft_core::collab::{CopySource, ProjectMeta, ProjectRight, Shared, Snapshot, Target};
+use openecraft_i18n::{tr, tr_fmt};
+use crate::startup::ReconnectState;
 use openecraft_core::model::{Page, PageKind, Project};
-use openecraft_core::collab::{Opened, ProjectAccess, ProjectRole, ProjectSummary, Shared};
-use crate::startup::{Reconnect, ReconnectState, ServerProject};
+use openecraft_core::collab::Opened;
+use openecraft_core::collab::ProjectAccess;
+use openecraft_core::collab::ProjectRole;
+use openecraft_core::collab::ProjectSummary;
+use crate::startup::Reconnect;
+use crate::startup::ServerProject;
 use std::collections::HashMap;
 
 fn frame(app: &mut App, ctx: &egui::Context) {
@@ -25,7 +36,7 @@ fn idle(app: &mut App, ctx: &egui::Context) {
 }
 
 fn edit(app: &mut App, text: &str) {
-    app.session.prj.legacy_mut().pages[0].description = text.into();
+    app.session.prj.test_edit().pages[0].description = text.into();
     assert!(app.session.commit(true));
 }
 
@@ -221,7 +232,7 @@ fn shared_app() -> (App, Project, ServerProject) {
     app.remote.shared = Some(Shared::open("synthetic-project", opened).0);
     let project = app.remote.project().unwrap();
     app.reconnect = Some(Reconnect { project: project.clone(), state: ReconnectState::Failed("synthetic disconnect".into()), ask_name: false });
-    app.session.prj.legacy_mut().info.name = "Synthetic local work".into();
+    app.session.prj.test_edit().info.name = "Synthetic local work".into();
     assert!(app.session.commit(true));
     assert!(app.session.dirty());
     (app, baseline, project)
@@ -371,7 +382,7 @@ fn changes_a_save_left_out_are_not_saved_again_by_themselves() {
     assert!(!app.remote.saving());
     assert!(app.session.dirty(), "not shown as saved either");
     // A further edit is a change to save.
-    app.session.prj.legacy_mut().info.name = "Synthetic later work".into();
+    app.session.prj.test_edit().info.name = "Synthetic later work".into();
     assert!(app.session.commit(true));
     tick(&mut app, 501.0, true);
     tick(&mut app, 531.0, true);
@@ -563,4 +574,192 @@ fn the_reconnect_dialog_waits_for_a_user_name() {
     app.reconnect_answer(0);
     assert_eq!(app.reconnect, Some(Reconnect { project, state: ReconnectState::Connecting, ask_name: true }));
     assert!(app.remote.busy());
+}
+
+#[test]
+fn a_project_of_a_newer_format_from_the_server_is_not_opened() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(project(), None);
+    let before = app.session.prj.clone();
+    let mut newer = project();
+    newer.format = openecraft_core::model::NEWEST_FORMAT + 1;
+    let opened = Opened { snapshot: Snapshot { project: newer, ..Default::default() }, ..Default::default() };
+    app.remote.deliver_for_test(Reply::Opened("Plant".into(), Ok(Box::new(opened.clone()))));
+    app.poll_remote(&ctx);
+    assert!(app.session.prj == before && app.remote.shared.is_none());
+    let message = app.messages.last().unwrap();
+    assert!(message.level == crate::style::Level::Error && message.text.contains("newer version"), "{}", message.text);
+    // The project of the start: the reconnect dialog says why.
+    app.reconnect = Some(Reconnect { project: ServerProject { url: String::new(), name: "Plant".into() }, state: ReconnectState::Connecting, ask_name: false });
+    app.remote.deliver_for_test(Reply::Opened("Plant".into(), Ok(Box::new(opened))));
+    app.poll_remote(&ctx);
+    assert!(matches!(&app.reconnect.as_ref().unwrap().state, ReconnectState::Failed(e) if e.contains("newer version")));
+    assert!(app.session.prj == before && app.remote.shared.is_none());
+}
+
+/// A copy kept of `app`'s open shared project whose name of the project is `name`.
+fn kept_name(app: &App, name: &str) -> openecraft_core::collab::Kept {
+    let mut project = Project::clone(&app.session.prj);
+    project.info.name = name.into();
+    openecraft_core::collab::Kept { targets: vec![Target::Project], project, reason: KeptReason::Changed, ..Default::default() }
+}
+
+/// A lock of `target` held by `session` in `app`'s shared project.
+fn hold(app: &mut App, target: Target, user: &str, session: Option<&str>) {
+    let sh = app.remote.shared.as_mut().unwrap();
+    let session = session.map_or_else(|| sh.session.session.clone(), String::from);
+    sh.locks.push(openecraft_core::collab::Lock { target, user: user.into(), session });
+}
+
+/// Runs `f` and checks that it wrote one undo step named `command` that takes the project back exactly, and redoes it.
+fn one_step<R>(app: &mut App, command: &str, f: impl FnOnce(&mut App) -> R) -> R {
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    let r = f(app);
+    let after = Project::clone(&app.session.prj);
+    assert_ne!(after, before, "the step changed the project");
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(app.session.history.log().entries().last().unwrap().txn.command, command);
+    app.session.undo();
+    assert_eq!(*app.session.prj, before);
+    app.session.redo();
+    assert_eq!(*app.session.prj, after);
+    r
+}
+
+#[test]
+fn taking_a_kept_version_over_again_is_one_step() {
+    let (mut app, _, _) = shared_app();
+    let kept = kept_name(&app, "Kept version");
+    app.remote.kept.push(kept);
+    let what = one_step(&mut app, "restore_kept_edits", |app| app.remote_step(RemoteStep::RestoreKept(0)).unwrap());
+    assert_eq!(what.len(), 1);
+    assert_eq!(app.session.prj.info.name, "Kept version");
+    // The copy stays until it is discarded.
+    assert_eq!(app.remote.kept.len(), 1);
+}
+
+#[test]
+fn a_kept_version_that_cannot_be_taken_over_changes_nothing_and_stays() {
+    let (mut app, _, _) = shared_app();
+    let kept = kept_name(&app, "Kept version");
+    app.remote.kept.push(kept);
+    hold(&mut app, Target::Project, "synthetic-Bob", Some("synthetic-other-session"));
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    let e = app.remote_step(RemoteStep::RestoreKept(0)).unwrap_err();
+    assert_eq!(e, tr_fmt!("Locked by {}", "synthetic-Bob"));
+    assert_eq!(*app.session.prj, before);
+    assert_eq!(app.session.history.rev, rev);
+    assert_eq!(app.remote.kept.len(), 1, "kept for another try");
+    // Taken over already: nothing to do, said so.
+    app.remote.shared.as_mut().unwrap().locks.clear();
+    let same = kept_name(&app, &app.session.prj.info.name.clone());
+    app.remote.kept = vec![same];
+    assert_eq!(app.remote_step(RemoteStep::RestoreKept(0)).unwrap_err(), tr("The open project already has your version"));
+    assert_eq!(app.session.history.rev, rev);
+    assert_eq!(app.remote.kept.len(), 1);
+}
+
+#[test]
+fn releasing_without_saving_takes_the_changes_back_in_one_step() {
+    let (mut app, baseline, _) = shared_app();
+    hold(&mut app, Target::Project, "synthetic-Alice", None);
+    let pending = app.remote.busy();
+    one_step(&mut app, "revert_shared_edit", |app| app.remote_step(RemoteStep::RevertShared(Target::Project)).unwrap());
+    assert_eq!(app.session.prj.info.name, baseline.info.name);
+    assert!(!pending && app.remote.busy(), "the lock is released after the revert");
+}
+
+#[test]
+fn an_edit_of_what_another_user_locked_is_taken_out_of_the_undo_steps() {
+    let (mut app, baseline, _) = shared_app();
+    hold(&mut app, Target::Project, "synthetic-Bob", Some("synthetic-other-session"));
+    let writes = app.session.prj.writes();
+    let ctx = egui::Context::default();
+    frame(&mut app, &ctx);
+    // The server's version, as the server's changes are taken: no step of the user, no write.
+    assert_eq!(app.session.prj.info.name, baseline.info.name);
+    assert_eq!(app.session.prj.writes(), writes);
+    assert_eq!(app.session.history.log().entries().last().unwrap().txn.command, "rebase");
+    assert_eq!(app.remote.kept.len(), 1);
+    assert_eq!(app.remote.kept[0].reason, KeptReason::Refused);
+    assert_eq!(app.remote.kept[0].project.info.name, "Synthetic local work");
+    // Undo does not make the refused edit again (it would only be refused once more).
+    assert!(!app.session.can_undo(), "the refused step is gone, not left empty");
+    app.session.undo();
+    assert_eq!(app.session.prj.info.name, baseline.info.name);
+    let rev = app.session.history.rev;
+    frame(&mut app, &ctx);
+    assert_eq!(app.remote.kept.len(), 1);
+    assert_eq!(app.session.history.rev, rev);
+}
+
+#[test]
+fn opening_a_shared_project_takes_the_servers_id_counter_as_no_step() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.remote = Remote::default();
+    // Below the ids in use, so that opening moves the counter on: the server's counter is kept as given.
+    let opened = Opened { first_id: 1, snapshot: Snapshot { project: project(), ..Default::default() }, ..Default::default() };
+    let writes = app.session.prj.writes();
+    app.take_opened(&ctx, "synthetic-project", opened);
+    assert_eq!(app.session.prj.next_id, 1);
+    assert!(!app.session.can_undo());
+    assert!(!app.session.dirty());
+    // Opening itself writes (`replace_project`); the counter adds no write of its own.
+    let opening = {
+        let mut other = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+        let before = other.session.prj.writes();
+        other.replace_project(Shared::open("x", Opened { first_id: 1, snapshot: Snapshot { project: project(), ..Default::default() }, ..Default::default() }).1, None);
+        other.session.prj.writes() - before
+    };
+    assert_eq!(app.session.prj.writes() - writes, opening);
+}
+
+#[test]
+fn drawing_the_pane_writes_nothing() {
+    let (mut app, _, _) = shared_app();
+    hold(&mut app, Target::Project, "synthetic-Alice", None);
+    hold(&mut app, Target::Page(7), "synthetic-Bob", Some("synthetic-other-session"));
+    let kept = kept_name(&app, "Kept version");
+    app.remote.kept.push(kept);
+    let (before, rev, writes) = (Project::clone(&app.session.prj), app.session.history.rev, app.session.prj.writes());
+    let ctx = egui::Context::default();
+    for n in 0..3 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1280.0, 900.0))), time: Some(f64::from(n) * 0.1), ..Default::default() };
+        ctx.run_ui(input, |ui| app.remote_pane(ui)).drop_without_applying_deltas();
+    }
+    assert_eq!(*app.session.prj, before);
+    assert_eq!(app.session.history.rev, rev);
+    assert_eq!(app.session.prj.writes(), writes);
+    assert!(!app.session.has_open_ops());
+}
+
+#[test]
+fn a_page_another_user_removed_is_taken_over_again_as_one_step() {
+    let (mut app, _, _) = shared_app();
+    let mut kept = Project::clone(&app.session.prj);
+    let id = kept.new_id();
+    kept.pages.push(Page::new(id, "7", "Mine", PageKind::Schematic));
+    app.remote.kept.push(openecraft_core::collab::Kept { targets: vec![Target::Page(id)], project: kept, reason: KeptReason::Changed, ..Default::default() });
+    // A new page in the page list: the commit's fixups compare the project (no `one_step`, which counts that as a
+    // write that names nothing).
+    let (before, rev) = (Project::clone(&app.session.prj), app.session.history.rev);
+    let what = app.remote_step(RemoteStep::RestoreKept(0)).unwrap();
+    assert_eq!(what.len(), 1);
+    assert!(app.session.prj.pages.iter().any(|p| p.id == id && p.description == "Mine"));
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(app.session.history.log().entries().last().unwrap().txn.command, "restore_kept_edits");
+    let after = Project::clone(&app.session.prj);
+    app.session.undo();
+    assert_eq!(*app.session.prj, before);
+    app.session.redo();
+    assert_eq!(*app.session.prj, after);
+    // The page list is project data: with its lock held by another user nothing changes.
+    app.session.undo();
+    hold(&mut app, Target::Project, "synthetic-Bob", Some("synthetic-other-session"));
+    let rev = app.session.history.rev;
+    assert_eq!(app.remote_step(RemoteStep::RestoreKept(0)).unwrap_err(), tr_fmt!("Locked by {}", "synthetic-Bob"));
+    assert_eq!(app.session.history.rev, rev);
+    assert!(app.session.prj.pages.iter().all(|p| p.id != id));
 }

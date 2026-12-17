@@ -3,13 +3,14 @@
 //! and files into the vault (new files or new versions) and taking the item numbers,
 //! revisions and lifecycle states of the vault's items over into the project parts.
 
-use super::{optional, param, Args, Kind, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use crate::vault::Origin;
 use openecraft_api::builtin::integration::connector;
 use openecraft_client::vault::{item_records, Entry, Target, Upload, ROOT};
 use openecraft_core::archive;
-use openecraft_core::integration;
+use openecraft_core::model::Project;
+use openecraft_integration::integration;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -59,6 +60,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("version", Kind::Str, tr_const!("Id of the file version (version_id of vault_browse)")),
             optional("path", Kind::Str, tr_const!("Also save the project in this local file")),
+            optional("upgrade", Kind::Bool, tr_const!("Agree to write over a project of an older file format at path; the original is kept beside it")),
         ],
         needs_project: false,
         run: open,
@@ -204,9 +206,20 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     let file = s.vault.file_version(id)?;
     let bytes = s.vault.download(id)?;
     let (prj, conv) = archive::read_project(&bytes)?;
+    // Saving over a local project of an older format (file, archive, project folder or split
+    // project) writes it over: only with consent, after a backup of it.
+    if let Some(path) = a.str("path").map(std::path::Path::new).filter(|p| p.exists()) {
+        if let Ok((_, local, _)) = crate::session::read_project_to_write(path) {
+            if local.converted() {
+                if !a.flag("upgrade") {
+                    return Err(tr_fmt!("{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)", path.display(), local.from, openecraft_core::model::FORMAT));
+                }
+                crate::session::backup_original(path, &local)?;
+            }
+        }
+    }
     let folder = if file.parent_folder_id.is_empty() { ROOT.to_string() } else { file.parent_folder_id.clone() };
     s.replace(prj, None);
-    s.mark_newer(&conv);
     s.vault.origin = Some(Origin { folder, name: file.name.clone() });
     if let Some(path) = a.str("path") {
         s.save(Some(path))?;
@@ -223,50 +236,49 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     }))
 }
 
-/// File name from the project name, e.g. `Plant_1`.
+/// File name from the project name, as every file named after a project
+/// ([`openecraft_core::projects::file_stem`]), e.g. `Plant 1`.
 fn project_stem(s: &Session) -> String {
-    let name = s.project().map(|p| p.info.name.clone()).unwrap_or_default();
-    let stem: String = name.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
-    if stem.is_empty() { "project".into() } else { stem }
+    openecraft_core::projects::file_stem(&s.project().map(|p| p.info.name.clone()).unwrap_or_default())
 }
 
 /// Content and default file name of what `vault_upload` puts into the vault.
-fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<u8>, String), String> {
+fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<u8>, String, Option<Project>), String> {
     if let Some(path) = a.str("path") {
         let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-        return Ok((bytes, path.rsplit(['/', '\\']).next().unwrap_or(path).to_string()));
+        return Ok((bytes, path.rsplit(['/', '\\']).next().unwrap_or(path).to_string(), None));
     }
     let stem = project_stem(s);
     if let Some(format) = a.str("format") {
         let ext = s.plugins.exporter(format).map(|e| e.extension.clone()).ok_or_else(|| tr_fmt!("Unknown format: {}", format))?;
         let default = format!("{stem}.{ext}");
         let out = super::output::export_content(s, a, Some(name.unwrap_or(&default)))?;
-        return Ok((out.into_bytes(), default));
+        return Ok((out.into_bytes(), default, None));
     }
     if a.str("connector").is_some() {
         let an = s.analysis()?;
-        let prj = s.legacy_mut()?;
         if a.req("connector") == "exchange" {
-            return Ok((integration::exchange(prj, &an).into_bytes(), format!("{stem}_exchange.json")));
+            return Ok((integration::exchange(s.project()?, &an).into_bytes(), format!("{stem}_exchange.json"), None));
         }
         let c = connector(a)?;
-        let text = integration::export(prj, &an, c, "");
-        return Ok((text.into_bytes(), format!("{stem}_{}.{}", c.id, c.extension)));
+        // The baseline the export notes is part of the project only once the file is in the vault.
+        let mut exported = s.project()?.clone();
+        let text = integration::export(&mut exported, &an, c, "");
+        return Ok((text.into_bytes(), c.file_name(&stem), Some(exported)));
     }
-    s.refuse_write()?;
     let prj = s.project()?;
     let default = match &s.vault.origin {
         Some(o) => o.name.clone(),
         None => format!("{stem}.oec"),
     };
-    Ok((prj.to_json().into_bytes(), default))
+    Ok((prj.checked_json()?.into_bytes(), default, None))
 }
 
 fn upload(s: &mut Session, a: &Args) -> Result<Value, String> {
     s.vault.connected()?;
     let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
     let project = a.str("path").is_none() && a.str("format").is_none() && a.str("connector").is_none();
-    let (data, default) = upload_content(s, a, name)?;
+    let (data, default, exported) = upload_content(s, a, name)?;
     let target = match (a.str("file"), a.str("folder")) {
         (Some(file), _) => Target::File(file.trim().to_string()),
         (None, Some(folder)) => Target::Folder(folder.trim().to_string()),
@@ -284,6 +296,12 @@ fn upload(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut job = Upload::new(s.vault.endpoint.clone(), target.clone(), &name, data, a.str("comment").unwrap_or_default());
     job.keep_checked_out = a.flag("keep_checked_out");
     let done = s.vault.upload(job)?;
+    if let Some(exported) = exported {
+        edit_copy(s, "vault_upload", |prj| {
+            *prj = exported;
+            Ok(())
+        })?;
+    }
     let v = &done.version;
     if project {
         let folder = match target {
@@ -308,9 +326,15 @@ fn sync_items(s: &mut Session, a: &Args) -> Result<Value, String> {
     let text = item_records(&found);
     let c = integration::connector("plm").ok_or_else(|| tr_fmt!("Unknown connector: {}", "plm"))?;
     let an = s.analysis()?;
-    let prj = s.legacy_mut()?;
-    let preview = integration::import(prj, &an, c, &text, &BTreeMap::new())?;
-    let applied = if a.flag("apply") { Some(integration::apply(prj, &an, c, &preview.changes, a.flag("overwrite"), a.str("date").unwrap_or_default())) } else { None };
+    let (preview, applied) = if a.flag("apply") {
+        edit_copy(s, "vault_sync_items", |prj| {
+            let preview = integration::import(prj, &an, c, &text, &BTreeMap::new())?;
+            let applied = integration::apply(prj, &an, c, &preview.changes, a.flag("overwrite"), a.str("date").unwrap_or_default());
+            Ok((preview, Some(applied)))
+        })?
+    } else {
+        (integration::import(s.project()?, &an, c, &text, &BTreeMap::new())?, None)
+    };
     Ok(json!({
         "items": found.len(),
         "changes": preview.changes.iter().map(super::integration::change_json).collect::<Vec<_>>(),

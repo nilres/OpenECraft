@@ -174,6 +174,21 @@ line-ups, rooms of the building with their floor-standing equipment and pipe run
   count the material once); enclosures per piece. The panel legend lists every rail,
   duct and busbar system after the devices with its part number, cross-section
   (width × height) and cut length.
+- A mounting layout page can show one face alone (`set_page --mounting_face door`,
+  `all` for every face again): only the part of the face its devices take, with 40 mm
+  around them, drawn dashed and at the larger scale that fits, and under each device
+  its legend plate with the text of the device property *Legend plate text*
+  (`device.legend`, lines separated by `|`), so a door with its lamps and switches can
+  be printed with readable labels.
+- Model view pages (*New model view page*): the enclosure, or with *Whole line-up* the
+  enclosures bayed with it, drawn in 3D as flat-shaded polygons, so the PDF, SVG and DXF
+  show the built panel. A page holds several views side by side at one scale (that of
+  the page or the largest that fits): front, rear, left or right side, top or
+  isometric, each with the doors closed or left out (*Doors closed*), the overall width
+  and height dimensioned (*Overall dimensions*) and, if wanted, placed at a point of the
+  page (*Placed*). The first view can be cut open, exploded and carry hand dimensions.
+  Commands: `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Jump between a device in the schematic and its place in the panel layout.
 
 ## Collision and boundary checks
@@ -318,12 +333,34 @@ covered), material (heat transfer coefficient), ambient and allowed inside tempe
 air/air heat exchanger (W/K, when the degree of protection must be kept) or cooling unit
 output, heater output that also keeps the inside above the dew point of the ambient air
 (relative humidity); report *Enclosure climate*, the check warns when cooling is needed.
+The panel *Cooling estimate (IEC 60890)* sizes fans and coolers with a linear heat
+balance; it is not the temperature-rise verification of IEC 61439-1, 10.10. That one
+is the panel *Temperature-rise verification (IEC 61439-1)* beside it, with the
+horizontal partitions and the air inlet and outlet openings of the enclosure (IEC/TR
+60890) and the result: the power loss at 80 % of the rated currents against the
+permissible power loss of the enclosure part, or the air temperature rise at mid-height
+and at the top with the devices too warm.
 
 The heat map of the mounting plate stratifies the mean temperature and adds a plume
 above every device with power loss data; horizontal ducts hold plumes back (warm air
 gathers below them), fans and cooling units weaken them.
 
 ![Heat map of a mounting plate beside the climate calculation of the enclosure](../images/heat-map.png)
+
+## Weight
+
+In the enclosure properties, *Total weight*: the weight of the enclosure's own parts
+(body, side panels, rear wall and plinth of its system; none for an open mounting
+assembly) and of what is mounted in it, in kg as the parts store their weight. A device
+counts once with the parts the bill of materials gives it, however many items show it:
+a terminal strip each of its terminals, end plates, end brackets and jumpers;
+accessories and mounting plates count their part; rails, ducts and busbars their cut
+length (by the metre for a part sold by the metre, otherwise in pieces of the part's
+length). Parts without a weight and items without a part count as 0 kg and are listed
+below the figure, as is an enclosure without a part. The weight is worked out again when a part of a device in the
+enclosure changes. The command `enclosure_weight` gives the same figure. Fastening
+hardware, rail standoffs, busbar holders and the wires and cables inside are not
+counted, and a device placed in several enclosures counts in full in each.
 
 ## Line-ups
 
@@ -332,6 +369,22 @@ side walls, or sides open to each other); the 3D view shows the whole line-up, w
 from one enclosure into the next. The *room* view shows all enclosures side by side at
 their places, each line-up at its position and turn set by hand or taken from the plant
 layout.
+
+## Assembly ratings
+
+The ratings of an assembly (IEC 61439) are properties of its enclosure, of the left
+enclosure of a line-up for the whole line-up (panel *Assembly ratings (IEC 61439)*):
+rated current InA, rated diversity factor, rated short-time withstand current Icw with
+its time, rated peak withstand current Ipk, rated conditional short-circuit current Icc
+with the largest protective device it holds for, degree of protection (IP code); the form of separation is that of its sections. The check *Assembly ratings (IEC 61439)* verifies them
+against the supply, the incoming and outgoing circuits and the short-circuit currents
+at the incoming terminals (*Electrical sizing, calculations and verification*); the
+report of the same name lists them for each assembly like a rating plate, with the
+rated voltage and frequency of the supply, the incoming devices, the outgoing circuits
+with the diversity factor and the short-circuit currents at the incoming terminals.
+The project template *Distribution board (IEC 61439)* starts with such an assembly:
+the enclosure +DB1 with its ratings, the supply, an incoming fuse and three outgoing
+circuits.
 
 ## Rooms
 
@@ -375,7 +428,8 @@ or Enter), walls are dragged to move them (a corner moves the two walls meeting 
   turn it), its size and mounting height (*Place on the wall* or a double-click places
   it). It lists
   the generic parts of the catalog (`GEN.SOCKET-F-UP`, `GEN.SW-2WAY-UP`, …, manifolds
-  `GEN.HCM-2` … `GEN.HCM-12`, the number of circuits chosen in the menu, `GEN.RTL-BOX`)
+  `GEN.HCM-2` … `GEN.HCM-12`, the number of circuits chosen in the menu, `GEN.RTL-BOX`,
+  the Swiss socket outlets of SN 441011 `GEN.SOCKET-T13-UP` … `GEN.SOCKET-T25-5P-UP`)
   and those of the parts database and of the shipped catalogs `gira` (System 55),
   `mdt` (KNX push buttons, glass push button, room temperature controller) and `cosmo`
   (manifolds Standard and Balance, control boxes); a part of a shipped catalog comes
@@ -1000,7 +1054,7 @@ high currents run over the bars and only what can be bent with its radius is a w
 
 ## Meter cabinets: the wizard and the rules of the grid operators
 
-*File › New › Meter cabinet wizard…* (also on the start page) plans a meter cabinet and
+*File › New › Meter cabinet wizard…* (also on the welcome page) plans a meter cabinet and
 its distribution from a few answers and creates the project. It asks, step by step:
 
 - **Location:** the country, the address of the site and the grid operator. The postcode
@@ -1025,8 +1079,11 @@ places and how the meters are mounted, a selective main circuit breaker before e
 meter, a main switch after it where the rules ask for one, transformer-rated metering
 above the limit of direct metering, the circuits behind residual current devices and the
 module spaces they take. Then it looks for the parts in the catalogs of the chosen
-manufacturers. The project gets a cover sheet, the single-line diagram, the main supply
-with the meters, a page per residual current device, the cabinets with their meter,
+manufacturers. The circuit breakers of the circuits (not yet the selective main circuit
+breaker) are chosen by the short-circuit current of the supply:
+one of the manufacturer that breaks it, else the manufacturer's best one, which the check
+reports. The project gets a cover sheet, the single-line diagram, the main supply with
+the meters, a page per residual current device, the cabinets with their meter,
 distribution and media panels (the selective main circuit breakers on the busbar of the
 connection room before the meter, the main switches on the rail of the connection room
 after it, the distribution devices on the rails), bill of materials and device list.
@@ -1069,12 +1126,15 @@ planes* in the properties of the enclosure, commands `add_mounting_plane`,
   M6 holes are in the drilling pattern of the face under them and in that of the plate.
 - A **partition** is fixed to the walls around it and divides the cabinet: a sheet
   parallel to a side between two compartments, or a shelf parallel to the bottom.
+- A **barrier** is a cover of insulating material that separates like a partition, a
+  shroud in front of busbars or a cover between terminals; the 3D view draws it in
+  amber.
 - A **swing frame** is parallel to the front and hinged at its left or its right edge.
   The check reports a frame that cannot swing out because its free edge, or a device on
   its back, would hit the side of the cabinet. *Layout space › Show › Swing frames out*
   swings the frames out of the open cabinet in the 3D view, with what is mounted on
   them and their wires up to the hinge.
-- The tools *Layout space › Draw › Plate on stand-offs*, *Partition* and *Swing frame*
+- The tools *Layout space › Draw › Plate on stand-offs*, *Partition*, *Barrier* and *Swing frame*
   place a plane with the mouse: in the 3D view a click on the mounting plate, a wall,
   the roof or the bottom of the cabinet puts the plane in front of that face (its
   outline follows the pointer), in a front view a click puts it parallel to the face
@@ -1112,6 +1172,44 @@ none. A project with mounting planes is written in the newest file format, which
 versions before them cannot read. The example
 *Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
 plate with the wires between the two levels.
+
+## Internal separation (IEC 61439-2)
+
+The partitions and barriers of a cabinet divide its inside into **compartments**: the
+spaces between their sheets and the walls. A sheet that does not reach a wall or another
+sheet, or a cutout in it, leaves a gap that joins the spaces on both sides. The front
+views draw the partitions and barriers seen edge on as solid strips. A busbar system, a
+device or a terminal is in the compartment of the middle of its box; a device on a
+busbar system may reach through a partition or a barrier, its own housing closes the
+opening.
+
+The section *Mounting planes* in the properties of a cabinet sets its **form of internal
+separation** (IEC 61439-2, 8.101) and shows the number of its compartments; on the
+command line `set_enclosure` takes it as `separation` (`1`, `2a`, `2b`, `3a`, `3b`, `4a`,
+`4b`, empty: not declared) and `list_compartments` lists the compartments with what is
+in each. Each cabinet of a line-up is a section with a form of its own.
+
+| Form | Separated |
+| --- | --- |
+| 1 | nothing |
+| 2a | busbars from the functional units |
+| 2b | busbars from the functional units and the terminals |
+| 3a | busbars from the functional units, the units from each other, the terminals from the units |
+| 3b | as 3a, and the terminals from the busbars |
+| 4a | as 3b, the terminals of each unit in its compartment and apart from those of the other units |
+| 4b | as 3b, the terminals of each unit in a compartment of their own |
+
+A **functional unit** is found in the schematic: the circuit breakers, fuses, switch
+disconnectors, residual current devices and main contacts joined by the conductors of
+their main circuit (not by the bars), as far as one of them sits on a busbar system or is
+connected to its conductors. A terminal belongs to the unit whose conductors it carries;
+terminals are the devices all of whose functions are terminals. The check *Internal
+separation* reports every busbar system, device or terminal in a compartment the form
+does not allow, at the item on the mounting layout page of the cabinet.
+
+The example `industrial_main_distribution` declares form 2b for its cabinet `+HV2`:
+barriers enclose the distribution busbar, the NH strips reach through the front one,
+the meters and terminals above and the residual current devices below are outside.
 
 ## 19-inch racks
 

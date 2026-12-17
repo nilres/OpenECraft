@@ -108,3 +108,12 @@ fn delete_completely_takes_the_device_out_of_the_pages_too() {
     // Nothing selected: nothing deleted.
     assert_eq!(ui.delete_selection_completely(&mut prj), Deleted::default());
 }
+
+#[test]
+fn the_delete_the_menu_asked_for_is_taken_once() {
+    let mut ui = PanelUi::default();
+    assert!(!ui.take_delete_request(), "nothing asked");
+    ui.request_delete();
+    assert!(ui.take_delete_request());
+    assert!(!ui.take_delete_request(), "a request is taken once");
+}

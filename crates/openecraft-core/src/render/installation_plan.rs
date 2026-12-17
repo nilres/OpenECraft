@@ -4,6 +4,7 @@
 //! at a drawing scale (that of the page or the largest that fits), centred on the rooms
 //! chosen and cut off at the edge of the drawing area.
 
+use crate::panel::EnclosureExt;
 use super::*;
 use crate::installation::{self, Placed};
 use crate::model::panel::Opening;
@@ -39,6 +40,11 @@ pub struct Map {
 }
 
 impl Map {
+    /// The plant with its point `lo` at `origin` of the page, 1 : `n`.
+    pub fn new(lo: [f32; 2], origin: P, n: f32) -> Map {
+        Map { lo, origin, n: n.max(1e-3) }
+    }
+
     /// Where a point of the plant lies on the page.
     pub fn at(&self, q: [f32; 2]) -> P {
         p(self.origin.x + (q[0] - self.lo[0]) / self.n, self.origin.y + (q[1] - self.lo[1]) / self.n)
@@ -78,21 +84,23 @@ pub fn page_map(prj: &Project, an: &Analysis, page_i: usize) -> Option<Map> {
     let page = prj.pages.get(page_i)?;
     let PageKind::InstallationPlan(level) = page.kind else { return None };
     let frame = crate::frame::of_page(prj, page_i);
-    draw(&mut Unseen, prj, an, page, level, &frame)
+    draw(&mut Unseen, prj, an, page, level, &frame, None)
 }
 
-pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame) {
-    draw(d, prj, an, page, level, frame);
+/// `refs`: the reference drawings of the level are drawn (only the printed layers with
+/// `Some(true)`).
+pub(super) fn draw_page(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame, refs: Option<bool>) {
+    draw(d, prj, an, page, level, frame, refs);
 }
 
 /// A point of a room (x, z of the room) in the plant.
-fn plant(pose: &panel::SitePose, q: [f32; 2]) -> [f32; 2] {
+pub(super) fn plant(pose: &panel::SitePose, q: [f32; 2]) -> [f32; 2] {
     let v = pose.apply([q[0], 0.0, q[1]]);
     [v[0], v[2]]
 }
 
 /// Draws the page and says how it laid the floor plan out.
-fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame) -> Option<Map> {
+fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64, frame: &crate::frame::PlotFrame, refs: Option<bool>) -> Option<Map> {
     let a = frame.area();
     let layout = &prj.layout;
     let Some((building, lv)) = layout.buildings.iter().find_map(|b| b.levels.iter().find(|l| l.id == level).map(|l| (b, l))) else {
@@ -166,6 +174,12 @@ fn draw(d: &mut dyn Draw, prj: &Project, an: &Analysis, page: &Page, level: u64,
     // What lies outside the drawing area (other rooms, a large scale) is cut off.
     let mut clip = Clip { d: &mut *d, lo: p(x0, y0), hi: p(x1, y1) };
     let d: &mut dyn Draw = &mut clip;
+    if let Some(print) = refs {
+        let to_page = super::ref_drawing::building_to_plant(prj, lv.id).then(&super::ref_drawing::Affine::scaled(1.0 / n, p(origin.x - lo[0] / n, origin.y - lo[1] / n)));
+        for r in &lv.ref_drawings {
+            super::ref_drawing::draw(d, r, &super::ref_drawing::Affine::of(r).then(&to_page), print);
+        }
+    }
     for &ri in &rooms {
         draw_room(d, prj, ri, &poses[ri], &map);
     }
@@ -345,7 +359,7 @@ fn draw_legend(d: &mut dyn Draw, view: &PlanView, circuits: &[installation::Circ
 
 /// The walls of a room with gaps for its doors and windows, the leaves of the doors
 /// and the panes of the windows, and its inner walls.
-fn draw_room(d: &mut dyn Draw, prj: &Project, ri: usize, pose: &panel::SitePose, map: &Map) {
+pub(super) fn draw_room(d: &mut dyn Draw, prj: &Project, ri: usize, pose: &panel::SitePose, map: &Map) {
     let e = &prj.layout.enclosures[ri];
     // Rooms carry thin walls of their own; on paper a wall is at least a line pair.
     let t = e.wall().max(WALL * map.n);
@@ -454,7 +468,7 @@ pub fn room_location(name: &str) -> String {
 }
 
 /// The largest usual drawing scale at which `real` (mm) fits into `space` (mm).
-fn fit_scale(real: (f32, f32), space: (f32, f32)) -> f32 {
+pub(super) fn fit_scale(real: (f32, f32), space: (f32, f32)) -> f32 {
     if !(space.0 > 0.0 && space.1 > 0.0) {
         return FIT_SCALES[FIT_SCALES.len() - 1];
     }
@@ -532,6 +546,10 @@ impl Clip<'_> {
 }
 
 impl Draw for Clip<'_> {
+    fn view(&self) -> Option<(R, f32)> {
+        self.d.view()
+    }
+
     fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
         if let Some((a, b)) = self.segment(a, b) {
             self.d.line(a, b, width, ink, dashed);
@@ -570,6 +588,15 @@ impl Draw for Clip<'_> {
         if a.x < b.x && a.y < b.y {
             self.d.link(a, b, page);
         }
+    }
+    fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
+        let (a, b) = (p(min.x.max(self.lo.x), min.y.max(self.lo.y)), p(max.x.min(self.hi.x), max.y.min(self.hi.y)));
+        if a.x < b.x && a.y < b.y {
+            self.d.link_at(a, b, page, at);
+        }
+    }
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        self.d.measure(part, text, size)
     }
     fn layer(&mut self, name: Option<&str>) {
         self.d.layer(name);

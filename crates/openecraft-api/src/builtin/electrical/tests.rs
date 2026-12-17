@@ -128,3 +128,30 @@ fn the_electrical_commands_make_typed_steps_that_undo() {
     let measured = step(&p, &prj, "inspection_report", json!({ "circuit": "-F1", "results": results }), true, &[]);
     step(&p, &measured, "inspection_report", json!({ "header": { "inspector": "Kim", "check.fire": "failed", "ze": 0.3 } }), true, &[]);
 }
+
+#[test]
+fn the_coordination_table_is_one_named_step_with_exact_undo_and_a_failure_changes_nothing() {
+    use crate::builtin::step_testing::{attempt, refused, setup, step};
+    let (p, prj) = setup();
+    assert!(p.command("coordination_table").unwrap().ctx.is_some());
+    let one = step(&p, &prj, "coordination_table", json!({ "upstream": "A.Q1", "downstream": "B.F1", "selectivity_ka": 4.5 }), true, &[]);
+    let two = step(&p, &one, "coordination_table", json!({ "upstream": "A.Q1", "downstream": "B.F1", "backup_ka": 25.0 }), true, &[]);
+    assert_eq!((two.electrical.coordination[0].selectivity, two.electrical.coordination[0].backup), (4.5, 25.0));
+    let none = step(&p, &two, "coordination_table", json!({ "upstream": "A.Q1", "downstream": "B.F1", "remove": true }), true, &[]);
+    assert!(none.electrical.coordination.is_empty());
+    // Without a pair the table is only shown: no step.
+    let (shown, work, steps) = attempt(&p, &two, "coordination_table", json!({}));
+    assert_eq!((steps, &work), (0, &two));
+    assert_eq!(shown.unwrap().as_array().unwrap().len(), 1);
+    // A refused value after the entry was added leaves no entry behind.
+    assert!(refused(&p, &prj, "coordination_table", json!({ "upstream": "A.Q1", "downstream": "B.F1", "selectivity_ka": -1.0 })).contains("selectivity_ka"));
+    refused(&p, &one, "coordination_table", json!({ "upstream": "A.Q1" }));
+    refused(&p, &prj, "coordination_table", json!({ "upstream": "A.Q1", "downstream": "B.F1", "remove": true }));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let name = "coordination_table";
+    assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+}

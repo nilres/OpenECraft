@@ -3,9 +3,15 @@
     "id": "mennekes",
     "name": "Mennekes",
     "manufacturer": "Mennekes",
-    "version": "2026.1",
+    "version": "2026.2",
     "description": "CEE wall sockets 16 A and 32 A, 5 poles, 400 V, 6 h, for three-phase circuits. From the product information sheets of Mennekes; check against the manufacturer data before ordering."
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://www.mennekes.org/industry/product-details/{order_number}/"
+    }
+  ],
   "parts": [
     {
       "number": "MEN.27005",

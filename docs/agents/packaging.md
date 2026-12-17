@@ -1,6 +1,6 @@
 # Building, running and packaging
 
-Commands beyond the three checks of `AGENTS.md`: the programs, the web pages, the speed budgets,
+Commands beyond the three checks of `AGENTS.md`: the programs, the web pages, the benchmarks,
 the installers, the Docker images, CI and releases.
 
 - Speed budgets: `cargo bench -p openecraft-analysis --bench speed` measures open, edit + analysis
@@ -8,6 +8,16 @@ the installers, the Docker images, CI and releases.
   with an error over a limit (`-- all` or `-- 5000` adds the 5,000-page one, minutes and several
   GB of memory); CI's job `bench` runs the 1,000-page one, `bench.yml` both nightly and on the
   label `bench-5000` (`docs/architecture.md`, "Benchmarks")
+- Frame budgets: `cargo bench -p openecraft-canvas --bench frame` measures a frame of the page editor
+  (`Editor::ui` and egui's tessellation; pan, zoom, drag and two scales) on a page of the 1,000-page
+  project and exits with an error over a limit (`-- 5000`, `-- big`: the page of 100,000 entities,
+  `-- all`); CI's job `bench` runs the 1,000-page one, `bench.yml` all three nightly
+- `cargo bench -p openecraft-analysis --bench reads` times every built-in check and report that still reads
+  everything on the 2,000-page project: the lines of `openecraft/src/conventions/reads_everything.txt`,
+  slowest first
+- `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` measures the project files on disk
+  (today's split format, the line format, kind blocks) saved, opened and committed to git; no limits,
+  not run by CI, over an hour at all three sizes (`docs/architecture/storage.md`)
 - Desktop: `cargo run --release -p openecraft`
 - Parts server: `cargo run -p openecraft-parts-server -- --token <secret>` (http://127.0.0.1:8090)
 - Project server: `cargo run -p openecraft-project-server -- --token <secret>` (http://127.0.0.1:8091;
@@ -54,7 +64,7 @@ the installers, the Docker images, CI and releases.
   pages once; the packages and the images take those builds (`OPENECRAFT_BIN_DIR` of
   the installer scripts) while the tests run beside them (`docs/releasing.md#jobs`)
 - Releases: a tag `v<version>` builds a draft GitHub release (`docs/releasing.md`);
-  `CHANGELOG.md` gets an entry for user-visible changes
+  user-visible changes reach `CHANGELOG.md` through `changelog.d` fragments (`AGENTS.md`, "Commits")
 - The web target needs `rustup target add wasm32-unknown-unknown` and `cargo install trunk --locked`.
 - **eframe features:** default features are disabled in both app manifests; when changing
   the feature list keep `clipboard` (desktop copy/paste), `persistence`,

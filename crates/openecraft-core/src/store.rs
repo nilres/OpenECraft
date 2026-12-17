@@ -7,14 +7,22 @@
 //! [`conformance`] suite.
 
 use crate::archive::Conversion;
+use crate::changes::{ChangeSet, Input};
+use crate::fsys::{self, Fs};
 use crate::model::{Page, Project};
 use crate::storage::{self, folder, Files};
 use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+pub mod cache;
 pub mod conformance;
+pub mod fold;
+pub mod history;
+pub mod integrity;
+pub mod journal;
 pub mod layout;
+pub mod parts_index;
 
 pub use crate::storage::folder::Saved;
 pub use layout::{ProjectFolder, ProjectFolderStore};
@@ -30,6 +38,52 @@ pub fn is_split_index(path: &Path) -> bool {
     folder::is_index(path)
 }
 
+/// The files of the split project of `index` as its reader lists them, read without finishing
+/// a save that was stopped: for tools that check the files themselves.
+pub fn split_files(index: &Path) -> Result<Files, String> {
+    folder::files_of(index)
+}
+
+/// The journal of a save of the split project of `index` that was stopped (its name in the
+/// folder), which the next open finishes; none when there is none.
+pub fn split_stopped_save(index: &Path) -> Option<&'static str> {
+    folder::stopped_save(index).then_some(folder::JOURNAL)
+}
+
+/// Keeps the original of a project of an older format before it is written over: a
+/// project folder or split project as a copy of its folder (`<folder>.format<N>.bak`), a
+/// project file or archive as `<file>.format<N>.bak` ([`backup_path`]). `read`: the bytes
+/// of the file as they were read and converted; without them the file is read now. Returns
+/// the copy, or none when nothing was converted or there is no file.
+pub fn backup_original(path: &Path, conv: &Conversion, read: Option<&[u8]>) -> Result<Option<PathBuf>, String> {
+    use fsys::FileSystem as _;
+    if !conv.converted() {
+        return Ok(None);
+    }
+    if is_folder(path) {
+        return layout::backup_original(path, conv);
+    }
+    if let Some(bytes) = read {
+        return crate::archive::keep_bytes(path, bytes, conv.from).map(Some);
+    }
+    match fsys::Native.read(path) {
+        Ok(bytes) => crate::archive::backup_original(path, &bytes, conv),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))),
+    }
+}
+
+/// Where [`backup_original`] keeps the original of `path` of the format `from` (`read`:
+/// the bytes of a file as they were read). Refused for a folder at the root of a drive.
+pub fn backup_path(path: &Path, from: u32, read: &[u8]) -> Result<PathBuf, String> {
+    if is_folder(path) { layout::backup_path(path, from) } else { Ok(crate::archive::backup_path(path, from, read)) }
+}
+
+/// A project folder or split project: kept as a copy of its folder.
+fn is_folder(path: &Path) -> bool {
+    layout::is_manifest(path) || is_split_index(path)
+}
+
 /// Counts the commits of a store; a store opened from storage starts at 0.
 pub type Revision = u64;
 
@@ -37,6 +91,10 @@ pub type Revision = u64;
 pub struct Loaded {
     pub project: Project,
     pub conversion: Conversion,
+    /// Files changed since this app last wrote the store (a git merge or pull, another
+    /// program), by path; empty when nothing is known (`integrity`). Run the project data
+    /// check (`check_project_data`) when there are any.
+    pub changed: Vec<String>,
 }
 
 /// What a store holds besides the project.
@@ -51,7 +109,7 @@ pub struct Meta {
 /// The rows to change in one commit. Paths are those of the split format.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Changeset {
-    /// `pages/<id>.json`.
+    /// `pages/<id>.json` and `pages/<id>.graphics.json` (`storage::graphics`).
     pub pages: Files,
     /// The index and the `data/` files.
     pub records: Files,
@@ -59,6 +117,9 @@ pub struct Changeset {
     pub removed: BTreeSet<String>,
     /// `files/<sha256>.<ext>`: embedded files.
     pub files: Files,
+    /// The files of the grouped kinds (`data/cables/…`) as the store held them before (the split
+    /// of `old`): a folder merges a copy another program changed with them record by record.
+    pub bases: Files,
 }
 
 impl Changeset {
@@ -69,20 +130,61 @@ impl Changeset {
         Changeset::between_as(old, new, false)
     }
 
-    /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older format and the
-    /// pages are written in the form of the new one too where they did not change.
+    /// [`Changeset::between`]; with `upgrade`, `old` was read from files of an older layout or
+    /// format, or with other rows (`storage::pages_stale`): every file is written. For a store
+    /// without files of its own yet; a store that has files commits [`ProjectStore::changes`].
     pub fn between_as(old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
-        let (changed, kept) = storage::split_since_as(new, old, upgrade)?;
-        // shortcut: removed found by splitting all of old, O(project); derive from the store's known paths before PR 5
-        let removed = match old {
-            Some(old) => storage::split(old)?.into_keys().filter(|name| !changed.contains_key(name) && !kept.covers(name)).collect(),
-            None => BTreeSet::new(),
-        };
-        let mut set = Changeset { removed, ..Default::default() };
+        Changeset::between_in(old, new, upgrade, &storage::nothing_present)
+    }
+
+    /// [`Changeset::between_as`] for a store whose files `present` names: a large record keeps
+    /// the file of its own it has there (`storage::split_in`). [`ProjectStore::changes`].
+    pub fn between_in(old: Option<&Project>, new: &Project, upgrade: bool, present: storage::Present) -> Result<Changeset, String> {
+        let (changed, kept) = storage::split_since_in(new, old, upgrade, present)?;
+        // shortcut: removed found by splitting all of old, O(project); `Changeset::touched_in` splits only what changed
+        let before = old.map(|old| storage::split_in(old, present)).transpose()?.unwrap_or_default();
+        Ok(Changeset::assemble(old, new, changed, &kept, before, present))
+    }
+
+    /// [`Changeset::between_in`] after operations that changed the inputs `set` since the store
+    /// held `old` (a fold of the operation journal, plan 3.26 PR 2): only the pages they touched
+    /// are compared and written, and only those pages and the fields that differ of `old` are
+    /// split to find the files that go, so the cost follows what changed, not the project. The
+    /// whole project is compared when `set` does not name the pages ([`touched_pages`]).
+    pub fn touched_in(old: &Project, new: &Project, set: &ChangeSet, present: storage::Present) -> Result<Changeset, String> {
+        let Some(pages) = touched_pages(old, new, set) else { return Changeset::between_in(Some(old), new, false, present) };
+        let (changed, kept) = storage::split_touched_in(new, old, &pages, present)?;
+        let fields = storage::other_fields(new, old);
+        let before = storage::split_scope(old, &pages, &fields, present)?;
+        Ok(Changeset::assemble(Some(old), new, changed, &kept, before, present))
+    }
+
+    /// The changeset of the files `changed` of `new` (the others `kept`) over those `before` of
+    /// `old` that the split of `old` gave for them.
+    fn assemble(old: Option<&Project>, new: &Project, mut changed: Files, kept: &storage::Kept, before: Files, present: storage::Present) -> Changeset {
+        let mut gone: BTreeSet<String> = before.keys().filter(|name| !changed.contains_key(*name) && !kept.covers(name)).cloned().collect();
+        // Files of the grouped kinds the store has that the split of `old` does not name: a copy of a
+        // record a merge left in another file, a record file of an older layout.
+        let projects: Vec<&Project> = old.into_iter().chain([new]).collect();
+        gone.extend(storage::grouped_leftovers(&projects, &changed, kept).into_iter().filter(|name| present(name)));
+        // A group file whose last record went stays, empty (`storage::emptied_groups`).
+        let emptied = storage::emptied_groups(gone.iter(), &changed);
+        gone.retain(|name| !emptied.contains_key(name));
+        changed.extend(emptied);
+        let bases: Files = before.into_iter().filter(|(name, _)| storage::group_kind(name).is_some() && changed.contains_key(name)).collect();
+        // A page removed takes its graphics file along, also an empty one the split of `old` does not name.
+        let ids: BTreeSet<u64> = new.pages.iter().map(|pg| pg.id).collect();
+        gone.extend(old.iter().flat_map(|old| &old.pages).filter(|pg| !ids.contains(&pg.id)).map(|pg| storage::graphics::path(pg.id)));
+        // The graphics file of a page that stays stays too (`storage::graphics::stay`).
+        let page_stays = |page: &String| changed.contains_key(page) || kept.covers(page);
+        let (stay, removed): (Vec<String>, Vec<String>) = gone.into_iter().partition(|name| storage::graphics::page_file(name).is_some_and(|page| page_stays(&page)));
+        changed.extend(stay.into_iter().map(|name| (name, storage::graphics::empty_file())));
+        let removed: BTreeSet<String> = removed.into_iter().collect();
+        let mut set = Changeset { removed, bases, ..Default::default() };
         for (path, content) in changed {
             set.file_set(&path).insert(path, content);
         }
-        Ok(set)
+        set
     }
 
     pub fn is_empty(&self) -> bool {
@@ -98,6 +200,24 @@ impl Changeset {
             &mut self.records
         }
     }
+}
+
+/// The pages operations that changed `set` may have changed between `old` and `new`: those
+/// `set` names, and those added or removed. None when the pages are to be compared whole:
+/// `set` does not know what changed, the rows of the structures changed (every page names its
+/// identifiers by them), or page ids repeat (the pages are kept in the index then).
+pub fn touched_pages(old: &Project, new: &Project, set: &ChangeSet) -> Option<BTreeSet<u64>> {
+    if set.contains(Input::All) || set.contains(Input::Area("structures")) || old.structures.segments != new.structures.segments {
+        return None;
+    }
+    let ids = |prj: &Project| -> Option<BTreeSet<u64>> {
+        let ids: BTreeSet<u64> = prj.pages.iter().map(|pg| pg.id).collect();
+        (ids.len() == prj.pages.len()).then_some(ids)
+    };
+    let (was, now) = (ids(old)?, ids(new)?);
+    let mut pages: BTreeSet<u64> = set.iter().filter_map(|input| if let Input::Page(id) = input { Some(id) } else { None }).collect();
+    pages.extend(was.symmetric_difference(&now));
+    Some(pages)
 }
 
 pub trait ProjectStore {
@@ -120,14 +240,27 @@ pub trait ProjectStore {
 
     /// Makes the store hold `prj`: one commit of what differs from the stored project.
     fn save(&mut self, prj: &Project) -> Result<Revision, String> {
-        let Loaded { project: old, conversion } = self.load()?;
+        let Loaded { project: old, conversion, .. } = self.load()?;
         let stale = conversion.converted() || self.pages_stale(&old)?;
-        self.commit(&Changeset::between_as(Some(&old), prj, stale)?)
+        let changes = self.changes(Some(&old), prj, stale)?;
+        self.commit(&changes)
     }
 
-    /// Whether the page files of the store may name other rows than `base` has (`storage::pages_stale`):
-    /// the base a commit compares with is not what the files hold. Ask once after the project was read
-    /// and pass the answer to [`Changeset::between_as`].
+    /// [`Changeset::between_as`] for this store: a large record keeps the file of its own it has
+    /// in the store (`storage::split_in`).
+    fn changes(&self, old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
+        Changeset::between_in(old, new, upgrade, &|path| self.read_file(path).is_ok_and(|file| file.is_some()))
+    }
+
+    /// [`Changeset::touched_in`] for this store: the changes of operations that changed the
+    /// inputs `set` since the store held `old`.
+    fn touched(&self, old: &Project, new: &Project, set: &ChangeSet) -> Result<Changeset, String> {
+        Changeset::touched_in(old, new, set, &|path| self.read_file(path).is_ok_and(|file| file.is_some()))
+    }
+
+    /// Whether the files of the store are of an older layout or format, or name other rows than `base`
+    /// has (`storage::pages_stale`): the next commit writes every file. Ask once after the project was
+    /// read and pass the answer to [`ProjectStore::changes`].
     fn pages_stale(&self, base: &Project) -> Result<bool, String> {
         let (index, structures) = (self.read_file(storage::INDEX)?, self.read_file("data/structures.json")?);
         Ok(storage::pages_stale(index.as_deref(), structures.as_deref(), base))
@@ -170,19 +303,21 @@ impl Core {
     }
 
     fn apply(&mut self, changes: &Changeset) -> Revision {
-        for name in &changes.removed {
+        // The empty group files of a kind that has no records left go with its order.
+        let emptied = storage::groups_of_emptied_kinds(self.files.keys(), &changes.removed, &changes.records);
+        for name in changes.removed.iter().chain(&emptied) {
             self.files.remove(name);
         }
         for set in [&changes.pages, &changes.records, &changes.files] {
             self.files.extend(set.iter().map(|(path, content)| (path.clone(), content.clone())));
         }
         self.revision += 1;
-        self.last = Saved { changed: changes.removed.len() + changes.pages.len() + changes.records.len() + changes.files.len(), foreign: 0 };
+        self.last = Saved { changed: changes.removed.len() + emptied.len() + changes.pages.len() + changes.records.len() + changes.files.len(), foreign: 0 };
         self.revision
     }
 
     fn load(&self) -> Result<Loaded, String> {
-        storage::join(&self.files).map(|(project, conversion)| Loaded { project, conversion })
+        storage::join(&self.files).map(|(project, conversion)| Loaded { project, conversion, changed: Vec::new() })
     }
 
     fn read_page(&self, id: u64) -> Result<Option<Page>, String> {
@@ -227,6 +362,7 @@ impl MemoryStore {
 /// A store backed by a split project folder: every commit makes the folder hold
 /// the files of the store (`storage::folder::write` writes only what differs).
 pub struct FolderStore {
+    fs: Fs,
     index: PathBuf,
     core: Core,
 }
@@ -234,14 +370,24 @@ pub struct FolderStore {
 impl FolderStore {
     /// Opens the project of an index file.
     pub fn open(index: &Path) -> Result<FolderStore, String> {
-        Ok(FolderStore { index: index.to_path_buf(), core: Core { files: folder::read(index)?, ..Default::default() } })
+        FolderStore::open_in(&fsys::native(), index)
+    }
+
+    /// [`FolderStore::open`] on the file system `fs`.
+    pub fn open_in(fs: &Fs, index: &Path) -> Result<FolderStore, String> {
+        Ok(FolderStore { fs: fs.clone(), index: index.to_path_buf(), core: Core { files: folder::read_in(&**fs, index)?, ..Default::default() } })
     }
 
     /// Writes the project into the folder of the index file and opens it.
     pub fn create(index: &Path, prj: &Project) -> Result<FolderStore, String> {
+        FolderStore::create_in(&fsys::native(), index, prj)
+    }
+
+    /// [`FolderStore::create`] on the file system `fs`.
+    pub fn create_in(fs: &Fs, index: &Path, prj: &Project) -> Result<FolderStore, String> {
         let core = Core::from_project(prj)?;
-        folder::write(index, &core.files)?;
-        Ok(FolderStore { index: index.to_path_buf(), core })
+        folder::write_in(&**fs, index, &core.files)?;
+        Ok(FolderStore { fs: fs.clone(), index: index.to_path_buf(), core })
     }
 }
 
@@ -285,7 +431,7 @@ impl ProjectStore for FolderStore {
         let mut next = Core { files: self.core.files.clone(), revision: self.core.revision, last: Saved::default() };
         let revision = next.apply(changes);
         self.core.last = Saved::default();
-        folder::write(&self.index, &next.files).map_err(|e| tr_fmt!("The commit failed: {}", e))?;
+        folder::write_in(&*self.fs, &self.index, &next.files).map_err(|e| tr_fmt!("The commit failed: {}", e))?;
         self.core = next;
         Ok(revision)
     }

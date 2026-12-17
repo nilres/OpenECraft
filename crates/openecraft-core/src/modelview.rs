@@ -74,11 +74,11 @@ pub fn explode_offsets(solids: &[Solid], v: &ModelView) -> Vec<[f32; 3]> {
 }
 
 /// The solids of the view: cut at the section plane, then moved apart. See-through
-/// solids (doors, walls of a room) are left out.
-pub fn shown(solids: &[Solid], v: &ModelView) -> Vec<Shown> {
+/// solids (doors, walls of a room) are left out unless `doors`.
+pub fn shown(solids: &[Solid], v: &ModelView, doors: bool) -> Vec<Shown> {
     let offsets = explode_offsets(solids, v);
     let mut out = Vec::new();
-    for (s, o) in solids.iter().zip(offsets).filter(|(s, _)| !s.transparent) {
+    for (s, o) in solids.iter().zip(offsets).filter(|(s, _)| doors || !s.transparent) {
         let (tris, cuts) = match &v.section {
             Some(p) => cut(&s.triangles, p),
             None => (s.triangles.clone(), Vec::new()),
@@ -94,6 +94,8 @@ pub fn project(dir: ViewDir, q: [f32; 3]) -> [f32; 3] {
     let [x, y, z] = q;
     match dir {
         ViewDir::Front => [x, y, z],
+        ViewDir::Back => [-x, y, -z],
+        ViewDir::Left => [z, y, -x],
         ViewDir::Right => [-z, y, x],
         ViewDir::Top => [x, -z, y],
         ViewDir::Iso => [(x - z) / 2f32.sqrt(), (2.0 * y - x - z) / 6f32.sqrt(), (x + y + z) / 3f32.sqrt()],

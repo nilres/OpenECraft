@@ -1,56 +1,11 @@
-//! Integration window: exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and
-//! wiring machines through the connectors of the integration layer. Imports are shown
-//! as a list of changes (conflicts unchecked) and the checked ones are taken over.
-
 use openecraft_ui::icons::{self, Icon};
 use super::App;
-use openecraft_core::integration::{self, Direction, Field, Preview, Profile, CONNECTORS};
+use openecraft_integration::integration::{self, Direction, Field, Preview, Profile, CONNECTORS};
 use crate::io::Purpose;
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeMap, BTreeSet};
-
-#[derive(Clone, Copy, Default, PartialEq, Eq)]
-enum Tab {
-    #[default]
-    Exchange,
-    Profiles,
-    Linked,
-    Log,
-}
-
-/// A file of another system that was read.
-struct Import {
-    connector: usize,
-    name: String,
-    text: String,
-    mapping: BTreeMap<String, String>,
-    preview: Result<Preview, String>,
-    /// History revision the preview was computed for.
-    rev: u64,
-    checked: BTreeSet<usize>,
-}
-
-#[derive(Default)]
-pub struct IntegrationUi {
-    pub open: bool,
-    tab: Tab,
-    connector: usize,
-    /// Profile whose column mapping imports use, empty for none.
-    profile: String,
-    import: Option<Import>,
-    new_profile: String,
-}
-
-enum Action {
-    Export,
-    ExportExchange,
-    Import,
-    Apply,
-    Discard,
-    AddProfile,
-    RemoveProfile(usize),
-}
+use std::collections::BTreeSet;
+pub(crate) use openecraft_panes::app::integration_ui::*;
 
 impl App {
     pub(super) fn integration_pane(&mut self, ui: &mut egui::Ui) {
@@ -59,47 +14,55 @@ impl App {
         let mut actions = Vec::new();
         ui.scope(|ui| {
             let ui_state = &mut self.integration_ui;
-            ui.horizontal_wrapped(|ui| {
-                ui.label(tr("Connector"));
+            openecraft_ui::ui_kit::toolbar(ui, |ui| {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(tr("Connector"));
+                    let c = &CONNECTORS[ui_state.connector.min(CONNECTORS.len() - 1)];
+                    let combo_w = (ui.available_width() - 90.0).clamp(160.0, 320.0);
+                    egui::ComboBox::from_id_salt("integration_connector").width(combo_w).selected_text(format!("{} – {}", c.system.title(), tr(c.title))).show_ui(ui, |ui| {
+                        for (i, c) in CONNECTORS.iter().enumerate() {
+                            ui.selectable_value(&mut ui_state.connector, i, format!("{} – {}", c.system.title(), tr(c.title)));
+                        }
+                    });
+                    ui.label(tr("Profile"));
+                    let profiles: Vec<String> = self.session.prj.integration.profiles.iter().filter(|p| p.connector == c.id).map(|p| p.name.clone()).collect();
+                    if !profiles.contains(&ui_state.profile) {
+                        ui_state.profile.clear();
+                    }
+                    egui::ComboBox::from_id_salt("integration_profile").width(140.0).selected_text(if ui_state.profile.is_empty() { tr("(standard columns)") } else { ui_state.profile.as_str() }).show_ui(ui, |ui| {
+                        ui.selectable_value(&mut ui_state.profile, String::new(), tr("(standard columns)"));
+                        for p in &profiles {
+                            ui.selectable_value(&mut ui_state.profile, p.clone(), p);
+                        }
+                    });
+                });
                 let c = &CONNECTORS[ui_state.connector.min(CONNECTORS.len() - 1)];
-                egui::ComboBox::from_id_salt("integration_connector").width(320.0).selected_text(format!("{} – {}", c.system.title(), tr(c.title))).show_ui(ui, |ui| {
-                    for (i, c) in CONNECTORS.iter().enumerate() {
-                        ui.selectable_value(&mut ui_state.connector, i, format!("{} – {}", c.system.title(), tr(c.title)));
+                ui.label(RichText::new(tr(c.help)).weak());
+                ui.horizontal_wrapped(|ui| {
+                    if icons::text_button(ui, Icon::Download, tr("Export…")).on_hover_text(tr("Write the file for the other system; later imports detect conflicts against this export")).clicked() {
+                        actions.push(Action::Export);
                     }
-                });
-                ui.label(tr("Profile"));
-                let profiles: Vec<String> = self.session.prj.integration.profiles.iter().filter(|p| p.connector == c.id).map(|p| p.name.clone()).collect();
-                if !profiles.contains(&ui_state.profile) {
-                    ui_state.profile.clear();
-                }
-                egui::ComboBox::from_id_salt("integration_profile").width(140.0).selected_text(if ui_state.profile.is_empty() { tr("(standard columns)") } else { ui_state.profile.as_str() }).show_ui(ui, |ui| {
-                    ui.selectable_value(&mut ui_state.profile, String::new(), tr("(standard columns)"));
-                    for p in &profiles {
-                        ui.selectable_value(&mut ui_state.profile, p.clone(), p);
+                    if icons::text_button(ui, Icon::Upload, tr("Import…")).on_hover_text(tr("Read a file of the other system (CSV or JSON) and review the changes")).clicked() {
+                        actions.push(Action::Import);
+                    }
+                    ui.separator();
+                    if icons::text_button(ui, Icon::Download, tr("Neutral exchange file…")).on_hover_text(tr("Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector")).clicked() {
+                        actions.push(Action::ExportExchange);
                     }
                 });
             });
-            let c = &CONNECTORS[ui_state.connector.min(CONNECTORS.len() - 1)];
-            ui.label(RichText::new(tr(c.help)).weak());
-            ui.horizontal_wrapped(|ui| {
-                if icons::text_button(ui, Icon::Download, tr("Export…")).on_hover_text(tr("Write the file for the other system; later imports detect conflicts against this export")).clicked() {
-                    actions.push(Action::Export);
-                }
-                if icons::text_button(ui, Icon::Upload, tr("Import…")).on_hover_text(tr("Read a file of the other system (CSV or JSON) and review the changes")).clicked() {
-                    actions.push(Action::Import);
-                }
-                ui.separator();
-                if icons::text_button(ui, Icon::Download, tr("Neutral exchange file…")).on_hover_text(tr("Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector")).clicked() {
-                    actions.push(Action::ExportExchange);
-                }
-            });
-            ui.horizontal(|ui| {
-                ui.selectable_value(&mut ui_state.tab, Tab::Exchange, tr("Import changes"));
-                ui.selectable_value(&mut ui_state.tab, Tab::Profiles, tr("Profiles"));
-                ui.selectable_value(&mut ui_state.tab, Tab::Linked, tr("Linked data"));
-                ui.selectable_value(&mut ui_state.tab, Tab::Log, tr("Exchange log"));
-            });
-            ui.separator();
+            openecraft_ui::ui_kit::segmented_tabs(
+                ui,
+                "integration_tabs",
+                &[
+                    (Tab::Exchange, tr("Import changes")),
+                    (Tab::Profiles, tr("Profiles")),
+                    (Tab::Linked, tr("Linked data")),
+                    (Tab::Log, tr("Exchange log")),
+                ],
+                &mut ui_state.tab,
+            );
+            ui.add_space(6.0);
             match self.integration_ui.tab {
                 Tab::Exchange => self.integration_changes(ui, &mut actions),
                 Tab::Profiles => self.integration_profiles(ui, &mut actions),
@@ -197,18 +160,26 @@ impl App {
     }
 
     fn integration_profiles(&mut self, ui: &mut egui::Ui, actions: &mut Vec<Action>) {
-        ui.label(RichText::new(tr("A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.")).weak());
-        ui.horizontal(|ui| {
-            ui.add(egui::TextEdit::singleline(&mut self.integration_ui.new_profile).hint_text(tr("Profile name")).desired_width(160.0));
-            let name = self.integration_ui.new_profile.trim();
-            let ok = !name.is_empty() && self.session.prj.integration.profile(name).is_none();
-            if ui.add_enabled(ok, egui::Button::new(tr("Add profile for this connector"))).clicked() {
-                actions.push(Action::AddProfile);
-            }
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            ui.label(RichText::new(tr("A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.")).weak());
+            ui.horizontal_wrapped(|ui| {
+                ui.add(egui::TextEdit::singleline(&mut self.integration_ui.new_profile).hint_text(tr("Profile name")).desired_width(160.0));
+                let name = self.integration_ui.new_profile.trim();
+                let can_add = self.plugins.command("set_integration_profile").is_some();
+                let ok = can_add && !name.is_empty() && self.session.prj.integration.profile(name).is_none();
+                let mut add = ui.add_enabled(ok, egui::Button::new(tr("Add profile for this connector")));
+                if !can_add {
+                    add = add.on_disabled_hover_text(tr("The plugin of integration is switched off"));
+                }
+                if add.clicked() {
+                    actions.push(Action::AddProfile);
+                }
+            });
         });
-        ui.separator();
+        ui.add_space(6.0);
+        // Typing a column name edits the copy `edited`, committed once when the typing ends (see `open_profile`).
+        let mut changed: Option<(usize, Profile)> = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            let mut changed: Option<(usize, Profile)> = None;
             for (pi, p) in self.session.prj.integration.profiles.iter().enumerate() {
                 let title = integration::connector(&p.connector).map(|c| tr(c.title)).unwrap_or_default();
                 egui::CollapsingHeader::new(RichText::new(format!("{} – {}", p.name, title)).strong()).id_salt(("integration_profile", pi)).show(ui, |ui| {
@@ -233,14 +204,16 @@ impl App {
                         changed = Some((pi, edited));
                     }
                     if ui.button(tr("Remove profile")).clicked() {
-                        actions.push(Action::RemoveProfile(pi));
+                        actions.push(Action::RemoveProfile(pi, p.name.clone()));
                     }
                 });
             }
-            if let Some((i, p)) = changed {
-                self.session.prj.legacy_mut().integration.profiles[i] = p;
-            }
         });
+        if let Some((i, p)) = changed {
+            if let Err(e) = open_profile(&mut self.session, i, p) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
     }
 
     fn integration_linked(&mut self, ui: &mut egui::Ui) {
@@ -344,8 +317,11 @@ impl App {
         match a {
             Action::Export => {
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                let text = integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today);
+                let text = match integration_step(&mut self.session, &self.plugins, Step::Export(c, today)) {
+                    Ok(Done::Text(text)) => text,
+                    Ok(_) => return,
+                    Err(e) => return self.notify_error(ctx, e),
+                };
                 let name = format!("{}_{}.{}", self.session.prj.info.name, c.id, c.extension);
                 let filter = match c.extension {
                     "csv" => "CSV",
@@ -361,25 +337,36 @@ impl App {
             }
             Action::Import => self.io.open(ctx, Purpose::Integration),
             Action::Apply => {
-                let Some(imp) = self.integration_ui.import.take() else { return };
+                let Some(imp) = &self.integration_ui.import else { return };
                 let Ok(p) = &imp.preview else { return };
                 let picked: Vec<_> = imp.checked.iter().filter_map(|&i| p.changes.get(i).cloned()).collect();
+                let connector = &CONNECTORS[imp.connector];
                 // Checked conflicts were chosen to overwrite the project's values.
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                let n = integration::apply(self.session.prj.legacy_mut(), &self.session.analysis, &CONNECTORS[imp.connector], &picked, true, &today);
-                self.notify(ctx, tr_fmt!("{} values taken over", n));
+                // The review stays when the step fails: the file, the mapping and the checked changes are not lost.
+                match integration_step(&mut self.session, &self.plugins, Step::Apply(connector, picked, today)) {
+                    Ok(Done::Count(n)) => {
+                        self.integration_ui.import = None;
+                        self.notify(ctx, tr_fmt!("{} values taken over", n));
+                    }
+                    Ok(_) => self.integration_ui.import = None,
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Action::Discard => self.integration_ui.import = None,
             Action::AddProfile => {
                 let name = self.integration_ui.new_profile.trim().to_string();
-                self.session.prj.legacy_mut().integration.profiles.push(Profile { name: name.clone(), connector: c.id.to_string(), mapping: BTreeMap::new() });
-                self.integration_ui.profile = name;
-                self.integration_ui.new_profile.clear();
+                match integration_step(&mut self.session, &self.plugins, Step::AddProfile(name.clone(), c.id)) {
+                    Ok(_) => {
+                        self.integration_ui.profile = name;
+                        self.integration_ui.new_profile.clear();
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
-            Action::RemoveProfile(i) => {
-                if i < self.session.prj.integration.profiles.len() {
-                    self.session.prj.legacy_mut().integration.profiles.remove(i);
+            Action::RemoveProfile(i, name) => {
+                if let Err(e) = integration_step(&mut self.session, &self.plugins, Step::RemoveProfile(i, name)) {
+                    self.notify_error(ctx, e);
                 }
             }
         }
@@ -416,3 +403,6 @@ impl App {
         ui_state.open = true;
     }
 }
+
+#[cfg(test)]
+mod tests;

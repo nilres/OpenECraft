@@ -117,6 +117,22 @@ laquelle de ses pages (`set_report_page per_group= follow=`). Un tel bloc est mi
 après chaque modification, les autres blocs de rapports avec *Suit le projet* aussi. Ses
 pages restent là où on les a déplacées (p. ex. la page d'un tableau dans la section de son étage) ; les nouvelles pages suivent la page qui les précède.
 
+**Blocs de rapports par niveau de structure** : la fonction (`=`) et l'emplacement (`+`)
+qu'un bloc de rapports donne à ses pages le placent dans la structure. `list_report_tree`
+liste les blocs en arbre par ces niveaux (d'abord les niveaux de fonction, `=A1` au-dessus
+de `=A1.P2`, puis les emplacements, dans l'ordre de la gestion de structure) avec leurs
+pages ; les pages fixes issues d'un autre projet sont marquées `frozen`, celles d'un bloc
+que ce projet n'a pas se placent au niveau de leur propre structure.
+`update_report_level` génère à nouveau les pages des blocs d'un niveau et des niveaux
+inférieurs (`--function A1` : `=A1` et `=A1.P2`, pas `=A10` ; `--location` le
+restreint, aucun des deux : tout le projet) ; les autres blocs gardent leurs pages et
+les pages fixes restent telles quelles. `delete_report_level` supprime les blocs d'un
+niveau avec les pages qu'ils ont générées (`remove_report_block` retire un bloc et garde
+ses pages) ; une page verrouillée ou protégée l'empêche. Chacune est une étape
+d'annulation. Le volet *Blocs de rapports* montre le même arbre, un bloc avec le nombre
+de ses pages et de ses pages figées, et chaque niveau a des boutons pour générer à
+nouveau ses blocs et pour les supprimer.
+
 ## Formulaires
 
 Les cartouches sont des listes de lignes, de rectangles, de textes avec des espaces
@@ -163,18 +179,32 @@ révisions et qui a approuvé la dernière révision.
 gauche et à droite, en haut et en bas séparément si besoin), les colonnes et les lignes
 des renvois et leurs bandes, aussi répétées à droite de la zone de dessin et en dessous
 (*Repères de lignes aussi à droite*, *Repères de colonnes aussi en bas* ; `set_frame` avec
-`margin_y`, `right_strip`, `bottom_strip`).
+`margin_y`, `right_strip`, `bottom_strip`). Un cadre pris dans une norme du projet
+(*Normes* ci-dessous) est listé avec sa norme et ne peut pas être modifié : copiez-le pour
+le modifier.
+*Numérotation des colonnes* (`set_frame` avec `column_numbering`) recommence les colonnes
+à chaque page (*Recommencer à chaque page*), les poursuit sur les pages du projet (*Sur tout le projet*) ou
+sur les pages de la même structure (p. ex. *Sur la structure : Fonction* : les pages de
+`=A1` se suivent, `=A2` recommence à 1). Les pages sans bandes, comme la page de garde,
+n'ajoutent pas de colonnes, et les renvois nomment les colonnes que montrent les bandes.
+Textes spéciaux du cadre : `{frame}`, `{frame.paper}`, `{frame.size}`, `{frame.columns}`,
+`{frame.rows}`, `{frame.column.first}` et `{frame.column.last}` dans les cartouches ; les
+textes d'un dessin de cadre remplissent tous les champs des cartouches et prennent aussi
+`{frame.column}` et `{frame.row}`, la colonne et la ligne au niveau du texte.
 **Tampon** : un grand texte en travers de chaque page qui suit le circuit d'approbation
 des révisions, par exemple BROUILLON pendant qu'une révision est préparée, POUR
 APPROBATION en relecture, rien (ou TEL QUE CONSTRUIT) une fois validée (*Formulaires ›
 Cartouches › Tampon*, `set_stamp`).
-**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport et cadres propres
+**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport, définitions de rapport et cadres propres
 au projet sont publiés sur le serveur d'articles et chargés dans d'autres projets
 (*Cartouches › Bibliothèque de l'entreprise*, `parts_company_forms` (`publish`) ; la
-publication demande le droit de modifier les catalogues). Les formulaires de rapport
-choisissent les colonnes, leur ordre, le titre et les lignes par page de rapport,
+publication demande le droit de modifier les catalogues) ; les cadres qu'une norme du
+projet a sont écartés du chargement et cités. Les formulaires de rapport
+choisissent les colonnes, leur ordre (commande `move_report_column` pour les rapports
+intégrés), le titre et les lignes par page de rapport,
 l'alignement de chaque colonne, les colonnes totalisées dans une ligne de total sous la
 dernière ligne (avec l'unité de leurs valeurs) et une ligne sur deux ombrée.
+**Définitions de rapport** (feuille de route 3.20, première étape) : un rapport fait de formats – les objets d'un type (pages, appareils, fonctions, câbles, articles ou les réseaux, canaux API, flexibles, lignes de tubes, boucles CCP, repères, liaisons, bornes, broches de connecteur, points de connexion ou âmes de câble de l'analyse) retenus par un filtre, triés par des formats, avec une colonne par format ; une colonne marquée facultative est omise lorsqu'elle est vide dans chaque ligne. Des formats de groupe réunissent en une ligne tous les objets qui donnent les mêmes valeurs ; une colonne montre alors la valeur du premier d'entre eux ou un agrégat (`count`, `sum`, `min`, `max`, `avg` ou `list` des valeurs différentes), et une ligne de total peut suivre. Un ensemble de chaque objet (`each`, comme `connection_points`, `device_functions` ou `device_parts`, un article par référence d'article de l'appareil, filtré au besoin) donne à la place une ligne par élément (aucune pour un objet dont l'ensemble est vide) ; les noms sont lus d'abord à l'élément, puis à l'objet (sur un article, `quantity` est la quantité de la référence telle que saisie : la nomenclature compte aussi les bornes d'un bornier et les composants d'un ensemble, et omet des articles), le filtre de la définition à l'objet. Une ligne mène à sa page, sa fonction, son appareil (sa fonction principale) ou son câble (sa ligne de définition), celle d'un élément à sa fonction ; une colonne marquée `tags` contient des repères d'appareil, une colonne marquée `device_links` liste des repères qui mènent à leurs appareils sur les pages de rapport. `define_report` enregistre une définition dans le projet (une du même nom est remplacée), `list_report_definitions` les liste et `delete_report` en supprime une qu'aucun bloc de rapport ni aucune page n'utilise ; chaque définition enregistrée est un rapport de son nom dans le volet *Rapports*, `list_reports`, `report --kind`, les pages de rapport et les blocs de rapports. Une définition peut nommer une étape de code d'un plugin (`code`, listée par `list_report_steps`) qui transforme sa table en la table affichée, pour ce que les formats ne peuvent pas exprimer ; sans ce plugin, ou lorsque l'étape échoue, le rapport le dit et ses blocs de rapports gardent leurs pages ; il ne montre jamais la table sans l'étape. Une définition d'une version plus récente (un type d'objet ou un agrégat inconnu) est conservée telle quelle et le dit aussi. Le volet *Concepteur de rapports* (*Données de projet › Rapports*) modifie les mêmes définitions : objets, filtre, lignes par élément, groupes, tris, colonnes et étape de code, avec un aperçu des 50 premières lignes ; *Enregistrer* range la définition comme `define_report`, en une étape d'annulation. L'aperçu est calculé à côté de la fenêtre dès que la saisie s'arrête, avec l'étape de code. Le brouillon d'une fenêtre de projet reste jusqu'à la fermeture du projet ; une modification de la définition enregistrée par une annulation ou un autre utilisateur est affichée, ou signalée si le brouillon a des modifications. Une définition utilisée par des blocs de rapports ou des pages garde son nom. `run_report_definition` exécute une définition donnée en JSON sans l'enregistrer (et sans son étape de code) ; la table des matières est produite par une définition avec les mêmes lignes que le rapport intégré. Un réseau (`"root": "net"`) a les propriétés `name`, `named` (un nom de potentiel), `type`, `kind`, `voltage`, `color`, `cross_section` (de son potentiel ; `type` comme affiché, `kind` comme enregistré : `L`, `N`, `Pe`, `DcPlus`, `DcMinus`, `Signal` ou `Other`), `connection_points` et `pages`, en plus de celles du projet (`project.name`), et mène à son symbole de potentiel ; avec le filtre `named`, il donne les lignes de la vue d'ensemble des potentiels. Un canal API (`"root": "plc_channel"`, lu comme `address` ou `plc.address`) a les propriétés `card`, `address`, `type` (DI, DO, AI, AO ou IO), `function_text`, `connected`, `location`, `symbolic`, `data_type`, `channel`, `terminal`, `station`, `controller`, `rack`, `slot`, `byte` et `bit` (la station de la carte et l'automate dont elle utilise l'espace d'adressage ; `byte` et `bit` sont les nombres de l'adresse), ainsi que celles du projet, et mène à son symbole ; il donne les lignes de la liste d'affectation API. Un flexible (`"root": "hose"`) a les propriétés `number`, `from`, `to`, `medium`, `medium_code`, `size`, `color`, `length` (une longueur en mètres, celle définie ou sinon celle de l'implantation de l'armoire, vide si aucune n'est connue), `page`, `routed` (la longueur est celle de l'implantation), `cut_length`, `type`, `kind`, `part`, `fitting_from`, `fitting_to`, `pressure` et `bends` et mène au symbole de sa première extrémité ; il donne les lignes de la liste des flexibles, dont le total est la `sum` de `length`. Une ligne de la liste des tubes / tuyauteries (`"root": "tubing"`) a les propriétés `type`, `kind`, `size`, `medium`, `medium_code`, `part`, `pieces`, `length`, `length_text` (la longueur comme la liste l'affiche : `1.20`, `–` sans longueur), `bends` et `fittings`. Pour les deux, `medium_code` (`compressed_air`) et `kind` (`hose`, `tube` ou `pipe`) sont le fluide et le type dans toutes les langues ; `if(length, format(value_of(length), "0.00"), "–")` affiche une longueur comme les listes. Une boucle CCP (`"root": "pct_loop"`, lue comme `name` ou `loop.name`) a les propriétés `name`, `description`, `functions`, `variable`, `range`, `devices`, `status`, `status_code` (`planned`, `in_engineering` ou `engineered`, dans toutes les langues), `variable_code` (la lettre de fonction, `T`), `defined` (planifiée, pas seulement trouvée dans le P&ID) et `missing` (ses appareils qui ne sont pas encore dans le schéma) et mène à son premier instrument ; `functions`, `devices` et `missing` sont des listes (`"-K1" in devices`) ; elle donne les lignes de la liste des boucles CCP. Un repère (`"root": "marker"`, lu comme `text` ou `marker.text`) a les propriétés `material`, `category`, `category_code` (`device`, `terminal`, `wire` ou `cable`, dans toutes les langues), `text`, `count` (un nombre) et `enclosure`, ainsi que `group`, ce à quoi il appartient ; il donne les lignes du rapport de marquage, et la `sum` de `count` groupée par `material` donne les pièces de matériel de repérage. Une liaison (`"root": "connection"`, lue comme `from` ou `connection.from`) a les propriétés `key` (ses deux points de connexion, comme `list_connections` la donne ; des conducteurs ou câbles parallèles entre les mêmes points donnent des lignes avec la même `key`, chacune avec ses propres valeurs), `number`, `potential`, `from` et `to` (les points de connexion), `from_device`, `to_device`, `page` et `to_page` (où ses extrémités source et cible sont dessinées), `color`, `cross_section`, `cable`, `core`, `wire_type`, `harness` et `route_traced` (ses fils sont dessinés d'un bout à l'autre ; sinon, dans un réseau de trois points ou plus, la paire peut venir du seul ordre des pages), ainsi que celles du projet, et mène au symbole de son extrémité source ; elle donne les lignes de la liste des liaisons. Une borne (`"root": "terminal"`, lue comme `strip` ou `terminal.strip`) donne une ligne par liaison de son côté externe et de son côté interne, ou une ligne sans cible si rien n'est raccordé ; elle a les propriétés `strip`, `terminal`, `side`, `side_code` (`external` ou `internal`, dans toutes les langues), `target`, `number`, `cable`, `core`, `color`, `cross_section` et `page` (de la cible), et mène à son symbole ; elle donne les lignes du plan de raccordement des bornes. Une broche de connecteur (`"root": "plug_pin"`) a `plug` et `pin` à la place de `strip` et `terminal` et le `side_code` `socket` ou `pin`, et un point de connexion d'un appareil (`"root": "connection_point"`) a `device`, `point` et `function` (le nom de son symbole), `symbol` (la clé de celui-ci, dans toutes les langues) et pas de `side` ; ils donnent les lignes des plans de raccordement des broches et des appareils. Une âme (`"root": "cable_core"`, lue comme `core` ou `cable_core.core`) a les propriétés `cable`, `type`, `length` (du câble, une longueur en mètres, vide si elle n'est pas indiquée), `length_text` (telle que le rapport la montre), `source`, `core`, `target`, `number`, `potential`, `cross_section` et `reserve` (vrai pour une âme sans raccordement, dont le `potential` est `Reserve` dans la langue du rapport), et mène au symbole de sa source ; elle donne les lignes du plan de raccordement des câbles.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de
 connecteurs ou de l'affectation API peut passer à sa forme graphique – le bornier dessiné
 avec une case par borne (étages marqués), les butées d'arrêt et les flasques d'extrémité,
@@ -217,3 +247,58 @@ entre projets. Commandes :
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
+
+**Dans l'éditeur web**, la vérification s'exécute dans un worker à côté de la page, qui reste ainsi
+utilisable pendant ce temps ; *Annuler* à côté de *Vérification du projet* dans la barre d'état
+l'arrête aussitôt. Les résultats affichés sont alors ceux d'un état antérieur : les compteurs de la
+barre d'état et le titre du panneau Messages portent un "?", le panneau ne les exporte pas, et
+*Vérifier à nouveau* vérifie le projet dans son état actuel. Après l'ajout ou la suppression de
+pages, d'appareils ou de fils, les messages qui désignent un emplacement sont masqués jusqu'à la
+prochaine vérification. Sur toutes les plateformes, tant qu'une vérification s'exécute ou après son
+annulation, les réglages de vérification n'indiquent pas si un message accepté est encore signalé.
+
+**Vérifications sur une portée** : *Vérifier une partie du projet* dans le panneau *Messages*
+vérifie à nouveau tout le projet et, tant que les messages sont d'un état antérieur (la
+vérification a été annulée ou tourne encore), aussi cette page, la sélection ou seulement les
+messages acceptés : les messages de cette partie sont ceux du projet tel qu'il est maintenant,
+les autres restent tels quels jusqu'à la prochaine vérification de tout le projet. L'outil
+`check` prend la même portée : `pages`, `structure` (les pages d'un nœud de structure comme
+`=A1+L1` ou `==PRD`), `device` (les symboles d'un appareil ou les définitions de câble d'un
+câble) ou `ids` (des objets), `entire_project` (tout le projet quelle que soit la portée),
+`completed_only` (seulement les messages acceptés : ceux encore trouvés restent, ceux de la
+portée qui ne sont plus trouvés sont listés sous `resolved`) et `scheme` (un fichier de schéma
+de vérification ou son JSON pour cette exécution seulement). Un contrôle local doté d'une entrée
+pour certaines pages (`readability`) n'est calculé que pour les pages de la portée ; tout autre
+contrôle s'exécute en entier et garde ses messages sur les pages ou objets de la portée, un
+message sans page ne fait donc partie que d'une vérification de tout le projet.
+
+**Numéros de page et points d'interruption.** La vérification *Numéros de page utilisés
+plusieurs fois* (`page_numbers`) avertit d'une page dont une page précédente a le nom complet,
+sa désignation et son numéro : les renvois ne peuvent pas distinguer les pages. Des pages de
+désignations différentes peuvent partager un numéro (`&EFS/1`, `&EMA/1`). La vérification *Sens des points d'interruption* (`interruption_directions`) avertit,
+quand les points d'interruption vont de page en page, d'un point défini comme entrant sur la
+première page de son nom ou comme sortant sur la dernière, et d'un point dont la page
+suivante (ou précédente) du nom n'a aucun point qui y entre (en sort) ; les points de la
+première page comptent comme sortants et ceux de la dernière comme entrants, quelles que
+soient leurs flèches. Les points
+d'interruption sans correspondant et les symboles non définis sont signalés par la
+vérification *Appareils et points de connexion*.
+
+**Normes** (vérification `standards`) : un projet peut chercher ses cadres, macros 3D,
+modèles de page et sa table de styles de tracé dans une liste ordonnée de normes placées
+avant General (`set_standards`). La vérification avertit quand un cadre utilisé par les pages
+vient d'une norme plus bas dans la liste que la première qui a
+des éléments de son type, afin qu'un cadre d'une norme inférieure ne soit pas pris par
+erreur ; un élément épinglé à une norme (`pin_library_item`), General compris, est voulu et
+n'est pas signalé.
+
+**Lisibilité** (vérification `readability`, *Lisibilité des pages*) : les pages de
+schéma, de vue d'ensemble et de graphiques sont dessinées comme elles sont imprimées,
+une à la fois, et la vérification avertit là où un texte d'un élément chevauche un texte
+d'un autre (deux blocs de repère) ou se trouve sur une liaison, une ligne ou le graphisme
+d'un autre symbole. Les textes sont mesurés avec les largeurs de l'export PDF, de la
+ligne de base à la hauteur des majuscules. Les textes et les lignes d'un même élément ne
+comptent jamais les uns contre les autres : un symbole dessine les désignations de ses
+points de connexion à ses connexions et ses textes en lui-même à dessein. Le message
+nomme l'élément (son repère ou son texte) et ce qu'il rencontre : un texte, un symbole,
+un fil par son numéro ou une ligne par son emplacement ; un clic sélectionne l'élément.

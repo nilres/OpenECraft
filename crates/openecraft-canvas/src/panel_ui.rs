@@ -1,9 +1,17 @@
 //! Panel layout workspace: enclosure navigator, 2D mounting plate editor, 3D view
 //! and property editor.
 
+use openecraft_core::engine::CopyOnWrite;
+use openecraft_core::panel::fastening::FasteningExt;
+use openecraft_core::panel::placement::AnchorExt;
+use openecraft_core::production::SheetExt;
+use openecraft_core::panel::OpeningExt;
+use openecraft_core::panel::macros::PanelMacroExt;
+use openecraft_core::panel::EnclosureExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_ui::part_editor::PartDrag;
+use openecraft_ui::ui_kit;
 use crate::commands::Cmd;
 use crate::editor::{EguiDraw, Palette};
 use crate::gestures::{MouseAction, Role};
@@ -16,6 +24,7 @@ use openecraft_core::parts::vec3::Orbit;
 use openecraft_core::render::{self, Draw, Ink};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::routing3d;
+use openecraft_core::potentials::Palette as WireColors;
 use egui::{vec2, Color32, Key, PointerButton, Pos2, Rect, RichText, Sense, Shape, Stroke, Vec2};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::Arc;
@@ -23,8 +32,10 @@ use view3d::default_cam;
 
 mod accessory_drop;
 mod cross;
+pub(crate) mod faces3d;
 mod gpu3d;
 mod grips_ui;
+mod menu_write;
 mod nav3d;
 mod new_enclosure;
 mod plan;
@@ -34,6 +45,7 @@ mod scene3d;
 pub mod site_plan;
 mod site_tools;
 mod terminations;
+pub use menu_write::MenuWrite;
 pub use new_enclosure::PartDrop;
 pub use site_tools::SiteTool;
 
@@ -193,7 +205,7 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
     use openecraft_core::climate::{self, Cooling, Installation, Material};
     let result = climate::calculate(prj, &prj.layout.enclosures[ei]);
     let c = &mut prj.layout.enclosures[ei].climate;
-    egui::CollapsingHeader::new(tr("Climate (IEC 60890)")).id_salt("climate").show(ui, |ui| {
+    egui::CollapsingHeader::new(tr("Cooling estimate (IEC 60890)")).id_salt("climate").show(ui, |ui| {
         egui::Grid::new("pclimate").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
             ui.label(tr("Installation"));
             egui::ComboBox::from_id_salt("installation").selected_text(c.installation.title()).show_ui(ui, |ui| {
@@ -269,12 +281,135 @@ fn climate_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
         if !result.without_data.is_empty() {
             ui.weak(tr_fmt!("Without power loss data: {}", result.without_data.join(", ")));
         }
+    })
+    .header_response
+    .on_hover_text(tr("An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10"));
+}
+
+/// The ratings of the assembly (IEC 61439) the enclosure belongs to: those of the left
+/// enclosure of its line-up.
+fn ratings_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
+    use openecraft_core::assembly;
+    let left = assembly::rated_enclosure(prj, ei);
+    let lineup = panel::lineup_of(&prj.layout, ei).len() > 1;
+    let r = &mut prj.layout.enclosures[left].ratings;
+    let kilo = |ui: &mut egui::Ui, v: &mut f32, tip: String| {
+        ui.add(egui::DragValue::new(v).speed(0.5).range(0.0..=300.0).clamp_existing_to_range(false).suffix(" kA")).on_hover_text(tip);
+    };
+    let header = egui::CollapsingHeader::new(tr("Assembly ratings (IEC 61439)")).id_salt("ratings").show(ui, |ui| {
+        if lineup {
+            ui.weak(tr("For the whole line-up"));
+        }
+        egui::Grid::new("pratings").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
+            ui.label(tr("Rated current InA"));
+            ui.add(egui::DragValue::new(&mut r.current).speed(1.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" A")).on_hover_text(tr("0 = not declared"));
+            ui.end_row();
+            ui.label(tr("Rated diversity factor"));
+            ui.add(egui::DragValue::new(&mut r.diversity).speed(0.01).range(0.0..=1.0).clamp_existing_to_range(false).max_decimals(2))
+                .on_hover_text(tr("0 = by the number of outgoing circuits (IEC 61439-2, table 101)"));
+            ui.end_row();
+            ui.label(tr("Rated short-time withstand current Icw"));
+            ui.horizontal(|ui| {
+                kilo(ui, &mut r.icw, tr("0 = not declared").to_string());
+                ui.label(tr("for"));
+                ui.add(egui::DragValue::new(&mut r.icw_time).speed(0.05).range(0.0..=3.0).clamp_existing_to_range(false).max_decimals(2).suffix(" s")).on_hover_text(tr("0 = 1 s"));
+            });
+            ui.end_row();
+            ui.label(tr("Rated peak withstand current Ipk"));
+            kilo(ui, &mut r.ipk, tr("0 = not declared").to_string());
+            ui.end_row();
+            ui.label(tr("Rated conditional short-circuit current Icc"));
+            kilo(ui, &mut r.icc, tr("With a short-circuit protective device at or upstream of the incoming terminals; 0 = not declared").to_string());
+            ui.end_row();
+            ui.label(tr("Protective device up to"));
+            ui.add(egui::DragValue::new(&mut r.icc_protection).speed(1.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" A"))
+                .on_hover_text(tr("Largest rated current of the short-circuit protective device the Icc holds for; 0 = any"));
+            ui.end_row();
+            ui.label(tr("Degree of protection"));
+            ui.add(egui::TextEdit::singleline(&mut r.ip).desired_width(80.0)).on_hover_text(tr("IEC 60529, e.g. IP54"));
+            ui.end_row();
+        });
     });
+    header.header_response.on_hover_text(tr("Checked against the supply, the incoming and outgoing circuits and the short-circuit currents at the incoming terminals (check Assembly ratings)"));
+}
+
+/// Temperature-rise verification of an enclosure (IEC 61439-1, 10.10.4) with the
+/// settings of IEC/TR 60890 it needs beside those of the cooling estimate.
+fn temperature_rise_section(ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
+    use openecraft_core::climate::rise::{self, Method};
+    let v = rise::verify(prj, &prj.layout.enclosures[ei]);
+    let c = &mut prj.layout.enclosures[ei].climate;
+    egui::CollapsingHeader::new(tr("Temperature-rise verification (IEC 61439-1)")).id_salt("temperature_rise").show(ui, |ui| {
+        egui::Grid::new("prise").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
+            ui.label(tr("Horizontal partitions"));
+            ui.add(egui::DragValue::new(&mut c.partitions).range(0..=3).clamp_existing_to_range(false)).on_hover_text(tr("Partitions dividing the enclosure into compartments one above the other (IEC/TR 60890 factor d)"));
+            ui.end_row();
+            ui.label(tr("Air inlet"));
+            ui.add(egui::DragValue::new(&mut c.inlet).speed(10.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" cm²"))
+                .on_hover_text(tr("Ventilation openings for natural convection; 0 = none"));
+            ui.end_row();
+            ui.label(tr("Air outlet"));
+            ui.add(egui::DragValue::new(&mut c.outlet).speed(10.0).range(0.0..=10000.0).clamp_existing_to_range(false).suffix(" cm²"))
+                .on_hover_text(tr("At least 1.1 times the inlet"));
+            ui.end_row();
+            ui.label(tr("Method"));
+            ui.label(v.method.title());
+            ui.end_row();
+            ui.label(tr("Power loss at 80 %"));
+            ui.label(format!("{:.0} W", v.loss)).on_hover_text(tr_fmt!("{} W at the rated currents; every circuit at 80 % of its rated current", format!("{:.0}", v.rated_loss)));
+            ui.end_row();
+            if let Some((p, rise)) = v.permissible {
+                ui.label(tr("Permissible power loss"));
+                ui.label(match rise {
+                    Some(k) => format!("{p:.0} W (Δt {k:.0} K)"),
+                    None => format!("{p:.0} W"),
+                });
+                ui.end_row();
+            }
+            if let Some(calc) = v.calculation {
+                ui.label(tr("Effective cooling surface"));
+                ui.label(format!("{:.2} m²", calc.surface));
+                ui.end_row();
+                ui.label(tr("k / c / d / x"));
+                ui.label(format!("{:.3} / {:.2} / {:.2} / {:.3}", calc.k, calc.c, calc.d, calc.x));
+                ui.end_row();
+                ui.label(tr("Air temperature rise"));
+                ui.label(tr_fmt!("{} K at mid-height, {} K at the top", format!("{:.1}", calc.half), format!("{:.1}", calc.top)));
+                ui.end_row();
+            }
+            ui.label(tr("Result"));
+            match v.passed() {
+                Some(true) => {
+                    ui.label(tr("Verified"));
+                }
+                Some(false) => {
+                    ui.colored_label(crate::style::lock(), tr("Not verified"));
+                }
+                None => {
+                    ui.label(v.reason.map(tr).unwrap_or_default());
+                }
+            }
+            ui.end_row();
+        });
+        if v.method == Method::Calculation {
+            for d in v.devices.iter().filter(|d| d.too_warm()) {
+                ui.colored_label(crate::style::lock(), tr_fmt!("{}: {} °C, limit {} °C", d.tag, format!("{:.0}", d.air), format!("{:.0}", d.limit)));
+            }
+            if v.calculation.is_some_and(|c| c.beyond_curves) {
+                ui.weak(tr("Outside the curves of IEC/TR 60890: their last value is taken"));
+            }
+        }
+        if !v.without_data.is_empty() {
+            ui.weak(tr_fmt!("Without power loss data: {}", v.without_data.join(", ")));
+        }
+    })
+    .header_response
+    .on_hover_text(tr("Verification by calculation: a single compartment up to 630 A within the permissible power loss of the enclosure, up to 1600 A with the air temperature rise of IEC/TR 60890"));
 }
 
 /// Collision class chooser: any class, the built-in classes and the project's own.
-fn class_combo(ui: &mut egui::Ui, salt: &str, value: &mut String, custom: &[String]) {
-    egui::ComboBox::from_id_salt(salt).selected_text(panel::class_title(value)).width(100.0).show_ui(ui, |ui| {
+fn class_combo(ui: &mut egui::Ui, id_source: &str, value: &mut String, custom: &[String]) {
+    egui::ComboBox::from_id_salt(id_source).selected_text(panel::class_title(value)).width(100.0).show_ui(ui, |ui| {
         ui.selectable_value(value, "*".to_string(), panel::class_title("*"));
         for (k, _) in panel::CLASSES {
             ui.selectable_value(value, k.to_string(), panel::class_title(k));
@@ -438,9 +573,9 @@ fn accessory_parts(db: &PartsDb, prj: &Project) -> Vec<parts::Part> {
 
 /// Choice of the part for a rail, duct or busbar system: generic parts, then those of
 /// the parts store and the project. Returns the part picked.
-fn profile_part_combo(ui: &mut egui::Ui, salt: &str, choices: &[panel::ProfileChoice], current: &str) -> Option<String> {
+fn profile_part_combo(ui: &mut egui::Ui, id_source: &str, choices: &[panel::ProfileChoice], current: &str) -> Option<String> {
     let mut picked = None;
-    egui::ComboBox::from_id_salt(salt)
+    egui::ComboBox::from_id_salt(id_source)
         .selected_text(current.trim_start_matches("GEN."))
         .width(150.0)
         .show_ui(ui, |ui| {
@@ -472,9 +607,9 @@ fn with_group(e: &Enclosure, id: u64) -> Vec<u64> {
 }
 
 /// Placement along one axis: kind and distances.
-fn align_editor(ui: &mut egui::Ui, salt: &str, a: &mut Align) {
+fn align_editor(ui: &mut egui::Ui, id_source: &str, a: &mut Align) {
     ui.horizontal(|ui| {
-        egui::ComboBox::from_id_salt(salt).selected_text(a.title()).width(90.0).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt(id_source).selected_text(a.title()).width(90.0).show_ui(ui, |ui| {
             for k in Align::KINDS {
                 if ui.selectable_label(a.same_kind(k), k.title()).clicked() && !a.same_kind(k) {
                     *a = k;
@@ -572,6 +707,11 @@ pub struct PanelUi {
     /// The roof picked in the 3D view: the layout properties show it, a PV array or a roof
     /// window is added where it was clicked.
     pub selected_roof: Option<RoofTarget>,
+    /// The buildings plugin is switched off: New building of the navigator is unavailable.
+    pub buildings_off: bool,
+    /// New building was clicked in the navigator: the application adds it with the
+    /// command of the buildings plugin, then calls [`PanelUi::building_added`].
+    pub new_building: bool,
     /// Opacity of the walls seen from the outside in the 3D view, 0 … 1.
     pub wall_opacity: f32,
     /// The 3D view is drawn by the graphics card where it can (set by the application).
@@ -597,9 +737,14 @@ pub struct PanelUi {
     /// A part dropped into the navigator that the application imports from the parts
     /// server first (then [`PanelUi::drop_part`]).
     pub fetch_part: Option<PartDrop>,
+    /// An enclosure of a parts list of the editor dropped into the navigator, to be made by the application as one
+    /// undo step ([`PanelUi::drop_part_in`], [`PanelUi::enclosure_made`]).
+    pub drop_enclosure: Option<PartDrop>,
     /// The part being dragged over the views, for the places it fits.
     dragged: accessory_drop::Dragged,
     pub status: String,
+    /// A context menu asked for Delete completely ([`PanelUi::take_delete_request`]).
+    delete_requested: bool,
     /// Requests for the application.
     pub goto_schematic: Option<String>,
     /// Show in schematic: what is selected (a double-click with [`PanelUi::double_click_other`]).
@@ -835,6 +980,8 @@ impl Default for PanelUi {
             selected_array: None,
             selected_earthing: None,
             selected_roof: None,
+            buildings_off: false,
+            new_building: false,
             wall_opacity: WALL_OPACITY,
             gpu_3d: false,
             gpu: gpu3d::Gpu::default(),
@@ -851,8 +998,10 @@ impl Default for PanelUi {
             new_enclosure: None,
             enclosure_filter: None,
             fetch_part: None,
+            drop_enclosure: None,
             dragged: None,
             status: String::new(),
+            delete_requested: false,
             goto_schematic: None,
             show_schematic: false,
             double_click_other: false,
@@ -897,13 +1046,13 @@ impl Default for PanelUi {
     }
 }
 
-/// How a wire is drawn in the 3D view: in its own colour (IEC 60757 code, the second
-/// colour of a two-colour code as a stripe), in the colour of the selection or of a
+/// How a wire is drawn in the 3D view: in its own colour (IEC 60757 code or one of the
+/// project's `palette`, the second colour of a two-colour code as a stripe), in the colour of the selection or of a
 /// wired wire, dimmed while another wire is selected; with a least width in pixels
 /// (otherwise its outer diameter in perspective).
-pub(super) fn wire_look(code: &str, selected: bool, done: bool, other_selected: bool) -> (Color32, Option<Color32>, f32) {
+pub(super) fn wire_look(palette: WireColors, code: &str, selected: bool, done: bool, other_selected: bool) -> (Color32, Option<Color32>, f32) {
     let rgb = |c: [u8; 3]| Color32::from_rgb(c[0], c[1], c[2]);
-    let (own, stripe) = match openecraft_core::potentials::color_parts(code).as_slice() {
+    let (own, stripe) = match palette.parts(code).as_slice() {
         [a] => (rgb(*a), None),
         [a, b] => (rgb(*a), Some(rgb(*b))),
         _ => (WIRE_COLOR, None),
@@ -1145,15 +1294,28 @@ impl PanelUi {
     /// Cuts the selected items (Ctrl+X): copied as by Copy, then removed with the
     /// items mounted on them; the devices go back to the devices to place.
     pub fn cut_selection(&mut self, ctx: &egui::Context, prj: &mut Project) {
-        let ei = self.enclosure;
-        let Some(e) = prj.layout.enclosures.get_mut(ei) else { return };
+        if let Some(cut) = self.cut_items(prj) {
+            self.cut_done(ctx, cut);
+        }
+    }
+
+    /// Removes the selected items with the items mounted on them from `prj` (the write of a cut); what was cut, none
+    /// when nothing is selected.
+    pub fn cut_items(&self, prj: &mut Project) -> Option<Cut> {
+        let e = prj.layout.enclosures.get_mut(self.enclosure)?;
         let ids = panel::mounted_items(e, &self.selection.iter().copied().collect::<Vec<_>>());
         if ids.is_empty() {
-            return;
+            return None;
         }
         let clip = panel::copy_items(e, &ids);
         let devices = e.items.iter().filter(|i| ids.contains(&i.id) && i.kind == ItemKind::Device).count();
         panel::remove_items(e, &ids);
+        Some(Cut { clip, devices })
+    }
+
+    /// After [`PanelUi::cut_items`]: the selection cleared, what was cut on the clipboard and said in the status.
+    pub fn cut_done(&mut self, ctx: &egui::Context, cut: Cut) {
+        let Cut { clip, devices } = cut;
         self.selection.clear();
         self.status = match (clip.items.len(), devices) {
             (0, d) => tr_fmt!("Devices back to the devices to place: {}", d),
@@ -1208,7 +1370,7 @@ impl PanelUi {
     /// Entries of a context menu for the field grid and the joining frames of enclosure
     /// `ei`: an enclosure attached at the joining frame selected, the plastic covers of
     /// all its panels taken off or fitted.
-    fn fittings_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize) {
+    fn fittings_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, ei: usize) {
         if ei >= prj.layout.enclosures.len() {
             return;
         }
@@ -1222,7 +1384,7 @@ impl PanelUi {
             ui.menu_button(tr("Attach an enclosure here"), |ui| {
                 let attached = |prj: &Project, at: usize| tr_fmt!("{} attached to {}", prj.layout.enclosures[at].name, prj.layout.enclosures[ei].name);
                 if ui.button(tr("New enclosure like this one")).on_hover_text(tr("A new enclosure of the same part, bayed at this frame")).clicked() {
-                    self.status = match panel::fit::attach_new_at_frame(prj, ei, id) {
+                    self.status = match panel::fit::attach_new_at_frame(prj.write(), ei, id) {
                         Ok(at) => attached(prj, at),
                         Err(e) => e,
                     };
@@ -1237,7 +1399,7 @@ impl PanelUi {
                 }
                 for i in others {
                     if ui.button(prj.layout.enclosures[i].name.as_str()).clicked() {
-                        self.status = match panel::fit::attach_at_frame(prj, ei, id, i) {
+                        self.status = match panel::fit::attach_at_frame(prj.write(), ei, id, i) {
                             Ok(()) => attached(prj, i),
                             Err(e) => e,
                         };
@@ -1248,25 +1410,25 @@ impl PanelUi {
         }
         let tip = tr("The plastic covers of all panels of the field grid of this enclosure");
         if on > 0 && ui.button(tr("Take off all plastic covers")).on_hover_text(tip).clicked() {
-            let n = panel::fit::set_covers(prj, Some(ei), false);
+            let n = panel::fit::set_covers(prj.write(), Some(ei), false);
             self.status = tr_fmt!("{} plastic covers taken off", n);
             ui.close();
         }
         if off > 0 && ui.button(tr("Fit all plastic covers")).on_hover_text(tip).clicked() {
-            let n = panel::fit::set_covers(prj, Some(ei), true);
+            let n = panel::fit::set_covers(prj.write(), Some(ei), true);
             self.status = tr_fmt!("{} plastic covers fitted", n);
             ui.close();
         }
         ui.separator();
     }
 
-    fn item_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize, an: &Analysis) {
+    fn item_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, ei: usize, an: &Analysis) {
         self.control_menu(ui, prj, an);
         self.fittings_menu(ui, prj, ei);
         let any = !self.selection.is_empty();
         let cut = ui.add_enabled(any, egui::Button::new(tr("Cut")).shortcut_text("Ctrl+X")).on_hover_text(tr("Devices go back to the devices to place"));
         if cut.clicked() {
-            self.cut_selection(ui.ctx(), prj);
+            self.cut_selection(ui.ctx(), prj.write());
             ui.close();
         }
         if ui.add_enabled(any, egui::Button::new(tr("Copy")).shortcut_text("Ctrl+C")).clicked() {
@@ -1285,10 +1447,10 @@ impl PanelUi {
         }
         let remove = ui.add_enabled(any, egui::Button::new(tr("Remove")).shortcut_text("Del")).on_hover_text(tr("Devices go back to the devices to place"));
         if remove.clicked() {
-            self.remove_selection(prj, ei);
+            self.remove_selection(prj.write(), ei);
             ui.close();
         }
-        self.delete_completely_entry(ui, prj);
+        self.delete_completely_entry(ui);
     }
 
     fn select_wire(&mut self, key: (String, String)) {
@@ -1520,25 +1682,32 @@ impl PanelUi {
         self.track_dragged_part(ui.ctx(), prj, db);
         // An enclosure dragged (or a part only the parts server has) can be dropped here.
         let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part)| part.as_ref().is_none_or(parts::is_enclosure));
+        let tree_max_h = (ui.available_height() * 0.5).max(140.0);
         // Right-clicked or dropped onto outside the rows: the background of the tree.
-        let r = ui
-            .scope_builder(egui::UiBuilder::new().sense(Sense::click()), |ui| {
+        let r = ui_kit::card(ui, |ui| {
+            ui.scope_builder(egui::UiBuilder::new().sense(Sense::click()), |ui| {
                 ui.horizontal_wrapped(|ui| {
                     // Not selectable: a right click on it opens the menu of the tree.
-                    ui.add(egui::Label::new(RichText::new(tr("Enclosures and rooms")).heading()).selectable(false));
-                    if icons::button(ui, Icon::Plus, tr("New enclosure")).clicked() {
-                        tree.new_enclosure = Some(None);
-                    }
-                    if icons::button(ui, Icon::Wall, tr("New room")).clicked() {
-                        tree.new_room = true;
-                    }
+                    ui.add(egui::Label::new(RichText::new(tr("Enclosures and rooms")).strong()).selectable(false));
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if icons::button(ui, Icon::Wall, tr("New room")).clicked() {
+                            tree.new_room = true;
+                        }
+                        if icons::button(ui, Icon::Plus, tr("New enclosure")).clicked() {
+                            tree.new_enclosure = Some(None);
+                        }
+                    });
                 });
-                self.enclosure_tree(ui, prj, &mut tree);
+                egui::ScrollArea::vertical().id_salt("enclosure_tree_scroll").max_height(tree_max_h).auto_shrink([false, true]).show(ui, |ui| {
+                    self.enclosure_tree(ui, prj, &mut tree);
+                });
                 if enclosure_dragged {
                     Self::part_drop_zone(ui, &mut tree);
                 }
             })
-            .response;
+            .response
+        });
+        ui.add_space(6.0);
         let (on, off) = panel::fit::covers(prj, None);
         r.context_menu(|ui| {
             if icons::text_button(ui, Icon::Enclosure, tr("New enclosure…")).on_hover_text(tr("Search the enclosures of the parts database and the catalogs for a new one")).clicked() {
@@ -1579,7 +1748,7 @@ impl PanelUi {
         if let Some((number, room)) = tree.dropped {
             self.part_dropped(prj, db, &number, room);
         }
-        self.navigator_devices(ui, prj, db);
+        ui_kit::card(ui, |ui| self.navigator_devices(ui, prj, db));
     }
 
     /// While an enclosure is dragged: the place at the end of the navigator's tree where
@@ -1807,29 +1976,30 @@ impl PanelUi {
 
     #[allow(clippy::too_many_lines)]
     pub fn properties(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, db: &PartsDb) {
-        ui.heading(tr("Properties"));
         let Some(ei) = self.enclosure_index(prj) else { return };
         if let Some(wi) = self.wire_index(an) {
-            self.wire_properties(ui, prj, an, wi);
+            ui_kit::card(ui, |ui| self.wire_properties(ui, prj, an, wi));
             return;
         }
         if self.selected_route.as_ref().is_some_and(|k| an.routing.item(k).is_some()) {
-            self.route_properties(ui, prj, an);
+            ui_kit::card(ui, |ui| self.route_properties(ui, prj, an));
             return;
         }
         let sel: Vec<u64> = self.selection.iter().copied().collect();
         if sel.len() > 1 {
-            ui.label(tr_fmt!("{} items selected", sel.len()));
-            ui.horizontal(|ui| {
-                if icons::text_button(ui, Icon::Rotate, tr("Rotate")).clicked() {
-                    rotate(&mut prj.layout.enclosures[ei], &self.selection);
-                }
-                if icons::text_button(ui, Icon::Delete, tr("Delete")).clicked() {
-                    panel::remove_items(&mut prj.layout.enclosures[ei],&self.selection.iter().copied().collect::<Vec<_>>());
-                    self.selection.clear();
-                }
+            ui_kit::card(ui, |ui| {
+                ui.label(RichText::new(tr_fmt!("{} items selected", sel.len())).strong());
+                ui.horizontal_wrapped(|ui| {
+                    if icons::text_button(ui, Icon::Rotate, tr("Rotate")).clicked() {
+                        rotate(&mut prj.layout.enclosures[ei], &self.selection);
+                    }
+                    if icons::text_button(ui, Icon::Delete, tr("Delete")).clicked() {
+                        panel::remove_items(&mut prj.layout.enclosures[ei], &self.selection.iter().copied().collect::<Vec<_>>());
+                        self.selection.clear();
+                    }
+                });
+                self.selection_tools(ui, prj, ei, &sel);
             });
-            self.selection_tools(ui, prj, ei, &sel);
             return;
         }
         if let Some(id) = sel.first().copied() {
@@ -2187,10 +2357,14 @@ impl PanelUi {
             return;
         }
         if prj.layout.enclosures[ei].is_room() {
-            self.room_properties(ui, prj, ei, an);
+            ui_kit::card(ui, |ui| self.room_properties(ui, prj, ei, an));
             return;
         }
         // Enclosure properties
+        let weight = match an.weights.get(ei).filter(|_| an.weights.len() == prj.layout.enclosures.len()) {
+            Some(w) => w.clone(),
+            None => panel::enclosure_weight(prj, &prj.layout.enclosures[ei]),
+        };
         let e = &mut prj.layout.enclosures[ei];
         let size_before = (e.width, e.height, e.depth);
         ui.label(RichText::new(tr("Enclosure")).strong());
@@ -2303,7 +2477,17 @@ impl PanelUi {
             ui.label(tr("Mounting plate"));
             ui.label(format!("{pw:.0} × {ph:.0} mm"));
             ui.end_row();
+            ui.label(tr("Total weight"));
+            let (own, mounted) = (format!("{:.1}", weight.own), format!("{:.1}", weight.mounted));
+            ui.label(format!("{:.1} kg", weight.total())).on_hover_text(tr_fmt!("Enclosure {} kg, mounted parts {} kg", own, mounted));
+            ui.end_row();
         });
+        if !weight.without_weight.is_empty() {
+            ui.weak(tr_fmt!("Counted as 0 kg, no weight: {}", weight.without_weight.join(", ")));
+        }
+        if !weight.without_part.is_empty() {
+            ui.weak(tr_fmt!("Counted as 0 kg, no part: {}", weight.without_part.join(", ")));
+        }
         if (e.width, e.height, e.depth) != size_before {
             panel::sync_part(e);
             panel::apply_anchors(e);
@@ -2360,6 +2544,8 @@ impl PanelUi {
             }
         });
         climate_section(ui, prj, ei);
+        ratings_section(ui, prj, ei);
+        temperature_rise_section(ui, prj, ei);
         let findings = self.findings(prj, an, ei);
         checks_section(ui, prj, ei, &findings);
         let e = &prj.layout.enclosures[ei];
@@ -2971,6 +3157,11 @@ impl PanelUi {
 
     // ------------------------------------------------------------------ dialogs
 
+    /// Whether one of the dialogs of [`PanelUi::dialogs`] is open: closed, they draw and change nothing.
+    pub fn dialog_open(&self) -> bool {
+        self.pattern.is_some() || self.save_macro.is_some() || self.new_enclosure.is_some()
+    }
+
     pub fn dialogs(&mut self, ctx: &egui::Context, prj: &mut Project, db: &PartsDb) {
         self.pattern_dialog(ctx, prj);
         self.save_macro_dialog(ctx, prj);
@@ -3025,9 +3216,10 @@ impl PanelUi {
             let ids: Vec<u64> = self.selection.iter().copied().collect();
             let name = name.trim().to_string();
             if let Some(m) = prj.layout.enclosures.get(self.enclosure).and_then(|e| panel::macro_from_items(e, &ids, &name)) {
-                prj.layout.macros.retain(|x| x.name != name);
-                prj.layout.macros.push(m);
-                self.status = tr_fmt!("3D macro {} saved", name);
+                self.status = match panel::save_macro(prj, m) {
+                    Ok(()) => tr_fmt!("3D macro {} saved", name),
+                    Err(e) => e,
+                };
             }
             self.save_macro = None;
         } else if !open {
@@ -3037,7 +3229,13 @@ impl PanelUi {
 
     // ------------------------------------------------------------------ canvas
 
+    /// [`PanelUi::canvas_on`] writing `prj` in place.
     pub fn canvas(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, db: &PartsDb) {
+        self.canvas_on(ui, &mut CopyOnWrite::direct(prj), an, db);
+    }
+
+    /// The layout view; it writes `prj` only on frames that change it.
+    pub fn canvas_on(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis, db: &PartsDb) {
         self.track_dragged_part(ui.ctx(), prj, db);
         if self.site {
             self.site_canvas(ui, prj, an);
@@ -3326,15 +3524,23 @@ impl PanelUi {
     /// Adds a room and shows its rear wall.
     /// A new room, on the level selected in the navigator if there is one.
     pub fn new_room(&mut self, prj: &mut Project) {
+        match self.add_new_room(prj) {
+            Ok(ri) => self.room_added(prj, ri),
+            Err(e) => self.status = e,
+        }
+    }
+
+    /// Adds a new room to `prj` on the level selected in the navigator if it still exists (the write of
+    /// [`PanelUi::new_room`]); its index.
+    pub fn add_new_room(&self, prj: &mut Project) -> Result<usize, String> {
         let name = panel::free_name(&prj.layout, "+ROOM");
+        let level = self.nav_level.filter(|&l| panel::buildings::level_by_id(&prj.layout, l).is_some());
+        panel::buildings::add_room(prj, &name, level)
+    }
+
+    /// After [`PanelUi::add_new_room`]: room `ri` shown with its rear wall.
+    pub fn room_added(&mut self, prj: &Project, ri: usize) {
         self.nav_level = self.nav_level.filter(|&l| panel::buildings::level_by_id(&prj.layout, l).is_some());
-        let ri = match panel::buildings::add_room(prj, &name, self.nav_level) {
-            Ok(ri) => ri,
-            Err(e) => {
-                self.status = e;
-                return;
-            }
-        };
         self.enclosure = ri;
         self.in_room = true;
         self.selection.clear();
@@ -3408,16 +3614,7 @@ impl PanelUi {
             NavAction::Open(r) => self.open_room(r),
             NavAction::Site(b) => self.show_site_plan(b),
             NavAction::SiteTool(t) => self.choose_site_tool(t),
-            NavAction::NewBuilding => {
-                let name = panel::buildings::free_building_name(&prj.layout);
-                match panel::buildings::add_building(prj, &name) {
-                    Ok(bi) => {
-                        self.show_site_plan(Some(bi));
-                        self.status = tr_fmt!("Building {} added with a level at ground level", name);
-                    }
-                    Err(e) => self.status = e,
-                }
-            }
+            NavAction::NewBuilding => self.new_building = true,
             NavAction::NewLevel(bi, below) => {
                 let Some(b) = prj.layout.buildings.get(bi) else { return };
                 let elevation = below.then(|| b.levels.first().map_or(0.0, |l| l.elevation) - panel::buildings::LEVEL_HEIGHT);
@@ -3482,6 +3679,13 @@ impl PanelUi {
         self.site_plan.level = id;
     }
 
+    /// Building `bi` of `prj` was added for New building of the navigator: shown in the
+    /// site plan.
+    pub fn building_added(&mut self, prj: &Project, bi: usize) {
+        self.show_site_plan(Some(bi));
+        self.status = tr_fmt!("Building {} added with a level at ground level", prj.layout.buildings[bi].name);
+    }
+
     /// Shows the site: its site plan, or all of the plant when the 3D view is shown;
     /// building `b` highlighted.
     fn show_site_plan(&mut self, b: Option<usize>) {
@@ -3500,7 +3704,7 @@ impl PanelUi {
 
     /// The site plan of the plant in the canvas: zoomed with the wheel, moved by
     /// dragging; a click on a room shows it.
-    fn site_canvas(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis) {
+    fn site_canvas(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
         if self.view == View::ThreeD {
             if let Some(ei) = self.enclosure_index(prj) {
                 let level = self.level_3d().and_then(|l| panel::buildings::find_level(&prj.layout, l));
@@ -3571,7 +3775,7 @@ impl PanelUi {
         // Fingers navigating put a dragged corner back and do not use the tools.
         let dragging_corner = if gesture.touch {
             if let Some((_, old)) = self.site_drag.take() {
-                prj.layout.plot.outline = old;
+                prj.write().layout.plot.outline = old;
             }
             false
         } else {
@@ -3630,7 +3834,8 @@ impl PanelUi {
                     let r = ui.add(egui::Button::selectable(self.site && self.site_plan.building.is_none(), RichText::new(text).strong()).truncate()).on_hover_text(tr("Click to show the site plan of the buildings, or all of the plant in the 3D view"));
                     let mut act = r.clicked().then_some(NavAction::Site(None));
                     r.context_menu(|ui| {
-                        if icons::text_button(ui, Icon::Plus, tr("New building")).on_hover_text(tr("A building with one level at ground level, beside what stands in the plant")).clicked() {
+                        let add = ui.add_enabled_ui(!self.buildings_off, |ui| icons::text_button(ui, Icon::Plus, tr("New building"))).inner;
+                        if add.on_hover_text(tr("A building with one level at ground level, beside what stands in the plant")).on_disabled_hover_text(tr("The plugin Buildings is switched off")).clicked() {
                             act = Some(NavAction::NewBuilding);
                             ui.close();
                         }
@@ -3784,10 +3989,10 @@ impl PanelUi {
     /// shipped catalog comes into the project, then a click on the wall places it at its
     /// mounting height.
     #[allow(clippy::too_many_lines)]
-    pub fn installation_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, db: &PartsDb) {
+    pub fn installation_menu(&mut self, ui: &mut egui::Ui, prj: &Project, db: &PartsDb) -> Option<MenuWrite> {
         if !self.in_room {
             ui.weak(tr("Choose a room first: outlets, switches and heating circuit manifolds go on its walls."));
-            return;
+            return None;
         }
         // Not justified like the other menus and of a fixed width, so that it does not
         // grow with what it shows.
@@ -3798,30 +4003,9 @@ impl PanelUi {
                 self.installation_picker(ui, prj, db)
             })
             .inner;
-        let Some(p) = chosen else { return };
+        let p = chosen?;
         ui.close();
-        if db.get(&p.number).is_some() {
-            parts::ensure_in_project(prj, db, &p.number);
-        }
-        let known = |prj: &Project, n: &str| prj.parts.iter().any(|x| x.number == n) || db.get(n).is_some() || parts::catalog().iter().any(|x| x.number == n);
-        if !known(prj, &p.number) {
-            // From a shipped catalog: into the project with its accessories.
-            for a in &p.accessories {
-                if !known(prj, a) {
-                    if let Some(acc) = bundled_parts().iter().find(|x| &x.number == a) {
-                        prj.parts.push(acc.clone());
-                    }
-                }
-            }
-            prj.parts.push(p.clone());
-        }
-        self.set_tool(Tool::Accessory(p.number));
-        self.status = if self.view == View::ThreeD {
-            tr("Click on a wall or the ceiling of the room in the 3D view: the part goes there (on a wall at its mounting height) · Esc: stop").to_string()
-        } else {
-            self.view = View::Front;
-            tr("Click on the wall: the part goes there at its mounting height").to_string()
-        };
+        Some(MenuWrite::Installation(Box::new(p)))
     }
 
     /// The protective device of the schematic the socket outlets, switches, lights and
@@ -4085,10 +4269,10 @@ impl PanelUi {
     /// delete, its lightning protection with its class and the air-termination rods
     /// clicked onto its roofs.
     #[allow(clippy::too_many_lines)]
-    pub fn earthing_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project) {
+    pub fn earthing_menu(&mut self, ui: &mut egui::Ui, prj: &Project) -> Option<MenuWrite> {
         if prj.layout.buildings.is_empty() {
             ui.weak(tr("No building yet: create one with New building, then put rooms on its levels."));
-            return;
+            return None;
         }
         let target = self.earthing_building(prj);
         ui.set_min_width(360.0);
@@ -4102,17 +4286,15 @@ impl PanelUi {
         });
         let Some(bi) = self.earthing_building(prj) else {
             ui.weak(tr("Choose the building."));
-            return;
+            return None;
         };
+        let mut write = None;
         ui.separator();
         ui.label(RichText::new(tr("Earth electrodes")).strong());
         ui.horizontal_wrapped(|ui| {
             for kind in [panel::ElectrodeKind::Foundation, panel::ElectrodeKind::Ring] {
                 if icons::text_button(ui, Icon::Plus, tr(kind.title())).clicked() {
-                    match panel::earthing::add_electrode(prj, bi, kind, None) {
-                        Ok(_) => self.status = tr_fmt!("{} added to building {}", tr(kind.title()), prj.layout.buildings[bi].name),
-                        Err(e) => self.status = e,
-                    }
+                    write = Some(MenuWrite::AddElectrode { building: bi, kind });
                 }
             }
             if icons::text_button(ui, Icon::Pin, tr(panel::ElectrodeKind::Rod.title())).on_hover_text(tr("Click where the earth rods go in the site plan")).clicked() {
@@ -4121,7 +4303,6 @@ impl PanelUi {
                 ui.close();
             }
         });
-        let mut gone = None;
         for (k, e) in prj.layout.buildings[bi].electrodes.iter().enumerate() {
             ui.horizontal(|ui| {
                 ui.label(format!("{}  {}", e.name, tr(e.kind.title())));
@@ -4129,24 +4310,21 @@ impl PanelUi {
                     ui.weak(e.busbar.as_str());
                 }
                 if icons::button(ui, Icon::Delete, tr("Delete earth electrode")).clicked() {
-                    gone = Some(k);
+                    write = Some(MenuWrite::RemoveElectrode { building: bi, index: k });
                 }
             });
         }
-        if let Some(k) = gone {
-            prj.layout.buildings[bi].electrodes.remove(k);
-        }
         ui.separator();
-        let b = &mut prj.layout.buildings[bi];
+        let b = &prj.layout.buildings[bi];
         let mut on = b.lightning.is_some();
         if ui.checkbox(&mut on, RichText::new(tr("Lightning protection")).strong()).on_hover_text(tr("Air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors along the outer walls with test joints, ending on the earth electrodes")).changed() {
-            b.lightning = on.then(panel::Lightning::default);
+            write = Some(MenuWrite::Lightning { building: bi, lightning: on.then(panel::Lightning::default) });
         }
-        if let Some(lp) = b.lightning.as_mut() {
+        if let Some(lp) = b.lightning.as_ref() {
             ui.horizontal(|ui| {
                 for c in 1..=4u8 {
-                    if ui.add(egui::Button::selectable(lp.class == c, tr_fmt!("Class {}", panel::lightning::class_name(c)))).clicked() {
-                        lp.class = c;
+                    if ui.add(egui::Button::selectable(lp.class == c, tr_fmt!("Class {}", panel::lightning::class_name(c)))).clicked() && lp.class != c {
+                        write = Some(MenuWrite::Lightning { building: bi, lightning: Some(panel::Lightning { class: c, ..lp.clone() }) });
                     }
                 }
             });
@@ -4168,14 +4346,15 @@ impl PanelUi {
         }
         ui.separator();
         ui.weak(tr("Their places, sizes and busbars are set in the Buildings pane."));
+        write
     }
 
     /// 19-inch parts (technical data `Rack units`) of the parts database, the project
     /// and the catalog, mounted in the highest free units of the rack shown.
-    pub fn rack_part_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, db: &PartsDb) {
+    pub fn rack_part_menu(&mut self, ui: &mut egui::Ui, prj: &Project, db: &PartsDb) -> Option<MenuWrite> {
         let Some(ei) = self.enclosure_index(prj).filter(|&i| panel::is_rack(&prj.layout.enclosures[i])) else {
             ui.weak(tr("Choose a 19-inch rack first: 19-inch parts go on its rails."));
-            return;
+            return None;
         };
         let mut list: Vec<parts::Part> = Vec::new();
         for p in db.parts.iter().chain(prj.parts.iter()).chain(parts::catalog()) {
@@ -4188,27 +4367,19 @@ impl PanelUi {
         let used: u32 = panel::rack::occupied(e).iter().map(|o| o.1).sum();
         let total = panel::rack_units(e);
         ui.weak(tr_fmt!("{} of {} rack units free; a part goes into the highest free units", total.saturating_sub(used), total));
+        // From the side of the rack that is shown: its rear, otherwise its front.
+        let face = if self.face == Face::Rear && self.view == View::Front { Face::Rear } else { Face::Plate };
+        let mut write = None;
         egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
             for p in &list {
                 let units = p.tech_value("Rack units").unwrap_or_default().to_string();
                 if ui.button(format!("{} U  {} – {}", units, p.number, p.description)).clicked() {
-                    if db.get(&p.number).is_some() {
-                        parts::ensure_in_project(prj, db, &p.number);
-                    }
-                    // From the side of the rack that is shown: its rear, otherwise its front.
-                    let face = if self.face == Face::Rear && self.view == View::Front { Face::Rear } else { Face::Plate };
-                    match panel::mount_in_rack_on(prj, ei, &p.number, None, face) {
-                        Ok(id) => {
-                            self.front_face(face, false);
-                            self.select_item(id);
-                            self.status = tr_fmt!("{} mounted in the rack", p.number);
-                        }
-                        Err(e) => self.status = e,
-                    }
+                    write = Some(MenuWrite::MountInRack { rack: ei, number: p.number.clone(), face });
                     ui.close();
                 }
             }
         });
+        write
     }
 
     /// Fans, filters, cable glands, lights and handles for the face shown.
@@ -4229,7 +4400,7 @@ impl PanelUi {
     }
 
     /// The 3D macros: built-in and the project's own (which can be deleted).
-    pub fn macro_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project) {
+    pub fn macro_menu(&mut self, ui: &mut egui::Ui, prj: &Project) -> Option<MenuWrite> {
         let macros = panel::all_macros(prj);
         let mut remove = None;
         for m in &macros {
@@ -4241,14 +4412,12 @@ impl PanelUi {
                     self.set_tool(Tool::Macro(m.name.clone()));
                     ui.close();
                 }
-                if !m.is_builtin() && openecraft_ui::icons::button(ui, openecraft_ui::icons::Icon::Delete, tr("Delete macro")).clicked() {
+                if !m.is_builtin() && prj.shadowed("macro", &m.name).is_none() && openecraft_ui::icons::button(ui, openecraft_ui::icons::Icon::Delete, tr("Delete macro")).clicked() {
                     remove = Some(m.name.clone());
                 }
             });
         }
-        if let Some(name) = remove {
-            prj.layout.macros.retain(|m| m.name != name);
-        }
+        remove.map(MenuWrite::RemoveMacro)
     }
 
     /// Shows a face in the front view.
@@ -4275,7 +4444,7 @@ impl PanelUi {
     }
 
     #[allow(clippy::too_many_lines)]
-    fn front_view(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize, an: &Analysis, db: &PartsDb) {
+    fn front_view(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, ei: usize, an: &Analysis, db: &PartsDb) {
         let pal = Palette::new(ui.visuals().dark_mode);
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
         crate::editor::take_keys(ui, &resp);
@@ -4307,7 +4476,7 @@ impl PanelUi {
         if gesture.touch {
             if let Some(drag) = self.drag.take() {
                 let moved: Vec<u64> = drag.originals.iter().map(|o| o.0).collect();
-                panel::capture_anchors(&mut prj.layout.enclosures[ei], &moved);
+                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &moved);
             }
         }
         let ptr = ui.input(|i| i.pointer.hover_pos()).filter(|q| rect.contains(*q));
@@ -4325,7 +4494,7 @@ impl PanelUi {
             for ev in ui.input(|i| i.events.clone()) {
                 match ev {
                     egui::Event::Copy if !self.selection.is_empty() => self.copy_selection(ui.ctx(), prj),
-                    egui::Event::Cut if !self.selection.is_empty() => self.cut_selection(ui.ctx(), prj),
+                    egui::Event::Cut if !self.selection.is_empty() => self.cut_selection(ui.ctx(), prj.write()),
                     egui::Event::Paste(text) => {
                         if let Some(clip) = panel::PanelClip::from_text(&text).filter(|c| !c.is_empty()) {
                             self.clip = Some(clip);
@@ -4336,9 +4505,8 @@ impl PanelUi {
                 }
             }
             if del && !self.selection.is_empty() {
-                self.remove_selection(prj, ei);
+                self.remove_selection(prj.write(), ei);
             }
-            let e = &mut prj.layout.enclosures[ei];
             // Esc closes an open context menu only.
             if esc && !egui::Popup::is_any_open(ui.ctx()) {
                 if self.start.is_some() || !self.path_points.is_empty() {
@@ -4353,8 +4521,8 @@ impl PanelUi {
             if !self.tool_allowed(&self.tool) {
                 self.set_tool(Tool::Select);
             }
-            if r {
-                rotate(e, &self.selection);
+            if r && !self.selection.is_empty() {
+                rotate(&mut prj.write().layout.enclosures[ei], &self.selection);
             }
             if f {
                 self.fit_pending = true;
@@ -4383,6 +4551,7 @@ impl PanelUi {
                     match self.start.take() {
                         None => self.start = Some(sn),
                         Some(a) if !a.same(sn) => {
+                            let prj = prj.write();
                             let (kind, part) = self.profile_here().unwrap_or((ItemKind::Duct, panel::DUCT_PART.into()));
                             parts::ensure_in_project(prj, db, &part);
                             if kind == ItemKind::Busbar {
@@ -4400,6 +4569,7 @@ impl PanelUi {
                     match self.start.take() {
                         None => self.start = Some(sn),
                         Some(a) if (a.x - sn.x).abs() > 0.1 && (a.y - sn.y).abs() > 0.1 => {
+                            let prj = prj.write();
                             let id = prj.new_id();
                             let (x, y) = (a.x.min(sn.x), a.y.min(sn.y));
                             let (w, h) = ((a.x - sn.x).abs(), (a.y - sn.y).abs());
@@ -4428,7 +4598,7 @@ impl PanelUi {
                     }
                 }
                 if (finish || enter) && self.path_points.len() >= 2 {
-                    let id = self.add_routing_path(prj, ei);
+                    let id = self.add_routing_path(prj.write(), ei);
                     self.selected_object = Some(id);
                 }
             }
@@ -4441,7 +4611,7 @@ impl PanelUi {
                 }
                 if (finish || enter) && self.path_points.len() >= 2 {
                     let points = std::mem::take(&mut self.path_points);
-                    match panel::add_pipe_run(prj, ei, self.face, &points, None, None, None) {
+                    match panel::add_pipe_run(prj.write(), ei, self.face, &points, None, None, None) {
                         Ok(id) => self.selected_object = Some(id),
                         Err(e) => self.status = e,
                     }
@@ -4452,7 +4622,7 @@ impl PanelUi {
                     match self.start.take() {
                         None => self.start = Some(sn),
                         Some(a) if (a.x - sn.x).abs() > 0.1 && (a.y - sn.y).abs() > 0.1 => {
-                            let id = self.add_reservation(prj, ei, a, sn);
+                            let id = self.add_reservation(prj.write(), ei, a, sn);
                             self.selected_object = Some(id);
                         }
                         Some(_) => {}
@@ -4461,6 +4631,7 @@ impl PanelUi {
             }
             Tool::PlaceDevice(tag) => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
+                    let prj = prj.write();
                     let size = panel::device_size(prj, &tag);
                     let on_floor = self.in_room && self.face == Face::Bottom;
                     let (w, h) = size.map(|s| (s.w, if on_floor { s.d } else { s.h })).unwrap_or((panel::DEFAULT_DEVICE.0, panel::DEFAULT_DEVICE.1));
@@ -4483,20 +4654,20 @@ impl PanelUi {
             Tool::Walls | Tool::InnerWalls => {}
             Tool::Paste => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
-                    self.place_clip(prj, db, ei, q);
+                    self.place_clip(prj.write(), db, ei, q);
                 }
             }
             // A click on the face shown: the plane in front of it.
             Tool::Plane(kind) => {
                 if resp.clicked_by(PointerButton::Primary) {
-                    self.add_plane(prj, kind);
+                    self.add_plane(prj.write(), kind);
                     self.set_tool(Tool::Select);
                 }
             }
             Tool::Opening(opening) => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
                     let (w, _) = opening.size();
-                    match panel::add_opening(prj, ei, opening, self.face, Some(q.x - w / 2.0), None, None) {
+                    match panel::add_opening(prj.write(), ei, opening, self.face, Some(q.x - w / 2.0), None, None) {
                         Ok(id) => self.select_item(id),
                         Err(e) => self.status = e,
                     }
@@ -4504,6 +4675,7 @@ impl PanelUi {
             }
             Tool::Accessory(part) => {
                 if let (true, Some(q)) = (resp.clicked_by(PointerButton::Primary), plate) {
+                    let prj = prj.write();
                     if db.get(&part).is_some() {
                         parts::ensure_in_project(prj, db, &part);
                     }
@@ -4519,6 +4691,7 @@ impl PanelUi {
             }
             Tool::Macro(name) => {
                 if let (true, Some(sn)) = (resp.clicked_by(PointerButton::Primary), snapped) {
+                    let prj = prj.write();
                     if let Some(m) = panel::all_macros(prj).into_iter().find(|m| m.name == name) {
                         for it in m.items.iter().filter(|i| !i.part.is_empty()) {
                             if db.get(&it.part).is_some() {
@@ -4785,7 +4958,7 @@ impl PanelUi {
     /// The control points of the selected wire, cable or tube on the face shown: a right
     /// click on one or on a wire, cable or tube keeps it for the context menu, a drag
     /// moves one. True where that took the input.
-    fn control_points_2d(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &mut Project, ei: usize, rect: Rect, an: &Analysis) -> bool {
+    fn control_points_2d(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &mut CopyOnWrite<'_>, ei: usize, rect: Rect, an: &Analysis) -> bool {
         let (face, offset, zoom, tol) = (self.face, self.offset, self.zoom, 6.0 / self.zoom);
         let fm = prj.layout.enclosures[ei].face_offset(face);
         let mirror = self.mirror(&prj.layout.enclosures[ei]);
@@ -4831,14 +5004,14 @@ impl PanelUi {
                 self.status = format!("ΔX {:.0}  ΔY {:.0} mm", shift.x, shift.y);
             }
             if !ui.input(|i| i.pointer.button_down(PointerButton::Primary)) {
-                self.drop_control(prj, an);
+                self.drop_control(prj.write(), an);
             }
             return true;
         }
         self.route_menu.is_some() && resp.secondary_clicked()
     }
 
-    fn select_and_move(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &mut Project, ei: usize, rect: Rect, an: &Analysis) {
+    fn select_and_move(&mut self, ui: &egui::Ui, resp: &egui::Response, prj: &mut CopyOnWrite<'_>, ei: usize, rect: Rect, an: &Analysis) {
         let gestures = crate::gestures::get(ui.ctx());
         let mods = ui.input(|i| i.modifiers);
         let shift = gestures.held(Role::AddToSelection, mods);
@@ -4900,11 +5073,12 @@ impl PanelUi {
                 self.drag = Some(MoveDrag { start: q, originals, resize: None });
             }
         }
-        if ui.input(|i| i.pointer.button_down(PointerButton::Primary)) {
+        // The items are put where the pointer is: a frame it did not move in writes nothing.
+        if ui.input(|i| i.pointer.button_down(PointerButton::Primary) && i.pointer.delta() != Vec2::ZERO) {
             let ptr = ui.input(|i| i.pointer.hover_pos()).or_else(|| resp.interact_pointer_pos());
             if let (Some(drag), Some(ptr)) = (&self.drag, ptr) {
                 let q = to_plate(ptr);
-                let e = &mut prj.layout.enclosures[ei];
+                let e = &mut prj.write().layout.enclosures[ei];
                 if let Some(resize) = &drag.resize {
                     if let Some(item) = e.items.iter_mut().find(|i| i.id == resize.id) {
                         let coordinate = if resize.original.horizontal() { q.x } else { q.y };
@@ -4955,7 +5129,7 @@ impl PanelUi {
                     .as_ref()
                     .map(|r| vec![r.id])
                     .unwrap_or_else(|| drag.originals.iter().map(|o| o.0).collect());
-                panel::capture_anchors(&mut prj.layout.enclosures[ei], &changed);
+                panel::capture_anchors(&mut prj.write().layout.enclosures[ei], &changed);
             }
         }
 
@@ -4998,7 +5172,7 @@ impl PanelUi {
         }
     }
 
-    fn rotate_while_moving(&mut self, ui: &egui::Ui, prj: &mut Project, ei: usize, pointer: Option<P>) {
+    fn rotate_while_moving(&mut self, ui: &egui::Ui, prj: &mut CopyOnWrite<'_>, ei: usize, pointer: Option<P>) {
         if !ui.input(|i| i.pointer.button_down(PointerButton::Primary)) {
             return;
         }
@@ -5013,7 +5187,7 @@ impl PanelUi {
                 .filter(|item| ids.contains(&item.id) && matches!(item.kind, ItemKind::Device | ItemKind::Accessory))
                 .map(|item| (item.id, panel::device_rotation(prj, item)))
                 .collect();
-            let e = &mut prj.layout.enclosures[ei];
+            let e = &mut prj.write().layout.enclosures[ei];
             for item in e.items.iter_mut().filter(|item| ids.contains(&item.id)) {
                 for _ in 0..if counter_clockwise { 3 } else { 1 } {
                     item.rotate();
@@ -5129,6 +5303,13 @@ fn face_summary(items: &[&PanelItem]) -> String {
     .map(|(n, one, many)| if n == 1 { one.to_string() } else { many })
     .collect();
     if parts.is_empty() { tr("empty").to_string() } else { parts.join(", ") }
+}
+
+/// What a cut took from the panel layout ([`PanelUi::cut_items`]).
+pub struct Cut {
+    pub clip: panel::PanelClip,
+    /// The devices among the items cut: back to the devices to place.
+    pub devices: usize,
 }
 
 #[cfg(test)]

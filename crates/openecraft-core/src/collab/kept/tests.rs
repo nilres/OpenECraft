@@ -183,6 +183,11 @@ fn a_change_of_a_page_another_user_removed_is_kept() {
     assert_eq!(after.pages.len(), last);
     let kept = Kept::capture(&base, &mine, &after, KeptReason::Changed).unwrap();
     assert_eq!(kept.targets, vec![Target::Page(mine.pages[last].id)]);
+    // Taken over again, the page comes back where it was, with the change.
+    assert_eq!(kept.differing(&after), kept.targets);
+    let restored = restore(&after, &kept.project, &kept.differing(&after));
+    assert_eq!(restored.pages, mine.pages);
+    assert!(kept.differing(&restored).is_empty());
     // A page removed locally is no lost change.
     let mut removed = base.clone();
     removed.pages.remove(last);

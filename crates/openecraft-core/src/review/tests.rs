@@ -212,3 +212,17 @@ fn a_page_name_several_pages_share_refuses_the_import() {
     assert!(err.starts_with("Change request CR-1: ") && err.contains("rename one of them"), "{err}");
     assert_eq!(prj.review, before);
 }
+
+#[test]
+fn reviews_with_positions_that_are_not_numbers_are_the_same_only_with_the_same_numbers() {
+    let at = |x: f32| Review { comments: vec![Comment { id: 1, pos: p(x, 1.0), ..Default::default() }], markups: vec![Markup { id: 2, a: p(0.0, x), ..Default::default() }], ..Default::default() };
+    assert!(at(f32::NAN).same(&at(f32::NAN)));
+    assert!(at(f32::INFINITY).same(&at(f32::INFINITY)));
+    assert!(at(2.0).same(&at(2.0)));
+    assert!(!at(f32::NAN).same(&at(f32::INFINITY)));
+    assert!(!at(f32::INFINITY).same(&at(f32::NEG_INFINITY)));
+    assert!(!at(f32::NAN).same(&at(2.0)));
+    let mut other = at(f32::NAN);
+    other.comments[0].text = "x".into();
+    assert!(!at(f32::NAN).same(&other));
+}

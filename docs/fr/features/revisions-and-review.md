@@ -7,7 +7,7 @@ Révisions avec pages verrouillées et modifications marquées, le circuit d'app
 Une révision enregistre un instantané de toutes les pages et peut les valider
 (verrouiller) ; les pages verrouillées sont en lecture seule. Les modifications depuis
 la dernière révision diffusée (symboles, fils, textes, graphiques, cotes, images,
-définitions de liaisons et de câbles, pages et leurs propriétés ajoutés / modifiés /
+définitions de liaisons et de câbles, pièces en T, régions, pages et leurs propriétés ajoutés / modifiés /
 supprimés) sont listées, marquées sur les pages par un triangle de révision et
 rapportées dans la *vue d'ensemble des révisions* ; les éléments modifiés nomment les
 propriétés modifiées avec l'ancienne et la nouvelle valeur
@@ -59,6 +59,15 @@ autre visionneuse : notes, zones de texte, surlignages, formes, réponses) sont 
 dans le calque de revue (*Révision › Importer des commentaires PDF…*, commande
 `import_pdf_comments`) ; les rectangles et les lignes deviennent aussi des annotations
 redline, les commentaires déjà importés sont ignorés.
+
+Le nom des commentaires, réponses, annotations, approbations et nouvelles révisions, qui
+est aussi le nom comparé aux approbateurs, est un nom que le serveur de projets connaît
+(l'utilisateur du projet partagé ouvert, même si la connexion a expiré,
+l'appelant qu'un serveur derrière Cloudflare Access nomme, l'utilisateur connecté, un
+nom d'utilisateur saisi pour le serveur) ; sans lui, le nom de *Paramètres › Général*
+(aussi le créateur d'un nouveau projet), sinon le nom du compte de cet ordinateur ou le
+créateur du projet. Un nom défini là change le nom avec lequel les approbations sont
+vérifiées.
 
 ## Demandes de modification
 

@@ -25,156 +25,6 @@ pub use crate::model::field::{Field, FieldRules, Node, Outline, Place, RouteDef,
 
 // ---------------------------------------------------------------------- model
 
-impl Field {
-    pub fn is_empty(&self) -> bool {
-        self.nodes.is_empty() && self.places.is_empty() && self.outlines.is_empty() && self.bonds.is_empty() && self.accessories.is_empty() && self.routes.is_empty()
-    }
-
-    pub fn node(&self, id: u64) -> Option<&Node> {
-        self.nodes.iter().find(|n| n.id == id)
-    }
-
-    pub fn segment(&self, id: u64) -> Option<&Segment> {
-        self.segments.iter().find(|s| s.id == id)
-    }
-
-    /// Name of a node, `N<id>` without one.
-    pub fn node_name(&self, id: u64) -> String {
-        match self.node(id) {
-            Some(n) if !n.name.is_empty() => n.name.clone(),
-            _ => format!("N{id}"),
-        }
-    }
-
-    /// Name of a segment, `S<id>` without one.
-    pub fn segment_name(&self, id: u64) -> String {
-        match self.segment(id) {
-            Some(s) if !s.name.is_empty() => s.name.clone(),
-            _ => format!("S{id}"),
-        }
-    }
-
-    /// Length of a segment in metres: as set, otherwise the distance of its nodes.
-    pub fn segment_length(&self, s: &Segment) -> f32 {
-        if s.length > 0.0 {
-            return s.length;
-        }
-        match (self.node(s.a), self.node(s.b)) {
-            (Some(a), Some(b)) => ((a.x - b.x).powi(2) + (a.y - b.y).powi(2) + (a.z - b.z).powi(2)).sqrt(),
-            _ => 0.0,
-        }
-    }
-
-    /// Removes a node with its segments and places.
-    pub fn remove_node(&mut self, id: u64) -> bool {
-        let n = self.nodes.len();
-        self.nodes.retain(|x| x.id != id);
-        let gone: Vec<u64> = self.segments.iter().filter(|s| s.a == id || s.b == id).map(|s| s.id).collect();
-        self.segments.retain(|s| s.a != id && s.b != id);
-        self.places.retain(|p| p.node != id);
-        for r in &mut self.routes {
-            r.via.retain(|v| *v != id);
-            r.avoid.retain(|s| !gone.contains(s));
-        }
-        self.nodes.len() != n
-    }
-
-    pub fn remove_segment(&mut self, id: u64) -> bool {
-        let n = self.segments.len();
-        self.segments.retain(|s| s.id != id);
-        for r in &mut self.routes {
-            r.avoid.retain(|s| *s != id);
-        }
-        self.segments.len() != n
-    }
-
-    /// Route definition of a cable (created on demand).
-    pub fn route_mut(&mut self, cable: &str) -> &mut RouteDef {
-        if let Some(i) = self.routes.iter().position(|r| r.cable == cable) {
-            return &mut self.routes[i];
-        }
-        self.routes.push(RouteDef { cable: cable.into(), ..Default::default() });
-        self.routes.last_mut().expect("just pushed")
-    }
-
-    /// Cable routes and accessories, independent of device endpoint tags.
-    pub fn rename_cable(&mut self,old:&str,new:&str) {
-        for route in self.routes.iter_mut().filter(|route|route.cable==old) {route.cable=new.into();}
-        for accessory in self.accessories.iter_mut().filter(|accessory|accessory.cable==old) {accessory.cable=new.into();}
-    }
-}
-
-impl SegmentKind {
-    pub const ALL: [SegmentKind; 7] = [SegmentKind::Tray, SegmentKind::Ladder, SegmentKind::Trunking, SegmentKind::Conduit, SegmentKind::DragChain, SegmentKind::Buried, SegmentKind::Free];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            SegmentKind::Tray => tr("Cable tray"),
-            SegmentKind::Ladder => tr("Cable ladder"),
-            SegmentKind::Trunking => tr("Trunking"),
-            SegmentKind::Conduit => tr("Conduit"),
-            SegmentKind::DragChain => tr("Drag chain"),
-            SegmentKind::Buried => tr("Buried"),
-            SegmentKind::Free => tr("Free run"),
-        }
-    }
-
-    pub fn key(self) -> &'static str {
-        match self {
-            SegmentKind::Tray => "tray",
-            SegmentKind::Ladder => "ladder",
-            SegmentKind::Trunking => "trunking",
-            SegmentKind::Conduit => "conduit",
-            SegmentKind::DragChain => "drag_chain",
-            SegmentKind::Buried => "buried",
-            SegmentKind::Free => "free",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Option<SegmentKind> {
-        SegmentKind::ALL.into_iter().find(|k| k.key() == key.trim().to_ascii_lowercase())
-    }
-
-    /// Metal carriers are part of the equipotential bonding.
-    pub fn metallic(self) -> bool {
-        matches!(self, SegmentKind::Tray | SegmentKind::Ladder | SegmentKind::Trunking)
-    }
-
-    /// Cost of a metre against a cable carrier: free runs only where nothing else goes.
-    fn factor(self) -> f32 {
-        if self == SegmentKind::Free { 3.0 } else { 1.0 }
-    }
-}
-
-impl Segment {
-    pub fn accepts(&self, class: Class) -> bool {
-        self.classes == 0 || self.classes & class.bit() != 0
-    }
-
-    /// Usable cross-section in mm² with the fill limit; `None` without dimensions.
-    pub fn capacity(&self, fill: f32) -> Option<f32> {
-        (self.width > 0.0 && self.height > 0.0).then(|| self.width * self.height * fill / 100.0 * (1.0 - self.reserve / 100.0))
-    }
-}
-
-impl RouteDef {
-    pub fn is_empty(&self) -> bool {
-        self.via.is_empty() && self.avoid.is_empty()
-    }
-}
-
-impl Default for FieldRules {
-    fn default() -> Self {
-        FieldRules { reserve: 0.5, cabinet: 1.5, cut: 0.5, fill: 40.0, bend_factor: 10.0, main_earth: "MET".into(), continuity: true }
-    }
-}
-
-impl FieldRules {
-    pub fn is_default(&self) -> bool {
-        *self == FieldRules::default()
-    }
-}
-
 // ---------------------------------------------------------------------- planning
 
 #[derive(Clone, Debug, PartialEq)]
@@ -566,6 +416,17 @@ pub fn material(prj: &Project) -> Vec<(String, f32, Vec<String>)> {
         e.1.extend(used);
     }
     m.into_iter().map(|(k, (q, u))| (k, (q * 100.0).round() / 100.0, u)).collect()
+}
+
+/// Behaviour of [`Segment`] that needs more than the model.
+pub trait SegmentExt {
+    fn accepts(&self, class: Class) -> bool;
+}
+
+impl SegmentExt for Segment {
+    fn accepts(&self, class: Class) -> bool {
+        self.classes == 0 || self.classes & class.bit() != 0
+    }
 }
 
 #[cfg(test)]

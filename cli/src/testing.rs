@@ -50,7 +50,7 @@ fn json(value: &impl serde::Serialize) -> ehttp::Response {
 }
 
 fn error(status: u16, text: &str) -> ehttp::Response {
-    response(status, serde_json::to_vec(&ApiError { error: text.into() }).unwrap())
+    response(status, serde_json::to_vec(&ApiError { error: text.into(), ..Default::default() }).unwrap())
 }
 
 fn decode(s: &str) -> String {
@@ -244,7 +244,7 @@ impl FakeServer {
         let mut parts = self.parts.borrow_mut();
         let Some(part) = parts.iter_mut().find(|p| p.number == segments[0]) else { return error(404, "part not found") };
         match (segments[1].as_str(), segments.get(2)) {
-            ("history", None) => json(&vec![HistoryEntry { revision: 1, time: 0, user: "ann".into(), change: ChangeKind::Created }]),
+            ("history", None) => json(&vec![HistoryEntry { revision: 1, time: 0, user: "ann".into(), change: ChangeKind::Created, ..Default::default() }]),
             ("history", Some(rev)) if rev == "1" => json(&*part),
             ("history", Some(_)) => error(404, "no such version"),
             ("attachments", None) => {
@@ -286,10 +286,72 @@ pub fn temp_dir(name: &str) -> PathBuf {
     dir
 }
 
+/// The files under `dir`, recursively.
+pub fn walk_files(dir: &std::path::Path) -> Vec<std::path::PathBuf> {
+    let mut found = Vec::new();
+    for entry in std::fs::read_dir(dir).unwrap().flatten() {
+        if entry.path().is_dir() {
+            found.extend(walk_files(&entry.path()));
+        } else {
+            found.push(entry.path());
+        }
+    }
+    found
+}
+
+/// The files under `dir` with their bytes, sorted.
+pub fn folder_bytes(dir: &std::path::Path) -> Vec<(std::path::PathBuf, Vec<u8>)> {
+    let mut all: Vec<_> = walk_files(dir).into_iter().map(|p| (p.clone(), std::fs::read(&p).unwrap())).collect();
+    all.sort();
+    all
+}
+
+/// The files under `dir` by their path in it, with their bytes, sorted.
+pub fn relative_bytes(dir: &std::path::Path) -> Vec<(PathBuf, Vec<u8>)> {
+    folder_bytes(dir).into_iter().map(|(p, b)| (p.strip_prefix(dir).unwrap().to_path_buf(), b)).collect()
+}
+
+/// Makes the project data of a project folder or split project (`file`: `project.json` or the
+/// index) look like the format before this one.
+pub fn make_older(file: &std::path::Path) {
+    let mut v: serde_json::Value = serde_json::from_slice(&std::fs::read(file).unwrap()).unwrap();
+    v["project"]["format"] = (openecraft_core::model::FORMAT - 1).into();
+    std::fs::write(file, serde_json::to_string_pretty(&v).unwrap()).unwrap();
+}
+
+/// A project file of format 0.
+pub const OLD: &str = r#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#;
+
 /// Runs a tool or a command of a plugin with JSON arguments.
 pub fn run(s: &mut Session, tool: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
     let entry = crate::tools::lookup(s, tool).unwrap_or_else(|| panic!("no tool or command {tool}"));
     crate::tools::call(s, entry, args.as_object().unwrap())
+}
+
+/// Runs `tool` and checks that it was one undo step named `step` that undo takes back exactly (and redo
+/// brings back), made by the command line; gives what the tool answered.
+pub fn one_step(s: &mut Session, tool: &str, args: serde_json::Value, step: &str) -> serde_json::Value {
+    let (before, steps) = (s.project().unwrap().clone(), s.steps().len());
+    let r = run(s, tool, args).unwrap();
+    let after_steps = s.steps();
+    assert_eq!(after_steps.len(), steps + 1, "{tool}: one step");
+    assert_eq!(after_steps.last(), Some(&(openecraft_core::engine::Origin::Cli, step.to_string())), "{tool}: named {step}, from the command line");
+    let after = s.project().unwrap().clone();
+    assert!(after != before, "{tool} changed nothing");
+    run(s, "undo", serde_json::json!({})).unwrap();
+    assert!(*s.project().unwrap() == before, "{tool}: undo takes the step back exactly");
+    run(s, "redo", serde_json::json!({})).unwrap();
+    assert!(*s.project().unwrap() == after, "{tool}: redo brings it back");
+    r
+}
+
+/// Runs `tool`, which fails: the project and the history stay as they were.
+pub fn refused(s: &mut Session, tool: &str, args: serde_json::Value) -> String {
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let e = run(s, tool, args).expect_err(&format!("{tool} should fail"));
+    assert!(*s.project().unwrap() == before, "{tool}: a failure changes nothing");
+    assert_eq!(s.steps(), steps, "{tool}: a failure records no step");
+    e
 }
 
 /// Session with a new, empty project.

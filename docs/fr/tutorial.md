@@ -20,15 +20,22 @@ ci-dessous peuvent y être essayées.
 - *Fichier › Nouveau › Nouveau projet* démarre un projet vide avec une page de schéma ;
   les modèles en dessous partent d'un modèle intégré (cadres de style IEC ou NFPA,
   structure, potentiels) et *À partir d'un fichier modèle…* de n'importe quel projet
-  enregistré. *Fichier › Départ*, sur lequel l'éditeur
+  enregistré. La **page d'accueil**, un onglet à côté de la page sur lequel l'éditeur
   s'ouvre, montre les mêmes choix, les projets ouverts en dernier à côté des projets de
-  démonstration et d'exemple et les projets du serveur de projets (*Fichier › Paramètres
-  › Au démarrage* rouvre plutôt le dernier projet).
+  démonstration et d'exemple, les chapitres de ce tutoriel et les nouveautés (*Fichier ›
+  Paramètres › Au démarrage* rouvre plutôt le dernier projet et désactive la page
+  d'accueil). *Fichier › Ouvrir le projet* liste les projets récents selon le jour de leur
+  dernière ouverture et les projets du serveur de projets.
 - *Données de projet › Propriétés du projet…* contient les données du projet affichées
   dans les cartouches (nom, client, auteur) ainsi que le cadre et le cartouche par défaut.
 - Le projet est enregistré dans un seul fichier `.oec` (*Fichier › Enregistrer*, Ctrl+S).
-  Dans le navigateur, le projet est conservé dans le stockage du navigateur et téléchargé
-  avec *Fichier › Télécharger le projet*.
+  Dans le navigateur, le projet est conservé comme dossier de projet dans le système de
+  fichiers privé du navigateur, écrit fichier par fichier (un projet qu'une version
+  antérieure gardait dans le stockage du navigateur y est déplacé), et téléchargé avec
+  *Fichier › Télécharger le projet*. Un dossier de projet (`.oecproj`) ouvert là est copié
+  dans ce système de fichiers et enregistré à chaque modification (*Fichier › Enregistrer* ne
+  télécharge rien pour lui) ; *Fichier › Ouvrir le
+  projet* le liste.
   Pour la gestion de versions (git), la version de bureau l'enregistre aussi comme projet
   fractionné (*Fichier › Enregistrer comme projet fractionné…*) : un dossier avec l'index
   `<name>.oecp` et un petit fichier par page, appareil et article, de sorte qu'une
@@ -37,17 +44,24 @@ ci-dessous peuvent y être essayées.
   (le dossier contient le fichier `Name.oecproj` avec le nom, le format de fichier,
   l'ID du projet et les normes, `project.json`, les dossiers `pages`, `data`, `documents`
   pour les fichiers intégrés, `models` et, dès que le projet les utilise, `library` avec
-  un fichier par article, symbole, cartouche, cadre, schéma de rapport et macro dans `library/general/<kind>/`).
+  un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page, calque, formulaire de rapport, jeu de règles, schéma de repérage et définition de rapport, et un pour la table de styles de tracé et un pour le dictionnaire, dans `library/general/<kind>/`).
   Ensuite, un dossier de projet est enregistré à chaque modification, y compris annuler et rétablir : il n'y a plus rien à enregistrer, et *Fichier › Enregistrer sous…* écrit un
-  nouveau dossier. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
+  nouveau dossier. Ce dossier est un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main (dans le gestionnaire de fichiers) garde l'ID de son original : ouvert alors que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, l'éditeur demande si la copie reçoit un nouvel ID de projet (*Donner un nouvel ID*) ou le garde (*Conserver*, pour une copie qui doit continuer comme le même projet) ; *Fichier › Informations sur le projet › Nouvel ID de projet* en donne un plus tard. Un dossier déplacé ne fait pas l'objet de la question, ni aucun dossier dans un arbre de travail git, où une copie ne se distingue pas d'un clone. Le dossier que cet ordinateur a ouvert en premier compte comme l'original. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
   `library`, dans un seul fichier à envoyer. Limites : un enregistrement écrit plusieurs
   fichiers l'un après l'autre et n'est pas encore journalisé sur l'ensemble, de sorte
   qu'un plantage au milieu peut laisser un mélange d'anciens et de nouveaux fichiers ;
-  gardez une copie ou utilisez git. La version web garde son fichier unique.
+  gardez une copie ou utilisez git. Avant la première modification d'un jour, le dossier
+  garde une sauvegarde de ses fichiers de projet, `backup.oecz` (elle s'ouvre comme toute
+  archive ; celle prise par une autre version est gardée sept jours). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. Une modification faite dans l'éditeur ne le met pas encore à jour : la première ouverture après une modification, comme celle après un git checkout ou pull, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde. Un dossier dans
+  lequel une fusion git a laissé un fichier avec les deux versions, ou un fichier qui
+  n'est pas du JSON valide, n'est pas ouvert : le message nomme le fichier et la date de
+  la sauvegarde. Si des fichiers ont changé depuis la dernière écriture de l'application
+  (une fusion, un pull) et que les données du projet ont des erreurs, l'ouverture
+  avertit ; *Projets › Vérification › Vérifier le projet* les montre et les répare. La version web garde son fichier unique.
 - *Fichier › Fermer le projet* (Ctrl+Shift+F4) ferme le projet, propose d'enregistrer
   les modifications non enregistrées et ferme ses pages de schéma, implantations
-  d'armoire et outils : seul *Fichier › Départ* reste jusqu'à ce qu'un projet soit
-  ouvert ou commencé.
+  d'armoire et outils : leurs panneaux restent vides à leur place, la page d'accueil
+  devant, jusqu'à ce qu'un projet soit ouvert ou commencé.
 
 ## 2. Pages et structure
 
@@ -87,7 +101,8 @@ ci-dessous peuvent y être essayées.
   placées ; `*` et `?` sont des caractères génériques. Cliquez sur une entrée, puis
   cliquez dans la page pour la placer. Le placement continue jusqu'à Esc ou un clic
   droit. L'étoile garde une entrée parmi les favoris ; les dernières utilisées viennent
-  en premier.
+  en premier. *Monter* et *Descendre* dans le menu contextuel d'un favori changent leur
+  ordre.
 - R fait pivoter et M reflète le symbole en cours de placement (ou la sélection). Les
   touches se modifient dans *Fichier › Paramètres › Touches et gestes*, comme les boutons
   de la souris et les touches de modification.
@@ -110,13 +125,17 @@ ci-dessous peuvent y être essayées.
   Esc ou un clic droit termine l'outil. Un fil qui se termine dans le vide est signalé
   par la vérification *Extrémités de connexion ouvertes*. Avec *Édition › Connexion auto*
   activé, les symboles placés dans l'alignement d'autres sont reliés automatiquement.
+  Un symbole placé ou déplacé sur une connexion droite y est inséré : la connexion est
+  coupée à ses points de connexion.
 - Les potentiels (`L1`, `+24V`, `0V`, …) sont des symboles de potentiel (*Insertion ›
   Potentiel* ou la bibliothèque *Potentiels*) ; *Liaisons › Potentiels* définit leur
   type, leur tension, la couleur et la section des fils. Le navigateur *Non placés* liste
   les potentiels définis qui ne sont encore sur aucune page.
 - Les points d'interruption (*Insertion › Point d'interruption*) prolongent un réseau
   d'une page à l'autre ; leurs renvois se règlent dans *Liaisons › Renvois…* (étoile ou
-  chaîne).
+  chaîne). Dans une chaîne, un point dont la flèche pointe vers la droite ou vers le bas
+  continue sur la page suivante ; *Sens dans la chaîne* dans ses propriétés le rend
+  entrant ou sortant quelle que soit sa flèche.
 - *Liaisons › Numérotation des fils…* numérote les liaisons (par potentiel, par page,
   formats tels que `{page}.{n}`) ; un numéro saisi dans les propriétés d'un fil est
   conservé. *Un numéro par fil* donne plutôt à chaque fil entre deux points de
@@ -194,7 +213,10 @@ ci-dessous peuvent y être essayées.
   et l'affectation API à leur forme graphique.
 - La nomenclature totalise tous les articles des appareils, bornes, câbles, faisceaux, du
   matériel d'implantation d'armoire, des embouts et du matériel de marquage ; les
-  ensembles listent leurs composants.
+  ensembles listent leurs composants. Son formulaire dans *Données de base ›
+  Formulaires* propose aussi les données des articles comme colonnes (lettre
+  d'identification, référence de commande, fournisseur, poids, …) : un formulaire qui en
+  coche une l'affiche, le formulaire standard garde les colonnes du rapport.
 - *Données de projet › Modifier dans un tableau* modifie en masse les appareils,
   liaisons, bornes, câbles, broches de connecteur, points API, pages et articles (filtre,
   remplissage, rechercher et remplacer, CSV) ; les navigateurs l'ouvrent pour leurs
@@ -223,6 +245,11 @@ ci-dessous peuvent y être essayées.
   repérage pour les logiciels de marquage), le KBL et les plans de clouage des faisceaux,
   les tables API, AutomationML et les formats 3D. Les exports avec options les demandent
   d'abord.
+- Chaque repère d'appareil de la Nomenclature et de la Liste des appareils mène à la
+  Fonction principale de son appareil : dans le PDF à sa place sur la page, dans
+  l'éditeur par Ctrl + clic ou un double-clic sur le repère à sa page. Une ligne de la
+  Liste des appareils dont l'appareil n'a pas de Fonction principale mène, comme avant,
+  à sa page dans son ensemble.
 - *Fichier › Imprimer* ouvre toutes les pages ou la page courante dans le navigateur avec
   sa boîte de dialogue d'impression.
 - *Données de projet › Exporter en PDF dans la langue* écrit le PDF dans l'une des
@@ -245,4 +272,5 @@ commande (`cargo run -p openecraft-cli -- help`) et le serveur MCP pour les agen
 (`openecraft-cli mcp`) offrent les mêmes commandes, vérifications, rapports et exports, et
 les plugins ajoutent les leurs (voir [plugins.md](plugins.md)) ; dans l'éditeur, ils se
 trouvent dans *Plugins › Commandes de plugin*, où l'étoile épingle une commande à
+l'onglet *Plugins* ; *Monter* / *Descendre* à côté d'un favori fixent l'ordre de
 l'onglet *Plugins*.

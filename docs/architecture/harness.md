@@ -41,11 +41,11 @@ wire from the schematic to the cutting list.
 Today a harness is stored data of the project with its own commands and exports; see
 [../harness-interface.md](../harness-interface.md) for the user view. In code:
 
-- `crates/openecraft-core/src/harness.rs` and `harness/`: harness model, protection kinds, fixing kinds, part kinds,
+- `crates/openecraft-design/src/harness.rs` and `harness/`: harness model, protection kinds, fixing kinds, part kinds,
   wire assignment by device and pin, stale-assignment query.
-- `crates/openecraft-core/src/harness_export.rs`: wire processing list and the harness JSON format
+- `crates/openecraft-harness-formats/src/harness_export.rs`: wire processing list and the harness JSON format
   (`openecraft.harness`).
-- `crates/openecraft-core/src/kbl.rs`: KBL 2.4 SR-1 writer.
+- `crates/openecraft-harness-formats/src/kbl.rs`: KBL 2.4 SR-1 writer.
 - `crates/openecraft-api/src/builtin/harnesses.rs`: the `harnesses` plugin, the commands that read and edit the data.
 - `crates/openecraft-canvas/src/panel_ui/routing_ui.rs` and `scene3d.rs`: routing on the panel layout and the 3D scene.
 - Today's topology comes from the stored harness, from the panel layout's wire routes, or as a generated star

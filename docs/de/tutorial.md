@@ -21,16 +21,22 @@ sich daran ausprobieren.
 - *Datei › Neu › Neues Projekt* beginnt ein leeres Projekt mit einer Schaltplanseite; die
   Vorlagen darunter beginnen mit einer mitgelieferten Vorlage (Rahmen im IEC- oder
   NFPA-Stil, Struktur, Potenziale) und *Aus einer Vorlagendatei…* mit einem beliebigen
-  gespeicherten Projekt. *Datei › Start*, mit dem der Editor
-  startet, zeigt dieselbe Auswahl, die zuletzt geöffneten Projekte neben dem Demo- und
-  den Beispielprojekten und die Projekte des Projektservers (*Datei › Einstellungen ›
-  Beim Start* öffnet stattdessen das letzte Projekt wieder).
+  gespeicherten Projekt. Die **Startseite**, ein Reiter neben der Seite, mit dem der
+  Editor startet, zeigt dieselbe Auswahl, die zuletzt geöffneten Projekte neben dem Demo-
+  und den Beispielprojekten, die Kapitel dieses Tutorials und die Neuerungen (*Datei ›
+  Einstellungen › Beim Start* öffnet stattdessen das letzte Projekt wieder und schaltet
+  die Startseite ab). *Datei › Projekt öffnen* listet die zuletzt verwendeten Projekte
+  nach dem Tag, an dem sie zuletzt geöffnet wurden, und die Projekte des Projektservers.
 - *Projektdaten › Projekteigenschaften…* enthält die Projektdaten, die in den
   Schriftfeldern stehen (Name, Kunde, Ersteller), sowie den Standard-Plotrahmen und das
   Standard-Schriftfeld.
 - Das Projekt wird als eine `.oec`-Datei gespeichert (*Datei › Speichern*, Strg+S). Im
-  Browser liegt das Projekt im Browserspeicher und wird mit *Datei › Projekt
-  herunterladen* heruntergeladen. Für die Versionsverwaltung (git) speichert die
+  Browser liegt das Projekt als Projektordner im privaten Dateisystem des Browsers, Datei
+  für Datei geschrieben (ein Projekt, das eine frühere Version im Browserspeicher hielt,
+  zieht dorthin um), und wird mit *Datei › Projekt herunterladen* heruntergeladen. Ein dort
+  geöffneter Projektordner (`.oecproj`) wird in dieses Dateisystem kopiert und bei jeder
+  Änderung gespeichert (*Datei › Speichern* lädt dafür nichts herunter); *Datei › Projekt
+  öffnen* listet ihn. Für die Versionsverwaltung (git) speichert die
   Desktop-Version es auch als geteiltes Projekt (*Datei › Als geteiltes Projekt
   speichern…*): ein Ordner mit dem Index `<name>.oecp` und einer kleinen Datei je Seite,
   Betriebsmittel und Artikel, sodass eine Änderung nur die Dateien berührt, die sie
@@ -38,16 +44,23 @@ sich daran ausprobieren.
 - Das erste *Datei › Speichern* eines neuen Projekts schreibt in der Desktop-Version einen **Projektordner** `Name.oecproj` (der
   Ordner enthält die Datei `Name.oecproj` mit Name, Dateiformat, Projekt-ID und Normen,
   `project.json`, die Ordner `pages`, `data`, `documents` für eingebettete Dateien,
-  `models` und, sobald das Projekt sie nutzt, `library` mit einer Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema und Makro in `library/general/<kind>/`). Danach wird ein Projektordner bei jeder Änderung gespeichert, auch bei Rückgängig und Wiederholen: Es gibt nichts mehr zu speichern, und *Datei › Speichern unter…* schreibt einen neuen Ordner. *Projekt
+  `models` und, sobald das Projekt sie nutzt, `library` mit einer Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular, Regelwerk, Beschriftungsschema und Auswertungsdefinition sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`). Danach wird ein Projektordner bei jeder Änderung gespeichert, auch bei Rückgängig und Wiederholen: Es gibt nichts mehr zu speichern, und *Datei › Speichern unter…* schreibt einen neuen Ordner. Dieser Ordner ist ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand (im Dateimanager) kopierter Ordner behält die ID seines Originals: Wird er geöffnet, solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, fragt der Editor, ob die Kopie eine neue Projekt-ID bekommt (*Neue ID vergeben*) oder sie behält (*Behalten*, für eine Kopie, die als dasselbe Projekt weitergeführt werden soll); *Datei › Projektinformationen › Neue Projekt-ID* vergibt später eine. Bei einem verschobenen Ordner wird nicht gefragt, ebenso bei keinem Ordner in einem git-Arbeitsverzeichnis, wo sich eine Kopie nicht von einem Klon unterscheiden lässt. Als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. *Projekt
   archivieren…* (`.oecz`) packt den Ordner mit seinen `library`-Dateien in eine Datei zum
   Versenden. Grenzen: Ein Speichern schreibt mehrere Dateien nacheinander und ist über
   sie hinweg noch nicht journalisiert, sodass ein Absturz mitten im Speichern eine
   Mischung aus alten und neuen Dateien hinterlassen kann; halten Sie eine Kopie bereit
-  oder nutzen Sie git. Die Web-Version behält ihre einzelne Datei.
+  oder nutzen Sie git. Vor der ersten Änderung eines Tages behält der Ordner eine
+  Sicherung seiner Projektdateien, `backup.oecz` (öffnet sich wie jedes Archiv; eine von
+  einer anderen Version angelegte bleibt sieben Tage). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest, wie eines nach einem git checkout oder pull, nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung. Ein Ordner, in dem ein git-Merge
+  eine Datei mit beiden Fassungen hinterlassen hat, oder eine Datei ohne gültiges JSON wird
+  nicht geöffnet: Die Meldung nennt die Datei und das Datum der Sicherung. Haben sich seit
+  dem letzten Schreiben der App Dateien geändert (ein Merge, ein Pull) und haben die
+  Projektdaten Fehler, warnt das Öffnen; *Projekte › Prüfung › Projekt prüfen* zeigt und
+  repariert sie. Die Web-Version behält ihre einzelne Datei.
 - *Datei › Projekt schließen* (Strg+Umschalt+F4) schließt das Projekt, fragt bei
   ungespeicherten Änderungen nach dem Speichern und schließt seine Schaltplanseiten,
-  Aufbaupläne und Werkzeuge: nur *Datei › Start* bleibt, bis ein Projekt geöffnet oder
-  begonnen wird.
+  Aufbaupläne und Werkzeuge: ihre Fenster bleiben leer an ihrem Platz, die Startseite
+  vorne, bis ein Projekt geöffnet oder begonnen wird.
 
 ## 2. Seiten und Struktur
 
@@ -88,7 +101,8 @@ sich daran ausprobieren.
   Betriebsmittel aus Artikeln und nicht platzierte Funktionen; `*` und `?` sind
   Platzhalter. Einen Eintrag anklicken, dann in die Seite klicken, um ihn zu platzieren.
   Das Platzieren geht weiter bis Esc oder einem Rechtsklick. Der Stern hält einen
-  Eintrag unter den Favoriten; die zuletzt verwendeten stehen vorn.
+  Eintrag unter den Favoriten; die zuletzt verwendeten stehen vorn. *Nach oben* und
+  *Nach unten* im Kontextmenü eines Favoriten ändern ihre Reihenfolge.
 - R dreht und M spiegelt das Symbol, das gerade platziert wird (oder die Auswahl). Die
   Tasten lassen sich in *Datei › Einstellungen › Tasten und Gesten* ändern, ebenso die
   Maustasten und Zusatztasten.
@@ -111,14 +125,18 @@ sich daran ausprobieren.
   Doppelklick beendet die Leitung, Esc oder ein Rechtsklick beendet das Werkzeug. Eine
   Leitung, die im Leeren endet, meldet die Prüfung *Offene Verbindungsenden*. Ist
   *Bearbeiten › Autoverbinden* eingeschaltet, werden Symbole, die in einer Flucht mit
-  anderen platziert werden, automatisch verbunden.
+  anderen platziert werden, automatisch verbunden. Ein Symbol, das auf eine gerade
+  Leitung platziert oder verschoben wird, wird in sie eingefügt: Die Leitung wird an
+  seinen Anschlüssen aufgetrennt.
 - Potenziale (`L1`, `+24V`, `0V`, …) sind Potenzialsymbole (*Einfügen › Potenzial* oder
   die Bibliothek *Potenziale*); *Verbindungen › Potenziale* legt ihre Art, Spannung,
   Aderfarbe und ihren Querschnitt fest. Der Navigator *Nicht platziert* listet
   definierte Potenziale, die noch auf keiner Seite stehen.
 - Unterbrechungspunkte (*Einfügen › Unterbrechungspunkt*) führen ein Netz über Seiten
   hinweg; ihre Querverweise werden in *Verbindungen › Querverweise…* eingestellt (Stern
-  oder Kette).
+  oder Kette). In einer Kette geht ein Punkt, dessen Pfeil nach rechts oder unten zeigt,
+  auf die nächste Seite weiter; *Richtung in der Kette* in seinen Eigenschaften macht ihn
+  unabhängig vom Pfeil ankommend oder abgehend.
 - *Verbindungen › Leitungsnummerierung…* nummeriert die Verbindungen (je Potenzial, je
   Seite, Formate wie `{page}.{n}`); eine Nummer, die in die Eigenschaften einer Leitung
   eingetragen wurde, bleibt erhalten. *Eine Nummer je Leitung* gibt stattdessen jeder
@@ -195,7 +213,10 @@ sich daran ausprobieren.
   grafische Form um.
 - Die Stückliste summiert alle Artikel der Betriebsmittel, Klemmen, Kabel, Kabelbäume,
   des Materials des Schaltschrankaufbaus, der Aderendhülsen und des
-  Beschriftungsmaterials; Baugruppen listen ihre Komponenten.
+  Beschriftungsmaterials; Baugruppen listen ihre Komponenten. Ihr Formular unter
+  *Stammdaten › Formulare* bietet auch die Daten der Artikel als Spalten an
+  (Kennbuchstabe, Bestellnummer, Lieferant, Gewicht, …): ein Formular, das eine davon
+  ankreuzt, zeigt sie, das Standardformular behält die Spalten des Berichts.
 - *Projektdaten › In Tabelle bearbeiten* ändert Betriebsmittel, Verbindungen, Klemmen,
   Kabel, Steckerpins, SPS-Punkte, Seiten und Artikel in großer Zahl (Filtern, Füllen,
   Suchen und Ersetzen, CSV); die Navigatoren öffnen es für ihre Zeilen.
@@ -222,6 +243,11 @@ sich daran ausprobieren.
   DWG, SVG, die Fertigungs-Leitungsliste, Beschriftung (mit Beschriftungsschemata für
   Beschriftungsprogramme), Kabelbaum-KBL und Nagelbrett-Zeichnungen, SPS-Tabellen,
   AutomationML und 3D-Formate. Exporte mit Optionen fragen diese zuerst ab.
+- Jedes Betriebsmittelkennzeichen der Stückliste und der Betriebsmittelliste führt zur
+  Hauptfunktion seines Betriebsmittels: im PDF an ihre Stelle auf der Seite, im Editor
+  mit Strg + Klick oder einem Doppelklick auf das Kennzeichen zu ihrer Seite. Eine Zeile
+  der Betriebsmittelliste, deren Betriebsmittel keine Hauptfunktion hat, führt wie
+  bisher als Ganzes zu seiner Seite.
 - *Datei › Drucken* öffnet alle Seiten oder die aktuelle Seite im Browser mit dessen
   Druckdialog.
 - *Projektdaten › Als PDF in Sprache exportieren* schreibt das PDF in einer der
@@ -243,4 +269,5 @@ Alles oben Genannte steht auch ohne die Oberfläche zur Verfügung: Die Befehlsz
 (`openecraft-cli mcp`) bieten dieselben Befehle, Prüfungen, Berichte und Exporte, und
 Plugins fügen ihre eigenen hinzu (siehe [plugins.md](plugins.md)); im Editor stehen sie
 in *Plugins › Plugin-Befehle*, wo der Stern einen Befehl an die Registerkarte *Plugins*
-heftet.
+heftet; *Nach oben* / *Nach unten* neben einem Favoriten legen die Reihenfolge der
+Registerkarte *Plugins* fest.

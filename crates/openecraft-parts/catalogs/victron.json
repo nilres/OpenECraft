@@ -3,8 +3,15 @@
     "id": "victron",
     "name": "Victron Energy",
     "manufacturer": "Victron Energy",
-    "version": "2026.1",
-    "description": "Off-grid and backup power: MultiPlus-II inverter / charger, Inverter RS Smart Solar, SmartSolar MPPT charge controller, Orion-Tr DC-DC charger, Cerbo GX, SmartShunt and BMV battery monitors, Lynx DC distribution. Most of them are mounted directly on a wall (Wall mounting). Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Off-grid and backup power: MultiPlus-II inverter / charger, Inverter RS Smart Solar, SmartSolar MPPT charge controller, Orion-Tr DC-DC charger, Cerbo GX, SmartShunt and BMV battery monitors, Lynx DC distribution. Most of them are mounted directly on a wall (Wall mounting). Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.victronenergy.com/support-and-downloads/technical-information",
+        "title": "Technical information"
+      }
+    ]
   },
   "parts": [
     {

@@ -14,6 +14,8 @@ A project names who changed it last.	Ett projekt anger vem som senast ändrade d
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En roll är en uppsättning rättigheter. Tilldelningar ger en användare eller grupp en roll för projekt (* och ? som jokertecken, * för alla); en nekande tilldelning tar bort rollens rättigheter, oavsett vad andra tilldelningar ger.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En roll är en uppsättning rättigheter. Tilldelningar ger en användare eller grupp en roll för en tillverkares artiklar (* och ? som jokertecken, * för alla); en nekande tilldelning tar bort rollens rättigheter, oavsett vad andra tilldelningar ger.
 A user name must not be empty or contain blanks	Ett användarnamn får inte vara tomt eller innehålla blanksteg
+A workspace named {} exists already	Det finns redan en arbetsyta med namnet {}
+A workspace needs a name	En arbetsyta behöver ett namn
 Accept any certificate (test installations only)	Acceptera alla certifikat (endast testinstallationer)
 Access rights	Åtkomsträttigheter
 Access settings saved	Åtkomstinställningarna har sparats
@@ -75,7 +77,6 @@ Central lubrication power units	Centralsmörjaggregat
 Centrifugal pumps	Centrifugalpumpar
 Centrifuge	Centrifug
 Certificate	Certifikat
-Changed	Ändrad
 Changed last	Senast ändrade
 Changes allowed	Ändringar tillåtna
 Check control valve	Backventil
@@ -123,7 +124,6 @@ DC-DC converter	DC/DC-omvandlare
 Dashboard	Översikt
 Data recorder	Mätvärdesskrivare
 Database backup	Databasens säkerhetskopia
-Datasheet	Datablad
 Defined roles	Definierade roller
 Delete catalog {} from the server?	Vill du ta bort katalogen {} från servern?
 Delete catalog {}?	Vill du ta bort katalogen {}?
@@ -135,6 +135,7 @@ Delete parts	Ta bort artiklar
 Delete user {}? Their open projects are closed.	Vill du ta bort användaren {}? Användarens öppna projekt stängs.
 Delete user {}? Their sessions and favorites are removed.	Vill du ta bort användaren {}? Användarens sessioner och favoriter tas bort.
 Deleted	Borttagen
+Device description (GSD, ESI)	Enhetsbeskrivning (GSD, ESI)
 Digital sensor, general	Digital givare, allmän
 Directional control valves	Riktningsventiler
 Directional control valves, coaxial	Riktningsventiler, koaxiala
@@ -144,11 +145,11 @@ Directory groups	Katalogtjänstens grupper
 Directory {} exists already. Change it?	Katalogtjänsten {} finns redan. Ändra den?
 Dirt trap	Smutsfälla
 Discard the changes	Ignorera ändringarna
-Discard the unsaved changes of {}?	Vill du ignorera de osparade ändringarna i {}?
 Discontinued	Utgått
 Display device	Indikeringsenhet
 Document holder	Dokumentficka
 Door handle	Dörrhandtag
+Download page	Nedladdningssida
 Drawings box	Ritningsfack
 Drilling pattern: {} holes	Borrmönster: {} hål
 Dryer	Tork
@@ -158,6 +159,7 @@ Duration	Varaktighet
 EDZ archive (7-Zip)	EDZ-arkiv (7-Zip)
 EDZ archive (ZIP)	EDZ-arkiv (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-data (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} representationer, varav {} för kretsschemat
 EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Redigera katalogen {}
@@ -184,6 +186,7 @@ Engine	Drivmaskin
 Enter the address of an openecraft-parts-server and click Connect.	Ange adressen till en openecraft-parts-server och klicka på Anslut.
 Environment variable with the password of the service account	Miljövariabel med tjänstekontots lösenord
 Evaporator	Förångare
+Every link needs a web address (http, https)	Varje länk behöver en webbadress (http, https)
 Everybody who may read the parts sees it.	Alla som får läsa artiklarna ser den.
 Excel	Excel
 Exhaust valves	Avluftningsventiler
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Ingen 2D-frontvy: en enkel rektange
 No 3D model: a box of the mounting dimensions is drawn	Ingen 3D-modell: en låda med monteringsmåtten ritas
 No devices found	Inga apparater hittades
 No ended sessions	Inga avslutade sessioner
+No file for the system dictionary: set {}	Ingen fil för systemordlistan: ange {}
 No grants: the rights by manufacturer apply	Inga tilldelningar: rättigheterna per tillverkare gäller
 No grants: the roles of the users apply	Inga tilldelningar: användarnas roller gäller
 No grants: users have the rights of their role	Inga tilldelningar: användarna har sin rolls rättigheter
 No groups	Inga grupper
 No open sessions	Inga öppna sessioner
 No projects found	Inga projekt hittades
+No settings file for the level {}	Ingen inställningsfil för nivån {}
 No users	Inga användare
 Nobody works on a project	Ingen arbetar med något projekt
 Non-return valves	Backventiler
 None (only grants)	Ingen (endast tilldelningar)
+Not a workspace file: {}	Inte en fil med arbetsytor: {}
 Not mounted	Inte monterat
 Not saved	Inte sparad
 Nothing to save	Inget att spara
@@ -338,6 +344,7 @@ OpenECraft parts server	OpenECraft-artikelserver
 OpenECraft project server	OpenECraft-projektserver
 Other file	Annan fil
 Other labels	Övriga skyltar
+Other link	Annan länk
 Others	Övriga
 Outlet	Utlopp
 Outlet filter	Utloppsfilter
@@ -394,6 +401,7 @@ Pressure intensifiers	Tryckförstärkare
 Pressure switches	Tryckvakter
 Pressure valves	Tryckventiler
 Previous	Föregående
+Product page	Produktsida
 Progressive feeders	Progressiva fördelare
 Project {} not found	Projektet {} hittades inte
 Projects	Projekt
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	Grupperna skulle inte lämna nå
 The last administrator cannot lose the right to manage users	Den sista administratören kan inte förlora rätten att hantera användare
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Företagets logotyp: PNG, JPEG, GIF, WebP eller SVG, högst 512 kB
 The macro {} was not read completely: {}	Makrot {} lästes inte fullständigt: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Tillverkarens nedladdningssidor, onlinekatalog och EPLAN-data för katalogens artiklar
 The password needs at least {} characters	Lösenordet måste ha minst {} tecken
 The passwords do not match	Lösenorden matchar inte
 The project has no devices	Projektet har inga apparater
 The project has no pages	Projektet har inga sidor
 The project has no parts	Projektet har inga artiklar
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektservern ({}) tar emot filformat upp till {}; projektet har format {}. Uppdatera servern.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekten som rollen gäller (* och ? som jokertecken), avgränsade med kommatecken; tomt: alla
 The registration is closed	Registreringen är stängd
 The registration is open	Registreringen är öppen
@@ -594,7 +604,9 @@ Transmitter	Mätomvandlare
 Transporter	Transportanordning
 Undefined	Odefinierad
 Under the part (base)	Under artikeln (sockel)
+Unknown conflict rule: {} (refuse or rename)	Okänd konfliktregel: {} (refuse eller rename)
 Unknown format	Okänt format
+Unknown workspace template: {} ({})	Okänd mall för arbetsyta: {} ({})
 Uploading {} to Vault ({} %)…	Laddar upp {} till Vault ({} %)…
 Uploading {} to Vault…	Laddar upp {} till Vault…
 User account	Användarkonto

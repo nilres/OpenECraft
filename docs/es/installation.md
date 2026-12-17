@@ -147,7 +147,23 @@ o *No buscar actualizaciones* (solo *Buscar actualizaciones* mira, y solo ofrece
 vez no* impide que un instalador de Windows descargado se ejecute al cerrar el editor, se
 ofrece de nuevo en el próximo inicio. La variable de entorno `OPENECRAFT_NO_UPDATE_CHECK`
 (cualquier valor) desactiva la comprobación al inicio para todos los usuarios de un
-equipo. La versión web no tiene actualización propia.
+equipo. Un archivo `installation.json` la decide para todos los usuarios de la instalación: en
+macOS en `/Library/Application Support/OpenECraft` (un archivo dentro del paquete de la
+aplicación firmado lo rompería y desaparecería con la siguiente actualización), en los
+demás junto al programa (en una AppImage, junto al archivo `.AppImage`), en Linux también
+en `/etc/openecraft`; cuenta el primer archivo
+encontrado. `{"update_check": false}` desactiva la comprobación al inicio,
+`{"update_check": true}` busca en cada inicio, incluso con *No buscar actualizaciones*,
+que entonces actúa como *Avisarme de las nuevas versiones e instalarlas cuando yo lo
+diga*. El valor es `true`, `yes`, `1`, `on`, `x` o `false`, `no`, `0`,
+`off`, en mayúsculas o minúsculas; el archivo está en UTF-8, o en UTF-16 con marca de orden
+de bytes (como lo escribe Windows PowerShell 5.1). `OPENECRAFT_NO_UPDATE_CHECK`
+prevalece sobre el archivo. *Ajustes › Actualizaciones* nombra el archivo que decide; un
+archivo que no se puede leer no cambia nada y se muestra allí, igual que las claves que
+OpenECraft no conoce (un `update_check` mal escrito); cualquier otro valor de
+`update_check` no cambia nada y también se muestra allí. El Flatpak y el Snap no
+ven ninguno de esos lugares: allí solo cuentan la variable y el ajuste. La versión web no
+tiene actualización propia.
 
 Al primer inicio de una versión nueva, la ventana *Novedades de OpenECraft* muestra los
 cambios de las versiones desde la que se usó por última vez, tal como los lista
@@ -240,7 +256,20 @@ a la página, la compilación de versión también `THIRD-PARTY-LICENSES.html`
 la compilación); conserve estos archivos al alojar la página.
 
 En el navegador, «Guardar» descarga el archivo de proyecto y «Abrir» usa el selector de
-archivos.
+archivos. El proyecto de la sesión se conserva como carpeta de proyecto en el sistema de
+archivos privado del navegador (OPFS), que el worker `opfs.js` escribe archivo por
+archivo; un proyecto que una versión anterior guardaba en IndexedDB se traslada allí una
+vez. Una segunda pestaña del editor empieza con el proyecto de la carpeta y, como un
+navegador sin ese sistema de archivos o que no puede mover sus archivos, conserva sus
+copias en IndexedDB; el siguiente inicio restaura la copia modificada en último lugar, y
+una carpeta que la página no pudo leer conserva su proyecto. *Archivo › Abrir* de una carpeta
+de proyecto (`.oecproj`) pide su carpeta y guarda una copia en ese sistema de archivos, donde
+se guarda con cada cambio como en el escritorio y se escribe su diario de operaciones;
+*Archivo › Abrir proyecto* lista las carpetas guardadas, para volver a abrirlas. Una carpeta
+que otra pestaña edita se abre allí en solo lectura. La carpeta de su equipo queda como está:
+*Archivo › Guardar como…* descarga el proyecto con los cambios hechos en el navegador, y abrir
+la carpeta otra vez crea una copia nueva sin ellos. La lista también quita una copia con sus
+cambios, lo que no se puede deshacer; hágalo en un equipo que otros también usan.
 
 ### Aviso legal de un editor web
 
@@ -313,9 +342,11 @@ cuarto de hora); la compilación de la imagen lo comprime una vez
 navegadores que lo piden, lo que solo hacen por HTTPS, y 12 MB con gzip en los demás
 casos. Un servidor propio debería enviar también tales copias en lugar de comprimir el
 archivo para cada visitante. Ponga delante un proxy inverso TLS para otras máquinas,
-como para los servidores. Junto a la página están `worker.js`, un worker que busca el
-tendido 3D de un proyecto abierto para que la página siga respondiendo mientras tanto,
-`routing/`, los tendidos de los ejemplos procedentes de la compilación, para que un
+como para los servidores. Junto a la página están `worker.js`, workers que buscan el
+tendido 3D de un proyecto abierto y comprueban el proyecto después de abrirlo, editarlo o
+mostrarlo en otro idioma, para que la página siga respondiendo mientras tanto (*Cancelar* en la barra de estado detiene una comprobación),
+`opfs.js`, el worker que guarda los archivos del sistema de archivos privado del navegador
+y sus bloqueos, para que dos pestañas nunca escriban una carpeta, `routing/`, los tendidos de los ejemplos procedentes de la compilación, para que un
 ejemplo se abra de inmediato, e `i18n/`, los textos de los idiomas distintos del inglés,
 el alemán, el francés y el español (`<code>.tsv`): la página obtiene el archivo de un
 idioma cuando se usa en lugar de llevarlos todos, y muestra el idioma en inglés si falta

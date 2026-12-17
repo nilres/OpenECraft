@@ -1,50 +1,17 @@
-//! The ribbon (see `crate::ribbon`): the quick access row, the tabs with the File tab
-//! that opens the backstage, the command groups of the active tab, the favorite and
-//! recent plugin commands and the external plugins on the Plugins tab, the user's own
-//! groups and the key tips (Alt or F10).
-
 use super::*;
 use crate::commands::{self, Kind};
 use crate::plugin_commands;
 use crate::ribbon::{self, Item, TabId, TABS};
+pub(crate) use openecraft_panes::app::ribbon_ui::*;
 
-/// Key tips shown: on the tabs, or on the commands of a tab.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Tips {
-    Tabs,
-    Commands(TabId),
+/// Commands of plugins under a title: the text of each button and the command it starts.
+type PluginGroup = (String, Vec<(String, openecraft_api::Command)>);
+
+/// Where the width of a group of ribbon buttons of plugins is kept, drawn whole or folded; other buttons are measured anew.
+fn button_width_key((title, buttons): &PluginGroup, short: bool, size: u32) -> egui::Id {
+    let labels: Vec<&str> = buttons.iter().map(|(label, _)| label.as_str()).collect();
+    egui::Id::unique(("ribbon_plugin_buttons_width", title.as_str(), labels, short, size))
 }
-
-pub(super) struct RibbonUi {
-    pub tab: TabId,
-    pub custom: ribbon::Custom,
-    pub tips: Option<Tips>,
-    alt_down: bool,
-    alt_used: bool,
-}
-
-impl Default for RibbonUi {
-    fn default() -> Self {
-        RibbonUi { tab: TabId::Home, custom: Default::default(), tips: None, alt_down: false, alt_used: false }
-    }
-}
-
-impl RibbonUi {
-    /// The context tab of a workspace comes to the front, a hidden one goes.
-    pub fn follow_workspace(&mut self, w: Workspace) {
-        match w {
-            Workspace::Panel => self.tab = TabId::LayoutSpace,
-            Workspace::Wiring | Workspace::Mounting => self.tab = TabId::Wiring,
-            Workspace::Simulation => self.tab = TabId::Simulation,
-            _ if ribbon::tab(self.tab).context => self.tab = TabId::Home,
-            _ => {}
-        }
-    }
-}
-
-/// Height of a small button; a group is three of them high.
-const ROW: f32 = 22.0;
-const LARGE_W: f32 = 54.0;
 
 impl App {
     /// The tabs drawn in the tab row, in order (also what the arrow keys and key tips reach).
@@ -54,12 +21,13 @@ impl App {
 
     /// Context tabs shown: the layout space while the panel layout is open, the wiring
     /// tab while the assistants are open, the simulation tab in its workspace and
-    /// while the simulation runs.
+    /// while the simulation runs, the lighting tab in its workspace and with its view.
     fn tab_visible(&self, id: TabId) -> bool {
         match id {
             TabId::LayoutSpace => self.workspace == Workspace::Panel || [Pane::LayoutView, Pane::LayoutSpaces].iter().any(|p| self.pane_shown(*p)),
             TabId::Wiring => self.workspace.is_workshop() || [Pane::WiringChecklist, Pane::WiringWorkbench].iter().any(|p| self.pane_shown(*p)),
             TabId::Simulation => self.workspace == Workspace::Simulation || self.simulation.sim.running() || self.pane_shown(Pane::Tool(crate::dock::ToolPane::Simulation)),
+            TabId::Lighting => self.workspace == Workspace::Lighting || self.pane_shown(Pane::LightingView),
             _ => true,
         }
     }
@@ -70,8 +38,17 @@ impl App {
         if !self.shown_tabs().contains(&self.ribbon.tab) {
             self.ribbon.tab = TabId::Home;
         }
+        // The title bar and the tab row: a band in the tone of the pane tab bars, painted
+        // behind them once their height is known.
+        let band = ui.painter().add(egui::Shape::Noop);
+        let top = ui.max_rect().top();
         self.quick_access(ui);
-        self.tab_row(ui);
+        // File takes the whole window, as a mode of its own, left by Back or Esc.
+        if self.backstage.is_none() {
+            self.tab_row(ui);
+        }
+        let rect = egui::Rect::from_x_y_ranges(ui.max_rect().x_range(), top..=ui.min_rect().bottom()).expand2(egui::vec2(8.0, 0.0)).with_min_y(top - 2.0);
+        ui.painter().set(band, egui::Shape::rect_filled(rect, 0.0, crate::style::tones(ui.visuals()).header));
         let peek = matches!(self.ribbon.tips, Some(Tips::Commands(_)));
         if (!self.shell.ribbon_minimized || peek) && self.backstage.is_none() {
             ui.add_space(2.0);
@@ -120,7 +97,7 @@ impl App {
                                 let pg = &self.session.prj.pages[i];
                                 let label = format!("{}  {}", structure::page_full_name(pg), pg.description);
                                 if ui.selectable_label(i == self.session.page, label).clicked() {
-                                    self.goto(i, 0);
+                                    self.goto_page(i, 0);
                                     ui.close();
                                 }
                             }
@@ -244,13 +221,19 @@ impl App {
         let measured = |ui: &egui::Ui, key: egui::Id| ui.data(|d| d.get_temp::<f32>(key));
         let plugins_key = egui::Id::unique(("ribbon_plugin_width", size));
         let extra = if tab.id == TabId::Plugins { measured(ui, plugins_key).unwrap_or(0.0) } else { 0.0 };
+        // The buttons of the plugins fold like the groups left of them, and before them.
+        let buttons = if tab.id == TabId::Plugins { self.ribbon_button_groups() } else { Vec::new() };
         // A group not measured yet is drawn whole once.
-        let full: Vec<f32> = groups.iter().map(|(t, ..)| measured(ui, width_key(t, false)).unwrap_or(0.0)).collect();
-        let short: Vec<f32> = groups.iter().map(|(t, ..)| measured(ui, width_key(t, true)).unwrap_or(LARGE_W + 12.0)).collect();
+        let widths = |short: bool, default: f32| -> Vec<f32> {
+            let own = groups.iter().map(|(t, ..)| width_key(t, short));
+            own.chain(buttons.iter().map(|g| button_width_key(g, short, size))).map(|k| measured(ui, k).unwrap_or(default)).collect()
+        };
+        let (full, short) = (widths(false, 0.0), widths(true, LARGE_W + 12.0));
         if full.contains(&0.0) {
             ui.ctx().request_repaint();
         }
-        let collapsed = ribbon::collapsed(&full, &short, available - extra);
+        let mut collapsed = ribbon::collapsed(&full, &short, available - extra);
+        let folded = collapsed.split_off(groups.len());
         let mut k = 0;
         for ((title, items, icon), short) in groups.into_iter().zip(collapsed) {
             let n = items.len();
@@ -267,8 +250,8 @@ impl App {
         }
         if tab.id == TabId::Plugins {
             let x = ui.cursor().min.x;
-            self.plugin_tab(ui);
-            let w = ui.cursor().min.x - x;
+            let foldable = self.plugin_tab(ui, buttons.into_iter().zip(folded).collect(), size);
+            let w = ui.cursor().min.x - x - foldable;
             ui.data_mut(|d| d.insert_temp(plugins_key, w));
         }
     }
@@ -455,30 +438,82 @@ impl App {
         self.plugins.list().iter().filter(|l| l.enabled && !l.registry.commands.is_empty()).map(|l| (text(&l.info.name).to_string(), l.registry.commands.clone())).collect()
     }
 
+    /// The ribbon buttons of the enabled plugins by group, in the order they were added: the title of each button and
+    /// the command it starts. A button without a group is in the one named after its plugin.
+    fn ribbon_button_groups(&self) -> Vec<PluginGroup> {
+        let mut groups: Vec<PluginGroup> = Vec::new();
+        for l in self.plugins.list().iter().filter(|l| l.enabled) {
+            for b in &l.registry.ribbon {
+                let Some(c) = l.registry.commands.iter().find(|c| c.name == b.command) else { continue };
+                let group = if text(&b.group).is_empty() { text(&l.info.name) } else { text(&b.group) }.to_string();
+                let at = groups.iter().position(|(g, _)| *g == group).unwrap_or_else(|| {
+                    groups.push((group, Vec::new()));
+                    groups.len() - 1
+                });
+                groups[at].1.push((text(&b.title).to_string(), c.clone()));
+            }
+        }
+        groups
+    }
+
     /// The external plugins with commands; the built-in ones are in the Plugin commands pane.
-    fn external_plugin_groups(&self) -> Vec<(String, Vec<openecraft_api::Command>)> {
+    fn external_plugin_groups(&self) -> Vec<PluginGroup> {
         self.plugins
             .list()
             .iter()
             .filter(|l| l.enabled && !l.registry.commands.is_empty() && matches!(l.origin, openecraft_api::Origin::External(_)))
-            .map(|l| (text(&l.info.name).to_string(), l.registry.commands.clone()))
+            .map(|l| (text(&l.info.name).to_string(), l.registry.commands.iter().map(|c| (humanize(&c.name), c.clone())).collect()))
             .collect()
     }
 
-    /// After the fixed group: the favorite and the recently used commands, and a menu per
-    /// external plugin. Every command is in the Plugin commands pane.
-    fn plugin_tab(&mut self, ui: &mut egui::Ui) {
-        let enabled = self.plugin_commands_enabled();
+    /// A large button with a menu of plugin commands; the command picked in it.
+    fn plugin_menu(&self, ui: &mut egui::Ui, (title, cmds): &PluginGroup) -> Option<openecraft_api::Command> {
+        let enabled = cmds.iter().any(|(_, c)| self.plugin_command_enabled(c));
+        let r = self.large_widget(ui, Icon::Plugin, title, false, enabled, true);
+        if !enabled {
+            r.on_hover_text(tr("Open or create a project first"));
+            return None;
+        }
+        let mut start = None;
+        egui::Popup::menu(&r).show(|ui| {
+            for (label, c) in cmds {
+                let r = ui.add_enabled_ui(self.plugin_command_enabled(c), |ui| icons::text_button(ui, Icon::Plugin, label)).inner;
+                if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
+                    start = Some(c.clone());
+                    ui.close();
+                }
+            }
+        });
+        start
+    }
+
+    /// After the fixed group: the favorite and the recently used commands, the ribbon `buttons` of the plugins (each
+    /// group with whether it is folded into a menu), and a menu per external plugin. Every command is in the Plugin
+    /// commands pane. Returns the width of the groups of `buttons`, and keeps it of each for the next frames.
+    fn plugin_tab(&mut self, ui: &mut egui::Ui, buttons: Vec<(PluginGroup, bool)>, size: u32) -> f32 {
         let all: Vec<openecraft_api::Command> = self.plugin_groups().into_iter().flat_map(|(_, c)| c).collect();
         let mut start = None;
         let favorites = plugin_commands::pick(&self.plugin_cmds.favorites, &all, |c| &c.name);
         let recent = plugin_commands::pick(&self.plugin_cmds.recent_only(), &all, |c| &c.name);
-        let mut groups = vec![(tr("Favorites"), favorites)];
+        let named = |cmds: Vec<&openecraft_api::Command>| cmds.into_iter().map(|c| (humanize(&c.name), c.clone())).collect::<Vec<_>>();
+        let mut groups = vec![((tr("Favorites").to_string(), named(favorites)), None)];
         if !recent.is_empty() {
-            groups.push((tr("Recently used"), recent));
+            groups.push(((tr("Recently used").to_string(), named(recent)), None));
         }
-        for (title, cmds) in groups {
+        groups.extend(buttons.into_iter().map(|(g, folded)| (g, Some(folded))));
+        let mut foldable = 0.0;
+        for (group, folded) in groups {
+            let x = ui.cursor().min.x;
+            let (title, cmds) = &group;
             ui.vertical(|ui| {
+                if folded == Some(true) {
+                    let left = ui.cursor().min.x;
+                    if let Some(c) = self.plugin_menu(ui, &group) {
+                        start = Some(c);
+                    }
+                    group_title(ui, "", ui.min_rect().max.x - left);
+                    return;
+                }
                 let row = ui.horizontal_top(|ui| {
                     if cmds.is_empty() {
                         ui.allocate_ui_with_layout(egui::vec2(170.0, ROW * 3.0), egui::Layout::top_down(egui::Align::Min), |ui| {
@@ -489,10 +524,10 @@ impl App {
                     for chunk in cmds.chunks(3) {
                         ui.vertical(|ui| {
                             ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
-                            for c in chunk {
-                                let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &humanize(&c.name))).inner;
+                            for (label, c) in chunk {
+                                let r = ui.add_enabled_ui(self.plugin_command_enabled(c), |ui| icons::text_button(ui, Icon::Plugin, label)).inner;
                                 if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
-                                    start = Some((*c).clone());
+                                    start = Some(c.clone());
                                 }
                             }
                         });
@@ -501,25 +536,20 @@ impl App {
                 group_title(ui, title, row.response.rect.width());
             });
             ui.separator();
+            if let Some(short) = folded {
+                let w = ui.cursor().min.x - x;
+                ui.data_mut(|d| d.insert_temp(button_width_key(&group, short, size), w));
+                foldable += w;
+            }
         }
         let external = self.external_plugin_groups();
         if !external.is_empty() {
             ui.vertical(|ui| {
                 let row = ui.horizontal_top(|ui| {
-                    for (name, cmds) in &external {
-                        let r = self.large_widget(ui, Icon::Plugin, name, false, enabled, true);
-                        if !enabled {
-                            r.on_hover_text(tr("Open or create a project first"));
-                            continue;
+                    for group in &external {
+                        if let Some(c) = self.plugin_menu(ui, group) {
+                            start = Some(c);
                         }
-                        egui::Popup::menu(&r).show(|ui| {
-                            for c in cmds {
-                                if icons::text_button(ui, Icon::Plugin, &humanize(&c.name)).on_hover_text(text(&c.help)).clicked() {
-                                    start = Some(c.clone());
-                                    ui.close();
-                                }
-                            }
-                        });
                     }
                 });
                 group_title(ui, tr("Installed plugins"), row.response.rect.width());
@@ -529,6 +559,7 @@ impl App {
         if let Some(c) = start {
             self.start_plugin_command(c);
         }
+        foldable
     }
 
     // ------------------------------------------------------------------ key tips
@@ -592,7 +623,7 @@ impl App {
         match tips {
             Tips::Tabs => {
                 if letter == 'F' {
-                    self.backstage = Some(crate::ribbon::Page::Start);
+                    self.backstage = Some(self.file_first_page());
                     self.ribbon.tips = None;
                 } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && shown.contains(&t.id)) {
                     self.ribbon.tab = t.id;
@@ -617,44 +648,5 @@ impl App {
     }
 }
 
-/// The title below a group, as wide as the group.
-fn group_title(ui: &mut egui::Ui, title: &str, width: f32) {
-    // A title longer than its group widens the group instead of being cut off.
-    let text = RichText::new(title).small().weak();
-    let width = width.max(32.0).max(egui::WidgetText::from(text.clone()).into_galley(ui, Some(egui::TextWrapMode::Extend), f32::INFINITY, egui::TextStyle::Small).size().x);
-    ui.allocate_ui_with_layout(egui::vec2(width, 14.0), egui::Layout::top_down(egui::Align::Center), |ui| {
-        ui.set_width(width);
-        ui.add(egui::Label::new(text).extend());
-    });
-}
-
-/// The letter or digit of a key.
-fn key_char(k: Key) -> Option<char> {
-    let name = k.name();
-    let mut chars = name.chars();
-    match (chars.next(), chars.next()) {
-        (Some(c), None) if c.is_ascii_alphanumeric() => Some(c.to_ascii_uppercase()),
-        _ => None,
-    }
-}
-
-/// A small key tip badge placed at `pos` (below a tab, in a corner of a button, over
-/// the icon of a small button), so that the title stays readable.
-fn key_tip(ui: &egui::Ui, pos: egui::Pos2, align: egui::Align2, c: char) {
-    let font = egui::FontId::monospace(10.0);
-    let galley = ui.painter().layout_no_wrap(c.to_string(), font, ui.visuals().strong_text_color());
-    let r = align.anchor_size(pos, galley.size() + egui::vec2(6.0, 2.0));
-    let layer = ui.painter().clone().with_layer_id(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("key_tip")));
-    layer.rect(r, 2.0, ui.visuals().extreme_bg_color, ui.visuals().widgets.active.bg_stroke, egui::StrokeKind::Inside);
-    layer.galley(r.min + egui::vec2(3.0, 1.0), galley, ui.visuals().strong_text_color());
-}
-
-/// `set_wire_defaults` → `Set wire defaults`.
-pub(super) fn humanize(name: &str) -> String {
-    let s = name.replace('_', " ");
-    let mut c = s.chars();
-    match c.next() {
-        Some(f) => f.to_uppercase().collect::<String>() + c.as_str(),
-        None => s,
-    }
-}
+#[cfg(test)]
+mod tests;

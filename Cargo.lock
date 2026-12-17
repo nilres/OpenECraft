@@ -3,6 +3,16 @@
 version = 4
 
 [[package]]
+name = "Inflector"
+version = "0.11.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe438c63458706e03479442743baae6c88256498e6431708f6dfc520a26515d3"
+dependencies = [
+ "lazy_static",
+ "regex",
+]
+
+[[package]]
 name = "acadrust"
 version = "0.6.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -670,6 +680,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "blake3"
+version = "1.8.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "68fe79e887dd9b3d00ffb29973ff39df3d99b81e6fefbde49636989bd56264d6"
+dependencies = [
+ "arrayvec",
+ "cc",
+ "cfg-if",
+ "constant_time_eq",
+ "cpufeatures 0.3.1",
+]
+
+[[package]]
 name = "block-buffer"
 version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1042,6 +1065,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 
 [[package]]
+name = "constant_time_eq"
+version = "0.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
 name = "convert_case"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1260,6 +1292,17 @@ name = "deranged"
 version = "0.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
+
+[[package]]
+name = "derive-new"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2cdc8d50f426189eef89dac62fabfa0abb27d5cc008f25bf4156a0203325becc"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "derive_more"
@@ -2967,12 +3010,17 @@ dependencies = [
  "cadmpeg-core",
  "cadmpeg-ir",
  "chrono",
+ "derive_more",
  "monstertruck-assembly",
  "monstertruck-core",
+ "monstertruck-derive",
  "monstertruck-geometry",
  "monstertruck-mesh",
  "monstertruck-modeling",
  "monstertruck-topology",
+ "monstertruck-traits",
+ "serde",
+ "step-p21",
  "thiserror 2.0.21",
  "web-time",
 ]
@@ -3170,6 +3218,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "nom-language"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2de2bc5b451bfedaef92c90b8939a8fff5770bdcc1fafd6239d086aab8fa6b29"
+dependencies = [
+ "nom 8.0.0",
 ]
 
 [[package]]
@@ -3555,7 +3612,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "openecraft"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "eframe",
  "egui",
@@ -3563,16 +3620,23 @@ dependencies = [
  "env_logger",
  "image",
  "log",
+ "openecraft-aml",
  "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
  "openecraft-canvas",
  "openecraft-client",
  "openecraft-core",
+ "openecraft-dwg",
  "openecraft-edz",
  "openecraft-formats",
  "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
+ "openecraft-panes",
  "openecraft-parts",
+ "openecraft-pdf",
+ "openecraft-remote",
  "openecraft-scan",
  "openecraft-session",
  "openecraft-shell",
@@ -3587,33 +3651,51 @@ dependencies = [
 ]
 
 [[package]]
-name = "openecraft-analysis"
-version = "0.1.5"
+name = "openecraft-aml"
+version = "0.1.6"
 dependencies = [
- "openecraft-api",
  "openecraft-core",
- "openecraft-i18n",
- "openecraft-jobs",
- "openecraft-parts",
- "openecraft-session",
- "serde_json",
-]
-
-[[package]]
-name = "openecraft-api"
-version = "0.1.5"
-dependencies = [
- "openecraft-analysis",
- "openecraft-core",
- "openecraft-formats",
  "openecraft-i18n",
  "serde",
  "serde_json",
 ]
 
 [[package]]
+name = "openecraft-analysis"
+version = "0.1.6"
+dependencies = [
+ "openecraft-api",
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-jobs",
+ "openecraft-parts",
+ "openecraft-query",
+ "openecraft-session",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-api"
+version = "0.1.6"
+dependencies = [
+ "openecraft-aml",
+ "openecraft-analysis",
+ "openecraft-core",
+ "openecraft-dxf",
+ "openecraft-formats",
+ "openecraft-harness-formats",
+ "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-assistant"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "openecraft-api",
  "openecraft-core",
@@ -3624,7 +3706,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-auth"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "argon2",
  "axum",
@@ -3641,14 +3723,16 @@ dependencies = [
  "sha2 0.10.9",
  "tokio",
  "toml",
+ "tower",
 ]
 
 [[package]]
 name = "openecraft-base"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "epaint_default_fonts",
  "fancy-regex",
+ "libc",
  "libm",
  "miniz_oxide 0.8.9",
  "openecraft-i18n",
@@ -3662,17 +3746,19 @@ dependencies = [
 
 [[package]]
 name = "openecraft-canvas"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "eframe",
  "egui",
  "log",
  "openecraft-analysis",
+ "openecraft-api",
  "openecraft-core",
  "openecraft-edz",
  "openecraft-i18n",
  "openecraft-jobs",
  "openecraft-parts",
+ "openecraft-session",
  "openecraft-shell",
  "openecraft-ui",
  "serde",
@@ -3681,17 +3767,23 @@ dependencies = [
 
 [[package]]
 name = "openecraft-cli"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
+ "log",
  "openecraft-analysis",
  "openecraft-api",
  "openecraft-assistant",
  "openecraft-client",
  "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-dxf",
  "openecraft-edz",
  "openecraft-formats",
  "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
  "openecraft-parts",
+ "openecraft-pdf",
  "openecraft-scan",
  "openecraft-session",
  "serde",
@@ -3701,11 +3793,12 @@ dependencies = [
 
 [[package]]
 name = "openecraft-client"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "ehttp",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-integration",
  "openecraft-parts",
  "serde",
  "serde_json",
@@ -3717,14 +3810,18 @@ dependencies = [
 
 [[package]]
 name = "openecraft-core"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
+ "blake3",
  "miniz_oxide 0.8.9",
  "openecraft-base",
+ "openecraft-design",
  "openecraft-i18n",
+ "openecraft-model",
  "openecraft-parts",
  "openecraft-query",
  "png 0.18.1",
+ "rmp-serde",
  "rstar",
  "serde",
  "serde_json",
@@ -3733,8 +3830,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-design"
+version = "0.1.6"
+dependencies = [
+ "miniz_oxide 0.8.9",
+ "openecraft-base",
+ "openecraft-i18n",
+ "openecraft-model",
+ "openecraft-parts",
+ "openecraft-query",
+ "serde",
+ "serde_json",
+ "serde_path_to_error",
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "openecraft-dwg"
+version = "0.1.6"
+dependencies = [
+ "acadrust",
+ "openecraft-analysis",
+ "openecraft-core",
+ "openecraft-dxf",
+ "openecraft-i18n",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-dxf"
+version = "0.1.6"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+]
+
+[[package]]
 name = "openecraft-edz"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "image",
  "openecraft-core",
@@ -3746,45 +3879,162 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-epj"
+version = "0.1.6"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
+]
+
+[[package]]
+name = "openecraft-epr"
+version = "0.1.6"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-fonts"
-version = "0.1.5"
+version = "0.1.6"
 
 [[package]]
 name = "openecraft-formats"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
- "acadrust",
- "epaint_default_fonts",
- "miniz_oxide 0.8.9",
+ "openecraft-aml",
  "openecraft-analysis",
  "openecraft-core",
- "openecraft-fonts",
+ "openecraft-dwg",
+ "openecraft-epj",
+ "openecraft-epr",
+ "openecraft-freecad",
+ "openecraft-harness-formats",
  "openecraft-i18n",
  "openecraft-jt",
+ "openecraft-kicad",
+ "openecraft-pdf",
  "openecraft-xt",
- "png 0.18.1",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-freecad"
+version = "0.1.6"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-parts",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-harness-formats"
+version = "0.1.6"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
  "serde_json",
 ]
 
 [[package]]
 name = "openecraft-i18n"
-version = "0.1.5"
+version = "0.1.6"
+
+[[package]]
+name = "openecraft-integration"
+version = "0.1.6"
+dependencies = [
+ "openecraft-core",
+ "openecraft-freecad",
+ "openecraft-i18n",
+ "openecraft-kicad",
+ "openecraft-parts",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "openecraft-jobs"
-version = "0.1.5"
+version = "0.1.6"
 
 [[package]]
 name = "openecraft-jt"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "miniz_oxide 0.8.9",
  "openecraft-parts",
 ]
 
 [[package]]
+name = "openecraft-kicad"
+version = "0.1.6"
+dependencies = [
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "serde_json",
+]
+
+[[package]]
+name = "openecraft-model"
+version = "0.1.6"
+dependencies = [
+ "miniz_oxide 0.8.9",
+ "openecraft-base",
+ "openecraft-i18n",
+ "openecraft-parts",
+ "openecraft-query",
+ "serde",
+ "serde_json",
+ "serde_path_to_error",
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "openecraft-panes"
+version = "0.1.6"
+dependencies = [
+ "eframe",
+ "egui",
+ "egui_tiles",
+ "image",
+ "log",
+ "openecraft-aml",
+ "openecraft-analysis",
+ "openecraft-api",
+ "openecraft-assistant",
+ "openecraft-canvas",
+ "openecraft-client",
+ "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-edz",
+ "openecraft-formats",
+ "openecraft-i18n",
+ "openecraft-integration",
+ "openecraft-kicad",
+ "openecraft-parts",
+ "openecraft-pdf",
+ "openecraft-remote",
+ "openecraft-scan",
+ "openecraft-session",
+ "openecraft-shell",
+ "openecraft-step",
+ "openecraft-ui",
+ "openecraft-view",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "openecraft-parts"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "ron",
  "serde",
@@ -3793,7 +4043,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-parts-manager"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "eframe",
  "egui",
@@ -3813,7 +4063,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-parts-server"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -3836,8 +4086,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "openecraft-pdf"
+version = "0.1.6"
+dependencies = [
+ "epaint_default_fonts",
+ "miniz_oxide 0.8.9",
+ "openecraft-analysis",
+ "openecraft-core",
+ "openecraft-fonts",
+ "openecraft-i18n",
+ "png 0.18.1",
+]
+
+[[package]]
 name = "openecraft-project-server"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -3862,11 +4125,26 @@ dependencies = [
 
 [[package]]
 name = "openecraft-query"
-version = "0.1.5"
+version = "0.1.6"
+
+[[package]]
+name = "openecraft-remote"
+version = "0.1.6"
+dependencies = [
+ "egui",
+ "log",
+ "openecraft-client",
+ "openecraft-core",
+ "openecraft-i18n",
+ "openecraft-session",
+ "openecraft-ui",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "openecraft-scan"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "fax",
  "image",
@@ -3877,21 +4155,23 @@ dependencies = [
 
 [[package]]
 name = "openecraft-session"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "openecraft-api",
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-jobs",
+ "serde",
  "serde_json",
 ]
 
 [[package]]
 name = "openecraft-shell"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "egui",
  "egui_tiles",
+ "openecraft-client",
  "openecraft-i18n",
  "openecraft-ui",
  "serde",
@@ -3900,13 +4180,14 @@ dependencies = [
 
 [[package]]
 name = "openecraft-site"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "epaint_default_fonts",
  "openecraft-analysis",
  "openecraft-api",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-kicad",
  "openecraft-parts",
  "png 0.18.1",
  "pulldown-cmark",
@@ -3916,7 +4197,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-step"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "cadmpeg-codec-iges",
  "cadmpeg-ir",
@@ -3933,12 +4214,15 @@ dependencies = [
 
 [[package]]
 name = "openecraft-ui"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
+ "chrono",
  "egui",
+ "getrandom 0.3.4",
  "image",
  "js-sys",
  "log",
+ "openecraft-base",
  "openecraft-client",
  "openecraft-fonts",
  "openecraft-i18n",
@@ -3959,7 +4243,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-view"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "openecraft-core",
  "openecraft-i18n",
@@ -3969,7 +4253,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-web"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "axum",
  "openecraft-i18n",
@@ -3981,7 +4265,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-website"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "eframe",
  "egui",
@@ -3991,10 +4275,13 @@ dependencies = [
  "openecraft-api",
  "openecraft-canvas",
  "openecraft-core",
+ "openecraft-dwg",
+ "openecraft-dxf",
  "openecraft-edz",
  "openecraft-formats",
  "openecraft-i18n",
  "openecraft-parts",
+ "openecraft-pdf",
  "openecraft-session",
  "openecraft-shell",
  "openecraft-site",
@@ -4008,7 +4295,7 @@ dependencies = [
 
 [[package]]
 name = "openecraft-xt"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "parasolid-core",
 ]
@@ -4360,6 +4647,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "proc-macro-error-attr2"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "96de42df36bb9bba5542fe9f1a054b8cc87e172759a1868aa05c1f3acc89dfc5"
+dependencies = [
+ "proc-macro2",
+ "quote",
+]
+
+[[package]]
+name = "proc-macro-error2"
+version = "2.0.1"
+dependencies = [
+ "proc-macro-error-attr2",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4633,6 +4940,25 @@ dependencies = [
  "libc",
  "untrusted",
  "windows-sys 0.52.0",
+]
+
+[[package]]
+name = "rmp"
+version = "0.8.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ba8be72d372b2c9b35542551678538b562e7cf86c3315773cae48dfbfe7790c"
+dependencies = [
+ "num-traits",
+]
+
+[[package]]
+name = "rmp-serde"
+version = "1.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "72f81bee8c8ef9b577d1681a70ebbc962c232461e397b22c208c43c04b67a155"
+dependencies = [
+ "rmp",
+ "serde",
 ]
 
 [[package]]
@@ -5202,6 +5528,37 @@ name = "static_assertions"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
+
+[[package]]
+name = "step-p21"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "261fb24eb3fd1de07c36523c41063ea901cde514594603cb6dfe7afe64f1b967"
+dependencies = [
+ "Inflector",
+ "derive-new",
+ "derive_more",
+ "itertools 0.15.0",
+ "nom 8.0.0",
+ "nom-language",
+ "serde",
+ "step-p21-derive",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "step-p21-derive"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "432f60e41744c351a88a444fbe134ca9bb8d930c6442fe6334728963ba5dd782"
+dependencies = [
+ "Inflector",
+ "proc-macro-crate",
+ "proc-macro-error2",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
+]
 
 [[package]]
 name = "strict-num"

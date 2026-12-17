@@ -2,9 +2,11 @@
 
 Klemmenleisten mit Etagenklemmen und Zubehör, Stecker, SPS-Karten mit dem Austausch zu SPS-Programmierwerkzeugen und die Beschriftungen für die Werkstatt.
 
+Eine neue Klemme kommt mit der nächsten Nummer in die Klemmenleiste der zuletzt platzierten oder ausgewählten Klemme; ohne eine solche beginnt sie mit Nummer 1 eine neue Klemmenleiste mit dem nächsten freien Kennzeichen (`-X2`, wenn es `-X1` gibt), benannt nach dem Format der Betriebsmittelkennzeichen des Projekts.
+
 ## Klemmenleisteneditor
 
-Klemmenreihenfolge (nach oben / nach unten, sortieren), Neunummerierung 1 … n,
+Klemmenreihenfolge (nach oben / nach unten, sortieren; `move_terminal` setzt eine Klemme vor eine andere, und eine neue Klemme kommt nach ihrer Bezeichnung zwischen ihre Nachbarn), Neunummerierung 1 … n,
 **Brücken** (gebrückte Klemmen teilen ihr Potenzial), Reserveklemmen (im Klemmenplan
 und in der Stückliste);
 jede Klemme hat ihren Artikel: PE-Klemmen nehmen den Artikel der Leiste mit den
@@ -65,8 +67,8 @@ Blocks (Artikel haben keine Punkte je Etage), und ein Draht zwischen zwei Etagen
 Bezeichnung wird wie einer zwischen zwei Klemmen der Leiste behandelt. **Brückenarten**: Steckbrücken
 (technische Daten `Jumper`), Sattelbrücken (`Saddle jumper`) und Drahtbrücken (jede
 Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. Befehle:
-`list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Klemmenplan: Verdrahtung, Sammelschienen, Farben.** Neben allen Betriebsmitteln seines
 Potentials nennt der Klemmenplan die direkt an jede Seite verdrahteten Betriebsmittel mit
@@ -103,6 +105,12 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
+**Anschlussbezeichnungen** einer Klemme (z. B. `a` / `b`, `a` … `d` an der Klemme mit
+vier Anschlusspunkten) werden in *Eigenschaften › Anschlusspunkte* eingetragen und an den
+Enden ihrer Zuleitungen gezeichnet, platziert wie die anderer Symbole; Berichte und
+Listen nennen einen Anschlusspunkt mit Bezeichnung nach der Klemmennummer (`-X1:3:a`),
+einen ohne wie bisher (`-X1:3`) (#796).
+
 ## Stecker
 
 **Stecker** (*Betriebsmittel › Stecker…*, Symbolgruppe *Stecker*): Stift und Buchse
@@ -112,7 +120,7 @@ Bezeichnung = Pin. Stift und Buchse derselben Bezeichnung sind gesteckt: Das
 Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 (Verbindungsnummern,
 Kabel). Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
-Bericht *Steckerplan* listen die Pins in Steckerreihenfolge mit der Buchsenseite, der
+Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins
 werden als Reserve aufgeführt). Die Prüfung meldet doppelt platzierte Pins und mehr Pins,
@@ -178,7 +186,11 @@ ihren Klemmen in Schienenreihenfolge (Etagen von Etagenklemmenblöcken) und Rese
 Stecker mit
 ihren Pins und Zielen sowie die unbenutzten Pins der Steckerartikel; ein Klick zeigt
 ein platziertes
-Element, Reserven und unbenutzte Pins werden in die Seite gezogen.
+Element, Reserven und unbenutzte Pins werden in die Seite gezogen. Die Schaltfläche neben
+*Klemmenleisten* (oder **Neue Klemmleiste…** unter Betriebsmittel › Klemmen und in der
+Leistenliste des Fensters Klemmenleisten) legt eine Leiste ohne Klemmen an;
+**Reserveklemme hinzufügen** im Menü einer Leiste fügt an ihrem Ende eine hinzu, die
+sich in die Seite ziehen lässt.
 
 ## SPS-Navigator
 
@@ -210,7 +222,11 @@ mit topologischen Adressen), Variablen für **Phoenix Contact PLCnext Engineer**
 (PLCopen XML, `%IX` / `%QX`), Operandenkommentare für **Mitsubishi GX Works** (CSV, `X` /
 `Y`
 oktal) und globale Variablen nach IEC 61131-3 (CODESYS); Adressen,
-die auf mehreren Karten verwendet werden, werden gemeldet.
+die auf mehreren Karten verwendet werden, werden gemeldet. Jeder Export schreibt die
+Variablennamen in den Zeichen und der Länge, die sein Werkzeug annimmt (`ä` als `ae`, ein
+Leerzeichen als `_`; höchstens 24 Zeichen für STEP 7, 32 für Control Expert, 40 für
+Studio 5000, 128 für TIA Portal), hält sie eindeutig und listet nach dem Export jeden
+symbolischen Namen, den er geändert hat.
 
 ## Beschriftung
 
@@ -233,4 +249,5 @@ Excel-Export; mitgelieferte
 Importtabellen für Phoenix Contact CLIP PROJECT, Weidmüller M-Print PRO, Brady,
 Murrplastik und Partex (Ausgangspunkte – kopieren und an die Programmversion anpassen),
 eigene Schemata werden im Projekt gespeichert (Befehle `marking_schemes`,
-`set_marking_scheme`, Exporter `marking` / `marking_xlsx` mit `scheme`).
+`set_marking_scheme`, `move_marking_column`, Exporter `marking` / `marking_xlsx` mit
+`scheme`).

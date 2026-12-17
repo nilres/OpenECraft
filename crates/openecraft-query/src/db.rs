@@ -168,6 +168,60 @@ impl Db {
         s.inputs.insert(key, InputSlot { value: Arc::new(value), changed_at: s.rev, durability });
     }
 
+    /// Removes an input and every result that read it; see [`Db::remove_inputs`].
+    pub fn remove_input<A: StableKey + ?Sized>(&mut self, name: &'static str, arg: &A) {
+        self.remove_inputs(name, std::iter::once(arg));
+    }
+
+    /// Removes the inputs of these arguments and every result that read one of them,
+    /// directly or through other results: none of them could be used again without
+    /// running it, and the ones keyed by a removed argument would never be asked for.
+    /// A result that only read the inputs that stay is kept, with its revisions. Like
+    /// every change of an input, removing one raises the revision (an absent one changes
+    /// nothing); a key set again later is a new input that no kept result has read.
+    pub fn remove_inputs<'a, A: StableKey + ?Sized + 'a>(&mut self, name: &'static str, args: impl IntoIterator<Item = &'a A>) {
+        let s = self.0.get_mut();
+        let mut gone: Vec<Key> = Vec::new();
+        let mut high = false;
+        for arg in args {
+            let key = Key::new(name, arg);
+            if let Some(slot) = s.inputs.remove(&key) {
+                high |= slot.durability == Durability::High;
+                gone.push(key);
+            }
+        }
+        if gone.is_empty() {
+            return;
+        }
+        s.rev.0 += 1;
+        if high {
+            s.last_high = s.rev;
+        }
+        let mut readers: HashMap<Key, Vec<Key>> = HashMap::new();
+        for (key, m) in &s.memos {
+            for dep in &m.deps {
+                readers.entry(*dep).or_default().push(*key);
+            }
+        }
+        while let Some(key) = gone.pop() {
+            for reader in readers.remove(&key).unwrap_or_default() {
+                if s.memos.remove(&reader).is_some() {
+                    gone.push(reader);
+                }
+            }
+        }
+    }
+
+    /// The inputs held.
+    pub fn inputs(&self) -> usize {
+        self.0.borrow().inputs.len()
+    }
+
+    /// The results held.
+    pub fn memos(&self) -> usize {
+        self.0.borrow().memos.len()
+    }
+
     /// Reads an input inside a query and records the read.
     pub fn input<A: StableKey + ?Sized, V: Send + Sync + 'static>(&self, name: &'static str, arg: &A) -> Result<Arc<V>, Error> {
         let key = Key::new(name, arg);

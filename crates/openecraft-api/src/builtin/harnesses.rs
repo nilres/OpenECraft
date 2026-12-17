@@ -5,7 +5,7 @@
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::harness::topology::{self, Problem};
 use openecraft_core::harness::{self, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind};
 use openecraft_core::model::harness::{Node, Segment};
@@ -21,7 +21,6 @@ impl Plugin for Harnesses {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -29,19 +28,17 @@ impl Plugin for Harnesses {
 const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1"));
 const REMOVE: Param = optional("remove", Kind::Bool, tr_const!("Remove it"));
 
-pub static COMMANDS: &[Spec] = &[
-    Spec { name: "list_harnesses", help: tr_const!("Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from"), params: &[], run: list_harnesses },
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project through it.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec { name: "list_harnesses", help: tr_const!("Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from"), params: &[], run: |c, a| list_harnesses(c.project(), a) },
+    CtxSpec {
         name: "harness_data",
         help: tr_const!("Harness interface for machines and tools: connectors with end treatment, wires with lengths and cut lengths, 3D topology, protections, fixings and parts (JSON format openecraft.harness)"),
         params: &[optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"))],
-        run: harness_data,
+        run: |c, a| harness_data(c.project(), a),
     },
-    Spec { name: "harness_topology", help: tr_const!("3D topology of a harness: nodes, segments with centre curve, length and bundle diameter, the way of each wire and the problems"), params: &[HARNESS], run: harness_topology },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec { name: "harness_topology", help: tr_const!("3D topology of a harness: nodes, segments with centre curve, length and bundle diameter, the way of each wire and the problems"), params: &[HARNESS], run: |c, a| harness_topology(c.project(), a) },
     CtxSpec { name: "store_harness_topology", help: tr_const!("Stores the derived 3D topology of a harness for editing (replaces a stored one)"), params: &[HARNESS], run: store_topology },
     CtxSpec { name: "clear_harness_topology", help: tr_const!("Drops the stored 3D topology of a harness; it is derived from the panel layout again"), params: &[HARNESS], run: clear_topology },
     CtxSpec {
@@ -135,14 +132,14 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 ];
 
 fn harness_mut<'a>(prj: &'a mut Project, tag: &str) -> Result<&'a mut Harness, String> {
-    prj.harnesses.iter_mut().find(|h| h.tag == tag.trim()).ok_or_else(|| tr_fmt!("No harness {}", tag.trim()))
+    prj.harnesses.iter_mut().find(|h| h.tag == tag.trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No harness {}", tag.trim())))
 }
 
 fn round(v: f32) -> f64 {
     (f64::from(v) * 10.0).round() / 10.0
 }
 
-fn list_harnesses(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_harnesses(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = openecraft_analysis::checked_analysis(prj);
     let list: Vec<Value> = prj
         .harnesses
@@ -162,9 +159,9 @@ fn list_harnesses(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "harnesses": list }))
 }
 
-fn harness_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn harness_data(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = openecraft_analysis::checked_analysis(prj);
-    openecraft_core::harness_export::document(prj, &an, a.str("harness"))
+    openecraft_harness_formats::harness_export::document(prj, &an, a.str("harness"))
 }
 
 fn problem_json(p: &Problem) -> Value {
@@ -179,10 +176,10 @@ fn problem_json(p: &Problem) -> Value {
     }
 }
 
-fn harness_topology(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn harness_topology(prj: &Project, a: &Args) -> Result<Value, String> {
     let tag = a.req("harness").trim().to_string();
     let an = openecraft_analysis::checked_analysis(prj);
-    let h = prj.harnesses.iter().find(|h| h.tag == tag).ok_or_else(|| tr_fmt!("No harness {}", tag))?;
+    let h = prj.harnesses.iter().find(|h| h.tag == tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No harness {}", tag)))?;
     let ws = harness::wires(prj, &an, &tag);
     let t = topology::build(prj, &an, h, &ws);
     let point = |q: [f32; 3]| json!([round(q[0]), round(q[1]), round(q[2])]);
@@ -217,7 +214,7 @@ fn store_topology(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let tag = a.req("harness").trim().to_string();
         let an = openecraft_analysis::checked_analysis(prj);
-        let (nodes, segments) = topology::store(prj, &an, &tag).ok_or_else(|| tr_fmt!("No harness {}", tag))?;
+        let (nodes, segments) = topology::store(prj, &an, &tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No harness {}", tag)))?;
         Ok(json!({ "harness": tag, "nodes": nodes, "segments": segments }))
     })
 }
@@ -249,7 +246,7 @@ fn id_of(a: &Args) -> Result<String, String> {
 
 fn fraction(a: &Args, name: &str) -> Result<Option<f32>, String> {
     match a.num(name) {
-        Some(v) if !(0.0..=1.0).contains(&v) => Err(tr_fmt!("{} must be between 0 and 1", name)),
+        Some(v) if !(0.0..=1.0).contains(&v) => Err(crate::coded(crate::ErrorKind::OutOfRange, tr_fmt!("{} must be between 0 and 1", name))),
         v => Ok(v),
     }
 }
@@ -262,7 +259,7 @@ fn set_node(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let before = h.nodes.len();
             h.nodes.retain(|n| n.id != id);
             if h.nodes.len() == before {
-                return Err(tr_fmt!("No node {}", id));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No node {}", id)));
             }
             h.segments.retain(|s| s.start != id && s.end != id);
             return harness_topology(prj, a);
@@ -285,9 +282,9 @@ fn set_node(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(list) = a.str("connectors") {
             let connectors: Vec<String> = crate::builtin::common::words(list).into_iter().map(String::from).collect();
             for other in h.nodes.iter_mut().filter(|n| n.id != id) {
-                other.connectors.retain(|c| !connectors.contains(c));
+                other.connectors.retain(|c| !connectors.iter().any(|t| c == t));
             }
-            h.nodes.iter_mut().find(|n| n.id == id).unwrap().connectors = connectors;
+            h.nodes.iter_mut().find(|n| n.id == id).unwrap().connectors = connectors.into_iter().map(Into::into).collect();
         }
         harness_topology(prj, a)
     })
@@ -316,7 +313,7 @@ fn set_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let before = h.segments.len();
             h.segments.retain(|s| s.id != id);
             if h.segments.len() == before {
-                return Err(tr_fmt!("No segment {}", id));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No segment {}", id)));
             }
             return harness_topology(prj, a);
         }
@@ -324,7 +321,7 @@ fn set_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let known = |n: &str| h.nodes.iter().any(|x| x.id == n);
         for end in ["start", "end"] {
             if let Some(n) = a.str(end).map(str::trim).filter(|n| !known(n)) {
-                return Err(tr_fmt!("No node {}", n));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No node {}", n)));
             }
         }
         let i = match h.segments.iter().position(|s| s.id == id) {
@@ -357,14 +354,14 @@ fn set_segment(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn set_protection(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let id = id_of(a)?;
-        let kind = a.str("kind").map(|k| ProtectionKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown protection: {}", k))).transpose()?;
+        let kind = a.str("kind").map(|k| ProtectionKind::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown protection: {}", k)))).transpose()?;
         let (start, end) = (fraction(a, "start")?, fraction(a, "end")?);
         let h = harness_mut(prj, a.req("harness"))?;
         if a.flag("remove") {
             let before = h.protections.len();
             h.protections.retain(|p| p.id != id);
             if h.protections.len() == before {
-                return Err(tr_fmt!("No protection {}", id));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No protection {}", id)));
             }
             return Ok(json!({ "removed": id }));
         }
@@ -397,14 +394,14 @@ fn set_protection(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn set_fixing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let id = id_of(a)?;
-        let kind = a.str("kind").map(|k| FixingKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown fixing: {}", k))).transpose()?;
+        let kind = a.str("kind").map(|k| FixingKind::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown fixing: {}", k)))).transpose()?;
         let location = fraction(a, "location")?;
         let h = harness_mut(prj, a.req("harness"))?;
         if a.flag("remove") {
             let before = h.fixings.len();
             h.fixings.retain(|f| f.id != id);
             if h.fixings.len() == before {
-                return Err(tr_fmt!("No fixing {}", id));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No fixing {}", id)));
             }
             return Ok(json!({ "removed": id }));
         }
@@ -437,7 +434,7 @@ fn set_end(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let pin = a.str("pin").unwrap_or_default().trim().to_string();
         let usage = a.str("usage").map(|u| u.trim().to_string());
         if let Some(u) = usage.as_deref().filter(|u| !u.is_empty() && !harness::USAGES.contains(u)) {
-            return Err(tr_fmt!("Unknown usage: {}", u));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown usage: {}", u)));
         }
         let h = harness_mut(prj, a.req("harness"))?;
         if a.flag("remove") {
@@ -475,7 +472,7 @@ fn set_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let part = a.req("part").trim().to_string();
         let kind = match a.str("kind") {
-            Some(k) => PartKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown part kind: {}", k))?,
+            Some(k) => PartKind::from_key(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part kind: {}", k)))?,
             None => PartKind::Accessory,
         };
         let h = harness_mut(prj, a.req("harness"))?;

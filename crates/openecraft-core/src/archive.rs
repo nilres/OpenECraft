@@ -10,20 +10,29 @@ use crate::zip::{read_zip, ZipWriter};
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::analysis::Analysis;
-use crate::model::{Project, FORMAT};
+use crate::model::{Project, FORMAT, NEWEST_FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 pub const ARCHIVE_EXT: &str = "oecz";
 /// Version of the archives of a project folder (`ProjectFolder::archive`): its files as
-/// they are on disk. The newest version this one reads.
-pub const ARCHIVE_VERSION: u32 = 3;
+/// they are on disk. The newest version this one reads. 3 was the first; 4 has the
+/// library files of the twelve kinds (roadmap 3.4), which the versions before miss; 5 those
+/// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
+/// (folder layout 10), which version 4 would read without them; 6 those of the labeling schemes
+/// (folder layout 11), which version 5 would read without them; 7 those of the page types (folder
+/// layout 12), which version 6 would read without them; 8 those of
+/// the report definitions (folder layout 13), which version 7 would read without them.
+pub const ARCHIVE_VERSION: u32 = 8;
+/// The first version of the archives of a project folder.
+pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
 const SPLIT_VERSION: u32 = 2;
 /// The project of an archive of version 1.
 const PROJECT_FILE: &str = "project.oec";
-const PDF_FILE: &str = "project.pdf";
+/// The PDF of all pages an archive may hold.
+pub const PDF_FILE: &str = "project.pdf";
 const MANIFEST_FILE: &str = "manifest.json";
 
 /// Writes the PDF of a project, drawn with the host's analysis (its reports).
@@ -34,7 +43,7 @@ pub struct ArchiveOptions {
     pub comment: String,
     /// Archive date (`YYYY-MM-DD`).
     pub date: String,
-    /// Adds a PDF of all pages, written by this function (`openecraft_formats::pdf::document_with`;
+    /// Adds a PDF of all pages, written by this function (`openecraft_pdf::pdf::document_with`;
     /// core draws no PDF itself).
     pub pdf: Option<PdfWriter>,
     /// Leaves out stored baselines and wiring marks.
@@ -55,6 +64,10 @@ pub struct Manifest {
     pub comment: String,
     pub pages: usize,
     pub files: Vec<String>,
+    /// The daily backup of a project folder taken at an upgrade is kept until this date
+    /// (`YYYY-MM-DD`, `store::integrity`); empty for every other archive.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub keep_until: String,
 }
 
 /// What opening a file converted.
@@ -70,16 +83,9 @@ impl Conversion {
         self.from < FORMAT
     }
 
-    /// Written by a newer version: fields at the levels this one keeps survive saving, other data this one does not know may be lost.
-    pub fn newer(&self) -> bool {
-        self.from > FORMAT
-    }
-
     /// Note for the user, if there is something to say.
     pub fn message(&self) -> Option<String> {
-        if self.newer() {
-            Some(tr_fmt!("The file was written by a newer version (format {}): data this version does not know may be lost when saving", self.from))
-        } else if self.converted() {
+        if self.converted() {
             Some(tr_fmt!("Converted from file format {} to {}: {}", self.from, FORMAT, self.steps.join("; ")))
         } else {
             None
@@ -88,25 +94,81 @@ impl Conversion {
 }
 
 /// Keeps the original of a file that opening converted, as `<file>.format<N>.bak`
-/// beside it (an earlier backup stays: it is the older original). Returns the
-/// backup, or none when nothing was converted or the original is no file.
+/// beside it ([`backup_path`]). Returns the backup, or none when nothing was converted
+/// or the original is no file.
 pub fn backup_original(path: &std::path::Path, bytes: &[u8], conv: &Conversion) -> Result<Option<std::path::PathBuf>, String> {
-    if !conv.converted() || !path.is_file() {
-        return Ok(None);
-    }
-    let mut name = path.as_os_str().to_owned();
-    name.push(format!(".format{}.bak", conv.from));
-    let backup = std::path::PathBuf::from(name);
-    if !backup.exists() {
-        std::fs::write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
-    }
-    Ok(Some(backup))
+    backup_original_in(&crate::fsys::Native, path, bytes, conv)
 }
 
-/// Reads a project file of any format version.
+/// [`backup_original`] on the file system `fs`.
+pub(crate) fn backup_original_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes: &[u8], conv: &Conversion) -> Result<Option<std::path::PathBuf>, String> {
+    if !conv.converted() || !fs.is_file(path) {
+        return Ok(None);
+    }
+    keep_bytes_in(fs, path, bytes, conv.from).map(Some)
+}
+
+/// Keeps `bytes`, the original of the file `path` of the format `from` as it was read,
+/// beside it ([`backup_path`]), whether or not the file is still there. Returns the backup.
+pub fn keep_bytes(path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+    keep_bytes_in(&crate::fsys::Native, path, bytes, from)
+}
+
+fn keep_bytes_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+    let backup = backup_path_in(fs, path, from, bytes);
+    if !fs.exists(&backup) {
+        fs.write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
+    }
+    Ok(backup)
+}
+
+/// Where the original `bytes` of the file `path` of the format `from` are kept:
+/// `<file>.format<N>.bak`, or `<file>.format<N>.<k>.bak` when that holds another file.
+pub fn backup_path(path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+    backup_path_in(&crate::fsys::Native, path, from, bytes)
+}
+
+fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+    (0..)
+        .map(|k| {
+            let mut name = path.as_os_str().to_owned();
+            name.push(if k == 0 { format!(".format{from}.bak") } else { format!(".format{from}.{k}.bak") });
+            std::path::PathBuf::from(name)
+        })
+        // A backup of the same original is kept once.
+        .find(|b| !fs.exists(b) || fs.read(b).is_ok_and(|kept| kept == bytes))
+        .expect("a free name")
+}
+
+/// D-R5: a project of a newer format is never opened.
+pub fn refuse_newer(format: u32) -> Result<(), String> {
+    if format <= NEWEST_FORMAT {
+        return Ok(());
+    }
+    Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NeedsUpgrade, tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), NEWEST_FORMAT)))
+}
+
+/// D-R5 for a project file that is written over: one another program rewrote in a
+/// newer format is kept. Only the top-level `format` is read (an archive has none).
+pub fn refuse_newer_file(bytes: &[u8]) -> Result<(), String> {
+    refuse_newer(file_format(bytes))
+}
+
+/// The top-level `format` of a project file; 0 when it has none (an archive or a file of format 0).
+pub fn file_format(bytes: &[u8]) -> u32 {
+    #[derive(Deserialize)]
+    struct Head {
+        #[serde(default)]
+        format: u32,
+    }
+    serde_json::from_slice::<Head>(bytes).map_or(0, |head| head.format)
+}
+
+/// Reads a project file of this or an older format version.
 pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
     let v: Value = serde_json::from_str(text).map_err(|e| tr_fmt!("Not a valid project file: {}", e))?;
     let from = v.get("format").and_then(Value::as_u64).unwrap_or(0) as u32;
+    refuse_newer(from)?;
     let mut steps = Vec::new();
     if from < 1 {
         let parts = v["devices"].as_object().map(|d| d.values().filter(|d| d["part"].as_str().is_some_and(|p| !p.is_empty())).count()).unwrap_or(0);
@@ -137,9 +199,7 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} report references converted to report names", kinds));
         }
     }
-    // A file of a newer format this version cannot read at all says so, before the
-    // place in the file it stumbled over.
-    let mut prj = Project::from_json(text).map_err(|e| if from > FORMAT { tr_fmt!("The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})", from, e) } else { e })?;
+    let mut prj = Project::from_json(text)?;
     if from < 3 {
         // Format 3 gives every device a hidden id; the other
         // objects of older files have ids already.
@@ -202,7 +262,10 @@ pub fn read_project(bytes: &[u8]) -> Result<(Project, Conversion), String> {
 }
 
 /// The reports the PDF of an archive is drawn with (built-in and of plugins).
-pub type Reports = Vec<crate::ext::Report>;
+pub type Reports = Vec<Report>;
+
+/// A report the PDF of an archive is drawn with.
+pub type Report = crate::ext::Report;
 
 /// The PDF of an archive, drawn by the host's writer with the reports of its registry.
 pub(crate) fn pdf_with(pdf: PdfWriter, prj: &Project, reports: Reports) -> String {
@@ -212,8 +275,9 @@ pub(crate) fn pdf_with(pdf: PdfWriter, prj: &Project, reports: Reports) -> Strin
 }
 
 /// Writes the project into an archive; its PDF has the reports of a registry
-/// (built-in and of plugins), as the host shows the report pages.
-pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ext::Report>) -> Vec<u8> {
+/// (built-in and of plugins), as the host shows the report pages. An error for a project with
+/// a drawing that cannot be read (`Project::checked_json`).
+pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ext::Report>) -> Result<Vec<u8>, String> {
     let mut prj = prj.clone();
     prj.sync_device_ids();
     prj.format = prj.file_format();
@@ -235,7 +299,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
         }
         // Never an archive without the project: as one project file (version 1).
         Err(_) => {
-            zip.add(PROJECT_FILE, prj.to_json().as_bytes());
+            zip.add(PROJECT_FILE, prj.checked_json()?.as_bytes());
             files.push(PROJECT_FILE.to_string());
             1
         }
@@ -247,7 +311,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
     let manifest = Manifest {
         generator: format!("OpenECraft {}", env!("CARGO_PKG_VERSION")),
         version,
-        format: prj.format,
+        format: prj.file_format(),
         name: prj.info.name.clone(),
         description: prj.info.description.clone(),
         revision: prj.info.revision.clone(),
@@ -255,9 +319,10 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
         comment: opts.comment.clone(),
         pages: prj.pages.len(),
         files,
+        keep_until: String::new(),
     };
     zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&manifest).unwrap_or_default().as_bytes());
-    zip.finish()
+    Ok(zip.finish())
 }
 
 /// Reads the project of an archive.
@@ -266,7 +331,7 @@ pub fn restore(bytes: &[u8]) -> Result<(Project, Manifest, Conversion), String> 
     let get = |name: &str| entries.iter().find(|(n, _)| n == name).map(|(_, b)| b);
     let manifest: Manifest = get(MANIFEST_FILE).and_then(|m| serde_json::from_slice(m).ok()).unwrap_or_default();
     if manifest.version > ARCHIVE_VERSION {
-        return Err(tr_fmt!("The archive was written by a newer version (archive version {})", manifest.version));
+        return Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NeedsUpgrade, tr_fmt!("The archive was written by a newer version (archive version {})", manifest.version)));
     }
     let folder = folder_files(&entries)?;
     let (prj, conv) = match get(PROJECT_FILE) {
@@ -312,26 +377,42 @@ pub(crate) fn folder_files(entries: &[(String, Vec<u8>)]) -> Result<Option<(Stri
 
 /// Manifest of an archive (without reading the project).
 pub fn manifest(bytes: &[u8]) -> Result<Manifest, String> {
-    let entries = read_zip(bytes)?;
-    let m = entries.iter().find(|(n, _)| n == MANIFEST_FILE).ok_or_else(|| tr("The archive has no manifest").to_string())?;
-    serde_json::from_slice(&m.1).map_err(|e| e.to_string())
+    // Only the manifest is unpacked: an archive larger than the reader accepts still names its date.
+    let m = crate::zip::read_entry(bytes, MANIFEST_FILE)?.ok_or_else(|| tr("The archive has no manifest").to_string())?;
+    serde_json::from_slice(&m).map_err(|e| e.to_string())
 }
 
 /// Prefix of a packed project (see [`pack`]).
 const PACKED: &str = "oec-deflate-base64:";
+/// Prefix of the reason why a project could not be packed ([`pack`]).
+const NOT_PACKED: &str = "oec-error:";
 
 /// The project file compressed (deflate) and as base64 text: about a tenth of the
-/// JSON, for stores with a size limit such as the browser's local storage.
+/// JSON, for stores with a size limit such as the browser's local storage. A project with a
+/// drawing that cannot be read is not packed without it: [`unpack`] gives the reason then.
 pub fn pack(prj: &Project) -> String {
-    let json = prj.to_json();
+    let json = match prj.checked_json() {
+        Ok(json) => json,
+        Err(e) => return format!("{NOT_PACKED}{e}"),
+    };
     format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(json.as_bytes(), 6)))
+}
+
+/// Whether [`pack`] gave the reason instead of the project.
+pub fn not_packed(text: &str) -> bool {
+    text.starts_with(NOT_PACKED)
 }
 
 /// A project packed by [`pack`].
 pub fn unpack(text: &str) -> Result<Project, String> {
+    if let Some(reason) = text.strip_prefix(NOT_PACKED) {
+        return Err(reason.to_string());
+    }
     let data = text.strip_prefix(PACKED).ok_or_else(|| tr("Not a packed project").to_string())?;
     let bytes = crate::document::base64_decode(data).ok_or_else(|| tr("Not a packed project").to_string())?;
     let json = miniz_oxide::inflate::decompress_to_vec_with_limit(&bytes, crate::zip::MAX_UNPACKED).map_err(|_| tr("Not a packed project").to_string())?;
+    // Before the project is read: a newer format it cannot read is refused, not a broken copy.
+    refuse_newer_file(&json)?;
     Project::from_json(&String::from_utf8_lossy(&json))
 }
 

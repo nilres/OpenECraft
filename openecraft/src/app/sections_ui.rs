@@ -1,55 +1,16 @@
-//! Page sections in the editor: the section tree of the Pages navigator (pages and
-//! sections are dragged within it, `page_dnd`) and the section properties window.
-
 use super::*;
 use super::navigator::PageAction;
 use super::page_dnd::{Dragged, Probe};
 use openecraft_core::sections;
-
-/// What the section tree or the section properties ask for.
-pub(super) enum SectionAction {
-    NewPage(u64),
-    NewSubsection(u64),
-    Properties(u64),
-    Move(u64, bool),
-    Delete(u64),
-    MovePage(usize, u64),
-    /// A page into a section before one of its pages (`None`: after them).
-    MovePageTo(usize, u64, Option<usize>),
-    /// A section into a section before one of its subsections (`None`: after them).
-    MoveSectionTo(u64, u64, Option<u64>),
-    Number(u64, String),
-    Parent(u64, u64),
-}
-
-/// The Section row of the page properties: the section chosen instead of `current`.
-pub(super) fn section_row(ui: &mut egui::Ui, choices: &[(u64, String)], current: u64, enabled: bool) -> Option<u64> {
-    let mut out = None;
-    ui.label(tr("Section"));
-    let shown = choices.iter().find(|(id, _)| *id == current).map(|(_, t)| t.trim().to_string()).unwrap_or_default();
-    ui.add_enabled_ui(enabled, |ui| {
-        egui::ComboBox::from_id_salt("pgsection").selected_text(shown).show_ui(ui, |ui| {
-            for (id, title) in choices {
-                if ui.selectable_label(*id == current, title).clicked() && *id != current {
-                    out = Some(*id);
-                }
-            }
-        })
-    })
-    .response
-    .on_hover_text(tr("The page name gets the section number"));
-    ui.end_row();
-    out
-}
+pub(crate) use openecraft_panes::app::sections_ui::*;
 
 impl App {
     /// The pages of the top level, then the sections with their pages and subsections.
     pub(super) fn section_tree(&self, ui: &mut egui::Ui, shown: &[usize], probe: &mut Probe) -> PageAction {
         let prj = &self.session.prj;
         let mut action = PageAction::None;
-        for &i in shown.iter().filter(|&&i| sections::of_page(prj, i) == 0) {
-            action = action.or(self.page_row(ui, i, probe));
-        }
+        let pages: Vec<usize> = shown.iter().copied().filter(|&i| sections::of_page(prj, i) == 0).collect();
+        action = action.or(self.page_rows(ui, &pages, probe));
         for id in sections::children(prj, 0) {
             action = action.or(self.section_node(ui, id, shown, probe));
         }
@@ -62,9 +23,8 @@ impl App {
         let title = if probe.dragged == Some(Dragged::Section(id)) { title.weak() } else { title.strong() };
         let header = egui::CollapsingHeader::new(title).id_salt(("section", id)).default_open(true).show(ui, |ui| {
             let mut action = PageAction::None;
-            for &i in shown.iter().filter(|&&i| sections::of_page(prj, i) == id) {
-                action = action.or(self.page_row(ui, i, probe));
-            }
+            let pages: Vec<usize> = shown.iter().copied().filter(|&i| sections::of_page(prj, i) == id).collect();
+            action = action.or(self.page_rows(ui, &pages, probe));
             for c in sections::children(prj, id) {
                 action = action.or(self.section_node(ui, c, shown, probe));
             }
@@ -103,9 +63,18 @@ impl App {
         out
     }
 
-    /// Carries out a section action; the current page stays the same page.
+    /// Carries out a section action as one undo step ([`section_step`]); the current page stays the same page.
     pub(super) fn section_action(&mut self, ctx: &egui::Context, a: SectionAction) {
-        let prj = self.session.prj.legacy_mut();
+        if let SectionAction::Properties(id) = a {
+            self.section_props = Some(id);
+            return;
+        }
+        // It moves pages: the panes still to be drawn read the net list and the index of the order before.
+        if self.in_dock {
+            self.deferred.push(super::Deferred::Section(self.current, a));
+            return;
+        }
+        let prj = &self.session.prj;
         let id_of = |prj: &Project, i: Option<usize>| i.and_then(|i| prj.pages.get(i)).map(|p| p.id);
         let (current, props) = (id_of(prj, Some(self.session.page)), id_of(prj, self.page_props));
         // The page or section that moves and its name before, for the message after it.
@@ -114,31 +83,15 @@ impl App {
             SectionAction::MoveSectionTo(id, _, _) => Some((true, id, sections::full_number(prj, id))),
             _ => None,
         };
-        let result = match a {
-            SectionAction::NewPage(id) => {
-                let at = ops::add_page_in(prj, PageKind::Schematic, id);
-                self.goto(at, 0);
+        let result = section_step(&mut self.session, &a);
+        match result {
+            Ok(Made { page: Some(at), .. }) => {
+                self.goto_page(at, 0);
                 return;
             }
-            SectionAction::NewSubsection(id) => {
-                self.section_props = Some(sections::add(prj, id, ""));
-                Ok(())
-            }
-            SectionAction::Properties(id) => {
-                self.section_props = Some(id);
-                Ok(())
-            }
-            SectionAction::Move(id, up) => {
-                sections::move_section(prj, id, up);
-                Ok(())
-            }
-            SectionAction::Delete(id) => sections::delete(prj, id),
-            SectionAction::MovePage(page, id) => sections::move_page(prj, page, id).map(|_| ()),
-            SectionAction::MovePageTo(page, id, before) => sections::move_page_to(prj, page, id, before).map(|_| ()),
-            SectionAction::MoveSectionTo(id, parent, before) => sections::move_section_to(prj, id, parent, before),
-            SectionAction::Number(id, n) => sections::set_number(prj, id, &n),
-            SectionAction::Parent(id, parent) => sections::set_parent(prj, id, parent),
-        };
+            Ok(Made { section: Some(id), .. }) => self.section_props = Some(id),
+            _ => {}
+        }
         let prj = &self.session.prj;
         let index = |id: Option<u64>| id.and_then(|id| prj.pages.iter().position(|p| p.id == id));
         if let Some(i) = index(current) {
@@ -151,21 +104,24 @@ impl App {
             None => None,
         };
         match (result, renamed) {
-            (Err(e), _) => self.notify_error(ctx, tr(e)),
-            (Ok(()), Some(msg)) => self.notify_ok(ctx, msg),
-            (Ok(()), None) => {}
+            (Err(e), _) => self.notify_error(ctx, e),
+            (Ok(_), Some(msg)) => self.notify_ok(ctx, msg),
+            (Ok(_), None) => {}
         }
     }
 
     /// Adds a section beside the one of the current page with a first page in it, and
     /// opens its properties.
-    pub(super) fn new_section(&mut self) {
-        let prj = self.session.prj.legacy_mut();
-        let parent = sections::get(prj, sections::of_page(prj, self.session.page)).map_or(0, |s| s.parent);
-        let id = sections::add(prj, parent, "");
-        let at = ops::add_page_in(prj, PageKind::Schematic, id);
-        self.goto(at, 0);
-        self.section_props = Some(id);
+    pub(super) fn new_section(&mut self, ctx: &egui::Context) {
+        let page = self.session.page;
+        match new_section_step(&mut self.session, page) {
+            Ok(Made { page: Some(at), section }) => {
+                self.goto_page(at, 0);
+                self.section_props = section;
+            }
+            Ok(_) => {}
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 
     /// Number, description and parent of a section.
@@ -182,10 +138,14 @@ impl App {
         let (window, esc) = self.dialogs.window(ctx, tr("Section properties"), "section_properties", None);
         let mut open = !esc;
         let mut action = None;
+        let mut description = s.description.clone();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
-            let prj = self.session.prj.legacy_mut();
+            let prj = &self.session.prj;
             let key = ui.make_persistent_id(("section_number", id));
             let mut number: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| s.number.clone());
+            let sep_key = ui.make_persistent_id("section_separator");
+            let separator = sections::page_separator(prj).to_string();
+            let mut sep: String = ui.data_mut(|d| d.get_temp(sep_key)).unwrap_or_else(|| separator.clone());
             egui::Grid::new("secprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Number"));
                 ui.horizontal(|ui| {
@@ -198,9 +158,7 @@ impl App {
                 });
                 ui.end_row();
                 ui.label(tr("Description"));
-                if let Some(sec) = prj.sections.iter_mut().find(|x| x.id == id) {
-                    ui.text_edit_singleline(&mut sec.description);
-                }
+                ui.text_edit_singleline(&mut description);
                 ui.end_row();
                 ui.label(tr("Parent section"));
                 let parent = sections::get(prj, s.parent).map_or(0, |p| p.id);
@@ -213,6 +171,16 @@ impl App {
                     }
                 });
                 ui.end_row();
+                ui.label(tr("Between section and page number"));
+                ui.horizontal(|ui| {
+                    let r = ui.add(egui::TextEdit::singleline(&mut sep).char_limit(1).desired_width(24.0)).on_hover_text(tr("For the pages of all sections: . gives C.1, nothing C1"));
+                    let changed = sep.trim() != separator;
+                    let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                    if ui.add_enabled(changed, egui::Button::new(tr("Apply"))).on_hover_text(tr("The names of the pages follow")).clicked() || (changed && enter) {
+                        action = Some(SectionAction::Separator(sep.clone()));
+                    }
+                });
+                ui.end_row();
             });
             let pages = prj.pages.iter().filter(|p| p.section == id).count();
             ui.weak(tr_fmt!("{} pages; their names start with {}", pages, sections::prefix(prj, id)));
@@ -221,11 +189,20 @@ impl App {
                 action = Some(SectionAction::Delete(id));
             }
             if action.is_some() {
-                ui.data_mut(|d| d.remove::<String>(key));
+                ui.data_mut(|d| {
+                    d.remove::<String>(key);
+                    d.remove::<String>(sep_key);
+                });
             } else {
-                ui.data_mut(|d| d.insert_temp(key, number));
+                ui.data_mut(|d| {
+                    d.insert_temp(key, number);
+                    d.insert_temp(sep_key, sep);
+                });
             }
         });
+        if let Err(e) = open_section_description(&mut self.session, id, description) {
+            self.notify_error(ctx, e);
+        }
         if let Some(a) = action {
             self.section_action(ctx, a);
         }
@@ -234,3 +211,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

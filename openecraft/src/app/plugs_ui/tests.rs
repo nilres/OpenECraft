@@ -1,4 +1,7 @@
 use super::*;
+// uses of the module
+use crate::session::Session;
+use openecraft_api::Plugins;
 use openecraft_core::model::{Project, SymbolInst};
 
 /// One frame of the pane on a session and its own state: no `App`, no window.
@@ -6,7 +9,7 @@ fn frame(session: &mut Session, st: &mut PlugsUi) -> PlugsOut {
     let ctx = egui::Context::default();
     let mut out = PlugsOut::default();
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() }, |ui| {
-        out = plugs_pane(session, st, ui);
+        out = plugs_pane(session, &Plugins::new(Vec::<String>::new()), st, ui);
     })
     .drop_without_applying_deltas();
     out

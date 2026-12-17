@@ -4,6 +4,7 @@
 //! it is drawn by the graphics card ([`super::gpu3d`]) or projected here and painted far
 //! to near.
 
+use openecraft_core::engine::CopyOnWrite;
 use openecraft_i18n::{tr, tr_fmt};
 use super::gpu3d::{Camera, Frame, NEAR};
 use super::nav3d;
@@ -36,7 +37,7 @@ impl PanelUi {
     /// 3D view of the current enclosure without the toolbar (wiring assistant).
     pub fn view_3d_current(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis) {
         if let Some(ei) = self.enclosure_index(prj) {
-            self.view_3d(ui, prj, ei, an);
+            self.view_3d(ui, &mut CopyOnWrite::direct(prj), ei, an);
         }
     }
 
@@ -111,7 +112,7 @@ impl PanelUi {
     }
 
     #[allow(clippy::too_many_lines)]
-    pub(super) fn view_3d(&mut self, ui: &mut egui::Ui, prj: &mut Project, ei: usize, an: &Analysis) {
+    pub(super) fn view_3d(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, ei: usize, an: &Analysis) {
         let shown = self.shown_3d(prj, ei);
         let dark = ui.visuals().dark_mode;
         let (resp, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
@@ -205,7 +206,7 @@ impl PanelUi {
         let cam = *cam;
         self.cam_goal = goal.map(|g| (g, cam));
         if delete && (!self.selection.is_empty() || self.selected_plane.is_some()) {
-            self.delete_selected_3d(prj);
+            self.delete_selected_3d(prj.write());
             scene = self.scene_3d(ui.ctx(), prj, an, ei, &shown);
         }
         let (eye, right, up, fwd) = cam.basis();
@@ -329,7 +330,7 @@ impl PanelUi {
         };
         if let (Some(part), Some(ptr)) = (&placing, resp.interact_pointer_pos().filter(|_| picking)) {
             let t = target(prj, ptr);
-            self.place_at(prj, ei, &rooms, part, t);
+            self.place_at(prj.write(), ei, &rooms, part, t);
             self.ghost = None;
             return;
         }
@@ -432,7 +433,7 @@ impl PanelUi {
             }
         }
         if dropped {
-            self.drop_control(prj, an);
+            self.drop_control(prj.write(), an);
         }
         self.control_feedback(an);
         if placing.is_none() {
@@ -523,7 +524,7 @@ impl PanelUi {
     }
 
     /// The context menu of the 3D view: what was right-clicked.
-    fn menu_3d(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis) {
+    fn menu_3d(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
         self.control_menu(ui, prj, an);
         // A room has no door to swing.
         if !self.in_room && !self.whole_site() {
@@ -541,10 +542,10 @@ impl PanelUi {
         }
         let delete = ui.add_enabled(any, egui::Button::new(tr("Delete")).shortcut_text("Del")).on_hover_text(tr("Devices go back to the devices to place"));
         if delete.clicked() {
-            self.delete_selected_3d(prj);
+            self.delete_selected_3d(prj.write());
             ui.close();
         }
-        self.delete_completely_entry(ui, prj);
+        self.delete_completely_entry(ui);
     }
 
     /// Deletes the items selected in the 3D view (of the current enclosure).
@@ -571,7 +572,7 @@ impl PanelUi {
         let gap = 2.0;
         let pad = 4.0;
         let width = cmds.len() as f32 * (size + gap) - gap + 2.0 * pad;
-        let at = Rect::from_center_size(Pos2::new(rect.center().x, rect.top() + 8.0 + size / 2.0 + pad), vec2(width, size + 2.0 * pad));
+        let at = bar_rect(rect, vec2(width, size + 2.0 * pad), ViewCube::full().size());
         let visuals = ui.visuals();
         ui.painter().rect(at, 6.0, visuals.window_fill.gamma_multiply(0.85), visuals.window_stroke, egui::StrokeKind::Inside);
         let mut bar = ui.new_child(egui::UiBuilder::new().max_rect(at.shrink(pad)).layout(egui::Layout::left_to_right(egui::Align::Center)));
@@ -741,7 +742,7 @@ pub(super) fn pick_face(scene: &Scene3d, camera: &Camera, rect: Rect, ptr: Pos2)
 }
 
 /// Where the ray meets a face seen from the front.
-fn ray_face(eye: V3, dir: V3, f: &super::scene3d::SceneFace) -> Option<f32> {
+pub(super) fn ray_face(eye: V3, dir: V3, f: &super::scene3d::SceneFace) -> Option<f32> {
     if dot(f.normal, sub(eye, f.pts[0])) <= 0.0 {
         return None;
     }
@@ -1053,7 +1054,7 @@ pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32
 }
 
 /// Paints the projected primitives in their order.
-fn paint(painter: &egui::Painter, prims: &[Prim]) {
+pub(super) fn paint(painter: &egui::Painter, prims: &[Prim]) {
     // Mesh triangles in a row go into one mesh: without feathering they show no seams.
     let mut mesh = egui::Mesh::default();
     let flush = |mesh: &mut egui::Mesh| {
@@ -1244,6 +1245,18 @@ pub(super) fn point_in_convex(q: Pos2, pts: &[Pos2]) -> bool {
         }
     }
     true
+}
+
+/// The place of the row of buttons of `size` in the view `rect`: in the middle of its top, moved
+/// left where the view cube (`cube`, in the top right corner) is in the way, below the cube where
+/// both do not fit side by side.
+fn bar_rect(rect: Rect, size: Vec2, cube: Vec2) -> Rect {
+    let gap = 8.0;
+    let right = rect.right() - cube.x - 6.0 - gap;
+    let beside = rect.left() + gap + size.x <= right;
+    let x = if beside { (rect.center().x - size.x / 2.0).min(right - size.x) } else { (rect.center().x - size.x / 2.0).max(rect.left() + gap) };
+    let y = if beside { rect.top() + gap } else { rect.top() + 6.0 + cube.y + gap };
+    Rect::from_min_size(Pos2::new(x, y), size)
 }
 
 #[cfg(test)]

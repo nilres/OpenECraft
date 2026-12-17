@@ -111,10 +111,13 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 
 ## Pull requests
 
+- Branch from `master` and open the pull request against `master`; it is the only
+  long-lived branch.
 - One topic per pull request, with a short description of what changes for the user
   and how you tested it.
-- User-visible changes get an entry in the `unreleased` section of
-  [CHANGELOG.md](CHANGELOG.md); documentation in `docs/` is updated with the feature.
+- User-visible changes add a fragment `changelog.d/<branch-key>.md` instead of editing
+  [CHANGELOG.md](CHANGELOG.md) ([changelog.d/README.md](changelog.d/README.md));
+  documentation in `docs/` is updated with the feature.
 - Commit messages: an imperative summary line and a short body listing the changes.
 - Do not commit build output (`target/`, `dist/`) or IDE folders.
 

@@ -196,6 +196,23 @@ impl Default for Wizard {
     }
 }
 
+impl Wizard {
+    /// The name of the first number among the answers that is no finite number (one too large for an `f32`
+    /// arrives infinite from JSON); `Ok` when all are.
+    pub fn check(&self) -> Result<(), &'static str> {
+        let numbers = [
+            ("service_fuse", self.service_fuse),
+            ("heat_pump_kw", self.heat_pump_kw),
+            ("charging_kw", self.charging_kw),
+            ("pv_kwp", self.pv_kwp),
+            ("commercial_kw", self.commercial_kw),
+            ("main_breaker", self.main_breaker),
+            ("reserve", self.reserve),
+        ];
+        numbers.iter().find(|(_, x)| !x.is_finite()).map_or(Ok(()), |(name, _)| Err(*name))
+    }
+}
+
 /// What a final circuit feeds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Load {
@@ -344,10 +361,14 @@ struct Chooser<'a> {
 
 impl Chooser<'_> {
     fn pick(&mut self, m: &str, need: &Need, what: String) -> String {
-        if let Some(p) = cabinet::best(self.parts, maker(m), need) {
+        // The manufacturer's part that breaks the short-circuit current, else its best one:
+        // the check reports a breaking capacity too low.
+        let any_ik = Need { ik: 0.0, ..need.clone() };
+        if let Some(p) = cabinet::best(self.parts, maker(m), need).or_else(|| cabinet::best(self.parts, maker(m), &any_ik)) {
             return p.number.clone();
         }
-        match cabinet::best(self.parts, GENERIC, need).or_else(|| cabinet::best(self.parts, "", need)) {
+        let generic = |n: &Need| cabinet::best(self.parts, GENERIC, n).or_else(|| cabinet::best(self.parts, "", n));
+        match generic(need).or_else(|| generic(&any_ik)) {
             Some(p) => {
                 if !self.generic.contains(&p.number) {
                     self.generic.push(p.number.clone());
@@ -668,7 +689,9 @@ pub fn plan(w: &Wizard, parts: &[Part]) -> Plan {
         group(m);
         for i in 0..m.circuits.len() {
             let c = &m.circuits[i];
-            let need = Need::new(Role::Breaker, c.poles, c.current).characteristics(c.characteristics);
+            // The supply's short-circuit current, the one `build` gives the project.
+            let mut need = Need::new(Role::Breaker, c.poles, c.current).characteristics(c.characteristics);
+            need.ik = crate::model::electrical::Supply::default().ik_max;
             let what = tr_fmt!("Circuit breaker {}P {} A", c.poles, c.current);
             m.circuits[i].part = ch.pick(&w.makers.protection, &need, what);
         }

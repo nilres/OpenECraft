@@ -4,7 +4,7 @@
 use crate::builtin::common::*;
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::device_boxes as boxes;
 use openecraft_core::geom::{p, P, R, GRID};
 use openecraft_core::model::{DeviceBoxRole, PinLabel, Project, SymbolInst};
@@ -20,7 +20,6 @@ impl Plugin for DeviceBoxes {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -29,17 +28,15 @@ const ID: Param = param("id", Kind::Int, tr_const!("Item id"));
 const ROLE: Param = optional("role", Kind::Str, tr_const!("What the box is: device (default), extension (more connection points of a device placed elsewhere) or view (shows connection points a device placed elsewhere already has)"));
 const DIRECTION: Param = optional("direction", Kind::Str, tr_const!("Direction the connection leads away: up, right, down or left (default: away from the edge of the box it is on)"));
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_device_boxes",
         help: tr_const!("Lists the device boxes of a page with their outline and their device connection points"),
         params: &[PAGE],
-        run: list_device_boxes,
+        run: |c, a| list_device_boxes(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "add_device_box",
         help: tr_const!("Draws a device box of any size as a new device; device connection points placed on it belong to its device"),
@@ -119,7 +116,7 @@ fn direction(a: &Args) -> Result<Option<u8>, String> {
             "right" => Ok(Some(1)),
             "down" => Ok(Some(2)),
             "left" => Ok(Some(3)),
-            _ => Err(tr_fmt!("Unknown direction: {}", d)),
+            _ => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown direction: {}", d))),
         },
     }
 }
@@ -131,7 +128,7 @@ fn box_role(a: &Args) -> Result<Option<DeviceBoxRole>, String> {
             "device" => Ok(Some(DeviceBoxRole::Device)),
             "extension" => Ok(Some(DeviceBoxRole::Extension)),
             "view" => Ok(Some(DeviceBoxRole::View)),
-            _ => Err(tr_fmt!("Unknown device box role: {}", r)),
+            _ => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown device box role: {}", r))),
         },
     }
 }
@@ -155,7 +152,7 @@ fn anchor(a: &Args) -> Result<Option<Anchor>, String> {
             "left" => Ok(Some(Anchor::Left)),
             "center" => Ok(Some(Anchor::Center)),
             "right" => Ok(Some(Anchor::Right)),
-            _ => Err(tr_fmt!("Unknown alignment: {}", d)),
+            _ => Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown alignment: {}", d))),
         },
     }
 }
@@ -166,7 +163,7 @@ fn find(prj: &Project, page: usize, id: u64) -> Option<&SymbolInst> {
 
 fn point_json(prj: &Project, page: usize, s: &SymbolInst) -> Value {
     let symbols = prj.symbol_table();
-    let mut v = symbol_json(&symbols, s);
+    let mut v = symbol_json(prj, &symbols, s);
     v["designation"] = json!(s.pins.first().cloned().unwrap_or_default());
     v["direction"] = json!(direction_name(s.rot));
     v["box"] = json!(boxes::box_of(prj, &prj.pages[page], s));
@@ -195,7 +192,7 @@ fn box_json(prj: &Project, page: usize, id: u64) -> Value {
 }
 
 fn the_box(prj: &Project, page: usize, id: u64) -> Result<&SymbolInst, String> {
-    find(prj, page, id).filter(|s| boxes::is_box(s)).ok_or_else(|| tr_fmt!("No device box with id {}", id))
+    find(prj, page, id).filter(|s| boxes::is_box(s)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device box with id {}", id)))
 }
 
 fn add_device_box(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -271,7 +268,7 @@ fn add_device_connections(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let names: Vec<String> = a.str("designations").map(|d| d.split(',').map(|s| s.trim().to_string()).collect()).unwrap_or_default();
         let count = a.int("count").unwrap_or(names.len().max(1) as i64);
         if !(1..=200).contains(&count) {
-            return Err(tr("The number of points must be between 1 and 200").to_string());
+            return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The number of points must be between 1 and 200").to_string()));
         }
         let rot = match direction(a)? {
             Some(r) => r,
@@ -312,14 +309,14 @@ fn update_device_connection(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let i = editable(prj, a.req("page"))?;
         let id = a.int("id").unwrap_or_default() as u64;
         if !find(prj, i, id).is_some_and(|s| boxes::is_point(prj, s)) {
-            return Err(tr_fmt!("No device connection point with id {}", id));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device connection point with id {}", id)));
         }
         if let Some(b) = a.int("box") {
             boxes::assign(prj, i, id, b as u64)?;
         }
         let rot = direction(a)?;
         let align = anchor(a)?;
-        let s = prj.pages[i].symbols.iter_mut().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No device connection point with id {}", id))?;
+        let s = prj.pages[i].symbols.iter_mut().find(|s| s.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device connection point with id {}", id)))?;
         if let Some(d) = a.str("designation") {
             s.pins = vec![d.trim().to_string()];
         }
@@ -341,7 +338,7 @@ fn update_device_connection(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_device_boxes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_device_boxes(prj: &Project, a: &Args) -> Result<Value, String> {
     let i = page_index(prj, a.req("page"))?;
     Ok(Value::Array(boxes::boxes(&prj.pages[i]).into_iter().map(|(id, _, _)| box_json(prj, i, id)).collect()))
 }

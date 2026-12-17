@@ -134,6 +134,55 @@ fn closing_the_last_pane_of_a_window_closes_it() {
 }
 
 #[test]
+fn the_close_button_of_a_window_closes_its_panes() {
+    // #469: the symbol editor came back as a tab of the main window.
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Tool(ToolPane::SymbolEditor)).unwrap();
+    w.move_to(&mut main, Pane::Tool(ToolPane::Reports), a);
+    let b = w.open(&mut main, Pane::Navigator(LeftTab::Devices)).unwrap();
+    w.discard(&mut main, a);
+    assert_eq!(w.ids(), vec![b], "the other window stays");
+    for p in [Pane::Tool(ToolPane::SymbolEditor), Pane::Tool(ToolPane::Reports)] {
+        assert!(dock::find(&main, p).is_none(), "{p:?} closed, not docked");
+        assert_eq!(w.find(p), None);
+    }
+    assert_once(&main, &w);
+}
+
+#[test]
+fn the_close_button_of_a_window_puts_the_page_back() {
+    // The page is never closed: the other panes of its window are.
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Page).unwrap();
+    w.move_to(&mut main, Pane::Tool(ToolPane::Reports), a);
+    w.discard(&mut main, a);
+    assert!(w.is_empty());
+    assert!(dock::find(&main, Pane::Page).is_some(), "the page is back");
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Reports)).is_none(), "closed, not docked");
+    assert!(dock::find(&main, Pane::Tool(ToolPane::Start)).is_none(), "the start page was only there for the page");
+    assert_eq!(dock::visible(&main).iter().filter(|p| **p == Pane::Page).count(), 1, "the page is seen");
+    assert_once(&main, &w);
+}
+
+#[test]
+fn the_close_button_of_a_project_window_keeps_its_other_panes() {
+    // The caller may keep the project (unsaved changes): the panes moved into its
+    // window go back into the main window, not away.
+    let mut main = default_tree_for(Workspace::Schematic);
+    let mut w = PaneWindows::default();
+    let a = w.open(&mut main, Pane::Project(1)).unwrap();
+    w.move_to(&mut main, Pane::Tool(ToolPane::SymbolEditor), a);
+    w.discard(&mut main, a);
+    assert!(w.is_empty());
+    assert_eq!(w.of_project(1), None, "the caller closes the project or opens its window again");
+    assert!(dock::find(&main, Pane::Tool(ToolPane::SymbolEditor)).is_some(), "docked, not lost");
+    assert!(dock::find(&main, Pane::Project(1)).is_none());
+    assert_once(&main, &w);
+}
+
+#[test]
 fn saved_windows_are_read_and_tidied() {
     let mut main = default_tree_for(Workspace::Panel);
     let mut w = PaneWindows::default();
@@ -157,13 +206,13 @@ fn saved_windows_are_read_and_tidied() {
 }
 
 #[test]
-fn the_start_page_of_earlier_versions_leaves_the_windows() {
+fn the_welcome_page_stays_in_its_window() {
     let mut main = default_tree_for(Workspace::Schematic);
     let mut w = PaneWindows::default();
     let a = w.open(&mut main, Pane::Tool(ToolPane::Reports)).unwrap();
     dock::show(&mut w.get_mut(a).unwrap().tree, Pane::Tool(ToolPane::Start));
     let read = PaneWindows::from_json(&w.to_json(), &main);
-    assert_eq!(read.panes(), vec![Pane::Tool(ToolPane::Reports)], "File › Start took its place");
+    assert_eq!(read.panes(), vec![Pane::Tool(ToolPane::Reports), Pane::Tool(ToolPane::Start)]);
 }
 
 #[test]
@@ -241,4 +290,75 @@ fn the_places_of_project_windows_come_back_onto_the_windows_taken_out() {
     assert_eq!(one.geometry, Some(Geometry::of([2500.0, 100.0], [800.0, 600.0], 1.0)));
     assert!(one.maximized);
     assert_eq!(projects.iter().find(|p| p.project() == Some(2)).unwrap().geometry, None);
+}
+
+#[test]
+fn an_opened_page_goes_to_the_window_marked_as_main() {
+    let mut main = default_tree_for(Workspace::Panel);
+    let mut w = PaneWindows::default();
+    assert!(!w.page_to_main(&mut main, Pane::Page), "no mark: the page stays where it is");
+    let view = w.open(&mut main, Pane::LayoutView).unwrap();
+    assert!(w.toggle_main(view));
+    assert_eq!(w.main_window(), Some(view));
+
+    // The page opened lands in the marked window, beside the view.
+    assert!(w.page_to_main(&mut main, Pane::Page));
+    assert_eq!(w.find(Pane::Page), Some(view));
+    assert!(!w.page_to_main(&mut main, Pane::Page), "already there");
+    assert_once(&main, &w);
+
+    // The main window marked: the page comes back to it.
+    assert!(w.toggle_main(MAIN_WINDOW));
+    assert_eq!(w.main_window(), None);
+    assert!(w.page_to_main(&mut main, Pane::Page));
+    assert!(dock::find(&main, Pane::Page).is_some());
+    assert!(!w.toggle_main(MAIN_WINDOW), "the mark comes off again");
+    assert_eq!(w.main, None);
+    assert_once(&main, &w);
+}
+
+#[test]
+fn the_mark_of_a_closed_window_goes_with_it() {
+    let mut main = default_tree_for(Workspace::Panel);
+    let mut w = PaneWindows::default();
+    let view = w.open(&mut main, Pane::LayoutView).unwrap();
+    w.toggle_main(view);
+    w.close(&mut main, view);
+    assert_eq!(w.main, None);
+    // The id is given again: the new window is not marked.
+    assert_eq!(w.open(&mut main, Pane::LayoutView), Some(view));
+    assert!(!w.is_main(view));
+
+    w.toggle_main(view);
+    w.discard(&mut main, view);
+    assert_eq!(w.main, None);
+
+    let props = w.open(&mut main, Pane::LayoutProperties).unwrap();
+    w.toggle_main(props);
+    w.back(&mut main, Pane::LayoutProperties);
+    assert_eq!(w.main, None, "its last pane went back");
+
+    // A window of a project is not marked.
+    let project = w.open(&mut main, Pane::Project(2)).unwrap();
+    assert!(!w.toggle_main(project));
+    assert_eq!(w.main, None);
+}
+
+#[test]
+fn the_mark_is_saved_and_older_windows_read_without_it() {
+    let mut main = default_tree_for(Workspace::Panel);
+    let mut w = PaneWindows::default();
+    let view = w.open(&mut main, Pane::LayoutView).unwrap();
+    w.toggle_main(view);
+    let read = PaneWindows::from_json(&w.to_json(), &main);
+    assert_eq!(read.main, Some(view));
+
+    // Saved before the mark existed.
+    let old = r#"{"list":[],"start_for_page":false}"#;
+    assert_eq!(PaneWindows::from_json(old, &main).main, None);
+    // A mark of a window that is not there any more is dropped.
+    let stale = r#"{"list":[],"main":7}"#;
+    assert_eq!(PaneWindows::from_json(stale, &main).main, None);
+    let mark = r#"{"list":[],"main":1}"#;
+    assert_eq!(PaneWindows::from_json(mark, &main).main, Some(MAIN_WINDOW));
 }

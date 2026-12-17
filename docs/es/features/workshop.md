@@ -27,5 +27,5 @@ orden de montaje – recortes, carriles, canaletas y barras, dispositivos, acces
 después puerta y paredes – con el elemento actual resaltado en 3D, su posición, tamaño y
 artículo, y el progreso. Los elementos se marcan como montados o como problema (con una
 nota); la comprobación señala los elementos movidos o a los que se asignó otro artículo
-después de haberse montado. Comandos `mounting_list` y `mark_mounted`; lista de
+después de haberse montado. Comandos `mounting_list`, `mark_mounted` y `remove_old_mounting_marks`; lista de
 comprobación con estado como CSV.

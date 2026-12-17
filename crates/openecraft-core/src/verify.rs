@@ -49,14 +49,12 @@ impl Verification {
 /// they are on (only these can be repaired).
 fn ids(prj: &Project) -> Vec<(u64, Option<usize>)> {
     let mut v = Vec::new();
-    let mut on_pages = 0;
     for (pi, pg) in prj.pages.iter().enumerate() {
         v.push((pg.id, Some(pi)));
+        // The drawn ids of a page on disk without loading it (`Page::drawn_ids`).
         v.extend(crate::options::item_ids(pg).into_iter().map(|id| (id, Some(pi))));
-        on_pages += 1 + crate::options::item_ids(pg).len();
     }
-    // `object_ids` lists the pages and their items first, in the same order.
-    v.extend(prj.object_ids().into_iter().skip(on_pages).map(|id| (id, None)));
+    v.extend(prj.ids_off_pages().into_iter().map(|id| (id, None)));
     v
 }
 
@@ -84,6 +82,13 @@ fn unused<'a, V>(map: &'a ByDevice<V>, tags: &BTreeSet<String>, field: &str) -> 
 /// The analysis with the reports and checks of the host, the check results of a verification come from.
 pub type Analyse = fn(&Project) -> Analysis;
 
+/// The data check alone (ids, references, options, subprojects), without the issues of
+/// the other checks: what opening a project folder that changed since this app wrote it
+/// (a merge, a pull) runs, in the editor and on the command line.
+pub fn verify_data(prj: &Project) -> Verification {
+    verify_with(prj, &Analysis::default())
+}
+
 /// The verification with the issues of the analysis `an` (its checks have run).
 pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     let mut v = Vec::new();
@@ -91,26 +96,22 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
 
     // Ids.
     let mut seen = BTreeMap::new();
-    let mut max = 0;
+    // The highest counter of this working copy's client in use (none: it has no object yet).
+    let mut max = None;
     for (id, pi) in ids(prj) {
         if crate::objectid::client_of(id) == prj.client {
-            max = max.max(crate::objectid::counter_of(id));
+            max = max.max(crate::objectid::given_counter(id));
         }
         if seen.insert(id, pi).is_some() {
             push(Severity::Error, tr_fmt!("Id {} is used more than once", id), pi.map(|pi| (pi, id)), pi.is_some());
         }
     }
-    if prj.next_id <= max {
+    if max.is_some_and(|max| prj.next_id.max(prj.id_floor.0) <= max) {
         push(Severity::Error, tr("The next free id is already in use").into(), None, true);
     }
 
-    // Pages.
-    let mut names = BTreeMap::new();
+    // Pages (a name used more than once: the check `page_numbers`).
     for (pi, pg) in prj.pages.iter().enumerate() {
-        let full = crate::structure::page_full_name(pg);
-        if names.insert(full.clone(), pi).is_some() {
-            push(Severity::Warning, tr_fmt!("Page name {} is used more than once: cross references are ambiguous", full), Some((pi, 0)), false);
-        }
         if let Some(e) = pg.kind.enclosure() {
             if !prj.layout.enclosures.iter().any(|x| x.id == e) {
                 push(Severity::Error, tr_fmt!("Page {} shows an enclosure that no longer exists", pg.name), Some((pi, 0)), false);
@@ -122,8 +123,19 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
             }
         }
         for id in crate::model::structure_refs::missing_rows(pg) {
-            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page or of a structure box names row {}, which the file lacks: set it again", pg.name, id), Some((pi, 0)), false);
+            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again", pg.name, id), Some((pi, 0)), false);
         }
+    }
+    for (pi, id, fault) in crate::placements::faults(prj) {
+        use crate::placements::Fault;
+        let tag = prj.pages[pi].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
+        let (severity, repairable) = match fault {
+            Fault::Missing | Fault::Chain => (Severity::Error, true),
+            Fault::Away => (Severity::Info, false),
+            Fault::Tag => (Severity::Warning, false),
+            Fault::Data => (Severity::Warning, true),
+        };
+        push(severity, fault.message(&tag), Some((pi, id)), repairable);
     }
     // Parked pages of model options are written like the pages: they can name a lost row too.
     for pg in prj.model_options.options.iter().flat_map(|o| &o.parked).filter_map(|p| match &p.item {
@@ -131,7 +143,7 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
         _ => None,
     }) {
         for id in crate::model::structure_refs::missing_rows(pg) {
-            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page or of a structure box names row {}, which the file lacks: set it again", pg.name, id), None, false);
+            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again", pg.name, id), None, false);
         }
     }
     for id in crate::model::structure_refs::missing_block_rows(prj) {
@@ -145,8 +157,18 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     if !prj.device_tables_agree() {
         push(Severity::Warning, tr("Rows of the device tables are not kept under the ids of their device names").to_string(), None, true);
     }
-    if !prj.device_refs_agree() {
+    let (devices_agree, cables_agree, layout_agrees, harnesses_agree) = prj.refs_agree();
+    if !devices_agree {
         push(Severity::Warning, tr("A symbol shows a tag other than the name of its device").to_string(), None, true);
+    }
+    if !cables_agree {
+        push(Severity::Warning, tr("A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable").to_string(), None, true);
+    }
+    if !layout_agrees {
+        push(Severity::Warning, tr("An enclosure or panel item shows a tag other than the name of its device").to_string(), None, true);
+    }
+    if !harnesses_agree {
+        push(Severity::Warning, tr("A harness or a cable accessory shows a tag other than the name of its device").to_string(), None, true);
     }
 
     // Device data.
@@ -218,8 +240,10 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
     let mut done = Vec::new();
     // Duplicate ids get new ones.
     prj.fix_next_id();
-    let mut seen: BTreeSet<u64> = ids(prj).into_iter().filter(|(_, pi)| pi.is_none()).map(|(id, _)| id).collect();
+    let mut seen: BTreeSet<u64> = prj.ids_off_pages().into_iter().collect();
     let mut renumbered = 0;
+    // The new ids of renumbered symbols, for their further placements.
+    let mut new = std::collections::BTreeMap::new();
     let client = prj.client;
     for pi in 0..prj.pages.len() {
         let mut fresh = |id: &mut u64, next: &mut u64| {
@@ -230,26 +254,48 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
                 renumbered += 1;
             }
         };
-        let mut next = prj.next_id;
+        // Not below the floor: the ids under it were given before (another branch, an undo).
+        let mut next = prj.next_id.max(prj.id_floor.0);
         let pg = &mut prj.pages[pi];
         fresh(&mut pg.id, &mut next);
-        macro_rules! renumber {
-            ($($list:ident),*) => { $(for x in &mut pg.$list { fresh(&mut x.id, &mut next); })* };
+        let old: Vec<u64> = pg.symbols.iter().map(|s| s.id).collect();
+        crate::options::item_ids_mut(pg, |id| fresh(id, &mut next));
+        for (old, s) in old.into_iter().zip(&pg.symbols).filter(|(old, s)| *old != s.id) {
+            new.entry(old).or_insert(s.id);
         }
-        renumber!(symbols, wires, texts, shapes, dimensions, images, conn_defs, cable_defs, junctions, structure_boxes);
         prj.next_id = next;
     }
+    crate::placements::renumbered(prj, &new);
     if renumbered > 0 {
         done.push(tr_fmt!("{} duplicate ids renumbered", renumbered));
     }
 
+    let (placements, dropped) = crate::placements::repair(prj);
+    if placements > 0 {
+        done.push(tr_fmt!("{} further placements repaired", placements));
+    }
+    if !dropped.is_empty() {
+        done.push(tr_fmt!("Texts of further placements dropped, as their functions have others: {}", dropped.join(", ")));
+    }
     if !prj.device_tables_agree() {
         prj.adopt_device_ids();
         done.push(tr("Rows of the device tables moved under the ids of their device names").to_string());
     }
-    if !prj.device_refs_agree() {
+    let (devices, cables, layout, harnesses) = prj.refs_agree();
+    if !devices || !cables || !layout || !harnesses {
         prj.bind_devices();
+    }
+    if !devices {
         done.push(tr("Symbols bound to the device of their tag").to_string());
+    }
+    if !cables {
+        done.push(tr("Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag").to_string());
+    }
+    if !layout {
+        done.push(tr("Enclosures and panel items bound to the device of their tag").to_string());
+    }
+    if !harnesses {
+        done.push(tr("Harnesses and cable accessories bound to the device of their tag").to_string());
     }
 
     let tags = used_tags(prj);

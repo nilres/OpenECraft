@@ -11,6 +11,7 @@ openecraft-core = { path = "../openecraft-core" }
 openecraft-analysis = { path = "../openecraft-analysis" }
 openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-parts = { path = "../openecraft-parts" }
+openecraft-kicad = { path = "../openecraft-kicad" }
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 # The pictures of links to the pages (preview.rs): cards drawn as SVG, with the font
 # of the editor (the version of egui in the workspace) and written as PNG.

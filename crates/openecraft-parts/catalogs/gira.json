@@ -3,9 +3,27 @@
     "id": "gira",
     "name": "Gira",
     "manufacturer": "Gira",
-    "version": "2026.1",
-    "description": "Flush-mounted socket outlets, rocker switch and push button inserts, network outlet insert Cat.6A with the rockers, covers, central plates and frames of System 55 in pure white glossy. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Flush-mounted socket outlets, rocker switch and push button inserts, network outlet insert Cat.6A with the rockers, covers, central plates and frames of System 55 in pure white glossy. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://partner.gira.com/en/service/download/index.html",
+        "title": "Gira downloads"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://katalog.gira.de/en-INT/datenblatt/{order_number}"
+    },
+    {
+      "kind": "Datasheet",
+      "url": "https://api.katalog.gira.de/api/datasheet/getPDF/de_DE/{order_number}",
+      "title": "Datasheet (German)"
+    }
+  ],
   "parts": [
     {
       "number": "GIRA.418803",

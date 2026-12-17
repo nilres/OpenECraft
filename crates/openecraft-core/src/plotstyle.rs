@@ -236,12 +236,12 @@ impl<'a> PlotDraw<'a> {
 
     /// Whether drawing through a `PlotDraw` changes anything.
     pub fn needed(prj: &Project, mode: OutputMode) -> bool {
-        prj.plot_table.is_some() || mode != OutputMode::Colour
+        prj.library_plot_table().is_some() || mode != OutputMode::Colour
     }
 
     fn map(&mut self, ink: Ink, width: f32) -> (Ink, f32) {
         let prj = self.prj;
-        let style = match &prj.plot_table {
+        let style = match prj.library_plot_table() {
             // Light fills stay with the output mode: a table must not turn them into ink.
             _ if matches!(ink, Ink::Paper | Ink::Plate | Ink::Fill) => None,
             Some(t) if t.color_dependent => t.styles.get(aci_of(ink_rgb(ink)) as usize - 1),
@@ -264,6 +264,14 @@ impl Draw for PlotDraw<'_> {
         let (ink, width) = self.map(ink, width);
         self.inner.poly(pts, closed, width, ink, fill);
     }
+    fn fan(&mut self, c: P, pts: &[P], ink: Ink) {
+        let (ink, _) = self.map(ink, 0.0);
+        self.inner.fan(c, pts, ink);
+    }
+    fn curve(&mut self, pieces: &[crate::geom::Cubic], closed: bool, width: f32, ink: Ink, fill: bool) {
+        let (ink, width) = self.map(ink, width);
+        self.inner.curve(pieces, closed, width, ink, fill);
+    }
     fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
         let (ink, width) = self.map(ink, width);
         self.inner.circle(c, r, width, ink, fill);
@@ -279,6 +287,12 @@ impl Draw for PlotDraw<'_> {
     fn link(&mut self, min: P, max: P, page: usize) {
         self.inner.link(min, max, page);
     }
+    fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
+        self.inner.link_at(min, max, page, at);
+    }
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        self.inner.measure(part, text, size)
+    }
     fn link_url(&mut self, min: P, max: P, url: &str) {
         self.inner.link_url(min, max, url);
     }
@@ -293,7 +307,7 @@ impl Draw for PlotDraw<'_> {
         self.layer_style = name.and_then(|n| {
             let plot = &crate::graphics::layer(prj, n)?.plot_style;
             let plot = if plot.is_empty() { "Normal" } else { plot };
-            prj.plot_table.as_ref()?.styles.iter().find(|s| s.name.eq_ignore_ascii_case(plot))
+            prj.library_plot_table()?.styles.iter().find(|s| s.name.eq_ignore_ascii_case(plot))
         });
         self.inner.layer(name);
     }

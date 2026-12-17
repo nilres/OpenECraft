@@ -346,6 +346,16 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("add_mounting_plane", json!({ "enclosure": "+CAB2", "name": "Chain plane", "width": 200, "height": 200, "distance": 50 }));
     c.step("set_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane", "distance": 80 }));
     c.step("remove_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane" }));
+    let reads = [
+        ("get_panel_points", json!({ "enclosure": "+CAB1" })),
+        ("list_enclosures", json!({})),
+        ("enclosure_weight", json!({})),
+        ("list_compartments", json!({ "enclosure": "+CAB1" })),
+        ("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })),
+        ("list_panel_macros", json!({})),
+        ("list_mounting_planes", json!({})),
+    ];
+    c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
 }
 
@@ -412,4 +422,71 @@ fn an_enclosure_says_when_the_model_of_its_part_is_not_used() {
     assert_eq!(e["model_not_used"], "The 3D model of MAKER.BOX is 400 x 600 x 200 mm, the enclosure 400 x 500 x 200 mm: it is not used, the 3D view shows plain walls");
     let e = run(&mut s, "set_enclosure", json!({ "enclosure": "+BOX", "height": 600 })).unwrap();
     assert!(e["model_not_used"].is_null());
+}
+
+#[test]
+fn the_form_of_separation_is_set_and_the_compartments_are_listed() {
+    let mut s = with_project(Project::default());
+    run(&mut s, "add_enclosure", json!({ "name": "+C1", "width": 600, "height": 800, "depth": 300 })).unwrap();
+    let one = run(&mut s, "list_compartments", json!({ "enclosure": "+C1" })).unwrap();
+    assert_eq!((one[0]["compartments"].as_array().unwrap().len(), &one[0]["separation"]), (1, &Value::Null));
+    // A barrier across the whole inside, parallel to the roof: two compartments.
+    let shelf = run(&mut s, "add_mounting_plane", json!({ "enclosure": "+C1", "kind": "barrier", "parallel_to": "roof", "x": -50, "y": -50, "width": 700, "height": 400, "distance": 200 })).unwrap();
+    assert_eq!(shelf["kind"], "barrier");
+    let set = run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "Form 2b" })).unwrap();
+    assert_eq!(set["separation"], "2b");
+    let two = run(&mut s, "list_compartments", json!({})).unwrap();
+    assert_eq!((two[0]["compartments"].as_array().unwrap().len(), two[0]["separation"].as_str()), (2, Some("2b")));
+    assert!(two[0]["problems"].as_array().unwrap().is_empty());
+    assert!(run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "5" })).is_err());
+    let cleared = run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "" })).unwrap();
+    assert_eq!(cleared["separation"], Value::Null);
+}
+
+#[test]
+fn the_panel_reads_answer_as_before_and_a_failing_one_changes_nothing() {
+    use crate::builtin::step_testing::{attempt, refused, setup};
+    let (p, prj) = setup();
+    let read = |name: &str, args| attempt(&p, &prj, name, args).0.unwrap();
+    let enclosures = read("list_enclosures", json!({}));
+    assert_eq!(enclosures.as_array().unwrap().len(), prj.layout.enclosures.len());
+    let one = read("list_enclosures", json!({ "enclosure": "+CAB1" }));
+    assert_eq!((one.as_array().unwrap().len(), one[0]["name"].as_str()), (1, Some("+CAB1")));
+    let points = read("get_panel_points", json!({ "enclosure": "+CAB1" }));
+    let items = prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.len();
+    assert_eq!(points.as_array().unwrap().len(), items);
+    assert!(read("list_compartments", json!({ "enclosure": "+CAB1" }))[0]["compartments"].is_array());
+    let macros = read("list_panel_macros", json!({}));
+    assert!(macros.as_array().unwrap().iter().any(|m| m["name"] == "Cable entry 5 x M25" && m["built_in"] == true));
+    assert!(read("list_mounting_planes", json!({})).is_array());
+    assert!(read("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })).is_array());
+    // A failing read changes nothing and makes no step.
+    for name in ["list_enclosures", "get_panel_points", "list_compartments", "list_mounting_planes"] {
+        assert!(refused(&p, &prj, name, json!({ "enclosure": "+NONE" })).contains("+NONE"), "{name}");
+    }
+    assert!(refused(&p, &prj, "fitting_places", json!({ "enclosure": "+NONE", "part": "GEN.GLAND-M25" })).contains("+NONE"));
+    assert!(refused(&p, &prj, "fitting_places", json!({ "enclosure": "+CAB1", "part": "NO.SUCH.PART" })).contains("NO.SUCH.PART"));
+}
+
+#[test]
+fn enclosure_weight_gives_the_figure_of_the_analysis_and_changes_nothing() {
+    let mut s = demo();
+    let prj = s.project_mut().unwrap();
+    prj.parts.push(openecraft_core::parts::Part { number: "WEIGHED".into(), weight: 3.25, ..Default::default() });
+    let e = &mut prj.layout.enclosures[0];
+    let name = e.name.clone();
+    e.items.push(PanelItem { id: 900_001, kind: panel::ItemKind::Accessory, part: "WEIGHED".into(), w: 50.0, h: 50.0, ..Default::default() });
+    e.items.push(PanelItem { id: 900_002, kind: panel::ItemKind::Device, tag: "-NOPART".into(), w: 50.0, h: 50.0, ..Default::default() });
+    let expected = openecraft_core::analysis::Analysis::build(s.project().unwrap()).weights[0].clone();
+    let kg = |v: f32| (v as f64 * 1000.0).round() / 1000.0;
+    let before = s.project().unwrap().to_json();
+
+    let read = run(&mut s, "enclosure_weight", json!({ "enclosure": name })).unwrap();
+    assert_eq!(read[0]["unit"], "kg");
+    assert_eq!(read[0]["total"], kg(expected.total()));
+    assert!(expected.total() >= 3.25, "{} kg", expected.total());
+    assert!(read[0]["without_part"].as_array().unwrap().contains(&json!("-NOPART")), "{}", read[0]);
+    assert_eq!(s.project().unwrap().to_json(), before, "reading changes nothing");
+    let unknown = run(&mut s, "enclosure_weight", json!({ "enclosure": "+NONE" })).unwrap_err();
+    assert_eq!(crate::kind_of(&unknown), crate::ErrorKind::NotFound);
 }

@@ -2,7 +2,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::config::{ConfigOption, Rule};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -16,28 +16,25 @@ impl Plugin for Configurator {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_macro_boxes",
         help: tr_const!("Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items"),
         params: &[],
-        run: list_macro_boxes,
+        run: |c, a| list_macro_boxes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_configuration",
         help: tr_const!("Shows the options and rules of the configurator"),
         params: &[],
-        run: get_configuration,
+        run: |c, a| get_configuration(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_option",
         help: tr_const!("Creates or changes a configurator option"),
@@ -81,7 +78,7 @@ fn configuration(prj: &Project) -> Result<Value, String> {
     }))
 }
 
-fn get_configuration(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn get_configuration(prj: &Project, _: &Args) -> Result<Value, String> {
     configuration(prj)
 }
 
@@ -113,7 +110,7 @@ fn set_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn delete_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let cfg = &mut prj.configuration;
-        let i = cfg.options.iter().position(|o| o.name == a.req("name")).ok_or_else(|| tr_fmt!("Unknown option {}", a.req("name")))?;
+        let i = cfg.options.iter().position(|o| o.name == a.req("name")).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown option {}", a.req("name"))))?;
         cfg.options.remove(i);
         configuration(prj)
     })
@@ -142,14 +139,14 @@ fn delete_rule(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let cfg = &mut prj.configuration;
         let n = a.int("number").unwrap_or(0);
         if n < 1 || n as usize > cfg.rules.len() {
-            return Err(tr_fmt!("No rule {}", n));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No rule {}", n)));
         }
         cfg.rules.remove(n as usize - 1);
         configuration(prj)
     })
 }
 
-fn list_macro_boxes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_macro_boxes(prj: &Project, _: &Args) -> Result<Value, String> {
     let boxes: Vec<Value> = openecraft_core::macro_boxes::all(prj)
         .into_iter()
         .map(|(pi, b)| {

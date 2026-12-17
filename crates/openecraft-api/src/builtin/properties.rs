@@ -3,14 +3,14 @@
 
 use crate::builtin::common::int_in;
 use crate::params::{optional, param, Args, Kind};
-use crate::{Info, Plugin, Registry};
-use super::{add_commands, info, Spec};
+use crate::{Ctx, Info, Plugin, Registry};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::block_format::{self, tables};
 use openecraft_core::format_lang::Value as FormatValue;
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
 use openecraft_core::model::{ArrangedKind, Project};
 use openecraft_core::parts::FnKind;
-use openecraft_core::properties::{self, DataType, FormatDef, Group, Object, ObjectClass, Origin, OverrideLevel, PropDef, PropId, PropValue, Replacement, ReplacementTable};
+use openecraft_core::properties::{self, DataType, FormatDef, Group, Object, ObjectClass, Origin, OverrideLevel, PropDef, PropId, PropValue, Protection, Replacement, ReplacementTable};
 use openecraft_core::schema::path::{self, Comparison, Path};
 use openecraft_core::schema::{self, Schema};
 use openecraft_core::props::{self, Scheme};
@@ -27,36 +27,39 @@ impl Plugin for Properties {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project in one `Ctx::edit`, so each is one named step of typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "rename_cable",
         help: tr_const!("Renames a cable and updates its references throughout the project"),
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
             param("tag", Kind::Str, tr_const!("New tag")),
+            optional("id", Kind::Int, tr_const!("Id of the cable, for cables that share the tag (old files)")),
         ],
-        run: rename_cable,
+        run: |c, a| c.edit(|prj| rename_cable(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_function_parts",
         help: tr_const!("Lists the selected part and editable attribute values of every placed function"),
         params: &[],
-        run: list_function_parts,
+        run: |c, a| list_function_parts(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_property_definitions",
         help: tr_const!("Lists the property definitions (built-in and user defined) with object class, group, type and unit"),
         params: &[
             optional("class", Kind::Str, tr_const!("project, page, device, function, terminal, plc, cable or part")),
             optional("filter", Kind::Str, tr_const!("Part of the key or name")),
         ],
-        run: list_definitions,
+        run: |c, a| list_definitions(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "define_property",
         help: tr_const!("Defines a user property or changes it"),
         params: &[
@@ -74,27 +77,30 @@ pub static COMMANDS: &[Spec] = &[
             optional("unit_group", Kind::Str, tr_const!("Unit group of a quantity, e.g. power; values are stored in SI")),
             optional("bounds", Kind::Str, tr_const!("Smallest and largest value as min..max, either side may be left out")),
             optional("pattern", Kind::Str, tr_const!("Regular expression a value has to match")),
+            optional("protection", Kind::Str, tr_const!("none, read_only (only imports, scripts and plugins change its values) or locked (nothing changes them); without it the protection stays as it is")),
             optional("overrides", Kind::Str, tr_const!("Levels at which a value may be set, separated by commas: project, function, object (default: all; library: none)")),
             optional("format", Kind::Str, tr_const!("Format that computes the value (a block property); an empty text removes it, without it a format stays as it is. A value set at an allowed override level wins over it")),
+            optional("inherit_from_region", Kind::Bool, tr_const!("An object without a value of its own takes the value of the innermost region that contains it and has one")),
+            optional("translate", Kind::Bool, tr_const!("The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)")),
         ],
-        run: define_property,
+        run: |c, a| c.edit(|prj| define_property(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "eval_format",
         help: tr_const!("Evaluates a format for an object: its value, the steps taken, the properties it read and the errors"),
         params: &[OBJECT, param("text", Kind::Str, tr_const!("The format, e.g. join(\" / \", name, device.rated_voltage)"))],
-        run: eval_format,
+        run: |c, a| eval_format(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "check_format",
         help: tr_const!("Checks the text of a format without evaluating it: its syntax, the properties its names stand for and the steps it is estimated to take"),
         params: &[
             param("text", Kind::Str, tr_const!("The format, e.g. join(\" / \", name, device.rated_voltage)")),
             optional("class", Kind::Str, tr_const!("Object class of the property the format is for, which decides what its names can mean (default: device)")),
         ],
-        run: check_format,
+        run: |c, a| check_format(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "define_replacement_table",
         help: tr_const!("Defines a replacement table for the function replace of formats (the project's own or a global one that travels with the property library), or changes it"),
         params: &[
@@ -103,27 +109,27 @@ pub static COMMANDS: &[Spec] = &[
             optional("level", Kind::Str, tr_const!("project (default) or global: a global table is exported and imported with the property library")),
             optional("fallback", Kind::Bool, tr_const!("A project table asks the global table of the same name for the values it does not list; without it a value it lacks stays as it is")),
         ],
-        run: define_replacement_table,
+        run: |c, a| c.edit(|prj| define_replacement_table(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "remove_replacement_table",
         help: tr_const!("Removes a replacement table; one that a format names is kept as long as no table of that name stays at the other level"),
         params: &[
             param("name", Kind::Str, tr_const!("Name of the table")),
             optional("level", Kind::Str, tr_const!("project (default) or global")),
         ],
-        run: remove_replacement_table,
+        run: |c, a| c.edit(|prj| remove_replacement_table(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "rename_property",
         help: tr_const!("Gives a user property a new key; its id, values and placements stay"),
         params: &[
             param("property", Kind::Str, tr_const!("Key or id of the property")),
             param("key", Kind::Str, tr_const!("New key, e.g. user.customer_number")),
         ],
-        run: rename_property,
+        run: |c, a| c.edit(|prj| rename_property(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "query_property",
         help: tr_const!("Finds the objects whose property path has a value, or one that satisfies a comparison such as > 5 kW"),
         params: &[
@@ -131,15 +137,15 @@ pub static COMMANDS: &[Spec] = &[
             optional("compare", Kind::Str, tr_const!("Operator and value: =, !=, <, <=, >, >= or ~ (contains), e.g. \"> 5 kW\"; without it every object with a value")),
             optional("kind", Kind::Str, tr_const!("Object class to search (default: the first name of the path)")),
         ],
-        run: query_property,
+        run: |c, a| query_property(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "remove_property_definition",
         help: tr_const!("Removes a user property with all its values and placements"),
         params: &[param("key", Kind::Str, tr_const!("Key"))],
-        run: remove_definition,
+        run: |c, a| c.edit(|prj| remove_definition(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "get_properties",
         help: tr_const!("Lists the properties of an object with their values and where they come from"),
         params: &[
@@ -147,33 +153,49 @@ pub static COMMANDS: &[Spec] = &[
             optional("all", Kind::Bool, tr_const!("Also properties without a value")),
             optional("filter", Kind::Str, tr_const!("Part of the key or name")),
         ],
-        run: get_properties,
+        run: |c, a| get_properties(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
         params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
-        run: set_properties,
+        run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "reset_property",
         help: tr_const!("Removes the value of an object so that the inherited one shows again"),
         params: &[OBJECT, param("keys", Kind::Str, tr_const!("Property keys separated by commas"))],
-        run: reset_property,
+        run: |c, a| c.edit(|prj| reset_property(prj, a)),
     },
-    Spec {
+    CtxSpec {
+        name: "freeze_property",
+        help: tr_const!("Turns the value a property's format computes into the object's own value (one undo step); reset_property lets the format apply again"),
+        params: &[OBJECT, param("keys", Kind::Str, tr_const!("Property keys separated by commas"))],
+        run: |c, a| c.edit(|prj| freeze_property(prj, a)),
+    },
+    CtxSpec {
+        name: openecraft_core::model::protection::SET_PROTECTION,
+        help: tr_const!("Protects a page, a function or a device, or removes its protection: a protected object cannot be changed or deleted, a protected device keeps its parts and its functions"),
+        params: &[
+            param("object", Kind::Str, tr_const!("page:<name>, function:<id> or device:<tag>")),
+            optional("off", Kind::Bool, tr_const!("Remove the protection instead")),
+            optional("source", Kind::Str, tr_const!("manual (default) or automatic: an automatic change never removes a manual protection")),
+        ],
+        run: |c, a| c.edit(|prj| set_protection(prj, a)),
+    },
+    CtxSpec {
         name: "set_project_defaults",
         help: tr_const!("Sets property values for the whole project, below the function definition and the object's own value; an empty value removes it"),
         params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
-        run: set_project_defaults,
+        run: |c, a| c.edit(|prj| set_project_defaults(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_function_definitions",
         help: tr_const!("Lists the function definitions with category, function template kind, letter, default symbol and usage"),
         params: &[optional("filter", Kind::Str, tr_const!("Part of the key or name"))],
-        run: list_functions,
+        run: |c, a| list_functions(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "define_function",
         help: tr_const!("Defines a reusable project function definition or changes it"),
         params: &[
@@ -184,48 +206,50 @@ pub static COMMANDS: &[Spec] = &[
             optional("symbol", Kind::Str, tr_const!("Default symbol key")),
             optional("pins", Kind::Str, tr_const!("Connection point designations separated by commas or blanks")),
             optional("scheme", Kind::Str, tr_const!("Placement scheme")),
+            optional("through", Kind::Str, tr_const!("Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none")),
+            optional("pass_potential", Kind::Bool, tr_const!("The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it")),
             optional("defaults", Kind::Object, tr_const!("Default property values")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
-        run: define_function,
+        run: |c, a| c.edit(|prj| define_function(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "remove_function_definition",
         help: tr_const!("Removes a project function definition; its symbols go back to their built-in one"),
         params: &[param("key", Kind::Str, tr_const!("Key"))],
-        run: remove_function,
+        run: |c, a| c.edit(|prj| remove_function(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "assign_function_definition",
         help: tr_const!("Assigns a function definition to a placed symbol (designations and scheme are taken over)"),
         params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("function", Kind::Str, tr_const!("Function definition key"))],
-        run: assign_function,
+        run: |c, a| c.edit(|prj| assign_function(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_property_schemes",
         help: tr_const!("Lists the placement schemes with their properties and the number of symbols using them"),
         params: &[],
-        run: list_schemes,
+        run: |c, a| list_schemes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "save_property_scheme",
         help: tr_const!("Saves the properties placed at a symbol as a placement scheme"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), param("id", Kind::Int, tr_const!("Symbol id"))],
-        run: save_scheme,
+        run: |c, a| c.edit(|prj| save_scheme(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "apply_property_scheme",
         help: tr_const!("Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), optional("ids", Kind::Ids, tr_const!("Symbol ids"))],
-        run: apply_scheme,
+        run: |c, a| c.edit(|prj| apply_scheme(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_unused_property_schemes",
         help: tr_const!("Lists the project's placement schemes that no symbol was taken from and that are no default of a symbol or function definition"),
         params: &[],
-        run: list_unused_schemes,
+        run: |c, a| list_unused_schemes(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "edit_property_schemes",
         help: tr_const!("Changes a setting of many placement schemes at once (all project schemes, or the named ones) and places them again at the symbols using them"),
         params: &[
@@ -235,9 +259,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("settings", Kind::Object, tr_const!("Settings by the names of place_property (target properties) or of arrange_symbol_text")),
             optional("remove", Kind::Bool, tr_const!("Remove the entry of pin_labels or contact_image instead")),
         ],
-        run: edit_schemes,
+        run: |c, a| c.edit(|prj| edit_schemes(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "arrange_symbol_text",
         help: tr_const!("Sets how the connection point designations or the contact image of a symbol are drawn: text settings, height, angle and shift"),
         params: &[
@@ -246,26 +270,32 @@ pub static COMMANDS: &[Spec] = &[
             optional("settings", Kind::Object, tr_const!("font, width_factor, bold, italic, underline, color, layer, hidden, size, angle, dx, dy")),
             optional("remove", Kind::Bool, tr_const!("Remove the entry: the texts are drawn as without an arrangement")),
         ],
-        run: arrange_symbol_text,
+        run: |c, a| on_symbol_page(c, a, arrange_symbol_text),
     },
-    Spec {
+    CtxSpec {
         name: "set_default_property_scheme",
         help: tr_const!("Makes a placement scheme the default of a symbol variant: new symbols of it get its properties (empty scheme: none)"),
         params: &[param("symbol", Kind::Str, tr_const!("Symbol library key")), optional("scheme", Kind::Str, tr_const!("Name of the scheme"))],
-        run: set_default_scheme,
+        run: |c, a| c.edit(|prj| set_default_scheme(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "place_property",
         help: tr_const!("Shows a property as a text beside a symbol, or changes the settings of the text already placed: text, format, text box, alignment box, value and unit and position"),
         params: placement::PARAMS,
-        run: place_property,
+        run: |c, a| on_symbol_page(c, a, place_property),
+    },
+    CtxSpec {
+        name: "remove_placed_property",
+        help: tr_const!("Removes a property text placed beside a symbol (every copy of the key)"),
+        params: &[param("id", Kind::Int, tr_const!("Symbol id")), param("key", Kind::Str, tr_const!("Property key"))],
+        run: |c, a| on_symbol_page(c, a, remove_placed_property),
     },
 ];
 
 const OBJECT: super::Param = param("object", Kind::Str, tr_const!("project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>"));
 
 fn class_of(text: &str) -> Result<ObjectClass, String> {
-    ObjectClass::from_key(text).ok_or_else(|| tr_fmt!("Unknown object class: {}", text))
+    ObjectClass::from_key(text).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown object class: {}", text)))
 }
 
 fn def_json(d: &PropDef) -> Value {
@@ -281,16 +311,24 @@ fn def_json(d: &PropDef) -> Value {
         "unit": d.unit,
         "bounds": d.bounds.map(|b| json!({ "min": b.min, "max": b.max })),
         "pattern": d.pattern,
+        "protection": match d.protection {
+            Protection::None => "none",
+            Protection::ReadOnly => "read_only",
+            Protection::Locked => "locked",
+            Protection::Unknown => "unknown",
+        },
         "choices": d.choices,
         "indices": d.indices,
         "read_only": d.read_only,
         "format": d.format.text,
+        "inherit_from_region": d.inherit_from_region,
+        "translate": d.translate,
         "builtin": d.builtin,
         "overrides": OverrideLevel::ALL.into_iter().filter(|l| d.allows(*l)).map(OverrideLevel::key).collect::<Vec<_>>(),
     })
 }
 
-fn list_definitions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_definitions(prj: &Project, a: &Args) -> Result<Value, String> {
     let class = a.str("class").map(class_of).transpose()?;
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = properties::all_defs(prj)
@@ -319,13 +357,13 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(id) = a.int("id") {
         let found = u32::try_from(id).ok().and_then(|id| Schema::of(prj).by_id(PropId(id)).filter(|d| !d.builtin).map(|d| d.key.clone()));
         match found {
-            None => return Err(tr_fmt!("No user defined property {}", id)),
+            None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", id))),
             Some(k) if k != key => return Err(tr_fmt!("Property {} has the key {}: rename it with rename_property", id, k)),
             Some(_) => {}
         }
     }
     let ty = match a.str("type") {
-        Some(t) => DataType::from_key(t).ok_or_else(|| tr_fmt!("Unknown data type: {}", t))?,
+        Some(t) => DataType::from_key(t).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown data type: {}", t)))?,
         None => DataType::Text,
     };
     let class = class_of(a.req("class"))?;
@@ -348,6 +386,13 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         unit_group: a.str("unit_group").unwrap_or_default().trim().into(),
         bounds: properties::parse_bounds(a.str("bounds").unwrap_or_default())?,
         pattern: a.str("pattern").unwrap_or_default().into(),
+        protection: match a.str("protection").map(str::trim) {
+            Some("" | "none") => Protection::None,
+            Some("read_only") => Protection::ReadOnly,
+            Some("locked") => Protection::Locked,
+            Some(other) => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown protection {} (use none, read_only or locked)", other))),
+            None => properties::def(prj, key).map(|d| d.protection).unwrap_or_default(),
+        },
         override_levels: match a.str("overrides").map(str::trim).filter(|t| !t.is_empty()) {
             Some(text) => OverrideLevel::parse_list(text)?,
             None => Vec::new(),
@@ -360,8 +405,24 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
             },
             ..Default::default()
         },
+        // Left out keeps the flag, like the format.
+        inherit_from_region: match a.value("inherit_from_region").filter(|v| !v.is_null()) {
+            Some(_) => a.flag("inherit_from_region"),
+            None => properties::def(prj, key).is_some_and(|d| d.inherit_from_region),
+        },
+        translate: match a.value("translate").filter(|v| !v.is_null()) {
+            Some(_) => a.flag("translate"),
+            None => properties::def(prj, key).is_some_and(|d| d.translate),
+        },
         ..Default::default()
     };
+    if a.flag("translate") && !matches!(ty, DataType::Text | DataType::MultiLine) {
+        return Err(tr_fmt!("{} cannot be translated: only the values of text properties can", key));
+    }
+    // Asked for, the flag must take effect; kept from before, `define` drops it when it no longer can.
+    if a.value("inherit_from_region").is_some_and(|v| v.as_bool() == Some(true)) && !(properties::inherits_from_regions(&d) && d.format.is_empty()) {
+        return Err(tr_fmt!("{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can", key));
+    }
     properties::define(prj, d)?;
     Ok(def_json(properties::def(prj, key).unwrap()))
 }
@@ -369,7 +430,7 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn table_level(a: &Args) -> Result<tables::Level, String> {
     match a.str("level") {
         None => Ok(tables::Level::Project),
-        Some(l) => tables::Level::from_key(l).ok_or_else(|| tr_fmt!("Unknown level {}: use project or global", l)),
+        Some(l) => tables::Level::from_key(l).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown level {}: use project or global", l))),
     }
 }
 
@@ -396,7 +457,7 @@ fn remove_replacement_table(prj: &mut Project, a: &Args) -> Result<Value, String
     Ok(json!({ "name": a.req("name"), "level": level.key(), "entries_removed": n }))
 }
 
-fn eval_format(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn eval_format(prj: &Project, a: &Args) -> Result<Value, String> {
     let obj = Object::parse(prj, a.req("object"))?;
     let text = a.req("text");
     match block_format::evaluate_text(prj, &obj, text) {
@@ -413,7 +474,7 @@ fn eval_format(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
 }
 
-fn check_format(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn check_format(prj: &Project, a: &Args) -> Result<Value, String> {
     let class = match a.str("class").map(str::trim).filter(|c| !c.is_empty()) {
         Some(c) => class_of(c)?,
         None => ObjectClass::Device,
@@ -436,12 +497,12 @@ fn rename_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Ok(id) => schema.by_id(PropId(id)),
         Err(_) => schema.by_name(which),
     };
-    let id = def.map(|d| d.id).ok_or_else(|| tr_fmt!("No user defined property {}", which))?;
+    let id = def.map(|d| d.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No user defined property {}", which)))?;
     let moved = schema::rename(prj, id, a.req("key").trim())?;
     Ok(json!({ "property": def_json(Schema::of(prj).by_id(id).unwrap()), "values_moved": moved }))
 }
 
-fn query_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn query_property(prj: &Project, a: &Args) -> Result<Value, String> {
     let path = Path::parse(a.req("path"))?;
     let kind = match a.str("kind").map(str::trim).filter(|k| !k.is_empty()) {
         Some(k) => class_of(k)?,
@@ -474,14 +535,18 @@ fn origin_key(o: Origin) -> &'static str {
         Origin::Model => "model",
         Origin::FunctionDefinition => "function_definition",
         Origin::Device => "device",
+        Origin::Region => "region",
         Origin::Part => "part",
         Origin::Page => "page",
         Origin::Project => "project",
+        Origin::User => "user",
+        Origin::Workstation => "workstation",
+        Origin::Company => "company",
         Origin::Default => "default",
     }
 }
 
-fn get_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
     let obj = Object::parse(prj, a.req("object"))?;
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = properties::keys_of(prj, &obj, false, !a.flag("all"))
@@ -495,7 +560,7 @@ fn get_properties(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 "display": properties::display(prj, &obj, &k),
                 "origin": origin_key(properties::origin(prj, &obj, &k)),
                 "overridden": properties::overridden(prj, &obj, &k),
-                "editable": d.editable() && d.class != ObjectClass::Part,
+                "editable": d.settable() && d.class != ObjectClass::Part,
                 "error": block_format::error(prj, &obj, &k),
             })
         });
@@ -524,7 +589,7 @@ fn reset_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mut reset = Map::new();
     for k in a.req("keys").split(',').map(str::trim).filter(|k| !k.is_empty()) {
         if properties::valid_key(prj, k).is_none() {
-            return Err(tr_fmt!("Unknown property: {}", k));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown property: {}", k)));
         }
         if properties::stored(prj, &obj, k).is_some() {
             openecraft_core::tables::set_property(prj, &obj, k, "")?;
@@ -534,17 +599,64 @@ fn reset_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "object": obj.title(prj), "values": reset }))
 }
 
+fn freeze_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let obj = Object::parse(prj, a.req("object"))?;
+    let mut frozen = Map::new();
+    for k in a.req("keys").split(',').map(str::trim).filter(|k| !k.is_empty()) {
+        let text = properties::freeze(prj, &obj, k)?;
+        frozen.insert(k.to_string(), Value::String(text));
+    }
+    Ok(json!({ "object": obj.title(prj), "values": frozen }))
+}
+
+fn set_protection(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::protection::Source;
+    let source = match a.str("source").unwrap_or("manual") {
+        "manual" => Source::Manual,
+        "automatic" => Source::Automatic,
+        s => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown source {} (use manual or automatic)", s))),
+    };
+    let obj = Object::parse(prj, a.req("object"))?;
+    let (table, id) = match &obj {
+        Object::Page(id) | Object::Function(id) => (&mut prj.protection.objects, *id),
+        Object::Device(tag) => {
+            let id = *prj.names.get(tag.as_str()).ok_or_else(|| tr_fmt!("No such object: {}", a.req("object")))?;
+            (&mut prj.protection.devices, id)
+        }
+        _ => return Err(tr_fmt!("Only pages, functions and devices can be protected: {}", a.req("object"))),
+    };
+    if !a.flag("off") {
+        // An automatic protection never takes the place of the user's (or of one of a newer version).
+        match source {
+            Source::Manual => _ = table.insert(id, source),
+            _ => _ = table.entry(id).or_insert(source),
+        }
+    } else if source == Source::Manual || table.get(&id).is_none_or(|s| *s == source) {
+        table.remove(&id);
+    }
+    let protected = table.contains_key(&id);
+    Ok(json!({ "object": obj.title(prj), "protected": protected }))
+}
+
 fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let values: Map<String, Value> = a.value("values").and_then(Value::as_object).cloned().unwrap_or_default();
+    // A setting of this computer (`project.identity`) is refused as by `set_setting`; it
+    // is named with the reason under `skipped`, the other values are set.
+    let mut skipped = Vec::new();
     for (k, v) in &values {
         let text = match v {
             Value::String(t) => t.clone(),
             Value::Null => String::new(),
             other => other.to_string(),
         };
+        let key = openecraft_core::settings::def(k).map_or(k.as_str(), |d| d.key.as_str());
+        if let Err(reason) = openecraft_core::settings::check_project(key, &text) {
+            skipped.push(json!({ "key": k, "reason": reason }));
+            continue;
+        }
         properties::set_project_default(prj, k, &text)?;
     }
-    Ok(json!({ "defaults": prj.property_db.project_defaults }))
+    Ok(json!({ "defaults": prj.property_db.project_defaults, "skipped": skipped }))
 }
 
 fn function_json(d: &FunctionDef, used: usize) -> Value {
@@ -557,13 +669,16 @@ fn function_json(d: &FunctionDef, used: usize) -> Value {
         "symbol": d.symbol,
         "pins": d.pins,
         "scheme": d.scheme,
+        "through": d.through_effective().0,
+        "through_inherited": d.through_effective().1,
+        "pass_potential": d.passes_potential(),
         "defaults": d.defaults,
         "builtin": d.builtin,
         "used": used,
     })
 }
 
-fn list_functions(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_functions(prj: &Project, a: &Args) -> Result<Value, String> {
     let usage = functions::usage(prj);
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = functions::all(prj)
@@ -575,10 +690,10 @@ fn list_functions(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let key = a.req("key").trim().to_string();
     let base = match a.str("from") {
-        Some(from) => functions::get(prj, from).cloned().ok_or_else(|| tr_fmt!("Unknown function definition: {}", from))?,
+        Some(from) => functions::get(prj, from).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown function definition: {}", from)))?,
         None => functions::get(prj, &key).cloned().unwrap_or_else(|| FunctionDef { category: FnCategory::General, kind: FnKind::Generic, ..Default::default() }),
     };
-    let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base };
+    let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base.clone() };
     if let Some(v) = a.str("name") {
         d.name = v.into();
     }
@@ -593,9 +708,27 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     if let Some(v) = a.str("scheme") {
         if !v.is_empty() && props::scheme(prj, v).is_none() {
-            return Err(tr_fmt!("Unknown scheme: {}", v));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", v)));
         }
         d.scheme = v.into();
+    }
+    // Without `through` the pairs of the base stay or follow the symbol (`functions::follow_through`).
+    match a.str("through") {
+        Some(v) if !v.trim().is_empty() && !functions::passes_through(d.kind) => {
+            return Err(tr("Only meters and generic functions declare pairs of connection points the current passes through").into());
+        }
+        Some(v) => d.through = Some(v.into()),
+        None => functions::follow_through(&base, &mut d),
+    }
+    // Pairs the call sets are refused where they do not fit; pairs that stop fitting the
+    // symbol or connection points the call sets are dropped; stored ones that no longer fit stay.
+    if a.str("through").is_some() {
+        d.through = functions::refit_through(&d, &functions::through_points(prj, &d))?;
+    } else if a.str("symbol").is_some() || a.str("pins").is_some() {
+        d.through = functions::refit_through(&d, &functions::through_points(prj, &d)).unwrap_or(Some(String::new()));
+    }
+    if let Some(v) = a.value("pass_potential") {
+        d.pass_potential = v.as_bool();
     }
     if let Some(v) = a.str("description") {
         d.description = v.into();
@@ -603,7 +736,7 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(defaults) = a.value("defaults").and_then(Value::as_object) {
         for (k, v) in defaults {
             let text = v.as_str().map(String::from).unwrap_or_else(|| v.to_string());
-            let pd = properties::valid_key(prj, k).ok_or_else(|| tr_fmt!("Unknown property: {}", k))?;
+            let pd = properties::valid_key(prj, k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown property: {}", k)))?;
             if !text.trim().is_empty() && !pd.allows(OverrideLevel::Function) {
                 return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
             }
@@ -622,7 +755,7 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn remove_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let key = a.req("key");
     if !prj.property_db.functions.iter().any(|d| d.key == key) {
-        return Err(tr_fmt!("No project function definition {}", key));
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No project function definition {}", key)));
     }
     let n = functions::remove(prj, key);
     Ok(json!({ "key": key, "symbols_reset": n }))
@@ -645,7 +778,7 @@ fn scheme_json(sc: &Scheme, used: usize) -> Value {
     json!({ "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
 }
 
-fn list_unused_schemes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_unused_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(props::unused_schemes(prj).into_iter().map(|sc| scheme_json(sc, 0)).collect()))
 }
 
@@ -655,7 +788,7 @@ fn names_of(text: &str) -> Vec<String> {
 
 fn arranged_kind(a: &Args) -> Result<ArrangedKind, String> {
     let t = a.req("target");
-    ArrangedKind::from_key(t).ok_or_else(|| tr_fmt!("Unknown value {} for {}", t, "target"))
+    ArrangedKind::from_key(t).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown value {} for {}", t, "target")))
 }
 
 fn settings_of(a: &Args) -> serde_json::Map<String, Value> {
@@ -672,7 +805,7 @@ fn check_arranged(kind: ArrangedKind, args: &Args) -> Result<(), String> {
 fn edit_schemes(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let names = names_of(a.str("schemes").unwrap_or_default());
     let target = a.str("target").map(str::trim).filter(|t| !t.is_empty() && *t != "properties");
-    let target = target.map(|t| ArrangedKind::from_key(t).ok_or_else(|| tr_fmt!("Unknown value {} for {}", t, "target"))).transpose()?;
+    let target = target.map(|t| ArrangedKind::from_key(t).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown value {} for {}", t, "target")))).transpose()?;
     let remove = a.flag("remove");
     let settings = settings_of(a);
     let args = Args(&settings);
@@ -731,7 +864,7 @@ fn arrange_symbol_text(prj: &mut Project, a: &Args) -> Result<Value, String> {
         .iter()
         .enumerate()
         .find_map(|(pi, pg)| pg.symbols.iter().position(|x| x.id == id).map(|si| (pi, si)))
-        .ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+        .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
     if !prj.pages[pi].is_editable() {
         return Err(not_editable(prj, pi));
     }
@@ -754,7 +887,7 @@ fn set_default_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "symbol": symbol, "scheme": scheme }))
 }
 
-fn list_schemes(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
     let used = |name: &str| prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| s.scheme == name).count();
     Ok(Value::Array(props::all_schemes(prj).map(|sc| scheme_json(sc, used(&sc.name))).collect()))
 }
@@ -762,7 +895,7 @@ fn list_schemes(prj: &mut Project, _: &Args) -> Result<Value, String> {
 fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let id = symbol_id(a)?;
-    let (_, sym) = properties::find_symbol(prj, id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
+    let (_, sym) = properties::find_symbol(prj, id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
     let scheme = props::capture(&symbols, sym, a.req("name"));
     let name = scheme.name.clone();
     props::define_scheme(prj, scheme)?;
@@ -777,7 +910,7 @@ fn apply_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let ids = a.ids("ids");
     let n = if ids.is_empty() {
         if props::scheme(prj, name).is_none() {
-            return Err(tr_fmt!("Unknown scheme: {}", name));
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", name)));
         }
         props::reapply(prj, name)
     } else {
@@ -789,19 +922,11 @@ fn apply_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let id = symbol_id(a)?;
-    let key = a.req("key");
+    let key = a.req("key").trim();
     if properties::valid_key(prj, key).is_none() {
-        return Err(tr_fmt!("Unknown property: {}", key));
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown property: {}", key)));
     }
-    let (pi, si) = prj
-        .pages
-        .iter()
-        .enumerate()
-        .find_map(|(pi, pg)| pg.symbols.iter().position(|x| x.id == id).map(|si| (pi, si)))
-        .ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
-    if !prj.pages[pi].is_editable() {
-        return Err(not_editable(prj, pi));
-    }
+    let (pi, si) = editable_symbol(prj, id)?;
     let sym = &prj.pages[pi].symbols[si];
     // A property placed already keeps its text and gets the settings named.
     let at = sym.props.iter().position(|pp| pp.key == key);
@@ -836,6 +961,48 @@ fn place_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "id": id, "key": key, "text": text, "placed": sym.props.len(), "settings": settings }))
 }
 
+fn remove_placed_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = symbol_id(a)?;
+    let key = a.req("key").trim();
+    let (pi, si) = editable_symbol(prj, id)?;
+    let sym = &prj.pages[pi].symbols[si];
+    if !sym.props.iter().any(|pp| pp.key == key) {
+        return Err(tr_fmt!("Property {} is not placed at symbol {}", key, id));
+    }
+    // A text docked to the one removed would be left docked to nothing, which place_property refuses.
+    let docked: Vec<&str> = sym.props.iter().filter(|pp| pp.key != key && pp.position.dock.as_ref().is_some_and(|d| d.to == key)).map(|pp| pp.key.as_str()).collect();
+    if !docked.is_empty() {
+        return Err(tr_fmt!("{} is docked to property {}: dock it elsewhere first", docked.join(", "), key));
+    }
+    let sym = &mut prj.pages[pi].symbols[si];
+    let before = sym.props.len();
+    sym.props.retain(|pp| pp.key != key);
+    Ok(json!({ "id": id, "key": key, "removed": before - sym.props.len(), "placed": sym.props.len() }))
+}
+
+/// The page and the index of the symbol `id`, refused where it is missing or its page cannot change.
+fn editable_symbol(prj: &Project, id: u64) -> Result<(usize, usize), String> {
+    let (pi, si) = prj
+        .pages
+        .iter()
+        .enumerate()
+        .find_map(|(pi, pg)| pg.symbols.iter().position(|x| x.id == id).map(|si| (pi, si)))
+        .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
+    if !prj.pages[pi].is_editable() {
+        return Err(not_editable(prj, pi));
+    }
+    Ok((pi, si))
+}
+
+/// Runs `f` on the page of the symbol `id` alone (the whole project when there is none: `f` says so).
+fn on_symbol_page(c: &mut Ctx, a: &Args, f: fn(&mut Project, &Args) -> Result<Value, String>) -> Result<Value, String> {
+    let page = symbol_id(a).ok().and_then(|id| c.project().pages.iter().find(|pg| pg.symbols.iter().any(|s| s.id == id)).map(|pg| pg.id));
+    match page {
+        Some(pg) => c.on_pages(&[pg]).edit(|prj| f(prj, a)),
+        None => c.edit(|prj| f(prj, a)),
+    }
+}
+
 /// Why the symbols of page `pi` cannot change: a released page is refused with the pages the next revision unlocks.
 fn not_editable(prj: &Project, pi: usize) -> String {
     match prj.pages[pi].locked {
@@ -846,13 +1013,19 @@ fn not_editable(prj: &Project, pi: usize) -> String {
 
 fn rename_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = a.req("cable");
-    let id = prj.cable(tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?.id;
+    // By its id where cables share the tag: the cable of the id must carry it.
+    let id = match a.int("id") {
+        Some(id) => prj.cables.iter().find(|c| i64::try_from(c.id) == Ok(id) && c.tag == tag),
+        None => prj.cable(tag),
+    }
+    .ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable {}", tag)))?
+    .id;
     let changed = openecraft_core::ops::rename_project_cable(prj, id, a.req("tag"))?;
     Ok(json!({ "id": id, "tag": a.req("tag").trim(), "changed": changed }))
 }
 
-fn list_function_parts(prj: &mut Project, _: &Args) -> Result<Value, String> {
-    let rows = prj.pages.iter().flat_map(|page| page.symbols.iter().map(|s| {
+fn list_function_parts(prj: &Project, _: &Args) -> Result<Value, String> {
+    let rows = prj.pages.iter().flat_map(|page| page.symbols.iter().filter(|s| !s.is_placement()).map(|s| {
         let object = Object::Function(s.id);
         let value = |key: &str| properties::get(prj, &object, key);
         json!({

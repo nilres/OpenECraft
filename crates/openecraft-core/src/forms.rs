@@ -4,17 +4,17 @@
 //! own title blocks and share them as files; report forms choose the columns, their
 //! order and the rows per report page.
 
-use openecraft_i18n::{tr, tr_const};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{p, P};
-use crate::model::{PageKind, Project, ReportId, ReportKind};
+use crate::model::{PageKind, Project, ReportId};
 use crate::params::Text;
 use crate::render::{Draw, Ink, VAnchor};
-use crate::table::header_matches;
+use crate::table::{header_matches, Table};
 use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::BTreeMap;
-pub use crate::model::forms::{FilterOp, Form, FormItem, FormLayout, Forms, Picture, ReportForm, ReportScheme, RowFilter, Show, SortKey, Stamp};
+pub use crate::model::forms::{Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowFilter, Show, SortKey, Stamp};
 
 /// Size of the title block area (origin at its top left corner).
 pub const AREA_W: f32 = crate::frame::TITLE_W;
@@ -23,109 +23,6 @@ pub const AREA_H: f32 = crate::frame::TITLE_H;
 pub const STANDARD: &str = "Standard";
 pub const COMPACT: &str = "Compact";
 pub const NONE: &str = "None";
-
-impl FormItem {
-    pub fn kind_name(&self) -> &'static str {
-        match self {
-            FormItem::Line { .. } => tr("Line"),
-            FormItem::Rect { .. } => tr("Rectangle"),
-            FormItem::Text { .. } => tr("Text"),
-            FormItem::Image { picture: Some(_), .. } => tr("Image"),
-            FormItem::Image { picture: None, .. } => tr("Project logo"),
-            FormItem::Qr { .. } => tr("QR code"),
-        }
-    }
-
-    pub fn line(a: P, b: P, width: f32) -> FormItem {
-        FormItem::Line { a, b, width, color: None, dashed: false, show: Show::default() }
-    }
-
-    pub fn rect(a: P, b: P, width: f32, fill: bool) -> FormItem {
-        FormItem::Rect { a, b, width, fill, color: None, dashed: false, show: Show::default() }
-    }
-
-    /// A plain text (no label, no limit, not rotated).
-    pub fn text(pos: P, text: &str, size: f32, anchor: Anchor) -> FormItem {
-        FormItem::Text { pos, text: text.into(), size, anchor, label: false, max_width: 0.0, width_factor: 1.0, bold: false, italic: false, angle: 0.0, color: None, show: Show::default() }
-    }
-
-    /// A label: a text in the frame colour.
-    pub fn label(pos: P, text: &str, size: f32, max_width: f32) -> FormItem {
-        let mut t = FormItem::text(pos, text, size, Anchor::Left);
-        if let FormItem::Text { label, max_width: m, .. } = &mut t {
-            (*label, *m) = (true, max_width);
-        }
-        t
-    }
-
-    pub fn image(a: P, b: P, picture: Option<Picture>) -> FormItem {
-        FormItem::Image { a, b, picture, show: Show::default() }
-    }
-
-    pub fn qr(a: P, size: f32, text: &str) -> FormItem {
-        FormItem::Qr { a, size, text: text.into(), show: Show::default() }
-    }
-
-    /// Where the element is drawn.
-    pub fn show(&self) -> &Show {
-        match self {
-            FormItem::Line { show, .. } | FormItem::Rect { show, .. } | FormItem::Text { show, .. } | FormItem::Image { show, .. } | FormItem::Qr { show, .. } => show,
-        }
-    }
-
-    pub fn show_mut(&mut self) -> &mut Show {
-        match self {
-            FormItem::Line { show, .. } | FormItem::Rect { show, .. } | FormItem::Text { show, .. } | FormItem::Image { show, .. } | FormItem::Qr { show, .. } => show,
-        }
-    }
-
-    /// Corners of the area of an image or QR code.
-    fn area(&self) -> Option<(P, P)> {
-        match self {
-            FormItem::Image { a, b, .. } => Some((p(a.x.min(b.x), a.y.min(b.y)), p(a.x.max(b.x), a.y.max(b.y)))),
-            FormItem::Qr { a, size, .. } => Some((*a, *a + p(*size, *size))),
-            _ => None,
-        }
-    }
-
-    /// Distance from `q` (title block coordinates) for picking in the editor.
-    pub fn distance(&self, q: P) -> f32 {
-        match self {
-            FormItem::Line { a, b, .. } => crate::geom::dist_to_segment(q, *a, *b),
-            FormItem::Rect { a, b, .. } => {
-                let c = [*a, p(b.x, a.y), *b, p(a.x, b.y), *a];
-                c.windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
-            }
-            FormItem::Image { .. } | FormItem::Qr { .. } => {
-                let (lo, hi) = self.area().unwrap_or_default();
-                let dx = (lo.x - q.x).max(q.x - hi.x).max(0.0);
-                let dy = (lo.y - q.y).max(q.y - hi.y).max(0.0);
-                (dx * dx + dy * dy).sqrt()
-            }
-            FormItem::Text { pos, text, size, anchor, width_factor, bold, .. } => {
-                let w = text_width(text, *size, *bold) * crate::model::width_factor(*width_factor);
-                let x0 = match anchor {
-                    Anchor::Left => pos.x,
-                    Anchor::Center => pos.x - w / 2.0,
-                    Anchor::Right => pos.x - w,
-                };
-                let dx = (x0 - q.x).max(q.x - (x0 + w)).max(0.0);
-                let dy = ((q.y - pos.y).abs() - size * 0.6).max(0.0);
-                (dx * dx + dy * dy).sqrt()
-            }
-        }
-    }
-
-    pub fn translate(&mut self, d: P) {
-        match self {
-            FormItem::Line { a, b, .. } | FormItem::Rect { a, b, .. } | FormItem::Image { a, b, .. } => {
-                *a = *a + d;
-                *b = *b + d;
-            }
-            FormItem::Text { pos, .. } | FormItem::Qr { a: pos, .. } => *pos = *pos + d,
-        }
-    }
-}
 
 /// Page types of the conditions of elements and of the title blocks by page type:
 /// (key, title).
@@ -144,64 +41,10 @@ pub const PAGE_TYPES: [(&str, &str); 10] = [
 
 /// Key of the page type of a page kind (`PAGE_TYPES`).
 pub fn page_type(kind: PageKind) -> &'static str {
-    match kind {
-        PageKind::Schematic => "schematic",
-        PageKind::Cover => "cover",
-        PageKind::Report(_) => "report",
-        PageKind::Mounting(_) => "mounting",
-        PageKind::Drilling(_) => "drilling",
-        PageKind::Overview => "overview",
-        PageKind::Graphic => "graphic",
-        PageKind::Document => "document",
-        PageKind::InstallationPlan(_) => "installation_plan",
-        PageKind::Model(_) => "model_view",
-    }
+    crate::model::page_types::key_of(kind)
 }
 
-impl FilterOp {
-    pub const ALL: [FilterOp; 7] =
-        [FilterOp::Contains, FilterOp::NotContains, FilterOp::Equals, FilterOp::NotEquals, FilterOp::StartsWith, FilterOp::Empty, FilterOp::NotEmpty];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            FilterOp::Contains => tr("contains"),
-            FilterOp::NotContains => tr("does not contain"),
-            FilterOp::Equals => tr("is"),
-            FilterOp::NotEquals => tr("is not"),
-            FilterOp::StartsWith => tr("starts with"),
-            FilterOp::Empty => tr("is empty"),
-            FilterOp::NotEmpty => tr("is not empty"),
-        }
-    }
-
-    /// Needs a value to compare with.
-    pub fn has_value(self) -> bool {
-        !matches!(self, FilterOp::Empty | FilterOp::NotEmpty)
-    }
-}
-
-impl RowFilter {
-    pub fn passes(&self, cell: &str) -> bool {
-        let (c, v) = (cell.to_lowercase(), self.value.trim().to_lowercase());
-        match self.op {
-            FilterOp::Contains => c.contains(&v),
-            FilterOp::NotContains => !c.contains(&v),
-            FilterOp::Equals => c == v,
-            FilterOp::NotEquals => c != v,
-            FilterOp::StartsWith => c.starts_with(&v),
-            FilterOp::Empty => c.trim().is_empty(),
-            FilterOp::NotEmpty => !c.trim().is_empty(),
-        }
-    }
-}
-
-impl Default for ReportScheme {
-    fn default() -> Self {
-        ReportScheme { name: String::new(), kind: ReportKind::DeviceList.into(), form: ReportForm::default() }
-    }
-}
-
-/// File format for exchanging title blocks, report schemes and plot frames (also the
+/// File format for exchanging title blocks, report schemes, report definitions and plot frames (also the
 /// company's form library on the parts server, `openecraft_parts::api::FORMS_LIBRARY`).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -209,6 +52,8 @@ pub struct FormLibrary {
     pub title_blocks: Vec<Form>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub schemes: Vec<ReportScheme>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub report_defs: Vec<ReportDef>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub frames: Vec<crate::model::frame::PlotFrame>,
 }
@@ -218,23 +63,39 @@ impl FormLibrary {
         serde_json::from_str(text).map_err(|e| e.to_string())
     }
 
-    /// The project's own title blocks, report schemes and plot frames.
+    /// The project's own title blocks, report schemes, report definitions and plot frames.
     pub fn of(prj: &Project) -> FormLibrary {
-        FormLibrary { title_blocks: prj.forms.title_blocks.clone(), schemes: prj.forms.schemes.clone(), frames: prj.forms.frames.clone() }
+        FormLibrary { title_blocks: prj.forms.title_blocks.clone(), schemes: prj.forms.schemes.clone(), report_defs: prj.forms.report_defs.clone(), frames: prj.forms.frames.clone() }
     }
 
     pub fn is_empty(&self) -> bool {
-        self.title_blocks.is_empty() && self.schemes.is_empty() && self.frames.is_empty()
+        self.title_blocks.is_empty() && self.schemes.is_empty() && self.report_defs.is_empty() && self.frames.is_empty()
     }
 }
 
-/// Adds the title blocks, report schemes and plot frames of a library to the
-/// project; ones with the same name (schemes: of the same report) are replaced.
-/// Returns the numbers of title blocks and schemes.
-pub fn merge(prj: &mut Project, lib: FormLibrary) -> (usize, usize) {
-    let n = (lib.title_blocks.len(), lib.schemes.len());
+/// What [`merge`] took: the numbers of title blocks, report schemes, report definitions and plot frames, and the
+/// names of the plot frames it left out because a standard of the project shadows them
+/// ([`Project::shadowed`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Merged {
+    pub title_blocks: usize,
+    pub schemes: usize,
+    pub report_defs: usize,
+    pub frames: usize,
+    pub shadowed: Vec<String>,
+}
+
+/// Adds the title blocks, report schemes, report definitions and plot frames of a library to the
+/// project; ones with the same name (schemes: of the same report) are replaced. A plot frame
+/// a standard of the project shadows is left out (and named), the rest is taken.
+pub fn merge(prj: &mut Project, lib: FormLibrary) -> Merged {
+    let mut n = Merged { title_blocks: lib.title_blocks.len(), schemes: lib.schemes.len(), report_defs: lib.report_defs.len(), ..Default::default() };
     for f in lib.frames {
-        crate::frame::set(prj, f);
+        if prj.shadowed("plot_frame", &f.name).is_some() {
+            n.shadowed.push(f.name);
+        } else if crate::frame::set(prj, f).is_ok() {
+            n.frames += 1;
+        }
     }
     for f in lib.title_blocks {
         match prj.forms.title_blocks.iter_mut().find(|x| x.name == f.name) {
@@ -248,6 +109,12 @@ pub fn merge(prj: &mut Project, lib: FormLibrary) -> (usize, usize) {
             None => prj.forms.schemes.push(s),
         }
     }
+    for d in lib.report_defs {
+        match prj.forms.report_defs.iter_mut().find(|x| x.name == d.name) {
+            Some(x) => *x = d,
+            None => prj.forms.report_defs.push(d),
+        }
+    }
     n
 }
 
@@ -256,6 +123,18 @@ pub fn report_form<'a>(prj: &'a Project, kind: impl Into<ReportId>, scheme: &str
     let kind = kind.into();
     let named = prj.forms.schemes.iter().find(|s| !scheme.is_empty() && s.kind == kind && s.name == scheme);
     named.map(|s| &s.form).or_else(|| prj.forms.reports.get(&kind))
+}
+
+/// The places that choose a scheme of the report `kind` by name: its report blocks and report pages (also those
+/// parked in model options).
+fn scheme_refs(prj: &mut Project, kind: ReportId) -> impl Iterator<Item = &mut String> {
+    use crate::model::options::Item;
+    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
+        Item::Page(pg) => Some(&mut **pg),
+        _ => None,
+    });
+    let pages = prj.pages.iter_mut().chain(parked).filter(move |p| p.kind == PageKind::Report(kind)).filter_map(|p| p.report.as_mut().map(|r| &mut r.scheme));
+    prj.report_blocks.iter_mut().filter(move |b| b.kind == kind).map(|b| &mut b.scheme).chain(pages)
 }
 
 /// Renames a scheme together with the report blocks and pages that use it. Fails for
@@ -268,14 +147,65 @@ pub fn rename_scheme(prj: &mut Project, kind: impl Into<ReportId>, old: &str, ne
     }
     let Some(s) = prj.forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == old) else { return false };
     s.name = new.to_string();
-    for b in prj.report_blocks.iter_mut().filter(|b| b.kind == kind && b.scheme == old) {
-        b.scheme = new.to_string();
+    scheme_refs(prj, kind).filter(|r| *r == old).for_each(|r| *r = new.to_string());
+    true
+}
+
+/// Deletes the scheme `name` of the report `kind`; the report blocks and pages that chose it take the report's
+/// form. Fails when the report has no scheme of that name.
+pub fn delete_scheme(prj: &mut Project, kind: impl Into<ReportId>, name: &str) -> bool {
+    let kind = kind.into();
+    let n = prj.forms.schemes.len();
+    prj.forms.schemes.retain(|s| !(s.kind == kind && s.name == name));
+    if prj.forms.schemes.len() == n {
+        return false;
     }
-    for pg in prj.pages.iter_mut().filter(|p| p.kind == PageKind::Report(kind)) {
-        if let Some(r) = pg.report.as_mut().filter(|r| r.scheme == old) {
-            r.scheme = new.to_string();
-        }
+    scheme_refs(prj, kind).filter(|r| *r == name).for_each(String::clear);
+    true
+}
+
+/// The places that choose a title block by name: pages (also those parked in model options), page
+/// templates and plot frames (also those of the standards), page types and the project default.
+fn title_block_refs(prj: &mut Project) -> impl Iterator<Item = &mut String> {
+    use crate::model::options::Item;
+    let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
+        Item::Page(pg) => Some(&mut pg.title_block),
+        _ => None,
+    });
+    let pages = prj.pages.iter_mut().map(|pg| &mut pg.title_block).chain(parked);
+    let templates = prj.page_templates.iter_mut().map(|t| &mut t.title_block);
+    let frames = prj.forms.frames.iter_mut().map(|f| &mut f.title_block);
+    let types = prj.forms.page_type_title_blocks.values_mut();
+    let standards = prj.standards.libraries.values_mut().flat_map(|l| {
+        let frames = l.plot_frame.iter_mut().map(|f| &mut f.title_block);
+        frames.chain(l.page_template.iter_mut().map(|t| &mut t.title_block))
+    });
+    pages.chain(templates).chain(frames).chain(standards).chain(types).chain(std::iter::once(&mut prj.forms.default_title_block))
+}
+
+/// Renames the project's title block `old` (the first of that name) to `new`, trimmed, together with the places
+/// that choose it. Refuses, saying why, empty names and names of title blocks there are, built-in ones too.
+pub fn rename_title_block(prj: &mut Project, old: &str, new: &str) -> Result<(), String> {
+    let new = new.trim();
+    if new.is_empty() {
+        return Err(tr("A title block needs a name").into());
     }
+    if names(prj).iter().any(|n| n == new) {
+        return Err(tr_fmt!("{} exists already", new));
+    }
+    let f = prj.forms.title_blocks.iter_mut().find(|f| f.name == old).ok_or_else(|| tr_fmt!("No title block of the project named {}", old))?;
+    f.name = new.to_string();
+    title_block_refs(prj).filter(|r| *r == old).for_each(|r| *r = new.to_string());
+    Ok(())
+}
+
+/// Deletes the project's title block `name` (the first of that name); the places that chose it
+/// take the default. Fails when the project has none of that name.
+pub fn delete_title_block(prj: &mut Project, name: &str) -> bool {
+    let Some(i) = prj.forms.title_blocks.iter().position(|f| f.name == name) else { return false };
+    prj.forms.title_blocks.remove(i);
+    title_block_refs(prj).filter(|r| *r == name).for_each(String::clear);
+    prj.forms.page_type_title_blocks.retain(|_, n| !n.is_empty());
     true
 }
 
@@ -369,6 +299,15 @@ pub fn names(prj: &Project) -> Vec<String> {
     v
 }
 
+/// Makes the title block `name` the one of the pages that choose none (the standard one by its name).
+pub fn set_default_title_block(prj: &mut Project, name: &str) -> Result<(), String> {
+    if !names(prj).iter().any(|n| n == name) {
+        return Err(tr_fmt!("No title block named {}", name));
+    }
+    prj.forms.default_title_block = if name == STANDARD { String::new() } else { name.into() };
+    Ok(())
+}
+
 /// A title block by name: the project's own ones take precedence over the built-in
 /// ones; unknown names give the standard title block.
 pub fn find<'a>(prj: &'a Project, name: &str) -> Cow<'a, Form> {
@@ -448,6 +387,13 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             PageKind::Model(_) => tr("Model view"),
         }
         .into(),
+        "frame" => crate::frame::display_name(crate::frame::page_frame_name(prj, page_i)),
+        "frame.paper" => crate::frame::of_page(prj, page_i).paper.name().into(),
+        "frame.size" => crate::frame::of_page(prj, page_i).summary(),
+        "frame.columns" => crate::frame::of_page(prj, page_i).columns.to_string(),
+        "frame.rows" => crate::frame::of_page(prj, page_i).rows.to_string(),
+        "frame.column.first" => crate::frame::column_range(prj, page_i).0,
+        "frame.column.last" => crate::frame::column_range(prj, page_i).1,
         "sheet" => (page_i + 1).to_string(),
         "sheets" => prj.pages.len().to_string(),
         "page.previous" => page_i.checked_sub(1).map(|i| crate::structure::page_full_name(&prj.pages[i])).unwrap_or_default(),
@@ -564,7 +510,7 @@ fn prop_placeholder(prj: &Project, page: &crate::model::Page, key: &str) -> Stri
 }
 
 /// Placeholders offered in the title block editor: (placeholder, meaning).
-pub const PLACEHOLDERS: [(&str, &str); 41] = [
+pub const PLACEHOLDERS: [(&str, &str); 48] = [
     ("{project}", tr_const!("Project name")),
     ("{project.description}", tr_const!("Project description")),
     ("{project.description.line}", tr_const!("Project description on one line")),
@@ -587,6 +533,13 @@ pub const PLACEHOLDERS: [(&str, &str); 41] = [
     ("{page.document.description}", tr_const!("Description of the page's document kind (structure management)")),
     ("{page.designation}", tr_const!("Page designation (=A1+CAB1&EFS)")),
     ("{page.type}", tr_const!("Page type")),
+    ("{frame}", tr_const!("Plot frame of the page")),
+    ("{frame.paper}", tr_const!("Paper format of the plot frame")),
+    ("{frame.size}", tr_const!("Paper format, orientation and size of the plot frame")),
+    ("{frame.columns}", tr_const!("Number of columns of the plot frame")),
+    ("{frame.rows}", tr_const!("Number of rows of the plot frame")),
+    ("{frame.column.first}", tr_const!("First column of the page (continues over the project or the structure)")),
+    ("{frame.column.last}", tr_const!("Last column of the page")),
     ("{sheet}", tr_const!("Sheet number")),
     ("{sheets}", tr_const!("Number of sheets")),
     ("{page.previous}", tr_const!("Previous page")),
@@ -610,6 +563,11 @@ pub const PLACEHOLDERS: [(&str, &str); 41] = [
 
 /// Replaces the placeholders of a text; unknown ones stay as they are.
 pub fn fill(text: &str, prj: &Project, page_i: usize) -> String {
+    fill_with(text, prj, page_i, &|_| None)
+}
+
+/// [`fill`] with further placeholders: `extra` is asked first.
+fn fill_with(text: &str, prj: &Project, page_i: usize, extra: &dyn Fn(&str) -> Option<String>) -> String {
     let mut out = String::new();
     let mut i = 0;
     while i < text.len() {
@@ -620,7 +578,8 @@ pub fn fill(text: &str, prj: &Project, page_i: usize) -> String {
             continue;
         }
         if let (true, Some(end)) = (rest.starts_with('{'), rest.find('}')) {
-            match placeholder(prj, page_i, rest[1..end].trim()) {
+            let name = rest[1..end].trim();
+            match extra(name).or_else(|| placeholder(prj, page_i, name)) {
                 Some(v) => out.push_str(&v),
                 None => out.push_str(&rest[..=end]),
             }
@@ -632,6 +591,18 @@ pub fn fill(text: &str, prj: &Project, page_i: usize) -> String {
         i += c.len_utf8();
     }
     out
+}
+
+/// A text of the drawing of a frame `f` at `pos`: `{frame.column}` and `{frame.row}` give the
+/// column and row there (the columns of the page start after `offset` others; empty on
+/// pages without strips), the other placeholders are filled as in title blocks.
+pub fn fill_frame_text(text: &str, prj: &Project, page_i: usize, f: &crate::frame::PlotFrame, offset: usize, pos: P) -> String {
+    let strips = crate::frame::has_strips(prj.pages[page_i].kind);
+    fill_with(text, prj, page_i, &|name| match name {
+        "frame.column" => Some(if strips { f.column_label(f.column_index(pos), offset) } else { String::new() }),
+        "frame.row" => Some(if strips { f.row_of(pos) } else { String::new() }),
+        _ => None,
+    })
 }
 
 /// Width of a text as the exports draw it ([`crate::text::drawn_width`]).
@@ -906,22 +877,141 @@ pub fn starting_layout(keys: &[&str], titles: &[&str], widths: &[f32], width: f3
     FormLayout { header, row, first_row: p(0.0, top + row_h), step: p(0.0, row_h) }
 }
 
-/// Indices of the report columns shown by a form (all if it chooses none or none
-/// of its columns exist).
-pub fn report_columns(form: Option<&ReportForm>, headers: &[Text]) -> Vec<usize> {
-    let chosen: Vec<usize> = form
-        .map(|f| f.columns.iter().filter_map(|c| headers.iter().position(|h| header_matches(h, c))).collect())
-        .unwrap_or_default();
+/// The part data the bill of materials can show besides its own columns, when a form names
+/// it: the built-in part properties (identifier, order number, supplier, weight …) but those
+/// its own columns show already (part and type number, manufacturer, description, unit, price).
+pub fn part_columns() -> impl Iterator<Item = &'static crate::properties::PropDef> {
+    const OWN: [&str; 8] = ["part.number", "part.type_number", "part.manufacturer", "part.description", "part.quantity_unit", "part.price", "part.price_unit", "part.currency"];
+    crate::properties::builtin().iter().filter(|d| d.class == crate::properties::ObjectClass::Part && !OWN.contains(&d.key.as_str()))
+}
+
+/// The part data of [`part_columns`] a column name of a form means: the key of the property
+/// (`part.identifier`), the key without `part.` (`identifier`, `order_number`) or its name in
+/// any language (`Identifying letter`).
+pub fn part_column(name: &str) -> Option<&'static crate::properties::PropDef> {
+    let name = name.trim();
+    if name.is_empty() {
+        return None;
+    }
+    let short = name.strip_prefix("part.").unwrap_or(name);
+    part_columns().find(|d| d.key.strip_prefix("part.").is_some_and(|k| k.eq_ignore_ascii_case(short))).or_else(|| part_columns().find(|d| header_matches(&Text::Borrowed(d.name.as_str()), name)))
+}
+
+/// The columns a form can add to the report `kind` besides those of its `table`: the part
+/// data of the bill of materials ([`part_columns`]) it does not show yet.
+pub fn offered_columns(kind: ReportId, table: &Table) -> Vec<&'static crate::properties::PropDef> {
+    if kind != ReportId::from(crate::model::ReportKind::BillOfMaterials) {
+        return Vec::new();
+    }
+    part_columns().filter(|d| !table.headers.iter().any(|h| header_matches(h, &d.name))).collect()
+}
+
+/// Index of the column a form names: by its header (key or any translation), else the part
+/// data the name means by the name of its property ([`part_column`]).
+pub fn find_column(headers: &[Text], name: &str) -> Option<usize> {
+    headers.iter().position(|h| header_matches(h, name)).or_else(|| {
+        let d = part_column(name)?;
+        headers.iter().position(|h| header_matches(h, &d.name))
+    })
+}
+
+/// The names a form gives columns by: shown, filtered, sorted, grouped, summed, sized and aligned.
+pub fn named_columns(form: &ReportForm) -> Vec<&str> {
+    let mut out: Vec<&str> = form.columns.iter().map(String::as_str).collect();
+    out.extend(form.filters.iter().map(|f| f.column.as_str()));
+    out.extend(form.sort.iter().map(|k| k.column.as_str()));
+    out.extend(std::iter::once(form.group.as_str()).filter(|g| !g.is_empty()));
+    out.extend(form.totals.iter().map(String::as_str));
+    out.extend(form.widths.keys().map(String::as_str));
+    out.extend(form.align.keys().map(String::as_str));
+    let mut seen = std::collections::BTreeSet::new();
+    out.retain(|n| seen.insert(*n));
+    out
+}
+
+/// The names of a form that are no column of the report `table` (a misspelt column, or part
+/// data that does not exist), in the order of [`named_columns`].
+pub fn unknown_columns<'a>(form: &'a ReportForm, table: &Table) -> Vec<&'a str> {
+    named_columns(form).into_iter().filter(|n| find_column(&table.headers, n).is_none()).collect()
+}
+
+/// Indices of the report columns shown by a form (if it chooses none or none of its columns
+/// exist: all but those the report has only on demand, [`Table::on_demand`]).
+pub fn report_columns(form: Option<&ReportForm>, table: &Table) -> Vec<usize> {
+    let chosen: Vec<usize> = form.map(|f| f.columns.iter().filter_map(|c| find_column(&table.headers, c)).collect()).unwrap_or_default();
     if chosen.is_empty() {
-        (0..headers.len()).collect()
+        (0..table.headers.len()).filter(|c| !table.on_demand.contains(c)).collect()
     } else {
         chosen
     }
 }
 
-/// The value a form stores for a header (by key or any of its translations).
+/// The column list a form stores for the columns `shown` in this order: none when they are the
+/// ones it shows without a list, in the order of the report.
+pub fn column_list(table: &Table, shown: &[usize]) -> Vec<String> {
+    let standard: Vec<usize> = (0..table.headers.len()).filter(|c| !table.on_demand.contains(c)).collect();
+    if shown == standard.as_slice() {
+        Vec::new()
+    } else {
+        shown.iter().map(|&c| table.headers[c].to_string()).collect()
+    }
+}
+
+/// Moves the shown report column `column` before the shown column `before` (`None`: to the
+/// end of the shown ones); hidden columns stay hidden, as their order is not stored. The
+/// form keeps no list when all columns are shown in the order of the headers.
+pub fn move_report_column(form: &mut ReportForm, table: &Table, column: &str, before: Option<&str>) -> Result<(), String> {
+    let mut shown = report_columns(Some(form), table);
+    let at = |v: &[usize], name: &str| {
+        let c = find_column(&table.headers, name).ok_or_else(|| tr_fmt!("{} is not a column of the report", name))?;
+        v.iter().position(|&x| x == c).ok_or_else(|| tr_fmt!("{} is not a column of the report", name))
+    };
+    if crate::model::move_before_by(&mut shown, column, before, at)? {
+        form.columns = column_list(table, &shown);
+    }
+    Ok(())
+}
+
+/// The value a form stores for a header (by key or any of its translations, or by the
+/// name of the part data of the column).
 pub fn header_value<'a, T>(map: &'a BTreeMap<String, T>, header: &Text) -> Option<&'a T> {
-    map.iter().find(|(k, _)| header_matches(header, k)).map(|(_, v)| v)
+    let part_data = || part_columns().any(|d| **header == *d.name);
+    map.iter().find(|(k, _)| header_matches(header, k)).or_else(|| map.iter().find(|(k, _)| part_data() && part_column(k).is_some_and(|d| header_matches(header, &d.name)))).map(|(_, v)| v)
+}
+
+/// Behaviour of [`FormItem`] that needs more than the model.
+pub trait FormItemExt {
+    /// Distance from `q` (title block coordinates) for picking in the editor.
+    fn distance(&self, q: P) -> f32;
+}
+
+impl FormItemExt for FormItem {
+    fn distance(&self, q: P) -> f32 {
+        match self {
+            FormItem::Line { a, b, .. } => crate::geom::dist_to_segment(q, *a, *b),
+            FormItem::Rect { a, b, .. } => {
+                let c = [*a, p(b.x, a.y), *b, p(a.x, b.y), *a];
+                c.windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
+            }
+            FormItem::Image { .. } | FormItem::Qr { .. } => {
+                let (lo, hi) = self.area().unwrap_or_default();
+                let dx = (lo.x - q.x).max(q.x - hi.x).max(0.0);
+                let dy = (lo.y - q.y).max(q.y - hi.y).max(0.0);
+                (dx * dx + dy * dy).sqrt()
+            }
+            FormItem::Text { pos, text, size, anchor, width_factor, bold, .. } => {
+                let w = text_width(text, *size, *bold) * crate::model::width_factor(*width_factor);
+                let x0 = match anchor {
+                    Anchor::Left => pos.x,
+                    Anchor::Center => pos.x - w / 2.0,
+                    Anchor::Right => pos.x - w,
+                };
+                let dx = (x0 - q.x).max(q.x - (x0 + w)).max(0.0);
+                let dy = ((q.y - pos.y).abs() - size * 0.6).max(0.0);
+                (dx * dx + dy * dy).sqrt()
+            }
+        }
+    }
 }
 
 #[cfg(test)]

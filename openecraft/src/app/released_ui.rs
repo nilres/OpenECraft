@@ -1,21 +1,7 @@
-//! The prompt of an edit that would change released pages: the next revision keeps what they look like,
-//! unlocks them and takes the change, all as one undo step (`docs/features/revisions-and-review.md`).
-
 use super::App;
-use openecraft_core::engine::Origin;
 use openecraft_core::model::{released::Refusal, Project};
 use openecraft_i18n::{tr, tr_fmt};
-
-type Retry = Box<dyn Fn(&mut Project) -> Result<(), String>>;
-
-/// The edit that waits for the answer: what it is called in the history, the pages it would change and how to make it again
-/// once they are unlocked.
-pub(super) struct Prompt {
-    command: &'static str,
-    refusal: Refusal,
-    retry: Retry,
-    error: Option<String>,
-}
+pub(crate) use openecraft_panes::app::released_ui::*;
 
 impl App {
     /// Offers the next revision for an edit that would change the pages of `refusal`. Pages held by a subproject are never
@@ -45,16 +31,20 @@ impl App {
             });
         });
         if start {
-            let date = openecraft_ui::io::today();
-            let result = self.session.edit_in_next_revision(Origin::Editor, prompt.command, &prompt.refusal, &date, |prj| (prompt.retry)(prj));
-            match result {
-                Ok(_) => return,
+            match self.start_revision(&prompt) {
+                Ok(()) => return,
                 Err(error) => prompt.error = Some(error),
             }
         }
         if open && !cancel {
             self.released = Some(prompt);
         }
+    }
+
+    /// Starts the next revision of `prompt` with its change, signed by the user of the editor ([`App::user_name`]).
+    pub(super) fn start_revision(&mut self, prompt: &Prompt) -> Result<(), String> {
+        let (date, author) = (self.today(), self.user_name());
+        start_revision(&mut self.session, prompt, &date, &author)
     }
 }
 

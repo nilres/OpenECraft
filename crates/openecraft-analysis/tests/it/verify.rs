@@ -37,8 +37,35 @@ fn broken_data_is_found_and_repaired() {
     let after = verify(&prj);
     assert_eq!(after.repairable(), 0, "{:?}", after.findings);
     assert!(!prj.devices.contains_key("-Q99"));
-    // The page name is left to the user.
-    assert_eq!(after.count(Severity::Warning), 1);
+    // The page name is left to the user: the check `page_numbers` warns about it, the data check does not.
+    assert_eq!(after.count(Severity::Warning), 0, "{:?}", after.findings);
+    assert!(after.check_warnings > 0);
+}
+
+#[test]
+fn reference_drawings_that_share_an_id_are_renumbered() {
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    for path in ["a.dxf", "b.dxf"] {
+        prj.pages[1].graphics_mut().ref_drawings_mut().push(RefDrawing { id, path: path.into(), ..Default::default() });
+    }
+    assert!(verify(&prj).findings.iter().any(|f| f.message.contains("more than once")));
+    assert_eq!(repair(&mut prj), ["1 duplicate ids renumbered"]);
+    let ids: Vec<u64> = prj.pages[1].graphics().ref_drawings().iter().map(|r| r.id).collect();
+    assert_ne!(ids[0], ids[1]);
+    assert_eq!(verify(&prj).repairable(), 0);
+}
+
+#[test]
+fn a_repeated_reference_drawing_id_is_renumbered() {
+    let mut prj = demo_project();
+    let dup = prj.pages[1].symbols[0].id;
+    prj.pages[2].graphics_mut().ref_drawings_mut().push(RefDrawing { id: dup, name: "xref".into(), ..Default::default() });
+    let twice = |prj: &Project| verify(prj).findings.iter().any(|f| f.message.contains("more than once"));
+    assert!(twice(&prj));
+    repair(&mut prj);
+    assert_ne!(prj.pages[2].graphics().ref_drawings()[0].id, dup);
+    assert!(!twice(&prj));
 }
 
 #[test]
@@ -83,4 +110,22 @@ fn a_device_row_under_another_id_than_its_name_is_found_and_repaired() {
     assert!(repair(&mut prj).iter().any(|m| m.contains("device tables")));
     assert!(prj.device_tables_agree());
     assert_eq!(prj.devices.id_of(&tag), Some(id));
+}
+
+#[test]
+fn a_working_copy_without_objects_of_its_own_passes_and_repairs_above_its_floor() {
+    use openecraft_core::objectid::{client_of, counter_of};
+    let mut prj = demo_project();
+    prj.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
+    // No object of its client yet: its counter is 0 and nothing uses it.
+    assert_eq!(prj.next_id, 0);
+    let v = verify(&prj);
+    assert!(v.passed(), "{:?}", v.findings);
+    // Ids up to 99 were given on another branch: a repair does not give them again.
+    prj.id_floor.0 = 100;
+    let dup = prj.pages[1].symbols[0].id;
+    prj.pages[2].texts.push(TextItem { id: dup, text: "dup".into(), ..Default::default() });
+    repair(&mut prj);
+    let new = prj.pages[2].texts.last().unwrap().id;
+    assert_eq!((client_of(new), counter_of(new)), (prj.client, 100));
 }

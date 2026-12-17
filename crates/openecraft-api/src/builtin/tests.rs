@@ -12,7 +12,7 @@ fn a_title_block_taller_than_its_frame_keeps_is_reported_once() {
     let run = |prj: &mut openecraft_core::model::Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap());
     run(&mut prj, "set_frame", serde_json::json!({ "name": "Low", "title_height": 16.0 })).unwrap();
     run(&mut prj, "set_default_frame", serde_json::json!({ "name": "Low" })).unwrap();
-    prj.pages.push(openecraft_core::model::Page { id: 99, name: "2".into(), ..Default::default() });
+    prj.pages.push(openecraft_core::model::Page::new(99, "2", "", openecraft_core::model::PageKind::Schematic));
     // The standard title block is 32 mm high: one message for both pages.
     let issues: Vec<String> = p.check(&prj, &Analysis::build(&prj)).into_iter().map(|i| i.message()).filter(|m| m.contains("keeps")).collect();
     assert_eq!(issues.len(), 1, "{issues:?}");
@@ -426,6 +426,7 @@ fn commands_that_only_read_leave_the_project_as_it_is() {
                     Kind::Ids => serde_json::json!([1]),
                     Kind::Points => serde_json::json!([[40, 40], [80, 80]]),
                     Kind::Object => serde_json::json!({}),
+                    Kind::List => serde_json::json!([]),
                 };
                 (a.name.to_string(), value)
             })
@@ -498,7 +499,8 @@ fn report_pages_show_groups_columns_tags_and_continue() {
     // The groups of a block page are the block's, kept by the next generate.
     run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "groups": "-X2" })).unwrap();
     assert_eq!(prj.report_blocks.iter().find(|b| b.name == "K9").unwrap().groups, "-X2");
-    openecraft_core::report_blocks::generate_all_with(&mut prj, openecraft_analysis::builtin_reports()).unwrap();
+    let reports = openecraft_analysis::builtin_reports(&prj);
+    openecraft_core::report_blocks::generate_all_with(&mut prj, reports).unwrap();
     let i = prj.pages.iter().position(|pg| pg.name == "K9").unwrap();
     assert_eq!(prj.pages[i].report.as_ref().unwrap().groups, "-X2");
     // A report of a plugin: its columns are not known here, their names are kept.
@@ -507,6 +509,26 @@ fn report_pages_show_groups_columns_tags_and_continue() {
     prj.pages[at].name = "P1".into();
     let v = run(&mut prj, "set_report_page", serde_json::json!({ "page": "P1", "hidden_columns": "Weight" })).unwrap();
     assert_eq!(v["hidden_columns"], serde_json::json!(["Weight"]));
+}
+
+#[test]
+fn mounting_pages_show_one_face_alone_and_back_all() {
+    use crate::builtin::testing::*;
+    use openecraft_core::model::PageKind;
+    use openecraft_core::panel::Face;
+    let mut s = with_project(demo_project());
+    let id = s.project().unwrap().layout.enclosures[0].id;
+    let pid = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(pid, "ML1", "", PageKind::Mounting(id)));
+    run(&mut s, "set_page", serde_json::json!({ "page": "ML1", "mounting_face": "door" })).unwrap();
+    let face = |s: &Session| s.project().unwrap().pages.iter().find(|p| p.name == "ML1").unwrap().mounting_face;
+    assert_eq!(face(&s), Some(Face::Door));
+    assert_eq!(run(&mut s, "get_page", serde_json::json!({ "page": "ML1" })).unwrap()["mounting_face"], "door");
+    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "ML1", "mounting_face": "sideways" })).is_err());
+    let first = s.project().unwrap().pages[0].name.clone();
+    assert!(run(&mut s, "set_page", serde_json::json!({ "page": first, "mounting_face": "door" })).is_err(), "no mounting layout");
+    run(&mut s, "set_page", serde_json::json!({ "page": "ML1", "mounting_face": "all" })).unwrap();
+    assert_eq!(face(&s), None);
 }
 
 #[test]
@@ -535,10 +557,48 @@ fn model_view_pages_take_view_section_explosion_and_dimensions() {
     let m = &s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model;
     assert_eq!(m.section.map(|p| (p.axis, p.at)), Some((Axis3::Z, depth / 2.0)));
     // A wrong value leaves the page as it was; other pages are no model views.
-    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "left", "explode": 2 })).is_err());
+    assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "sideways", "explode": 2 })).is_err());
     assert_eq!(s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model.explode, 0.5);
     assert!(run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "dimension": "1,2,3" })).is_err());
     assert!(run(&mut s, "set_page", serde_json::json!({ "page": "1", "view": "top" })).is_err());
+}
+
+#[test]
+fn model_view_pages_take_further_views_with_doors_dimensions_and_places() {
+    use crate::builtin::testing::*;
+    use openecraft_core::model::{PageKind, ViewDir, ViewPlace};
+    let mut s = with_project(demo_project());
+    let id = s.project().unwrap().layout.enclosures[0].id;
+    let pid = s.project_mut().unwrap().new_id();
+    s.project_mut().unwrap().pages.push(openecraft_core::model::Page::new(pid, "MV1", "", PageKind::Model(id)));
+    let model = |s: &Session| s.project().unwrap().pages.iter().find(|p| p.name == "MV1").unwrap().model.clone();
+    run(&mut s, "set_page", serde_json::json!({ "page": "MV1", "view": "back", "lineup": true })).unwrap();
+    let v = run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "view": 1, "overall_dimensions": true, "doors": true })).unwrap();
+    assert_eq!(v["views"], serde_json::json!([{ "dir": "back", "doors": true, "overall_dimensions": true, "at": null }]));
+    run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "dir": "iso", "at": "300, 120" })).unwrap();
+    let m = model(&s);
+    assert!(m.lineup && m.doors && m.overall && m.dir == ViewDir::Back);
+    assert_eq!(m.views, vec![ViewPlace { dir: ViewDir::Iso, at: Some([300.0, 120.0]), ..ViewPlace::default() }]);
+    run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "view": 2, "dir": "left", "at": "auto" })).unwrap();
+    assert_eq!(model(&s).views, vec![ViewPlace { dir: ViewDir::Left, ..ViewPlace::default() }]);
+    let v = run(&mut s, "get_page", serde_json::json!({ "page": "MV1" })).unwrap();
+    assert_eq!(v["model"]["views"].as_array().map(Vec::len), Some(2));
+    assert_eq!(v["model"]["lineup"], true);
+    // Wrong values change nothing.
+    for bad in [
+        serde_json::json!({ "page": "MV1" }),
+        serde_json::json!({ "page": "MV1", "dir": "sideways" }),
+        serde_json::json!({ "page": "MV1", "view": 5, "dir": "top" }),
+        serde_json::json!({ "page": "MV1", "view": 2, "at": "1,2,3" }),
+        serde_json::json!({ "page": "MV1", "view": 1, "remove": true }),
+        serde_json::json!({ "page": "MV1", "remove": true }),
+        serde_json::json!({ "page": "1", "dir": "top" }),
+    ] {
+        assert!(run(&mut s, "set_model_view", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(model(&s).views.len(), 1);
+    run(&mut s, "set_model_view", serde_json::json!({ "page": "MV1", "view": 2, "remove": true })).unwrap();
+    assert!(model(&s).views.is_empty());
 }
 
 /// Runs `command` on the demo project as a transaction and checks the history: a failure
@@ -634,4 +694,51 @@ fn frames_take_strips_on_all_sides_and_margins_of_their_own() {
     assert!(f["margin_y"].is_null());
     let frame = prj.forms.frames.iter().find(|f| f.name == "Company").unwrap();
     assert_eq!((frame.border().min.y, frame.area().max.x), (8.5, 405.0));
+}
+
+#[test]
+fn the_statistics_run_through_a_context_and_change_nothing() {
+    use crate::builtin::step_testing::attempt;
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    assert!(TYPED.contains(&"project_statistics") && p.command("project_statistics").unwrap().ctx.is_some());
+    assert_eq!(effect("project_statistics"), crate::Effect::Read);
+    let (out, work, steps) = attempt(&p, &prj, "project_statistics", serde_json::json!({}));
+    assert_eq!((steps, &work), (0, &prj));
+    let out = out.unwrap();
+    let keys: Vec<&str> = out.as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys.len(), 8, "{keys:?}");
+    assert_eq!((out["pages"].as_u64(), out["errors"].as_u64()), (Some(prj.pages.len() as u64), Some(0)));
+}
+
+#[test]
+fn bring_to_front_and_send_to_back_order_the_placements_and_keep_their_order() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|pg| pg.symbols.len() >= 3).unwrap();
+    let name = openecraft_core::structure::page_full_name(&prj.pages[page]);
+    let ids = |prj: &openecraft_core::model::Project| prj.pages[page].symbols.iter().map(|s| s.id).collect::<Vec<u64>>();
+    let report = |prj: &mut openecraft_core::model::Project| {
+        let tool = crate::output::find("report").unwrap();
+        let a = serde_json::json!({ "kind": "device_list" });
+        (tool.run)(&p, Some(prj), &Args(a.as_object().unwrap()), &mut crate::output::NoFiles).unwrap()
+    };
+    let messages = |prj: &openecraft_core::model::Project| {
+        let mut m: Vec<String> = p.check(prj, &Analysis::build(prj)).into_iter().map(|i| i.message()).collect();
+        m.sort();
+        m
+    };
+    let (first, last) = (ids(&prj)[0], *ids(&prj).last().unwrap());
+    let (devices, issues) = (report(&mut prj), messages(&prj));
+    let run = |prj: &mut openecraft_core::model::Project, cmd: &str, id: u64| p.run(p.command(cmd).unwrap(), prj, serde_json::json!({ "page": name, "ids": [id] }).as_object().unwrap());
+    assert_eq!(run(&mut prj, "bring_to_front", first).unwrap()["moved"], 1);
+    assert_eq!(ids(&prj).last(), Some(&first));
+    assert_eq!(run(&mut prj, "bring_to_front", first).unwrap()["moved"], 0, "already in front");
+    assert_eq!(run(&mut prj, "send_to_back", last).unwrap()["moved"], 1);
+    assert_eq!(ids(&prj).first(), Some(&last));
+    assert!(run(&mut prj, "send_to_back", 999_999).is_err(), "no such item");
+    assert_eq!(p.command("bring_to_front").map(|c| c.effect), Some(Effect::Change));
+    let saved = openecraft_core::model::Project::from_json(&prj.to_json()).unwrap();
+    assert_eq!(ids(&saved), ids(&prj), "the order is saved");
+    assert_eq!((report(&mut prj), messages(&prj)), (devices, issues), "the order of drawing changes no report and no check");
 }

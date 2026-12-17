@@ -14,6 +14,8 @@ A project names who changed it last.	У проєкті зазначено, хт�
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Роль — це набір прав. Призначення надають користувачу або групі роль для проєктів (* і ? як символи підстановки, * для всіх); забороняльне призначення забирає права ролі, незалежно від інших призначень.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Роль — це набір прав. Призначення надають користувачу або групі роль для виробів виробника (* і ? як символи підстановки, * для всіх); забороняльне призначення забирає права ролі, незалежно від інших призначень.
 A user name must not be empty or contain blanks	Ім’я користувача не може бути порожнім або містити пробіли
+A workspace named {} exists already	Робочий простір з назвою {} вже існує
+A workspace needs a name	Робочому простору потрібна назва
 Accept any certificate (test installations only)	Приймати будь-який сертифікат (лише тестові встановлення)
 Access rights	Права доступу
 Access settings saved	Параметри доступу збережено
@@ -75,7 +77,6 @@ Central lubrication power units	Агрегати централізованог�
 Centrifugal pumps	Відцентрові насоси
 Centrifuge	Центрифуга
 Certificate	Сертифікат
-Changed	Змінено
 Changed last	Змінені останніми
 Changes allowed	Зміни дозволено
 Check control valve	Зворотна арматура
@@ -123,7 +124,6 @@ DC-DC converter	Перетворювач DC-DC
 Dashboard	Панель
 Data recorder	Реєстратор даних
 Database backup	Резервна копія бази даних
-Datasheet	Технічний паспорт
 Defined roles	Визначені ролі
 Delete catalog {} from the server?	Видалити каталог {} із сервера?
 Delete catalog {}?	Видалити каталог {}?
@@ -135,6 +135,7 @@ Delete parts	Видаляти вироби
 Delete user {}? Their open projects are closed.	Видалити користувача {}? Його відкриті проєкти буде закрито.
 Delete user {}? Their sessions and favorites are removed.	Видалити користувача {}? Його сеанси та вибране буде вилучено.
 Deleted	Видалено
+Device description (GSD, ESI)	Опис пристрою (GSD, ESI)
 Digital sensor, general	Цифровий датчик, загальний
 Directional control valves	Розподільники
 Directional control valves, coaxial	Розподільники коаксіальні
@@ -144,11 +145,11 @@ Directory groups	Групи служби каталогів
 Directory {} exists already. Change it?	Служба каталогів {} вже існує. Змінити її?
 Dirt trap	Грязьовик
 Discard the changes	Відхилити зміни
-Discard the unsaved changes of {}?	Відхилити незбережені зміни {}?
 Discontinued	Знято з виробництва
 Display device	Пристрій індикації
 Document holder	Кишеня для документації
 Door handle	Дверна ручка
+Download page	Сторінка завантажень
 Drawings box	Кишеня для документації
 Drilling pattern: {} holes	Схема свердління: отворів: {}
 Dryer	Сушарка
@@ -158,6 +159,7 @@ Duration	Тривалість
 EDZ archive (7-Zip)	Архів EDZ (7-Zip)
 EDZ archive (ZIP)	Архів EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Дані EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Макрос EPLAN: представлень: {}, з них для схеми: {}
 EPLAN parts XML	XML виробів EPLAN
 Edit catalog {}	Редагувати каталог {}
@@ -184,6 +186,7 @@ Engine	Приводна машина
 Enter the address of an openecraft-parts-server and click Connect.	Введіть адресу openecraft-parts-server і натисніть «Підключитися».
 Environment variable with the password of the service account	Змінна середовища з паролем службового облікового запису
 Evaporator	Випарник
+Every link needs a web address (http, https)	Кожному посиланню потрібна вебадреса (http, https)
 Everybody who may read the parts sees it.	Її бачать усі, хто може читати вироби.
 Excel	Excel
 Exhaust valves	Клапани для випуску повітря
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Немає 2D-фронтально�
 No 3D model: a box of the mounting dimensions is drawn	Немає 3D-моделі: малюється паралелепіпед за монтажними розмірами
 No devices found	Пристроїв не знайдено
 No ended sessions	Немає завершених сеансів
+No file for the system dictionary: set {}	Немає файлу системного словника: задайте {}
 No grants: the rights by manufacturer apply	Немає призначень: діють права за виробником
 No grants: the roles of the users apply	Немає призначень: діють ролі користувачів
 No grants: users have the rights of their role	Немає призначень: користувачі мають права своєї ролі
 No groups	Немає груп
 No open sessions	Немає відкритих сеансів
 No projects found	Проєктів не знайдено
+No settings file for the level {}	Немає файлу налаштувань для рівня {}
 No users	Немає користувачів
 Nobody works on a project	Ніхто не працює над проєктами
 Non-return valves	Зворотні клапани
 None (only grants)	Немає (лише призначення)
+Not a workspace file: {}	Не файл робочих просторів: {}
 Not mounted	Не монтується
 Not saved	Не збережено
 Nothing to save	Нічого зберігати
@@ -338,6 +344,7 @@ OpenECraft parts server	Сервер виробів OpenECraft
 OpenECraft project server	Сервер проєктів OpenECraft
 Other file	Інший файл
 Other labels	Інші таблички
+Other link	Інше посилання
 Others	Інші
 Outlet	Випуск
 Outlet filter	Випускний фільтр
@@ -394,6 +401,7 @@ Pressure intensifiers	Мультиплікатори тиску
 Pressure switches	Реле тиску
 Pressure valves	Клапани тиску
 Previous	Назад
+Product page	Сторінка продукту
 Progressive feeders	Прогресивні розподільники
 Project {} not found	Проєкт {} не знайдено
 Projects	Проєкти
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	Після зміни груп �
 The last administrator cannot lose the right to manage users	Останній адміністратор не може втратити право керувати користувачами
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Логотип компанії: PNG, JPEG, GIF, WebP або SVG, не більше 512 кБ
 The macro {} was not read completely: {}	Макрос {} прочитано не повністю: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Сторінки завантажень, онлайн-каталог і дані EPLAN виробника для виробів каталогу
 The password needs at least {} characters	Пароль має містити щонайменше {} символів
 The passwords do not match	Паролі не збігаються
 The project has no devices	У проєкті немає пристроїв
 The project has no pages	У проєкті немає сторінок
 The project has no parts	Проєкт не має виробів
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Сервер проєктів ({}) приймає формати файлів до {}; проєкт у форматі {}. Оновіть сервер.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Проєкти, для яких діє роль (* і ? як символи підстановки), через кому; порожньо: усі
 The registration is closed	Реєстрацію закрито
 The registration is open	Реєстрацію відкрито
@@ -594,7 +604,9 @@ Transmitter	Вимірювальний перетворювач
 Transporter	Транспортер
 Undefined	Не визначено
 Under the part (base)	Під виробом (основа)
+Unknown conflict rule: {} (refuse or rename)	Невідоме правило конфлікту: {} (refuse або rename)
 Unknown format	Невідомий формат
+Unknown workspace template: {} ({})	Невідомий шаблон робочого простору: {} ({})
 Uploading {} to Vault ({} %)…	Передавання {} у Vault ({} %)…
 Uploading {} to Vault…	Передавання {} у Vault…
 User account	Обліковий запис

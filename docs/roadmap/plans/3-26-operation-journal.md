@@ -3,7 +3,7 @@
 Roadmap item [3.26](../phase-3-project-file.md#3-26) (operation journal), with the history of
 [3.15](../phase-3-project-file.md#3-15). Design: [ADR 0015](../../adr/0015-json-project-store.md),
 [ADR 0002](../../adr/0002-operations-write-path.md), [operations.md](../../architecture/operations.md#operations-and-history),
-[storage.md](../../architecture/storage.md#backups-and-integrity). Lane C. Cited code is `arch/next` at `0f05c9ad`,
+[storage.md](../../architecture/storage.md#backups-and-integrity). Cited code is `arch/next` at `0f05c9ad`,
 read and not run. **Assumption** marks what was not verified in code.
 
 ## Goal and done-when
@@ -21,7 +21,7 @@ costs what changed, not what the project holds.
 
 ## Current state (`arch/next`)
 
-- **Engine** `crates/openecraft-core/src/engine.rs`: `Engine::apply(Txn)` applies all ops of a transaction or none and
+- **Engine** `crates/openecraft-model/src/engine.rs`: `Engine::apply(Txn)` applies all ops of a transaction or none and
   returns its sequence number; `Log` and `Entry` (`engine/log.rs`) keep applied transactions in memory for undo and
   are `Serialize`. Nothing of the log is written to disk. The log's sequence number is the last entry's plus one and
   `Engine::replace` clears the log, so it restarts at 1 on every open and replacement: the journal needs its own.
@@ -32,7 +32,7 @@ costs what changed, not what the project holds.
   the save journal survives a crash of the app, not a power cut.
 - **Operations** `engine/op.rs`: `Op::Typed(TypedOp)` addresses objects by ID; `Rebase` and `ReplaceProject` mark foreign changes and
   opens. `Op::Legacy` is gone (2.3 PR 16, `da7c3509`): `engine::diff` makes every step typed, and when ids repeat it
-  falls back to a `SetField` that carries whole `pages`, `devices` or `parts` (`TypedOp::is_whole_objects`). 2.3 PR 14 and 15 (#106, #107, lane A) type the last areas.
+  falls back to a `SetField` that carries whole `pages`, `devices` or `parts` (`TypedOp::is_whole_objects`). 2.3 PR 14 and 15 (#106, #107) type the last areas.
 - **Saves** `store.rs`: `ProjectStore::commit(&Changeset)`, with `Changeset::between(old, new)` comparing the whole
   project (`storage::split_since`), which is why even an unchanged save grows with the project (415 to 538 ms at
   2,000 pages, [storage.md](../../architecture/storage.md#speed-of-the-storage-layer)).
@@ -45,7 +45,8 @@ costs what changed, not what the project holds.
 Plant A/
   journal/                       local, not in git
     12-2026-12-03-a1b2.jsonl     the open segment: one transaction per line
-    folded.json                  last folded sequence number and the hashes of the files it produced
+    folded.json                  the hashes of the files the last fold produced
+    seq.json                     the last folded sequence number
   history/                       committed to git
     12/2026-12-03-a1b2.jsonl     folded transactions of client 12 in one editing session on one day (UTC)
 ```
@@ -55,13 +56,17 @@ Plant A/
 One line per transaction, JSON, appended by a writer thread and handed to the operating system per transaction ([decision 1](#decisions-2026-12-03)):
 
 ```json
-{"v": 1, "seq": 4711, "client": "12", "session": "a1b2", "time": "2026-12-03T14:05:09.120Z", "front_end": "editor", "command": "move_symbol", "ops": [{"set": {"id": "12.88", "prop": "pos", "old": [100, 80], "new": [120, 80]}}]}
+{"v":1,"seq":4711,"client":"12","session":"a1b2","time":"2026-12-03T14:05:09.120Z","front_end":"editor","command":"move_symbol","ops":[{"typed":{"set_prop":{"object":13194139533400,"page":13194139533313,"prop":"symbol_pos","before":{"pos":{"x":100.0,"y":80.0}},"after":{"pos":{"x":120.0,"y":80.0}}}}}]}
 ```
+
+Amended with PR 1: an op is the engine's typed op (`{"typed": …}`), `"replace_project"`, or the names of the
+fields an op set whole (`{"fields": ["pages"]}`); the folded number is in `journal/seq.json`, not in
+`folded.json`, which builds before the journal rewrite on every save without it.
 
 - **Version:** `v` is the version of the operation format; old lines are upgraded when read
   ([versions.md](../../architecture/versions.md)).
 - **Sequence number:** the writer's own, one counter for every client the writer orders (alone, host or server),
-  never restarted: it continues from `folded.json` and the journal on open, and a replacement of the project folds
+  never restarted: it continues from `journal/seq.json` and the journal on open, and a replacement of the project folds
   first and starts a new segment. It is not the undo log's number. With `session` it gives the order of all clients'
   operations in the history.
 - **Final values:** an op holds the new value (and the old one for undo and history), never a delta. A replay
@@ -74,7 +79,7 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
   `parts` (`TypedOp::is_whole_objects`), holds whole top-level fields, about 57 MB at 2,000 pages, so its line holds
   only the names of the fields it changed, and the writer folds those fields' files at once. Until the fold such an
   edit is as safe as a save today; the history records which fields changed, without values. `Ctx::edit` refuses
-  them; open question for lane C: whether `History::track_as` can still emit one, and if not, whether the rule is
+  them; open question: whether `History::track_as` can still emit one, and if not, whether the rule is
   needed for `Rebase` only (amended 2026-12-03).
 
 ### Folding
@@ -84,10 +89,19 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
   writer folds: the transactions since the last fold
   name the objects they touched, the store maps objects to files (plan [3.25](3-25-readable-files.md)), and only
   those files are written, through the save journal. `Changeset::between` is no longer needed for saves.
+  Amended with PR 2: the session folds on its own thread, as the commits before it wrote (a writer thread for the
+  fold stays for when a fold is seen to stop the window); the objects touched are the history's change sets of
+  the transactions (`ChangeSet`, the same ops the lines hold, with the pages a rename of a structure level
+  reaches), which name the pages: only those pages are compared and split (`Changeset::touched_in`), the fields
+  beside the pages are still compared, and a change of the structure rows compares every page. The first fold
+  after the folder is attached compares the whole project, since a restored project and a client number
+  registered on opening have no lines.
 - Before writing, the writer checks that each file still has the hash it had when read; a file changed by someone
   else is merged first ([decision 4](#decisions-2026-12-03)).
-- The same atomic save writes `journal/folded.json`: the last folded sequence number and the BLAKE3 hashes of the
-  files.
+- The same atomic save writes `journal/folded.json` with the BLAKE3 hashes of the files, and `journal/seq.json`
+  with the last folded sequence number, before the folded lines are dropped (amended with PR 1: older builds
+  rewrite `folded.json` without the number); the hashes are those of the
+  files (BLAKE3 since [plan 3.27](3-27-open-cache.md) PR 1, with the SHA-256 hashes beside them for older builds).
 - **Durable order:** the new files and the save journal are flushed to the disk, then renamed into place, then the
   folder is flushed (`FlushFileBuffers` on Windows); only then are the history lines appended and the folded lines
   dropped from the journal. A rename refused because another program holds the file (antivirus, search indexer,
@@ -96,7 +110,10 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
   journal.
 - **Write errors:** when a line cannot be written (disk full, a lost share or USB drive), the writer keeps the
   transactions in memory and retries; the editor turns read-only with a banner that says why until they are
-  written. A failed fold leaves the journal as it was and is retried with backoff.
+  written. A failed fold leaves the journal as it was and is retried with backoff. Amended with PR 2: while the
+  journal cannot write (or cannot be opened), every commit folds at once instead, so the changes reach the files
+  as before the journal and the editor stays writable; a fold that fails shows its error and is retried after
+  1 s, doubled up to 30 s, and at once after the next commit.
 - **Suspended apps:** when the browser hides the page (`visibilitychange`, `pagehide`) or a tablet or phone app is
   sent to the background, the writer flushes the journal and folds, as on close, since the system may end the app
   without notice.
@@ -104,7 +121,7 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
 ### Opening and replay
 
 1. Read `folded.json`. If the files still have the hashes it names (checked through the open cache's folder
-   listing), replay the journal lines after its sequence number.
+   listing), replay the journal lines after the sequence number of `seq.json`.
 2. If files changed meanwhile (a `git pull`, a branch switch, an agent's edit), replay through the engine: an op whose
    `old` value no longer matches is `Stale`. Stale ops that touch different properties are merged; the rest are shown
    per object and property and the user decides.
@@ -154,11 +171,15 @@ lines as changed fields, write errors kept in memory. Tests: lines round-trip, a
 thread never blocks on a slow writer, the sequence continues after a reopen and a replacement, an operation for which `TypedOp::is_whole_objects` holds writes
 only its field names, a full disk turns the editor read-only and loses nothing.
 
-**PR 2 (M). Fold from operations.** Objects touched → files, the fold through the save journal with `folded.json`,
+**PR 2 (M). Fold from operations.** Objects touched → files, the fold through the save journal with `folded.json` and `seq.json`,
 the durable order and the retried renames, the fold times of decision 2, the check for foreign changes of decision
 4. Tests: a fold writes only touched files, equal files to a full save, a kill in the middle of a fold, continuous
 editing folds within 10 s, a file changed by another program is merged, not overwritten, a rename refused twice
-succeeds on retry.
+succeeds on retry. Amended with PR 2: the save journal of a project folder is `.save/fold.json` (`store::fold`),
+with the hashes of the new and the replaced files, so that finishing a stopped step overwrites no file changed since,
+and every commit of a project folder goes through it; a replacement folds and then opens a journal of a new
+editing session (not a new segment of the same one); the fold times are `FoldTimes` of the session, not yet
+settings of the editor; the folds of a branch switch, a git command and the pre-commit hook come with 3.29 and PR 5.
 
 **PR 3 (M). Replay.** Open with replay, the hash check, the rule for ops already applied, the merge of stale ops and
 the dialog per property. Tests: kill after an op, replay over files changed by git, the same line replayed twice
@@ -182,7 +203,7 @@ takeover test of 5.11 uses it.
 
 ## Order and parallelism
 
-- After the last pull request of 2.3 (the typed operations; lane A's #106 and #107 first), 3.24, 3.28 and plan 3.25
+- After the last pull request of 2.3 (the typed operations; #106 and #107 first), 3.24, 3.28 and plan 3.25
   PR 0 to 3 (the file system layer and the files a fold writes). PR 1 to 3 in order, PR 4 after PR 2, PR 5 and 6 last.
 - 3.3 with 3.27 (pages on demand, open cache) and 3.29 (git in the editor) build on it.
 

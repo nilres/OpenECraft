@@ -9,8 +9,11 @@
 
 mod config;
 mod devices;
+mod files;
 mod integration;
 mod languages;
+mod library;
+mod lighting;
 mod management;
 pub(crate) use management::today;
 mod output;
@@ -20,7 +23,7 @@ mod parts;
 mod plc;
 mod plugins;
 mod reports;
-mod project;
+pub(crate) mod project;
 mod properties;
 mod sheets;
 mod simulation;
@@ -28,6 +31,7 @@ mod structure;
 mod tables;
 mod templates;
 mod vault;
+mod workspaces;
 #[cfg(test)]
 mod workflows;
 
@@ -51,7 +55,7 @@ pub struct Tool {
 }
 
 pub fn all() -> impl Iterator<Item = &'static Tool> {
-    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, integration::TOOLS, languages::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, config::TOOLS, reports::TOOLS, simulation::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS].into_iter().flatten()
+    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, lighting::TOOLS, integration::TOOLS, languages::TOOLS, library::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, files::TOOLS, config::TOOLS, reports::TOOLS, simulation::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS, workspaces::TOOLS].into_iter().flatten()
 }
 
 /// Names of the tools of the command line, which plugins must not take.
@@ -62,10 +66,20 @@ pub fn names() -> impl Iterator<Item = &'static str> {
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["project_info", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
+const READ: &[&str] = &["plugin_pane", "project_info", "check_files", "show_file", "find_device", "template_values", "archive_info", "library_history", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
 
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server.
 const SERVER: &[&str] = &["assign_part"];
+
+/// Runs `f` on a copy of the open project and makes what it changed one undo step named `command`
+/// ([`Session::edit_typed`]); a failure changes nothing.
+pub fn edit_copy<R>(s: &mut Session, command: &str, f: impl FnOnce(&mut openecraft_core::model::Project) -> Result<R, String>) -> Result<R, String> {
+    s.edit_typed(command, |prj| {
+        let mut next = prj.clone();
+        let r = f(&mut next)?;
+        Ok((next, r))
+    })
+}
 
 pub fn find(name: &str) -> Option<&'static Tool> {
     all().find(|t| t.name == name)
@@ -136,6 +150,8 @@ impl Entry {
     /// an external plugin.
     pub fn open_world(&self, session: &Session) -> bool {
         match self {
+            // A batch runs the commands of external plugins too.
+            Entry::Tool(t) if t.name == openecraft_api::output::BATCH.name => session.plugins.list().iter().any(|l| l.origin != Origin::BuiltIn),
             Entry::Tool(t) => t.name.starts_with("parts_") || t.name.starts_with("vault_") || SERVER.contains(&t.name),
             Entry::Output(_) => false,
             Entry::Plugin(c) => !session.plugins.list().iter().any(|l| l.origin == Origin::BuiltIn && l.registry.commands.iter().any(|b| b.name == c.name)),
@@ -146,7 +162,7 @@ impl Entry {
         match self {
             Entry::Tool(t) => t.needs_project,
             Entry::Output(t) => t.needs_project,
-            Entry::Plugin(_) => true,
+            Entry::Plugin(c) => c.needs_project,
         }
     }
 }
@@ -165,33 +181,61 @@ pub fn lookup(session: &Session, name: &str) -> Option<Entry> {
 }
 
 /// Checks the parameters against the tool and runs it. Changes of the project become
-/// one undo step.
+/// one undo step. The trace of this module in the log file (`log_file`) has the call with
+/// the names of its parameters (not their values: tokens).
 pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String, Value>) -> Result<Value, String> {
     let entry = entry.into();
+    let name = entry.name().to_string();
+    log::debug!("call {name} ({})", values.keys().map(String::as_str).collect::<Vec<_>>().join(", "));
+    let result = run_entry(session, entry, values);
+    if result.is_ok() {
+        log::debug!("{name} done");
+    }
+    result
+}
+
+fn run_entry(session: &mut Session, entry: Entry, values: &Map<String, Value>) -> Result<Value, String> {
     let values = &openecraft_api::builtin::current_names(entry.name(), values);
     params::check(entry.params(), values)?;
+    session.take_warnings();
     let before = match &entry {
-        Entry::Tool(t) if t.needs_project => Some(session.project()?.clone()),
+        Entry::Tool(t) if t.needs_project => Some((session.state(), session.project()?.clone())),
         _ => None,
     };
     let result = match &entry {
         Entry::Tool(t) => (t.run)(session, &Args(values)),
-        Entry::Output(t) => {
-            let (plugins, prj) = session.plugins_and_project();
-            (t.run)(plugins, prj, &Args(values), &mut output::Disk)
-        }
+        Entry::Output(t) => session.run_output(t, &Args(values), &mut output::Disk),
         // A transaction of the history: undone together with the fixups after it.
         Entry::Plugin(c) => session.run_command(c, values),
     };
-    // A tool that fails leaves the project as it was, also halfway through.
-    if let (Err(_), Some(prj)) = (&result, before) {
-        session.restore(prj);
-    }
-    if let (Ok(_), Entry::Plugin(_)) = (&result, &entry) {
-        session.follow_report_blocks()?;
+    // A tool that fails leaves the project as it was, also halfway through: the steps it made are undone.
+    if let (Err(_), Some((state, prj))) = (&result, before) {
+        session.take_back(state, prj);
     }
     session.commit();
-    result
+    // The check of a project folder reads its history too: lines skipped, library items changed outside it.
+    if entry.name() == "check" && result.is_ok() {
+        for note in session.history_check() {
+            session.warn(note);
+        }
+    }
+    // A change of a project folder that may not be written yet is no silent loss, nor is a change that could not be
+    // recorded after a file was written or report pages that could not follow.
+    let warnings: Vec<String> = session.take_warnings().into_iter().chain(session.unwritten()).collect();
+    match (result, (!warnings.is_empty()).then(|| warnings.join("\n"))) {
+        (Ok(Value::Object(mut out)), Some(warning)) => {
+            out.insert("warning".into(), warning.into());
+            Ok(Value::Object(out))
+        }
+        // A list or a plain value goes under `result`, so that the warning is not dropped.
+        (Ok(value), Some(warning)) => {
+            let mut out = Map::new();
+            out.insert("result".into(), value);
+            out.insert("warning".into(), warning.into());
+            Ok(Value::Object(out))
+        }
+        (result, _) => result,
+    }
 }
 
 pub use openecraft_assistant::host::tidy;

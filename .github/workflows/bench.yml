@@ -1,6 +1,7 @@
 name: Bench
 
-# The 1,000- and 5,000-page benchmark projects (docs/architecture.md, "Benchmarks"). The
+# The 1,000- and 5,000-page benchmark projects and the page of 100,000 entities (docs/architecture.md,
+# "Benchmarks"). The
 # 5,000-page project takes minutes and many GB of memory, so it runs nightly, by hand and when
 # a pull request gets the label `bench-5000`; ci.yml runs the 1,000-page one on every push.
 on:
@@ -17,4 +18,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.97.0
+      # The page editor (frame benchmark, picture sweep) builds the window crates.
+      - name: Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libgtk-3-dev libwayland-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
       - run: cargo bench -p openecraft-analysis --bench speed --locked -- all
+      # Frames of the page editor: the 1,000- and 5,000-page projects and the page of 100,000 entities.
+      # This step and the sweep run even when a benchmark before them went over a limit.
+      - if: ${{ !cancelled() }}
+        run: cargo bench -p openecraft-canvas --bench frame --locked -- all
+      # The picture sweep of every page (raster tests), too slow for every push.
+      - if: ${{ !cancelled() }}
+        run: cargo test -p openecraft-canvas --release --locked -- --ignored every_page_draws_the_same_twice
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: pictures
+          path: target/pictures/
+          if-no-files-found: ignore

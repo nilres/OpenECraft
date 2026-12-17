@@ -1,55 +1,8 @@
-//! Cross selection between the page and the panel layout (`openecraft_core::cross_select`):
-//! Cross-select mode keeps the selections of the schematic, the panel layout and its
-//! 3D view in step, in both directions and across the windows of panes; Show in
-//! schematic, Show in panel layout and Show in 3D view go to the counterpart, and a
-//! double-click does where the user chose it. What one view deletes is taken out of the
-//! selection of the others at once.
-
 use super::*;
 use crate::panel_ui::View;
 use openecraft_core::cross_select::{self, LayoutPick};
-
-/// The page shown (its id) and what is selected on it.
-type PageSelection = (u64, Vec<u64>);
-
-/// The selections of the page and of the panel layout.
-type Selections = (PageSelection, LayoutPick);
-
-/// The selections of the views when they were last compared.
-#[derive(Default)]
-pub(super) struct CrossState {
-    /// What the selection of the page is in the panel layout, with what it was worked
-    /// out for: the page, the selection, the analysis.
-    page_pick: Option<((PageSelection, u64), LayoutPick)>,
-    /// The selections as last kept in step: the page (its id, the selection) and the
-    /// panel layout.
-    last: Option<Selections>,
-    /// The selections the probe was last taken from, kept in every mode.
-    probe_seen: Option<Selections>,
-    /// The project revision the selections were last checked against.
-    rev: u64,
-}
-
-/// Which of the two views changed its selection since they were last in step.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Changed {
-    Nothing,
-    Page,
-    Layout,
-}
-
-/// What changed between `last` and now: a selection of the page (another page shown with
-/// nothing selected is no change), otherwise the one of the panel layout; with nothing
-/// compared yet the page's selection, if any.
-pub(super) fn changed(last: Option<&Selections>, page: &PageSelection, layout: &LayoutPick) -> Changed {
-    match last {
-        None if page.1.is_empty() => Changed::Nothing,
-        None => Changed::Page,
-        Some((p, _)) if p != page && (p.0 == page.0 || !page.1.is_empty()) => Changed::Page,
-        Some((_, l)) if l != layout => Changed::Layout,
-        _ => Changed::Nothing,
-    }
-}
+use std::collections::BTreeSet;
+pub(crate) use openecraft_panes::app::cross_select_ui::*;
 
 impl App {
     /// The page shown (its id) and what is selected on it.
@@ -111,30 +64,55 @@ impl App {
     /// worked in, otherwise the one of the page (its devices with their functions on
     /// all pages and their places; the other items of the page as Delete does).
     pub(super) fn delete_completely(&mut self, ctx: &egui::Context) {
-        let done = if self.active_doc == Pane::LayoutView {
-            self.panel_ui.delete_selection_completely(self.session.prj.legacy_mut())
-        } else {
-            let page = self.session.page;
-            let sel: Vec<(usize, u64)> = self.editor.selection.iter().map(|id| (page, *id)).collect();
-            let items = self.editor.items(&self.session.prj, page);
-            let done = cross_select::delete_completely(self.session.prj.legacy_mut(), &[], &sel);
-            if self.page_editable() {
-                openecraft_core::ops::delete(&mut self.session.prj.legacy_mut().pages[page], &items);
-            }
-            self.editor.selection.clear();
-            done
-        };
-        self.notify(ctx, crate::panel_ui::PanelUi::deleted_text(done));
+        self.delete_completely_in(ctx, self.active_doc == Pane::LayoutView);
     }
 
-    /// Shows page `page` with the items `ids` selected, the first one in the middle.
+    /// The context menus of the layout and the 3D view only ask for Delete completely; the deletion is the one of the
+    /// command, for the panel layout.
+    pub(super) fn run_delete_request(&mut self, ctx: &egui::Context) {
+        if self.panel_ui.take_delete_request() {
+            self.delete_completely_in(ctx, true);
+        }
+    }
+
+    /// [`App::delete_completely`] for the panel layout (`layout`) or the page.
+    fn delete_completely_in(&mut self, ctx: &egui::Context, layout: bool) {
+        let step = if layout {
+            self.panel_ui.completely_selected(&self.session.prj).map(Step::Layout)
+        } else {
+            let page = self.session.page;
+            Some(Step::Page {
+                page,
+                id: self.session.prj.pages.get(page).map_or(0, |p| p.id),
+                selected: self.editor.selection.iter().copied().collect(),
+                items: self.editor.items(&self.session.prj, page),
+                editable: self.page_editable(),
+            })
+        };
+        // Without an enclosure in the layout there is nothing to delete and nothing to clear.
+        let Some(step) = step else { return self.notify(ctx, crate::panel_ui::PanelUi::deleted_text(Default::default())) };
+        let on_layout = matches!(step, Step::Layout(_));
+        match delete_step(&mut self.session, step) {
+            Ok(done) => {
+                if on_layout {
+                    self.panel_ui.deleted_completely(done);
+                } else {
+                    self.editor.selection.clear();
+                }
+                self.notify(ctx, crate::panel_ui::PanelUi::deleted_text(done));
+            }
+            Err(e) => self.notify(ctx, e),
+        }
+    }
+
+    /// Shows page `page` with the items `ids` selected, the first one in the middle (in
+    /// a second page while the page worked in is frozen).
     pub(super) fn goto_items(&mut self, page: usize, ids: Vec<u64>) {
         if self.in_dock {
             self.deferred.push(Deferred::Select(page, ids));
             return;
         }
-        self.goto(page, ids.first().copied().unwrap_or(0));
-        self.editor.selection.extend(ids);
+        self.jump(page, ids.first().copied().unwrap_or(0), ids);
         self.cross_in_step();
     }
 
@@ -160,7 +138,7 @@ impl App {
     /// A line of the bill of materials was clicked: its device is the probed one, shown
     /// in the page, the layout and the 3D view.
     pub(super) fn probe_bom_line(&mut self, line: usize) {
-        let bom = openecraft_core::integration::bom(&self.session.prj, &self.session.analysis);
+        let bom = openecraft_integration::integration::bom(&self.session.prj, &self.session.analysis);
         self.session.probe.from_bom(&bom, line);
         self.show_probe();
     }
@@ -182,6 +160,24 @@ impl App {
         }
         // What was just selected is not a change of the user's to probe from.
         self.cross.probe_seen = Some((self.page_selection(), self.panel_ui.pick()));
+    }
+
+    /// The symbols of the probed device on the page shown: drawn highlighted while View ›
+    /// Highlight device is on (the coil selected, its contacts on every page).
+    pub(super) fn probed_on_page(&self) -> BTreeSet<u64> {
+        if !self.shell.highlight_device {
+            return BTreeSet::new();
+        }
+        self.session.probe.on_page(&self.session.prj, self.session.page)
+    }
+
+    /// At the end of a frame: the probe was taken from the selections after the pages were
+    /// drawn, so a changed one is drawn highlighted by one more frame.
+    pub(super) fn probe_repaint(&mut self, ctx: &egui::Context) {
+        if self.cross.probe_drawn != self.session.probe.tag {
+            self.cross.probe_drawn = self.session.probe.tag.clone();
+            ctx.request_repaint();
+        }
     }
 
     /// The probe follows the selection of the page and of the layout, whatever the mode.

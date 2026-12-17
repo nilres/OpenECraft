@@ -1,0 +1,12 @@
+[package]
+name = "openecraft-epr"
+version.workspace = true
+edition = "2021"
+description = "Projects of Elektroplanung (.epr) read as a project of openecraft-core: the container, its records, the symbols and floor plans"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-parts = { path = "../openecraft-parts" }
+serde_json = "1"

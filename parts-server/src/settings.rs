@@ -55,6 +55,11 @@ pub struct Args {
     /// (`false`); without it administrators switch it on the web page.
     #[arg(long, env = "OPENECRAFT_DASHBOARD", value_parser = clap::builder::BoolishValueParser::new())]
     dashboard: Option<bool>,
+    /// Keep the search index (the parts reduced to what a search reads, about 1.5 to 2
+    /// kB a part) in memory between requests (`true`) or build it for each search and drop it
+    /// afterwards (`false`: less memory at rest, slower searches) [default: true].
+    #[arg(long, env = "OPENECRAFT_SEARCH_INDEX", value_parser = clap::builder::BoolishValueParser::new())]
+    search_index: Option<bool>,
     /// Reverse proxy whose `CF-Connecting-IP` or `X-Forwarded-For` header names the
     /// client (counted for failed sign-ins), e.g. `127.0.0.1` for cloudflared on this
     /// machine; repeatable.
@@ -87,6 +92,7 @@ struct File {
     access: Option<PathBuf>,
     registration: Option<bool>,
     dashboard: Option<bool>,
+    search_index: Option<bool>,
     trusted_proxies: Vec<IpAddr>,
     base_path: Option<String>,
     history_keep: Option<u64>,
@@ -112,6 +118,8 @@ pub struct Settings {
     pub registration: Option<bool>,
     /// Dashboard shown or hidden by the start options; `None`: as administrators set it.
     pub dashboard: Option<bool>,
+    /// Search index kept in memory between requests.
+    pub search_index: bool,
     /// Reverse proxies whose headers name the client.
     pub trusted_proxies: Vec<IpAddr>,
     /// Path the server is also reached under (`/parts`, no trailing slash).
@@ -156,6 +164,7 @@ impl Settings {
             install_catalogs: if args.install_catalogs.is_empty() { file.install_catalogs } else { args.install_catalogs },
             registration: args.registration.or(file.registration),
             dashboard: args.dashboard.or(file.dashboard),
+            search_index: args.search_index.or(file.search_index).unwrap_or(true),
             trusted_proxies: if args.trusted_proxies.is_empty() { file.trusted_proxies } else { args.trusted_proxies },
             base_path: None,
             history: HistoryRetention {

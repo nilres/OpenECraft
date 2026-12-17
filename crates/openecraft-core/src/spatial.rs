@@ -310,7 +310,7 @@ impl PageIndex {
             }
             geo.push(Prim::Seg(c.a, c.b));
         }
-        for (i, c) in page.conn_defs.iter().enumerate() {
+        for (i, c) in page.conn_defs.iter().enumerate().filter(|(_, c)| !c.hidden && c.planned().is_none()) {
             item(Kind::ConnDef, i, R::from_points(c.pos, c.pos));
         }
         for (i, j) in page.junctions.iter().enumerate() {
@@ -327,10 +327,10 @@ impl PageIndex {
                 Some(_) => geo.extend([Prim::Point(w.a), Prim::Point(w.b)]),
             }
         }
-        for (i, d) in page.dimensions.iter().enumerate() {
+        for (i, d) in page.graphics().dimensions().iter().enumerate() {
             item(Kind::Dimension, i, graphics::dim_bounds(d).expand(2.5));
         }
-        for (i, s) in page.shapes.iter().enumerate() {
+        for (i, s) in page.graphics().shapes().iter().enumerate() {
             item(Kind::Shape, i, graphics::shape_bounds(s));
             if graphics::shown(prj, &s.layer, false) {
                 shape_prims(s, &mut geo);
@@ -339,7 +339,7 @@ impl PageIndex {
         for (i, b) in page.structure_boxes.iter().enumerate() {
             item(Kind::StructureBox, i, b.rect());
         }
-        for (i, img) in page.images.iter().enumerate() {
+        for (i, img) in page.graphics().images().iter().enumerate() {
             let r = R::from_points(img.a, img.b);
             item(Kind::Image, i, R::from_points(r.center(), r.center()).expand(r.width().hypot(r.height()) / 2.0));
         }
@@ -416,8 +416,15 @@ impl PageIndex {
 fn shape_prims(s: &crate::model::Shape, geo: &mut Vec<Prim>) {
     match s.kind {
         ShapeKind::Circle => geo.push(Prim::Circle { c: s.a, r: s.a.dist(s.b) }),
-        ShapeKind::Arc => geo.push(Prim::Arc { c: s.a, r: s.a.dist(s.b), start: angle_of(s.a, s.b), sweep: s.sweep }),
+        ShapeKind::Arc => {
+            let (r, start) = (s.a.dist(s.b), angle_of(s.a, s.b));
+            geo.push(Prim::Arc { c: s.a, r, start, sweep: s.sweep });
+            if s.pie {
+                geo.extend([Prim::Seg(s.a, s.b), Prim::Seg(s.a, on_circle(s.a, r, start + s.sweep))]);
+            }
+        }
         ShapeKind::Ellipse => geo.push(Prim::Centre(R::from_points(s.a, s.b).center())),
+        _ if graphics::is_spline(s) => geo.extend(s.pts.iter().map(|q| Prim::Point(*q))),
         _ => {
             let (pts, closed) = graphics::outline(s);
             let edges = if closed { pts.len() } else { pts.len().saturating_sub(1) };

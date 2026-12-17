@@ -1,0 +1,11 @@
+[package]
+name = "openecraft-epj"
+version.workspace = true
+edition = "2021"
+description = "EPLAN project exports (.epj) read as a project of openecraft-core: the schematic pages with their devices, drawn with the symbols the export defines"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-parts = { path = "../openecraft-parts" }

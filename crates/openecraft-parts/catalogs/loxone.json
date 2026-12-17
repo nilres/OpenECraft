@@ -3,8 +3,15 @@
     "id": "loxone",
     "name": "Loxone",
     "manufacturer": "Loxone",
-    "version": "2026.1",
-    "description": "Energy meters for 1 A / 5 A current transformers on the Tree bus of the Miniserver. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Energy meters for 1 A / 5 A current transformers on the Tree bus of the Miniserver. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.loxone.com/enen/support/downloads/",
+        "title": "Loxone downloads"
+      }
+    ]
   },
   "parts": [
     {

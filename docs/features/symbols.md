@@ -1,6 +1,6 @@
 # Symbols and libraries
 
-The built-in symbol libraries (IEC, NFPA / JIC, GB, GOST, JIS, fluid power, P&ID, single-line) and the symbol editor for own symbols.
+The built-in symbol libraries (IEC, NFPA / JIC, GB, GOST, JIS, CH, fluid power, P&ID, single-line) and the symbol editor for own symbols.
 
 ## IEC 60617 symbol library
 
@@ -46,10 +46,15 @@ the CIS (GOST) and Japan (JIS) carry the device letters of GB/T 7159 (`KM`, `KA`
 `QF`, `SB`, `HL` …), GOST 2.710 (`KM`, `KK`, `QF`, `SB`, `HL` …) and JIS C 0401
 (`MC`, `MCCB`, `PBS`, `PL`, `THR` …), so placed devices are numbered `-KM1`,
 `-MCCB1`; they are drawn like the IEC symbols, which GB/T 4728 and JIS C 0617 adopt
-(the ESKD proportions of the GOST drawings are not reproduced). Own symbols are drawn in the symbol editor
+(the ESKD proportions of the GOST drawings are not reproduced). The Swiss set (CH)
+draws the terminal, the PE and N terminals and the terminal with four connection points
+with a square outline instead of the circle; they keep the letter `X` and work like the
+IEC terminals in strips, numbering and reports. Own symbols are drawn in the symbol editor
 (lines, rectangles, circles, texts, tag / label fields, connection points on the 4 mm
 grid, function such as main function, contact, terminal, PLC point), or copied from a
 built-in symbol; they are stored in the project and exchanged as library files.
+**Edit symbol** in the right-click menu of a placed symbol, or *Master data › Symbols* for
+the selected one, opens the symbol editor on its definition: a change there shows on every placement of the symbol in the project.
 **From image…** makes a symbol of a picture (PNG, JPEG) or an SVG drawing, named after
 the file: a picture becomes an image 40 mm wide at its aspect ratio, an SVG drawing its
 lines, shapes and texts; the top left corner is the insertion point, and the connection
@@ -77,3 +82,21 @@ A placed symbol of the library (an own or an imported EPLAN symbol) can be drawn
 or smaller: **Scale** in its properties (or `update_symbol` with `scale`, 0.1 to 10)
 scales its graphics and connection points, while its texts keep their size, so that
 imported symbols fit the drawing; the wires at its connection points follow.
+A placed symbol can be **replaced** by another symbol of the library (`update_symbol`
+with `symbol`; in the editor from the *Plugin commands* pane): its device tag,
+designation (PLC address, terminal number), function text, connection point
+designations, placed properties and parts stay, and the wires at its connection points
+follow those of the new symbol in their order. A symbol of the library takes the scale
+of the old one, unless its key gives another (`user:x@0.5`). Connection points the new
+symbol does not have leave their wires open; a function definition that does not fit
+the new symbol is cleared. Potentials, interruption points, junctions and graphics are
+only exchanged with symbols of their own kind, since their designation names the net;
+device boxes and symbols whose own library symbol is missing are not exchanged.
+The value of a row of an attribute block can be computed: a **block property** of the
+project has a format. **Format…** (in the row of the attribute block, in the **Property
+database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of
+its parts and variables: each row has its field, a property picker for a property, and
+buttons to move or delete it; **Add property** adds a property as a new part, and
+**Add** offers texts, functions, conditions, a **Separator text** (in a join) and
+variables. Errors and the estimated steps show as it changes; one save is one undo
+step.

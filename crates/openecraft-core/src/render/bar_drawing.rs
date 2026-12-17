@@ -4,6 +4,7 @@
 //! angle, direction and radius in the order they are made; and the bars placed in an
 //! enclosure on its mounting layout.
 
+use crate::manufacturing::bars::CopperBarExt;
 use super::{Draw, Ink, VAnchor};
 use crate::frame::PlotFrame;
 use crate::geom::{p, P, R};

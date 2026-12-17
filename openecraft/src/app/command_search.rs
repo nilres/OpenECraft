@@ -1,72 +1,7 @@
-//! The command search (Ctrl+Shift+P, the box in the quick access row): every command of
-//! the editor and of the plugins by its title, tooltip, id and place in the ribbon;
-//! arrows choose, Enter runs, Esc or a click outside closes. The entries of the fixed menus (Align left,
-//! New cover sheet, …) are found as well; a menu command opens its menu in a small
-//! window.
-
 use super::*;
 use crate::commands::{self, Hit};
 use crate::ribbon;
-use openecraft_i18n::tr_const;
-
-#[derive(Default)]
-pub(super) struct SearchUi {
-    open: bool,
-    query: String,
-    selected: usize,
-    focus: bool,
-    /// The menu command whose entries are shown in a window.
-    pub menu: Option<Cmd>,
-    /// The text of the command line in the status bar.
-    pub line: String,
-    /// The command line takes the keyboard focus with the next frame.
-    pub line_focus: bool,
-}
-
-impl SearchUi {
-    pub fn open(&mut self) {
-        self.open = true;
-        self.query.clear();
-        self.selected = 0;
-        self.focus = true;
-    }
-
-    /// The search or a menu opened from it is shown.
-    pub fn is_open(&self) -> bool {
-        self.open || self.menu.is_some()
-    }
-}
-
-/// An entry of the search: a command of the editor or of a plugin.
-#[derive(Clone)]
-enum Entry {
-    Cmd(Cmd),
-    Plugin(openecraft_api::Command),
-    /// An entry of the Align menu.
-    Align(openecraft_core::arrange::Align),
-    /// An entry of the Distribute menu (horizontally).
-    Distribute(bool),
-    /// An entry of the New page menu.
-    NewPage(PageKind),
-}
-
-impl Entry {
-    /// The command whose menu holds the entry.
-    fn cmd(&self) -> Option<Cmd> {
-        match self {
-            Entry::Cmd(c) => Some(*c),
-            Entry::Plugin(_) => None,
-            Entry::Align(_) => Some(Cmd::Align),
-            Entry::Distribute(_) => Some(Cmd::Distribute),
-            Entry::NewPage(_) => Some(Cmd::NewPage),
-        }
-    }
-}
-
-/// The page kinds of the New page menu besides the schematic page (a command).
-fn new_page_entries() -> [(PageKind, &'static str); 3] {
-    [(PageKind::Cover, tr_const!("New cover sheet")), (PageKind::Overview, tr_const!("New overview page")), (PageKind::Graphic, tr_const!("New graphics page"))]
-}
+pub(crate) use openecraft_panes::app::command_search::*;
 
 impl App {
     /// The entries with the texts they are found by (the title first).
@@ -94,6 +29,15 @@ impl App {
             }
         }
         out
+    }
+
+    /// The command an entry of the Align and Distribute menus runs is there (its plugin is not switched off).
+    fn entry_runs(&self, entry: &Entry) -> bool {
+        match entry {
+            Entry::Align(_) => self.plugins.command("align_items").is_some(),
+            Entry::Distribute(_) => self.plugins.command("distribute_items").is_some(),
+            _ => true,
+        }
     }
 
     /// Where a command is in the ribbon: `Insert › Graphics`.
@@ -129,6 +73,9 @@ impl App {
         if up {
             self.search.selected = self.search.selected.saturating_sub(1);
         }
+        if up || down {
+            self.search.reveal = true;
+        }
         let mut run: Option<Entry> = None;
         let mut open = true;
         // The click that opened the search does not close it again.
@@ -151,6 +98,7 @@ impl App {
                     }
                     if r.changed() {
                         self.search.selected = 0;
+                        self.search.reveal = true;
                     }
                 });
                 ui.separator();
@@ -162,7 +110,7 @@ impl App {
                                 let d = commands::def(*c);
                                 (d.icon, tr(d.title).to_string(), self.cmd_place(*c), self.editor.shortcuts.cmd_text(*c), self.cmd_enabled(*c))
                             }
-                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), self.plugin_commands_enabled()),
+                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), self.plugin_command_enabled(c)),
                             sub => {
                                 let c = sub.cmd().unwrap_or(Cmd::Align);
                                 let title = match sub {
@@ -172,7 +120,7 @@ impl App {
                                     Entry::NewPage(k) => new_page_entries().iter().find(|(kind, _)| kind == k).map(|(_, t)| tr(t).to_string()).unwrap_or_default(),
                                     Entry::Cmd(_) | Entry::Plugin(_) => String::new(),
                                 };
-                                (commands::def(c).icon, title, self.cmd_place(c), String::new(), self.cmd_enabled(c))
+                                (commands::def(c).icon, title, self.cmd_place(c), String::new(), self.cmd_enabled(c) && self.entry_runs(sub))
                             }
                         };
                         let selected = i == self.search.selected;
@@ -188,7 +136,11 @@ impl App {
                             })
                             .inner
                         });
-                        if selected {
+                        if !self.entry_runs(&h.item) {
+                            r.inner.clone().on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing")));
+                        }
+                        // Only when the selection moved: every frame would undo the wheel.
+                        if selected && self.search.reveal {
                             r.inner.scroll_to_me(None);
                         }
                         if r.inner.clicked() {
@@ -199,6 +151,7 @@ impl App {
                         ui.weak(tr("(no entries)"));
                     }
                 });
+                self.search.reveal = false;
             });
         // No title bar and no close button: a click outside closes the search.
         let outside = ctx.input(|i| i.pointer.any_pressed().then(|| i.pointer.press_origin()).flatten())
@@ -208,8 +161,8 @@ impl App {
         }
         if enter {
             run = hits.get(self.search.selected).map(|h| h.item.clone()).filter(|e| match e {
-                Entry::Plugin(_) => self.plugin_commands_enabled(),
-                e => e.cmd().is_none_or(|c| self.cmd_enabled(c)),
+                Entry::Plugin(c) => self.plugin_command_enabled(c),
+                e => e.cmd().is_none_or(|c| self.cmd_enabled(c)) && self.entry_runs(e),
             });
         }
         if esc || !open {
@@ -222,10 +175,14 @@ impl App {
                 Entry::Cmd(c) => self.run(ctx, c),
                 Entry::Plugin(c) => self.start_plugin_command(c),
                 Entry::Align(a) => {
-                    openecraft_core::arrange::align(self.session.prj.legacy_mut(), page, &self.editor.selection, a);
+                    if let Err(e) = align_selection(&mut self.session, &self.plugins, page, &self.editor.selection, a) {
+                        self.notify_error(ctx, e);
+                    }
                 }
                 Entry::Distribute(horizontal) => {
-                    openecraft_core::arrange::distribute(self.session.prj.legacy_mut(), page, &self.editor.selection, horizontal);
+                    if let Err(e) = distribute_selection(&mut self.session, &self.plugins, page, &self.editor.selection, horizontal) {
+                        self.notify_error(ctx, e);
+                    }
                 }
                 Entry::NewPage(kind) => self.add_page(kind),
             }
@@ -268,7 +225,7 @@ impl App {
             match command_line::best(&text, |d| tr(d.title).to_string(), &names) {
                 Some(Hit::Cmd(c)) if self.cmd_enabled(c) => self.run(&ctx, c),
                 Some(Hit::Cmd(c)) => self.notify(&ctx, tr_fmt!("{} is not available now", tr(commands::def(c).title))),
-                Some(Hit::Plugin(i)) if self.plugin_commands_enabled() => self.start_plugin_command(plugin_cmds[i].clone()),
+                Some(Hit::Plugin(i)) if self.plugin_command_enabled(&plugin_cmds[i]) => self.start_plugin_command(plugin_cmds[i].clone()),
                 Some(Hit::Plugin(i)) => self.notify(&ctx, tr_fmt!("{} is not available now", super::ribbon_ui::humanize(&plugin_cmds[i].name))),
                 None if text.trim().is_empty() => {}
                 None => self.notify(&ctx, tr_fmt!("Unknown command: {}", text.trim())),
@@ -298,3 +255,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

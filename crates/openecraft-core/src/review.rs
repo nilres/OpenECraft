@@ -14,42 +14,6 @@ use openecraft_parts::{csv_escape, parse_csv};
 use serde::{Deserialize, Serialize};
 pub use crate::model::review::{Approval, ChangeRequest, Comment, Markup, MarkupKind, Pen, Priority, Reply, RequestStatus, Review, Status};
 
-impl Review {
-    pub fn is_empty(&self) -> bool {
-        self.comments.is_empty() && self.markups.is_empty() && self.approvals.is_empty() && self.requests.is_empty()
-    }
-
-    pub fn comment(&self, id: u64) -> Option<&Comment> {
-        self.comments.iter().find(|c| c.id == id && !c.deleted)
-    }
-
-    pub fn comment_mut(&mut self, id: u64) -> Option<&mut Comment> {
-        self.comments.iter_mut().find(|c| c.id == id && !c.deleted)
-    }
-
-    pub fn request(&self, id: u64) -> Option<&ChangeRequest> {
-        self.requests.iter().find(|c| c.id == id && !c.deleted)
-    }
-
-    /// Comments that are not deleted.
-    pub fn live_comments(&self) -> impl Iterator<Item = &Comment> {
-        self.comments.iter().filter(|c| !c.deleted)
-    }
-
-    pub fn live_markups(&self) -> impl Iterator<Item = &Markup> {
-        self.markups.iter().filter(|m| !m.deleted)
-    }
-
-    pub fn live_requests(&self) -> impl Iterator<Item = &ChangeRequest> {
-        self.requests.iter().filter(|r| !r.deleted)
-    }
-
-    /// Number of a comment as shown on the page (1-based, in creation order).
-    pub fn comment_number(&self, id: u64) -> usize {
-        self.live_comments().position(|c| c.id == id).map(|i| i + 1).unwrap_or(0)
-    }
-}
-
 /// A record merged by id and edit counter.
 pub trait Record: Clone {
     fn id(&self) -> u64;
@@ -130,23 +94,6 @@ pub fn merge(theirs: &Review, mine: &Review) -> Review {
 
 // ------------------------------------------------------------------ comments
 
-impl Status {
-    pub const ALL: [Status; 4] = [Status::Open, Status::InProgress, Status::Resolved, Status::Rejected];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Status::Open => tr("open"),
-            Status::InProgress => tr("in progress"),
-            Status::Resolved => tr("resolved"),
-            Status::Rejected => tr("rejected"),
-        }
-    }
-
-    pub fn is_done(self) -> bool {
-        matches!(self, Status::Resolved | Status::Rejected)
-    }
-}
-
 record!(Comment);
 
 /// Adds a comment; returns its id.
@@ -159,66 +106,7 @@ pub fn add_comment(prj: &mut Project, page: u64, pos: P, author: &str, date: &st
 
 // ------------------------------------------------------------------ markup
 
-impl Pen {
-    pub fn title(self) -> &'static str {
-        match self {
-            Pen::Red => tr("Redline"),
-            Pen::Green => tr("Greenline"),
-        }
-    }
-
-    pub fn ink(self) -> Ink {
-        match self {
-            Pen::Red => Ink::Color([220, 30, 30]),
-            Pen::Green => Ink::Color([20, 150, 60]),
-        }
-    }
-}
-
-impl MarkupKind {
-    pub const ALL: [MarkupKind; 4] = [MarkupKind::Line, MarkupKind::Rect, MarkupKind::Cloud, MarkupKind::Text];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            MarkupKind::Line => tr("Line"),
-            MarkupKind::Rect => tr("Rectangle"),
-            MarkupKind::Cloud => tr("Cloud"),
-            MarkupKind::Text => tr("Text"),
-        }
-    }
-}
-
 record!(Markup);
-
-impl Markup {
-    pub fn bounds(&self) -> R {
-        if self.kind == MarkupKind::Text {
-            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * 0.62;
-            let h = self.text.lines().count().max(1) as f32 * TEXT_SIZE * 1.4;
-            return R::from_points(self.a + p(0.0, -TEXT_SIZE * 0.7), self.a + p(w, h - TEXT_SIZE * 0.7));
-        }
-        R::from_points(self.a, self.b)
-    }
-
-    /// Distance of `q` to the markup (0 inside texts).
-    fn distance(&self, q: P) -> f32 {
-        match self.kind {
-            MarkupKind::Line => dist_to_segment(q, self.a, self.b),
-            MarkupKind::Text => {
-                if self.bounds().contains(q) {
-                    0.0
-                } else {
-                    f32::MAX
-                }
-            }
-            MarkupKind::Rect | MarkupKind::Cloud => {
-                let r = self.bounds();
-                let c = [p(r.min.x, r.min.y), p(r.max.x, r.min.y), p(r.max.x, r.max.y), p(r.min.x, r.max.y)];
-                (0..4).map(|i| dist_to_segment(q, c[i], c[(i + 1) % 4])).fold(f32::MAX, f32::min)
-            }
-        }
-    }
-}
 
 const TEXT_SIZE: f32 = 3.0;
 const MARKER_R: f32 = 2.6;
@@ -322,64 +210,6 @@ fn cloud(d: &mut dyn Draw, r: R, w: f32, ink: Ink) {
 record!(Approval);
 
 // ------------------------------------------------------------------ change requests
-
-impl Priority {
-    pub const ALL: [Priority; 3] = [Priority::Low, Priority::Normal, Priority::High];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            Priority::Low => tr("low"),
-            Priority::Normal => tr("normal"),
-            Priority::High => tr("high"),
-        }
-    }
-
-    /// Name in exchange files.
-    pub fn key(self) -> &'static str {
-        match self {
-            Priority::Low => "low",
-            Priority::Normal => "normal",
-            Priority::High => "high",
-        }
-    }
-}
-
-impl RequestStatus {
-    pub const ALL: [RequestStatus; 6] =
-        [RequestStatus::New, RequestStatus::Accepted, RequestStatus::InWork, RequestStatus::Implemented, RequestStatus::Rejected, RequestStatus::Closed];
-
-    pub fn title(self) -> &'static str {
-        match self {
-            RequestStatus::New => tr("new"),
-            RequestStatus::Accepted => tr("accepted"),
-            RequestStatus::InWork => tr("in work"),
-            RequestStatus::Implemented => tr("implemented"),
-            RequestStatus::Rejected => tr("rejected"),
-            RequestStatus::Closed => tr("closed"),
-        }
-    }
-
-    /// Name in exchange files.
-    pub fn key(self) -> &'static str {
-        match self {
-            RequestStatus::New => "new",
-            RequestStatus::Accepted => "accepted",
-            RequestStatus::InWork => "in_work",
-            RequestStatus::Implemented => "implemented",
-            RequestStatus::Rejected => "rejected",
-            RequestStatus::Closed => "closed",
-        }
-    }
-
-    fn from_key(s: &str) -> Option<RequestStatus> {
-        let s = s.trim().to_lowercase().replace([' ', '-'], "_");
-        RequestStatus::ALL.into_iter().find(|r| r.key() == s)
-    }
-
-    pub fn is_done(self) -> bool {
-        matches!(self, RequestStatus::Rejected | RequestStatus::Closed)
-    }
-}
 
 record!(ChangeRequest);
 
@@ -574,6 +404,57 @@ pub fn sorted_requests(prj: &Project) -> Vec<&ChangeRequest> {
     let mut v: Vec<&ChangeRequest> = prj.review.live_requests().collect();
     v.sort_by(|a, b| natural_cmp(&a.number, &b.number));
     v
+}
+
+/// Behaviour of [`Markup`] that needs more than the model.
+pub trait MarkupExt {
+    fn bounds(&self) -> R;
+
+    /// Distance of `q` to the markup (0 inside texts).
+    fn distance(&self, q: P) -> f32;
+}
+
+impl MarkupExt for Markup {
+    fn bounds(&self) -> R {
+        if self.kind == MarkupKind::Text {
+            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * 0.62;
+            let h = self.text.lines().count().max(1) as f32 * TEXT_SIZE * 1.4;
+            return R::from_points(self.a + p(0.0, -TEXT_SIZE * 0.7), self.a + p(w, h - TEXT_SIZE * 0.7));
+        }
+        R::from_points(self.a, self.b)
+    }
+
+    fn distance(&self, q: P) -> f32 {
+        match self.kind {
+            MarkupKind::Line => dist_to_segment(q, self.a, self.b),
+            MarkupKind::Text => {
+                if self.bounds().contains(q) {
+                    0.0
+                } else {
+                    f32::MAX
+                }
+            }
+            MarkupKind::Rect | MarkupKind::Cloud => {
+                let r = self.bounds();
+                let c = [p(r.min.x, r.min.y), p(r.max.x, r.min.y), p(r.max.x, r.max.y), p(r.min.x, r.max.y)];
+                (0..4).map(|i| dist_to_segment(q, c[i], c[(i + 1) % 4])).fold(f32::MAX, f32::min)
+            }
+        }
+    }
+}
+
+/// Behaviour of [`Pen`] that needs more than the model.
+pub trait PenExt {
+    fn ink(self) -> Ink;
+}
+
+impl PenExt for Pen {
+    fn ink(self) -> Ink {
+        match self {
+            Pen::Red => Ink::Color([220, 30, 30]),
+            Pen::Green => Ink::Color([20, 150, 60]),
+        }
+    }
 }
 
 #[cfg(test)]

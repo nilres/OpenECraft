@@ -203,6 +203,22 @@ tuyaux. Les projets d'exemple `conveyor`, `cabinet_lineup`, `electrical_room` et
   fois) ; les armoires à la pièce. La légende de l'armoire liste chaque rail, goulotte
   et jeu de barres après les appareils avec sa référence d'article, sa section
   (largeur × hauteur) et sa longueur de coupe.
+- Une page d'implantation peut montrer une seule face (`set_page --mounting_face door`,
+  `all` pour toutes les faces) : seulement la partie de la face qu'occupent ses
+  appareils, avec 40 mm autour, tracée en tirets à la plus grande échelle qui tient, et
+  sous chaque appareil son porte-étiquette avec le texte de la propriété *Texte de
+  l'étiquette* (`device.legend`, lignes séparées par `|`), pour imprimer une porte
+  avec ses voyants et commutateurs et des étiquettes lisibles.
+- Pages de vue du modèle (*Nouvelle page de vue du modèle*) : l'armoire, ou avec
+  *Juxtaposition entière* les armoires juxtaposées avec elle, dessinée en 3D en polygones
+  à ombrage plat, pour que le PDF, le SVG et le DXF montrent l'armoire construite. Une
+  page porte plusieurs vues côte à côte à une même échelle (celle de la page ou la plus
+  grande qui tient) : avant, arrière, côté gauche ou droit, dessus ou isométrique,
+  chacune avec les portes fermées ou omises (*Portes fermées*), la largeur et la hauteur
+  hors tout cotées (*Cotes hors tout*) et, si on le souhaite, placée en un point de la
+  page (*Placé*). La première vue peut être coupée, éclatée et porter des cotes
+  manuelles. Commandes : `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Saut entre un appareil du schéma et son emplacement dans l'implantation d'armoire.
 
 ## Contrôles de collision et de limites
@@ -367,7 +383,14 @@ l'altitude du site), échangeur de chaleur air/air (W/K, lorsque le degré de pr
 doit être conservé) ou puissance du climatiseur, puissance de chauffage qui maintient
 aussi l'intérieur au-dessus du point de rosée de l'air ambiant (humidité relative) ;
 rapport *Climatisation des armoires*, le contrôle avertit lorsqu'un refroidissement
-est nécessaire.
+est nécessaire. Le panneau *Estimation du refroidissement (CEI 60890)* dimensionne
+ventilateurs et climatiseurs avec un bilan thermique linéaire ; ce n'est pas la
+vérification de l'échauffement selon la CEI 61439-1, 10.10.
+Celle-ci est le panneau *Vérification de l'échauffement (IEC 61439-1)* à côté, avec
+les cloisons horizontales et les ouvertures d'entrée et de sortie d'air de l'armoire
+(IEC/TR 60890) et le résultat : la puissance dissipée à 80 % des courants assignés face
+à la puissance dissipée admissible de l'article d'enveloppe, ou l'échauffement de l'air
+à mi-hauteur et en haut avec les appareils trop chauds.
 
 La carte thermique de la plaque de montage stratifie la température moyenne et ajoute
 un panache au-dessus de chaque appareil ayant des données de puissance dissipée ; les
@@ -375,6 +398,23 @@ goulottes horizontales retiennent les panaches (l'air chaud s'accumule dessous),
 ventilateurs et les climatiseurs les atténuent.
 
 ![Carte thermique d'une plaque de montage à côté du calcul de climatisation de l'armoire](../../images/heat-map.png)
+
+## Poids
+
+Dans les propriétés de l'armoire, *Poids total* : le poids des pièces propres de
+l'armoire (corps, parois latérales, paroi arrière et socle de son système ; aucune pour
+un montage ouvert) et de ce qui y est monté, en kg tel que les articles stockent leur
+poids. Un appareil compte une fois avec les articles que lui donne la nomenclature, quel
+que soit le nombre d'éléments qui le montrent : un bornier chacune de ses bornes, ses
+flasques d'extrémité, butées d'arrêt et ponts ; les accessoires et les plaques de montage comptent leur
+article ; les rails, goulottes et jeux de barres leur longueur coupée (au mètre pour un
+article vendu au mètre, sinon en pièces de la longueur de l'article). Les articles sans
+poids et les éléments sans article comptent pour 0 kg et sont listés sous la valeur,
+de même qu'une armoire sans article. Le
+poids est recalculé quand un article d'un appareil de l'armoire change. La commande
+`enclosure_weight` donne la même valeur. La visserie, les entretoises des rails, les
+supports de jeux de barres ainsi que les fils et câbles à l'intérieur ne sont pas comptés, et un appareil placé dans plusieurs
+armoires compte entièrement dans chacune.
 
 ## Armoires juxtaposées
 
@@ -384,6 +424,25 @@ montre tout l'ensemble, les fils passent d'une armoire à la suivante. La vue *s
 montre toutes les armoires côte à côte à leurs emplacements, chaque ensemble à sa
 position et avec sa rotation, fixées à la main ou reprises de l'implantation de
 l'installation.
+
+## Caractéristiques assignées de l'ensemble
+
+Les caractéristiques assignées d'un ensemble (CEI 61439) sont des propriétés de son
+armoire, de l'armoire de gauche d'une juxtaposition pour toute la juxtaposition
+(panneau *Caractéristiques assignées de l'ensemble (IEC 61439)*) : courant assigné InA,
+facteur de diversité assigné, courant assigné de courte durée admissible Icw avec sa
+durée, courant de crête assigné admissible Ipk, courant de court-circuit conditionnel
+assigné Icc avec le plus grand dispositif de protection pour lequel il est valable,
+indice de protection (code IP) ; la forme de séparation est celle de ses sections. La vérification
+*Caractéristiques assignées de l'ensemble (IEC 61439)* les contrôle face à
+l'alimentation, aux circuits d'arrivée et de départ et aux courants de court-circuit
+aux bornes d'arrivée (*Dimensionnement électrique, calculs et vérification*) ; le
+rapport du même nom les liste pour chaque ensemble comme une plaque signalétique, avec
+la tension assignée et la fréquence de l'alimentation, les appareils d'arrivée, les
+départs avec le facteur de diversité et les courants de court-circuit aux bornes
+d'arrivée. Le modèle de projet *Tableau de distribution (IEC 61439)* commence avec un
+tel ensemble : l'armoire +DB1 avec ses caractéristiques assignées, l'alimentation, un
+fusible d'arrivée et trois départs.
 
 ## Salles
 
@@ -437,7 +496,8 @@ glisser (un coin déplace les deux murs qui s'y rejoignent) ou reçoivent une lo
   Il liste
   les articles génériques du catalogue (`GEN.SOCKET-F-UP`, `GEN.SW-2WAY-UP`, …,
   collecteurs `GEN.HCM-2` … `GEN.HCM-12`, le nombre de circuits étant choisi dans le
-  menu, `GEN.RTL-BOX`) et ceux de la base d'articles et des catalogues fournis `gira`
+  menu, `GEN.RTL-BOX`, les prises suisses selon SN 441011 `GEN.SOCKET-T13-UP` …
+  `GEN.SOCKET-T25-5P-UP`) et ceux de la base d'articles et des catalogues fournis `gira`
   (System 55), `mdt` (boutons-poussoirs KNX, bouton-poussoir en verre, régulateur de
   température ambiante) et `cosmo` (collecteurs Standard et Balance, boîtiers de
   régulation) ; un article d'un catalogue fourni entre dans le projet lorsqu'il est
@@ -1192,8 +1252,11 @@ L'assistant détermine d'abord ce dont l'installation a besoin sans fabricant : 
 emplacements de compteur et la fixation des compteurs, un disjoncteur de branchement
 sélectif avant chaque compteur, un interrupteur principal après lui là où les règles
 l'exigent, un comptage sur transformateurs au-delà de la limite du comptage direct, les
-circuits derrière des interrupteurs différentiels et les modules qu'ils occupent. Puis
-il cherche les articles dans les catalogues des fabricants choisis. Le projet reçoit une
+circuits derrière des interrupteurs différentiels et les modules qu'ils occupent. Puis il
+cherche les articles dans les catalogues des fabricants choisis. Les disjoncteurs des circuits
+(pas encore le disjoncteur de branchement sélectif) sont
+choisis selon le courant de court-circuit de l'alimentation : un du fabricant qui le
+coupe, sinon le meilleur du fabricant, que la vérification signale. Le projet reçoit une
 page de garde, le schéma unifilaire, l'alimentation principale avec les compteurs, une
 page par interrupteur différentiel, les armoires avec leurs panneaux de comptage, de
 distribution et multimédia (les disjoncteurs de branchement sélectifs sur le jeu de
@@ -1244,14 +1307,16 @@ propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_p
   de la face située dessous et dans celui de la plaque.
 - Une **séparation** est fixée aux parois qui l'entourent et divise l'armoire : une tôle
   parallèle à un côté entre deux compartiments, ou une tablette parallèle au fond.
+- Une **barrière** en matériau isolant sépare comme une séparation, devant des jeux de
+  barres ou entre des bornes ; la vue 3D la dessine couleur ambre.
 - Un **cadre pivotant** est parallèle à la face avant et monté sur charnières à son bord
   gauche ou droit. Le contrôle signale un cadre qui ne peut pas pivoter parce que son
   bord libre, ou un appareil sur sa face arrière, heurterait le côté de l'armoire.
   *Espace de montage › Afficher › Cadres pivotants sortis* fait pivoter les cadres hors
   de l'armoire ouverte dans la vue 3D, avec ce qui y est monté et leurs fils jusqu'à la
   charnière.
-- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation* et
-  *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
+- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation*,
+  *Barrière* et *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
   de montage, une paroi, le toit ou le fond de l'armoire place le plan devant cette face
   (son contour suit le pointeur) ; dans une vue de face, un clic le place parallèlement
   à la face affichée. Un clic sur la tôle d'un plan dans la vue 3D le sélectionne et
@@ -1291,6 +1356,47 @@ montage ouverts n'en ont pas. Un projet avec des plans de montage est écrit dan
 format de fichier le plus récent, que les versions antérieures ne peuvent pas lire.
 L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
 plaque devant la plaque de montage, avec les fils entre les deux niveaux.
+
+## Séparation interne (IEC 61439-2)
+
+Les séparations et les barrières d'une armoire divisent son intérieur en
+**compartiments** : les espaces entre leurs tôles et les parois. Une tôle qui n'atteint
+ni une paroi ni une autre tôle, ou une découpe dans celle-ci, laisse un passage qui relie
+les espaces des deux côtés. Les vues de face dessinent les séparations et les barrières
+vues par la tranche comme des bandes pleines. Un jeu de barres, un appareil ou une borne
+est dans le compartiment du milieu de son volume ; un appareil sur un jeu de barres peut
+traverser une séparation ou une barrière, son propre boîtier ferme l'ouverture.
+
+La section *Plans de montage* dans les propriétés d'une armoire définit sa **forme de
+séparation interne** (IEC 61439-2, 8.101) et affiche le nombre de ses compartiments ; en
+ligne de commande, `set_enclosure` la prend comme `separation` (`1`, `2a`, `2b`, `3a`,
+`3b`, `4a`, `4b`, vide : non déclarée) et `list_compartments` liste les compartiments
+avec leur contenu. Chaque armoire d'une juxtaposition est une colonne avec sa propre
+forme.
+
+| Forme | Séparés |
+| --- | --- |
+| 1 | rien |
+| 2a | jeux de barres des unités fonctionnelles |
+| 2b | jeux de barres des unités fonctionnelles et des bornes |
+| 3a | jeux de barres des unités fonctionnelles, les unités entre elles, les bornes des unités |
+| 3b | comme 3a, et les bornes des jeux de barres |
+| 4a | comme 3b, les bornes de chaque unité dans son compartiment et séparées de celles des autres unités |
+| 4b | comme 3b, les bornes de chaque unité dans un compartiment propre |
+
+Une **unité fonctionnelle** est déduite du schéma : les disjoncteurs, fusibles,
+interrupteurs-sectionneurs, interrupteurs différentiels et contacts principaux reliés par
+les conducteurs de leur circuit principal (pas par les barres), pour autant que l'un
+d'eux soit monté sur un jeu de barres ou relié à ses conducteurs. Une borne appartient à
+l'unité dont elle porte les conducteurs ; les bornes sont les appareils dont toutes les
+fonctions sont des bornes. La vérification *Séparation interne* signale chaque jeu de
+barres, appareil ou borne dans un compartiment que la forme n'admet pas, à l'élément sur
+la page d'implantation de l'armoire.
+
+L'exemple `industrial_main_distribution` déclare la forme 2b pour son armoire `+HV2` :
+des barrières entourent le jeu de barres de distribution, les réglettes NH traversent
+celle de devant, les compteurs et les bornes au-dessus et les interrupteurs
+différentiels en dessous restent à l'extérieur.
 
 ## Baies 19 pouces
 

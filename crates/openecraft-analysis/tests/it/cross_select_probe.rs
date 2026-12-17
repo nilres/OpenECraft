@@ -1,9 +1,9 @@
 use openecraft_core::cross_select::probe::*;
-use openecraft_core::integration;
+use openecraft_integration::integration;
 use openecraft_core::sample;
 
 use openecraft_core::analysis::Analysis;
-use openecraft_core::integration::BomLine;
+use openecraft_integration::integration::BomLine;
 use openecraft_core::model::Project;
 use openecraft_core::plc;
 use std::collections::BTreeSet;

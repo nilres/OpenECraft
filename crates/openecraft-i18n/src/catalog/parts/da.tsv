@@ -14,6 +14,8 @@ A project names who changed it last.	Et projekt angiver, hvem der sidst har ænd
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En rolle er et sæt rettigheder. Tildelinger giver en bruger eller gruppe en rolle for projekter (* og ? som jokertegn, * for alle); en afvisende tildeling fjerner rollens rettigheder, uanset hvad andre tildelinger giver.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	En rolle er et sæt rettigheder. Tildelinger giver en bruger eller gruppe en rolle for en producents artikler (* og ? som jokertegn, * for alle); en afvisende tildeling fjerner rollens rettigheder, uanset hvad andre tildelinger giver.
 A user name must not be empty or contain blanks	Et brugernavn må ikke være tomt eller indeholde mellemrum
+A workspace named {} exists already	Der findes allerede et arbejdsområde med navnet {}
+A workspace needs a name	Et arbejdsområde skal have et navn
 Accept any certificate (test installations only)	Accepter ethvert certifikat (kun testinstallationer)
 Access rights	Adgangsrettigheder
 Access settings saved	Adgangsindstillingerne er gemt
@@ -75,7 +77,6 @@ Central lubrication power units	Centralsmøringsaggregater
 Centrifugal pumps	Centrifugalpumper
 Centrifuge	Centrifuge
 Certificate	Certifikat
-Changed	Ændret
 Changed last	Senest ændret
 Changes allowed	Ændringer tilladt
 Check control valve	Kontraventil
@@ -123,7 +124,6 @@ DC-DC converter	DC/DC-konverter
 Dashboard	Oversigt
 Data recorder	Måleværdiskriver
 Database backup	Sikkerhedskopi af databasen
-Datasheet	Datablad
 Defined roles	Definerede roller
 Delete catalog {} from the server?	Vil du slette kataloget {} fra serveren?
 Delete catalog {}?	Vil du slette kataloget {}?
@@ -135,6 +135,7 @@ Delete parts	Slet artikler
 Delete user {}? Their open projects are closed.	Vil du slette brugeren {}? Brugerens åbne projekter lukkes.
 Delete user {}? Their sessions and favorites are removed.	Vil du slette brugeren {}? Brugerens sessioner og favoritter fjernes.
 Deleted	Slettet
+Device description (GSD, ESI)	Enhedsbeskrivelse (GSD, ESI)
 Digital sensor, general	Digital sensor, generelt
 Directional control valves	Retningsventiler
 Directional control valves, coaxial	Retningsventiler, koaksiale
@@ -144,11 +145,11 @@ Directory groups	Katalogtjenestens grupper
 Directory {} exists already. Change it?	Katalogtjenesten {} findes allerede. Ændre den?
 Dirt trap	Snavsfanger
 Discard the changes	Kassér ændringerne
-Discard the unsaved changes of {}?	Vil du kassere de ikke-gemte ændringer af {}?
 Discontinued	Udgået
 Display device	Visningsenhed
 Document holder	Dokumentlomme
 Door handle	Dørhåndtag
+Download page	Downloadside
 Drawings box	Tegningslomme
 Drilling pattern: {} holes	Boremønster: {} huller
 Dryer	Tørrer
@@ -158,6 +159,7 @@ Duration	Varighed
 EDZ archive (7-Zip)	EDZ-arkiv (7-Zip)
 EDZ archive (ZIP)	EDZ-arkiv (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-data (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} repræsentationer, heraf {} til diagrammet
 EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Redigér kataloget {}
@@ -184,6 +186,7 @@ Engine	Drivmaskine
 Enter the address of an openecraft-parts-server and click Connect.	Angiv adressen på en openecraft-parts-server, og klik på Forbind.
 Environment variable with the password of the service account	Miljøvariabel med tjenestekontoens adgangskode
 Evaporator	Fordamper
+Every link needs a web address (http, https)	Hvert link skal have en webadresse (http, https)
 Everybody who may read the parts sees it.	Alle, der må læse artiklerne, ser den.
 Excel	Excel
 Exhaust valves	Udluftningsventiler
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Ingen 2D-frontvisning: der tegnes e
 No 3D model: a box of the mounting dimensions is drawn	Ingen 3D-model: der tegnes en kasse med monteringsdimensionerne
 No devices found	Ingen enheder fundet
 No ended sessions	Ingen afsluttede sessioner
+No file for the system dictionary: set {}	Ingen fil til systemordbogen: angiv {}
 No grants: the rights by manufacturer apply	Ingen tildelinger: rettighederne pr. producent gælder
 No grants: the roles of the users apply	Ingen tildelinger: brugernes roller gælder
 No grants: users have the rights of their role	Ingen tildelinger: brugerne har deres rolles rettigheder
 No groups	Ingen grupper
 No open sessions	Ingen åbne sessioner
 No projects found	Ingen projekter fundet
+No settings file for the level {}	Ingen indstillingsfil for niveauet {}
 No users	Ingen brugere
 Nobody works on a project	Ingen arbejder på et projekt
 Non-return valves	Kontraventiler
 None (only grants)	Ingen (kun tildelinger)
+Not a workspace file: {}	Ikke en fil med arbejdsområder: {}
 Not mounted	Ikke monteret
 Not saved	Ikke gemt
 Nothing to save	Intet at gemme
@@ -338,6 +344,7 @@ OpenECraft parts server	OpenECraft-artikelserver
 OpenECraft project server	OpenECraft-projektserver
 Other file	Anden fil
 Other labels	Andre skilte
+Other link	Andet link
 Others	Andre
 Outlet	Udløb
 Outlet filter	Udgangsfilter
@@ -394,6 +401,7 @@ Pressure intensifiers	Trykforstærkere
 Pressure switches	Trykafbrydere
 Pressure valves	Trykventiler
 Previous	Forrige
+Product page	Produktside
 Progressive feeders	Progressive fordelere
 Project {} not found	Projektet {} blev ikke fundet
 Projects	Projekter
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	Grupperne ville ikke efterlade n
 The last administrator cannot lose the right to manage users	Den sidste administrator kan ikke miste retten til at administrere brugere
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Virksomhedens logo: PNG, JPEG, GIF, WebP eller SVG, højst 512 kB
 The macro {} was not read completely: {}	Makroen {} blev ikke læst fuldstændigt: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Producentens downloadsider, onlinekatalog og EPLAN-data for katalogets artikler
 The password needs at least {} characters	Adgangskoden skal have mindst {} tegn
 The passwords do not match	Adgangskoderne er ikke ens
 The project has no devices	Projektet har ingen enheder
 The project has no pages	Projektet har ingen sider
 The project has no parts	Projektet har ingen artikler
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektserveren ({}) accepterer filformater op til {}; projektet har format {}. Opdater serveren.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekterne, som rollen gælder for (* og ? som jokertegn), adskilt med kommaer; tom: alle
 The registration is closed	Registreringen er lukket
 The registration is open	Registreringen er åben
@@ -594,7 +604,9 @@ Transmitter	Transmitter
 Transporter	Transporter
 Undefined	Udefineret
 Under the part (base)	Under artiklen (sokkel)
+Unknown conflict rule: {} (refuse or rename)	Ukendt konfliktregel: {} (refuse eller rename)
 Unknown format	Ukendt format
+Unknown workspace template: {} ({})	Ukendt skabelon for arbejdsområde: {} ({})
 Uploading {} to Vault ({} %)…	Uploader {} til Vault ({} %)…
 Uploading {} to Vault…	Uploader {} til Vault…
 User account	Brugerkonto

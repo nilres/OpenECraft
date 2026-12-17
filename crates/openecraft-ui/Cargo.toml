@@ -12,6 +12,7 @@ log = "0.4"
 rfd = "0.17"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+openecraft-base = { path = "../openecraft-base" }
 openecraft-client = { path = "../openecraft-client" }
 openecraft-parts = { path = "../openecraft-parts" }
 openecraft-step = { path = "../openecraft-step" }
@@ -21,6 +22,8 @@ openecraft-fonts = { path = "../openecraft-fonts" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
 # Catalog logos are SVG; text is drawn with egui's own font (no system fonts, also in the browser).
 resvg = { version = "0.45", default-features = false, features = ["text", "raster-images"] }
+# The local date (`io::local_today`), in the browser by its `Date`.
+chrono = { version = "0.4", default-features = false, features = ["clock", "wasmbind"] }
 
 # The colour scheme of the desktop (settings portal), see `theme`; also used by egui's accessibility.
 [target.'cfg(target_os = "linux")'.dependencies]
@@ -30,9 +33,11 @@ zbus = { version = "5.19", default-features = false, features = ["async-io", "bl
 [target.'cfg(target_os = "windows")'.dependencies]
 windows-sys = { version = "0.61", features = ["Wdk_System_SystemServices", "Win32_System_SystemInformation", "Win32_Foundation", "Win32_Graphics_Gdi"] }
 
-# Settings stored before version 0.1.3 (`io::stored`); the version eframe has.
+# Settings stored before version 0.1.3 (`io::stored`); the version eframe has. The random source of the
+# operating system (`io::random_token`).
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 ron = "0.12"
+getrandom = "0.3"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
@@ -43,5 +48,5 @@ web-sys = { version = "0.3", features = [
     "DomStringList", "Event", "EventTarget", "IdbDatabase", "IdbFactory", "IdbObjectStore", "IdbOpenDbRequest",
     "IdbRequest", "IdbTransaction", "IdbTransactionMode", "IdbVersionChangeEvent", "Navigator",
     "MessageEvent", "Response", "Worker", "WorkerOptions", "WorkerType", "HtmlElement", "HtmlInputElement",
-    "FileList", "File", "Node",
+    "FileList", "File", "Node", "Storage",
 ] }

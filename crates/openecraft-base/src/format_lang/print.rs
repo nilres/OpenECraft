@@ -39,7 +39,7 @@ fn block(e: &Expr, indent: usize, out: &mut String) {
     }
 }
 
-fn level(e: &Expr) -> u8 {
+pub(super) fn level(e: &Expr) -> u8 {
     match &e.kind {
         Kind::Binary(op, ..) => op.level(),
         Kind::Unary(Un::Not, _) => NOT,

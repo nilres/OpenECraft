@@ -7,34 +7,23 @@
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 mod app;
-mod assistant;
-mod autosave;
-mod shutdown;
 #[cfg(test)]
 mod conventions;
-mod frame_stats;
 #[cfg(test)]
 mod glyphs;
-mod insert_center;
-mod io;
-mod mounting_ui;
-mod plugin_commands;
-mod startup;
-mod stored;
-mod parts_ui;
-mod remote;
-mod vault;
-mod server_save;
-mod updater;
-mod wiring_ui;
 
 use openecraft_canvas::{editor, handles, jobs, panel_ui};
 use openecraft_session::session;
-use openecraft_shell::{commands, dock, gestures, monitors, pane_windows, projects, ribbon, shortcuts, style, workspaces};
+use openecraft_panes::{io, mounting_ui, wiring_ui, parts_ui, insert_center, plugin_commands, frame_stats, recent, stored, vault, assistant, updater, autosave, browser_projects, shutdown};
+use openecraft_remote::{remote, startup, server_save};
+use openecraft_shell::{commands, dock, gestures, monitors, page_views, pane_windows, projects, ribbon, shortcuts, style, workspaces};
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() -> eframe::Result {
     env_logger::init();
+    io::install_computer();
+    io::install_ids();
+    io::install_settings();
     // `--system-title-bar` keeps the title bar of the system from the start and turns its
     // setting on: for graphics drivers that draw the window shifted without it (#339).
     let system_title_bar = std::env::args().any(|a| a == "--system-title-bar");
@@ -54,9 +43,10 @@ fn main() -> eframe::Result {
     let wiring = std::env::args().any(|a| a == "--wiring");
     let argument = std::env::args().skip(1).find(|a| !a.starts_with("--"));
     let shared = argument.as_deref().and_then(openecraft_core::share::code_of).map(String::from);
-    let file = argument.filter(|_| shared.is_none());
+    // Kept absolute: the next start may run in another folder (Reopen last project).
+    let file = argument.filter(|_| shared.is_none()).map(|f| std::path::absolute(&f).map_or(f, |p| p.display().to_string()));
     // A server project of a link (`#server=…&open=…`) is opened by the web editor only.
-    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref())))))
+    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))))
 }
 
 /// Window and taskbar icon (`assets/icon.png`, generated with `installer/icon.py`).
@@ -70,6 +60,9 @@ fn icon() -> egui::IconData {
 fn main() {
     use wasm_bindgen::JsCast;
     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+    io::install_computer();
+    io::install_ids();
+    io::install_settings();
     openecraft_ui::io::send_site_cookies();
     // The language chosen before (as `App` stores it), otherwise the one of the browser.
     let stored = web_sys::window()
@@ -80,7 +73,8 @@ fn main() {
     if let Some(lang) = stored.or_else(browser) {
         openecraft_i18n::set_lang(lang);
     }
-    // The worker of the page (`worker.js`) has no window: it only searches routings.
+    // The worker of the page (`worker.js`) has no window: it only searches routings and
+    // runs jobs (`run_job`).
     let Some(window) = web_sys::window() else { return };
     // `…/#wiring` opens the wiring assistant (tablets in the workshop), `…/#project=…`
     // the project of a share link, `…/#server=…&open=…` a project of a project server
@@ -101,7 +95,7 @@ fn main() {
         // The texts of the language before anything is shown or generated in it.
         openecraft_ui::io::fetch_language(openecraft_i18n::chosen_lang()).await;
         let result = eframe::WebRunner::new()
-            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, linked).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref())))))
+            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, linked).start(wiring, false, None).open_shared(&cc.egui_ctx, shared.as_deref()).open_workspace_of_command_line(&cc.egui_ctx)))))
             .await;
         if let Some(loading) = document.get_element_by_id("loading") {
             match result {
@@ -121,6 +115,14 @@ fn main() {
 #[wasm_bindgen::prelude::wasm_bindgen]
 pub fn search_routing(project: &str, lang: &str, prebuilt: &str) -> Result<String, wasm_bindgen::JsValue> {
     openecraft_session::session::search_routing(project, lang, prebuilt).map_err(|e| wasm_bindgen::JsValue::from_str(&e))
+}
+
+/// Runs a job of a named kind (`openecraft_session::worker::KINDS`: the checks of the
+/// project) on its input: called in the worker of the page (`worker.js`).
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen::prelude::wasm_bindgen]
+pub fn run_job(kind: &str, input: &str) -> Result<String, wasm_bindgen::JsValue> {
+    openecraft_session::worker::run(kind, input).map_err(|e| wasm_bindgen::JsValue::from_str(&e))
 }
 
 /// Whether this instance has the texts of a language (`worker.js` fetches the

@@ -116,3 +116,27 @@ fn segments_of_a_missing_parent_are_listed_once() {
     let names: Vec<String> = tree(&prj).into_iter().map(|(_, s)| s.name.clone()).collect();
     assert_eq!(names, ["A", "B"]);
 }
+
+#[test]
+fn a_segment_of_id_0_is_not_the_parent_of_the_top_level() {
+    let mut prj = demo_project();
+    prj.preplanning.segments.push(Segment { id: 0, name: "Zero".into(), ..Default::default() });
+    let plant = add_segment(&mut prj, 0, "Plant");
+    let unit = add_segment(&mut prj, plant, "Unit");
+    prj.preplanning.segments.iter_mut().find(|s| s.id == 0).unwrap().location = "Z9".into();
+    segment_mut(&mut prj, plant).unwrap().function = "A1".into();
+    let d = device("-M1", 1.0);
+    assert_eq!((path(&prj, 0), path(&prj, unit)), ("Zero".to_string(), "Plant/Unit".to_string()));
+    assert_eq!(structure(&prj, unit), ("A1".to_string(), String::new()), "nothing inherited from the segment of id 0");
+    assert_eq!(full_tag(&prj, unit, &d), full_tag(&prj, plant, &d));
+}
+
+#[test]
+fn a_power_that_is_no_number_is_imported_as_0() {
+    let mut prj = demo_project();
+    let row = |tag: &str, power: &str| ["Plant", tag, "", "", power, "", "", ""].map(String::from).to_vec();
+    let rows = vec![HEADER.map(String::from).to_vec(), row("-M1", "nan"), row("-M2", "inf"), row("-M3", "-2"), row("-M4", "1,5")];
+    assert_eq!(import_rows(&mut prj, &rows), Ok((1, 4, 0)));
+    let powers: Vec<f32> = prj.preplanning.segments[0].devices.iter().map(|d| d.power).collect();
+    assert_eq!(powers, [0.0, 0.0, 0.0, 1.5]);
+}

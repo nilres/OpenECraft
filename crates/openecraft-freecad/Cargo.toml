@@ -1,0 +1,16 @@
+[package]
+name = "openecraft-freecad"
+version.workspace = true
+edition = "2021"
+description = "Exchange with FreeCAD: the panel layout as a FreeCAD macro and device positions read from a FreeCAD document"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-parts = { path = "../openecraft-parts" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+openecraft-integration = { path = "../openecraft-integration" }

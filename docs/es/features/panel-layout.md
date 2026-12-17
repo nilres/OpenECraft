@@ -201,6 +201,22 @@ los muestran.
   vez); las envolventes, por unidad. La leyenda del armario enumera, después de los
   dispositivos, cada carril, canaleta y sistema de barras con su número de artículo, su
   sección (anchura × altura) y su longitud de corte.
+- Una página de distribución de montaje puede mostrar una sola cara
+  (`set_page --mounting_face door`, `all` para todas de nuevo): solo la parte de la cara
+  que ocupan sus aparatos, con 40 mm alrededor, en trazos y a la mayor escala que cabe,
+  y bajo cada aparato su placa de rotulación con el texto de la propiedad *Texto de la
+  placa* (`device.legend`, líneas separadas por `|`), para imprimir una
+  puerta con sus pilotos y conmutadores y rótulos legibles.
+- Páginas de vista del modelo (*Nueva página de vista del modelo*): la envolvente, o con
+  *Fila completa* las envolventes acopladas a ella, dibujada en 3D como polígonos de
+  sombreado plano, para que el PDF, el SVG y el DXF muestren el armario construido. Una
+  página lleva varias vistas una junto a otra a una misma escala (la de la página o la
+  mayor que cabe): frente, atrás, lado izquierdo o derecho, superior o isométrica, cada
+  una con las puertas cerradas u omitidas (*Puertas cerradas*), el ancho y el alto
+  totales acotados (*Dimensiones totales*) y, si se quiere, colocada en un punto de la
+  página (*Colocado*). La primera vista puede seccionarse, explosionarse y llevar cotas
+  manuales. Comandos: `add_page --kind model_view`, `set_page --view --lineup --scale`,
+  `set_model_view --view --dir --doors --overall_dimensions --at --remove`.
 - Salto entre un dispositivo en el esquema y su posición en el diseño del armario.
 
 ## Comprobaciones de colisión y de límites
@@ -365,7 +381,14 @@ altitud del emplazamiento), intercambiador de calor aire/aire (W/K, cuando hay q
 mantener el grado de protección) o potencia del equipo de refrigeración, potencia de la
 calefacción que además mantiene el interior por encima del punto de rocío del aire
 ambiente (humedad relativa); informe *Climatización de armarios*, la comprobación
-advierte cuando se necesita refrigeración.
+advierte cuando se necesita refrigeración. El panel *Estimación de la refrigeración
+(IEC 60890)* dimensiona ventiladores y equipos de refrigeración con un balance térmico
+lineal; no es la verificación del calentamiento según IEC 61439-1, 10.10.
+Esa es el panel *Verificación del calentamiento (IEC 61439-1)* de al lado, con las
+separaciones horizontales y las aberturas de entrada y salida de aire de la envolvente
+(IEC/TR 60890) y el resultado: las pérdidas al 80 % de las intensidades asignadas
+frente a la potencia disipada admisible del artículo de envolvente, o el calentamiento
+del aire a media altura y arriba con los dispositivos demasiado calientes.
 
 El mapa térmico de la placa de montaje estratifica la temperatura media y añade un
 penacho sobre cada dispositivo con datos de potencia disipada; las canaletas horizontales
@@ -374,6 +397,23 @@ los equipos de refrigeración los debilitan.
 
 ![Mapa térmico de una placa de montaje junto al cálculo de climatización de la envolvente](../../images/heat-map.png)
 
+## Peso
+
+En las propiedades de la envolvente, *Peso total*: el peso de las piezas propias de la
+envolvente (cuerpo, paredes laterales, pared trasera y zócalo de su sistema; ninguna en
+un montaje abierto) y de lo que está montado en ella, en kg tal como los artículos
+guardan su peso. Un dispositivo cuenta una vez con los artículos que le da la lista de
+materiales, por muchos elementos que lo muestren: una regleta de bornes cada uno de sus bornes,
+tapas finales, soportes finales y puentes; los accesorios y las placas de montaje cuentan su
+artículo; los carriles, canaletas y barras colectoras su longitud de corte (por metros
+para un artículo que se vende por metros, si no en piezas de la longitud del artículo).
+Los artículos sin peso y los elementos sin artículo cuentan como 0 kg y se enumeran bajo
+el valor, igual que una envolvente sin artículo. El peso se vuelve a calcular cuando cambia un artículo de un dispositivo de la
+envolvente. El comando `enclosure_weight` da el mismo valor. La tornillería, los
+separadores de los carriles, los soportes de las barras colectoras y los hilos y cables
+de su interior no se cuentan, y un
+dispositivo colocado en varias envolventes cuenta entero en cada una.
+
 ## Alineaciones
 
 Envolventes acopladas una junto a otra con pasos de cables entre ellas (recortes en las
@@ -381,6 +421,23 @@ paredes laterales enfrentadas, o laterales abiertos entre sí); la vista 3D mues
 la alineación, los hilos pasan de una envolvente a la siguiente. La vista *Sala* muestra
 todas las envolventes una junto a otra en sus posiciones, cada alineación en la posición
 y con el giro fijados a mano o tomados de la distribución de la planta.
+
+## Valores asignados del conjunto
+
+Los valores asignados de un conjunto (IEC 61439) son propiedades de su armario, del
+armario izquierdo de una alineación para toda la alineación (panel *Valores asignados
+del conjunto (IEC 61439)*): corriente asignada InA, factor de simultaneidad nominal,
+corriente asignada de corta duración admisible Icw con su duración, corriente de cresta
+asignada admisible Ipk, corriente de cortocircuito condicional asignada Icc con el
+mayor dispositivo de protección para el que vale, grado de protección (código IP); la forma de separación es la de sus secciones. La comprobación *Valores asignados del conjunto
+(IEC 61439)* los verifica frente a la alimentación, los circuitos de entrada y de
+salida y las corrientes de cortocircuito en los bornes de entrada (*Dimensionado
+eléctrico, cálculos y verificación*); el informe del mismo nombre los lista para cada
+conjunto como una placa de características, con la tensión asignada y la frecuencia de
+la alimentación, los aparatos de entrada, las salidas con el factor de diversidad y las
+corrientes de cortocircuito en los bornes de entrada. La plantilla de proyecto *Cuadro
+de distribución (IEC 61439)* empieza con un conjunto así: el armario +DB1 con sus
+valores asignados, la alimentación, un fusible de entrada y tres salidas.
 
 ## Salas
 
@@ -432,7 +489,8 @@ reciben una longitud en las propiedades de la sala (comandos `set_room_outline`,
   (*Colocar en la pared* o un doble clic lo coloca). Enumera
   los artículos genéricos del catálogo (`GEN.SOCKET-F-UP`, `GEN.SW-2WAY-UP`, …,
   colectores `GEN.HCM-2` … `GEN.HCM-12`, con el número de circuitos elegido en el menú,
-  `GEN.RTL-BOX`) y los de la base de datos de artículos y de los catálogos suministrados
+  `GEN.RTL-BOX`, las bases de enchufe suizas según SN 441011 `GEN.SOCKET-T13-UP` …
+  `GEN.SOCKET-T25-5P-UP`) y los de la base de datos de artículos y de los catálogos suministrados
   `gira` (System 55), `mdt` (pulsadores KNX, pulsador de cristal, regulador de
   temperatura ambiente) y `cosmo` (colectores Standard y Balance, cajas de regulación);
   un artículo de un catálogo suministrado entra en el proyecto cuando se elige. Un
@@ -1140,7 +1198,7 @@ puede doblar con su radio.
 
 ## Armarios de contadores: el asistente y las reglas de las distribuidoras
 
-*Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de inicio)
+*Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de bienvenida)
 planifica un armario de contadores y su distribución a partir de unas pocas respuestas y
 crea el proyecto. Pregunta paso a paso:
 
@@ -1169,8 +1227,11 @@ puestos de contador y la fijación de los contadores, un interruptor selectivo d
 acometida antes de cada contador, un interruptor principal después donde las reglas lo
 piden, medida indirecta por encima del límite de la medida directa, los circuitos tras
 interruptores diferenciales y los módulos que ocupan. Luego busca los artículos en los
-catálogos de los fabricantes elegidos. El proyecto recibe una portada, el esquema
-unifilar, la alimentación principal con los contadores, una página por interruptor
+catálogos de los fabricantes elegidos. Los interruptores automáticos de los circuitos (aún no
+el interruptor selectivo de acometida) se eligen por la
+corriente de cortocircuito de la alimentación: uno del fabricante que la corte o, si no,
+el mejor del fabricante, que la comprobación indica. El proyecto recibe una portada, el
+esquema unifilar, la alimentación principal con los contadores, una página por interruptor
 diferencial, los armarios con sus paneles de contadores, distribución y multimedia (los
 interruptores selectivos de acometida sobre el embarrado del espacio de conexión antes
 del contador, los interruptores principales sobre el carril del espacio de conexión
@@ -1220,6 +1281,8 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
 - Una **pared de separación** está fijada a las paredes que la rodean y divide el
   armario: una chapa paralela a un lateral entre dos compartimentos, o una bandeja
   paralela al fondo.
+- Una **barrera** de material aislante separa como una pared de separación, delante de
+  embarrados o entre bornes; la vista 3D la dibuja en color ámbar.
 - Un **bastidor pivotante** es paralelo al frente y tiene las bisagras en su borde
   izquierdo o derecho. La comprobación notifica un bastidor que no puede girar hacia
   fuera porque su borde libre, o un dispositivo de su parte trasera, chocaría con el
@@ -1227,7 +1290,7 @@ envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
   gira los bastidores hacia fuera del armario abierto en la vista 3D, con lo montado en
   ellos y sus hilos hasta la bisagra.
 - Las herramientas *Espacio de montaje › Dibujar › Placa sobre separadores*, *Pared de
-  separación* y *Bastidor pivotante* colocan un plano con el ratón: en la vista 3D, un
+  separación*, *Barrera* y *Bastidor pivotante* colocan un plano con el ratón: en la vista 3D, un
   clic en la placa de montaje, una pared, el techo o el fondo del armario coloca el
   plano delante de esa cara (su contorno sigue al puntero); en una vista frontal, un
   clic lo coloca paralelo a la cara mostrada. Un clic en la chapa de un plano en la
@@ -1267,6 +1330,46 @@ Los planos son paralelos a una cara del armario; las salas y los conjuntos de mo
 abiertos no tienen ninguno. Un proyecto con planos de montaje se escribe en el formato
 de archivo más reciente, que las versiones anteriores no pueden leer. El ejemplo *Armario con una placa sobre separadores* muestra
 un relé en una placa delante de la placa de montaje, con los hilos entre los dos niveles.
+
+## Separación interna (IEC 61439-2)
+
+Las paredes de separación y las barreras de un armario dividen su interior en
+**compartimentos**: los espacios entre sus chapas y las paredes. Una chapa que no llega a
+una pared ni a otra chapa, o un recorte en ella, deja un hueco que une los espacios de
+ambos lados. Las vistas frontales dibujan las paredes de separación y las barreras vistas
+de canto como franjas llenas. Un embarrado, un aparato o un borne está en el
+compartimento del centro de su volumen; un aparato sobre un embarrado puede atravesar una
+pared de separación o una barrera, su propia carcasa cierra la abertura.
+
+La sección *Planos de montaje* en las propiedades de un armario fija su **forma de
+separación interna** (IEC 61439-2, 8.101) y muestra el número de sus compartimentos; en
+la línea de comandos `set_enclosure` la toma como `separation` (`1`, `2a`, `2b`, `3a`,
+`3b`, `4a`, `4b`, vacío: no declarada) y `list_compartments` lista los compartimentos con
+su contenido. Cada armario de una fila es una sección con su propia forma.
+
+| Forma | Separados |
+| --- | --- |
+| 1 | nada |
+| 2a | embarrados de las unidades funcionales |
+| 2b | embarrados de las unidades funcionales y de los bornes |
+| 3a | embarrados de las unidades funcionales, las unidades entre sí, los bornes de las unidades |
+| 3b | como 3a, y los bornes de los embarrados |
+| 4a | como 3b, los bornes de cada unidad en su compartimento y separados de los de las demás unidades |
+| 4b | como 3b, los bornes de cada unidad en un compartimento propio |
+
+Una **unidad funcional** se obtiene del esquema: los interruptores automáticos, fusibles,
+interruptores seccionadores, interruptores diferenciales y contactos principales unidos
+por los conductores de su circuito principal (no por las barras), siempre que uno de
+ellos esté sobre un embarrado o conectado a sus conductores. Un borne pertenece a la
+unidad cuyos conductores lleva; los bornes son los aparatos cuyas funciones son todas
+bornes. La comprobación *Separación interna* informa de cada embarrado, aparato o borne
+en un compartimento que la forma no admite, en el elemento de la página de montaje del
+armario.
+
+El ejemplo `industrial_main_distribution` declara la forma 2b para su armario `+HV2`:
+barreras encierran el embarrado de distribución, las regletas NH atraviesan la
+delantera, los contadores y bornes de arriba y los interruptores diferenciales de abajo
+quedan fuera.
 
 ## Racks de 19 pulgadas
 

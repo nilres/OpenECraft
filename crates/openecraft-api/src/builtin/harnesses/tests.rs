@@ -74,7 +74,7 @@ fn protections_fixings_ends_and_parts() {
     let h = &s.project().unwrap().harnesses[0];
     assert_eq!((h.protections.len(), h.fixings.len(), h.ends.len(), h.parts.len()), (1, 1, 1, 1));
     // The KBL export carries them.
-    let kbl = openecraft_core::kbl::export(s.project().unwrap(), &openecraft_analysis::checked_analysis(s.project().unwrap()), None).unwrap();
+    let kbl = openecraft_harness_formats::kbl::export(s.project().unwrap(), &openecraft_analysis::checked_analysis(s.project().unwrap()), None).unwrap();
     assert!(kbl.contains("<Part_number>NW10</Part_number>") && kbl.contains("<Part_number>RING-M4</Part_number>") && kbl.contains("<Co_pack_occurrence "));
     for (cmd, args) in [
         ("set_harness_protection", json!({ "harness": "-WH1", "id": "P1", "remove": true })),
@@ -104,4 +104,31 @@ fn the_harness_commands_make_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_harness_part", json!({ "harness": "-WH1", "part": "BAG-1", "kind": "co_pack", "count": 3 }), true, &[]);
     let prj = step(&p, &prj, "clear_harness_topology", json!({ "harness": "-WH1" }), true, &[]);
     step(&p, &prj, "set_harness_node", json!({ "harness": "-WH1", "id": "NY", "x": 1.0 }), true, &[]);
+}
+
+#[test]
+fn the_harness_reads_run_through_a_context_and_make_no_step() {
+    use crate::builtin::step_testing::{read, refused, setup};
+    let (p, mut prj) = setup();
+    prj.normalize();
+    for (name, args) in [("list_harnesses", json!({})), ("harness_data", json!({})), ("harness_data", json!({ "harness": "-WH1" })), ("harness_topology", json!({ "harness": "-WH1" }))] {
+        let got = read(&p, &prj, name, args.clone()).unwrap();
+        let map = args.as_object().unwrap();
+        let direct = match name {
+            "list_harnesses" => list_harnesses(&prj, &crate::Args(map)),
+            "harness_data" => harness_data(&prj, &crate::Args(map)),
+            _ => harness_topology(&prj, &crate::Args(map)),
+        };
+        assert_eq!(got, direct.unwrap(), "{name}");
+    }
+    assert!(refused(&p, &prj, "harness_data", json!({ "harness": "-WH9" })).contains("No harness"));
+    assert!(refused(&p, &prj, "harness_topology", json!({ "harness": "-WH9" })).contains("No harness"));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["list_harnesses", "harness_data", "harness_topology"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
 }

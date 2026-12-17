@@ -274,3 +274,26 @@ fn devices_on_busbars_have_their_datasheet_sizes() {
         assert_eq!([p.width, p.height, p.depth], size, "{number}");
     }
 }
+
+#[test]
+fn bundled_catalogs_link_to_the_manufacturer() {
+    for b in all().unwrap() {
+        assert!(crate::check_links(&b.catalog.links).is_ok(), "{}", b.catalog.id);
+        for p in &b.parts {
+            assert!(crate::check_links(&p.links).is_ok() && p.links.iter().all(|l| !l.url.contains(['{', '}'])), "{}: {:?}", p.number, p.links);
+            // Each template gives a part with the field it needs a link.
+            for t in b.part_links.iter().filter(|t| !t.misses_field(p)) {
+                assert!(p.all_links().iter().any(|l| l.url == t.expand(p).url), "{}: {}", p.number, t.url);
+            }
+        }
+    }
+    let siemens = load("siemens").unwrap();
+    let contactor = siemens.parts.iter().find(|p| p.order_number == "3RT2015-1BB41").unwrap();
+    assert_eq!(contactor.links[0], crate::PartLink::new(crate::LinkKind::ProductPage, "https://sieportal.siemens.com/en-ww/products-services/detail/3RT2015-1BB41"));
+    // Parts without an order number get no link that needs one.
+    let weidmueller = load("weidmueller").unwrap();
+    assert!(weidmueller.parts.iter().filter(|p| p.order_number.is_empty()).all(|p| p.links.is_empty()));
+    let gira = load("gira").unwrap();
+    assert_eq!(gira.parts[0].datasheet_url(), format!("https://api.katalog.gira.de/api/datasheet/getPDF/de_DE/{}", gira.parts[0].order_number));
+    assert!(load("dehn").unwrap().catalog.links.iter().any(|l| l.kind == crate::LinkKind::Edz));
+}

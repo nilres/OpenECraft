@@ -2,7 +2,8 @@
 //! settings, forms, plot frames, structure, potentials, numbering schemes, symbols,
 //! property definitions and standard pages start new projects. A template is an
 //! ordinary project file; [`as_template`] removes what belongs to one project only
-//! (revisions, baselines, review, wiring marks, accepted check messages, subprojects),
+//! (revisions, baselines, review, wiring marks, accepted check messages, subprojects)
+//! and keeps the revision the project started at as the first revision of new projects,
 //! [`from_template`] starts a project from it. Built-in templates cover the usual
 //! starting points.
 //!
@@ -25,21 +26,29 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 pub use crate::model::project_template::{TemplateDefinition, TemplateFormula, TemplateParameter};
 
+mod board;
 mod starters;
 
 /// Built-in templates: (name, description).
 pub const BUILTIN: [(&str, &str); 6] = [
     (tr_const!("Empty (IEC 60204-1)"), tr_const!("One schematic page, the potentials of IEC 60204-1")),
     (tr_const!("Machine"), tr_const!("Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams")),
-    (tr_const!("Distribution board (IEC 61439)"), tr_const!("Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports")),
+    (tr_const!("Distribution board (IEC 61439)"), tr_const!("A small board in its enclosure: cover sheet, single-line overview, supply with incoming fuse, three outgoing circuits, mounting layout, the ratings of the assembly, bill of materials, enclosure climate, temperature-rise verification, short circuit and assembly ratings reports")),
     (tr_const!("Motor starter direct on line"), tr_const!("A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials")),
     (tr_const!("Motor starter star-delta"), tr_const!("A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages")),
     (tr_const!("Motor starter reversing"), tr_const!("A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages")),
 ];
 
-/// The project without what belongs to one project only.
+/// The project without what belongs to one project only. The revision and the date
+/// stay: a project made from the template starts at the revision the project started at
+/// (its first revision, otherwise the one it is at: 0, A, 01).
 pub fn as_template(prj: &Project) -> Project {
     let mut t = prj.clone();
+    // A project made from the template gets an ID of its own.
+    t.info.id.clear();
+    if let Some(first) = t.revisions.first().filter(|r| !r.name.trim().is_empty()) {
+        t.info.revision = first.name.clone();
+    }
     t.revisions.clear();
     t.baselines.clear();
     t.review = Default::default();
@@ -49,24 +58,30 @@ pub fn as_template(prj: &Project) -> Project {
     t.preplanning.segments.clear();
     t.subprojects = Default::default();
     t.check_settings.accepted.clear();
-    t.info.date.clear();
-    t.info.revision = "A".into();
     for pg in &mut t.pages {
         pg.locked = false;
     }
     t
 }
 
-/// A new project from a template: its name and date set, released pages unlocked.
+/// A new project from a template: its name and date set (an empty one keeps those of
+/// the template), released pages unlocked, the revision that of the template.
 /// Placeholders and page conditions stay as they are: [`instantiate`] fills them.
 pub fn from_template(template: &Project, name: &str, date: &str) -> Project {
     let mut prj = as_template(template);
     if !name.trim().is_empty() {
         prj.info.name = name.trim().to_string();
     }
-    prj.info.date = date.to_string();
-    // A new project counts its ids on, whatever the template was read from.
+    if !date.trim().is_empty() {
+        prj.info.date = date.trim().to_string();
+    }
+    prj.info.id = crate::uuid::v7();
+    // A new project counts its ids on as client 0, whatever the template was read from
+    // (a working copy of a folder takes its own number when it is saved as one).
     prj.id_floor = Default::default();
+    if prj.client != 0 {
+        prj.use_client(0);
+    }
     prj.normalize();
     prj
 }
@@ -134,10 +149,12 @@ pub fn builtin(name: &str) -> Option<Project> {
             prj.pages.clear();
             add(&mut prj, "1", tr("Cover sheet"), PageKind::Cover, "", "");
             add(&mut prj, "2", tr("Single-line diagram"), PageKind::Overview, "", "");
-            add(&mut prj, "3", tr("Incoming supply"), PageKind::Schematic, "", "");
-            add(&mut prj, "4", tr("Outgoing circuits"), PageKind::Schematic, "", "");
-            for (n, k) in [("5", ReportKind::BillOfMaterials), ("6", ReportKind::Climate), ("7", ReportKind::ShortCircuit)] {
-                add(&mut prj, n, k.title(), PageKind::Report(k.into()), "", "");
+            add(&mut prj, "3", tr("Incoming supply"), PageKind::Schematic, "", "DB1");
+            add(&mut prj, "4", tr("Outgoing circuits"), PageKind::Schematic, "", "DB1");
+            board::build(&mut prj, 2, 3);
+            for k in [ReportKind::BillOfMaterials, ReportKind::Climate, ReportKind::TemperatureRise, ReportKind::ShortCircuit, ReportKind::AssemblyRatings] {
+                let n = (prj.pages.len() + 1).to_string();
+                add(&mut prj, &n, k.title(), PageKind::Report(k.into()), "", "");
             }
         }
         3 => prj = starters::direct_on_line(),
@@ -264,8 +281,9 @@ fn fill_json(v: &mut serde_json::Value, values: &BTreeMap<String, String>) {
 }
 
 /// What keeps its placeholders: the definition itself, the forms (whose fields are
-/// placeholders too), the configurator and the page templates.
-const UNFILLED: [&str; 4] = ["template", "forms", "configuration", "page_templates"];
+/// placeholders too), the configurator, the page templates and the standards (their frames
+/// and page templates are forms too).
+const UNFILLED: [&str; 5] = ["template", "forms", "configuration", "page_templates", "standards"];
 
 /// A new project from a template (see [`from_template`]) with the values of its
 /// parameters (`given`, the others at their default): the pages whose condition does
@@ -317,7 +335,7 @@ pub fn read_folder(dir: &Path) -> (Vec<(PathBuf, Project)>, Vec<String>) {
     let mut files: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|e| e.eq_ignore_ascii_case("oec"))).collect();
     files.sort();
     for f in files {
-        match std::fs::read_to_string(&f).map_err(|e| openecraft_i18n::io_error(&e)).and_then(|text| Project::from_json(&text)) {
+        match std::fs::read_to_string(&f).map_err(|e| openecraft_i18n::io_error(&e)).and_then(|text| crate::archive::convert(&text).map(|(t, _)| t)) {
             Ok(t) => found.push((f, t)),
             Err(e) => errors.push(tr_fmt!("Cannot read {}: {}", f.display(), e)),
         }
@@ -334,7 +352,8 @@ pub fn write_to_folder(dir: &Path, t: &Project, overwrite: bool) -> Result<PathB
     if (existing.is_some() || path.exists()) && !overwrite {
         return Err(tr_fmt!("{} exists already: pass overwrite to replace it", path.display()));
     }
-    std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&path, t.to_json())).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+    let json = t.checked_json()?;
+    std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&path, json)).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
     Ok(path)
 }
 

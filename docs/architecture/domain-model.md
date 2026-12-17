@@ -2,7 +2,7 @@
 
 The kinds of object that electrical, fluid, PLC and planning work is made of, built on the platform of [object-model.md](object-model.md): hidden IDs, names, sort keys and operations. Each section gives the tables, the IDs and names, the relations, the operations that change them, the queries that derive the rest, and the invariants.
 
-**Conventions.** The words table and row are kept for brevity; there is no database. A table is a record kind in the project's files and a row is one record: records grouped by ID into files with one property per line, or one line per object of a page ([storage.md](storage.md#storage)). Every row has an `id` ([IDs](ids-and-names.md#ids)) and, where a name is shown, a `name` that is editable and not unique by itself. A column `x_id` points to an ID, a column `x_key` to the project's library key of a library item (a record of the kind `library_keys` in `data/`, [storage.md](storage.md#storage)). `sort_key` is a [manual order](object-model.md#manual-order). Rows that join two objects are rows of the `links` table: `id`, `kind`, `a`, `b`, `props`, `sort_key`. Every change is an operation ([operations.md](operations.md#operations-and-history)); an invariant marked *checked* is reported by the project check, an invariant marked *rejected* stops the operation. Derived values are incremental queries ([queries.md](queries.md)) and are never stored, unless a section says so.
+**Conventions.** The words table and row are kept for brevity; there is no database. A table is a record kind in the project's files and a row is one record: records grouped by ID into files with one property per line, the objects of a page too ([storage.md](storage.md#storage)). Every row has an `id` ([IDs](ids-and-names.md#ids)) and, where a name is shown, a `name` that is editable and not unique by itself. A column `x_id` points to an ID, a column `x_key` to the project's library key of a library item (a record of the kind `library_keys` in `data/`, [storage.md](storage.md#storage)). `sort_key` is a [manual order](object-model.md#manual-order). Rows that join two objects are rows of the `links` table: `id`, `kind`, `a`, `b`, `props`, `sort_key`. Every change is an operation ([operations.md](operations.md#operations-and-history)); an invariant marked *checked* is reported by the project check, an invariant marked *rejected* stops the operation. Derived values are incremental queries ([queries.md](queries.md)) and are never stored, unless a section says so.
 
 | Section | Gap |
 | --- | --- |
@@ -39,6 +39,8 @@ device 1 ── n function 1 ── n placement n ── 1 representation type
 | `template_id` | ID, null | The function template slot it fills ([Part references and function templates](#part-references-and-function-templates)) |
 | `sort_key` | text | Order among the functions of the device |
 
+Step 1 of [plan 2.19](../roadmap/plans/2-19-placements.md) has no function row yet: a symbol of a main function that is not the main one of its device carries the flag `auxiliary` (`SymbolInst::auxiliary`), which `set_main_function` sets and clears. A device without the flag keeps its main function as before.
+
 **`representation_types`** is a library kind ([library items](ids-and-names.md#ids), default item number `representation.<n>`): built-in types plus types of a company, a standard or a plugin.
 
 | Field | Type | Meaning |
@@ -74,17 +76,19 @@ A project setting `active_representation_types` lists the types that are enabled
 | --- | --- | --- |
 | `place_function(function, type, container, position, symbol)` | Adds a placement | Type inactive; type not allowed on the container's page kind ([Page kinds](#page-kinds)); function already placed in a non-repeatable type |
 | `move_placement(placement, container, position)` | Moves it, possibly to another container | Same checks as `place_function` |
-| `replace_symbol(placement, symbol)` | Changes the drawing only; the definition stays | The symbol has a different number of connection points than the function's connection points ([Connection points](#connection-points)) |
+| `replace_symbol(placement, symbol)` | Changes the drawing only; the function definition stays unless it does not fit the new symbol, then it is cleared | The symbol has a different number of connection points than the function's connection points ([Connection points](#connection-points)) |
 | `remove_placement(placement)` | Deletes it | It carries the main role and the function is placed nowhere else; the device keeps the role until it is moved |
 | `set_main_function(device, function)` | Moves the role in one operation | The function has no placement of a type with `main_allowed` |
 | `set_function_definition(function, definition)` | Changes the logic; the drawing stays | The definition does not fit the symbol ([object-model.md](object-model.md#object-model)) |
+
+Until functions have connection points of their own, `replace_symbol` compares the number of connection points of the new symbol with that of the symbol drawn now.
 
 **Queries**
 
 - `placements_of(function)`, `functions_on(container)`, `placements_of_type(function, type)`.
 - **Cross references.** For a function, its placements of types with `counts_for_cross_reference`, ordered by `sort_key`. "First reference per type" is the first row of each type; a pair reference ([E-07-015](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/07-cross-references.md)) is a placement of the pair type that shows the placements of the other type. They are queries, so moving a placement updates every display.
 - **Analysis.** Net, connection and device queries read only placements whose type is `analysed` on pages that are analysed ([Page kinds](#page-kinds)).
-- **Content per type.** A symbol or macro that holds a drawing for several types is a library item with one drawing per type key; `place_function` picks the drawing of the type. Parameterised macros depend on [AG-05](coverage.md#ag-05-options-variants-macros-with-value-sets-and-placeholders-adr).
+- **Content per type.** A symbol or macro that holds a drawing for several types is a library item with one drawing per type key; `place_function` picks the drawing of the type. Parameterised macros follow [ADR 0017](../adr/0017-macros-as-component-classes.md) (proposed): a macro is a component class with parameters, and a symbol declares the parameters it reads and shows each element by a condition on them.
 
 **Invariants**
 

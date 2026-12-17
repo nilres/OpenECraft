@@ -5,8 +5,9 @@
 //! the DXF and DWG import with the SVG and PDF exports, the import of parts files.
 //! No UI code; the page shows the JSON answers and nothing is sent anywhere.
 
-use openecraft_formats::dwg;
-use openecraft_core::dxf_import::DxfOptions;
+use openecraft_core::electrical::ConditionsExt;
+use openecraft_dwg::dwg;
+use openecraft_dxf::dxf_import::DxfOptions;
 use openecraft_core::electrical::{Conditions, Insulation, Supply, Transformer};
 use openecraft_core::installation;
 use openecraft_core::model::electrical::Material;
@@ -14,7 +15,7 @@ use openecraft_core::model::Project;
 use openecraft_core::panel::duct_lanes;
 use openecraft_core::shortcircuit::Source;
 use openecraft_core::{harness, sizing, svg};
-use openecraft_formats::pdf;
+use openecraft_pdf::pdf;
 use openecraft_i18n::{decimal, tr, tr_fmt};
 use serde_json::{json, Value};
 
@@ -245,7 +246,7 @@ fn voltage_drop(arg: &str) -> Result<Value, String> {
 }
 
 /// A DXF or DWG drawing on a page of a project of its own.
-fn imported(bytes: &[u8]) -> Result<(Project, openecraft_core::dxf_import::DxfImport), String> {
+fn imported(bytes: &[u8]) -> Result<(Project, openecraft_dxf::dxf_import::DxfImport), String> {
     if bytes.is_empty() {
         return Err(tr("Choose a file first").to_string());
     }

@@ -45,7 +45,7 @@ fn wire(prj: &mut Project, a: P, b: P) -> u64 {
 fn a_move_reconnects_the_lines_or_lists_a_warning_per_line_by_the_setting() {
     let moved_open = |warn: bool| {
         let (mut prj, id) = contact_with_wires();
-        prj.wire_settings.warn_moved = warn;
+        openecraft_core::settings::set(&mut prj, openecraft_core::settings::WARN_MOVED, if warn { "true" } else { "false" }).unwrap();
         move_selection(&mut prj, 0, &BTreeSet::from([id]), p(40.0, 0.0));
         let found = checks::check_moved_lines(&prj);
         (prj, id, found)
@@ -78,7 +78,7 @@ fn a_moved_wire_leaving_what_stays_is_listed_once() {
     let symbols = prj.symbol_table();
     let (qa, qb) = (symbol_pins(&prj, &symbols, a)[0], symbol_pins(&prj, &symbols, b)[0]);
     let w = wire(&mut prj, qa, qb);
-    prj.wire_settings.warn_moved = true;
+    prj.wire_settings.warn_moved = true; // the field of older files is still read
     move_selection(&mut prj, 0, &BTreeSet::from([a, w]), p(0.0, 40.0));
     let found = checks::check_moved_lines(&prj);
     assert_eq!(found.len(), 1, "{found:?}");

@@ -130,7 +130,9 @@ AG-02, AG-05, AG-06, AG-08, AG-21 and AG-26; all others are additions.
 
 ### AG-05 Options, variants, macros with value sets and placeholders (ADR)
 
-- **Status.** [D-AG05](../roadmap/decisions.md#d-ag05): Open.
+- **Status.** [D-AG05](../roadmap/decisions.md#d-ag05): Open. Macros, variants, placeholders and value sets: proposed in
+  [ADR 0017](../adr/0017-macros-as-component-classes.md) (macros are the component classes of AG-06; symbols declare
+  inputs and draw by conditions). Project options: recommendation A below.
 
 - **Need.** A macro as parameterised content: placeholders bound to any property of any object (not only text), value
   sets, variants per representation type, macro boxes and macro projects, preset macro per part; project options and
@@ -343,8 +345,8 @@ AG-02, AG-05, AG-06, AG-08, AG-21 and AG-26; all others are additions.
 - **Need.** Value bounds and patterns per property; tag syntax per component; write protection of properties and
   change or device protection of objects; checked on input and by a check.
 - **Rows.** E-11-007, E-11-019, E-04-054, E-04-056, E-04-058, E-04-062, E-04-063, E-18-053.
-- **Why not carried.** The [definition table](properties.md#property-definitions) has no bounds, pattern or protection
-  field; the only locks were hard locks for bulk operations and released revisions (object locks came later, with
+- **Why not carried.** The [definition table](properties.md#property-definitions) had no bounds, pattern or protection
+  field (they are checked since roadmap 2.36); the only locks were hard locks for bulk operations and released revisions (object locks came later, with
   [ADR 0016](../adr/0016-object-locks.md); protection stays a separate, stored flag).
 - **Resolution (change).** Add fields "Bounds", "Pattern" and "Protection" to Property definitions, and an object
   protection flag checked when an operation is applied (rejected like a conflict), with an operation to change it
@@ -377,6 +379,9 @@ AG-02, AG-05, AG-06, AG-08, AG-21 and AG-26; all others are additions.
   page tree; whether it matches this registry is not checked here.)
 - **Resolution (change).** Add to object-model.md a library kind `page-types` with the flags above, extendable by a
   standard or plugin; queries consult the flags; pages without analysis never enter the net queries.
+- **Built.** Roadmap 2.38: library kind `page_type` (`crates/openecraft-model/src/model/page_types.rs`), `Page::type_key`,
+  the commands `list_page_types`, `define_page_type`, `set_page_type`; the netlist, the checks, the reports and the calculations take the pages of an `analysed` type
+  (`Project::analysed`; the page types are part of the query area `Pages`).
 
 ### AG-21 Working sections, subprojects and scoped rights (ADR)
 

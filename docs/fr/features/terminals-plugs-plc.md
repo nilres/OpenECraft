@@ -2,9 +2,11 @@
 
 Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes API avec l'échange vers les outils de programmation d'API, et les repères pour l'atelier.
 
+Une nouvelle borne rejoint avec le numéro suivant le bornier de la dernière borne placée ou sélectionnée ; sans celle-ci, elle commence au numéro 1 un nouveau bornier avec le prochain repère libre (`-X2` quand `-X1` existe), nommé selon le format des repères d'appareil du projet.
+
 ## Éditeur de borniers
 
-Ordre des bornes (monter / descendre, trier), renumérotation 1 … n,
+Ordre des bornes (monter / descendre, trier ; `move_terminal` place une borne devant une autre, et une nouvelle borne prend sa place parmi ses voisines selon sa désignation), renumérotation 1 … n,
 **ponts** (les bornes pontées partagent leur potentiel), bornes de réserve (dans le plan
 de bornes et la nomenclature) ;
 chaque borne a son article : les bornes PE prennent l'article du bornier dont les données
@@ -65,8 +67,8 @@ deux étages d'une désignation est traité comme un fil entre deux bornes du bo
 ponts enfichables (données techniques `Jumper`), ponts à cavalier (`Saddle jumper`) et
 ponts filaires (n'importe quel étage, sans article) ; les ponts enfichables et à cavalier
 doivent rester sur un seul étage. Commandes :
-`list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Plan de bornes : câblage, barres, couleurs.** À côté de tous les appareils de son
 potentiel, le plan de bornes nomme les appareils câblés directement à chaque côté avec
@@ -102,6 +104,12 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
+borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
+et sont dessinées aux extrémités de ses conducteurs, placées comme celles des autres
+symboles ; les rapports et les listes nomment un point de connexion désigné après le numéro
+de borne (`-X1:3:a`), un point sans désignation comme avant (`-X1:3`) (#796).
+
 ## Connecteurs
 
 **Connecteurs** (*Appareils › Connecteurs…*, groupe de symboles *Connecteurs*) : broche
@@ -110,7 +118,7 @@ et douille (paire accouplée, deux points de connexion), broche mâle et douille
 femelles de même désignation sont accouplées : le potentiel passe, les deux côtés sont
 des liaisons distinctes (numéros de fils, câbles). Les broches sont numérotées par
 connecteur lors du placement ; la fenêtre des connecteurs et le rapport *plan des
-connecteurs* listent les broches dans l'ordre du connecteur avec le côté douilles, le
+connecteurs* listent les broches dans l'ordre du connecteur (`move_plug_pin`, `sort_plug_pins` ; une nouvelle broche prend sa place selon sa désignation) avec le côté douilles, le
 côté broches et le potentiel ; les articles avec des fonctions `Plug pin` donnent le
 nombre de broches (les broches inutilisées sont listées comme réserve). La vérification
 signale les broches placées deux fois et plus de broches que les articles du connecteur
@@ -168,7 +176,11 @@ de conducteurs diffère du nombre de broches du connecteur IDC.
 connecteurs*) : les borniers avec leurs bornes dans l'ordre du rail (étages des blocs à
 étages) et leurs réserves, les connecteurs avec leurs broches et leurs cibles et les
 broches inutilisées des articles de connecteur ; un clic montre un élément placé, les
-réserves et les broches inutilisées se glissent dans la page.
+réserves et les broches inutilisées se glissent dans la page. Le bouton à côté de
+*Borniers* (ou **Nouveau bornier…** dans Appareils › Bornes et dans la liste des
+borniers de la fenêtre des borniers) crée un bornier sans bornes ; **Ajouter une borne
+de réserve** dans le menu d'un bornier en ajoute une à sa fin, prête à être glissée
+dans la page.
 
 ## Navigateur API
 
@@ -200,7 +212,10 @@ commentaire) pour les outils de programmation d'API, la table des variables de
 (PLCopen XML, `%IX` / `%QX`), des commentaires
 d'appareil pour **Mitsubishi GX Works** (CSV, `X` / `Y` en octal) et des variables
 globales IEC 61131-3 (CODESYS) ; les adresses
-utilisées sur plusieurs cartes sont signalées.
+utilisées sur plusieurs cartes sont signalées. Chaque export écrit les noms de variables dans
+les caractères et la longueur que son outil accepte (`ä` en `ae`, une espace en `_` ; au plus
+24 caractères pour STEP 7, 32 pour Control Expert, 40 pour Studio 5000, 128 pour TIA Portal),
+les garde uniques et liste après l'export chaque nom symbolique qu'il a modifié.
 
 ## Marquage
 
@@ -220,4 +235,5 @@ Excel ; tables d'import intégrées pour Phoenix Contact CLIP PROJECT, Weidmüll
 PRO, Brady, Murrplastik et Partex (points de départ – à copier et à adapter à la version
 du programme), les schémas personnels sont enregistrés dans le projet (commandes
 `marking_schemes`,
-`set_marking_scheme`, exporteurs `marking` / `marking_xlsx` avec `scheme`).
+`set_marking_scheme`, `move_marking_column`, exporteurs `marking` / `marking_xlsx` avec
+`scheme`).

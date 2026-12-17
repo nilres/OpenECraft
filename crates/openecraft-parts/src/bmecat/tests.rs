@@ -42,6 +42,8 @@ const CATALOG_2005: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
       <MIME_INFO>
         <MIME><MIME_TYPE>image/jpeg</MIME_TYPE><MIME_SOURCE>ct9.jpg</MIME_SOURCE><MIME_PURPOSE>normal</MIME_PURPOSE></MIME>
         <MIME><MIME_TYPE>application/pdf</MIME_TYPE><MIME_SOURCE>ct9.pdf</MIME_SOURCE><MIME_PURPOSE>data_sheet</MIME_PURPOSE></MIME>
+        <MIME><MIME_TYPE>application/pdf</MIME_TYPE><MIME_SOURCE>https://example.com/ct9-4711.pdf</MIME_SOURCE><MIME_DESCR>Operating instructions</MIME_DESCR><MIME_PURPOSE>others</MIME_PURPOSE></MIME>
+        <MIME><MIME_TYPE>image/jpeg</MIME_TYPE><MIME_SOURCE>https://example.com/ct9.jpg</MIME_SOURCE><MIME_PURPOSE>detail</MIME_PURPOSE></MIME>
       </MIME_INFO>
     </PRODUCT>
     <PRODUCT><PRODUCT_DETAILS><DESCRIPTION_SHORT>No id</DESCRIPTION_SHORT></PRODUCT_DETAILS></PRODUCT>
@@ -61,6 +63,8 @@ fn products_with_etim_and_eclass_features() {
     assert!((p.weight - 0.32).abs() < 1e-6);
     assert_eq!((p.current.as_str(), p.voltage.as_str()), ("9 A", "24 V"));
     assert_eq!((p.price, p.currency.as_str(), p.datasheet.as_str()), (38.5, "EUR", "ct9.pdf"));
+    // Further documents on the web become links, pictures not.
+    assert_eq!(p.links, [crate::PartLink::new(crate::LinkKind::Manual, "https://example.com/ct9-4711.pdf").titled("Operating instructions")]);
     assert_eq!(p.tech_value("Power loss"), Some("2,4 W"));
     assert_eq!(p.tech_value("ETIM class"), Some("EC000066 Power contactor (ETIM-9.0)"));
     assert_eq!(p.tech_value("eCl@ss class"), Some("27371001 (ECLASS-12.0)"));
@@ -111,4 +115,12 @@ fn other_documents_are_refused() {
     assert!(!is_bmecat("Part number;Description\n"));
     assert!(from_bmecat("<OTHER/>").is_err());
     assert!(from_bmecat("<BMECAT><T_NEW_CATALOG/></BMECAT>").unwrap_err().contains("no products"));
+}
+
+#[test]
+fn numbers_that_are_not_finite_are_no_numbers() {
+    for v in ["NaN", "nan", "inf", "-inf", "Infinity", "1e40"] {
+        assert_eq!(number(v), None, "{v}");
+    }
+    assert_eq!(number(" 12,5 "), Some(12.5));
 }

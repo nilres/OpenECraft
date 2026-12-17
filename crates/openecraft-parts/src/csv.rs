@@ -52,7 +52,7 @@ pub fn to_csv(parts: &[Part]) -> String {
         out.push(';');
         out.push_str(key);
     }
-    out.push_str(";Components;Accessory;Accessory mounting;Fits");
+    out.push_str(";Components;Accessory;Accessory mounting;Fits;Links");
     out.push('\n');
     for p in parts {
         let functions = p
@@ -103,7 +103,7 @@ pub fn to_csv(parts: &[Part]) -> String {
             p.successor.clone(),
         ];
         let typed = crate::MOUNTING_KEYS.iter().map(|k| p.mounting_data.get(k).unwrap_or_default());
-        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, p.fits.join(",")];
+        let components = [crate::components_to_text(&p.components), if p.accessory { "yes".into() } else { String::new() }, if p.accessory_mount.is_auto() { String::new() } else { p.accessory_mount.key().into() }, p.fits.join(","), crate::links_to_text(&p.links, " | ")];
         out.push_str(&row.into_iter().chain(typed).chain(components).map(|c| csv_escape(&c)).collect::<Vec<_>>().join(";"));
         out.push('\n');
     }
@@ -163,10 +163,11 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
     let typed: Vec<(&str, usize)> = crate::MOUNTING_KEYS.iter().filter_map(|k| Some((*k, col(k)?))).collect();
     let components_col = col("Components");
     let accessory_cols = [col("Accessory"), col("Accessory mounting"), col("Fits")];
+    let links_col = col("Links");
     let mut parts = Vec::new();
     for r in data {
         let get = |i: usize| idx[i].and_then(|c| r.get(c)).map(|s| s.trim().to_string()).unwrap_or_default();
-        let num = |i: usize| get(i).replace(',', ".").parse::<f32>().unwrap_or(0.0);
+        let num = |i: usize| get(i).replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite()).unwrap_or(0.0);
         let int = |i: usize, d: u32| get(i).parse::<u32>().unwrap_or(d);
         let number = get(0);
         if number.is_empty() {
@@ -219,6 +220,7 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
             // 2D / 3D models are only exchanged as JSON.
             model_2d: None,
             model_3d: None,
+            photometry: None,
             connection_points: points_from_text(&get(29)),
             catalog: get(30),
             lifecycle: crate::portal::lifecycle_from_key(&get(31)).unwrap_or_default(),
@@ -232,6 +234,11 @@ pub fn from_csv(text: &str) -> Result<Vec<Part>, String> {
             let [flag, mount, fits] = accessory_cols.map(|c| c.and_then(|c| r.get(c)).map(|s| s.trim()).unwrap_or_default());
             part.accessory = matches!(flag.to_ascii_lowercase().as_str(), "yes" | "true" | "1" | "x");
             part.accessory_mount = crate::AccessoryMount::from_key(mount).unwrap_or_default();
+            if let Some(c) = links_col {
+                for l in crate::links_from_text(r.get(c).map(|s| s.as_str()).unwrap_or_default()) {
+                    part.add_link(l);
+                }
+            }
             part.fits = fits.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
             for (key, c) in &typed {
                 let v = r.get(*c).map(|s| s.trim()).unwrap_or_default();

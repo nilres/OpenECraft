@@ -7,23 +7,57 @@ Comment les liaisons reçoivent leur câble, leur couleur, leur section et leur 
 **Définitions de potentiel** (*Liaisons › Potentiels…*) : type (L, N, PE, DC +/-, signal),
 tension, couleur de fil (codes IEC 60757) et section par potentiel ; préréglages
 IEC 60204-1 (machines, nouveaux projets) et IEC 60445 (couleurs des phases). Les fils
-sans couleur / section propre les prennent du potentiel de leur liaison
+sans couleur / section propre les prennent d'un fil dessiné relié à eux (ou prolongé
+par un point d'interruption), sinon du potentiel de leur liaison
 (aussi derrière des bornes), sinon de la valeur par défaut du projet pour les liaisons
-sans potentiel défini ; les conducteurs de câble gardent les valeurs du câble. Les
-propriétés du fil montrent la valeur automatique et d'où elle vient ; les listes de fils,
+sans potentiel défini ; les conducteurs de câble gardent les valeurs du câble.
+Une liaison sans potentiel propre prend celui d'avant les pôles d'un appareil (jamais un conducteur de protection) dont la
+définition de fonction le transmet (*Le potentiel traverse les pôles* : par défaut
+disjoncteurs, fusibles, interrupteurs différentiels, disjoncteurs-moteurs, relais de
+surcharge, interrupteurs principaux et contacts principaux, un compteur par les paires
+que le courant traverse), de sorte que le fil après un disjoncteur reste L1 ; les valeurs
+saisies à la main y sont celles de la dérivation et ne sont pas signalées comme des écarts.
+Les propriétés du fil montrent la valeur automatique et d'où elle vient ; les listes de fils,
 le câblage de l'armoire, le remplissage des goulottes, les embouts, les faisceaux et le
 marquage l'utilisent. La vérification signale le GNYE hors des conducteurs de protection
 et le PE dans d'autres couleurs, les valeurs manuelles qui diffèrent de la définition et
 les potentiels sans définition. *Affichage › Couleurs des fils* (enregistré avec le
 projet) dessine les fils dans leur couleur sur le schéma et dans l'export PDF / SVG ; les
 fils bicolores tels que GNYE sont dessinés en pointillé dans leur seconde couleur.
+Les *codes de couleur du projet* (dans la même fenêtre, ou `set_wire_color_code`)
+complètent ceux de l'IEC 60757, chacun avec son nom et la couleur dans laquelle il est
+dessiné, par exemple `LBU` bleu clair pour le neutre et `DBU` bleu foncé pour les circuits
+de commande DC ; ils sont acceptés partout où une couleur de fil l'est (fils, potentiels,
+valeur par défaut, deux couleurs telles que `WH/LBU`) et les listes de fils, les
+repères de fils et le marquage les affichent tels qu'ils sont écrits. Un code utilisé
+par des fils ou des potentiels ne peut pas être supprimé.
+
+## Classes de liaison
+
+Les **classes de liaison** (*Liaisons › Classes de liaison*) donnent aux fils
+électriquement séparés mais qui suivent une même norme – commande 24 V, sécurité,
+signaux analogiques – une couleur, une section et un type de conducteur communs, sans
+relier leurs réseaux. Le volet liste les classes avec le nombre de fils de chacune ;
+une classe se renomme dans son champ (Échap garde l'ancien nom) et ses fils suivent.
+Un fil, plusieurs fils ou un point de définition de liaison choisissent leur classe
+dans le champ *Classe de liaison* des propriétés ; un point de définition donne sa
+classe aux fils de sa liaison. Un fil prend la couleur ou la section définie sur lui
+ou sur un fil dessiné relié à lui, sinon celle de sa classe ou de la classe d'un fil
+relié à lui, sinon celle de son potentiel, à défaut la valeur par défaut du projet :
+modifier une classe modifie chacun de ses fils sans valeur propre. Supprimer une classe
+rend à ses fils les valeurs de leur potentiel ; renommer ou supprimer une classe dont
+des fils se trouvent sur des pages publiées demande la révision suivante. Les pages
+copiées dans un autre projet apportent les classes qui manquent à la cible. La
+vérification signale les fils d'une classe que le projet n'a pas.
 
 ## Câbles
 
 Définitions de câble (repère, type, conducteurs, section, longueur, article du
 groupe de produits *Câbles*). Les fils sont affectés à des conducteurs (plusieurs fils à
 la fois reçoivent les conducteurs libres dans l'ordre, les fils d'une même liaison
-partagent un conducteur) ; les conducteurs et le repère du câble sont montrés sur le
+partagent un conducteur ; *Monter* et *Descendre* du navigateur des câbles, ou
+`move_cable_core`, changent l'ordre des conducteurs, et donc le conducteur libre que reçoit
+le fil suivant, tandis que les fils gardent le leur) ; les conducteurs et le repère du câble sont montrés sur le
 schéma, avec un trait en travers du fil là où une ligne de définition de câble du câble
 le croise (sinon à 30 % du fil). La désignation du conducteur et le repère du câble d'un
 fil sélectionné peuvent être glissés en place et gardent leur décalage à partir de là ;
@@ -127,9 +161,25 @@ ordonnés.
 Un point de définition de liaison sur un fil fixe
 le numéro, la couleur et la section de toute la liaison et le conducteur de son fil ; une
 ligne de définition de câble tracée à travers des fils en fait des conducteurs d'un câble
-(nouveau câble à conducteurs numérotés, ou un câble choisi). La vérification signale les
-points à côté des fils, les points contradictoires ou non appliqués, et les lignes de
-câbles inconnus.
+(nouveau câble à conducteurs numérotés, ou un câble choisi). Un point reste sur son
+morceau de fil quand le fil est déplacé, étiré, courbé, retracé, coupé par un symbole inséré ou
+joint à un fil aligné. Le numéro est lu sur le point et tient donc à travers ces
+modifications ; un numéro saisi pour la liaison devient aussi celui du point, et les
+numéros automatiques qui remplacent ceux saisis à la main les retirent des points. Les fils ne
+portent pas de numéro : numéroter une liaison sans point en place un pour son numéro,
+dessiné seulement comme numéro de fil et déplacé avec son fil, et les numéros de fil d'un
+projet plus ancien passent sur de tels points à l'ouverture. Quand deux points d'une
+liaison donnent des valeurs différentes, comme après la jonction de deux fils, le point le
+plus près de la source de la liaison compte ; la vérification *Points de définition
+contradictoires* (`conflicting_definition_points`) signale la liaison une fois. Les
+propriétés du fil montrent d'où viennent le numéro et les
+valeurs des points. Un point placé sur aucune ligne par la
+commande `place_definition_point` planifie une liaison entre deux points de raccordement
+avant qu'elle soit dessinée ; la commande `list_connections` la liste avec les valeurs du point. Une fois la liaison dessinée, la
+vérification signale le point planifié, qu'elle ne lit plus. La
+vérification signale les lignes de câbles inconnus ; la
+vérification *Points de définition sur aucun fil* (`orphan_definition_point`) signale
+les points à côté des fils.
 
 ## Symboles de liaison : pièces en T, coins, croisements et ponts
 
@@ -218,6 +268,29 @@ les points de connexion en face, `update_connection_symbol`,
 `list_connection_symbols` (type, cheminement, liens et les fils de chacun).
 `autoconnect` prend aussi les identifiants de symboles de liaison.
 
+## Source et cible
+
+Chaque liaison va d'une source à une cible : le *De* et le *Vers* de la liste des liaisons,
+la liste de fils de fabrication avec les terminaisons des deux extrémités et
+`list_connections`. La première règle qui décide l'emporte :
+
+1. **Permutation :** *Permuter source et cible* sur un fil (son menu contextuel ou
+   *Liaisons › Source et cible*, `exchange_connection_ends --from -K1:13 --to -X1:3`)
+   inverse cette seule liaison en une étape d'annulation. Les terminaisons et les autres
+   données de chaque extrémité restent à leur point de connexion et changent donc de
+   colonne avec lui.
+2. **Présélection :** un point de connexion d'une fonction placée peut être défini comme
+   *Source* ou *Cible* (*Source ou cible* dans ses propriétés, `set_connection_point_end`) ;
+   deux extrémités avec la même présélection laissent la décision à la règle suivante.
+3. **Le dessin :** les jonctions en T orientées, les cibles de fils dessinées et les câbles
+   d'une page avec un câble par liaison nomment leur source.
+4. **Option du projet** (*Liaisons › Croisements de fils…*, *Source et cible des
+   liaisons*, `wire_settings --source_by`) : *Par placement* (par défaut, l'extrémité placée
+   en premier : page, puis de gauche à droite, de haut en bas) ou *Par ordre des repères*
+   (l'extrémité dont le repère avec ses identifiants de structure vient en premier, puis le
+   point de connexion, de sorte que deux fonctions donnent la même source quels que
+   soient l'endroit et le moment où elles sont dessinées). Les extrémités sans repère gardent le placement.
+
 ## Numéros de fils
 
 Un numéro par liaison (tous ses segments de fil ; les deux côtés d'une
@@ -225,7 +298,8 @@ borne sont des liaisons distinctes). Numérotation automatique : séquentielle,
 page/colonne (`3.4.1`) ou par nom de potentiel (`L1`, `+24V`), avec préfixe et valeur de
 départ ; les numéros fixés à la main sont conservés. Montrés sur le schéma, dans la liste
 des liaisons et la liste de fils de l'armoire ; vérifications des numéros contradictoires
-et en double.
+et en double. Un projet avec des numéros de liaison est écrit au format de fichier 11,
+que la version 0.1.6 et les plus anciennes refusent d'ouvrir.
 
 Pour des fils précoupés, le projet peut plutôt numéroter chaque fil (*Un numéro par
 fil* dans la numérotation des fils, `set_wire_numbering --per wire`) : une liaison est
@@ -253,9 +327,24 @@ recommençant par structure et en gardant les sous-pages (`3.a` ; *Accueil › N
 pages contiennent des pages et des sous-sections comme des répertoires (*Accueil ›
 Nouvelle section*, faites glisser des pages dessus dans le navigateur *Pages*) ; les noms
 des pages portent les numéros de section (`2.3.1`), suivent quand une section est
-renumérotée ou déplacée, et la renumérotation compte par section. La numérotation des
+renumérotée ou déplacée, et la renumérotation compte par section. *Propriétés de la section* définit ce qui sépare la section et le numéro de page dans les noms de toutes les sections : `.` (`C.1`, par défaut), rien (`C1`) ou un autre caractère (`C-1`) ; une page déplacée dans une autre section garde son numéro (`C3` devient `D3` ; `set_section_separator`). La numérotation des
 fils reçoit un schéma *Format* avec des espaces réservés (`{page}`, `{column}`, `{row}`,
 `{potential}`, `{kind}`, `{color}`, `{cross_section}`, compteur `{n}` compté par
 valeur du reste), le nombre de chiffres du compteur et le pas, et les types de potentiel
 qui ne reçoivent pas de numéro (par exemple PE). Commandes : `renumber_devices`,
 `renumber_pages`, `set_wire_numbering`.
+
+**Repères des nouveaux appareils** : *Appareils › Repères des appareils…* définit
+comment un appareil reçoit son repère quand il est placé. Par défaut, il reçoit ses
+lettres repères et le numéro suivant de sa structure (`-K1`, `-K2`). Avec *Repérer les
+nouveaux appareils selon un format*, le repère suit un format qui peut nommer
+l'emplacement de l'appareil : `{letter}{page:2}.{column}{row}` donne `-Q09.2B` à un
+disjoncteur en page 9, colonne 2, ligne B (`{page:2}` écrit au moins deux chiffres ; `{column}` est la colonne que montre la bande,
+poursuivie sur le projet ou la structure quand le cadre numérote ainsi ses colonnes).
+Un format peut être fixé par lettre repère, un deuxième appareil au même emplacement
+reçoit `.2`, et avec `{n}` le compteur compte par emplacement. Les contacts et autres
+fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change jamais,
+*Numérotation des appareils…* part du même format et remet les repères en accord avec
+leurs emplacements. Un numéro attribué une fois n'est plus réattribué, sauf si *Combler
+les trous des appareils supprimés* est choisi ; chaque repère attribué automatiquement
+est marqué dans l'historique. Commandes : `device_tags`, `next_device_tag`.

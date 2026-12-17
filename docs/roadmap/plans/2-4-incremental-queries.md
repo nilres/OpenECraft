@@ -8,7 +8,7 @@ them; it says how to get there from the code as it is.
 Assumed base: item 2.1 (hidden `ObjectId`s, file format 3, branch `feat/object-ids-format-3`) has landed. Code cited
 below is from the `objectids` checkout (`fe9b5020`), read-only.
 
-**State on `arch/next` `0f05c9ad` (2026-12-03).** A1 to C3 are merged ([lane A](../progress/lane-a.md)):
+**State on `arch/next` `0f05c9ad` (2026-12-03).** A1 to C3 are merged:
 `openecraft-query` exists, `Session` owns a `QueryDb` (`session.rs`), change sets come from operations
 (`ChangeSet::of_ops`, `history.rs`), and `Scans`, `page_fingerprint` and `build_with` are gone, so the *Current state*
 below describes the code before the work. Still open: `routing3d::Cache` and the `kept`, `rerouted` and
@@ -42,7 +42,7 @@ test. Plan additions that make this checkable:
 | Routing reuse | `routing3d::Cache`, `routing3d::kept`, `rerouted`, `Analysis::build_kept`, `routes_pending` | Whole-routing reuse "while nothing it depends on changed"; control-point-only changes reroute partly. Text form (`routing_searched`, `adopt_routing`) for a Worker. |
 | Reports | `Analysis::report` (`tables: Mutex<HashMap<ReportId, Arc<Table>>>`), `set_reports`, `clear_reports`; `ext::Report { name, run }` | Lazy, cached per analysis; the whole map is dropped with the analysis. `layout_findings` same for panel layout checks. |
 | Checks | `openecraft-api/src/host.rs`: `run_checks`, `ext::Check { name, run: fn(&Project, &Analysis) }`; `Session::analyse` sets `an.issues` | All enabled checks run in `par_map` on every analysis; each reads the whole project and analysis. No declared inputs. |
-| Change detection | `crates/openecraft-core/src/history.rs`: `History::track`, `rev`, `state` | `*prj == committed` compare of the whole project every frame, `prj.clone()` per step (200 max). Roadmap 1.2 replaces this with tracked changes. |
+| Change detection | `crates/openecraft-model/src/history.rs`: `History::track`, `rev`, `state` | `*prj == committed` compare of the whole project every frame, `prj.clone()` per step (200 max). Roadmap 1.2 replaces this with tracked changes. |
 | Write path | `ops.rs` (page edit helpers), 150-odd commands in `openecraft-api/src/builtin/<area>.rs` mutating `&mut Project` | No operation log yet (2.3). Editor tools mutate in place. |
 | Session | `crates/openecraft-session/src/session.rs`: `Session::refresh_analysis`, `analyse`, `open_in_background`, `take_opened`, `route_in_background`, `Snapshot::analyse` | Rebuilds the analysis when `analysis_rev != history.rev` or the language changed; project open is a background thread (or deferred closure without threads); after edits routing is the only background part. `analysis_lang`: results depend on the language (tr texts in reports and issues). |
 | Front ends | `cli/src/tools/{output,project,reports}.rs`, canvas tests, website `Studio::call`, `Plugins::check` | All call `Analysis::build*` / `session::analyse` and read the `Analysis` fields. |
@@ -224,8 +224,9 @@ misses a changed part), the engine version and the language; a reopen recomputes
 from the cached page results. Tests: reopening an unchanged 2,000-page project computes no page; changing a part's rated voltage and reopening recomputes the pages that use the part.
 
 **PR E7 (S to M). Memory and eviction.** Size accounting per query name; results of pages not shown are dropped after
-a number of revisions (they are recomputable) and inputs of removed pages are evicted (today they never are:
-`netlist/queries.rs`, `index/query.rs`). Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
+a number of revisions (they are recomputable) and inputs of removed pages are evicted (done in #763:
+`Db::remove_inputs` drops an input and every result read from it; the netlist, index and routing databases call it
+for the keys that disappeared, the panel and report databases do not yet). Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
 500 pages frees their inputs; memory after an hour of edits stays within a bound.
 
 ## Parallelism and dependencies

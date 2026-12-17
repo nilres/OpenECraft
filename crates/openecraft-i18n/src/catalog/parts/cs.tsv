@@ -14,6 +14,8 @@ A project names who changed it last.	Projekt uvádí, kdo jej naposledy změnil.
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Role je sada práv. Přidělení dávají uživateli nebo skupině roli pro projekty (* a ? jako zástupné znaky, * pro všechny); odepírající přidělení práva role odebere bez ohledu na jiná přidělení.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	Role je sada práv. Přidělení dávají uživateli nebo skupině roli pro artikly výrobce (* a ? jako zástupné znaky, * pro všechny); odepírající přidělení práva role odebere bez ohledu na jiná přidělení.
 A user name must not be empty or contain blanks	Uživatelské jméno nesmí být prázdné ani obsahovat mezery
+A workspace named {} exists already	Pracovní prostor s názvem {} již existuje
+A workspace needs a name	Pracovní prostor potřebuje název
 Accept any certificate (test installations only)	Přijmout jakýkoli certifikát (jen testovací instalace)
 Access rights	Přístupová práva
 Access settings saved	Nastavení přístupu uloženo
@@ -75,7 +77,6 @@ Central lubrication power units	Agregáty centrálního mazání
 Centrifugal pumps	Odstředivá čerpadla
 Centrifuge	Odstředivka
 Certificate	Certifikát
-Changed	Změněno
 Changed last	Naposledy změněné
 Changes allowed	Změny povoleny
 Check control valve	Zpětná armatura
@@ -123,7 +124,6 @@ DC-DC converter	Měnič DC-DC
 Dashboard	Přehled
 Data recorder	Zapisovač naměřených hodnot
 Database backup	Záloha databáze
-Datasheet	Katalogový list
 Defined roles	Definované role
 Delete catalog {} from the server?	Odstranit katalog {} ze serveru?
 Delete catalog {}?	Odstranit katalog {}?
@@ -135,6 +135,7 @@ Delete parts	Odstraňovat artikly
 Delete user {}? Their open projects are closed.	Odstranit uživatele {}? Jeho otevřené projekty budou zavřeny.
 Delete user {}? Their sessions and favorites are removed.	Odstranit uživatele {}? Jeho relace a oblíbené položky budou odebrány.
 Deleted	Odstraněno
+Device description (GSD, ESI)	Popis zařízení (GSD, ESI)
 Digital sensor, general	Digitální senzor, obecně
 Directional control valves	Rozváděcí ventily
 Directional control valves, coaxial	Rozváděcí ventily, koaxiální
@@ -144,11 +145,11 @@ Directory groups	Skupiny adresářové služby
 Directory {} exists already. Change it?	Adresářová služba {} již existuje. Změnit ji?
 Dirt trap	Lapač nečistot
 Discard the changes	Zahodit změny
-Discard the unsaved changes of {}?	Zahodit neuložené změny v {}?
 Discontinued	Ukončená výroba
 Display device	Zobrazovací přístroj
 Document holder	Kapsa na dokumentaci
 Door handle	Klika dveří
+Download page	Stránka ke stažení
 Drawings box	Kapsa na výkresy
 Drilling pattern: {} holes	Vrtací schéma: otvory: {}
 Dryer	Sušárna
@@ -158,6 +159,7 @@ Duration	Doba trvání
 EDZ archive (7-Zip)	Archiv EDZ (7-Zip)
 EDZ archive (ZIP)	Archiv EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	Data EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	Makro EPLAN: zobrazení: {}, z toho pro schéma: {}
 EPLAN parts XML	XML artiklů EPLAN
 Edit catalog {}	Upravit katalog {}
@@ -184,6 +186,7 @@ Engine	Hnací stroj
 Enter the address of an openecraft-parts-server and click Connect.	Zadejte adresu serveru openecraft-parts-server a klikněte na Připojit.
 Environment variable with the password of the service account	Proměnná prostředí s heslem servisního účtu
 Evaporator	Odparka
+Every link needs a web address (http, https)	Každý odkaz potřebuje webovou adresu (http, https)
 Everybody who may read the parts sees it.	Vidí jej každý, kdo smí číst artikly.
 Excel	Excel
 Exhaust valves	Odvzdušňovací ventily
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Žádný 2D čelní pohled: vykresl
 No 3D model: a box of the mounting dimensions is drawn	Žádný 3D model: vykreslí se kvádr s montážními rozměry
 No devices found	Nebyly nalezeny žádné přístroje
 No ended sessions	Žádné ukončené relace
+No file for the system dictionary: set {}	Žádný soubor systémového slovníku: nastavte {}
 No grants: the rights by manufacturer apply	Žádná přidělení: platí práva podle výrobce
 No grants: the roles of the users apply	Žádná přidělení: platí role uživatelů
 No grants: users have the rights of their role	Žádná přidělení: uživatelé mají práva své role
 No groups	Žádné skupiny
 No open sessions	Žádné otevřené relace
 No projects found	Nebyly nalezeny žádné projekty
+No settings file for the level {}	Žádný soubor nastavení pro úroveň {}
 No users	Žádní uživatelé
 Nobody works on a project	Na žádném projektu nikdo nepracuje
 Non-return valves	Zpětné ventily
 None (only grants)	Žádná (jen přidělení)
+Not a workspace file: {}	Není soubor pracovních prostorů: {}
 Not mounted	Nemontováno
 Not saved	Neuloženo
 Nothing to save	Nic k uložení
@@ -338,6 +344,7 @@ OpenECraft parts server	Server artiklů OpenECraft
 OpenECraft project server	Projektový server OpenECraft
 Other file	Jiný soubor
 Other labels	Další štítky
+Other link	Jiný odkaz
 Others	Ostatní
 Outlet	Výpusť
 Outlet filter	Výstupní filtr
@@ -394,6 +401,7 @@ Pressure intensifiers	Násobiče tlaku
 Pressure switches	Tlakové spínače
 Pressure valves	Tlakové ventily
 Previous	Předchozí
+Product page	Stránka produktu
 Progressive feeders	Progresivní rozdělovače
 Project {} not found	Projekt {} nebyl nalezen
 Projects	Projekty
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	Skupiny by nenechaly nikoho, kdo
 The last administrator cannot lose the right to manage users	Poslední správce nemůže přijít o právo spravovat uživatele
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logo firmy: PNG, JPEG, GIF, WebP nebo SVG, nejvýše 512 kB
 The macro {} was not read completely: {}	Makro {} nebylo načteno celé: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Stránky ke stažení, online katalog a data EPLAN výrobce k položkám katalogu
 The password needs at least {} characters	Heslo musí mít alespoň {} znaků
 The passwords do not match	Hesla se neshodují
 The project has no devices	Projekt nemá žádné přístroje
 The project has no pages	Projekt nemá žádné stránky
 The project has no parts	Projekt nemá žádné artikly
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektový server ({}) přijímá formáty souborů do {}; projekt je ve formátu {}. Aktualizujte server.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projekty, pro které role platí (* a ? jako zástupné znaky), oddělené čárkami; prázdné: všechny
 The registration is closed	Registrace je uzavřená
 The registration is open	Registrace je otevřená
@@ -594,7 +604,9 @@ Transmitter	Převodník
 Transporter	Transportér
 Undefined	Nedefinováno
 Under the part (base)	Pod dílem (základna)
+Unknown conflict rule: {} (refuse or rename)	Neznámé pravidlo konfliktu: {} (refuse nebo rename)
 Unknown format	Neznámý formát
+Unknown workspace template: {} ({})	Neznámá šablona pracovního prostoru: {} ({})
 Uploading {} to Vault ({} %)…	Nahrávání {} do Vault ({} %)…
 Uploading {} to Vault…	Nahrávání {} do Vault…
 User account	Uživatelský účet

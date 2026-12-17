@@ -27,6 +27,31 @@ if ($manifest -notmatch '(?ms)^\[workspace\.package\][^\[]*?^version\s*=\s*"([^"
     throw 'no version in [workspace.package] of Cargo.toml'
 }
 $version = $Matches[1]
+# The build ID keys the open cache of project folders: the one given, otherwise that of the
+# working tree as installer/build-id.sh works it out (the commit; changed tracked files and
+# untracked files git does not ignore add a hash of the changes, the names of the untracked
+# files and their hashes, so that a build of other code never takes the ID of a commit).
+if (-not $env:OPENECRAFT_BUILD_ID) {
+    try {
+        $commit = git -C $root rev-parse HEAD 2>$null
+        if ($LASTEXITCODE -eq 0 -and $commit) {
+            $untracked = @(git -C $root ls-files --others --exclude-standard)
+            git -C $root diff --quiet HEAD --
+            if ($LASTEXITCODE -ne 0 -or $untracked.Count -gt 0) {
+                $changes = New-TemporaryFile
+                git -C $root diff --binary HEAD "--output=$($changes.FullName)" --
+                if ($untracked.Count -gt 0) {
+                    $hashes = @(git -C $root hash-object -- @untracked)
+                    $lines = ($untracked + $hashes | ForEach-Object { "$_`n" }) -join ''
+                    [System.IO.File]::AppendAllText($changes.FullName, $lines, (New-Object System.Text.UTF8Encoding $false))
+                }
+                $commit = "$commit-dirty-$(git -C $root hash-object --no-filters $changes.FullName)"
+                Remove-Item $changes
+            }
+            $env:OPENECRAFT_BUILD_ID = $commit
+        }
+    } catch { $env:OPENECRAFT_BUILD_ID = '' }
+}
 
 if ($env:OPENECRAFT_BIN_DIR -and -not $Programs) {
     $bin = (Resolve-Path $env:OPENECRAFT_BIN_DIR).Path

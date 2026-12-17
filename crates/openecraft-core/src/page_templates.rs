@@ -4,27 +4,11 @@
 
 use openecraft_i18n::{tr, tr_const};
 use crate::model::{PageKind, Project};
-use crate::ops::{self, Clip};
+use crate::ops::{self};
 use crate::structure::Dt;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 pub use crate::model::page_templates::PageTemplate;
-
-impl Default for PageTemplate {
-    fn default() -> Self {
-        PageTemplate {
-            name: String::new(),
-            kind: PageKind::Schematic,
-            frame: String::new(),
-            title_block: String::new(),
-            description: String::new(),
-            scale: 1.0,
-            structure: Dt::default(),
-            values: Default::default(),
-            content: Clip::default(),
-        }
-    }
-}
 
 const BUILTIN: [(&str, PageKind, &str, &str); 6] = [
     (tr_const!("Schematic"), PageKind::Schematic, "", tr_const!("Schematic")),
@@ -61,9 +45,11 @@ pub fn display_name(name: &str) -> String {
     }
 }
 
-/// All templates of a project: its own first, then the built-in ones it does not replace.
+/// All templates of a project as its standards resolve them (General's, each replaced by the one
+/// its key resolves to, then those only other standards have), then the built-in ones none of
+/// them replaces.
 pub fn all(prj: &Project) -> Vec<PageTemplate> {
-    let mut v = prj.page_templates.clone();
+    let mut v: Vec<PageTemplate> = prj.resolved_items("page_template", |s| s.page_template, |t| &t.name).into_iter().cloned().collect();
     for t in builtin() {
         if !v.iter().any(|x| x.name == t.name) {
             v.push(t);
@@ -83,6 +69,9 @@ pub fn insert(prj: &mut Project, t: &PageTemplate, at: usize) -> usize {
     page.frame = t.frame.clone();
     page.title_block = t.title_block.clone();
     page.scale = t.scale;
+    // Only a size the page can keep: none of `Page::GRIDS` or a type that is no drawing gives none.
+    page.grid = t.grid;
+    page.grid = page.own_grid().unwrap_or(0.0);
     if !t.description.is_empty() {
         page.description = t.description.clone();
     }
@@ -94,7 +83,7 @@ pub fn insert(prj: &mut Project, t: &PageTemplate, at: usize) -> usize {
     at
 }
 
-/// A template of a page: its settings and its whole content.
+/// A template of a page: its settings and its whole content, with the data of its devices.
 pub fn from_page(prj: &Project, page_i: usize, name: &str) -> PageTemplate {
     let page = &prj.pages[page_i];
     let all: BTreeSet<u64> = ops::all_ids(page).into_iter().collect();
@@ -105,24 +94,31 @@ pub fn from_page(prj: &Project, page_i: usize, name: &str) -> PageTemplate {
         title_block: page.title_block.clone(),
         description: page.description.clone(),
         scale: page.scale,
+        grid: page.own_grid().unwrap_or(0.0),
         structure: Dt::of_page(page),
         values: page.values.clone(),
-        content: ops::copy(page, &all),
+        content: ops::copy_with_data(prj, page_i, &all),
     }
 }
 
-/// Adds a template to the project or replaces the one of the same name.
-pub fn save(prj: &mut Project, t: PageTemplate) {
+/// Adds a template to the project or replaces the one of the same name; refused for one a
+/// standard shadows ([`Project::refuse_shadowed`]).
+pub fn save(prj: &mut Project, t: PageTemplate) -> Result<(), String> {
+    prj.refuse_shadowed("page_template", &t.name)?;
     match prj.page_templates.iter_mut().find(|x| x.name == t.name) {
         Some(x) => *x = t,
         None => prj.page_templates.push(t),
     }
+    Ok(())
 }
 
-pub fn remove(prj: &mut Project, name: &str) -> bool {
+/// Removes the project's template `name`: whether it had one; refused for one a standard shadows.
+pub fn remove(prj: &mut Project, name: &str) -> Result<bool, String> {
+    prj.refuse_shadowed("page_template", name)?;
     let n = prj.page_templates.len();
     prj.page_templates.retain(|t| t.name != name);
-    prj.page_templates.len() != n
+    prj.drop_general_pin("page_template", name);
+    Ok(prj.page_templates.len() != n)
 }
 
 /// File format for exchanging page templates.
@@ -142,13 +138,18 @@ impl Library {
     }
 }
 
-/// Adds the templates of a library (same names are replaced). Returns their number.
-pub fn merge(prj: &mut Project, lib: Library) -> usize {
-    let n = lib.page_templates.len();
+/// Adds the templates of a library (same names are replaced). Returns the number taken and the
+/// names of those left out because a standard of the project shadows them.
+pub fn merge(prj: &mut Project, lib: Library) -> (usize, Vec<String>) {
+    let (mut n, mut shadowed) = (0, Vec::new());
     for t in lib.page_templates {
-        save(prj, t);
+        if prj.shadowed("page_template", &t.name).is_some() {
+            shadowed.push(t.name);
+        } else if save(prj, t).is_ok() {
+            n += 1;
+        }
     }
-    n
+    (n, shadowed)
 }
 
 #[cfg(test)]

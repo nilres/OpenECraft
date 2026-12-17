@@ -187,3 +187,84 @@ fn exploded_symbols_keep_their_texts() {
     shown.sort();
     assert_eq!(exploded_texts, shown);
 }
+
+/// #577 review: colliding DXF names were numbered in the order of the layer list, so a
+/// move swapped them, and a returned DXF put the items on the other layer.
+#[test]
+fn moving_a_layer_keeps_the_dxf_names_of_layers_that_collide() {
+    let mut prj = Project::default();
+    for name in ["Notes_1", "Notes 1"] {
+        prj.layers.push(crate::graphics::Layer::new(name));
+    }
+    let before = exported_layers(&prj);
+    assert_eq!((before["user_notes_1"].as_str(), before["user_notes_1_2"].as_str()), ("Notes 1", "Notes_1"), "byte order");
+    crate::graphics::move_layer(&mut prj, "Notes 1", Some("Notes_1")).unwrap();
+    assert_eq!(exported_layers(&prj), before);
+}
+
+/// A page of the demo with the plan of a 10 m wall (layer WALLS) as reference drawing.
+fn page_on_plan() -> (crate::model::Project, usize, u64) {
+    let mut prj = demo_project();
+    let page = 1;
+    let plan = ["0", "SECTION", "2", "ENTITIES", "0", "LINE", "8", "WALLS", "10", "0", "20", "0", "11", "10000", "21", "0", "0", "ENDSEC", "0", "EOF", ""].join("\n");
+    let (id, _) = crate::ref_drawing::add(&mut prj, crate::ref_drawing::Owner::Page(page), "plan.dxf", &plan).unwrap();
+    (prj, page, id)
+}
+
+#[test]
+fn a_page_in_the_coordinates_of_its_reference_drawing() {
+    let (mut prj, page, id) = page_on_plan();
+    let r = prj.pages[page].graphics().ref_drawings()[0].clone();
+    let line = crate::model::Shape { id: prj.new_id(), kind: crate::model::ShapeKind::Line, a: r.place(P { x: 2000.0, y: 1000.0 }), b: r.place(P { x: 4000.0, y: 1000.0 }), ..Default::default() };
+    prj.pages[page].graphics_mut().shapes_mut().push(line);
+    let an = Analysis::build(&prj);
+    let dxf = page_dxf_in_reference(&prj, &an, page, id, false, true).unwrap();
+    let p = pairs(&dxf);
+    // Its ends (as a LINE or the vertices of a POLYLINE).
+    let at = |x: f32, y: f32| p.windows(2).any(|w| [10, 11].contains(&w[0].0) && w[1].0 == w[0].0 + 10 && w[0].1.parse::<f32>().is_ok_and(|v| (v - x).abs() < 1.0) && w[1].1.parse::<f32>().is_ok_and(|v| (v - y).abs() < 1.0));
+    assert!(at(2000.0, 1000.0) && at(4000.0, 1000.0), "the line lies where it lies in the plan");
+    let layers: Vec<&str> = p.windows(2).filter(|w| w[0].0 == 0 && w[1].0 == 8).map(|w| w[1].1).collect();
+    assert!(!layers.contains(&"OEC_FRAME"), "no plot frame");
+    assert!(!layers.iter().any(|l| l.contains("WALLS")), "without the reference drawing");
+    let with = pairs_owned(&page_dxf_in_reference(&prj, &an, page, id, true, true).unwrap());
+    assert!(with.iter().any(|(c, v)| *c == 8 && v == "USER_PLAN_WALLS"), "the reference drawing on a layer of its own");
+    assert!(with.iter().any(|(c, v)| *c == 11 && v.parse::<f32>().is_ok_and(|x| (x - 10000.0).abs() < 0.5)), "in its own coordinates");
+    assert!(page_dxf_in_reference(&prj, &an, 0, id, false, true).is_err(), "not a reference drawing of that page");
+}
+
+fn pairs_owned(dxf: &str) -> Vec<(i32, String)> {
+    pairs(dxf).into_iter().map(|(c, v)| (c, v.to_string())).collect()
+}
+
+#[test]
+fn a_filled_sector_is_a_fan_of_solids() {
+    let mut prj = crate::model::Project::default();
+    let id = prj.new_id();
+    let sector = crate::model::Shape { id, kind: crate::model::ShapeKind::Arc, a: P { x: 100.0, y: 100.0 }, b: P { x: 140.0, y: 100.0 }, sweep: 90.0, pie: true, fill: true, ..Default::default() };
+    prj.pages[0].graphics_mut().shapes_mut().push(sector);
+    let count = |prj: &crate::model::Project| {
+        let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
+        pairs(&dxf).iter().filter(|x| **x == (0, "SOLID")).count()
+    };
+    let filled = count(&prj);
+    prj.pages[0].graphics_mut().shapes_mut()[0].fill = false;
+    // One triangle from the centre per piece of the arc (90° in 5° steps).
+    assert_eq!(filled - count(&prj), 18);
+}
+
+#[test]
+fn a_spline_is_a_polyline_along_its_curve_in_dxf() {
+    let mut prj = crate::model::Project::default();
+    let id = prj.new_id();
+    let pts = vec![P { x: 20.0, y: 20.0 }, P { x: 40.0, y: 30.0 }, P { x: 60.0, y: 20.0 }];
+    prj.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, kind: crate::model::ShapeKind::Polyline, pts, spline: true, ..Default::default() });
+    let vertices = |prj: &crate::model::Project| {
+        let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
+        pairs(&dxf).iter().filter(|x| **x == (0, "VERTEX")).count()
+    };
+    let curve = vertices(&prj);
+    prj.pages[0].graphics_mut().shapes_mut()[0].spline = false;
+    let corners = vertices(&prj);
+    // R12 has no SPLINE: the curve is the line through many points along it.
+    assert!(curve >= corners + 2 * 8 - 1, "{curve} {corners}");
+}

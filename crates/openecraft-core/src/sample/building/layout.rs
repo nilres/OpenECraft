@@ -1,6 +1,7 @@
 //! Cables, the two rooms with their enclosures, the devices on the walls and floors,
 //! the 19-inch rack, the building entries and the wall penetrations between the rooms.
 
+use crate::panel::EnclosureExt;
 use super::*;
 use crate::geom::p;
 use crate::model::panel::{Opening, SitePlace};
@@ -74,7 +75,7 @@ pub(super) fn cables(prj: &mut Project, db: &PartsDb) {
     ] {
         let pi = prj.pages.iter().position(|pg| pg.name == page).unwrap_or_else(|| panic!("page {page}"));
         let w = prj.pages[pi].wires.iter_mut().find(|w| (w.a.x, w.a.y) == a && (w.b.x, w.b.y) == b).unwrap_or_else(|| panic!("wire on {page}"));
-        w.cable = cable.into();
+        w.set_cable(cable);
         w.core = core.into();
     }
 }
@@ -259,8 +260,15 @@ fn enclosures(prj: &mut Project, db: &PartsDb) -> [usize; 6] {
         panel::place_device_on(prj, cc1, tag, p(x, 900.0), Face::Door);
     }
     panel::place_accessory(prj, cc1, "GEN.HANDLE-SWING", Face::Door, p(700.0, 900.0));
-    let cc2 = cabinet(prj, "GEN.TS-800X2000X500", "+CC2", duct, &[380.0, 720.0, 1050.0, 1400.0], &[230.0, 560.0, 900.0, 1230.0, 1580.0]);
+    // The upper duct higher than in +CC1: the wires of the incoming fuse switch bend
+    // into it from the top of the switch.
+    let cc2 = cabinet(prj, "GEN.TS-800X2000X500", "+CC2", duct, &[380.0, 720.0, 1050.0, 1400.0], &[200.0, 560.0, 900.0, 1230.0, 1580.0]);
     on_rail(prj, cc2, 380.0, 100.0, &["=WAT+CC2-X0", "=WAT+CC2-Q1", "=WAT+CC2-Q11", "=WAT+CC2-Q12"]);
+    // The incoming fuse switch turned over: its 16 mm² wires come up from below, from the
+    // terminals, and leave at the top for the motor protection switches.
+    if let Some(q) = prj.layout.enclosures[cc2].items.iter_mut().find(|i| i.tag == "=WAT+CC2-Q1") {
+        q.rotation = Some(crate::model::panel::PanelRotation::Deg180);
+    }
     on_rail(prj, cc2, 720.0, 100.0, &["=WAT+CC2-K11", "=WAT+CC2-K12"]);
     on_rail(prj, cc2, 720.0, 480.0, &["=WAT+CC2-X11"]);
     on_rail(prj, cc2, 720.0, 600.0, &["=WAT+CC2-X12"]);
@@ -302,7 +310,7 @@ fn enclosures(prj: &mut Project, db: &PartsDb) -> [usize; 6] {
     let acd = prj.layout.enclosures.len() - 1;
     profile(prj, acd, ItemKind::Rail, panel::RAIL_PART, (40.0, 200.0), (680.0, 200.0));
     profile(prj, acd, ItemKind::Rail, panel::RAIL_PART, (40.0, 470.0), (680.0, 470.0));
-    on_rail(prj, acd, 200.0, 40.0, &["=ESS+ACD-Q1", "=ESS+ACD-F1", "=ESS+ACD-F2", "=ESS+ACD-F3", "=ESS+ACD-F10", "=ESS+ACD-F11", "=ESS+ACD-F12", "=ESS+ACD-F13"]);
+    on_rail(prj, acd, 200.0, 40.0, &["=ESS+ACD-Q1", "=ESS+ACD-F10", "=ESS+ACD-F11", "=ESS+ACD-F12", "=ESS+ACD-F13"]);
     on_rail(prj, acd, 470.0, 40.0, &["=ESS+ACD-F21", "=ESS+ACD-F22", "=ESS+ACD-P10", "=ESS+ACD-X11", "=ESS+ACD-X21", "=ESS+ACD-X22"]);
     on_rail(prj, acd, 470.0, 360.0, &["=ESS+ACD-X0"]);
     on_rail(prj, acd, 470.0, 460.0, &["=ESS+ACD-X1"]);

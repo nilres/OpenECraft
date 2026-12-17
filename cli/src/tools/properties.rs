@@ -1,7 +1,7 @@
 //! Property database tools: property definitions, values of all objects, function
 //! definitions, placement schemes and property library files.
 
-use super::{optional, param, Args, Kind, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::properties::{self, Library};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -39,7 +39,7 @@ fn import_library(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
     let lib = Library::from_json(&text)?;
-    let n = properties::merge_library(s.legacy_mut()?, lib);
+    let n = edit_copy(s, "import_property_library", |prj| Ok(properties::merge_library(prj, lib)))?;
     Ok(json!({ "path": path, "imported": n }))
 }
 

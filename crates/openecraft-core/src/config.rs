@@ -9,44 +9,6 @@ use crate::model::*;
 use std::collections::BTreeMap;
 pub use crate::model::config::{ConfigOption, Configuration, Rule};
 
-impl Configuration {
-    pub fn is_empty(&self) -> bool {
-        self.options.is_empty() && self.rules.is_empty()
-    }
-
-    pub fn option(&self, name: &str) -> Option<&ConfigOption> {
-        self.options.iter().find(|o| o.name == name)
-    }
-
-    /// Option values by name.
-    pub fn values(&self) -> BTreeMap<String, String> {
-        self.options.iter().map(|o| (o.name.clone(), o.value.clone())).collect()
-    }
-
-    /// Whether a condition holds for the chosen option values.
-    pub fn holds(&self, condition: &str) -> Result<bool, String> {
-        for clause in condition.split('&').map(str::trim).filter(|c| !c.is_empty()) {
-            let (name, values, negated) = match clause.split_once("!=") {
-                Some((n, v)) => (n, v, true),
-                None => match clause.split_once('=') {
-                    Some((n, v)) => (n, v, false),
-                    None => return Err(tr_fmt!("Condition '{}' needs OPTION=value", clause)),
-                },
-            };
-            // `A == b` is a typo of `A=b`, not a comparison with "= b".
-            if name.trim().is_empty() || values.trim_start().starts_with('=') {
-                return Err(tr_fmt!("Condition '{}' needs OPTION=value", clause));
-            }
-            let Some(o) = self.option(name.trim()) else { return Err(tr_fmt!("Unknown option {}", name.trim())) };
-            let any = values.split('|').any(|v| v.trim() == o.value.trim());
-            if any == negated {
-                return Ok(false);
-            }
-        }
-        Ok(true)
-    }
-}
-
 /// `KEY=value; KEY2=value` → map (keys and values trimmed).
 pub fn parse_values(text: &str) -> BTreeMap<String, String> {
     text.split(';')

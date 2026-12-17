@@ -136,6 +136,16 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   (`"dashboard": false` in the access settings, `PUT /api/v1/dashboard/settings`); the
   start option `--dashboard true|false`, `OPENECRAFT_DASHBOARD` or `dashboard` in the
   configuration file fix it.
+- Search index: searches, lists, the dashboard and the accessories of a part are
+  answered from the parts reduced to what a search reads, kept in memory (about 1.5 to
+  2 kB a part: some 0.5 to 0.7 GB for 350,000 parts, a few MB for the bundled
+  catalogs) and built at startup. On a host with little memory the start option
+  `--search-index false`, `OPENECRAFT_SEARCH_INDEX` or `search_index` in the
+  configuration file builds it for each such request and drops it afterwards: little
+  memory at rest, but every search reads all parts. The index is resident memory the
+  server keeps for as long as it runs: count it in when sizing a container or a small
+  host. A search without filters needs more for as long as it runs, since it holds the
+  technical attributes of every part to count them.
 - Exports carry the version of the server, so that a later version can convert them
   when they are imported: `GET /export.json` is an object with `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) and `parts`
@@ -174,9 +184,13 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Search (`POST /search`): text (every word must occur), top group, group, subgroup,
   manufacturer, catalog, lifecycle and technical data (voltage, current, power and the
   `Name: value` lines of the technical data), sorted and paged, with facets that count
-  the matching parts per value.
+  the matching parts per value (at most 150 values per facet, the most frequent). The technical data
+  also offer *Series* (the product series from the type number, `3RT2015-1BB41` →
+  `3RT20`, where the part has no *Series* line of its own) and *3D model*, *2D view*, *Datasheet* and *EPLAN macro* (`yes` for the
+  parts that have one); values without content (`-`, `?`, file paths) are left out.
 - Web page: `http://<server>:8090/` – dashboard, search with facets, part details with
-  files and history, catalogs, sign-in and favorites, in English, German, French and
+  files, links to the manufacturer's pages and files (product page, manuals, EDZ, 3D
+  models, …) and history, catalogs with the manufacturer's download pages, sign-in and favorites, in English, German, French and
   Spanish. The logo and the title at the top left lead back to the start page (all
   parts, no filters). The list shows 10, 25, 50, 100 or 200 parts per page (*Per page*,
   kept by the browser). The address keeps the search and the open part (bookmarks, the
@@ -186,12 +200,30 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   form holds the general, technical, commercial and mounting data, offers the catalogs
   the user may add parts to and never replaces an existing part (`PUT /parts/{number}`
   with `If-None-Match: *` answers `409`).
+- Suggestions on the web page: every signed-in user proposes new parts with *Suggest a
+  new part* above the list and asks for the removal of a part with *Request removal* on
+  the part or on the suggestion form (`#submit`, `#remove=<number>`). A new part states
+  the licence or source of its data, kept with the part and shown on its page, with the
+  confirmation that the data may be passed on under it. The server runs its checks when the part is
+  sent and again before it is approved: description, manufacturer and licence are filled in,
+  sizes, weight and price are plausible, voltage, current and power name their unit, the
+  manufacturer is spelled as in the other parts, the datasheet is a web address.
+  A removal needs the part and a reason. An administrator approves or rejects the
+  suggestions in *Administration › Submissions*, which shows all the data of a suggested part: approving adds the part as the user who
+  suggested it (its history names that user), approving a removal removes the part with its older versions
+  and files: the server keeps who removed it, when and why, and answers `410` for its history. How
+  contributions of content are governed is decision
+  [0.10 of the roadmap](roadmap/decisions.md#d-0-10). The
+  server records who suggested a part or asked for its removal. (`POST /submissions`,
+  `GET /submissions`, `POST /submissions/{id}/approval`, `DELETE /submissions/{id}`.)
 - Administration on the web page (*Administration*, shown to administrators and to
   users who may change catalogs or parts; sign in with a user or, on a new server,
   with the administrator token): an overview of the server (storage, revision, users
   per role, access settings, the caller's rights); *Users* – create, change and delete
   local users (role, manufacturer, groups, new password), see their last sign-in and
-  open sessions and sign them out everywhere; *Access rights* – the role of requests
+  open sessions and sign them out everywhere; *Submissions* – the suggestions of new
+  parts and the removal requests of the users, which an administrator approves or
+  rejects; *Access rights* – the role of requests
   without sign-in, defined roles with their rights and the grants to users and groups
   per manufacturer or catalog; *Groups* – groups of users with their members;
   *Directories* – the Active Directory and LDAP connections with a test of the
@@ -221,7 +253,8 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (with their open sessions and last
   sign-in), `PUT|DELETE /users/{name}`, `DELETE /users/{name}/sessions` (sign out
-  everywhere), `GET|PUT /access`, `GET|PUT|DELETE /catalogs/{id}/logo`, `GET|PUT /catalogs/{id}/grants`, `GET /groups`,
+  everywhere), `GET|POST /submissions` (suggestions of new parts and removal requests;
+  `POST /submissions/{id}/approval`, `DELETE /submissions/{id}`), `GET|PUT /access`, `GET|PUT|DELETE /catalogs/{id}/logo`, `GET|PUT /catalogs/{id}/grants`, `GET /groups`,
   `PUT|DELETE /groups/{name}`, `GET /directories`, `PUT|DELETE /directories/{id}`,
   `POST /directories/{id}/test`, `GET /dashboard`, `GET|PUT /dashboard/settings`.
 - In the editor: *Master data › Data portal* – search the server, see the details with
@@ -291,7 +324,8 @@ The privacy notice says what the page and the server do, in the language of the 
 no cookies, no tracking, nothing loaded from other servers; the language, the settings
 of the page and the key of the session in the storage of the browser; the accounts
 (name, role, groups, the password as a hash); the failed sign-ins remembered for a
-short time; who changed a part and when (its history) and the favorites of a user. What only the operator knows (who hosts the
+short time; who changed a part and when (its history), who suggested a part or asked
+for its removal, and the favorites of a user. What only the operator knows (who hosts the
 server, what a reverse proxy logs and for how long, whom to ask, as Article 13 GDPR
 asks for) is set in `privacy` and shown below it. Keep the texts true: a change that
 stores or sends something else changes them too (`renderLegal` of `common.js`,

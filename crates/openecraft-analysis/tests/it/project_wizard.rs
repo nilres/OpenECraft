@@ -86,6 +86,25 @@ fn the_chosen_manufacturers_fill_the_roles() {
     assert!(warnings.is_empty(), "{warnings:#?}");
 }
 
+/// A manufacturer whose circuit breakers break less than the supply's short-circuit
+/// current keeps its parts; the check reports them.
+#[test]
+fn the_chosen_maker_keeps_its_breakers_below_the_short_circuit_current() {
+    let w = Wizard {
+        building: Building::TwoFamily,
+        units: 2,
+        operator: "de-netze-bw".into(),
+        makers: Makers { cabinet: "Striebel & John".into(), main_breaker: "Hager".into(), protection: "Siemens".into(), surge: "DEHN".into() },
+        ..Default::default()
+    };
+    let p = plan(&w, &catalog());
+    let breakers: Vec<&str> = p.meters.iter().flat_map(|m| &m.circuits).filter(|c| c.poles == 1).map(|c| c.part.as_str()).collect();
+    assert!(!breakers.is_empty() && breakers.iter().all(|b| b.starts_with("SIE.")), "{breakers:?}");
+    assert!(p.generic.iter().all(|g| !g.starts_with("GEN.MCB-1P")), "{:?}", p.generic);
+    let (_, errors, _) = issues(&w);
+    assert!(errors.iter().any(|e| e.contains("breaking capacity")), "{errors:#?}");
+}
+
 #[test]
 fn three_point_meters_get_their_main_switches() {
     let w = Wizard { mounting: Some(MeterMounting::ThreePoint), general: true, operator: "de-avacon".into(), ..Default::default() };
@@ -176,4 +195,12 @@ fn hager_cabinets_take_hager_panels() {
         assert!(warnings.is_empty(), "{rows} rows: {warnings:#?}");
         assert!(openecraft_core::grid::problems(&prj).is_empty(), "{:?}", openecraft_core::grid::problems(&prj));
     }
+}
+
+#[test]
+fn the_check_names_the_first_answer_that_is_no_finite_number() {
+    assert_eq!(Wizard::default().check(), Ok(()));
+    let w: Wizard = serde_json::from_value(serde_json::json!({ "charging_kw": 11, "pv_kwp": 1e39, "reserve": 1e300 })).unwrap();
+    assert_eq!(w.check(), Err("pv_kwp"));
+    assert_eq!(Wizard { main_breaker: f32::NAN, ..Default::default() }.check(), Err("main_breaker"));
 }

@@ -24,6 +24,9 @@ pub struct PropColumn {
     pub unit: String,
     /// Symbols of the units a quantity column can be shown in (empty for other types).
     pub units: Vec<&'static str>,
+    /// Whether the editor's table changes its values (`PropDef::editable`: not for a
+    /// protected property, roadmap 2.36).
+    pub editable: bool,
 }
 
 /// The object class a table's rows are objects of, if its rows can have properties.
@@ -50,6 +53,7 @@ pub fn property_columns(prj: &Project, kind: TableKind, units: &ViewUnits) -> Ve
                 name: d.title(),
                 unit: shown.map(|u| u.symbol.to_string()).unwrap_or_default(),
                 units: d.unit_group().map(|g| g.units().map(|u| u.symbol).collect()).unwrap_or_default(),
+                editable: d.editable(),
             }
         })
         .collect()
@@ -108,6 +112,7 @@ pub fn rows_in(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind, uni
     let mut out = rows(prj, nl, open, kind);
     let cols = property_columns(prj, kind, units);
     if !cols.is_empty() {
+        let _kept = (kind == TableKind::Devices).then(|| properties::keep_device_symbols(prj));
         for r in &mut out {
             let obj = object_of(prj, kind, &r.key);
             r.cells.extend(cols.iter().map(|c| obj.as_ref().map(|o| property_cell(prj, o, c)).unwrap_or_default()));

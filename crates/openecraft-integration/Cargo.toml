@@ -1,0 +1,15 @@
+[package]
+name = "openecraft-integration"
+version.workspace = true
+edition = "2021"
+description = "Enterprise integration of a project of openecraft-core: ERP, PLM and MCAD connectors, their field mappings, the bill of materials as data and the checks of the integration settings"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+openecraft-core = { path = "../openecraft-core" }
+openecraft-freecad = { path = "../openecraft-freecad" }
+openecraft-kicad = { path = "../openecraft-kicad" }
+openecraft-i18n = { path = "../openecraft-i18n" }
+openecraft-parts = { path = "../openecraft-parts" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

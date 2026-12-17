@@ -3,7 +3,7 @@
 # Decided questions
 
 Questions of the architecture that were open and are now decided. Points still open are in
-[decisions.md](../roadmap/decisions.md) and the [questions waiting for the maintainer](../roadmap/progress/README.md#questions-waiting-for-the-maintainer).
+[decisions.md](../roadmap/decisions.md) and the [questions waiting for the maintainer](../roadmap/decisions.md#questions-waiting-for-the-maintainer).
 
 All seven were decided on 2026-11-30; the decisions are in [decisions.md](../roadmap/decisions.md#open-questions-of-the-architecture). The table keeps the questions as they were asked.
 

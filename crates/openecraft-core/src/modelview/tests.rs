@@ -30,7 +30,7 @@ fn an_exploded_view_moves_parts_away_from_the_middle() {
     let o = explode_offsets(&solids, &v);
     assert!(o[0][2] < 0.0 && o[1][2].abs() < 1.0 && o[2][2] > 0.0);
     assert_eq!(o[0][0], 0.0);
-    let moved = shown(&solids, &v);
+    let moved = shown(&solids, &v, false);
     assert!(moved[2].triangles[0][0][2] > solids[2].triangles[0][0][2]);
 }
 
@@ -39,7 +39,23 @@ fn views_project_onto_the_page() {
     assert_eq!(project(ViewDir::Front, [1.0, 2.0, 3.0])[..2], [1.0, 2.0]);
     assert_eq!(project(ViewDir::Right, [1.0, 2.0, 3.0])[..2], [-3.0, 2.0]);
     assert_eq!(project(ViewDir::Top, [1.0, 2.0, 3.0])[..2], [1.0, -3.0]);
+    assert_eq!(project(ViewDir::Back, [1.0, 2.0, 3.0]), [-1.0, 2.0, -3.0]);
+    assert_eq!(project(ViewDir::Left, [1.0, 2.0, 3.0]), [3.0, 2.0, -1.0]);
+    // Every view looks at the model from outside: the side it faces is nearest.
+    for (dir, near) in [(ViewDir::Front, [0.0, 0.0, 1.0]), (ViewDir::Back, [0.0, 0.0, -1.0]), (ViewDir::Left, [-1.0, 0.0, 0.0]), (ViewDir::Right, [1.0, 0.0, 0.0]), (ViewDir::Top, [0.0, 1.0, 0.0])] {
+        assert!(project(dir, near)[2] > 0.0, "{dir:?}");
+    }
     let up = project(ViewDir::Iso, [0.0, 10.0, 0.0])[1] - project(ViewDir::Iso, [0.0; 3])[1];
     assert!(up > 0.0);
     assert_eq!(length(&HandDim { a: [0.0; 3], b: [3.0, 4.0, 0.0] }), 5.0);
+}
+
+#[test]
+fn closed_doors_are_shown_only_when_asked_for() {
+    let mut door = solid(200.0);
+    door.transparent = true;
+    let solids = [solid(0.0), door];
+    let v = ModelView::default();
+    assert_eq!(shown(&solids, &v, false).len(), 1);
+    assert_eq!(shown(&solids, &v, true).len(), 2);
 }

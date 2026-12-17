@@ -29,6 +29,48 @@ pub fn natural_cmp(a: &str, b: &str) -> std::cmp::Ordering {
     ca.len().cmp(&cb.len())
 }
 
+/// A text split once for [`natural_cmp`]: sorting many texts by these keys gives the
+/// same order without splitting both texts again for every comparison.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NaturalKey(Vec<(bool, u64, String)>);
+
+impl NaturalKey {
+    pub fn new(s: &str) -> NaturalKey {
+        let mut out: Vec<(bool, u64, String)> = Vec::new();
+        for c in s.chars() {
+            let d = c.is_ascii_digit();
+            match out.last_mut() {
+                Some((ld, _, buf)) if *ld == d => buf.push(c),
+                _ => out.push((d, 0, c.to_string())),
+            }
+        }
+        for chunk in &mut out {
+            if chunk.0 {
+                chunk.1 = chunk.2.parse().unwrap_or(0);
+            }
+        }
+        NaturalKey(out)
+    }
+}
+
+impl Ord for NaturalKey {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        for (x, y) in self.0.iter().zip(other.0.iter()) {
+            let ord = if x.0 && y.0 { x.1.cmp(&y.1).then_with(|| x.2.cmp(&y.2)) } else { x.2.cmp(&y.2) };
+            if ord != std::cmp::Ordering::Equal {
+                return ord;
+            }
+        }
+        self.0.len().cmp(&other.0.len())
+    }
+}
+
+impl PartialOrd for NaturalKey {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
 /// `text` matches `pattern` with `*` (any text) and `?` (one character), case-sensitive.
 /// Runs in time `pattern × text` without recursion, so long texts and many `*` stay
 /// cheap (the servers match names of requests against the patterns of grants).

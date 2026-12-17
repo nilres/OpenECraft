@@ -411,7 +411,12 @@ pub struct Part {
     pub power: String,
     pub tech_data: String,
     pub certificates: String,
+    /// Address of the datasheet (see also [`Part::datasheet_url`]).
     pub datasheet: String,
+    /// Links to the manufacturer's pages and files: product page, manuals, EDZ, 3D
+    /// models, … ([`crate::LinkKind`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<crate::PartLink>,
     // Mounting
     pub width: f32,
     pub height: f32,
@@ -468,6 +473,10 @@ pub struct Part {
     /// by pointer).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub model_3d: Option<Shared<Mesh3d>>,
+    /// Light distribution of a luminaire, read from the manufacturer's LDT or IES file
+    /// ([`crate::photometry`]); it travels with the part like its 3D model.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub photometry: Option<Shared<crate::photometry::Photometry>>,
     /// Terminals for wiring in the panel layout; empty: generated from the function
     /// templates ([`Part::connection_points_or_default`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -494,6 +503,9 @@ pub struct Part {
     /// parts by this id, not by number).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub portal_id: String,
+    /// The licence or the source of the data, as whoever added the part states it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub licence: String,
 }
 
 /// The symbols of installation plans (IEC 60617-11) of the built-in symbol library:
@@ -563,6 +575,7 @@ impl Default for Part {
             tech_data: String::new(),
             certificates: String::new(),
             datasheet: String::new(),
+            links: Vec::new(),
             width: 0.0,
             height: 0.0,
             depth: 0.0,
@@ -583,6 +596,7 @@ impl Default for Part {
             components: Vec::new(),
             model_2d: None,
             model_3d: None,
+            photometry: None,
             connection_points: Vec::new(),
             catalog: String::new(),
             lifecycle: Lifecycle::Active,
@@ -591,6 +605,7 @@ impl Default for Part {
             revision: 0,
             modified: 0,
             portal_id: String::new(),
+            licence: String::new(),
         }
     }
 }
@@ -653,12 +668,15 @@ impl Part {
             return true;
         }
         let f = f.to_lowercase();
-        [&self.number, &self.type_number, &self.order_number, &self.manufacturer, &self.description, &self.group, &self.subgroup, &self.catalog]
-            .iter()
-            .any(|s| s.to_lowercase().contains(&f))
+        self.text_fields().iter().any(|s| s.to_lowercase().contains(&f))
     }
 
-    /// Short summary of the function template, e.g. "Coil, Main3, NO".
+    /// The fields [`Part::matches_text`] looks in (and the search index of the parts), named
+    /// by [`TEXT_FIELDS`].
+    pub fn text_fields(&self) -> [&str; TEXT_FIELDS.len()] {
+        [&self.number, &self.type_number, &self.order_number, &self.manufacturer, &self.description, &self.group, &self.subgroup, &self.catalog]
+    }
+
     /// Value of a `Name: value` line of the technical data (e.g. the cores of a cable).
     pub fn tech_value(&self, name: &str) -> Option<&str> {
         self.tech_data.lines().find_map(|l| {
@@ -720,6 +738,10 @@ impl PartRef {
         if self.total {self.count} else {self.count.max(1)}
     }
 }
+
+/// The names of the fields of [`Part::text_fields`], in their order: the search index of the
+/// parts names them in its header, so that an index of other fields is built anew.
+pub const TEXT_FIELDS: [&str; 8] = ["number", "type_number", "order_number", "manufacturer", "description", "group", "subgroup", "catalog"];
 
 /// The global parts database.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

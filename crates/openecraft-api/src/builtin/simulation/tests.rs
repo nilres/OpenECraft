@@ -171,7 +171,7 @@ fn the_program_of_the_plc_is_set_and_runs_in_the_simulation() {
 }
 
 #[test]
-fn faults_trips_and_the_direction_of_motors_are_part_of_the_steps_and_the_state() {
+fn faults_trips_short_circuits_and_the_direction_of_motors_are_part_of_the_steps_and_the_state() {
     let mut s = relay();
     let v = run(&mut s, "simulate", json!({ "steps": "fault -K1 short; wait 0.1; expect -F1 off" })).unwrap();
     assert_eq!(v["passed"], true, "{v}");
@@ -181,8 +181,14 @@ fn faults_trips_and_the_direction_of_motors_are_part_of_the_steps_and_the_state(
     assert_eq!(trips.len(), 1);
     assert!(trips[0]["device"].as_str().unwrap().ends_with("-F1") && trips[0]["current"].as_f64().unwrap() > 60.0, "{trips:?}");
     assert_eq!(trips[0]["time"], 0.01);
+    // The short circuit began with the fault and ended with the trip.
+    let shorts = v["state"]["shorts"].as_array().unwrap();
+    assert_eq!(shorts.len(), 1, "{shorts:?}");
+    assert!(shorts[0]["through"].as_array().unwrap().iter().any(|t| t.as_str().unwrap().ends_with("-K1")), "{shorts:?}");
+    assert_eq!((shorts[0]["time"].clone(), shorts[0]["present"].clone()), (json!(0.0), json!(false)));
     // At rest nothing has tripped.
-    assert!(run(&mut s, "simulate", json!({})).unwrap()["state"].get("trips").is_none());
+    let rest = run(&mut s, "simulate", json!({})).unwrap();
+    assert!(rest["state"].get("trips").is_none() && rest["state"].get("shorts").is_none());
     // A motor that runs says how it turns.
     let mut s = with_project(sample::demo_project());
     let v = run(&mut s, "simulate", json!({ "steps": "press -S3; wait 0.2; release -S3; wait 0.5; expect -M1 forward" })).unwrap();
@@ -271,4 +277,189 @@ fn the_options_are_set_and_the_state_tells_cables_motors_and_hoses() {
     let drop = (s.plugins.report("simulation_voltage_drop").unwrap().run)(prj, &an).unwrap();
     assert!(drop.rows.iter().any(|r| r[1].ends_with("-W1") && r[3] == "15 m"), "{:?}", drop.rows.first());
     assert!(run(&mut s, "simulate", json!({})).unwrap()["state"].get("hoses").is_none(), "no fluid power plan");
+}
+
+const SIMULATION_REPORTS: [&str; 5] = ["simulation_operating_point", "simulation_assumptions", "simulation_scenarios", "simulation_voltage_drop", "simulation_pressures"];
+
+fn analysed(s: &Session, cache: &mut openecraft_core::analysis::QueryDb) -> Analysis {
+    let mut an = cache.analyse(s.project().unwrap());
+    an.set_reports(s.plugins.reports().cloned());
+    an
+}
+
+fn tables(s: &Session, an: &Analysis) -> Vec<std::sync::Arc<openecraft_core::table::Table>> {
+    SIMULATION_REPORTS.iter().map(|n| an.report(s.project().unwrap(), openecraft_core::model::ReportId::new(n)).unwrap()).collect()
+}
+
+#[test]
+fn the_simulation_reports_declare_their_reads_and_follow_their_edits() {
+    let mut s = relay();
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "press -S2; wait 0.5; expect -K1 on" })).unwrap();
+    assert!(SIMULATION_REPORTS.iter().all(|n| s.plugins.report(n).unwrap().reads.is_some()), "declared, not wrapped");
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let first = analysed(&s, &mut cache);
+    let before = tables(&s, &first);
+    assert_eq!(first.reports_computed(), 5);
+    for (name, table) in SIMULATION_REPORTS.iter().zip(&before) {
+        let direct = (s.plugins.report(name).unwrap().run)(s.project().unwrap(), &first).unwrap();
+        assert_eq!(**table, direct, "{name}: the query gives what the function gives");
+    }
+    assert!(!before[0].rows.is_empty() && !before[2].rows.is_empty());
+
+    // What the reports do not read, and an analysis of the same project, compute nothing.
+    {
+        let prj = s.project_mut().unwrap();
+        prj.info.name.push('x');
+        prj.report_blocks.push(Default::default());
+        prj.revisions.push(Default::default());
+        prj.next_id += 10;
+    }
+    for an in [analysed(&s, &mut cache), analysed(&s, &mut cache)] {
+        let now = tables(&s, &an);
+        assert!(before.iter().zip(&now).all(|(a, b)| std::sync::Arc::ptr_eq(a, b)));
+        assert_eq!(an.reports_computed(), 5);
+        assert!(an.reports_undeclared().is_empty(), "{:?}", an.reports_undeclared());
+    }
+
+    // The scenarios (the rest of the project) and the pages are read.
+    run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": "expect -K1 off" })).unwrap();
+    let second = analysed(&s, &mut cache);
+    let changed = tables(&s, &second);
+    assert_eq!(second.reports_computed(), 10);
+    assert_ne!(*before[2], *changed[2], "the scenarios table follows the scenario");
+    s.project_mut().unwrap().pages[0].description.push('x');
+    let third = analysed(&s, &mut cache);
+    tables(&s, &third);
+    assert_eq!(third.reports_computed(), 15);
+    assert!(third.reports_undeclared().is_empty());
+}
+
+/// Every declared report of the plugins (the diagrams and the simulation) gives through its reader what its
+/// function gives on the whole project: on every example, the demo and an example with strips on a frame of its own
+/// (the cross references take the columns of the frame). The slowest test of this file (minutes in a debug build),
+/// so the quick profile skips it.
+#[test]
+fn every_declared_report_gives_the_table_of_its_function_on_the_examples_the_demo_and_a_project_with_frames() {
+    let mut projects: Vec<(String, Project)> = sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
+    projects.push(("demo".into(), sample::demo_project()));
+    let (key, mut framed) = projects.iter().find(|(_, p)| !openecraft_core::strips::strip_tags(p).is_empty()).cloned().expect("an example with strips");
+    let mut frame = openecraft_core::frame::find(&framed, openecraft_core::frame::DEFAULT);
+    (frame.name, frame.columns, frame.rows) = ("Plant 3x2".into(), 3, 2);
+    framed.forms.frames.push(frame);
+    framed.forms.default_frame = "Plant 3x2".into();
+    for pg in &mut framed.pages {
+        pg.frame.clear();
+    }
+    projects.push((format!("{key} on its own frame"), framed));
+    for (key, prj) in projects {
+        let mut s = with_project(prj);
+        let prj = s.project_mut().unwrap();
+        prj.simulation.scenarios.push(Scenario { name: "Rest".into(), ..Default::default() });
+        let an = analysed(&s, &mut openecraft_core::analysis::QueryDb::default());
+        let prj = s.project().unwrap();
+        let declared: Vec<_> = s.plugins.reports().filter(|r| r.reads.is_some()).collect();
+        assert!(declared.len() >= 8, "the diagrams, the layout reports and the simulation");
+        for r in declared {
+            let direct = (r.run)(prj, &an).unwrap();
+            assert_eq!(*an.report(prj, openecraft_core::model::ReportId::new(&r.name)).unwrap(), direct, "{} in {key}", r.name);
+        }
+        assert!(an.reports_undeclared().is_empty(), "{key}: {:?}", an.reports_undeclared());
+    }
+}
+
+#[test]
+fn the_simulation_reports_follow_the_device_models_of_the_plugins() {
+    let mut s = relay();
+    let mut cache = openecraft_core::analysis::QueryDb::default();
+    let first = analysed(&s, &mut cache);
+    let before = tables(&s, &first);
+    let computed = first.reports_computed();
+    let start = s.project().unwrap().pages.iter().flat_map(|p| &p.symbols).find(|x| x.tag.ends_with("-S2")).unwrap().sym.clone();
+    s.plugins.add(&Opener(start), Origin::External("opener".into())).unwrap();
+    let second = analysed(&s, &mut cache);
+    let after = tables(&s, &second);
+    assert_eq!(second.reports_computed(), computed + 5, "the models are an input of the reports");
+    assert_ne!(*before[0], *after[0], "the start button is closed at rest: the voltages differ");
+    s.plugins.set_enabled("opener", false);
+    let third = analysed(&s, &mut cache);
+    assert_eq!(*tables(&s, &third)[0], *before[0]);
+}
+
+#[test]
+fn the_stamp_of_the_models_is_their_generation_and_does_not_depend_on_addresses() {
+    let models = Models::default();
+    let (a, b) = (models_stamp(&models), models_stamp(&models));
+    assert_eq!(a, b, "the built-in fallback is a constant");
+    models.write().unwrap().set(models::builtin());
+    let set = models_stamp(&models);
+    assert_ne!(a, set);
+    assert_eq!(set, models_stamp(&models));
+    // The same models set again are another generation: a freed address cannot make them look like the old ones.
+    models.write().unwrap().set(models::builtin());
+    assert_ne!(set, models_stamp(&models));
+}
+
+#[test]
+fn the_simulation_commands_make_typed_steps_that_undo() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(sample::example("pneumatic_press").unwrap());
+    c.step("set_simulation_scenario", json!({ "name": "Start", "steps": "set -S2 on; wait 0.5; expect -MM1 forward" }));
+    c.step("set_simulation_scenario", json!({ "name": "Start", "new_name": "Press", "description": "Presses once" }));
+    c.step("delete_simulation_scenario", json!({ "name": "Press" }));
+    c.step("set_plc_program", json!({ "program": "Fault := FALSE;", "cycle_ms": 20 }));
+    c.step("set_simulation_options", json!({ "contact_bounce": true }));
+    c.step("set_simulation_motion", json!({ "name": "Slide", "forward": "-MB2", "time": 2, "switches": "-BG2 95-100" }));
+    c.step("delete_simulation_motion", json!({ "name": "Slide" }));
+    // The commands that read make no step; `simulate` and `list_simulation_devices` read the models of the host and keep their own body.
+    let reads = [
+        ("list_simulation_scenarios", json!({})),
+        ("get_plc_program", json!({})),
+        ("list_simulation_motions", json!({})),
+        ("simulate", json!({ "steps": "set -S2 on; wait 0.5" })),
+        ("list_simulation_devices", json!({})),
+    ];
+    c.reads(CTX_COMMANDS, &reads);
+    c.covers(CTX_COMMANDS);
+}
+
+#[test]
+fn simulation_numbers_that_are_no_finite_number_are_refused() {
+    let mut s = relay();
+    let before = s.project().unwrap().clone();
+    for bad in [json!({ "name": "Slide", "time": 1e300 }), json!({ "name": "Slide", "switches": "-BG1 0-inf" }), json!({ "name": "Slide", "switches": "-BG1 NaN-5" })] {
+        assert!(run(&mut s, "set_simulation_motion", bad.clone()).is_err(), "{bad}");
+    }
+    assert!(run(&mut s, "set_plc_program", json!({ "cycle_ms": 1e39 })).is_err());
+    for bad in ["wait inf", "wait NaN", "expect -K1 current > inf"] {
+        assert!(run(&mut s, "set_simulation_scenario", json!({ "name": "Start", "steps": bad })).is_err(), "{bad}");
+    }
+    assert_eq!(s.project().unwrap(), &before);
+}
+
+#[test]
+fn simulate_and_the_device_list_read_through_a_context_and_make_no_step() {
+    use crate::builtin::step_testing::{read, refused, Chain};
+    let mut c = Chain::new(sample::example("self_holding_relay").unwrap());
+    let builtin = models::builtin();
+    let steps = json!({ "steps": "press -S2; wait 0.2; release -S2; wait 0.5; expect -K1 on" });
+    let got = read(&c.plugins, &c.prj, "simulate", steps.clone()).unwrap();
+    assert_eq!(got, simulate(&c.prj, &crate::Args(steps.as_object().unwrap()), &builtin).unwrap());
+    assert_eq!(got["passed"], true);
+    let at_rest = read(&c.plugins, &c.prj, "simulate", json!({})).unwrap();
+    assert_eq!(at_rest, simulate(&c.prj, &crate::Args(&serde_json::Map::new()), &builtin).unwrap());
+    let list = read(&c.plugins, &c.prj, "list_simulation_devices", json!({})).unwrap();
+    assert_eq!(list, devices(&circuit(&c.prj, &builtin)));
+    c.prepare("set_simulation_scenario", json!({ "name": "Start", "steps": "press -S2; wait 0.2; expect -K1 on" }));
+    let played = read(&c.plugins, &c.prj, "simulate", json!({ "scenario": "Start" })).unwrap();
+    assert_eq!(played["passed"], true);
+    assert!(refused(&c.plugins, &c.prj, "simulate", json!({ "scenario": "Nope" })).contains("Nope"));
+    refused(&c.plugins, &c.prj, "simulate", json!({ "steps": "jump" }));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["simulate", "list_simulation_devices"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
 }

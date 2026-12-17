@@ -41,6 +41,16 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   `list_accessories`, `add_accessory`; Artikelserver: `GET /parts/{number}/accessories`;
   CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`; BMEcat-Referenzen der Arten
   `accessories` und `base_product`; EPLAN-XML `P_ARTICLE_ISACCESSORY`.
+- **Links** zu Seiten und Dateien des Herstellers (Reiter *Links*): das Datenblatt und
+  eine Liste von Links, jeder mit seiner Art (Produktseite, Datenblatt, Handbuch,
+  Zertifikat, Zeichnung, 3D-Modell, EPLAN-Daten (EDZ), Gerätebeschreibung (GSD, ESI),
+  Download-Seite) und einem optionalen Namen. Die Dateien bleiben auf der Seite des
+  Herstellers und sind so immer aktuell; die Artikeldetails, das Datenportal und die
+  Webseite des Artikelservers öffnen sie im Browser. Ein Katalog des Artikelservers hat
+  eigene Links (die Download-Seiten des Herstellers). Die mitgelieferten Kataloge geben
+  ihren Artikeln die Produktseite des Herstellers. CSV-Spalte `Links` (`Art Adresse
+  [Name]`, ` | ` dazwischen); BMEcat-Dokumente mit Webadresse und die externen Dokumente
+  von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) werden als Links gelesen und geschrieben.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
   sie unter der Baugruppe auf (verschachtelte Baugruppen aufgelöst, im Preis enthalten).
@@ -73,7 +83,8 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
 2D-Frontansicht (SVG) und 3D-Modell je Artikel:
 
 - **STL**, **OBJ**;
-- **STEP**: Volumen- und Flächenmodelle aus AP203- / AP214- / AP242-Dateien, nach ihrer
+- **STEP**: Volumen- und Flächenmodelle aus AP203- / AP214- / AP242-Dateien,
+  einschließlich elliptischer Kanten und Polylinien, mit ihren Flächenfarben, nach ihrer
   Baugruppenstruktur platziert (auch wo die Körper eines Teils an einer weiteren
   Darstellung hängen, wie in den CAD-Modellen von CADENAS, etwa denen von Rittal),
   tesselliert und in mm umgerechnet;
@@ -111,8 +122,8 @@ mit Griffen und Klemmen, Hager-Sicherungslasttrennschalter, Zähler und
 Reiheneinbaugeräte, DEHN-Ableiter mit ihren Steckmodulen, Beckhoff-EtherCAT-Klemmen,
  Netzteile von Phoenix Contact, Motorschutzschalter und
 Schütze von Siemens. Erzeugte Modelle sind eingefärbt (eine Farbe
-je Dreieck, `colors` des Netzes); importierte nehmen die Farbe, die die 3D-Ansicht
-dem Betriebsmittel gibt. Bodenstehende Artikel stehen aufrecht auf dem Boden eines Raums.
+je Dreieck, `colors` des Netzes), ebenso STEP-Modelle mit Flächenfarben; andere
+importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodenstehende Artikel stehen aufrecht auf dem Boden eines Raums.
 
 ## Artikel im Projekt
 
@@ -125,6 +136,8 @@ dem Betriebsmittel gibt. Bodenstehende Artikel stehen aufrecht auf dem Boden ein
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).
+- **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
+  (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
 
 ## Import und Export
 
@@ -234,7 +247,7 @@ Verbindungssymbole eines Fenstermakros werden zu nativen Objekten: T-Knoten (SPE
 
 Der Importer liest lokale Pin-Slot-Verweise und in Anführungszeichen gesetzte Verweise zur Potenzialweiterleitung über Stecker/Bezeichnung. Wechselseitige, eindeutige Verweise zwischen zugeordneten statischen Kontakten desselben Betriebsmittels erzeugen native Brücken. Einseitige Regeln, fehlende Ziele, unsichere Betriebsmittelidentitäten und nicht unterstütztes Betriebsmittelverhalten bleiben Diagnosen. Der Importer hält Autoverbinden-Unterbrechungen, Kabel-/Schirm-Metadaten und Verbindungsdefinitionspunkte getrennt von Leitungsstücken. Das Quell-XML enthält nicht unbedingt eine verlegte Drahtliste von Quelle zu Ziel. [EPLAN-Anschlusslogik](https://www.eplan.help/en-us/Infoportal/Content/Plattform/2022/Content/htm/xfctdefbrowsergui_d_anschlusslogik.htm)
 
-**Nicht aufgelöste Platzierungen** einer Artikelvariante aufklappen, um den Master, das Quellobjekt sowie die Stecker- und Klemmenbezeichnungen zu sehen. Für eine Datei oder einen ganzen Herstellerordner gibt `cargo run -p openecraft-edz --example inspect -- PATH --references` JSON-Zeilen mit nativen Pins, offenen Verweisen, Verbindungssteuerungen und dem Weiterleitungsstatus je Darstellung aus. Koordinaten an nicht aufgelösten Platzierungen sind Einfügepunkte. Eine geprüfte native Definition mit dem Schlüssel `user:eplan-lib:LIBRARY:NUMBER:VARIANT` liefert ausdrückliche Pin-Anker. Eine Platzierung in einpoliger Darstellung mit einer Bezeichnung je Pol an jedem Punkt der Definition (`1;2;3;4;5;6` für drei Pole an zwei Punkten) erhält an jedem Punkt einen Pin je Pol, in der Reihenfolge ihrer Bezeichnungen: `1` am ersten Punkt, `2` am zweiten, `3` wieder am ersten; die Bezeichnungen an einem Punkt werden als `1/3/5` geschrieben. Nicht registrierte PDF-Grafik kann zum Vergleich unter `user:pdf-review:LIBRARY:NUMBER` aufbewahrt werden und nimmt nicht an der Zuordnung teil.
+**Nicht aufgelöste Platzierungen** einer Artikelvariante aufklappen, um den Master, das Quellobjekt sowie die Stecker- und Klemmenbezeichnungen zu sehen. Für eine Datei oder einen ganzen Herstellerordner gibt `cargo run -p openecraft-edz --example inspect -- PATH --references` JSON-Zeilen mit nativen Pins, offenen Verweisen, Verbindungssteuerungen und dem Weiterleitungsstatus je Darstellung aus. Koordinaten an nicht aufgelösten Platzierungen sind Einfügepunkte. Eine geprüfte native Definition mit dem Schlüssel `user:eplan-lib:LIBRARY:NUMBER:VARIANT` liefert ausdrückliche Pin-Anker. Eine Platzierung in einpoliger Darstellung mit einer Bezeichnung je Pol an jedem Punkt der Definition (`1;2;3;4;5;6` für drei Pole an zwei Punkten) erhält an jedem Punkt einen Pin je Pol, in der Reihenfolge ihrer Bezeichnungen: `1` am ersten Punkt, `2` am zweiten, `3` wieder am ersten; die Bezeichnungen an einem Punkt werden als `1/3/5` geschrieben. Ein solches Symbol ist die einpolige Darstellung seines Betriebsmittels: Eine einpolige Verbindung zwischen zwei dieser Punkte steht für einen Leiter je Pol, von der ersten Bezeichnung des einen Punkts zur ersten des anderen (`2`–`1`, `4`–`3`, `6`–`5`), und die Prüfung **Einpolig / allpolig** meldet einen Leiter, den der Schaltplan nicht verbindet. Nicht registrierte PDF-Grafik kann zum Vergleich unter `user:pdf-review:LIBRARY:NUMBER` aufbewahrt werden und nimmt nicht an der Zuordnung teil.
 
 Unvollständige Varianten lassen sich prüfen und platzieren. Fehlende Mastersymbole, nicht unterstützte Eigenschaften, Platzhalterzustände und andere nicht behandelte Objekte werden gemeldet. Eingebettete Ebeneneinstellungen sowie ausdrückliche Stiftbreiten und vordefinierte Farben werden übernommen. Eigene Paletten, exakte Strichmuster und Füllungen können von EPLAN abweichen. Die automatische Rekonstruktion der Verdrahtung eines vollständigen EPLAN-Projekts und die Umwandlung von 3D-Modellen liegen außerhalb des 2D-Decoders. Ein erneuter Import aktualisiert unbearbeitete Grafik mit kompatiblen Endpunkten. Lokale Änderungen und vorhandene Pin-Geometrien haben Vorrang vor einer widersprechenden Revision.
 

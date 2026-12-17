@@ -13,6 +13,8 @@
 /.claude/worktrees/
 # Local parts server databases
 parts-db.json
+parts-db.sqlite
+parts-db.sqlite-*
 *.tmp
 # Python caches
 __pycache__/

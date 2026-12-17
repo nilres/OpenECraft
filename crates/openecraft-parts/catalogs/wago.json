@@ -3,9 +3,22 @@
     "id": "wago",
     "name": "WAGO",
     "manufacturer": "WAGO",
-    "version": "2026.1",
-    "description": "Splicing connectors for junction boxes: lever connectors 221 for all conductor types and push-in connectors 2273 for solid conductors. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Splicing connectors for junction boxes: lever connectors 221 for all conductor types and push-in connectors 2273 for solid conductors. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.wago.com/global/downloads",
+        "title": "WAGO downloads"
+      }
+    ]
   },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://www.wago.com/global/p/{order_number}"
+    }
+  ],
   "parts": [
     {
       "number": "WAGO.221-412",

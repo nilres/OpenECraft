@@ -98,3 +98,21 @@ fn full_screen_acts_in_every_window() {
     assert!(!Shortcut::parse("F11").unwrap().page_only());
     assert!(Shortcut::parse("Delete").unwrap().page_only());
 }
+
+#[test]
+fn the_keys_text_fields_edit_with_are_known() {
+    for k in ["Alt+Left", "Alt+Right", "Ctrl+Delete", "Ctrl+Backspace", "Ctrl+Shift+Left", "Alt+Up", "Ctrl+Home"] {
+        assert!(Shortcut::parse(k).unwrap().edits_text(), "{k}");
+    }
+    for k in ["Left", "Delete", "Ctrl+Z", "Alt+PageUp", "Ctrl+Shift+F6", "F"] {
+        assert!(!Shortcut::parse(k).unwrap().edits_text(), "{k}");
+    }
+}
+
+#[test]
+fn keys_stored_under_a_former_id_keep_working() {
+    let stored: BTreeMap<String, Vec<String>> = [("save_workspace".to_string(), vec!["Ctrl+Alt+S".to_string()])].into();
+    let s = Shortcuts::from_storage(&stored);
+    assert_eq!(s.cmd_text(Cmd::SaveWorkspace), "Ctrl+Alt+S");
+    assert_eq!(s.to_storage().keys().collect::<Vec<_>>(), ["workspace_save"], "saved under the current id");
+}

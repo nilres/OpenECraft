@@ -4,7 +4,7 @@
 | --- | --- |
 | **Status** | Proposal for discussion. Comments, questions and changes are welcome as GitHub issues or pull requests against the files of this folder |
 | **Scope** | The storage and software architecture OpenECraft is moving to; what is built when is in the [roadmap](../roadmap/README.md) |
-| **Open points** | In [decisions.md](../roadmap/decisions.md) and the [questions waiting for the maintainer](../roadmap/progress/README.md#questions-waiting-for-the-maintainer); [open-questions.md](open-questions.md) keeps the questions already decided |
+| **Open points** | In [decisions.md](../roadmap/decisions.md) and the [questions waiting for the maintainer](../roadmap/decisions.md#questions-waiting-for-the-maintainer); [open-questions.md](open-questions.md) keeps the questions already decided |
 
 The storage and software architecture the platform items of the [roadmap](../roadmap/README.md) build, split by topic so that a task reads only the file it needs. How EPLAN structures
 the same things is collected in [eplan-reference/structure.md](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/structure.md); this folder holds only OpenECraft's design.
@@ -63,6 +63,7 @@ interface.
 | [queries.md](queries.md) | Incremental queries, block property evaluation, reports |
 | [speed.md](speed.md) | Speed budgets |
 | [windows.md](windows.md) | Windows and workspaces |
+| [ui.md](ui.md) | The user interface: what it keeps from EPLAN and what it changes, the visual system, rules for UI changes |
 | [collaboration.md](collaboration.md) | Co-authoring, network share, mark-up |
 | [automation.md](automation.md) | AI agents and scripts |
 | [versions.md](versions.md) | Schema evolution and versions |

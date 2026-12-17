@@ -3,7 +3,7 @@
 //! or lost). A copy of the local project is kept, so that the changes can be compared,
 //! exported or taken over again on purpose; nothing of them is lost silently.
 
-use super::{changes, merge, page, Owned, Target};
+use super::{changes, merge, page, rows_by_page, Owned, Target};
 use crate::model::Project;
 use serde::{Deserialize, Serialize};
 
@@ -70,10 +70,16 @@ impl Kept {
         self.server.trim_end_matches('/') == server.trim_end_matches('/') && super::name_key(&self.name) == super::name_key(name)
     }
 
-    /// Targets whose kept version differs from `current` (the others need nothing).
+    /// Targets whose kept version differs from `current` (the others need nothing); a kept
+    /// page that `current` no longer has (another user removed it) differs too.
     pub fn differing(&self, current: &Project) -> Vec<Target> {
         let differ = changes(current, &self.project);
-        self.targets.iter().copied().filter(|t| differ.contains(t)).collect()
+        self.targets.iter().copied().filter(|t| differ.contains(t) || self.removed(current, *t)).collect()
+    }
+
+    /// `target` is a page of the kept version that `current` does not have.
+    pub fn removed(&self, current: &Project, target: Target) -> bool {
+        matches!(target, Target::Page(id) if page(current, id).is_none() && page(&self.project, id).is_some())
     }
 }
 
@@ -95,6 +101,8 @@ pub fn keep(list: &mut Vec<Kept>, kept: Kept) -> bool {
 /// `current` with the kept version of `targets` taken over, as a change of the user:
 /// it needs the locks like any other edit. Pages that only `current` has stay (pages of
 /// others added meanwhile), the review and the newest object id are those of `current`.
+/// A kept page that `current` no longer has comes back behind the page before it in
+/// `kept` (a change of the page list, which needs the lock of the project data too).
 pub fn restore(current: &Project, kept: &Project, targets: &[Target]) -> Project {
     let mut owned = Owned::default();
     for t in targets {
@@ -106,6 +114,17 @@ pub fn restore(current: &Project, kept: &Project, targets: &[Target]) -> Project
             if page(&out, p.id).is_none() {
                 out.pages.push(p.clone());
             }
+        }
+    }
+    let mut rows = None;
+    for (i, p) in kept.pages.iter().enumerate() {
+        if !targets.contains(&Target::Page(p.id)) || page(&out, p.id).is_some() {
+            continue;
+        }
+        let at = kept.pages[..i].iter().rev().find_map(|b| out.pages.iter().position(|o| o.id == b.id)).map_or(0, |j| j + 1);
+        out.pages.insert(at, p.clone());
+        if let Some(r) = rows.get_or_insert_with(|| rows_by_page(kept)).remove(&p.id) {
+            out.property_rows.absorb(r);
         }
     }
     out.review = current.review.clone();

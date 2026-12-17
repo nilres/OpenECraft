@@ -14,6 +14,8 @@ A project names who changed it last.	A projekt megnevezi, hogy ki módosította 
 A role is a set of rights. Grants give a user or a group a role on projects (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	A szerepkör jogok halmaza. A hozzárendelések egy felhasználónak vagy csoportnak szerepkört adnak projektekre (* és ? helyettesítő karakterként, * mindegyikre); a megtagadó hozzárendelés elveszi a szerepkör jogait, bármit adnak is más hozzárendelések.
 A role is a set of rights. Grants give a user or a group a role on the parts of a manufacturer (* and ? as wildcards, * for all); a deny grant takes the rights of the role away, whatever other grants give.	A szerepkör jogok halmaza. A hozzárendelések egy felhasználónak vagy csoportnak szerepkört adnak egy gyártó alkatrészeire (* és ? helyettesítő karakterként, * mindegyikre); a megtagadó hozzárendelés elveszi a szerepkör jogait, bármit adnak is más hozzárendelések.
 A user name must not be empty or contain blanks	A felhasználónév nem lehet üres, és nem tartalmazhat szóközt
+A workspace named {} exists already	Már van {} nevű munkaterület
+A workspace needs a name	A munkaterületnek nevet kell adni
 Accept any certificate (test installations only)	Bármely tanúsítvány elfogadása (csak teszttelepítések)
 Access rights	Hozzáférési jogok
 Access settings saved	Hozzáférési beállítások mentve
@@ -75,7 +77,6 @@ Central lubrication power units	Központi kenőaggregátok
 Centrifugal pumps	Centrifugálszivattyúk
 Centrifuge	Centrifuga
 Certificate	Tanúsítvány
-Changed	Módosítva
 Changed last	Legutóbb módosítva
 Changes allowed	Módosítás engedélyezett
 Check control valve	Visszacsapó szerelvény
@@ -123,7 +124,6 @@ DC-DC converter	DC-DC átalakító
 Dashboard	Irányítópult
 Data recorder	Mérésadat-rögzítő
 Database backup	Adatbázis biztonsági mentése
-Datasheet	Adatlap
 Defined roles	Meghatározott szerepkörök
 Delete catalog {} from the server?	Törli a(z) {} katalógust a szerverről?
 Delete catalog {}?	Törli a(z) {} katalógust?
@@ -135,6 +135,7 @@ Delete parts	Alkatrészek törlése
 Delete user {}? Their open projects are closed.	Törli a(z) {} felhasználót? A megnyitott projektjei bezárulnak.
 Delete user {}? Their sessions and favorites are removed.	Törli a(z) {} felhasználót? A munkamenetei és kedvencei eltávolításra kerülnek.
 Deleted	Törölve
+Device description (GSD, ESI)	Eszközleírás (GSD, ESI)
 Digital sensor, general	Digitális érzékelő, általános
 Directional control valves	Útszelepek
 Directional control valves, coaxial	Koaxiális útszelepek
@@ -144,11 +145,11 @@ Directory groups	A címtár csoportjai
 Directory {} exists already. Change it?	A(z) {} címtár már létezik. Módosítja?
 Dirt trap	Szennyfogó
 Discard the changes	Változtatások elvetése
-Discard the unsaved changes of {}?	Elveti a(z) {} nem mentett változtatásait?
 Discontinued	Megszűnt
 Display device	Kijelzőkészülék
 Document holder	Dokumentumtartó
 Door handle	Ajtófogantyú
+Download page	Letöltési oldal
 Drawings box	Rajztartó
 Drilling pattern: {} holes	Furatkép: {} furat
 Dryer	Szárító
@@ -158,6 +159,7 @@ Duration	Időtartam
 EDZ archive (7-Zip)	EDZ-archívum (7-Zip)
 EDZ archive (ZIP)	EDZ-archívum (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN data (EDZ)	EPLAN-adatok (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makró: {} ábrázolás, ebből {} a kapcsolási rajzhoz
 EPLAN parts XML	EPLAN alkatrész-XML
 Edit catalog {}	{} katalógus szerkesztése
@@ -184,6 +186,7 @@ Engine	Hajtógép
 Enter the address of an openecraft-parts-server and click Connect.	Adja meg egy openecraft-parts-server címét, és kattintson a Csatlakozás gombra.
 Environment variable with the password of the service account	Környezeti változó a szolgáltatásfiók jelszavával
 Evaporator	Elpárologtató
+Every link needs a web address (http, https)	Minden hivatkozáshoz webcím kell (http, https)
 Everybody who may read the parts sees it.	Mindenki látja, aki olvashatja az alkatrészeket.
 Excel	Excel
 Exhaust valves	Légtelenítő szelepek
@@ -306,16 +309,19 @@ No 2D front view: a plain rectangle is drawn	Nincs 2D elölnézet: egy egyszerű
 No 3D model: a box of the mounting dimensions is drawn	Nincs 3D-modell: a szerelési méretekből egy téglatest rajzolódik
 No devices found	Nem található készülék
 No ended sessions	Nincsenek befejezett munkamenetek
+No file for the system dictionary: set {}	Nincs fájl a rendszerszótárhoz: állítsa be ezt: {}
 No grants: the rights by manufacturer apply	Nincsenek hozzárendelések: a gyártó szerinti jogok érvényesek
 No grants: the roles of the users apply	Nincsenek hozzárendelések: a felhasználók szerepkörei érvényesek
 No grants: users have the rights of their role	Nincsenek hozzárendelések: a felhasználók a szerepkörük jogaival rendelkeznek
 No groups	Nincsenek csoportok
 No open sessions	Nincsenek nyitott munkamenetek
 No projects found	Nem található projekt
+No settings file for the level {}	Nincs beállításfájl a(z) {} szinthez
 No users	Nincsenek felhasználók
 Nobody works on a project	Senki sem dolgozik projekten
 Non-return valves	Visszacsapó szelepek
 None (only grants)	Nincs (csak hozzárendelések)
+Not a workspace file: {}	Nem munkaterület-fájl: {}
 Not mounted	Nincs felszerelve
 Not saved	Nincs mentve
 Nothing to save	Nincs mit menteni
@@ -338,6 +344,7 @@ OpenECraft parts server	OpenECraft alkatrészszerver
 OpenECraft project server	OpenECraft projektszerver
 Other file	Egyéb fájl
 Other labels	Egyéb címkék
+Other link	Egyéb hivatkozás
 Others	Egyéb
 Outlet	Kifolyó
 Outlet filter	Kilépő szűrő
@@ -394,6 +401,7 @@ Pressure intensifiers	Nyomásfokozók
 Pressure switches	Nyomáskapcsolók
 Pressure valves	Nyomásszelepek
 Previous	Előző
+Product page	Termékoldal
 Progressive feeders	Progresszív elosztók
 Project {} not found	A(z) {} projekt nem található
 Projects	Projektek
@@ -546,11 +554,13 @@ The groups would leave nobody who manages users	A csoportok után senki sem mara
 The last administrator cannot lose the right to manage users	Az utolsó rendszergazda nem veszítheti el a felhasználók kezelésének jogát
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	A cég logója: PNG, JPEG, GIF, WebP vagy SVG, legfeljebb 512 kB
 The macro {} was not read completely: {}	A(z) {} makró nem lett teljesen beolvasva: {}
+The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	A gyártó letöltési oldalai, online katalógusa és EPLAN-adatai a katalógus cikkeihez
 The password needs at least {} characters	A jelszónak legalább {} karakterből kell állnia
 The passwords do not match	A jelszavak nem egyeznek
 The project has no devices	A projektben nincsenek készülékek
 The project has no pages	A projektben nincsenek oldalak
 The project has no parts	A projektnek nincsenek alkatrészei
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	A projektkiszolgáló ({}) legfeljebb a(z) {} fájlformátumot fogadja el; a projekt {} formátumú. Frissítse a kiszolgálót.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	A projektek, amelyekre a szerepkör vonatkozik (* és ? helyettesítő karakterként), vesszővel elválasztva; üres: mind
 The registration is closed	A regisztráció le van zárva
 The registration is open	A regisztráció nyitva van
@@ -594,7 +604,9 @@ Transmitter	Távadó
 Transporter	Szállítóeszköz
 Undefined	Nem definiált
 Under the part (base)	A cikk alatt (alap)
+Unknown conflict rule: {} (refuse or rename)	Ismeretlen ütközési szabály: {} (refuse vagy rename)
 Unknown format	Ismeretlen formátum
+Unknown workspace template: {} ({})	Ismeretlen munkaterület-sablon: {} ({})
 Uploading {} to Vault ({} %)…	{} feltöltése a Vaultba ({} %)…
 Uploading {} to Vault…	{} feltöltése a Vaultba…
 User account	Felhasználói fiók

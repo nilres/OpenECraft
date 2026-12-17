@@ -1,8 +1,3 @@
-//! Autodesk Vault window: signing in, browsing and searching the folders of the vault,
-//! importing one of its files (project, parts, 2D / 3D model of a part, drawing,
-//! document, file of another system) and putting the project, exports and connector
-//! exports into the vault. The client is `crate::vault`.
-
 use openecraft_ui::icons::{self, Icon};
 use super::App;
 use crate::io::{Loaded, Purpose, PROJECT_EXT};
@@ -10,52 +5,11 @@ use crate::vault::{Origin, Reply, Use};
 use egui::RichText;
 use openecraft_api::params::text;
 use openecraft_client::vault::{item_records, Entry, FileVersion};
-use openecraft_core::integration::{self, CONNECTORS};
+use openecraft_integration::integration::CONNECTORS;
 use openecraft_i18n::{tr, tr_fmt};
-use openecraft_ui::part_editor::{self as pe, ModelKind};
+use openecraft_ui::part_editor::ModelKind;
 use serde_json::Map;
-
-/// Example address of a Vault server (not translated).
-const URL_HINT: &str = "https://vault.example.com";
-
-/// What is put into the vault.
-#[derive(Clone, Debug, Default, PartialEq)]
-enum What {
-    #[default]
-    Project,
-    /// An export of the registry, by name.
-    Export(String),
-    /// A connector of the integration layer, by index.
-    Connector(usize),
-}
-
-#[derive(Default)]
-pub struct VaultUi {
-    /// Use of the selected file; None: by its name.
-    using: Option<Use>,
-    /// Project part that gets a downloaded model.
-    model_part: String,
-    /// Connector reading a file of another system.
-    connector: usize,
-    what: What,
-    name: String,
-    comment: String,
-    /// History revision of the project when it was checked in.
-    pub(super) saving_rev: u64,
-}
-
-enum Action {
-    SignIn,
-    SignOut,
-    Refresh,
-    Up(usize),
-    Enter(String, String),
-    Search,
-    Import(FileVersion, Use),
-    Upload,
-    CheckIn,
-    SyncItems,
-}
+pub(crate) use openecraft_panes::app::vault_ui::*;
 
 impl App {
     /// Handles the answers of the vault.
@@ -93,13 +47,17 @@ impl App {
         match using {
             Use::Project => match openecraft_core::archive::read_project(&bytes) {
                 Ok((prj, conv)) => {
-                    // Saving goes back to the vault (Check in project), not to a local file.
-                    self.opened_newer = conv.newer().then_some(conv.from);
-                    self.replace_project(prj, None);
                     let folder = if file.parent_folder_id.is_empty() { self.vault.folder() } else { file.parent_folder_id.clone() };
-                    self.vault.origin = Some(Origin { folder, name: file.name.clone() });
-                    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {} from Vault (version {})", file.name, file.version_number()));
-                    self.notify(ctx, note);
+                    let origin = Origin { folder, name: file.name.clone() };
+                    let note = tr_fmt!("Opened {} from Vault (version {})", file.name, file.version_number());
+                    let open = Box::new(move |app: &mut App, _: &egui::Context| {
+                        // Saving goes back to the vault (Check in project), not to a local file.
+                        app.replace_project(prj, None);
+                        app.vault.origin = Some(origin);
+                    });
+                    // Earlier versions stay in the vault.
+                    let up = super::files::Upgrade { name: file.name.clone(), conv, keep: super::files::Keep::Stays, question: String::new(), note: Some(note), handle: None, open, decline: |_| {} };
+                    self.ask_upgrade(ctx, up);
                 }
                 Err(e) => self.notify_error(ctx, e),
             },
@@ -107,11 +65,7 @@ impl App {
             Use::Model => {
                 let number = self.vault_ui.model_part.clone();
                 let kind = if file.name.to_lowercase().ends_with(".svg") { ModelKind::Front2d } else { ModelKind::Mesh3d };
-                let part = self.session.prj.legacy_mut().parts.iter_mut().chain(self.parts_db.parts.iter_mut()).find(|p| p.number == number);
-                let msg = match part {
-                    Some(part) => pe::apply_model(part, kind, &file.name, &bytes).unwrap_or_else(|e| tr_fmt!("Model import failed: {}", e)),
-                    None => tr_fmt!("Model import failed: {}", tr_fmt!("part {} not found", number)),
-                };
+                let msg = import_part_model(&mut self.session, &mut self.parts_db, &number, kind, &file.name, &bytes).unwrap_or_else(|e| tr_fmt!("Model import failed: {}", e));
                 self.notify(ctx, msg);
             }
             Use::Drawing => self.import_drawing(ctx, &loaded(Purpose::Drawing)),
@@ -131,29 +85,33 @@ impl App {
         let ctx = &ui.ctx().clone();
         let mut actions = Vec::new();
         ui.scope(|ui| {
-            self.vault_login(ui, &mut actions);
-            if self.vault.signed_in {
-                ui.separator();
-                self.vault_browser(ui, &mut actions);
-                ui.separator();
-                self.vault_import(ui, &mut actions);
-                ui.separator();
-                self.vault_export(ui, &mut actions);
-                ui.separator();
-                if ui
-                    .button(tr("Update part links from Vault items"))
-                    .on_hover_text(tr("Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review"))
-                    .clicked()
-                {
-                    actions.push(Action::SyncItems);
+            egui::ScrollArea::vertical().id_salt("vault_pane").auto_shrink([false, false]).show(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| self.vault_login(ui, &mut actions));
+                if self.vault.signed_in {
+                    ui.add_space(6.0);
+                    openecraft_ui::ui_kit::card(ui, |ui| self.vault_browser(ui, &mut actions));
+                    ui.add_space(6.0);
+                    openecraft_ui::ui_kit::card(ui, |ui| self.vault_import(ui, &mut actions));
+                    ui.add_space(6.0);
+                    openecraft_ui::ui_kit::card(ui, |ui| {
+                        self.vault_export(ui, &mut actions);
+                        openecraft_ui::ui_kit::hairline(ui);
+                        if ui
+                            .button(tr("Update part links from Vault items"))
+                            .on_hover_text(tr("Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review"))
+                            .clicked()
+                        {
+                            actions.push(Action::SyncItems);
+                        }
+                    });
                 }
-            }
-            ui.separator();
-            ui.horizontal(|ui| {
-                if self.vault.busy() {
-                    ui.spinner();
-                }
-                ui.label(RichText::new(&self.vault.status).weak());
+                ui.add_space(6.0);
+                ui.horizontal(|ui| {
+                    if self.vault.busy() {
+                        ui.spinner();
+                    }
+                    ui.label(RichText::new(&self.vault.status).weak());
+                });
             });
         });
         for a in actions {
@@ -173,27 +131,28 @@ impl App {
             });
             return;
         }
-        egui::Grid::new("vault_login").num_columns(2).show(ui, |ui| {
+        let field_w = (ui.available_width() - 120.0).clamp(150.0, 320.0);
+        egui::Grid::new("vault_login").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Server"));
-            ui.add(egui::TextEdit::singleline(&mut v.url).hint_text(URL_HINT).desired_width(320.0));
+            ui.add(egui::TextEdit::singleline(&mut v.url).hint_text(URL_HINT).desired_width(field_w));
             ui.end_row();
             ui.label(tr("Vault"));
-            ui.add(egui::TextEdit::singleline(&mut v.vault_name).desired_width(320.0));
+            ui.add(egui::TextEdit::singleline(&mut v.vault_name).desired_width(field_w));
             ui.end_row();
             ui.label(tr("User name"));
-            ui.add(egui::TextEdit::singleline(&mut v.user).desired_width(320.0));
+            ui.add(egui::TextEdit::singleline(&mut v.user).desired_width(field_w));
             ui.end_row();
             ui.label(tr("Password"));
-            let r = ui.add(egui::TextEdit::singleline(&mut v.password).password(true).desired_width(320.0));
+            let r = ui.add(egui::TextEdit::singleline(&mut v.password).password(true).desired_width(field_w));
             if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                 actions.push(Action::SignIn);
             }
             ui.end_row();
             ui.label(tr("Access token"));
-            ui.add(egui::TextEdit::singleline(&mut v.token).password(true).hint_text(tr("Instead of user name and password")).desired_width(320.0));
+            ui.add(egui::TextEdit::singleline(&mut v.token).password(true).hint_text(tr("Instead of user name and password")).desired_width(field_w));
             ui.end_row();
         });
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             if ui.add_enabled(!v.url.trim().is_empty() && !v.busy(), egui::Button::new(tr("Sign in"))).clicked() {
                 actions.push(Action::SignIn);
             }
@@ -217,13 +176,14 @@ impl App {
                 }
             }
         });
-        ui.horizontal(|ui| {
-            let r = ui.add(egui::TextEdit::singleline(&mut v.search).hint_text(tr("Search below this folder")).desired_width(320.0));
+        ui.horizontal_wrapped(|ui| {
+            let search_w = (ui.available_width() - 90.0).clamp(140.0, 320.0);
+            let r = ui.add(egui::TextEdit::singleline(&mut v.search).hint_text(tr("Search below this folder")).desired_width(search_w));
             if (r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter))) || icons::text_button(ui, Icon::Find, tr("Search")).clicked() {
                 actions.push(Action::Search);
             }
         });
-        egui::ScrollArea::vertical().id_salt("vault_entries").max_height(240.0).auto_shrink([false, true]).show(ui, |ui| {
+        egui::ScrollArea::both().id_salt("vault_entries").max_height(240.0).auto_shrink([false, true]).show(ui, |ui| {
             egui::Grid::new("vault_grid").num_columns(4).striped(true).show(ui, |ui| {
                 ui.strong(tr("Name"));
                 ui.strong(tr("Version"));
@@ -325,11 +285,11 @@ impl App {
     }
 
     /// File name in the vault for `what`.
-    fn vault_name_for(&self, what: &What) -> String {
+    pub(super) fn vault_name_for(&self, what: &What) -> String {
         match what {
             What::Project => self.vault.origin.as_ref().map(|o| o.name.clone()).unwrap_or_else(|| self.suggested_name(PROJECT_EXT)),
             What::Export(name) => self.plugins.exporter(name).map(|e| self.suggested_name(&e.extension)).unwrap_or_default(),
-            What::Connector(i) => CONNECTORS.get(*i).map(|c| self.suggested_name(c.extension).replacen('.', &format!("_{}.", c.id), 1)).unwrap_or_default(),
+            What::Connector(i) => CONNECTORS.get(*i).map(|c| c.file_name(&openecraft_core::projects::file_stem(&self.session.prj.info.name))).unwrap_or_default(),
         }
     }
 
@@ -353,9 +313,10 @@ impl App {
             })
             .collect();
         let st = &mut self.vault_ui;
-        egui::Grid::new("vault_export").num_columns(2).show(ui, |ui| {
+        let field_w = (ui.available_width() - 140.0).clamp(150.0, 360.0);
+        egui::Grid::new("vault_export").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Put into the vault"));
-            egui::ComboBox::from_id_salt("vault_what").width(360.0).selected_text(selected).show_ui(ui, |ui| {
+            egui::ComboBox::from_id_salt("vault_what").width(field_w).selected_text(selected).show_ui(ui, |ui| {
                 for (o, title) in &options {
                     if ui.selectable_label(*o == what, title).clicked() {
                         what = o.clone();
@@ -364,10 +325,10 @@ impl App {
             });
             ui.end_row();
             ui.label(tr("File name"));
-            ui.add(egui::TextEdit::singleline(&mut st.name).desired_width(360.0));
+            ui.add(egui::TextEdit::singleline(&mut st.name).desired_width(field_w));
             ui.end_row();
             ui.label(tr("Comment"));
-            ui.add(egui::TextEdit::singleline(&mut st.comment).desired_width(360.0));
+            ui.add(egui::TextEdit::singleline(&mut st.comment).desired_width(field_w));
             ui.end_row();
         });
         if what != self.vault_ui.what {
@@ -386,7 +347,7 @@ impl App {
     /// Content of what is put into the vault.
     fn vault_content(&mut self, what: &What) -> Result<Vec<u8>, String> {
         match what {
-            What::Project => self.session.refuse_write().map(|()| self.session.prj.to_json().into_bytes()),
+            What::Project => self.session.prj.checked_json().map(String::into_bytes),
             What::Export(name) => {
                 let e = self.plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
                 let mut extra = Map::new();
@@ -398,8 +359,10 @@ impl App {
             What::Connector(i) => {
                 let c = CONNECTORS.get(*i).ok_or_else(|| tr_fmt!("Unknown connector: {}", i))?;
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                Ok(integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today).into_bytes())
+                match crate::app::integration_ui::integration_step(&mut self.session, &self.plugins, crate::app::integration_ui::Step::Export(c, today))? {
+                    crate::app::integration_ui::Done::Text(text) => Ok(text.into_bytes()),
+                    _ => Err("the export gave no file".to_string()),
+                }
             }
         }
     }
@@ -430,7 +393,11 @@ impl App {
                     Err(e) => self.notify_error(ctx, tr_fmt!("Export failed: {}", e)),
                 }
             }
-            Action::CheckIn => self.check_in_project(ctx),
+            Action::CheckIn => {
+                if let Err(e) = self.check_in_project() {
+                    self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            }
             Action::SyncItems => {
                 let numbers = self.session.prj.parts.iter().map(|p| p.number.clone()).collect();
                 self.vault.lookup_items(numbers);
@@ -439,16 +406,18 @@ impl App {
     }
 
     /// Checks the main project in as a new version of the file it was opened from,
-    /// whichever window is in front.
-    pub(super) fn check_in_project(&mut self, ctx: &egui::Context) {
+    /// whichever window is in front. An error: a drawing of it cannot be read.
+    pub(super) fn check_in_project(&mut self) -> Result<(), String> {
         self.with_main(|app| {
-            let Some(o) = app.vault.origin.clone() else { return };
-            if let Err(e) = app.session.refuse_write() {
-                return app.notify_warning(ctx, e);
-            }
+            let Some(o) = app.vault.origin.clone() else { return Ok(()) };
+            let data = app.session.prj.checked_json()?.into_bytes();
             app.vault_ui.saving_rev = app.session.history.rev;
             let comment = std::mem::take(&mut app.vault_ui.comment);
-            app.vault.upload(&o.folder, &o.name, app.session.prj.to_json().into_bytes(), &comment, true);
+            app.vault.upload(&o.folder, &o.name, data, &comment, true);
+            Ok(())
         })
     }
 }
+
+#[cfg(test)]
+mod tests;

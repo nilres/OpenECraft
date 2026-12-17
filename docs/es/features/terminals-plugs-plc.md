@@ -2,9 +2,11 @@
 
 Regletas de bornes con bornes de varios niveles y accesorios, conectores, tarjetas de PLC con el intercambio con las herramientas de programación de PLC, y los marcadores para el taller.
 
+Un borne nuevo se añade con el número siguiente a la regleta del último borne colocado o seleccionado; sin él comienza con el número 1 una regleta nueva con el siguiente identificador libre (`-X2` cuando existe `-X1`), nombrada según el formato de los identificadores de dispositivo del proyecto.
+
 ## Editor de regletas de bornes
 
-Orden de los bornes (subir / bajar, ordenar), renumeración 1 … n,
+Orden de los bornes (subir / bajar, ordenar; `move_terminal` coloca un borne delante de otro, y un borne nuevo ocupa su lugar entre sus vecinos según su designación), renumeración 1 … n,
 **puentes** (los bornes puenteados comparten su potencial), bornes de reserva (en el
 diagrama de bornes y en la lista de materiales);
 cada borne tiene su artículo: los bornes PE toman el artículo de la regleta con el dato
@@ -63,8 +65,8 @@ designación se trata como uno entre dos bornes de la regleta. **Tipos
 de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
 enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:
-`list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`, `renumber_jumpers`.
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Plano de bornes: cableado, barras, colores.** Junto a todos los dispositivos de su
 potencial, el plano de bornes nombra los dispositivos cableados directamente a cada
@@ -101,6 +103,12 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
+la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
+y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; los
+informes y las listas nombran un punto de conexión con designación tras el número de borna
+(`-X1:3:a`), y uno sin ella como antes (`-X1:3`) (#796).
+
 ## Conectores
 
 **Conectores** (*Dispositivos › Conectores…*, grupo de símbolos *Conectores*): macho y
@@ -109,7 +117,7 @@ identificador = conector (`-X10`), designación = pin. Los pines macho y hembra 
 misma designación están acoplados: el potencial pasa a través, los dos lados son
 conexiones distintas (números de hilo, cables). Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
-pines en el orden del conector con el lado hembra, el lado macho y el potencial; los
+pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan
 como reserva). La comprobación notifica los pines colocados dos veces y más pines de los
 que tienen los artículos del conector; la exportación KBL nombra el artículo de carcasa
@@ -165,7 +173,10 @@ conductores distinto del número de pines del conector IDC.
 las regletas de bornes con sus bornes en el orden del carril (niveles de los bloques de
 varios niveles) y las reservas, los conectores con sus pines y destinos y los pines no
 usados de los artículos de conector; un clic muestra uno colocado, las reservas y los
-pines no usados se arrastran a la página.
+pines no usados se arrastran a la página. El botón junto a *Regletas de bornes* (o
+**Nueva regleta de bornes…** en Dispositivos › Bornes y en la lista de regletas de la
+ventana de regletas) crea una regleta sin bornes; **Añadir un borne de reserva** en el
+menú de una regleta añade uno al final, listo para arrastrarlo a la página.
 
 ## Navegador de PLC
 
@@ -196,7 +207,11 @@ TwinCAT 3** (TcGVL, `AT %I*` / `AT %Q*`), variables para **Schneider Control Exp
 (XSY, `EBOOL` con direcciones topológicas), variables para **Phoenix Contact PLCnext Engineer**
 (PLCopen XML, `%IX` / `%QX`), comentarios de dispositivo para **Mitsubishi
 GX Works** (CSV, `X` / `Y` en octal) y variables globales IEC 61131-3 (CODESYS); se
-notifican las direcciones usadas en varias tarjetas.
+notifican las direcciones usadas en varias tarjetas. Cada exportación escribe los nombres de
+las variables en los caracteres y la longitud que acepta su herramienta (`ä` como `ae`, un
+espacio como `_`; como máximo 24 caracteres para STEP 7, 32 para Control Expert, 40 para
+Studio 5000, 128 para TIA Portal), los mantiene únicos y lista tras la exportación cada nombre
+simbólico que cambió.
 
 ## Marcado
 
@@ -215,5 +230,5 @@ separador, el encabezado y una fila por etiqueta impresa, para la exportación C
 texto y Excel; tablas de importación integradas para Phoenix Contact CLIP PROJECT,
 Weidmüller M-Print PRO, Brady, Murrplastik y Partex (puntos de partida – cópielos y
 ajústelos a la versión del programa), los esquemas propios se guardan en el proyecto
-(comandos `marking_schemes`, `set_marking_scheme`, exportadores `marking` /
-`marking_xlsx` con `scheme`).
+(comandos `marking_schemes`, `set_marking_scheme`, `move_marking_column`,
+exportadores `marking` / `marking_xlsx` con `scheme`).

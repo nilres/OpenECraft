@@ -2,11 +2,11 @@
 
 Roadmap item [3.25](../phase-3-project-file.md#3-25) (readable split files). Design:
 [ADR 0015](../../adr/0015-json-project-store.md) (accepted 2026-12-03), [storage.md](../../architecture/storage.md#storage),
-[ADR 0001](../../adr/0001-object-ids.md). Lane C. Cited code is `arch/next` at `0f05c9ad`, read and not run.
+[ADR 0001](../../adr/0001-object-ids.md). Cited code is `arch/next` at `0f05c9ad`, read and not run.
 **Assumption** marks what was not verified in code.
 
 **Decided:** the JSON files are the one store (decision [0.18](../decisions.md#d-0-18), accepted 2026-12-03;
-[JSON store only](../progress/README.md#json-store-only-decision-018)). 3.25 comes after 3.24 (the folder back on its
+[JSON store only](../../adr/0015-json-project-store.md#what-is-not-built)). 3.25 comes after 3.24 (the folder back on its
 files) and before 3.26 (operation journal).
 
 ## Goal and done-when
@@ -25,9 +25,10 @@ stays fast at any project size.
 
 ## Current state (`arch/next`)
 
-- **Split format** `crates/openecraft-core/src/storage.rs` (`LAYOUT = 1`, `RULES`, `split`, `split_since`, `join`):
+- **Split format** `crates/openecraft-core/src/storage.rs` (`LAYOUT = 3`, `RULES`, `split`, `split_since`, `join`):
   an index (`project.json` in the folder, `*.oecp` alone), `pages/<id>.json`, `data/<field>/<x>/<stem>.json` in 16
-  folders, `data/<field>/order.json`, `data/<field>.json`. Every file is one line (`line`).
+  folders, `data/<field>/order.json`, `data/<field>.json`. Every file is written by `storage::canonical` (PR 1); layouts 1
+  and 2 wrote one line (`line`).
 - **Rules:** `devices`, `strips`, `plugs`, `plc_cards`, `import_sources` are `Rule::Map` (one file per entry, named by
   tag plus 8 hex digits of its hash); `cables`, `harnesses` `Rule::List("id")`; `parts` `Rule::List("number")`;
   `symbols` `Rule::List("key")`; the rest `Rule::Whole`.
@@ -114,6 +115,35 @@ Plant A/
   A block left half full (after a branch switch or a reclone) stays so; the next record starts a new block. Rejected: bits of the ID for the kind (IDs no longer unique
   without the kind, a kind fixed into the ID, a change of ADR 0001) and counter modulo N (records made together
   spread over all files, N grows with the project).
+- **Result (PR 3):** `cables` and `harnesses` are `Rule::Group` (split layout 5, folder layout 8): group files of
+  16 by plain aligned ranges of the client's counter, `order.json` for the list order, the large-record rule with its
+  hysteresis decided by the file the store has (`storage::split_in`). The group size setting and kind blocks are not
+  built: the size stays 16 until the relayout command, and kind blocks come with the devices (PR 5), where the
+  groups fill; until then a cable group file holds few cables. Details in
+  [storage.md](../../architecture/storage.md) ("Group files").
+- **Result (PR 4):** `parts` is `Rule::Part` (split layout 6, folder layout 9), named by `storage::part_file`. Choices
+  against the text above: the name is ASCII, every byte of the UTF-8 number outside letters, digits and
+  `` -_+=.#()[]{},;'!@$&^`` written `%` and two hex digits (macOS and git on macOS rewrite names to NFD or NFC,
+  file systems that ignore case fold letters beyond ASCII such as the Kelvin sign, Chromium's file access refuses
+  format characters and other spaces at either end, and Linux counts 255 bytes, not characters); the prefix folder
+  is written in upper case (`sie.x` and `SIE.y` share `SIE/` on every system, as a file system that ignores case
+  would merge them anyway; the file of `sie.x` has the hash), and a prefix of one letter `A` to `F` is written `%41`
+  to `%46` (the spread folders `a` to `f` of layout 5 are the same folders where case is ignored); a leading dot,
+  a leading or trailing space and a trailing dot are written `%2E` or `%20` instead of getting a `%` before them
+  (hidden files; Windows drops a trailing dot or space even after a `%`); the reserved names are matched by the text
+  before their first dot (`CON.1` is reserved too) and include `COM0`, `LPT0`, `CONIN$`, `CONOUT$` (git for Windows) and the superscript `COM¹` to `LPT³`;
+  the prefix is cut to 16 characters and the name to 60 (the hash added when cut), not 100, so that a part path stays
+  about as long as the record names before it (Windows' 260 characters, git for Windows without `core.longpaths`); an
+  empty prefix or rest is written `%`. A part in its old file and in its new one (a merge across the layout change)
+  is read once, from the new file; an old file another program changed holds back the parts of that commit unless it
+  equals the new file, as the record files of layout 4 do; a folder's first save or commit adds the driver lines
+  for the part files to its `.gitattributes`. In a project folder the
+  part's file is its library file of 3.4 (`library/general/part/SIE/3RT2015-1BB41.json`): the envelope (format, ID,
+  kind, standard, key, name) holds the part file as its `item`, byte for byte as `data/parts/` has it, so the exact
+  number is its `key` and the item's first line, not the file's second line; folding the envelope away is left to
+  3.10. The name function lives in `openecraft-core` (`storage::part_file`) with the `blake3` crate; the parts
+  library of 3.10 takes it from there, or it moves to `openecraft-base` when the parts server needs it. Details in
+  [storage.md](../../architecture/storage.md) ("Part files").
 - **Changing the size** is a relayout command, committed on its own: every record of the kind moves to its new file,
   so open branches should be merged first and the command says so. The editor suggests a change (smaller groups when
   a group file passes about 1 MB, groups when a size-1 project passes about 20,000 files) and never changes it alone.
@@ -137,6 +167,9 @@ graphics.**
 - **Assumption:** the split of `texts` and `shapes` above. PR 2 starts by listing every reader of each `Page` field in
   `netlist`, `analysis`, `checks`, `reports`, `references`, `functions` and `device_boxes`; a field any of them reads is
   engineering, also when the table above says otherwise.
+- **Result (PR 2):** `texts` is engineering, free texts included: the check of the translations reads every text.
+  The graphics file holds `shapes`, `dimensions`, `images` and `document`. The reader list and the final split are in
+  [storage.md](../../architecture/storage.md) ("Engineering and graphics of a page").
 - The graphics file exists only when the page has drawn content; removing the last drawn object removes it.
 - Opening reads the engineering file of every page (analysis needs them all) and the graphics file only for a page
   that is drawn ([3.3](../phase-3-project-file.md#3-3), [3.27](../phase-3-project-file.md#3-27)). An edit of
@@ -149,7 +182,7 @@ One writer (`storage::canonical`) for every split file, so the same project alwa
 - **One property per line everywhere** (decided 2026-12-03): records, pages, and each placed object of a page
   (symbol, wire, shape, …), indented by two spaces per level. Length never changes the layout, so a property always
   sits on a line of its own, whatever its neighbours.
-- **Points stay inline** (`"pos": [120, 80]`); a list of points has one point per line, so moving one bend of a wire
+- **Points stay inline** (`"pos": {"x": 120, "y": 80}`, the form of `geom::P`; a list of numbers likewise, whatever its length, so adding an ID to a `via` changes one line); a list of points has one point per line, so moving one bend of a wire
   changes one line.
 - **Dense numeric data** (meshes, scanned plans) stays in native files beside the JSON (`models/`, `documents/`).
 - **Key order:** `id` first, then `name` or `tag`, then the struct's field order.
@@ -224,9 +257,10 @@ conventions test keeps `std::fs` out of the stores. Tests: the conformance suite
 system.
 
 **PR 1 (M). Canonical writer.** `storage::canonical` replaces `line` for every split file; the `skip_serializing_if`
-audit of `Page`, `SymbolInst`, `Wire`, `DeviceData`, `Cable` and the rest; whole numbers without `.0`; IDs written as
-`"client.counter"` strings; the tracking hashes change from SHA-256 to BLAKE3. `LAYOUT` 2;
-layout 1 still reads. Tests: same bytes after a second save, a default object writes only its keys, every example
+audit of `Page`, `SymbolInst`, `Wire`, `DeviceData`, `Cable` and the rest (split files only: `.oec` keeps every value);
+whole numbers without `.0`. `LAYOUT` 3 (3.28 took 2 for the client files), folder layout 5; layouts 1 and 2 still
+read, and the first save or commit after reading them writes every file. IDs written as `"client.counter"` strings moved to a later PR:
+it needs another raise of `LAYOUT`. The tracking hashes move from SHA-256 to BLAKE3 in [plan 3.27](3-27-open-cache.md) PR 1, without a raise: they are not in the project files (the names of embedded files stay SHA-256). Tests: same bytes after a second save, a default object writes only its keys, every example
 project round-trips, a one-symbol move is a one-line diff.
 
 **PR 2 (M). Engineering and graphics apart.** The reader list of every `Page` field (above), the split in `split` and
@@ -263,6 +297,16 @@ in the catalog (decided 2026-12-03):
 - `show_file` prints a file with every ID followed by its name; `find_device` finds a full tag's file and line.
 - A pre-commit hook (`openecraft-cli check --staged`, optionally `fmt`) that the editor installs when git is set up
   for a project ([3.29](../phase-3-project-file.md#3-29)) refuses a commit with broken files.
+- **Result (PR 7, second slice):** the check is the tool `check_files` (the name `check` runs the
+  engineering checks of a project), its logic `storage::file_check` in `openecraft-core`. It reads the files
+  themselves with the line of every value, so it also names what keeps a project from opening; only the IDs used
+  twice come from the project read from the files (`Project::object_ids`, as the verification counts them). The
+  references it follows are those whose target the files hold by ID: the section of a page and the enclosure or building level of its kind, the
+  structure rows of pages, report blocks, pre-planning and device names, the parent of a section, the panel items,
+  enclosures and building levels of the panel layout, the pages of the index, the records of the order files and
+  the page of a graphics file; baselines and revisions, copies of the project as it was, are left out, and a reference
+  into a file that does not parse is not followed. The parts and symbols of a project folder's library are only parsed. Schemas
+  (3.21) and the hook (3.29) are not part of it.
 
 **Conversion.** Every PR that raises `LAYOUT` reads the layout before it and writes the new one with the next save;
 the folder raises `FOLDER_LAYOUT` with it so an older build refuses the folder instead of reading it half. `.oec` and

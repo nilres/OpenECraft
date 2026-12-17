@@ -37,7 +37,7 @@ fn outputs(prj: &Project, exports: bool) -> Vec<String> {
     let none = serde_json::Map::new();
     for e in openecraft_core::exporters::builtin().into_iter().filter(|_| exports) {
         let result = (e.run)(prj, &an, &Args(&none));
-        out.push(format!("{} {:?}", e.name, result.map(openecraft_core::ext::Export::into_bytes)));
+        out.push(format!("{} {:?}", e.name, result.map(openecraft_core::ext::Exported::into_bytes)));
     }
     out
 }

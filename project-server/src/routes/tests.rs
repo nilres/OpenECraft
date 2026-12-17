@@ -120,6 +120,9 @@ async fn create_list_and_open() {
     let req = CreateRequest { name: "plant 1".into(), user: "ben".into(), project: Project::default() };
     let (status, text) = error(&app, "POST", "/api/v1/projects", &req).await;
     assert_eq!((status, text.as_str()), (StatusCode::CONFLICT, "project 'Plant 1' already exists"));
+    // The answer names the kind: a taken name, where the status 409 is also that of a lock.
+    let answer: ApiError = serde_json::from_str(&call(&app, "POST", "/api/v1/projects", None, serde_json::to_string(&req).unwrap()).await.1).unwrap();
+    assert_eq!(answer.code.as_deref(), Some(openecraft_parts::api::error_codes::NAME_CONFLICT));
     let req = CreateRequest { name: "../x".into(), user: "ben".into(), project: Project::default() };
     assert_eq!(error(&app, "POST", "/api/v1/projects", &req).await.0, StatusCode::BAD_REQUEST);
     let req = CreateRequest { name: "x".into(), user: " ".into(), project: Project::default() };
@@ -433,6 +436,8 @@ async fn lock_errors_name_the_page_and_hide_other_sessions() {
     let _: Status = ok(&app, "POST", &format!("{path}/lock"), &lock(&anna.session)).await;
     let (status, text) = error(&app, "POST", &format!("{path}/lock"), &lock(&ben.session)).await;
     assert_eq!((status, text), (StatusCode::CONFLICT, format!("page {} is locked by anna", page.name)));
+    let answer: ApiError = serde_json::from_str(&call(&app, "POST", &format!("{path}/lock"), None, serde_json::to_string(&lock(&ben.session)).unwrap()).await.1).unwrap();
+    assert_eq!(answer.code.as_deref(), Some(openecraft_parts::api::error_codes::LOCKED));
     // The session of a lock is the key to it: only its owner sees it.
     let seen: Status = ok(&app, "POST", &format!("{path}/status"), &ben.session).await;
     assert_eq!(seen.locks.len(), 1);
@@ -501,6 +506,33 @@ async fn saves_with_a_base_revision_lock_free_changes_and_report_the_rest() {
     assert!(msg.contains(&format!("page {}", saved.project.pages[1].name)), "{msg}");
     let snap: Snapshot = ok(&app, "GET", path, &()).await;
     assert_eq!(snap.project.pages[0].description, "anna 1");
+}
+
+/// An older program drops the binding of the definition points: only the page its user changed
+/// counts as changed, and the points are stored bound.
+#[tokio::test]
+async fn a_save_without_the_lines_of_definition_points_changes_no_other_page() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{ConnDef, Wire};
+    let app = app(None);
+    let mut project = two_pages();
+    for pg in &mut project.pages {
+        pg.wires.push(Wire { id: 1000 + pg.id, a: p(20.0, 20.0), b: p(60.0, 20.0), ..Default::default() });
+        pg.conn_defs.push(ConnDef { id: 2000 + pg.id, pos: p(30.0, 20.0), ..Default::default() });
+    }
+    let req = CreateRequest { name: "Plant 1".into(), user: "anna".into(), project };
+    let anna: Opened = ok(&app, "POST", "/api/v1/projects", &req).await;
+    let mut a = anna.snapshot.project.clone();
+    for c in a.pages.iter_mut().flat_map(|pg| &mut pg.conn_defs) {
+        assert_ne!(c.line, 0, "bound by the server");
+        (c.line, c.t) = (0, 0.0);
+    }
+    a.pages[0].description = "changed".into();
+    let first = a.pages[0].id;
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
+    let saved: Snapshot = ok(&app, "PUT", "/api/v1/projects/Plant%201", &req).await;
+    assert_eq!(saved.locks.iter().map(|l| l.target).collect::<Vec<_>>(), [Target::Page(first)]);
+    assert!(saved.project.pages.iter().flat_map(|pg| &pg.conn_defs).all(|c| c.line != 0 && c.t == 0.25));
 }
 
 #[tokio::test]
@@ -1230,12 +1262,13 @@ async fn a_save_of_a_newer_format_is_refused() {
     let app = app(None);
     let anna = create(&app, "anna").await;
     let mut newer = anna.snapshot.project.clone();
-    newer.format = openecraft_core::model::FORMAT + 1;
+    newer.format = openecraft_core::model::NEWEST_FORMAT + 1;
     newer.pages[0].description = "Newer".into();
     let req = SaveRequest { session: anna.session.clone(), project: newer, ..Default::default() };
     let (status, text) = call(&app, "PUT", "/api/v1/projects/Plant%201", None, serde_json::to_string(&req).unwrap()).await;
     assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{text}");
-    assert!(text.contains("newer version"), "{text}");
+    // The server names itself: it is the one to update.
+    assert!(text.contains("The project server (") && text.contains("Update the server"), "{text}");
     assert_eq!(properties(&app, "Plant%201").await.revision, anna.snapshot.revision);
 }
 
@@ -1248,4 +1281,94 @@ async fn the_page_and_the_api_answer_under_a_base_path() {
     for uri in ["/projects/project.js", "/projects/api/v1/texts", "/api/v1/texts"] {
         assert_eq!(get(&app, uri, None).await.0, StatusCode::OK, "{uri}");
     }
+}
+
+/// The answer of the server at `addr` to the head of an upload whose body is not sent:
+/// its status line and headers, and the body of an answer other than `100 Continue`.
+fn answer_to_head(addr: std::net::SocketAddr, head: &str) -> String {
+    use std::io::{Read, Write};
+    let mut stream = std::net::TcpStream::connect(addr).unwrap();
+    stream.set_read_timeout(Some(std::time::Duration::from_secs(10))).unwrap();
+    stream.write_all(head.as_bytes()).unwrap();
+    let (mut answer, mut buf) = (String::new(), [0u8; 4096]);
+    let done = |a: &str| a.contains("\r\n\r\n") && (a.starts_with("HTTP/1.1 100") || a.ends_with('}'));
+    while !done(&answer) {
+        match stream.read(&mut buf) {
+            Ok(0) | Err(_) => break,
+            Ok(n) => answer.push_str(&String::from_utf8_lossy(&buf[..n])),
+        }
+    }
+    answer
+}
+
+#[tokio::test]
+async fn a_save_is_refused_before_its_body_is_sent() {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    let app = app(Some(TOKEN)).into_make_service_with_connect_info::<std::net::SocketAddr>();
+    tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
+    let ask = |token: &str, length: usize| {
+        let head = format!("PUT /api/v1/projects/Plant HTTP/1.1\r\nhost: {addr}\r\nauthorization: Bearer {token}\r\ncontent-type: application/json\r\ncontent-length: {length}\r\nexpect: 100-continue\r\n\r\n");
+        tokio::task::spawn_blocking(move || answer_to_head(addr, &head))
+    };
+    // A wrong token and a body announced larger than the server takes: the answer comes
+    // at once, without asking for the body.
+    let wrong = ask("wrong", 16 << 20).await.unwrap();
+    assert!(wrong.starts_with("HTTP/1.1 401") && wrong.contains("missing or wrong access token"), "{wrong}");
+    let large = ask(TOKEN, MAX_BODY + 1).await.unwrap();
+    assert!(large.starts_with("HTTP/1.1 413") && large.contains("the most the server takes"), "{large}");
+    // A save the server takes is asked for.
+    assert!(ask(TOKEN, 10).await.unwrap().starts_with("HTTP/1.1 100 Continue"));
+}
+
+#[tokio::test]
+async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open() {
+    let app = app(None);
+    let anna = create(&app, "anna").await;
+    let ben = open(&app, "ben").await;
+    let path = "/api/v1/projects/Plant%201";
+    let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: anna.session.clone(), targets: vec![Target::Project] }).await;
+    let mut a = anna.snapshot.project.clone();
+    a.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    a.standards.order = vec!["iec".into()];
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
+    let (code, msg) = error(&app, "PUT", path, &req).await;
+    assert_eq!(code, StatusCode::CONFLICT);
+    assert!(msg.contains("file format") && msg.contains("1 other open sessions"), "{msg}");
+    let snap: Snapshot = ok(&app, "GET", path, &()).await;
+    assert!(snap.project.standards.libraries.is_empty() && snap.project.format == openecraft_core::model::FORMAT);
+    // Ben closes: the save goes through in the newer format.
+    let (code, _) = call(&app, "POST", &format!("{path}/close"), None, serde_json::to_string(&ben.session).unwrap()).await;
+    assert!(code.is_success());
+    let saved: Snapshot = ok(&app, "PUT", path, &req).await;
+    assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
+    assert!(!saved.project.standards.libraries.is_empty());
+}
+
+#[tokio::test]
+async fn a_function_is_not_deleted_where_its_placement_is_locked() {
+    use openecraft_core::model::SymbolInst;
+    let app = app(None);
+    let anna = create(&app, "anna").await;
+    let path = "/api/v1/projects/Plant%201";
+    let (p1, p2) = (anna.snapshot.project.pages[0].id, anna.snapshot.project.pages[1].id);
+    let save = |project: &Project, base_revision: u64| SaveRequest { session: anna.session.clone(), project: project.clone(), base_revision, ..Default::default() };
+    let mut a = anna.snapshot.project.clone();
+    let symbol = |id: u64, function: u64, text: &str| SymbolInst { id, sym: "coil".into(), tag: "-K901".into(), function, function_text: text.into(), ..Default::default() };
+    let (f, s) = (a.new_id(), a.new_id());
+    a.pages[0].symbols.push(symbol(f, 0, "Pump"));
+    a.pages[1].symbols.push(symbol(s, f, ""));
+    let saved: Snapshot = ok(&app, "PUT", path, &SaveRequest { release: vec![Target::Page(p2)], ..save(&a, anna.snapshot.revision) }).await;
+    let ben = open(&app, "ben").await;
+    let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: ben.session.clone(), targets: vec![Target::Page(p2)] }).await;
+    let mut a = saved.project.clone();
+    a.pages[0].symbols.retain(|s| s.id != f);
+    openecraft_core::placements::changes(&a, &saved.project).apply(&mut a, &saved.project);
+    let after: Snapshot = ok(&app, "PUT", path, &save(&a, saved.revision)).await;
+    assert_eq!(after.project.pages, saved.project.pages, "neither half is taken over");
+    let mut ignored = after.ignored.clone();
+    ignored.sort();
+    let mut both = vec![Target::Page(p1), Target::Page(p2)];
+    both.sort();
+    assert_eq!(ignored, both);
 }

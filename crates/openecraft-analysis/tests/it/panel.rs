@@ -27,8 +27,25 @@ fn layout_material_in_bom() {
     let ducts: Vec<(String, String)> = below(DUCT_PART).into_iter().map(|r| (r.1, r.2)).collect();
     assert_eq!(ducts, [("2", "Cut length 670 mm"), ("2", "Cut length 550 mm"), ("2", "Cut length 470 mm")].map(|(n, t)| (n.to_string(), t.to_string())));
     // Integration exports do not count the pieces as material of their own.
-    let lines = openecraft_core::integration::bom(&prj, &an);
+    let lines = openecraft_integration::integration::bom(&prj, &an);
     assert_eq!(lines.iter().filter(|l| l.part == RAIL_PART).count(), 1);
+}
+
+#[test]
+fn wire_list_shows_the_number_of_open_wires() {
+    // #465: a wire not routed (device not placed) lost its wire number in the wire list.
+    let mut prj = demo_project();
+    let an = openecraft_analysis::checked_analysis(&prj);
+    openecraft_core::wirenum::renumber(&mut prj, &an.open, &an.netlist, true);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    for w in &an.open_wires {
+        let c = an.connections.iter().find(|c| openecraft_core::netlist::pin_designation(&prj, c.a) == w.from && openecraft_core::netlist::pin_designation(&prj, c.b) == w.to).unwrap();
+        assert_eq!(w.number, c.number, "{} - {}", w.from, w.to);
+    }
+    assert!(an.open_wires.iter().any(|w| !w.number.is_empty()));
+    let report = an.report(&prj, openecraft_core::model::ReportKind::PanelWiring).unwrap();
+    let open: Vec<&str> = report.rows.iter().skip(report.rows.len() - an.open_wires.len()).map(|r| r[1].as_str()).collect();
+    assert_eq!(open, an.open_wires.iter().map(|w| w.number.as_str()).collect::<Vec<_>>());
 }
 
 #[test]

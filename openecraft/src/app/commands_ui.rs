@@ -1,17 +1,48 @@
-//! Runs the commands of `crate::commands` for the ribbon, the backstage, the quick
-//! access row, the context menus, the command search and the shortcuts: whether a
-//! command can run now, whether a toggle is on, the entries of the menus that change
-//! with the project, and the global shortcuts.
-
+use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
-use openecraft_core::arrange::{self, Align};
+use openecraft_core::arrange::Align;
+use openecraft_core::lighting::SceneKind;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
+use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
+use openecraft_core::symlib;
+pub(crate) use openecraft_panes::app::commands_ui::*;
+use super::plugins_ui::run_named;
+use serde_json::json;
+
+/// Changes the open project by `f` as one undo step named `command` ([`edit_copy`]) and gives what `f` gave. When `f`
+/// fails nothing changes and no step is made.
+fn step<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<R, String> {
+    let mut out = None;
+    edit_copy(session, command, |prj| {
+        out = Some(f(prj)?);
+        Ok(())
+    })?;
+    Ok(out.expect("the change ran"))
+}
+
+/// Runs the command `name` of a plugin with `args` as one undo step; refused, saying why, when its plugin is switched
+/// off. When it fails nothing changes.
+fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+    if plugins.command(name).is_none() {
+        return Err(tr("The plugin of this command is switched off").to_string());
+    }
+    run_named(session, plugins, name, args)
+}
 
 impl App {
+    /// The ends of the connection of the selected wire on the current page, as (source, target).
+    pub(super) fn selected_connection(&self) -> Option<[String; 2]> {
+        let prj = &self.session.prj;
+        let page = self.session.page;
+        let wire = self.editor.selection.iter().find(|id| prj.pages.get(page).is_some_and(|p| p.wires.iter().any(|w| w.id == **id)))?;
+        let c = openecraft_core::netlist::ends::of_wire(prj, self.session.analysis.connections.as_slice(), page, *wire)?;
+        Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
+    }
+
     /// Whether a command can run now.
     pub(super) fn cmd_enabled(&self, cmd: Cmd) -> bool {
         let has_sel = !self.editor.selection.is_empty();
@@ -28,47 +59,78 @@ impl App {
             return false;
         }
         match cmd {
-            Cmd::Undo => self.session.history.can_undo(),
+            Cmd::Undo => self.session.can_undo(),
+            Cmd::AddPluginSymbols => self.plugins.symbols().any(|s| self.session.prj.symbol(&s.key).is_none()),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
-            Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
+            // In the lighting view Delete takes the furniture or the task area picked.
+            Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
+            Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.is_some(),
+            Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
+            // The views of the page editor, while it is the document worked in.
+            Cmd::ViewBack | Cmd::ViewForward => matches!(self.active_doc, Pane::Page | Pane::PageView(_) | Pane::Project(_)) && self.can_step_view(cmd == Cmd::ViewForward),
             Cmd::PreviousPage => page > 0,
             Cmd::NextPage => page + 1 < pages,
             Cmd::MovePageUp => page > 0 && openecraft_core::sections::of_page(&self.session.prj, page - 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::MovePageDown => page + 1 < pages && openecraft_core::sections::of_page(&self.session.prj, page + 1) == openecraft_core::sections::of_page(&self.session.prj, page),
             Cmd::DeletePage => self.session.may_delete_page(page, self.page_held_by_other(page)),
+            Cmd::DuplicatePage | Cmd::CopyPages => !self.chosen_pages().is_empty(),
+            Cmd::PastePages => self.page_clip.is_some(),
             Cmd::CheckInVault => self.vault.origin.is_some() && self.vault.signed_in && !self.vault.busy(),
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
-            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer(),
+            Cmd::EditSymbol => self.selected_symbol().is_some(),
+            Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
+            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
+            Cmd::NewTerminalStrip => !self.view_only(),
+            Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
+            Cmd::LightingArrange => self.lighting.can_arrange(),
+            Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver | Cmd::LightingEscapeRoute => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
-            Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
+            Cmd::DeleteCompletely => has_sel && !self.view_only(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
             Cmd::View3dInWindow => self.own_windows,
-            Cmd::PageInWindow => self.own_windows && self.shell.windows.find(Pane::Page).is_none(),
+            Cmd::PageInWindow => {
+                self.own_windows
+                    && match self.shell.windows.main_window() {
+                        Some(id) => self.shell.windows.find(Pane::Page) != Some(id),
+                        None => self.shell.windows.find(Pane::Page).is_none(),
+                    }
+            }
+            Cmd::MainWorkingWindow => self.can_mark_window(),
+            Cmd::NextOpenPane | Cmd::PreviousOpenPane => !self.closed,
+            Cmd::NextTab | Cmd::PreviousTab => self.tab_group_pane().is_some_and(|(p, id)| self.pane_tree(id).and_then(|t| crate::dock::next_tab(t, p, true)).is_some()),
             Cmd::PageToMainWindow => self.shell.windows.find(Pane::Page).is_some(),
             Cmd::OpenInNewWindow | Cmd::NewInNewWindow => self.own_windows && !self.closed,
+            // The second pages are pages of the main project.
+            Cmd::SecondPageRight | Cmd::SecondPageBelow | Cmd::FreezePage => self.current == crate::projects::MAIN && pages > 0,
+            Cmd::SecondPageInWindow => self.own_windows && self.current == crate::projects::MAIN && pages > 0,
             Cmd::GatherWindows => self.own_windows && !self.shell.windows.is_empty(),
             Cmd::CheckForUpdates => crate::updater::supported() && !self.updater.busy(),
             Cmd::InstallUpdate => matches!(self.updater.state(), crate::updater::State::Ready { .. }),
             Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. } | crate::updater::State::Downloaded { .. }),
             Cmd::SkipUpdate => self.updater.skippable().is_some(),
+            Cmd::InsertRefDrawing => pages > 0,
+            Cmd::ReloadRefDrawings => openecraft_core::ref_drawing::any(&self.session.prj),
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
+            Cmd::NewProjectId => self.session.saves_per_operation(),
             Cmd::NextPageTab | Cmd::PreviousPageTab | Cmd::ClosePageTab => self.page_tabs.len() > 1,
+            Cmd::HidePane => self.hide_target().is_some(),
+            Cmd::DockPane => self.dock_target().is_some(),
             Cmd::LayoutDoorInside | Cmd::LayoutDoor | Cmd::LayoutFront => self.panel_ui.view == crate::panel_ui::View::Front && !self.panel_ui.in_room,
             Cmd::LayoutWalls => self.panel_ui.view != crate::panel_ui::View::ThreeD,
             Cmd::LayoutPlanes => self.panel_ui.view != crate::panel_ui::View::ThreeD && !self.panel_ui.in_room,
             Cmd::LayoutBusbar | Cmd::LayoutCutout | Cmd::LayoutRoutingPath | Cmd::LayoutReservation | Cmd::LayoutHeat | Cmd::LayoutNcData => !self.panel_ui.in_room,
-            Cmd::LayoutPlatePlane | Cmd::LayoutPartition | Cmd::LayoutSwingFrame => !self.panel_ui.in_room,
+            Cmd::LayoutPlatePlane | Cmd::LayoutPartition | Cmd::LayoutBarrier | Cmd::LayoutSwingFrame => !self.panel_ui.in_room,
             Cmd::LayoutWallPart | Cmd::LayoutInstallation | Cmd::LayoutFloorPart | Cmd::LayoutPipeRun | Cmd::LayoutDrawWalls | Cmd::LayoutInnerWalls | Cmd::LayoutRoomDoor | Cmd::LayoutRoomWindow | Cmd::LayoutRoomPenetration | Cmd::LayoutRoomEntry => self.panel_ui.in_room,
             Cmd::LayoutFloorPlan => self.panel_ui.in_room || self.panel_ui.site,
             Cmd::LayoutRackPart => self.session.prj.layout.enclosures.get(self.panel_ui.enclosure).is_some_and(openecraft_core::panel::is_rack),
@@ -80,15 +142,59 @@ impl App {
             Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutOpenDucts => self.panel_ui.view == crate::panel_ui::View::ThreeD,
             Cmd::SimulationPause | Cmd::SimulationReset | Cmd::SimulationExport => self.simulation.sim.running(),
             Cmd::SimulationStep => self.simulation.sim.running() && self.simulation.sim.paused,
+            // A point is typed while a tool waits for one (or for the base point), on a page
+            // in the main window: the window opens there, where the keys reach it.
+            Cmd::EnterCoordinates => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none() && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
+            Cmd::SetBasePoint => pages > 0 && self.active_doc.is_page() && !self.closed,
+            Cmd::ResetBasePoint => self.page_id().is_some_and(|id| self.editor.coords.base_on(id).is_some()),
+            // The keys reach the page of the main window, as for Enter coordinates.
+            Cmd::KeyboardCursor => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none(),
             _ => true,
         }
+    }
+
+    /// The project in front may only be viewed here: a viewer of a shared project, or a folder of
+    /// the browser another tab edits.
+    pub(super) fn view_only(&self) -> bool {
+        self.remote.viewer() || self.edited_in_another_tab()
+    }
+
+    /// The main project is a folder of the browser another tab edits.
+    pub(super) fn main_view_only(&self) -> bool {
+        self.remote.viewer() || self.browser_read_only
+    }
+
+    /// The project in front is the main one, a folder of the browser another tab edits; the project
+    /// of another window is not.
+    pub(super) fn edited_in_another_tab(&self) -> bool {
+        self.browser_read_only && self.current == crate::projects::MAIN
     }
 
     /// Whether the current page can be edited by this user (no page while the
     /// simulation runs).
     pub(super) fn page_editable(&self) -> bool {
         let page = self.session.page;
-        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.remote.viewer())
+        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.view_only())
+    }
+
+    /// The grid size of the session's page: its own or the user's. Worked out from the session, not
+    /// read from the editor, which follows the page only while it draws it.
+    pub(super) fn page_grid(&self) -> f32 {
+        self.editor.grid_for(self.session.prj.pages.get(self.session.page).and_then(Page::own_grid))
+    }
+
+    /// Sets the grid size the page worked on keeps (0: none of its own) as one undo step.
+    fn set_page_grid(&mut self, grid: f32) {
+        use openecraft_core::engine::{Origin, PropRef, TypedOp, Value, PROJECT};
+        let page = self.session.page;
+        // Made from the page's own field: the op fits, only a protected page refuses it (shown once).
+        let done = self.session.edit_typed(Origin::Editor, "set_page", |prj| {
+            let pg = &prj.pages[page];
+            Ok(if pg.grid == grid { Vec::new() } else { vec![TypedOp::SetProp { object: pg.id, page: PROJECT, prop: PropRef::PageGrid, before: Value::Num(pg.grid), after: Value::Num(grid) }] })
+        });
+        if let Err(e) = done {
+            self.session.refused.push(e);
+        }
     }
 
     /// Whether a toggle is on; `None` for commands that are no toggles.
@@ -108,11 +214,16 @@ impl App {
             Cmd::SnapPerpendicular => self.editor.snap_kinds.has(SnapKind::Perpendicular),
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
+            Cmd::GridUnits => self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.active(),
+            Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
+            Cmd::FreezePage => self.page_frozen(),
             Cmd::ConnectionPoints => self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes,
             Cmd::WireColours => self.session.prj.wire_colors,
+            Cmd::HighlightDevice => self.shell.highlight_device,
             Cmd::WorkspaceSchematic => self.workspace == Workspace::Schematic,
             Cmd::WorkspacePanel => self.workspace == Workspace::Panel,
             Cmd::WorkspaceWiring => self.workspace == Workspace::Wiring,
@@ -120,6 +231,19 @@ impl App {
             Cmd::WorkspaceReview => self.workspace == Workspace::Review,
             Cmd::WorkspacePreplanning => self.workspace == Workspace::Preplanning,
             Cmd::WorkspaceSimulation => self.workspace == Workspace::Simulation,
+            Cmd::WorkspaceLighting => self.workspace == Workspace::Lighting,
+            Cmd::LightingCalculate => self.lighting.calculating(),
+            Cmd::Lighting3d => self.lighting.view.space,
+            Cmd::LightingColours => self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values,
+            Cmd::LightingGlare => self.lighting.view.show.glare,
+            Cmd::LightingEmergency => self.lighting.view.show.scene == SceneKind::Emergency,
+            Cmd::LightingDaylight => self.lighting.view.show.scene == SceneKind::Daylight,
+            Cmd::LightingWithDaylight => self.lighting.view.show.scene == SceneKind::WithDaylight,
+            Cmd::LightingMoment => self.lighting.view.show.scene == SceneKind::Moment,
+            Cmd::LightingAutonomy => self.lighting.view.show.scene == SceneKind::Autonomy,
+            Cmd::LightingSunHours => self.lighting.view.show.scene == SceneKind::SunHours,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -128,6 +252,7 @@ impl App {
             Cmd::ConnDefTool => *tool == Tool::ConnDef,
             Cmd::CableDefTool => *tool == Tool::CableDef,
             Cmd::StructureBoxTool => *tool == Tool::StructureBox,
+            Cmd::RegionTool => *tool == Tool::Region,
             Cmd::JunctionTool => *tool == Tool::Junction(JunctionKind::Tee),
             Cmd::CornerTool => *tool == Tool::Junction(JunctionKind::Corner),
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
@@ -139,6 +264,8 @@ impl App {
             Cmd::CircleTool => *tool == Tool::Circle,
             Cmd::EllipseTool => *tool == Tool::Ellipse,
             Cmd::ArcTool => *tool == Tool::Arc,
+            Cmd::SectorTool => *tool == Tool::Sector,
+            Cmd::SplineTool => *tool == Tool::Spline,
             Cmd::PolylineTool => *tool == Tool::Polyline,
             Cmd::PolygonTool => *tool == Tool::Polygon,
             Cmd::CommentTool => *tool == Tool::Comment,
@@ -152,6 +279,7 @@ impl App {
             Cmd::LayoutCutout => self.panel_ui.tool == crate::panel_ui::Tool::Cutout,
             Cmd::LayoutPlatePlane => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Plate),
             Cmd::LayoutPartition => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Partition),
+            Cmd::LayoutBarrier => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Barrier),
             Cmd::LayoutSwingFrame => self.panel_ui.tool == crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::SwingFrame),
             Cmd::LayoutRoutingPath => self.panel_ui.tool == crate::panel_ui::Tool::RoutingPath,
             Cmd::LayoutReservation => self.panel_ui.tool == crate::panel_ui::Tool::Reservation,
@@ -176,6 +304,7 @@ impl App {
             Cmd::MountingMode => self.mounting_ui.active,
             Cmd::TabletMode => self.shell.tablet(),
             Cmd::CrossSelect => self.shell.cross_select,
+            Cmd::MainWorkingWindow => self.shell.windows.is_main(self.window_in_use()),
             Cmd::ModelViewSection => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.section.is_some()),
             Cmd::ModelViewExplode => self.session.prj.pages.get(self.session.page).is_some_and(|pg| matches!(pg.kind, PageKind::Model(_)) && pg.model.explode != 0.0),
             _ => return None,
@@ -187,6 +316,12 @@ impl App {
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+    }
+
+    /// The user symbol of the project the selection is placed with, if any: its
+    /// definition is what the symbol editor edits.
+    pub(super) fn selected_symbol(&self) -> Option<String> {
+        symlib::selected(&self.session.prj, self.session.page, &self.editor.selection)
     }
 
     /// Undoes `k` steps and refreshes the analysis: the panes drawn later in this frame
@@ -216,6 +351,12 @@ impl App {
         if !self.cmd_enabled(cmd) {
             return;
         }
+        // The mark goes on the window whose ribbon or keys ran it, also while it is drawn.
+        if cmd == Cmd::MainWorkingWindow {
+            let id = self.window_in_use();
+            self.shell.windows.toggle_main(id);
+            return;
+        }
         // From a docked pane (a context menu): once the panes are back in the dock.
         if self.in_dock {
             self.deferred.push(super::Deferred::Cmd(cmd));
@@ -228,6 +369,9 @@ impl App {
                 self.set_workspace(Workspace::Panel);
             }
             self.show_pane(pane);
+            if cmd == Cmd::ImportInto && self.import_preview.source.is_none() {
+                self.io.open(ctx, Purpose::ImportInto);
+            }
             return;
         }
         if commands::acts_in_layout_view(cmd) && !self.workspace.is_workshop() {
@@ -243,13 +387,18 @@ impl App {
             self.search.menu = Some(cmd);
             return;
         }
-        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject)
-            || (cmd == Cmd::OpenExample && self.pending_example.is_some());
-        if replaces {
+        if self.replaces(cmd) {
             self.request_replace(ctx, Replace::Cmd(cmd));
         } else {
             self.exec(ctx, cmd);
         }
+    }
+
+    /// Whether `cmd` replaces the project, so `run` asks about unsaved changes first. A
+    /// template file is asked about when its Start dialog replaces the project
+    /// (`Replace::Template`), once, as a template of the library.
+    pub(super) fn replaces(&self, cmd: Cmd) -> bool {
+        matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject) || (cmd == Cmd::OpenExample && self.pending_example.is_some())
     }
 
     /// Runs a command without asking (`run` asked before one that replaces the project).
@@ -261,8 +410,7 @@ impl App {
         let page = self.session.page;
         match cmd {
             // ------------------------------------------------------------ file
-            Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(crate::ribbon::Page::Start) },
-            Cmd::StartPage => self.backstage = Some(crate::ribbon::Page::Start),
+            Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(self.file_first_page()) },
             Cmd::NewProject => self.replace_project(self.new_project(), None),
             Cmd::CloseProject => self.close_project(),
             Cmd::ProjectWizard => {
@@ -276,8 +424,8 @@ impl App {
                     self.replace_project(prj, None);
                     self.example = Some(key);
                 }
-                // Without a chosen example: File › Start lists them.
-                None => self.backstage = Some(crate::ribbon::Page::Start),
+                // Without a chosen example: the welcome page lists them.
+                None => self.show_pane(Pane::Tool(ToolPane::Start)),
             },
             Cmd::Open => {
                 self.io.open(ctx, Purpose::Project);
@@ -287,9 +435,17 @@ impl App {
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
+            Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
+            Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
-            Cmd::CheckInVault => self.check_in_project(ctx),
+            Cmd::CheckInVault => {
+                if let Err(e) = self.check_in_project() {
+                    self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            }
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
+            Cmd::InsertRefDrawing => self.io.open(ctx, Purpose::RefDrawing(crate::io::RefTarget::New(openecraft_core::ref_drawing::Owner::Page(self.session.page)))),
+            Cmd::ReloadRefDrawings => self.reload_ref_drawings(ctx, None),
             Cmd::ImportKicadBoard => self.io.open(ctx, Purpose::KicadBoard),
             Cmd::ImportSettings => self.io.open(ctx, Purpose::SettingsScheme),
             Cmd::ImportPlotStyles => self.io.open(ctx, Purpose::PlotStyles),
@@ -304,12 +460,14 @@ impl App {
             Cmd::PrintAll | Cmd::PrintPage => {
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
-                let html = openecraft_core::svg::print_document_pages(&self.session.prj, &self.session.analysis, &sel, Default::default());
-                if let Err(e) = openecraft_ui::io::print_html(&html) {
+                let (prj, an) = (&self.session.prj, &self.session.analysis);
+                let html = drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
+                if let Err(e) = html.and_then(|html| openecraft_ui::io::print_html(&html)) {
                     self.notify_error(ctx, tr_fmt!("Printing failed: {}", e));
                 }
             }
             Cmd::ProjectProperties => self.show_project = true,
+            Cmd::ProjectMaintenance => self.open_maintenance(),
             Cmd::Settings => self.settings.open(),
             Cmd::Tutorial => self.help_chapter(1),
             Cmd::About => self.help_about(),
@@ -323,13 +481,12 @@ impl App {
             Cmd::PostponeUpdate => self.postpone_update(ctx),
             Cmd::Quit => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             // ------------------------------------------------------------ home
-            Cmd::Cut if self.active_doc == Pane::LayoutView => self.panel_ui.cut_selection(ctx, self.session.prj.legacy_mut()),
+            Cmd::Cut if self.active_doc == Pane::LayoutView => self.cut_in_layout(ctx),
             Cmd::Copy if self.active_doc == Pane::LayoutView => self.panel_ui.copy_selection(ctx, &self.session.prj),
             Cmd::Paste if self.active_doc == Pane::LayoutView => self.panel_ui.paste(),
             Cmd::Cut | Cmd::Copy => {
                 let items = self.editor.items(&self.session.prj, page);
-                let mut clip = ops::copy(&self.session.prj.pages[page], &items);
-                clip.include_project_data(&self.session.prj);
+                let clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
                 let text = clip.to_text();
                 ctx.copy_text(text.clone());
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
@@ -348,36 +505,60 @@ impl App {
                 }
             }
             Cmd::MultipleCopy => self.arrange_ui.show_copy = true,
+            Cmd::AddPluginSymbols => match super::plugins_ui::add_plugin_symbols(&mut self.session, &self.plugins) {
+                Ok(n) => self.notify(ctx, super::counted(n, tr("1 symbol of the plugins added to the project library"), tr_fmt!("{} symbols of the plugins added to the project library", n))),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Cmd::MoveBy => self.arrange_ui.show_move = true,
             Cmd::AlignCoreLabels => self.start_core_label_alignment(),
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
-            Cmd::NewSubPage => {
-                let at = ops::add_subpage(self.session.prj.legacy_mut(), page);
-                self.goto(at, 0);
-            }
+            Cmd::NewSubPage => match step(&mut self.session, "add_subpage", |prj| Ok(ops::add_subpage(prj, page))) {
+                Ok(at) => self.goto_page(at, 0),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Cmd::NewDocumentPage => {
                 self.pages_ui.replace_document = None;
                 self.io.open(ctx, Purpose::Document);
             }
-            Cmd::NewSection => self.new_section(),
+            Cmd::NewSection => self.new_section(ctx),
+            Cmd::NewTerminalStrip => self.eng.new_strip = Some(openecraft_core::ops::next_strip_tag(&self.session.prj)),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
+            Cmd::DuplicatePage => self.duplicate_pages(ctx),
+            Cmd::CopyPages => self.copy_pages(ctx),
+            Cmd::PastePages => self.paste_pages(ctx),
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
-                if openecraft_core::page_tree::sort_pages(self.session.prj.legacy_mut()) {
-                    self.session.page = self.session.prj.pages.iter().position(|p| p.id == id).unwrap_or(0);
-                    self.notify(ctx, tr("Pages sorted by designation"));
-                } else {
-                    self.notify(ctx, tr("The pages are already in the order of their designation"));
+                // A step on the pages by their place, as the command `sort_pages` does it: also for pages whose names or
+                // ids repeat, which the command cannot address.
+                match step(&mut self.session, "sort_pages", |prj| Ok(openecraft_core::page_tree::sort_pages(prj))) {
+                    Ok(true) => {
+                        self.session.page = self.session.prj.pages.iter().position(|p| p.id == id).unwrap_or(0);
+                        self.notify(ctx, tr("Pages sorted by designation"));
+                    }
+                    Ok(false) => self.notify(ctx, tr("The pages are already in the order of their designation")),
+                    Err(e) => self.notify_error(ctx, e),
                 }
             }
-            Cmd::MovePageUp => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page - 1),
-            Cmd::MovePageDown => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page + 1),
+            Cmd::MovePageUp | Cmd::MovePageDown => {
+                let to = if cmd == Cmd::MovePageUp { page - 1 } else { page + 1 };
+                match step(&mut self.session, "move_page", |prj| Ok(ops::move_page(prj, page, to))) {
+                    Ok(at) => self.session.page = at,
+                    Err(e) => self.notify_error(ctx, e),
+                }
+            }
             // A page with contents is deleted after the confirmation (`delete_page_window`).
-            Cmd::DeletePage if self.session.page_items(page) > 0 => self.confirm_delete_page = Some(self.session.prj.pages[page].id),
-            Cmd::DeletePage => self.delete_page(ctx, page),
+            Cmd::DeletePage => match self.session.page_items(page) {
+                0 => self.delete_page(ctx, page),
+                items => self.confirm_delete_page = Some((self.session.prj.pages[page].id, items)),
+            },
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
+            Cmd::Delete if self.active_doc == Pane::LightingView => {
+                if let Some(e) = self.lighting.delete_picked(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::Delete => {
                 let items = self.editor.items(&self.session.prj, page);
                 self.delete_items(page, &items, "delete");
@@ -390,7 +571,12 @@ impl App {
                     self.editor.symbol_proto.turn();
                 } else {
                     let items = self.editor.items(&self.session.prj, page);
-                    routing::rotate(self.session.prj.legacy_mut(), page, &items);
+                    if let Err(e) = step(&mut self.session, "rotate", |prj| {
+                        routing::rotate(prj, page, &items);
+                        Ok(())
+                    }) {
+                        self.notify_error(ctx, e);
+                    }
                 }
             }
             Cmd::Mirror => {
@@ -398,10 +584,29 @@ impl App {
                     self.editor.place_mirror = !self.editor.place_mirror;
                 } else {
                     let items = self.editor.items(&self.session.prj, page);
-                    routing::mirror(self.session.prj.legacy_mut(), page, &items);
+                    if let Err(e) = step(&mut self.session, "mirror", |prj| {
+                        routing::mirror(prj, page, &items);
+                        Ok(())
+                    }) {
+                        self.notify_error(ctx, e);
+                    }
                 }
             }
-            Cmd::Find => self.find_ui.open = true,
+            Cmd::BringToFront | Cmd::SendToBack => {
+                let (front, name) = if cmd == Cmd::BringToFront { (true, "bring_to_front") } else { (false, "send_to_back") };
+                let sel = self.editor.selection.clone();
+                if let Err(e) = step(&mut self.session, name, |prj| {
+                    ops::restack(&mut prj.pages[page], &sel, front);
+                    Ok(())
+                }) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::Find => {
+                self.find_ui.open = true;
+                // Also a Find pane hidden to an edge or in a tab behind another.
+                self.show_pane(Pane::Tool(ToolPane::Find));
+            }
             Cmd::CommandSearch => self.search.open(),
             Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll => {
@@ -419,6 +624,7 @@ impl App {
             Cmd::ConnDefTool => self.set_tool(Tool::ConnDef),
             Cmd::CableDefTool => self.set_tool(Tool::CableDef),
             Cmd::StructureBoxTool => self.set_tool(Tool::StructureBox),
+            Cmd::RegionTool => self.set_tool(Tool::Region),
             Cmd::JunctionTool => self.set_tool(Tool::Junction(JunctionKind::Tee)),
             Cmd::CornerTool => self.set_tool(Tool::Junction(JunctionKind::Corner)),
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
@@ -435,6 +641,8 @@ impl App {
             Cmd::CircleTool => self.set_tool(Tool::Circle),
             Cmd::EllipseTool => self.set_tool(Tool::Ellipse),
             Cmd::ArcTool => self.set_tool(Tool::Arc),
+            Cmd::SectorTool => self.set_tool(Tool::Sector),
+            Cmd::SplineTool => self.set_tool(Tool::Spline),
             Cmd::PolylineTool => self.set_tool(Tool::Polyline),
             Cmd::PolygonTool => self.set_tool(Tool::Polygon),
             Cmd::InsertImage => self.io.open(ctx, Purpose::Image),
@@ -450,26 +658,55 @@ impl App {
             Cmd::SnapPerpendicular => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Perpendicular),
             Cmd::SnapTangent => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Centre),
+            Cmd::EnterCoordinates => self.editor.coords.open_entry(),
+            Cmd::SetBasePoint => self.editor.coords.picking_base = !self.editor.coords.picking_base,
+            Cmd::ResetBasePoint => {
+                self.editor.coords.base = None;
+                self.editor.coords.picking_base = false;
+            }
+            Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.toggle(),
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
                 self.editor.cancel();
             }
             Cmd::AutoConnectSelection => {
-                let n = routing::apply_autoconnect(self.session.prj.legacy_mut(), page, &self.editor.selection);
-                self.notify(ctx, super::counted(n, tr("1 connection drawn automatically"), tr_fmt!("{} connections drawn automatically", n)));
+                let ids = self.editor.selection.clone();
+                match step(&mut self.session, "autoconnect", |prj| Ok(routing::apply_autoconnect(prj, page, &ids))) {
+                    Ok(n) => {
+                        self.notify(ctx, super::counted(n, tr("1 connection drawn automatically"), tr_fmt!("{} connections drawn automatically", n)));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Cmd::JoinCollinear => {
                 let symbols = self.session.prj.symbol_table();
-                let n = routing::merge_collinear(&symbols, &mut self.session.prj.legacy_mut().pages[page]);
-                self.editor.selection.clear();
-                self.notify(ctx, tr_fmt!("{} wire pieces joined", n));
+                match step(&mut self.session, "join_collinear", |prj| Ok(routing::merge_collinear(&symbols, &mut prj.pages[page]))) {
+                    Ok(n) => {
+                        self.editor.selection.clear();
+                        self.notify(ctx, tr_fmt!("{} wire pieces joined", n));
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
-            Cmd::ApplyConnDefs => {
-                let n = conndef::apply_all(self.session.prj.legacy_mut());
-                self.notify(ctx, tr_fmt!("{} wires changed", n));
+            Cmd::ApplyConnDefs => match step(&mut self.session, "apply_connection_definitions", |prj| Ok(conndef::apply_all(prj))) {
+                Ok(n) => self.notify(ctx, tr_fmt!("{} wires changed", n)),
+                Err(e) => self.notify_error(ctx, e),
+            },
+            Cmd::ExchangeConnectionEnds => {
+                if let Some([from, to]) = self.selected_connection() {
+                    match command_step(&mut self.session, &self.plugins, "exchange_connection_ends", json!({ "from": from, "to": to })) {
+                        Ok(v) => {
+                            let end = |k: &str| v[k].as_str().unwrap_or_default().to_string();
+                            self.notify(ctx, tr_fmt!("The connection runs from {} to {} now", end("source"), end("target")));
+                        }
+                        Err(e) => self.notify_error(ctx, e),
+                    }
+                }
             }
             Cmd::Properties => self.open_properties(ctx),
+            Cmd::EditFormat => self.open_format_any(),
             Cmd::RenameCable => {
                 if let Some(id) = self.selected_cable() { self.open_cable_rename(id); }
             }
@@ -481,6 +718,16 @@ impl App {
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
                     self.parts_ui.select_for(&tag);
+                }
+            }
+            Cmd::EditSymbol => {
+                if let Some(key) = self.selected_symbol() {
+                    self.symed.stop_drag();
+                    self.symed.sel = Some(key);
+                    self.symed.hit = None;
+                    self.symed.start = None;
+                    self.symed.fit_pending = true;
+                    self.show_pane(Pane::Tool(ToolPane::SymbolEditor));
                 }
             }
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
@@ -502,20 +749,40 @@ impl App {
             Cmd::ZoomActual => self.editor.zoom_center(crate::editor::ZOOM_ACTUAL / self.editor.zoom),
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
-            Cmd::PreviousPage => self.goto(page - 1, 0),
-            Cmd::NextPage => self.goto(page + 1, 0),
+            Cmd::ViewBack | Cmd::ViewForward => self.step_view(cmd == Cmd::ViewForward),
+            Cmd::PreviousPage => self.turn_page(page - 1, 0),
+            Cmd::NextPage => self.turn_page(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
+            Cmd::NextOpenPane | Cmd::PreviousOpenPane => self.cycle_open_panes(cmd == Cmd::NextOpenPane),
+            Cmd::NextTab | Cmd::PreviousTab => self.switch_tab(cmd == Cmd::NextTab),
+            Cmd::HidePane => {
+                if let Some(p) = self.hide_target() {
+                    self.hide_pane(p);
+                }
+            }
+            Cmd::DockPane => {
+                if let Some(p) = self.dock_target() {
+                    self.dock_hidden(p);
+                }
+            }
             Cmd::NextPageTab | Cmd::PreviousPageTab => self.cycle_page_tab(cmd == Cmd::NextPageTab),
             Cmd::ClosePageTab => {
                 if let Some(id) = self.session.prj.pages.get(page).map(|p| p.id) {
                     self.close_page_tab(id);
                 }
             }
+            Cmd::FreezePage => self.toggle_freeze(),
             Cmd::Grid => self.editor.show_grid = !self.editor.show_grid,
             Cmd::ConnectionPoints => self.editor.show_pins = !self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks = !self.editor.show_revision_marks,
             Cmd::MacroBoxes => self.editor.show_macro_boxes = !self.editor.show_macro_boxes,
-            Cmd::WireColours => self.session.prj.legacy_mut().wire_colors = !self.session.prj.wire_colors,
+            Cmd::WireColours => {
+                let args = json!({ "enabled": !self.session.prj.wire_colors });
+                if let Err(e) = command_step(&mut self.session, &self.plugins, "set_wire_colors", args) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::HighlightDevice => self.shell.highlight_device = !self.shell.highlight_device,
             Cmd::WorkspaceSchematic => self.set_workspace(Workspace::Schematic),
             Cmd::WorkspacePanel => self.set_workspace(Workspace::Panel),
             Cmd::WorkspaceWiring => self.set_workspace(Workspace::Wiring),
@@ -523,7 +790,14 @@ impl App {
             Cmd::WorkspaceReview => self.set_workspace(Workspace::Review),
             Cmd::WorkspacePreplanning => self.set_workspace(Workspace::Preplanning),
             Cmd::WorkspaceSimulation => self.set_workspace(Workspace::Simulation),
-            Cmd::SaveWorkspace => self.layout_name = Some(String::new()),
+            Cmd::WorkspaceLighting => self.set_workspace(Workspace::Lighting),
+            Cmd::SaveWorkspace => {
+                self.layout_name = Some(String::new());
+                self.layout_description.clear();
+            }
+            Cmd::ManageWorkspaces => self.manage_layouts(),
+            Cmd::ImportWorkspaces => self.io.open(ctx, Purpose::Workspaces),
+            Cmd::ExportWorkspaces => self.export_layouts(ctx, &[]),
             Cmd::ResetLayout => self.reset_layout(),
             Cmd::View3dInWindow => {
                 if self.workspace.is_workshop() {
@@ -549,14 +823,20 @@ impl App {
                 crate::dock::side_by_side(&mut self.dock, Pane::Page, Pane::LayoutView);
                 self.active_doc = Pane::Page;
             }
+            Cmd::SecondPageRight => self.second_page_command(crate::page_views::Place::Right),
+            Cmd::SecondPageBelow => self.second_page_command(crate::page_views::Place::Below),
+            Cmd::SecondPageInWindow => self.second_page_command(crate::page_views::Place::Window),
             Cmd::GatherWindows => self.gather_windows(ctx),
             Cmd::FullScreen => self.toggle_full_screen(ctx),
             Cmd::MinimizeRibbon => self.shell.ribbon_minimized = !self.shell.ribbon_minimized,
             // ------------------------------------------------------------ engineering
-            Cmd::DeviceNumbering => self.numbering_ui.show_devices = true,
+            Cmd::DeviceNumbering => self.open_device_numbering(),
+            Cmd::DeviceTags => self.settings.open_at(settings_ui::Node::DeviceTags),
             Cmd::WireNumbering => self.settings.open_at(settings_ui::Node::WireNumbering),
             Cmd::UpdateReportBlocks => self.generate_report_blocks(ctx),
             Cmd::CheckSettings => self.settings.open_at(settings_ui::Node::Checks),
+            // Also after a cancelled check (the status bar and the Messages pane offer it then).
+            Cmd::CheckAgain => self.session.plugins_changed(),
             Cmd::CrossReferences => self.settings.open_at(settings_ui::Node::CrossReferences),
             Cmd::WireCrossings => self.settings.open_at(settings_ui::Node::Wires),
             Cmd::Marking => self.settings.open_at(settings_ui::Node::Marking),
@@ -586,7 +866,11 @@ impl App {
             Cmd::LayoutRoomEntry => self.panel_ui.choose_tool(crate::panel_ui::Tool::Opening(openecraft_core::panel::Opening::Entry)),
             Cmd::NewRoom => {
                 self.set_workspace(Workspace::Panel);
-                self.panel_ui.new_room(self.session.prj.legacy_mut());
+                let panel_ui = &self.panel_ui;
+                match step(&mut self.session, "add_room", |prj| panel_ui.add_new_room(prj)) {
+                    Ok(ri) => self.panel_ui.room_added(&self.session.prj, ri),
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Cmd::LayoutSelect => self.panel_ui.choose_tool(crate::panel_ui::Tool::Select),
             Cmd::LayoutRail => self.panel_ui.choose_tool(crate::panel_ui::Tool::Rail),
@@ -595,6 +879,7 @@ impl App {
             Cmd::LayoutCutout => self.panel_ui.choose_tool(crate::panel_ui::Tool::Cutout),
             Cmd::LayoutPlatePlane => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Plate)),
             Cmd::LayoutPartition => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Partition)),
+            Cmd::LayoutBarrier => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::Barrier)),
             Cmd::LayoutSwingFrame => self.panel_ui.choose_tool(crate::panel_ui::Tool::Plane(openecraft_core::panel::PlaneKind::SwingFrame)),
             Cmd::LayoutRoutingPath => self.panel_ui.choose_tool(crate::panel_ui::Tool::RoutingPath),
             Cmd::LayoutReservation => self.panel_ui.choose_tool(crate::panel_ui::Tool::Reservation),
@@ -609,8 +894,13 @@ impl App {
             Cmd::LayoutCoversOff => {
                 // All off while one is fitted, otherwise all fitted again.
                 let (on, _) = openecraft_core::panel::fit::covers(&self.session.prj, None);
-                let n = openecraft_core::panel::fit::set_covers(self.session.prj.legacy_mut(), None, on == 0);
-                self.notify(ctx, if on == 0 { tr_fmt!("{} plastic covers fitted", n) } else { tr_fmt!("{} plastic covers taken off", n) });
+                match command_step(&mut self.session, &self.plugins, "set_covers", json!({ "cover": on == 0 })) {
+                    Ok(answer) => {
+                        let n = answer["changed"].as_u64().unwrap_or_default();
+                        self.notify(ctx, if on == 0 { tr_fmt!("{} plastic covers fitted", n) } else { tr_fmt!("{} plastic covers taken off", n) });
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Cmd::LayoutFit => self.panel_ui.fit(),
             Cmd::LayoutReports => {
@@ -635,13 +925,19 @@ impl App {
                 });
                 match enc {
                     Some(e) => {
-                        let view = &mut self.session.prj.legacy_mut().pages[page].model;
-                        if cmd == Cmd::ModelViewSection {
-                            // Cut through the middle and look at the inside from the right.
-                            view.section = if view.section.is_some() { None } else { Some(SectionPlane::through_middle(Axis3::X, &e)) };
-                        } else {
-                            view.explode = if view.explode == 0.0 { 0.5 } else { 0.0 };
-                            view.explode_axis = Axis3::Z;
+                        let changed = step(&mut self.session, "set_model_view", |prj| {
+                            let view = &mut prj.pages[page].model;
+                            if cmd == Cmd::ModelViewSection {
+                                // Cut through the middle and look at the inside from the right.
+                                view.section = if view.section.is_some() { None } else { Some(SectionPlane::through_middle(Axis3::X, &e)) };
+                            } else {
+                                view.explode = if view.explode == 0.0 { 0.5 } else { 0.0 };
+                                view.explode_axis = Axis3::Z;
+                            }
+                            Ok(())
+                        });
+                        if let Err(e) = changed {
+                            self.notify_error(ctx, e);
                         }
                     }
                     None => self.notify(ctx, tr("Open a model view page first")),
@@ -675,6 +971,44 @@ impl App {
             Cmd::SimulationRun => self.simulation_toggle(),
             Cmd::SimulationPause => self.simulation.sim.paused = !self.simulation.sim.paused,
             Cmd::SimulationStep => self.simulation.sim.step(),
+            // ------------------------------------------------------------ lighting
+            Cmd::LightingCalculate => self.lighting.toggle_calculation(),
+            Cmd::LightingFit => self.lighting.view.fit_pending = true,
+            Cmd::LightingArrange => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.arrange(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingTaskArea => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_task_area(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingObserver => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_observer(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingEscapeRoute => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_escape_route(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingEmergency => self.lighting.toggle_scene(SceneKind::Emergency),
+            Cmd::LightingDaylight => self.lighting.toggle_scene(SceneKind::Daylight),
+            Cmd::LightingWithDaylight => self.lighting.toggle_scene(SceneKind::WithDaylight),
+            Cmd::LightingMoment => self.lighting.toggle_scene(SceneKind::Moment),
+            Cmd::LightingAutonomy => self.lighting.toggle_scene(SceneKind::Autonomy),
+            Cmd::LightingSunHours => self.lighting.toggle_scene(SceneKind::SunHours),
+            Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
+            Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values = !self.lighting.view.show.values,
+            Cmd::LightingGlare => self.lighting.view.show.glare = !self.lighting.view.show.glare,
             Cmd::SimulationReset => {
                 let paused = self.simulation.sim.paused;
                 self.simulation_start();
@@ -688,8 +1022,10 @@ impl App {
     /// same objects under their ids), and clears the selection.
     fn delete_items(&mut self, page: usize, items: &std::collections::BTreeSet<u64>, command: &str) {
         if let Some(ops) = ops::delete_ops(&self.session.prj, page, items) {
-            // The ops were made from this very project: they fit.
-            _ = self.session.edit_ops(openecraft_core::engine::Origin::Editor, command, ops);
+            // The ops were made from this very project: they fit, only a protected object refuses them (shown once).
+            if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, command, ops) {
+                self.session.refused.push(e.to_string());
+            }
         }
         self.editor.selection.clear();
     }
@@ -697,18 +1033,42 @@ impl App {
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.
     fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P) -> std::collections::BTreeSet<u64> {
         let Some((ids, ops)) = ops::paste_ops(&self.session.prj, page, clip, at) else { return Default::default() };
-        _ = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops);
+        // A protected page refuses the paste (shown once): nothing new to select then.
+        if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops) {
+            self.session.refused.push(e.to_string());
+            return Default::default();
+        }
         ids
     }
 
-    /// Deletes page `page` (undo brings it back).
+    /// Deletes page `page` as the step `delete_page`, the page addressed by its place (undo brings it back).
     pub(super) fn delete_page(&mut self, ctx: &egui::Context, page: usize) {
-        match ops::delete_page(self.session.prj.legacy_mut(), page) {
+        match step(&mut self.session, "delete_page", |prj| ops::delete_page(prj, page).map_err(|e| tr(e).to_string())) {
             Ok(_) => {
-                self.session.page = page.min(self.session.prj.pages.len() - 1);
+                self.session.page = page.min(self.session.prj.pages.len().saturating_sub(1));
                 self.editor.selection.clear();
             }
-            Err(e) => self.notify_error(ctx, tr(e)),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// What a click in a menu of the layout space changes, written as one undo step named after its command.
+    pub(super) fn layout_menu_write(&mut self, ctx: &egui::Context, write: Option<crate::panel_ui::MenuWrite>) {
+        let Some(write) = write else { return };
+        let db = &self.parts_db;
+        match step(&mut self.session, write.command(), |prj| write.write(prj, db)) {
+            Ok(added) => self.panel_ui.menu_written(&self.session.prj, write, added),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Cuts the items selected in the panel layout as one undo step; copied as by Copy.
+    fn cut_in_layout(&mut self, ctx: &egui::Context) {
+        let panel_ui = &self.panel_ui;
+        match step(&mut self.session, "cut", |prj| Ok(panel_ui.cut_items(prj))) {
+            Ok(Some(cut)) => self.panel_ui.cut_done(ctx, cut),
+            Ok(None) => {}
+            Err(e) => self.notify_error(ctx, e),
         }
     }
 
@@ -738,6 +1098,27 @@ impl App {
         }
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
+            Cmd::LightingLevel => super::lighting_ui::lighting_level_menu(&self.session.prj, &mut self.lighting.view, ui),
+            Cmd::LightingFurniture => {
+                if let Some(e) = super::lighting_ui::lighting_furniture_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingMomentSet => {
+                if let Some(e) = super::lighting_ui::lighting_moment_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingBlinds => {
+                if let Some(e) = super::lighting_ui::lighting_blinds_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingWeather => {
+                let ask = super::lighting_ui::lighting_weather_menu(&mut self.session, &self.plugins, &mut self.lighting, ui);
+                self.lighting_year_asked(&ctx, ask);
+            }
+            Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
                 for (label, kind) in [
@@ -757,7 +1138,7 @@ impl App {
                 ui.menu_button(tr("New page from template"), |ui| {
                     for t in openecraft_core::page_templates::all(&self.session.prj) {
                         if ui.button(openecraft_core::page_templates::display_name(&t.name)).on_hover_text(t.kind.label()).clicked() {
-                            self.insert_template(&t);
+                            self.insert_template(ui.ctx(), &t);
                             ui.close();
                         }
                     }
@@ -809,17 +1190,25 @@ impl App {
                 });
             }
             Cmd::Align => {
+                let runs = self.plugins.command("align_items").is_some();
                 for a in Align::ALL {
-                    if ui.button(super::arrange_ui::align_title(a)).clicked() {
-                        arrange::align(self.session.prj.legacy_mut(), page, &self.editor.selection, a);
+                    let button = ui.add_enabled(runs, egui::Button::new(super::arrange_ui::align_title(a)));
+                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
+                        if let Err(e) = openecraft_panes::app::command_search::align_selection(&mut self.session, &self.plugins, page, &self.editor.selection, a) {
+                            self.notify_error(&ctx, e);
+                        }
                         ui.close();
                     }
                 }
             }
             Cmd::Distribute => {
+                let runs = self.plugins.command("distribute_items").is_some();
                 for (label, horizontal) in [(tr("Horizontally"), true), (tr("Vertically"), false)] {
-                    if ui.button(label).clicked() {
-                        arrange::distribute(self.session.prj.legacy_mut(), page, &self.editor.selection, horizontal);
+                    let button = ui.add_enabled(runs, egui::Button::new(label));
+                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
+                        if let Err(e) = openecraft_panes::app::command_search::distribute_selection(&mut self.session, &self.plugins, page, &self.editor.selection, horizontal) {
+                            self.notify_error(&ctx, e);
+                        }
                         ui.close();
                     }
                 }
@@ -848,6 +1237,13 @@ impl App {
                     }
                 }
             }
+            Cmd::Increment => {
+                let grid = self.page_grid();
+                ui.selectable_value(&mut self.editor.coords.increment, None, tr_fmt!("Grid size ({} mm)", grid));
+                for i in openecraft_canvas::coords::INCREMENTS {
+                    ui.selectable_value(&mut self.editor.coords.increment, Some(i), format!("{i} mm"));
+                }
+            }
             Cmd::ActiveLayer => {
                 ui.selectable_value(&mut self.editor.active_layer, String::new(), tr("(default)"));
                 for n in graphics::layer_names(&self.session.prj).into_iter().filter(|n| !n.is_empty()) {
@@ -860,8 +1256,26 @@ impl App {
                 self.cmd_button(ui, Cmd::LayersPane);
             }
             Cmd::GridSize => {
-                for g in super::arrange_ui::GRIDS {
-                    ui.selectable_value(&mut self.editor.grid, g, format!("{g:.0} mm"));
+                // A page that keeps a grid size of its own changes it; any other page the user's.
+                let own = self.session.prj.pages.get(page).and_then(Page::own_grid);
+                let shown = self.page_grid();
+                let editable = self.page_editable();
+                for g in Page::GRIDS {
+                    let r = ui.add_enabled(editable || own.is_none(), egui::Button::selectable(shown == g, format!("{g:.0} mm")));
+                    if r.clicked() {
+                        if own.is_some() {
+                            self.set_page_grid(g);
+                        } else {
+                            self.editor.set_user_grid(g);
+                        }
+                    }
+                }
+                ui.separator();
+                let mut keep = own.is_some();
+                let r = ui.add_enabled(editable, egui::Checkbox::new(&mut keep, tr("Keep on this page")))
+                    .on_hover_text(tr("The page keeps this grid size; the other pages use yours"));
+                if r.changed() {
+                    self.set_page_grid(if keep { shown } else { 0.0 });
                 }
             }
             Cmd::Panes => {
@@ -882,6 +1296,7 @@ impl App {
                                 } else {
                                     self.floating.retain(|p| *p != pane);
                                     self.shell.windows.remove(pane);
+                                    self.shell.hidden.remove(pane);
                                     crate::dock::close(&mut self.dock, pane);
                                 }
                             }
@@ -906,6 +1321,11 @@ impl App {
                     ui.selectable_value(&mut self.shell.ui_scale, s, format!("{:.0} %", s * 100.0));
                 }
             }
+            Cmd::TextContrast => {
+                ui.add(egui::Slider::new(&mut self.shell.text_contrast, 0.0..=1.0).show_value(false));
+                let ratio = crate::style::text_ratio(ui.visuals().dark_mode, self.shell.text_contrast);
+                ui.label(format!("{ratio:.1} : 1"));
+            }
             Cmd::Language => {
                 for l in openecraft_i18n::Lang::ALL {
                     if ui.selectable_label(openecraft_i18n::lang() == l, l.native_name()).clicked() {
@@ -923,17 +1343,30 @@ impl App {
                 }
             }
             Cmd::LayoutAccessory => self.panel_ui.accessory_menu(ui, &self.session.prj, &self.parts_db),
-            Cmd::Layout3dMacro => self.panel_ui.macro_menu(ui, self.session.prj.legacy_mut()),
+            Cmd::Layout3dMacro => {
+                let write = self.panel_ui.macro_menu(ui, &self.session.prj);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutWallPart => self.panel_ui.wall_part_menu(ui, &self.session.prj, &self.parts_db),
-            Cmd::LayoutInstallation => self.panel_ui.installation_menu(ui, self.session.prj.legacy_mut(), &self.parts_db),
+            Cmd::LayoutInstallation => {
+                let write = self.panel_ui.installation_menu(ui, &self.session.prj, &self.parts_db);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutEarthing => {
                 self.set_workspace(Workspace::Panel);
-                self.panel_ui.earthing_menu(ui, self.session.prj.legacy_mut());
+                let write = self.panel_ui.earthing_menu(ui, &self.session.prj);
+                self.layout_menu_write(&ctx, write);
             }
-            Cmd::LayoutRackPart => self.panel_ui.rack_part_menu(ui, self.session.prj.legacy_mut(), &self.parts_db),
+            Cmd::LayoutRackPart => {
+                let write = self.panel_ui.rack_part_menu(ui, &self.session.prj, &self.parts_db);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutFloorPart => self.panel_ui.floor_part_menu(ui, &self.session.prj, &self.parts_db),
             Cmd::LayoutWalls => self.panel_ui.walls_menu(ui, &self.session.prj),
-            Cmd::LayoutPlanes => self.panel_ui.planes_menu(ui, self.session.prj.legacy_mut()),
+            Cmd::LayoutPlanes => {
+                let write = self.panel_ui.planes_menu(ui, &self.session.prj);
+                self.layout_menu_write(&ctx, write);
+            }
             Cmd::LayoutNcData => {
                 let ei = self.panel_ui.enclosure;
                 let face = self.panel_ui.face;
@@ -994,9 +1427,21 @@ impl App {
             && ctx.memory(|m| m.top_modal_layer().is_none())
             && ctx.input(|i| i.key_pressed(Key::Escape) && i.modifiers.is_none());
         let order: Vec<egui::Id> = ctx.memory(|m| m.layer_ids().filter(|l| l.order == egui::Order::Middle).map(|l| l.id).collect());
-        if self.dialogs.begin(esc, &order) {
+        // The hidden pane shown over the dock is on top of the dialogs while it is shown.
+        let peek = esc && self.peek_escape(&order);
+        if peek {
             ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
         }
+        if self.dialogs.begin(esc && !peek, &order) {
+            ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
+        }
+        self.dialogs.tab(ctx);
+        // Ctrl+Tab goes to the tabs in front before Next page tab: taken only when there
+        // are some (not `zip`, which would take it always).
+        self.tab_step = match self.tabbed_front() {
+            Some(front) => openecraft_ui::tabs::take(ctx).map(|back| (front, back)),
+            None => None,
+        };
         if self.recording.is_some() {
             self.record_shortcut(ctx);
             return;
@@ -1004,12 +1449,64 @@ impl App {
         if self.ribbon.tips.is_some() {
             return;
         }
-        let page_active = self.active_doc == Pane::Page && self.backstage.is_none();
+        self.backstage_keys(ctx);
+        let page_active = self.active_doc.is_page() && self.backstage.is_none();
         self.editor.keys_active = page_active && !self.search.is_open();
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
+        self.lighting.view.keys_active = self.active_doc == Pane::LightingView && self.backstage.is_none();
         self.shortcut_commands(ctx, page_active);
+        if self.page_list_worked_in() && !ctx.text_edit_focused() {
+            self.page_list_clipboard(ctx);
+        }
         if self.backstage.is_some() && ctx.input(|i| i.key_pressed(Key::Escape)) {
             self.backstage = None;
+        }
+    }
+
+    /// The tabs Ctrl+Tab switches: those of the dialog on top, or of the Properties pane
+    /// worked in while no dialog is open.
+    fn tabbed_front(&self) -> Option<Tabbed> {
+        let top = |source: &str| self.dialogs.top == Some(dialog::dialog_id(source));
+        if top("settings") {
+            Some(Tabbed::Settings)
+        } else if top("properties") || (self.dialogs.top.is_none() && self.active_pane == Some(Pane::Properties)) {
+            Some(Tabbed::Properties)
+        } else if top("format") {
+            Some(Tabbed::Format)
+        } else {
+            None
+        }
+    }
+
+    /// Ctrl+Tab for the tabs `t`: whether it goes back. Taken once.
+    pub(super) fn tab_step(&mut self, t: Tabbed) -> Option<bool> {
+        let (front, back) = self.tab_step?;
+        (front == t).then(|| {
+            self.tab_step = None;
+            back
+        })
+    }
+
+    /// The page list is the pane clicked last and is shown in the main window (docked or
+    /// floating there).
+    fn page_list_worked_in(&self) -> bool {
+        let list = Pane::Navigator(LeftTab::Pages);
+        self.active_pane == Some(list) && self.backstage.is_none() && (crate::dock::find(&self.dock, list).is_some() || self.floating.contains(&list))
+    }
+
+    /// Ctrl+C and Ctrl+V while the page list is worked in copy and paste its pages. A
+    /// Ctrl+V pastes pages only when the clipboard still holds what Copy pages put there;
+    /// otherwise it stays with the page (objects copied since).
+    fn page_list_clipboard(&mut self, ctx: &egui::Context) {
+        let events = ctx.input(|i| i.events.clone());
+        let copy = events.iter().any(|e| matches!(e, egui::Event::Copy));
+        let paste = events.iter().any(|e| matches!(e, egui::Event::Paste(t) if self.pastes_pages(t)));
+        ctx.input_mut(|i| i.events.retain(|e| !(matches!(e, egui::Event::Copy) || matches!(e, egui::Event::Paste(t) if self.pastes_pages(t)))));
+        if copy {
+            self.run(ctx, Cmd::CopyPages);
+        }
+        if paste {
+            self.run(ctx, Cmd::PastePages);
         }
     }
 
@@ -1024,6 +1521,7 @@ impl App {
     /// (`page_active`).
     fn shortcut_commands(&mut self, ctx: &egui::Context, page_active: bool) {
         let typing = ctx.egui_wants_keyboard_input();
+        let text = ctx.text_edit_focused();
         let sc = self.editor.shortcuts.clone();
         let mut hit = Vec::new();
         ctx.input_mut(|i| {
@@ -1037,7 +1535,9 @@ impl App {
                 if (typing && !keys.iter().any(|k| k.command || k.alt)) || (plain && !page_active) {
                     continue;
                 }
-                if sc.consume(i, d.id) {
+                // The keys a text field edits with stay with it (Alt+Left, Ctrl+Delete).
+                if let Some(k) = keys.iter().find(|k| k.pressed(i) && !(text && k.edits_text())) {
+                    i.consume_key(k.modifiers(), k.key);
                     hit.push(d.cmd);
                 }
             }
@@ -1068,14 +1568,69 @@ impl App {
         self.focus_pane = Some(pane);
     }
 
+    /// Ctrl+F6: the next of all open panes becomes the active one, wherever it is: a
+    /// tab behind others, a floating pane, a pane in a window of its own, a hidden one.
+    fn cycle_open_panes(&mut self, forward: bool) {
+        if self.closed {
+            return;
+        }
+        let order = crate::dock::cycle_order(&self.dock, &self.floating, &self.shell.windows, &self.shell.hidden);
+        let Some(pane) = crate::dock::step(&order, self.active_pane, forward) else { return };
+        // A hidden pane shown by the key goes when the key moves on.
+        if self.peek.pane().is_some_and(|p| p != pane) {
+            self.peek.close();
+        }
+        // A pane of the main window reached from a window of panes: the main window comes
+        // to the front (`show_pane` raises only windows of panes).
+        let main = crate::pane_windows::MAIN_WINDOW;
+        if self.shell.windows.find(pane).is_none() && self.window_in_use() != main {
+            self.raise_main = true;
+        }
+        self.show_pane(pane);
+        self.focus_pane = Some(pane);
+    }
+
+    /// The pane whose tabs the tab keys switch, and the window it is in (`MAIN_WINDOW`
+    /// for the main one): the pane in use, else (none in use, or it closed) the document
+    /// worked in. A floating pane or one hidden to an edge has no tabs.
+    fn tab_group_pane(&self) -> Option<(Pane, u32)> {
+        let place = |p: Pane| match self.shell.windows.find(p) {
+            Some(id) => Some((p, id)),
+            None => crate::dock::find(&self.dock, p).map(|_| (p, crate::pane_windows::MAIN_WINDOW)),
+        };
+        match self.active_pane {
+            Some(p) if self.floating.contains(&p) || self.shell.hidden.contains(p) => None,
+            Some(p) => place(p).or_else(|| place(self.active_doc)),
+            None => place(self.active_doc),
+        }
+    }
+
+    /// The tree of the main window or of a window of panes.
+    fn pane_tree(&self, window: u32) -> Option<&egui_tiles::Tree<Pane>> {
+        if window == crate::pane_windows::MAIN_WINDOW {
+            Some(&self.dock)
+        } else {
+            self.shell.windows.get(window).map(|w| &w.tree)
+        }
+    }
+
+    /// Ctrl+PageDown: the next tab of the tabs the pane in use is one of.
+    fn switch_tab(&mut self, forward: bool) {
+        let Some((pane, window)) = self.tab_group_pane() else { return };
+        let Some(next) = self.pane_tree(window).and_then(|t| crate::dock::next_tab(t, pane, forward)) else { return };
+        self.show_pane(next);
+        self.focus_pane = Some(next);
+    }
+
     /// Ctrl+Tab: the next page tab.
     fn cycle_page_tab(&mut self, forward: bool) {
         let Some(cur) = self.session.prj.pages.get(self.session.page).map(|p| p.id) else { return };
-        let Some(at) = self.page_tabs.iter().position(|id| *id == cur) else { return };
-        let n = self.page_tabs.len();
-        let next = self.page_tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }];
+        let tabs = self.ordered_page_tabs();
+        let Some(at) = tabs.iter().position(|id| *id == cur) else { return };
+        let n = tabs.len();
+        let next = tabs[if forward { (at + 1) % n } else { (at + n - 1) % n }];
         if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-            self.goto(i, 0);
+            self.turn_page(i, 0);
         }
     }
 
@@ -1083,22 +1638,25 @@ impl App {
         if self.page_tabs.len() < 2 {
             return;
         }
-        let at = self.page_tabs.iter().position(|t| *t == id).unwrap_or(0);
+        let mut tabs = self.ordered_page_tabs();
+        let at = tabs.iter().position(|t| *t == id).unwrap_or(0);
+        tabs.retain(|t| *t != id);
         self.page_tabs.retain(|t| *t != id);
         if self.session.prj.pages.get(self.session.page).map(|p| p.id) == Some(id) {
-            let next = self.page_tabs[at.min(self.page_tabs.len() - 1)];
+            let next = tabs[at.min(tabs.len() - 1)];
             if let Some(i) = self.session.prj.pages.iter().position(|p| p.id == next) {
-                self.goto(i, 0);
+                self.turn_page(i, 0);
             }
         }
     }
 }
 
-fn close_command_menu(ui: &egui::Ui) {
-    // The same buttons appear in Settings, where close() would collapse the window.
-    if egui::containers::menu::is_in_menu(ui) {
-        ui.close();
-    }
+/// The tabs Ctrl+Tab switches in the editor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Tabbed {
+    Settings,
+    Properties,
+    Format,
 }
 
 #[cfg(test)]

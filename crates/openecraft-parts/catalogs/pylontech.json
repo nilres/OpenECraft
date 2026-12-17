@@ -3,8 +3,15 @@
     "id": "pylontech",
     "name": "Pylontech",
     "manufacturer": "Pylontech",
-    "version": "2026.1",
-    "description": "Low-voltage lithium iron phosphate battery modules US5000 and US3000C for 19-inch racks, with CAN / RS485 communication to inverters and GX devices. Curated from public data sheets; check against the manufacturer data before ordering."
+    "version": "2026.2",
+    "description": "Low-voltage lithium iron phosphate battery modules US5000 and US3000C for 19-inch racks, with CAN / RS485 communication to inverters and GX devices. Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://en.pylontech.com.cn/download",
+        "title": "Pylontech downloads"
+      }
+    ]
   },
   "parts": [
     {

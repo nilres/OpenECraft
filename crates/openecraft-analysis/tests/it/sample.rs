@@ -174,7 +174,8 @@ fn relay_holds_itself_through_the_strip() {
     let strip = an.report(&prj, ReportKind::TerminalDiagram).unwrap();
     assert_eq!(strip.rows.iter().filter(|r| r[0] == "-X1" && r[1].parse::<u32>().is_ok()).count(), 4);
     // Wire numbers after page and column.
-    assert!(prj.pages[1].wires.iter().any(|w| w.number.starts_with("2.")), "page / column numbers");
+    let numbers = openecraft_core::wirenum::wire_numbers(&prj, &an.open, Some(1));
+    assert!(numbers.values().any(|n| n.starts_with("2.")), "page / column numbers");
 }
 
 #[test]
@@ -212,8 +213,30 @@ fn transformer_metering_builds_the_univers_cabinet() {
     assert_eq!(idx.devices["=NA+HV-Q30"].mains.len(), 3, "breaker, release and motor operator");
     let bom = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
     let qty = |part: &str| bom.rows.iter().find(|r| r[3] == part).map(|r| r[1].clone()).unwrap_or_default();
-    assert_eq!((qty("HAG.LT153").as_str(), qty("GEN.NH1-GG-125A").as_str(), qty("HAG.UE31E1B").as_str()), ("2", "6", "2"));
+    // Fuse links before the consumption meter, solid links before the generation meter.
+    assert_eq!((qty("HAG.LT153").as_str(), qty("GEN.NH1-GG-125A").as_str(), qty("GEN.NH1-SOLID-LINK").as_str(), qty("HAG.UE31E1B").as_str()), ("2", "3", "3", "2"));
     for part in ["HAG.FR25S2", "HAG.SPA811Z", "HAG.HA354", "HAG.EU400", "HAG.HTG911H", "HAG.EZM100", "HAG.L73M", "HAG.UD21APZ", "HAG.FP62ZG2"] {
         assert!(!qty(part).is_empty(), "{part} in the bill of materials");
+    }
+}
+
+#[test]
+fn the_coupling_switch_is_accepted_as_not_selective_to_the_meter_fuses() {
+    let (prj, an) = checked("pv_transformer_metering");
+    let found: Vec<&openecraft_core::issue::Issue> = an.issues.iter().filter(|i| i.message() == "=MS1+HV-F10 and =NA+HV-Q30 are not selective").collect();
+    assert_eq!(found.len(), 1, "{found:#?}");
+    assert!(found[0].accepted && found[0].severity == Severity::Warning, "{} {:?}", found[0].fingerprint(), prj.check_settings.accepted);
+    // A template: the acceptance holds in every language.
+    assert!(matches!(found[0].text, openecraft_core::issue::IssueText::Template { .. }));
+    assert_eq!(prj.check_settings.accepted.len(), 1);
+    assert!(prj.check_settings.accepted[0].note.starts_with("Checked: the inverters"));
+}
+
+#[test]
+fn every_accepted_message_of_the_examples_is_still_reported() {
+    for e in EXAMPLES {
+        let (prj, an) = checked(e.key);
+        let stale: Vec<&str> = openecraft_core::checks::stale_accepted(&prj, &an.issues).iter().map(|a| a.message.as_str()).collect();
+        assert!(stale.is_empty(), "{}: {stale:#?}", e.key);
     }
 }
