@@ -865,6 +865,7 @@ Hose	Tubo flessibile
 Hose configuration	Configurazione tubi flessibili
 Hose defaults	Valori predefiniti dei tubi flessibili
 Hose list	Lista tubi flessibili
+Hose {}	Tubo flessibile {}
 Hose {} – {} without length	Tubo flessibile {} – {} senza lunghezza
 Hose {} – {}: length {} m shorter than the routed {} m	Tubo flessibile {} – {}: lunghezza {} m inferiore ai {} m instradati
 Hose {}: different media on its wires ({})	Tubo flessibile {}: fluidi diversi sui suoi conduttori ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Tubo flessibile {}: diametri 
 Hose {}: length {} m shorter than its 3D route of {} m	Tubo flessibile {}: lunghezza {} m inferiore al suo percorso 3D di {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Tubo flessibile {}: linea di pressione {} collegata a ritorno / scarico {}
 Hose {}: rated for {} bar, operating pressure {} bar	Tubo flessibile {}: dimensionato per {} bar, pressione di esercizio {} bar
+Hoses	Tubi flessibili
 Hour	Ora
 Hour meter	Contaore
 House connection box	Cassetta di allacciamento
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Interruttore manuale NA, con ritenuta
 Manual work	Lavorazione manuale
 Manufacturer's table	Tabella del produttore
 Manufacturing line (stations as levels)	Linea di produzione (stazioni come livelli)
+Marker {}	Marcatore {}
 Marking (CSV)	Marcatura (CSV)
 Marking (Excel)	Marcatura (Excel)
 Mass	Massa
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	Nomina l'elemento del quadro {}
 Names section {}, which the files do not have	Nomina la sezione {}, che i file non hanno
 Names structure identifier row {}, which the files do not have	Nomina la riga {} degli identificatori di struttura, che i file non hanno
 Names {}, which the files do not have	Nomina {}, che i file non hanno
+Net {}	Rete {}
+Nets	Reti
 Network (m)	Rete (m)
 Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Conduttori di neutro e di protezione identificati
@@ -1404,6 +1409,7 @@ Overvoltage relay	Relè di massima tensione
 Own item {}	Voce propria {}
 P&ID / process (ISO 10628)	P&ID / processo (ISO 10628)
 P&ID number	Numero P&ID
+PCT loop {}	Loop PCT {}
 PCT loop {} has no instrument in the P&ID	Il loop PCT {} non ha strumenti nel P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Il loop PCT {} è nel P&ID ma non nella preprogettazione
 PCT loop {}: devices not in the schematic yet: {}	Loop PCT {}: dispositivi non ancora nello schema: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	Scheda PLC 8 uscite digitali
 PLC card data of {} without PLC points	Dati della scheda PLC di {} senza punti PLC
 PLC card {} is not assigned to a station	La scheda PLC {} non è assegnata a una stazione
 PLC card {}: station {} does not exist	Scheda PLC {}: la stazione {} non esiste
+PLC channel {}	Canale PLC {}
 PLC connection point	Punto di connessione PLC
 PLC data	Dati PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Commenti dei dispositivi PLC per Mitsubishi GX Works (CSV)
@@ -2335,7 +2342,9 @@ Tripping characteristic	Caratteristica di intervento
 Trunking	Canalina
 Tube	Tubo
 Tubes	Tubi
+Tubing	Tubi
 Tubing / piping list	Lista tubi / tubazioni
+Tubing {}	Tubo {}
 Turned once (quarter landing)	Con una svolta (pianerottolo d'angolo)
 Turned twice (two quarter landings)	Con due svolte (due pianerottoli d'angolo)
 Twin ferrule	Puntalino doppio

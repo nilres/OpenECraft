@@ -378,6 +378,7 @@ Maintenance factor	Vedligeholdelsesfaktor
 Manufacturer	Producent
 Manufacturers	Producenter
 Manufacturing	Produktion
+Markers	Mærkater
 Marking	Mærkater
 Match case	Forskel på store og små bogstaver
 Material	Materiale
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-adressen {} bruges på flere kort: {}
 PLC address {} used {} times on card {}	PLC-adressen {} bruges {} gange på kort {}
 PLC card	PLC-kort
+PLC channels	PLC-kanaler
 PV array	Solcelleanlæg
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse

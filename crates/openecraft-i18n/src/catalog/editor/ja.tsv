@@ -1536,7 +1536,6 @@ Mark as not wirable; describe the problem in the note	配線不可としてマ�
 Mark as open	未完了にする
 Mark as wired	配線済みにする
 Marker material	マーカーの材質
-Markers	マーカー
 Marking…	マーキング…
 Marks of items that no longer exist	存在しなくなったアイテムのマーク
 Marks of wires that no longer exist	存在しなくなった電線のマーク
@@ -1962,7 +1961,6 @@ Own place	独自の位置
 PCT loops (pre-planning)	計装ループ (事前計画)
 PDF with comments	コメント付き PDF
 PDF {}	PDF {}
-PLC channels	PLC チャンネル
 PLC hardware and bus topology	PLC ハードウェアとバストポロジー
 PLC overview	PLC 概要
 PLC program	PLC プログラム

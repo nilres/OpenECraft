@@ -373,6 +373,7 @@ Maintenance factor	保守率
 Manufacturer	メーカー
 Manufacturers	メーカー
 Manufacturing	製造
+Markers	マーカー
 Marking	マーキング
 Match case	大文字と小文字を区別する
 Material	材質
@@ -520,6 +521,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC アドレス {} が複数のカードで使用されています: {}
 PLC address {} used {} times on card {}	PLC アドレス {0} がカード {2} で {1} 回使用されています
 PLC card	PLC カード
+PLC channels	PLC チャンネル
 PV array	PVアレイ
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	梱包数量

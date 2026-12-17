@@ -373,6 +373,7 @@ Maintenance factor	维护系数
 Manufacturer	制造商
 Manufacturers	制造商
 Manufacturing	制造
+Markers	标记
 Marking	标记
 Match case	区分大小写
 Material	材料
@@ -520,6 +521,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC 地址 {} 用于多个卡件：{}
 PLC address {} used {} times on card {}	PLC 地址 {0} 在卡件 {2} 上使用了 {1} 次
 PLC card	PLC 卡件
+PLC channels	PLC 通道
 PV array	光伏阵列
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	包装数量

@@ -378,6 +378,7 @@ Maintenance factor	Fattore di manutenzione
 Manufacturer	Produttore
 Manufacturers	Produttori
 Manufacturing	Produzione
+Markers	Marcatori
 Marking	Marcatura
 Match case	Maiuscole/minuscole
 Material	Materiale
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Indirizzo PLC {} usato su più schede: {}
 PLC address {} used {} times on card {}	Indirizzo PLC {} usato {} volte sulla scheda {}
 PLC card	Scheda PLC
+PLC channels	Canali PLC
 PV array	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unità di imballaggio

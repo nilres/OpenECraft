@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Markér som ikke mulig at 
 Mark as open	Markér som åben
 Mark as wired	Markér som trukket
 Marker material	Mærkatmateriale
-Markers	Mærkater
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
 Marks of wires that no longer exist	Markeringer af ledninger, der ikke længere findes
@@ -1993,7 +1992,6 @@ Own place	Egen plads
 PCT loops (pre-planning)	PCT-sløjfer (forplanlægning)
 PDF with comments	PDF med kommentarer
 PDF {}	PDF {}
-PLC channels	PLC-kanaler
 PLC hardware and bus topology	PLC-hardware og bustopologi
 PLC overview	PLC-oversigt
 PLC program	PLC-program

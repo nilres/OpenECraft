@@ -378,6 +378,7 @@ Maintenance factor	Onderhoudsfactor
 Manufacturer	Fabrikant
 Manufacturers	Fabrikanten
 Manufacturing	Productie
+Markers	Markeringen
 Marking	Markering
 Match case	Hoofdlettergevoelig
 Material	Materiaal
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-adres {} op meerdere kaarten gebruikt: {}
 PLC address {} used {} times on card {}	PLC-adres {} {} keer op kaart {} gebruikt
 PLC card	PLC-kaart
+PLC channels	PLC-kanalen
 PV array	PV-veld
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid

@@ -865,6 +865,7 @@ Hose	Hortum
 Hose configuration	Hortum yapılandırması
 Hose defaults	Hortum varsayılanları
 Hose list	Hortum listesi
+Hose {}	Hortum {}
 Hose {} – {} without length	Uzunluğu olmayan hortum {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	Hortum {} – {}: {} m uzunluk, yönlendirilen {} m'den kısa
 Hose {}: different media on its wires ({})	Hortum {}: tellerinde farklı ortamlar ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Hortum {}: tellerinde farklı
 Hose {}: length {} m shorter than its 3D route of {} m	Hortum {}: {} m uzunluk, {} m'lik 3D güzergâhından kısa
 Hose {}: pressure line {} connected to return / exhaust {}	Hortum {}: basınç hattı {}, dönüş / egzoz {} ile bağlı
 Hose {}: rated for {} bar, operating pressure {} bar	Hortum {}: {} bar için derecelendirilmiş, çalışma basıncı {} bar
+Hoses	Hortumlar
 Hour	Saat
 Hour meter	Çalışma saati sayacı
 House connection box	Bina bağlantı kutusu
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	El şalteri NA, kalıcı
 Manual work	El işçiliği
 Manufacturer's table	Üretici tablosu
 Manufacturing line (stations as levels)	Üretim hattı (seviye olarak istasyonlar)
+Marker {}	İşaretleyici {}
 Marking (CSV)	Etiketleme (CSV)
 Marking (Excel)	Etiketleme (Excel)
 Mass	Kütle
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	Dosyalarda olmayan {} pano öğ
 Names section {}, which the files do not have	Dosyalarda olmayan {} bölümüne başvuruyor
 Names structure identifier row {}, which the files do not have	Dosyalarda olmayan {} yapı tanımlayıcı satırına başvuruyor
 Names {}, which the files do not have	Dosyalarda olmayan {} öğesine başvuruyor
+Net {}	Ağ {}
+Nets	Ağlar
 Network (m)	Ağ (m)
 Neutral (N)	Nötr (N)
 Neutral and protective conductors identified	Nötr ve koruma iletkenleri işaretli
@@ -1404,6 +1409,7 @@ Overvoltage relay	Aşırı gerilim rölesi
 Own item {}	Kendi madde {}
 P&ID / process (ISO 10628)	P&ID / proses (ISO 10628)
 P&ID number	P&ID numarası
+PCT loop {}	PCT döngüsü {}
 PCT loop {} has no instrument in the P&ID	PCT döngüsü {} için P&ID'de enstrüman yok
 PCT loop {} is in the P&ID but not in the pre-planning	PCT döngüsü {} P&ID'de var ancak ön planlamada yok
 PCT loop {}: devices not in the schematic yet: {}	PCT döngüsü {}: henüz şemada olmayan cihazlar: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	PLC kartı 8 dijital çıkış
 PLC card data of {} without PLC points	PLC noktası olmayan {} PLC kartı verileri
 PLC card {} is not assigned to a station	PLC kartı {} bir istasyona atanmamış
 PLC card {}: station {} does not exist	PLC kartı {}: {} istasyonu mevcut değil
+PLC channel {}	PLC kanalı {}
 PLC connection point	PLC bağlantı noktası
 PLC data	PLC verileri
 PLC device comments for Mitsubishi GX Works (CSV)	Mitsubishi GX Works için PLC cihaz yorumları (CSV)
@@ -2334,7 +2341,9 @@ Tripping characteristic	Açma karakteristiği
 Trunking	Kablo kanalı
 Tube	Tüp
 Tubes	Tüpler
+Tubing	Tüpler
 Tubing / piping list	Tüp / boru listesi
+Tubing {}	Tüp {}
 Turned once (quarter landing)	Bir kez dönen (köşe sahanlığı)
 Turned twice (two quarter landings)	İki kez dönen (iki köşe sahanlığı)
 Twin ferrule	İkiz yüksük

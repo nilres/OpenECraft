@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Označit jako nezapojiteln
 Mark as open	Označit jako otevřený
 Mark as wired	Označit jako zapojený
 Marker material	Materiál štítků
-Markers	Popisy
 Marking…	Značení…
 Marks of items that no longer exist	Značky prvků, které již neexistují
 Marks of wires that no longer exist	Značky vodičů, které již neexistují
@@ -1993,7 +1992,6 @@ Own place	Vlastní místo
 PCT loops (pre-planning)	Smyčky MaR (předběžný návrh)
 PDF with comments	PDF s komentáři
 PDF {}	PDF {}
-PLC channels	Kanály PLC
 PLC hardware and bus topology	Hardware PLC a topologie sběrnice
 PLC overview	Přehled PLC
 PLC program	Program PLC

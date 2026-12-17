@@ -1575,7 +1575,6 @@ Mark as not wirable; describe the problem in the note	Merkitse ei johdotettavaks
 Mark as open	Merkitse avoimeksi
 Mark as wired	Merkitse johdotetuksi
 Marker material	Merkintämateriaali
-Markers	Merkinnät
 Marking…	Merkinnät…
 Marks of items that no longer exist	Merkinnät kohteista, joita ei enää ole
 Marks of wires that no longer exist	Merkinnät johdoista, joita ei enää ole
@@ -2012,7 +2011,6 @@ Own place	Oma paikka
 PCT loops (pre-planning)	Instrumentointipiirit (esisuunnittelu)
 PDF with comments	PDF kommentteineen
 PDF {}	PDF {}
-PLC channels	PLC-kanavat
 PLC hardware and bus topology	PLC-laitteisto ja väylätopologia
 PLC overview	PLC-yleiskatsaus
 PLC program	PLC-ohjelma

@@ -380,6 +380,7 @@ Maintenance factor	Karbantartási tényező
 Manufacturer	Gyártó
 Manufacturers	Gyártók
 Manufacturing	Gyártás
+Markers	Feliratok
 Marking	Jelölés
 Match case	Kis- és nagybetűk megkülönböztetése
 Material	Anyag
@@ -527,6 +528,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	A(z) {} PLC-cím több kártyán is használatban van: {}
 PLC address {} used {} times on card {}	A(z) {} PLC-cím {} alkalommal szerepel a(z) {} kártyán
 PLC card	PLC-kártya
+PLC channels	PLC-csatornák
 PV array	PV-mező
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Csomagolási egység

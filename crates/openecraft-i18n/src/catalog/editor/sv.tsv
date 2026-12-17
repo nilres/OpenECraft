@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Markera som ej inkopplings
 Mark as open	Markera som öppen
 Mark as wired	Markera som inkopplad
 Marker material	Märkmaterial
-Markers	Märkningar
 Marking…	Märkning…
 Marks of items that no longer exist	Markeringar för objekt som inte längre finns
 Marks of wires that no longer exist	Markeringar för ledningar som inte längre finns
@@ -1993,7 +1992,6 @@ Own place	Egen plats
 PCT loops (pre-planning)	Instrumentslingor (förprojektering)
 PDF with comments	PDF med kommentarer
 PDF {}	PDF {}
-PLC channels	PLC-kanaler
 PLC hardware and bus topology	PLC-hårdvara och busstopologi
 PLC overview	PLC-översikt
 PLC program	PLC-program

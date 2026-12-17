@@ -382,6 +382,7 @@ Maintenance factor	Współczynnik utrzymania
 Manufacturer	Producent
 Manufacturers	Producenci
 Manufacturing	Produkcja
+Markers	Oznaczniki
 Marking	Oznaczanie
 Match case	Uwzględniaj wielkość liter
 Material	Materiał
@@ -529,6 +530,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Adres PLC {} użyty na kilku kartach: {}
 PLC address {} used {} times on card {}	Adres PLC {} użyty {} razy na karcie {}
 PLC card	Karta PLC
+PLC channels	Kanały PLC
 PV array	Instalacja PV
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ilość w opakowaniu

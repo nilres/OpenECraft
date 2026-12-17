@@ -1,6 +1,6 @@
 use super::*;
 use crate::reports::table;
-use openecraft_core::analysis::Analysis;
+use openecraft_core::block_format::evaluate_text;
 use openecraft_core::forms::{ReportColumn, ReportSort};
 use openecraft_core::model::{Page, PageKind, ReportKind};
 use openecraft_core::sample::{demo_project, EXAMPLES};
@@ -27,16 +27,26 @@ fn table_of_contents() -> ReportDef {
 
 /// The equality harness of the plan (decision 5): a definition gives the table of the
 /// report function, cell by cell, on the demo and on every example project, in English and
-/// in German (headers as shown, so that one the catalog would translate is translated).
-fn assert_same(def: &ReportDef, kind: ReportKind) {
+/// in German (headers as shown, so that one the catalog would translate is translated);
+/// returns the number of rows they have in all.
+fn assert_same(def: &ReportDef, kind: ReportKind) -> usize {
+    assert_same_with(def, kind, |t| t)
+}
+
+/// [`assert_same`] against the table of the report function as `old` leaves it.
+fn assert_same_with(def: &ReportDef, kind: ReportKind, old: impl Fn(Table) -> Table) -> usize {
     use openecraft_core::params::text;
     use openecraft_i18n::{with_lang, Lang};
-    let projects: Vec<(&str, Project)> = std::iter::once(("demo", demo_project())).chain(EXAMPLES.iter().map(|e| (e.key, (e.build)()))).collect();
+    let projects: Vec<(&str, Project, Analysis)> = std::iter::once(("demo", demo_project())).chain(EXAMPLES.iter().map(|e| (e.key, (e.build)()))).map(|(n, p)| {
+        let an = Analysis::build(&p);
+        (n, p, an)
+    }).collect();
+    let mut rows = 0;
     for lang in [Lang::En, Lang::De] {
         with_lang(lang, || {
-            for (name, prj) in &projects {
-                let old = table(prj, &Analysis::build(prj), kind);
-                let new = run(prj, def).unwrap();
+            for (name, prj, an) in &projects {
+                let old = old(table(prj, an, kind));
+                let new = run(prj, an, def).unwrap();
                 let shown = |t: &Table| t.headers.iter().map(|h| text(h).to_string()).collect::<Vec<_>>();
                 assert_eq!(shown(&new), shown(&old), "{name} {lang:?}: headers");
                 assert_eq!(new.widths, old.widths, "{name}: widths");
@@ -44,16 +54,18 @@ fn assert_same(def: &ReportDef, kind: ReportKind) {
                     assert_eq!(a, b, "{name} {lang:?}: row {i}");
                 }
                 assert_eq!(new.rows.len(), old.rows.len(), "{name}: rows");
+                rows += new.rows.len();
                 assert_eq!(new.targets, old.targets, "{name}: targets");
                 assert_eq!((&new.tag_columns, &new.device_link_columns, new.sum_rows), (&old.tag_columns, &old.device_link_columns, old.sum_rows), "{name}: tag and link columns, sum rows");
             }
         });
     }
+    rows
 }
 
 #[test]
 fn the_table_of_contents_runs_from_a_definition_equal_to_its_function() {
-    assert_same(&table_of_contents(), ReportKind::TableOfContents);
+    assert!(assert_same(&table_of_contents(), ReportKind::TableOfContents) > 0);
 }
 
 #[test]
@@ -65,7 +77,7 @@ fn a_filter_and_sorts_choose_and_order_the_rows() {
         columns: vec![col("Page", "page.name", 1.0), col("Devices", "page.symbols", 1.0)],
         ..ReportDef::default()
     };
-    let t = run(&prj, &def).unwrap();
+    let t = run_alone(&prj, &def).unwrap();
     let counts: Vec<usize> = t.rows.iter().map(|r| r[1].parse().unwrap()).collect();
     assert!(!counts.is_empty() && counts.iter().all(|&n| n > 0));
     assert!(counts.windows(2).all(|w| w[0] >= w[1]), "{counts:?}");
@@ -76,9 +88,9 @@ fn a_filter_and_sorts_choose_and_order_the_rows() {
 fn a_format_that_does_not_parse_is_refused_and_an_empty_optional_column_left_out() {
     let prj = demo_project();
     let bad = ReportDef { columns: vec![col("Page", "page.name &", 1.0)], ..ReportDef::default() };
-    assert!(run(&prj, &bad).is_err());
+    assert!(run_alone(&prj, &bad).is_err());
     let def = ReportDef { columns: vec![col("Page", "page.name", 0.0), ReportColumn { optional: true, ..col("Nothing", "\"\"", 1.0) }], ..ReportDef::default() };
-    let t = run(&prj, &def).unwrap();
+    let t = run_alone(&prj, &def).unwrap();
     assert_eq!(t.headers.len(), 1);
     assert_eq!(t.widths, vec![1.0]);
 }
@@ -99,10 +111,10 @@ fn group_formats_make_one_row_of_equal_objects_with_their_aggregates_and_a_total
         total: true,
         ..ReportDef::default()
     };
-    let t = run(&prj, &def).unwrap();
+    let t = run_alone(&prj, &def).unwrap();
     let mut types: Vec<String> = Vec::new();
     for p in &prj.pages {
-        let ty = run(&prj, &ReportDef { columns: vec![col("Type", "page.type", 1.0)], filter: format!("page.name = \"{}\"", p.name), ..ReportDef::default() }).unwrap().rows[0][0].clone();
+        let ty = run_alone(&prj, &ReportDef { columns: vec![col("Type", "page.type", 1.0)], filter: format!("page.name = \"{}\"", p.name), ..ReportDef::default() }).unwrap().rows[0][0].clone();
         if !types.contains(&ty) {
             types.push(ty);
         }
@@ -182,9 +194,9 @@ fn a_definition_of_a_newer_version_is_kept_as_it_is_and_says_so() {
     let read = Project::from_json(&file.to_string()).expect("the rest of the project opens");
     let [known, root, aggregate] = &read.forms.report_defs[..] else { panic!("three definitions") };
     assert_eq!((&known.root, &known.columns[0].aggregate), (&ReportRoot::Page, &Some(Aggregate::Count)));
-    assert!(run(&read, known).is_ok());
-    assert!(run(&read, root).unwrap_err().contains("galaxy"));
-    assert!(run(&read, aggregate).unwrap_err().contains("median"));
+    assert!(run_alone(&read, known).is_ok());
+    assert!(run_alone(&read, root).unwrap_err().contains("galaxy"));
+    assert!(run_alone(&read, aggregate).unwrap_err().contains("median"));
     let saved: serde_json::Value = serde_json::from_str(&read.to_json()).unwrap();
     assert_eq!(saved["forms"]["report_defs"], file["forms"]["report_defs"], "saved as they were");
 }
@@ -227,7 +239,7 @@ fn a_form_adds_up_the_sums_of_a_definition_but_no_mean_or_extreme() {
         agg("Mean", Aggregate::Avg),
         agg("All", Aggregate::List),
     ];
-    let t = run(&demo_project(), &ReportDef { groups: vec!["page.type".into()], columns, total: true, ..ReportDef::default() }).unwrap();
+    let t = run_alone(&demo_project(), &ReportDef { groups: vec!["page.type".into()], columns, total: true, ..ReportDef::default() }).unwrap();
     assert_eq!(openecraft_core::report_blocks::form_totals(&t, &Default::default()), ["Pages", "Sum"]);
 }
 
@@ -265,7 +277,7 @@ fn equal_quantities_make_one_group_and_one_entry_of_a_list_in_every_unit() {
     let count = ReportColumn { aggregate: Some(Aggregate::Count), ..col("Pages", "", 1.0) };
     let list = ReportColumn { aggregate: Some(Aggregate::List), ..col("Powers", value, 1.0) };
     let def = ReportDef { groups: vec![value.into()], columns: vec![col("Power", value, 1.0), count, list], total: true, ..ReportDef::default() };
-    let t = run(&powers(), &def).unwrap();
+    let t = run_alone(&powers(), &def).unwrap();
     assert_eq!(t.rows, [["1 kW", "2", "1 kW"], ["2 kW", "1", "2 kW"], ["", "3", "1 kW, 2 kW"]], "a count needs no format");
 }
 
@@ -273,9 +285,9 @@ fn equal_quantities_make_one_group_and_one_entry_of_a_list_in_every_unit() {
 fn a_blank_group_format_is_no_group_and_no_rows_have_no_total() {
     let count = || ReportColumn { aggregate: Some(Aggregate::Count), optional: true, ..col("Pages", "page.name", 1.0) };
     let def = ReportDef { groups: vec![" ".into()], columns: vec![col("Page", "page.name", 1.0), count()], total: true, ..ReportDef::default() };
-    let t = run(&powers(), &def).unwrap();
+    let t = run_alone(&powers(), &def).unwrap();
     assert_eq!((t.rows.len(), t.sum_rows), (4, 1), "a row per page and the total");
-    let t = run(&powers(), &ReportDef { filter: "page.name = \"none\"".into(), ..def }).unwrap();
+    let t = run_alone(&powers(), &ReportDef { filter: "page.name = \"none\"".into(), ..def }).unwrap();
     assert_eq!((t.rows.len(), t.targets.len(), t.sum_rows, t.headers.len()), (0, 0, 0, 1));
 }
 
@@ -292,12 +304,12 @@ fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
         ReportDef { root: ReportRoot::Cable, columns: vec![col("Devices", "page.symbolz", 1.0)], ..ReportDef::default() },
     ];
     for def in wrong {
-        let error = run(&prj, &def).unwrap_err();
+        let error = run_alone(&prj, &def).unwrap_err();
         assert!(error.contains("page.symbolz"), "{error}");
     }
     // Only some functions are terminals: their properties are no mistake in a filter of functions.
     let terminals = ReportDef { root: ReportRoot::Function, filter: "terminal.strip <> \"\"".into(), columns: vec![col("Strip", "terminal.strip", 1.0)], ..ReportDef::default() };
-    let t = run(&prj, &terminals).unwrap();
+    let t = run_alone(&prj, &terminals).unwrap();
     assert!(!t.rows.is_empty() && t.rows.iter().all(|r| r[0].starts_with(['-', '=', '+'])), "{:?}", t.rows);
 }
 
@@ -305,7 +317,7 @@ fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
 fn a_sort_compares_all_rows_the_same_way() {
     let prj = Project { pages: ["10", "2a", "1.10", "9", "1.9", "-5", "-4x", "-3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect(), ..Default::default() };
     let def = ReportDef { sorts: vec![ReportSort { format: "page.name".into(), descending: false }], columns: vec![col("Page", "page.name", 1.0)], ..ReportDef::default() };
-    let names: Vec<String> = run(&prj, &def).unwrap().rows.into_iter().map(|mut r| r.remove(0)).collect();
+    let names: Vec<String> = run_alone(&prj, &def).unwrap().rows.into_iter().map(|mut r| r.remove(0)).collect();
     assert_eq!(names, ["-3", "-4x", "-5", "1.9", "1.10", "2a", "9", "10"]);
 
     let power = |x: f64, unit: &str| Value::quantity(x, UnitGroup::Power.unit(unit).unwrap());
@@ -326,7 +338,7 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
         columns: vec![ReportColumn { tags: true, device_links: true, ..col("Device", "device.tag", 1.0) }, col("Text", "device.description", 1.0)],
         ..ReportDef::default()
     };
-    let t = run(&prj, &def).unwrap();
+    let t = run_alone(&prj, &def).unwrap();
     assert_eq!((t.tag_columns.clone(), t.device_link_columns.clone()), (vec![0], vec![0]));
     for (row, target) in t.rows.iter().zip(&t.targets) {
         let (page, id) = target.unwrap_or_else(|| panic!("{} has a target", row[0]));
@@ -339,7 +351,7 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
     let mut line = openecraft_core::model::CableDef { id, ..Default::default() };
     line.set_cable(tag);
     prj.pages[last].cable_defs.push(line);
-    let cables = run(&prj, &ReportDef { root: ReportRoot::Cable, columns: vec![col("Cable", "cable.tag", 1.0)], ..ReportDef::default() }).unwrap();
+    let cables = run_alone(&prj, &ReportDef { root: ReportRoot::Cable, columns: vec![col("Cable", "cable.tag", 1.0)], ..ReportDef::default() }).unwrap();
     assert!(!cables.rows.is_empty());
     for (row, target) in cables.rows.iter().zip(&cables.targets) {
         let defined = prj.pages.iter().enumerate().find_map(|(i, p)| p.cable_defs.iter().find(|d| d.cable == row[0]).map(|d| (i, d.id)));
@@ -353,7 +365,7 @@ fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
     let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };
     for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
         let list = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
-        let t = run(&prj, &def).unwrap();
+        let t = run_alone(&prj, &def).unwrap();
         let places: HashMap<&str, Target> = t.rows.iter().zip(&t.targets).map(|(r, target)| (r[0].as_str(), *target)).collect();
         assert!(!list.rows.is_empty());
         for (row, target) in list.rows.iter().zip(&list.targets) {
@@ -370,8 +382,8 @@ fn a_header_of_the_catalog_is_translated_and_the_same_text_of_a_user_is_not() {
     prj.forms.report_defs = vec![shipped.clone()];
     let read = Project::from_json(&prj.to_json()).unwrap();
     with_lang(Lang::De, || {
-        assert_eq!(run(&prj, &shipped).unwrap().header_texts(), ["Seite"]);
-        assert_eq!(run(&read, &read.forms.report_defs[0]).unwrap().header_texts(), ["Page"]);
+        assert_eq!(run_alone(&prj, &shipped).unwrap().header_texts(), ["Seite"]);
+        assert_eq!(run_alone(&read, &read.forms.report_defs[0]).unwrap().header_texts(), ["Page"]);
     });
 }
 
@@ -380,9 +392,9 @@ fn the_target_moves_with_its_row_and_a_group_leads_to_its_first_object() {
     let prj = Project { pages: ["2", "1", "3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, if *n == "2" { "b" } else { "a" }, PageKind::Schematic)).collect(), ..Default::default() };
     let sorts = vec![ReportSort { format: "page.name".into(), descending: false }];
     let def = ReportDef { sorts, columns: vec![col("Page", "page.name", 1.0)], total: true, ..ReportDef::default() };
-    assert_eq!(run(&prj, &def).unwrap().targets, [Some((1, 0)), Some((0, 0)), Some((2, 0)), None]);
+    assert_eq!(run_alone(&prj, &def).unwrap().targets, [Some((1, 0)), Some((0, 0)), Some((2, 0)), None]);
     let grouped = ReportDef { groups: vec!["page.description".into()], ..def };
-    assert_eq!(run(&prj, &grouped).unwrap().targets, [Some((1, 0)), Some((0, 0)), None]);
+    assert_eq!(run_alone(&prj, &grouped).unwrap().targets, [Some((1, 0)), Some((0, 0)), None]);
 }
 
 #[test]
@@ -394,7 +406,7 @@ fn each_gives_a_row_per_element_of_a_set_read_at_the_element_then_at_the_object(
         columns: vec![col("Device", "tag", 1.0), col("Point", "name", 1.0), col("Number", "number", 1.0)],
         ..ReportDef::default()
     };
-    let t = run(&prj, &def).unwrap();
+    let t = run_alone(&prj, &def).unwrap();
     let mut expected = Vec::new();
     for tag in prj.all_tags() {
         let obj = Object::Device(tag.clone());
@@ -412,20 +424,20 @@ fn each_gives_a_row_per_element_of_a_set_read_at_the_element_then_at_the_object(
     assert_eq!(t.rows, expected);
     // A filter on the set, and a group over the elements with a count.
     let pe = ReportDef { each: "connection_points[kind = \"PE\"]".into(), groups: vec!["tag".into()], columns: vec![col("Device", "tag", 1.0), ReportColumn { aggregate: Some(Aggregate::Count), ..col("PE", "name", 1.0) }], ..def.clone() };
-    let t = run(&prj, &pe).unwrap();
+    let t = run_alone(&prj, &pe).unwrap();
     assert!(!t.rows.is_empty());
     for row in &t.rows {
         let n = evaluate_text(&prj, &Object::Device(row[0].clone()), "count(connection_points[kind = \"PE\"])").unwrap().value.text();
         assert_eq!(row[1], n, "{}", row[0]);
     }
-    assert!(run(&prj, &ReportDef { each: "connection_points[".into(), ..def }).is_err(), "a set that does not parse is refused");
+    assert!(run_alone(&prj, &ReportDef { each: "connection_points[".into(), ..def }).is_err(), "a set that does not parse is refused");
 }
 
 #[test]
 fn a_row_of_an_element_leads_to_its_symbol_and_shows_its_property_before_that_of_the_object() {
     let prj = demo_project();
     let each = |each: &str, columns| ReportDef { root: ReportRoot::Device, each: each.into(), columns, ..ReportDef::default() };
-    let t = run(&prj, &each("device_functions", vec![col("Device", "device.tag", 1.0), col("Text", "function_text", 1.0)])).unwrap();
+    let t = run_alone(&prj, &each("device_functions", vec![col("Device", "device.tag", 1.0), col("Text", "function_text", 1.0)])).unwrap();
     let mut seen = HashSet::new();
     for (row, target) in t.rows.iter().zip(&t.targets) {
         let (page, id) = target.expect("a place");
@@ -433,7 +445,7 @@ fn a_row_of_an_element_leads_to_its_symbol_and_shows_its_property_before_that_of
         assert_eq!((&row[0], &row[1]), (&s.tag, &s.function_text));
         assert!(seen.insert(id), "a row per function");
     }
-    let points = run(&prj, &each("connection_points", vec![col("Device", "tag", 1.0)])).unwrap();
+    let points = run_alone(&prj, &each("connection_points", vec![col("Device", "tag", 1.0)])).unwrap();
     assert!(!points.rows.is_empty());
     for (row, target) in points.rows.iter().zip(&points.targets) {
         let (page, id) = target.expect("a place");
@@ -445,14 +457,14 @@ fn a_row_of_an_element_leads_to_its_symbol_and_shows_its_property_before_that_of
 fn names_are_checked_at_the_elements_and_a_set_that_fails_is_said() {
     let prj = demo_project();
     let def = |root, each: &str, format: &str| ReportDef { root, each: each.into(), columns: vec![col("Value", format, 1.0)], ..ReportDef::default() };
-    assert!(run(&prj, &def(ReportRoot::Device, "connection_points", "number")).is_ok());
-    assert!(run(&prj, &def(ReportRoot::Device, "connection_points", "number -- of the point")).is_ok());
-    assert!(run(&prj, &def(ReportRoot::Device, "", "number")).is_err(), "no property of a device");
-    assert!(run(&prj, &def(ReportRoot::Device, "connection_points", "nubmer")).is_err());
-    assert!(run(&prj, &def(ReportRoot::Device, "connection_points[knid = 1]", "number")).is_err());
-    assert!(run(&prj, &def(ReportRoot::Device, "device.tag", "device.tag")).is_err(), "a property is no set");
-    assert!(run(&prj, &def(ReportRoot::Page, "connection_points", "page.name")).is_err(), "a page has no connection points");
-    let none = run(&prj, &def(ReportRoot::Device, "connection_points[number > 1000]", "number")).unwrap();
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number")).is_ok());
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number -- of the point")).is_ok());
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "", "number")).is_err(), "no property of a device");
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "nubmer")).is_err());
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points[knid = 1]", "number")).is_err());
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "device.tag", "device.tag")).is_err(), "a property is no set");
+    assert!(run_alone(&prj, &def(ReportRoot::Page, "connection_points", "page.name")).is_err(), "a page has no connection points");
+    let none = run_alone(&prj, &def(ReportRoot::Device, "connection_points[number > 1000]", "number")).unwrap();
     assert!(none.rows.is_empty(), "no row for an empty set");
 }
 
@@ -473,7 +485,7 @@ fn a_set_of_thousands_of_elements_has_a_row_for_each() {
         columns: vec![col("Point", "device.tag & \":\" & number & \" \" & kind & \" \" & page.name", 1.0)],
         ..ReportDef::default()
     };
-    let t = run(&prj, &def).unwrap();
+    let t = run_alone(&prj, &def).unwrap();
     assert_eq!(t.rows.len(), 3000);
     assert!(t.rows.iter().all(|r| r[0].starts_with("-X999:")), "{:?}", t.rows[0]);
 }
@@ -482,12 +494,12 @@ fn a_set_of_thousands_of_elements_has_a_row_for_each() {
 fn each_part_of_a_device_is_a_row() {
     let prj = demo_project();
     let def = ReportDef { root: ReportRoot::Device, each: "device_parts".into(), columns: vec![col("Device", "tag", 1.0), col("Part", "part.number", 1.0)], ..ReportDef::default() };
-    let t = run(&prj, &def).unwrap();
+    let t = run_alone(&prj, &def).unwrap();
     let expected: Vec<Vec<String>> = prj.all_tags().into_iter().flat_map(|tag| prj.devices.get(&tag).map(|d| d.parts.iter().map(|r| vec![tag.clone(), r.number.clone()]).collect::<Vec<_>>()).unwrap_or_default()).collect();
     assert!(!expected.is_empty());
     assert_eq!(t.rows, expected);
     // A reference belongs to a device.
-    let devices = run(&prj, &ReportDef { columns: vec![col("Device", "device.tag", 1.0)], ..def }).unwrap();
+    let devices = run_alone(&prj, &ReportDef { columns: vec![col("Device", "device.tag", 1.0)], ..def }).unwrap();
     assert!(devices.rows.iter().zip(&expected).all(|(row, e)| row[0] == e[0]));
 }
 
@@ -505,9 +517,9 @@ fn the_quantities_of_part_references_add_up_and_a_missing_part_keeps_its_number(
         columns: vec![col("Part", "part.number", 1.0), ReportColumn { aggregate: Some(Aggregate::Sum), ..col("Quantity", "quantity", 1.0) }],
         ..ReportDef::default()
     };
-    assert_eq!(run(&prj, &def).unwrap().rows, [["NOT.IN.PROJECT", "5"], ["NEITHER", "1"]]);
+    assert_eq!(run_alone(&prj, &def).unwrap().rows, [["NOT.IN.PROJECT", "5"], ["NEITHER", "1"]]);
     let functions = ReportDef { each: "device_functions".into(), groups: Vec::new(), ..def };
-    assert!(run(&prj, &functions).is_err(), "a function has no quantity");
+    assert!(run_alone(&prj, &functions).is_err(), "a function has no quantity");
 }
 
 #[test]
@@ -519,11 +531,511 @@ fn a_cancelled_run_stops_and_a_check_reads_no_rows() {
         asked.set(asked.get() + 1);
         asked.get() > 2
     };
-    assert!(run_until(&prj, &def, &cancel).is_err());
+    assert!(run_until(&prj, None, &def, &cancel).is_err());
     assert_eq!(asked.get(), 3, "no page is read after the cancel");
-    assert_eq!(run_until(&prj, &def, &|| false).unwrap().rows, run(&prj, &def).unwrap().rows);
+    assert_eq!(run_until(&prj, None, &def, &|| false).unwrap().rows, run_alone(&prj, &def).unwrap().rows);
     assert!(check(&prj, &def).is_ok());
-    for bad in [ReportDef { filter: "page.name &".into(), ..def.clone() }, ReportDef { root: ReportRoot::Unknown("net".into()), ..def }] {
-        assert_eq!(check(&prj, &bad).unwrap_err(), run(&prj, &bad).unwrap_err());
+    for bad in [ReportDef { filter: "page.name &".into(), ..def.clone() }, ReportDef { root: ReportRoot::Unknown("galaxy".into()), ..def }] {
+        assert_eq!(check(&prj, &bad).unwrap_err(), run_alone(&prj, &bad).unwrap_err());
+    }
+}
+
+/// The potential list as a definition over the nets of the analysis.
+fn potential_list() -> ReportDef {
+    ReportDef {
+        name: "potential_list".into(),
+        root: ReportRoot::Net,
+        filter: "named".into(),
+        columns: vec![
+            col("Potential", "name", 1.0),
+            col("Type", "type", 1.2),
+            col("Voltage", "voltage", 0.9),
+            col("Colour", "color", 0.6),
+            col("Cross-section", "cross_section", 0.9),
+            col("Connection points", "connection_points", 4.0),
+            col("Pages", "pages", 1.5),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+#[test]
+fn the_potential_list_runs_from_a_definition_equal_to_its_function() {
+    assert!(assert_same(&potential_list(), ReportKind::PotentialList) > 0, "some project has a potential");
+}
+
+#[test]
+fn a_net_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Net", "net.name", 1.0), col("Points", "connection_points", 1.0)], ..potential_list() };
+    let alone = run_alone(&prj, &def).unwrap();
+    assert!(!alone.rows.is_empty(), "the demo has potentials");
+    assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
+    let all = run(&prj, &an, &ReportDef { filter: String::new(), ..def.clone() }).unwrap();
+    assert_eq!(all.rows.len(), an.netlist.nets.len(), "without the filter a row per net");
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::Net).unwrap();
+    let net = Object::Derived(DerivedKind::Net, 0);
+    let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
+    assert_eq!(read(&net, "net.name"), read(&net, "name"));
+    for text in ["nonsense", "device.tag", "pages[2]"] {
+        assert!(matches!(read(&net, text), Value::Error(_)), "{text}");
+    }
+    assert_eq!(read(&net, "project.name"), evaluate_text(&prj, &Object::Project, "project.name").unwrap().value);
+    // A definition is checked by the names of a net and the project, not by those of any object.
+    let with = |format: &str| check(&prj, &ReportDef { columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for name in DerivedKind::Net.names() {
+        assert!(with(name).is_ok() && with(&format!("net.{name}")).is_ok(), "{name}");
+    }
+    assert!(with("project.name").is_ok() && with("pi").is_ok());
+    for text in ["nonsense", "net.nonsense", "device.tag", "tag", "plc.address", "connection_points.number"] {
+        assert!(with(text).is_err(), "{text}");
+    }
+    assert!(check(&prj, &ReportDef { each: "connection_points".into(), ..def.clone() }).is_err(), "a net has no sets");
+    let tag = prj.all_tags().into_iter().next().unwrap();
+    assert!(matches!(read(&Object::Device(tag), "net.voltage"), Value::Error(_)), "a device has no net");
+    assert!(run_alone(&prj, &ReportDef { root: ReportRoot::Device, filter: String::new(), columns: vec![col("Voltage", "net.voltage", 1.0)], ..def }).is_err());
+}
+
+#[test]
+fn the_data_of_a_net_sorts_by_its_value_and_filters_the_same_in_every_language() {
+    use openecraft_core::model::potentials::{PotentialDef, PotentialKind};
+    use openecraft_i18n::{with_lang, Lang};
+    assert_eq!(quantity_value("1 kV", UnitGroup::Voltage).kind(), "quantity");
+    for text in ["400 V AC", "24V", "024 V", "2 x 1.5 mm²", "V", "x"] {
+        assert_eq!(quantity_value(text, UnitGroup::Voltage), Value::Text(text.into()), "shown as it was typed");
+    }
+    assert_eq!(quantity_value("2.5 mm²", UnitGroup::Area), Value::Text("2.5 mm²".into()), "a quantity would show mm2");
+    assert_eq!(quantity_value("", UnitGroup::Voltage), Value::Empty);
+    let mut prj = demo_project();
+    let an = Analysis::build(&prj);
+    let once = |name: &str| an.netlist.nets.iter().filter(|n| n.name == name).count() == 1;
+    let names: Vec<String> = an.netlist.nets.iter().filter(|n| n.named && once(&n.name)).map(|n| n.name.clone()).take(3).collect();
+    assert_eq!(names.len(), 3, "the demo has potentials");
+    prj.potentials = names.iter().zip(["1 kV", "24 V", "400 V"]).map(|(name, v)| PotentialDef { name: name.clone(), kind: PotentialKind::Signal, voltage: v.into(), ..Default::default() }).collect();
+    let def = ReportDef {
+        root: ReportRoot::Net,
+        filter: "named = true and kind = \"Signal\"".into(),
+        sorts: vec![ReportSort { format: "voltage".into(), descending: false }],
+        columns: vec![col("Voltage", "voltage", 1.0)],
+        ..ReportDef::default()
+    };
+    for lang in [Lang::En, Lang::De] {
+        let t = with_lang(lang, || run(&prj, &an, &def)).unwrap();
+        assert_eq!(t.rows, [["24 V"], ["400 V"], ["1 kV"]], "{lang:?}");
+        assert!(t.targets.iter().all(|t| t.is_some_and(|(page, id)| prj.pages[page].symbols.iter().any(|s| s.id == id))), "each leads to its symbol");
+    }
+}
+
+/// The PLC assignment as a definition over the PLC channels of the analysis.
+fn plc_assignment() -> ReportDef {
+    ReportDef {
+        name: "plc_assignment".into(),
+        root: ReportRoot::PlcChannel,
+        columns: vec![
+            col("PLC card", "card", 1.0),
+            col("Address", "address", 1.0),
+            col("Type", "type", 0.8),
+            col("Function text", "function_text", 2.5),
+            col("Connected to", "connected", 3.0),
+            col("Location", "location", 0.8),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+#[test]
+fn the_plc_assignment_runs_from_a_definition_equal_to_its_function() {
+    assert!(assert_same(&plc_assignment(), ReportKind::PlcAssignment) > 0, "some project has a PLC channel");
+}
+
+#[test]
+fn a_plc_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Address", "plc.address", 1.0), col("Symbolic", "symbolic", 1.0)], ..plc_assignment() };
+    let alone = run_alone(&prj, &def).unwrap();
+    assert!(!alone.rows.is_empty(), "the demo has PLC channels");
+    assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
+    assert_eq!(alone.targets, table(&prj, &an, ReportKind::PlcAssignment).targets, "a row leads to its symbol");
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::PlcChannel).unwrap();
+    let channel = Object::Derived(DerivedKind::PlcChannel, 0);
+    let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
+    assert_eq!(read(&channel, "plc.address"), read(&channel, "address"));
+    assert!(matches!(read(&channel, "nonsense"), Value::Error(_)), "an unknown name is refused");
+    assert!(matches!(read(&channel, "net.address"), Value::Error(_)), "a channel is no net");
+    assert!(matches!(read(&Object::Derived(DerivedKind::Net, 0), "address"), Value::Error(_)), "a net is no channel");
+    let with = |root: ReportRoot, format: &str| check(&prj, &ReportDef { root, columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for name in DerivedKind::PlcChannel.names() {
+        assert!(with(ReportRoot::PlcChannel, name).is_ok() && with(ReportRoot::PlcChannel, &format!("plc.{name}")).is_ok(), "{name}");
+    }
+    for text in ["nonsense", "net.address", "voltage", "device.tag"] {
+        assert!(with(ReportRoot::PlcChannel, text).is_err(), "{text}");
+    }
+    assert!(with(ReportRoot::Net, "address").is_err() && with(ReportRoot::Device, "plc.address").is_err());
+}
+
+#[test]
+fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers() {
+    use openecraft_core::model::PlcCard;
+    use openecraft_core::plc_hw::{Station, StationKind};
+    assert_eq!((number_value("4"), number_value("04"), number_value("X2"), number_value("")), (Value::Num(4.0), Value::Text("04".into()), Value::Text("X2".into()), Value::Empty));
+    assert_eq!(address_numbers("%IX10.7"), (Value::Num(10.0), Value::Num(7.0)));
+    assert_eq!(address_numbers("IW64"), (Value::Num(64.0), Value::Empty));
+    assert_eq!((address_numbers("U1"), address_numbers("")), ((Value::Empty, Value::Empty), (Value::Empty, Value::Empty)));
+    let mut prj = demo_project();
+    let cards = openecraft_core::plc::cards(&prj);
+    let [a, b] = [cards[0].clone(), cards[1].clone()];
+    let own = |name: &str| Station { name: name.into(), ..Default::default() };
+    prj.plc.stations = vec![own("CPU 1"), own("CPU 2"), Station { name: "ET 1".into(), kind: StationKind::IoDevice, controller: "CPU 2".into(), ..Default::default() }];
+    prj.plc_cards.insert(a.clone(), PlcCard { station: "CPU 1".into(), rack: "0".into(), slot: "4".into(), ..Default::default() });
+    prj.plc_cards.insert(b.clone(), PlcCard { station: "ET 1".into(), slot: "X2".into(), ..Default::default() });
+    // The second card has the addresses 10.0, 9.0 and so on.
+    let mut byte = 10;
+    for s in prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).filter(|s| s.tag == b) {
+        s.label = format!("I{byte}.0");
+        byte -= 1;
+    }
+    assert!(byte < 9, "the second card has several points");
+    let an = Analysis::build(&prj);
+    let cell = |filter: &str, formats: [&str; 4]| {
+        let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), sorts: vec![ReportSort { format: "byte".into(), descending: true }], ..plc_assignment() };
+        run(&prj, &an, &def).unwrap().rows
+    };
+    let second = cell("controller = \"CPU 2\"", ["card", "station", "slot", "address"]);
+    assert_eq!(second.len(), 10 - byte, "{second:?}");
+    assert_eq!(second[0], [b.as_str(), "ET 1", "X2", "I10.0"]);
+    assert_eq!(second[1][3], "I9.0", "by number");
+    assert_eq!(cell("byte >= 10", ["card", "byte", "bit", "data_type"]), [[b.as_str(), "10", "0", "Bool"]]);
+    let first = cell("rack = 0 and slot = 4", ["card", "station", "controller", "rack"]);
+    assert!(!first.is_empty() && first.iter().all(|r| *r == [a.as_str(), "CPU 1", "CPU 1", "0"]), "{first:?}");
+}
+
+#[test]
+fn an_unconnected_plc_channel_is_a_row_and_one_on_a_page_outside_the_analysis_is_none() {
+    use openecraft_core::model::page_types::PageType;
+    let mut prj = demo_project();
+    let (page, id) = run_alone(&prj, &plc_assignment()).unwrap().targets[0].expect("the demo has PLC channels");
+    let mut copy = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap().clone();
+    copy.id = prj.new_id();
+    copy.label = "I77.0".into();
+    let mut spare = prj.pages[page].clone();
+    (spare.id, spare.name) = (prj.new_id(), "spare".into());
+    (spare.symbols, spare.wires) = (vec![copy], Vec::new());
+    prj.pages.push(spare);
+    let unused = ReportDef { filter: "connected = \"\" and address = \"I77.0\"".into(), ..plc_assignment() };
+    let rows = |prj: &Project| {
+        let an = Analysis::build(prj);
+        assert_eq!(run(prj, &an, &plc_assignment()).unwrap().rows, table(prj, &an, ReportKind::PlcAssignment).rows);
+        run(prj, &an, &unused).unwrap().rows.len()
+    };
+    assert_eq!(rows(&prj), 1, "a channel without a connection");
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages.last_mut().unwrap().type_key = "draft".into();
+    assert_eq!(rows(&prj), 0, "its page is not analysed");
+}
+
+/// The hose list as a definition over the hoses of the analysis, without its total.
+fn hose_list() -> ReportDef {
+    ReportDef {
+        name: "hose_list".into(),
+        root: ReportRoot::Hose,
+        columns: vec![
+            col("Hose no.", "number", 0.7),
+            col("From", "from", 1.4),
+            col("To", "to", 1.4),
+            col("Medium", "medium", 1.1),
+            col("Nominal size", "size", 0.8),
+            col("Colour", "color", 0.6),
+            col("Length (m)", "if(length, format(value_of(length), \"0.00\"), \"–\")", 0.7),
+            col("Page", "page", 0.6),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+/// The hose list without its total row (`Total` in the colour column, the sum in the length
+/// column), which a definition writes in its own way: as the sum of its length column.
+fn without_total(mut t: Table) -> Table {
+    if t.targets.last() == Some(&None) {
+        t.rows.pop();
+        t.targets.pop();
+    }
+    t
+}
+
+#[test]
+fn the_hose_list_runs_from_a_definition_equal_to_its_function() {
+    assert!(assert_same_with(&hose_list(), ReportKind::HoseList, without_total) > 0, "some project has a hose");
+}
+
+#[test]
+fn the_total_of_a_hose_definition_is_the_total_of_the_hose_list() {
+    let def = ReportDef { columns: vec![ReportColumn { aggregate: Some(Aggregate::Sum), ..col("Length (m)", "length", 1.0) }], total: true, ..hose_list() };
+    let mut totals = 0;
+    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+        let an = Analysis::build(&prj);
+        let old = table(&prj, &an, ReportKind::HoseList);
+        let Some(last) = old.rows.last().filter(|_| old.targets.last() == Some(&None)) else { continue };
+        let new = run(&prj, &an, &def).unwrap();
+        let sum: f64 = new.rows.last().unwrap()[0].strip_suffix(" m").expect("a length in metres").parse().unwrap();
+        assert!((sum - last[6].parse::<f64>().unwrap()).abs() < 0.006, "{sum} against {}", last[6]);
+        totals += 1;
+    }
+    assert!(totals > 0, "some project has hoses with lengths");
+}
+
+/// The tubing list as a definition over its rows.
+fn tubing_list() -> ReportDef {
+    ReportDef {
+        name: "tubing_list".into(),
+        root: ReportRoot::Tubing,
+        columns: vec![
+            col("Type", "type", 0.6),
+            col("Nominal size", "size", 0.7),
+            col("Medium", "medium", 1.0),
+            col("Part", "part", 1.1),
+            col("Pieces", "pieces", 0.5),
+            col("Total length (m)", "if(length, format(value_of(length), \"0.00\"), \"–\")", 0.8),
+            col("Bends", "bends", 0.5),
+            col("Fittings", "fittings", 2.2),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+#[test]
+fn the_tubing_list_runs_from_a_definition_equal_to_its_function() {
+    assert!(assert_same(&tubing_list(), ReportKind::TubingList) > 0, "some project has tubing");
+}
+
+#[test]
+fn a_hose_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
+    let prj = EXAMPLES.iter().map(|e| (e.build)()).find(|p| !openecraft_core::fluid::hoses(p, &Analysis::build(p).open).is_empty()).expect("an example with hoses");
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Hose", "hose.number", 1.0), col("Page", "page", 1.0)], ..hose_list() };
+    let alone = run_alone(&prj, &def).unwrap();
+    assert!(!alone.rows.is_empty());
+    assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
+    assert_eq!(alone.targets, without_total(table(&prj, &an, ReportKind::HoseList)).targets, "a row leads to the symbol at its first end");
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::Hose).unwrap();
+    let hose = Object::Derived(DerivedKind::Hose, 0);
+    let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
+    assert_eq!(read(&hose, "hose.number"), read(&hose, "number"));
+    assert!(!read(&hose, "page").text().is_empty(), "page is the hose's, not a page's");
+    assert!(["quantity", "empty"].contains(&read(&hose, "length").kind()));
+    assert!(matches!(read(&hose, "nonsense"), Value::Error(_)), "an unknown name is refused");
+    assert!(matches!(read(&hose, "plc.number"), Value::Error(_)), "a hose is no channel");
+    assert!(matches!(read(&Object::Derived(DerivedKind::Tubing, 0), "number"), Value::Error(_)), "a tubing row is no hose");
+    let tubing = DerivedRows::of(&prj, &an, &ReportRoot::Tubing).unwrap();
+    let row = Object::Derived(DerivedKind::Tubing, 0);
+    let pieces = evaluate_text_in(&prj, Some(&tubing), &row, "tubing.pieces").unwrap().value;
+    assert!(pieces.num().unwrap() >= 1.0, "{pieces:?}");
+    let with = |root: ReportRoot, format: &str| check(&prj, &ReportDef { root, columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for root in [ReportRoot::Hose, ReportRoot::Tubing] {
+        let kind = root.derived().unwrap();
+        for name in kind.names() {
+            assert!(with(root.clone(), name).is_ok() && with(root.clone(), &format!("{}.{name}", kind.key())).is_ok(), "{root:?} {name}");
+        }
+        assert!(with(root.clone(), "nonsense").is_err() && with(root, "plc.number").is_err());
+    }
+    assert!(with(ReportRoot::Tubing, "number").is_err() && with(ReportRoot::Device, "hose.number").is_err());
+}
+
+#[test]
+fn the_data_of_a_hose_compares_as_quantities_and_the_same_in_every_language() {
+    use openecraft_core::fluid::{HoseConfig, LineType, Medium};
+    use openecraft_i18n::{with_lang, Lang};
+    assert_eq!(measured(100.3, UnitGroup::Length, "m").text(), "100.3 m");
+    assert_eq!((measured(0.0, UnitGroup::Length, "m"), measured(10.5, UnitGroup::Pressure, "bar").text()), (Value::Empty, "10.5 bar".to_string()));
+    let mut prj = openecraft_core::sample::example("pneumatic_press").unwrap();
+    prj.fluid.allowance = 100.0;
+    let an = Analysis::build(&prj);
+    let wires = an.open.nets.iter().find(|n| n.fluid && !n.mixed && n.pins.len() > 1 && !n.wires.is_empty()).expect("a hose").wires.clone();
+    let config = HoseConfig { line: LineType::Pipe, part: "P-8".into(), fitting_a: "FA".into(), fitting_b: "FB".into(), pressure: 10.5, ..Default::default() };
+    for (page, id) in wires {
+        let wire = prj.pages[page].wires.iter_mut().find(|w| w.id == id).unwrap();
+        (wire.medium, wire.length, wire.cross_section, wire.hose) = (Some(Medium::Vacuum), 100.3, "8 mm".into(), Some(config.clone()));
+    }
+    let an = Analysis::build(&prj);
+    let names = ["length", "cut_length", "size", "kind", "part", "fitting_from", "fitting_to", "pressure", "routed"];
+    let hose = ReportDef {
+        root: ReportRoot::Hose,
+        filter: "medium_code = \"vacuum\" and kind = \"pipe\" and length > 100 m and pressure >= 10 bar and size = 8 mm".into(),
+        columns: names.map(|n| col("X", n, 1.0)).to_vec(),
+        ..ReportDef::default()
+    };
+    let tubing = ReportDef { root: ReportRoot::Tubing, filter: "medium_code = \"vacuum\" and kind = \"pipe\" and length > 100 m".into(), columns: vec![col("X", "part", 1.0)], ..ReportDef::default() };
+    for lang in [Lang::En, Lang::De] {
+        let (hoses, rows) = with_lang(lang, || (run(&prj, &an, &hose).unwrap().rows, run(&prj, &an, &tubing).unwrap().rows));
+        assert!(!hoses.is_empty(), "{lang:?}");
+        assert!(hoses.iter().all(|r| *r == ["100.3 m", "100.5 m", "8 mm", "pipe", "P-8", "FA", "FB", "10.5 bar", "false"]), "{lang:?} {hoses:?}");
+        assert_eq!(rows, [["P-8"]], "{lang:?}");
+    }
+}
+
+/// The PCT loop list as a definition over the PCT loops of the analysis.
+fn pct_loop_list() -> ReportDef {
+    ReportDef {
+        name: "pct_loop_list".into(),
+        root: ReportRoot::PctLoop,
+        columns: vec![
+            col("PCT loop", "name", 0.6),
+            col("Description", "description", 1.6),
+            col("Functions", "functions", 0.9),
+            col("Measured variable", "variable", 0.9),
+            col("Range", "range", 0.9),
+            col("Devices", "devices", 1.3),
+            col("Status", "status", 0.9),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+#[test]
+fn the_pct_loop_list_runs_from_a_definition_equal_to_its_function() {
+    assert!(assert_same(&pct_loop_list(), ReportKind::PctLoops) > 0, "some project has a PCT loop");
+}
+
+#[test]
+fn a_loop_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
+    let prj = openecraft_core::sample::example("building_services").unwrap();
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Loop", "loop.name", 1.0), col("Status", "status", 1.0)], ..pct_loop_list() };
+    let alone = run_alone(&prj, &def).unwrap();
+    assert!(!alone.rows.is_empty());
+    assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
+    assert_eq!(alone.targets, table(&prj, &an, ReportKind::PctLoops).targets, "a row leads to the first instrument of its loop");
+    assert!(alone.targets.iter().any(Option::is_some));
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::PctLoop).unwrap();
+    let lp = Object::Derived(DerivedKind::Loop, 0);
+    let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
+    assert_eq!(read(&lp, "loop.name"), read(&lp, "name"));
+    assert!(!read(&lp, "status").text().is_empty());
+    assert!(matches!(read(&lp, "nonsense"), Value::Error(_)), "an unknown name is refused");
+    assert!(matches!(read(&lp, "plc.number"), Value::Error(_)), "a loop is no channel");
+    assert!(matches!(read(&lp, "hose.number"), Value::Error(_)), "a loop is no hose");
+    assert!(matches!(read(&Object::Derived(DerivedKind::Hose, 0), "name"), Value::Error(_)), "a hose is no loop");
+    let with = |root: ReportRoot, format: &str| check(&prj, &ReportDef { root, columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for name in DerivedKind::Loop.names() {
+        assert!(with(ReportRoot::PctLoop, name).is_ok() && with(ReportRoot::PctLoop, &format!("loop.{name}")).is_ok(), "{name}");
+    }
+    assert!(with(ReportRoot::PctLoop, "nonsense").is_err() && with(ReportRoot::PctLoop, "hose.number").is_err());
+    assert!(with(ReportRoot::Hose, "status").is_err() && with(ReportRoot::Device, "loop.name").is_err());
+}
+
+#[test]
+fn a_loop_is_found_by_its_status_and_its_devices_in_every_language() {
+    use openecraft_core::process::PctLoop;
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = openecraft_core::sample::example("building_services").unwrap();
+    prj.pct_loops.push(PctLoop { name: "900".into(), range: "0 … 10 bar".into(), devices: vec!["-NIX1".into(), "-NIX10".into()], ..Default::default() });
+    prj.pct_loops.push(PctLoop { name: "901".into(), devices: vec!["-NIX10".into()], ..Default::default() });
+    prj.pct_loops.push(PctLoop { name: "902".into(), ..Default::default() });
+    let an = Analysis::build(&prj);
+    for lang in [Lang::En, Lang::De] {
+        let found = |filter: &str, formats: [&str; 3]| {
+            let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), ..pct_loop_list() };
+            with_lang(lang, || run(&prj, &an, &def)).unwrap()
+        };
+        let one = found("\"-NIX1\" in devices and status_code = \"planned\"", ["name", "devices", "missing"]);
+        assert_eq!((one.rows, one.targets), (vec![vec!["900".to_string(), "-NIX1, -NIX10".into(), "-NIX1, -NIX10".into()]], vec![None]), "{lang:?}");
+        let bare = found("name = \"902\" and devices = \"\" and defined", ["status_code", "variable_code", "missing"]);
+        assert_eq!(bare.rows, [["planned", "", ""]], "a loop without instruments and devices, {lang:?}");
+        for filter in ["variable_code = \"T\"", "\"TIC\" in functions"] {
+            let t = found(filter, ["name", "functions", "variable"]);
+            assert!(!t.rows.is_empty() && t.targets.iter().all(Option::is_some), "{filter} {lang:?}");
+        }
+    }
+    let every = ReportDef {
+        filter: "\"-NIX10\" in devices".into(),
+        groups: vec!["status_code".into()],
+        columns: vec![ReportColumn { aggregate: Some(Aggregate::List), ..col("X", "devices", 1.0) }],
+        ..pct_loop_list()
+    };
+    assert_eq!(run(&prj, &an, &every).unwrap().rows, [["-NIX1, -NIX10"]], "each device once");
+}
+
+/// The marking report as a definition over the markers of the analysis.
+fn marking_list() -> ReportDef {
+    ReportDef {
+        name: "marking_list".into(),
+        root: ReportRoot::Marker,
+        columns: vec![
+            col("Material", "material", 1.2),
+            col("Category", "category", 1.0),
+            col("Text", "text", 1.6),
+            col("Count", "count", 0.5),
+            col("Enclosure", "enclosure", 0.8),
+            col("Belongs to", "group", 1.6),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+#[test]
+fn the_marking_report_runs_from_a_definition_equal_to_its_function() {
+    assert!(assert_same(&marking_list(), ReportKind::Marking) > 0, "some project has markers");
+}
+
+#[test]
+fn a_marker_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let def = ReportDef { columns: vec![col("Text", "marker.text", 1.0), col("Count", "count", 0.5)], ..marking_list() };
+    let alone = run_alone(&prj, &def).unwrap();
+    assert!(!alone.rows.is_empty());
+    assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
+    assert_eq!(alone.targets, table(&prj, &an, ReportKind::Marking).targets, "a marker leads nowhere, as in the marking report");
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::Marker).unwrap();
+    let m = Object::Derived(DerivedKind::Marker, 0);
+    let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
+    assert_eq!(read(&m, "marker.text"), read(&m, "text"));
+    assert!(matches!(read(&m, "count"), Value::Num(n) if n >= 1.0), "a count is a number");
+    assert!(matches!(read(&m, "nonsense"), Value::Error(_)), "an unknown name is refused");
+    assert!(matches!(read(&m, "loop.name"), Value::Error(_)), "a marker is no loop");
+    assert!(matches!(read(&Object::Derived(DerivedKind::Loop, 0), "text"), Value::Error(_)), "a loop is no marker");
+    let total = ReportDef { groups: vec!["material".into()], columns: vec![col("Material", "material", 1.0), ReportColumn { aggregate: Some(Aggregate::Sum), ..col("Count", "count", 0.5) }], ..def.clone() };
+    let pieces = run(&prj, &an, &total).unwrap();
+    let material = openecraft_core::marking::material(&openecraft_core::marking::markers(&prj, &an.index, &an.connections));
+    assert_eq!(pieces.rows.iter().filter(|r| !r[0].is_empty()).map(|r| (r[0].clone(), r[1].clone())).collect::<Vec<_>>(), material.iter().map(|(p, n)| (p.clone(), n.to_string())).collect::<Vec<_>>(), "the sum of count is the marker material");
+    let with = |root: ReportRoot, format: &str| check(&prj, &ReportDef { root, columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for name in DerivedKind::Marker.names() {
+        assert!(with(ReportRoot::Marker, name).is_ok() && with(ReportRoot::Marker, &format!("marker.{name}")).is_ok(), "{name}");
+    }
+    assert!(with(ReportRoot::Marker, "nonsense").is_err() && with(ReportRoot::Marker, "loop.name").is_err());
+    assert!(with(ReportRoot::PctLoop, "text").is_err() && with(ReportRoot::Device, "marker.text").is_err());
+}
+
+#[test]
+fn wire_markers_are_found_in_every_language_with_their_text_as_printed_and_a_row_per_end() {
+    use openecraft_core::marking::WireText;
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = demo_project();
+    let mut an = Analysis::build(&prj);
+    let mut wires = 0;
+    for c in Arc::make_mut(&mut an.connections).iter_mut().filter(|c| c.cable.is_empty()) {
+        c.number = if wires == 0 { "01".into() } else { String::new() };
+        wires += 1;
+    }
+    assert!(wires > 1);
+    let def = ReportDef {
+        filter: "category_code = \"wire\"".into(),
+        columns: vec![col("Text", "text", 1.0), col("Count", "count", 1.0), col("Group", "group", 1.0)],
+        ..marking_list()
+    };
+    for lang in [Lang::En, Lang::De] {
+        let numbers = with_lang(lang, || run(&prj, &an, &def)).unwrap();
+        assert_eq!(numbers.rows, [["01", "2", "01"]], "a label per end, none for a wire without a number, {lang:?}");
+    }
+    let one = ReportDef { filter: "category_code = \"wire\" and text = \"1\"".into(), ..def.clone() };
+    assert!(run(&prj, &an, &one).unwrap().rows.is_empty(), "01 is not 1");
+    prj.marking.wire_text = WireText::Destination;
+    let ends = run(&prj, &an, &def).unwrap().rows;
+    assert_eq!(ends.len(), 2 * wires, "a row per end");
+    for wire in ends.chunks(2) {
+        assert_eq!((wire[0][1].as_str(), wire[1][1].as_str()), ("1", "1"));
+        let group = format!("{} – {}", wire[1][0], wire[0][0]);
+        assert_eq!([&wire[0][2], &wire[1][2]], [&group, &group], "each end shows the other one");
     }
 }

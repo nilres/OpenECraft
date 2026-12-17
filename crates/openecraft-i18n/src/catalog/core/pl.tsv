@@ -875,6 +875,7 @@ Hose	Wąż
 Hose configuration	Konfiguracja węży
 Hose defaults	Wartości domyślne węży
 Hose list	Lista węży
+Hose {}	Wąż {}
 Hose {} – {} without length	Wąż {} – {} bez długości
 Hose {} – {}: length {} m shorter than the routed {} m	Wąż {} – {}: długość {} m krótsza niż poprowadzone {} m
 Hose {}: different media on its wires ({})	Wąż {}: różne media na jego przewodach ({})
@@ -882,6 +883,7 @@ Hose {}: different nominal sizes on its wires ({})	Wąż {}: różne średnice n
 Hose {}: length {} m shorter than its 3D route of {} m	Wąż {}: długość {} m krótsza niż jego trasa 3D o długości {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Wąż {}: przewód ciśnieniowy {} połączony z powrotem / odpowietrzeniem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Wąż {}: przewidziany na {} bar, ciśnienie robocze {} bar
+Hoses	Węże
 Hour	Godzina
 Hour meter	Licznik godzin pracy
 House connection box	Złącze kablowe
@@ -1113,6 +1115,7 @@ Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
 Manual work	Praca ręczna
 Manufacturer's table	Tabela producenta
 Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
+Marker {}	Oznacznik {}
 Marking (CSV)	Oznaczenia (CSV)
 Marking (Excel)	Oznaczenia (Excel)
 Mass	Masa
@@ -1252,6 +1255,8 @@ Names panel item {}, which the files do not have	Wskazuje element szafy {}, któ
 Names section {}, which the files do not have	Wskazuje sekcję {}, której nie ma w plikach
 Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
+Net {}	Sieć {}
+Nets	Sieci
 Network (m)	Sieć (m)
 Neutral (N)	Przewód neutralny (N)
 Neutral and protective conductors identified	Przewody neutralne i ochronne oznaczone
@@ -1415,6 +1420,7 @@ Overvoltage relay	Przekaźnik nadnapięciowy
 Own item {}	Własny punkt {}
 P&ID / process (ISO 10628)	P&ID / procesy (ISO 10628)
 P&ID number	Numer P&ID
+PCT loop {}	Pętla AKPiA {}
 PCT loop {} has no instrument in the P&ID	Pętla AKPiA {} nie ma przyrządu na schemacie P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Pętla AKPiA {} jest na schemacie P&ID, ale nie w planowaniu wstępnym
 PCT loop {}: devices not in the schematic yet: {}	Pętla AKPiA {}: urządzenia jeszcze nie na schemacie: {}
@@ -1436,6 +1442,7 @@ PLC card 8 digital outputs	Karta PLC 8 wyjść cyfrowych
 PLC card data of {} without PLC points	Dane karty PLC {} bez punktów PLC
 PLC card {} is not assigned to a station	Karta PLC {} nie jest przypisana do stacji
 PLC card {}: station {} does not exist	Karta PLC {}: stacja {} nie istnieje
+PLC channel {}	Kanał PLC {}
 PLC connection point	Punkt połączenia PLC
 PLC data	Dane PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Komentarze urządzeń PLC dla Mitsubishi GX Works (CSV)
@@ -2353,7 +2360,9 @@ Tripping characteristic	Charakterystyka wyzwalania
 Trunking	Kanał kablowy
 Tube	Przewód rurowy (wąż)
 Tubes	Węże
+Tubing	Rury
 Tubing / piping list	Lista rur / przewodów rurowych
+Tubing {}	Rura {}
 Turned once (quarter landing)	Zabiegowe raz (spocznik narożny)
 Turned twice (two quarter landings)	Zabiegowe dwa razy (dwa spoczniki narożne)
 Twin ferrule	Tulejka podwójna

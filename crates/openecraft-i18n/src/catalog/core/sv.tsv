@@ -865,6 +865,7 @@ Hose	Slang
 Hose configuration	Slangkonfiguration
 Hose defaults	Standardvärden för slangar
 Hose list	Slanglista
+Hose {}	Slang {}
 Hose {} – {} without length	Slang {} – {} utan längd
 Hose {} – {}: length {} m shorter than the routed {} m	Slang {} – {}: längden {} m är kortare än de dragna {} m
 Hose {}: different media on its wires ({})	Slang {}: olika medier på dess ledningar ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Slang {}: olika nominella sto
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: längden {} m är kortare än dess 3D-dragning på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: tryckledning {} ansluten till retur / avluft {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: dimensionerad för {} bar, drifttryck {} bar
+Hoses	Slangar
 Hour	Timme
 Hour meter	Drifttidsmätare
 House connection box	Anslutningsskåp
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Manuell brytare, slutande, låsande
 Manual work	Manuellt arbete
 Manufacturer's table	Tillverkarens tabell
 Manufacturing line (stations as levels)	Tillverkningslinje (stationer som nivåer)
+Marker {}	Märkning {}
 Marking (CSV)	Märkning (CSV)
 Marking (Excel)	Märkning (Excel)
 Mass	Massa
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som fil
 Names section {}, which the files do not have	Nämner avsnittet {}, som filerna inte har
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
 Names {}, which the files do not have	Nämner {}, som filerna inte har
+Net {}	Nät {}
+Nets	Nät
 Network (m)	Nät (m)
 Neutral (N)	Neutralledare (N)
 Neutral and protective conductors identified	Neutral- och skyddsledare märkta
@@ -1404,6 +1409,7 @@ Overvoltage relay	Överspänningsrelä
 Own item {}	Egen punkt {}
 P&ID / process (ISO 10628)	P&ID / process (ISO 10628)
 P&ID number	P&ID-nummer
+PCT loop {}	Instrumentslinga {}
 PCT loop {} has no instrument in the P&ID	Instrumentslinga {} har inget instrument i P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Instrumentslinga {} finns i P&ID men inte i förprojekteringen
 PCT loop {}: devices not in the schematic yet: {}	Instrumentslinga {}: apparater som inte finns i schemat ännu: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	PLC-kort 8 digitala utgångar
 PLC card data of {} without PLC points	PLC-kortdata för {} utan PLC-anslutningar
 PLC card {} is not assigned to a station	PLC-kort {} är inte tilldelat någon station
 PLC card {}: station {} does not exist	PLC-kort {}: station {} finns inte
+PLC channel {}	PLC-kanal {}
 PLC connection point	PLC-anslutningspunkt
 PLC data	PLC-data
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-operandkommentarer för Mitsubishi GX Works (CSV)
@@ -2335,7 +2342,9 @@ Tripping characteristic	Utlösningskarakteristik
 Trunking	Kabelkanal
 Tube	Rör
 Tubes	Slangar
+Tubing	Rör
 Tubing / piping list	Rör- / slanglista
+Tubing {}	Rör {}
 Turned once (quarter landing)	Svängd en gång (kvartsvilplan)
 Turned twice (two quarter landings)	Svängd två gånger (två kvartsvilplan)
 Twin ferrule	Dubbel ändhylsa

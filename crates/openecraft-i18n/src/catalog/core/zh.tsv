@@ -837,6 +837,7 @@ Hose	软管
 Hose configuration	软管配置
 Hose defaults	软管默认值
 Hose list	软管列表
+Hose {}	软管 {}
 Hose {} – {} without length	软管 {} – {} 没有长度
 Hose {} – {}: length {} m shorter than the routed {} m	软管 {} – {}：长度 {} m 短于布线长度 {} m
 Hose {}: different media on its wires ({})	软管 {}：其导线上的介质不同（{}）
@@ -844,6 +845,7 @@ Hose {}: different nominal sizes on its wires ({})	软管 {}：其导线上的�
 Hose {}: length {} m shorter than its 3D route of {} m	软管 {}：长度 {} m 短于其 3D 布线的 {} m
 Hose {}: pressure line {} connected to return / exhaust {}	软管 {}：压力管路 {} 连接到了回流 / 排气 {}
 Hose {}: rated for {} bar, operating pressure {} bar	软管 {}：额定压力 {} bar，工作压力 {} bar
+Hoses	软管
 Hour	小时
 Hour meter	运行小时计
 House connection box	进户箱
@@ -1057,6 +1059,7 @@ Manual switch NO, latching	手动开关，常开，自锁
 Manual work	手工作业
 Manufacturer's table	制造商表
 Manufacturing line (stations as levels)	生产线（工位作为层级）
+Marker {}	标记 {}
 Marking (CSV)	标记 (CSV)
 Marking (Excel)	标记 (Excel)
 Mass	质量
@@ -1189,6 +1192,8 @@ Names panel item {}, which the files do not have	引用了文件中不存在的�
 Names section {}, which the files do not have	引用了文件中不存在的分节 {}
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
+Net {}	网络 {}
+Nets	网络
 Network (m)	网络 (m)
 Neutral (N)	中性线 (N)
 Neutral and protective conductors identified	中性线和保护导体已标识
@@ -1342,6 +1347,7 @@ Overvoltage relay	过电压继电器
 Own item {}	自定义项目 {}
 P&ID / process (ISO 10628)	P&ID / 过程 (ISO 10628)
 P&ID number	P&ID 编号
+PCT loop {}	PCT 回路 {}
 PCT loop {} has no instrument in the P&ID	PCT 回路 {} 在 P&ID 中没有仪表
 PCT loop {} is in the P&ID but not in the pre-planning	PCT 回路 {} 在 P&ID 中，但不在预规划中
 PCT loop {}: devices not in the schematic yet: {}	PCT 回路 {}：设备尚未在原理图中：{}
@@ -1363,6 +1369,7 @@ PLC card 8 digital outputs	PLC 卡件 8 路数字量输出
 PLC card data of {} without PLC points	{} 的 PLC 卡件数据没有 PLC 连接点
 PLC card {} is not assigned to a station	PLC 卡件 {} 未分配给站
 PLC card {}: station {} does not exist	PLC 卡件 {}：站 {} 不存在
+PLC channel {}	PLC 通道 {}
 PLC connection point	PLC 连接点
 PLC data	PLC 数据
 PLC device comments for Mitsubishi GX Works (CSV)	用于 Mitsubishi GX Works 的 PLC 软元件注释 (CSV)
@@ -2247,7 +2254,9 @@ Tripping characteristic	脱扣特性
 Trunking	线槽
 Tube	管子
 Tubes	管子
+Tubing	管材
 Tubing / piping list	管材 / 管道列表
+Tubing {}	管材 {}
 Turned once (quarter landing)	单转（转角平台）
 Turned twice (two quarter landings)	双转（两个转角平台）
 Twin ferrule	双线管型端子

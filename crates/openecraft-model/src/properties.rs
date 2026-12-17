@@ -1077,6 +1077,63 @@ pub enum Object {
     Cable(String),
     /// Part number.
     Part(String),
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker): its kind and its index among the rows of one
+    /// report run. Valid only within that run, never stored.
+    Derived(DerivedKind, u32),
+}
+
+/// The kind of an [`Object::Derived`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DerivedKind {
+    Net,
+    PlcChannel,
+    Hose,
+    Tubing,
+    Loop,
+    Marker,
+}
+
+impl DerivedKind {
+    /// The name of the kind in paths and object references (`net:3`).
+    pub fn key(self) -> &'static str {
+        match self {
+            DerivedKind::Net => "net",
+            DerivedKind::PlcChannel => "plc",
+            DerivedKind::Hose => "hose",
+            DerivedKind::Tubing => "tubing",
+            DerivedKind::Loop => "loop",
+            DerivedKind::Marker => "marker",
+        }
+    }
+
+    /// The properties of a row, in the order its values are given in; formats read them as `name` or `net.name`.
+    /// A check of a definition takes the names from here.
+    pub fn names(self) -> &'static [&'static str] {
+        match self {
+            DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
+            DerivedKind::PlcChannel => &[
+                "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
+                "slot", "byte", "bit",
+            ],
+            DerivedKind::Hose => &[
+                "number", "from", "to", "medium", "medium_code", "size", "color", "length", "page", "routed", "cut_length", "type", "kind", "part", "fitting_from",
+                "fitting_to", "pressure", "bends",
+            ],
+            DerivedKind::Tubing => &["type", "kind", "size", "medium", "medium_code", "part", "pieces", "length", "bends", "fittings"],
+            DerivedKind::Loop => &["name", "description", "functions", "variable", "range", "devices", "status", "status_code", "variable_code", "defined", "missing"],
+            DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
+        }
+    }
+
+    /// The property of a row that the names of a path stand for.
+    pub fn property(self, names: &[String]) -> Option<&'static str> {
+        let name = match names {
+            [name] => name,
+            [kind, name] if kind == self.key() => name,
+            _ => return None,
+        };
+        self.names().iter().find(|n| *n == name).copied()
+    }
 }
 
 impl Object {
@@ -1094,6 +1151,12 @@ impl Object {
             },
             Object::Cable(tag) => tr_fmt!("Cable {}", tag),
             Object::Part(number) => tr_fmt!("Part {}", number),
+            Object::Derived(DerivedKind::Net, i) => tr_fmt!("Net {}", i + 1),
+            Object::Derived(DerivedKind::PlcChannel, i) => tr_fmt!("PLC channel {}", i + 1),
+            Object::Derived(DerivedKind::Hose, i) => tr_fmt!("Hose {}", i + 1),
+            Object::Derived(DerivedKind::Tubing, i) => tr_fmt!("Tubing {}", i + 1),
+            Object::Derived(DerivedKind::Loop, i) => tr_fmt!("PCT loop {}", i + 1),
+            Object::Derived(DerivedKind::Marker, i) => tr_fmt!("Marker {}", i + 1),
         }
     }
 
@@ -1106,6 +1169,7 @@ impl Object {
             Object::Function(id) => find_symbol(prj, *id).is_some(),
             Object::Cable(tag) => prj.cable(tag).is_some(),
             Object::Part(number) => prj.parts.iter().any(|p| p.number == *number),
+            Object::Derived(..) => false,
         }
     }
 
@@ -1125,6 +1189,7 @@ impl Object {
             }
             Object::Cable(_) => vec![ObjectClass::Cable],
             Object::Part(_) => vec![ObjectClass::Part],
+            Object::Derived(..) => vec![],
         }
     }
 
@@ -1271,7 +1336,7 @@ fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a Values> {
         Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values),
         Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values),
         Object::Cable(tag) => prj.cable(tag).map(|c| &c.values),
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1282,7 +1347,7 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut Values> 
         Object::Device(tag) => Some(&mut prj.devices.entry(tag.clone()).or_default().values),
         Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values),
         Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values),
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1299,7 +1364,7 @@ pub fn object_id(prj: &Project, obj: &Object) -> Option<rows::ObjectId> {
         Object::Page(id) | Object::Function(id) => Some(*id),
         Object::Device(tag) => prj.device_id(tag),
         Object::Cable(tag) => prj.cable(tag).map(|c| c.id),
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2020,7 +2085,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 _ => return None,
             })
         }
-        Object::Part(_) => None,
+        Object::Part(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2190,7 +2255,7 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 _ => return Err(missing()),
             }
         }
-        Object::Part(_) => return Err(missing()),
+        Object::Part(_) | Object::Derived(..) => return Err(missing()),
     }
     Ok(())
 }

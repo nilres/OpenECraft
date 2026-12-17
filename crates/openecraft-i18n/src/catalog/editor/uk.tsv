@@ -1561,7 +1561,6 @@ Mark as not wirable; describe the problem in the note	Позначити як н
 Mark as open	Позначити як відкритий
 Mark as wired	Позначити як змонтований
 Marker material	Матеріал маркерів
-Markers	Маркери
 Marking…	Маркування…
 Marks of items that no longer exist	Позначки елементів, яких більше не існує
 Marks of wires that no longer exist	Позначки проводів, яких більше не існує
@@ -1992,7 +1991,6 @@ Own place	Власне місце
 PCT loops (pre-planning)	Контури КВПіА (попереднє планування)
 PDF with comments	PDF з коментарями
 PDF {}	PDF {}
-PLC channels	Канали ПЛК
 PLC hardware and bus topology	Апаратне забезпечення ПЛК і топологія шини
 PLC overview	Огляд ПЛК
 PLC program	Програма ПЛК

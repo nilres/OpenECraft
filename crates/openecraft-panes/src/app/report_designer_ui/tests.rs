@@ -102,6 +102,22 @@ fn the_preview_shows_the_first_rows_of_the_draft_and_follows_it() {
 }
 
 #[test]
+fn the_rows_of_the_analysis_are_made_once_for_a_state_of_the_project() {
+    let (prj, plugins) = (demo_project(), Plugins::default());
+    let mut st = Edit::default();
+    st.load(&prj, "");
+    st.draft = ReportDef { root: ReportRoot::Net, columns: vec![ReportColumn { format: "name".into(), ..ReportColumn::default() }], ..ReportDef::default() };
+    let nets = settled(&mut st, &prj, 1, &plugins, 0.0).unwrap().rows;
+    assert!(nets > 0);
+    let first = st.derived.as_ref().expect("the rows are kept").1.clone();
+    st.draft.filter = "named".into();
+    assert!(settled(&mut st, &prj, 1, &plugins, 10.0).unwrap().rows < nets);
+    assert!(Arc::ptr_eq(&first, &st.derived.as_ref().unwrap().1), "another format reads the same rows");
+    settled(&mut st, &prj, 2, &plugins, 20.0).unwrap();
+    assert!(!Arc::ptr_eq(&first, &st.derived.as_ref().unwrap().1), "a change of the project makes them again");
+}
+
+#[test]
 fn typing_waits_for_a_pause_and_keeps_the_preview_shown() {
     let (prj, plugins, ctx) = (demo_project(), Plugins::default(), egui::Context::default());
     let mut st = Edit::default();
@@ -127,7 +143,7 @@ fn a_long_preview_is_cut_and_keeps_its_total_row() {
     let mut def = new_definition(&prj);
     def.columns.push(ReportColumn { aggregate: Some(Aggregate::Count), ..ReportColumn::default() });
     def.total = true;
-    let p = preview(&prj, &def, &ReportSteps::new(), &|| false).unwrap_or_else(|e| panic!("{e}"));
+    let p = preview(&prj, &def, &ReportSteps::new(), None, &|_| {}, &|| false).unwrap_or_else(|e| panic!("{e}"));
     assert_eq!((p.rows, p.table.rows.len(), p.table.targets.len()), (prj.pages.len(), PREVIEW_ROWS + 1, PREVIEW_ROWS + 1));
     assert_eq!(p.table.rows[PREVIEW_ROWS][1], prj.pages.len().to_string());
 }
