@@ -541,7 +541,7 @@ fn a_project_a_plugin_answers_with_goes_on_as_the_working_copy_that_was_sent() {
     sent.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
     let given = sent.new_id();
     // The plugin's answer is read like a project file: as client 0.
-    let mut prj = answered_project(&sent, &sent.to_json()).unwrap();
+    let mut prj = answered_project(&sent, serde_json::from_str(&sent.to_json()).unwrap()).unwrap();
     assert_eq!((prj.client, &prj.clients), (sent.client, &sent.clients));
     assert_eq!(prj.new_id(), given + 1);
 }
@@ -850,7 +850,7 @@ fn a_report_run_asks_the_plugin_once_for_the_reports_of_the_project() {
     let mut prj = Project::default();
     prj.info.name = "line".into();
     let args = json!({ "kind": "of_line" });
-    (crate::output::find("report").unwrap().run)(&p, Some(&prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    (crate::output::find("report").unwrap().run)(&p, Some(&mut prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
     assert_eq!(asked.load(std::sync::atomic::Ordering::Relaxed), 1);
 }
 

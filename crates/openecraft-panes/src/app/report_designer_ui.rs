@@ -64,6 +64,7 @@ pub struct Edit {
     pub error: Option<String>,
     /// The last preview and what it was made of.
     table: Option<(MadeOf, Result<Preview, String>)>,
+    #[allow(clippy::type_complexity)]
     job: Option<(MadeOf, Job<Result<Preview, String>, Arc<DerivedRows>>)>,
     /// The rows of the analysis the last previews read, for a draft with the same root: the analysis is made once for a
     /// state of the project, not for every change of a format.

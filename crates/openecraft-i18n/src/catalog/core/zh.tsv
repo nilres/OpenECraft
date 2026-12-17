@@ -71,6 +71,7 @@ Accuracy class	精度等级
 Activate option {} first: it hides content of these pages	请先激活选项 {}：它会隐藏这些页的内容
 Activate option {} in the subproject first	请先在子项目中激活选项 {}
 Activate option {} in the target project first	请先在目标项目中激活选项 {}
+Active representation types	启用的表示类型
 Actuated by	驱动元件
 Actuation	操作方式
 Actuator type	操作元件类型
@@ -321,7 +322,6 @@ Conductors selected for current-carrying capacity and voltage drop	导体按载�
 Conduit	导管
 Connected	已连接
 Connection definition point on page {} is not on a wire	页 {} 上的连接定义点不在导线上
-Connection definitions	连接定义
 Connection list	连接列表
 Connection point descriptions	连接点描述
 Connection point {} is in more than one pair the current passes through	连接点 {} 出现在多个电流通过的连接点对中
@@ -332,6 +332,7 @@ Connection symbols	连接符号
 Connection type	连接类型
 Connection {}	连接 {}
 Connection {} has contradicting connection definition points	连接 {} 有相互矛盾的连接定义点
+Connection {} is drawn: its planned definition point on page {} is not read	连接 {} 已绘制：其在第 {} 页上的计划定义点不被读取
 Connections of the conductors	导体的连接
 Connector pin-outs and flat cables	连接器引脚分配和扁平电缆
 Connector pin-outs: mating faces and pin tables (SVG)	连接器引脚分配：插合面和引脚表 (SVG)
@@ -452,6 +453,7 @@ Daylight: the room has no window to the sky, asked for {}	日光：房间没有�
 Default {} ({})	默认 {} ({})
 Definition	定义
 Definition points on no line	不在线上的定义点
+Definition points that contradict each other	相互矛盾的定义点
 Degree	度
 Delete projects	删除项目
 Delivery date	交货日期
@@ -1413,6 +1415,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	页 {} �
 Page {} is released: it cannot be changed	页 {} 已发布：无法更改
 Page {} is released: unlock it to rename its devices	页 {} 已发布：请先解锁再重命名其设备
 Page {} shows an enclosure that no longer exists	页 {} 显示的机柜已不存在
+Page {} takes no placements of functions: its symbols are graphics	页 {} 不能放置功能：其符号是图形
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	页 {}：页、结构框或区域的结构标识符指向文件中缺少的行 {}：请重新设置
 Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
@@ -1559,7 +1562,6 @@ Pressure switch NC	压力开关，常闭
 Pressure switch NO	压力开关 常开触点
 Pressure switch NO (NFPA)	压力开关，常开 (NFPA)
 Primary voltage	一次电压
-Problem	问题
 Process component	过程组件
 Process connection	过程连接
 Process function	过程功能
@@ -1696,6 +1698,7 @@ Report form	报表表单
 Report kind	报表类型
 Report pages	报表页
 Report {} is not available: the plugin that provides it is not loaded	报表 {} 不可用：提供它的插件未加载
+Representation types	表示类型
 Residual current circuit breaker 1-pole + N (RCBO)	带过电流保护的剩余电流断路器，1 极 + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	带过电流保护的剩余电流断路器，2 极 (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	带过电流保护的剩余电流断路器，3 极 + N (RCBO)
@@ -2021,6 +2024,7 @@ Switches / Sensors	开关 / 传感器
 Switches, pushbuttons	开关、按钮
 Switching frequency	开关频率
 Switching output	开关输出
+Symbol {} belongs to no device: it is no placement of a function	符号 {} 不属于任何设备：它不是功能的放置
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	符号作为单独的线条和文字，而不是以设备标识和连接点为属性的块
 Syntax error in the formula at {}	公式在 {} 处有语法错误
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	第 {} 页上的T型节点与其连接线不匹配：需要一条沿其方向的连接线、两条横向连接线，且该处不能有连接点
@@ -2168,6 +2172,7 @@ The reference drawing has no scale	参考图纸没有比例
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	第 2 级的继电器电路装入有两个安装层的机柜：断路器和端子排在安装板上，继电器在其前方支座上的板上，带有自己的安装导轨和线槽，按钮和指示灯在柜门上；两层之间的导线以 3D 方式绕板敷设并给出长度，该板有自己的钻孔图，其支座钻在安装板上。
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	报表定义使用了此版本的 OpenECraft 无法识别的 {}：可能需要更新的版本
 The report step {} gave a row with {} values for {} columns	报表步骤 {} 返回了一行 {} 个值，但只有 {} 列
+The representation type {} is not active in this project	表示类型 {} 在此项目中未启用
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	要求照度不能为负，均匀度介于 0 和 1 之间
 The result of a format needs at least one part	格式的结果至少需要一个部分
 The revision is already released	该修订已发布
@@ -2312,6 +2317,7 @@ Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown macro	未知宏
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown object: {}	未知对象：{}
+Unknown representation type: {}	未知表示类型：{}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”
@@ -2769,6 +2775,8 @@ yellow	黄色
 {}: string {} of PV array {}: {} is no device with PV input data	{0}：光伏阵列 {2} 的组串 {1}：{3} 不是带光伏输入数据的设备
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}：旋转框架 {} 无法转出：其自由边缘会碰到机柜侧面
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}：旋转框架 {} 无法转出：其背面的 {} 会碰到机柜侧面
+{}: symbol {} draws no main function; exchange the symbol first	{}：符号 {} 不表示主功能；请先更换符号
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}：符号 {} 有 {} 个连接点，已绘制的符号有 {} 个
 {}: symbol {} is no function of this device	{}: 符号 {} 不是此设备的功能
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}：端子 {} 已存在；该层上的第二个符号将是同一个端子
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}：端子 {} 在项目文件中的层不在 1 到 9 之间；按无层处理
@@ -2781,11 +2789,16 @@ yellow	黄色
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地极 {2} 的母线 {1} 不存在
 {}: the class {} has the letter code {} in {}	{}：类别 {} 的字母代码为 {}（{}）
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}：{} 的开孔跨过了门扇之间的连接处，需手工加工
+{}: the device has its main function at symbol {}; place that function instead	{}：设备的主功能在符号 {} 上；请放置该功能
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}：该设备没有可放置到安装板布局中的主功能；请使用 place_panel_device
 {}: the device {} of PV array {} does not exist	{0}：光伏阵列 {2} 的设备 {1} 不存在
 {}: the earthing busbar {} of PV array {} does not exist	{0}：光伏阵列 {2} 的接地母线 {1} 不存在
 {}: the freestanding PV array {} stands on {}	{}：地面光伏阵列 {} 位于 {} 上
 {}: the freestanding PV arrays {} and {} stand on each other	{}：地面光伏阵列 {} 和 {} 相互重叠
-{}: the function has a single-line placement already	{}: 该功能已有单线放置
+{}: the function is already placed as {} in enclosure {}	{}：该功能已作为 {} 放置在机柜 {} 中
+{}: the function is already placed as {} on page {}	{}：该功能已以 {} 方式放置在页 {} 上
+{}: the function is in no representation that can hold the main function	{}：该功能没有可承载主功能的表示
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}：功能本身不能绘制在概览页 {} 上；请使用 place_function 将其放置在那里
 {}: the function texts of the two symbols differ	{}: 两个符号的功能文本不同
 {}: the further designation {} is not a reference designation	{}：其他代号 {} 不是参照代号
 {}: the further designation {} is the tag of another device	{}：其他代号 {} 是另一设备的标识符
@@ -2795,12 +2808,14 @@ yellow	黄色
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：防雷没有可沿着敷设的墙：建筑物没有房间或屋顶
 {}: the module {} of PV array {} has no electrical data	{0}：光伏阵列 {2} 的组件 {1} 没有电气数据
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 电流通过的连接点对与功能定义的连接点不符，计算在此停止
+{}: the representation type {} is not active in this project	{}：表示类型 {} 在此项目中未启用
 {}: the station has no port {}	{}：该站没有端口 {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：光伏阵列 {} 的组串连接了 {} 块组件，阵列共有 {} 块
 {}: the symbol is the function of further placements	{}: 该符号是附加放置的功能
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}：{} ({} x {} mm) 大于 {} 的加工区域
 {}: the {} is {} mm thick, {} takes at most {} mm	{}：{} 厚 {} mm，{} 最大允许 {} mm
 {}: there is no letter-code class {}	{}：不存在字母代码类别 {}
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}：这是主功能仅有的一个放置；请使用 set_main_function 转移主功能，或使用 delete_device 删除设备
 {}: voltage drop {} V ({} %) above {} %	{}：电压降 {} V（{} %）超过 {} %
 {}: wire colour {} differs from the potential definition ({})	{}：导线颜色 {} 与电位定义不同（{}）
 {}: wire without core designation	{}：导线没有芯线标识
