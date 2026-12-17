@@ -17,7 +17,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
-pub use crate::model::symlib::{UserPin, UserSymbol};
+pub use crate::model::symlib::{order_cmp, UserPin, UserSymbol};
 pub mod ema;
 mod front_view;
 
@@ -92,6 +92,7 @@ impl Default for UserSymbol {
             plc_channels: Vec::new(),
             name: "New symbol".into(),
             library: "User".into(),
+            sort_key: String::new(),
             letter: "A".into(),
             class: String::new(),
             func: Func::Main { mirror: false },
@@ -433,6 +434,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         source_data: None,
         name,
         library: "User".into(),
+        sort_key: String::new(),
         letter: def.letter.into(),
         class: existing.iter().find(|u| u.key == def.key).map(|u| u.class.clone()).unwrap_or_default(),
         func: def.func,
@@ -466,16 +468,21 @@ pub fn usage(prj: &Project, key: &str) -> usize {
     prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| scale_of(&s.sym).0 == key).count()
 }
 
-/// Adds or replaces symbols of a library file; returns (added, replaced).
+/// Adds or replaces symbols of a library file; returns (added, replaced). A library `list` has
+/// keeps its manual order, the new symbols follow by name; a new library brings its own order.
 pub fn merge(list: &mut Vec<UserSymbol>, lib: SymbolLibrary) -> (usize, usize) {
     let (mut added, mut replaced) = (0, 0);
+    let own: HashSet<String> = list.iter().map(|u| u.library.clone()).collect();
     for mut u in lib.symbols {
+        if own.contains(&u.library) {
+            u.sort_key.clear();
+        }
         if !u.key.starts_with(PREFIX) {
             u.key = new_key(list, &u.name);
         }
         match list.iter_mut().find(|x| x.key == u.key) {
             Some(x) => {
-                *x = u;
+                x.replace_with(u);
                 replaced += 1;
             }
             None => {

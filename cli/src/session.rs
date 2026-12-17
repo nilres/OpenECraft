@@ -60,6 +60,8 @@ pub struct Session {
     /// first write writes every file).
     rows_checked: bool,
     history: Option<History>,
+    /// What the event handlers of the plugins were last told of.
+    told: openecraft_api::Told,
     /// The query databases of the analysis: a tool takes what the edits since the last one did not change.
     queries: QueryDb,
     /// The analyses built ([`Session::analysis`], [`Session::checked`]): the tests count them.
@@ -98,7 +100,7 @@ pub struct Session {
     /// The revision lines of the library items the writes of the project folder make
     /// (`store::history`): one segment per working copy, day and branch.
     pub writer: Writer,
-    /// The author of the revision lines (`--author`); none: the setting of this computer, else the login name.
+    /// The author of the revision lines (`--author`); none: the identity the user set, else the login name.
     pub author: Option<String>,
     /// Writes no project: a dry run of `run_script`; saving is refused, a project folder is not written.
     pub dry_run: bool,
@@ -126,6 +128,7 @@ impl Session {
             saved: None,
             rows_checked: false,
             history: None,
+            told: Default::default(),
             queries: QueryDb::default(),
             #[cfg(test)]
             analyses: 0,
@@ -284,9 +287,16 @@ impl Session {
             }
             None => self.history = Some(History::new(&prj)),
         }
+        if let Some(h) = &mut self.history {
+            h.limit_by(openecraft_core::settings::undo_steps);
+        }
+        // Another project is no change of it: its plugins are told of what changes from here.
+        self.told = self.history.as_ref().map(openecraft_api::Told::at).unwrap_or_default();
         // Another project: a writer of its own (the lines of the one before are written as it goes).
         if path != self.path {
             self.writer.replace(self.new_writer());
+        } else {
+            self.writer.log_restarted();
         }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
@@ -496,9 +506,10 @@ impl Session {
         if let Some((_, true)) = self.working {
             base.clients.0.retain(|c| c.number != prj.client);
         }
-        // The line names the command of the last step.
-        self.writer.set_origin(self.origin);
-        self.writer.command = self.history.as_ref().and_then(|h| h.log().entries().last()).map(|e| e.txn.command.clone()).unwrap_or_default();
+        // The line names the last step that changed library items.
+        if let Some(history) = &self.history {
+            self.writer.follow(history.log(), self.origin);
+        }
         self.writer.client = prj.client;
         let writer = &mut self.writer;
         let done = ProjectFolderStore::open(&path).and_then(|mut store| {
@@ -607,8 +618,8 @@ impl Session {
         writer
     }
 
-    /// The author the revision lines name: `--author`, else the setting of this computer,
-    /// else the login name.
+    /// The author the revision lines name: `--author`, else the identity the user set
+    /// (`settings::IDENTITY`), else the login name.
     fn author_name(&self) -> String {
         self.author.as_deref().map(str::trim).filter(|a| !a.is_empty()).map_or_else(openecraft_session::session::default_author, str::to_string)
     }
@@ -616,13 +627,21 @@ impl Session {
     /// Sets the author of the revision lines (`--author`), for the open project's writer too.
     pub fn set_author(&mut self, author: Option<String>) {
         self.author = author;
+        self.follow_author();
+    }
+
+    /// The next revision lines name the author the settings of this computer give now, unless
+    /// `--author` names one: after a write of a settings file.
+    pub fn follow_author(&mut self) {
         self.writer.author = self.author_name();
     }
 
     /// The history of the library items of the open project folder, read now; none for a
     /// project that is not in a folder.
     pub fn library_history(&self) -> Option<openecraft_core::store::history::LibraryHistory> {
-        Some(openecraft_core::store::history::library(&openecraft_core::fsys::Native, &self.folder()?))
+        let mut history = openecraft_core::store::history::library(&openecraft_core::fsys::Native, &self.folder()?);
+        history.unsaved = self.unsaved() || self.writer.pending() > 0;
+        Some(history)
     }
 
     /// The project folder of the open project; none for a project that is not in one.
@@ -774,6 +793,8 @@ impl Session {
         if self.project.is_some() && self.state() != state && !self.can_undo() {
             if let Some(h) = &mut self.history {
                 h.replace(&before, "take_back");
+                // The project is as the plugins know it.
+                self.told = openecraft_api::Told::at(h);
             }
             self.project = Some(before);
         }
@@ -783,6 +804,20 @@ impl Session {
     /// ([`Session::edit_typed`], [`Session::run_command`]), so there is nothing left to record.
     pub fn commit(&mut self) {
         self.write_folder();
+        if let (Some(h), Some(prj)) = (&self.history, &self.project) {
+            let errors = self.plugins.project_changed(prj, h, self.told);
+            self.told = openecraft_api::Told::at(h);
+            self.warnings.extend(errors);
+        }
+    }
+
+    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`):
+    /// after a write of a settings file. A new step reads it by itself
+    /// (`History::limit_by`); undo and redo never drop a step.
+    pub fn follow_undo_steps(&mut self) {
+        if let Some(h) = &mut self.history {
+            h.follow_limit();
+        }
     }
 
     pub fn can_undo(&self) -> bool {

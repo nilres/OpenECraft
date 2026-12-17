@@ -44,8 +44,10 @@ fn lines(dir: &Path) -> Vec<(String, Line)> {
     found
 }
 
+/// A step, folded into the files at once (a fold writes the line).
 fn rename_symbol(s: &mut Session, origin: Origin, name: &str) {
     s.edit(origin, "rename_symbol", |p| p.symbols.iter_mut().find(|u| u.key == "user:x").unwrap().name = name.into());
+    s.fold_now();
 }
 
 #[test]
@@ -63,6 +65,7 @@ fn the_edits_of_a_session_write_lines_of_their_front_end_and_another_open_a_segm
     rename_symbol(&mut s, Origin::Mcp, "X 2");
     // A step that touches no library item writes none.
     s.edit(Origin::Editor, "rename_page", |p| p.pages[0].name.push_str(" (edited)"));
+    s.fold_now();
     let found = lines(&dir);
     assert_eq!(found.iter().map(|(_, l)| (l.front_end.as_str(), l.command.as_str())).collect::<Vec<_>>(), [("editor", "rename_symbol"), ("editor-agent", "rename_symbol")]);
     assert_eq!(found[0].1.library[0].hash.as_deref(), found[1].1.library[0].prev.first().map(String::as_str), "the chain links");
@@ -71,16 +74,26 @@ fn the_edits_of_a_session_write_lines_of_their_front_end_and_another_open_a_segm
     s.undo();
     s.undo();
     s.commit(true);
+    s.fold_now();
     let found = lines(&dir);
     assert_eq!(found.len(), 3);
+    assert_eq!((found[2].1.front_end.as_str(), found[2].1.command.as_str()), ("editor-agent", "undo"));
     assert_eq!(found[2].1.library[0].hash, found[1].1.library[0].prev.first().cloned());
+    // A fold of several steps: the line names the one that changed the symbol, not the last.
+    s.edit(Origin::Mcp, "describe_symbol", |p| p.symbols.iter_mut().find(|u| u.key == "user:x").unwrap().name = "X 4".into());
+    s.edit(Origin::Editor, "rename_page", |p| p.pages[0].name.push_str(" (again)"));
+    assert_eq!(lines(&dir).len(), 3, "the journal holds the steps, the line follows with the fold");
+    s.fold_now();
+    let found = lines(&dir);
+    assert_eq!(found.len(), 4);
+    assert_eq!((found[3].1.front_end.as_str(), found[3].1.command.as_str()), ("editor-agent", "describe_symbol"));
     // The project opened again: a writer of its own, a segment of its own.
     let mut again = open(&manifest);
     rename_symbol(&mut again, Origin::Editor, "X 3");
     let found = lines(&dir);
-    assert_eq!(found.len(), 4);
-    assert_ne!(found[3].0, found[0].0);
-    assert_eq!(found[3].1.copy, found[0].1.copy, "the same working copy");
+    assert_eq!(found.len(), 5);
+    assert_ne!(found[4].0, found[0].0);
+    assert_eq!(found[4].1.copy, found[0].1.copy, "the same working copy");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

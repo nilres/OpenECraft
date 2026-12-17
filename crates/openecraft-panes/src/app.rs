@@ -143,6 +143,9 @@ pub struct ShellState {
     /// The id of the page shown when the editor ended (0: none), shown again at the start
     /// with the setting `project.reopen_last_page` on.
     pub last_page: u64,
+    /// The dialogs open when the editor ended (`dialog::Kept::key`), opened again at the
+    /// start with the setting `project.reopen_dialogs` on.
+    pub open_dialogs: Vec<String>,
     /// Placement and floating panes of the other workspaces.
     pub sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
@@ -221,6 +224,7 @@ impl Default for ShellState {
             placement: crate::dock::Placement::default(),
             page_views: Vec::new(),
             last_page: 0,
+            open_dialogs: Vec::new(),
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
             hidden: crate::dock::Hidden::default(),
@@ -305,6 +309,8 @@ pub enum Deferred {
     GotoPage(usize, u64, bool),
     /// A page (id) opened as a second page.
     SecondPage(crate::page_views::Place, u64),
+    /// A page or a section of project `.0` moved in the page list, which changes the order of the pages.
+    Section(u32, sections_ui::SectionAction),
     /// A page shown with items on it selected (the first one shown).
     Select(usize, Vec<u64>),
     Show(Pane),

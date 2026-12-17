@@ -55,13 +55,14 @@ pub enum Section {
     Languages,
     Structures,
     PageTemplates,
+    PageTypes,
     Layers,
     Workflow,
     Standards,
 }
 
 impl Section {
-    const ALL: [Section; 18] = [
+    const ALL: [Section; 19] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -77,6 +78,7 @@ impl Section {
         Section::Languages,
         Section::Structures,
         Section::PageTemplates,
+        Section::PageTypes,
         Section::Layers,
         Section::Workflow,
         Section::Standards,
@@ -99,6 +101,7 @@ impl Section {
             Section::Languages => tr("Languages and dictionary"),
             Section::Structures => tr("Structure identifiers"),
             Section::PageTemplates => tr("Page templates"),
+            Section::PageTypes => tr("Page types"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
             Section::Standards => tr("Standards"),
@@ -122,6 +125,7 @@ impl Section {
             Section::Languages => a.languages == b.languages,
             Section::Structures => a.structures.same_content(&b.structures),
             Section::PageTemplates => a.page_templates == b.page_templates,
+            Section::PageTypes => a.page_types == b.page_types,
             Section::Layers => a.layers == b.layers && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
             Section::Standards => a.standards == b.standards,
@@ -181,6 +185,7 @@ impl Section {
                 to.sync_structure_ids();
             }
             Section::PageTemplates => to.page_templates = from.page_templates.clone(),
+            Section::PageTypes => to.page_types = from.page_types.clone(),
             Section::Layers => {
                 to.layers = from.layers.clone();
                 to.default_layers = from.default_layers.clone();

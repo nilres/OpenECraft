@@ -338,10 +338,14 @@ over and lines given up are told by the front ends with their other notes (the e
 answer). The branch is read at every write: a program open across a `git switch` writes to the segment of the new
 branch (the editor to a new session name); a reftable repository, whose `HEAD` file names no branch, writes to `cli`.
 A save that fails after writing item files keeps their line pending for the next save; while lines are pending the
-lock is tried once without waiting. The sequence number is raised from the last lines of the working copy's segments
-of the newest day only. A save that records edits of two origins writes one
-line named after the last step's origin: the editor and the command line write per operation, so a save holds one
-step. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
+lock is tried once without waiting. A commit takes its files into place as one step (3.26 PR 2) and the line follows the
+step: one that did not begin gives no line, one that stopped keeps its line pending for the commit that finishes it. A
+crash between the step and its line, or before a stopped step is finished by the next open, leaves a gap ("changed
+outside the history"). A line after one cut off by a crash starts on a line of its own. The sequence number is raised from the last lines of the working copy's segments
+of the newest day only. A fold of the editor
+holds the steps of up to 10 s (3.26 PR 2) and writes one line, with the hashes before and after the fold, named after
+the last of its steps that changed library items (`undo` and `redo` as in the journal); a line per step comes with
+3.26 PR 4. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
 behind the segments) and as a record lost (a new working copy, whose numbers never meet the old ones).
 
 **PR 3 (M). Revisions shown.** `store::history::library` (section 4) with the order, gaps and skipped lines; the
@@ -360,12 +364,12 @@ only writes them; revisions linked both ways (a revert on two working copies) ar
 gives `notes` (what `LibraryHistory::check` reports) and `skipped_lines`; there is no folder check in the shared
 `check` tool, which knows no folder: the command line's `check` of a project folder adds the notes as its warning,
 and the pane shows them above the list (the writer's notes of a lock taken over and lines given up are already
-shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved and by
-*Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
+shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved (a job
+beside the window, every two seconds at most) and by *Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
 `Listing`, without UI code and unit tested), in a ribbon group *Library* of the *Master data* tab; dates are shown
-in UTC; it does not group revisions by session and day yet (question 7). The author is a setting of this computer,
-`project.revision_author` (refused for the project like the start settings), set in *Settings › Author* or with
-`set_setting_level`; the command line's option `--author` wins over it for a run and gives way to a command's own
+in UTC; it does not group revisions by session and day yet (question 7). The author is the identity
+the user set for creators and editors (`project.identity`, F27B.9, *Settings › General*; one setting for the name,
+not two), else the login name; the command line's option `--author` wins over it for a run and gives way to a command's own
 parameter of that name after the command (`import_pdf_comments --author`).
 
 **PR 4 (M). The sync rule, the tools and the editor's host.** `store::library_sync` (section 5) with the tombstone

@@ -2476,6 +2476,32 @@ fn an_archive_of_a_folder_with_labeling_schemes_needs_archive_version_6() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+#[test]
+fn page_types_need_folder_layout_12_and_archive_version_7() {
+    // Builds of folder layout 11 read archives up to version 6, and would read both without the page types.
+    const { assert!(FOLDER_LAYOUT >= 12 && archive::ARCHIVE_VERSION >= 7) };
+    let base = temp_dir("layout-12");
+    let dir = base.join("plant");
+    let mut prj = demo_project();
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    // A folder of layout 11 opens, and its next save raises it.
+    std::fs::write(&manifest, r#"{"layout": 11}"#).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert!(folder.load().unwrap().project == prj);
+    prj.page_types.push(crate::model::page_types::PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages[1].type_key = "draft".into();
+    folder.save(&prj).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, FOLDER_LAYOUT);
+    assert!(disk(&dir).keys().any(|rel| rel.starts_with("library/general/page_type/")));
+    let read = folder.load().unwrap().project;
+    assert_eq!((&read.page_types, read.pages[1].type_key.as_str()), (&prj.page_types, "draft"));
+    let bytes = folder.archive_with(&read, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    assert_eq!(archive::restore(&bytes).unwrap().0.page_types, prj.page_types);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
 fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
     let mut out = BTreeMap::new();
