@@ -1489,8 +1489,9 @@ fn a_save_followed_by_an_open_reads_no_file() {
     let project_files: Vec<String> = reads
         .iter()
         .map(|path| path.strip_prefix(dir()).unwrap_or(path).to_string_lossy().replace('\\', "/"))
-        // The cache only: no page, drawing or other file of the project.
-        .filter(|rel| !rel.starts_with(&format!("{DIR}/")) && !rel.starts_with("journal/"))
+        // The cache only: no page, drawing or other file of the project, nor the journal of a
+        // fold a crash stopped.
+        .filter(|rel| !rel.starts_with(&format!("{DIR}/")) && !rel.starts_with("journal/") && rel != crate::store::fold::JOURNAL)
         .collect();
     assert!(project_files.is_empty(), "files read: {project_files:?}");
     assert!(writer.take_held().is_empty(), "nothing to write again");
