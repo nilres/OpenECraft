@@ -890,7 +890,9 @@ fn the_connection_reports_have_the_unused_points_and_leave_the_pages_outside_the
     assert_eq!(cells(&pins, "2", [0, 2, 3]), [["-X10", "Socket side", "-K7:A2"], ["-X10", "Pin side", "-K8:A1"]], "both halves of a pin");
     assert_eq!(cells(&pins, "3", [0, 2, 3]), [["-X10", "", ""]]);
     let devices = rows(ReportKind::DeviceConnections);
-    assert!(devices.iter().any(|r| r[0] == "-K98") && !devices.iter().any(|r| r[0] == "-K99"));
+    // An overview page has only its overview functions in the device index, so -K98 is left out as in the list of
+    // the function; terminal 98 above is there.
+    assert!(!devices.iter().any(|r| r[0] == "-K98" || r[0] == "-K99"));
     assert!(devices.iter().any(|r| r[0] == "-K1" && r[1] == "A2" && r[3].is_empty()), "an unused connection point");
     let cables = rows(ReportKind::CableConnections);
     assert!(cables.iter().any(|r| r[0] == "-W1" && r[2] == "12.3" && r[4] == "3" && r[7] == "Reserve"), "{cables:?}");
