@@ -317,6 +317,9 @@ Coils / Relays	Bobinas / relés
 Coils and contacts	Bobinas e contatos
 Coils, valves, lamps, heaters and motors	Bobinas, válvulas, lâmpadas, aquecedores e motores
 Collision	Colisão
+Colour of highlighted objects	Cor dos objetos realçados
+Colour of new objects being placed	Cor dos novos objetos ao posicioná-los
+Colour of selected objects	Cor dos objetos selecionados
 Column Segment is missing	A coluna Segment está ausente
 Column of the main function	Coluna da função principal
 Column {} cannot be changed	A coluna {} não pode ser alterada
@@ -532,6 +535,7 @@ Disconnector 3-pole, lockable	Seccionador tripolar, com cadeado
 Disconnector 4-pole	Seccionador 4 polos
 Disconnector 4-pole, lockable	Seccionador 4 polos, com cadeado
 Displacement	Volume de deslocamento
+Distance at which the pointer snaps to a key point	Distância em que o ponteiro se prende a um ponto-chave
 Distribution board	Quadro de distribuição
 Distribution board (IEC 61439)	Quadro de distribuição (IEC 61439)
 Division by zero in the formula	Divisão por zero na fórmula
@@ -846,6 +850,7 @@ Heating element three-phase	Elemento de aquecimento trifásico
 Heating, ventilation and air conditioning	Aquecimento, ventilação e ar-condicionado
 Height of the room	Altura da sala
 Hertz	Hertz
+Hide the axis triad of the 3D view	Ocultar o triedro de eixos da vista 3D
 High-risk task area	Área de tarefa de alto risco
 Higher-level product (-)	Produto de nível superior (-)
 Higher-level product of the page	Produto de nível superior da página
@@ -1624,7 +1629,6 @@ Pressure switch NO	Pressostato NA
 Pressure switch NO (NFPA)	Pressostato NA (NFPA)
 Primary voltage	Tensão primária
 Printed circuit board {}	Placa de circuito impresso {}
-Problem	Problema
 Process component	Componente de processo
 Process connection	Conexão de processo
 Process function	Função de processo
@@ -1961,6 +1965,7 @@ Single-pole switching devices in the line conductors	Dispositivos de manobra uni
 Siren	Sirene
 Site address	Endereço do local de instalação
 Size (mm)	Tamanho (mm)
+Size of the grips of a selected item	Tamanho das alças de um item selecionado
 Skipped	Ignorado
 Slats	Lamelas
 Slats are above 0 and at most 500 mm wide and apart	As lamelas têm mais de 0 e no máximo 500 mm de largura e de distância
@@ -2303,6 +2308,7 @@ Through-beam transmitter	Emissor de barreira
 Thyristor	Tiristor
 Tightening torque	Torque de aperto
 Tilted on a flat roof	Inclinado em telhado plano
+Time a key point stays marked after the pointer left it	Tempo que um ponto-chave fica marcado depois que o ponteiro o deixa
 Time function	Função de tempo
 Time range	Faixa de tempo
 Time relay coil KT (GB)	Bobina de relé temporizador KT (GB)
@@ -2399,7 +2405,6 @@ Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown macro	Macro desconhecida
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
-Unknown report step: {}	Etapa de relatório desconhecida: {}
 Unknown representation type: {}	Tipo de representação desconhecido: {}
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
@@ -2737,6 +2742,7 @@ yellow	amarelo
 {} single part assignments converted to part lists	{} atribuições de peça individuais convertidas em listas de peças
 {} stands outside the plot boundary	{} está fora do limite do terreno
 {} symbols, {} wires, {} texts / graphics	{} símbolos, {} fios, {} textos / gráficos
+{} takes a colour written #rrggbb, not {}	{} aceita uma cor escrita #rrggbb, não {}
 {} takes a whole number from {} to {}	{} aceita um número inteiro de {} a {}
 {} takes {} values	{} aceita {} valores
 {} texts are not translated into {}	{} textos não estão traduzidos para {}

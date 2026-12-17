@@ -358,17 +358,39 @@ pub fn draw_shape(d: &mut dyn Draw, s: &Shape, ink: Ink) {
     draw_shape_on_layer(d, s, ink, graphics::Look::NONE);
 }
 
-/// A shape with the line weight and line type of its layer where it has none of its own.
-fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
-    let width = match look.weight(s.width) {
+/// The width a shape's lines are drawn with: its own, the layer's or the symbol line.
+pub fn shape_width(s: &Shape, look: graphics::Look) -> f32 {
+    match look.weight(s.width) {
         w if w > 0.0 => w,
         _ => SYMBOL_W,
-    };
+    }
+}
+
+/// A shape with the line weight and line type of its layer where it has none of its own.
+fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
+    let width = shape_width(s, look);
     let (pts, closed) = graphics::outline(s);
     if pts.len() < 2 {
         return;
     }
-    let pieces = graphics::spline_pieces(s);
+    // Closed and filled arrow heads: the line stops at their base (a spline then runs
+    // along its points).
+    let (pts, pieces) = match graphics::arrow_cut(s, width) {
+        Some(cut) => (cut, Vec::new()),
+        None => (pts, graphics::spline_pieces(s)),
+    };
+    for h in graphics::arrows(s, width) {
+        let corners = h.points();
+        match h.end {
+            LineEnd::Open => d.poly(&corners, false, width, ink, false),
+            _ => {
+                if h.end == LineEnd::Filled && ink != Ink::Ghost {
+                    d.poly(&corners, true, 0.0, ink, true);
+                }
+                d.poly(&corners, true, width, ink, false);
+            }
+        }
+    }
     if s.fill && closed && ink != Ink::Ghost {
         if graphics::is_sector(s) {
             d.fan(pts[0], &pts[1..], ink);
@@ -380,9 +402,9 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
     }
     let dotted = !s.dashed && look.line_type() == graphics::LineType::DashDot;
     let dashed = s.dashed || look.line_type() == graphics::LineType::Dashed;
-    if (dashed || dotted) && !pieces.is_empty() {
+    if (dashed || dotted) && graphics::is_spline(s) {
         // The points of a curve lie close together: the pattern runs on along the whole
-        // curve instead of starting again at each of them.
+        // curve instead of starting again at each of them (also when it stops at a head).
         let marks: &[(f64, f64)] = if dotted { &[(0.0, 6.0), (7.2, 0.4)] } else { &[(0.0, 1.5)] };
         patterned(d, &pts, closed, width, ink, if dotted { 8.8 } else { 2.5 }, marks);
     } else if dashed || dotted || matches!(s.kind, ShapeKind::Line | ShapeKind::Rect) {

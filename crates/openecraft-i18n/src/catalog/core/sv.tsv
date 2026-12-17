@@ -317,6 +317,9 @@ Coils / Relays	Spolar / reläer
 Coils and contacts	Spolar och kontakter
 Coils, valves, lamps, heaters and motors	Spolar, ventiler, lampor, värmare och motorer
 Collision	Kollision
+Colour of highlighted objects	Färg på framhävda objekt
+Colour of new objects being placed	Färg på nya objekt som placeras
+Colour of selected objects	Färg på markerade objekt
 Column Segment is missing	Kolumnen Segment saknas
 Column of the main function	Kolumn för huvudfunktionen
 Column {} cannot be changed	Kolumnen {} kan inte ändras
@@ -532,6 +535,7 @@ Disconnector 3-pole, lockable	Frånskiljare 3-polig, låsbar
 Disconnector 4-pole	Frånskiljare 4-polig
 Disconnector 4-pole, lockable	Frånskiljare 4-polig, låsbar
 Displacement	Deplacement
+Distance at which the pointer snaps to a key point	Avstånd där pekaren fäster vid en nyckelpunkt
 Distribution board	Fördelningscentral
 Distribution board (IEC 61439)	Fördelningscentral (IEC 61439)
 Division by zero in the formula	Division med noll i formeln
@@ -846,6 +850,7 @@ Heating element three-phase	Värmeelement trefas
 Heating, ventilation and air conditioning	Värme, ventilation och luftkonditionering
 Height of the room	Rummets höjd
 Hertz	Hertz
+Hide the axis triad of the 3D view	Dölj axelkorset i 3D-vyn
 High-risk task area	Högriskområde för synuppgifter
 Higher-level product (-)	Överordnad produkt (-)
 Higher-level product of the page	Sidans överordnade produkt
@@ -1624,7 +1629,6 @@ Pressure switch NO	Tryckvakt slutande
 Pressure switch NO (NFPA)	Tryckvakt, slutande (NFPA)
 Primary voltage	Primärspänning
 Printed circuit board {}	Kretskort {}
-Problem	Problem
 Process component	Processkomponent
 Process connection	Processanslutning
 Process function	Processfunktion
@@ -1961,6 +1965,7 @@ Single-pole switching devices in the line conductors	Enpoliga kopplingsdon i fas
 Siren	Siren
 Site address	Uppställningsplatsens adress
 Size (mm)	Storlek (mm)
+Size of the grips of a selected item	Storlek på greppen för ett markerat objekt
 Skipped	Överhoppad
 Slats	Lameller
 Slats are above 0 and at most 500 mm wide and apart	Lameller är över 0 och högst 500 mm breda och på avstånd
@@ -2303,6 +2308,7 @@ Through-beam transmitter	Envägsfotocell, sändare
 Thyristor	Tyristor
 Tightening torque	Åtdragningsmoment
 Tilted on a flat roof	Lutat på platt tak
+Time a key point stays marked after the pointer left it	Tid som en nyckelpunkt förblir markerad efter att pekaren lämnat den
 Time function	Tidsfunktion
 Time range	Tidsområde
 Time relay coil KT (GB)	Tidreläspole KT (GB)
@@ -2399,7 +2405,6 @@ Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown macro	Okänt makro
 Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown object: {}	Okänt objekt: {}
-Unknown report step: {}	Okänt rapportsteg: {}
 Unknown representation type: {}	Okänd representationstyp: {}
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}
@@ -2737,6 +2742,7 @@ yellow	gul
 {} single part assignments converted to part lists	{} enskilda artikeltilldelningar konverterade till artikellistor
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
+{} takes a colour written #rrggbb, not {}	{} tar en färg skriven #rrggbb, inte {}
 {} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}
