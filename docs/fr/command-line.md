@@ -67,11 +67,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`warning`). La première écriture conserve l'original sous `<file>.format<N>.bak`
   (`<folder>.format<N>.bak`, une copie du dossier entier sans `.git`, pour un dossier de
   projet ou un projet fractionné) puis écrit le format actuel. `--project` le lit mais
-  refuse de l'écrire : convertissez-le avec `convert_project`, qui conserve l'original de
+  refuse de l'écrire sans `--upgrade` (`run_script` aussi) : passez cette option ou
+  convertissez-le avec `convert_project`, qui conserve l'original de
   la même façon et convertit un dossier de projet sur place. `vault_open --path` demande
   `upgrade` quand le projet local à `path` est d'un ancien format, et le conserve de la
   même façon. `batch_project_properties` ne réécrit pas un tel fichier et indique comment
   le convertir (`upgrade` ; une simulation liste ses modifications).
+  Le même accord est nécessaire quand un projet des formats de fichier 8 à 10 a besoin du
+  format 11 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
+  auxiliaires d'un appareil), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
+  pas ouvrir. Un projet que cette session a enregistré en premier est écrit sans lui.
 - **Copier des projets** : `copy_project --folder <dossier> --files "a.oec;b.oecproj"`
   copie plusieurs projets (fichiers de projet, dossiers de projet, projets fractionnés ou
   archives) dans un dossier, chacun enregistré comme son original ; sans `--files` il
