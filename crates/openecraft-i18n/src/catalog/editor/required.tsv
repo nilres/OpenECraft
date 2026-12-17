@@ -87,6 +87,7 @@
 19-inch parts (switches, patch panels, servers, blank panels, …) for the rack shown: choose one, it goes into the highest free rack units; dragged, it snaps onto whole units	19-Zoll-Teile (Switches, Patchfelder, Server, Blindplatten, …) für das gezeigte Rack: eines wählen, es kommt in die obersten freien Höheneinheiten; beim Ziehen rastet es auf ganzen Einheiten ein	Pièces 19 pouces (commutateurs, panneaux de brassage, serveurs, panneaux d'obturation, …) pour la baie affichée : en choisir une, elle va dans les unités libres les plus hautes ; déplacée, elle s'aligne sur des unités entières	Piezas de 19 pulgadas (switches, paneles de parcheo, servidores, paneles ciegos, …) para el rack mostrado: elija una y va a las unidades libres más altas; al arrastrarla se ajusta a unidades enteras
 2. Home › Page adds pages; the page properties give them a structure (=A1 +CAB1).	2. Start › Seite fügt Seiten hinzu; die Seiteneigenschaften geben ihnen eine Struktur (=A1 +CAB1).	2. Accueil › Page ajoute des pages ; les propriétés de page leur donnent une structure (=A1 +CAB1).	2. Inicio › Página añade páginas; las propiedades de página les dan una estructura (=A1 +CAB1).
 3. Insert › Insert center ({}): search a symbol and click into the page to place it. Select a coil, then place contacts: they are assigned to it and numbered.	3. Einfügen › Einfügezentrum ({}): Symbol suchen und in die Seite klicken, um es zu platzieren. Eine Spule auswählen, dann Kontakte platzieren: Sie werden ihr zugeordnet und nummeriert.	3. Insertion › Centre d'insertion ({}) : cherchez un symbole et cliquez dans la page pour le placer. Sélectionnez une bobine, puis placez des contacts : ils lui sont affectés et numérotés.	3. Insertar › Centro de inserción ({}): busque un símbolo y haga clic en la página para colocarlo. Seleccione una bobina y coloque contactos: se le asignan y se numeran.
+3D (glTF)…	3D (glTF)…	3D (glTF)…	3D (glTF)…
 3D macro	3D-Makro	Macro 3D	Macro 3D
 3D macro {} inserted	3D-Makro {} eingefügt	Macro 3D {} insérée	Macro 3D {} insertada
 3D macro {} saved	3D-Makro {} gespeichert	Macro 3D {} enregistrée	Macro 3D {} guardada
@@ -1541,6 +1542,7 @@ HEATER=yes	HEIZUNG=ja	CHAUFFAGE=oui	CALEFACCION=si
 Half down	Halb unten	À moitié descendu	Bajada a la mitad
 Halfway up the front or right slope; move it to its place	Auf halber Höhe der vorderen oder rechten Dachfläche; an seinen Platz verschieben	À mi-hauteur du versant avant ou droit ; déplacez-la à sa place	A media altura del faldón delantero o derecho; muévala a su lugar
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration und SPS-Variablen für TIA Portal und andere SPS-Werkzeuge	Configuration matérielle et variables automate pour TIA Portal et d'autres outils automate	Configuración de hardware y variables PLC para TIA Portal y otras herramientas PLC
+Harness interface (JSON)…	Kabelbaum-Schnittstelle (JSON)…	Interface faisceau (JSON)…	Interfaz del mazo (JSON)…
 Harness {} cannot be told from another one by its tag: rename it	Kabelbaum {} lässt sich an seinem Kennzeichen nicht von einem anderen unterscheiden: benennen Sie ihn um	Le faisceau {} ne se distingue pas d'un autre par son repère : renommez-le	El mazo {} no se distingue de otro por su designación: cámbiele el nombre
 Harness {} has blanks around its tag: remove them	Der Kabelbaum {} hat Leerzeichen um sein Kennzeichen: entfernen Sie sie	Le faisceau {} a des espaces autour de son repère : supprimez-les	El mazo {} tiene espacios alrededor de su designación: quítelos
 Hash	Hash	Hash	Hash
@@ -1768,6 +1770,7 @@ Jumps over the other:	Springt über die andere:	Saute par-dessus l'autre :	Salta
 Junction boxes, device connection boxes for fixed equipment and smoke alarms	Abzweigdosen, Geräteanschlussdosen für fest angeschlossene Geräte und Rauchwarnmelder	Boîtes de dérivation, boîtes de raccordement pour appareils fixes et détecteurs de fumée	Cajas de derivación, cajas de conexión para aparatos fijos y detectores de humo
 K, Q, MM …	K, Q, MM …	K, Q, MM …	K, Q, MM …
 KBL (VDA 4964) for harness manufacturing: parts, connectors, wires, connections and the 3D topology	KBL (VDA 4964) für die Kabelbaumfertigung: Artikel, Steckverbinder, Leitungen, Verbindungen und die 3D-Topologie	KBL (VDA 4964) pour la fabrication des faisceaux : articles, connecteurs, fils, connexions et topologie 3D	KBL (VDA 4964) para la fabricación de mazos: artículos, conectores, cables, conexiones y la topología 3D
+KBL (XML)…	KBL (XML)…	KBL (XML)…	KBL (XML)…
 KBL usage	KBL-Verwendung	Usage KBL	Uso KBL
 Keep	Behalten	Conserver	Conservar
 Keep connections	Verbindungen halten	Conserver les connexions	Mantener conexiones
@@ -4678,14 +4681,11 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 ○ Circle	○ Kreis	○ Cercle	○ Círculo
 ☐ Rect	☐ Rechteck	☐ Rect.	☐ Rect.
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikte: seit dem letzten Export im Projekt und im anderen System geändert; ausgewählte Konflikte werden überschrieben	⚠ Conflits : modifiés dans le projet et dans l'autre système depuis le dernier export ; les conflits cochés sont écrasés	⚠ Conflictos: cambiados en el proyecto y en el otro sistema desde la última exportación; los conflictos marcados se sobrescriben
-⚠ Problem	⚠ Problem	⚠ Problème	⚠ Problema
 ⚠ conflict	⚠ Konflikt	⚠ conflit	⚠ conflicto
 ✔ All items are mounted.	✔ Alle Teile sind montiert.	✔ Tous les éléments sont montés.	✔ Todos los elementos están montados.
 ✔ All wires are wired.	✔ Alle Drähte sind verdrahtet.	✔ Tous les fils sont câblés.	✔ Todos los cables están cableados.
-✔ Mounted	✔ Montiert	✔ Monté	✔ Montado
 ✔ No problems found.	✔ Keine Probleme gefunden.	✔ Aucun problème trouvé.	✔ No se encontraron problemas.
 ✔ The project data is consistent.	✔ Die Projektdaten sind konsistent.	✔ Les données du projet sont cohérentes.	✔ Los datos del proyecto son coherentes.
-✔ Wired	✔ Verdrahtet	✔ Câblé	✔ Cableado
 ➕ Default value	➕ Vorgabewert	➕ Valeur par défaut	➕ Valor predeterminado
 ➕ Image	➕ Bild	➕ Image	➕ Imagen
 ➕ Insert (click into the page)	➕ Einfügen (in die Seite klicken)	➕ Insérer (cliquer dans la page)	➕ Insertar (clic en la página)
@@ -4698,9 +4698,6 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 ➕ QR code	➕ QR-Code	➕ Code QR	➕ Código QR
 ➕ Rectangle	➕ Rechteck	➕ Rectangle	➕ Rectángulo
 ➕ Text	➕ Text	➕ Texte	➕ Texto
-⬇ 3D (glTF)…	⬇ 3D (glTF)…	⬇ 3D (glTF)…	⬇ 3D (glTF)…
-⬇ Harness interface (JSON)…	⬇ Kabelbaum-Schnittstelle (JSON)…	⬇ Interface faisceau (JSON)…	⬇ Interfaz del mazo (JSON)…
-⬇ KBL (XML)…	⬇ KBL (XML)…	⬇ KBL (XML)…	⬇ KBL (XML)…
 ⬉ Select	⬉ Auswählen	⬉ Sélectionner	⬉ Seleccionar
 🌐 Parts server	🌐 Artikelserver	🌐 Serveur d'articles	🌐 Servidor de artículos
 📁 Project parts ({})	📁 Projektartikel ({})	📁 Articles du projet ({})	📁 Artículos del proyecto ({})

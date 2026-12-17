@@ -3819,14 +3819,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Círculo
 ☐ Rect	☐ Retângulo
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflitos: alterados no projeto e no outro sistema desde a última exportação; os conflitos marcados são substituídos
-⚠ Problem	⚠ Problema
 ⚠ conflict	⚠ conflito
 ✔ All items are mounted.	✔ Todos os itens estão montados.
 ✔ All wires are wired.	✔ Todos os fios estão fiados.
-✔ Mounted	✔ Montado
 ✔ No problems found.	✔ Nenhum problema encontrado.
 ✔ The project data is consistent.	✔ Os dados do projeto estão consistentes.
-✔ Wired	✔ Fiado
 ➕ Default value	➕ Valor padrão
 ➕ Image	➕ Imagem
 ➕ Insert (click into the page)	➕ Inserir (clique na página)

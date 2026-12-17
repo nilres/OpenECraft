@@ -3818,14 +3818,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Коло
 ☐ Rect	☐ Прямокутник
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Конфлікти: змінено в проєкті та в іншій системі після останнього експорту; позначені конфлікти буде перезаписано
-⚠ Problem	⚠ Проблема
 ⚠ conflict	⚠ конфлікт
 ✔ All items are mounted.	✔ Усі елементи встановлено.
 ✔ All wires are wired.	✔ Усі проводи змонтовано.
-✔ Mounted	✔ Встановлено
 ✔ No problems found.	✔ Проблем не знайдено.
 ✔ The project data is consistent.	✔ Дані проєкту узгоджені.
-✔ Wired	✔ Змонтовано
 ➕ Default value	➕ Значення за замовчуванням
 ➕ Image	➕ Зображення
 ➕ Insert (click into the page)	➕ Вставити (клацніть на сторінці)

@@ -3725,14 +3725,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ 圆
 ☐ Rect	☐ 矩形
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 冲突：自上次导出以来在项目和其他系统中均已更改；勾选的冲突将被覆盖
-⚠ Problem	⚠ 问题
 ⚠ conflict	⚠ 冲突
 ✔ All items are mounted.	✔ 所有元件均已安装。
 ✔ All wires are wired.	✔ 所有导线均已接线。
-✔ Mounted	✔ 已安装
 ✔ No problems found.	✔ 未发现问题。
 ✔ The project data is consistent.	✔ 项目数据一致。
-✔ Wired	✔ 已接线
 ➕ Default value	➕ 默认值
 ➕ Image	➕ 图像
 ➕ Insert (click into the page)	➕ 插入（在页中单击）

@@ -3824,14 +3824,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Okrąg
 ☐ Rect	☐ Prostokąt
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikty: zmienione w projekcie i w innym systemie od ostatniego eksportu; zaznaczone konflikty zostaną nadpisane
-⚠ Problem	⚠ Problem
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Wszystkie elementy są zamontowane.
 ✔ All wires are wired.	✔ Wszystkie przewody są podłączone.
-✔ Mounted	✔ Zamontowane
 ✔ No problems found.	✔ Nie znaleziono problemów.
 ✔ The project data is consistent.	✔ Dane projektu są spójne.
-✔ Wired	✔ Podłączony
 ➕ Default value	➕ Wartość domyślna
 ➕ Image	➕ Obraz
 ➕ Insert (click into the page)	➕ Wstaw (kliknij na stronie)
