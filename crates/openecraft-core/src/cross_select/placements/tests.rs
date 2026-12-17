@@ -68,6 +68,10 @@ fn a_placement_is_analysed_as_the_netlist_reads_it() {
         prj.pages.push(Page { type_key: page_type.into(), symbols: vec![symbol], ..Page::new(id, &id.to_string(), "", kind) });
         assert_eq!(placements(&prj, "-M7").last().map(|p| (p.id, p.analysed)), Some((id, analysed)));
     }
+    // A further placement of the first one, on a page the netlist reads.
+    let symbol = SymbolInst { id: 6, sym: "motor3".into(), tag: "-M7".into(), function: 1, ..SymbolInst::default() };
+    prj.pages.push(Page { symbols: vec![symbol], ..Page::new(6, "6", "", PageKind::Schematic) });
+    assert_eq!(placements(&prj, "-M7").last().map(|p| (p.id, p.analysed)), Some((6, false)));
 }
 
 #[test]

@@ -1510,3 +1510,19 @@ fn a_definition_with_a_declared_step_reads_its_areas_and_those_of_the_step() {
     assert_eq!(through, (r.run)(&prj, &an).unwrap());
     assert_eq!(through.rows.last().unwrap(), &vec![prj.layout.enclosures.len().to_string()]);
 }
+
+#[test]
+fn a_further_placement_adds_no_function_and_no_connection_points() {
+    let mut prj = demo_project();
+    let f = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.tag == "-M1").unwrap().clone();
+    prj.pages.push(Page::new(9000, "9000", "", PageKind::Schematic));
+    let tables = |prj: &Project| {
+        let an = Analysis::build(prj);
+        [(ReportRoot::Function, "function.symbol"), (ReportRoot::ConnectionPoint, "connection_point.point")]
+            .map(|(root, format)| run(prj, &an, &ReportDef { root, columns: vec![col("X", format, 1.0)], ..ReportDef::default() }).unwrap().rows)
+    };
+    let alone = tables(&prj);
+    prj.pages.last_mut().unwrap().symbols.push(openecraft_core::model::SymbolInst { id: 9001, sym: f.sym, pins: f.pins, tag: f.tag, function: f.id, ..Default::default() });
+    assert!(alone.iter().all(|rows| !rows.is_empty()));
+    assert_eq!(tables(&prj), alone);
+}

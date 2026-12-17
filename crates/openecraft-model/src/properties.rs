@@ -1276,9 +1276,10 @@ fn function_at(prj: &Project, id: u64) -> Option<(usize, &SymbolInst)> {
 /// for what belongs to the placement.
 fn data_object<'a>(prj: &Project, obj: &'a Object, key: &str) -> std::borrow::Cow<'a, Object> {
     match obj {
-        Object::Function(id) if !crate::placements::PLACEMENT_KEYS.contains(&key) => match prj.function_id(*id) {
-            Ok(function) if function != *id => std::borrow::Cow::Owned(Object::Function(function)),
-            _ => std::borrow::Cow::Borrowed(obj),
+        // Found like every other read of a list (`keep_device_symbols`), not by a search for each function.
+        Object::Function(id) if !crate::placements::PLACEMENT_KEYS.contains(&key) => match find_symbol(prj, *id).and_then(|(_, s)| prj.function_place(s)) {
+            Some((_, f)) => std::borrow::Cow::Owned(Object::Function(f.id)),
+            None => std::borrow::Cow::Borrowed(obj),
         },
         _ => std::borrow::Cow::Borrowed(obj),
     }
