@@ -336,7 +336,6 @@ Conductors selected for current-carrying capacity and voltage drop	Johtimet vali
 Conduit	Asennusputki
 Connected	Käytössä
 Connection definition point on page {} is not on a wire	Yhteyden määrityspiste sivulla {} ei ole johdolla
-Connection definitions	Yhteysmäärittelyt
 Connection list	Yhteysluettelo
 Connection point descriptions	Liitäntäpisteiden kuvaukset
 Connection point {} is in more than one pair the current passes through	Liitäntäpiste {} on useammassa kuin yhdessä parissa, jonka läpi virta kulkee
@@ -347,6 +346,7 @@ Connection symbols	Liitossymbolit
 Connection type	Liitäntätyyppi
 Connection {}	Yhteys {}
 Connection {} has contradicting connection definition points	Yhteydellä {} on ristiriitaisia yhteyden määrityspisteitä
+Connection {} is drawn: its planned definition point on page {} is not read	Yhteys {} on piirretty: sen suunniteltua määrityspistettä sivulla {} ei lueta
 Connections of the conductors	Johtimien liitokset
 Connector pin-outs and flat cables	Liittimien nastajärjestykset ja lattakaapelit
 Connector pin-outs: mating faces and pin tables (SVG)	Liittimien nastajärjestykset: liitinpinnat ja nastataulukot (SVG)
@@ -467,6 +467,7 @@ Daylight: the room has no window to the sky, asked for {}	Päivänvalo: tilassa 
 Default {} ({})	Oletus {} ({})
 Definition	Määritelmä
 Definition points on no line	Määrityspisteet ilman johtoa
+Definition points that contradict each other	Toisensa kanssa ristiriitaiset määrityspisteet
 Degree	Aste
 Degree Celsius	Celsiusaste
 Degree Fahrenheit	Fahrenheitaste
