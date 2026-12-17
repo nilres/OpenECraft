@@ -150,3 +150,90 @@ fn writes_of_device_ops_name_tags_and_ids() {
     assert_eq!(targets, vec![Target::DeviceId(7), Target::Device("-K1".into()), Target::Device("-K2".into())]);
     assert!(writes(&Op::ReplaceProject).is_empty());
 }
+
+/// A step of `client` that names page 1 `a` and page 2 `b`.
+fn rename_both(e: &Engine, client: ClientId, a: &str, b: &str) -> Txn {
+    let mut t = rename(e, client, 1, a);
+    t.ops.extend(rename(e, client, 2, b).ops);
+    t
+}
+
+#[test]
+fn redo_after_another_client_changed_the_property_since_the_undo_is_refused_with_a_notice() {
+    let mut e = Engine::new(project());
+    e.apply(rename(&e, A, 1, "A")).unwrap();
+    e.undo(A, 0).unwrap();
+    e.apply(rename(&e, B, 1, "B")).unwrap();
+    let conflicts = e.redo_conflicts(A);
+    assert_eq!(conflicts, vec![Conflict { target: Target::Object(1), prop: Some(PropRef::PageName), by: B }]);
+    let before = e.project().clone();
+    assert!(e.redo(A, 0).is_err());
+    assert_eq!(*e.project(), before);
+    assert_eq!(e.redo_steps(A), 1);
+    let notice = redo_notice(&conflicts, e.project());
+    assert!(notice.contains("Not redone") && notice.contains("#1 PageName"), "{notice}");
+    // Once B takes its change back, the redo goes through.
+    e.undo(B, 0).unwrap();
+    assert!(e.redo(A, 0).unwrap().is_some());
+    assert_eq!(name(&e, 1), "A");
+}
+
+#[test]
+fn redo_after_another_client_changed_another_object_or_before_the_undo_succeeds() {
+    let mut e = Engine::new(project());
+    e.apply(rename(&e, A, 1, "A")).unwrap();
+    e.apply(rename(&e, B, 2, "B")).unwrap();
+    e.undo(A, 0).unwrap();
+    e.apply(rename(&e, B, 2, "C")).unwrap();
+    assert!(e.redo_conflicts(A).is_empty());
+    assert!(e.redo(A, 0).unwrap().is_some());
+    assert_eq!((name(&e, 1), name(&e, 2)), ("A", "C"));
+}
+
+#[test]
+fn undo_the_rest_takes_back_what_the_others_left_and_redo_does_it_again() {
+    let mut e = Engine::new(project());
+    e.apply(rename_both(&e, A, "A1", "A2")).unwrap();
+    e.apply(rename(&e, B, 2, "B")).unwrap();
+    assert!(e.undo(A, 0).is_err());
+    assert!(e.undo_rest(A, 0).unwrap().is_some());
+    assert_eq!((name(&e, 1), name(&e, 2)), ("1", "B"));
+    assert_eq!((e.undo_steps(A), e.redo_steps(A)), (0, 1));
+    assert!(e.redo(A, 0).unwrap().is_some());
+    assert_eq!((name(&e, 1), name(&e, 2)), ("A1", "B"));
+}
+
+#[test]
+fn undo_the_rest_is_refused_when_the_others_changed_all_of_the_step() {
+    let mut e = Engine::new(project());
+    e.apply(rename(&e, A, 1, "A")).unwrap();
+    e.apply(rename(&e, B, 1, "B")).unwrap();
+    let before = e.project().clone();
+    assert!(e.undo_rest(A, 0).is_err());
+    assert_eq!(*e.project(), before);
+    assert_eq!(e.undo_steps(A), 1);
+}
+
+#[test]
+fn undo_the_rest_of_an_unchanged_step_is_an_undo() {
+    let mut e = Engine::new(project());
+    e.apply(rename_both(&e, A, "A1", "A2")).unwrap();
+    assert!(e.undo_rest(A, 0).unwrap().is_some());
+    assert_eq!((name(&e, 1), name(&e, 2)), ("1", "2"));
+    e.redo(A, 0).unwrap();
+    assert_eq!((name(&e, 1), name(&e, 2)), ("A1", "A2"));
+}
+
+#[test]
+fn the_history_of_a_solo_session_never_refuses_a_redo() {
+    let mut prj = project();
+    let mut h = History::new(&prj);
+    let op = TypedOp::set(&prj, 1, PropRef::PageName, Value::Text("a".into())).unwrap();
+    op.apply(&mut prj).unwrap();
+    assert!(h.track_ops(&prj, vec![Op::Typed(op)], "rename"));
+    assert_eq!(h.undo(&mut prj), None);
+    assert_eq!(h.redo(&mut prj), None);
+    assert_eq!(prj.pages[0].name, "a");
+    assert_eq!(h.undo_rest(&mut prj), None);
+    assert_eq!(prj.pages[0].name, "1");
+}

@@ -97,17 +97,20 @@ fn meets(a: Option<PropRef>, b: Option<PropRef>) -> bool {
     a.is_none() || b.is_none() || a == b
 }
 
-/// The writes not undone, per target, oldest first.
+/// The writes not undone, per target, oldest first, each with its number.
 #[derive(Clone, Debug, Default)]
 pub struct Writers {
-    by: HashMap<Target, Vec<(ClientId, Option<PropRef>)>>,
+    by: HashMap<Target, Vec<(ClientId, Option<PropRef>, u64)>>,
+    /// The number of the last write ([`Writers::mark`]).
+    n: u64,
 }
 
 impl Writers {
     /// Notes the writes of an applied (or redone) step.
     pub fn record(&mut self, txn: &Txn) {
         for w in txn_writes(txn) {
-            self.by.entry(w.target).or_default().push((txn.client, w.prop));
+            self.n += 1;
+            self.by.entry(w.target).or_default().push((txn.client, w.prop, self.n));
         }
     }
 
@@ -116,7 +119,7 @@ impl Writers {
     pub fn take_back(&mut self, txn: &Txn) {
         for w in txn_writes(txn) {
             let Some(list) = self.by.get_mut(&w.target) else { continue };
-            if let Some(i) = list.iter().rposition(|e| *e == (txn.client, w.prop)) {
+            if let Some(i) = list.iter().rposition(|e| (e.0, e.1) == (txn.client, w.prop)) {
                 list.remove(i);
             }
             if list.is_empty() {
@@ -129,13 +132,37 @@ impl Writers {
     /// takes back nothing of theirs. A write of `txn` that is not noted (a rebase came after it)
     /// counts every write of the others.
     pub fn conflicts(&self, txn: &Txn) -> Vec<Conflict> {
+        self.find(txn.client, txn_writes(txn), None)
+    }
+
+    /// [`Writers::conflicts`] of one op of a step of `client`: the op is unchanged by the others
+    /// when it is empty (what "undo the rest" takes back).
+    pub fn op_conflicts(&self, client: ClientId, op: &Op) -> Vec<Conflict> {
+        self.find(client, writes(op).into_iter(), None)
+    }
+
+    /// The writes of other clients after the mark `since` that meet those of `txn`: empty when
+    /// redoing `txn`, undone at that mark, overwrites nothing of theirs.
+    pub fn redo_conflicts(&self, txn: &Txn, since: u64) -> Vec<Conflict> {
+        self.find(txn.client, txn_writes(txn), Some(since))
+    }
+
+    /// The number of the last write noted: what came after it is newer.
+    pub fn mark(&self) -> u64 {
+        self.n
+    }
+
+    fn find(&self, client: ClientId, writes: impl Iterator<Item = Write>, since: Option<u64>) -> Vec<Conflict> {
         let mut out: Vec<Conflict> = Vec::new();
-        for w in txn_writes(txn) {
+        for w in writes {
             let Some(list) = self.by.get(&w.target) else { continue };
-            let from = list.iter().rposition(|e| *e == (txn.client, w.prop)).map_or(0, |i| i + 1);
-            for &(by, prop) in &list[from..] {
+            let from = match since {
+                Some(since) => list.partition_point(|e| e.2 <= since),
+                None => list.iter().rposition(|e| (e.0, e.1) == (client, w.prop)).map_or(0, |i| i + 1),
+            };
+            for &(by, prop, _) in &list[from..] {
                 let c = Conflict { target: w.target.clone(), prop: prop.or(w.prop), by };
-                if by != txn.client && meets(w.prop, prop) && !out.contains(&c) {
+                if by != client && meets(w.prop, prop) && !out.contains(&c) {
                     out.push(c);
                 }
             }
@@ -154,6 +181,12 @@ impl Writers {
 /// of `prj` where it knows the client).
 pub fn notice(conflicts: &[Conflict], prj: &Project) -> String {
     use openecraft_base::error_kind::{coded, ErrorKind};
+    let (who, what) = names(conflicts, prj);
+    coded(ErrorKind::Locked, tr_fmt!("Not undone: {} changed {} since this step", who, what))
+}
+
+/// Who wrote and what, each as a list.
+fn names(conflicts: &[Conflict], prj: &Project) -> (String, String) {
     let mut who: Vec<String> = Vec::new();
     for c in conflicts {
         let name = u16::try_from(c.by.0).ok().and_then(|n| prj.clients.get(n)).map(|cl| cl.name.clone()).filter(|n| !n.is_empty()).unwrap_or_else(|| c.by.0.to_string());
@@ -162,7 +195,14 @@ pub fn notice(conflicts: &[Conflict], prj: &Project) -> String {
         }
     }
     let what = conflicts.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ");
-    coded(ErrorKind::Locked, tr_fmt!("Not undone: {} changed {} since this step", who.join(", "), what))
+    (who.join(", "), what)
+}
+
+/// The notice of a redo refused for `conflicts`: written by others since the undo.
+pub fn redo_notice(conflicts: &[Conflict], prj: &Project) -> String {
+    use openecraft_base::error_kind::{coded, ErrorKind};
+    let (who, what) = names(conflicts, prj);
+    coded(ErrorKind::Locked, tr_fmt!("Not redone: {} changed {} since the undo", who, what))
 }
 
 #[cfg(test)]
