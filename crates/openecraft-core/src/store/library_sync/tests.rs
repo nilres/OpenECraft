@@ -1,6 +1,7 @@
 use super::*;
 use crate::engine::Origin;
 use crate::fsys::{Fs, MemoryFs};
+use crate::model::graphics::{Layer, LineType};
 use crate::model::symlib::UserSymbol;
 use crate::sample::demo_project;
 use crate::store::history::{Name, Revision, Writer};
@@ -389,4 +390,42 @@ fn a_new_item_with_the_id_derived_from_its_key_keeps_it_through_the_fix_up_of_th
     // What both front ends run after an edit.
     next.follow_library_ids(&prj);
     assert_eq!(hash(&next, "user:new").id, hash(&company, "user:new").id);
+}
+
+#[test]
+fn a_taken_layer_brings_the_line_type_it_names_and_never_replaces_the_projects_own() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let (ours_m, lib_m) = (PathBuf::from("/mem/types/plant/Plant.oecproj"), PathBuf::from("/mem/types/company/Company.oecproj"));
+    let def = |name: &str, pattern: &[f32]| LineTypeDef { name: name.into(), pattern: pattern.to_vec(), ..Default::default() };
+    let layer = |name: &str, line_type: &str| Layer { name: name.into(), line_type: LineType::Dashed, line_type_name: line_type.into(), ..Default::default() };
+    let mut prj = with_symbol();
+    prj.line_types = vec![def("Own", &[2.0, -1.0])];
+    ProjectFolderStore::create_in(&fs, &ours_m, &prj).unwrap();
+    let mut company = prj.clone();
+    company.line_types = vec![def("Own", &[9.0, -3.0]), def("Long", &[3.0, -1.0]), def("Unused", &[4.0, -1.0])];
+    company.layers.extend([layer("Synced long", "Long"), layer("Synced own", "Own")]);
+    ProjectFolderStore::create_in(&fs, &lib_m, &company).unwrap();
+    let prj = load(&fs, &ours_m);
+    let c_dir = lib_m.parent().unwrap();
+
+    // The line type the project defines otherwise is named, in the dry run too.
+    let kept = |answer: &Value| {
+        let notes = answer["notes"].as_array().unwrap();
+        assert_eq!(notes.len(), 1, "{answer}");
+        let note = notes[0].as_str().unwrap();
+        assert!(note.contains("Own") && note.contains("Synced own"), "{note}");
+    };
+    let dry = sync(&*fs, &prj, ours_m.parent(), c_dir, true, &[]).unwrap();
+    assert!(dry.taken.is_none());
+    kept(&dry.answer);
+
+    let rec = Arc::default();
+    let mut w = writer(&rec, || 1_000);
+    let (answer, taken) = sync_and_save(&fs, &ours_m, &prj, c_dir, &[], &mut w);
+    kept(&answer);
+    assert!(["Synced long", "Synced own"].iter().all(|n| taken.layers.iter().any(|l| l.name == *n)), "{answer}");
+    let table = vec![def("Own", &[2.0, -1.0]), def("Long", &[3.0, -1.0])];
+    assert_eq!(taken.line_types, table, "only what the layers name and the project lacks");
+    assert_eq!(load(&fs, &ours_m).line_types, table, "the line type is in the folder");
 }
