@@ -49,6 +49,7 @@ Attribute tags or texts with their placeholders: TAG={placeholder};… (attribut
 Automatic	Automatisch	Automatique	Automático
 Automation	Automatisierung	Automatisation	Automatización
 Aux	Hilfs	Aux	Aux
+Average	Mittel	Moyenne	Media
 Average illuminance	Mittlere Beleuchtungsstärke	Éclairement moyen	Iluminancia media
 Barrier	Abdeckung	Barrière	Barrera
 Below	Unterhalb	En dessous	Abajo
@@ -131,6 +132,7 @@ Connecting…	Verbinde …	Connexion…	Conectando…
 Connection class	Verbindungsklasse	Classe de liaison	Clase de conexión
 Connection class {} already exists	Verbindungsklasse {} existiert bereits	La classe de liaison {} existe déjà	La clase de conexión {} ya existe
 Connection point	Anschluss	Point de raccordement	Punto de conexión
+Connection point {}	Anschlusspunkt {}	Point de connexion {}	Punto de conexión {}
 Connection points	Anschlusspunkte	Points de connexion	Puntos de conexión
 Connections	Verbindungen	Liaisons	Conexiones
 Connector	Steckverbinder	Connecteur	Conector
@@ -196,6 +198,7 @@ Diode	Diode	Diode	Diodo
 Direction	Richtung	Direction	Dirección
 Discard	Verwerfen	Abandonner	Descartar
 Discard changes	Änderungen verwerfen	Abandonner les modifications	Descartar los cambios
+Discard the unsaved changes of {}?	Die nicht gespeicherten Änderungen von {} verwerfen?	Abandonner les modifications non enregistrées de {} ?	¿Descartar los cambios sin guardar de {}?
 Disconnector, main switch	Trennschalter, Hauptschalter	Sectionneur, interrupteur principal	Seccionador, interruptor principal
 Display	Darstellung	Affichage	Presentación
 Distribution	Verteilung	Distribution	Distribución
@@ -411,6 +414,7 @@ Maintenance factor	Wartungsfaktor	Facteur de maintenance	Factor de mantenimiento
 Manufacturer	Hersteller	Fabricant	Fabricante
 Manufacturers	Hersteller	Fabricants	Fabricantes
 Manufacturing	Fertigung	Fabrication	Fabricación
+Markers	Beschriftungen	Repères	Marcadores
 Marking	Beschriftung	Marquage	Marcado
 Match case	Groß-/Kleinschreibung beachten	Respecter la casse	Distinguir mayúsculas
 Material	Material	Matériel	Material
@@ -574,6 +578,7 @@ PLC	SPS	API	PLC
 PLC address {} used on several cards: {}	SPS-Adresse {} an mehreren Karten verwendet: {}	Adresse API {} utilisée sur plusieurs cartes : {}	Dirección PLC {} usada en varias tarjetas: {}
 PLC address {} used {} times on card {}	SPS-Adresse {} {}-mal an Karte {} verwendet	Adresse API {} utilisée {} fois sur la carte {}	Dirección PLC {} usada {} veces en la tarjeta {}
 PLC card	SPS-Karte	Carte API	Tarjeta PLC
+PLC channels	SPS-Kanäle	Canaux API	Canales PLC
 PV array	PV-Anlage	Champ photovoltaïque	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)	PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por embalaje
@@ -653,6 +658,7 @@ Previous page	Vorherige Seite	Page précédente	Página anterior
 Price	Preis	Prix	Precio
 Price unit	Preiseinheit	Unité de prix	Unidad de precio
 Privacy	Datenschutz	Confidentialité	Privacidad
+Problem	Problem	Problème	Problema
 Problems	Probleme	Problèmes	Problemas
 Process engineering	Verfahrenstechnik	Génie des procédés	Ingeniería de procesos
 Product	Produkt	Produit	Producto
@@ -822,7 +828,6 @@ Stand-offs	Abstandsbolzen	Entretoises	Separadores
 Standard	Norm	Norme	Norma
 Standards	Normen	Normes	Normas
 Start	Start	Départ	Inicio
-Start page	Startseite	Page d'accueil	Página de inicio
 Started	Begonnen	Commencé	Iniciado
 Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now	Startet die nächste Revision, wenn die Änderung freigegebene Seiten ändern würde: Sie werden entsperrt, und die Revision behält ihren jetzigen Stand	Démarre la révision suivante quand la modification changerait des pages libérées : elles sont déverrouillées et la révision garde leur état actuel	Inicia la revisión siguiente cuando el cambio modificaría páginas liberadas: se desbloquean y la revisión conserva su aspecto actual
 State	Zustand	État	Estado
@@ -874,6 +879,7 @@ The PLC plugin is switched off	Das SPS-Plugin ist ausgeschaltet	Le plugin API es
 The change could not be made an undo step and was not made	Die Änderung konnte nicht als Schritt zum Rückgängigmachen aufgezeichnet werden und wurde nicht ausgeführt	La modification n'a pas pu devenir une étape d'annulation et n'a pas été faite	El cambio no pudo convertirse en un paso para deshacer y no se hizo
 The change gives objects ids that repeat	Die Änderung gibt Objekten Kennungen, die sich wiederholen	La modification donne aux objets des identifiants qui se répètent	El cambio da a los objetos identificadores que se repiten
 The doors shown closed (otherwise they are left out and the inside shows)	Die Türen geschlossen gezeigt (sonst werden sie weggelassen und das Innere ist zu sehen)	Les portes montrées fermées (sinon elles sont omises et l'intérieur est visible)	Las puertas mostradas cerradas (si no, se omiten y se ve el interior)
+The first {} of {} rows	Die ersten {} von {} Zeilen	Les {} premières lignes sur {}	Las primeras {} de {} filas
 The freestanding PV array {} stands outside the plot boundary	Die Freiflächenanlage {} steht außerhalb der Grundstücksgrenze	Le champ au sol {} se trouve hors de la limite du terrain	El campo sobre suelo {} está fuera del límite de la parcela
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Die Blendung wird an angenommenen Sitzplätzen bewertet: in einem Raster, sitzend, mit Blick entlang beider Achsen des Raums	L'éblouissement est évalué à des places supposées : sur une grille, assis, regardant le long des deux axes de la salle	El deslumbramiento se evalúa en asientos supuestos: sobre una retícula, sentado, mirando a lo largo de ambos ejes de la sala
 The glare rating UGR {} is above its limit of {}	Die Blendungsbewertung UGR {} liegt über ihrem Grenzwert von {}	L'indice d'éblouissement UGR {} dépasse sa limite de {}	El índice de deslumbramiento UGR {} supera su límite de {}

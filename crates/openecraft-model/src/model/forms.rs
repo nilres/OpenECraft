@@ -5,6 +5,7 @@ use crate::geom::P;
 use super::ReportId;
 use super::document::Document;
 use super::properties::ObjectClass;
+use crate::properties::DerivedKind;
 use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -469,6 +470,11 @@ pub struct ReportDef {
     pub root: ReportRoot,
     /// A format that gives true for the objects listed; empty: all of them.
     pub filter: String,
+    /// A set of each object (`device_functions`, `connection_points[kind = "PE"]`) that gives a
+    /// row per element, whose sorts, groups and columns are read at the element first and then at the
+    /// object; empty: a row per object.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub each: String,
     /// Formats sorted by, first one first; objects equal in all keep their order.
     pub sorts: Vec<ReportSort>,
     /// Formats whose values together make one row of all objects that give them, in the
@@ -485,10 +491,25 @@ pub struct ReportDef {
 }
 
 impl ReportDef {
-    /// Its formats: the filter, the sorts, the groups, the columns.
+    /// Its formats: the filter, the set of `each`, the sorts, the groups, the columns.
     pub fn formats(&self) -> impl Iterator<Item = &String> {
-        std::iter::once(&self.filter).chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
+        [&self.filter, &self.each].into_iter().chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
     }
+
+    /// The format `i` of [`ReportDef::formats`] written for the object, with the place its own text begins: one read
+    /// at the elements of `each` as a `map` over them, where its names are looked up as they are read.
+    pub fn at_object(&self, i: usize, text: &str) -> (String, usize) {
+        let each = self.each.trim();
+        if i < 2 || each.is_empty() || text.trim().is_empty() {
+            return (text.to_string(), 0);
+        }
+        // Line ends: a comment ends there.
+        let before = format!("map({each}\n, (");
+        (format!("{before}{text}{}", Self::AFTER), before.len())
+    }
+
+    /// What [`ReportDef::at_object`] writes after the text of a format at the elements.
+    pub const AFTER: &'static str = "\n))";
 
     /// The name of its root or of an aggregate this version does not know: the definition does not run here.
     pub fn unknown(&self) -> Option<&str> {
@@ -506,7 +527,7 @@ impl ReportDef {
 
     /// [`ReportDef::formats`] to change, in the same order.
     pub fn formats_mut(&mut self) -> impl Iterator<Item = &mut String> {
-        std::iter::once(&mut self.filter).chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
+        [&mut self.filter, &mut self.each].into_iter().chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
     }
 }
 
@@ -520,6 +541,28 @@ pub enum ReportRoot {
     Function,
     Cable,
     Part,
+    /// The nets of the analysis.
+    Net,
+    /// The PLC channels of the analysis, as the PLC assignment lists them.
+    PlcChannel,
+    /// The hoses of the analysis, as the hose list lists them.
+    Hose,
+    /// The rows of the tubing list: the hoses of one line type, size, part and medium.
+    Tubing,
+    /// The PCT loops of the analysis, as the PCT loop list lists them.
+    PctLoop,
+    /// The markers of the analysis, as the marking report lists them.
+    Marker,
+    /// The point-to-point connections of the analysis, as the connection list lists them.
+    Connection,
+    /// The terminals with what is connected on each side, as the terminal connections list them.
+    Terminal,
+    /// The plug pins with what is connected on each side, as the pin connections list them.
+    PlugPin,
+    /// The connection points of the devices with their connections, as the device connections list them.
+    ConnectionPoint,
+    /// The cores of the cables with both ends, as the cable connections list them.
+    CableCore,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -527,15 +570,66 @@ pub enum ReportRoot {
 }
 
 impl ReportRoot {
-    /// The kind of object whose properties the formats of a definition read.
-    pub fn class(&self) -> ObjectClass {
+    /// The kinds this version knows, in the order they are offered; a new one is entered here and in
+    /// [`ReportRoot::title`].
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore];
+
+    /// The name of the kind as it is shown; that of a newer version as it is stored.
+    pub fn title(&self) -> &str {
         match self {
+            ReportRoot::Page => tr("Pages"),
+            ReportRoot::Device => tr("Devices"),
+            ReportRoot::Function => tr("Functions"),
+            ReportRoot::Cable => tr("Cables"),
+            ReportRoot::Part => tr("Parts"),
+            ReportRoot::Net => tr("Nets"),
+            ReportRoot::PlcChannel => tr("PLC channels"),
+            ReportRoot::Hose => tr("Hoses"),
+            ReportRoot::Tubing => tr("Tubing"),
+            ReportRoot::PctLoop => tr("PCT loops"),
+            ReportRoot::Marker => tr("Markers"),
+            ReportRoot::Connection => tr("Connections"),
+            ReportRoot::Terminal => tr("Terminals"),
+            ReportRoot::PlugPin => tr("Plug pins"),
+            ReportRoot::ConnectionPoint => tr("Connection points"),
+            ReportRoot::CableCore => tr("Cores"),
+            ReportRoot::Unknown(name) => name,
+        }
+    }
+
+    /// The kind of object whose properties the formats of a definition read; none for rows of the analysis, which have
+    /// names of their own ([`DerivedKind::names`]), and for a root of a newer version.
+    pub fn class(&self) -> Option<ObjectClass> {
+        Some(match self {
             ReportRoot::Page => ObjectClass::Page,
             ReportRoot::Device => ObjectClass::Device,
             ReportRoot::Function => ObjectClass::Function,
             ReportRoot::Cable => ObjectClass::Cable,
             ReportRoot::Part => ObjectClass::Part,
-            ReportRoot::Unknown(_) => ObjectClass::Project,
+            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection | ReportRoot::Terminal | ReportRoot::PlugPin | ReportRoot::ConnectionPoint | ReportRoot::CableCore | ReportRoot::Unknown(_) => return None,
+        })
+    }
+
+    /// The rows come from an analysis of the project, not from the project alone.
+    pub fn analysed(&self) -> bool {
+        self.derived().is_some()
+    }
+
+    /// The kind of rows of the analysis it stands for.
+    pub fn derived(&self) -> Option<DerivedKind> {
+        match self {
+            ReportRoot::Net => Some(DerivedKind::Net),
+            ReportRoot::PlcChannel => Some(DerivedKind::PlcChannel),
+            ReportRoot::Hose => Some(DerivedKind::Hose),
+            ReportRoot::Tubing => Some(DerivedKind::Tubing),
+            ReportRoot::PctLoop => Some(DerivedKind::Loop),
+            ReportRoot::Marker => Some(DerivedKind::Marker),
+            ReportRoot::Connection => Some(DerivedKind::Connection),
+            ReportRoot::Terminal => Some(DerivedKind::Terminal),
+            ReportRoot::PlugPin => Some(DerivedKind::PlugPin),
+            ReportRoot::ConnectionPoint => Some(DerivedKind::ConnectionPoint),
+            ReportRoot::CableCore => Some(DerivedKind::CableCore),
+            _ => None,
         }
     }
 }
@@ -584,4 +678,22 @@ pub enum Aggregate {
     /// The name of one of a newer version, as [`ReportRoot::Unknown`].
     #[serde(untagged)]
     Unknown(String),
+}
+
+impl Aggregate {
+    /// The aggregates this version knows, in the order they are offered.
+    pub const ALL: &'static [Aggregate] = &[Aggregate::Count, Aggregate::Sum, Aggregate::Min, Aggregate::Max, Aggregate::Avg, Aggregate::List];
+
+    /// The name of the aggregate as it is shown; that of a newer version as it is stored.
+    pub fn title(&self) -> &str {
+        match self {
+            Aggregate::Count => tr("Count"),
+            Aggregate::Sum => tr("Sum"),
+            Aggregate::Min => tr("Minimum"),
+            Aggregate::Max => tr("Maximum"),
+            Aggregate::Avg => tr("Average"),
+            Aggregate::List => tr("List of values"),
+            Aggregate::Unknown(name) => name,
+        }
+    }
 }

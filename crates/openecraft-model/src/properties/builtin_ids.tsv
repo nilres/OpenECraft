@@ -490,3 +490,4 @@
 490	device.shown_function_text
 491	device.main_reference
 492	device.aux_functions
+493	project.active_representation_types

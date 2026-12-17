@@ -44,9 +44,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU8, AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::collections::{BTreeMap, VecDeque};
-use std::sync::{Arc, Condvar, Mutex};
+use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::thread::JoinHandle;
-use std::time::{Duration, Instant};
+use std::time::{Duration, SystemTime};
 
 pub mod guest;
 
@@ -116,6 +116,8 @@ pub struct Announcement {
     pub session: String,
     /// The program (`editor`).
     pub app: String,
+    /// The number of the program that hosts ([`program_number`]; not the ID of its process:
+    /// std has no process in the browser).
     pub pid: u32,
     /// The computer of the host ([`share::computer`]): its port is on that computer only. A
     /// share shows the lock of a program of another computer too.
@@ -138,6 +140,14 @@ impl std::fmt::Debug for Announcement {
             .field("computer", &self.computer)
             .finish()
     }
+}
+
+/// The number of this program in the session files of its hosts, drawn once from the file
+/// system.
+static PROGRAM: OnceLock<u32> = OnceLock::new();
+
+pub(crate) fn program_number(fs: &dyn FileSystem) -> u32 {
+    *PROGRAM.get_or_init(|| fs.nonce() as u32)
 }
 
 /// What a client asks the host.
@@ -181,7 +191,9 @@ struct Published {
     floor: u64,
     txns: VecDeque<(u64, Txn)>,
     /// The last [`Request::Since`] of a guest.
-    seen: Option<Instant>,
+    seen: Option<SystemTime>,
+    /// The clock of the host: that of its file system (std has none in the browser).
+    fs: Fs,
 }
 
 type Shared = Arc<(Mutex<Published>, Condvar)>;
@@ -190,14 +202,15 @@ type Shared = Arc<(Mutex<Published>, Condvar)>;
 fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
     let (lock, published) = &**shared;
     let Ok(mut p) = lock.lock() else { return Answer::Refused(String::new()) };
-    p.seen = Some(Instant::now());
-    let deadline = Instant::now() + wait;
+    let now = p.fs.now();
+    p.seen = Some(now);
+    let deadline = now + wait;
     loop {
         if p.epoch != epoch || after < p.floor {
             return Answer::Gap { epoch: p.epoch, floor: p.floor };
         }
         let txns: Vec<(u64, Txn)> = p.txns.iter().filter(|(seq, _)| *seq > after).cloned().collect();
-        let left = deadline.saturating_duration_since(Instant::now());
+        let left = deadline.duration_since(p.fs.now()).unwrap_or_default();
         if !txns.is_empty() || left.is_zero() {
             return Answer::Since { epoch, txns };
         }
@@ -356,7 +369,7 @@ impl Host {
         let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
         let port = listener.local_addr()?.port();
         let secret = wire::Secret::random()?;
-        let announced = Announcement { v: VERSION, port, key: secret.to_hex(), client, session: session.to_string(), app: app.to_string(), pid: std::process::id(), computer: share::computer() };
+        let announced = Announcement { v: VERSION, port, key: secret.to_hex(), client, session: session.to_string(), app: app.to_string(), pid: program_number(&*fs), computer: share::computer() };
         let dir = project_dir.join(SESSION_DIR);
         fs.create_dir_all(&dir)?;
         // The admissions of the guests of a host before are not this one's.
@@ -381,7 +394,7 @@ impl Host {
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
-        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None }), Condvar::new()));
+        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None, fs: fs.clone() }), Condvar::new()));
         let shared = Arc::clone(&published);
         let connections = Arc::new(AtomicUsize::new(0));
         let serving = Arc::clone(&connections);
@@ -437,7 +450,7 @@ impl Host {
     /// Whether a guest follows the host now: its transactions then reach the disk before it
     /// publishes them, since the guests act on them.
     pub fn has_guests(&self) -> bool {
-        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| at.elapsed() < GUEST_SEEN))
+        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| !p.fs.now().duration_since(at).is_ok_and(|since| since >= GUEST_SEEN)))
     }
 
     pub fn port(&self) -> u16 {
@@ -523,6 +536,7 @@ impl Drop for Host {
 #[allow(clippy::too_many_arguments)]
 fn listen(listener: &TcpListener, mode: &Listening, tx: &Sender<Incoming>, wake: &Wake, stop: &AtomicBool, published: &Shared, wait: Duration, serving: &Arc<AtomicUsize>) {
     let handshakes: Handshakes = Arc::default();
+    let clock = published.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner).fs.clone();
     for stream in listener.incoming() {
         if stop.load(Ordering::SeqCst) {
             return;
@@ -532,7 +546,7 @@ fn listen(listener: &TcpListener, mode: &Listening, tx: &Sender<Incoming>, wake:
         let shaking = if mode.network {
             let (Ok(from), Ok(peer)) = (stream.peer_addr(), stream.try_clone()) else { continue };
             let cutting = Arc::clone(&cut);
-            let started = Shaking::start(&handshakes, from.ip(), Instant::now(), move || {
+            let started = Shaking::start(&handshakes, from.ip(), clock.now(), move || {
                 cutting.store(true, Ordering::SeqCst);
                 _ = peer.shutdown(Shutdown::Both);
             });
@@ -566,7 +580,7 @@ type Cut = Box<dyn Fn() + Send>;
 struct Entry {
     id: u64,
     address: IpAddr,
-    since: Instant,
+    since: SystemTime,
     cut: Option<Cut>,
 }
 
@@ -608,7 +622,7 @@ impl Shaking {
     /// of all past it goes: a connection that has not proved the key by then is a slow one, and
     /// a guest tries again ([`Client`]). None when there is no such one, or when the address or
     /// all of them have twice as many counted with those cut off whose thread has not ended yet.
-    fn start(handshakes: &Handshakes, from: IpAddr, now: Instant, cut: impl Fn() + Send + 'static) -> Option<Shaking> {
+    fn start(handshakes: &Handshakes, from: IpAddr, now: SystemTime, cut: impl Fn() + Send + 'static) -> Option<Shaking> {
         let mut pending = handshakes.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let address = address_of(from);
         let of_address = |e: &Entry| e.address == address;
@@ -616,7 +630,7 @@ impl Shaking {
             return None;
         }
         let going = |e: &Entry| e.cut.is_some();
-        let past_grace = |e: &Entry| going(e) && now.saturating_duration_since(e.since) >= HANDSHAKE_GRACE;
+        let past_grace = |e: &Entry| going(e) && now.duration_since(e.since).unwrap_or_default() >= HANDSHAKE_GRACE;
         let oldest = if pending.shaking.iter().filter(|e| going(e) && of_address(e)).count() >= HANDSHAKES_PER_ADDRESS {
             Some(pending.shaking.iter().position(|e| of_address(e) && past_grace(e))?)
         } else if pending.shaking.iter().filter(|e| going(e)).count() >= MAX_HANDSHAKES {

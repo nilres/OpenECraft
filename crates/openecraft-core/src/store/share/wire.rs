@@ -26,7 +26,7 @@
 use std::io::{self, Read, Write};
 use std::net::TcpStream;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// What a guest sends first: the protocol and its version.
 pub const MAGIC: &[u8; 12] = b"OECSHARE/2\r\n";
@@ -203,16 +203,23 @@ fn refused() -> io::Error {
     io::Error::new(io::ErrorKind::PermissionDenied, "the other side does not know the key of the session file")
 }
 
-/// Reads all of `buf` from `stream` by `deadline`: an error when it has not come by then,
+/// The time left until `limit` from now, by the monotonic clock of std: a socket is no file and
+/// has no file system's clock, and the browser, which has no clock of std, has no sockets either.
+fn deadline(limit: Duration) -> impl Fn() -> Duration {
+    let until = std::time::Instant::now() + limit;
+    move || until.saturating_duration_since(std::time::Instant::now())
+}
+
+/// Reads all of `buf` from `stream` by the deadline whose time `left` gives: an error when it has not come by then,
 /// however it trickles in, or once `cut` is set (on the host; looked at every [`CUT_CHECK`]: a read that
 /// waits is not woken by a shutdown of the connection on every system).
-fn read_by(stream: &mut TcpStream, buf: &mut [u8], deadline: Instant, cut: Option<&AtomicBool>) -> io::Result<()> {
+fn read_by(stream: &mut TcpStream, buf: &mut [u8], left: &dyn Fn() -> Duration, cut: Option<&AtomicBool>) -> io::Result<()> {
     let mut filled = 0;
     while filled < buf.len() {
         if cut.is_some_and(|cut| cut.load(Ordering::SeqCst)) {
             return Err(io::Error::new(io::ErrorKind::ConnectionAborted, "the handshake was cut off"));
         }
-        let left = deadline.saturating_duration_since(Instant::now());
+        let left = left();
         if left.is_zero() {
             return Err(io::Error::new(io::ErrorKind::TimedOut, "the handshake took too long"));
         }
@@ -237,18 +244,18 @@ pub fn connect(stream: TcpStream, secret: &Secret) -> io::Result<Sealed> {
 }
 
 fn connect_within(mut stream: TcpStream, secret: &Secret, limit: Duration) -> io::Result<Sealed> {
-    let deadline = Instant::now() + limit;
+    let left = deadline(limit);
     stream.set_write_timeout(Some(limit))?;
     stream.write_all(MAGIC)?;
     stream.flush()?;
     let mut host = [0u8; 32];
-    read_by(&mut stream, &mut host, deadline, None)?;
+    read_by(&mut stream, &mut host, &left, None)?;
     let guest = fresh()?;
     let t = transcript(&host, &guest);
     stream.write_all(&[&guest[..], secret.proof(GUEST_PROOF, &[&t]).as_bytes()].concat())?;
     stream.flush()?;
     let mut proof = [0u8; 32];
-    read_by(&mut stream, &mut proof, deadline, None)?;
+    read_by(&mut stream, &mut proof, &left, None)?;
     if !same(&proof, secret.proof(HOST_PROOF, &[&t]).as_bytes()) {
         return Err(refused());
     }
@@ -269,10 +276,10 @@ pub(crate) fn accept_unless(stream: TcpStream, secret: &Secret, cut: &AtomicBool
 }
 
 fn accept_within(mut stream: TcpStream, secret: &Secret, limit: Duration, cut: &AtomicBool) -> io::Result<Sealed> {
-    let deadline = Instant::now() + limit;
+    let left = deadline(limit);
     stream.set_write_timeout(Some(limit))?;
     let mut hello = [0u8; 12];
-    read_by(&mut stream, &mut hello, deadline, Some(cut))?;
+    read_by(&mut stream, &mut hello, &left, Some(cut))?;
     if &hello != MAGIC {
         return Err(refused());
     }
@@ -280,7 +287,7 @@ fn accept_within(mut stream: TcpStream, secret: &Secret, limit: Duration, cut: &
     stream.write_all(&host)?;
     stream.flush()?;
     let mut answer = [0u8; 64];
-    read_by(&mut stream, &mut answer, deadline, Some(cut))?;
+    read_by(&mut stream, &mut answer, &left, Some(cut))?;
     let guest: [u8; 32] = answer[..32].try_into().map_err(io::Error::other)?;
     let t = transcript(&host, &guest);
     if !same(&answer[32..], secret.proof(GUEST_PROOF, &[&t]).as_bytes()) {
