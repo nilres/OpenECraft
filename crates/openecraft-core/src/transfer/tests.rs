@@ -66,7 +66,8 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 
     // New ids of the target: none was in use there, every one from its counter.
     let ids = ids_of(pg);
-    assert_eq!(ids.len(), ids_of(&original).len());
+    let automatic = original.conn_defs.iter().filter(|c| c.hidden && !c.fixes_number()).count();
+    assert_eq!(ids.len(), ids_of(&original).len() - automatic, "the points of automatic numbers stay behind");
     assert!(ids.iter().all(|id| !used.contains(id) && crate::objectid::counter_of(*id) >= first));
     let all = to.object_ids();
     assert_eq!(all.len(), all.iter().collect::<BTreeSet<_>>().len(), "no id twice in the target");
@@ -110,6 +111,28 @@ fn definitions_the_target_lacks_come_with_the_page() {
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
     assert!(r.frames.is_empty());
     assert_eq!(to.forms.frames.iter().filter(|f| f.name == "Both frame").map(|f| f.columns).collect::<Vec<_>>(), vec![12]);
+}
+
+#[test]
+fn the_line_types_of_shapes_and_copied_layers_come_with_the_page() {
+    use crate::graphics::LineTypeDef;
+    let (mut src, page) = source();
+    let def = |name: &str, dash: f32| LineTypeDef { name: name.into(), pattern: vec![dash, -1.0], ..Default::default() };
+    src.line_types = vec![def("Of a shape", 3.0), def("Of a layer", 4.0), def("In both", 5.0), def("Not used", 6.0)];
+    let mut layer = Layer::new("Drawn");
+    layer.set_line_type("Of a layer", &src.line_types);
+    src.layers.push(layer);
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    for name in ["Of a shape", "In both", "dotted"] {
+        let mut s = Shape { id: src.new_id(), b: p(40.0, 0.0), layer: "Drawn".into(), ..Default::default() };
+        crate::graphics::set_shape_line_type(&mut s, name, &src.line_types);
+        src.pages[i].graphics_mut().shapes_mut().push(s);
+    }
+    let mut to = target();
+    to.line_types = vec![def("In both", 9.0)];
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert_eq!(r.line_types, ["Of a layer", "Of a shape"]);
+    assert_eq!(to.line_types, [def("In both", 9.0), def("Of a layer", 4.0), def("Of a shape", 3.0)], "the target's own stays");
 }
 
 #[test]
@@ -775,20 +798,35 @@ fn duplicated_pages_keep_the_links_of_their_reference_drawings() {
 #[test]
 fn duplicated_pages_drop_the_fixed_wire_numbers_the_project_uses() {
     let (mut prj, _) = across_pages();
-    let w = &mut prj.pages[0].wires[0];
-    (w.number, w.number_fixed) = ("W7".into(), true);
+    let line = prj.pages[0].wires[0].id;
+    crate::conndef::set_number(&mut prj, &[(0, line)], "W7", true);
     let id = prj.new_id();
-    prj.pages[0].conn_defs.push(ConnDef { id, pos: p(60.0, 40.0), number: "W7".into(), ..Default::default() });
+    prj.pages[0].conn_defs.push(ConnDef { id, pos: p(65.0, 40.0), number: "W7".into(), ..Default::default() });
+    prj.pages[0].bind_points();
     let source = prj.clone();
     duplicate_pages(&mut prj, &[0], None).unwrap();
-    let copy = &prj.pages[1];
-    assert_eq!((copy.wires[0].number.as_str(), copy.wires[0].number_fixed), ("", false));
-    assert_eq!(copy.conn_defs[0].number, "");
-    assert_eq!((prj.pages[0].wires[0].number.as_str(), prj.pages[0].conn_defs[0].number.as_str()), ("W7", "W7"));
+    let numbers = |pg: &Page| pg.conn_defs.iter().map(|c| (c.number.clone(), c.hidden)).collect::<Vec<_>>();
+    assert_eq!(numbers(&prj.pages[1]), [(String::new(), false)], "the point placed for the number stays behind");
+    assert_eq!(numbers(&prj.pages[0]), [("W7".into(), true), ("W7".into(), false)]);
     let mut to = Project::new_default();
     let r = copy_pages(&source, &[source.pages[0].id], &mut to, 1).unwrap();
     let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
-    assert_eq!((pg.wires[0].number.as_str(), pg.wires[0].number_fixed, pg.conn_defs[0].number.as_str()), ("W7", true, "W7"));
+    assert_eq!(numbers(pg), [("W7".into(), true), ("W7".into(), false)]);
+}
+
+/// A definition point of a duplicated page is bound to the copy of its line.
+#[test]
+fn duplicated_definition_points_are_bound_to_the_copies_of_their_lines() {
+    let (mut prj, _) = across_pages();
+    let mut c = ConnDef { id: prj.new_id(), pos: p(60.0, 40.0), ..Default::default() };
+    c.bind(&prj.pages[0].wires);
+    let line = c.line;
+    assert_ne!(line, 0);
+    prj.pages[0].conn_defs.push(c);
+    duplicate_pages(&mut prj, &[0], None).unwrap();
+    let i = prj.pages[0].wires.iter().position(|w| w.id == line).unwrap();
+    assert_ne!(prj.pages[1].wires[i].id, line);
+    assert_eq!(prj.pages[1].conn_defs[0].line, prj.pages[1].wires[i].id);
 }
 
 #[test]
@@ -834,4 +872,23 @@ fn a_page_type_the_target_lacks_comes_with_its_page() {
     let r = copy_pages(&src, &[page], &mut to, 2).unwrap();
     assert!(r.page_types.is_empty());
     assert_eq!(to.page_types.len(), 1);
+}
+
+/// Regression: a connection planned between copied symbols is planned between the copies; one to a
+/// symbol that stays behind stays too.
+#[test]
+fn a_planned_connection_is_copied_with_both_its_symbols() {
+    use crate::model::connection::PinKey;
+    let (mut src, pages) = across_pages();
+    let [a, b] = [0, 1].map(|i| src.pages[i].symbols[0].id);
+    let id = src.new_id();
+    src.pages[0].conn_defs.push(ConnDef { id, from: Some(PinKey(a, 0)), to: Some(PinKey(b, 1)), ..Default::default() });
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages, &mut to, 1).unwrap();
+    let [one, two] = [0, 1].map(|i| to.pages.iter().find(|p| p.id == r.pages[i]).unwrap());
+    assert_eq!(one.conn_defs[0].planned(), Some((PinKey(one.symbols[0].id, 0), PinKey(two.symbols[0].id, 1))));
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let alone = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert!(alone.conn_defs.is_empty());
+    assert!(crate::conndef::orphans(&to).is_empty());
 }

@@ -9,6 +9,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::fluid::Problem;
 use crate::geom::{on_segment_interior, p, P, GRID};
 use crate::index::{DeviceEntry, Index, Loc};
+use crate::model::page_types::DeviceScope;
 use crate::model::*;
 use crate::netlist::Netlist;
 use crate::issue::Severity;
@@ -196,7 +197,7 @@ fn single_line_nets(prj: &Project, page: &Page) -> Vec<Vec<(u64, usize)>> {
 pub fn single_line_links(prj: &Project) -> Vec<(String, String, (usize, u64))> {
     let mut seen = BTreeSet::new();
     let mut v = Vec::new();
-    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, pg)| matches!(pg.kind, PageKind::Schematic | PageKind::Overview)) {
+    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.device_scope(pg) != DeviceScope::Nothing) {
         let tag_of = |id: u64| page.symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
         for net in single_line_nets(prj, page) {
             for (i, a) in net.iter().enumerate() {
@@ -233,7 +234,7 @@ pub type DevicePin = (String, String);
 pub fn single_line_conductors(prj: &Project) -> Vec<(DevicePin, DevicePin, (usize, u64))> {
     let mut seen = BTreeSet::new();
     let mut v = Vec::new();
-    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, pg)| matches!(pg.kind, PageKind::Schematic | PageKind::Overview)) {
+    for (pi, page) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.device_scope(pg) != DeviceScope::Nothing) {
         for net in single_line_nets(prj, page) {
             // The pins of each symbol on the net, in the order of its designations.
             let mut points: Vec<(&SymbolInst, Vec<usize>)> = Vec::new();
@@ -351,7 +352,12 @@ pub fn synchronize(prj: &mut Project) -> usize {
     let mut copies = Vec::new();
     for d in devices(prj, &idx) {
         let (Some((_, at)), Some(text)) = (d.single, text_loc(prj, &idx.devices[&d.tag])) else { continue };
-        let single = prj.pages[at.0].symbols.iter().find(|s| s.id == at.1).map(|s| s.function_text.clone()).unwrap_or_default();
+        let Some(symbol) = prj.pages[at.0].symbols.iter().find(|s| s.id == at.1) else { continue };
+        // A further placement shows the text of its function already.
+        if symbol.is_placement() {
+            continue;
+        }
+        let single = symbol.function_text.clone();
         let multi = sym_at(prj, &text).map(|s| s.function_text.clone()).unwrap_or_default();
         match (single.is_empty(), multi.is_empty()) {
             (true, false) => copies.push((at, multi)),
@@ -482,7 +488,8 @@ pub fn to_multiline(prj: &mut Project, from: usize) -> Result<Generated, String>
     for (s, multi, extra) in &todo {
         let Some(def) = prj.symbol(multi) else { continue };
         let pos = place(s.pos);
-        let inst = new_inst(prj, &def, pos, s.rot, s.mirror, &s.tag, &s.function_text);
+        let text = prj.function_of(s).function_text.clone();
+        let inst = new_inst(prj, &def, pos, s.rot, s.mirror, &s.tag, &text);
         prj.pages[at].symbols.push(inst);
         placed.insert(s.id, (def, pos, s.rot, s.mirror));
         out.symbols += 1;

@@ -3,10 +3,10 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;
 use crate::editor::Tool;
-use openecraft_core::graphics::{self, DefaultLayers, LineType};
+use openecraft_core::graphics::{self, DefaultLayers};
 use crate::io::Loaded;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{junctions, pin_designation};
+use openecraft_core::netlist::{junctions, pin_designation, PinRef};
 use openecraft_core::render;
 use openecraft_core::engine::Object;
 use openecraft_core::{cabledef, conndef, properties, props, references, structure, wirenum};
@@ -54,7 +54,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
@@ -138,7 +138,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(Giver::Region(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
@@ -279,6 +279,7 @@ impl App {
             return true;
         }
         let names = graphics::layer_names(&self.session.prj);
+        let line_types = self.session.prj.line_types.clone();
         let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
         let scale = graphics::page_scale(&self.session.prj.pages[pi]);
         let ctx = ui.ctx().clone();
@@ -302,10 +303,9 @@ impl App {
                     }
                 });
                 ui.end_row();
-                ui.label(tr("Dashed"));
-                ui.checkbox(&mut s.dashed, "");
-                ui.end_row();
+                line_type_rows(ui, s, &line_types);
                 spline_closed_row(ui, s);
+                arrow_rows(ui, s);
                 if graphics::shape_closed(s) {
                     ui.label(tr("Filled"));
                     ui.checkbox(&mut s.fill, "");
@@ -539,13 +539,16 @@ impl App {
         ui.label(RichText::new(tr("Connection definition point")).strong());
         let pg = &self.session.prj.pages[pi];
         let Some(before) = pg.conn_defs.iter().find(|c| c.id == id).cloned() else { return };
-        let on_wire = conndef::wire_at(pg, before.pos).map(|w| w.id);
+        let on_wire = conndef::wire_of(pg, &before).map(|w| w.id);
         if let Some(net) = on_wire.and_then(|w| self.session.analysis.open.net_of_wire(w)) {
             let mut v: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             v.sort_by(|a, b| natural_cmp(a, b));
             v.dedup();
             ui.label(tr("Connection:"));
             ui.label(RichText::new(v.join(" – ")).monospace());
+        } else if let Some(ends) = planned_ends(&self.session.prj, &before) {
+            ui.label(tr("Connection:"));
+            ui.label(RichText::new(ends).monospace());
         } else {
             ui.colored_label(crate::style::lock(), tr("Not on a wire"));
         }
@@ -943,19 +946,21 @@ impl App {
 
     pub(super) fn layers_tab(&mut self, ui: &mut egui::Ui) {
         let mut clicks = Vec::new();
-        ui.horizontal(|ui| {
-            if icons::text_button(ui, Icon::Plus, tr("Layer")).clicked() {
-                clicks.push(Step::AddLayer);
-            }
-            if icons::text_button(ui, Icon::FolderOpen, tr("Import…")).on_hover_text(tr("Takes over the layers of a settings scheme, e.g. exported from another project")).clicked() {
-                self.io.open(ui.ctx(), crate::io::Purpose::SettingsScheme);
-            }
-            if ui.add_enabled_ui(!graphics::layer_rows(&self.session.prj).is_empty(), |ui| icons::text_button(ui, Icon::Save, tr("Export…"))).inner.on_hover_text(tr("Saves the layers with their settings as a settings scheme for other projects")).clicked() {
-                let mut shown = (*self.session.prj).clone();
-                shown.layers = graphics::layer_rows(&shown);
-                let json = openecraft_core::settings_scheme::export_layers(&shown);
-                self.export(&ui.ctx().clone(), "layers.json".into(), (tr("Settings scheme (JSON)"), "json"), json);
-            }
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                if icons::text_button(ui, Icon::Plus, tr("Layer")).clicked() {
+                    clicks.push(Step::AddLayer);
+                }
+                if icons::text_button(ui, Icon::FolderOpen, tr("Import…")).on_hover_text(tr("Takes over the layers of a settings scheme, e.g. exported from another project")).clicked() {
+                    self.io.open(ui.ctx(), crate::io::Purpose::SettingsScheme);
+                }
+                if ui.add_enabled_ui(!graphics::layer_rows(&self.session.prj).is_empty(), |ui| icons::text_button(ui, Icon::Save, tr("Export…"))).inner.on_hover_text(tr("Saves the layers with their settings as a settings scheme for other projects")).clicked() {
+                    let mut shown = (*self.session.prj).clone();
+                    shown.layers = graphics::layer_rows(&shown);
+                    let json = openecraft_core::settings_scheme::export_layers(&shown);
+                    self.export(&ui.ctx().clone(), "layers.json".into(), (tr("Settings scheme (JSON)"), "json"), json);
+                }
+            });
         });
         ui.add(egui::Label::new(RichText::new(tr("Layers of graphics, texts, dimensions and images")).weak()).wrap());
         // Layers only used by items are shown with a definition so they can be switched; it is kept when one is edited.
@@ -969,23 +974,26 @@ impl App {
         let mut refused: Option<&'static str> = None;
         let mut remove: Option<String> = None;
         let mut moved: Option<(usize, bool)> = None;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("layers").num_columns(6).striped(true).show(ui, |ui| {
-                ui.label("");
-                ui.label(RichText::new(tr("Name")).strong());
-                ui.label(RichText::new(tr("Visible")).strong());
-                ui.label(RichText::new(tr("Locked")).strong());
-                ui.label(RichText::new(tr("Print")).strong());
-                ui.label("");
-                ui.end_row();
-                ui.radio_value(&mut self.editor.active_layer, String::new(), "").on_hover_text(tr("New items go onto this layer"));
-                ui.label(tr("(default)"));
-                ui.weak(default_count.to_string());
-                ui.end_row();
-                for (i, l) in rows.iter_mut().enumerate() {
-                    // Hidden or locked layers cannot take new items.
-                    let usable = l.visible && !l.locked;
-                    ui.horizontal(|ui| {
+        let table = self.session.prj.line_types.clone();
+        let type_names = graphics::line_type_names(&table);
+        let mut type_edit = (None, Vec::new());
+        let mut defaults = None;
+        egui::ScrollArea::vertical().id_salt("layers_list").auto_shrink([false, false]).show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 6.0;
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                ui.horizontal(|ui| {
+                    ui.radio_value(&mut self.editor.active_layer, String::new(), "").on_hover_text(tr("New items go onto this layer"));
+                    ui.label(RichText::new(tr("(default)")).strong());
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        ui.weak(default_count.to_string()).on_hover_text(tr("Items on the layer"));
+                    });
+                });
+            });
+            for (i, l) in rows.iter_mut().enumerate() {
+                // Hidden or locked layers cannot take new items.
+                let usable = l.visible && !l.locked;
+                openecraft_ui::ui_kit::card(ui, |ui| {
+                    ui.horizontal_wrapped(|ui| {
                         ui.add_enabled_ui(usable, |ui| ui.radio_value(&mut self.editor.active_layer, l.name.clone(), ""))
                             .inner
                             .on_hover_text(tr("New items go onto this layer"))
@@ -996,35 +1004,33 @@ impl App {
                         if ui.add_enabled_ui(i + 1 < names.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
                             moved = Some((i, false));
                         }
-                    });
-                    // The name is edited in a scratch copy and renamed once on Enter or
-                    // when the field is left.
-                    let buffer = ui.make_persistent_id(("layer_name", &l.name));
-                    let mut name = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| l.name.clone());
-                    let problem = graphics::layer_rename_problem(&names, &l.name, &name);
-                    let mut edit = egui::TextEdit::singleline(&mut name).desired_width(90.0);
-                    if problem.is_some() {
-                        edit = edit.text_color(error);
-                    }
-                    let r = ui.add(edit);
-                    let r = match problem {
-                        Some(p) => r.on_hover_text(tr(p)),
-                        None => r,
-                    };
-                    if r.lost_focus() {
-                        ui.data_mut(|d| d.remove::<String>(buffer));
-                        match problem {
-                            None if name != l.name => rename = Some((l.name.clone(), name)),
-                            None => {}
-                            Some(p) => refused = Some(p),
+                        // The name is edited in a scratch copy and renamed once on Enter or
+                        // when the field is left.
+                        let buffer = ui.make_persistent_id(("layer_name", &l.name));
+                        let mut name = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| l.name.clone());
+                        let problem = graphics::layer_rename_problem(&names, &l.name, &name);
+                        let mut edit = egui::TextEdit::singleline(&mut name).desired_width(110.0);
+                        if problem.is_some() {
+                            edit = edit.text_color(error);
                         }
-                    } else if r.has_focus() {
-                        ui.data_mut(|d| d.insert_temp(buffer, name));
-                    }
-                    ui.checkbox(&mut l.visible, "");
-                    ui.checkbox(&mut l.locked, "");
-                    ui.checkbox(&mut l.print, "");
-                    ui.horizontal(|ui| {
+                        let r = ui.add(edit);
+                        let r = match problem {
+                            Some(p) => r.on_hover_text(tr(p)),
+                            None => r,
+                        };
+                        if r.lost_focus() {
+                            ui.data_mut(|d| d.remove::<String>(buffer));
+                            match problem {
+                                None if name != l.name => rename = Some((l.name.clone(), name)),
+                                None => {}
+                                Some(p) => refused = Some(p),
+                            }
+                        } else if r.has_focus() {
+                            ui.data_mut(|d| d.insert_temp(buffer, name));
+                        }
+                        ui.checkbox(&mut l.visible, tr("Visible"));
+                        ui.checkbox(&mut l.locked, tr("Locked"));
+                        ui.checkbox(&mut l.print, tr("Print"));
                         let mut c = l.color.is_some();
                         if ui.checkbox(&mut c, "").on_hover_text(tr("Colour of the items without their own")).changed() {
                             l.color = c.then_some([0, 120, 200]);
@@ -1037,19 +1043,18 @@ impl App {
                             remove = Some(l.name.clone());
                         }
                     });
-                    ui.end_row();
-                    ui.label("");
+                    openecraft_ui::ui_kit::hairline(ui);
                     ui.horizontal_wrapped(|ui| {
-                        let type_name = |t: LineType| match t {
-                            LineType::Solid => tr_const!("Solid"),
-                            LineType::Dashed => tr_const!("Dashed"),
-                            LineType::DashDot => tr_const!("Dash-dot"),
-                        };
-                        egui::ComboBox::from_id_salt(("layer_line_type", i)).selected_text(tr(type_name(l.line_type))).width(80.0).show_ui(ui, |ui| {
-                            for t in LineType::ALL {
-                                ui.selectable_value(&mut l.line_type, t, tr(type_name(t)));
+                        let key = l.line_type_key().to_string();
+                        let mut chosen = key.clone();
+                        egui::ComboBox::from_id_salt(("layer_line_type", i)).selected_text(line_type_title(&key)).width(80.0).show_ui(ui, |ui| {
+                            for name in &type_names {
+                                ui.selectable_value(&mut chosen, name.clone(), line_type_title(name));
                             }
                         }).response.on_hover_text(tr("Line type of the shapes and dimensions that are not dashed themselves"));
+                        if chosen != key {
+                            l.set_line_type(&chosen, &table);
+                        }
                         ui.add(egui::DragValue::new(&mut l.weight).range(0.0..=2.0).clamp_existing_to_range(false).speed(0.05).suffix(" mm")).on_hover_text(tr("Line weight of the shapes without their own; 0 = the normal one"));
                         ui.add(egui::DragValue::new(&mut l.text_size).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.1).suffix(" mm")).on_hover_text(tr("Height of the texts of the layer; 0 = the height of the text"));
                         ui.toggle_value(&mut l.text_bold, tr("Bold"));
@@ -1057,18 +1062,22 @@ impl App {
                         ui.add(egui::DragValue::new(&mut l.transparency).range(0..=graphics::MAX_TRANSPARENCY).clamp_existing_to_range(false).suffix(" %")).on_hover_text(tr("Transparency: how much of the paper shows through"));
                         ui.add(egui::TextEdit::singleline(&mut l.plot_style).desired_width(70.0).hint_text(tr("Plot style"))).on_hover_text(tr("Name of the plot style of the layer"));
                     });
-                    ui.end_row();
-                }
+                });
+            }
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                defaults = default_layers(ui, &self.session.prj.default_layers, &names);
+            });
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                type_edit = line_type_table(ui, &table);
             });
         });
-        ui.separator();
-        let defaults = default_layers(ui, &self.session.prj.default_layers, &names);
         let ctx = ui.ctx().clone();
         // The edits of the frame first, then the clicks.
         let mut steps = Vec::new();
         if !same(&rows, &shown) {
             steps.push(Step::OpenLayers(rows));
         }
+        steps.extend(type_edit.0);
         steps.extend(defaults);
         steps.extend(clicks);
         self.drawing_steps(&ctx, steps);
@@ -1086,6 +1095,7 @@ impl App {
                 _ => {}
             }
         }
+        let _ = type_edit.1.into_iter().try_for_each(|(name, args)| self.named_step(&ctx, name, args).map(|_| ()));
         // Selected items on hidden or locked layers are deselected.
         let page = &self.session.prj.pages[self.session.page];
         let prj = &self.session.prj;
@@ -1093,13 +1103,17 @@ impl App {
     }
 
     pub(super) fn connections_tab(&mut self, ui: &mut egui::Ui) {
-        ui.add(egui::TextEdit::singleline(&mut self.connection_filter).hint_text(tr("Filter connections…")));
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
+            let w = ui.available_width().max(80.0);
+            ui.add(egui::TextEdit::singleline(&mut self.connection_filter).hint_text(tr("Filter connections…")).desired_width(w));
+        });
         let f = self.connection_filter.to_lowercase();
         // Number, connected points, first wire and all wires (page, id).
         type Row = (String, String, (usize, u64), Vec<(usize, u64)>);
         let mut rows: Vec<Row> = Vec::new();
+        let points = openecraft_core::conndef::Index::all(&self.session.prj);
         for net in wirenum::units(&self.session.prj, &self.session.analysis.open).iter().filter(|n| !n.wires.is_empty()) {
-            let number = wirenum::number_of(&self.session.prj, net);
+            let number = wirenum::number_in(&self.session.prj, &points, net);
             let mut pins: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             pins.sort_by(|a, b| natural_cmp(a, b));
             pins.dedup();
@@ -1114,10 +1128,11 @@ impl App {
         let mut jump = None;
         let mut select: Option<Vec<(usize, u64)>> = None;
         let mut define: Option<(usize, u64)> = None;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show_rows(ui, 18.0, rows.len(), |ui, range| {
+        let row_h = ui.spacing().interact_size.y.max(20.0);
+        egui::ScrollArea::vertical().auto_shrink([false, false]).show_rows(ui, row_h, rows.len(), |ui, range| {
             for (number, text, first, wires) in &rows[range] {
                 let title = if number.is_empty() { format!("–  {text}") } else { format!("{number}  {text}") };
-                let r = ui.add(egui::Label::new(RichText::new(title).monospace()).sense(egui::Sense::click()).truncate());
+                let r = ui.add(egui::Button::selectable(false, RichText::new(title).monospace()).truncate());
                 if r.clicked() {
                     jump = Some(*first);
                 }
@@ -1153,13 +1168,15 @@ impl App {
         let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
         let mut new_cable = false;
         let can_add = self.plugins.command("add_cable").is_some();
-        ui.horizontal_wrapped(|ui| {
-            if ui.add_enabled_ui(can_add, |ui| icons::text_button(ui, Icon::Plus, tr("New cable"))).inner.on_hover_text(tr("In the structure of the current page")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
-                new_cable = true;
-            }
-            if ui.button(tr("Cables…")).clicked() {
-                self.show_cables = true;
-            }
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                if ui.add_enabled_ui(can_add, |ui| icons::text_button(ui, Icon::Plus, tr("New cable"))).inner.on_hover_text(tr("In the structure of the current page")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
+                    new_cable = true;
+                }
+                if ui.button(tr("Cables…")).clicked() {
+                    self.show_cables = true;
+                }
+            });
         });
         // Cores in use: cable -> (core, page, wire id)
         let mut cores: std::collections::HashMap<&str, Vec<(String, usize, u64)>> = Default::default();
@@ -1435,6 +1452,129 @@ fn spline_closed_row(ui: &mut egui::Ui, s: &mut Shape) {
         s.kind = if closed { ShapeKind::Polygon } else { ShapeKind::Polyline };
     }
     ui.end_row();
+}
+
+/// The line-type table of the project: the edit of its rows as a step, and the commands of
+/// its buttons (a new line type, one removed).
+fn line_type_table(ui: &mut egui::Ui, table: &[graphics::LineTypeDef]) -> (Option<Step>, Vec<(&'static str, serde_json::Value)>) {
+    let mut out = Vec::new();
+    let mut rows = table.to_vec();
+    ui.horizontal(|ui| {
+        ui.label(RichText::new(tr("Line types")).strong());
+        if icons::text_button(ui, Icon::Plus, tr("Line type")).on_hover_text(tr("Adds a line type to the line-type table of the project")).clicked() {
+            let names = graphics::line_type_names(table);
+            let name = (1..).map(|n| tr_fmt!("Line type {}", n)).find(|n| !names.contains(n)).unwrap_or_default();
+            out.push(("set_line_type", serde_json::json!({ "name": name, "pattern": "3 -1.5" })));
+        }
+    });
+    if rows.is_empty() {
+        ui.weak(tr("Solid, dashed, dash-dot, dotted and dash-dot-dot are built in"));
+        return (None, out);
+    }
+    egui::Grid::new("line_types").num_columns(6).striped(true).show(ui, |ui| {
+        for h in [tr("Name"), tr("Pattern"), tr("Pattern length"), tr("Colour index"), tr("Projection"), ""] {
+            ui.label(RichText::new(h).strong());
+        }
+        ui.end_row();
+        for (i, t) in rows.iter_mut().enumerate() {
+            ui.label(&t.name);
+            // The pattern is edited as text and taken while it reads as numbers.
+            let buffer = ui.make_persistent_id(("line_type_pattern", i));
+            let mut text = ui.data(|d| d.get_temp::<String>(buffer)).unwrap_or_else(|| graphics::pattern_text(&t.pattern));
+            let parsed = graphics::parse_pattern(&text);
+            let mut edit = egui::TextEdit::singleline(&mut text).desired_width(110.0);
+            if parsed.is_none() {
+                edit = edit.text_color(ui.visuals().error_fg_color);
+            }
+            let r = ui.add(edit).on_hover_text(tr("One pattern in mm: above 0 a stroke, below 0 a gap, 0 a dot"));
+            if r.changed() {
+                if let Some(p) = graphics::parse_pattern(&text) {
+                    t.pattern = p;
+                }
+            }
+            if r.has_focus() {
+                ui.data_mut(|d| d.insert_temp(buffer, text));
+            } else {
+                ui.data_mut(|d| d.remove::<String>(buffer));
+            }
+            ui.horizontal(|ui| {
+                ui.add(egui::DragValue::new(&mut t.length).range(0.0..=graphics::MAX_PATTERN).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
+                if t.length == 0.0 {
+                    ui.weak(tr_fmt!("{} mm", t.own_length()));
+                }
+            });
+            ui.horizontal(|ui| {
+                ui.add(egui::DragValue::new(&mut t.color_index).range(0..=255).clamp_existing_to_range(false)).on_hover_text(tr("AutoCAD colour index of the lines without a colour of their own; 0 = none"));
+                if t.color_index > 0 {
+                    let [r, g, b] = graphics::aci_rgb(t.color_index);
+                    let (rect, _) = ui.allocate_exact_size(egui::vec2(12.0, 12.0), egui::Sense::hover());
+                    ui.painter().rect_filled(rect, 2.0, egui::Color32::from_rgb(r, g, b));
+                }
+            });
+            egui::ComboBox::from_id_salt(("line_type_projection", i)).selected_text(projection_title(t.projection)).show_ui(ui, |ui| {
+                for p in graphics::Projection::ALL {
+                    ui.selectable_value(&mut t.projection, p, projection_title(p));
+                }
+            });
+            if icons::button(ui, Icon::Delete, tr("Delete the line type; its shapes and layers keep the look older versions draw")).clicked() {
+                out.push(("remove_line_type", serde_json::json!({ "name": t.name })));
+            }
+            ui.end_row();
+        }
+    });
+    let edited = !same(&rows.as_slice(), &table);
+    (edited.then_some(Step::OpenLineTypes(rows)), out)
+}
+
+/// The line type of a shape (or the one of its layer) and the length of its pattern.
+fn line_type_rows(ui: &mut egui::Ui, s: &mut Shape, table: &[graphics::LineTypeDef]) {
+    ui.label(tr("Line type"));
+    let key = graphics::shape_line_type_key(s).to_string();
+    let title = |name: &str| if name.is_empty() { tr("From the layer").to_string() } else { line_type_title(name) };
+    let mut chosen = key.clone();
+    egui::ComboBox::from_id_salt("sline_type").selected_text(title(&key)).show_ui(ui, |ui| {
+        for name in std::iter::once(String::new()).chain(graphics::line_type_names(table)) {
+            let label = title(&name);
+            ui.selectable_value(&mut chosen, name, label);
+        }
+    });
+    if chosen != key {
+        graphics::set_shape_line_type(s, &chosen, table);
+    }
+    ui.end_row();
+    ui.label(tr("Pattern length"));
+    ui.horizontal(|ui| {
+        ui.add(egui::DragValue::new(&mut s.pattern_length).range(0.0..=graphics::MAX_PATTERN).clamp_existing_to_range(false).speed(0.1).suffix(" mm"));
+        if s.pattern_length == 0.0 {
+            ui.weak(tr("of the line type"));
+        }
+    });
+    ui.end_row();
+}
+
+/// The arrow heads at the start and the end of a line, an arc, a polyline or an open
+/// spline.
+fn arrow_rows(ui: &mut egui::Ui, s: &mut Shape) {
+    if !graphics::takes_arrows(s) {
+        return;
+    }
+    for (label, salt, end) in [(tr("Arrow at the start"), "sarrow_start", &mut s.start_arrow), (tr("Arrow at the end"), "sarrow_end", &mut s.end_arrow)] {
+        ui.label(label);
+        egui::ComboBox::from_id_salt(salt).selected_text(arrow_title(*end)).show_ui(ui, |ui| {
+            for e in LineEnd::KNOWN {
+                ui.selectable_value(end, e, arrow_title(e));
+            }
+        });
+        ui.end_row();
+    }
+}
+
+/// The two connection points a pre-planned definition point connects, by their designations;
+/// one that is gone by its key.
+fn planned_ends(prj: &Project, cd: &ConnDef) -> Option<String> {
+    let (a, b) = cd.planned()?;
+    let name = |e: conndef::PinKey| conndef::locate(prj, e).map_or_else(|| e.to_string(), |(page, sym)| pin_designation(prj, PinRef { page, sym, pin: e.1 }));
+    Some(format!("{} – {}", name(a), name(b)))
 }
 
 #[cfg(test)]

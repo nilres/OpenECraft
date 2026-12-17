@@ -141,7 +141,7 @@ macro_rules! project_fields {
 
         /// The changed fields of `b` against `a`, in the order of the list.
         fn changed(a: &Project, b: &Project) -> Vec<Change> {
-            let Project { $($f: _,)* id_floor: _, symbol_cache: _, stored_names: _ } = a;
+            let Project { $($f: _,)* id_floor: _, symbol_cache: _, function_places: _, stored_names: _ } = a;
             let mut out = Vec::new();
             $(if a.$f != b.$f && !same_floats(stringify!($f), a, b) {
                 out.push(Change { before: Arc::new(FieldValue::$f(a.$f.clone())), after: Arc::new(FieldValue::$f(b.$f.clone())) });
@@ -225,6 +225,7 @@ project_fields!(
     page_templates: Vec<page_templates::PageTemplate>,
     page_types: Vec<crate::model::page_types::PageType>,
     layers: Vec<graphics::Layer>,
+    line_types: Vec<graphics::LineTypeDef>,
     plot_table: Option<graphics::PlotTable>,
     default_layers: graphics::DefaultLayers,
     workflow: revision::Workflow,
