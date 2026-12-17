@@ -474,7 +474,8 @@ impl Session {
 
     fn fold_for_client(&mut self) -> local::Answer {
         self.fold_now();
-        if self.unfolded() {
+        // A fold that waits for the user's answer about the file format wrote nothing.
+        if self.raise.held || self.unfolded() {
             let why = self.save_error.clone().unwrap_or_else(|| tr("The changes could not be written to the files of the project").to_string());
             return local::Answer::Refused(why);
         }
