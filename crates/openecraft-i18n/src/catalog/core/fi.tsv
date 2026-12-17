@@ -1,5 +1,6 @@
 # English<TAB>Suomi – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(mikä tahansa)
+(missing main function)	(päätoiminto puuttuu)
 // branch not to scale	// haara ei mittakaavassa
 1 · First circuit: push buttons and lamps	1 · Ensimmäinen piiri: painikkeet ja merkkivalot
 10 · Pump room	10 · Pumppuhuone
@@ -318,6 +319,7 @@ Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collision	Törmäys
 Column Segment is missing	Sarake Segment puuttuu
+Column of the main function	Päätoiminnon sarake
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
 Commercial kitchen	Suurkeittiö
 Commissioning date	Käyttöönottopäivä
@@ -747,6 +749,7 @@ Fullest stretch (mm)	Eniten täytetty osuus (mm)
 Function and location	Toiminto ja sijainti
 Function category	Toimintoluokka
 Function of the page	Sivun toiminto
+Function text shown	Näytetty toimintoteksti
 Function, installation site and location	Toiminto, asennuspaikka ja sijainti
 Functional assignment	Toiminnallinen kohdistus
 Functional assignment (==)	Toiminnallinen kohdistus (==)
@@ -966,6 +969,7 @@ Inverter DC/AC	Vaihtosuuntaaja DC/AC
 Inverter, DC/DC converter, charge controller	Vaihtosuuntaaja, DC/DC-muunnin, lataussäädin
 Is UTF-16: save the file as UTF-8	On UTF-16-muodossa: tallenna tiedosto UTF-8-muodossa
 Isolating and switching devices in the right places	Erotus- ja kytkinlaitteet oikeissa paikoissa
+It holds data of a newer version of OpenECraft: open the project again	Se sisältää uudemman OpenECraft-version tietoja: avaa projekti uudelleen
 Item	Kohde
 Item ID	Nimikkeen ID
 Items	Kohteet
@@ -1312,6 +1316,7 @@ Not reached	Ei saavutettu
 Nothing required	Ei vaadittu
 Number of NC contacts	Avautuvien koskettimien määrä
 Number of NO contacts	Sulkeutuvien koskettimien määrä
+Number of auxiliary functions	Aputoimintojen määrä
 Number of changeover contacts	Vaihtokoskettimien määrä
 Number of columns of the plot frame	Piirustuskehyksen sarakkeiden määrä
 Number of cores	Johdinten määrä
@@ -2140,6 +2145,7 @@ The coordinates of the reference point {} are not valid	Vertailupisteen {} koord
 The corners of the plot boundary must be numbers	Tontin rajan kulmien on oltava lukuja
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tontin päivänvalo on asetettu hetkeen, eikä sen vertailupisteellä ole leveys- ja pituusastetta: aurinkoa ei voi sijoittaa
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Esittelyprojekti: logiikan tulot ja lähdöt, kotelon asennuskuva kiskoineen, johtokanavineen ja ovilaitteineen, oven johdinsarja ja moottorikaapeli.
+The drawing of page {} cannot be read: {}	Sivun {} piirustusta ei voi lukea: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} lehden piirros on suurempi kuin sivun piirustusalue: sovitusvalinta pienentää sen
 The embedded copy of the reference drawing is damaged	Viitepiirustuksen upotettu kopio on vioittunut
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
@@ -2171,6 +2177,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
 The light transmittance of a glass is above 0 and at most 1	Lasin valonläpäisykerroin on yli 0 ja enintään 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Toimistokerroksen valaistus: avokonttori, käytävä ja kokoushuone käyttötarkoituksineen, LED-paneelit omalla valonjaollaan ja alasvalot kenttinä, jotka Valaistus-alue järjestää kunkin käyttötarkoituksen vaatimalle valaistusvoimakkuudelle; kerroksen luksikartta, tilojen raportti vaatimuksineen ja saavutettuine arvoineen, valaisimet asennuskaaviossa.
+The lock {} was left by a program that stopped and was taken over	Pysähtyneen ohjelman jättämä lukko {} otettiin haltuun
 The loop does not end within a cycle	Silmukka ei pääty yhden kierron aikana
 The luminaire can hang 0 to {} mm below the ceiling	Katon valaisin voi riippua 0–{} mm katon alapuolella
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
@@ -2223,6 +2230,8 @@ The record of the key {} has the ID {}	Avaimen {} tietueen tunnus on {}
 The record {} belongs in {}	Tietue {} kuuluu tiedostoon {}
 The reference drawing has no scale	Viitepiirustuksella ei ole mittakaavaa
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Tason 2 relekytkentä rakennettuna kaappiin kahdelle asennustasolle: johdonsuojakatkaisija ja riviliitinrivi asennuslevyllä, rele sen edessä välitapeilla olevalla levyllä omalla asennuskiskollaan ja johtokourullaan, painikkeet ja merkkilamput ovessa; kahden tason väliset johtimet reititetään 3D:nä levyn ympäri ja antavat pituutensa, levyllä on oma porauskuvansa ja sen välitapit porataan asennuslevyyn.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Raporttimääritys käyttää kohdetta {}, jota tämä OpenECraftin versio ei tunne: se saattaa vaatia uudemman version
+The report step {} gave a row with {} values for {} columns	Raporttivaihe {} antoi rivin, jossa on {} arvoa, kun sarakkeita on {}
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Vaadittu valaistusvoimakkuus ei voi olla negatiivinen, tasaisuus on 0–1
 The result of a format needs at least one part	Muodon tulos tarvitsee vähintään yhden osan
 The revision is already released	Revisio on jo vapautettu
@@ -2568,7 +2577,6 @@ pink	vaaleanpunainen
 pressure	paine
 red	punainen
 released	vapautettu
-removed	poistettu
 rerouted (frozen route no longer possible)	reititetty uudelleen (lukittu reitti ei ole enää mahdollinen)
 resolved	ratkaistu
 return	paluu
@@ -2695,6 +2703,7 @@ yellow	keltainen
 {} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
 {} regions were left out: a region cannot belong to a model option	Alueita jätettiin pois: {}; alue ei voi kuulua malliasetukseen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} kirjaston kohteiden muutosriviä ei voitu kirjoittaa projektikansion historiaan, ja ne hylättiin
 {} rooms, doors and devices of floor plans that found no place in the layout	Pohjapiirrosten tilat, ovet ja laitteet, joille ei löytynyt paikkaa asennustilasta: {}
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Pohjapiirroslehtiä: {}; tiloja: {}, ovia: {}, laitteita: {}

@@ -77,6 +77,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Punkt przyłączenia ustawiony jako źródło lub cel ma pierwszeństwo; Zamień źródło i cel na przewodzie odwraca jedno połączenie.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Przenośnik taśmowy: rozruch bezpośredni silnika z obwodem sterowania oraz wejściami i wyjściami PLC.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	Kopia z nowym identyfikatorem jest osobnym projektem; kopia, która zachowuje identyfikator, jest dalej tym samym projektem.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	Kursor na stronie dla klawiatury: klawisze strzałek przesuwają go o przyrost, Shift ze strzałką przeskakuje do następnego punktu wstawienia lub przyłączenia, Enter klika tam narzędziem; klawisze strzałek pokazują go też, gdy nic nie jest zaznaczone, ruch myszy go ukrywa
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Wycięcie tej samej wielkości w tym samym miejscu ściany bocznej sąsiada: razem tworzą przepust kablowy
 A drag to the side turns the 3D view the other way round	Przeciągnięcie w bok obraca widok 3D w przeciwną stronę
 A drag up or down tilts the 3D view the other way round	Przeciągnięcie w górę lub w dół pochyla widok 3D w przeciwną stronę
@@ -233,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Punk
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Stary rysunek jako grafika na nowej stronie schematu (linie, łuki, teksty, bloki)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Otwarty edytor elektrotechnicznego CAE w duchu EPLAN Electric P8.
 Another gesture for the same function	Kolejny gest dla tej samej funkcji
+Another tab of the browser edits this project – read only	Inna karta przeglądarki edytuje ten projekt – tylko do odczytu
+Another tab of the browser holds the folder	Folder jest zajęty przez inną kartę przeglądarki
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Kolejny wariant istniejącego makra o tej nazwie (np. B), do wyboru podczas wstawiania
 Answer the open question first, then drop the project again	Najpierw odpowiedz na otwarte pytanie, a następnie ponownie upuść projekt
 Any project file: its settings, forms, structure, potentials and pages start the new project	Dowolny plik projektu: jego ustawienia, formularze, struktura, potencjały i strony stanowią początek nowego projektu
@@ -493,6 +496,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Kliknij narożniki maszyny lub budynku, kliknij dwukrotnie, aby zakończyć
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kliknij narożniki granicy działki · kliknij pierwszy, kliknij dwukrotnie lub Enter: zamknij · Backspace: cofnij · Esc: zakończ
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kliknij końce ścian wewnętrznych; każde kliknięcie zaczyna następną, końce blisko ściany przyciągają się do niej. Esc, Enter lub dwuklik kończy łańcuch, ponowne Esc narzędzie.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Kliknij punkty, przez które przechodzi krzywa · dwuklik, {} lub prawy przycisk kończy splajn · Esc kończy
 Click to add a node of the route network	Kliknij, aby dodać węzeł sieci tras
 Click to add to the selected text.	Kliknij, aby dodać do zaznaczonego tekstu.
 Click to insert · Esc cancel	Kliknij, aby wstawić · Esc anuluje
@@ -532,6 +536,7 @@ Close page tab	Zamknij kartę strony
 Close project	Zamknij projekt
 Close shared project	Zamknij projekt współdzielony
 Closed / filled	Zamknięty / wypełniony
+Closed curve	Krzywa zamknięta
 Closed {} on the project server	Zamknięto {} na serwerze projektów
 Closes OpenECraft, installs the downloaded update and starts it again	Zamyka OpenECraft, instaluje pobraną aktualizację i uruchamia program ponownie
 Closes the project, asking to save unsaved changes, and shows the start page	Zamyka projekt, pytając o zapisanie niezapisanych zmian, i pokazuje stronę startową
@@ -1298,7 +1303,7 @@ Imported {} page templates	Zaimportowano szablony stron: {}
 Imported {} parts into the database	Zaimportowano artykuły do bazy danych: {}
 Imported {} rule sets	Zaimportowano zestawy reguł: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Zaimportowano stacje: {}, moduły: {}, systemy magistral: {}, połączenia: {}; zmienione adresy: {}, teksty: {}
-Imported {} title blocks and {} report schemes	Zaimportowano tabliczki rysunkowe: {} i wzorce raportów: {}
+Imported {} title blocks, {} report schemes and {} report definitions	Zaimportowano tabliczki rysunkowe: {}, wzorce raportów: {} i definicje raportów: {}
 Imported {}. Not imported: {}	Zaimportowano {}. Nie zaimportowano: {}
 Importing {} from the parts server…	Importowanie {} z serwera artykułów…
 Import…	Importuj…
@@ -1393,6 +1398,11 @@ Kept changes	Zachowane zmiany
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Zapisane w pliku ustawień użytkownika. Projekt może ustawić własną liczbę kroków cofania; nazwa i ostatnie projekty są ustawieniami tego komputera.
 Key tips of the ribbon	Klawisze dostępu wstążki
 Key: {}	Klucz: {}
+Keyboard cursor	Kursor klawiatury
+Keyboard cursor to the next point above	Kursor klawiatury do następnego punktu powyżej
+Keyboard cursor to the next point below	Kursor klawiatury do następnego punktu poniżej
+Keyboard cursor to the next point on the left	Kursor klawiatury do następnego punktu po lewej
+Keyboard cursor to the next point on the right	Kursor klawiatury do następnego punktu po prawej
 Keyboard shortcuts	Skróty klawiaturowe
 Keyboard shortcuts…	Skróty klawiaturowe…
 Keys and gestures	Klawisze i gesty
@@ -1612,11 +1622,11 @@ Move right	Przesuń w prawo
 Move right in the 3D view (held)	Ruch w prawo w widoku 3D (przytrzymaj)
 Move selection by	Przesuń zaznaczenie o
 Move selection by…	Przesuń zaznaczenie o…
-Move selection down by one increment	Przesuń zaznaczenie o jeden przyrost w dół
-Move selection left by one increment	Przesuń zaznaczenie o jeden przyrost w lewo
-Move selection right by one increment	Przesuń zaznaczenie o jeden przyrost w prawo
-Move selection up by one increment	Przesuń zaznaczenie o jeden przyrost w górę
 Move the devices of this page into the new structure	Przenieś urządzenia tej strony do nowej struktury
+Move the selection or the keyboard cursor down by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w dół
+Move the selection or the keyboard cursor left by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w lewo
+Move the selection or the keyboard cursor right by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w prawo
+Move the selection or the keyboard cursor up by one increment	Przesuń zaznaczenie lub kursor klawiatury o jeden przyrost w górę
 Move to section	Przenieś do sekcji
 Move to window	Przenieś do okna
 Move up	Przesuń w górę
@@ -2174,6 +2184,7 @@ Project default; pages can choose their own in the page properties	Wartość dom
 Project file	Plik projektu
 Project file…	Plik projektu…
 Project folder	Folder projektu
+Project folders you open in the browser are kept here.	Foldery projektów otwierane w przeglądarce są przechowywane tutaj.
 Project information	Informacje o projekcie
 Project of another program	Projekt innego programu
 Project on the project server	Projekt na serwerze projektów
@@ -2187,6 +2198,7 @@ Project server: {} / Project: {} – connection lost	Serwer projektów: {} / Pro
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Teksty projektu (teksty funkcji, opisy stron, teksty swobodne, opisy) są pisane w języku źródłowym; słownik tłumaczy je wiersz po wierszu. Raporty i tabliczki rysunkowe są w języku wyjściowym.
 Project: {}	Projekt: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projekty od pierwszego obwodu do całej instalacji, każdy pokazuje więcej funkcji
+Projects in the browser	Projekty w przeglądarce
 Projects on the project server {}	Projekty na serwerze projektów {}
 Projects on the server	Projekty na serwerze
 Properties…	Właściwości…
@@ -2275,6 +2287,7 @@ Remove all control points	Usuń wszystkie punkty pośrednie
 Remove control point	Usuń punkt pośredni
 Remove from cable	Usuń z kabla
 Remove from harness	Usuń z wiązki
+Remove from the browser	Usuń z przeglądarki
 Remove from the group	Usuń z grupy
 Remove from the harness	Usuń z wiązki
 Remove from the list	Usuń z listy
@@ -2296,6 +2309,7 @@ Remove unused	Usuń nieużywane
 Remove unused entries	Usuń nieużywane wpisy
 Remove unused project parts	Usuń nieużywane artykuły projektu
 Remove {}	Usuń: {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Usunąć {} z przeglądarki? Przechowywana tam kopia zostanie usunięta wraz z wprowadzonymi w niej zmianami; nie można tego cofnąć.
 Remove {} old marks	Usuń stare znaczniki ({})
 Removes the definitions no page or device uses	Usuwa definicje, których nie używa żadna strona ani urządzenie
 Removes the mounting plane with everything mounted on it	Usuwa płaszczyznę montażową ze wszystkim, co jest na niej zamontowane
@@ -2439,6 +2453,7 @@ Run the simulation first	Najpierw uruchom symulację
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Uruchom symulację, aby przełączać przyciski i łączniki na stronie i zobaczyć, które przewody są pod napięciem.
 Run the simulation to record its timing diagram.	Uruchom symulację, aby zarejestrować jej wykres czasowy.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Uruchom symulację, aby obserwować wejścia, wyjścia i zmienne PLC oraz ustawiać je ręcznie.
+Runs through {} points	Punkty krzywej: {}
 SVG drawing	Rysunek SVG
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Funkcje bezpieczeństwa wg ISO 13849-1: każdy podsystem (wejście, logika, wyjście) z urządzeniami kanału, jego kategorią, pokryciem diagnostycznym i liczbą cykli łączeniowych na rok. Urządzenia są uwzględniane z PL / PFHd, MTTFd lub B10d ich artykułów.
 Save a selection under this name with another variant to add one.	Zapisz zaznaczenie pod tą nazwą z innym wariantem, aby go dodać.
@@ -2699,6 +2714,7 @@ Smallest	Najmniejsza
 Smallest cross-section of control circuits	Najmniejszy przekrój obwodów sterowania
 Smallest cross-section of power circuits	Najmniejszy przekrój obwodów mocy
 Smallest room	Najmniejsze pomieszczenie
+Smooth curve through the clicked points	Gładka krzywa przez kliknięte punkty
 Socket outlets, data and antenna outlets	Gniazda wtyczkowe, gniazda danych i antenowe
 Solid	Ciągła
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Serwer projektów nie przyjął części Twoich zmian. Twoja wersja pozostaje w panelu Serwer projektów, także po odrzuceniu.
@@ -2720,6 +2736,7 @@ Spare terminals	Zaciski rezerwowe
 Special text	Tekst specjalny
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Tekst specjalny: właściwości projektu i strony, takie jak {page} lub {prop:Name}, są wypełniane podczas rysowania strony
 Speed: {} %	Prędkość obrotowa: {} %
+Spline	Splajn
 Split down	Podziel w dół
 Split project	Projekt podzielony
 Split right	Podziel w prawo
@@ -2874,6 +2891,7 @@ The assistant wants to change the project: {}	Asystent chce zmienić projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pas 500 mm wokół obszaru zadania wzrokowego, o ile leży w pomieszczeniu
 The baselines changed meanwhile	Wersje bazowe zmieniły się w międzyczasie
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: nazwa i ostatnie projekty zachowują wartość domyślną programu; liczba kroków cofania pochodzi z projektu lub z wartości domyślnej programu.
+The browser's file system cannot be used	Nie można użyć systemu plików przeglądarki
 The change request is gone	Wniosek o zmianę już nie istnieje
 The changes are written in English.	Zmiany są opisane po angielsku.
 The check warns about cable ducts filled above this level	Kontrola ostrzega przed kanałami kablowymi wypełnionymi powyżej tego poziomu
@@ -2902,6 +2920,7 @@ The disk image could not be opened	Nie udało się otworzyć obrazu dysku
 The distance must be a finite number	Odległość musi być liczbą skończoną
 The door seen from the front: door devices and cutouts	Drzwi widziane z przodu: urządzenia na drzwiach i wycięcia
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Drzwi widziane od wewnątrz (lustrzane odbicie): kanały kablowe i okablowanie za drzwiami
+The drawing of this page cannot be read and is not saved until the file is repaired: {}	Nie można odczytać rysunku tej strony i nie będzie on zapisywany, dopóki plik nie zostanie naprawiony: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Pokazana szafa lub pomieszczenie (nazwa) i widok: ściana, rzut lub 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Obudowa przylega lewą stroną do prawej strony wybranej obudowy; przewody przechodzą między nimi przez przepusty kablowe
@@ -2911,6 +2930,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Pliku nie udało się zaimportować jako artykułów.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Plik nie ma żadnego z formatów, z których odczytywane są artykuły: CSV, JSON, BMEcat, EPLAN XML, EDZ ani pakietu ZIP konfiguratora obudów.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Pierwsza funkcja główna i skrzynka urządzenia, nie lista wszystkich; styki pomocnicze funkcji głównej są zawsze wymienione
+The folder holds no project folder (.oecproj file).	Folder nie zawiera folderu projektu (pliku .oecproj).
+The folder holds several project folders: choose the folder of one of them.	Folder zawiera kilka folderów projektów: wybierz folder jednego z nich.
 The format changed while this dialog was open. Reopen it to edit the format.	Format zmienił się, gdy to okno było otwarte. Otwórz je ponownie, aby edytować format.
 The format is empty: add its first part.	Format jest pusty: dodaj jego pierwszą część.
 The glare rating of the luminaires at the seat where they glare most	Wskaźnik olśnienia opraw na miejscu, na którym olśniewają najbardziej
@@ -3000,17 +3021,22 @@ The post; its accessories are the table beams, rails and clamps	Słup; jego akce
 The pre-planning plugin is switched off	Wtyczka planowania wstępnego jest wyłączona
 The profile is not there any more	Profil już nie istnieje
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Program wykonywany przez PLC w symulacji (tekst strukturalny) oraz jego wejścia, wyjścia i zmienne do obserwowania i ręcznego ustawiania
+The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektu nie można już przechowywać w systemie plików przeglądarki; od teraz jest przechowywany w bazie danych przeglądarki.
 The project changed since the search.	Projekt zmienił się od czasu wyszukiwania.
 The project check	Kontrola projektu
 The project could not be restored to before this request: {}	Nie można przywrócić projektu do stanu sprzed tego żądania: {}
 The project data is locked by {}: the properties cannot be changed now.	Dane projektu są zablokowane przez {}: właściwości nie można teraz zmienić.
 The project data of {} is locked by {}: nothing can be copied into it.	Dane projektu {} są zablokowane przez {}: nie można do niego nic skopiować.
 The project database needs the desktop version: the browser cannot search folders.	Baza danych projektów wymaga wersji desktopowej: przeglądarka nie może przeszukiwać folderów.
+The project folder could not be opened in the browser.	Nie udało się otworzyć folderu projektu w przeglądarce.
+The project folder could not be written: {}	Nie udało się zapisać folderu projektu: {}
 The project folder has a new project ID	Folder projektu ma nowy identyfikator projektu
 The project has no reference drawings	Projekt nie ma rysunków referencyjnych
 The project has no rooms	Projekt nie ma pomieszczeń
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt jest analizowany i sprawdzany w tle; do tego czasu pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów widoki, które potrzebują analizy, pozostają puste do jej zakończenia.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt jest sprawdzany w workerze obok strony; do zakończenia pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów komunikaty wskazujące miejsce są ukryte do ponownego sprawdzenia projektu.
+The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Nie udało się odczytać projektu ostatniej sesji z systemu plików przeglądarki. Pozostaje tam i pojawi się ponownie przy następnym uruchomieniu, które zdoła go odczytać; pobierz to, co do tego czasu narysujesz.
+The project of the last session is now kept in the browser's file system.	Projekt z ostatniej sesji jest teraz przechowywany w systemie plików przeglądarki.
 The project server does not answer: changes are not saved on it until the connection is back	Serwer projektów nie odpowiada: zmiany nie są na nim zapisywane, dopóki połączenie nie wróci
 The project server has confirmed no save of this session yet	Serwer projektów nie potwierdził jeszcze żadnego zapisu w tej sesji
 The project server {} could not open {}.	Serwer projektów {} nie mógł otworzyć {}.
@@ -3057,7 +3083,7 @@ The standard {} has a template of this name: choose another name	Norma {} ma sza
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stan zapisu jest widoczny na pasku stanu i w panelu Serwer projektów: zapisano, jeszcze nie zapisano, zapisywanie, oczekiwanie na serwer, niepowodzenie lub zapisano częściowo. Lokalna kopia odzyskiwania jest prowadzona dodatkowo; nie jest zapisem na serwerze projektów.
 The states of the devices and the values at the probes over the time of the simulation	Stany urządzeń i wartości w punktach pomiarowych w czasie symulacji
 The status bar counts the coordinates in steps of the grid instead of mm	Pasek stanu liczy współrzędne w krokach siatki zamiast w mm
-The step of the arrow keys that move the selection: the grid size or a step of its own	Krok klawiszy strzałek przesuwających zaznaczenie: rozmiar siatki lub własny krok
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Krok klawiszy strzałek przesuwających zaznaczenie lub kursor klawiatury: rozmiar siatki lub własny krok
 The sun does not rise or set on this day	Słońce tego dnia nie wschodzi ani nie zachodzi
 The sun is below the horizon	Słońce jest pod horyzontem
 The sun is seen from a seat	Słońce jest widoczne z miejsca siedzącego
@@ -3520,6 +3546,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} nie są projektami: upuść plik lub folder projektu, aby go otworzyć
 {} at {}, {}	{} o {}, {}
 {} attached to {}	Dołączono {} do {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} należy do folderu projektu. Wybierz ten folder: przeglądarka poprosi o odczyt jego plików, zachowa kopię projektu we własnym systemie plików i tam ją otworzy. Folder na komputerze pozostanie bez zmian.
 {} bundles, {} branch points	Wiązki: {}, punkty rozgałęzień: {}
 {} bundles, {} branch points, {} cable ties	Wiązki: {}, punkty rozgałęzień: {}, opaski kablowe: {}
 {} bus cables created	Utworzone kable magistrali: {}
@@ -3554,6 +3581,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} narożników, {} m², obwód {} m
 {} could not be imported as parts.	{} nie udało się zaimportować jako artykułów.
 {} could not be imported.	Nie udało się zaimportować {}.
+{} could not be removed from the browser: {}	Nie udało się usunąć {} z przeglądarki: {}
 {} details	Szczegóły: {}
 {} device descriptions imported	Zaimportowano opisy urządzeń: {}
 {} devices	Urządzenia: {}
@@ -3593,10 +3621,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} podczas pracy awaryjnej
 {} in {}	{} w {}
 {} installation plan pages added	Dodane strony planu instalacji: {}
+{} is edited in another tab of the browser: it is shown read only here.	{} jest edytowany w innej karcie przeglądarki: tutaj jest wyświetlany tylko do odczytu.
 {} is in the schematic	{} jest na schemacie
 {} is in the schematic: cable {} from {}	{} jest na schemacie: kabel {} od {}
+{} is kept in the browser and saved with every change.	{} jest przechowywany w przeglądarce i zapisywany przy każdej zmianie.
 {} is neither in the parts database nor on the parts server	{} nie ma ani w bazie danych artykułów, ani na serwerze artykułów
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} nie jest plikiem projektu: upuść plik projektu (.oec, .oecz), aby go otworzyć; folder otwiera się przez Plik › Otwórz
+{} is not a project kept in the browser	{} nie jest projektem przechowywanym w przeglądarce
 {} is not a project: drop a project file or folder to open it	{} nie jest projektem: upuść plik lub folder projektu, aby go otworzyć
 {} is not an enclosure: only enclosures can be dropped here	{} nie jest obudową: tutaj można upuszczać tylko obudowy
 {} is not available now	{} nie jest teraz dostępne
@@ -3605,7 +3636,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} nie jest przeznaczony do montażu naściennego: umieść go na szynie
 {} is set off by hand; the next click lets it go	{} ustawiono ręcznie na wył.; następne kliknięcie zwalnia
 {} is set on by hand; the next click lets it go	{} ustawiono ręcznie na wł.; następne kliknięcie zwalnia
-{} is used by: {}	{} jest używany przez: {}
 {} items copied	Skopiowane elementy: {}
 {} items deleted	Usunięto elementy: {}
 {} items selected	Zaznaczone elementy: {}

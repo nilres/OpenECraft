@@ -280,13 +280,13 @@ fn a_page_changed_again_after_a_stopped_step_is_no_file_of_another_program() {
     first.pages[1].name = "First".into();
     *faulty.held.lock().unwrap() = (format!("pages/{}.json", old.pages[1].id), 100);
     let changes = store.changes(Some(&old), &first, false).unwrap();
-    assert!(store.commit_folded(&changes, Some(1), &quick()).unwrap_err().journaled);
+    assert!(store.commit_folded(&changes, Some(1), &quick(), None).unwrap_err().journaled);
     faulty.held.lock().unwrap().1 = 0;
     // The next fold counts from the project of the stopped one.
     let mut second = first.clone();
     second.pages[1].name = "Second".into();
     let changes = store.changes(Some(&first), &second, false).unwrap();
-    assert_eq!(store.commit_folded(&changes, Some(2), &quick()).unwrap().foreign, 0);
+    assert_eq!(store.commit_folded(&changes, Some(2), &quick(), None).unwrap().foreign, 0);
     let read = ProjectFolderStore::open_in(&plain, &manifest).unwrap().load().unwrap().project;
     assert_eq!(read.pages[1].name, "Second");
 }

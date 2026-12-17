@@ -43,8 +43,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // workspace tools read and write the workspace files of the editor, which belong to no
     // project; 129 and 130: `import_system_dictionary` and `system_dictionary` read and write
     // the system dictionary of this computer, which all projects share; 131: `plugin_pane`
-    // reads the panes of the plugins, which are no commands.
-    assert!(all().count() <= 131, "the project commands are plugin commands: {}", all().count());
+    // reads the panes of the plugins, which are no commands; 132: `library_history` reads the history
+    // segments of a project folder on disk.
+    assert!(all().count() <= 132, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

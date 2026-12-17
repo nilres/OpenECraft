@@ -580,4 +580,9 @@ pub(super) const ROWS: &[Row] = &[
     r("project.identity", tr_const!("Name written as creator and editor"), Project, General, Text, "").setting(),
     r("project.undo_steps", tr_const!("Number of undo steps"), Project, General, Integer, "").setting(),
     r("project.recent_projects", tr_const!("Entries in the list of recent projects"), Project, General, Integer, "").setting(),
+    // What the device list shows of a device (roadmap 3.20, E6).
+    r("device.main_function", tr_const!("Main function"), Device, General, Text, "").ro(),
+    r("device.shown_function_text", tr_const!("Function text shown"), Device, General, Text, "").ro(),
+    r("device.main_reference", tr_const!("Column of the main function"), Device, General, Text, "").ro(),
+    r("device.aux_functions", tr_const!("Number of auxiliary functions"), Device, General, Integer, "").ro(),
 ];

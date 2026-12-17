@@ -72,6 +72,7 @@ impl Node {
             Node::Marking => "marking",
             Node::Scheme => "scheme",
             Node::ProjectTools => "project_tools",
+            Node::General => "general",
             Node::Appearance => "appearance",
             Node::Startup => "startup",
             Node::Shortcuts => "keys",

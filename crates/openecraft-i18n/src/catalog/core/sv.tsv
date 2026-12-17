@@ -1,5 +1,6 @@
 # English<TAB>Svenska – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(valfri)
+(missing main function)	(huvudfunktion saknas)
 // branch not to scale	// gren inte i skala
 1 · First circuit: push buttons and lamps	1 · Första kretsen: tryckknappar och lampor
 10 · Pump room	10 · Pumprum
@@ -318,6 +319,7 @@ Coils and contacts	Spolar och kontakter
 Coils, valves, lamps, heaters and motors	Spolar, ventiler, lampor, värmare och motorer
 Collision	Kollision
 Column Segment is missing	Kolumnen Segment saknas
+Column of the main function	Kolumn för huvudfunktionen
 Column {} cannot be changed	Kolumnen {} kan inte ändras
 Commercial kitchen	Storkök
 Commissioning date	Driftsättningsdatum
@@ -747,6 +749,7 @@ Fullest stretch (mm)	Fullaste sträcka (mm)
 Function and location	Funktion och placering
 Function category	Funktionskategori
 Function of the page	Sidans funktion
+Function text shown	Visad funktionstext
 Function, installation site and location	Funktion, uppställningsplats och placering
 Functional assignment	Funktionell tillordning
 Functional assignment (==)	Funktionell tillordning (==)
@@ -966,6 +969,7 @@ Inverter DC/AC	Växelriktare DC/AC
 Inverter, DC/DC converter, charge controller	Växelriktare, DC/DC-omvandlare, laddregulator
 Is UTF-16: save the file as UTF-8	Är UTF-16: spara filen som UTF-8
 Isolating and switching devices in the right places	Frånskiljande och manöverdon på rätt platser
+It holds data of a newer version of OpenECraft: open the project again	Den innehåller data från en nyare version av OpenECraft: öppna projektet igen
 Item	Objekt
 Item ID	Artikel-ID
 Items	Objekt
@@ -1312,6 +1316,7 @@ Not reached	Ej uppnådd
 Nothing required	Inget krävs
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
+Number of auxiliary functions	Antal hjälpfunktioner
 Number of changeover contacts	Antal växlande kontakter
 Number of columns of the plot frame	Antal kolumner i ritningsramen
 Number of cores	Antal ledare
@@ -2140,6 +2145,7 @@ The coordinates of the reference point {} are not valid	Referenspunktens {} koor
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Tomtens dagsljus är inställt på en tidpunkt, och dess referenspunkt saknar latitud och longitud: solen kan inte placeras
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
+The drawing of page {} cannot be read: {}	Ritningen på sidan {} kan inte läsas: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Ritningen på {} blad är större än sidans ritområde: alternativet för anpassning förminskar den
 The embedded copy of the reference drawing is damaged	Referensritningens inbäddade kopia är skadad
 The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
@@ -2169,6 +2175,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Biblioteket innehåller {} makron; ange ett
 The light transmittance of a glass is above 0 and at most 1	Ett glas ljustransmittans är över 0 och högst 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Belysningen på ett kontorsplan: ett kontorslandskap, en korridor och ett mötesrum med sina användningar, LED-paneler med egen ljusfördelning och downlights som de fält som Belysningsområdet ordnar för den belysningsstyrka varje användning kräver; luxkartan för nivån, rapporten över rummen med vad de kräver och når, armaturerna på installationsplanen.
+The lock {} was left by a program that stopped and was taken over	Låset {} lämnades av ett program som stoppades och har tagits över
 The loop does not end within a cycle	Slingan avslutas inte inom en cykel
 The luminaire can hang 0 to {} mm below the ceiling	Armaturen kan hänga 0 till {} mm under taket
 The macro box has no items left	Makrorutan har inga objekt kvar
@@ -2221,6 +2228,8 @@ The record of the key {} has the ID {}	Posten för nyckeln {} har ID {}
 The record {} belongs in {}	Posten {} hör hemma i {}
 The reference drawing has no scale	Referensritningen har ingen skala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reläkretsen från nivå 2 inbyggd i ett skåp med två monteringsnivåer: dvärgbrytare och plintrad på monteringsplåten, reläet på en plåt på distanser framför den med egen monteringsskena och kabelkanal, tryckknappar och lampor i dörren; ledarna mellan de två nivåerna dras i 3D runt plåten och ger sina längder, plåten har sin egen borrbild och dess distanser borras i monteringsplåten.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Rapportdefinitionen använder {}, som den här versionen av OpenECraft inte känner till: den kan kräva en nyare version
+The report step {} gave a row with {} values for {} columns	Rapportsteget {} gav en rad med {} värden för {} kolumner
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Den krävda belysningsstyrkan kan inte vara negativ, jämnheten ligger mellan 0 och 1
 The result of a format needs at least one part	Resultatet av ett format behöver minst en del
 The revision is already released	Revisionen är redan frisläppt
@@ -2566,7 +2575,6 @@ pink	rosa
 pressure	tryck
 red	röd
 released	frisläppt
-removed	borttagen
 rerouted (frozen route no longer possible)	omdragen (fryst dragning inte längre möjlig)
 resolved	löst
 return	retur
@@ -2693,6 +2701,7 @@ yellow	gul
 {} protective devices of the mains have no breaking capacity data	{} skyddsdon i nätet saknar data om brytförmåga
 {} regions were left out: a region cannot belong to a model option	{} områden utelämnades: ett område kan inte höra till ett modellalternativ
 {} report references converted to report names	{} rapportreferenser konverterade till rapportnamn
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} revisionsrader för biblioteksobjekt kunde inte skrivas till projektmappens historik och har förkastats
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, dörrar och apparater från planritningar som inte fick plats i monteringsutrymmet
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} blad är planritningar med {} rum, {} dörrar och {} apparater

@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	设为来源或目标的连接点优先；在导线上交换来源和目标会将一个连接反转。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	一条输送带：带控制电路和 PLC 输入输出的电机直接启动。
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	具有新 ID 的副本是独立的项目；保留 ID 的副本作为同一项目继续。
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	页面上供键盘使用的光标：方向键按步长移动它，Shift 加方向键跳到下一个插入点或连接点，Enter 用当前工具在该处单击；未选中任何内容时方向键也会显示它，移动鼠标会隐藏它
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	在相邻机柜侧板的相同位置开一个相同大小的孔：两者共同构成电缆过孔
 A drag to the side turns the 3D view the other way round	向侧面拖动时 3D 视图反向旋转
 A drag up or down tilts the 3D view the other way round	向上或向下拖动时 3D 视图反向倾斜
@@ -488,6 +489,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	单击机器或建筑物的各个角点，双击完成
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	单击场地边界的角点 · 单击第一个、双击或 Enter：闭合 · Backspace：后退 · Esc：停止
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	点击曲线经过的点 · 双击、{} 或右键结束样条曲线 · Esc 结束
 Click to add a node of the route network	单击以添加布线网络的节点
 Click to add to the selected text.	单击以添加到所选文本。
 Click to insert · Esc cancel	单击以插入 · Esc 取消
@@ -527,6 +529,7 @@ Close page tab	关闭页选项卡
 Close project	关闭项目
 Close shared project	关闭共享项目
 Closed / filled	闭合 / 填充
+Closed curve	闭合曲线
 Closed {} on the project server	已在项目服务器上关闭 {}
 Closes OpenECraft, installs the downloaded update and starts it again	关闭 OpenECraft，安装已下载的更新并重新启动
 Closes the project, asking to save unsaved changes, and shows the start page	关闭项目，询问是否保存未保存的更改，并显示起始页
@@ -1282,7 +1285,7 @@ Imported {} page templates	已导入 {} 个页模板
 Imported {} parts into the database	已将 {} 个部件导入数据库
 Imported {} rule sets	已导入 {} 个规则集
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	已导入 {} 个站、{} 个模块、{} 个总线系统、{} 个连接；已更改 {} 个地址和 {} 个文本
-Imported {} title blocks and {} report schemes	已导入 {} 个标题栏和 {} 个报表方案
+Imported {} title blocks, {} report schemes and {} report definitions	已导入 {} 个标题栏、{} 个报表方案和 {} 个报表定义
 Imported {}. Not imported: {}	已导入 {}。未导入：{}
 Importing {} from the parts server…	正在从部件服务器导入 {}…
 Import…	导入…
@@ -1375,6 +1378,11 @@ Kept changes	保留的更改
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	保存在用户的设置文件中。项目可以设置自己的撤销步数；名称和最近项目是这台计算机的设置。
 Key tips of the ribbon	功能区访问键
 Key: {}	键：{}
+Keyboard cursor	键盘光标
+Keyboard cursor to the next point above	键盘光标移到上方的下一个点
+Keyboard cursor to the next point below	键盘光标移到下方的下一个点
+Keyboard cursor to the next point on the left	键盘光标移到左侧的下一个点
+Keyboard cursor to the next point on the right	键盘光标移到右侧的下一个点
 Keyboard shortcuts	键盘快捷方式
 Keyboard shortcuts…	键盘快捷方式…
 Keys and gestures	按键和动作
@@ -1588,11 +1596,11 @@ Move right	右移
 Move right in the 3D view (held)	在 3D 视图中向右移动（按住）
 Move selection by	按偏移移动所选内容
 Move selection by…	按偏移移动所选内容…
-Move selection down by one increment	将所选内容向下移动一个步长
-Move selection left by one increment	将所选内容向左移动一个步长
-Move selection right by one increment	将所选内容向右移动一个步长
-Move selection up by one increment	将所选内容向上移动一个步长
 Move the devices of this page into the new structure	将此页的设备移动到新结构中
+Move the selection or the keyboard cursor down by one increment	将所选内容或键盘光标向下移动一个步长
+Move the selection or the keyboard cursor left by one increment	将所选内容或键盘光标向左移动一个步长
+Move the selection or the keyboard cursor right by one increment	将所选内容或键盘光标向右移动一个步长
+Move the selection or the keyboard cursor up by one increment	将所选内容或键盘光标向上移动一个步长
 Move to section	移到分节
 Move to window	移到窗口
 Move up	上移
@@ -2404,6 +2412,7 @@ Run the simulation first	请先运行仿真
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	运行仿真以操作页上的按钮和开关，并查看哪些导线带电。
 Run the simulation to record its timing diagram.	运行仿真以记录其时序图。
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	运行仿真以监视 PLC 的输入、输出和变量，并手动设置它们。
+Runs through {} points	经过 {} 个点
 SVG drawing	SVG 图纸
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 的安全功能：每个子系统（输入、逻辑、输出）及一个通道的设备、其类别、诊断覆盖率和每年操作次数。设备按其部件的 PL / PFHd、MTTFd 或 B10d 计入。
 Save a selection under this name with another variant to add one.	以此名称和另一个变体保存所选内容即可添加变体。
@@ -2656,6 +2665,7 @@ Smallest	最小值
 Smallest cross-section of control circuits	控制电路的最小截面积
 Smallest cross-section of power circuits	主电路的最小截面积
 Smallest room	最小房间
+Smooth curve through the clicked points	通过所点击点的平滑曲线
 Socket outlets, data and antenna outlets	电源插座、数据和天线插座
 Solid	实线
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	项目服务器未接受你的部分更改。即使丢弃后，你的版本仍保留在项目服务器窗格中。
@@ -2677,6 +2687,7 @@ Spare terminals	备用端子
 Special text	特殊文本
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊文本：绘制页时将填入项目和页属性，例如 {page} 或 {prop:Name}
 Speed: {} %	转速：{} %
+Spline	样条曲线
 Split down	向下拆分
 Split project	拆分项目
 Split right	向右拆分
@@ -3012,7 +3023,7 @@ The standard {} has a template of this name: choose another name	标准 {} 已�
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The status bar counts the coordinates in steps of the grid instead of mm	状态栏以栅格步数而非毫米计算坐标
-The step of the arrow keys that move the selection: the grid size or a step of its own	移动所选内容的方向键步长：栅格大小或单独的步长
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	移动所选内容或键盘光标的方向键步长：栅格大小或单独的步长
 The sun does not rise or set on this day	当天太阳不升不落
 The sun is below the horizon	太阳在地平线以下
 The sun is seen from a seat	座位上看得到太阳
@@ -3547,7 +3558,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} 不适合墙面安装：请将其放在安装导轨上
 {} is set off by hand; the next click lets it go	{} 已手动设为关；下次单击将释放它
 {} is set on by hand; the next click lets it go	{} 已手动设为开；下次单击将释放它
-{} is used by: {}	{} 已被以下项使用：{}
 {} items copied	已复制 {} 个元素
 {} items deleted	已删除 {} 个项目
 {} items selected	已选择 {} 个元素

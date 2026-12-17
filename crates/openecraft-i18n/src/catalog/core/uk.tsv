@@ -1,5 +1,6 @@
 # English<TAB>Українська – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(будь-який)
+(missing main function)	(відсутня головна функція)
 // branch not to scale	// відгалуження не в масштабі
 1 · First circuit: push buttons and lamps	1 · Перше коло: кнопки та лампи
 10 · Pump room	10 · Насосна
@@ -318,6 +319,7 @@ Coils and contacts	Котушки та контакти
 Coils, valves, lamps, heaters and motors	Котушки, клапани, лампи, нагрівачі та двигуни
 Collision	Колізія
 Column Segment is missing	Відсутній стовпець Segment
+Column of the main function	Стовпець головної функції
 Column {} cannot be changed	Стовпець {} не можна змінити
 Commercial kitchen	Професійна кухня
 Commissioning date	Дата введення в експлуатацію
@@ -747,6 +749,7 @@ Fullest stretch (mm)	Найбільш заповнена ділянка (мм)
 Function and location	Функція та розташування
 Function category	Категорія функції
 Function of the page	Функція сторінки
+Function text shown	Показаний текст функції
 Function, installation site and location	Функція, місце встановлення та розташування
 Functional assignment	Функціональна належність
 Functional assignment (==)	Функціональна належність (==)
@@ -966,6 +969,7 @@ Inverter DC/AC	Інвертор DC/AC
 Inverter, DC/DC converter, charge controller	Інвертор, перетворювач DC/DC, контролер заряду
 Is UTF-16: save the file as UTF-8	У кодуванні UTF-16: збережіть файл в UTF-8
 Isolating and switching devices in the right places	Пристрої відключення та комутації в потрібних місцях
+It holds data of a newer version of OpenECraft: open the project again	Він містить дані новішої версії OpenECraft: відкрийте проєкт знову
 Item	Елемент
 Item ID	Ідентифікатор позиції
 Items	Елементи
@@ -1312,6 +1316,7 @@ Not reached	Не досягнуто
 Nothing required	Нічого не потрібно
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
+Number of auxiliary functions	Кількість допоміжних функцій
 Number of changeover contacts	Кількість перемикальних контактів
 Number of columns of the plot frame	Кількість стовпців рамки
 Number of cores	Кількість жил
@@ -2140,6 +2145,7 @@ The coordinates of the reference point {} are not valid	Координати о�
 The corners of the plot boundary must be numbers	Кути межі ділянки мають бути числами
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Денне світло ділянки задано на момент часу, а її опорна точка не має широти та довготи: сонце неможливо розмістити
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Демонстраційний проєкт: входи та виходи ПЛК, компонування шафи з рейками, кабель-каналами та пристроями на дверях, джгут дверей і кабель двигуна.
+The drawing of page {} cannot be read: {}	Не вдається прочитати креслення сторінки {}: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Креслення більше за область креслення сторінки (аркушів: {}): параметр припасування зменшує його
 The embedded copy of the reference drawing is damaged	Вбудована копія опорного креслення пошкоджена
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
@@ -2169,6 +2175,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Макросів у бібліотеці: {}; вкажіть один із них
 The light transmittance of a glass is above 0 and at most 1	Коефіцієнт світлопропускання скла більший за 0 і не більший за 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Освітлення офісного поверху: відкритий офіс, коридор і переговорна з їхніми призначеннями, світлодіодні панелі з власним світлорозподілом і даунлайти як поля, які область Освітлення розташовує для освітленості, яку вимагає кожне призначення; карта люксів рівня, звіт про приміщення з тим, що вони вимагають і досягають, світильники на плані встановлення.
+The lock {} was left by a program that stopped and was taken over	Блокування {}, залишене зупиненою програмою, перехоплено
 The loop does not end within a cycle	Оператор циклу не завершується за один цикл ПЛК
 The luminaire can hang 0 to {} mm below the ceiling	Світильник може висіти на 0–{} mm під стелею
 The macro box has no items left	У рамці макросу не залишилося елементів
@@ -2221,6 +2228,8 @@ The record of the key {} has the ID {}	Запис ключа {} має ID {}
 The record {} belongs in {}	Запис {} має бути в {}
 The reference drawing has no scale	В опорного креслення немає масштабу
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейна схема рівня 2, вбудована в шафу на двох монтажних рівнях: автоматичний вимикач і клемна колодка на монтажній панелі, реле на панелі на стійках перед нею з власною монтажною рейкою та кабельним каналом, кнопки й лампи у дверях; проводи між двома рівнями прокладаються в 3D навколо панелі й дають свої довжини, панель має власне креслення свердління, а її стійки свердляться в монтажній панелі.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Визначення звіту використовує {}, невідоме цій версії OpenECraft: можливо, потрібна новіша версія
+The report step {} gave a row with {} values for {} columns	Крок звіту {} повернув рядок, де значень: {}, а стовпців: {}
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Потрібна освітленість не може бути від’ємною, рівномірність лежить між 0 і 1
 The result of a format needs at least one part	Результату формату потрібна принаймні одна частина
 The revision is already released	Ревізію вже затверджено
@@ -2566,7 +2575,6 @@ pink	рожевий
 pressure	тиск
 red	червоний
 released	затверджено
-removed	вилучено
 rerouted (frozen route no longer possible)	прокладено заново (зафіксована траса більше неможлива)
 resolved	вирішено
 return	злив
@@ -2693,6 +2701,7 @@ yellow	жовтий
 {} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
 {} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не може належати до опції моделі
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} рядків ревізій елементів бібліотеки не вдалося записати в історію теки проєкту, і їх відкинуто
 {} rooms, doors and devices of floor plans that found no place in the layout	Приміщення, двері та пристрої з планів, які не знайшли місця в монтажному просторі: {}
 {} s	{} с
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Аркушів з планами приміщень: {}; приміщень: {}, дверей: {}, пристроїв: {}

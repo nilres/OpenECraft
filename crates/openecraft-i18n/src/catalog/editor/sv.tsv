@@ -77,6 +77,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	En anslutningspunkt som är satt som källa eller mål vinner; Byt källa och mål på en ledare vänder en förbindelse.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	En transportör: direktstart av en motor med manöverkrets och PLC-in- och utgångar.
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	En kopia med nytt ID är ett eget projekt; en kopia som behåller ID:t fortsätter som samma projekt.
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	En markör på sidan för tangentbordet: piltangenterna flyttar den med steglängden, Skift med en pil hoppar till nästa infognings- eller anslutningspunkt, Enter klickar där med verktyget; piltangenterna visar den också när inget är markerat, att flytta musen döljer den
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	Ett urtag av samma storlek på samma ställe i grannens sidovägg: tillsammans bildar de en kabelgenomföring
 A drag to the side turns the 3D view the other way round	En dragning åt sidan vrider 3D-vyn åt andra hållet
 A drag up or down tilts the 3D view the other way round	En dragning uppåt eller nedåt lutar 3D-vyn åt andra hållet
@@ -233,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	En a
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammal ritning som grafik på en ny schemasida (linjer, bågar, texter, block)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	En öppen el-CAE-redigerare i EPLAN Electric P8:s anda.
 Another gesture for the same function	En till gest för samma funktion
+Another tab of the browser edits this project – read only	En annan flik i webbläsaren redigerar projektet – skrivskyddat
+Another tab of the browser holds the folder	En annan flik i webbläsaren håller mappen
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Ytterligare en variant av ett befintligt makro med det här namnet (t.ex. B), väljs vid infogning
 Answer the open question first, then drop the project again	Besvara den öppna frågan först och släpp sedan projektet igen
 Any project file: its settings, forms, structure, potentials and pages start the new project	Valfri projektfil: dess inställningar, formulär, struktur, potentialer och sidor blir början på det nya projektet
@@ -493,6 +496,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	Klicka på hörnen av en maskin eller byggnad, dubbelklicka för att avsluta
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klicka på tomtgränsens hörn · klicka på det första, dubbelklicka eller Enter: stäng · Backsteg: tillbaka · Esc: sluta
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klicka på innerväggarnas ändar; varje klick börjar nästa, ändar nära en vägg fäster mot den. Esc, Enter eller dubbelklick avslutar kedjan, Esc igen verktyget.
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	Klicka på punkterna som kurvan går genom · dubbelklick, {} eller högerklick avslutar splinen · Esc avslutar
 Click to add a node of the route network	Klicka för att lägga till en nod i kabelvägsnätet
 Click to add to the selected text.	Klicka för att lägga till i den markerade texten.
 Click to insert · Esc cancel	Klicka för att infoga · Esc avbryter
@@ -532,6 +536,7 @@ Close page tab	Stäng sidflik
 Close project	Stäng projekt
 Close shared project	Stäng delat projekt
 Closed / filled	Sluten / fylld
+Closed curve	Sluten kurva
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
 Closes the project, asking to save unsaved changes, and shows the start page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
@@ -1297,7 +1302,7 @@ Imported {} page templates	{} sidmallar importerade
 Imported {} parts into the database	{} artiklar importerade till databasen
 Imported {} rule sets	{} regelverk importerade
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stationer, {} moduler, {} bussystem, {} anslutningar importerade; {} adresser och {} texter ändrade
-Imported {} title blocks and {} report schemes	{} namnrutor och {} rapportscheman importerade
+Imported {} title blocks, {} report schemes and {} report definitions	{} namnrutor, {} rapportscheman och {} rapportdefinitioner importerade
 Imported {}. Not imported: {}	{} importerad. Inte importerat: {}
 Importing {} from the parts server…	Importerar {} från artikelservern…
 Import…	Importera…
@@ -1392,6 +1397,11 @@ Kept changes	Sparade ändringar
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Sparas i användarens inställningsfil. Ett projekt kan ange ett eget antal ångra-steg; namnet och de senaste projekten är inställningar för den här datorn.
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
+Keyboard cursor	Tangentbordsmarkör
+Keyboard cursor to the next point above	Tangentbordsmarkören till nästa punkt ovanför
+Keyboard cursor to the next point below	Tangentbordsmarkören till nästa punkt nedanför
+Keyboard cursor to the next point on the left	Tangentbordsmarkören till nästa punkt till vänster
+Keyboard cursor to the next point on the right	Tangentbordsmarkören till nästa punkt till höger
 Keyboard shortcuts	Kortkommandon
 Keyboard shortcuts…	Kortkommandon…
 Keys and gestures	Tangenter och gester
@@ -1611,11 +1621,11 @@ Move right	Flytta åt höger
 Move right in the 3D view (held)	Flytta åt höger i 3D-vyn (håll ned)
 Move selection by	Flytta markeringen med
 Move selection by…	Flytta markeringen med…
-Move selection down by one increment	Flytta markeringen ett steg nedåt
-Move selection left by one increment	Flytta markeringen ett steg åt vänster
-Move selection right by one increment	Flytta markeringen ett steg åt höger
-Move selection up by one increment	Flytta markeringen ett steg uppåt
 Move the devices of this page into the new structure	Flytta sidans apparater till den nya strukturen
+Move the selection or the keyboard cursor down by one increment	Flytta markeringen eller tangentbordsmarkören ett steg nedåt
+Move the selection or the keyboard cursor left by one increment	Flytta markeringen eller tangentbordsmarkören ett steg åt vänster
+Move the selection or the keyboard cursor right by one increment	Flytta markeringen eller tangentbordsmarkören ett steg åt höger
+Move the selection or the keyboard cursor up by one increment	Flytta markeringen eller tangentbordsmarkören ett steg uppåt
 Move to section	Flytta till avsnitt
 Move to window	Flytta till fönster
 Move up	Flytta uppåt
@@ -2173,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Projektstanda
 Project file	Projektfil
 Project file…	Projektfil…
 Project folder	Projektmapp
+Project folders you open in the browser are kept here.	Projektmappar som du öppnar i webbläsaren sparas här.
 Project information	Projektinformation
 Project of another program	Projekt från ett annat program
 Project on the project server	Projekt på projektservern
@@ -2186,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Projektserver: {} / Projekt
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Projekttexter (funktionstexter, sidbeskrivningar, fria texter, beskrivningar) skrivs på källspråket; ordlistan översätter dem rad för rad. Rapporter och namnrutor följer utdataspråket.
 Project: {}	Projekt: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projekt från en första krets till en hel anläggning, vart och ett visar fler av funktionerna
+Projects in the browser	Projekt i webbläsaren
 Projects on the project server {}	Projekt på projektservern {}
 Projects on the server	Projekt på servern
 Properties…	Egenskaper…
@@ -2274,6 +2286,7 @@ Remove all control points	Ta bort alla stödpunkter
 Remove control point	Ta bort stödpunkt
 Remove from cable	Ta bort från kabel
 Remove from harness	Ta bort från kabelstam
+Remove from the browser	Ta bort från webbläsaren
 Remove from the group	Ta bort från gruppen
 Remove from the harness	Ta bort från kabelstammen
 Remove from the list	Ta bort från listan
@@ -2295,6 +2308,7 @@ Remove unused	Ta bort oanvända
 Remove unused entries	Ta bort oanvända poster
 Remove unused project parts	Ta bort oanvända projektartiklar
 Remove {}	Ta bort {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Ta bort {} från webbläsaren? Kopian där raderas med de ändringar som gjorts i den; det kan inte ångras.
 Remove {} old marks	Ta bort {} gamla markeringar
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
 Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
@@ -2438,6 +2452,7 @@ Run the simulation first	Starta simuleringen först
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Starta simuleringen för att manövrera tryckknapparna och brytarna på sidan och se vilka ledningar som är spänningsförande.
 Run the simulation to record its timing diagram.	Starta simuleringen för att registrera dess tidsdiagram.
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Starta simuleringen för att följa PLC:ns ingångar, utgångar och variabler och sätta dem manuellt.
+Runs through {} points	Går genom {} punkter
 SVG drawing	SVG-ritning
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Säkerhetsfunktioner enligt ISO 13849-1: varje delsystem (ingång, logik, utgång) med apparaterna i en kanal, dess kategori, diagnostisk täckning och antal manövrer per år. Apparater räknas med PL / PFHd, MTTFd eller B10d för sina artiklar.
 Save a selection under this name with another variant to add one.	Spara en markering under det här namnet med en annan variant för att lägga till en.
@@ -2698,6 +2713,7 @@ Smallest	Minst
 Smallest cross-section of control circuits	Minsta tvärsnitt för styrkretsar
 Smallest cross-section of power circuits	Minsta tvärsnitt för kraftkretsar
 Smallest room	Minsta rum
+Smooth curve through the clicked points	Mjuk kurva genom de klickade punkterna
 Socket outlets, data and antenna outlets	Vägguttag, data- och antennuttag
 Solid	Heldragen
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	Några av dina ändringar togs inte emot av projektservern. Din version finns kvar i fönstret Projektserver, även efter kassering.
@@ -2719,6 +2735,7 @@ Spare terminals	Reservplintar
 Special text	Specialtext
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtext: projekt- och sidegenskaper som {page} eller {prop:Name} fylls i när sidan ritas
 Speed: {} %	Varvtal: {} %
+Spline	Spline
 Split down	Dela nedåt
 Split project	Delat projekt
 Split right	Dela åt höger
@@ -2873,6 +2890,7 @@ The assistant wants to change the project: {}	Assistenten vill ändra projektet:
 The band of 500 mm around the task area, as far as it lies in the room	Bandet på 500 mm runt synuppgiftsområdet, så långt det ligger i rummet
 The baselines changed meanwhile	Baslinjerna har ändrats under tiden
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
+The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
 The change request is gone	Ändringsbegäran finns inte längre
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check warns about cable ducts filled above this level	Kontrollen varnar för kabelkanaler som är fyllda över den här nivån
@@ -2901,6 +2919,7 @@ The disk image could not be opened	Skivavbilden kunde inte öppnas
 The distance must be a finite number	Avståndet måste vara ett ändligt tal
 The door seen from the front: door devices and cutouts	Dörren sedd framifrån: dörrapparater och urtag
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Dörren sedd inifrån (speglad): kabelkanaler och ledningarna bakom dörren
+The drawing of this page cannot be read and is not saved until the file is repaired: {}	Ritningen på den här sidan kan inte läsas och sparas inte förrän filen har reparerats: {}
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet ritas bara när denna text med sina platshållare inte är tom, t.ex. raderna i en revisionstabell
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
@@ -2910,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Den första huvudfunktionen och apparatboxen, inte en lista över alla; huvudfunktionens hjälpkontakter listas alltid
+The folder holds no project folder (.oecproj file).	Mappen innehåller ingen projektmapp (.oecproj-fil).
+The folder holds several project folders: choose the folder of one of them.	Mappen innehåller flera projektmappar: välj mappen för en av dem.
 The format changed while this dialog was open. Reopen it to edit the format.	Formatet ändrades medan dialogrutan var öppen. Öppna den igen för att redigera formatet.
 The format is empty: add its first part.	Formatet är tomt: lägg till dess första del.
 The glare rating of the luminaires at the seat where they glare most	Armaturernas bländningsvärdering vid den plats där de bländar mest
@@ -2999,17 +3020,22 @@ The post; its accessories are the table beams, rails and clamps	Stolpen; dess ti
 The pre-planning plugin is switched off	Förplaneringspluginet är avstängt
 The profile is not there any more	Profilen finns inte längre
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet som PLC:n kör i simuleringen (strukturerad text) och dess ingångar, utgångar och variabler att följa och sätta manuellt
+The project can no longer be kept in the browser's file system; it is kept in the browser's database from now on.	Projektet kan inte längre sparas i webbläsarens filsystem; från och med nu sparas det i webbläsarens databas.
 The project changed since the search.	Projektet har ändrats sedan sökningen.
 The project check	Projektkontrollen
 The project could not be restored to before this request: {}	Projektet kunde inte återställas till före denna förfrågan: {}
 The project data is locked by {}: the properties cannot be changed now.	Projektdata är låsta av {}: egenskaperna kan inte ändras nu.
 The project data of {} is locked by {}: nothing can be copied into it.	Projektdata för {} är låsta av {}: inget kan kopieras dit.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kräver skrivbordsversionen: webbläsaren kan inte söka i mappar.
+The project folder could not be opened in the browser.	Projektmappen kunde inte öppnas i webbläsaren.
+The project folder could not be written: {}	Projektmappen kunde inte skrivas: {}
 The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
 The project has no reference drawings	Projektet har inga referensritningar
 The project has no rooms	Projektet har inga rum
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseras och kontrolleras i bakgrunden; resultaten som visas gäller ett tidigare tillstånd tills det är klart. Efter att sidor, enheter eller ledare har lagts till eller tagits bort förblir vyerna som behöver analysen tomma tills den är klar.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektet kontrolleras i en worker bredvid sidan; resultaten som visas gäller ett tidigare tillstånd tills den är klar. Efter att sidor, enheter eller ledare har lagts till eller tagits bort är meddelanden som pekar på en plats dolda tills projektet kontrolleras igen.
+The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projektet från den senaste sessionen kunde inte läsas från webbläsarens filsystem. Det finns kvar där och visas igen vid nästa start som kan läsa det; ladda ner det du ritar tills dess.
+The project of the last session is now kept in the browser's file system.	Projektet från den senaste sessionen sparas nu i webbläsarens filsystem.
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.
@@ -3056,7 +3082,7 @@ The standard {} has a template of this name: choose another name	Standarden {} h
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Sparningens tillstånd visas i statusfältet och i panelen Projektserver: sparat, inte sparat ännu, sparar, väntar på servern, misslyckades eller delvis sparat. Den lokala återställningskopian förs dessutom; den är ingen sparning på projektservern.
 The states of the devices and the values at the probes over the time of the simulation	Apparaternas tillstånd och värdena vid mätpunkterna över simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statusfältet räknar koordinaterna i rutnätssteg i stället för mm
-The step of the arrow keys that move the selection: the grid size or a step of its own	Steget för piltangenterna som flyttar markeringen: rutnätets storlek eller ett eget steg
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	Steget för piltangenterna som flyttar markeringen eller tangentbordsmarkören: rutnätets storlek eller ett eget steg
 The sun does not rise or set on this day	Solen går varken upp eller ner den här dagen
 The sun is below the horizon	Solen står under horisonten
 The sun is seen from a seat	Solen syns från en sittplats
@@ -3515,6 +3541,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} är inte projekt: släpp en projektfil eller projektmapp för att öppna den
 {} at {}, {}	{} kl. {}, {}
 {} attached to {}	{} ihopbyggd med {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} hör till en projektmapp. Välj den mappen: webbläsaren ber om att få läsa dess filer, sparar en kopia av projektet i sitt eget filsystem och öppnar den där. Mappen på datorn förblir som den är.
 {} bundles, {} branch points	{} knippen, {} förgreningspunkter
 {} bundles, {} branch points, {} cable ties	{} knippen, {} förgreningspunkter, {} buntband
 {} bus cables created	{} busskablar skapade
@@ -3549,6 +3576,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} hörn, {} m², omkrets {} m
 {} could not be imported as parts.	{} kunde inte importeras som artiklar.
 {} could not be imported.	{} kunde inte importeras.
+{} could not be removed from the browser: {}	{} kunde inte tas bort från webbläsaren: {}
 {} details	{} detaljer
 {} device descriptions imported	{} enhetsbeskrivningar importerade
 {} devices	{} enheter
@@ -3588,10 +3616,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} vid nöddrift
 {} in {}	{} i {}
 {} installation plan pages added	{} installationsplansidor tillagda
+{} is edited in another tab of the browser: it is shown read only here.	{} redigeras i en annan flik i webbläsaren: här visas det skrivskyddat.
 {} is in the schematic	{} finns i schemat
 {} is in the schematic: cable {} from {}	{} finns i schemat: kabel {} från {}
+{} is kept in the browser and saved with every change.	{} finns i webbläsaren och sparas vid varje ändring.
 {} is neither in the parts database nor on the parts server	{} finns varken i artikeldatabasen eller på artikelservern
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} är inte en projektfil: släpp en projektfil (.oec, .oecz) för att öppna den; en mapp öppnas med Arkiv › Öppna
+{} is not a project kept in the browser	{} är inget projekt som sparas i webbläsaren
 {} is not a project: drop a project file or folder to open it	{} är inte ett projekt: släpp en projektfil eller projektmapp för att öppna den
 {} is not an enclosure: only enclosures can be dropped here	{} är ingen kapsling: här kan bara kapslingar släppas
 {} is not available now	{} är inte tillgängligt nu
@@ -3600,7 +3631,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} är inte avsedd för väggmontage: placera den på en skena
 {} is set off by hand; the next click lets it go	{} är manuellt satt till av; nästa klick frigör den
 {} is set on by hand; the next click lets it go	{} är manuellt satt till på; nästa klick frigör den
-{} is used by: {}	{} används av: {}
 {} items copied	{} objekt kopierade
 {} items deleted	{} objekt borttagna
 {} items selected	{} objekt markerade

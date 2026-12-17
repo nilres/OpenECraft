@@ -1,5 +1,6 @@
 # English<TAB>Čeština – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(libovolné)
+(missing main function)	(chybí hlavní funkce)
 // branch not to scale	// větev není v měřítku
 1 · First circuit: push buttons and lamps	1 · První obvod: tlačítka a kontrolky
 10 · Pump room	10 · Čerpací místnost
@@ -318,6 +319,7 @@ Coils and contacts	Cívky a kontakty
 Coils, valves, lamps, heaters and motors	Cívky, ventily, kontrolky, topná tělesa a motory
 Collision	Kolize
 Column Segment is missing	Chybí sloupec Segment
+Column of the main function	Sloupec hlavní funkce
 Column {} cannot be changed	Sloupec {} nelze změnit
 Commercial kitchen	Profesionální kuchyně
 Commissioning date	Datum uvedení do provozu
@@ -747,6 +749,7 @@ Fullest stretch (mm)	Nejplnější úsek (mm)
 Function and location	Funkce a umístění
 Function category	Kategorie funkce
 Function of the page	Funkce stránky
+Function text shown	Zobrazený text funkce
 Function, installation site and location	Funkce, místo instalace a umístění
 Functional assignment	Funkční přiřazení
 Functional assignment (==)	Funkční přiřazení (==)
@@ -966,6 +969,7 @@ Inverter DC/AC	Střídač DC/AC
 Inverter, DC/DC converter, charge controller	Střídač, měnič DC/DC, regulátor nabíjení
 Is UTF-16: save the file as UTF-8	Je v UTF-16: uložte soubor jako UTF-8
 Isolating and switching devices in the right places	Odpojovací a spínací přístroje na správných místech
+It holds data of a newer version of OpenECraft: open the project again	Obsahuje data novější verze OpenECraft: otevřete projekt znovu
 Item	Prvek
 Item ID	ID položky
 Items	Prvky
@@ -1312,6 +1316,7 @@ Not reached	Nedosaženo
 Nothing required	Nic nepožadováno
 Number of NC contacts	Počet rozpínacích kontaktů
 Number of NO contacts	Počet spínacích kontaktů
+Number of auxiliary functions	Počet pomocných funkcí
 Number of changeover contacts	Počet přepínacích kontaktů
 Number of columns of the plot frame	Počet sloupců rámečku
 Number of cores	Počet žil
@@ -2140,6 +2145,7 @@ The coordinates of the reference point {} are not valid	Souřadnice referenční
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Denní světlo pozemku je nastaveno na okamžik a jeho vztažný bod nemá zeměpisnou šířku a délku: slunce nelze umístit
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
+The drawing of page {} cannot be read: {}	Výkres stránky {} nelze přečíst: {}
 The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Výkres je větší než kreslicí plocha stránky (listů: {}): volba přizpůsobení jej zmenší
 The embedded copy of the reference drawing is damaged	Vložená kopie referenčního výkresu je poškozena
 The embedded document {} is damaged	Vložený dokument {} je poškozen
@@ -2169,6 +2175,7 @@ The levels of multi-level terminals: terminals with the same number were put on 
 The library holds {} macros; name one	Počet maker v knihovně: {}; zadejte název jednoho z nich
 The light transmittance of a glass is above 0 and at most 1	Světelná propustnost skla je nad 0 a nanejvýš 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Osvětlení kancelářského podlaží: open space, chodba a zasedací místnost s jejich využitím, LED panely s vlastním rozložením svítivosti a stropní svítidla jako pole, která oblast Osvětlení uspořádá pro osvětlenost požadovanou každým využitím; mapa luxů podlaží, zpráva o místnostech s tím, co požadují a dosahují, svítidla na instalačním plánu.
+The lock {} was left by a program that stopped and was taken over	Zámek {} zanechaný zastaveným programem byl převzat
 The loop does not end within a cycle	Smyčka neskončí během jednoho cyklu
 The luminaire can hang 0 to {} mm below the ceiling	Svítidlo může viset 0 až {} mm pod stropem
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
@@ -2221,6 +2228,8 @@ The record of the key {} has the ID {}	Záznam klíče {} má ID {}
 The record {} belongs in {}	Záznam {} patří do {}
 The reference drawing has no scale	Referenční výkres nemá měřítko
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reléový obvod z úrovně 2 zabudovaný do rozváděče na dvou montážních úrovních: jistič a svorkovnice na montážní desce, relé na desce na distančních sloupcích před ní s vlastní montážní lištou a kabelovým žlabem, tlačítka a signálky ve dveřích; vodiče mezi oběma úrovněmi se vedou ve 3D kolem desky a udávají své délky, deska má vlastní vrtací plán a její distanční sloupky se vrtají do montážní desky.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Definice výkazu používá {}, které tato verze OpenECraft nezná: možná vyžaduje novější verzi
+The report step {} gave a row with {} values for {} columns	Krok výkazu {} vrátil řádek s počtem hodnot {} pro počet sloupců {}
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Požadovaná osvětlenost nemůže být záporná, rovnoměrnost leží mezi 0 a 1
 The result of a format needs at least one part	Výsledek formátu potřebuje alespoň jednu část
 The revision is already released	Revize je již uvolněna
@@ -2566,7 +2575,6 @@ pink	růžová
 pressure	tlak
 red	červená
 released	uvolněno
-removed	odebráno
 rerouted (frozen route no longer possible)	nově vedeno (zmrazená trasa již není možná)
 resolved	vyřešeno
 return	zpětný
@@ -2693,6 +2701,7 @@ yellow	žlutá
 {} protective devices of the mains have no breaking capacity data	Ochranné přístroje sítě bez údaje o vypínací schopnosti: {}
 {} regions were left out: a region cannot belong to a model option	Vynechané oblasti: {}: oblast nemůže patřit k možnosti modelu
 {} report references converted to report names	{} odkazů na výkazy převedeno na názvy výkazů
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} řádků revizí položek knihovny nebylo možné zapsat do historie složky projektu a byly zahozeny
 {} rooms, doors and devices of floor plans that found no place in the layout	Místnosti, dveře a přístroje z půdorysů, které nenašly místo v montážním prostoru: {}
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Listy s půdorysy: {}; místnosti: {}, dveře: {}, přístroje: {}

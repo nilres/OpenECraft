@@ -264,12 +264,13 @@ Layers, bottom up (a module may use its own layer and the layers below):
    themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::sections` is the project in sections, the engineering of each page file and the rest of the project
-   as the converted model in the store form, encoded in JSON and decoded on all threads), `store` (`ProjectStore`: a project
+   in the store form as the files hold them, in JSON and decoded on all threads), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/cache` is the open cache of a project folder, `.cache/open-<key>.bin` (a file per user, `.cache/` ignoring itself): a header
    with the cache format, program version, build ID (`OPENECRAFT_BUILD_ID`), layouts, codec and folder, a hash keyed
-   by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp and
-   written anew otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
+   by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp, with
+   the changed files read alone into their sections when they can be (`ProjectFolder::patched`), and written anew
+   otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/layout` is the project folder `Name.oecproj`:
@@ -278,10 +279,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates, layers, the forms of the report kinds (keyed
-   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes and page types, each
-   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 12, the files of `storage::canonical`, with or without library
+   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types and report definitions, each
+   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 13, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
-   folder as an `.oecz` archive of version 7, versions 1 to 6 still read; the files of
+   folder as an `.oecz` archive of version 8, versions 1 to 7 still read; the files of
    a commit take their places as one step of the save journal `store/fold`
    (`.save/fold.json`, flushed before the renames, finished by the next open; a full save
    is not journaled across files yet, unlike the split project's `.oecp-save`);
@@ -293,7 +294,15 @@ Layers, bottom up (a module may use its own layer and the layers below):
    write in memory; one writer per folder; the session of a project folder feeds it and
    folds it into the files of the pages the transactions touched, `Changeset::touched_in`,
    writing `journal/seq.json` with them, roadmap 3.26 PR 2; `store/replay` replays the lines
-   the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3),
+   the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3);
+   `store/history` writes the
+   revision lines of the library items, roadmap 3.13: a save or commit with a `Writer` (one per open
+   project, kept by the editor's and the command line's sessions) appends the entries of the item files
+   it added, changed, renamed or removed (ID, key, hash, previous hash) to
+   `history/<client>/<date>-<copy>-<session>.jsonl` under `journal/history.lock`, the working copy's
+   ID and number kept in the computer's record (`working_copy::Computer::copies`); `history::library` reads
+   the entries back on demand, each item's in the order of their hash chain, with its changed date and
+   whether it was changed outside the history),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:
@@ -344,7 +353,11 @@ refer to each other (the registry kinds take an `&Analysis`).
 - `crates/openecraft-panes/src/autosave.rs` keeps the autosaved project and parts database in the
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up
-  one; once the store works, it packs and writes on another thread.
+  one; once the store works, it packs and writes on another thread. In the browser the
+  project goes to a project folder on the private file system instead
+  (`autosave::folder`: a `MirrorFs` the worker `opfs.js` writes, read in under the Web
+  Lock of the folder before the store opens it; a project of IndexedDB moves there, and of
+  the folder and IndexedDB the copy written last is restored: `project_where`).
 - `crates/openecraft-canvas/src/simulation.rs` is what the page editor shows of a running
   simulation (the live page, the reading under the pointer); the simulation itself is
   `openecraft_session::simulator`, so the editor and the website run the same one.

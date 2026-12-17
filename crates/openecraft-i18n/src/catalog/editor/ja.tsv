@@ -76,6 +76,7 @@ A connection point set as source or target is that end of each of its connection
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	ソースまたは接続先に設定した接続点が優先されます。ワイヤーでソースと接続先を入れ替えると、1つの接続が反転します。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	コンベヤー：制御回路と PLC の入出力を持つモーターの直入れ始動。
 A copy with a new ID is a project of its own; one that keeps the ID goes on as the same project.	新しい ID のコピーは独立したプロジェクトです。ID を保持したコピーは同じプロジェクトとして続きます。
+A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it	キーボード用のページ上のカーソル：矢印キーで増分ずつ移動し、Shift+矢印で次の挿入点または接続点へジャンプし、Enterでその位置をツールでクリックします。何も選択されていないときも矢印キーで表示され、マウスを動かすと消えます
 A cutout of the same size at the same place in the neighbour's side wall: together they are a cable passage	隣のエンクロージャーの側板の同じ位置に同じサイズの切り欠きを追加します。両方でケーブル貫通口になります
 A drag to the side turns the 3D view the other way round	横にドラッグすると 3D ビューが逆向きに回転します
 A drag up or down tilts the 3D view the other way round	上下にドラッグすると 3D ビューが逆向きに傾きます
@@ -488,6 +489,7 @@ Click the centre, the start point and the end point of the sector (counter-clock
 Click the corners of a machine or building, double-click to finish	機械または建物の角をクリックし、ダブルクリックで終了します
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
+Click the points the curve runs through · double click, {} or right click ends the spline · Esc to finish	曲線が通る点をクリック · ダブルクリック、{} または右クリックでスプラインを確定 · Esc で終了
 Click to add a node of the route network	クリックしてルートネットワークのノードを追加します
 Click to add to the selected text.	クリックして選択したテキストに追加します。
 Click to insert · Esc cancel	クリックで挿入 · Esc でキャンセル
@@ -527,6 +529,7 @@ Close page tab	ページタブを閉じる
 Close project	プロジェクトを閉じる
 Close shared project	共有プロジェクトを閉じる
 Closed / filled	閉じた図形 / 塗りつぶし
+Closed curve	閉じた曲線
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
 Closes the project, asking to save unsaved changes, and shows the start page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
@@ -1281,7 +1284,7 @@ Imported {} page templates	{} 個のページテンプレートをインポー�
 Imported {} parts into the database	{} 個の部品をデータベースにインポートしました
 Imported {} rule sets	{} 個のルールセットをインポートしました
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	ステーション {} 個、モジュール {} 個、バスシステム {} 個、接続 {} 件をインポートしました。アドレス {} 個とテキスト {} 個を変更しました
-Imported {} title blocks and {} report schemes	{} 個の表題欄と {} 個のレポートスキームをインポートしました
+Imported {} title blocks, {} report schemes and {} report definitions	{} 個の表題欄、{} 個のレポートスキーム、{} 個のレポート定義をインポートしました
 Imported {}. Not imported: {}	{} をインポートしました。インポートされなかったもの: {}
 Importing {} from the parts server…	部品サーバーから {} をインポートしています…
 Import…	インポート…
@@ -1374,6 +1377,11 @@ Kept changes	保管された変更
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	ユーザーの設定ファイルに保存されます。プロジェクトは独自の元に戻す手順の数を設定できます。名前と最近のプロジェクトはこのコンピューターの設定です。
 Key tips of the ribbon	リボンのアクセスキー
 Key: {}	キー: {}
+Keyboard cursor	キーボードカーソル
+Keyboard cursor to the next point above	キーボードカーソルを上の次の点へ
+Keyboard cursor to the next point below	キーボードカーソルを下の次の点へ
+Keyboard cursor to the next point on the left	キーボードカーソルを左の次の点へ
+Keyboard cursor to the next point on the right	キーボードカーソルを右の次の点へ
 Keyboard shortcuts	キーボードショートカット
 Keyboard shortcuts…	キーボードショートカット…
 Keys and gestures	キーとジェスチャー
@@ -1587,11 +1595,11 @@ Move right	右へ移動
 Move right in the 3D view (held)	3D ビューで右へ移動（押したまま）
 Move selection by	選択内容の移動量
 Move selection by…	選択内容を移動…
-Move selection down by one increment	選択範囲を1増分下へ移動
-Move selection left by one increment	選択範囲を1増分左へ移動
-Move selection right by one increment	選択範囲を1増分右へ移動
-Move selection up by one increment	選択範囲を1増分上へ移動
 Move the devices of this page into the new structure	このページのデバイスを新しい構造に移動
+Move the selection or the keyboard cursor down by one increment	選択範囲またはキーボードカーソルを1増分下へ移動
+Move the selection or the keyboard cursor left by one increment	選択範囲またはキーボードカーソルを1増分左へ移動
+Move the selection or the keyboard cursor right by one increment	選択範囲またはキーボードカーソルを1増分右へ移動
+Move the selection or the keyboard cursor up by one increment	選択範囲またはキーボードカーソルを1増分上へ移動
 Move to section	セクションへ移動
 Move to window	ウィンドウへ移動
 Move up	上へ移動
@@ -2403,6 +2411,7 @@ Run the simulation first	先にシミュレーションを開始してくださ�
 Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	シミュレーションを開始すると、ページ上の押しボタンやスイッチを操作し、どの電線が通電しているかを確認できます。
 Run the simulation to record its timing diagram.	シミュレーションを開始すると、タイムチャートが記録されます。
 Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	シミュレーションを開始すると、PLC の入力、出力、変数を監視し、手動で設定できます。
+Runs through {} points	{} 個の点を通過
 SVG drawing	SVG 図面
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	ISO 13849-1 の安全機能: 各サブシステム (入力、ロジック、出力) と、そのチャンネルのデバイス、カテゴリ、診断範囲、年間動作回数。デバイスは部品の PL / PFHd、MTTFd、または B10d で計算されます。
 Save a selection under this name with another variant to add one.	別のバリアントを追加するには、この名前で別のバリアントとして選択範囲を保存してください。
@@ -2656,6 +2665,7 @@ Smallest	最小
 Smallest cross-section of control circuits	制御回路の最小断面積
 Smallest cross-section of power circuits	動力回路の最小断面積
 Smallest room	最小の部屋
+Smooth curve through the clicked points	クリックした点を通る滑らかな曲線
 Socket outlets, data and antenna outlets	コンセント、データおよびアンテナコンセント
 Solid	実線
 Some of your changes were not taken by the project server. Your version stays in the Project server pane, also after discarding.	一部の変更はプロジェクトサーバーに取り込まれませんでした。破棄した後も、あなたの版はプロジェクトサーバーのペインに残ります。
@@ -2677,6 +2687,7 @@ Spare terminals	予備端子
 Special text	特殊テキスト
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊テキスト: {page} や {prop:Name} などのプロジェクトプロパティとページプロパティは、ページの描画時に埋め込まれます
 Speed: {} %	速度: {} %
+Spline	スプライン
 Split down	下に分割
 Split project	分割プロジェクト
 Split right	右に分割
@@ -3012,7 +3023,7 @@ The standard {} has a template of this name: choose another name	規格 {} に�
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
 The status bar counts the coordinates in steps of the grid instead of mm	ステータスバーは座標を mm ではなくグリッドの刻みで数えます
-The step of the arrow keys that move the selection: the grid size or a step of its own	選択範囲を動かす矢印キーの増分：グリッドサイズまたは独自の値
+The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own	選択範囲またはキーボードカーソルを動かす矢印キーの増分：グリッドサイズまたは独自の値
 The sun does not rise or set on this day	この日は太陽が昇りも沈みもしません
 The sun is below the horizon	太陽は地平線の下にあります
 The sun is seen from a seat	席から太陽が見えます
@@ -3548,7 +3559,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} は壁取付用ではありません: 取付レールに配置してください
 {} is set off by hand; the next click lets it go	{} は手動でオフに設定されています。次のクリックで解放されます
 {} is set on by hand; the next click lets it go	{} は手動でオンに設定されています。次のクリックで解放されます
-{} is used by: {}	{} は次で使用されています: {}
 {} items copied	{} 個のアイテムをコピーしました
 {} items deleted	{} 個の項目を削除しました
 {} items selected	{} 個の要素を選択

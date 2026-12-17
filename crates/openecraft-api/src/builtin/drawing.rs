@@ -40,6 +40,7 @@ const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to th
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
 const SHAPE_SWEEP: Param = optional("sweep", Kind::Num, tr_const!("Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)"));
 const SHAPE_ANGLE: Param = optional("angle", Kind::Num, tr_const!("Rectangles and ellipses: rotation about their middle in degrees, counter-clockwise"));
+const SHAPE_SPLINE: Param = optional("spline", Kind::Bool, tr_const!("Polylines and polygons: the smooth curve through the points (a spline) instead of straight lines"));
 const SHAPE_LINE_TYPE: Param = optional("line_type", Kind::Str, tr_const!("Line type: solid or dashed; a shape draws dash-dot on a layer of that line type"));
 const SHAPE_WIDTH: Param = optional("width", Kind::Num, tr_const!("Line width in mm, 0 … 5 (0: the normal line)"));
 const SHAPE_COLOR: Param = optional("color", Kind::Str, tr_const!("Colour #RRGGBB (empty: the normal line colour)"));
@@ -350,6 +351,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             SHAPE_RADIUS,
             SHAPE_SWEEP,
             SHAPE_ANGLE,
+            SHAPE_SPLINE,
             SHAPE_LINE_TYPE,
             SHAPE_WIDTH,
             SHAPE_COLOR,
@@ -368,6 +370,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             SHAPE_RADIUS,
             SHAPE_SWEEP,
             SHAPE_ANGLE,
+            SHAPE_SPLINE,
             SHAPE_LINE_TYPE,
             SHAPE_WIDTH,
             SHAPE_COLOR,
@@ -1603,8 +1606,9 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
     let radius = num_in(a, "radius", 0.0, NO_MAX)?;
     let sweep = num_in(a, "sweep", -360.0, 360.0)?;
     let angle = num_in(a, "angle", -360.0, 360.0)?;
+    let spline = a.value("spline").and_then(Value::as_bool);
     // Only a change of the outline is checked: an imported shape keeps taking a new pen.
-    let reshaped = new || pts.is_some() || radius.is_some() || sweep.is_some();
+    let reshaped = new || pts.is_some() || radius.is_some() || sweep.is_some() || spline.is_some();
     let not_for = |name: &str| tr_fmt!("{} does not apply to this kind of shape", name);
     let round = matches!(s.kind, ShapeKind::Circle | ShapeKind::Arc);
     if radius.is_some() && !round {
@@ -1615,6 +1619,11 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
     }
     if angle.is_some() && !matches!(s.kind, ShapeKind::Rect | ShapeKind::Ellipse) {
         return Err(not_for("angle"));
+    }
+    if matches!(s.kind, ShapeKind::Polyline | ShapeKind::Polygon) {
+        s.spline = spline.unwrap_or(s.spline);
+    } else if spline == Some(true) {
+        return Err(not_for("spline"));
     }
     match s.kind {
         ShapeKind::Line | ShapeKind::Rect | ShapeKind::Ellipse => {
@@ -1652,6 +1661,9 @@ fn shape_args(prj: &Project, i: usize, s: &mut Shape, a: &Args, new: bool) -> Re
                 }
             }
         }
+        // A kind of a later version keeps its points, as it has no grips.
+        ShapeKind::Other(_) if pts.is_some() => return Err(not_for("points")),
+        ShapeKind::Other(_) => {}
     }
     if let Some(v) = sweep {
         s.sweep = v;

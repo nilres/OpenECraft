@@ -56,6 +56,7 @@ fn plugins(s: &mut Session, a: &Args) -> Result<Value, String> {
                 "commands": names(r.commands.iter().map(|x| x.name.as_str()).collect()),
                 "checks": names(r.checks.iter().map(|x| x.name.as_str()).collect()),
                 "reports": names(r.reports.iter().map(|x| x.name.as_str()).collect()),
+                "report_steps": names(r.report_steps.iter().map(|x| x.name.as_str()).collect()),
                 "exports": names(r.exporters.iter().map(|x| x.name.as_str()).collect()),
                 "events": r.events.iter().map(|e| e.name.as_str()).collect::<Vec<_>>(),
                 "symbols": r.symbols.iter().map(|s| s.key.as_str()).collect::<Vec<_>>(),

@@ -332,6 +332,7 @@ Length	길이
 Letter-code class	문자 코드 클래스
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A부터 Z까지의 문자, 추가로 허용되는 코드는 | 뒤에(QA|FC). 비우면: 기호의 문자
 Level	레벨
+Library items	라이브러리 항목
 Lifecycle	수명 주기
 Light	밝게
 Light distribution	배광
@@ -492,6 +493,7 @@ OK	OK
 Off	끄기
 On	켜기
 Only rows containing this text	이 텍스트가 포함된 행만
+Only the items of this kind, e.g. part, symbol or title_block	이 종류의 항목만 (예: part, symbol 또는 title_block)
 Only web and e-mail addresses (http, https, mailto) are links	웹 주소와 이메일 주소(http, https, mailto)만 링크가 될 수 있습니다
 Open the dialogs again that were open at exit in the reopened project	다시 연 프로젝트에서 종료 시 열려 있던 대화 상자 다시 열기
 OpenECraft	OpenECraft
@@ -854,6 +856,7 @@ Unknown face: {}	알 수 없는 면: {}
 Unknown field: {}	알 수 없는 필드: {}
 Unknown format: {}	알 수 없는 형식: {}
 Unknown function definition: {}	알 수 없는 기능 정의: {}
+Unknown kind of library item: {} (kinds: {})	알 수 없는 라이브러리 항목 종류: {} (종류: {})
 Unknown language: {}	알 수 없는 언어: {}
 Unknown macro box	알 수 없는 매크로 박스
 Unknown node: {}	알 수 없는 노드: {}
@@ -862,6 +865,7 @@ Unknown parameter: {}	알 수 없는 매개 변수: {}
 Unknown part: {}	알 수 없는 부품: {}
 Unknown property: {}	알 수 없는 속성: {}
 Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
+Unknown report step: {}	알 수 없는 보고서 단계: {}
 Unknown report: {}	알 수 없는 보고서: {}
 Unknown scheme: {}	알 수 없는 스키마: {}
 Unknown segment	알 수 없는 세그먼트
@@ -925,6 +929,7 @@ page {}	페이지 {}
 pcs	개
 portrait	세로
 rejected	거부됨
+removed	제거됨
 right	오른쪽
 spare	예비
 strip {} mm, {}	피복 제거 {} mm, {}
@@ -942,6 +947,7 @@ yes	예
 {} exists already: pass overwrite to replace it	{}이(가) 이미 있습니다. 바꾸려면 overwrite를 지정하세요
 {} is not a PNG or JPEG image	{}은(는) PNG 또는 JPEG 이미지가 아닙니다
 {} is not defined	{}이(가) 정의되어 있지 않습니다
+{} is used by: {}	{}을(를) 사용하는 항목: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, 균제도 {}
 {} mm	{} mm

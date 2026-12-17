@@ -87,7 +87,7 @@ pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
-pub use page_graphics::{PageGraphics, PageGraphicsMut};
+pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
 /// ([`crate::properties::rows`]), 5 a row with a hidden id for each level of a
@@ -950,8 +950,10 @@ impl<'de> Deserialize<'de> for ReportId {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
+// The derived forms are `Page::serialize` and `Page::deserialize`; the traits (`page_graphics`)
+// load the drawn fields of a page on disk before they write it.
+#[serde(default, remote = "Self")]
 pub struct Page {
     pub id: u64,
     /// Page number / name as shown in cross references, e.g. "3".
@@ -1008,7 +1010,7 @@ pub struct Page {
     pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
-    pub document: Option<document::Document>,
+    document: Option<document::Document>,
     #[serde(skip_serializing_if = "is_schematic")]
     pub kind: PageKind,
     /// The page type (roadmap 2.38, [`page_types`]); empty: the built-in type of its kind.
@@ -1031,14 +1033,14 @@ pub struct Page {
     #[serde(skip_serializing_if = "stored_default")]
     pub texts: Vec<TextItem>,
     #[serde(skip_serializing_if = "graphics_left_out")]
-    pub shapes: Vec<Shape>,
+    shapes: Vec<Shape>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub dimensions: Vec<Dimension>,
+    dimensions: Vec<Dimension>,
     #[serde(skip_serializing_if = "graphics_without")]
-    pub images: Vec<ImageItem>,
+    images: Vec<ImageItem>,
     /// Reference drawings under the page: drawings of other trades (DXF / DWG).
     #[serde(skip_serializing_if = "graphics_without")]
-    pub ref_drawings: Vec<RefDrawing>,
+    ref_drawings: Vec<RefDrawing>,
     /// Connection definition points: define number, colour, cross-section and
     /// cable core of the connection they sit on.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1071,6 +1073,10 @@ pub struct Page {
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
+    /// The drawn fields while they are on disk (`page_graphics`): none while the fields above
+    /// hold them.
+    #[serde(skip)]
+    disk: Option<std::sync::Arc<page_graphics::DiskCell>>,
 }
 
 /// An end of a wire that a move left where it was.
@@ -1513,6 +1519,7 @@ impl Page {
             regions: Vec::new(),
             moved_lines: Vec::new(),
             extra: Default::default(),
+            disk: None,
         }
     }
 
@@ -1520,9 +1527,8 @@ impl Page {
         self.symbols.is_empty()
             && self.wires.is_empty()
             && self.texts.is_empty()
-            && self.graphics().shapes().is_empty()
-            && self.graphics().dimensions().is_empty()
-            && self.graphics().images().is_empty()
+            && self.drawn_counts()[..3].iter().all(|n| *n == 0)
+            && !self.drawn_unread()
             && self.conn_defs.is_empty()
             && self.cable_defs.is_empty()
             && self.junctions.is_empty()
@@ -2983,7 +2989,7 @@ fn unit() -> f32 {
     1.0
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum ShapeKind {
     #[default]
     Line,
@@ -2994,10 +3000,61 @@ pub enum ShapeKind {
     Ellipse,
     /// Centre `a`, start point `b`, `sweep` degrees counter-clockwise.
     Arc,
-    /// Open line through `pts`.
+    /// Open line through `pts` (a curve with [`Shape::spline`]).
     Polyline,
-    /// Closed area through `pts`.
+    /// Closed area through `pts` (a curve with [`Shape::spline`]).
     Polygon,
+    /// A kind of a later version, by its name: read, drawn as the line through `pts`
+    /// and written back unchanged, so a save here keeps it.
+    Other(&'static str),
+}
+
+impl ShapeKind {
+    /// The kinds this version knows, by the names they are stored with.
+    const KNOWN: [ShapeKind; 7] = [ShapeKind::Line, ShapeKind::Rect, ShapeKind::Circle, ShapeKind::Ellipse, ShapeKind::Arc, ShapeKind::Polyline, ShapeKind::Polygon];
+
+    /// The name the kind is stored with.
+    pub fn name(self) -> &'static str {
+        match self {
+            ShapeKind::Line => "Line",
+            ShapeKind::Rect => "Rect",
+            ShapeKind::Circle => "Circle",
+            ShapeKind::Ellipse => "Ellipse",
+            ShapeKind::Arc => "Arc",
+            ShapeKind::Polyline => "Polyline",
+            ShapeKind::Polygon => "Polygon",
+            ShapeKind::Other(name) => name,
+        }
+    }
+
+    /// The kind stored as `name`; [`ShapeKind::Other`] for a name this version does not
+    /// know. Such names are kept for the life of the program, once each.
+    pub fn named(name: &str) -> ShapeKind {
+        if let Some(k) = Self::KNOWN.into_iter().find(|k| k.name() == name) {
+            return k;
+        }
+        static OTHER: std::sync::Mutex<Vec<&'static str>> = std::sync::Mutex::new(Vec::new());
+        let mut other = OTHER.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(n) = other.iter().find(|n| **n == name) {
+            return ShapeKind::Other(n);
+        }
+        let n: &'static str = Box::leak(name.into());
+        other.push(n);
+        ShapeKind::Other(n)
+    }
+}
+
+impl Serialize for ShapeKind {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(self.name())
+    }
+}
+
+impl<'de> Deserialize<'de> for ShapeKind {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let name = std::borrow::Cow::<'de, str>::deserialize(d)?;
+        Ok(ShapeKind::named(&name))
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -3023,6 +3080,12 @@ pub struct Shape {
     /// into an arc for good when they save.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub pie: bool,
+    /// Polylines and polygons: the smooth curve through `pts` ([`crate::geom::catmull_rom`])
+    /// instead of straight lines, a spline. Stored beside the kind `Polyline` or
+    /// `Polygon`: versions before this field show a spline as the straight lines through
+    /// its points.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub spline: bool,
     /// Rectangles and ellipses: turned about the middle of `a` – `b` by this many
     /// degrees, counter-clockwise. Other shapes turn their points.
     #[serde(skip_serializing_if = "is_zero")]
@@ -3572,10 +3635,16 @@ impl Project {
     /// Content of a project file: the store form, the pages name their structure identifiers by row
     /// ([`structure_refs`]).
     pub fn to_json(&self) -> String {
+        self.checked_json().unwrap_or_default()
+    }
+
+    /// [`Project::to_json`] for whoever writes it to a file, a server or a vault: an error naming
+    /// the page whose drawing cannot be read (`Page::graphics_checked`), never an empty text.
+    pub fn checked_json(&self) -> Result<String, String> {
         let prj = self.complete();
-        let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj).unwrap_or_default());
+        let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj)).map_err(|e| e.to_string())?;
         let (stored, written) = (format!("\"format\": {},", prj.format), format!("\"format\": {},", prj.file_format()));
-        if stored == written { text } else { text.replacen(&stored, &written, 1) }
+        Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
     /// File format the project is written in: [`NEWEST_FORMAT`] while a page (parked pages of
