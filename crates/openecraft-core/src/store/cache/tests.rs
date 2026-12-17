@@ -1244,11 +1244,14 @@ fn bound_alike(opened: &Project, files: &Project, what: &str) {
 fn the_open_is_measured_in_phases() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
-    let (_, opened, phases) = open_measured(&folder);
+    let (loaded, opened, phases) = open_measured(&folder);
     assert_eq!(opened, Opened::Written);
-    for phase in ["list", "read", "join", "convert", "convert/parse", "convert/resolve", "convert/normalise", "indexes"] {
+    for phase in ["list", "read", "join", "convert", "convert/parse", "convert/resolve", "convert/normalise"] {
         assert!(phases.get(phase).is_some(), "{phase} in {phases}");
     }
+    // The open of the files writes their sections as they stand, without indexes: a save writes them.
+    assert!(cached_indexes(&fs).is_empty());
+    folder.save(&loaded.project).unwrap();
     let (_, opened, phases) = open_measured(&folder);
     assert_eq!(opened, Opened::Cache);
     for phase in ["cache", "list", "check", "decode", "resolve", "indexes/normalised"] {
@@ -1264,7 +1267,11 @@ fn the_indexes_of_the_cache_equal_those_of_the_files() {
         let fs: Fs = MemoryFs::shared();
         let folder = folder_at(&fs, MANIFEST, &prj);
         let files = from_files(&folder);
-        assert_eq!(folder.open_project(true).unwrap().1, Opened::Written, "{}", prj.info.name);
+        let (read, opened) = folder.open_project(true).unwrap();
+        assert_eq!(opened, Opened::Written, "{}", prj.info.name);
+        // Sections of the files as they stand, which need not be normalised: no index until a save.
+        assert!(cached_indexes(&fs).is_empty(), "{}", prj.info.name);
+        folder.save(&read.project).unwrap();
         let built = indexes::build(&files);
         assert_eq!(built.iter().map(|(name, _)| name.clone()).collect::<Vec<_>>(), [indexes::NORMALISED.part()], "{}: normalising the files changes nothing", prj.info.name);
         assert_eq!(cached_indexes(&fs), built, "{}", prj.info.name);
@@ -1285,6 +1292,7 @@ fn a_changed_file_rebuilds_the_indexes_it_feeds() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &demo_project());
     let mut prj = folder.load().unwrap().project;
+    folder.save(&prj).unwrap();
     assert_eq!(cached_indexes(&fs).len(), indexes::INDEXES.len());
     clean(&folder, &fs);
     // A checkout changes a page: the open normalises the project, and the cache it writes
@@ -1336,6 +1344,7 @@ fn an_open_with_changed_files_keeps_the_indexes_they_do_not_feed() {
         }
         let folder = folder_at(&fs, MANIFEST, &prj);
         let mut prj = folder.load().unwrap().project;
+        folder.save(&prj).unwrap();
         let all = cached_indexes(&fs);
         assert_eq!(cached_names(&fs), [indexes::NORMALISED.part(), ADDED[0].part(), ADDED[1].part()]);
         clean(&folder, &fs);
