@@ -2720,6 +2720,7 @@ yellow	노랑
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: 접지극 {}이(가) 따라갈 벽이 없습니다: 건물에 방이나 지붕이 없습니다
 {}: earth rod {} stands inside the walls of the building	{}: 접지봉 {}이(가) 건물 벽 안쪽에 있습니다
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {2}의 고장 전류 {1} A로는 {3} s 이내에 차단되지 않음({4} A 필요)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 기능 정의 {}에 연결 지점과 맞는 쌍이 없어 전위가 그곳에서 중단됩니다
 {}: function texts differ in the single-line diagram and the schematic	{}: 단선도와 회로도의 기능 텍스트가 다릅니다
 {}: hole of {} is too close to the cutout of {} on the {}	{0}: {1}의 구멍이 {3}에 있는 {2}의 컷아웃에 너무 가깝습니다
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}: {2}에 있는 {1}의 구멍이 컷아웃 금지 영역에 있습니다

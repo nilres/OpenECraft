@@ -2740,6 +2740,7 @@ yellow	黄
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}：接地極 {} には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: earth rod {} stands inside the walls of the building	{}：接地棒 {} は建物の壁の内側にあります
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{0}: {1} での故障電流 {2} A では {3} s 以内に遮断されません ({4} A が必要)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: 機能定義 {} に接続ポイントに合うペアの指定がないため、電位はそこで止まります
 {}: function texts differ in the single-line diagram and the schematic	{}: 単線結線図と回路図で機能テキストが異なります
 {}: hole of {} is too close to the cutout of {} on the {}	{0}: {3} 上で {1} の穴が {2} の切り欠きに近すぎます
 {}: hole of {} on the {} lies in a restricted cut-out area	{0}: {2} 上の {1} の穴は切り欠き禁止領域にあります
