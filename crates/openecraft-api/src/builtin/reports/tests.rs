@@ -123,6 +123,9 @@ fn run_report_definition_lists_the_objects_a_definition_keeps_without_storing_it
     let expected: Vec<&str> = prj.pages.iter().filter(|pg| !pg.symbols.is_empty()).map(|pg| pg.name.as_str()).collect();
     assert_eq!(names, expected);
     assert_eq!(after, prj);
+    let def = json!({ "root": "page", "groups": ["page.type"], "columns": [{ "header": "Pages", "aggregate": "count" }], "total": true }).to_string();
+    let out = p.run(p.command("run_report_definition").unwrap(), &mut after, json!({ "definition": def }).as_object().unwrap()).unwrap();
+    assert_eq!(out["rows"].as_array().unwrap().last(), Some(&json!([prj.pages.len().to_string()])));
     let bad = json!({ "definition": "{\"root\": \"nothing\"}" });
     assert!(p.run(p.command("run_report_definition").unwrap(), &mut after, bad.as_object().unwrap()).is_err());
 }
@@ -177,7 +180,7 @@ fn run_report_definition_lists_the_pct_loops_of_the_analysis() {
 #[test]
 fn run_report_definition_lists_the_markers_of_the_analysis() {
     let (p, prj) = setup();
-    let def = json!({ "root": "marker", "filter": "category = \"Device marker\"", "columns": [{ "header": "Text", "format": "marker.text" }, { "header": "Count", "format": "count", "aggregate": "sum" }], "groups": ["category"] }).to_string();
+    let def = json!({ "root": "marker", "filter": "category_code = \"device\"", "columns": [{ "header": "Text", "format": "marker.text" }, { "header": "Count", "format": "count", "aggregate": "sum" }], "groups": ["category_code"] }).to_string();
     let out = read_answer(&p, &prj, "run_report_definition", json!({ "definition": def }));
     let rows = out["rows"].as_array().unwrap();
     assert_eq!(rows.len(), 1, "{rows:?}");
@@ -376,6 +379,30 @@ fn a_defined_report_is_stored_listed_by_every_front_end_and_placed_by_a_report_b
 }
 
 #[test]
+fn a_definition_that_a_report_block_or_page_uses_is_not_deleted() {
+    use openecraft_core::model::{PageKind, ReportId};
+    let (p, prj) = setup();
+    let stored = step(&p, &prj, "define_report", json!({ "definition": parts_by_number().to_string() }), true, &[]);
+    let id = ReportId::new("parts_by_number");
+    let mut used = stored.clone();
+    used.report_blocks.push(ReportBlock { name: "Parts".into(), kind: id, ..Default::default() });
+    let page = used.new_id();
+    used.pages.push(openecraft_core::model::Page::new(page, "S77", "Parts", PageKind::Report(id)));
+    let delete = |prj: &Project| crate::builtin::step_testing::attempt(&p, prj, "delete_report", json!({ "name": "parts_by_number" })).0;
+    let error = delete(&used).unwrap_err();
+    assert!(error.contains("Parts") && error.contains("S77"), "{error}");
+    assert!(delete(&stored).is_ok());
+    // Nor does it get another name, which would leave the block and the page without it; a new title is no matter.
+    let mut def = stored.forms.report_defs[0].clone();
+    def.name = "parts".into();
+    assert_eq!(store_definition(&mut used, "parts_by_number", def.clone()).unwrap_err(), error);
+    store_definition(&mut stored.clone(), "parts_by_number", def.clone()).unwrap();
+    (def.name, def.title) = ("parts_by_number".into(), "Other".into());
+    store_definition(&mut used, "parts_by_number", def).unwrap();
+    assert_eq!(used.forms.report_defs[0].title, "Other");
+}
+
+#[test]
 fn a_definition_is_replaced_by_its_name_deleted_and_refused_when_it_cannot_run() {
     let (p, prj) = setup();
     let def = parts_by_number();
@@ -392,6 +419,9 @@ fn a_definition_is_replaced_by_its_name_deleted_and_refused_when_it_cannot_run()
     let mut builtin = def.clone();
     builtin["name"] = json!("device_list");
     assert!(refused(builtin).contains("device_list"));
+    let mut statistics = def.clone();
+    statistics["name"] = json!("project_statistics");
+    assert!(refused(statistics).contains("project_statistics"), "a report of another built-in plugin");
     let mut spaced = def.clone();
     spaced["name"] = json!("Parts List");
     refused(spaced);
@@ -439,10 +469,19 @@ fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs(
     assert_eq!(table.rows.last().unwrap(), &vec!["Rows".to_string(), plain.rows.len().to_string()]);
     let r = p.report_of(&stored, "parts_by_number").unwrap();
     assert_eq!((r.run)(&stored, &an).unwrap().rows, table.rows);
-    // Without the plugin, and in the analysis without plugins, the report is not available: never the table without the step.
+    // Without the plugin, and in the analysis without plugins, the report names the missing step: never the table without it.
     let (bare, _) = setup();
-    assert!(bare.report_of(&stored, "parts_by_number").is_none() && bare.reports_of(&stored).iter().all(|r| r.name != "parts_by_number"));
-    assert!(openecraft_analysis::builtin_reports(&stored).iter().all(|r| r.name != "parts_by_number"));
+    for reports in [bare.reports_of(&stored), openecraft_analysis::builtin_reports(&stored)] {
+        let r = reports.iter().find(|r| r.name == "parts_by_number").expect("listed");
+        let t = (r.run)(&stored, &an).unwrap();
+        assert!(t.failed && t.rows.len() == 1 && t.rows[0][0].contains("count_rows"), "{:?}", t.rows);
+    }
+    let report = crate::output::find("report").unwrap();
+    let asked = serde_json::Map::from_iter([("kind".to_string(), json!("parts_by_number"))]);
+    let error = (report.run)(&bare, Some(&mut stored.clone()), &crate::Args(&asked), &mut crate::output::NoFiles).unwrap_err();
+    assert!(error.contains("count_rows"), "{error}");
+    def["code"] = json!("Not a name");
+    assert!(crate::builtin::step_testing::attempt(&p, &prj, "define_report", json!({ "definition": def.to_string() })).0.is_err());
     // A command that generates report blocks without the plugins keeps the pages of such a block.
     let mut placed = stored.clone();
     placed.report_blocks.push(ReportBlock { name: "Parts".into(), kind: ReportId::new("parts_by_number"), ..Default::default() });

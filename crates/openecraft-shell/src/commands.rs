@@ -75,6 +75,8 @@ pub enum Cmd {
     DeleteCompletely,
     Rotate,
     Mirror,
+    BringToFront,
+    SendToBack,
     Align,
     Distribute,
     AlignCoreLabels,
@@ -92,6 +94,7 @@ pub enum Cmd {
     ConnDefTool,
     CableDefTool,
     StructureBoxTool,
+    RegionTool,
     JunctionTool,
     CornerTool,
     CrossingTool,
@@ -109,6 +112,7 @@ pub enum Cmd {
     EllipseTool,
     ArcTool,
     SectorTool,
+    SplineTool,
     PolylineTool,
     PolygonTool,
     InsertImage,
@@ -132,6 +136,7 @@ pub enum Cmd {
     ResetBasePoint,
     Increment,
     GridUnits,
+    KeyboardCursor,
     AutoConnectSelection,
     JoinCollinear,
     ApplyConnDefs,
@@ -183,6 +188,9 @@ pub enum Cmd {
     WorkspaceLighting,
     SavedWorkspaces,
     SaveWorkspace,
+    ManageWorkspaces,
+    ImportWorkspaces,
+    ExportWorkspaces,
     ResetLayout,
     View3dInWindow,
     PageInWindow,
@@ -261,13 +269,17 @@ pub enum Cmd {
     EditFormat,
     SymbolEditor,
     Forms,
+    LibraryItems,
     ReportBlocks,
+    ReportDesigner,
     PartsManagement,
     DataPortal,
     ProjectServer,
     Vault,
     ManagePlugins,
     PluginCommands,
+    PluginPanes,
+    AddPluginSymbols,
     Assistant,
     SimulationPane,
     SimulationTiming,
@@ -417,6 +429,9 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::MinimizeRibbon,
     Cmd::Shortcuts,
     Cmd::CustomizeRibbon,
+    Cmd::ManageWorkspaces,
+    Cmd::ImportWorkspaces,
+    Cmd::ExportWorkspaces,
     Cmd::ProjectManagement,
     Cmd::PartsManagement,
     Cmd::DataPortal,
@@ -456,6 +471,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::Delete
             | Cmd::Rotate
             | Cmd::Mirror
+            | Cmd::BringToFront
+            | Cmd::SendToBack
             | Cmd::MoveBy
             | Cmd::MultipleCopy
             | Cmd::Align
@@ -470,6 +487,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::ConnDefTool
             | Cmd::CableDefTool
             | Cmd::StructureBoxTool
+            | Cmd::RegionTool
             | Cmd::JunctionTool
             | Cmd::CornerTool
             | Cmd::CrossingTool
@@ -484,6 +502,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::EllipseTool
             | Cmd::ArcTool
             | Cmd::SectorTool
+            | Cmd::SplineTool
             | Cmd::PolylineTool
             | Cmd::PolygonTool
             | Cmd::InsertImage
@@ -671,6 +690,10 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone")),
     d(C::Rotate, "rotate", tr_const!("Rotate"), I::Rotate).keys("R").canvas().tip(tr_const!("Rotate (selection or symbol being placed)")),
     d(C::Mirror, "mirror", tr_const!("Mirror"), I::Mirror).keys("M").canvas().tip(tr_const!("Mirror (selection or symbol being placed)")),
+    d(C::BringToFront, "bring_to_front", tr_const!("Bring to front"), I::ChevronUp)
+        .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes over the others of their kind")),
+    d(C::SendToBack, "send_to_back", tr_const!("Send to back"), I::ChevronDown)
+        .tip(tr_const!("Draws the selected symbols, texts, pictures and shapes under the others of their kind")),
     d(C::Align, "align", tr_const!("Align"), I::Align).menu(),
     d(C::Distribute, "distribute", tr_const!("Distribute"), I::Distribute).menu(),
     d(C::AlignCoreLabels, "align_core_labels", tr_const!("Align core labels…"), I::Align),
@@ -694,6 +717,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Cable definition: draw a line across the wires that are cores of a cable")),
     d(C::StructureBoxTool, "structure_box", tr_const!("Structure box"), I::StructureBox)
         .tip(tr_const!("Structure box: draw a rectangle around an area whose devices take other function (=) or location (+) identifiers than the page")),
+    d(C::RegionTool, "region_tool", tr_const!("Region"), I::Region)
+        .tip(tr_const!("Region: draw an outline of any shape whose devices take its structure identifiers and property values")),
     d(C::JunctionTool, "t_junction", tr_const!("T-junction"), I::Junction)
         .tip(tr_const!("Directed T-junction: where three wires meet, names the device the two wires of the connection start from and the order of their targets")),
     d(C::CornerTool, "corner", tr_const!("Corner"), I::Corner)
@@ -717,6 +742,7 @@ pub static ALL: &[Def] = &[
     d(C::EllipseTool, "ellipse_tool", tr_const!("Ellipse"), I::Ellipse),
     d(C::ArcTool, "arc_tool", tr_const!("Arc"), I::Arc),
     d(C::SectorTool, "sector_tool", tr_const!("Sector"), I::Sector).tip(tr_const!("Pie of a circle: centre, start point and end point")),
+    d(C::SplineTool, "spline_tool", tr_const!("Spline"), I::Spline).tip(tr_const!("Smooth curve through the clicked points")),
     d(C::PolylineTool, "polyline_tool", tr_const!("Polyline"), I::Polyline),
     d(C::PolygonTool, "polygon_tool", tr_const!("Polygon"), I::Polygon),
     d(C::InsertImage, "image", tr_const!("Image…"), I::Image).tip(tr_const!("PNG or JPEG bitmap, e.g. a logo or a photo")),
@@ -746,8 +772,12 @@ pub static ALL: &[Def] = &[
         .toggle()
         .tip(tr_const!("The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point")),
     d(C::ResetBasePoint, "reset_base_point", tr_const!("Reset base point"), I::Home).tip(tr_const!("The coordinates start from the page origin again")),
-    d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection: the grid size or a step of its own")),
+    d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection or the keyboard cursor: the grid size or a step of its own")),
     d(C::GridUnits, "grid_units", tr_const!("Coordinates in grid units"), I::Grid).toggle().tip(tr_const!("The status bar counts the coordinates in steps of the grid instead of mm")),
+    d(C::KeyboardCursor, "keyboard_cursor", tr_const!("Keyboard cursor"), I::Select)
+        .toggle()
+        .keys("F9")
+        .tip(tr_const!("A cursor on the page for the keys: the arrow keys move it by the increment, Shift with an arrow jumps to the next insertion or connection point, Enter clicks there with the tool; the arrow keys also show it when nothing is selected, moving the mouse hides it")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),
@@ -820,9 +850,14 @@ pub static ALL: &[Def] = &[
     d(C::WorkspaceLighting, "workspace_lighting", tr_const!("Lighting"), I::Lighting)
         .toggle()
         .tip(tr_const!("Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map")),
-    d(C::SavedWorkspaces, "saved_workspaces", tr_const!("Workspaces"), I::Workspace).menu(),
-    d(C::SaveWorkspace, "save_workspace", tr_const!("Save workspace…"), I::Save)
+    d(C::SavedWorkspaces, "workspace_open", tr_const!("Workspaces"), I::Workspace).menu(),
+    d(C::SaveWorkspace, "workspace_save", tr_const!("Save workspace…"), I::Save)
         .tip(tr_const!("Saves the workspace, the arrangement of the panels and the open windows")),
+    d(C::ManageWorkspaces, "workspace_manage", tr_const!("Manage workspaces…"), I::Settings)
+        .tip(tr_const!("Copies the saved workspaces, describes them, exports them one by one or puts a built-in workspace in their place")),
+    d(C::ImportWorkspaces, "workspace_import", tr_const!("Import workspaces…"), I::Download)
+        .tip(tr_const!("Adds the workspaces of a file exported on this or another computer; a name in use gets a number")),
+    d(C::ExportWorkspaces, "workspace_export", tr_const!("Export workspaces…"), I::Upload).tip(tr_const!("Writes the saved workspaces to a file for another computer")),
     d(C::ResetLayout, "reset_layout", tr_const!("Reset pane layout"), I::Panes).tip(tr_const!("Puts the panes of this workspace back at their default places and closes its floating panes")),
     d(C::View3dInWindow, "view_3d_in_window", tr_const!("3D view in new window"), I::Float)
         .tip(tr_const!("Shows the 3D view of the panel layout in a window of its own, to move to another monitor and maximize")),
@@ -947,7 +982,11 @@ pub static ALL: &[Def] = &[
     d(C::EditFormat, "edit_format", tr_const!("Format…"), I::Calculator).tip(tr_const!("Edits the format of a block property as text or as a list of elements")),
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
+    d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
+        .tool(ToolPane::LibraryItems)
+        .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
+    d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)
         .tool(ToolPane::DataPortal)
@@ -960,6 +999,11 @@ pub static ALL: &[Def] = &[
     d(C::PluginCommands, "plugin_commands", tr_const!("Plugin commands"), I::Plugin)
         .tool(ToolPane::PluginCommands)
         .tip(tr_const!("The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab")),
+    d(C::PluginPanes, "plugin_panes", tr_const!("Plugin panes"), I::Plugin)
+        .tool(ToolPane::PluginPanes)
+        .tip(tr_const!("The tables the plugins show of the open project, up to date after every change")),
+    d(C::AddPluginSymbols, "add_plugin_symbols", tr_const!("Add plugin symbols"), I::Plugin)
+        .tip(tr_const!("Copies the symbols of the plugins into the project library, where the Insert center offers them; the project then draws them without the plugins")),
     d(C::Assistant, "ai_assistant", tr_const!("AI assistant"), I::Assistant)
         .tool(ToolPane::Assistant)
         .keys("Ctrl+Alt+I")
@@ -1290,8 +1334,12 @@ pub fn def(cmd: Cmd) -> &'static Def {
     ALL.iter().find(|d| d.cmd == cmd).expect("every command has a definition")
 }
 
+/// Ids commands had before, which stored shortcuts and ribbon customisations may still
+/// name.
+const FORMER_IDS: &[(&str, Cmd)] = &[("saved_workspaces", Cmd::SavedWorkspaces), ("save_workspace", Cmd::SaveWorkspace)];
+
 pub fn by_id(id: &str) -> Option<&'static Def> {
-    ALL.iter().find(|d| d.id == id)
+    ALL.iter().find(|d| d.id == id).or_else(|| FORMER_IDS.iter().find(|(f, _)| *f == id).map(|(_, c)| def(*c)))
 }
 
 /// The command that shows a pane.

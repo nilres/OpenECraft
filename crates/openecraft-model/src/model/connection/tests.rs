@@ -14,7 +14,7 @@ fn the_text_form_reads_back_in_any_order() {
     let key = ConnectionKey::new((12, 0), (34, 1));
     assert_eq!(key.to_string().parse::<ConnectionKey>(), Ok(key));
     assert_eq!(" 34:1 - 12:0 ".parse::<ConnectionKey>(), Ok(key));
-    for bad in ["", "12:0", "12-34", "12:0-34", "a:0-34:1", "12:0-34:x", "-1:0-34:1"] {
+    for bad in ["", "12:0", "12-34", "12:0-34", "a:0-34:1", "12:0-34:x", "-1:0-34:1", "12:0-12:0"] {
         assert!(bad.parse::<ConnectionKey>().is_err(), "{bad}");
     }
 }
