@@ -1,20 +1,26 @@
 //! Reports built from formats (roadmap 3.20, `docs/roadmap/plans/3-20-report-definitions.md`):
 //! a [`ReportDef`] gives the same [`Table`] as a report function.
 
-use openecraft_core::block_format::{self, describe, evaluate_text};
+use openecraft_core::block_format::{check_def_with, describe, evaluate_text, SetSizes};
 use openecraft_core::format_lang::Value;
 use openecraft_core::forms::{ReportDef, ReportRoot};
 use openecraft_core::model::{natural_cmp, Project};
-use openecraft_core::properties::Object;
+use openecraft_core::properties::{keep_device_symbols, Object, ObjectClass, PropDef};
 use openecraft_core::table::Table;
+use openecraft_core::units::UnitGroup;
 use std::cmp::Ordering;
 
-/// The table of a report definition; a format that does not parse is refused.
+/// The table of a report definition; a format that does not parse or names a property that the objects of the
+/// root do not have is refused.
 pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
     let formats = std::iter::once(&def.filter).chain(def.sorts.iter().map(|s| &s.format)).chain(def.columns.iter().map(|c| &c.format));
     for f in formats.filter(|f| !f.trim().is_empty()) {
-        block_format::parse(f).map_err(|e| describe(f, &e))?;
+        let of_root = PropDef { class: class(def.root), ..PropDef::default() };
+        if let Some(error) = check_def_with(prj, &of_root, f, &SetSizes::default()).errors.into_iter().next() {
+            return Err(error);
+        }
     }
+    let _kept = keep_device_symbols(prj);
     let eval = |obj: &Object, text: &str| -> Value {
         match evaluate_text(prj, obj, text) {
             Ok(c) => c.value,
@@ -29,8 +35,10 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
             (obj, target, keys)
         })
         .collect::<Vec<(Object, Option<(usize, u64)>, Vec<Value>)>>();
+    let by_value: Vec<bool> = (0..def.sorts.len()).map(|i| all_amounts(rows.iter().map(|r| &r.2[i]))).collect();
     rows.sort_by(|a, b| {
-        def.sorts.iter().zip(a.2.iter().zip(&b.2)).map(|(s, (x, y))| if s.descending { compare(y, x) } else { compare(x, y) }).find(|o| o.is_ne()).unwrap_or(Ordering::Equal)
+        let keys = def.sorts.iter().zip(&by_value).zip(a.2.iter().zip(&b.2));
+        keys.map(|((s, by), (x, y))| if s.descending { compare(y, x, *by) } else { compare(x, y, *by) }).find(|o| o.is_ne()).unwrap_or(Ordering::Equal)
     });
     let cells: Vec<Vec<String>> = rows.iter().map(|(obj, _, _)| def.columns.iter().map(|c| if c.format.trim().is_empty() { String::new() } else { eval(obj, &c.format).text() }).collect()).collect();
     let shown: Vec<usize> = (0..def.columns.len()).filter(|&i| !def.columns[i].optional || cells.iter().any(|r| !r[i].is_empty())).collect();
@@ -53,11 +61,43 @@ fn objects(prj: &Project, root: ReportRoot) -> Vec<(Object, Option<(usize, u64)>
     }
 }
 
-/// Numbers by value, everything else by its text in natural order.
-fn compare(a: &Value, b: &Value) -> Ordering {
-    match (a.num(), b.num()) {
-        (Ok(x), Ok(y)) => x.total_cmp(&y),
-        _ => natural_cmp(&a.text(), &b.text()),
+/// The kind of object whose properties the formats of a root read.
+fn class(root: ReportRoot) -> ObjectClass {
+    match root {
+        ReportRoot::Page => ObjectClass::Page,
+        ReportRoot::Device => ObjectClass::Device,
+        ReportRoot::Function => ObjectClass::Function,
+        ReportRoot::Cable => ObjectClass::Cable,
+        ReportRoot::Part => ObjectClass::Part,
+    }
+}
+
+/// The number of a value that is sorted by value, with the kind of a quantity (in SI).
+fn amount(v: &Value) -> Option<(Option<UnitGroup>, f64)> {
+    match v {
+        Value::Num(x) => Some((None, *x)),
+        Value::Bool(b) => Some((None, f64::from(u8::from(*b)))),
+        Value::Quantity { si, group, .. } => Some((Some(*group), *si)),
+        _ => None,
+    }
+}
+
+/// Whether the values of a sort are all numbers or all quantities of one kind, the empty ones apart. One answer
+/// for all rows: a mix of both ways to compare would be no order.
+fn all_amounts<'a>(values: impl Iterator<Item = &'a Value>) -> bool {
+    let mut kinds = values.filter(|v| !v.is_empty()).map(|v| amount(v).map(|(kind, _)| kind));
+    let Some(Some(first)) = kinds.next() else { return false };
+    kinds.all(|k| k == Some(first))
+}
+
+/// Two values of a sort by value, the empty ones first, or by their text in natural order.
+fn compare(a: &Value, b: &Value, by_value: bool) -> Ordering {
+    if !by_value {
+        return natural_cmp(&a.text(), &b.text());
+    }
+    match (amount(a), amount(b)) {
+        (Some((_, x)), Some((_, y))) => x.total_cmp(&y),
+        (x, y) => x.is_some().cmp(&y.is_some()),
     }
 }
 
