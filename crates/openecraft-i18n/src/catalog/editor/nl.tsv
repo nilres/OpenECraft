@@ -57,6 +57,7 @@
 1 symbol of the plugins added to the project library	1 symbool van de plug-ins aan de projectbibliotheek toegevoegd
 1 window	1 raam
 1. File › New creates a project (or open the demo from the welcome page).	1. Bestand › Nieuw maakt een project (of open de demo via de startpagina).
+2D and 3D environment	2D- en 3D-omgeving
 3D macro	3D-macro
 3D macro {} inserted	3D-macro {} ingevoegd
 3D macro {} saved	3D-macro {} opgeslagen
@@ -265,6 +266,8 @@ Archive project…	Project archiveren…
 Arms	Armen
 Arrange	Rangschikken
 Array	Veld
+Arrow at the end	Pijl aan het eind
+Arrow at the start	Pijl aan het begin
 As a click on the page: a switch changes over, a push button is pressed for a moment	Zoals een klik op de pagina: een schakelaar schakelt om, een drukknop wordt kort ingedrukt
 As defined by the check	Zoals gedefinieerd door de controle
 As set all year	Zoals het hele jaar ingesteld
@@ -541,6 +544,7 @@ Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
 Closed / filled	Gesloten / gevuld
+Closed arrow	Gesloten pijl
 Closed curve	Gesloten kromme
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
@@ -1062,6 +1066,7 @@ File {}	Bestand {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
 Filled	Gevuld
+Filled arrow	Gevulde pijl
 Filter connections…	Verbindingen filteren…
 Filter…	Filter…
 Find	Zoeken
@@ -1407,6 +1412,7 @@ Keep the luminaires on the ceiling	De armaturen op het plafond houden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
+Kept in the settings file of the user and used by every project.	Bewaard in het instellingenbestand van de gebruiker en gebruikt door elk project.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Bewaard in het instellingenbestand van de gebruiker. Een project kan een eigen aantal stappen ongedaan maken instellen; de naam en de recente projecten zijn instellingen van deze computer.
 Key tips of the ribbon	Toegangstoetsen van het lint
 Key: {}	Sleutel: {}
@@ -1746,6 +1752,7 @@ Next wire	Volgende draad
 No PLC cards in the project.	Geen PLC-kaarten in het project.
 No PLC inputs / outputs placed.	Geen PLC-in- / uitgangen geplaatst.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Geen toebehoren: wartels, connectors, afschermklemmen … komen in de stuklijst en worden gecontroleerd op de kabel.
+No arrow	Geen pijl
 No blind	Geen zonwering
 No blinds	Geen zonwering
 No bus systems.	Geen bussystemen.
@@ -1888,6 +1895,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
 Open archive…	Archief openen…
+Open arrow	Open pijl
 Open as project	Openen als project
 Open cable ducts	Kabelgoten openen
 Open demo project	Demoproject openen
@@ -2251,6 +2259,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Een bestand
 Readdress card	Kaart opnieuw adresseren
 Reading the folder…	Map lezen…
 Reading the parts file	Onderdelenbestand lezen
+Reading the project folder	Projectmap wordt gelezen
 Reading the reference drawing failed: {}	Het inlezen van de referentietekening is mislukt: {}
 Reading the reference drawings	Referentietekeningen worden ingelezen
 Reading {}	{} lezen
@@ -2908,6 +2917,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
 The band of 500 mm around the task area, as far as it lies in the room	De band van 500 mm rond het taakgebied, voor zover die in de ruimte ligt
 The baselines changed meanwhile	De baselines zijn intussen gewijzigd
+The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
@@ -3395,6 +3405,7 @@ Wrap width (mm)	Afbreekbreedte (mm)
 Write the file for the other system; later imports detect conflicts against this export	Het bestand voor het andere systeem schrijven; latere imports detecteren conflicten ten opzichte van deze export
 Writes the program into the project; a running simulation starts at rest with it	Schrijft het programma naar het project; een lopende simulatie begint daarmee weer in rust
 Writes the saved workspaces to a file for another computer	Schrijft de opgeslagen werkruimten naar een bestand voor een andere computer
+Writing the cache of the project folder	Cache van de projectmap wordt geschreven
 Writing…	Schrijven…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	JJJJ-MM-DD

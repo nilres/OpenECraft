@@ -57,6 +57,7 @@
 1 symbol of the plugins added to the project library	1 символ плагінів додано до бібліотеки проєкту
 1 window	1 вікно
 1. File › New creates a project (or open the demo from the welcome page).	1. Файл › Створити створює проєкт (або відкрийте демо на початковій сторінці).
+2D and 3D environment	2D- і 3D-середовище
 3D macro	3D-макрос
 3D macro {} inserted	3D-макрос {} вставлено
 3D macro {} saved	3D-макрос {} збережено
@@ -265,6 +266,8 @@ Archive project…	Архівувати проєкт…
 Arms	Плечі
 Arrange	Розташувати
 Array	Поле
+Arrow at the end	Стрілка в кінці
+Arrow at the start	Стрілка на початку
 As a click on the page: a switch changes over, a push button is pressed for a moment	Як клацання на сторінці: вимикач перемикається, кнопка натискається на мить
 As defined by the check	Як визначено перевіркою
 As set all year	Як задано протягом усього року
@@ -541,6 +544,7 @@ Close page tab	Закрити вкладку сторінки
 Close project	Закрити проєкт
 Close shared project	Закрити спільний проєкт
 Closed / filled	Замкнений / заповнений
+Closed arrow	Закрита стрілка
 Closed curve	Замкнена крива
 Closed {} on the project server	{} закрито на сервері проєктів
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
@@ -1061,6 +1065,7 @@ File {}	Файл {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файли інших систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заповнити
 Filled	Заповнений
+Filled arrow	Залита стрілка
 Filter connections…	Фільтрувати з’єднання…
 Filter…	Фільтр…
 Find	Знайти
@@ -1406,6 +1411,7 @@ Keep the luminaires on the ceiling	Залишити світильники на 
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Kept changes	Збережені зміни
+Kept in the settings file of the user and used by every project.	Зберігається у файлі налаштувань користувача й використовується всіма проєктами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Зберігаються у файлі налаштувань користувача. Проєкт може задати власну кількість кроків скасування; ім’я та нещодавні проєкти є налаштуваннями цього комп’ютера.
 Key tips of the ribbon	Клавіші доступу стрічки
 Key: {}	Ключ: {}
@@ -1745,6 +1751,7 @@ Next wire	Наступний провід
 No PLC cards in the project.	У проєкті немає плат ПЛК.
 No PLC inputs / outputs placed.	Входи / виходи ПЛК не розміщено.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Немає аксесуарів: вводи, роз’єми, затискачі екрана … потрапляють до специфікації та перевіряються щодо кабелю.
+No arrow	Без стрілки
 No blind	Без сонцезахисту
 No blinds	Без сонцезахисту
 No bus systems.	Немає шинних систем.
@@ -1887,6 +1894,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Відкрити певний проєкт
 Open and save shared projects, lock pages	Відкривати та зберігати спільні проєкти, блокувати сторінки
 Open archive…	Відкрити архів…
+Open arrow	Відкрита стрілка
 Open as project	Відкрити як проєкт
 Open cable ducts	Відкрити кабельні канали
 Open demo project	Відкрити демонстраційний проєкт
@@ -2250,6 +2258,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Прочи�
 Readdress card	Переадресувати плату
 Reading the folder…	Читання папки…
 Reading the parts file	Читання файлу виробів
+Reading the project folder	Читання папки проєкту
 Reading the reference drawing failed: {}	Не вдалося прочитати опорне креслення: {}
 Reading the reference drawings	Читання опорних креслень
 Reading {}	Читання {}
@@ -2907,6 +2916,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Помічник хоче змінити проєкт: {}
 The band of 500 mm around the task area, as far as it lies in the room	Смуга 500 mm навколо зони зорової задачі, наскільки вона лежить у приміщенні
 The baselines changed meanwhile	Базові версії тим часом змінилися
+The browser keeps no settings file: the environment keeps the program default.	Браузер не зберігає файл налаштувань: середовище зберігає типові значення програми.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не зберігає файл налаштувань: ім’я та нещодавні проєкти зберігають значення програми за замовчуванням; кількість кроків скасування береться з проєкту або зі значення програми за замовчуванням.
 The browser's file system cannot be used	Файлову систему браузера не можна використати
 The change request is gone	Запиту на зміни більше немає
@@ -3394,6 +3404,7 @@ Wrap width (mm)	Ширина перенесення (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записати файл для іншої системи; подальші імпорти виявлятимуть конфлікти щодо цього експорту
 Writes the program into the project; a running simulation starts at rest with it	Записує програму в проєкт; запущена симуляція починається з нею заново зі стану спокою
 Writes the saved workspaces to a file for another computer	Записує збережені робочі простори у файл для іншого комп'ютера
+Writing the cache of the project folder	Запис кешу папки проєкту
 Writing…	Пише…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	РРРР-ММ-ДД

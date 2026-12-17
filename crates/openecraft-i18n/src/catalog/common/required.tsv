@@ -554,7 +554,6 @@ OK	OK	OK	OK
 Off	Aus	Désactivé	Desactivado
 On	Ein	Activé	Activado
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
-Only the items of this kind, e.g. part, symbol or title_block	Nur die Elemente dieser Art, z. B. part, symbol oder title_block	Seulement les éléments de ce type, p. ex. part, symbol ou title_block	Solo los elementos de este tipo, p. ej. part, symbol o title_block
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
 Open the dialogs again that were open at exit in the reopened project	Im wieder geöffneten Projekt die beim Beenden offenen Dialoge wieder öffnen	Rouvrir dans le projet rouvert les boîtes de dialogue ouvertes à la fermeture	Volver a abrir en el proyecto reabierto los diálogos abiertos al salir
 OpenECraft	OpenECraft	OpenECraft	OpenECraft
@@ -1037,6 +1036,7 @@ yes	ja	oui	sí
 {} changes of the operation journal were not in the files yet: they were replayed	{} Änderungen des Operationsjournals waren noch nicht in den Dateien: sie wurden erneut angewendet	{} modifications du journal des transactions n'étaient pas encore dans les fichiers : elles ont été rejouées	{} cambios del diario de operaciones aún no estaban en los archivos: se volvieron a aplicar
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo
+{} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder	{} für Rückgängig aufbewahrte Zeichnungen konnten nicht aus dem Ordner gelesen werden, in dem das Projekt zuvor gespeichert war: Behalten Sie diesen Ordner	{} dessins conservés pour l'annulation n'ont pas pu être lus dans le dossier où le projet était enregistré auparavant : conservez ce dossier	No se pudieron leer {} dibujos guardados para deshacer de la carpeta en la que se guardó antes el proyecto: conserve esa carpeta
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe
 {} exists already: pass overwrite to replace it	{} existiert bereits: overwrite angeben, um sie zu ersetzen	{} existe déjà : passez overwrite pour le remplacer	{} ya existe: indique overwrite para reemplazarlo
 {} is locked and cannot be changed	{} ist gesperrt und kann nicht geändert werden	{} est verrouillé et ne peut pas être modifié	{} está bloqueado y no se puede cambiar

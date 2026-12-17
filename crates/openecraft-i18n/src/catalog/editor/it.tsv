@@ -57,6 +57,7 @@
 1 symbol of the plugins added to the project library	1 simbolo dei plugin aggiunto alla libreria del progetto
 1 window	1 finestra
 1. File › New creates a project (or open the demo from the welcome page).	1. File › Nuovo crea un progetto (oppure apri la demo dalla pagina iniziale).
+2D and 3D environment	Ambiente 2D e 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro 3D {} inserita
 3D macro {} saved	Macro 3D {} salvata
@@ -265,6 +266,8 @@ Archive project…	Archivia progetto…
 Arms	Bracci
 Arrange	Disponi
 Array	Campo
+Arrow at the end	Freccia alla fine
+Arrow at the start	Freccia all'inizio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Come un clic sulla pagina: un interruttore commuta, un pulsante viene premuto per un istante
 As defined by the check	Come definito dalla verifica
 As set all year	Come impostate tutto l'anno
@@ -541,6 +544,7 @@ Close page tab	Chiudi scheda pagina
 Close project	Chiudi progetto
 Close shared project	Chiudi progetto condiviso
 Closed / filled	Chiuso / pieno
+Closed arrow	Freccia chiusa
 Closed curve	Curva chiusa
 Closed {} on the project server	{} chiuso sul server di progetto
 Closes OpenECraft, installs the downloaded update and starts it again	Chiude OpenECraft, installa l'aggiornamento scaricato e lo riavvia
@@ -1062,6 +1066,7 @@ File {}	File {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	File di altri sistemi (CSV, JSON, KiCad, FreeCAD)
 Fill	Compila
 Filled	Pieno
+Filled arrow	Freccia piena
 Filter connections…	Filtra collegamenti…
 Filter…	Filtro…
 Find	Trova
@@ -1407,6 +1412,7 @@ Keep the luminaires on the ceiling	Mantieni gli apparecchi di illuminazione a so
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Kept changes	Modifiche conservate
+Kept in the settings file of the user and used by every project.	Salvato nel file delle impostazioni dell'utente e usato da ogni progetto.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Salvate nel file delle impostazioni dell'utente. Un progetto può impostare un proprio numero di passi di annullamento; il nome e i progetti recenti sono impostazioni di questo computer.
 Key tips of the ribbon	Tasti di accesso della barra multifunzione
 Key: {}	Chiave: {}
@@ -1746,6 +1752,7 @@ Next wire	Conduttore successivo
 No PLC cards in the project.	Nessuna scheda PLC nel progetto.
 No PLC inputs / outputs placed.	Nessun ingresso / uscita PLC posizionato.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nessun accessorio: pressacavi, connettori, morsetti di schermatura … entrano nella distinta base e vengono verificati rispetto al cavo.
+No arrow	Nessuna freccia
 No blind	Senza schermatura solare
 No blinds	Nessuna schermatura solare
 No bus systems.	Nessun sistema bus.
@@ -1888,6 +1895,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Apri un progetto specifico
 Open and save shared projects, lock pages	Apri e salva progetti condivisi, blocca pagine
 Open archive…	Apri archivio…
+Open arrow	Freccia aperta
 Open as project	Apri come progetto
 Open cable ducts	Apri canaline
 Open demo project	Apri progetto demo
@@ -2251,6 +2259,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Leggi un fi
 Readdress card	Reindirizza scheda
 Reading the folder…	Lettura della cartella…
 Reading the parts file	Lettura del file degli articoli
+Reading the project folder	Lettura della cartella del progetto
 Reading the reference drawing failed: {}	Lettura del disegno di riferimento non riuscita: {}
 Reading the reference drawings	Lettura dei disegni di riferimento
 Reading {}	Lettura di {}
@@ -2908,6 +2917,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
 The band of 500 mm around the task area, as far as it lies in the room	La fascia di 500 mm attorno all'area del compito visivo, per quanto si trovi nel locale
 The baselines changed meanwhile	Le baseline sono cambiate nel frattempo
+The browser keeps no settings file: the environment keeps the program default.	Il browser non ha un file delle impostazioni: l'ambiente mantiene il valore predefinito del programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
 The browser's file system cannot be used	Il file system del browser non può essere utilizzato
 The change request is gone	La richiesta di modifica non esiste più
@@ -3395,6 +3405,7 @@ Wrap width (mm)	Larghezza di a capo (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrivi il file per l'altro sistema; le importazioni successive rilevano i conflitti rispetto a questa esportazione
 Writes the program into the project; a running simulation starts at rest with it	Scrive il programma nel progetto; una simulazione in corso riparte a riposo con esso
 Writes the saved workspaces to a file for another computer	Scrive le aree di lavoro salvate in un file per un altro computer
+Writing the cache of the project folder	Scrittura della cache della cartella del progetto
 Writing…	Scrittura…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-GG

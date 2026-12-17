@@ -57,6 +57,7 @@
 1 symbol of the plugins added to the project library	1 symbol pluginů přidán do knihovny projektu
 1 window	1 okno
 1. File › New creates a project (or open the demo from the welcome page).	1. Soubor › Nový vytvoří projekt (nebo otevřete demo na úvodní stránce).
+2D and 3D environment	Prostředí 2D a 3D
 3D macro	3D makro
 3D macro {} inserted	3D makro {} vloženo
 3D macro {} saved	3D makro {} uloženo
@@ -265,6 +266,8 @@ Archive project…	Archivovat projekt…
 Arms	Ramena
 Arrange	Uspořádat
 Array	Pole
+Arrow at the end	Šipka na konci
+Arrow at the start	Šipka na začátku
 As a click on the page: a switch changes over, a push button is pressed for a moment	Jako kliknutí na stránce: spínač se přepne, tlačítko se krátce stiskne
 As defined by the check	Podle definice kontroly
 As set all year	Celoročně podle nastavení
@@ -541,6 +544,7 @@ Close page tab	Zavřít kartu stránky
 Close project	Zavřít projekt
 Close shared project	Zavřít sdílený projekt
 Closed / filled	Uzavřené / vyplněné
+Closed arrow	Uzavřená šipka
 Closed curve	Uzavřená křivka
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
@@ -1062,6 +1066,7 @@ File {}	Soubor {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CSV, JSON, KiCad, FreeCAD)
 Fill	Vyplnit
 Filled	Vyplněné
+Filled arrow	Vyplněná šipka
 Filter connections…	Filtrovat spojení…
 Filter…	Filtr…
 Find	Najít
@@ -1407,6 +1412,7 @@ Keep the luminaires on the ceiling	Ponechat svítidla na stropě
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Kept changes	Uchované změny
+Kept in the settings file of the user and used by every project.	Uloženo v souboru nastavení uživatele a použito každým projektem.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
 Key tips of the ribbon	Přístupové klávesy pásu karet
 Key: {}	Klíč: {}
@@ -1746,6 +1752,7 @@ Next wire	Další vodič
 No PLC cards in the project.	V projektu nejsou žádné karty PLC.
 No PLC inputs / outputs placed.	Nejsou umístěny žádné vstupy / výstupy PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Žádné příslušenství: vývodky, konektory, stínicí svorky … se zahrnou do kusovníku a zkontrolují vůči kabelu.
+No arrow	Bez šipky
 No blind	Bez stínění
 No blinds	Žádné stínění
 No bus systems.	Žádné sběrnicové systémy.
@@ -1888,6 +1895,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
 Open archive…	Otevřít archiv…
+Open arrow	Otevřená šipka
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
 Open demo project	Otevřít ukázkový projekt
@@ -2251,6 +2259,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Načíst so
 Readdress card	Přeadresovat kartu
 Reading the folder…	Čtení složky…
 Reading the parts file	Čtení souboru dílů
+Reading the project folder	Čtení složky projektu
 Reading the reference drawing failed: {}	Načtení referenčního výkresu selhalo: {}
 Reading the reference drawings	Načítání referenčních výkresů
 Reading {}	Čtení {}
@@ -2908,6 +2917,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pás 500 mm kolem oblasti zrakového úkolu, pokud leží v místnosti
 The baselines changed meanwhile	Základní verze se mezitím změnily
+The browser keeps no settings file: the environment keeps the program default.	Prohlížeč nemá soubor nastavení: prostředí ponechává výchozí hodnotu programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
 The browser's file system cannot be used	Souborový systém prohlížeče nelze použít
 The change request is gone	Požadavek na změnu už neexistuje
@@ -3395,6 +3405,7 @@ Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writes the saved workspaces to a file for another computer	Zapíše uložené pracovní prostory do souboru pro jiný počítač
+Writing the cache of the project folder	Zápis mezipaměti složky projektu
 Writing…	Píše…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD

@@ -491,3 +491,10 @@
 491	device.main_reference
 492	device.aux_functions
 493	project.active_representation_types
+494	project.handle_size
+495	project.key_point_radius
+496	project.key_point_time
+497	project.selection_color
+498	project.highlight_color
+499	project.new_object_color
+500	project.hide_axis_triad

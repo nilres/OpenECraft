@@ -45,9 +45,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // the system dictionary of this computer, which all projects share; 131: `fold_journal` asks
     // the editor that hosts a project folder to fold, for the pre-commit hook; 132: `plugin_pane`
     // reads the panes of the plugins, which are no commands; 133: `library_history` reads the history
-    // segments of a project folder on disk; 134 and 135: `replay_conflicts` and `take_replayed`
+    // segments of a project folder on disk; 134: `sync_library` reads another
+    // folder's library files and history; 135 and 136: `replay_conflicts` and `take_replayed`
     // decide the conflicts the session's opening of a project folder replayed.
-    assert!(all().count() <= 135, "the project commands are plugin commands: {}", all().count());
+    assert!(all().count() <= 136, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
