@@ -660,3 +660,56 @@ fn the_device_list_follows_the_project_info_a_property_of_the_devices_shows() {
     assert!(after.rows.iter().any(|r| r.iter().any(|c| c == "Plant B")));
     same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "Plant B");
 }
+
+/// Compares the derived device properties with the columns of the device list; the number of devices compared.
+fn same_as_the_device_list(prj: &Project, name: &str) -> usize {
+    use openecraft_core::properties::{get, Object};
+    let keys = ["device.main_function", "device.shown_function_text", "device.main_reference", "device.aux_functions"];
+    let an = openecraft_analysis::builtin_analysis(prj);
+    let t = openecraft_analysis::reports::device_list_in(prj, &an, &openecraft_core::tables::ViewUnits::new());
+    let mut compared = 0;
+    // The first row of a device holds its own values; the further ones (one per part) leave them empty.
+    for row in t.rows.iter().filter(|r| !r[1].is_empty()) {
+        let dev = Object::Device(row[0].clone());
+        let derived: Vec<String> = keys.iter().map(|k| get(prj, &dev, k)).collect();
+        assert_eq!(derived, row[1..5].to_vec(), "{name}: {}", row[0]);
+        compared += 1;
+    }
+    compared
+}
+
+#[test]
+fn the_derived_device_properties_are_what_the_device_list_shows() {
+    let compared: usize = openecraft_core::sample::EXAMPLES.iter().map(|ex| same_as_the_device_list(&(ex.build)(), ex.key)).sum();
+    assert!(compared > 50, "{compared}");
+}
+
+#[test]
+fn the_derived_properties_of_a_device_without_a_main_function_are_those_of_the_device_list() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::properties::{get, Object};
+    let mut prj = Project::default();
+    let symbol = |id: u64, sym: &str, tag: &str, x: f32, text: &str| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, 100.0), function_text: text.into(), ..Default::default() };
+    // The right contact is drawn first: the index sorts the auxiliary functions by place.
+    prj.pages[0].symbols = vec![
+        symbol(1, "no", "-K1", 200.0, "Right"),
+        symbol(2, "no", "-K1", 60.0, "Left"),
+        symbol(3, "term", "-X1", 200.0, "Second"),
+        symbol(4, "term", "-X1", 60.0, "First"),
+        symbol(5, "no", "-X1", 20.0, "Contact"),
+    ];
+    let (contacts, strip) = (Object::Device("-K1".into()), Object::Device("-X1".into()));
+    with_lang(Lang::En, || {
+        assert_eq!(same_as_the_device_list(&prj, "English"), 2);
+        assert_eq!(get(&prj, &contacts, "device.main_function"), "(missing main function)");
+        assert_eq!(get(&prj, &contacts, "device.shown_function_text"), "Left");
+        assert_eq!(get(&prj, &contacts, "device.aux_functions"), "2");
+        assert!(get(&prj, &strip, "device.main_function").ends_with(" ×2"));
+        assert_eq!(get(&prj, &strip, "device.shown_function_text"), "Second");
+    });
+    with_lang(Lang::De, || {
+        assert_eq!(same_as_the_device_list(&prj, "German"), 2);
+        assert_eq!(get(&prj, &contacts, "device.main_function"), "(Hauptfunktion fehlt)");
+    });
+}
