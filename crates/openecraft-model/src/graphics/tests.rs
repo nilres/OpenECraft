@@ -75,17 +75,17 @@ fn the_table_is_defined_and_removed_with_its_users() {
     layer.set_line_type("Long", &prj.line_types);
     assert_eq!(layer.line_type, LineType::Solid);
     prj.layers.push(layer);
-    prj.pages[0].shapes.push(Shape { id: 1, line_type: "Long".into(), ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id: 1, line_type: "Long".into(), ..Default::default() });
     // A gap now: the look for older versions follows.
     define_line_type(&mut prj, LineTypeDef { name: "Long".into(), pattern: vec![2.0, -1.0], ..Default::default() }).unwrap();
     assert_eq!(prj.line_types.len(), 1);
     assert_eq!(prj.layers[0].line_type, LineType::Dashed);
-    assert!(prj.pages[0].shapes[0].dashed);
+    assert!(prj.pages[0].graphics().shapes()[0].dashed);
     assert_eq!(line_type_names(&prj.line_types).last().map(String::as_str), Some("Long"));
     assert!(remove_line_type(&mut prj, "dashed").is_err());
     assert_eq!(remove_line_type(&mut prj, "Long"), Ok(2));
-    assert!(prj.line_types.is_empty() && prj.layers[0].line_type_name.is_empty() && prj.pages[0].shapes[0].line_type.is_empty());
-    assert!(prj.pages[0].shapes[0].dashed, "drawn dashed as older versions do");
+    assert!(prj.line_types.is_empty() && prj.layers[0].line_type_name.is_empty() && prj.pages[0].graphics().shapes()[0].line_type.is_empty());
+    assert!(prj.pages[0].graphics().shapes()[0].dashed, "drawn dashed as older versions do");
     assert!(remove_line_type(&mut prj, "Long").is_err());
 }
 
