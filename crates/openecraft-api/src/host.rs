@@ -794,10 +794,10 @@ pub(crate) fn is_failure(i: &Issue) -> bool {
     i.key() == Some(FAILED)
 }
 
-/// The name of the check that found an accepted issue, from its stored id (`code:hash:item`, the
-/// code `check.template` or `check`).
+/// The name of the check that found an accepted issue, from its stored finding key
+/// (`Issue::finding_key`, the code `check.template` or `check`).
 pub fn accepted_check(id: &str) -> &str {
-    id.split(':').next().unwrap_or_default().split('.').next().unwrap_or_default()
+    openecraft_core::issue::key_check(id)
 }
 
 /// A check run of a scope (roadmap F15.3) with the project's settings applied: the issues

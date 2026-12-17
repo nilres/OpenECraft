@@ -9,7 +9,7 @@ is in [architecture-analysis.md](architecture-analysis.md). The architecture the
 
 ```
 openecraft-query (generic engine, no dependencies) ─► openecraft-core (`changes`: input keys of a change)
-openecraft-jobs (cancellable jobs, progress, partial results; no dependencies) ─► openecraft-canvas (`jobs`), openecraft-session (analysis and checks beside the window)
+openecraft-jobs (cancellable jobs, progress, partial results; no dependencies) ─► openecraft-core (`store::cache`: writes of the open cache), openecraft-canvas (`jobs`), openecraft-session (analysis and checks beside the window)
 openecraft-i18n ──┐
 openecraft-fonts ─┤
 openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / openecraft-edz / openecraft-scan
@@ -113,7 +113,8 @@ module they test.
 holds the built-in check registry (`checks::builtin`, the implementations only it uses and
 `run_builtin`), the built-in report registry (`reports::builtin` with the report tables),
 the analysis built with them (`builtin_analysis`, `checked_analysis`) and the exports that
-need an analysis (`page_svg`, `pages_dxf`, `archive`, `verify`). Core code takes the
+need an analysis (`page_svg`, `pages_dxf`, `archive`, `verify`, and `incoming::verify_incoming`, the
+verification of an incoming project against a reference with `compare::changes`). Core code takes the
 analysis and the reports from its callers and never names the built-in registries (a
 convention test enforces it); the tests of core that need them live in the unit tests
 of the moved modules or in `crates/openecraft-analysis/tests/it`, which may use core's
@@ -161,7 +162,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the project store modules call no `std::fs`, a convention test),
    `ttf` (TrueType reader and
    subsetter for PDF fonts), `params` (typed parameters and
-   `Text`), `table` (report tables), `parallel` (work spread over the threads), `sort_key` (keys of a
+   `Text`), `table` (report tables), `parallel` (work spread over the threads), `phases` (the time an open takes in each of its
+   phases, measured only when a caller asks: plan 3.27 PR 5), `sort_key` (keys of a
    manual order: base-62 texts, a key between two others), `item_number` (structured item numbers of
    library items: segments, compared segment by segment, numerically where both are digits), `format_lang`
    (the format language of block properties: lexer, parser, printer, values with units,
@@ -303,7 +305,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `history/<client>/<date>-<copy>-<session>.jsonl` under `journal/history.lock`, the working copy's
    ID and number kept in the computer's record (`working_copy::Computer::copies`); `history::library` reads
    the entries back on demand, each item's in the order of their hash chain, with its changed date and
-   whether it was changed outside the history),
+   whether it was changed outside the history; `store/library_sync` is the rule of a library sync from another
+   folder, roadmap 3.13 PR 4: the items matched by ID, else by kind and key, compared by the chains of
+   both histories, so that an older copy or an item one side removed is reported, not taken; a take goes
+   through the library files (`storage::library::with_files`) and leaves its notes on the writer),
    `share` (share links: the project in
    the address of the web editor), `collab`, `projects` (also the project name rules, the
    project of a file dropped onto the window), `project_copy` (copies of a project by scope:
@@ -415,7 +420,8 @@ refer to each other (the registry kinds take an `&Analysis`).
   (`cancel()`, `progress()`, `take_partials()`, `take()` giving an `Outcome`: done, cancelled, or failed by a
   panic). Cancelling is cooperative: the job stops at its next check. A `Runner` is the injected spawn and
   notify (repaint); `Runner::inline()` runs the work at once, the path without threads, with the same results.
-  `Slots` keeps one job per key, so a newer job of the key (a revision) cancels the older one. Analysis on
+  `Slots` keeps one job per key, so a newer job of the key (a revision) cancels the older one; the writes of the
+  open cache of project folders (`openecraft_core::store::cache::Writer`, plan 3.27) are such jobs, one per folder. Analysis on
   workers (1.3) is built on it; jobs on a server are 5.7. A page has one thread, so a job for another instance of
   the module (1.6) cannot be a closure: `openecraft_jobs::remote::{Kind, run}` names it, with a text input and a
   text output (`openecraft_session::worker` has the check).
