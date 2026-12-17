@@ -336,7 +336,6 @@ Conductors selected for current-carrying capacity and voltage drop	Vodiče zvole
 Conduit	Elektroinstalační trubka
 Connected	Obsazeno
 Connection definition point on page {} is not on a wire	Bod definice spojení na stránce {} neleží na vodiči
-Connection definitions	Definice spojení
 Connection list	Seznam spojení
 Connection point descriptions	Popisy přípojných bodů
 Connection point {} is in more than one pair the current passes through	Přípojný bod {} je ve více než jednom páru, kterým prochází proud
@@ -347,6 +346,7 @@ Connection symbols	Symboly spojení
 Connection type	Typ připojení
 Connection {}	Spojení {}
 Connection {} has contradicting connection definition points	Spojení {} má protichůdné body definice spojení
+Connection {} is drawn: its planned definition point on page {} is not read	Spojení {} je nakresleno: jeho plánovaný bod definice na stránce {} se nečte
 Connections of the conductors	Spoje vodičů
 Connector pin-outs and flat cables	Zapojení konektorů a ploché kabely
 Connector pin-outs: mating faces and pin tables (SVG)	Zapojení konektorů: čelní strany a tabulky pinů (SVG)
@@ -467,6 +467,7 @@ Daylight: the room has no window to the sky, asked for {}	Denní světlo: místn
 Default {} ({})	Výchozí {} ({})
 Definition	Definice
 Definition points on no line	Body definice mimo vedení
+Definition points that contradict each other	Protichůdné body definice
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
