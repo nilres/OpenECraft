@@ -3748,8 +3748,9 @@ dependencies = [
 name = "openecraft-canvas"
 version = "0.1.6"
 dependencies = [
- "eframe",
  "egui",
+ "egui_glow",
+ "glow",
  "log",
  "openecraft-analysis",
  "openecraft-api",
