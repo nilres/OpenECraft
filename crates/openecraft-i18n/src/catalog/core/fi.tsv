@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Rajakytkin sulkeutuva (NFPA)
 Line reactor	Verkkokuristin
 Linear motor 3-phase	Lineaarimoottori, 3-vaiheinen
 Lines of the type {} are drawn dashed.	Tyypin {} viivat piirretään katkoviivoina.
+List of values	Arvoluettelo
 Literal braces	Aaltosulkeet (kirjaimellisesti)
 Litre per minute	Litra minuutissa
 Litre per second	Litra sekunnissa
@@ -1107,6 +1108,7 @@ Marking (Excel)	Merkinnät (Excel)
 Mass	Massa
 Mating faces	Liitinpinnat
 Max. pressure (bar)	Enimmäispaine (bar)
+Maximum	Maksimi
 Maximum ambient temperature	Suurin ympäristön lämpötila
 Maximum conductor cross-section	Suurin johdinpoikkipinta-ala
 Maximum installation altitude	Suurin asennuskorkeus
@@ -1144,6 +1146,7 @@ Millibar	Millibaari
 Millimetre	Millimetri
 Millisecond	Millisekunti
 Millivolt	Millivoltti
+Minimum	Minimi
 Minimum ambient temperature	Pienin ympäristön lämpötila
 Minimum bending radius	Pienin taivutussäde
 Minimum clearance	Vähimmäisetäisyys

@@ -12,6 +12,7 @@ A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
 A page type key is lower case letters, digits and _: {}	页类型的键由小写字母、数字和 _ 组成：{}
 A page type that connects automatically must be analysed	自动连接的页类型必须被分析
+A report definition named {} exists already	已存在名为 {} 的报表定义
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
 A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
@@ -1357,8 +1358,8 @@ The copies would leave the page	副本将移出页面
 The counting step must be at least 1	计数步长必须至少为 1
 The cross references (default: shown)	交叉引用（默认：显示）
 The cycle time has to be between 1 and 10000 ms	周期时间必须在 1 到 10000 ms 之间
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate), groups, total, code (a step of list_report_steps)	JSON 格式的定义，含名称 (snake_case) 和标题：root (page, device, function, cable 或 part), filter, sorts (format, descending) 和 columns (header, format, width, optional, aggregate), groups, total，code (list_report_steps 的步骤)
-The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate), groups, total	JSON 格式的定义：root (page, device, function, cable 或 part), filter, sorts (format, descending) 和 columns (header, format, width, optional, aggregate), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON 格式的定义，含名称 (snake_case) 和标题：root (page, device, function, cable 或 part), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total，code (list_report_steps 的步骤)
+The definition as JSON: root (page, device, function, cable or part), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 格式的定义：root (page, device, function, cable 或 part), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	设备无法放入导轨 {}
 The drawing as DXF text	DXF 文本形式的图纸
 The end: from or to	端点：from 或 to

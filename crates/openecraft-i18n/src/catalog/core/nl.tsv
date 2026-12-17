@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
+List of values	Lijst met waarden
 Literal braces	Accolades (letterlijk)
 Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
@@ -1107,6 +1108,7 @@ Marking (Excel)	Markering (Excel)
 Mass	Massa
 Mating faces	Steekzijden
 Max. pressure (bar)	Max. druk (bar)
+Maximum	Maximum
 Maximum ambient temperature	Maximale omgevingstemperatuur
 Maximum conductor cross-section	Maximale aderdoorsnede
 Maximum installation altitude	Maximale opstellingshoogte
@@ -1143,6 +1145,7 @@ Millibar	Millibar
 Millimetre	Millimeter
 Millisecond	Milliseconde
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimale omgevingstemperatuur
 Minimum bending radius	Minimale buigradius
 Minimum clearance	Minimale afstand

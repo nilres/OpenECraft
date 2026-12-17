@@ -12,6 +12,7 @@ A page named {} already exists	Sivu nimeltä {} on jo olemassa
 A page needs a name	Sivulla on oltava nimi
 A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
 A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
+A report definition named {} exists already	Raporttimääritys nimeltä {} on jo olemassa
 A segment cannot be moved below itself	Segmenttiä ei voi siirtää itsensä alle
 A segment needs two different nodes	Osuus tarvitsee kaksi eri solmua
 A standard cannot hold {} yet: only {}	Standardi ei vielä voi sisältää kohdetta {}: vain {}
@@ -1369,8 +1370,8 @@ The counters this computer kept for the project, by client number	Laskurit, jotk
 The counting step must be at least 1	Laskennan askeleen on oltava vähintään 1
 The cross references (default: shown)	Ristiviittaukset (oletus: näytetään)
 The cycle time has to be between 1 and 10000 ms	Kiertoajan on oltava välillä 1–10000 ms
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate), groups, total, code (a step of list_report_steps)	Määritys JSON-muodossa nimineen (snake_case) ja otsikkoineen: root (page, device, function, cable tai part), filter, sorts (format, descending) ja columns (header, format, width, optional, aggregate), groups, total, code (list_report_steps-komennon vaihe)
-The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate), groups, total	Määritys JSON-muodossa: root (page, device, function, cable tai part), filter, sorts (format, descending) ja columns (header, format, width, optional, aggregate), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Määritys JSON-muodossa nimineen (snake_case) ja otsikkoineen: root (page, device, function, cable tai part), filter, each, sorts (format, descending) ja columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps-komennon vaihe)
+The definition as JSON: root (page, device, function, cable or part), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Määritys JSON-muodossa: root (page, device, function, cable tai part), filter, each, sorts (format, descending) ja columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Laitteet eivät mahdu kiskolle {}
 The drawing as DXF text	Piirustus DXF-tekstinä
 The end: from or to	Pää: from tai to

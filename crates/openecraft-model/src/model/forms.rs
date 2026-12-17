@@ -469,6 +469,11 @@ pub struct ReportDef {
     pub root: ReportRoot,
     /// A format that gives true for the objects listed; empty: all of them.
     pub filter: String,
+    /// A set of each object (`device_functions`, `connection_points[kind = "PE"]`) that gives a
+    /// row per element, whose sorts, groups and columns are read at the element first and then at the
+    /// object; empty: a row per object.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub each: String,
     /// Formats sorted by, first one first; objects equal in all keep their order.
     pub sorts: Vec<ReportSort>,
     /// Formats whose values together make one row of all objects that give them, in the
@@ -485,10 +490,25 @@ pub struct ReportDef {
 }
 
 impl ReportDef {
-    /// Its formats: the filter, the sorts, the groups, the columns.
+    /// Its formats: the filter, the set of `each`, the sorts, the groups, the columns.
     pub fn formats(&self) -> impl Iterator<Item = &String> {
-        std::iter::once(&self.filter).chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
+        [&self.filter, &self.each].into_iter().chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
     }
+
+    /// The format `i` of [`ReportDef::formats`] written for the object, with the place its own text begins: one read
+    /// at the elements of `each` as a `map` over them, where its names are looked up as they are read.
+    pub fn at_object(&self, i: usize, text: &str) -> (String, usize) {
+        let each = self.each.trim();
+        if i < 2 || each.is_empty() || text.trim().is_empty() {
+            return (text.to_string(), 0);
+        }
+        // Line ends: a comment ends there.
+        let before = format!("map({each}\n, (");
+        (format!("{before}{text}{}", Self::AFTER), before.len())
+    }
+
+    /// What [`ReportDef::at_object`] writes after the text of a format at the elements.
+    pub const AFTER: &'static str = "\n))";
 
     /// The name of its root or of an aggregate this version does not know: the definition does not run here.
     pub fn unknown(&self) -> Option<&str> {
@@ -506,7 +526,7 @@ impl ReportDef {
 
     /// [`ReportDef::formats`] to change, in the same order.
     pub fn formats_mut(&mut self) -> impl Iterator<Item = &mut String> {
-        std::iter::once(&mut self.filter).chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
+        [&mut self.filter, &mut self.each].into_iter().chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
     }
 }
 
@@ -527,6 +547,22 @@ pub enum ReportRoot {
 }
 
 impl ReportRoot {
+    /// The kinds this version knows, in the order they are offered; a new one is entered here and in
+    /// [`ReportRoot::title`].
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part];
+
+    /// The name of the kind as it is shown; that of a newer version as it is stored.
+    pub fn title(&self) -> &str {
+        match self {
+            ReportRoot::Page => tr("Pages"),
+            ReportRoot::Device => tr("Devices"),
+            ReportRoot::Function => tr("Functions"),
+            ReportRoot::Cable => tr("Cables"),
+            ReportRoot::Part => tr("Parts"),
+            ReportRoot::Unknown(name) => name,
+        }
+    }
+
     /// The kind of object whose properties the formats of a definition read.
     pub fn class(&self) -> ObjectClass {
         match self {
@@ -550,7 +586,9 @@ pub struct ReportSort {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ReportColumn {
-    pub header: String,
+    /// Shown as it is, but a header of a shipped definition, borrowed from the catalog, is
+    /// translated where the table is shown.
+    pub header: std::borrow::Cow<'static, str>,
     pub format: String,
     /// Relative width; 0: 1.
     pub width: f32,
@@ -558,6 +596,13 @@ pub struct ReportColumn {
     pub optional: bool,
     /// How the values of the objects of a row are combined; none: the first object's.
     pub aggregate: Option<Aggregate>,
+    /// The column holds device tags: report pages may show only some of their aspects.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub tags: bool,
+    /// The column lists device tags, each linking to the main function of its device on a
+    /// report page.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub device_links: bool,
 }
 
 /// How a [`ReportColumn`] combines the values of the objects of a group or total row.
@@ -575,4 +620,22 @@ pub enum Aggregate {
     /// The name of one of a newer version, as [`ReportRoot::Unknown`].
     #[serde(untagged)]
     Unknown(String),
+}
+
+impl Aggregate {
+    /// The aggregates this version knows, in the order they are offered.
+    pub const ALL: &'static [Aggregate] = &[Aggregate::Count, Aggregate::Sum, Aggregate::Min, Aggregate::Max, Aggregate::Avg, Aggregate::List];
+
+    /// The name of the aggregate as it is shown; that of a newer version as it is stored.
+    pub fn title(&self) -> &str {
+        match self {
+            Aggregate::Count => tr("Count"),
+            Aggregate::Sum => tr("Sum"),
+            Aggregate::Min => tr("Minimum"),
+            Aggregate::Max => tr("Maximum"),
+            Aggregate::Avg => tr("Average"),
+            Aggregate::List => tr("List of values"),
+            Aggregate::Unknown(name) => name,
+        }
+    }
 }

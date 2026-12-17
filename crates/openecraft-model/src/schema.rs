@@ -186,16 +186,20 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
 }
 
 /// The formats of the report definitions that read the property `id`: the index of the definition and
-/// of the format in it, with a property of the kind and the name of the definition that has the format.
-fn report_formats(prj: &Project, id: PropId) -> Vec<(usize, usize, PropDef)> {
+/// of the format in it, the place its text begins in the format bound ([`ReportDef::at_object`]), and a property
+/// of the kind and the name of the definition that has this format.
+///
+/// [`ReportDef::at_object`]: crate::model::forms::ReportDef::at_object
+fn report_formats(prj: &Project, id: PropId) -> Vec<(usize, usize, usize, PropDef)> {
     let mut out = Vec::new();
     for (r, def) in prj.forms.report_defs.iter().enumerate() {
         for (i, text) in def.formats().enumerate() {
             let d = PropDef { key: def.name.clone(), class: def.root.class(), ..Default::default() };
+            let (text, start) = def.at_object(i, text);
             // A text that does not parse reads nothing.
-            let Ok(format) = crate::block_format::bind(prj, &d, text, &[]) else { continue };
-            if format.bindings.iter().any(|b| b.id == id) {
-                out.push((r, i, PropDef { format, ..d }));
+            let Ok(format) = crate::block_format::bind(prj, &d, &text, &[]) else { continue };
+            if format.bindings.iter().any(|b| b.id == id && b.start >= start) {
+                out.push((r, i, start, PropDef { format, ..d }));
             }
         }
     }
@@ -203,8 +207,17 @@ fn report_formats(prj: &Project, id: PropId) -> Vec<(usize, usize, PropDef)> {
 }
 
 /// The texts of [`report_formats`] after the rename, with their places.
-fn report_texts(prj: &Project, formats: &[(usize, usize, PropDef)], id: PropId, old: &str, new_key: &str) -> Result<Vec<(usize, usize, String)>, String> {
-    formats.iter().map(|(r, i, d)| crate::block_format::renamed(prj, d, id, old, new_key).map(|f| (*r, *i, f.text))).collect()
+fn report_texts(prj: &Project, formats: &[(usize, usize, usize, PropDef)], id: PropId, old: &str, new_key: &str) -> Result<Vec<(usize, usize, String)>, String> {
+    let own_text = |start: usize, before: &PropDef, after: crate::model::properties::FormatDef| -> String {
+        if start == 0 {
+            return after.text;
+        }
+        // The set before the text may have grown or shrunk with the name.
+        let spans = before.format.bindings.iter().zip(&after.bindings).filter(|(b, _)| b.start < start);
+        let start = spans.fold(start, |at, (b, a)| at + (a.end - a.start) - (b.end - b.start));
+        after.text[start..after.text.len() - crate::model::forms::ReportDef::AFTER.len()].to_string()
+    };
+    formats.iter().map(|(r, i, start, d)| crate::block_format::renamed(prj, d, id, old, new_key).map(|f| (*r, *i, own_text(*start, d, f)))).collect()
 }
 
 /// Removes a user defined property with its values by id (see `properties::undefine`).

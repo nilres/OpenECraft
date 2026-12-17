@@ -42,6 +42,7 @@ At rest	I vila
 Automatic	Automatisk
 Automation	Automatisering
 Aux	Hjälp
+Average	Medel
 Average illuminance	Medelbelysningsstyrka
 Barrier	Skydd
 Below	Nedanför
@@ -184,6 +185,7 @@ Diode	Diod
 Direction	Riktning
 Discard	Ignorera
 Discard changes	Släng ändringarna
+Discard the unsaved changes of {}?	Vill du ignorera de osparade ändringarna i {}?
 Disconnector, main switch	Frånskiljare, huvudbrytare
 Display	Visning
 Document	Dokument
@@ -808,6 +810,7 @@ Texts	Texter
 The PLC plugin is switched off	PLC-pluginet är avstängt
 The change could not be made an undo step and was not made	Ändringen kunde inte bli ett ångra-steg och gjordes inte
 The doors shown closed (otherwise they are left out and the inside shows)	Dörrarna visas stängda (annars utelämnas de och insidan syns)
+The first {} of {} rows	De första {} av {} rader
 The freestanding PV array {} stands outside the plot boundary	Det markmonterade solcellsfältet {} står utanför tomtgränsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Bländningen värderas vid antagna sittplatser: i ett rutnät, sittande, med blicken längs rummets båda axlar
 The glare rating UGR {} is above its limit of {}	Bländningsvärderingen UGR {} ligger över sitt gränsvärde på {}

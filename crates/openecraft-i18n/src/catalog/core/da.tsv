@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Endestopkontakt sluttekontakt (NFPA)
 Line reactor	Netdrossel
 Linear motor 3-phase	Lineærmotor 3-faset
 Lines of the type {} are drawn dashed.	Linjer af typen {} tegnes stiplede.
+List of values	Liste med værdier
 Literal braces	Krøllede parenteser (bogstaveligt)
 Litre per minute	Liter pr. minut
 Litre per second	Liter pr. sekund
@@ -1107,6 +1108,7 @@ Marking (Excel)	Mærkater (Excel)
 Mass	Masse
 Mating faces	Stiksider
 Max. pressure (bar)	Maks. tryk (bar)
+Maximum	Maksimum
 Maximum ambient temperature	Maksimal omgivelsestemperatur
 Maximum conductor cross-section	Maksimalt ledertværsnit
 Maximum installation altitude	Maksimal opstillingshøjde
@@ -1144,6 +1146,7 @@ Millibar	Millibar
 Millimetre	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimal omgivelsestemperatur
 Minimum bending radius	Minimal bøjningsradius
 Minimum clearance	Minimumsafstand

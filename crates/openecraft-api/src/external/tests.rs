@@ -937,17 +937,21 @@ fn the_answer_of_a_report_step_keeps_the_total_row_and_the_widths_unless_it_says
     sent.push(vec!["A".into(), "2".into()], None);
     sent.push(vec![String::new(), "2".into()], None);
     (sent.sum_rows, sent.not_summed) = (1, vec![0]);
+    (sent.tag_columns, sent.device_link_columns) = (vec![0], vec![0]);
     let answer = |more: Value| {
         let mut a = json!({ "headers": ["Part", "Qty"], "rows": [["A", "2"], ["", "2"]] });
         a.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
         step_table(&sent, a, 1)
     };
+    let t = answer(json!({ "tag_columns": [1] })).unwrap();
+    assert_eq!((t.tag_columns, t.device_link_columns), (vec![1], vec![0]), "the links of the tags stay");
     let t = answer(json!({})).unwrap();
     assert_eq!((t.sum_rows, t.widths, t.not_summed), (1, vec![3.0, 1.0], vec![0]), "a form would add the total to its own");
     let t = answer(json!({ "sum_rows": 0, "widths": [1, 2], "not_summed": [] })).unwrap();
     assert_eq!((t.sum_rows, t.widths, t.not_summed), (0, vec![1.0, 2.0], Vec::new()));
     let t = answer(json!({ "headers": ["Part", "Price"] })).unwrap();
     assert_eq!((t.sum_rows, t.widths), (0, vec![1.0, 1.0]), "other columns: a table of its own");
+    assert!(t.tag_columns.is_empty() && t.device_link_columns.is_empty());
     assert!(answer(json!({ "sum_rows": "one" })).is_err());
 }
 

@@ -1037,6 +1037,7 @@ Limit switch NO (NFPA)	Finecorsa NA (NFPA)
 Line reactor	Reattanza di rete
 Linear motor 3-phase	Motore lineare trifase
 Lines of the type {} are drawn dashed.	Le linee del tipo {} vengono disegnate tratteggiate.
+List of values	Elenco di valori
 Literal braces	Parentesi graffe letterali
 Litre per minute	Litro al minuto
 Litre per second	Litro al secondo
@@ -1107,6 +1108,7 @@ Marking (Excel)	Marcatura (Excel)
 Mass	Massa
 Mating faces	Facce di accoppiamento
 Max. pressure (bar)	Pressione max. (bar)
+Maximum	Massimo
 Maximum ambient temperature	Temperatura ambiente massima
 Maximum conductor cross-section	Sezione massima del conduttore
 Maximum installation altitude	Altitudine d'installazione massima
@@ -1144,6 +1146,7 @@ Millibar	Millibar
 Millimetre	Millimetro
 Millisecond	Millisecondo
 Millivolt	Millivolt
+Minimum	Minimo
 Minimum ambient temperature	Temperatura ambiente minima
 Minimum bending radius	Raggio di curvatura minimo
 Minimum clearance	Distanza minima

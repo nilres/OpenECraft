@@ -1238,6 +1238,7 @@ Lines of the type {} are drawn dashed.	Linien vom Typ {} werden gestrichelt geze
 Link {} joins two building entries of the same room	Verbindung {} verbindet zwei Gebäudeeinführungen desselben Raums	La liaison {} relie deux entrées de bâtiment de la même pièce	El enlace {} une dos entradas de edificio de la misma sala
 Link {}: a building entry it joins no longer exists	Verbindung {}: eine verbundene Gebäudeeinführung existiert nicht mehr	Liaison {} : une entrée de bâtiment qu'elle relie n'existe plus	Enlace {}: una entrada de edificio que une ya no existe
 Liquid level	Füllstand	Niveau	Nivel
+List of values	Liste der Werte	Liste des valeurs	Lista de valores
 Literal braces	Geschweifte Klammern (wörtlich)	Accolades littérales	Llaves literales
 Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
@@ -1322,6 +1323,7 @@ Mass	Masse	Masse	Masa
 Matches nothing in the project	Passt zu nichts im Projekt	Ne correspond à rien dans le projet	No coincide con nada del proyecto
 Mating faces	Steckseiten	Faces d'accouplement	Caras de acoplamiento
 Max. pressure (bar)	Max. Druck (bar)	Pression max. (bar)	Presión máx. (bar)
+Maximum	Maximum	Maximum	Máximo
 Maximum ambient temperature	Maximale Umgebungstemperatur	Température ambiante maximale	Temperatura ambiente máxima
 Maximum conductor cross-section	Maximaler Leiterquerschnitt	Section de conducteur maximale	Sección máxima del conductor
 Maximum installation altitude	Maximale Aufstellhöhe	Altitude d'installation maximale	Altitud de instalación máxima
@@ -1360,6 +1362,7 @@ Millibar	Millibar	Millibar	Milibar
 Millimetre	Millimeter	Millimètre	Milímetro
 Millisecond	Millisekunde	Milliseconde	Milisegundo
 Millivolt	Millivolt	Millivolt	Milivoltio
+Minimum	Minimum	Minimum	Mínimo
 Minimum ambient temperature	Minimale Umgebungstemperatur	Température ambiante minimale	Temperatura ambiente mínima
 Minimum bending radius	Minimaler Biegeradius	Rayon de courbure minimal	Radio de curvatura mínimo
 Minimum clearance	Mindestabstand	Distance minimale	Distancia mínima
