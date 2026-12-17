@@ -305,8 +305,8 @@ impl Density {
         let (interact, button_padding, item_spacing) = match self {
             Density::Compact => (20.0, egui::vec2(6.0, 3.0), egui::vec2(6.0, 4.0)),
             Density::Comfortable => (28.0, egui::vec2(9.0, 5.0), egui::vec2(8.0, 6.0)),
-            // No smaller than 40 points: a thumb at the workbench.
-            Density::Touch => (40.0, egui::vec2(12.0, 8.0), egui::vec2(10.0, 8.0)),
+            // What is pressed at the workbench (wiring, mounting), with gloves or a thumb.
+            Density::Touch => (WORKBENCH_TARGET, egui::vec2(12.0, 9.0), egui::vec2(8.0, 8.0)),
         };
         Sizes { interact, button_padding, item_spacing }
     }
@@ -325,14 +325,51 @@ pub fn density(ctx: &egui::Context, density: Density) {
     ctx.all_styles_mut(|s| density.apply_to(&mut s.spacing));
 }
 
-/// The smallest side of what is pressed at the workbench (wiring, mounting), with gloves or a thumb.
+/// The smallest side of what is pressed at the workbench (wiring, mounting), with gloves or a thumb:
+/// the height of a row in [`Density::Touch`].
 pub const WORKBENCH_TARGET: f32 = 44.0;
 
-/// The sizes of the workbench panes, in tablet mode or not.
+/// The sizes of the workbench panes, in tablet mode or not: those of [`Density::Touch`].
 pub fn workbench(s: &mut egui::style::Spacing) {
-    s.interact_size.y = WORKBENCH_TARGET;
-    s.button_padding = egui::vec2(12.0, 9.0);
-    s.item_spacing = egui::vec2(8.0, 8.0);
+    Density::Touch.apply_to(s);
+}
+
+// The sizes of the shell's own rows and frames, from the spacing of the density (`Density::apply_to`).
+// Each is what it was before the densities at `Density::Compact`.
+
+/// A row of a list with an icon and one line (the entries of File).
+pub fn list_row(s: &egui::style::Spacing) -> f32 {
+    s.interact_size.y + 10.0
+}
+
+/// A row of two lines (a recent project), an entry with a large icon (an export) or a square
+/// preview to pick (a junction).
+pub fn large_row(s: &egui::style::Spacing) -> f32 {
+    s.interact_size.y + 24.0
+}
+
+/// A tab in a list of tabs on the left (the pages of Settings).
+pub fn side_tab(s: &egui::style::Spacing) -> f32 {
+    s.interact_size.y + 4.0
+}
+
+/// One of the three rows of a ribbon tab: the height of a small button.
+pub fn ribbon_row(s: &egui::style::Spacing) -> f32 {
+    s.interact_size.y + 2.0
+}
+
+/// The margin inside a card.
+pub fn card_margin(s: &egui::style::Spacing) -> egui::Margin {
+    margin(s.button_padding + egui::vec2(4.0, 5.0))
+}
+
+/// The margin inside a toolbar.
+pub fn toolbar_margin(s: &egui::style::Spacing) -> egui::Margin {
+    margin(s.button_padding + egui::vec2(2.0, 2.0))
+}
+
+fn margin(v: egui::Vec2) -> egui::Margin {
+    egui::Margin::symmetric(v.x.round() as i8, v.y.round() as i8)
 }
 
 #[cfg(test)]

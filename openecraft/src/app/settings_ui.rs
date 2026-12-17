@@ -47,7 +47,7 @@ impl App {
                         let btn = egui::Button::selectable(selected, text)
                             .fill(if selected { surf.tab_active_bg } else { egui::Color32::TRANSPARENT })
                             .corner_radius(egui::CornerRadius::same(5))
-                            .min_size(egui::vec2(ui.available_width(), 24.0));
+                            .min_size(egui::vec2(ui.available_width(), crate::style::side_tab(ui.spacing())));
                         ui.with_layout(egui::Layout::top_down_justified(egui::Align::LEFT), |ui| ui.add_enabled(enabled, btn)).inner
                     };
                     ui.label(RichText::new(tr("Project")).small().strong().weak());
