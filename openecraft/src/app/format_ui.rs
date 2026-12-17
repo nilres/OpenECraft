@@ -78,7 +78,7 @@ impl App {
             Target::PropertyDraft(generation) => return self.properties_ui.set_draft_format(*generation, &draft.opened, &draft.text),
             Target::Definition(key) => key,
         };
-        if draft.project == crate::projects::MAIN && self.remote.viewer() {
+        if draft.project == crate::projects::MAIN && self.main_view_only() {
             return Err(tr("You may only view this project.").into());
         }
         let Some(mut d) = formattable(&self.session.prj).find(|d| d.key == *key && d.format.text == draft.opened).cloned() else {
@@ -118,6 +118,14 @@ impl App {
         let (window, esc) = self.dialogs.window(ctx, tr("Format"), "format", None);
         if esc {
             return;
+        }
+        if let Some(back) = self.tab_step(super::commands_ui::Tabbed::Format) {
+            let tab = openecraft_ui::tabs::cycle(&[Tab::Text, Tab::Elements], draft.tab, back);
+            // A row being typed on the Elements tab is dropped with the tab.
+            if tab != draft.tab {
+                draft.editing = None;
+            }
+            draft.tab = tab;
         }
         let (mut open, mut save, mut cancel, mut switch, mut edits) = (true, false, false, None, Vec::new());
         let def = self.format_def(&draft);
