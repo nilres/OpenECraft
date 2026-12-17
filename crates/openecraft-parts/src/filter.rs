@@ -82,6 +82,10 @@ impl CategoryOrder {
     /// The place of a category known by any of `names` (its stored and its shown name):
     /// the first entry naming it, after all entries for one not named.
     pub fn rank(&self, names: &[&str]) -> usize {
+        // Asked for every part in every frame: without a tree nothing is compared.
+        if self.0.is_empty() {
+            return 0;
+        }
         let names: Vec<String> = names.iter().map(|n| n.trim().to_lowercase()).collect();
         self.0.iter().position(|c| names.contains(c)).unwrap_or(self.0.len())
     }
