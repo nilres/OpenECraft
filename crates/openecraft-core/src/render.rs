@@ -358,7 +358,6 @@ pub fn draw_shape(d: &mut dyn Draw, s: &Shape, ink: Ink) {
     draw_shape_on_layer(d, s, ink, graphics::Look::NONE);
 }
 
-/// A shape with the line weight and line type of its layer where it has none of its own.
 /// The width a shape's lines are drawn with: its own, the layer's or the symbol line.
 pub fn shape_width(s: &Shape, look: graphics::Look) -> f32 {
     match look.weight(s.width) {
@@ -367,6 +366,7 @@ pub fn shape_width(s: &Shape, look: graphics::Look) -> f32 {
     }
 }
 
+/// A shape with the line weight and line type of its layer where it has none of its own.
 fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
     let width = shape_width(s, look);
     let (pts, closed) = graphics::outline(s);
