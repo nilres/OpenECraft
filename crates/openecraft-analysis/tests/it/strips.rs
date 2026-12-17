@@ -387,4 +387,7 @@ fn connection_point_designations_of_a_terminal_name_its_clamps() {
     let (at, to) = if w.from.starts_with("-X1:1:") { (&w.from, &w.to) } else { (&w.to, &w.from) };
     set_termination(&mut prj, "-X1", "", Some(Termination::Pin));
     assert_eq!(termination_of(&prj, at, to), Some(Termination::Pin));
+    // One chosen for the terminal before its points were named still holds.
+    set_termination(&mut prj, "-X1:1", "", Some(Termination::Bare));
+    assert_eq!(termination_of(&prj, at, to), Some(Termination::Bare));
 }

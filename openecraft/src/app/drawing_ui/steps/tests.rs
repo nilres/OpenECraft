@@ -331,7 +331,37 @@ fn cable_definition_steps_are_one_step_each_and_the_cable_data_follows_the_wire_
 
 #[test]
 fn the_texts_of_interruption_points_are_placed_by_the_command_of_the_plugin() {
-    let mut session = Session::new(sample::EXAMPLES.iter().map(|e| (e.build)()).find(|p| p.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.sym == "intr"))).expect("an example with interruption points"), None);
+    let (mut session, page, rows) = interruption_points();
+    let side = |s: &Session| s.prj.pages[page].symbols[rows[0].0].text_side;
+    one_step(&mut session, "place_interruption_texts", |s| run(s, Step::InterruptionSide(page, rows.clone(), TextSide::Above, false)));
+    assert_eq!(side(&session), TextSide::Above);
+    assert!(rows.iter().all(|&(i, _)| session.prj.pages[page].symbols[i].text_side == TextSide::Above));
+    one_step(&mut session, "place_interruption_texts", |s| run(s, Step::InterruptionSide(page, rows.clone(), TextSide::Auto, true)));
+    assert_eq!(side(&session), TextSide::Auto);
+    assert!(rows.iter().all(|&(i, _)| !session.prj.pages[page].symbols[i].text_along));
+}
+
+#[test]
+fn interruption_points_are_made_incoming_or_outgoing_in_one_step() {
+    let (mut session, page, rows) = interruption_points();
+    let directions = |s: &Session| rows.iter().map(|&(i, _)| references::chain_direction(&s.prj.pages[page].symbols[i])).collect::<Vec<_>>();
+    assert!(directions(&session).iter().all(Option::is_none));
+    one_step(&mut session, "set_interruption_direction", |s| run(s, Step::InterruptionDirection(page, rows.clone(), "Incoming".into())));
+    assert!(directions(&session).iter().all(|d| *d == Some(false)));
+    // The same again writes nothing.
+    let rev = session.history.rev;
+    run(&mut session, Step::InterruptionDirection(page, rows.clone(), "Incoming".into()));
+    assert_eq!(session.history.rev, rev);
+    one_step(&mut session, "set_interruption_direction", |s| run(s, Step::InterruptionDirection(page, rows.clone(), "Outgoing".into())));
+    assert!(directions(&session).iter().all(|d| *d == Some(true)));
+    one_step(&mut session, "set_interruption_direction", |s| run(s, Step::InterruptionDirection(page, rows.clone(), String::new())));
+    assert!(directions(&session).iter().all(Option::is_none));
+    refused(&mut session, Step::InterruptionDirection(page, vec![(rows[0].0, rows[0].1 + 1)], "Incoming".into()));
+}
+
+/// An example with interruption points: the session, the page row and up to two of its points (rows and ids).
+fn interruption_points() -> (Session, usize, Vec<(usize, u64)>) {
+    let session = Session::new(sample::EXAMPLES.iter().map(|e| (e.build)()).find(|p| p.pages.iter().any(|pg| pg.symbols.iter().any(|s| s.sym == "intr"))).expect("an example with interruption points"), None);
     let (page, rows) = session
         .prj
         .pages
@@ -342,13 +372,7 @@ fn the_texts_of_interruption_points_are_placed_by_the_command_of_the_plugin() {
             (!rows.is_empty()).then_some((p, rows))
         })
         .unwrap();
-    let side = |s: &Session| s.prj.pages[page].symbols[rows[0].0].text_side;
-    one_step(&mut session, "place_interruption_texts", |s| run(s, Step::InterruptionSide(page, rows.clone(), TextSide::Above, false)));
-    assert_eq!(side(&session), TextSide::Above);
-    assert!(rows.iter().all(|&(i, _)| session.prj.pages[page].symbols[i].text_side == TextSide::Above));
-    one_step(&mut session, "place_interruption_texts", |s| run(s, Step::InterruptionSide(page, rows.clone(), TextSide::Auto, true)));
-    assert_eq!(side(&session), TextSide::Auto);
-    assert!(rows.iter().all(|&(i, _)| !session.prj.pages[page].symbols[i].text_along));
+    (session, page, rows)
 }
 
 #[test]
@@ -442,4 +466,27 @@ fn a_device_whose_tag_has_spaces_is_renamed() {
     let new = "-Q98".to_string();
     one_step(&mut session, "rename_device", |s| run(s, Step::RenameDevice(format!("{old} "), new.clone())));
     assert!(session.prj.all_tags().contains(&new));
+}
+
+#[test]
+fn a_region_value_is_one_step_of_update_region_and_checked_by_it() {
+    use openecraft_core::model::properties::{ObjectClass, PropDef};
+    use openecraft_core::model::region::Region;
+    let mut session = session();
+    let page = session.prj.pages.iter().position(|pg| pg.kind == PageKind::Schematic).expect("a schematic page");
+    let id = 987_654_000;
+    edit(&mut session, |prj| {
+        openecraft_core::properties::define(prj, PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, ..Default::default() }).unwrap();
+        let polygon = vec![openecraft_core::geom::p(10.0, 10.0), openecraft_core::geom::p(60.0, 10.0), openecraft_core::geom::p(60.0, 50.0)];
+        prj.pages[page].regions.push(Region { id, polygon, ..Default::default() });
+    });
+    let value = |s: &Session| s.prj.pages[page].regions.iter().find(|r| r.id == id).unwrap().values.get("user.zone").cloned();
+    one_step(&mut session, "update_region", |s| run(s, Step::RegionValue { page, id, key: "user.zone".into(), value: "Z1".into() }));
+    assert_eq!(value(&session).as_deref(), Some("Z1"));
+    // A key that is no property taking region values, and a region that is gone, change nothing.
+    refused(&mut session, Step::RegionValue { page, id, key: "user.nothing".into(), value: "x".into() });
+    refused(&mut session, Step::RegionValue { page, id: id + 1, key: "user.zone".into(), value: "x".into() });
+    // An empty value removes it.
+    one_step(&mut session, "update_region", |s| run(s, Step::RegionValue { page, id, key: "user.zone".into(), value: String::new() }));
+    assert_eq!(value(&session), None);
 }

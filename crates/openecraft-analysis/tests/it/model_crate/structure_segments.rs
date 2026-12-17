@@ -310,7 +310,7 @@ fn ids_survive_saving_and_loading_in_every_form() {
         assert_eq!(other.structures, prj.structures, "{what}");
     };
     same(&Project::from_json(&prj.to_json()).unwrap(), "project file");
-    let (restored, _, conv) = openecraft_core::archive::restore(&openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new())).unwrap();
+    let (restored, _, conv) = openecraft_core::archive::restore(&openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new()).unwrap()).unwrap();
     assert!(!conv.converted());
     same(&restored, "archive");
     let files = openecraft_core::storage::split(&prj).unwrap();
@@ -328,7 +328,7 @@ fn ids_survive_undo_and_redo() {
     page(&mut prj, "NEW.1", "HALL");
     rename(&mut prj, F, "A1", "B1").unwrap();
     prj.sync_device_ids();
-    h.track(&prj, true);
+    super::commit(&mut h, &prj);
     let after = prj.clone();
     let (new, renamed) = (row(&after, F, "NEW.1").id, row(&after, F, "B1.P2").id);
     assert_eq!(renamed, row(&before, F, "A1.P2").id);
@@ -522,9 +522,9 @@ fn the_rows_of_a_command_are_part_of_its_undo_step_like_the_device_ids() {
     let before = prj.clone();
     page(&mut prj, "FRESH", "NOWHERE");
     prj.sync_device_ids();
-    assert!(h.track(&prj, true));
+    assert!(super::commit(&mut h, &prj));
     assert!(prj.structures.segment(F, "FRESH").is_some());
-    assert!(!h.track(&prj, true), "nothing is left over for a second step");
+    assert!(!super::commit(&mut h, &prj), "nothing is left over for a second step");
     h.undo(&mut prj);
     assert_eq!(prj, before);
 }

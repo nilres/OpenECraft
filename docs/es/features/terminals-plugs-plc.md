@@ -2,6 +2,8 @@
 
 Regletas de bornes con bornes de varios niveles y accesorios, conectores, tarjetas de PLC con el intercambio con las herramientas de programación de PLC, y los marcadores para el taller.
 
+Un borne nuevo se añade con el número siguiente a la regleta del último borne colocado o seleccionado; sin él comienza con el número 1 una regleta nueva con el siguiente identificador libre (`-X2` cuando existe `-X1`), nombrada según el formato de los identificadores de dispositivo del proyecto.
+
 ## Editor de regletas de bornes
 
 Orden de los bornes (subir / bajar, ordenar; `move_terminal` coloca un borne delante de otro, y un borne nuevo ocupa su lugar entre sus vecinos según su designación), renumeración 1 … n,
@@ -105,10 +107,7 @@ Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`,
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
 y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; los
 informes y las listas nombran un punto de conexión con designación tras el número de borna
-(`-X1:3:a`), y uno sin ella como antes (`-X1:3`). Las propiedades de una borna editan a la
-vez esa borna y las siguientes de la regleta: *Número de borne* `1 ¶ 2 ¶ 3 ¶ PE`, *Puntos de
-conexión* `a/b ¶ a/b ¶ ¶`, las bornas separadas por `¶` (o `|`) y los puntos de una borna por `/`;
-Intro aplica (#796).
+(`-X1:3:a`), y uno sin ella como antes (`-X1:3`) (#796).
 
 ## Conectores
 

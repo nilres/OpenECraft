@@ -1,7 +1,6 @@
 # English<TAB>简体中文 – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 2009, one letter	2009，一个字母
 2009, two letters	2009，两个字母
-3D	3D
 3D models	3D 模型
 A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	代码最多有三个字母：主类、子类及其下一级的类，例如位置开关为 B、BG 和 BGB。标识符可以只用到所需精度的层级。
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	命令行、面向 AI 智能体的 MCP 服务器以及任意语言编写的插件，可添加检查、报表、导出和命令。
@@ -30,7 +29,6 @@ Both are free and open source. QElectroTech is a long-standing program for drawi
 Browse the symbols	浏览符号
 Built for scripts and AI agents	为脚本和 AI 智能体而生
 Cable diagrams	电缆图
-Calculate	计算
 Calculate the voltage drop	计算电压降
 Can OpenECraft open EPLAN projects?	OpenECraft 能打开 EPLAN 项目吗？
 Can scripts and AI agents work with OpenECraft?	脚本和 AI 智能体能使用 OpenECraft 吗？
@@ -317,7 +315,6 @@ The edition of 2019	2019 版
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	示例项目及其图纸图片、PDF 和在在线演示中打开它们的链接。
 The exports run in your browser as well. Nothing is uploaded.	导出同样在您的浏览器中运行。不会上传任何内容。
 The first {} of {} parts	前 {} 个部件（共 {} 个）
-The first {} of {} rows	前 {} 行，共 {} 行
 The full editor as a web application. Nothing to install, your projects stay on your computer.	完整的编辑器作为网页应用。无需安装，您的项目保留在您的电脑上。
 The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	字母 N 表示覆盖对象，房间等空间有其自己的分类。
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	限值由您设定：照明通常为 3 %，其他负载通常为 5 %，具体以您所在国的法规为准。

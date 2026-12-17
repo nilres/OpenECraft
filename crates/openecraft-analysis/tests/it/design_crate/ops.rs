@@ -1,16 +1,16 @@
 #![allow(unused_imports)]
 use openecraft_core::ops::*;
 // uses of the module
-use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::geom::{on_segment_interior, P, R, GRID};
-use openecraft_core::model::*;
-use openecraft_core::model::released::Refusal;
-use openecraft_core::model::structure::Aspect;
-use openecraft_core::sections;
-use openecraft_core::symlib::Symbols;
-use openecraft_core::symbols::{ContactKind, Func, PinKind, SymbolDef};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
-use openecraft_core::model::ops::Clip;
+use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_core::geom::{on_segment_interior, P, R, GRID};
+use openecraft_core::model::*;
+use openecraft_core::model::released::Refusal;
+use openecraft_core::model::structure::Aspect;
+use openecraft_core::sections;
+use openecraft_core::symlib::Symbols;
+use openecraft_core::symbols::{ContactKind, Func, PinKind, SymbolDef};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use openecraft_core::model::ops::Clip;
 use openecraft_core::ops::emit::{delete_ops, emit, move_ops, paste_ops, place_symbol_ops, rotate_ops};
 
 #[test]
@@ -384,6 +384,16 @@ fn merging_a_terminal_macro_fills_missing_modes_and_preserves_local_quantities_a
 }
 
 #[test]
+fn a_definition_that_differs_only_in_its_place_is_not_installed_twice() {
+    let symbol = |key: &str, sort_key: &str| openecraft_core::symlib::UserSymbol { key: key.into(), sort_key: sort_key.into(), ..Default::default() };
+    let mut project = Project::default();
+    project.symbols.push(symbol("user:moved", "V"));
+    let keys = openecraft_core::ops::merge_symbol_definitions(&mut project, &[symbol("user:moved", ""), symbol("user:moved", "k"), symbol("user:new", "k")]);
+    assert_eq!(keys, ["user:moved", "user:moved", "user:new"]);
+    assert_eq!(project.symbols.iter().map(|s| s.sort_key.as_str()).collect::<Vec<_>>(), ["V", ""], "the place of the project stays, a new one has none");
+}
+
+#[test]
 fn portable_clip_installs_definitions_without_overwriting_local_edits() {
     let mut project = Project::default();
     let definition = openecraft_core::symlib::UserSymbol { key: "user:portable".into(), name: "Incoming".into(), ..Default::default() };
@@ -513,6 +523,36 @@ fn devices_get_the_page_structure() {
     assert_eq!(new_symbol(&mut prj, 1, &ctx, &term, p(80.0, 40.0), 0, false).tag, "=A1+CAB1-X1");
 }
 
+/// Without a strip placed or selected before, a terminal starts the next free strip at
+/// number 1 and not one more terminal of `-X1` (#743).
+#[test]
+fn a_terminal_without_a_last_strip_starts_the_next_free_one() {
+    let mut prj = structured();
+    let term = prj.symbol("term").unwrap();
+    let mut ctx = PlaceCtx::default();
+    let place = |prj: &mut Project, ctx: &PlaceCtx, x: f32| {
+        let s = new_symbol(prj, 0, ctx, &term, p(x, 40.0), 0, false);
+        prj.pages[0].symbols.push(s.clone());
+        (s.tag, s.label)
+    };
+    let is = |tag: &str, label: &str| (tag.to_string(), label.to_string());
+    assert_eq!(place(&mut prj, &ctx, 40.0), is("-X1", "1"));
+    assert_eq!(place(&mut prj, &ctx, 80.0), is("-X2", "1"));
+    // The strip used last, or given to the command, goes on counting.
+    ctx.last_strip = Some("-X1".into());
+    assert_eq!(place(&mut prj, &ctx, 120.0), is("-X1", "2"));
+    // A strip defined without placed terminals is taken.
+    prj.strips.entry("-X3".into()).or_default();
+    ctx.last_strip = None;
+    assert_eq!(place(&mut prj, &ctx, 160.0), is("-X4", "1"));
+    // The project's format for the letter names the strip by its place.
+    prj.device_tags.by_format = true;
+    prj.device_tags.letters.insert("X".into(), "{letter}{page:2}.{column}".into());
+    let expected = prj.preview_device_tag(Some((0, p(200.0, 40.0))), "", "X", &BTreeSet::new());
+    assert!(expected.starts_with("-X0") && expected.contains('.'), "{expected}");
+    assert_eq!(place(&mut prj, &ctx, 200.0), is(&expected, "1"));
+}
+
 #[test]
 fn paste_moves_devices_into_the_target_structure() {
     let mut prj = structured();
@@ -578,6 +618,7 @@ fn wires_get_free_cores_in_order() {
 }
 
 #[test]
+#[allow(deprecated)]
 fn paste_drops_numbers_and_cores() {
     let mut prj = Project::default();
     prj.pages[0].wires.push(Wire { id: 5, a: p(0.0, 0.0), b: p(0.0, 20.0), number: "7".into(), cable: "-W1".into(), core: "BN".into(), ..Default::default() });
@@ -803,13 +844,44 @@ fn renaming_reaches_lists_of_tags_and_inactive_options() {
     assert_eq!(prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == sym).map(|s| s.tag.as_str()), Some("-K99"));
 }
 
+/// Regression (plan 2.20 PR 4): a number set by hand stays with the connection when the wire
+/// that holds its point goes, and that point is no item to select.
 #[test]
-fn cleanup_ignores_automatic_numbers_but_keeps_fixed_ones() {
+fn a_fixed_number_stays_when_its_wire_is_deleted() {
+    let mut prj = Project::default();
+    let j = p(20.0, 0.0);
+    prj.pages[0].wires = vec![Wire { id: 1, a: p(0.0, 0.0), b: j, ..Default::default() }, Wire { id: 2, a: j, b: p(40.0, 0.0), ..Default::default() }, Wire { id: 3, a: j, b: p(20.0, 20.0), ..Default::default() }];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 3)], "5", true);
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "6", false);
+    let on_line = |c: &openecraft_core::model::ConnDef, wires: &[Wire]| wires.iter().any(|w| w.id == c.line && c.lies_on(w));
+    let page = &mut prj.pages[0];
+    assert!(page.conn_defs.iter().all(|c| !all_ids(page).contains(&c.id)), "hidden points are not selected");
+    delete(page, &BTreeSet::from([3]));
+    let points: Vec<(u64, &str, bool)> = page.conn_defs.iter().map(|c| (c.line, c.number.as_str(), on_line(c, &page.wires))).collect();
+    assert_eq!(points, [(1, "5", true), (2, "6", true)], "onto a wire at its end that holds none");
+    // Automatic numbers come back with the next numbering.
+    delete(page, &BTreeSet::from([2]));
+    assert_eq!(page.conn_defs.iter().map(|c| c.number.as_str()).collect::<Vec<_>>(), ["5"]);
+    // A wire of no length that goes in the cleanup.
+    page.wires.push(Wire { id: 4, a: p(0.0, 0.0), b: p(0.0, 0.0), ..Default::default() });
+    page.conn_defs[0].line = 4;
+    page.wires.retain(|w| w.id != 1);
+    page.wires.push(Wire { id: 5, a: p(0.0, 0.0), b: p(0.0, 30.0), ..Default::default() });
+    cleanup_wires(page);
+    assert_eq!((page.conn_defs[0].line, on_line(&page.conn_defs[0], &page.wires)), (5, true));
+}
+
+#[test]
+fn cleanup_merges_numbered_duplicates_and_keeps_their_points() {
     let mut prj=Project::default();
-    let wire=Wire {id:1,a:p(0.,0.),b:p(40.,0.),number:"1".into(),..Default::default()};
-    prj.pages[0].wires=vec![wire.clone(),Wire {id:2,number:"2".into(),..wire.clone()},Wire {id:3,number:"3".into(),number_fixed:true,..wire}];
+    let wire=Wire {id:1,a:p(0.,0.),b:p(40.,0.),..Default::default()};
+    prj.pages[0].wires=vec![wire.clone(),Wire {id:2,..wire.clone()},Wire {id:3,..wire}];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 3)], "3", true);
     cleanup_wires(&mut prj.pages[0]);
-    assert_eq!(prj.pages[0].wires.iter().map(|w|w.id).collect::<Vec<_>>(),[1,3]);
+    assert_eq!(prj.pages[0].wires.iter().map(|w|w.id).collect::<Vec<_>>(),[1], "a number is no property of the wire");
+    assert_eq!(prj.pages[0].conn_defs.iter().map(|c|(c.line,c.number.as_str())).collect::<Vec<_>>(),[(1,"3")]);
 }
 
 #[test]
@@ -1052,14 +1124,18 @@ fn a_replaced_symbol_keeps_its_data_and_its_wires_follow_the_new_connection_poin
     assert_eq!(prj.pages[0].wires[0].b, p(60., 176.));
     assert_eq!(prj.pages[0].symbols[0].pins, ["DI0"]);
 
-    // A symbol with fewer connection points: the wire of the one it lacks stays open.
+    // A symbol with fewer connection points: the wire of the one it lacks stays open,
+    // and so does no source or target preset on it.
+    prj.pages[0].symbols[1].pin_ends = BTreeMap::from([(0, ConnectionEnd::Source), (1, ConnectionEnd::Target)]);
     replace_symbol(&mut prj, 0, 2, "plc_in").unwrap();
     assert_eq!((prj.pages[0].wires[1].b, prj.pages[0].wires[2].a), (a1, a2));
     assert_eq!(prj.pages[0].symbols[1].pins, ["A1"]);
-    // And one with more gets the designations of its new points.
+    assert_eq!(prj.pages[0].symbols[1].pin_ends, BTreeMap::from([(0, ConnectionEnd::Source)]));
+    // And one with more gets the designations of its new points, without the preset dropped before.
     prj.pages[0].symbols[1].pins[0] = "X1".into();
     replace_symbol(&mut prj, 0, 2, "coil").unwrap();
     assert_eq!(prj.pages[0].symbols[1].pins, ["X1", "A2"]);
+    assert_eq!(prj.pages[0].symbols[1].pin_ends.get(&1), None);
 
     assert!(replace_symbol(&mut prj, 0, 1, "nothing").is_err());
     assert!(replace_symbol(&mut prj, 0, 1, openecraft_core::symbols::DEVICE_BOX).is_err());
@@ -1226,4 +1302,120 @@ fn a_pasted_copy_carries_no_foreign_key() {
     assert!(!paste(&mut prj, pi, &m.clip, p(340.0, 200.0)).is_empty());
     // The copies are new objects for the other system: the keys stay those of the original.
     assert_eq!(prj.foreign_keys, keys);
+}
+
+/// The middle of column `column` and row `row` (1-based) of page `page`'s frame.
+fn cell(prj: &Project, page: usize, column: usize, row: usize) -> P {
+    let f = openecraft_core::frame::of_page(prj, page);
+    p(f.area().min.x + f.column_width() * (column as f32 - 0.5), f.area().min.y + f.row_height() * (row as f32 - 0.5))
+}
+
+#[test]
+fn devices_placed_by_format_are_tagged_by_page_column_and_row() {
+    let mut prj = Project::default();
+    prj.pages[0].name = "9".into();
+    prj.device_tags.by_format = true;
+    prj.device_tags.format = "{letter}{page:2}.{column}{row}".into();
+    let mut ctx = PlaceCtx::default();
+    let coil = prj.symbol("coil").unwrap();
+    let at = cell(&prj, 0, 2, 2);
+    let k = new_symbol(&mut prj, 0, &ctx, &coil, at, 0, false);
+    assert_eq!(k.tag, "-K09.2B");
+    ctx.remember(&prj, &k);
+    prj.pages[0].symbols.push(k);
+    // A contact of the coil keeps the tag of its device wherever it is placed.
+    let no = prj.symbol("no").unwrap();
+    let far = cell(&prj, 0, 5, 4);
+    let contact = new_symbol(&mut prj, 0, &ctx, &no, far, 0, false);
+    assert_eq!(contact.tag, "-K09.2B");
+    prj.pages[0].symbols.push(contact);
+    // A second coil in the same place gets a tag of its own.
+    let second = new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, at, 0, false);
+    assert_eq!(second.tag, "-K09.2B.2");
+    // Without the format: letters and counter, as before.
+    prj.device_tags.by_format = false;
+    assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, at, 0, false).tag, "-K1");
+}
+
+#[test]
+fn placing_by_ops_marks_the_tag_as_given_automatically_and_undo_gives_it_again() {
+    let mut prj = Project::default();
+    let coil = prj.symbol("coil").unwrap();
+    let (_, ops) = place_symbol_ops(&prj, 0, &PlaceCtx::default(), &coil, p(40.0, 40.0), 0, false).unwrap();
+    assert!(ops.iter().any(|op| matches!(op, openecraft_core::engine::Op::Typed(openecraft_core::engine::TypedOp::Allocate { value, .. }) if value == "-K1")));
+    let before = prj.clone();
+    prj.apply_step(&ops).unwrap();
+    assert_eq!(prj.all_tags(), ["-K1"]);
+    let back: Vec<_> = ops.iter().rev().map(openecraft_core::engine::Op::inverse).collect();
+    prj.apply_step(&back).unwrap();
+    assert_eq!(prj, before);
+    let (_, again) = place_symbol_ops(&prj, 0, &PlaceCtx::default(), &coil, p(40.0, 40.0), 0, false).unwrap();
+    assert_eq!(again, ops);
+}
+
+/// A pasted definition point is bound to the pasted copy of its line, also where the
+/// copy lands on another wire; one copied without its line binds to the wire it lands on.
+#[test]
+fn a_pasted_definition_point_keeps_its_line() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 10, a: p(20., 20.), b: p(60., 20.), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 11, a: p(20., 60.), b: p(60., 60.), ..Default::default() });
+    let mut c = ConnDef { id: 12, pos: p(30., 20.), ..Default::default() };
+    c.bind(&prj.pages[0].wires);
+    prj.pages[0].conn_defs.push(c);
+    prj.fix_next_id();
+    let clip = copy(&prj.pages[0], &BTreeSet::from([10, 12]));
+    let pasted = paste_mapped(&mut prj, 0, &clip, clip.anchor.unwrap_or_else(|| clip.bounds().min) + p(0., 40.));
+    let point = prj.pages[0].conn_defs.iter().find(|c| c.id == pasted.ids[&12]).unwrap();
+    assert_eq!((point.line, point.t), (pasted.ids[&10], 0.25), "{point:?}");
+    let alone = copy(&prj.pages[0], &BTreeSet::from([12]));
+    let pasted = paste_mapped(&mut prj, 0, &alone, alone.anchor.unwrap_or_else(|| alone.bounds().min));
+    let point = prj.pages[0].conn_defs.iter().find(|c| c.id == pasted.ids[&12]).unwrap();
+    assert_eq!(point.line, 10, "{point:?}");
+}
+
+/// The point of a wire dropped as a duplicate goes to the one that stays, not to a wire crossing both.
+#[test]
+fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 9, a: p(30., 0.), b: p(30., 40.), ..Default::default() });
+    for id in [10, 11] {
+        prj.pages[0].wires.push(Wire { id, a: p(20., 20.), b: p(60., 20.), ..Default::default() });
+    }
+    prj.pages[0].conn_defs.push(ConnDef { id: 12, pos: p(30., 20.), line: 11, t: 0.25, ..Default::default() });
+    cleanup_wires(&mut prj.pages[0]);
+    assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
+    assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
+}
+
+/// Regression: the wires left keep an automatic number when the wire that holds its point goes, but
+/// get no second one.
+#[test]
+fn an_automatic_number_stays_with_the_wires_left() {
+    let mut prj = Project::default();
+    let j = p(20.0, 0.0);
+    prj.pages[0].wires = vec![Wire { id: 1, a: p(0.0, 0.0), b: j, ..Default::default() }, Wire { id: 2, a: j, b: p(40.0, 0.0), ..Default::default() }, Wire { id: 3, a: j, b: p(20.0, 60.0), ..Default::default() }];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 1), (0, 2), (0, 3)], "5", false);
+    let points = |page: &Page| page.conn_defs.iter().map(|c| (c.line, c.number.clone())).collect::<Vec<_>>();
+    assert_eq!(points(&prj.pages[0]), [(3, "5".to_string())]);
+    delete(&mut prj.pages[0], &BTreeSet::from([3]));
+    assert_eq!(points(&prj.pages[0]), [(1, "5".to_string())]);
+    // Wire 2 gets a number of its own, as two connections joined since: that of wire 1 goes with it.
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "6", false);
+    delete(&mut prj.pages[0], &BTreeSet::from([1]));
+    assert_eq!(points(&prj.pages[0]), [(2, "6".to_string())]);
+}
+
+/// Regression: duplicates that become one wire leave one automatic number, not two that contradict.
+#[test]
+fn duplicates_merged_leave_one_automatic_number() {
+    let mut prj = Project::default();
+    let wire = Wire { id: 1, a: p(0.0, 0.0), b: p(40.0, 0.0), ..Default::default() };
+    prj.pages[0].wires = vec![wire.clone(), Wire { id: 2, ..wire }];
+    prj.fix_next_id();
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 1)], "1", false);
+    openecraft_core::conndef::set_number(&mut prj, &[(0, 2)], "2", false);
+    cleanup_wires(&mut prj.pages[0]);
+    assert_eq!(prj.pages[0].conn_defs.iter().map(|c| (c.line, c.number.as_str())).collect::<Vec<_>>(), [(1, "1")]);
 }

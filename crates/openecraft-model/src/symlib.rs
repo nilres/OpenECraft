@@ -14,10 +14,10 @@ use crate::geom::{dist_to_segment, p, P, GRID};
 use crate::model::Project;
 use crate::symbols::{self, Anchor, Category, FieldKind, Func, PinDef, Prim, SymbolDef, SymbolRef, SymbolDomain};
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex, OnceLock};
-pub use crate::model::symlib::{UserPin, UserSymbol};
+pub use crate::model::symlib::{order_cmp, UserPin, UserSymbol};
 pub mod ema;
 mod front_view;
 
@@ -92,6 +92,7 @@ impl Default for UserSymbol {
             plc_channels: Vec::new(),
             name: "New symbol".into(),
             library: "User".into(),
+            sort_key: String::new(),
             letter: "A".into(),
             class: String::new(),
             func: Func::Main { mirror: false },
@@ -107,6 +108,7 @@ impl Default for UserSymbol {
             pins: Vec::new(),
             fluid_ports: Default::default(),
             pin_directions: Default::default(),
+            pin_label_sides: Default::default(),
             directed_junction: false,
             bridges: Vec::new(),
         }
@@ -169,6 +171,7 @@ pub fn to_def(u: &UserSymbol) -> SymbolDef {
         pins: u.pins.iter().map(|x| PinDef { pos: x.pos, label: intern(&x.label), internal: x.internal }).collect(),
         fluid_ports: u.fluid_ports.iter().filter(|(i, _)| **i < u.pins.len()).map(|(i, kind)| (*i, *kind)).collect(),
         pin_directions: u.pin_directions.iter().filter(|(i,_)|**i<u.pins.len()).map(|(i,mask)|(*i,*mask&15)).collect(),
+        pin_label_sides: u.pin_label_sides.iter().filter(|(i, _)| **i < u.pins.len()).map(|(i, side)| (*i, *side)).collect(),
         directed_junction: u.directed_junction && u.func == Func::Junction,
         bridges: u.bridges.iter().copied().filter(|(a, b)| *a < u.pins.len() && *b < u.pins.len()).collect(),
         default_label: intern(&u.default_label),
@@ -296,6 +299,9 @@ fn hash_symbols(list: &[UserSymbol], mut h: impl Hasher) -> u64 {
             ("fluid_ports", &u.fluid_ports).hash(&mut h);
         }
         if !u.pin_directions.is_empty() {("pin_directions",&u.pin_directions).hash(&mut h);}
+        if !u.pin_label_sides.is_empty() {
+            ("pin_label_sides", &u.pin_label_sides).hash(&mut h);
+        }
         if u.directed_junction { "directed_junction".hash(&mut h); }
     }
     h.finish()
@@ -428,6 +434,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         source_data: None,
         name,
         library: "User".into(),
+        sort_key: String::new(),
         letter: def.letter.into(),
         class: existing.iter().find(|u| u.key == def.key).map(|u| u.class.clone()).unwrap_or_default(),
         func: def.func,
@@ -450,6 +457,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         pins: def.pins.iter().map(|x| UserPin { pos: x.pos, label: x.label.into(), internal: x.internal }).collect(),
         fluid_ports: def.fluid_ports.clone(),
         pin_directions: def.pin_directions.clone(),
+        pin_label_sides: def.pin_label_sides.clone(),
         directed_junction: def.directed_junction,
         bridges: def.bridges.clone(),
     }
@@ -460,16 +468,31 @@ pub fn usage(prj: &Project, key: &str) -> usize {
     prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| scale_of(&s.sym).0 == key).count()
 }
 
-/// Adds or replaces symbols of a library file; returns (added, replaced).
+/// The key of the user symbol of `prj` that a symbol selected on page `page` is placed
+/// with, if any: the first selected symbol of the page decides, and a placed key with a
+/// scale (`user:di@0.5`) gives the key of its definition. A built-in symbol and a user
+/// symbol that is gone from the project give `None`.
+pub fn selected(prj: &Project, page: usize, selection: &BTreeSet<u64>) -> Option<String> {
+    let s = prj.pages.get(page)?.symbols.iter().find(|s| selection.contains(&s.id))?;
+    let key = scale_of(&s.sym).0;
+    prj.symbols.iter().any(|u| u.key == key).then(|| key.to_string())
+}
+
+/// Adds or replaces symbols of a library file; returns (added, replaced). A library `list` has
+/// keeps its manual order, the new symbols follow by name; a new library brings its own order.
 pub fn merge(list: &mut Vec<UserSymbol>, lib: SymbolLibrary) -> (usize, usize) {
     let (mut added, mut replaced) = (0, 0);
+    let own: HashSet<String> = list.iter().map(|u| u.library.clone()).collect();
     for mut u in lib.symbols {
+        if own.contains(&u.library) {
+            u.sort_key.clear();
+        }
         if !u.key.starts_with(PREFIX) {
             u.key = new_key(list, &u.name);
         }
         match list.iter_mut().find(|x| x.key == u.key) {
             Some(x) => {
-                *x = u;
+                x.replace_with(u);
                 replaced += 1;
             }
             None => {
@@ -620,6 +643,7 @@ pub fn remove_pin(u: &mut UserSymbol, i: usize) {
     u.pins.remove(i);
     u.fluid_ports = u.fluid_ports.iter().filter(|(pin, _)| **pin != i).map(|(pin, kind)| (if *pin > i { *pin - 1 } else { *pin }, *kind)).collect();
     u.pin_directions = u.pin_directions.iter().filter(|(pin,_)|**pin!=i).map(|(pin,mask)|(if *pin>i {*pin-1}else{*pin},*mask)).collect();
+    u.pin_label_sides = u.pin_label_sides.iter().filter(|(pin, _)| **pin != i).map(|(pin, side)| (if *pin > i { *pin - 1 } else { *pin }, *side)).collect();
     u.bridges.retain(|(a, b)| *a != i && *b != i);
     for (a, b) in &mut u.bridges {
         if *a > i {
@@ -640,3 +664,6 @@ pub fn next_pin_label(u: &UserSymbol) -> String {
 pub fn snap(q: P, step: f32) -> P {
     p((q.x / step).round() * step, (q.y / step).round() * step)
 }
+
+#[cfg(test)]
+mod tests;

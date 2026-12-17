@@ -128,7 +128,7 @@ fn grid_settings(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let o = o.trim();
             let lib = grid::library(prj);
             if !o.is_empty() && !lib.iter().any(|p| p.id == o && !grid::is_national(p)) {
-                return Err(tr_fmt!("No grid operator profile {}", o));
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No grid operator profile {}", o)));
             }
             if let Some(p) = lib.iter().find(|p| p.id == o) {
                 prj.grid.country = p.country.clone();
@@ -280,6 +280,7 @@ fn generate_meter_cabinet(prj: &mut Project, a: &Args) -> Result<Value, String> 
     }
     let copy = prj.working_copy();
     *prj = wizard::project(&w, &plan, &parts);
+    crate::sign_new_project(prj);
     // A new project in the place of a working copy creates its objects as it did.
     prj.go_on_as(&copy);
     Ok(json!({"name": prj.info.name, "pages": prj.pages.len(), "devices": prj.devices.len(), "plan": plan_json(&plan)}))

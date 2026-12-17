@@ -165,7 +165,7 @@ fn the_exchange_form_is_unchanged_by_every_store_round_trip() {
         let (joined, conv) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
         assert!(!conv.converted(), "{name}");
         assert_eq!(exchange(&joined), before, "{name}: split folder");
-        let (restored, _, conv) = openecraft_core::archive::restore(&openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new())).unwrap();
+        let (restored, _, conv) = openecraft_core::archive::restore(&openecraft_core::archive::archive_with(&prj, &Default::default(), Vec::new()).unwrap()).unwrap();
         assert!(!conv.converted(), "{name}");
         assert_eq!(exchange(&restored), before, "{name}: archive");
         assert!(opened == prj && joined == prj && restored == prj, "{name}");
@@ -388,7 +388,7 @@ fn rename_undo_redo_then_save_and_reload() {
     let before = prj.clone();
     rename(&mut prj, Aspect::Function, "A1", "C1").unwrap();
     prj.sync_device_ids();
-    assert!(h.track(&prj, true));
+    assert!(super::commit(&mut h, &prj));
     let after = prj.clone();
     h.undo(&mut prj);
     assert_eq!(Project::from_json(&prj.to_json()).unwrap().pages[0].function, "A1.P2");

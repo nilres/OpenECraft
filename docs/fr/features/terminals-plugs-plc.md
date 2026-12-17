@@ -2,6 +2,8 @@
 
 Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes API avec l'échange vers les outils de programmation d'API, et les repères pour l'atelier.
 
+Une nouvelle borne rejoint avec le numéro suivant le bornier de la dernière borne placée ou sélectionnée ; sans celle-ci, elle commence au numéro 1 un nouveau bornier avec le prochain repère libre (`-X2` quand `-X1` existe), nommé selon le format des repères d'appareil du projet.
+
 ## Éditeur de borniers
 
 Ordre des bornes (monter / descendre, trier ; `move_terminal` place une borne devant une autre, et une nouvelle borne prend sa place parmi ses voisines selon sa désignation), renumérotation 1 … n,
@@ -106,10 +108,7 @@ Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a`
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
 et sont dessinées aux extrémités de ses conducteurs, placées comme celles des autres
 symboles ; les rapports et les listes nomment un point de connexion désigné après le numéro
-de borne (`-X1:3:a`), un point sans désignation comme avant (`-X1:3`). Les propriétés d'une borne éditent
-ensemble la borne et les suivantes du bornier : *Numéro de borne* `1 ¶ 2 ¶ 3 ¶ PE`, *Points de
-connexion* `a/b ¶ a/b ¶ ¶`, les bornes séparées par `¶` (ou `|`), les points d'une borne par `/` ;
-Entrée applique (#796).
+de borne (`-X1:3:a`), un point sans désignation comme avant (`-X1:3`) (#796).
 
 ## Connecteurs
 

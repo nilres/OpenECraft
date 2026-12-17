@@ -69,7 +69,7 @@ pub(super) struct RouteLine {
 fn route_end(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, k: usize, dim: bool) -> super::scene3d::EndLook {
     let Some(w) = it.wire.and_then(|wi| an.wiring.get(wi)).filter(|_| it.kind == RouteKind::Wire) else { return Default::default() };
     // The route may run from the wire's `to` end.
-    let device = |at: &str| at.rsplit_once(':').map_or(at, |(d, _)| d).to_string();
+    let device = |at: &str| openecraft_core::model::device_ref::point_tag(at).to_string();
     let swapped = it.ends[0].tag != device(&w.from) && it.ends[0].tag == device(&w.to);
     let (at, other) = if (k == 0) != swapped { (&w.from, &w.to) } else { (&w.to, &w.from) };
     super::scene3d::wire_end(prj, &an.ends, at, other, &w.cross_section, dim)
@@ -574,7 +574,7 @@ impl PanelUi {
                 }
                 let (color, width) = match wire {
                     Some((_, w)) => {
-                        let (color, _, width) = super::wire_look(&w.color, selected, false, selected_wire.is_some());
+                        let (color, _, width) = super::wire_look(super::WireColors::of(prj), &w.color, selected, false, selected_wire.is_some());
                         (color, width)
                     }
                     None if selected => (WIRE_HIGHLIGHT, 3.0),
@@ -891,7 +891,7 @@ impl PanelUi {
                         continue;
                     }
                     let wire = &an.wiring[wi];
-                    let (color, stripe, width) = super::wire_look(&wire.color, selected, done, selected_wire.is_some());
+                    let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, selected, done, selected_wire.is_some());
                     (color, stripe, width, openecraft_core::harness::outer_diameter(&wire.cross_section), selected, RouteRef::Wire(wi))
                 }
                 (RouteKind::Wire, _) => continue,

@@ -73,6 +73,38 @@ fn the_split_folder_facade_is_used_only_by_the_pinned_callers() {
 "));
 }
 
+/// Plan 2.20 PR 4: the number of a connection is on its definition points. `Wire::number` and
+/// `Wire::number_fixed` are deprecated, so a new write warns (and clippy fails); only these files
+/// may allow it: the load migration of older files and the wire fallback of the read funnel.
+/// This list may only shrink.
+const LEGACY_WIRE_NUMBER: &[&str] = &[
+    // the load migration (`Project::normalize`) and the clear of the wires of a pasted clip
+    "crates/openecraft-model/src/model.rs",
+    // the number a wire of a project not normalized gives (`wirenum::wire_number`, `fixed_in`, `numbers_in`)
+    "crates/openecraft-design/src/wirenum.rs",
+];
+
+#[test]
+fn wire_numbers_are_written_only_by_the_load_migration() {
+    let mut found = Vec::new();
+    for file in all_rust_files().into_iter().filter(|f| !is_test_file(f)) {
+        let name = display(&file);
+        if LEGACY_WIRE_NUMBER.contains(&name.as_str()) {
+            continue;
+        }
+        if allows_deprecated(&std::fs::read_to_string(&file).unwrap()) {
+            found.push(name);
+        }
+    }
+    assert_pins_in_use(LEGACY_WIRE_NUMBER, allows_deprecated);
+    let model = std::fs::read_to_string(root().join(LEGACY_WIRE_NUMBER[0])).unwrap().replace("\r\n", "\n");
+    for field in ["pub number: String,", "pub number_fixed: bool,"] {
+        let held = model.split("pub struct Wire {").nth(1).and_then(|w| w.split(field).next()).is_some_and(|before| before.trim_end().lines().last().is_some_and(|l| l.trim_start().starts_with("#[deprecated")));
+        assert!(held, "Wire::{field} stays deprecated");
+    }
+    assert!(found.is_empty(), "write the number of a connection on its definition points (`connection::set_number`), not on its wires, in:\n{}", found.join("\n"));
+}
+
 /// Files that still read and write a project folder through `ProjectFolder` itself (load,
 /// save, commit, archive, import) instead of the `ProjectStore` trait (`ProjectFolderStore`,
 /// roadmap 3.2). New code goes through the trait; this list may only shrink.
@@ -112,6 +144,10 @@ const STORE_MODULES: &[&str] = &[
     "crates/openecraft-core/src/storage/folder.rs",
     "crates/openecraft-core/src/storage/stamps.rs",
     "crates/openecraft-core/src/working_copy.rs",
+    // The session opens, saves and journals a project folder on the file system it is given
+    // (the browser's mirror; roadmap 3.30 slice 3).
+    "crates/openecraft-session/src/session.rs",
+    "crates/openecraft-session/src/copies.rs",
 ];
 
 /// The file calls of the standard library a store module must not make: `std::fs` (named
@@ -159,6 +195,98 @@ fn store_modules_call_files_only_through_the_file_system_layer() {
     assert!(found.is_empty(), "call files through `fs: &dyn FileSystem` (openecraft_core::fsys) instead:\n{}", found.join("\n"));
 }
 
+/// Functions of store modules that may read the clock of std: the writer thread of the
+/// operation journal (its batching and flush timers), which runs only where there are
+/// threads (not in the browser, where the journal writes inline). The rest of the file is
+/// checked, its imports too.
+const STD_CLOCK_CALLERS: &[(&str, &str)] = &[("crates/openecraft-core/src/store/journal.rs", "fn run(")];
+
+/// Modules outside the store that it calls and that must not read the clock of std either:
+/// the record of the computer the working copy keeps (its temporary file).
+const CLOCK_MODULES: &[&str] = &["crates/openecraft-model/src/working_copy.rs"];
+
+/// The calls of std that panic in the browser (`wasm32-unknown-unknown`: no clock, no
+/// process) and that a store module must not make: the time comes from the file system
+/// (`FileSystem::now`, the page's clock on the browser's mirror), a number of its own
+/// from `FileSystem::nonce` (roadmap 3.30 slice 3). Besides the calls: the time since
+/// (`elapsed`), std's monotonic clock (`Instant`, whose only source is the clock) and a
+/// clock imported under another name.
+fn std_clock_calls(text: &str) -> Vec<String> {
+    const CALLS: &[&str] = &["SystemTime::now", "process::id", ".elapsed("];
+    let words = |code: &str| code.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| w == "Instant");
+    let alias = |code: &str| code.trim_start().starts_with("use ") && code.contains(" as ") && (code.contains("SystemTime") || code.contains("time::"));
+    text.lines()
+        .filter_map(|line| {
+            let code = line.split("//").next().unwrap_or_default();
+            let call = CALLS.iter().find(|c| code.contains(*c)).copied().or_else(|| words(code).then_some("Instant")).or_else(|| alias(code).then_some("an alias of std's clock"));
+            call.map(|c| format!("{c} in `{}`", line.trim()))
+        })
+        .collect()
+}
+
+/// `text` without the function that starts with `function` (to the next `}` at the start of
+/// a line) and without the imports, which only that function may need.
+fn outside_function(text: &str, function: &str) -> String {
+    let mut inside = false;
+    let mut kept = String::new();
+    for line in text.lines() {
+        if line.starts_with(function) {
+            inside = true;
+        }
+        let import = line.starts_with("use ") && !line.contains(" as ");
+        if !inside && !import {
+            kept.push_str(line);
+            kept.push('\n');
+        }
+        if inside && line.starts_with('}') {
+            inside = false;
+        }
+    }
+    kept
+}
+
+#[test]
+fn store_modules_read_no_clock_or_process_of_std() {
+    let mut found = Vec::new();
+    for file in all_rust_files() {
+        let name = display(&file);
+        let in_store = STORE_MODULES.iter().any(|m| if m.ends_with('/') { name.starts_with(m) } else { name == *m });
+        if is_test_file(&file) || !(in_store || CLOCK_MODULES.contains(&name.as_str())) {
+            continue;
+        }
+        let mut text = std::fs::read_to_string(&file).unwrap();
+        if let Some((_, function)) = STD_CLOCK_CALLERS.iter().find(|(pinned, _)| *pinned == name) {
+            text = outside_function(&text, function);
+        }
+        found.extend(std_clock_calls(&text).into_iter().map(|c| format!("{name}: {c}")));
+    }
+    for (pinned, function) in STD_CLOCK_CALLERS {
+        let text = std::fs::read_to_string(root().join(pinned)).unwrap();
+        let body: String = text.lines().skip_while(|l| !l.starts_with(function)).take_while(|l| !l.starts_with('}')).collect::<Vec<_>>().join("\n");
+        assert!(!std_clock_calls(&body).is_empty(), "remove {pinned} `{function}` from STD_CLOCK_CALLERS, it no longer reads the clock");
+    }
+    for module in CLOCK_MODULES {
+        assert!(root().join(module).is_file(), "{module} moved: update CLOCK_MODULES");
+    }
+    assert!(found.is_empty(), "they panic in the browser: take the time from `fs.now()` and a number from `fs.nonce()` instead:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_clock_guard_finds_the_calls_of_std() {
+    assert_eq!(std_clock_calls("let t = std::time::SystemTime::now();").len(), 1);
+    assert_eq!(std_clock_calls("let t = Instant::now();\nlet p = std::process::id();").len(), 2);
+    assert!(std_clock_calls("let t = fs.now(); // not SystemTime::now").is_empty());
+    // The other ways to the clock: the time since, the type of std's monotonic clock, an alias.
+    assert_eq!(std_clock_calls("let age = UNIX_EPOCH.elapsed();\nlet d = t.elapsed();").len(), 2);
+    assert_eq!(std_clock_calls("fn wait(until: Option<Instant>) {}").len(), 1);
+    assert_eq!(std_clock_calls("use std::time::SystemTime as Clock;").len(), 1);
+    assert!(std_clock_calls("let t: SystemTime = fs.now(); // an Instantly kept time").is_empty());
+    // A pinned function is let through, not the rest of its file.
+    let journal = "use std::time::{Duration, Instant};\nfn inline() {\n    let t = Instant::now();\n}\nfn run(w: Writer) {\n    let t = Instant::now();\n}\n";
+    assert_eq!(std_clock_calls(&outside_function(journal, "fn run(")).len(), 1, "the inline path");
+    assert!(std_clock_calls(&outside_function("use std::time::Instant;\nfn run() {\n    Instant::now();\n}\n", "fn run(")).is_empty());
+}
+
 #[test]
 fn the_file_call_guard_finds_std_and_path_calls() {
     assert_eq!(file_calls("let b = std::fs::read(&p)?;").len(), 1);
@@ -180,6 +308,26 @@ fn the_file_call_guard_finds_std_and_path_calls() {
     assert!(file_calls("use std::path::{Path, PathBuf};").is_empty());
     assert!(file_calls("    // std::fs::read").is_empty(), "comments pass");
     assert!(file_calls("let n = 1; // std::fs::read").is_empty(), "comments at the end pass");
+}
+
+/// Whether `text` allows or expects the lint `deprecated` (`allow(deprecated)`,
+/// `expect(unused, deprecated)`, …).
+fn allows_deprecated(text: &str) -> bool {
+    ["allow(", "expect("].iter().any(|open| {
+        text.match_indices(open).any(|(i, _)| {
+            let inner = &text[i + open.len()..];
+            inner[..inner.find(')').unwrap_or(inner.len())].split(',').any(|lint| lint.trim() == "deprecated")
+        })
+    })
+}
+
+#[test]
+fn every_way_to_allow_deprecated_is_found() {
+    let lint = "deprecated";
+    for text in [format!("#[allow({lint})]"), format!("#[expect({lint})]"), format!("#![allow({lint}, unused)]"), format!("#[allow(unused,\n {lint})]")] {
+        assert!(allows_deprecated(&text), "{text}");
+    }
+    assert!(!allows_deprecated(&format!("#[{lint}] #[allow(unused)] allow(not_{lint})")));
 }
 
 /// A pinned file that no longer uses the pinned API has to leave its list: the lists only shrink.
@@ -348,19 +496,23 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbols", &["geom"]),
     ("symlib", &["geom", "model", "symbols"]),
     // 3 the project file format (data only)
-    ("model", &["geom", "graphics", "objectid", "properties", "structure", "symbols", "symlib", "units", "uuid"]),
+    ("model", &["geom", "graphics", "objectid", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
     ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
+    ("placements", &["engine", "model", "representation", "symbols"]),
+    ("representation", &["model", "settings", "symbols"]),
+    ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
+    ("allocation", &["frame", "geom", "model"]),
     ("frame", &["geom", "model"]),
     ("draw", &["geom", "model", "symbols", "text"]),
     ("dxf_header", &[]),
     ("text", &["frame", "geom", "model", "symbols"]),
-    ("numbering", &["frame", "index", "model", "ops", "sections", "structure"]),
+    ("numbering", &["allocation", "frame", "index", "model", "ops", "sections", "structure"]),
     ("arrange", &["geom", "model", "ops", "routing", "symlib"]),
     ("search", &["model", "properties", "schema", "symbols"]),
     ("unplaced", &["model", "parts", "plc", "plc_hw", "symbols"]),
@@ -373,16 +525,17 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("objectid", &[]),
     ("identity", &["model", "objectid", "options", "properties", "schema", "uuid"]),
     ("names", &["issue", "model", "structure"]),
-    ("potentials", &["model", "netlist", "wirenum"]),
+    ("potentials", &["functions", "model", "netlist", "wirenum"]),
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
-    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "units"]),
-    ("settings", &["model", "properties"]),
+    // text: device.shown_function_text is the function text a page shows (3.20, E6).
+    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "units"]),
+    ("settings", &["history", "model", "properties", "representation"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "properties", "units"]),
     ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
     // 5 feature logic and page editing
-    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
+    ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
     ("panel", &["climate", "electrofluid", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
     ("climate", &["issue", "model", "panel", "parts", "sizing", "table"]),
@@ -397,12 +550,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("nailboard", &["analysis", "geom", "harness", "model", "render", "svg", "symbols"]),
     ("marking", &["index", "model", "netlist", "panel", "strips", "structure", "xlsx"]),
     ("fluid", &["issue", "model", "netlist", "panel", "symbols", "wirenum"]),
-    ("references", &["frame", "index", "model", "netlist", "properties", "structure", "symbols"]),
+    ("references", &["frame", "functions", "index", "model", "netlist", "properties", "representation", "structure", "symbols"]),
     ("electrofluid", &["fluid", "index", "issue", "model", "references", "structure", "symbols"]),
     ("process", &["index", "model", "symbols"]),
     ("plc", &["charset", "frame", "model", "netlist", "plc_hw", "symbols", "symlib", "text"]),
     ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc"]),
     ("devdesc", &["model", "parts", "xml"]),
+    ("lighting", &["installation", "issue", "loads", "model", "panel", "parallel", "parts", "table"]),
     ("installation", &["electrical", "frame", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "rules", "shortcircuit", "sizing", "symbols"]),
     ("grid", &["issue", "model", "panel", "parts"]),
     ("electrical", &["model", "netlist", "parts", "potentials", "properties", "protection", "sizing"]),
@@ -427,14 +581,14 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("production", &["dxf", "dxf_header", "geom", "model", "netlist", "panel", "parts"]),
     ("parts", &["model", "symbols"]),
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
-    ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "structure"]),
+    ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols"]),
-    ("compare", &["model", "objectid", "options", "panel", "properties", "revision", "settings", "structure"]),
+    ("compare", &["model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
-    ("subproject", &["model", "objectid", "options", "properties", "schema", "structure", "symlib"]),
-    ("transfer", &["forms", "frame", "geom", "model", "ops", "options", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
+    ("subproject", &["model", "objectid", "options", "placements", "properties", "schema", "structure", "symlib"]),
+    ("transfer", &["forms", "frame", "geom", "model", "ops", "options", "placements", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
@@ -443,30 +597,30 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("item_numbers", &["forms", "frame", "functions", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
-    ("analysis", &["changes", "ext", "field", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
-    ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "symbols"]),
+    ("analysis", &["changes", "ext", "field", "frame", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
+    ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "representation", "symbols"]),
     ("checks", &["issue", "model"]),
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "params", "report_queries", "simulation", "table"]),
     ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
-    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "xlsx"]),
+    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
-    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
+    ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "structure", "structure_boxes", "symbols", "text", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
-    ("svg", &["analysis", "frame", "geom", "model", "plotstyle", "render", "symbols", "text"]),
+    ("svg", &["analysis", "frame", "geom", "model", "ops", "plotstyle", "render", "symbols", "text"]),
     ("pdf_comments", &["geom", "model", "review"]),
     ("pdf", &["analysis", "document", "frame", "geom", "model", "page_tree", "plotstyle", "render", "structure", "symbols", "text", "ttf"]),
     ("dwg", &["analysis", "dxf", "dxf_import", "frame", "model", "panel", "production", "structure"]),
     ("page_select", &["model", "structure"]),
     ("settings_scheme", &["model", "settings"]),
-    ("macro_boxes", &["geom", "macros", "model", "ops", "routing"]),
+    ("macro_boxes", &["geom", "macros", "model", "ops", "placements", "properties", "routing"]),
     ("device_boxes", &["geom", "model", "ops", "structure", "symbols"]),
     ("preplanning", &["index", "issue", "macros", "model", "structure"]),
     ("dxf", &["analysis", "dxf_header", "frame", "geom", "graphics", "model", "ref_drawing", "render", "symbols", "text"]),
     ("dxf_import", &["dxf", "dxf_geometry", "frame", "geom", "model", "ops", "symbols"]),
     ("ref_drawing", &["document", "dxf_geometry", "frame", "geom", "model", "symbols", "zip"]),
     ("dxf_geometry", &["geom", "model", "symbols"]),
-    ("epj", &["frame", "geom", "macros", "model", "ops", "routing", "structure", "symbols", "symlib"]),
+    ("epj", &["cabledef", "frame", "geom", "macros", "model", "ops", "parts", "routing", "structure", "symbols", "symlib"]),
     ("epr", &["frame", "geom", "installation", "model", "panel", "structure", "symbols", "symlib"]),
     ("export3d", &["document", "model", "panel", "parts", "solidcraft"]),
     ("modelview", &["export3d", "model"]),
@@ -474,24 +628,24 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("harness_export", &["analysis", "export3d", "harness", "model", "plugs", "production"]),
     ("wire_machines", &["analysis", "harness_export", "model", "xml"]),
     ("aml", &["devdesc", "interchange", "model", "netlist", "objectid", "parts", "plc", "plc_hw", "xml"]),
-    ("kicad", &["analysis", "device_boxes", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
+    ("kicad", &["analysis", "device_boxes", "draw", "frame", "geom", "model", "netlist", "ops", "parts", "sexpr", "symbols", "symlib"]),
     ("symbol_image", &["geom", "graphics", "model", "symbols", "symlib"]),
     ("freecad", &["export3d", "model", "panel", "xml", "zip"]),
     ("solidcraft", &["zip"]),
     ("integration", &["analysis", "cross_select", "freecad", "interchange", "issue", "kicad", "model", "netlist", "panel", "parts", "structure", "wiring"]),
     // 8 project files, sharing, verification
-    ("collab", &["inspection", "model", "report_blocks", "review"]),
-    ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "fsys", "model", "objectid", "parallel"]),
-    ("store", &["archive", "engine", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
+    ("collab", &["inspection", "model", "placements", "report_blocks", "review"]),
+    ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
+    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel"]),
+    ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure", "uuid"]),
-    ("verify", &["analysis", "issue", "model", "objectid", "options", "properties", "structure", "symbols"]),
+    ("verify", &["analysis", "issue", "model", "objectid", "options", "placements", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "model", "objectid"]),
-    ("sample", &["checks", "electrofluid", "geom", "harness", "issue", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
+    ("sample", &["checks", "electrofluid", "geom", "harness", "installation", "issue", "lighting", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]
@@ -517,7 +671,7 @@ fn core_modules_respect_the_layer_rules() {
 /// The rules among the modules of `openecraft-base`, which the compiler does not enforce
 /// (it only keeps them from referring to core): each refers to the modules listed, nothing
 /// else. Modules without an entry refer to none.
-const BASE_RULES: &[(&str, &[&str])] = &[("format_lang", &["units"]), ("formula", &["format_lang"]), ("table", &["params"]), ("wallscan", &["raster"]), ("xlsx", &["xml", "zip"])];
+const BASE_RULES: &[(&str, &[&str])] = &[("format_lang", &["units"]), ("formula", &["format_lang"]), ("params", &["error_kind"]), ("table", &["params"]), ("wallscan", &["raster"]), ("xlsx", &["xml", "zip"])];
 
 #[test]
 fn base_modules_respect_their_rules() {
@@ -537,8 +691,8 @@ fn base_modules_respect_their_rules() {
 /// other (`crate::name`). They draw and write what core holds, so they sit above it: core
 /// never refers back.
 const FORMATS_RULES: &[(&str, &[&str])] = &[
-    ("export3d", &["analysis", "document", "export3d", "harness_export", "model", "parts", "solidcraft"]),
-    ("exporters", &["crate::export3d", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing"]),
+    ("export3d", &["analysis", "document", "export3d", "harness_export", "lighting", "model", "panel", "parts", "render", "sample", "solidcraft"]),
+    ("exporters", &["crate::export3d", "dxf", "exporters", "ext", "model", "page_select", "params", "ref_drawing", "render"]),
     ("simulation", &["analysis", "model", "simulation"]),
 ];
 
@@ -727,31 +881,24 @@ fn the_legal_notice_is_set_the_same_way_everywhere() {
     assert!(read("installer/docker/website.conf").contains("location = /editor/config.js {\n        alias /tmp/openecraft/config.js;"));
 }
 
-/// The write guard (`docs/roadmap/plans/2-3-operations.md`, PR 3 and the last PR, D-R3): every
-/// real bypass of an operation is counted per file and compared with `legacy_writes.txt`. A real
-/// bypass writes the open project outside an engine step, so that its change is found only by
-/// comparing the whole project (`History::track`, `track_as`, `amend`). Counted are the places
-/// that hand the open project out for such a write (`legacy_mut()`, `Session::edit` and
-/// `edit_in_next_revision`, `plugins_and_project()` of the command line), the built-in and
-/// external commands without a context body (`Spec` entries, `Registry::command`) and the
-/// comparisons themselves. `&mut Project` parameters
-/// are not counted: they run inside `Ctx::edit`, a command or one of the handouts counted, so
-/// they are plumbing. A site off the list fails the test; so does a count that fell (lower the
-/// number: a ratchet). Once the list is empty, no write bypasses an operation.
-const LEGACY_WRITES: &str = include_str!("legacy_writes.txt");
-
-/// Real bypasses of a source text (see [`LEGACY_WRITES`]), not counting comments and the
-/// definitions of the functions counted.
+/// Real bypasses of an operation in a source text, not counting comments and the definitions of the functions
+/// counted (the write guard, `docs/roadmap/plans/2-3-operations.md`, D-R3). A real bypass writes the open project
+/// outside an engine step, so that its change would be found only by comparing the whole project. Counted are the
+/// places that hand the open project out for such a write (`legacy_mut()`, `plugins_and_project()` of the command line,
+/// `edit_in_next_revision`), the test setup that records its write as ops (`test_edit()`, `Session::edit`: only tests may
+/// use it), the built-in and external commands without a context body (`Spec` entries, `Registry::command`) and the
+/// comparisons (`track`, `track_as`, `amend`). `&mut Project` parameters are not counted: they run inside `Ctx::edit`
+/// or a command, so they are plumbing.
 fn write_sites(text: &str) -> usize {
     let mut n = 0;
     for line in text.lines().filter(|l| !l.trim_start().starts_with("//")) {
         // The open project handed out for a write that the next commit finds by comparison.
-        for name in ["legacy_mut", "plugins_and_project", "edit_in_next_revision"] {
+        for name in ["legacy_mut", "plugins_and_project", "edit_in_next_revision", "test_edit"] {
             if !line.contains(&format!("fn {name}")) {
                 n += line.matches(&format!("{name}(")).count();
             }
         }
-        // `Session::edit` (editor, website, command line) takes the origin or the name of the step
+        // `Session::edit` (the tests of the editor and the command line) takes the origin or the name of the step
         // first. `Ctx::edit` takes the function alone and is an engine step.
         n += line.split(".edit(").skip(1).filter(|args| more_than_one_argument(args)).count();
         // The comparisons: the change of everything written before is found by them.
@@ -819,18 +966,22 @@ fn project_handouts(text: &str) -> Vec<String> {
 }
 
 /// The session crate and the command line's session hand the open project out for writing only
-/// through the handouts the write guard counts: a new one (`fn project_mut(&mut self) -> &mut
+/// through the test setup the write guard counts: a new handout (`fn project_mut(&mut self) -> &mut
 /// Project`, also `pub(crate)`, in a child module or over several lines) would bypass it.
 #[test]
 fn the_open_project_is_handed_out_only_through_counted_functions() {
     let sample = "impl S {\n    pub(crate) fn project_mut(\n        &mut self,\n    ) -> &mut Project {\n    fn helper(p: &mut Project) {}\n    // fn old(&mut self) -> &mut Project {\n    pub fn legacy_mut(&mut self) -> &mut Project {\n";
     assert_eq!(project_handouts(sample), ["project_mut", "legacy_mut"]);
-    let counted = ["legacy_mut", "edit", "edit_in_next_revision", "plugins_and_project"];
+    let counted = ["edit"];
     let files: Vec<PathBuf> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p) && (display(p).starts_with("crates/openecraft-session/src/") || display(p).starts_with("cli/src/session")))
+        .filter(|p| !is_test_file(p) && !is_test_support(p) && (display(p).starts_with("crates/openecraft-session/src/") || display(p).starts_with("cli/src/session")))
         .collect();
     assert!(files.iter().any(|p| display(p) == "cli/src/session.rs"), "the command line's session not found");
+    let support = all_rust_files().into_iter().filter(|p| is_test_support(p)).map(|p| display(&p)).collect::<Vec<_>>();
+    assert_eq!(support, ["crates/openecraft-session/src/session/test_support.rs"], "test setup lives in one module");
+    let declared = std::fs::read_to_string(root().join("crates/openecraft-session/src/session.rs")).unwrap().replace("\r\n", "\n");
+    assert!(declared.contains("#[cfg(any(test, feature = \"test-support\"))]\nmod test_support;"), "the test setup is compiled for tests only");
     for path in files {
         for name in project_handouts(&std::fs::read_to_string(&path).unwrap()) {
             assert!(counted.contains(&name.as_str()), "{}: `{name}` hands out the open project; write through an operation or count it in `write_sites`", display(&path));
@@ -851,34 +1002,41 @@ fn listed_writes(list: &str, file: &str) -> BTreeMap<String, usize> {
 }
 
 /// What differs between the sites found and the list: new sites, and counts that fell.
-fn legacy_write_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
+fn ratchet_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
     let mut problems = Vec::new();
     for (path, &n) in found {
         match listed.get(path) {
             None => problems.push(format!("{path}: {n} write(s) that bypass an operation, not on the list: write through typed ops (`Session::edit_ops`) or a command with a context body (`CtxSpec`, `Ctx::edit`) instead")),
             Some(&l) if n > l => problems.push(format!("{path}: {n} write sites, {l} listed: do not add writes that bypass an operation")),
-            Some(&l) if n < l => problems.push(format!("{path}: only {n} write sites, {l} listed: lower the count in legacy_writes.txt to {n}")),
+            Some(&l) if n < l => problems.push(format!("{path}: only {n} write sites, {l} listed: lower the count in the list to {n}")),
             _ => {}
         }
     }
     for (path, &l) in listed {
         if !found.contains_key(path) {
-            problems.push(format!("{path}: no write sites left, {l} listed: remove the line from legacy_writes.txt"));
+            problems.push(format!("{path}: no write sites left, {l} listed: remove the line from the list"));
         }
     }
     problems
 }
 
+/// A module of test setup, compiled only for tests (`#[cfg(any(test, feature = "test-support"))]`): it may write the
+/// open project as tests do (`openecraft-session`'s `session/test_support.rs`).
+fn is_test_support(path: &Path) -> bool {
+    path.file_name().and_then(|n| n.to_str()) == Some("test_support.rs")
+}
+
+/// No write bypasses an operation: every change of the open project is a step of typed ops (plan 2.3).
 #[test]
-fn writes_that_bypass_an_operation_are_on_the_legacy_list() {
-    let found: BTreeMap<String, usize> = all_rust_files()
+fn no_write_bypasses_an_operation() {
+    let found: Vec<String> = all_rust_files()
         .into_iter()
-        .filter(|p| !is_test_file(p))
+        .filter(|p| !is_test_file(p) && !is_test_support(p))
         .map(|p| (display(&p), write_sites(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
+        .map(|(path, n)| format!("{path}: {n} write(s) that bypass an operation: write through typed ops (`Session::edit_ops`, `edit_typed`) or a command with a context body (`CtxSpec`, `Ctx::edit`) instead"))
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(LEGACY_WRITES, "legacy_writes.txt"));
-    assert!(problems.is_empty(), "write guard (openecraft/src/conventions/legacy_writes.txt):\n{}", problems.join("\n"));
+    assert!(found.is_empty(), "write guard:\n{}", found.join("\n"));
 }
 
 /// The scanner sees every built-in command without a context body: as many `Spec` entries and
@@ -896,11 +1054,11 @@ fn the_write_guard_counts_every_command_without_a_context_body() {
 }
 
 #[test]
-fn the_write_guard_fails_a_new_site_and_a_stale_count() {
+fn the_write_guard_counts_every_bypass() {
     // Parameters, `Ctx::edit`, typed ops and lookups are no bypass.
     let plumbing = "fn a(p: &mut Project) {}\nfn e<'a>(p: &'a mut Project) {}\nctx.edit(|p| f(p, 1))?;\nctx.edit(core_fn)?;\nctx.edit(|p| {\nc.on_pages(&x).edit(move |p| g(p))?;\nsession.edit_ops(Origin::Editor, \"x\", ops)?;\npub static CTX: &[CtxSpec] = &[CtxSpec { name: \"x\" }];\nlet c = plugins.command(name);\nh.track_ops(prj, ops, \"x\");";
     assert_eq!(write_sites(plumbing), 0);
-    let definitions = "pub fn legacy_mut(&mut self) -> &mut Project {\npub fn plugins_and_project(&mut self) -> (&Plugins, Option<&mut Project>) {\npub struct Spec {\npub fn command(&mut self, name: impl Into<String>, help: Text, params: Vec<Param>, run: F) -> &mut Self {\npub fn edit_in_next_revision<R>(&mut self, origin: Origin) -> R {";
+    let definitions = "pub fn test_edit(&mut self) -> TestEdit<'_> {\npub fn legacy_mut(&mut self) -> &mut Project {\npub fn plugins_and_project(&mut self) -> (&Plugins, Option<&mut Project>) {\npub struct Spec {\npub fn command(&mut self, name: impl Into<String>, help: Text, params: Vec<Param>, run: F) -> &mut Self {\npub fn edit_in_next_revision<R>(&mut self, origin: Origin) -> R {";
     assert_eq!(write_sites(definitions), 0);
     let bypasses = [
         "self.session.prj.legacy_mut().x = 1;",
@@ -917,18 +1075,24 @@ fn the_write_guard_fails_a_new_site_and_a_stale_count() {
         "h.track(prj, true);",
         "history.track_as(prj, true, &command.name);",
         "self.history.amend(&self.prj);",
+        "s.prj.test_edit().info.name = x;",
         "// s.legacy_mut()",
     ];
-    assert_eq!(bypasses.map(write_sites), [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]);
-    let listed = listed_writes("# comment\na.rs 2\nb.rs 1\n", "legacy_writes.txt");
+    assert_eq!(bypasses.map(write_sites), [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]);
+}
+
+/// The ratchets of the text writes below fail a site off their list and a count that fell.
+#[test]
+fn a_ratchet_fails_a_new_site_and_a_stale_count() {
+    let listed = listed_writes("# comment\na.rs 2\nb.rs 1\n", "structure_text.txt");
     let found = BTreeMap::from([("a.rs".to_string(), 3), ("b.rs".to_string(), 1), ("new.rs".to_string(), 1)]);
-    let problems = legacy_write_problems(&found, &listed);
+    let problems = ratchet_problems(&found, &listed);
     assert_eq!(problems.len(), 2, "{problems:?}");
     assert!(problems[0].starts_with("a.rs") && problems[1].starts_with("new.rs"));
-    let fallen = legacy_write_problems(&BTreeMap::from([("a.rs".to_string(), 1)]), &listed);
+    let fallen = ratchet_problems(&BTreeMap::from([("a.rs".to_string(), 1)]), &listed);
     assert_eq!(fallen.len(), 2, "{fallen:?}");
     assert!(fallen[0].contains("lower the count") && fallen[1].starts_with("b.rs"));
-    assert!(legacy_write_problems(&BTreeMap::from([("a.rs".to_string(), 2), ("b.rs".to_string(), 1)]), &listed).is_empty());
+    assert!(ratchet_problems(&BTreeMap::from([("a.rs".to_string(), 2), ("b.rs".to_string(), 1)]), &listed).is_empty());
 }
 
 /// The ratchet of the tag texts (`structure_text.txt`, plan 2.2 decision 6): the text of a
@@ -997,7 +1161,7 @@ fn tag_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         .map(|p| (display(&p), tag_text_writes(&std::fs::read_to_string(&p).unwrap())))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(TAG_TEXT_WRITES, "structure_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(TAG_TEXT_WRITES, "structure_text.txt"));
     assert!(problems.is_empty(), "tag text guard (openecraft/src/conventions/structure_text.txt): set a symbol's tag with `set_tag`, other holders count down as they get setters:\n{}", problems.join("\n"));
 }
 
@@ -1021,7 +1185,7 @@ fn cable_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         .map(|p| (display(&p), field_text_writes(&std::fs::read_to_string(&p).unwrap(), ".cable", true)))
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(CABLE_TEXT_WRITES, "cable_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(CABLE_TEXT_WRITES, "cable_text.txt"));
     assert!(problems.is_empty(), "cable text guard (openecraft/src/conventions/cable_text.txt): set the cable of a wire, connection or cable definition with `set_cable`, other holders count down as they get setters:\n{}", problems.join("\n"));
 }
 
@@ -1049,7 +1213,7 @@ fn layout_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         })
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES, "layout_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(LAYOUT_TEXT_WRITES, "layout_text.txt"));
     assert!(problems.is_empty(), "layout text guard (openecraft/src/conventions/layout_text.txt): set the device and owner of an enclosure or panel item with `set_device_tag` / `set_owner_device`:\n{}", problems.join("\n"));
 }
 
@@ -1097,7 +1261,7 @@ fn harness_device_texts_are_set_through_setters_and_the_rest_is_on_the_list() {
         })
         .filter(|(_, n)| *n > 0)
         .collect();
-    let problems = legacy_write_problems(&found, &listed_writes(HARNESS_TEXT_WRITES, "harness_text.txt"));
+    let problems = ratchet_problems(&found, &listed_writes(HARNESS_TEXT_WRITES, "harness_text.txt"));
     assert!(problems.is_empty(), "harness text guard (openecraft/src/conventions/harness_text.txt): set the device of a harness end or a cable accessory with `End::set_device` / `Accessory::set_at`:\n{}", problems.join("\n"));
 }
 
@@ -1113,8 +1277,8 @@ fn the_harness_text_guard_counts_writes_and_borrows() {
 /// `with_graphics`, so that they can stay on disk until a page is shown. Counted per file: every
 /// `.document`, `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call
 /// and whose holder is not one of [`OTHER_HOLDERS`], and the five names passed to a macro of the
-/// same file (`take_list!(shapes, …)` of `options` expands to `pg.shapes`). The readers move crate by crate;
-/// the last part makes the fields private.
+/// same file (`take_list!(shapes, …)` would expand to `pg.shapes`). The readers moved crate by crate;
+/// the last part made the fields private, so only the accessors themselves name them.
 const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
 
 /// Names of the drawn fields of a page.
@@ -1574,4 +1738,73 @@ fn a_ratchet_list_names_its_file_and_takes_a_tab() {
     let panic = std::panic::catch_unwind(|| listed_writes("crates/x/src/a.rs", "graphics_fields.txt")).unwrap_err();
     let message = panic.downcast_ref::<String>().unwrap();
     assert!(message.starts_with("graphics_fields.txt: "), "{message}");
+}
+
+/// The ratchet of the function data read and written at a symbol (`function_fields.txt`, roadmap 2.19): a further placement
+/// keeps none, so a reader goes through `Project::function_of` and a writer through `editable_function`. Counted per file:
+/// `.function_text` and `.function_def` of any holder, `.values` of the holders [`SYMBOL_HOLDERS`].
+const FUNCTION_FIELD_USES: &str = include_str!("function_fields.txt");
+
+/// Names symbols usually go by (the last name before the field).
+const SYMBOL_HOLDERS: [&str; 6] = ["s", "sym", "symbol", "inst", "edited", "symbols"];
+
+/// The uses in a source text; `function_of(s).function_text` is read at the function and not counted.
+fn function_field_uses(text: &str) -> usize {
+    let uses = |code: &str, field: &str, holders: Option<&[&str]>| {
+        code.match_indices(field)
+            .filter(|(i, _)| !code[i + field.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_' || c == '('))
+            .filter(|(i, _)| !code[..*i].ends_with(')') && holders.is_none_or(|h| h.contains(&holder_name(code, *i))))
+            .count()
+    };
+    text.lines().map(code_of).map(|code| uses(&code, ".function_text", None) + uses(&code, ".function_def", None) + uses(&code, ".values", Some(&SYMBOL_HOLDERS))).sum()
+}
+
+fn function_field_problems(found: &BTreeMap<String, usize>, listed: &BTreeMap<String, usize>) -> Vec<String> {
+    let mut problems = Vec::new();
+    for path in found.keys().chain(listed.keys()).collect::<BTreeSet<_>>() {
+        let (n, l) = (found.get(path).copied().unwrap_or(0), listed.get(path).copied().unwrap_or(0));
+        if n > l {
+            problems.push(format!("{path}: {n} uses of function data at a symbol, {l} listed: a further placement holds none, so read through `Project::function_of(s)` and write to `Project::editable_function(id)`; a field of the same name of another type: raise the count in function_fields.txt"));
+        } else if n < l {
+            problems.push(format!("{path}: only {n} uses of function data at a symbol, {l} listed: lower the count in function_fields.txt (no line for 0)"));
+        }
+    }
+    problems
+}
+
+#[test]
+fn function_data_is_read_at_the_function_and_the_rest_is_on_the_list() {
+    let found: BTreeMap<String, usize> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .map(|p| (display(&p), function_field_uses(&std::fs::read_to_string(&p).unwrap())))
+        .filter(|(_, n)| *n > 0)
+        .collect();
+    let problems = function_field_problems(&found, &listed_writes(FUNCTION_FIELD_USES, "function_fields.txt"));
+    assert!(problems.is_empty(), "function data guard (openecraft/src/conventions/function_fields.txt):\n{}", problems.join("\n"));
+}
+
+#[test]
+fn the_function_data_guard_counts_symbols_and_skips_resolved_ones() {
+    let text = "let t = &s.function_text;\nprj.pages[i].symbols[k].values.get(key);\nrow.function_def.clear();\n// s.function_text\nlet a = prj.function_of(s).function_text.clone();\ndevice.values.len();\ns.function_texts();";
+    assert_eq!(function_field_uses(text), 3);
+    let count = |n| BTreeMap::from([("a.rs".to_string(), n)]);
+    assert!(function_field_problems(&count(2), &count(2)).is_empty());
+    assert!(function_field_problems(&count(3), &count(2))[0].contains("3 uses"));
+    assert!(function_field_problems(&BTreeMap::new(), &count(2))[0].contains("lower the count"));
+}
+
+/// The symbol of a further placement is no function: whether one is an overview is asked of the placed symbol.
+#[test]
+fn overviews_are_asked_of_the_placed_symbol() {
+    let raw = |line: &str| line.contains("Func::Overview") && ["def.func", "d.func"].iter().any(|f| line.match_indices(f).any(|(i, _)| !line[..i].ends_with(|c: char| c.is_alphanumeric() || c == '_')));
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p))
+        .flat_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            text.lines().enumerate().filter(|(_, l)| raw(&code_of(l)) && !l.contains(".func(&")).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(problems.is_empty(), "use `s.func(&def)` instead of `def.func` to find overviews:\n{}", problems.join("\n"));
 }

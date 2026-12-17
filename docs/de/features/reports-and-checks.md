@@ -119,6 +119,22 @@ Block wird nach jeder Änderung nachgeführt, andere Berichtsblöcke mit *Folgt 
 ebenso. Seine Seiten bleiben, wo sie sind, wenn sie verschoben werden (z. B. die Seite
 eines Verteilers in den Abschnitt seiner Etage); neue Seiten kommen nach der Seite davor.
 
+**Berichtsblöcke nach Strukturebene**: Funktion (`=`) und Ort (`+`), die ein
+Berichtsblock seinen Seiten gibt, stellen ihn in die Struktur. `list_report_tree` listet
+die Blöcke als Baum nach diesen Ebenen (zuerst die Funktionsebenen, `=A1` über `=A1.P2`,
+dann die Orte, in der Reihenfolge der Strukturverwaltung) mit ihren Seiten; feste Seiten
+aus einem anderen Projekt sind als `frozen` markiert, die eines Blocks, den dieses
+Projekt nicht hat, stehen auf der Ebene ihrer eigenen Struktur. `update_report_level`
+erzeugt die Seiten der Blöcke auf einer Ebene und darunter neu (`--function A1`: `=A1`
+und `=A1.P2`, nicht `=A10`; `--location` grenzt sie ein, keins von beiden: das ganze
+Projekt); die anderen Blöcke behalten ihre Seiten, und feste Seiten bleiben, wie sie
+sind. `delete_report_level` löscht die Blöcke einer Ebene mit den Seiten, die sie erzeugt
+haben (`remove_report_block` entfernt einen Block und behält seine Seiten); eine
+gesperrte oder geschützte Seite verhindert es. Jeder Befehl ist ein Rückgängig-Schritt.
+Der Bereich *Auswertungsblöcke* zeigt denselben Baum, einen Block mit der Zahl seiner
+Seiten und seiner eingefrorenen, und jede Ebene hat Schaltflächen, um ihre Blöcke neu zu
+erzeugen und um sie zu löschen.
+
 ## Formulare
 
 Schriftfelder sind Listen aus Linien, Rechtecken, Texten mit Platzhaltern
@@ -173,11 +189,20 @@ auch rechts*, *Spaltenbeschriftung auch unten*; `set_frame` mit `margin_y`,
 `right_strip`, `bottom_strip`). Ein Rahmen aus einer Norm des Projekts (*Normen* unten)
 wird mit seiner Norm aufgeführt und kann nicht bearbeitet werden: Kopieren Sie ihn, um ihn
 zu ändern.
+*Spaltennummerierung* (`set_frame` mit `column_numbering`) beginnt die Spalten auf jeder
+Seite neu (*Auf jeder Seite neu beginnen*), zählt sie über die Seiten des Projekts weiter (*Über das Projekt*)
+oder über die Seiten derselben Struktur (z. B. *Über die Struktur: Funktion*: Die Seiten von
+`=A1` zählen gemeinsam weiter, `=A2` beginnt wieder bei 1). Seiten ohne Leisten wie das
+Deckblatt fügen keine Spalten hinzu, und Querverweise nennen die Spalten, die die Leisten
+zeigen. Sondertexte des Rahmens: `{frame}`, `{frame.paper}`, `{frame.size}`,
+`{frame.columns}`, `{frame.rows}`, `{frame.column.first}` und `{frame.column.last}` in
+Schriftfeldern; Texte einer Rahmenzeichnung füllen alle Platzhalter der Schriftfelder und
+nehmen außerdem `{frame.column}` und `{frame.row}`, die Spalte und Zeile am Text.
 **Stempel**: ein großer Text quer über jede Seite, der dem Revisionsablauf folgt, z. B.
 ENTWURF, während eine Revision vorbereitet wird, ZUR FREIGABE in der Prüfung, nichts
 (oder WIE GEBAUT) nach der
 Freigabe (*Formulare › Schriftfelder › Stempel*, `set_stamp`).
-**Firmenbibliothek**: Die eigenen Schriftfelder, Berichtsschemata und Plotrahmen des
+**Firmenbibliothek**: Die eigenen Schriftfelder, Berichtsschemata, Auswertungsdefinitionen und Plotrahmen des
 Projekts werden
 auf dem Artikelserver veröffentlicht und in andere Projekte geladen (*Schriftfelder ›
 Firmenbibliothek*, `parts_company_forms` (`publish`); das Veröffentlichen braucht das
@@ -189,6 +214,7 @@ die Zeilen je Berichtsseite, die Ausrichtung jeder Spalte, Spalten, die in einer
 Summenzeile
 unter der letzten Zeile summiert werden (mit der Einheit ihrer Werte), und die Schattierung
 jeder zweiten Zeile.
+**Auswertungsdefinitionen** (Roadmap 3.20, erster Schritt): eine Auswertung aus Formaten – die Objekte einer Art (Seiten, Betriebsmittel, Funktionen, Kabel, Artikel oder die Netze, SPS-Kanäle, Schläuche, Rohrmaterialzeilen, PLT-Stellen, Beschriftungen, Verbindungen, Klemmen, Steckerstifte, Anschlusspunkte oder Kabeladern der Analyse), die ein Filter behält, nach Formaten sortiert, mit einer Spalte je Format; eine als optional markierte Spalte entfällt, wenn sie in jeder Zeile leer ist. Gruppenformate fassen alle Objekte mit denselben Werten in einer Zeile zusammen; eine Spalte zeigt dann den Wert des ersten von ihnen oder eine Zusammenfassung (`count`, `sum`, `min`, `max`, `avg` oder `list` der verschiedenen Werte), und eine Summenzeile kann folgen. Eine Menge jedes Objekts (`each`, etwa `connection_points`, `device_functions` oder `device_parts`, ein Artikel je Artikelreferenz des Betriebsmittels, bei Bedarf mit Filter) ergibt stattdessen eine Zeile je Element (keine für ein Objekt, dessen Menge leer ist); Namen werden zuerst am Element, dann am Objekt gelesen (an einem Artikel ist `quantity` die Menge der Referenz, wie eingegeben: die Stückliste zählt auch die Klemmen einer Leiste und die Bestandteile einer Baugruppe und lässt Artikel aus), der Filter der Definition am Objekt. Eine Zeile führt zu ihrer Seite, Funktion, ihrem Betriebsmittel (seiner Hauptfunktion) oder Kabel (seiner Definitionslinie), die eines Elements zu dessen Funktion; eine mit `tags` markierte Spalte enthält Betriebsmittelkennzeichen, eine mit `device_links` markierte listet Kennzeichen, die auf Auswertungsseiten zu ihren Betriebsmitteln verweisen. `define_report` speichert eine Definition im Projekt (eine gleichen Namens wird ersetzt), `list_report_definitions` listet sie auf und `delete_report` löscht eine, die kein Berichtsblock und keine Seite verwendet; jede gespeicherte Definition ist eine Auswertung ihres Namens im Bereich *Berichte*, in `list_reports`, `report --kind`, auf Berichtsseiten und in Auswertungsblöcken. Eine Definition kann einen Code-Schritt eines Plugins nennen (`code`, aufgelistet von `list_report_steps`), der ihre Tabelle in die angezeigte Tabelle verwandelt, für das, was Formate nicht ausdrücken können; ohne dieses Plugin oder wenn der Schritt fehlschlägt, sagt die Auswertung das, und ihre Auswertungsblöcke behalten ihre Seiten; sie zeigt nie die Tabelle ohne den Schritt. Eine Definition einer neueren Version (eine unbekannte Objektart oder Zusammenfassung) bleibt erhalten, wie sie ist, und sagt das ebenfalls. Der Bereich *Auswertungsdesigner* (*Projektdaten › Berichte*) bearbeitet dieselben Definitionen: Objekte, Filter, Zeilen je Element, Gruppen, Sortierungen, Spalten und Code-Schritt, mit einer Vorschau der ersten 50 Zeilen; *Speichern* legt die Definition wie `define_report` ab, ein Rückgängig-Schritt. Die Vorschau entsteht neben dem Fenster, sobald die Eingabe pausiert, mit dem Code-Schritt. Der Entwurf eines Projektfensters bleibt, bis das Projekt geschlossen wird; eine Änderung der gespeicherten Definition durch Rückgängig oder einen anderen Benutzer wird gezeigt oder, wenn der Entwurf Änderungen hat, gemeldet. Eine Definition, die Auswertungsblöcke oder Seiten verwenden, behält ihren Namen. `run_report_definition` führt eine als JSON gegebene Definition aus, ohne sie zu speichern (und ohne ihren Code-Schritt); das Inhaltsverzeichnis entsteht aus einer Definition mit denselben Zeilen wie die mitgelieferte Auswertung. Ein Netz (`"root": "net"`) hat die Eigenschaften `name`, `named` (ein Potenzialname), `type`, `kind`, `voltage`, `color`, `cross_section` (seines Potenzials; `type` wie angezeigt, `kind` wie gespeichert: `L`, `N`, `Pe`, `DcPlus`, `DcMinus`, `Signal` oder `Other`), `connection_points` und `pages`, daneben die des Projekts (`project.name`), und führt zu seinem Potenzialsymbol; mit dem Filter `named` ergibt es die Zeilen der Potenzialübersicht. Ein SPS-Kanal (`"root": "plc_channel"`, gelesen als `address` oder `plc.address`) hat die Eigenschaften `card`, `address`, `type` (DI, DO, AI, AO oder IO), `function_text`, `connected`, `location`, `symbolic`, `data_type`, `channel`, `terminal`, `station`, `controller`, `rack`, `slot`, `byte` und `bit` (die Station der Karte und die Steuerung, deren Adressraum sie nutzt; `byte` und `bit` sind die Zahlen der Adresse), daneben die des Projekts, und führt zu seinem Symbol; er ergibt die Zeilen der SPS-Zuordnungsliste. Ein Schlauch (`"root": "hose"`) hat die Eigenschaften `number`, `from`, `to`, `medium`, `medium_code`, `size`, `color`, `length` (eine Länge in Metern, die gesetzte oder sonst die des Schaltschrankaufbaus, leer, wenn keine bekannt ist), `page`, `routed` (die Länge ist die des Aufbaus), `cut_length`, `type`, `kind`, `part`, `fitting_from`, `fitting_to`, `pressure` und `bends` und führt zum Symbol an seinem ersten Ende; er ergibt die Zeilen der Schlauchliste, deren Summe die `sum` von `length` ist. Eine Zeile der Rohr- / Schlauchmaterialliste (`"root": "tubing"`) hat die Eigenschaften `type`, `kind`, `size`, `medium`, `medium_code`, `part`, `pieces`, `length`, `length_text` (die Länge, wie die Liste sie zeigt: `1.20`, ohne Länge `–`), `bends` und `fittings`. Bei beiden sind `medium_code` (`compressed_air`) und `kind` (`hose`, `tube` oder `pipe`) das Medium und der Typ in jeder Sprache; `if(length, format(value_of(length), "0.00"), "–")` zeigt eine Länge wie die Listen. Eine PLT-Stelle (`"root": "pct_loop"`, gelesen als `name` oder `loop.name`) hat die Eigenschaften `name`, `description`, `functions`, `variable`, `range`, `devices`, `status`, `status_code` (`planned`, `in_engineering` oder `engineered`, in jeder Sprache), `variable_code` (der Funktionsbuchstabe, `T`), `defined` (geplant, nicht nur im R&I-Fließschema gefunden) und `missing` (ihre Betriebsmittel, die noch nicht im Schaltplan sind) und führt zu ihrem ersten Instrument; `functions`, `devices` und `missing` sind Listen (`"-K1" in devices`); sie ergibt die Zeilen der PLT-Stellenliste. Eine Beschriftung (`"root": "marker"`, gelesen als `text` oder `marker.text`) hat die Eigenschaften `material`, `category`, `category_code` (`device`, `terminal`, `wire` oder `cable`, in jeder Sprache), `text`, `count` (eine Zahl) und `enclosure` sowie `group`, wozu sie gehört; sie ergibt die Zeilen der Beschriftungsauswertung, und die `sum` von `count`, gruppiert nach `material`, ergibt die Stückzahlen des Beschriftungsmaterials. Eine Verbindung (`"root": "connection"`, gelesen als `from` oder `connection.from`) hat die Eigenschaften `key` (ihre zwei Anschlusspunkte, wie `list_connections` ihn angibt; parallele Adern oder Kabel zwischen denselben Punkten ergeben Zeilen mit demselben `key`, jede mit ihren eigenen Werten), `number`, `potential`, `from` und `to` (die Anschlusspunkte), `from_device`, `to_device`, `page` und `to_page` (wo ihr Quell- und ihr Zielende gezeichnet sind), `color`, `cross_section`, `cable`, `core`, `wire_type`, `harness` und `route_traced` (ihre Leiter sind von Ende zu Ende gezeichnet; sonst kann sich das Paar in einem Netz mit drei oder mehr Punkten allein aus der Reihenfolge der Seiten ergeben) sowie die Eigenschaften des Projekts und führt zum Symbol an ihrem Quellende; sie ergibt die Zeilen der Verbindungsliste. Eine Klemme (`"root": "terminal"`, gelesen als `strip` oder `terminal.strip`) ergibt eine Zeile je Verbindung an ihrer externen und internen Seite oder eine Zeile ohne Ziel, wenn nichts angeschlossen ist; sie hat die Eigenschaften `strip`, `terminal`, `side`, `side_code` (`external` oder `internal`, in jeder Sprache), `target`, `number`, `cable`, `core`, `color`, `cross_section` und `page` (des Ziels) und führt zu ihrem Symbol; sie ergibt die Zeilen des Klemmenanschlussplans. Ein Steckerstift (`"root": "plug_pin"`) hat `plug` und `pin` anstelle von `strip` und `terminal` und den `side_code` `socket` oder `pin`, und ein Anschlusspunkt eines Betriebsmittels (`"root": "connection_point"`) hat `device`, `point` und `function` (den Namen seines Symbols), `symbol` (dessen Schlüssel, in jeder Sprache) und keine `side`; sie ergeben die Zeilen des Stecker- und des Geräteanschlussplans. Eine Ader (`"root": "cable_core"`, gelesen als `core` oder `cable_core.core`) hat die Eigenschaften `cable`, `type`, `length` (des Kabels, eine Länge in Metern, leer, wenn nicht angegeben), `length_text` (wie der Bericht sie zeigt), `source`, `core`, `target`, `number`, `potential`, `cross_section` und `reserve` (wahr bei einer Ader, an der nichts angeschlossen ist; ihr `potential` ist `Reserve` in der Sprache des Berichts) und führt zum Symbol an ihrer Quelle; sie ergibt die Zeilen des Kabelanschlussplans.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern
@@ -249,6 +275,34 @@ von Seiten, Geräten oder Leitungen sind Meldungen, die auf eine Stelle zeigen, 
 Prüfung ausgeblendet. Auf jeder Plattform zeigen die Prüfeinstellungen, solange eine Prüfung läuft
 oder nachdem sie abgebrochen wurde, nicht an, ob eine akzeptierte Meldung noch gemeldet wird.
 
+**Prüfläufe mit Umfang**: *Teil des Projekts prüfen* im Fenster *Meldungen* prüft das gesamte
+Projekt erneut und, solange die Meldungen von einem früheren Stand sind (die Prüfung wurde
+abgebrochen oder läuft noch), auch diese Seite, die Auswahl oder nur die akzeptierten Meldungen:
+Die Meldungen dieses Teils sind die des Projekts, wie es jetzt ist, die anderen bleiben bis zur
+nächsten Prüfung des ganzen Projekts, wie sie waren. Das Werkzeug `check` nimmt denselben
+Umfang: `pages`, `structure` (die Seiten eines Strukturknotens wie `=A1+L1` oder `==PRD`),
+`device` (die Symbole eines Geräts oder die Kabeldefinitionen eines Kabels) oder `ids`
+(Objekte), `entire_project` (das ganze Projekt unabhängig vom Umfang), `completed_only` (nur die
+akzeptierten Meldungen: die noch gefundenen bleiben, die nicht mehr gefundenen des Umfangs
+stehen unter `resolved`) und `scheme` (eine Prüfschemadatei oder ihr JSON nur für diesen Lauf).
+Eine lokale Prüfung mit einem Einstieg für einige Seiten (`readability`) wird nur für die Seiten
+des Umfangs berechnet; jede andere Prüfung läuft ganz und behält ihre Meldungen auf den Seiten
+oder Objekten des Umfangs, eine Meldung ohne Seite gehört also nur zu einem Lauf über das ganze
+Projekt.
+
+**Seitennummern und Unterbrechungspunkte.** Die Prüfung *Mehrfach vergebene Seitennummern*
+(`page_numbers`) warnt vor einer Seite, deren vollständigen Namen, Kennzeichnung und Nummer,
+eine frühere Seite hat: Querverweise können die Seiten nicht unterscheiden. Seiten
+verschiedener Kennzeichnungen dürfen eine Nummer teilen (`&EFS/1`, `&EMA/1`). Die
+Prüfung *Richtungen der Unterbrechungspunkte* (`interruption_directions`) warnt, wenn
+Unterbrechungspunkte von Seite zu Seite laufen, vor einem Punkt, der auf der ersten Seite
+seines Namens als eingehend oder auf der letzten als ausgehend gesetzt ist, und vor einem,
+dessen nächste (oder vorige) Seite des Namens keinen Punkt hat, der dort eingeht (ausgeht);
+die Punkte der ersten Seite gelten als ausgehend und die der letzten als eingehend, wie auch
+immer ihre Pfeile zeigen.
+Unterbrechungspunkte ohne Gegenstelle und nicht definierte Symbole meldet die Prüfung
+*Geräte und Anschlüsse*.
+
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, 3D-Makros,
 Seitenvorlagen und die Plotstiltabelle in einer geordneten Liste von Normen vor General
 suchen (`set_standards`). Die Prüfung warnt, wenn ein Plotrahmen, den die Seiten verwenden,
@@ -256,3 +310,15 @@ aus einer Norm weiter unten in der Liste kommt als die erste, die
 Elemente ihrer Art hat, damit kein Rahmen einer tieferen Norm aus Versehen genommen wird; ein
 an eine Norm angeheftetes Element (`pin_library_item`), auch an General, ist gewollt und wird
 nicht gemeldet.
+
+**Lesbarkeit** (Prüfung `readability`, *Lesbarkeit der Seiten*): Die Schaltplan-,
+Übersichts- und Grafikseiten werden gezeichnet, wie sie gedruckt werden, eine nach der
+anderen, und die Prüfung warnt, wo ein Text eines Elements einen Text eines anderen
+überdeckt (zwei Kennzeichenblöcke) oder auf einer Verbindung, einer Linie oder der Grafik
+eines anderen Symbols liegt. Die Texte werden mit den Breiten des PDF-Exports gemessen,
+von der Grundlinie bis zur Höhe der Großbuchstaben. Texte und Linien eines Elements
+zählen nie gegeneinander: Ein Symbol zeichnet seine Anschlussbezeichnungen an seinen
+Anschlüssen und seine Texte in sich mit Absicht. Die Meldung nennt das Element (sein
+Kennzeichen oder seinen Text) und worauf es trifft: einen Text, ein Symbol, eine
+Verbindung mit ihrer Nummer oder eine Linie mit ihrer Lage; ein Klick wählt das Element
+aus.

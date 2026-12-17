@@ -1143,3 +1143,42 @@ fn a_new_strip_needs_a_valid_tag_no_device_has() {
     assert_eq!(prj, before);
     assert_eq!(openecraft_core::ops::new_strip_problem(&prj, "-X9"), None);
 }
+
+#[test]
+fn a_terminal_strip_weighs_each_terminal_and_its_end_pieces() {
+    let mut prj = demo_project();
+    let ei = prj.layout.find_device("-X1").unwrap().0;
+    let weight = |prj: &Project| openecraft_core::panel::enclosure_weight(prj, &prj.layout.enclosures[ei]).total();
+    // One kg more on a part of the strip: the strip weighs that much more as often as it uses the part.
+    let heavier = |prj: &Project, number: &str| {
+        let mut p = prj.clone();
+        let mut part = openecraft_core::panel::part_by_number(prj, number).unwrap().clone();
+        part.weight += 1.0;
+        p.parts.retain(|x| x.number != number);
+        p.parts.push(part);
+        weight(&p) - weight(prj)
+    };
+    let layout = strip_layout(&prj, "-X1");
+    let uses = |number: &str| layout.iter().filter(|e| e.part == number).count() as f32;
+    assert_eq!(uses("GEN.TB-2.5"), 3.0);
+    assert!((heavier(&prj, "GEN.TB-2.5") - 3.0).abs() < 1e-3);
+    assert!((heavier(&prj, "GEN.TB-PE-2.5") - 1.0).abs() < 1e-3);
+    for end in layout.iter().filter(|e| matches!(e.kind, ElementKind::EndPlate | ElementKind::EndBracket)) {
+        assert!((heavier(&prj, &end.part) - uses(&end.part)).abs() < 1e-3, "{}", end.part);
+    }
+    // Spare terminals are terminals too: a strip of five.
+    prj.strips.entry("-X1".into()).or_default().spares = 2;
+    assert!((heavier(&prj, "GEN.TB-2.5") - 5.0).abs() < 1e-3);
+}
+
+#[test]
+fn terminals_on_a_page_that_is_not_analysed_leave_the_strip() {
+    let mut prj = demo_project();
+    let first = terminals(&prj, "-X1")[0].clone();
+    prj.page_types.push(openecraft_core::model::page_types::PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    for p in prj.pages.iter_mut().filter(|p| p.kind == PageKind::Schematic) {
+        p.type_key = "draft".into();
+    }
+    assert!(terminals(&prj, "-X1").is_empty());
+    assert_eq!(terminal_at(&prj, first.page, first.sym), Some(first), "its level can still be set");
+}

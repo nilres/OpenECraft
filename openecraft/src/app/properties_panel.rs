@@ -1,6 +1,7 @@
 use super::*;
 use openecraft_core::device_boxes;
-use openecraft_core::model::PinLabel;
+use openecraft_core::model::{ConnectionEnd, PinLabel};
+use openecraft_core::placements;
 use openecraft_core::symbols::Anchor;
 pub(crate) use openecraft_panes::app::properties_panel::*;
 use openecraft_panes::app::properties_panel::steps::{self, BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
@@ -72,6 +73,9 @@ impl App {
         if !tabs.contains(&self.props_tab) {
             self.props_tab = PropTab::Device;
         }
+        if let Some(back) = self.tab_step(super::commands_ui::Tabbed::Properties) {
+            self.props_tab = openecraft_ui::tabs::cycle(&tabs, self.props_tab, back);
+        }
         // Compact tabs in one row; a narrow pane scrolls them instead of wrapping.
         egui::ScrollArea::horizontal().id_salt("prop_tabs").scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden).show(ui, |ui| {
             ui.horizontal(|ui| {
@@ -96,14 +100,17 @@ impl App {
         ui.label(tr_fmt!("{} symbols", syms.len()));
         let page = &self.session.prj.pages[pi];
         let (page_id, ids): (PageRef, Vec<u64>) = (PageRef { index: pi, id: page.id }, syms.iter().map(|&i| page.symbols[i].id).collect());
-        let first = page.symbols[syms[0]].function_text.clone();
-        let same = syms.iter().all(|&i| page.symbols[i].function_text == first);
+        let text_of = |i: usize| &self.session.prj.function_of(&page.symbols[i]).function_text;
+        let first = text_of(syms[0]).clone();
+        let same = syms.iter().all(|&i| *text_of(i) == first);
         let key = ui.scope_id().with("common_function_text");
         let mut text: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| if same { first.clone() } else { String::new() });
         let mirror_all = syms.iter().all(|&i| page.symbols[i].mirror);
+        let held = syms.iter().find_map(|&i| self.function_held(&page.symbols[i]));
         egui::Grid::new("common_props").num_columns(2).show(ui, |ui| {
             ui.label(tr("Function text"));
-            let r = ui.add(egui::TextEdit::multiline(&mut text).desired_rows(2).desired_width(160.0).hint_text(if same { "" } else { tr("(several)") }));
+            let field = egui::TextEdit::multiline(&mut text).desired_rows(2).desired_width(160.0).hint_text(if same { "" } else { tr("(several)") });
+            let r = ui.add_enabled(held.is_none(), field).on_disabled_hover_text(held.unwrap_or_default());
             if r.changed() {
                 out.opens.push(Open::FunctionText { page: page_id, symbols: ids.clone(), text: text.clone() });
             }
@@ -200,15 +207,19 @@ impl App {
                 let first = self.session.prj.pages[pi].wires.iter().find(|w| w.id == wires[0]).cloned().unwrap_or_default();
                 let (mut color, mut cs) = (first.color.clone(), first.cross_section.clone());
                 let mut wire_type = first.wire_type.clone();
+                let mut class = first.class.clone();
                 let auto = potentials::props_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, first.id);
                 egui::Grid::new("wprops").num_columns(2).show(ui, |ui| {
-                    potentials_ui::wire_fields(ui, &mut color, &mut cs, &auto);
+                    potentials_ui::wire_fields(ui, potentials::Palette::of(&self.session.prj), &mut color, &mut cs, &auto);
                     ui.label(tr("Wire type"));
                     ui.text_edit_singleline(&mut wire_type);
                     ui.end_row();
+                    potentials_ui::class_field(ui, &mut class, &self.session.prj.connection_classes);
                 });
-                if color != first.color || cs != first.cross_section || wire_type != first.wire_type {
-                    out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section: cs, wire_type });
+                let changed = |now: String, was: &String| (now != *was).then_some(now);
+                let (color, cross_section, wire_type, class) = (changed(color, &first.color), changed(cs, &first.cross_section), changed(wire_type, &first.wire_type), changed(class, &first.class));
+                if color.is_some() || cross_section.is_some() || wire_type.is_some() || class.is_some() {
+                    out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section, wire_type, class });
                 }
                 let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
                 let mut assign = None;
@@ -287,6 +298,9 @@ impl App {
             let open_net = self.session.analysis.open.wire_net.get(&id).map(|&n| self.session.analysis.open.nets[n].clone());
             let numbered = wirenum::unit_of_wire(&self.session.prj, &self.session.analysis.open, id);
             let number_now = numbered.as_ref().map(|n| wirenum::number_of(&self.session.prj, n)).unwrap_or_default();
+            let manual = numbered.as_ref().is_some_and(|n| wirenum::fixed_in(&self.session.prj, &openecraft_core::conndef::Index::new(&self.session.prj, n.wires.iter().map(|w| w.0)), n));
+            let number_from = numbered.as_ref().and_then(|n| number_source(&self.session.prj, n));
+            let given = open_net.as_ref().map(|n| point_values(&self.session.prj, n, id)).unwrap_or_default();
             let mut number = number_now.clone();
             let here = Dt::of_page(&self.session.prj.pages[pi]);
             let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
@@ -325,8 +339,11 @@ impl App {
                 ui.horizontal(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut number).hint_text(tr("not numbered")).desired_width(90.0))
                         .on_hover_text(tr("Applies to all wires of this connection; automatic numbering keeps manual numbers"));
-                    if w.number_fixed {
+                    if manual {
                         ui.weak(tr("manual"));
+                    }
+                    if let Some(from) = &number_from {
+                        ui.weak(from.as_str());
                     }
                 });
                 ui.end_row();
@@ -369,10 +386,18 @@ impl App {
                     });
                     ui.end_row();
                 }
-                potentials_ui::wire_fields(ui, &mut w.color, &mut w.cross_section, &auto);
+                potentials_ui::wire_fields(ui, potentials::Palette::of(&self.session.prj), &mut w.color, &mut w.cross_section, &auto);
                 ui.label(tr("Wire type"));
                 ui.text_edit_singleline(&mut w.wire_type);
                 ui.end_row();
+                potentials_ui::class_field(ui, &mut w.class, &self.session.prj.connection_classes);
+                for (name, value) in [(openecraft_i18n::tr_const!("Colour"), &given.color), (openecraft_i18n::tr_const!("Cross-section"), &given.cross_section), (openecraft_i18n::tr_const!("Connection class"), &given.class), (openecraft_i18n::tr_const!("Cable"), &given.cable), (openecraft_i18n::tr_const!("Core"), &given.core)] {
+                    if let Some(from) = open_net.as_ref().and_then(|n| point_source(&self.session.prj, n, value.source)) {
+                        ui.label(tr(name));
+                        ui.weak(from);
+                        ui.end_row();
+                    }
+                }
                 ui.label(tr("From"));
                 ui.label(format!("{:.0} / {:.0}", w.a.x, w.a.y));
                 ui.end_row();
@@ -573,6 +598,39 @@ impl App {
         edited.pin_label = label;
     }
 
+    /// Why the label and the text of a further placement cannot be edited here: its function is
+    /// not found, or its page is released or locked by another user.
+    pub(super) fn function_held(&self, s: &SymbolInst) -> Option<String> {
+        if !s.is_placement() {
+            return None;
+        }
+        if let Err(refusal) = self.session.prj.editable_function(s.id) {
+            return Some(refusal);
+        }
+        let (page, _) = self.session.prj.function_place(s)?;
+        self.page_holder(page).map(|user| tr_fmt!("Locked by {} – read only", user))
+    }
+
+    /// Of a further placement: where its function is drawn, as a link to it.
+    fn placement_of(&mut self, ui: &mut egui::Ui, s: &SymbolInst) {
+        if !s.is_placement() {
+            return;
+        }
+        let Some((page, function)) = self.session.prj.function_place(s).map(|(page, f)| (page, f.id)) else {
+            match placements::link_fault(&self.session.prj, s) {
+                // Nothing is wrong: the function is hidden with its option or left out with its page.
+                Some(fault @ placements::Fault::Away) => ui.weak(fault.message(&s.tag)),
+                Some(fault) => ui.colored_label(crate::style::warning(), fault.message(&s.tag)),
+                None => return,
+            };
+            return;
+        };
+        let name = structure::page_full_name(&self.session.prj.pages[page]);
+        if ui.link(tr_fmt!("Further placement of the function on page {}", name)).on_hover_text(tr("Its label, function text and properties are those of the function; editing them here changes the function.")).clicked() {
+            self.goto(page, function);
+        }
+    }
+
     #[allow(clippy::too_many_lines)]
     pub(super) fn symbol_properties(&mut self, ui: &mut egui::Ui, idx: &Index, pi: usize, si: usize, out: &mut Edits) {
         let s = self.session.prj.pages[pi].symbols[si].clone();
@@ -586,6 +644,15 @@ impl App {
         let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), def.show_tag || intr);
         let page_id = PageRef::of(&self.session.prj, pi);
         let mut edited = s.clone();
+        // The label and the text of a further placement are those of its function.
+        let fields_before = SymbolFields::shown(&self.session.prj, &s);
+        edited.label.clone_from(&fields_before.label);
+        edited.function_text.clone_from(&fields_before.function_text);
+        self.placement_of(ui, &s);
+        // A further placement has the tag of its function; one whose link does not hold can be given it.
+        let linked = self.session.prj.function_place(&s).is_some();
+        let held = self.function_held(&s);
+        let why = held.clone().unwrap_or_default();
         let mut scale = None;
         // Terminals: the level of the symbol (that of the strip where it has none).
         // Not for a terminal outside the schematic: it has no level.
@@ -599,16 +666,6 @@ impl App {
             let at = self.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|x| x.id == id).map(|x| (i, x.tag.clone())));
             if let Some((i, tag)) = at {
                 out.opens.push(Open::TerminalKey { page: PageRef::of(&self.session.prj, i), symbol: id, tag, key: text });
-            }
-        }
-        // A text typed into a strip field of another terminal that went away before Enter.
-        for slot in [StripSlot::Keys, StripSlot::Pins] {
-            let typed: Option<(u64, String)> = ui.data(|d| d.get_temp(slot.id()));
-            let Some((owner, text)) = typed.filter(|(owner, _)| *owner != s.id) else { continue };
-            ui.data_mut(|d| d.remove::<(u64, String)>(slot.id()));
-            let prj = &self.session.prj;
-            if let Some(sym) = prj.pages.iter().flat_map(|pg| pg.symbols.iter()).find(|x| x.id == owner) {
-                out.opens.extend(strip_opens(prj, &sym.tag, &strip_after(prj, sym), slot, &text));
             }
         }
         // The structure in effect where the symbol is: the page's or a structure box's.
@@ -633,10 +690,6 @@ impl App {
             })
             .collect();
         let mut tag_note: Option<(String, bool)> = None;
-        // A terminal of a strip: it and the terminals after it, their keys and connection
-        // points each edited in one field (`1 ¶ 2 ¶ 3 ¶ PE`, `a/b ¶ a/b ¶ ¶`).
-        let strip_rest = if def.func == Func::Terminal { strip_after(&self.session.prj, &s) } else { Vec::new() };
-        let (mut keys_typed, mut pins_typed): (Option<String>, Option<String>) = (None, None);
         if tab == PropTab::Device {
         egui::Grid::new("sprops").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
             if def.func.has_tag() {
@@ -656,6 +709,7 @@ impl App {
                     let key = ui.scope_id().with(("device_tag", s.id));
                     let now = here.relative(&edited.tag);
                     let mut typed: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| now.clone());
+                    ui.add_enabled_ui(!linked, |ui| {
                     let r = ui
                         .add(egui::TextEdit::singleline(&mut typed).id(key.with("edit")).desired_width(90.0).font(egui::TextStyle::Monospace))
                         .on_hover_text(tr_fmt!("Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.", edited.tag));
@@ -687,6 +741,7 @@ impl App {
                     })
                     .response
                     .on_hover_text(tr("Assign to existing device"));
+                    });
                 });
                 ui.end_row();
                 if let Some((text, error)) = tag_note.take() {
@@ -721,16 +776,14 @@ impl App {
             };
             if let Some(name) = label_name {
                 ui.label(name);
-                if def.func == Func::Terminal && !strip_rest.is_empty() {
-                    let now = strip_rest.iter().map(|t| t.key.as_str()).collect::<Vec<_>>().join(" ¶ ");
-                    let hint = tr("This terminal and the ones after it in the strip, separated by ¶ or |. Enter applies, Esc restores.");
-                    keys_typed = strip_field(ui, StripSlot::Keys, s.id, &now, hint);
-                } else if def.func == Func::Terminal {
+                ui.add_enabled_ui(held.is_none(), |ui| {
+                if def.func == Func::Terminal {
                     // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
-                    typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &s.terminal_key(), 120.0);
+                    typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.function_of(&s).terminal_key(), 120.0);
                 } else {
-                    ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0));
+                    ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0)).on_disabled_hover_text(&why);
                 }
+                });
                 ui.end_row();
             }
             if let Some(now) = level_now {
@@ -740,16 +793,10 @@ impl App {
             }
             if def.func.has_tag() {
                 ui.label(tr("Function text"));
-                ui.add(egui::TextEdit::multiline(&mut edited.function_text).desired_rows(2).desired_width(160.0));
+                ui.add_enabled(held.is_none(), egui::TextEdit::multiline(&mut edited.function_text).desired_rows(2).desired_width(160.0)).on_disabled_hover_text(&why);
                 ui.end_row();
             }
-            if def.show_pin_labels && !strip_rest.is_empty() {
-                ui.label(tr("Connection points"));
-                let now = strip_pins_text(strip_rest.iter().map(|t| t.pins.as_slice()));
-                let hint = tr("This terminal and the ones after it in the strip: the terminals separated by ¶ or |, the points of a terminal by /. Enter applies, Esc restores.");
-                pins_typed = strip_field(ui, StripSlot::Pins, s.id, &now, hint);
-                ui.end_row();
-            } else if def.show_pin_labels {
+            if def.show_pin_labels {
                 ui.label(tr("Connection points"));
                 // Fixed rows of four: a wrapping row in a grid cell would overlap the
                 // row below it. The fields grow with their designations, the same width
@@ -772,6 +819,11 @@ impl App {
                         });
                     }
                 });
+                ui.end_row();
+            }
+            if def.func.has_tag() && !edited.pins.is_empty() {
+                ui.label(tr("Source or target")).on_hover_text(tr("A connection point set as source or target is that end of each of its connections, whatever the project option says"));
+                pin_ends_field(ui, s.id, &edited.pins, &mut edited.pin_ends);
                 ui.end_row();
             }
             ui.label(tr("Orientation"));
@@ -797,15 +849,9 @@ impl App {
                 ui.end_row();
             }
             ui.label(tr("Position"));
-            ui.label(tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::of_page(&self.session.prj, pi).column_of(s.pos)));
+            ui.label(tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::column_of(&self.session.prj, pi, s.pos)));
             ui.end_row();
         });
-        if let Some(text) = keys_typed {
-            out.opens.extend(strip_opens(&self.session.prj, &s.tag, &strip_rest, StripSlot::Keys, &text));
-        }
-        if let Some(text) = pins_typed {
-            out.opens.extend(strip_opens(&self.session.prj, &s.tag, &strip_rest, StripSlot::Pins, &text));
-        }
         if let Func::Aux(_) = def.func {
             if def.auto_number && ui.button(tr("Renumber contact")).on_hover_text(tr("Next free contact numbers on this device")).clicked() {
                 out.steps.push(Step::RenumberContact { page: page_id, symbol: s.id });
@@ -861,7 +907,7 @@ impl App {
         if edited.mirror != s.mirror {
             out.opens.push(Open::Orient { page: page_id, symbol: s.id, mirror: edited.mirror });
         }
-        let (fields_before, fields_after) = (SymbolFields::of(&s), SymbolFields::of(&edited));
+        let fields_after = SymbolFields::of(&edited);
         if !fields_before.same(&fields_after) {
             out.opens.push(Open::Symbol { page: page_id, symbol: s.id, before: Box::new(fields_before), after: Box::new(fields_after) });
         }
@@ -961,6 +1007,11 @@ impl App {
                 if let Some(value) = super::report_page_ui::board_overview_row(ui, &self.session.prj, &edited.tag) {
                     out.opens.push(Open::Property { object: properties::Object::Device(edited.tag.clone()), key: "device.board_overview".to_string(), value });
                 }
+                let object = properties::Object::Device(edited.tag.clone());
+                let own = properties::stored(&self.session.prj, &object, openecraft_core::references::DEVICE_DISPLAY_PROPERTY).map(|v| v.into_owned()).unwrap_or_default();
+                if let Some(value) = super::xref_ui::display_row(ui, "devxref", &own, tr("Not set")) {
+                    out.opens.push(Open::Property { object, key: openecraft_core::references::DEVICE_DISPLAY_PROPERTY.to_string(), value });
+                }
                 if let Some((ei, _)) = openecraft_core::panel::locate(&self.session.prj, &edited.tag) {
                     let enc = self.session.prj.layout.enclosures[ei].name.clone();
                     if icons::text_button(ui, Icon::Database, &tr_fmt!("Show in panel layout ({})", enc)).clicked() {
@@ -1016,12 +1067,12 @@ impl App {
                 ui.separator();
                 ui.label(RichText::new(tr("Cross references")).strong());
                 let mut jump = None;
-                for (kind, locs) in [(tr("Main"), &dev.mains), (tr("Aux"), &dev.auxs), ("", &dev.others)] {
+                for (kind, locs) in [(tr("Main"), &dev.mains), (tr("Aux"), &dev.auxs), ("", &dev.others), ("", &dev.overviews)] {
                     for loc in locs {
                         let inst = self.session.prj.pages[loc.page].symbols.iter().find(|x| x.id == loc.sym_id);
                         let Some(inst) = inst else { continue };
                         let dname = self.session.prj.symbol(&inst.sym).map(|d| tr(d.name)).unwrap_or("?");
-                        let extra = if inst.label.is_empty() { inst.pins.join("-") } else { inst.label.clone() };
+                        let extra = function_name(&self.session.prj, inst);
                         let me = if loc.sym_id == s.id { " ◀" } else { "" };
                         if ui.link(format!("{} {kind} {dname} {extra}{me}", loc.reference(&self.session.prj))).clicked() {
                             jump = Some((loc.page, loc.sym_id));
@@ -1072,103 +1123,31 @@ impl App {
     }
 }
 
-/// A terminal of a strip as the pane edits it with the terminals after it.
-struct StripTerminal {
-    page: usize,
-    id: u64,
-    key: String,
-    pins: Vec<String>,
-}
-
-/// Terminal `s` and the terminals after it in its strip, in strip order; none for a
-/// terminal outside the schematic.
-fn strip_after(prj: &Project, s: &SymbolInst) -> Vec<StripTerminal> {
-    let list = openecraft_core::strips::terminals(prj, &s.tag);
-    let Some(at) = list.iter().position(|t| t.id == s.id) else { return Vec::new() };
-    list[at..].iter().map(|t| StripTerminal { page: t.page, id: t.id, key: t.key.clone(), pins: prj.pages[t.page].symbols[t.sym].pins.clone() }).collect()
-}
-
-/// The two fields of the terminals of a strip. What is typed into one is kept with the
-/// terminal it was typed for, under an ID without the scope of a parent, so that it is
-/// handed over when the field goes away before Enter (as [`super::engineering::number_field`]).
-#[derive(Clone, Copy)]
-enum StripSlot {
-    Keys,
-    Pins,
-}
-
-impl StripSlot {
-    fn id(self) -> egui::Id {
-        match self {
-            StripSlot::Keys => egui::Id::unique("strip_keys"),
-            StripSlot::Pins => egui::Id::unique("strip_pins"),
-        }
+/// Where the number of the connection `unit` comes from, when not from the points placed
+/// for it: a definition point placed by hand (with its page) or a wire of an older file.
+fn number_source(prj: &Project, unit: &openecraft_core::netlist::Net) -> Option<String> {
+    let index = openecraft_core::conndef::Index::new(prj, unit.wires.iter().map(|w| w.0));
+    match wirenum::number_value_in(prj, &index, unit).source {
+        openecraft_core::conndef::Source::Wire => Some(tr("from the wire").to_string()),
+        source => point_source(prj, unit, source),
     }
 }
 
-/// A field of the terminals of a strip, typed for terminal `owner`: the text once Enter
-/// or leaving the field applies it, `None` while typing, unchanged or after Esc.
-fn strip_field(ui: &mut egui::Ui, slot: StripSlot, owner: u64, now: &str, hint: &str) -> Option<String> {
-    let kept: Option<(u64, String)> = ui.data(|d| d.get_temp(slot.id()));
-    let mine = kept.as_ref().is_some_and(|(o, _)| *o == owner);
-    let mut typed = kept.filter(|(o, _)| *o == owner).map_or_else(|| now.to_string(), |(_, t)| t);
-    let r = ui.add(egui::TextEdit::singleline(&mut typed).desired_width(240.0).font(egui::TextStyle::Monospace)).on_hover_text(hint);
-    if r.lost_focus() || !r.has_focus() {
-        if mine {
-            ui.data_mut(|d| d.remove::<(u64, String)>(slot.id()));
-        }
-        let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
-        return (r.lost_focus() && !escape && typed != now).then_some(typed);
-    }
-    if r.changed() {
-        ui.data_mut(|d| d.insert_temp(slot.id(), (owner, typed)));
-    }
-    None
+/// The values the definition points placed by hand give the connection `net`: the one
+/// nearer the source where several give one; the cable and core of those on the wire `id`.
+fn point_values(prj: &Project, net: &openecraft_core::netlist::Net, id: u64) -> openecraft_core::conndef::Values {
+    let index = openecraft_core::conndef::Index::new(prj, net.wires.iter().map(|w| w.0));
+    let points: Vec<&ConnDef> = wirenum::points_in(prj, &index, net).into_iter().filter(|c| !c.hidden).collect();
+    let on_wire: Vec<&ConnDef> = points.iter().copied().filter(|c| c.line == id).collect();
+    let wire = openecraft_core::conndef::values_of(&on_wire);
+    openecraft_core::conndef::Values { cable: wire.cable, core: wire.core, ..openecraft_core::conndef::values_of(&points) }
 }
 
-/// The edits for `text` typed into a strip field for `rest` (the terminal it was typed
-/// for and the ones after it): keys through the checked step, one per terminal, a part
-/// left empty keeping its key; connection points as the fields of each symbol.
-fn strip_opens(prj: &Project, tag: &str, rest: &[StripTerminal], slot: StripSlot, text: &str) -> Vec<Open> {
-    let mut opens = Vec::new();
-    match slot {
-        StripSlot::Keys => {
-            for (t, new) in rest.iter().zip(text.split(['¶', '|']).map(str::trim)) {
-                if !new.is_empty() && new != t.key {
-                    opens.push(Open::TerminalKey { page: PageRef::of(prj, t.page), symbol: t.id, tag: tag.to_string(), key: new.to_string() });
-                }
-            }
-        }
-        StripSlot::Pins => {
-            for (t, wanted) in rest.iter().zip(parse_strip_pins(text, rest.len())) {
-                let pins: Vec<String> = (0..t.pins.len()).map(|i| wanted.get(i).cloned().unwrap_or_default()).collect();
-                let Some(sym) = prj.pages[t.page].symbols.iter().find(|x| x.id == t.id) else { continue };
-                if pins != t.pins {
-                    let before = SymbolFields::of(sym);
-                    let after = SymbolFields { pins, ..before.clone() };
-                    opens.push(Open::Symbol { page: PageRef::of(prj, t.page), symbol: t.id, before: Box::new(before), after: Box::new(after) });
-                }
-            }
-        }
-    }
-    opens
-}
-
-/// The designations of terminals as one text: the terminals separated by ` ¶ `, the
-/// points of a terminal by `/` (`a/b ¶ a/b ¶ ` for three terminals, the last without).
-fn strip_pins_text<'a>(terminals: impl Iterator<Item = &'a [String]>) -> String {
-    terminals.map(|pins| if pins.iter().all(String::is_empty) { String::new() } else { pins.join("/") }).collect::<Vec<_>>().join(" ¶ ")
-}
-
-/// The designations of `count` terminals read from [`strip_pins_text`]: `|` separates
-/// terminals as `¶` does; a terminal left out gets none.
-fn parse_strip_pins(text: &str, count: usize) -> Vec<Vec<String>> {
-    let mut parts: Vec<Vec<String>> = text
-        .split(['¶', '|'])
-        .map(|t| if t.trim().is_empty() { Vec::new() } else { t.split('/').map(|p| p.trim().to_string()).collect() })
-        .collect();
-    parts.resize(count, Vec::new());
-    parts
+/// "from the definition point on page …" for a value of the connection `net` given by a
+/// point placed by hand.
+fn point_source(prj: &Project, net: &openecraft_core::netlist::Net, source: openecraft_core::conndef::Source) -> Option<String> {
+    let openecraft_core::conndef::Source::Point(id) = source else { return None };
+    net.wires.iter().map(|w| &prj.pages[w.0]).find(|pg| pg.conn_defs.iter().any(|c| c.id == id && !c.hidden)).map(|pg| tr_fmt!("from the definition point on page {}", pg.name))
 }
 
 /// The open edits for what the user did in a property grid.
@@ -1180,6 +1159,40 @@ fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) 
             properties_ui::GridEdit::Freeze(key) => Open::Freeze { object: object.clone(), key },
         })
         .collect()
+}
+
+/// The end each connection point of `pins` presets.
+fn pin_ends_field(ui: &mut egui::Ui, id: u64, pins: &[String], ends: &mut std::collections::BTreeMap<usize, ConnectionEnd>) {
+    let title = |end: Option<ConnectionEnd>| match end {
+        None => tr("As set for the project"),
+        Some(ConnectionEnd::Source) => tr("Source"),
+        Some(ConnectionEnd::Target) => tr("Target"),
+    };
+    ui.vertical(|ui| {
+        for (i, pin) in pins.iter().enumerate() {
+            let mut end = ends.get(&i).copied();
+            ui.horizontal(|ui| {
+                ui.label(if pin.is_empty() { (i + 1).to_string() } else { pin.clone() });
+                egui::ComboBox::from_id_salt(("pin_end", id, i)).selected_text(title(end)).show_ui(ui, |ui| {
+                    for v in [None, Some(ConnectionEnd::Source), Some(ConnectionEnd::Target)] {
+                        ui.selectable_value(&mut end, v, title(v));
+                    }
+                });
+            });
+            match end {
+                Some(e) => ends.insert(i, e),
+                None => ends.remove(&i),
+            };
+        }
+    });
+}
+
+/// What names a function in the list of its device: its label (of a further placement the one of its function), else
+/// its connection points (of a further placement those it shows, else those of its function).
+fn function_name(prj: &Project, s: &SymbolInst) -> String {
+    let f = prj.function_of(s);
+    let pins = if s.pins.iter().all(String::is_empty) { &f.pins } else { &s.pins };
+    if f.label.is_empty() { pins.join("-") } else { f.label.clone() }
 }
 
 #[cfg(test)]

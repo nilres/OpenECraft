@@ -11,6 +11,7 @@ impl App {
         // Without an open project (File › Close project) no document is worked in.
         let on_page = self.active_doc.is_page() && !self.closed;
         let in_layout = self.active_doc == Pane::LayoutView && !self.closed;
+        let in_lighting = self.active_doc == Pane::LightingView && !self.closed;
         // The hint fills the space between the left and the right segments; a tool
         // other than Select keeps its hint before what is under the pointer.
         let hint = if in_layout {
@@ -21,6 +22,9 @@ impl App {
                 (false, true) => tool.to_string(),
                 (false, false) => format!("{}   |   {}", tool, self.panel_ui.status),
             }
+        } else if in_lighting {
+            // The illuminance under the pointer, the place of a luminaire being moved.
+            self.lighting.view.status.clone()
         } else if !on_page {
             self.panel_ui.status.clone()
         } else if self.editor.status.is_empty() {
@@ -176,6 +180,22 @@ impl App {
                     }
                     ui.separator();
                 }
+                if let Some(label) = self.lighting.results.label() {
+                    ui.label(RichText::new(label).small()).on_hover_text(tr("The light of the rooms is calculated in the background; until then the lighting view shows their earlier results."));
+                    ui.add(egui::Spinner::new().size(12.0));
+                    if ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stops the calculation of the lighting; Calculate in the Lighting tab starts it again")).clicked() {
+                        self.lighting.results.stop();
+                    }
+                    ui.separator();
+                }
+                if let Some(done) = self.lighting.years.progress_of_all() {
+                    ui.label(RichText::new(tr("Calculating the daylight of a year")).small()).on_hover_text(tr("The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done."));
+                    ui.add(egui::ProgressBar::new(done).desired_width(60.0).desired_height(8.0));
+                    if ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stops the calculation of the lighting; Calculate in the Lighting tab starts it again")).clicked() {
+                        self.lighting.years.stop();
+                    }
+                    ui.separator();
+                }
                 if self.session.routing() {
                     ui.label(RichText::new(tr("Updating the 3D routing")).small()).on_hover_text(tr("Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes."));
                     ui.add(egui::Spinner::new().size(12.0));
@@ -258,6 +278,9 @@ impl App {
         let mut text = format!("{}{}", origin.label(), if self.session.dirty() { " *" } else { "" });
         if let Some(state) = state {
             text = format!("{text} – {}", state.label());
+        } else if self.session.awaiting_disk() {
+            // Written, not yet confirmed by the browser's file system.
+            text = format!("{text} – {}", tr("Saving…"));
         }
         let r = ui.add(egui::Button::new(RichText::new(text).color(color)).frame(false)).on_hover_text(tip);
         if let Some(icon) = icon {
