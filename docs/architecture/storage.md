@@ -753,7 +753,7 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   `take_replayed`), and a project restored with unsaved changes does not replay. Changes the files lack that the user
   discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
   replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
-  never those of another client.
+  never those of another client, nor the steps of other programs the session had confirmed (PR 5).
   Built (3.26 PR 4): before a fold or a replay drops a segment of `journal/`, its lines go to the history
   (`store::journal_history::keep`), `history/<client>/<date>-<session>.jsonl`, by the client, session and day (UTC) of
   each line, in the order of their numbers; a line at or below the highest number of its segment is there already

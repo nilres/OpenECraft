@@ -15,6 +15,7 @@
 use super::journal::{self, segments};
 use crate::engine::journal::Line;
 use crate::engine::replay::{self, Report};
+use crate::engine::Origin;
 use crate::fsys::FileSystem;
 use crate::model::Project;
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -154,15 +155,16 @@ fn drop_lock(fs: &dyn FileSystem, dir: &Path, name: &str) {
 }
 
 /// Removes those of the replayed segments `names` that `client` wrote and no fold holds: the
-/// user discarded what they brought ([`journal::discard`]). The segments of other clients stay
-/// and are replayed again. Returns how many went.
+/// user discarded what they brought ([`journal::discard`]). The segments of other clients and
+/// the lines of command line runs and agents the session had taken stay and are replayed
+/// again. Returns how many segments went.
 pub fn discard_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], client: u16) -> usize {
     let Ok(folded) = journal::folded_seq(fs, project_dir) else { return 0 };
     let own = |name: &str| {
         let (other, number, ..) = journal::segment_key(name);
         !other && number == client
     };
-    let gone = journal::discard(fs, project_dir, folded, |name| own(name) && names.iter().any(|n| n == name));
+    let gone = journal::discard(fs, project_dir, folded, |name| own(name) && names.iter().any(|n| n == name), |l| matches!(l.front_end, Origin::Cli | Origin::Mcp));
     for name in &gone {
         drop_lock(fs, &project_dir.join(journal::DIR), name);
     }

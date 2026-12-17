@@ -206,3 +206,20 @@ fn the_same_folder_opened_again_has_the_steps_folded_while_it_was_read() {
     drop(s);
     assert_eq!(stored_page_name(&manifest), "From the command line");
 }
+
+#[test]
+fn discarded_changes_go_but_the_steps_of_other_programs_stay() {
+    let (manifest, mut s) = held_folder("discard");
+    let name = s.prj.pages[0].name.clone();
+    let txn = rename_page(&s.prj, &name, "From the command line");
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
+    s.edit(Origin::Editor, "rename", |p| p.info.name = "Discarded".into());
+    s.fold_committed();
+    assert!(s.raise.held);
+    s.discard_unfolded();
+    let Answer::Refused(_) = ask(&mut s, Request::Fold) else { panic!("the files lack the changes") };
+    drop(s);
+    let s = open_folder(&manifest);
+    assert_eq!(s.prj.pages[0].name, "From the command line", "confirmed to the other program");
+    assert!(s.prj.pages[0].symbols.is_empty() && s.prj.info.name != "Discarded");
+}

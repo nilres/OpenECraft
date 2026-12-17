@@ -319,6 +319,8 @@ pub struct Session {
     replayed: Vec<String>,
     /// The number of the journal at the last fold: its later lines are not in the files.
     folded_line: u64,
+    /// The numbers of the steps of other programs this host confirmed: never discarded.
+    confirmed: BTreeSet<u64>,
     /// The user discards what the folder lacks ([`Session::discard_unfolded`]).
     discarded: bool,
     /// The changes of the replay the project kept its own values for, with the ops that take
@@ -649,6 +651,7 @@ impl Session {
             journaled: 0,
             replayed: Vec::new(),
             folded_line: 0,
+            confirmed: BTreeSet::new(),
             discarded: false,
             replay_conflicts: Vec::new(),
             replay_notes: Vec::new(),
@@ -1018,6 +1021,7 @@ impl Session {
         self.unfolded_since = None;
         self.replayed.clear();
         self.folded_line = 0;
+        self.confirmed.clear();
         self.discarded = false;
         self.unconfirmed = None;
         self.lost = false;
@@ -1378,8 +1382,8 @@ impl Session {
     }
 
     /// Removes the lines not in the files from the journal: those of this session, and those of
-    /// this client replayed on opening. The lines of other clients stay, and those of a fold that
-    /// stopped half-way, which the next open finishes.
+    /// this client replayed on opening. The lines of other clients and the steps of other programs
+    /// this host confirmed stay, and those of a fold that stopped half-way, which the next open finishes.
     fn drop_discarded(&mut self) {
         self.discarded = false;
         let Some(dir) = self.stored_at.as_deref().and_then(|m| m.parent()).map(std::path::Path::to_path_buf) else { return };
@@ -1392,7 +1396,7 @@ impl Session {
                 let (other, number, _, named, _, _) = journal::segment_key(name);
                 !other && number == client && named == session
             };
-            journal::discard(&*fs, &dir, self.folded_line, own);
+            journal::discard(&*fs, &dir, self.folded_line, own, |l| self.confirmed.contains(&l.seq));
         }
         replay::discard_replayed(&*fs, &dir, &std::mem::take(&mut self.replayed), self.prj.client);
         self.unfolded_since = None;

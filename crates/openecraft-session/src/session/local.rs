@@ -99,6 +99,7 @@ impl Session {
     /// it is confirmed (others act on it). An op whose value changed here meanwhile refuses it whole.
     fn apply_for_client(&mut self, txn: openecraft_core::engine::Txn) -> local::Answer {
         let command = if txn.command.is_empty() { "client" } else { txn.command.as_str() };
+        let before = self.journal.as_ref().map_or(0, |j| j.seq());
         if let Err(e) = self.edit_ops(txn.origin, command, txn.ops) {
             return local::Answer::Refused(e.to_string());
         }
@@ -107,6 +108,7 @@ impl Session {
             _ = j.flush();
             j.seq()
         });
+        self.confirmed.extend(before + 1..=seq);
         local::Answer::Applied { seq }
     }
 

@@ -361,16 +361,29 @@ pub(crate) fn remove_kept(fs: &dyn FileSystem, project_dir: &Path, folded: &[(St
 }
 
 /// Removes the segments `goes` takes by name whose lines are all above `after`: the user
-/// discarded them, so they are not replayed. A segment with an earlier line or one that
-/// cannot be read in full stays. Returns the names of those that went.
-pub fn discard(fs: &dyn FileSystem, project_dir: &Path, after: u64, goes: impl Fn(&str) -> bool) -> Vec<String> {
-    let Ok(files) = segment_files(fs, project_dir) else { return Vec::new() };
-    let above = |bytes: &[u8]| {
-        let read = lines::lines(bytes);
-        read.error.is_none() && read.lines.iter().all(|l| l.seq > after)
-    };
-    let discarded = files.into_iter().filter(|(name, bytes)| goes(name) && bytes.as_ref().is_ok_and(|b| above(b)));
-    discarded.map(|(name, _)| name).filter(|name| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).collect()
+/// discarded them, so they are not replayed. One with lines of other programs (`theirs`) keeps
+/// these alone. A segment with an earlier line or one that cannot be read in full stays.
+/// Returns the names of those that went.
+pub fn discard(fs: &dyn FileSystem, project_dir: &Path, after: u64, goes: impl Fn(&str) -> bool, theirs: impl Fn(&Line) -> bool) -> Vec<String> {
+    let mut gone = Vec::new();
+    for (name, bytes) in segment_files(fs, project_dir).unwrap_or_default() {
+        let Some(bytes) = bytes.ok().filter(|_| goes(&name)) else { continue };
+        let read = lines::lines(&bytes);
+        if read.error.is_some() || read.lines.iter().any(|l| l.seq <= after) {
+            continue;
+        }
+        let path = project_dir.join(DIR).join(&name);
+        match read.lines.iter().filter(|l| theirs(l)).map(Line::encode).collect::<Result<String, String>>() {
+            Ok(left) if left.is_empty() => {
+                if fs.remove_file(&path).is_ok() {
+                    gone.push(name);
+                }
+            }
+            Ok(left) => _ = fs.write_atomic(&path, left.as_bytes()),
+            Err(_) => {}
+        }
+    }
+    gone
 }
 
 /// The highest sequence number of the journal of `project_dir`: of its segments (every line
