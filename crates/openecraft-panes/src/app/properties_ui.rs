@@ -17,7 +17,7 @@ use openecraft_core::props::{self, Scheme};
 use openecraft_core::symbols::{self, Anchor};
 use openecraft_core::units::UnitGroup;
 use egui::RichText;
-use crate::ui_kit::{card, card_header, toolbar};
+use openecraft_ui::ui_kit::{card, card_header, row_from_right, toolbar};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Tab {
@@ -435,6 +435,11 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
         ui.label(tr("Protection"));
         protection_picker(ui, &mut d.protection);
         ui.end_row();
+        if matches!(d.ty, DataType::Text | DataType::MultiLine) {
+            ui.label(tr("Translation"));
+            ui.checkbox(&mut d.translate, tr("Translate the values")).on_hover_text(tr("The values are texts in the source language: the dictionary translates them and the missing words list them"));
+            ui.end_row();
+        }
         ui.label(tr("Description"));
         ui.text_edit_singleline(&mut d.description);
         ui.end_row();
@@ -702,11 +707,12 @@ pub fn schemes_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out:
     }
     egui::Panel::left("scheme_list_panel").resizable(true).default_size(240.0).size_range(160.0..=420.0).show(ui, |ui| {
         card(ui, |ui| {
-            ui.horizontal(|ui| {
-                ui.add(egui::TextEdit::singleline(&mut st.new_scheme).hint_text(tr("New scheme")).desired_width((ui.available_width() - 32.0).max(80.0)));
+            row_from_right(ui, |ui| {
                 if icons::button(ui, Icon::Plus, tr("New, empty placement scheme")).clicked() {
                     out.steps.push(Step::NewScheme(st.new_scheme.trim().into()));
                 }
+                let w = ui.available_width().max(80.0);
+                ui.add(egui::TextEdit::singleline(&mut st.new_scheme).hint_text(tr("New scheme")).desired_width(w));
             });
             ui.add_space(4.0);
             egui::ScrollArea::vertical().id_salt("scheme_list").auto_shrink([false, false]).show(ui, |ui| {

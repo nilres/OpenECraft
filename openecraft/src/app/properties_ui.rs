@@ -2,7 +2,7 @@ use openecraft_i18n::tr;
 use super::App;
 use crate::io::Purpose;
 use openecraft_core::properties::Library;
-use openecraft_panes::ui_kit::{segmented_tabs, toolbar};
+use openecraft_ui::ui_kit::{segmented_tabs, toolbar};
 pub(crate) use openecraft_panes::app::properties_ui::*;
 
 impl App {

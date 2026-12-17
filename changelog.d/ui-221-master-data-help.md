@@ -1,2 +1,2 @@
-### Changed
-- Polished Master Data (Symbol editor, Forms, Macros, Parts, Data portal, Property database), Plugins, and Help/Start panes with tonal cards, wrapped toolbars, resizable panels, and horizontal scrolling on wide tables.
+- **Master data:** the lists of the macros, the parts, the function definitions and the placement schemes can be made wider or narrower; wide tables scroll sideways instead of being cut off, and the data portal fits into narrower panes.
+- **Forms, plugins and help:** their sections are cards, and their bars wrap in a narrow pane.

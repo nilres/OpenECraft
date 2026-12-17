@@ -1,1 +1,1 @@
-- **Accordion guide lines and tonal UI kit:** collapsing trees across navigators and dialogs now draw subtle vertical indent guide lines in both dark and light themes, backed by shared tonal surface tokens and card/tab/chip UI primitives.
+- **Trees:** the entries of a tree are indented a little less, so that narrow panes show more of their texts.

@@ -183,7 +183,7 @@ impl App {
 
     #[allow(clippy::too_many_lines)]
     pub(super) fn macros_pane(&mut self, ui: &mut egui::Ui) {
-        use openecraft_panes::ui_kit::{card, card_header, toolbar};
+        use openecraft_ui::ui_kit::{card, card_header, toolbar};
         let ctx = &ui.ctx().clone();
         let mut action = None;
         let can_save_selection = !self.editor.selection.is_empty() && self.session.prj.pages[self.session.page].kind == PageKind::Schematic;
@@ -714,7 +714,7 @@ impl App {
 
     pub(super) fn marking_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
-        let markers = marking::markers(&self.session.prj, &self.session.analysis.connections);
+        let markers = marking::markers(&self.session.prj, &self.session.analysis.index, &self.session.analysis.connections);
         let material = marking::material(&markers);
         let mut choices: Vec<(String, String)> = self
             .parts_db
@@ -787,7 +787,7 @@ impl App {
         }
         if let Some(excel) = export {
             let scheme = marking::scheme(&self.session.prj.marking, None).unwrap_or_default();
-            let markers = marking::markers(&self.session.prj, &self.session.analysis.connections);
+            let markers = marking::markers(&self.session.prj, &self.session.analysis.index, &self.session.analysis.connections);
             if excel {
                 self.export_bytes(ctx, "marking.xlsx".into(), ("Excel", "xlsx"), &marking::xlsx(&markers, &scheme));
             } else {

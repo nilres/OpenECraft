@@ -8,7 +8,7 @@ use crate::io::Purpose;
 use openecraft_core::model::{Project, ReportId, ReportKind};
 use openecraft_core::table::Table;
 use egui::RichText;
-use openecraft_panes::ui_kit::{card, card_header, segmented_tabs, toolbar};
+use openecraft_ui::ui_kit::{card, card_column, card_header, segmented_tabs, toolbar};
 pub(crate) use openecraft_panes::app::forms_ui::*;
 
 impl App {
@@ -347,8 +347,7 @@ impl App {
                     ui.add_space(6.0);
                     egui::ScrollArea::horizontal().id_salt("tbedit_h").auto_shrink([false, true]).show(ui, |ui| {
                         ui.horizontal_top(|ui| {
-                            card(ui, |ui| {
-                                ui.set_width(360.0);
+                            card_column(ui, 380.0, |ui| {
                                 if let Some(i) = add_buttons(ui, &mut form.items, p(forms::AREA_W / 2.0, forms::AREA_H / 2.0), "{project}") {
                                     fu.item = Some(i);
                                     edit.clicked(true, "add_form_element");
@@ -357,12 +356,10 @@ impl App {
                                     fu.item = Some(i);
                                 }
                             });
-                            card(ui, |ui| {
-                                ui.set_width(320.0);
+                            card_column(ui, 340.0, |ui| {
                                 edit.and(item_properties(ui, fu, &mut form.items));
                             });
-                            card(ui, |ui| {
-                                ui.set_min_width(240.0);
+                            card_column(ui, 340.0, |ui| {
                                 card_header(ui, tr("Placeholders"));
                                 ui.weak(tr("Click to add to the selected text."));
                                 egui::ScrollArea::vertical().id_salt("tbph").max_height(240.0).show(ui, |ui| {
@@ -457,67 +454,67 @@ impl App {
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             card(ui, |ui| {
                 egui::Grid::new("rform").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
-                if !fu.scheme.is_empty() {
-                    ui.label(tr("Scheme name"));
-                    // The text typed for a scheme undone or deleted meanwhile is not shown over the next.
-                    name = name_field(ui, "rfschemename", current, fu.typed_name.as_ref().filter(|_| exists), Named::Scheme(kind, fu.scheme.clone()));
-                    ui.end_row();
-                }
-                ui.label(tr("Page heading"));
-                edit.changed(ui.add(egui::TextEdit::singleline(&mut form.title).hint_text(kind_title.clone()).desired_width(320.0)).changed());
-                ui.end_row();
-                edit.changed(rows_field(ui, &mut form, kind));
-                ui.label(tr("Text size"));
-                let size = drag(ui, &mut form.text_size, |d| d.speed(0.05).range(0.0..=5.0).clamp_existing_to_range(false).suffix(" mm"));
-                edit.changed(size.on_hover_text(tr("0 = fitted to the rows per page")).changed());
-                ui.end_row();
-                ui.label(tr("Group column"));
-                let first = tr_fmt!("{} (first column)", titles.first().copied().unwrap_or(""));
-                let current = if form.group.is_empty() { first.clone() } else { title_of(&form.group, &headers, &titles).to_string() };
-                let mut changed = false;
-                egui::ComboBox::from_id_salt("rfgroup").selected_text(current).width(240.0).show_ui(ui, |ui| {
-                    changed |= ui.selectable_value(&mut form.group, String::new(), first).changed();
-                    for (h, title) in headers.iter().zip(&titles).skip(1) {
-                        changed |= ui.selectable_value(&mut form.group, h.to_string(), *title).changed();
+                    if !fu.scheme.is_empty() {
+                        ui.label(tr("Scheme name"));
+                        // The text typed for a scheme undone or deleted meanwhile is not shown over the next.
+                        name = name_field(ui, "rfschemename", current, fu.typed_name.as_ref().filter(|_| exists), Named::Scheme(kind, fu.scheme.clone()));
+                        ui.end_row();
                     }
-                })
-                .response
-                .on_hover_text(tr("Report blocks start new pages for every value of this column"));
-                edit.changed(changed);
-                ui.end_row();
-                ui.label("");
-                edit.changed(ui.checkbox(&mut form.blank_repeats, tr("Leave repeated values of the first column blank")).changed());
-                ui.end_row();
-                ui.label("");
-                edit.changed(ui.checkbox(&mut form.shade_rows, tr("Shade every second row")).changed());
-                ui.end_row();
-                if kind == ReportId::from(ReportKind::BillOfMaterials) || table.sum_rows > 0 {
+                    ui.label(tr("Page heading"));
+                    edit.changed(ui.add(egui::TextEdit::singleline(&mut form.title).hint_text(kind_title.clone()).desired_width(320.0)).changed());
+                    ui.end_row();
+                    edit.changed(rows_field(ui, &mut form, kind));
+                    ui.label(tr("Text size"));
+                    let size = drag(ui, &mut form.text_size, |d| d.speed(0.05).range(0.0..=5.0).clamp_existing_to_range(false).suffix(" mm"));
+                    edit.changed(size.on_hover_text(tr("0 = fitted to the rows per page")).changed());
+                    ui.end_row();
+                    ui.label(tr("Group column"));
+                    let first = tr_fmt!("{} (first column)", titles.first().copied().unwrap_or(""));
+                    let current = if form.group.is_empty() { first.clone() } else { title_of(&form.group, &headers, &titles).to_string() };
+                    let mut changed = false;
+                    egui::ComboBox::from_id_salt("rfgroup").selected_text(current).width(240.0).show_ui(ui, |ui| {
+                        changed |= ui.selectable_value(&mut form.group, String::new(), first).changed();
+                        for (h, title) in headers.iter().zip(&titles).skip(1) {
+                            changed |= ui.selectable_value(&mut form.group, h.to_string(), *title).changed();
+                        }
+                    })
+                    .response
+                    .on_hover_text(tr("Report blocks start new pages for every value of this column"));
+                    edit.changed(changed);
+                    ui.end_row();
                     ui.label("");
-                    let mut sums = !form.hide_sums;
-                    let check = ui.checkbox(&mut sums, tr("Sum of the prices")).on_hover_text(tr("Adds up the prices per currency in the total row below the last row of the report"));
-                    if check.changed() {
-                        form.hide_sums = !sums;
+                    edit.changed(ui.checkbox(&mut form.blank_repeats, tr("Leave repeated values of the first column blank")).changed());
+                    ui.end_row();
+                    ui.label("");
+                    edit.changed(ui.checkbox(&mut form.shade_rows, tr("Shade every second row")).changed());
+                    ui.end_row();
+                    if kind == ReportId::from(ReportKind::BillOfMaterials) || table.sum_rows > 0 {
+                        ui.label("");
+                        let mut sums = !form.hide_sums;
+                        let check = ui.checkbox(&mut sums, tr("Sum of the prices")).on_hover_text(tr("Adds up the prices per currency in the total row below the last row of the report"));
+                        if check.changed() {
+                            form.hide_sums = !sums;
+                            edit.changed(true);
+                        }
+                        ui.end_row();
+                    }
+                    ui.label("");
+                    let mut drawn = form.layout.is_some();
+                    if ui.checkbox(&mut drawn, tr("Own drawn form")).on_hover_text(tr("Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders")).changed() {
+                        let width = openecraft_core::frame::of_page(prj, self.session.page).area().width() - 17.0;
+                        form.layout = drawn.then(|| forms::starting_layout(&headers, &titles, &table.widths, width));
+                        fu.item = None;
                         edit.changed(true);
                     }
                     ui.end_row();
-                }
-                ui.label("");
-                let mut drawn = form.layout.is_some();
-                if ui.checkbox(&mut drawn, tr("Own drawn form")).on_hover_text(tr("Draw the page yourself: graphics for every page and a row drawing repeated for every row; texts take the columns as placeholders")).changed() {
-                    let width = openecraft_core::frame::of_page(prj, self.session.page).area().width() - 17.0;
-                    form.layout = drawn.then(|| forms::starting_layout(&headers, &titles, &table.widths, width));
-                    fu.item = None;
-                    edit.changed(true);
-                }
-                ui.end_row();
-                if openecraft_core::report_blocks::has_graphic(kind) && form.layout.is_none() {
-                    ui.label("");
-                    let graphic = ui.checkbox(&mut form.graphic, tr("Graphical form"))
-                        .on_hover_text(tr("Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used"));
-                    edit.changed(graphic.changed());
-                    ui.end_row();
-                }
-            });
+                    if openecraft_core::report_blocks::has_graphic(kind) && form.layout.is_none() {
+                        ui.label("");
+                        let graphic = ui.checkbox(&mut form.graphic, tr("Graphical form"))
+                            .on_hover_text(tr("Draws the strip with its terminals and jumpers, the cables with their cores, or the copper bars for the workshop, instead of a table; the columns of the form are not used"));
+                        edit.changed(graphic.changed());
+                        ui.end_row();
+                    }
+                });
             });
             ui.add_space(6.0);
             if let Some(layout) = &mut form.layout {

@@ -6,7 +6,7 @@ use openecraft_core::frame::{self, Labels, Paper};
 use crate::io::{Loaded, Purpose};
 use openecraft_core::page_templates::{self, Library};
 use egui::RichText;
-use openecraft_panes::ui_kit::{card, toolbar};
+use openecraft_ui::ui_kit::{card, card_column, toolbar};
 pub(crate) use openecraft_panes::app::pages_ui::*;
 
 impl App {
@@ -75,112 +75,112 @@ impl App {
         egui::ScrollArea::vertical().id_salt("frame_scroll").auto_shrink([false, false]).show(ui, |ui| {
             egui::ScrollArea::horizontal().id_salt("frame_scroll_h").auto_shrink([false, true]).show(ui, |ui| {
                 ui.horizontal_top(|ui| {
-                    card(ui, |ui| {
+                    card_column(ui, 460.0, |ui| {
                         ui.add_enabled_ui(custom.is_some(), |ui| {
                             egui::Grid::new("frame_props").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
-                        ui.label(tr("Name"));
-                        ui.horizontal(|ui| {
-                            ui.add(egui::TextEdit::singleline(&mut pu.rename).desired_width(160.0));
-                            let new = pu.rename.trim().to_string();
-                            let ok = !new.is_empty() && new != f.name && !names.contains(&new);
-                            if ui.add_enabled(ok, egui::Button::new(tr("Rename"))).on_hover_text(tr("Pages and templates using the frame follow")).clicked() {
-                                if let Some(index) = custom {
-                                    step = Some(Step::RenameFrame { index, old: f.name.clone(), new });
+                                ui.label(tr("Name"));
+                                ui.horizontal(|ui| {
+                                    ui.add(egui::TextEdit::singleline(&mut pu.rename).desired_width(160.0));
+                                    let new = pu.rename.trim().to_string();
+                                    let ok = !new.is_empty() && new != f.name && !names.contains(&new);
+                                    if ui.add_enabled(ok, egui::Button::new(tr("Rename"))).on_hover_text(tr("Pages and templates using the frame follow")).clicked() {
+                                        if let Some(index) = custom {
+                                            step = Some(Step::RenameFrame { index, old: f.name.clone(), new });
+                                        }
+                                    }
+                                });
+                                ui.end_row();
+                                ui.label(tr("Paper"));
+                                egui::ComboBox::from_id_salt("frame_paper").selected_text(f.paper.name()).show_ui(ui, |ui| {
+                                    for paper in Paper::ALL {
+                                        ui.selectable_value(&mut f.paper, paper, paper.name());
+                                    }
+                                });
+                                ui.end_row();
+                                if f.paper == Paper::Custom {
+                                    ui.label(tr("Width / height (mm)"));
+                                    ui.horizontal(|ui| {
+                                        ui.add(egui::DragValue::new(&mut f.custom[0]).range(50.0..=5000.0).clamp_existing_to_range(false));
+                                        ui.add(egui::DragValue::new(&mut f.custom[1]).range(50.0..=5000.0).clamp_existing_to_range(false));
+                                    });
+                                } else {
+                                    ui.label(tr("Orientation"));
+                                    ui.horizontal(|ui| {
+                                        ui.radio_value(&mut f.landscape, true, tr("Landscape"));
+                                        ui.radio_value(&mut f.landscape, false, tr("Portrait"));
+                                    });
                                 }
-                            }
-                        });
-                        ui.end_row();
-                        ui.label(tr("Paper"));
-                        egui::ComboBox::from_id_salt("frame_paper").selected_text(f.paper.name()).show_ui(ui, |ui| {
-                            for paper in Paper::ALL {
-                                ui.selectable_value(&mut f.paper, paper, paper.name());
-                            }
-                        });
-                        ui.end_row();
-                        if f.paper == Paper::Custom {
-                            ui.label(tr("Width / height (mm)"));
-                            ui.horizontal(|ui| {
-                                ui.add(egui::DragValue::new(&mut f.custom[0]).range(50.0..=5000.0).clamp_existing_to_range(false));
-                                ui.add(egui::DragValue::new(&mut f.custom[1]).range(50.0..=5000.0).clamp_existing_to_range(false));
-                            });
-                        } else {
-                            ui.label(tr("Orientation"));
-                            ui.horizontal(|ui| {
-                                ui.radio_value(&mut f.landscape, true, tr("Landscape"));
-                                ui.radio_value(&mut f.landscape, false, tr("Portrait"));
-                            });
-                        }
-                        ui.end_row();
-                        ui.label(tr("Border distance (mm)"));
-                        ui.horizontal(|ui| {
-                            ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Left and right"));
-                            let mut y = f.margin_y.unwrap_or(f.margin);
-                            if ui.add(egui::DragValue::new(&mut y).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Top and bottom")).changed() {
-                                f.set_margin_y(Some(y));
-                            }
-                        });
-                        ui.end_row();
-                        ui.label(if f.artwork.is_empty() {tr("Show generated frame")} else {tr("Show frame artwork")});
-                        ui.checkbox(&mut f.visible, "");
-                        ui.end_row();
-                        ui.label(tr("Column / row strips"));
-                        ui.horizontal(|ui| {
-                            ui.checkbox(&mut f.strips, "");
-                            ui.add_enabled(f.strips, egui::DragValue::new(&mut f.strip).range(2.0..=20.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm"));
-                        });
-                        ui.end_row();
-                        ui.label("");
-                        ui.add_enabled_ui(f.strips, |ui| {
-                            ui.checkbox(&mut f.right_strip, tr("Row labels also on the right"));
-                            ui.checkbox(&mut f.bottom_strip, tr("Column labels also at the bottom"));
-                        });
-                        ui.end_row();
-                        ui.label(tr("Columns / rows"));
-                        ui.horizontal(|ui| {
-                            ui.add(egui::DragValue::new(&mut f.columns).range(1..=60).clamp_existing_to_range(false));
-                            ui.add(egui::DragValue::new(&mut f.rows).range(1..=40).clamp_existing_to_range(false));
-                        });
-                        ui.end_row();
-                        for (label, value, id_source) in [(tr("Column labels"), &mut f.column_labels, "col_labels"), (tr("Row labels"), &mut f.row_labels, "row_labels")] {
-                            ui.label(label);
-                            egui::ComboBox::from_id_salt(id_source).selected_text(value.title()).show_ui(ui, |ui| {
-                                for l in [Labels::Numbers, Labels::ZeroBasedNumbers, Labels::Letters] {
-                                    ui.selectable_value(value, l, l.title());
+                                ui.end_row();
+                                ui.label(tr("Border distance (mm)"));
+                                ui.horizontal(|ui| {
+                                    ui.add(egui::DragValue::new(&mut f.margin).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Left and right"));
+                                    let mut y = f.margin_y.unwrap_or(f.margin);
+                                    if ui.add(egui::DragValue::new(&mut y).range(0.0..=50.0).clamp_existing_to_range(false).speed(0.5)).on_hover_text(tr("Top and bottom")).changed() {
+                                        f.set_margin_y(Some(y));
+                                    }
+                                });
+                                ui.end_row();
+                                ui.label(if f.artwork.is_empty() {tr("Show generated frame")} else {tr("Show frame artwork")});
+                                ui.checkbox(&mut f.visible, "");
+                                ui.end_row();
+                                ui.label(tr("Column / row strips"));
+                                ui.horizontal(|ui| {
+                                    ui.checkbox(&mut f.strips, "");
+                                    ui.add_enabled(f.strips, egui::DragValue::new(&mut f.strip).range(2.0..=20.0).clamp_existing_to_range(false).speed(0.5).suffix(" mm"));
+                                });
+                                ui.end_row();
+                                ui.label("");
+                                ui.add_enabled_ui(f.strips, |ui| {
+                                    ui.checkbox(&mut f.right_strip, tr("Row labels also on the right"));
+                                    ui.checkbox(&mut f.bottom_strip, tr("Column labels also at the bottom"));
+                                });
+                                ui.end_row();
+                                ui.label(tr("Columns / rows"));
+                                ui.horizontal(|ui| {
+                                    ui.add(egui::DragValue::new(&mut f.columns).range(1..=60).clamp_existing_to_range(false));
+                                    ui.add(egui::DragValue::new(&mut f.rows).range(1..=40).clamp_existing_to_range(false));
+                                });
+                                ui.end_row();
+                                for (label, value, id_source) in [(tr("Column labels"), &mut f.column_labels, "col_labels"), (tr("Row labels"), &mut f.row_labels, "row_labels")] {
+                                    ui.label(label);
+                                    egui::ComboBox::from_id_salt(id_source).selected_text(value.title()).show_ui(ui, |ui| {
+                                        for l in [Labels::Numbers, Labels::ZeroBasedNumbers, Labels::Letters] {
+                                            ui.selectable_value(value, l, l.title());
+                                        }
+                                    });
+                                    ui.end_row();
                                 }
+                                ui.label(tr("Column numbering"));
+                                egui::ComboBox::from_id_salt("col_numbering").selected_text(f.column_numbering.title()).width(180.0).show_ui(ui, |ui| {
+                                    for n in frame::ColumnNumbering::all() {
+                                        ui.selectable_value(&mut f.column_numbering, n, n.title());
+                                    }
+                                })
+                                .response
+                                .on_hover_text(tr("Whether the columns start again on every page or continue over the pages of the project or of the same structure"));
+                                ui.end_row();
+                                ui.label(tr("Title block"));
+                                let shown = if f.title_block.is_empty() { tr("(project default)").to_string() } else { f.title_block.clone() };
+                                egui::ComboBox::from_id_salt("frame_tb").selected_text(shown).width(180.0).show_ui(ui, |ui| {
+                                    ui.selectable_value(&mut f.title_block, String::new(), tr("(project default)"));
+                                    for n in &title_blocks {
+                                        ui.selectable_value(&mut f.title_block, n.clone(), n);
+                                    }
+                                })
+                                .response
+                                .on_hover_text(tr("Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait"));
+                                ui.end_row();
+                                ui.label(tr("Title block height (mm)"));
+                                ui.add(egui::DragValue::new(&mut f.title_height).range(0.0..=100.0).clamp_existing_to_range(false).speed(0.5))
+                                    .on_hover_text(tr("Height reserved for the title block on a 400 mm wide border; 0: the standard 32 mm"));
+                                ui.end_row();
                             });
-                            ui.end_row();
-                        }
-                        ui.label(tr("Column numbering"));
-                        egui::ComboBox::from_id_salt("col_numbering").selected_text(f.column_numbering.title()).width(180.0).show_ui(ui, |ui| {
-                            for n in frame::ColumnNumbering::all() {
-                                ui.selectable_value(&mut f.column_numbering, n, n.title());
-                            }
-                        })
-                        .response
-                        .on_hover_text(tr("Whether the columns start again on every page or continue over the pages of the project or of the same structure"));
-                        ui.end_row();
-                        ui.label(tr("Title block"));
-                        let shown = if f.title_block.is_empty() { tr("(project default)").to_string() } else { f.title_block.clone() };
-                        egui::ComboBox::from_id_salt("frame_tb").selected_text(shown).width(180.0).show_ui(ui, |ui| {
-                            ui.selectable_value(&mut f.title_block, String::new(), tr("(project default)"));
-                            for n in &title_blocks {
-                                ui.selectable_value(&mut f.title_block, n.clone(), n);
-                            }
-                        })
-                        .response
-                        .on_hover_text(tr("Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait"));
-                        ui.end_row();
-                        ui.label(tr("Title block height (mm)"));
-                        ui.add(egui::DragValue::new(&mut f.title_height).range(0.0..=100.0).clamp_existing_to_range(false).speed(0.5))
-                            .on_hover_text(tr("Height reserved for the title block on a 400 mm wide border; 0: the standard 32 mm"));
-                        ui.end_row();
-                    });
-                });
+                        });
                         if custom.is_none() {
                             ui.weak(tr("Built-in frames cannot be changed; copy one to adapt it."));
                         }
                     });
-                    card(ui, |ui| {
+                    card_column(ui, 260.0, |ui| {
                         frame_preview(ui, &f, prj, self.session.page);
                         if !f.artwork.is_empty() {
                             ui.label(tr_fmt!("Frame artwork: {} primitives", f.artwork.len()));
@@ -367,7 +367,7 @@ impl App {
     }
 
     pub(super) fn save_document(&mut self, ctx: &egui::Context, page: usize) {
-        let Some(doc) = self.session.prj.pages[page].document.clone() else { return };
+        let Some(doc) = self.session.prj.pages[page].graphics().document().cloned() else { return };
         match doc.bytes() {
             Ok(bytes) => {
                 let ext = doc.extension();

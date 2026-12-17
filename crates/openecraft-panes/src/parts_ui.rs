@@ -10,7 +10,7 @@ use egui::{vec2, RichText};
 use openecraft_ui::client::{FileUse, Reply, ServerClient};
 use openecraft_ui::part_editor::{self as pe, EditorState, ModelKind, PartTab};
 use openecraft_ui::portal::{self, Browser, BrowserEvent};
-use crate::ui_kit::{card, toolbar};
+use openecraft_ui::ui_kit::{card, toolbar};
 
 /// The data portal browser, with the front views of the EPLAN macros of its parts.
 fn browser() -> Browser {
@@ -107,7 +107,7 @@ pub struct PartsUi {
     checked: bool,
     /// Part (source, number) that receives the next imported model.
     model_target: Option<(Source, String)>,
-    /// No project is open (File › Start): its parts and their actions are greyed out.
+    /// No project is open (the welcome page): its parts and their actions are greyed out.
     pub no_project: bool,
 }
 
