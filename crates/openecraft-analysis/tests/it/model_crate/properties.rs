@@ -984,7 +984,7 @@ fn a_connection_is_an_object_named_by_its_key() {
     assert!(obj.classes(&prj).is_empty());
     assert_eq!(get(&prj, &obj, "function.label"), "");
     assert!(set(&mut prj, &obj, "function.label", "x").is_err());
-    for missing in ["connection:10:0-99:0", "connection:10:0-11:99", "connection:10-11"] {
+    for missing in ["connection:10:0-99:0", "connection:10:0-11:99", "connection:10-11", "connection:10:0-10:0"] {
         assert!(Object::parse(&prj, missing).is_err(), "{missing}");
     }
 }

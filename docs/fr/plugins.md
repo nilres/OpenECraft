@@ -584,8 +584,13 @@ La fonctionnalité `physical_wire_routes` annonce un suivi des conducteurs qui t
 des contacts. `list_connections` comprend `route_traced` et `wires` (identifiant de page
 natif et identifiant de fil). Chaque liaison a aussi une `key`, ses deux points de
 connexion triés, écrite `<id de symbole>:<broche>-<id de symbole>:<broche>` (indice de
-broche à partir de 0) : échanger les extrémités la conserve, reconnecter une extrémité la
-change. L'objet `connection:<key>` désigne la liaison ; il n'a pas encore de propriétés.
+broche à partir de 0) : échanger les extrémités, renommer ou déplacer la conserve, reconnecter
+une extrémité la change. Les points d'un réseau de trois points ou plus sans parcours dessinés
+(`route_traced` vaut false) sont chaînés dans leur ordre sur les pages et dans les armoires :
+un autre appareil dans le réseau, un autre ordre des pages ou un autre emplacement peut donner
+d'autres paires, donc d'autres clés. Des conducteurs de câble parallèles entre les deux mêmes
+points sont des liaisons de même clé. L'objet `connection:<key>` désigne la paire de points ;
+il n'a pas encore de propriétés.
 Lorsque `route_traced` vaut false, la liste des fils est la
 portée de propriétés existante à l'échelle du réseau, non un chemin démontré de point à
 point. Les pages à jonctions explicites gardent séparés les sommets propres à chaque fil

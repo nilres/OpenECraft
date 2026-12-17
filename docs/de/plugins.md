@@ -584,8 +584,13 @@ Das Merkmal `physical_wire_routes` gibt die kontaktbewusste Leiterverfolgung bek
 `list_connections` enthält `route_traced` und `wires` (native Seiten-ID und Leiter-ID).
 Jede Verbindung hat außerdem einen `key`, ihre beiden Anschlüsse sortiert, geschrieben
 `<Symbol-ID>:<Anschluss>-<Symbol-ID>:<Anschluss>` (Anschlussindex ab 0): Das Tauschen der
-Enden behält ihn, das Umklemmen eines Endes ändert ihn. Das Objekt `connection:<key>`
-benennt die Verbindung; es hat noch keine Eigenschaften.
+Enden, ein Umbenennen und ein Verschieben behalten ihn, das Umklemmen eines Endes ändert ihn.
+Die Anschlüsse eines Netzes mit drei oder mehr Anschlüssen ohne gezeichnete Wege
+(`route_traced` ist false) werden in ihrer Reihenfolge auf den Seiten und in den Schränken
+verkettet: Ein weiteres Betriebsmittel im Netz, eine andere Reihenfolge der Seiten oder ein
+anderer Platz kann andere Paare und damit andere Schlüssel ergeben. Parallele Kabeladern
+zwischen denselben zwei Anschlüssen sind Verbindungen mit demselben `key`. Das Objekt
+`connection:<key>` benennt das Paar der Anschlüsse; es hat noch keine Eigenschaften.
 Wenn `route_traced` false ist, ist die Leiterliste der bisherige netzweite
 Geltungsbereich der Eigenschaften, kein nachgewiesener Pfad von Punkt zu Punkt. Seiten
 mit expliziten Verbindungsknoten halten leiterlokale Eckpunkte getrennt, bis ein

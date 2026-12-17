@@ -191,7 +191,8 @@ impl Analysis {
         QueryDb::default().analyse(prj)
     }
 
-    /// The connection of a key ([`crate::netlist::connection_key`]), if the drawing has it.
+    /// The connection of a key ([`crate::netlist::connection_key`]), if the drawing has it: the first of several, as
+    /// the parallel cores of a cable, or two cables with the same source and target, join the same connection points.
     pub fn connection(&self, key: &crate::netlist::ConnectionKey) -> Option<&Connection> {
         self.connections.iter().find(|c| c.key == *key)
     }

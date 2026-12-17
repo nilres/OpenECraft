@@ -560,8 +560,12 @@ none; an unknown name is refused).
 The `physical_wire_routes` feature advertises contact-aware conductor tracing.
 `list_connections` includes `route_traced` and `wires` (native page ID and wire ID).
 Each connection also has a `key`, its two connection points sorted, written
-`<symbol id>:<pin>-<symbol id>:<pin>` (pin index from 0): exchanging the ends keeps it,
-reconnecting an end changes it. The object `connection:<key>` names the connection; it has
+`<symbol id>:<pin>-<symbol id>:<pin>` (pin index from 0): exchanging the ends, a
+rename and a move keep it, reconnecting an end changes it. The points of a net of three or
+more without drawn routes (`route_traced` false) are chained in their order on the pages and
+in the enclosures: another device in the net, another order of the pages or another place can
+give other pairs, and so other keys. Parallel cable cores between the same two points are
+connections with the same key. The object `connection:<key>` names the pair of points; it has
 no properties yet.
 When `route_traced` is false, the wire list is the existing net-wide property scope,
 not a demonstrated point-to-point path. Explicit-junction pages keep wire-local

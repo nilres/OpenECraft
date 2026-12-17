@@ -565,7 +565,7 @@ impl Netlist {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Connection {
     /// Identity: the two connection points, whichever end is the source
-    /// ([`connection_key`]).
+    /// ([`connection_key`]). Parallel cable cores between them have the same key.
     pub key: ConnectionKey,
     /// Potential (from the netlist with bridged terminals).
     pub net: String,
