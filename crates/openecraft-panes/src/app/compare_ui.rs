@@ -190,7 +190,7 @@ pub fn compare_job(ctx: &Ctx<Vec<ObjectChange>>, current: &Project, other: &Proj
         if ctx.cancelled() {
             return Vec::new();
         }
-        ctx.progress((i as f32 + 1.0) / n, tr(*label));
+        ctx.progress((i as f32 + 1.0) / n, tr(label));
         ctx.partial(records::step(other, current, i));
     }
     diffs
@@ -428,7 +428,7 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
                         }
                     });
                     let lines: Vec<String> = match row {
-                        Row::Object(records) => records.iter().filter(|c| !c.property.is_empty()).map(|c| format!("{}: {} → {}", openecraft_i18n::translation(&c.property, openecraft_i18n::lang()).unwrap_or(&c.property), c.old, c.new)).collect(),
+                        Row::Object(records) => records.iter().filter(|c| !c.property.is_empty()).map(|c| format!("{}: {} -> {}", openecraft_i18n::translation(&c.property, openecraft_i18n::lang()).unwrap_or(&c.property), c.old, c.new)).collect(),
                         Row::Difference(d) => d.details.clone(),
                     };
                     if !lines.is_empty() {
