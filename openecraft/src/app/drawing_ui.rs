@@ -539,7 +539,7 @@ impl App {
         ui.label(RichText::new(tr("Connection definition point")).strong());
         let pg = &self.session.prj.pages[pi];
         let Some(before) = pg.conn_defs.iter().find(|c| c.id == id).cloned() else { return };
-        let on_wire = conndef::wire_at(pg, before.pos).map(|w| w.id);
+        let on_wire = conndef::wire_of(pg, &before).map(|w| w.id);
         if let Some(net) = on_wire.and_then(|w| self.session.analysis.open.net_of_wire(w)) {
             let mut v: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             v.sort_by(|a, b| natural_cmp(a, b));

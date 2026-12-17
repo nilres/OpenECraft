@@ -487,6 +487,7 @@ impl Plugins {
         }
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
+            openecraft_core::conndef::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
             if sync_ids {
                 prj.sync_device_ids();
@@ -630,6 +631,16 @@ impl Plugins {
                     // Without structure boxes or regions that give identifiers the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
                     let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
                     let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
+                    // Definition points follow their wires: an edit of their pages alone, most steps need none.
+                    let loose = openecraft_core::conndef::loose_pages(ctx.project(), before, named.as_deref());
+                    if !loose.is_empty() {
+                        let bound = ctx.on_pages(&loose).edit(|p| {
+                            openecraft_core::conndef::follow(p, before, Some(&loose));
+                            Ok(())
+                        });
+                        // Where old files repeat ids the points are bound at the next open.
+                        bound.unwrap_or_default();
+                    }
                     if named.is_some() {
                         ctx.beside_pages();
                     }

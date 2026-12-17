@@ -31,6 +31,31 @@ fn stored_name(manifest: &std::path::Path) -> String {
     ProjectFolder::open(manifest).unwrap().load().unwrap().project.info.name
 }
 
+/// A wire changed by an edit that places no definition points takes them along in the same
+/// undo step, so that opening the project again binds nothing anew.
+#[test]
+fn definition_points_follow_their_wire_in_the_step_that_changes_it() {
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|pg| !pg.wires.is_empty()).unwrap();
+    let (id, pos) = (prj.new_id(), prj.pages[page].wires[0].point_at(0.5));
+    prj.pages[page].conn_defs.push(openecraft_core::model::ConnDef { id, pos, ..Default::default() });
+    let mut s = Session::new(prj, None);
+    let point = |s: &Session| s.prj.pages[page].conn_defs.iter().find(|c| c.id == id).unwrap().clone();
+    let before = point(&s);
+    assert_ne!(before.line, 0);
+    let bend = openecraft_core::geom::p(12.0, 12.0);
+    s.prj.test_edit().pages[page].wires.iter_mut().find(|w| w.id == before.line).unwrap().bend = Some([bend, bend]);
+    s.commit(true);
+    let after = point(&s);
+    assert!(after.pos != before.pos && after.line == before.line, "{after:?}");
+    let mut opened = (*s.prj).clone();
+    opened.normalize();
+    assert_eq!(opened.pages[page].conn_defs, s.prj.pages[page].conn_defs);
+    s.undo();
+    assert_eq!(point(&s), before);
+    assert!(!s.dirty());
+}
+
 #[test]
 fn a_commit_writes_the_change_to_the_project_folder_and_undo_writes_it_back() {
     let (_dir, manifest) = project_folder("per-op");

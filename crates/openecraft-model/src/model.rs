@@ -1457,16 +1457,9 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
-    /// Binds the definition points that are not on their line (written by an older build,
-    /// moved by an edit that does not bind, or their wire is gone) by their place
-    /// ([`ConnDef::bind`]); a point on its line stays as it is.
+    /// [`bind_points`] for the points and wires of the page.
     pub fn bind_points(&mut self) {
-        let wires: BTreeMap<u64, &Wire> = self.wires.iter().map(|w| (w.id, w)).collect();
-        let on_line = |c: &ConnDef| wires.get(&c.line).is_some_and(|w| w.distance_to(c.pos) < ON_WIRE);
-        let loose: Vec<usize> = (0..self.conn_defs.len()).filter(|&i| self.conn_defs[i].from.is_none() && !on_line(&self.conn_defs[i])).collect();
-        for i in loose {
-            self.conn_defs[i].bind(&self.wires);
-        }
+        bind_points(&mut self.conn_defs, &self.wires);
     }
 
     /// The grid sizes in mm a page can keep, the editor offers and `set_page --grid` takes: EPLAN's
@@ -2192,6 +2185,41 @@ impl Wire {
     pub fn distance_to(&self, q: P) -> f32 {
         if self.bend.is_none() { return crate::geom::dist_to_segment(q, self.a, self.b); }
         self.drawn_points().windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
+    }
+
+    /// The share of its drawn length from its end `a` at the place nearest to `q`, 0 to 1.
+    pub fn share_at(&self, q: P) -> f32 {
+        if self.bend.is_none() {
+            return (self.a.dist(q) / self.a.dist(self.b).max(1e-4)).clamp(0.0, 1.0);
+        }
+        let (mut nearest, mut at, mut length) = (f32::INFINITY, 0.0, 0.0);
+        for s in self.drawn_points().windows(2) {
+            let (len, off) = (s[0].dist(s[1]), crate::geom::dist_to_segment(q, s[0], s[1]));
+            if off < nearest {
+                let (ab, aq) = (s[1] - s[0], q - s[0]);
+                let along = ((aq.x * ab.x + aq.y * ab.y) / len.max(1e-4)).clamp(0.0, len);
+                (nearest, at) = (off, length + along);
+            }
+            length += len;
+        }
+        (at / length.max(1e-4)).clamp(0.0, 1.0)
+    }
+
+    /// The place on the drawn wire at the share `t` of its length ([`Wire::share_at`]).
+    pub fn at_share(&self, t: f32) -> P {
+        if self.bend.is_none() {
+            return self.point_at(t);
+        }
+        let points = self.drawn_points();
+        let mut rest = points.windows(2).map(|s| s[0].dist(s[1])).sum::<f32>() * t.clamp(0.0, 1.0);
+        for s in points.windows(2) {
+            let len = s[0].dist(s[1]);
+            if rest <= len {
+                return s[0] + (s[1] - s[0]) * (rest / len.max(1e-4));
+            }
+            rest -= len;
+        }
+        self.b
     }
 
     /// Parameter of the sampled point nearest the pointer.
@@ -3218,7 +3246,7 @@ pub struct ConnDef {
     /// The wire it sits on, 0 when it is on none (or names a pre-planned connection, `from` / `to`).
     #[serde(skip_serializing_if = "is_zero")]
     pub line: u64,
-    /// Where on `line`: the share of its length from its end `a`, 0 to 1.
+    /// Where on `line`: the share of its drawn length from its end `a`, 0 to 1.
     #[serde(skip_serializing_if = "is_zero")]
     pub t: f32,
     #[serde(skip_serializing_if = "is_zero")]
@@ -3549,16 +3577,35 @@ impl ConnDef {
     /// on it, else the first wire there. A point on no wire keeps its line (an orphan); a
     /// wire of no length holds none.
     pub fn bind(&mut self, wires: &[Wire]) {
-        let on = |w: &&Wire| !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE;
-        if let Some(w) = wires.iter().filter(on).find(|w| w.id == self.line).or_else(|| wires.iter().find(on)) {
+        let own = wires.iter().find(|w| w.id == self.line && self.lies_on(w));
+        if let Some(w) = own.or_else(|| wires.iter().find(|w| self.lies_on(w))) {
             self.line = w.id;
-            self.t = (w.a.dist(self.pos) / w.a.dist(w.b).max(1e-4)).clamp(0.0, 1.0);
+            self.t = w.share_at(self.pos);
         }
     }
 
-    /// Whether it lies on its line.
-    pub fn on_line(&self, wires: &[Wire]) -> bool {
-        self.line != 0 && wires.iter().any(|w| w.id == self.line && w.distance_to(self.pos) < ON_WIRE)
+    /// Whether it lies on `w`.
+    pub fn lies_on(&self, w: &Wire) -> bool {
+        !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE
+    }
+}
+
+/// Brings the binding of `points` up to date with `wires`: a point on its line gets its share
+/// there, one that is not (written by an older build, moved, its wire changed or gone) is bound
+/// by its place ([`ConnDef::bind`]). Binding again changes nothing.
+pub fn bind_points(points: &mut [ConnDef], wires: &[Wire]) {
+    if points.is_empty() {
+        return;
+    }
+    let mut lines: BTreeMap<u64, &Wire> = BTreeMap::new();
+    for w in wires {
+        lines.entry(w.id).or_insert(w);
+    }
+    for c in points.iter_mut().filter(|c| c.from.is_none()) {
+        match lines.get(&c.line).filter(|w| c.lies_on(w)) {
+            Some(w) => c.t = w.share_at(c.pos),
+            None => c.bind(wires),
+        }
     }
 }
 

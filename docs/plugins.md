@@ -568,12 +568,12 @@ give other pairs, and so other keys. Parallel cable cores between the same two p
 connections with the same key. The object `connection:<key>` names the pair of points; it has
 properties only in a report definition with `"root": "connection"` (`from`, `connection.from`, …).
 A connection definition point (`ConnDef`) is bound to its line: `line` is the ID of its
-wire and `t` the share of the wire's length from its end `a` (0 to 1); `pos` stays beside
+wire and `t` the share of the wire's drawn length from its end `a` (0 to 1); `pos` stays beside
 them for builds that do not know the binding, and a point without a line is bound by its
-place when the project is opened. Moving, stretching or rerouting the wire, splitting it
+place when the project is opened. Moving, stretching, bending or rerouting the wire, splitting it
 by an inserted symbol and joining it with a wire in line keep the point on its piece of
 the line; a point on no line is reported by the check `orphan_definition_point`.
-`targets`, `from`, `to` and `fixed` are written but do not act yet.
+`targets`, `from`, `to` and `fixed` are kept in the file; nothing sets them or acts on them yet.
 `place_definition_point` places a point by `line` and `t` (refused outside 0 to 1 or for a
 wire not on the page); it takes the values of `add_connection_definition`.
 When `route_traced` is false, the wire list is the existing net-wide property scope,

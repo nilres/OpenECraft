@@ -1129,8 +1129,7 @@ fn update_sheet_wire_bend_and_straighten() {
     }
 }
 
-/// On a bent wire the point goes to the curve's parameter, but its stored share has the
-/// one meaning of all points: the straight share from end `a`.
+/// On a bent wire the share given is the one stored: that of the drawn length from end `a`.
 #[test]
 fn a_point_placed_on_a_bent_wire_stores_the_share_of_its_place() {
     let mut s = new_session();
@@ -1140,9 +1139,23 @@ fn a_point_placed_on_a_bent_wire_stores_the_share_of_its_place() {
     let pg = &s.project().unwrap().pages[0];
     let c = pg.conn_defs.iter().find(|c| Some(c.id) == placed["id"].as_u64()).unwrap();
     let w = pg.wires.iter().find(|w| w.id == id).unwrap();
-    assert_eq!(c.pos, w.point_at(0.5));
+    assert!(c.pos.dist(w.point_at(0.5)) < 1e-3, "{c:?}");
     assert_eq!(c.line, id);
-    assert!((c.t - w.a.dist(c.pos) / w.a.dist(w.b)).abs() < 1e-6 && (c.t - 0.625).abs() < 1e-4, "{c:?}");
+    assert!((c.t - 0.5).abs() < 1e-4, "{c:?}");
+}
+
+/// Where wires cross, the values go to the connection of the wire asked for.
+#[test]
+fn a_point_placed_on_a_crossing_defines_the_wire_asked_for() {
+    let mut s = new_session();
+    let mut add = |points: Value| run(&mut s, "add_wire", json!({"page": "1", "points": points})).unwrap()["ids"][0].as_u64().unwrap();
+    let (over, id) = (add(json!([[60, 20], [60, 60]])), add(json!([[40, 40], [80, 40]])));
+    let placed = run(&mut s, "place_definition_point", json!({"page": "1", "line": id, "t": 0.5, "color": "RD"})).unwrap();
+    assert_eq!(placed["wires_changed"], 1);
+    let pg = &s.project().unwrap().pages[0];
+    let color = |id: u64| pg.wires.iter().find(|w| w.id == id).unwrap().color.as_str();
+    assert_eq!((color(id), color(over)), ("RD", ""));
+    assert_eq!(pg.conn_defs[0].line, id);
 }
 
 #[test]

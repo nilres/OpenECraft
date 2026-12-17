@@ -431,3 +431,24 @@ fn a_drawing_that_cannot_be_read_is_not_marked_as_deleted() {
     }
     assert!(drawn.diffs.is_empty(), "nothing is kept of a drawing not read");
 }
+
+/// A revision stored by a build without the binding of definition points: the points are no
+/// change, and an approved revision can still be released.
+#[test]
+fn the_binding_of_a_definition_point_is_no_change() {
+    let mut prj = demo_project();
+    let i = prj.pages.iter().position(|pg| !pg.wires.is_empty()).unwrap();
+    let pos = prj.pages[i].wires[0].point_at(0.5);
+    prj.pages[i].conn_defs.push(ConnDef { id: 900_020, pos, ..Default::default() });
+    create(&mut prj, "A", "", "", "", false);
+    prj.workflow = Workflow { approvers: vec!["Anna".into()], required: 1 };
+    prj.pages[i].description = "changed".into();
+    create(&mut prj, "B", "", "", "", false);
+    submit(&mut prj, 1).unwrap();
+    decide(&mut prj, 1, "Anna", "", true, "").unwrap();
+    let old = prj.pages.clone();
+    prj.pages[i].bind_points();
+    assert_ne!(prj.pages[i].conn_defs.last().unwrap().line, 0);
+    assert!(compare(&old, &prj.pages).is_empty());
+    release(&mut prj, 1, false).unwrap();
+}

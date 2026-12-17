@@ -594,13 +594,13 @@ entre los mismos dos puntos son conexiones con la misma clave. El objeto `connec
 nombra el par de puntos; solo tiene propiedades en una definición de informe con
 `"root": "connection"` (`from`, `connection.from`, …).
 Un punto de definición de conexión (`ConnDef`) está ligado a su línea: `line` es el
-identificador de su hilo y `t` la fracción de la longitud del hilo desde su extremo `a`
+identificador de su hilo y `t` la fracción de la longitud dibujada del hilo desde su extremo `a`
 (de 0 a 1); `pos` se mantiene al lado para las versiones que no conocen este vínculo, y un
-punto sin línea se liga por su posición al abrir el proyecto. Mover, estirar o volver a
+punto sin línea se liga por su posición al abrir el proyecto. Mover, estirar, curvar o volver a
 trazar el hilo, cortarlo con un símbolo insertado y unirlo con un hilo alineado mantienen
 el punto en su tramo de la línea; un punto sin línea lo informa la comprobación
-`orphan_definition_point`. `targets`, `from`, `to` y `fixed` se escriben pero aún no
-actúan. `place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a
+`orphan_definition_point`. `targets`, `from`, `to` y `fixed` se conservan en el archivo;
+todavía nada los fija ni los usa. `place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a
 1 o para un hilo que no está en la página); toma los valores de
 `add_connection_definition`.
 Cuando `route_traced` es falso, la lista de hilos es el ámbito de propiedades existente de

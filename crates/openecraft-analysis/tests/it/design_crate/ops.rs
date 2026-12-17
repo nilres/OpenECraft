@@ -1311,3 +1311,17 @@ fn a_pasted_definition_point_keeps_its_line() {
     let point = prj.pages[0].conn_defs.iter().find(|c| c.id == pasted.ids[&12]).unwrap();
     assert_eq!(point.line, 10, "{point:?}");
 }
+
+/// The point of a wire dropped as a duplicate goes to the one that stays, not to a wire crossing both.
+#[test]
+fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 9, a: p(30., 0.), b: p(30., 40.), ..Default::default() });
+    for id in [10, 11] {
+        prj.pages[0].wires.push(Wire { id, a: p(20., 20.), b: p(60., 20.), ..Default::default() });
+    }
+    prj.pages[0].conn_defs.push(ConnDef { id: 12, pos: p(30., 20.), line: 11, t: 0.25, ..Default::default() });
+    cleanup_wires(&mut prj.pages[0]);
+    assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
+    assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
+}

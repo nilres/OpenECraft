@@ -2002,10 +2002,9 @@ fn add_connection_definition(prj: &mut Project, a: &Args) -> Result<Value, Strin
     let i = editable(prj, a.req("page"))?;
     let (x, y) = (num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default());
     let pos = p(x as f32, y as f32);
-    if conndef::wire_at(&prj.pages[i], pos).is_none() {
-        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire at {} / {} mm", mm(x), mm(y))));
-    }
-    define_point(prj, i, pos, a)
+    let line = conndef::wire_at(&prj.pages[i], pos).map(|w| w.id);
+    let line = line.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire at {} / {} mm", mm(x), mm(y))))?;
+    define_point(prj, i, line, pos, a)
 }
 
 fn place_definition_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -2016,24 +2015,18 @@ fn place_definition_point(prj: &mut Project, a: &Args) -> Result<Value, String> 
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The share of the wire's length must be from 0 to 1").to_string()));
     }
     let w = prj.pages[i].wires.iter().find(|w| w.id == line).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", line)))?;
-    let pos = w.point_at(t as f32);
-    let id = define_point(prj, i, pos, a)?;
-    // On the wire asked for, also where another one runs through the same place.
-    let pg = &mut prj.pages[i];
-    if let Some(c) = pg.conn_defs.iter_mut().find(|c| Some(c.id) == id["id"].as_u64()) {
-        c.line = line;
-        c.bind(&pg.wires);
-    }
-    Ok(id)
+    let pos = w.at_share(t as f32);
+    define_point(prj, i, line, pos, a)
 }
 
-/// A new definition point at `pos` with the values of `a`, applied to its connection.
-fn define_point(prj: &mut Project, i: usize, pos: P, a: &Args) -> Result<Value, String> {
+/// A new definition point at `pos` on the wire `line` (also where another one runs through the
+/// same place) with the values of `a`, applied to its connection.
+fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Result<Value, String> {
     a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     a.str("cross_section").map(cross_section).transpose()?;
     let class = class_arg(prj, a)?;
     let open = openecraft_core::netlist::Netlist::build(prj, false);
-    let mut cd = conndef::adopt(prj, &open, i, pos);
+    let mut cd = conndef::adopt_on(prj, &open, i, line, pos);
     if let Some(c) = class {
         cd.class = c;
     }
