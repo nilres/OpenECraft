@@ -42,6 +42,7 @@ At rest	I hvile
 Automatic	Automatisk
 Automation	Automatisering
 Aux	Hjælpe
+Average	Middel
 Average illuminance	Middelbelysningsstyrke
 Barrier	Afskærmning
 Below	Under
@@ -120,6 +121,7 @@ Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
 Connection point	Tilslutningspunkt
+Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
 Connections	Forbindelser
 Connector	Stikforbinder
@@ -184,6 +186,7 @@ Diode	Diode
 Direction	Retning
 Discard	Kassér
 Discard changes	Kassér ændringerne
+Discard the unsaved changes of {}?	Vil du kassere de ikke-gemte ændringer af {}?
 Disconnector, main switch	Adskiller, hovedafbryder
 Display	Visning
 Document	Dokument
@@ -376,6 +379,7 @@ Maintenance factor	Vedligeholdelsesfaktor
 Manufacturer	Producent
 Manufacturers	Producenter
 Manufacturing	Produktion
+Markers	Mærkater
 Marking	Mærkater
 Match case	Forskel på store og små bogstaver
 Material	Materiale
@@ -523,6 +527,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-adressen {} bruges på flere kort: {}
 PLC address {} used {} times on card {}	PLC-adressen {} bruges {} gange på kort {}
 PLC card	PLC-kort
+PLC channels	PLC-kanaler
 PV array	Solcelleanlæg
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
@@ -808,6 +813,7 @@ Texts	Tekster
 The PLC plugin is switched off	PLC-pluginet er slået fra
 The change could not be made an undo step and was not made	Ændringen kunne ikke blive et fortryd-trin og blev ikke foretaget
 The doors shown closed (otherwise they are left out and the inside shows)	Dørene vist lukket (ellers udelades de, og indersiden ses)
+The first {} of {} rows	De første {} af {} rækker
 The freestanding PV array {} stands outside the plot boundary	Det jordmonterede solcellefelt {} står uden for grundgrænsen
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Blændingen vurderes på antagne siddepladser: i et gitter, siddende, med blik langs rummets to akser
 The glare rating UGR {} is above its limit of {}	Blændingsvurderingen UGR {} ligger over sin grænse på {}

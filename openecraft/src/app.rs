@@ -107,6 +107,7 @@ mod requests_ui;
 mod review_ui;
 mod revisions_ui;
 mod report_blocks_ui;
+use openecraft_panes::app::report_designer_ui;
 mod report_page_ui;
 mod symbol_editor;
 mod update_ui;
@@ -291,6 +292,7 @@ pub struct App {
     symed: symbol_editor::SymbolEditor,
     forms_ui: forms_ui::FormsUi,
     report_blocks_ui: report_blocks_ui::ReportBlocksUi,
+    report_designer_ui: report_designer_ui::ReportDesignerUi,
     harness_ui: harness_ui::HarnessUi,
     buildings_ui: buildings_ui::BuildingsUi,
     field_ui: field_ui::FieldUi,
@@ -701,6 +703,7 @@ impl App {
             symed: Default::default(),
             forms_ui: Default::default(),
             report_blocks_ui: Default::default(),
+            report_designer_ui: Default::default(),
             harness_ui: Default::default(),
             buildings_ui: Default::default(),
             field_ui: Default::default(),
@@ -1316,6 +1319,25 @@ impl App {
         prj
     }
 
+    /// The ribbon, the status bar and between them File or the panes of the workspace.
+    fn main_panels(&mut self, ui: &mut egui::Ui, idx: &Index) {
+        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
+        egui::Panel::top("ribbon").show_separator_line(false).show(ui, |ui| self.ribbon_bar(ui));
+        self.drawing_window = None;
+        let status = egui::Frame::side_top_panel(ui.style()).fill(crate::style::tones(ui.visuals()).header);
+        egui::Panel::bottom("status").frame(status).show_separator_line(false).show(ui, |ui| self.status_bar(ui));
+        match self.backstage_page() {
+            Some(page) => {
+                let fill = ui.visuals().panel_fill;
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page));
+            }
+            None => {
+                let fill = ui.visuals().panel_fill;
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, idx));
+            }
+        }
+    }
+
     /// The page of the File tab shown: the one chosen, File › Start while no project is
     /// open.
     fn backstage_page(&self) -> Option<crate::ribbon::Page> {
@@ -1350,6 +1372,7 @@ impl App {
     fn replace_project_in(&mut self, fs: Option<openecraft_core::fsys::Fs>, read_only: bool, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
         self.forms_ui.forget_typed(self.current);
+        self.report_designer_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
@@ -2055,19 +2078,7 @@ impl eframe::App for App {
         self.layout_frame();
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
-        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
-        egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
-        self.drawing_window = None;
-        egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
-        match self.backstage_page() {
-            Some(page) => {
-                egui::CentralPanel::default().show(ui, |ui| self.backstage_ui(ui, page));
-            }
-            None => {
-                let fill = ui.visuals().panel_fill;
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, &idx));
-            }
-        }
+        self.main_panels(ui, &idx);
         if !self.closed {
             self.pane_windows(&ctx, &idx);
         }

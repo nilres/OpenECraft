@@ -1035,6 +1035,7 @@ fn typed_points_place_connection_definitions() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![]);
     assert_eq!(prj.pages[0].conn_defs.len(), 1);
     assert_eq!(prj.pages[0].conn_defs[0].pos, p(100.0, 60.0));
+    assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (5, 0.375), "bound to the wire clicked");
     assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next point");
 }
 
@@ -1680,6 +1681,35 @@ fn ctrl_click_on_a_cross_reference_leads_to_the_counterpart() {
 }
 
 #[test]
+fn every_reference_of_a_multiple_interruption_point_leads_to_its_own_page() {
+    let mut prj = Project::default();
+    for name in ["2", "3", "4", "5"] {
+        let id = prj.new_id();
+        prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+    }
+    // Two of the counterparts are on the same page.
+    for (page, id, y) in [(0, 7, 100.0), (1, 8, 100.0), (2, 9, 100.0), (2, 10, 160.0), (3, 11, 100.0)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(100.0, y), label: "L1_OUT".into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let idx = Index::build(&prj);
+    let s = prj.pages[0].symbols[0].clone();
+    let links = render::symbol_links(&prj, &idx, 0, &prj.symbol(&s.sym).unwrap(), &s);
+    assert_eq!(links.iter().map(|l| l.1).collect::<Vec<_>>(), vec![1, 2, 2, 3], "one link per counterpart: {links:?}");
+    let targets: Vec<_> = links.iter().map(|(r, _)| ed.link_at(&prj, &idx, 0, r.center())).collect();
+    assert_eq!(targets, vec![Some((1, 8)), Some((2, 9)), Some((2, 10)), Some((3, 11))], "each reference leads to its own counterpart");
+    // Also at its very edges, within the tolerance of its neighbours.
+    for ((r, _), target) in links.iter().zip(&targets) {
+        for x in [r.min.x + 0.05, r.max.x - 0.05] {
+            assert_eq!(&ed.link_at(&prj, &idx, 0, p(x, r.center().y)), target);
+        }
+    }
+}
+
+#[test]
 fn the_cross_references_of_a_coil_and_its_contacts_lead_to_each_other() {
     let mut prj = Project::default();
     let id = prj.new_id();
@@ -1705,6 +1735,32 @@ fn the_cross_references_of_a_coil_and_its_contacts_lead_to_each_other() {
     frame(&mut ed, &ctx, &mut prj, 1, vec![]);
     let contact = links(&prj, 1, 9);
     assert_eq!(ed.link_at(&prj, &idx, 1, contact[0].0.center()), Some((0, 7)));
+}
+
+#[test]
+fn a_cross_reference_of_a_function_drawn_more_than_once_leads_to_the_symbol_it_names() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Overview));
+    let symbol = |id: u64, sym: &str, tag: &str, x: f32, function: u64| SymbolInst { id, sym: sym.into(), pos: p(x, 100.0), tag: tag.into(), function, ..Default::default() };
+    prj.pages[0].symbols.extend([coil(7, p(60.0, 100.0), "-K1"), symbol(8, "no", "-K1", 140.0, 0), symbol(9, "no", "-K1", 220.0, 0)]);
+    prj.pages[1].symbols.extend([symbol(17, "coil", "-K1", 60.0, 7), symbol(19, "no", "-K1", 100.0, 9), symbol(18, "no", "-K1", 140.0, 8)]);
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let idx = Index::build(&prj);
+    let targets = |ed: &Editor, page: usize, id: u64| -> Vec<_> {
+        let s = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap();
+        let links = render::symbol_links(&prj, &idx, page, &prj.symbol(&s.sym).unwrap(), s);
+        links.iter().map(|(r, _)| ed.link_at(&prj, &idx, page, r.center())).collect()
+    };
+    assert_eq!(targets(&ed, 0, 7), [Some((1, 17)), Some((0, 8)), Some((0, 9))], "the tag block, then the contact image");
+    assert_eq!(targets(&ed, 0, 8), [Some((0, 7)), Some((1, 18))]);
+    assert_eq!(targets(&ed, 0, 9), [Some((0, 7)), Some((1, 19))]);
+    let mut shown = prj.clone();
+    frame(&mut ed, &ctx, &mut shown, 1, vec![]);
+    assert_eq!(targets(&ed, 1, 19), [Some((0, 9))], "not the coil");
 }
 
 /// A building with one room of 4 × 3 m, a socket outlet on a wall of it and the
@@ -2090,6 +2146,30 @@ fn ctrl_x_and_ctrl_v_move_a_coil_whose_contacts_stay() {
     assert_eq!(prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-K1", "-K1"]);
     assert_eq!(prj.devices.keys().map(String::as_str).collect::<Vec<_>>(), ["-K1"]);
     assert_eq!(prj.devices["-K1"].parts, parts);
+}
+
+/// A main function cut beside an auxiliary one of its device comes back as the main function of the same device, though
+/// the edit of the cut made the other one the main function meanwhile.
+#[test]
+fn ctrl_x_and_ctrl_v_move_a_main_function_beside_an_auxiliary_one() {
+    let ctx = egui::Context::default();
+    let mut prj = Project::default();
+    let coil = |id: u64, x: f32, auxiliary: bool| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: p(x, 100.0), auxiliary, ..Default::default() };
+    prj.pages[0].symbols.extend([coil(500, 100.0, false), coil(501, 200.0, true)]);
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "X.1".into(), count: 1, total: false }], ..Default::default() });
+    prj.fix_next_id();
+    let before = prj.clone();
+    let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Cut]);
+    openecraft_core::placements::changes(&prj, &before).apply(&mut prj, &before);
+    assert!(!prj.pages[0].symbols[0].auxiliary);
+    let text = ed.clip_text.clone();
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text.clone())]);
+    let roles = |prj: &Project| prj.pages[0].symbols.iter().map(|s| (s.tag.clone(), s.auxiliary)).collect::<Vec<_>>();
+    assert_eq!(roles(&prj), [("-K1".to_string(), true), ("-K1".to_string(), false)]);
+    // Pasted again it is a copy.
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text)]);
+    assert_eq!(roles(&prj)[2], ("-K2".to_string(), false));
 }
 
 /// Review of #429: a symbol being placed snaps from its connection points (they land on
@@ -2560,6 +2640,24 @@ fn the_status_line_names_the_region_under_the_pointer() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
     assert!(ed.status.ends_with("Region Field"), "{}", ed.status);
+}
+
+#[test]
+fn the_status_line_names_a_further_placement_with_the_number_of_its_terminal() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    let symbol = |id: u64, x: f32| SymbolInst { id, sym: "term".into(), tag: "-X1".into(), pos: p(x, 60.0), ..Default::default() };
+    prj.pages[0].symbols = vec![SymbolInst { label: "47".into(), ..symbol(8, 60.0) }, SymbolInst { function: 8, ..symbol(9, 120.0) }];
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    for x in [60.0, 120.0] {
+        let at = ed.w2s(SCREEN, p(x, 60.0));
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        assert!(ed.status.contains("-X1") && ed.status.ends_with(" 47"), "{}", ed.status);
+    }
 }
 
 #[test]

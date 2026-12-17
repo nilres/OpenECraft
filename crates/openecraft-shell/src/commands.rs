@@ -269,9 +269,11 @@ pub enum Cmd {
     PropertyDatabase,
     EditFormat,
     SymbolEditor,
+    EditSymbol,
     Forms,
     LibraryItems,
     ReportBlocks,
+    ReportDesigner,
     PartsManagement,
     DataPortal,
     ProjectServer,
@@ -983,11 +985,14 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Property definitions, function definitions, placement schemes and the values of all objects")),
     d(C::EditFormat, "edit_format", tr_const!("Format…"), I::Calculator).tip(tr_const!("Edits the format of a block property as text or as a list of elements")),
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
+    d(C::EditSymbol, "edit_symbol", tr_const!("Edit symbol"), I::SymbolEditor)
+        .tip(tr_const!("Edits the definition of the symbol the selection is placed with")),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
     d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
         .tool(ToolPane::LibraryItems)
         .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
+    d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)
         .tool(ToolPane::DataPortal)

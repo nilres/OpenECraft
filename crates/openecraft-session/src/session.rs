@@ -49,7 +49,7 @@ const DRAWINGS_PAUSE_MS: u64 = 60_000;
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
-/// The reports beyond the built-in ones (a plugin's, a definition with a code step) the window asks for by itself once
+/// The reports beyond the built-in ones (a plugin's, a definition of the project) the window asks for by itself once
 /// an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
 fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
     let shown = prj.pages.get(page).filter(|p| p.report.as_ref().is_none_or(|r| r.frozen.is_none())).and_then(|p| match p.kind {
@@ -62,7 +62,8 @@ fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<
 
 /// Makes the tables of `kinds` on the thread of the build, since a plugin may take its time: the reports of `analysis`
 /// then give them at once, for as long as it is shown. They are made outside the queries, which the window asks for
-/// other tables meanwhile. A report that declares its reads is left to the queries, which keep its table over edits.
+/// other tables meanwhile; the table of one that declares its reads is then kept by them over edits
+/// ([`Analysis::make_report`]).
 fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[ReportId], cancelled: impl Fn() -> bool) {
     let mut reports = analysis.reports().to_vec();
     for kind in kinds.iter().take_while(|_| !cancelled()) {
@@ -71,6 +72,9 @@ fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[ReportId], cance
         r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(table.clone()));
     }
     analysis.set_reports(reports);
+    for kind in kinds.iter().take_while(|_| !cancelled()) {
+        analysis.make_report(prj, *kind);
+    }
 }
 
 fn next_generation() -> u64 {
@@ -683,10 +687,10 @@ impl Session {
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
         // What the folder of the project before lacks goes there first, with the last steps of its
         // guests. The same folder opened again was read without it: it is read once more.
-        self.leave_host();
+        let left = self.leave_host();
         let here = |fs: &Option<Fs>| fs.as_ref().map(|fs| fs.id());
         let same = file_name.is_some() && here(&self.fs) == here(&fs) && self.stored_at.as_deref() == file_name.as_deref().map(std::path::Path::new);
-        if self.fold_committed() && same {
+        if (self.fold_committed() || left) && same {
             if let Some(loaded) = self.stored_at.as_deref().and_then(|m| self.folder(m).and_then(|f| f.load()).ok()) {
                 prj = loaded.project;
             }
@@ -1556,6 +1560,22 @@ impl Session {
             self.flush_store();
             return Ok(false);
         }
+        // Further placements follow their function: its new device tag, or its data when it was deleted. Their changes
+        // are ops of this step too, on pages it may not have named.
+        let touched = openecraft_core::placements::touched(&self.prj.open);
+        if touched {
+            let committed = self.history.committed();
+            let follow = openecraft_core::placements::changes(&self.prj, committed);
+            if !follow.is_empty() {
+                let mut next = self.prj.project.clone();
+                follow.apply(&mut next, committed);
+                let ops = openecraft_core::engine::diff(&self.prj, &next);
+                if let Err(e) = self.apply_typed(ops) {
+                    self.drop_open();
+                    return Err(e.to_string());
+                }
+            }
+        }
         // The ops name the pages they changed, so the commit compares those and the fields beside the pages, not the
         // project (roadmap 1.2). Structure boxes and regions that give identifiers rename devices on other pages: with
         // them the whole project is compared for what the fixups did.
@@ -1587,6 +1607,8 @@ impl Session {
                 prj.follow_library_ids(committed);
             }
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
+            // Definition points follow their wires.
+            openecraft_core::conndef::follow(prj, committed, pages);
             // New cables leaving an enclosure get their cable glands.
             let glands = openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
@@ -1595,7 +1617,8 @@ impl Session {
             }
             kept
         };
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command) {
+        let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed) {
             self.drop_open();
             return Err(reason);
         }
@@ -1803,10 +1826,11 @@ impl Session {
                     if ctx.cancelled() {
                         return None;
                     }
-                    let analysis = analyse(&prj, &mut queries, Some(&before), reports, |_, _, _| Vec::new(), &|_| {});
+                    let mut analysis = analyse(&prj, &mut queries, Some(&before), reports, |_, _, _| Vec::new(), &|_| {});
                     if ctx.cancelled() {
                         return None;
                     }
+                    analysis.make_report(&prj, id);
                     analysis.report(&prj, id)
                 })
             };
