@@ -394,7 +394,7 @@ impl Host {
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
-        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None, fs: fs.clone() }), Condvar::new()));
+        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None, fs: mode.admit.file_system().clone() }), Condvar::new()));
         let shared = Arc::clone(&published);
         let connections = Arc::new(AtomicUsize::new(0));
         let serving = Arc::clone(&connections);
