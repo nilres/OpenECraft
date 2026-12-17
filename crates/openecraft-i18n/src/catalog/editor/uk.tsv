@@ -598,7 +598,6 @@ Connection classes	Класи з’єднань
 Connection definition point	Точка визначення з’єднання
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Точка визначення з’єднання: визначає номер, колір, переріз і жилу кабелю з’єднання
 Connection point designations	Позначення точок підключення
-Connection point {}	Точка підключення {}
 Connection points 1 and 2 are connected inside	Точки підключення 1 і 2 з’єднані всередині
 Connection:	З’єднання:
 Connections ({})	З’єднання ({})
@@ -1149,6 +1148,7 @@ Furniture	Меблі
 Furniture and task areas	Меблі та зони зорової задачі
 Furniture, task areas and observers	Меблі, зони зорової задачі та спостерігачі
 Further devices	Інші пристрої
+Further placement of the function on page {}	Додаткове розміщення функції на сторінці {}
 Further project settings	Інші параметри проєкту
 Gap	Проміжок
 Gap between devices	Проміжок між пристроями
@@ -1382,6 +1382,7 @@ Items on the layer	Об’єкти на шарі
 Items pasted: {}	Вставлено елементів: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Елементи з прив’язкою зберігають її; інші вставляються відносно місця клацання.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Вироби, пристрої, розміщення, з’єднання, проводи й документи в одному файлі JSON для систем без конектора
+Its label, function text and properties are those of the function; editing them here changes the function.	Мітка, текст функції та властивості належать функції; їх зміна тут змінює функцію.
 Its middle band is half as wide; a wider route is an open area or several routes	Його середня смуга вдвічі вужча; ширший шлях є антипанічною зоною або кількома шляхами
 Its middle in the floor plan of the room	Її центр на плані приміщення
 Its pages and subsections go to the section above	Його сторінки та підрозділи переходять до батьківського розділу

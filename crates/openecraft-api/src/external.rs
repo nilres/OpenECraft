@@ -89,6 +89,9 @@ struct StepDesc {
     name: String,
     #[serde(default)]
     title: String,
+    /// The parts of the project the step reads, as those of a report ([`ReportDesc::reads`]).
+    #[serde(default)]
+    reads: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -501,6 +504,18 @@ fn table_targets(table: &Table) -> Vec<Value> {
     table.targets.iter().map(|t| t.map_or(Value::Null, |(page, item)| json!({ "page": page, "item": item }))).collect()
 }
 
+/// The answer of the plugin to `report_step` for the table of a definition, sent with `prj`: the whole project or a
+/// view of it, which may hold none of its `pages`.
+fn ask_step(t: &Transport, name: &str, table: &Table, prj: &Project, pages: usize) -> Result<Table, String> {
+    let headers: Vec<&str> = table.headers.iter().map(crate::params::text).collect();
+    let request = json!({
+        "method": "report_step", "name": name, "headers": headers, "rows": table.rows, "targets": table_targets(table),
+        "widths": table.widths, "sum_rows": table.sum_rows, "not_summed": table.not_summed,
+        "tag_columns": table.tag_columns, "device_link_columns": table.device_link_columns, "project": project_value(prj)?
+    });
+    step_table(table, ask(t, request)?, pages)
+}
+
 /// Where a row of a report leads: a page (index in `pages`) and an item on it.
 #[derive(Deserialize)]
 struct TargetDesc {
@@ -581,15 +596,18 @@ impl Plugin for External {
         }
         for s in desc.report_steps {
             let (t, name) = (self.transport.clone(), s.name.clone());
-            reg.report_step(s.name.clone(), text(s.title, &s.name), move |prj, _, table| {
-                let headers: Vec<&str> = table.headers.iter().map(crate::params::text).collect();
-                let request = json!({
-                    "method": "report_step", "name": name, "headers": headers, "rows": table.rows, "targets": table_targets(&table),
-                    "widths": table.widths, "sum_rows": table.sum_rows, "not_summed": table.not_summed,
-                    "tag_columns": table.tag_columns, "device_link_columns": table.device_link_columns, "project": project_value(prj)?
+            // Declared reads: the plugin gets the project with only those areas, and the table is kept while they stay.
+            if let Some(areas) = project_areas(&s.reads) {
+                let declared = areas.clone();
+                reg.report_step_reads(s.name.clone(), text(s.title, &s.name), &areas, move |rd, table| {
+                    let view = rd.view(&declared);
+                    // The pages a target may lead to; the definition reads them, so the step need not.
+                    let pages = rd.project(&[Area::Pages]).pages.len();
+                    ask_step(&t, &name, &table, &view, pages)
                 });
-                step_table(&table, ask(&t, request)?, prj.pages.len())
-            });
+            } else {
+                reg.report_step(s.name.clone(), text(s.title, &s.name), move |prj, _, table| ask_step(&t, &name, &table, prj, prj.pages.len()));
+            }
         }
         for e in desc.exporters {
             let (t, name) = (self.transport.clone(), e.name.clone());

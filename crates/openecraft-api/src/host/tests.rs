@@ -1316,6 +1316,47 @@ mod batches {
     }
 }
 
+/// A command with a context and a plain one: both take the placements of a function along in their step.
+#[test]
+fn commands_hand_a_deleted_function_to_its_placement() {
+    struct Plain;
+    impl Plugin for Plain {
+        fn info(&self) -> Info {
+            Info { id: "plain_delete".into(), name: Text::Borrowed("Plain"), version: "1".into(), description: Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.command("drop_function", "Deletes object 100.", vec![], |prj, _| {
+                for pg in &mut prj.pages {
+                    pg.symbols.retain(|s| s.id != 100);
+                }
+                Ok(Value::Null)
+            });
+            Ok(())
+        }
+    }
+    let mut p = plugins();
+    p.add(&Plain, Origin::BuiltIn).unwrap();
+    let built_in = Plugins::new(Vec::<String>::new());
+    for (name, a) in [("drop_function", json!({})), ("delete_items", json!({ "page": "1", "ids": [100] }))] {
+        let mut prj = openecraft_core::model::Project { next_id: 1000, ..Default::default() };
+        prj.pages = (1..=2).map(|i| openecraft_core::model::Page::new(i, &i.to_string(), "", openecraft_core::model::PageKind::Schematic)).collect();
+        for (page, id, function, text) in [(0, 100, 0, "Pump"), (1, 200, 100, "")] {
+            let mut s = openecraft_core::model::SymbolInst { id, sym: "coil".into(), function, function_text: text.into(), ..Default::default() };
+            s.set_tag("-K1");
+            prj.pages[page].symbols.push(s);
+        }
+        prj.sync_device_ids();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let p = if p.command(name).is_some() { &p } else { &built_in };
+        p.run_txn(p.command(name).unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Mcp, true, &args(a)).unwrap_or_else(|e| panic!("{name}: {e}"));
+        let s = &prj.pages[1].symbols[0];
+        assert_eq!((prj.pages[0].symbols.len(), s.function, s.function_text.as_str()), (0, 0, "Pump"), "{name}");
+        h.undo(&mut prj);
+        assert_eq!(prj, before, "{name}: one undo step");
+    }
+}
+
 /// A folder whose graphics files cannot be read.
 struct Damaged;
 

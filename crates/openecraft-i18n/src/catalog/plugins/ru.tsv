@@ -501,6 +501,7 @@ Id of the panel item (from mounting_list)	Идентификатор элеме�
 Id of the path or reservation	ID пути или резервирования
 Id of the region	Id области
 Id of the text	Идентификатор текста
+Id of the wire	ID провода
 Identifier or code of the same level to put it before; empty: at the end	Идентификатор или код того же уровня, перед которым его поставить; пусто: в конец
 Identifier, e.g. A1 or CAB1	Идентификатор, например A1 или CAB1
 Ids of interruption points	ID точек разрыва
@@ -671,6 +672,7 @@ Lists the uses a room can have for the lighting calculation, with the illuminanc
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Выводит список оконных макросов, размещённых на листах (рамки макросов), с макросом, вариантом, значениями заполнителей и числом элементов
 Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Выводит список того, что схема перемещает в симуляции: движения проекта и созданные для цилиндров схемы гидропневматики, с устройствами, которые их двигают, и их позиционными выключателями
 Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)	Перечисляет, что расчёт освещения знает о помещениях: назначение, требуемую освещённость (lx), равномерность, рабочую плоскость, коэффициенты отражения и светильники с их местом в плане помещения (x, z в mm), высотой над полом, световым потоком (lm), мощностью (W) и источником их светораспределения (file, flux: известен только световой поток, none)
+Lists where a device appears: its symbols on pages and its items in the panel layout, each with its representation type (multi_line, single_line, overview, panel_2d …)	Показывает, где встречается устройство: его символы на страницах и его элементы в компоновке шкафа, каждый с типом представления (multi_line, single_line, overview, panel_2d …)
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Перечисляет, куда принадлежность подходит в корпусе: свободные поля счётчикового или распределительного шкафа (данные изделия Fields и Rows), свободные проёмы в его боковых стенках для рамки, соединяющей шкафы (данные изделия Opening и Side openings), стороны корпуса, принадлежностью которого она является, устройства, к изделию которых она подходит
 Load losses of the transformer in W (0: typical)	Потери короткого замыкания трансформатора в W (0: типовые)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Нагрузки сети, нагрузка каждого защитного устройства, расчётная нагрузка с коэффициентом одновременности, симметрия фаз и баланс нагрузки блоков питания
@@ -977,6 +979,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Р�
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значения заполнителей KEY=значение; KEY2=значение (можно использовать {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Устанавливает плату ПЛК (модуль ввода-вывода) в станцию: стойка, слот, начальные адреса и описание устройства; переадресует её точки
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Ставит мост, где сходятся четыре провода: соединение приходит с одной стороны и идёт к трём другим, сначала к противоположной, затем к левой / верхней, затем к правой / нижней
+Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе по его ID и доле его длины от начала; соединение получает её номер, цвет, сечение и класс соединения
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Размещает точку определения соединения на проводе; соединение получает её номер, цвет, сечение и класс соединения
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Ставит угол: там сходятся два провода под прямым углом, и точки подключения напротив его плеч соединяются с ним
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Ставит направленный Т-образный узел, где сходятся три провода: он задаёт устройство, от которого идут два провода соединения (источник), и порядок их целей вместо порядка на схеме
@@ -1209,6 +1212,7 @@ Settings levels	Уровни настроек
 Settings of the project resolved through the program default, company, workstation, user and project levels	Настройки проекта, определяемые уровнями: значение программы по умолчанию, компания, рабочее место, пользователь и проект
 Share of the capacity kept free in percent	Доля ёмкости, оставляемая свободной, в процентах
 Share of the opening that frame and bars take, 0 to less than 1	Доля проёма, которую занимают рама и переплёты, от 0 до менее 1
+Share of the wire's length from its start, 0 to 1	Доля длины провода от начала, от 0 до 1
 Shield connected at: both, first, second or none	Экран подключён на: both, first, second или none
 Shift downwards in mm	Сдвиг вниз в мм
 Shift to the right in mm	Сдвиг вправо в мм
@@ -1370,8 +1374,8 @@ The counters this computer kept for the project, by client number	Счётчик
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cross references (default: shown)	Перекрёстные ссылки (по умолчанию: показаны)
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop or marker), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Определение в формате JSON с именем (snake_case) и заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop или marker), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (шаг из list_report_steps)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop or marker), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Определение в формате JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop или marker), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Определение в формате JSON с именем (snake_case) и заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point или cable_core), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (шаг из list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Определение в формате JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point или cable_core), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
 The drawing as DXF text	Чертёж как текст DXF
 The end: from or to	Конец: from или to
@@ -1412,6 +1416,7 @@ The reference point of the plot has no latitude and longitude: give both	У оп
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Области, содержащие точку или символ, сначала самая внутренняя, и действующая там структура
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Доля дневного света, которую загрязнение оставляет на стекле окон, больше 0 до 1 (по умолчанию 0.9)
+The share of the wire's length must be from 0 to 1	Доля длины провода должна быть от 0 до 1
 The standard to copy it from (default: the one it resolves from)	Стандарт, из которого копировать (по умолчанию: тот, из которого он находится)
 The standard to copy it into	Стандарт, в который копировать
 The standard to remove it from	Стандарт, из которого удалить

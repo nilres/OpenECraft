@@ -1290,3 +1290,38 @@ fn placing_by_ops_marks_the_tag_as_given_automatically_and_undo_gives_it_again()
     let (_, again) = place_symbol_ops(&prj, 0, &PlaceCtx::default(), &coil, p(40.0, 40.0), 0, false).unwrap();
     assert_eq!(again, ops);
 }
+
+/// A pasted definition point is bound to the pasted copy of its line, also where the
+/// copy lands on another wire; one copied without its line binds to the wire it lands on.
+#[test]
+fn a_pasted_definition_point_keeps_its_line() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 10, a: p(20., 20.), b: p(60., 20.), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 11, a: p(20., 60.), b: p(60., 60.), ..Default::default() });
+    let mut c = ConnDef { id: 12, pos: p(30., 20.), ..Default::default() };
+    c.bind(&prj.pages[0].wires);
+    prj.pages[0].conn_defs.push(c);
+    prj.fix_next_id();
+    let clip = copy(&prj.pages[0], &BTreeSet::from([10, 12]));
+    let pasted = paste_mapped(&mut prj, 0, &clip, clip.anchor.unwrap_or_else(|| clip.bounds().min) + p(0., 40.));
+    let point = prj.pages[0].conn_defs.iter().find(|c| c.id == pasted.ids[&12]).unwrap();
+    assert_eq!((point.line, point.t), (pasted.ids[&10], 0.25), "{point:?}");
+    let alone = copy(&prj.pages[0], &BTreeSet::from([12]));
+    let pasted = paste_mapped(&mut prj, 0, &alone, alone.anchor.unwrap_or_else(|| alone.bounds().min));
+    let point = prj.pages[0].conn_defs.iter().find(|c| c.id == pasted.ids[&12]).unwrap();
+    assert_eq!(point.line, 10, "{point:?}");
+}
+
+/// The point of a wire dropped as a duplicate goes to the one that stays, not to a wire crossing both.
+#[test]
+fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 9, a: p(30., 0.), b: p(30., 40.), ..Default::default() });
+    for id in [10, 11] {
+        prj.pages[0].wires.push(Wire { id, a: p(20., 20.), b: p(60., 20.), ..Default::default() });
+    }
+    prj.pages[0].conn_defs.push(ConnDef { id: 12, pos: p(30., 20.), line: 11, t: 0.25, ..Default::default() });
+    cleanup_wires(&mut prj.pages[0]);
+    assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
+    assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
+}

@@ -599,7 +599,6 @@ Connection classes	Verbindingsklassen
 Connection definition point	Verbindingsdefinitiepunt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
-Connection point {}	Aansluitpunt {}
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
 Connection:	Verbinding:
 Connections ({})	Verbindingen ({})
@@ -1150,6 +1149,7 @@ Furniture	Meubilair
 Furniture and task areas	Meubilair en taakgebieden
 Furniture, task areas and observers	Meubilair, taakgebieden en waarnemers
 Further devices	Verdere apparaten
+Further placement of the function on page {}	Verdere plaatsing van de functie op pagina {}
 Further project settings	Overige projectinstellingen
 Gap	Tussenruimte
 Gap between devices	Afstand tussen apparaten
@@ -1383,6 +1383,7 @@ Items on the layer	Elementen op de laag
 Items pasted: {}	Geplakte elementen: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elementen met een verankering behouden die; de andere worden ten opzichte van de klik ingevoegd.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Artikelen, apparaten, plaatsingen, verbindingen, draden en documenten in één JSON-bestand voor systemen zonder connector
+Its label, function text and properties are those of the function; editing them here changes the function.	Label, functietekst en eigenschappen zijn die van de functie; hier wijzigen wijzigt de functie.
 Its middle band is half as wide; a wider route is an open area or several routes	Zijn middenband is half zo breed; een bredere route is een open ruimte of meerdere routes
 Its middle in the floor plan of the room	Zijn midden in de plattegrond van de ruimte
 Its pages and subsections go to the section above	De pagina's en subsecties gaan naar de bovenliggende sectie

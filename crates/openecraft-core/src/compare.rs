@@ -390,16 +390,58 @@ fn used_ids(prj: &Project) -> BTreeSet<u64> {
     prj.pages.iter().flat_map(page_ids).chain(prj.ids_off_pages()).collect()
 }
 
+/// Further placements whose function is not on their page, and the functions of the pages taken.
+#[derive(Default)]
+struct Links {
+    /// The id a symbol of a taken page has now, by its id in the other project.
+    symbols: BTreeMap<u64, u64>,
+    /// Placements by their id now, with the id of their function in the other project.
+    away: Vec<(u64, u64)>,
+}
+
+impl Links {
+    /// Points the placements to their functions once all pages are taken; one whose function did not
+    /// come along keeps its data as a function of its own.
+    fn finish(self, to: &mut Project, from: &Project) {
+        for &(id, function) in &self.away {
+            let Some(s) = to.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id) else { continue };
+            s.function = self.symbols.get(&function).copied().unwrap_or(function);
+            let linked = s.clone();
+            if to.function_place(&linked).is_some() {
+                continue;
+            }
+            if let Some(s) = to.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id) {
+                s.function = function;
+                crate::placements::detach_lone(&mut [s], from, crate::properties::row_texts);
+            }
+        }
+        if !self.away.is_empty() {
+            to.move_values_to_rows();
+        }
+    }
+}
+
 /// Gives the objects of a page taken from another project new ids where they
 /// are not to be kept (`keep`); each kept id is taken once.
-fn renumber_page(prj: &mut Project, page: &mut Page, keep: &mut BTreeSet<u64>) {
+fn renumber_page(prj: &mut Project, page: &mut Page, keep: &mut BTreeSet<u64>, links: &mut Links) {
+    let old: Vec<u64> = page.symbols.iter().map(|s| s.id).collect();
+    let on_page: BTreeSet<u64> = old.iter().copied().collect();
+    let mut new = BTreeMap::new();
     let mut fresh = |id: &mut u64| {
         if !keep.remove(id) {
-            *id = prj.new_id();
+            let old = std::mem::replace(id, prj.new_id());
+            new.insert(old, *id);
         }
     };
     fresh(&mut page.id);
     crate::options::item_ids_mut(page, fresh);
+    for (&old, s) in old.iter().zip(&page.symbols) {
+        links.symbols.insert(old, s.id);
+        if s.is_placement() && !on_page.contains(&s.function) {
+            links.away.push((s.id, s.function));
+        }
+    }
+    crate::placements::remap(page, |id| new.get(&id).copied());
 }
 
 fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {
@@ -426,6 +468,12 @@ fn take_mapped<T: Clone>(to: &mut ByDevice<T>, from: &ByDevice<T>, key: &str) {
 
 /// Makes `item` of `to` equal to that of `from` (inserts, replaces or removes it).
 pub fn take(to: &mut Project, from: &Project, item: &Item) {
+    let mut links = Links::default();
+    take_item(to, from, item, &mut links);
+    links.finish(to, from);
+}
+
+fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
     match item {
         Item::Page(id) => {
             let at = to.pages.iter().position(|p| p.id == *id);
@@ -450,7 +498,7 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                     if let Some(i) = at {
                         keep.extend(page_ids(&to.pages[i]));
                     }
-                    renumber_page(to, &mut page, &mut keep);
+                    renumber_page(to, &mut page, &mut keep, links);
                     match at {
                         Some(i) => to.pages[i] = page,
                         None => {
@@ -510,9 +558,11 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
 
 /// Takes several items over; returns a message for the status line.
 pub fn take_all(to: &mut Project, from: &Project, items: &[Item]) -> String {
+    let mut links = Links::default();
     for item in items {
-        take(to, from, item);
+        take_item(to, from, item, &mut links);
     }
+    links.finish(to, from);
     tr_fmt!("{} differences taken over", items.len())
 }
 

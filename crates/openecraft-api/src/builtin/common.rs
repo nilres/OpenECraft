@@ -179,22 +179,29 @@ pub fn pins_of(symbols: &Symbols, s: &SymbolInst) -> Vec<(String, P)> {
         .collect()
 }
 
-pub fn symbol_json(symbols: &Symbols, s: &SymbolInst) -> Value {
+/// A placed symbol; a further placement of a function has the label and the text of its function
+/// and names it (`placement_of`, its item id).
+pub fn symbol_json(prj: &Project, symbols: &Symbols, s: &SymbolInst) -> Value {
+    let f = prj.function_of(s);
     let pins: Vec<Value> = pins_of(symbols, s).into_iter().map(|(label, q)| json!({ "pin": label, "x": q.x, "y": q.y })).collect();
-    json!({
+    let mut v = json!({
         "id": s.id,
         "symbol": s.sym,
         "tag": s.tag,
-        "label": s.label,
-        "level": symbols.get(&s.sym).filter(|d| d.func == openecraft_core::symbols::Func::Terminal).and(s.own_level()),
-        "function_text": s.function_text,
+        "label": f.label,
+        "level": symbols.get(&s.sym).filter(|d| s.func(d) == openecraft_core::symbols::Func::Terminal).and(s.own_level()),
+        "function_text": f.function_text,
         "x": s.pos.x,
         "y": s.pos.y,
         "rotation": s.rot as u32 * 90,
         "mirror": s.mirror,
         "scale": openecraft_core::symlib::scale_of(&s.sym).1,
         "pins": pins,
-    })
+    });
+    if s.is_placement() {
+        v["placement_of"] = s.function.into();
+    }
+    v
 }
 
 pub fn page_json(pg: &Page) -> Value {

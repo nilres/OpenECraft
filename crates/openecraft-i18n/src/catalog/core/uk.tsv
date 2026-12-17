@@ -335,7 +335,6 @@ Conductor class	Клас провідника
 Conductors selected for current-carrying capacity and voltage drop	Провідники вибрані за допустимим струмом і спадом напруги
 Conduit	Монтажна труба
 Connected	Зайнято
-Connection definition point on page {} is not applied to its connection	Точку визначення з’єднання на сторінці {} не застосовано до її з’єднання
 Connection definition point on page {} is not on a wire	Точка визначення з’єднання на сторінці {} не лежить на проводі
 Connection definitions	Визначення з’єднань
 Connection list	Перелік з’єднань
@@ -346,6 +345,7 @@ Connection point {} lies on another one.	Точка підключення {} л
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ з'єднання на сторінці {} з'єднує своє з'єднання в петлю: символи з'єднання дають йому більше проводів, ніж потрібно його пристроям
 Connection symbols	Символи з'єднань
 Connection type	Тип підключення
+Connection {}	З’єднання {}
 Connection {} has contradicting connection definition points	З’єднання {} має суперечливі точки визначення з’єднання
 Connections of the conductors	З'єднання провідників
 Connector pin-outs and flat cables	Розпіновки роз'ємів і плоскі кабелі
@@ -396,6 +396,7 @@ Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ді�
 Copper-bonded steel	Обміднена сталь
 Copy ({}) of the archive of {}	Копія ({}) архіву від {}
 Copy ({}) of the archive of {}: {}	Копія ({}) архіву від {}: {}
+Core {}	Жила {}
 Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
@@ -465,6 +466,7 @@ Daylight: no window to the sky	Денне світло: немає вікна, �
 Daylight: the room has no window to the sky, asked for {}	Денне світло: приміщення не має вікна, що виходить на небо, потрібно {}
 Default {} ({})	Типово {} ({})
 Definition	Визначення
+Definition points on no line	Точки визначення поза лінією
 Degree	Градус
 Degree Celsius	Градус Цельсія
 Degree Fahrenheit	Градус Фаренгейта
@@ -754,6 +756,7 @@ Functional assignment (==)	Функціональна належність (==)
 Functional bonding	Функціональне вирівнювання потенціалів
 Furniture is at least 10 mm wide, deep and high	Меблі мають ширину, глибину та висоту щонайменше 10 mm
 Furniture stands between the floor and the ceiling at {} mm	Меблі стоять між підлогою та стелею на висоті {} mm
+Further placement of	Додаткове розміщення
 Further reference designations	Інші референсні позначення
 Fuse (NFPA)	Запобіжник (NFPA)
 Fuse (single-line)	Запобіжник (однолінійне зображення)
@@ -1544,6 +1547,8 @@ Plug data of {} without pins	Дані штекера {} без штирів
 Plug female socket	Гніздо штекера
 Plug male pin	Штир штекера
 Plug pin and socket	Штир і гніздо штекера
+Plug pin {}	Штир штекера {}
+Plug pins	Штирі штекерів
 Plug tag, e.g. -X10 (default: all plugs)	Позначення роз'єму, напр. -X10 (типово: усі роз'єми)
 Plug, socket outlet	Вилка, штепсельна розетка
 Plug-in jumper	Вставна перемичка
@@ -2116,10 +2121,12 @@ Terminal parts	Артикули наконечників
 Terminal strip data of {} without terminals	Дані клемної колодки {} без клем
 Terminal strip overview	Огляд клемних колодок
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
+Terminal {}	Клема {}
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Text file	Текстовий файл
+Texts of further placements dropped, as their functions have others: {}	Тексти додаткових розміщень видалено, бо їхні функції мають інші: {}
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The DXF file contains nothing that can be imported	Файл DXF не містить нічого, що можна імпортувати
@@ -2170,6 +2177,8 @@ The format ended with an error	Формат завершився з помилк
 The formula ends too early	Формула закінчується занадто рано
 The frame takes 0 to less than 1 of a window	Рама займає від 0 до менше 1 вікна
 The function definition needs a key and a name	Визначенню функції потрібні ключ і назва
+The function shown by {} is in an inactive option or outside this subproject	Функція, показана символом {}, міститься в неактивній опції або поза цим підпроєктом
+The function shown by {} is not in the project	Функції, показаної символом {}, немає в проєкті
 The glare from the windows at the seat with the most: DGP {}, {}	Засліплення від вікон на місці з найбільшим значенням: DGP {}, {}
 The illuminance outside is above 0	Зовнішня освітленість більша за 0
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
@@ -2633,6 +2642,7 @@ yellow	жовтий
 {} from the left	{} – вигляд зліва
 {} from the right	{} – вигляд справа
 {} frozen routes changed their length	Зафіксованих трас, довжина яких змінилася: {}
+{} further placements repaired	Виправлено додаткових розміщень: {}
 {} has neither a light distribution nor a luminous flux	{} не має ні світлорозподілу, ні світлового потоку
 {} has no MTTFd, B10d, PL or PFHd	{} не має MTTFd, B10d, PL або PFHd
 {} has no door or window {}	{} не має дверей чи вікна {}
@@ -2648,6 +2658,11 @@ yellow	жовтий
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
 {} is a colour code of IEC 60757	{} — код кольору за IEC 60757
+{} is a further placement of a function with another device tag	{} — додаткове розміщення функції з іншим позначенням пристрою
+{} is a further placement of a placement, not of a function	{} — додаткове розміщення розміщення, а не функції
+{} is a further placement with data of its own that is not shown	{} — додаткове розміщення з власними даними, які не показуються
+{} is a further placement: its data is changed at its function	{} — додаткове розміщення: його дані змінюються в його функції
+{} is a further placement: its device tag is changed at its function	{} — додаткове розміщення: його позначення пристрою змінюється в його функції
 {} is a name the file system keeps for a device	{} — це назва, яку файлова система резервує для пристрою
 {} is a setting of the user: only the settings file of the user holds it	{} — налаштування користувача: його містить лише файл налаштувань користувача
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} є налаштуванням цього комп’ютера: задайте його у вікні налаштувань або командою set_setting_level
@@ -2811,6 +2826,7 @@ yellow	жовтий
 {}: none for this cross-section	{}: немає для цього перерізу
 {}: not in the single-line diagram	{}: немає в однолінійній схемі
 {}: not placed in the panel layout	{}: не розміщено в компонуванні шафи
+{}: only a single-line or overview symbol can be a further placement	{}: додатковим розміщенням може бути лише однолінійний або оглядовий символ
 {}: only terminals on schematic pages have levels ({})	{}: яруси мають лише клеми на сторінках схеми ({})
 {}: operations per year needed for the B10d of {}	{}: для B10d {} потрібна кількість циклів комутації на рік
 {}: part {} is not in the project parts	{}: виробу {} немає серед виробів проєкту
@@ -2842,6 +2858,7 @@ yellow	жовтий
 {}: string {} of PV array {}: {} is no device with PV input data	{}: ланцюжок {} фотоелектричного поля {}: {} не є пристроєм з даними входу ФЕ
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: її вільний край ударився б об бік шафи
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: {} на її задній стороні вдарився б об бік шафи
+{}: symbol {} is no function of this device	{}: символ {} не є функцією цього пристрою
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеми {} задано колодкою; змініть його там (set_terminal без id) або спершу поставте 1
@@ -2860,15 +2877,19 @@ yellow	жовтий
 {}: the earthing busbar {} of PV array {} does not exist	{}: шини заземлення {} фотоелектричного поля {} не існує
 {}: the freestanding PV array {} stands on {}	{}: наземне фотоелектричне поле {} стоїть на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземні фотоелектричні поля {} і {} накладаються одне на одне
+{}: the function has a single-line placement already	{}: функція вже має однолінійне розміщення
+{}: the function texts of the two symbols differ	{}: тексти функцій двох символів різняться
 {}: the further designation {} is not a reference designation	{}: додаткове позначення {} не є референсним позначенням
 {}: the further designation {} is the tag of another device	{}: додаткове позначення {} є позначенням іншого пристрою
 {}: the generator junction box {} of PV array {} does not exist	{}: генераторної з'єднувальної коробки {} фотоелектричного поля {} не існує
+{}: the labels of the two symbols differ	{}: мітки двох символів різняться
 {}: the lightning protection has no earth electrode	{}: у блискавкозахисту немає заземлювача
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: блискавкозахист не має стін, уздовж яких проходить: у будівлі немає приміщень і дахів
 {}: the module {} of PV array {} has no electrical data	{}: модуль {} фотоелектричного поля {} не має електричних даних
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: пари, через які проходить струм, не відповідають точкам підключення його визначення функції, розрахунки зупиняються там
 {}: the station has no port {}	{}: станція не має порту {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: ланцюжки фотоелектричного поля {} з'єднують {} модулів, у полі {}
+{}: the symbol is the function of further placements	{}: символ є функцією додаткових розміщень
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) більше за робочу зону {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} має товщину {} мм, {} обробляє щонайбільше {} мм
 {}: there is no letter-code class {}	{}: класу літерного коду {} немає

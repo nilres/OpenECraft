@@ -73,23 +73,6 @@ pub(super) fn configuration(prj: &Project, open: &Netlist) -> Table {
     t
 }
 
-pub(super) fn tubing(prj: &Project, open: &Netlist) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Type"), 0.6),
-        (tr_const!("Nominal size"), 0.7),
-        (tr_const!("Medium"), 1.0),
-        (tr_const!("Part"), 1.1),
-        (tr_const!("Pieces"), 0.5),
-        (tr_const!("Total length (m)"), 0.8),
-        (tr_const!("Bends"), 0.5),
-        (tr_const!("Fittings"), 2.2),
-    ]);
-    for m in fluid::tubing(prj, &fluid::hoses(prj, open)) {
-        t.push(tubing_cells(&m).into(), None);
-    }
-    t
-}
-
 /// The cells of a row of the tubing list, the first properties of its row in a report definition.
 pub(crate) fn tubing_cells(m: &fluid::Tubing) -> [String; 8] {
     let fittings: Vec<String> = m.fittings.iter().map(|(f, n)| format!("{n}× {f}")).collect();

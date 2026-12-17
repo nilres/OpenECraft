@@ -588,7 +588,6 @@ Connection classes	연결 클래스 목록
 Connection definition point	연결 정의점
 Connection definition point: defines number, colour, cross-section and cable core of a connection	연결 정의점: 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다
 Connection point designations	연결 지점 명칭
-Connection point {}	연결 지점 {}
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
 Connection:	연결:
 Connections ({})	연결({})
@@ -1131,6 +1130,7 @@ Furniture	가구
 Furniture and task areas	가구와 작업 영역
 Furniture, task areas and observers	가구, 작업 영역, 관찰자
 Further devices	추가 장치
+Further placement of the function on page {}	{} 페이지에 있는 기능의 추가 배치
 Further project settings	기타 프로젝트 설정
 Gap	간격
 Gap between devices	장치 간 간격
@@ -1362,6 +1362,7 @@ Items on the layer	레이어의 항목
 Items pasted: {}	붙여넣은 요소: {}
 Items with an anchor keep it; the others are inserted relative to the click.	앵커가 있는 항목은 앵커를 유지하고, 나머지 항목은 클릭 위치를 기준으로 삽입됩니다.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	커넥터가 없는 시스템을 위해 품목, 장치, 배치, 연결, 전선 및 문서를 하나의 JSON 파일로 저장
+Its label, function text and properties are those of the function; editing them here changes the function.	레이블, 기능 텍스트 및 속성은 기능의 것이며, 여기서 편집하면 기능이 변경됩니다.
 Its middle band is half as wide; a wider route is an open area or several routes	중간 띠는 절반 너비입니다. 더 넓은 경로는 개방 영역이거나 여러 경로입니다
 Its middle in the floor plan of the room	방 평면도에서의 중심
 Its pages and subsections go to the section above	페이지와 하위 구역은 상위 구역으로 이동됩니다
