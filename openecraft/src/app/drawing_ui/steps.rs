@@ -187,6 +187,7 @@ fn set_interruption_direction(session: &mut Session, page: usize, rows: &[(usize
 
 /// Runs the step of a frame. Open edits change nothing when what they ask is what the project holds already; a step
 /// that fails changes nothing and gives the reason.
+#[allow(clippy::too_many_lines)]
 pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
     match step {
         Step::OpenObject { page, before, after } => {
