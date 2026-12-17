@@ -333,6 +333,7 @@ Draw wires in their colour	Piirrä johdot niiden värillä
 Draw wires to the connection points facing its free arms	Piirrä johtimet sen vapaita haaroja vastapäätä oleviin liitäntäpisteisiin
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Piirustuksen mittakaava: todellinen pituus sivun millimetriä kohden, esim. 50 mittakaavalle 1 : 50 (muotojen koot, uudet mitoitukset)
 Draws a circuit from a description on a new page	Piirtää virtapiirin kuvauksen perusteella uudelle sivulle
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Piirtää laitteen toiminnon vielä kerran, esim. yksinapaisena tai yleiskuvasivulle: uusi symboli näyttää sen tiedot. Vain yksinapaisena piirretty toiminto saa näin moninapaisen symbolinsa. Esitystyyppi määräytyy sivun ja symbolin mukaan. Kun annetaan enclosure eikä page ja symbol, se sijoittaa päätoiminnon laitteen kaappiasennukseen
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Piirtää sivun SVG:nä niin kuin sen esikatselu sen näyttää; valinnat: mustavalkoisena, keskitettynä kohteisiin, tulostumattomien tasojen kohteiden kanssa, ilman ristiviittauksia (kukin oletuksena pois päältä)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Piirtää alueen, jonka ääriviiva voi olla minkä muotoinen tahansa: laitteet, joiden päätoiminto on sen sisällä, saavat sen rakennetunnukset sivun tunnusten sijaan
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Piirtää johdon kahden liitäntäpisteen välille, esim. -K1:A1 kohteeseen -S1:14 (#id:pin moniselitteisille, nimi potentiaaleille, 1, 2… pisteille ilman merkintää)
@@ -369,6 +370,7 @@ End holes from the bar end as a multiple of the width	Päätyreiät kiskon pää
 End: device tag and connection point, e.g. -S1:14	Loppu: laitetunnus ja liitäntäpiste, esim. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Poistumisreitti: sen tunnus, kuten calculate_emergency_lighting sen näyttää
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Vaihtaa liitännän lähteen ja kohteen yhdessä vaiheessa; kunkin pään päätteet ja muut tiedot jäävät sen liitäntäpisteeseen
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vaihtaa sijoituksen symbolin toiseen, jossa on sama määrä liitäntäpisteitä; tiedot ja johdot säilyvät. update_symbol hyväksyy myös symbolin, jossa niitä on eri määrä
 Explain a page	Selitä sivu
 Explains the circuits and devices of a page	Selittää sivun virtapiirit ja laitteet
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Vie projektin jossakin list_exports-komennon muodossa; binäärimuodot (dwg, jt) tarvitsevat tulostetiedoston
@@ -536,8 +538,12 @@ Invalid value for {}: {}	Virheellinen arvo kohteelle {}: {}
 It goes back by itself while nothing moves it forward	Se palaa itsestään, kun mikään ei liikuta sitä eteenpäin
 Item id	Kohteen tunniste
 Item id of the frame	Kehyksen kohteen tunnus
+Item id of the symbol (list_placements)	Symbolin kohteen tunniste (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	Toiminnon tai sen jonkin sijoituksen symbolin kohteen tunniste (list_placements)
+Item id of the symbol or the panel item (list_placements)	Symbolin tai kaappiasennuksen kohteen tunniste (list_placements)
 Item ids	Kohteiden tunnisteet
 Item numbers	Nimikenumerot
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Kohde {} on keskuksen asettelussa: muuta sitä komennolla set_panel_item tai place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Valittuina piirretyt kohteet, jotka centre_view näyttää (editorissa: oletuksena valinta)
 Its name	Sen nimi
 Jumper number	Siltanumero
@@ -705,6 +711,7 @@ Machine of the copper bars	Kuparikiskojen kone
 Machine of the sheet metal faces	Levypintojen kone
 Machine {} is in use	Kone {} on käytössä
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Huoltokerroin: valon osuus, joka jää ikääntyneillä lampuilla ja likaisilla pinnoilla, yli 0 – 1 (oletus 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Tekee toiminnosta laitteensa päätoiminnon: laitteen muista päätoiminnon symboleista tulee aputoimintoja
 Makes pages or page items content of a project option	Tekee sivuista tai sivun kohteista projektivaihtoehdon sisältöä
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Tekee liittimen nastojen johtimista lattakaapelin johtimia: nasta n saa johtimen n, kuten IDC-liittimissä
 Manufacturer to prefer	Suosittava valmistaja
@@ -737,6 +744,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Siirtää pistoliittimen nastan toisen nastan eteen; mitään ei numeroida uudelleen
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Siirtää raporttilomakkeen näytetyn sarakkeen toisen näytetyn sarakkeen eteen; piilotetut sarakkeet pysyvät piilossa
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Siirtää rakennetunnusta oman tasonsa tunnusten kesken tai sivuaspektin koodia koodien kesken; mitään ei numeroida uudelleen
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Siirtää laitteen symbolin, myös toiselle sivulle: se säilyttää tunnisteensa, laitetunnuksensa ja linkkinsä; sen jättämän sivun johdot jäävät sinne. Samalla sivulla move_items siirtää useita kohteita
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Siirtää projektikirjaston symbolin saman kirjaston toisen symbolin eteen lisäyskeskuksessa; vain lajitteluavaimet muuttuvat
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Siirtää riviliittimen saman riman toisen riviliittimen eteen; rimassa, jonka symboleilla on kerroksia, koko lohko siirtyy; mitään ei numeroida uudelleen
 Moves an air-termination rod, changes its height, renames or removes it	Siirtää ukkosenjohdatintankoa, muuttaa sen korkeutta, nimeää sen uudelleen tai poistaa sen
@@ -938,6 +946,7 @@ Page name (default: all pages)	Sivun nimi (oletus: kaikki sivut)
 Page name (default: next number)	Sivun nimi (oletus: seuraava numero)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Kohteen sivu: full (oletus) tai local (numero osion sisällä, jos molemmat sivut ovat samassa osiossa)
 Page template (list_page_templates) instead of kind	Sivumalli (list_page_templates) kind-arvon sijaan
+Page to move it to (default: its page)	Sivu, jolle symboli siirretään (oletus: sen oma sivu)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Sivu {} ei voi ottaa sivutyyppiä {}: se ei perustu sivun lajin tyyppiin ({})
 Page {} holds functions, which a graphic page type does not take: {}	Sivulla {} on toimintoja, joita graafinen sivutyyppi ei ota: {}
 Page {} is generated and cannot be edited	Sivu {} on luotu automaattisesti, eikä sitä voi muokata
@@ -947,6 +956,7 @@ Panel manufacturing	Kaappivalmistus
 Panel of a field grid: with its plastic cover (false: taken off)	Kenttäjaon kenttä: muovisuojuksen kanssa (false: irrotettu)
 Paper height in mm (custom paper)	Paperin korkeus millimetreinä (mukautettu paperi)
 Paper width in mm (custom paper)	Paperin leveys millimetreinä (mukautettu paperi)
+Parameter {} does not go with {}	Parametria {} ei voi käyttää yhdessä parametrin {} kanssa
 Parameters of the prompt	Kehotteen parametrit
 Part lifecycle	Osan elinkaari
 Part number of a luminaire for the ceiling	Katon valaisimen osanumero
@@ -986,7 +996,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Sijoittaa suunnatun T-haaran kohtaan, jossa kolme johdinta kohtaa: se määrää laitteen, josta liitoksen kaksi johdinta lähtevät (lähde), ja kohteiden järjestyksen kaavion järjestyksen sijaan
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Sijoittaa suunnatun risteyksen kohtaan, jossa kaksi johdinta risteää: se yhdistää ne, ja linjan kumpikin pää johdotetaan ensin suoraan ja sitten yhteen poikittaiseen haaraan
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Sijoittaa osan sivulle: sen päätoiminnon symbolin liitäntäpisteiden tunnuksineen uutena laitteena, johon osa liitetään (projektin osat ja esimerkkiluettelo)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Sijoittaa symbolin sivulle. Ilman tunnusta käytetään seuraavaa vapaata; apukoskettimet saavat laitteensa seuraavat vapaat kosketinnumerot
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Sijoittaa symbolin sivulle omana toimintonaan; place_function piirtää olemassa olevan toiminnon vielä kerran. Ilman tunnusta käytetään seuraavaa vapaata; apukoskettimet saavat laitteensa seuraavat vapaat kosketinnumerot
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Sijoittaa kotelon (+CAB1), laitteen (-M1) tai koneen sijainnin (+M1) reittiverkon solmuun
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Sijoittaa kotelon tarvikkeen (tuuletin, suodatin, kaapeliläpivienti, valaisin, kahva, PE-kisko) pinnalle
 Places of the group (0 = not limited)	Ryhmän paikat (0 = ei rajoitettu)
@@ -1108,6 +1118,7 @@ Removes a report block; the pages it generated stay	Poistaa raporttilohkon; sen 
 Removes a routing path or reservation	Poistaa reitityspolun tai varauksen
 Removes a segment with everything below it	Poistaa segmentin ja kaiken sen alla olevan
 Removes a station; its cards stay unassigned, its bus connections are removed	Poistaa aseman; sen kortit jäävät määrittämättä, sen väyläyhteydet poistetaan
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Poistaa laitteen symbolin. Jos symbolissa ovat toimintonsa tiedot, lisäsijoitus ottaa ne itselleen; päätoiminnon ainoaa sijoitusta ei poisteta (delete_device poistaa laitteen). Poistaa myös laitteen kaappiasennuksesta
 Removes a user property with all its values and placements	Poistaa käyttäjän ominaisuuden kaikkine arvoineen ja sijoitteluineen
 Removes the bus connection of a port	Poistaa portin väyläyhteyden
 Removes the bus system with its connections	Poistaa väyläjärjestelmän yhteyksineen

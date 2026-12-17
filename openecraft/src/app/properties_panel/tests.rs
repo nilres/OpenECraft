@@ -163,6 +163,22 @@ fn the_pane_with_the_devices_and_properties_plugins_off_writes_nothing_and_draws
 }
 
 #[test]
+fn a_further_placement_is_listed_with_the_name_of_its_function() {
+    let mut prj = Project::default();
+    let mut page = Page::new(1, "1", "", PageKind::Schematic);
+    page.symbols = vec![
+        SymbolInst { id: 10, sym: "term".into(), tag: "-X1".into(), label: "7".into(), ..Default::default() },
+        SymbolInst { id: 11, sym: "no".into(), tag: "-K1".into(), pins: vec!["13".into(), "14".into()], ..Default::default() },
+        SymbolInst { id: 12, sym: "term".into(), tag: "-X1".into(), function: 10, ..Default::default() },
+        SymbolInst { id: 13, sym: "no".into(), tag: "-K1".into(), function: 11, ..Default::default() },
+        SymbolInst { id: 14, sym: "no".into(), tag: "-K1".into(), function: 11, pins: vec!["13".into()], ..Default::default() },
+    ];
+    prj.pages = vec![page];
+    let names: Vec<String> = prj.pages[0].symbols.iter().map(|s| function_name(&prj, s)).collect();
+    assert_eq!(names, ["7", "13-14", "7", "13-14", "13"]);
+}
+
+#[test]
 #[allow(deprecated)]
 fn the_number_says_where_it_comes_from() {
     use openecraft_core::geom::p;

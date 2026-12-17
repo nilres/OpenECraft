@@ -97,6 +97,7 @@ pub fn builtin() -> Vec<Check> {
                 openecraft_core::names::problems(&Project { names: ids.clone(), cables, harnesses, structures: openecraft_core::model::structure::Structures { segments: segments.clone(), ..Default::default() }, ..Project::default() })
             },
         ),
+        Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)),
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
@@ -112,6 +113,28 @@ pub fn builtin() -> Vec<Check> {
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
         Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage()), |(db, used)| db.unused_schemes(used).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
     ]
+}
+
+/// Symbols of devices drawn in a representation type the project does not use
+/// ([`openecraft_core::representation::ACTIVE_TYPES`], which may come from the settings of this computer): page, id, tag and type.
+fn of_inactive_types(prj: &Project) -> Vec<(usize, u64, String, &'static str)> {
+    use openecraft_core::representation::{is_active, symbol_type, TYPES};
+    let inactive: Vec<&str> = TYPES.iter().filter(|ty| ty.has_function && !is_active(prj, ty)).map(|ty| ty.key).collect();
+    if inactive.is_empty() {
+        return Vec::new();
+    }
+    let mut v = Vec::new();
+    for (pi, s) in prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().map(move |s| (pi, s))).filter(|(_, s)| !s.tag.is_empty() && !s.is_cable_symbol()) {
+        let ty = symbol_type(prj, pi, &s.sym);
+        if inactive.contains(&ty.key) && prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()) {
+            v.push((pi, s.id, s.tag.clone(), ty.key));
+        }
+    }
+    v
+}
+
+fn check_representation_types(found: &[(usize, u64, String, &'static str)]) -> Vec<Issue> {
+    found.iter().map(|(page, id, tag, ty)| openecraft_core::issue!(Severity::Warning, Some((*page, *id)), "{}: the representation type {} is not active in this project", tag, ty)).collect()
 }
 
 /// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross

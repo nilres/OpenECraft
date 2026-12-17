@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 个参考图纸丢失了与其文件的链接：请重新链接。
 1 symbol of the plugins added to the project library	已将 1 个插件符号添加到项目库
 1 window	1 扇窗
-1. File › New creates a project (or open the demo from File › Start).	1. 文件 › 新建创建一个项目（或从文件 › 开始打开演示项目）。
+1. File › New creates a project (or open the demo from the welcome page).	1. 文件 › 新建创建一个项目（或从开始页打开演示项目）。
 2D and 3D environment	2D 和 3D 环境
 3D macro	3D 宏
 3D macro {} inserted	已插入 3D 宏 {}
@@ -538,7 +538,7 @@ Closed / filled	闭合 / 填充
 Closed curve	闭合曲线
 Closed {} on the project server	已在项目服务器上关闭 {}
 Closes OpenECraft, installs the downloaded update and starts it again	关闭 OpenECraft，安装已下载的更新并重新启动
-Closes the project, asking to save unsaved changes, and shows the start page	关闭项目，询问是否保存未保存的更改，并显示起始页
+Closes the project, asking to save unsaved changes, and shows the welcome page	关闭项目，询问是否保存未保存的更改，并显示起始页
 Code step	代码步骤
 Codes of the classes	各类别的代码
 Codes of the structure management	结构标识符管理的代码
@@ -981,6 +981,7 @@ Every command of the editor and of the plugins by name	按名称查找编辑器�
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	每个连接的所有导线使用同一个编号；端子的两侧是独立的连接。
 Every item of the scope that meets the conditions must meet the requirement.	范围内满足条件的每个元素都必须满足要求。
 Every project without a value of its own takes this one	每个没有自己值的项目都采用此值
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	每次启动时不打开项目：最近的项目、演示和示例项目以及教程
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	每个工具都是一个窗格：将其选项卡拖到页面旁、导航器中或作为窗口拖出。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	两个连接点之间的每根导线都有自己的编号，例如用于预切导线：从 A 经 B 到 C 的环接连接有两个编号。
 Everything	全部
@@ -1043,8 +1044,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	文件名
 File of another system (connector)	其他系统的文件（接口）
 File {}	文件 {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	每次启动时显示文件 › 开始：最近的项目、演示和示例项目以及项目服务器上的项目
-File › Start: new, recent, demo and example projects and the tutorial	文件 › 开始：新建、最近、演示和示例项目以及教程
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	其他系统的文件 (CSV, JSON, KiCad, FreeCAD)
 Fill	填充
 Filled	已填充
@@ -2616,7 +2615,7 @@ Show the pane below its tabs	在其选项卡下方显示该窗格
 Show the pane beside its tabs	在其选项卡旁边显示该窗格
 Show the pane in a window of its own, to move to another monitor and maximize	在单独的窗口中显示该窗格，可移到另一台显示器并最大化
 Show the ribbon	显示功能区
-Show the start page	显示开始页
+Show the welcome page	显示开始页
 Show this wire	显示此导线
 Show who may use the project	显示可以使用该项目的人员
 Shown	显示
@@ -3240,6 +3239,7 @@ Weather	气象
 Weather file …	气象文件…
 Web at cutouts	开孔处筋宽
 Web between holes	孔间筋宽
+Welcome page	开始页
 Welcome to OpenECraft	欢迎使用 OpenECraft
 What is new	新功能
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	安装板布局或三维视图中选中的内容在原理图中所在的页面：设备的主功能、连接的导线、电缆的芯线
@@ -3728,14 +3728,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ 圆
 ☐ Rect	☐ 矩形
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 冲突：自上次导出以来在项目和其他系统中均已更改；勾选的冲突将被覆盖
-⚠ Problem	⚠ 问题
 ⚠ conflict	⚠ 冲突
 ✔ All items are mounted.	✔ 所有元件均已安装。
 ✔ All wires are wired.	✔ 所有导线均已接线。
-✔ Mounted	✔ 已安装
 ✔ No problems found.	✔ 未发现问题。
 ✔ The project data is consistent.	✔ 项目数据一致。
-✔ Wired	✔ 已接线
 ➕ Default value	➕ 默认值
 ➕ Image	➕ 图像
 ➕ Insert (click into the page)	➕ 插入（在页中单击）

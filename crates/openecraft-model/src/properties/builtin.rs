@@ -585,6 +585,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.shown_function_text", tr_const!("Function text shown"), Device, General, Text, "").ro(),
     r("device.main_reference", tr_const!("Column of the main function"), Device, General, Text, "").ro(),
     r("device.aux_functions", tr_const!("Number of auxiliary functions"), Device, General, Integer, "").ro(),
+    r("project.active_representation_types", tr_const!("Active representation types"), Project, General, Text, "").setting(),
     r("project.handle_size", tr_const!("Size of the grips of a selected item"), Project, General, Integer, "px").setting(),
     r("project.key_point_radius", tr_const!("Distance at which the pointer snaps to a key point"), Project, General, Integer, "px").setting(),
     r("project.key_point_time", tr_const!("Time a key point stays marked after the pointer left it"), Project, General, Integer, "ms").setting(),

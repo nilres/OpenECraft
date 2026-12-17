@@ -12,7 +12,7 @@ pub use panel::Layout;
 pub use openecraft_parts::natural_cmp;
 pub use openecraft_parts::{Part, PartRef};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 use std::sync::{Mutex, OnceLock};
 
@@ -110,9 +110,11 @@ pub const STANDARDS_FORMAT: u32 = 9;
 pub const REGIONS_FORMAT: u32 = 10;
 /// The newest file format this version reads and writes: 11 holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
-/// ([`ConnDef::from`], [`ConnDef::to`]). The builds of format 10 (0.1.6) know neither: they would
-/// draw every such point, find no number on the wires and drop the ends of the planned
-/// connections, so they refuse the file. A project without them is still written in
+/// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
+/// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]). The builds of format 10 (0.1.6)
+/// know none of them: they would draw every such point, find no number on the wires, drop the ends
+/// of the planned connections and take a further placement for a function of its own, so they
+/// refuse the file. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 pub const NEWEST_FORMAT: u32 = 11;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
@@ -1034,6 +1036,11 @@ pub struct Page {
     /// What a model view page shows: direction, section, explosion, dimensions.
     #[serde(default, skip_serializing_if = "ModelView::is_default")]
     pub model: ModelView,
+    /// Mounting layout pages: the one face of the enclosure the page shows alone, at a
+    /// larger scale and with the legend plates of its devices (`device.legend`); none:
+    /// all faces that carry items side by side.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mounting_face: Option<panel::Face>,
     /// Report pages: what part of the report the page shows (report blocks, pages
     /// output from other projects); none: the first rows of the whole report.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -1539,6 +1546,7 @@ impl Page {
             type_key: String::new(),
             plan: PlanView::default(),
             model: ModelView::default(),
+            mounting_face: None,
             report: None,
             symbols: Vec::new(),
             wires: Vec::new(),
@@ -1674,6 +1682,10 @@ pub struct SymbolInst {
     /// 2.19, [`crate::placements`]); 0: the symbol is a function itself.
     #[serde(skip_serializing_if = "is_zero")]
     pub function: u64,
+    /// A symbol of a main function that is not the main function of its device (roadmap 2.19,
+    /// `set_main_function`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub auxiliary: bool,
     /// Function, terminal and PLC connection point property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
@@ -1880,6 +1892,7 @@ impl Default for SymbolInst {
             contact_text: None,
             function_def: String::new(),
             function: 0,
+            auxiliary: false,
             values: BTreeMap::new(),
             plc_bindings: BTreeMap::new(),
             size: None,
@@ -2623,9 +2636,13 @@ pub struct CrossRefs {
     pub prefix: String,
     /// Between page and column (default `.`).
     pub separator: String,
-    /// The row follows the column (`/3.4.B`).
+    /// The row follows the column (`/3.4.B`, or `/3.4B` with an empty `row_separator`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub row: bool,
+    /// Between column and row when [`Self::row`] is set; `None` reuses [`Self::separator`] (`/3.4.B`),
+    /// `Some("")` joins them directly (`/3.4B`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub row_separator: Option<String>,
     #[serde(skip_serializing_if = "is_zero")]
     pub structure: XrefStructure,
     #[serde(skip_serializing_if = "is_zero")]
@@ -2662,6 +2679,7 @@ impl Default for CrossRefs {
             prefix: "/".into(),
             separator: ".".into(),
             row: false,
+            row_separator: None,
             structure: XrefStructure::Different,
             page: XrefPage::Full,
             interruptions: InterruptionMode::All,
@@ -2741,6 +2759,12 @@ fn is_default_interruption_text(text: &String) -> bool {
 impl CrossRefs {
     pub fn is_default(&self) -> bool {
         *self == CrossRefs::default()
+    }
+
+    /// Separator placed between column and row when [`Self::row`] is set: [`Self::row_separator`]
+    /// if chosen, else [`Self::separator`].
+    pub fn effective_row_separator(&self) -> &str {
+        self.row_separator.as_deref().unwrap_or(&self.separator)
     }
 }
 
@@ -3850,20 +3874,23 @@ impl Project {
     }
 
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
-    /// point the builds before do not know ([`ConnDef::newest_format`]; those of parked options,
-    /// revisions, baselines and page templates too), else [`REGIONS_FORMAT`] while a page (parked
+    /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
+    /// [`SymbolInst::newest_format`]; those of parked options, revisions, baselines and page
+    /// templates too), else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
         let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).map(|p| &p.item);
-        let newest = |pg: &Page| pg.conn_defs.iter().any(ConnDef::newest_format);
+        let holds = |points: &[ConnDef], symbols: &[SymbolInst]| points.iter().any(ConnDef::newest_format) || symbols.iter().any(SymbolInst::newest_format);
+        let newest = |pg: &Page| holds(&pg.conn_defs, &pg.symbols);
         let parked_newest = parked().any(|item| match item {
             options::Item::Page(pg) => newest(pg),
             options::Item::ConnDef(c) => c.newest_format(),
+            options::Item::Symbol(s) => s.newest_format(),
             _ => false,
         });
         let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
-        if self.pages.iter().any(newest) || parked_newest || kept() || self.page_templates.iter().any(|t| t.content.conn_defs.iter().any(ConnDef::newest_format)) {
+        if self.pages.iter().any(newest) || parked_newest || kept() || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));

@@ -1,6 +1,6 @@
 use super::*;
 use crate::model::page_types::PageType;
-use crate::model::Page;
+use crate::model::{Page, PageKind};
 use crate::panel::{Enclosure, PanelItem};
 use crate::sample::demo_project;
 
@@ -28,7 +28,7 @@ fn a_device_is_placed_on_a_schematic_page_as_a_single_line_symbol_on_an_overview
     let mut page = Page::new(0, "OV", "", PageKind::Overview);
     page.symbols.push(sym(9002, "motor3"));
     prj.pages.push(page);
-    prj.layout.enclosures.push(Enclosure { items: vec![PanelItem { id: 9003, tag: "-M1".into(), x: 10.0, y: 20.0, ..PanelItem::default() }], ..Enclosure::default() });
+    prj.layout.enclosures.push(Enclosure { items: vec![PanelItem { id: 9003, tag: "-M1".into(), x: 10.0, y: 20.0, ..PanelItem::default() }, PanelItem { id: 9004, kind: ItemKind::Rail, tag: "-M1".into(), ..PanelItem::default() }], ..Enclosure::default() });
     let all = placements(&prj, "-M1");
     let n = prj.pages.len();
     let found: Vec<(&str, Container, u64)> = all[multi.len()..].iter().map(|p| (p.ty.key, p.container, p.id)).collect();
@@ -65,12 +65,16 @@ fn a_placement_is_analysed_as_the_netlist_reads_it() {
         (5, PageKind::Overview, "wired", "motor3", true),
     ] {
         let symbol = SymbolInst { id, sym: sym.into(), tag: "-M7".into(), ..SymbolInst::default() };
-        prj.pages.push(Page { type_key: page_type.into(), symbols: vec![symbol], ..Page::new(id, &id.to_string(), "", kind) });
+        let mut page = Page::new(id, &id.to_string(), "", kind);
+        (page.type_key, page.symbols) = (page_type.into(), vec![symbol]);
+        prj.pages.push(page);
         assert_eq!(placements(&prj, "-M7").last().map(|p| (p.id, p.analysed)), Some((id, analysed)));
     }
     // A further placement of the first one, on a page the netlist reads.
     let symbol = SymbolInst { id: 6, sym: "motor3".into(), tag: "-M7".into(), function: 1, ..SymbolInst::default() };
-    prj.pages.push(Page { symbols: vec![symbol], ..Page::new(6, "6", "", PageKind::Schematic) });
+    let mut page = Page::new(6, "6", "", PageKind::Schematic);
+    page.symbols = vec![symbol];
+    prj.pages.push(page);
     assert_eq!(placements(&prj, "-M7").last().map(|p| (p.id, p.analysed)), Some((6, false)));
 }
 

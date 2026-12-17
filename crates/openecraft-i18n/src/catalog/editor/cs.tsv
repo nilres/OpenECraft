@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referenční výkres ztratil odkaz na svůj soubor: propojte jej znovu.
 1 symbol of the plugins added to the project library	1 symbol pluginů přidán do knihovny projektu
 1 window	1 okno
-1. File › New creates a project (or open the demo from File › Start).	1. Soubor › Nový vytvoří projekt (nebo otevřete demo v Soubor › Začátek).
+1. File › New creates a project (or open the demo from the welcome page).	1. Soubor › Nový vytvoří projekt (nebo otevřete demo na úvodní stránce).
 2D and 3D environment	Prostředí 2D a 3D
 3D macro	3D makro
 3D macro {} inserted	3D makro {} vloženo
@@ -546,7 +546,7 @@ Closed / filled	Uzavřené / vyplněné
 Closed curve	Uzavřená křivka
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
-Closes the project, asking to save unsaved changes, and shows the start page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
+Closes the project, asking to save unsaved changes, and shows the welcome page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
 Cloudflare Access: {}	Cloudflare Access: {}
 Coarse	Hrubá
 Code step	Krok kódu
@@ -996,6 +996,7 @@ Every command of the editor and of the plugins by name	Každý příkaz editoru 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
 Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Každé spuštění začíná bez projektu: poslední projekty, demonstrační a ukázkové projekty a výukový kurz
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Everything	Vše
@@ -1059,8 +1060,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Název souboru
 File of another system (connector)	Soubor jiného systému (konektor)
 File {}	Soubor {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Soubor › Začátek při každém spuštění: poslední projekty, demonstrační a ukázkové projekty a projekty serveru projektů
-File › Start: new, recent, demo and example projects and the tutorial	Soubor › Začátek: nové, poslední, demonstrační a ukázkové projekty a výukový kurz
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CSV, JSON, KiCad, FreeCAD)
 Fill	Vyplnit
 Filled	Vyplněné
@@ -2669,7 +2668,7 @@ Show the pane below its tabs	Zobrazit panel pod jeho kartami
 Show the pane beside its tabs	Zobrazit panel vedle jeho karet
 Show the pane in a window of its own, to move to another monitor and maximize	Zobrazit panel ve vlastním okně, které lze přesunout na jiný monitor a maximalizovat
 Show the ribbon	Zobrazit pás karet
-Show the start page	Zobrazit úvodní stránku
+Show the welcome page	Zobrazit úvodní stránku
 Show this wire	Zobrazit tento vodič
 Show who may use the project	Zobrazit, kdo smí projekt používat
 Shown	Zobrazeno
@@ -3310,6 +3309,7 @@ Weather	Počasí
 Weather file …	Soubor počasí …
 Web at cutouts	Můstek u výřezů
 Web between holes	Můstek mezi otvory
+Welcome page	Úvodní stránka
 Welcome to OpenECraft	Vítejte v OpenECraft
 What is new	Co je nového
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Co je vybráno v rozvržení rozváděče nebo ve 3D zobrazení, na jeho stránce schématu: hlavní funkce přístroje, vodiče spojení, žíly kabelu
@@ -3814,14 +3814,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Kružnice
 ☐ Rect	☐ Obdélník
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikty: od posledního exportu změněno v projektu i v jiném systému; zaškrtnuté konflikty se přepíšou
-⚠ Problem	⚠ Problém
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Všechny prvky jsou namontovány.
 ✔ All wires are wired.	✔ Všechny vodiče jsou zapojeny.
-✔ Mounted	✔ Namontováno
 ✔ No problems found.	✔ Nebyly nalezeny žádné problémy.
 ✔ The project data is consistent.	✔ Data projektu jsou konzistentní.
-✔ Wired	✔ Zapojeno
 ➕ Default value	➕ Výchozí hodnota
 ➕ Image	➕ Obrázek
 ➕ Insert (click into the page)	➕ Vložit (klikněte do stránky)
