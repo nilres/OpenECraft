@@ -58,7 +58,7 @@ pub fn variable(letters: &str) -> &'static str {
 /// Instruments of all schematic pages, in page order.
 pub fn instruments(prj: &Project) -> Vec<Instrument> {
     let mut v = Vec::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| pg.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.analysed(pg)) {
         for s in &pg.symbols {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             if def.category != symbols::Category::Process || def.func != Func::Overview {
