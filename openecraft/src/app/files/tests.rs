@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::store::ProjectStore;
 // uses of the module
 
 /// The editor with the demo project open on its second page.
