@@ -572,7 +572,7 @@ impl PanelUi {
         let gap = 2.0;
         let pad = 4.0;
         let width = cmds.len() as f32 * (size + gap) - gap + 2.0 * pad;
-        let at = Rect::from_center_size(Pos2::new(rect.center().x, rect.top() + 8.0 + size / 2.0 + pad), vec2(width, size + 2.0 * pad));
+        let at = bar_rect(rect, vec2(width, size + 2.0 * pad), ViewCube::full().size());
         let visuals = ui.visuals();
         ui.painter().rect(at, 6.0, visuals.window_fill.gamma_multiply(0.85), visuals.window_stroke, egui::StrokeKind::Inside);
         let mut bar = ui.new_child(egui::UiBuilder::new().max_rect(at.shrink(pad)).layout(egui::Layout::left_to_right(egui::Align::Center)));
@@ -1245,6 +1245,18 @@ pub(super) fn point_in_convex(q: Pos2, pts: &[Pos2]) -> bool {
         }
     }
     true
+}
+
+/// The place of the row of buttons of `size` in the view `rect`: in the middle of its top, moved
+/// left where the view cube (`cube`, in the top right corner) is in the way, below the cube where
+/// both do not fit side by side.
+fn bar_rect(rect: Rect, size: Vec2, cube: Vec2) -> Rect {
+    let gap = 8.0;
+    let right = rect.right() - cube.x - 6.0 - gap;
+    let beside = rect.left() + gap + size.x <= right;
+    let x = if beside { (rect.center().x - size.x / 2.0).min(right - size.x) } else { (rect.center().x - size.x / 2.0).max(rect.left() + gap) };
+    let y = if beside { rect.top() + gap } else { rect.top() + 6.0 + cube.y + gap };
+    Rect::from_min_size(Pos2::new(x, y), size)
 }
 
 #[cfg(test)]
