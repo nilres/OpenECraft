@@ -2,6 +2,7 @@ use super::*;
 use crate::engine::journal::Line;
 use crate::engine::{ClientId, Origin};
 use crate::fsys::Native;
+use std::time::Instant;
 
 fn folder(tag: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("openecraft-local-{tag}-{}", std::process::id()));
