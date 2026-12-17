@@ -413,11 +413,9 @@ NC contact	Styk rozwierny
 NO contact	Styk zwierny
 Name	Nazwa
 Name (default: the name of the file)	Nazwa (domyślnie: nazwa pliku)
-Name of the block	Nazwa bloku
 Name of the copy	Nazwa kopii
 Name of the plot, e.g. the cadastral parcel	Nazwa działki, np. działka ewidencyjna
 Name of the point, e.g. a survey point	Nazwa punktu, np. punkt osnowy
-Name of the scheme	Nazwa wzorca
 Name of the template	Nazwa szablonu
 Net	Sieć
 Never	Nigdy
@@ -837,7 +835,6 @@ The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powi�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Punkt odniesienia działki nie ma szerokości ani długości geograficznej: nie można umieścić słońca
 The required values are not reached	Wymagane wartości nie są osiągnięte
 The required values are reached	Wymagane wartości są osiągnięte
-The scheme names columns the report does not have: {}	Wzorzec wymienia kolumny, których raport nie ma: {}
 The scheme needs a name	Schemat wymaga nazwy
 The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
@@ -881,7 +878,6 @@ Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}
 Unknown part: {}	Nieznany artykuł: {}
 Unknown property: {}	Nieznana właściwość: {}
-Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown report step: {}	Nieznany krok raportu: {}
 Unknown report: {}	Nieznany raport: {}
 Unknown scheme: {}	Nieznany schemat: {}

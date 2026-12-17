@@ -3,16 +3,35 @@
 //! pages into other projects.
 
 use crate::params::{optional, param, Args, Kind};
-use crate::{Ctx, Info, Plugin, Registry};
+use crate::{Ctx, Info, Plugin, Registry, ReportList};
+use super::common::{report_named, section_id};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::forms::ReportDef;
+use openecraft_core::analysis::Analysis;
+use openecraft_core::forms::{self, ReportDef, ReportForm, ReportScheme};
 use openecraft_core::model::{Page, PageKind, Project};
 use openecraft_core::report_blocks::{self, BlockLevel, ReportBlock};
 use openecraft_core::structure::Aspect;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::sync::{Arc, RwLock};
 
-pub struct ReportBlocks;
+/// The reports of the enabled plugins of a host, kept current by `Plugins`.
+pub type Reports = Arc<RwLock<ReportList>>;
+
+/// The reports of the host now; the lock is not held while a plugin is asked for its reports.
+fn current(reports: &Reports) -> ReportList {
+    reports.read().map(|r| r.clone()).unwrap_or_default()
+}
+
+pub struct ReportBlocks {
+    reports: Reports,
+}
+
+impl ReportBlocks {
+    pub fn new(reports: Reports) -> ReportBlocks {
+        ReportBlocks { reports }
+    }
+}
 
 impl Plugin for ReportBlocks {
     fn info(&self) -> Info {
@@ -20,7 +39,43 @@ impl Plugin for ReportBlocks {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_ctx_commands(reg, CTX_COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)?;
+        // These know the reports of every plugin, also those a plugin offers for the project.
+        let r = self.reports.clone();
+        reg.command_ctx(
+            "set_report_block",
+            tr_const!("Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)"),
+            vec![
+                param("name", Kind::Str, tr_const!("Name of the block")),
+                optional("kind", Kind::Str, tr_const!("Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)")),
+                optional("scheme", Kind::Str, tr_const!("Report scheme; empty: the form of the report")),
+                optional("per_group", Kind::Bool, tr_const!("New pages for every value of the group column (default true)")),
+                optional("groups", Kind::Str, tr_const!("Groups to generate, wildcards allowed (-X*, -W1); empty: all")),
+                optional("function", Kind::Str, tr_const!("Function (=) of the generated pages")),
+                optional("location", Kind::Str, tr_const!("Location (+) of the generated pages")),
+                optional("section", Kind::Str, tr_const!("Section of the generated pages (list_sections); empty: the section of the block's first page")),
+            ],
+            move |c, a| set_report_block(c, a, &current(&r)),
+        );
+        let r = self.reports.clone();
+        reg.command_ctx(
+            "generate_report_blocks",
+            tr_const!("Generates the pages of the report blocks again (replacing the pages they generated before)"),
+            vec![optional("name", Kind::Str, tr_const!("Only this block"))],
+            move |c, a| generate_report_blocks(c, a, &current(&r)),
+        );
+        let r = self.reports.clone();
+        reg.command_ctx(
+            "set_report_scheme",
+            tr_const!("Creates or replaces a report scheme"),
+            vec![
+                param("name", Kind::Str, tr_const!("Name of the scheme")),
+                param("kind", Kind::Str, tr_const!("Report the scheme belongs to")),
+                param("form", Kind::Object, tr_const!("Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}")),
+            ],
+            move |c, a| set_report_scheme(c, a, &current(&r)),
+        );
+        Ok(())
     }
 }
 
@@ -258,6 +313,86 @@ fn list_report_blocks(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(prj.report_blocks.iter().map(|b| block_json(prj, b)).collect()))
 }
 
+fn set_report_block(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
+    let kind = a.str("kind").map(|k| report_named(&list.of(ctx.project()), k).map(|r| openecraft_core::model::ReportId::new(&r.name))).transpose()?;
+    ctx.edit(|prj| {
+        let name = a.req("name").trim().to_string();
+        let section = a.str("section").map(|v| section_id(prj, v)).transpose()?;
+        let index = match prj.report_blocks.iter().position(|b| b.name == name) {
+            Some(i) => i,
+            None => {
+                let kind = kind.ok_or_else(|| tr_fmt!("New report block {} needs a kind", name))?;
+                prj.report_blocks.push(ReportBlock { name: name.clone(), kind, ..Default::default() });
+                prj.report_blocks.len() - 1
+            }
+        };
+        let b = &mut prj.report_blocks[index];
+        if let Some(k) = kind.filter(|k| *k != b.kind) {
+            b.kind = k;
+            b.scheme.clear();
+        }
+        if let Some(v) = a.str("scheme") {
+            b.scheme = v.to_string();
+        }
+        if a.value("per_group").is_some() {
+            b.per_group = a.flag("per_group");
+        }
+        for (field, value) in [("groups", &mut b.groups), ("function", &mut b.function), ("location", &mut b.location)] {
+            if let Some(v) = a.str(field) {
+                *value = v.trim_start_matches(['=', '+']).to_string();
+            }
+        }
+        if let Some(id) = section {
+            b.section = id;
+        }
+        let b = prj.report_blocks[index].clone();
+        if !b.scheme.is_empty() && !forms::scheme_names(prj, b.kind).contains(&b.scheme) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report scheme: {}", b.scheme)));
+        }
+        Ok(block_json(prj, &b))
+    })
+}
+
+fn generate_report_blocks(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
+    let reports = list.of(ctx.project());
+    ctx.edit(|prj| {
+        let pages = match a.str("name") {
+            Some(name) => {
+                let i = prj.report_blocks.iter().position(|b| b.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report block named {}", name)))?;
+                let mut an = Analysis::build(prj);
+                an.set_reports(reports);
+                report_blocks::generate(prj, &an, i)?
+            }
+            None => report_blocks::generate_all_with(prj, reports)?,
+        };
+        Ok(json!({ "pages": pages }))
+    })
+}
+
+fn set_report_scheme(ctx: &mut Ctx, a: &Args, list: &ReportList) -> Result<Value, String> {
+    let reports = list.of(ctx.project());
+    let kind = openecraft_core::model::ReportId::new(&report_named(&reports, a.req("kind"))?.name);
+    let name = a.req("name").trim().to_string();
+    let form: ReportForm = serde_json::from_value(a.value("form").cloned().unwrap_or_default()).map_err(|e| tr_fmt!("Invalid form: {}", e))?;
+    let scheme = ReportScheme { name: name.clone(), kind, form: form.clone() };
+    let mut out = ctx.edit(|prj| {
+        match prj.forms.schemes.iter_mut().find(|s| s.kind == kind && s.name == name) {
+            Some(s) => *s = scheme,
+            None => prj.forms.schemes.push(scheme),
+        }
+        Ok(json!({ "name": name, "kind": kind.as_str() }))
+    })?;
+    // The names that are no column of the report (with the part data the scheme adds to a bill of materials).
+    let mut an = Analysis::build(ctx.project());
+    an.set_reports(reports);
+    let unknown: Vec<&str> = an.report(ctx.project(), kind).map(|t| forms::unknown_columns(&form, &t)).unwrap_or_default();
+    if !unknown.is_empty() {
+        out["warnings"] = json!([tr_fmt!("The scheme names columns the report does not have: {}", unknown.join(", "))]);
+        out["unknown_columns"] = json!(unknown);
+    }
+    Ok(out)
+}
+
 fn remove_report_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
@@ -319,7 +454,6 @@ fn delete_report_level(prj: &mut Project, level: &BlockLevel) -> Result<Value, S
 }
 
 fn move_report_column(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    use openecraft_core::forms;
     use openecraft_core::model::{ReportId, ReportKind};
     let name = a.req("kind").trim().to_ascii_lowercase().replace('-', "_");
     // The headers of a report of a plugin are not known here: built-in reports only.
