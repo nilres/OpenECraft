@@ -22,6 +22,7 @@ pub mod history;
 pub mod integrity;
 pub mod journal;
 pub mod layout;
+pub mod library_sync;
 pub mod parts_index;
 
 pub use crate::storage::folder::Saved;

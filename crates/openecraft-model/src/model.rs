@@ -3907,7 +3907,7 @@ impl Project {
         // The pages of a file name their structure identifiers by row: resolved when the whole project is read.
         structure_refs::reading(
             || {
-                serde_json::from_str(text).map_err(|e| {
+                crate::phases::time("parse", || serde_json::from_str(text)).map_err(|e| {
                     let mut de = serde_json::Deserializer::from_str(text);
                     let error = match serde_path_to_error::deserialize::<_, Project>(&mut de) {
                         Err(at) if at.path().iter().next().is_some() => format!("{}: {}", at.path(), e),
@@ -3916,7 +3916,7 @@ impl Project {
                     tr_fmt!("Not a valid project file: {}", error)
                 })
             },
-            Project::resolve_references,
+            |prj: &mut Project| crate::phases::time("resolve", || prj.resolve_references()),
         )
     }
 
@@ -3927,7 +3927,8 @@ impl Project {
     }
 
     /// Content of a project file: the store form, the pages name their structure identifiers by row
-    /// ([`structure_refs`]).
+    /// ([`structure_refs`]). Empty when the drawing of a page on disk cannot be read: a writer of
+    /// a file takes [`Project::checked_json`].
     pub fn to_json(&self) -> String {
         self.checked_json().unwrap_or_default()
     }
@@ -3993,31 +3994,54 @@ impl Project {
         }
     }
 
+    /// Prepares a project read from files for editing: what it derives from them (the format,
+    /// the counter of ids, the ids of devices and properties, the pins of symbols, the part
+    /// assignments and rail mounts of older files) is a pure function of the files and the
+    /// build. Its phases are measured ([`crate::phases`]).
     pub fn normalize(&mut self) {
-        self.standards.normalize_names();
-        self.fix_next_id();
-        self.take_wire_numbers();
-        self.migrate_wire_numbers();
-        // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
-        let cs = &mut self.check_settings;
-        for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {
-            *name = "conflicting_definition_points".into();
-        }
-        let renamed = |code: &str| code.strip_prefix("connection_definitions.").map(|rest| format!("conflicting_definition_points.{rest}"));
-        cs.levels = std::mem::take(&mut cs.levels).into_iter().map(|(code, level)| (renamed(&code).unwrap_or(code), level)).collect();
-        for a in &mut cs.accepted {
-            if let Some(id) = renamed(&a.id) {
-                a.id = id;
+        crate::phases::time("normalise", || {
+            self.standards.normalize_names();
+            crate::phases::time("ids", || {
+                self.fix_next_id();
+                self.take_wire_numbers();
+                self.migrate_wire_numbers();
+                // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
+                let cs = &mut self.check_settings;
+                for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {
+                    *name = "conflicting_definition_points".into();
+                }
+                let renamed = |code: &str| code.strip_prefix("connection_definitions.").map(|rest| format!("conflicting_definition_points.{rest}"));
+                cs.levels = std::mem::take(&mut cs.levels).into_iter().map(|(code, level)| (renamed(&code).unwrap_or(code), level)).collect();
+                for a in &mut cs.accepted {
+                    if let Some(id) = renamed(&a.id) {
+                        a.id = id;
+                    }
+                }
+                if self.clients.get(0).is_none() {
+                    self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
+                }
+                self.sync_device_ids();
+                let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
+                self.property_db.assign_ids_above(self.client, floor);
+            });
+            let symbols = crate::phases::time("symbol table", || self.symbol_table());
+            crate::phases::time("pins", || self.normalize_pins(&symbols));
+            crate::phases::time("parts", || {
+                self.migrate_part_assignments();
+                self.refresh_rail_mounts();
+            });
+            if self.pages.is_empty() {
+                let id = self.new_id();
+                self.pages.push(Page::new(id, "1", "Schematic", PageKind::Schematic));
             }
-        }
-        if self.clients.get(0).is_none() {
-            self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
-        }
-        self.sync_device_ids();
-        let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
-        self.property_db.assign_ids_above(self.client, floor);
-        // Make sure each symbol has a designation for each pin.
-        let symbols = self.symbol_table();
+            // Last: the numbers of older files are on points now, which need the newest format.
+            self.format = self.file_format();
+        })
+    }
+
+    /// Gives each placed symbol a designation for each pin of its symbol in `symbols`, and
+    /// migrates what older files held on a symbol.
+    fn normalize_pins(&mut self, symbols: &crate::symlib::Symbols) {
         for pg in &mut self.pages {
             pg.bind_points();
             for s in &mut pg.symbols {
@@ -4030,14 +4054,6 @@ impl Project {
                 migrate(s);
             }
         }
-        self.migrate_part_assignments();
-        self.refresh_rail_mounts();
-        if self.pages.is_empty() {
-            let id = self.new_id();
-            self.pages.push(Page::new(id, "1", "Schematic", PageKind::Schematic));
-        }
-        // Last: the numbers of older files are on points now, which need the newest format.
-        self.format = self.file_format();
     }
 
     /// Makes `next_id` larger than the counter of every id of this client in use (and,

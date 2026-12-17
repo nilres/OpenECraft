@@ -144,6 +144,35 @@ fn a_rebase_or_replace_forgets_the_writers() {
 }
 
 #[test]
+fn a_rebase_keeps_the_steps_of_its_client_below_later_writes_of_another() {
+    let mut e = Engine::new(project());
+    e.apply(rename(&e, A, 1, "A")).unwrap();
+    e.rebase(A, Origin::Editor, 0, Clone::clone);
+    // The first write after the rebase is another client's.
+    e.apply(rename(&e, B, 1, "B")).unwrap();
+    assert_eq!(e.undo_conflicts(A).len(), 1);
+}
+
+#[test]
+fn the_writes_of_one_client_alone_are_not_kept() {
+    let e = Engine::new(project());
+    let (a, b) = (rename(&e, A, 1, "A"), rename(&e, B, 1, "B"));
+    let mut w = Writers::default();
+    for _ in 0..3 {
+        w.record(&a);
+    }
+    assert!(w.by.is_empty());
+    w.record(&b);
+    assert_eq!(w.conflicts(&a).len(), 1, "a write not noted lies under the other's");
+    assert!(w.conflicts(&b).is_empty());
+    w.record(&a);
+    assert_eq!(w.conflicts(&b).len(), 1);
+    w.take_back(&a);
+    w.take_back(&b);
+    assert!(w.by.is_empty() && w.conflicts(&a).is_empty());
+}
+
+#[test]
 fn writes_of_device_ops_name_tags_and_ids() {
     let op = Op::Typed(TypedOp::RenameDevice { id: 7, before: "-K1".into(), after: "-K2".into() });
     let targets: Vec<Target> = writes(&op).into_iter().map(|w| w.target).collect();

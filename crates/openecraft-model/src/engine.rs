@@ -92,6 +92,11 @@ impl Engine {
         self.prj.unload_graphics(of, keep)
     }
 
+    /// [`Project::bind_graphics`] of the committed project.
+    pub fn bind_graphics(&mut self, binder: &crate::model::page_graphics::Binder<'_>) -> usize {
+        self.prj.bind_graphics(binder)
+    }
+
     /// [`Project::retry_graphics`] of the committed project.
     pub fn retry_graphics(&mut self, page: u64) -> bool {
         self.prj.retry_graphics(page)
@@ -331,7 +336,7 @@ impl Engine {
         steps(self.redo.get_mut(&client), &forwards, false);
         self.undo.retain(|c, _| *c == client);
         self.redo.retain(|c, _| *c == client);
-        self.writers.clear();
+        self.writers.clear(Some(client));
         let kept = |txns: Option<&mut Vec<Txn>>| {
             let Some(txns) = txns else { return Vec::new() };
             let stay: Vec<bool> = txns.iter().map(|t| !t.ops.is_empty()).collect();
@@ -356,7 +361,7 @@ impl Engine {
         self.undo.clear();
         self.redo.clear();
         self.redo_since.clear();
-        self.writers.clear();
+        self.writers.clear(None);
         self.log.clear();
         self.log.push(Kind::Do, Txn::new(client, origin, command, time_ms, vec![Op::ReplaceProject]));
     }
