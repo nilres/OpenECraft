@@ -140,8 +140,8 @@ fn a_device_scope_holds_the_symbols_of_the_tag() {
     assert_eq!(run.scope, RunScope::Items(mine.clone()));
     let other = prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.symbols.iter().filter(|s| s.tag != tag).map(move |s| (i, s.id))).next().unwrap();
     let issue = |target| openecraft_core::issue::Issue::plain(Severity::Warning, "x", Some(target));
-    assert!(run.covers(&issue(mine[0])));
-    assert!(!run.covers(&issue(other)));
+    assert!(run.covers(&prj, &issue(mine[0])));
+    assert!(!run.covers(&prj, &issue(other)));
     let none = json!({ "device": "-NOPE" }).as_object().unwrap().clone();
     assert!(check_run_of(&prj, &Args(&none)).is_err());
 }
@@ -167,4 +167,27 @@ fn a_failed_check_resolves_none_of_its_accepted_messages() {
     let found = check_run_json(&p, &prj, &CheckRun { completed_only: true, ..Default::default() });
     assert_eq!(found["resolved"], json!([]), "{found}");
     assert_eq!(found["errors"], json!(1), "the failure is reported: {found}");
+}
+
+/// A finding about several objects is resolved by a run of a part of the project only when every one of
+/// its objects lies in it: the run covers it by any one of them.
+#[test]
+fn a_finding_of_several_objects_is_resolved_only_by_a_scope_of_all_of_them() {
+    struct Nothing;
+    impl crate::Plugin for Nothing {
+        fn info(&self) -> crate::Info {
+            crate::Info { id: "nothing".into(), name: crate::Text::Borrowed("Nothing"), version: "1".into(), description: crate::Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+            reg.check("pairs", "Pairs", |_, _| Ok(Vec::new()));
+            Ok(())
+        }
+    }
+    let mut p = Plugins::default();
+    p.add(&Nothing, crate::Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    prj.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: "pairs:0000abcd:3+7".into(), message: "x".into(), ..Default::default() });
+    let resolved = |items: Vec<(usize, u64)>| check_run_json(&p, &prj, &CheckRun { scope: RunScope::Items(items), completed_only: true, ..Default::default() })["resolved"].as_array().unwrap().len();
+    assert_eq!(resolved(vec![(0, 3)]), 0, "one of its objects is out of the scope");
+    assert_eq!(resolved(vec![(0, 3), (0, 7)]), 1);
 }

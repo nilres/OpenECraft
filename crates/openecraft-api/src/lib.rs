@@ -19,14 +19,14 @@ pub mod params {
 }
 
 pub use host::{accepted_check, run_check, run_checks, Batch, run_checks_in, run_checks_until, tell, Loaded, Origin, Plugins, ReportList, Told, PLUGIN_PATH_VAR, START_REVISION};
-pub use openecraft_core::ext::{title, Check, CheckRun, Command, Effect, EventHandler, Export, Exported, Exporter, Imported, Importer, LetterScheme, Merger, PluginPane, ProjectEvent, Prompt, Reads, Registry, Report, ReportStep, ReportSteps, RibbonButton, RunScope, Scope};
+pub use openecraft_core::ext::{title, Check, CheckRun, Command, Effect, EventHandler, Export, Exported, Exporter, Imported, Importer, LetterScheme, Merger, PluginPane, ProjectEvent, Prompt, Reads, Registry, Report, ReportStep, ReportSteps, RibbonButton, RunScope, Scope, StepReads};
 pub use openecraft_core::charset::{Changed, Charset};
 pub use openecraft_core::engine::Ctx;
 /// The kinds of the errors of commands (`locked`, `not_found`, …): a command names one with [`coded`], a front end reads it with [`kind_of`].
 pub use openecraft_core::error_kind::{coded, kind_of, ErrorKind};
 pub use openecraft_core::simulation::models::{Declared as DeclaredDeviceModel, Model as DeviceModel};
 pub use openecraft_core::table::Table;
-pub use params::{optional, param, Args, Kind, Param, Text};
+pub use params::{optional, optional_values, param, param_values, Args, Kind, Param, Text, Values};
 
 use serde::{Deserialize, Serialize};
 

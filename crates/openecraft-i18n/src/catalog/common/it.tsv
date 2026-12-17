@@ -42,6 +42,7 @@ At rest	A riposo
 Automatic	Automatico
 Automation	Automazione
 Aux	Aus.
+Average	Media
 Average illuminance	Illuminamento medio
 Barrier	Barriera
 Below	Sotto
@@ -120,6 +121,7 @@ Connecting…	Connessione in corso…
 Connection class	Classe di collegamento
 Connection class {} already exists	La classe di collegamento {} esiste già
 Connection point	Punto di connessione
+Connection point {}	Punto di connessione {}
 Connection points	Punti di connessione
 Connections	Collegamenti
 Connector	Connettore
@@ -162,6 +164,7 @@ Daylight factor	Fattore di luce diurna
 Default value	Valore predefinito
 Degree of protection	Grado di protezione
 Delete	Elimina
+Density	Densità
 Deny	Nega
 Depth	Profondità
 Descending	Decrescente
@@ -184,6 +187,7 @@ Diode	Diodo
 Direction	Direzione
 Discard	Scarta
 Discard changes	Scarta le modifiche
+Discard the unsaved changes of {}?	Ignorare le modifiche non salvate di {}?
 Disconnector, main switch	Sezionatore, interruttore generale
 Display	Visualizzazione
 Document	Documento
@@ -376,6 +380,7 @@ Maintenance factor	Fattore di manutenzione
 Manufacturer	Produttore
 Manufacturers	Produttori
 Manufacturing	Produzione
+Markers	Marcatori
 Marking	Marcatura
 Match case	Maiuscole/minuscole
 Material	Materiale
@@ -433,6 +438,7 @@ No item with id {}	Nessun elemento con ID {}
 No item {}	Nessun elemento {}
 No items to save in {}	Nessun elemento da salvare in {}
 No labeling scheme named {}	Nessuno schema di marcatura denominato {}
+No layer {}	Nessun livello {}
 No machine {}	Nessuna macchina {}
 No macro named {}	Nessuna macro denominata {}
 No observer {}	Nessun osservatore {}
@@ -498,7 +504,6 @@ OK	OK
 Off	Disattivato
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
-Only the items of this kind, e.g. part, symbol or title_block	Solo gli elementi di questo tipo, ad es. part, symbol o title_block
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
 OpenECraft	OpenECraft
@@ -523,6 +528,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Indirizzo PLC {} usato su più schede: {}
 PLC address {} used {} times on card {}	Indirizzo PLC {} usato {} volte sulla scheda {}
 PLC card	Scheda PLC
+PLC channels	Canali PLC
 PV array	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unità di imballaggio
@@ -598,6 +604,7 @@ Previous page	Pagina precedente
 Price	Prezzo
 Price unit	Unità di prezzo
 Privacy	Privacy
+Problem	Problema
 Problems	Problemi
 Process engineering	Ingegneria di processo
 Product	Prodotto
@@ -761,7 +768,6 @@ Stand-offs	Distanziali
 Standard	Norma
 Standards	Norme
 Start	Inizio
-Start page	Pagina iniziale
 Started	Avviato
 State	Stato
 Status	Stato
@@ -808,6 +814,7 @@ Texts	Testi
 The PLC plugin is switched off	Il plugin PLC è disattivato
 The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
+The first {} of {} rows	Le prime {} di {} righe
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	L'abbagliamento viene valutato in posti a sedere ipotizzati: su una griglia, da seduti, guardando lungo entrambi gli assi del locale
 The glare rating UGR {} is above its limit of {}	L'indice di abbagliamento UGR {} supera il suo limite di {}
