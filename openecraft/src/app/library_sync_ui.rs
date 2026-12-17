@@ -6,7 +6,7 @@ impl App {
     /// Synchronize library…: asks for the folder to synchronize from and shows the plan.
     pub(super) fn start_library_sync(&mut self, ctx: &egui::Context) {
         let Some(folder) = openecraft_ui::io::pick_folder() else { return };
-        match SyncDialog::read(openecraft_core::fsys::native(), &self.session, std::path::Path::new(&folder)) {
+        match SyncDialog::read(openecraft_core::fsys::native(), &mut self.session, std::path::Path::new(&folder)) {
             Ok(dialog) => {
                 self.library_sync.dialog = Some(dialog);
                 self.library_sync.error = None;
