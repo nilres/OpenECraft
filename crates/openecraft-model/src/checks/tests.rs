@@ -42,6 +42,21 @@ fn a_finding_state_goes_with_the_last_of_its_objects() {
     assert_eq!(kept(&prj), [key("0"), key("999")]);
 }
 
+/// A message about an object on a page and one beside the pages (a plugin's, about an enclosure) stays while the
+/// enclosure is there.
+#[test]
+fn a_finding_state_stays_while_an_object_beside_the_pages_is_left() {
+    let (mut prj, [p1, _, m1, _]) = two_pages();
+    let enclosure = prj.new_id();
+    prj.layout.enclosures.push(crate::model::panel::Enclosure { id: enclosure, ..Default::default() });
+    let key = format!("devices.3f9a1c:0000abcd:{m1}+{enclosure}");
+    accepted(&mut prj, std::slice::from_ref(&key));
+    let before = prj.clone();
+    prj.pages[0].symbols.clear();
+    assert_eq!(follow(&mut prj, &before, Some(&[p1])), 0);
+    assert_eq!(kept(&prj), [key]);
+}
+
 /// A step that deletes nothing, or moves an object to another page, keeps every state.
 #[test]
 fn a_finding_state_stays_while_its_object_exists() {
