@@ -1,6 +1,6 @@
-//! The look of the editor: the colours of states (errors, warnings, locks, success) in a
-//! light and a dark variant with enough contrast against the panel background, and the
-//! spacing of the shell. No widgets.
+//! The look of the editor: the colours of states (errors, warnings, locks, success, work in
+//! progress, changes and neutral ones) in a light and a dark variant with enough contrast
+//! against the panel background, and the spacing of the shell. No widgets.
 
 use egui::Color32;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -12,6 +12,12 @@ pub struct StateColors {
     pub warning: Color32,
     pub ok: Color32,
     pub lock: Color32,
+    /// Work in progress (in review, in work).
+    pub info: Color32,
+    /// Something changed or modified (a difference, a value to take over).
+    pub changed: Color32,
+    /// A state that asks for nothing (planned, draft, unchanged, closed).
+    pub neutral: Color32,
     /// Marker of the object snap the pointer is on.
     pub snap: Color32,
 }
@@ -41,6 +47,21 @@ pub fn lock() -> Color32 {
     colors(DARK.load(Ordering::Relaxed)).lock
 }
 
+/// Work in progress.
+pub fn info() -> Color32 {
+    colors(DARK.load(Ordering::Relaxed)).info
+}
+
+/// Something changed.
+pub fn changed() -> Color32 {
+    colors(DARK.load(Ordering::Relaxed)).changed
+}
+
+/// A state that asks for nothing.
+pub fn neutral() -> Color32 {
+    colors(DARK.load(Ordering::Relaxed)).neutral
+}
+
 /// Marker of the object snap the pointer is on.
 pub fn snap() -> Color32 {
     colors(DARK.load(Ordering::Relaxed)).snap
@@ -54,6 +75,9 @@ pub fn colors(dark: bool) -> StateColors {
             warning: Color32::from_rgb(235, 175, 60),
             ok: Color32::from_rgb(110, 200, 130),
             lock: Color32::from_rgb(235, 165, 70),
+            info: Color32::from_rgb(110, 170, 245),
+            changed: Color32::from_rgb(165, 150, 245),
+            neutral: Color32::from_rgb(150, 150, 160),
             snap: Color32::from_rgb(90, 200, 235),
         }
     } else {
@@ -62,6 +86,9 @@ pub fn colors(dark: bool) -> StateColors {
             warning: Color32::from_rgb(150, 95, 0),
             ok: Color32::from_rgb(30, 120, 55),
             lock: Color32::from_rgb(160, 90, 0),
+            info: Color32::from_rgb(25, 95, 180),
+            changed: Color32::from_rgb(100, 70, 190),
+            neutral: Color32::from_rgb(105, 105, 115),
             snap: Color32::from_rgb(0, 105, 150),
         }
     }
