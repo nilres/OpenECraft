@@ -1628,7 +1628,6 @@ Pressure switch NO	Drukschakelaar maakcontact
 Pressure switch NO (NFPA)	Drukschakelaar maakcontact (NFPA)
 Primary voltage	Primaire spanning
 Printed circuit board {}	Printplaat {}
-Problem	Probleem
 Process component	Procescomponent
 Process connection	Procesaansluiting
 Process function	Procesfunctie
@@ -2404,7 +2403,6 @@ Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
 Unknown macro	Onbekende macro
 Unknown name {} in the formula	Onbekende naam {} in de formule
 Unknown object: {}	Onbekend object: {}
-Unknown report step: {}	Onbekende rapportstap: {}
 Unknown representation type: {}	Onbekend weergavetype: {}
 Unknown revision	Onbekende revisie
 Unknown settings level: {}	Onbekend instellingenniveau: {}

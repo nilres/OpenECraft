@@ -1586,7 +1586,6 @@ Pressure switch NC	圧力スイッチ b接点
 Pressure switch NO	圧力スイッチ a接点
 Pressure switch NO (NFPA)	圧力スイッチ a接点 (NFPA)
 Primary voltage	一次電圧
-Problem	問題
 Process component	プロセスコンポーネント
 Process connection	プロセス接続
 Process function	プロセス機能
@@ -2343,7 +2342,6 @@ Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown macro	不明なマクロ
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown object: {}	不明なオブジェクト: {}
-Unknown report step: {}	不明なレポートステップ: {}
 Unknown representation type: {}	不明な表現タイプ: {}
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}

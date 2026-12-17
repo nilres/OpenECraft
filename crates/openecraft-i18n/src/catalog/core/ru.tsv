@@ -1627,7 +1627,6 @@ Pressure switch NO	Реле давления, замыкающее
 Pressure switch NO (NFPA)	Реле давления, замыкающий контакт (NFPA)
 Primary voltage	Первичное напряжение
 Printed circuit board {}	Печатная плата {}
-Problem	Проблема
 Process component	Технологический компонент
 Process connection	Присоединение к процессу
 Process function	Технологическая функция
@@ -2403,7 +2402,6 @@ Unknown letter-code class: {}	Неизвестный класс буквенно
 Unknown macro	Неизвестный макрос
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
-Unknown report step: {}	Неизвестный шаг отчёта: {}
 Unknown representation type: {}	Неизвестный тип представления: {}
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}

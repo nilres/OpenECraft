@@ -1639,7 +1639,6 @@ Pressure switch NO	Presostat NO
 Pressure switch NO (NFPA)	Presostat, zwierny (NFPA)
 Primary voltage	Napięcie pierwotne
 Printed circuit board {}	Płytka drukowana {}
-Problem	Problem
 Process component	Komponent procesowy
 Process connection	Przyłącze procesowe
 Process function	Funkcja procesowa
@@ -2421,7 +2420,6 @@ Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown macro	Nieznane makro
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown object: {}	Nieznany obiekt: {}
-Unknown report step: {}	Nieznany krok raportu: {}
 Unknown representation type: {}	Nieznany typ reprezentacji: {}
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}
