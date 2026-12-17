@@ -1313,6 +1313,7 @@ Suggest parts	부품 제안
 Suggests parts for the devices that have none	부품이 없는 장치에 부품을 제안합니다
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	전원 공급(전압, 접지 계통, 단락 전류) 및 도체의 설치 조건. 지정된 값을 변경합니다
 Switch checks off, change message levels, accept messages as checked	검사 끄기, 메시지 수준 변경, 메시지를 확인됨으로 승인
+Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	검사를 켜거나 끄고, 프로젝트가 사용하는 검사 스키마에서 메시지 수준 또는 범주를 설정합니다(list_checks에 표시되는 이름)
 Switches the project options with a condition by the configurator options	조건이 있는 프로젝트 옵션을 컨피규레이터 옵션에 따라 전환합니다
 Symbol id	심볼 ID
 Symbol ids	심볼 ID
