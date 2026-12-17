@@ -9,7 +9,6 @@ use openecraft_api::Plugins;
 use openecraft_core::engine::{self, FieldValue, Op, TypedOp};
 use openecraft_core::model::*;
 use openecraft_core::{ops, parts::{self, PartsDb}, structure, wirenum};
-use egui::RichText;
 
 /// Example format of the wire numbering (a format, not a text to translate).
 pub const FORMAT_HINT: &str = "{page}.{column}.{n}";
@@ -80,11 +79,8 @@ pub fn cables_pane(session: &mut Session, parts_db: &PartsDb, ui: &mut egui::Ui)
         let prj = &session.prj;
         let cable_parts = parts::group_choices(&prj.parts, Some(parts_db), "Cables");
         egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("cables").striped(true).num_columns(10).spacing([8.0, 4.0]).show(ui, |ui| {
-                for h in [tr("Cable"), tr("Type"), tr("Bus"), tr("Cores"), tr("Cross-section"), tr("Length"), tr("Part"), tr("Description"), tr("Used"), ""] {
-                    ui.label(RichText::new(h).strong());
-                }
-                ui.end_row();
+            openecraft_ui::ui_kit::table("cables").num_columns(10).spacing([8.0, 4.0]).show(ui, |ui| {
+                openecraft_ui::ui_kit::table_header(ui, &[tr("Cable"), tr("Type"), tr("Bus"), tr("Cores"), tr("Cross-section"), tr("Length"), tr("Part"), tr("Description"), tr("Used"), ""]);
                 for (i, c) in cables.iter_mut().enumerate() {
                     if let Some(tag) = cable_tag_input(ui, c) {
                         steps.push(Step::Rename(c.id, tag));
