@@ -123,6 +123,9 @@ fn run_report_definition_lists_the_objects_a_definition_keeps_without_storing_it
     let expected: Vec<&str> = prj.pages.iter().filter(|pg| !pg.symbols.is_empty()).map(|pg| pg.name.as_str()).collect();
     assert_eq!(names, expected);
     assert_eq!(after, prj);
+    let def = json!({ "root": "page", "groups": ["page.type"], "columns": [{ "header": "Pages", "aggregate": "count" }], "total": true }).to_string();
+    let out = p.run(p.command("run_report_definition").unwrap(), &mut after, json!({ "definition": def }).as_object().unwrap()).unwrap();
+    assert_eq!(out["rows"].as_array().unwrap().last(), Some(&json!([prj.pages.len().to_string()])));
     let bad = json!({ "definition": "{\"root\": \"nothing\"}" });
     assert!(p.run(p.command("run_report_definition").unwrap(), &mut after, bad.as_object().unwrap()).is_err());
 }

@@ -135,6 +135,55 @@ fn quantities_add_up_in_the_unit_of_the_first_and_other_texts_are_errors() {
 }
 
 #[test]
+fn an_aggregate_gives_what_the_function_of_the_format_language_gives() {
+    let q = |x: f64, u: &str| Value::quantity(x, openecraft_core::format_lang::find_unit(u).unwrap());
+    let sum = |values: Vec<Value>| combine(Aggregate::Sum, values);
+    assert_eq!(sum(vec![Value::Text(String::new()), q(2.0, "m"), Value::Empty]).text(), "2 m", "a value that is not filled in is left out");
+    assert_eq!(sum(vec![Value::Text(String::new())]), Value::Empty);
+    assert_eq!(sum(vec![Value::List(vec![Value::Num(1.0), Value::Num(2.0)]), Value::Num(3.0)]), Value::Num(6.0), "a list adds its items");
+    assert_eq!(sum(vec![q(20.0, "degC"), q(5.0, "degC")]).text(), q(25.0, "degC").text());
+    assert_eq!(combine(Aggregate::Max, vec![q(900.0, "W"), q(1.5, "kW")]).text(), "1.5 kW");
+    assert_eq!(combine(Aggregate::Min, vec![Value::Date(20), Value::Date(3)]), Value::Date(3));
+    assert!(matches!(sum(vec![q(2.0, "m"), q(1.0, "W")]), Value::Error(_)), "lengths and powers have no sum");
+    assert!(matches!(sum(vec![Value::Num(f64::MAX), Value::Num(f64::MAX)]), Value::Error(_)));
+    let wrong = Value::Error("wrong".into());
+    assert_eq!(sum(vec![Value::Num(1.0), wrong.clone()]), wrong, "the error of a value as it is");
+}
+
+/// Three pages whose names are the same power twice and another one.
+fn powers() -> Project {
+    let mut prj = Project::default();
+    prj.pages = ["1 kW", "2 kW", "1000 W"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    prj
+}
+
+#[test]
+fn equal_quantities_make_one_group_and_one_entry_of_a_list_in_every_unit() {
+    let power = |x: f64, unit: &str| Value::quantity(x, UnitGroup::Power.unit(unit).unwrap());
+    assert_eq!(key(&power(1.0, "kW")), key(&power(1000.0, "W")));
+    assert_eq!(key(&power(0.7, "kW")), key(&power(700.0, "W")), "up to the rounding of converting it");
+    assert_ne!(key(&power(1.0, "kW")), key(&power(1.0, "W")));
+    assert_ne!(key(&power(1.0, "W")), key(&Value::Num(1.0)));
+
+    let value = "if(page.name = \"2 kW\", 2 kW, if(page.name = \"1 kW\", 1 kW, 1000 W))";
+    let count = ReportColumn { aggregate: Some(Aggregate::Count), ..col("Pages", "", 1.0) };
+    let list = ReportColumn { aggregate: Some(Aggregate::List), ..col("Powers", value, 1.0) };
+    let def = ReportDef { groups: vec![value.into()], columns: vec![col("Power", value, 1.0), count, list], total: true, ..ReportDef::default() };
+    let t = run(&powers(), &def).unwrap();
+    assert_eq!(t.rows, [["1 kW", "2", "1 kW"], ["2 kW", "1", "2 kW"], ["", "3", "1 kW, 2 kW"]], "a count needs no format");
+}
+
+#[test]
+fn a_blank_group_format_is_no_group_and_no_rows_have_no_total() {
+    let count = || ReportColumn { aggregate: Some(Aggregate::Count), optional: true, ..col("Pages", "page.name", 1.0) };
+    let def = ReportDef { groups: vec![" ".into()], columns: vec![col("Page", "page.name", 1.0), count()], total: true, ..ReportDef::default() };
+    let t = run(&powers(), &def).unwrap();
+    assert_eq!((t.rows.len(), t.sum_rows), (4, 1), "a row per page and the total");
+    let t = run(&powers(), &ReportDef { filter: "page.name = \"none\"".into(), ..def }).unwrap();
+    assert_eq!((t.rows.len(), t.targets.len(), t.sum_rows, t.headers.len()), (0, 0, 0, 1));
+}
+
+#[test]
 fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
     let prj = demo_project();
     let name = || vec![col("Page", "page.name", 1.0)];
@@ -143,6 +192,7 @@ fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
         ReportDef { filter: "page.symbolz > 0".into(), columns: name(), ..ReportDef::default() },
         ReportDef { sorts: sort, columns: name(), ..ReportDef::default() },
         ReportDef { columns: vec![col("Devices", "page.symbolz", 1.0)], ..ReportDef::default() },
+        ReportDef { groups: vec!["page.symbolz".into()], columns: name(), ..ReportDef::default() },
         ReportDef { root: ReportRoot::Cable, columns: vec![col("Devices", "page.symbolz", 1.0)], ..ReportDef::default() },
     ];
     for def in wrong {

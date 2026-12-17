@@ -465,10 +465,11 @@ pub struct ReportDef {
     /// Formats sorted by, first one first; objects equal in all keep their order.
     pub sorts: Vec<ReportSort>,
     /// Formats whose values together make one row of all objects that give them, in the
-    /// place of the first of them; empty: a row per object.
+    /// place of the first of them; empty or all blank: a row per object.
     pub groups: Vec<String>,
     pub columns: Vec<ReportColumn>,
-    /// A last row with the aggregates of all objects ([`ReportColumn::aggregate`]).
+    /// A last row with the aggregates of all objects ([`ReportColumn::aggregate`]); none
+    /// below no rows.
     pub total: bool,
 }
 
@@ -508,7 +509,7 @@ pub struct ReportColumn {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Aggregate {
-    /// The number of objects.
+    /// The number of objects; the column needs no format.
     Count,
     Sum,
     Min,
