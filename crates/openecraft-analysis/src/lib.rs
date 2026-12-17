@@ -20,8 +20,8 @@ pub fn builtin_analysis(prj: &Project) -> Analysis {
 }
 
 /// The built-in reports and, after them, the report definitions of the project, but one
-/// that has the name of a built-in report. Without plugins there are no code steps: a
-/// definition that names one is left out, as a report not available.
+/// that has the name of a built-in report. Without plugins there are no code steps: the
+/// table of a definition that names one says so.
 pub fn builtin_reports(prj: &Project) -> Vec<openecraft_core::ext::Report> {
     let mut out = reports::builtin();
     for r in report_def::reports(prj, &Default::default()) {
@@ -50,7 +50,7 @@ pub fn pages_dxf(prj: &Project, pages: &[usize]) -> String {
 }
 
 /// The archive of a project with the PDF drawn with the built-in reports.
-pub fn archive(prj: &Project, opts: &ArchiveOptions) -> Vec<u8> {
+pub fn archive(prj: &Project, opts: &ArchiveOptions) -> Result<Vec<u8>, String> {
     openecraft_core::archive::archive_with(prj, opts, builtin_reports(prj))
 }
 

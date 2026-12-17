@@ -4,6 +4,7 @@ use crate::model::ReportKind;
 use crate::geom::P;
 use super::ReportId;
 use super::document::Document;
+use super::properties::ObjectClass;
 use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -59,13 +60,14 @@ impl Forms {
         self.reports.values().chain(self.schemes.iter().map(|s| &s.form))
     }
 
-    /// The measures of the stamp and the report forms, as bits.
+    /// The measures of the stamp, the report forms and the report definitions, as bits.
     fn float_bits(&self) -> Vec<u32> {
         let mut out = vec![self.stamp.size.to_bits(), self.stamp.angle.to_bits()];
         for f in self.report_forms() {
             out.push(f.text_size.to_bits());
             out.extend(f.widths.values().map(|w| w.to_bits()));
         }
+        out.extend(self.report_defs.iter().flat_map(|d| &d.columns).map(|c| c.width.to_bits()));
         out
     }
 
@@ -80,6 +82,7 @@ impl Forms {
         };
         f.reports.values_mut().for_each(zero);
         f.schemes.iter_mut().for_each(|s| zero(&mut s.form));
+        f.report_defs.iter_mut().flat_map(|d| &mut d.columns).for_each(|c| c.width = 0.0);
         f
     }
 }
@@ -473,10 +476,11 @@ pub struct ReportDef {
     /// Formats sorted by, first one first; objects equal in all keep their order.
     pub sorts: Vec<ReportSort>,
     /// Formats whose values together make one row of all objects that give them, in the
-    /// place of the first of them; empty: a row per object.
+    /// place of the first of them; empty or all blank: a row per object.
     pub groups: Vec<String>,
     pub columns: Vec<ReportColumn>,
-    /// A last row with the aggregates of all objects ([`ReportColumn::aggregate`]).
+    /// A last row with the aggregates of all objects ([`ReportColumn::aggregate`]); none
+    /// below no rows.
     pub total: bool,
     /// The name of a code step of a plugin that turns the table of the definition into the
     /// table shown; empty: none.
@@ -484,8 +488,34 @@ pub struct ReportDef {
     pub code: String,
 }
 
+impl ReportDef {
+    /// Its formats: the filter, the sorts, the groups, the columns.
+    pub fn formats(&self) -> impl Iterator<Item = &String> {
+        std::iter::once(&self.filter).chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
+    }
+
+    /// The name of its root or of an aggregate this version does not know: the definition does not run here.
+    pub fn unknown(&self) -> Option<&str> {
+        let root = match &self.root {
+            ReportRoot::Unknown(name) => Some(name.as_str()),
+            _ => None,
+        };
+        root.or_else(|| {
+            self.columns.iter().find_map(|c| match &c.aggregate {
+                Some(Aggregate::Unknown(name)) => Some(name.as_str()),
+                _ => None,
+            })
+        })
+    }
+
+    /// [`ReportDef::formats`] to change, in the same order.
+    pub fn formats_mut(&mut self) -> impl Iterator<Item = &mut String> {
+        std::iter::once(&mut self.filter).chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
+    }
+}
+
 /// The kind of object a [`ReportDef`] has a row for.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ReportRoot {
     #[default]
@@ -494,6 +524,24 @@ pub enum ReportRoot {
     Function,
     Cable,
     Part,
+    /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
+    /// project from being opened for one definition. New kinds therefore are plain names.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl ReportRoot {
+    /// The kind of object whose properties the formats of a definition read.
+    pub fn class(&self) -> ObjectClass {
+        match self {
+            ReportRoot::Page => ObjectClass::Page,
+            ReportRoot::Device => ObjectClass::Device,
+            ReportRoot::Function => ObjectClass::Function,
+            ReportRoot::Cable => ObjectClass::Cable,
+            ReportRoot::Part => ObjectClass::Part,
+            ReportRoot::Unknown(_) => ObjectClass::Project,
+        }
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -526,10 +574,10 @@ pub struct ReportColumn {
 }
 
 /// How a [`ReportColumn`] combines the values of the objects of a group or total row.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Aggregate {
-    /// The number of objects.
+    /// The number of objects; the column needs no format.
     Count,
     Sum,
     Min,
@@ -537,4 +585,7 @@ pub enum Aggregate {
     Avg,
     /// The different values, separated by `, `.
     List,
+    /// The name of one of a newer version, as [`ReportRoot::Unknown`].
+    #[serde(untagged)]
+    Unknown(String),
 }

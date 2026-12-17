@@ -2,7 +2,7 @@ use super::*;
 use crate::reports::table;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::forms::{ReportColumn, ReportSort};
-use openecraft_core::model::ReportKind;
+use openecraft_core::model::{Page, PageKind, ReportKind};
 use openecraft_core::sample::{demo_project, EXAMPLES};
 
 fn col(header: &'static str, format: &str, width: f32) -> ReportColumn {
@@ -157,6 +157,170 @@ fn the_built_in_analysis_has_the_definitions_of_the_project_but_none_named_as_a_
 }
 
 #[test]
+fn a_stored_definition_that_does_not_run_any_more_says_why() {
+    use openecraft_core::model::ReportId;
+    let mut prj = demo_project();
+    prj.forms.report_defs = vec![ReportDef { name: "old".into(), columns: vec![col("Page", "user.gone", 1.0)], ..ReportDef::default() }];
+    let an = crate::builtin_analysis(&prj);
+    let table = an.report(&prj, ReportId::new("old")).unwrap();
+    assert_eq!(table.header_keys(), ["Error"]);
+    assert!(table.rows.len() == 1 && table.rows[0][0].contains("user.gone"), "{:?}", table.rows);
+    assert!(table.failed, "report blocks keep their pages");
+}
+
+#[test]
+fn a_definition_of_a_newer_version_is_kept_as_it_is_and_says_so() {
+    let mut prj = demo_project();
+    let count = ReportColumn { aggregate: Some(Aggregate::Count), ..col("Pages", "", 1.0) };
+    let def = |name: &str| ReportDef { name: name.into(), columns: vec![count.clone()], ..ReportDef::default() };
+    prj.forms.report_defs = vec![def("known"), def("root"), def("aggregate")];
+    let mut file: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let defs = &mut file["forms"]["report_defs"];
+    assert_eq!((defs[0]["root"].as_str(), defs[0]["columns"][0]["aggregate"].as_str()), (Some("page"), Some("count")));
+    defs[1]["root"] = "galaxy".into();
+    defs[2]["columns"][0]["aggregate"] = "median".into();
+    let read = Project::from_json(&file.to_string()).expect("the rest of the project opens");
+    let [known, root, aggregate] = &read.forms.report_defs[..] else { panic!("three definitions") };
+    assert_eq!((&known.root, &known.columns[0].aggregate), (&ReportRoot::Page, &Some(Aggregate::Count)));
+    assert!(run(&read, known).is_ok());
+    assert!(run(&read, root).unwrap_err().contains("galaxy"));
+    assert!(run(&read, aggregate).unwrap_err().contains("median"));
+    let saved: serde_json::Value = serde_json::from_str(&read.to_json()).unwrap();
+    assert_eq!(saved["forms"]["report_defs"], file["forms"]["report_defs"], "saved as they were");
+}
+
+#[test]
+fn the_table_of_a_code_step_fits_its_columns_or_is_refused() {
+    use openecraft_core::ext::ReportStepFn;
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let def = ReportDef { name: "pages".into(), columns: vec![col("Page", "page.name", 1.0)], code: "odd".into(), ..ReportDef::default() };
+    let with = |step: Arc<ReportStepFn>| run_with(&prj, &an, &def, &ReportSteps::from([("odd".to_string(), step)]));
+    let t = with(Arc::new(|prj: &Project, _: &Analysis, mut t: Table| {
+        t.headers.push("More".into());
+        t.targets = vec![Some((prj.pages.len(), 0)), Some((0, 0))];
+        (t.sum_rows, t.not_summed, t.tag_columns) = (1000, vec![1, 2], vec![7]);
+        Ok(t)
+    }))
+    .unwrap();
+    assert!(t.rows.len() > 2 && t.rows.iter().all(|r| r.len() == 2));
+    assert_eq!((t.widths.len(), t.targets.len(), t.sum_rows), (2, t.rows.len(), t.rows.len()));
+    assert_eq!((t.targets[0], t.targets[1]), (None, Some((0, 0))), "a page the project does not have");
+    assert_eq!((t.not_summed, t.tag_columns), (vec![1], Vec::new()));
+    let error = with(Arc::new(|_: &Project, _: &Analysis, mut t: Table| {
+        t.rows[0].push("lost".into());
+        Ok(t)
+    }))
+    .unwrap_err();
+    assert!(error.contains("odd"), "{error}");
+}
+
+#[test]
+fn a_form_adds_up_the_sums_of_a_definition_but_no_mean_or_extreme() {
+    let agg = |header: &'static str, a: Aggregate| ReportColumn { aggregate: Some(a), ..col(header, "page.symbols", 1.0) };
+    let columns = vec![
+        ReportColumn { optional: true, ..col("Nothing", "\"\"", 1.0) },
+        agg("Pages", Aggregate::Count),
+        agg("Sum", Aggregate::Sum),
+        agg("Most", Aggregate::Max),
+        agg("Least", Aggregate::Min),
+        agg("Mean", Aggregate::Avg),
+        agg("All", Aggregate::List),
+    ];
+    let t = run(&demo_project(), &ReportDef { groups: vec!["page.type".into()], columns, total: true, ..ReportDef::default() }).unwrap();
+    assert_eq!(openecraft_core::report_blocks::form_totals(&t, &Default::default()), ["Pages", "Sum"]);
+}
+
+#[test]
+fn an_aggregate_gives_what_the_function_of_the_format_language_gives() {
+    let q = |x: f64, u: &str| Value::quantity(x, openecraft_core::format_lang::find_unit(u).unwrap());
+    let sum = |values: Vec<Value>| combine(Aggregate::Sum, values);
+    assert_eq!(sum(vec![Value::Text(String::new()), q(2.0, "m"), Value::Empty]).text(), "2 m", "a value that is not filled in is left out");
+    assert_eq!(sum(vec![Value::Text(String::new())]), Value::Empty);
+    assert_eq!(sum(vec![Value::List(vec![Value::Num(1.0), Value::Num(2.0)]), Value::Num(3.0)]), Value::Num(6.0), "a list adds its items");
+    assert_eq!(sum(vec![q(20.0, "degC"), q(5.0, "degC")]).text(), q(25.0, "degC").text());
+    assert_eq!(combine(Aggregate::Max, vec![q(900.0, "W"), q(1.5, "kW")]).text(), "1.5 kW");
+    assert_eq!(combine(Aggregate::Min, vec![Value::Date(20), Value::Date(3)]), Value::Date(3));
+    assert!(matches!(sum(vec![q(2.0, "m"), q(1.0, "W")]), Value::Error(_)), "lengths and powers have no sum");
+    assert!(matches!(sum(vec![Value::Num(f64::MAX), Value::Num(f64::MAX)]), Value::Error(_)));
+    let wrong = Value::Error("wrong".into());
+    assert_eq!(sum(vec![Value::Num(1.0), wrong.clone()]), wrong, "the error of a value as it is");
+}
+
+/// Three pages whose names are the same power twice and another one.
+fn powers() -> Project {
+    let mut prj = Project::default();
+    prj.pages = ["1 kW", "2 kW", "1000 W"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    prj
+}
+
+#[test]
+fn equal_quantities_make_one_group_and_one_entry_of_a_list_in_every_unit() {
+    let power = |x: f64, unit: &str| Value::quantity(x, UnitGroup::Power.unit(unit).unwrap());
+    assert_eq!(key(&power(1.0, "kW")), key(&power(1000.0, "W")));
+    assert_eq!(key(&power(0.7, "kW")), key(&power(700.0, "W")), "up to the rounding of converting it");
+    assert_ne!(key(&power(1.0, "kW")), key(&power(1.0, "W")));
+    assert_ne!(key(&power(1.0, "W")), key(&Value::Num(1.0)));
+
+    let value = "if(page.name = \"2 kW\", 2 kW, if(page.name = \"1 kW\", 1 kW, 1000 W))";
+    let count = ReportColumn { aggregate: Some(Aggregate::Count), ..col("Pages", "", 1.0) };
+    let list = ReportColumn { aggregate: Some(Aggregate::List), ..col("Powers", value, 1.0) };
+    let def = ReportDef { groups: vec![value.into()], columns: vec![col("Power", value, 1.0), count, list], total: true, ..ReportDef::default() };
+    let t = run(&powers(), &def).unwrap();
+    assert_eq!(t.rows, [["1 kW", "2", "1 kW"], ["2 kW", "1", "2 kW"], ["", "3", "1 kW, 2 kW"]], "a count needs no format");
+}
+
+#[test]
+fn a_blank_group_format_is_no_group_and_no_rows_have_no_total() {
+    let count = || ReportColumn { aggregate: Some(Aggregate::Count), optional: true, ..col("Pages", "page.name", 1.0) };
+    let def = ReportDef { groups: vec![" ".into()], columns: vec![col("Page", "page.name", 1.0), count()], total: true, ..ReportDef::default() };
+    let t = run(&powers(), &def).unwrap();
+    assert_eq!((t.rows.len(), t.sum_rows), (4, 1), "a row per page and the total");
+    let t = run(&powers(), &ReportDef { filter: "page.name = \"none\"".into(), ..def }).unwrap();
+    assert_eq!((t.rows.len(), t.targets.len(), t.sum_rows, t.headers.len()), (0, 0, 0, 1));
+}
+
+#[test]
+fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
+    let prj = demo_project();
+    let name = || vec![col("Page", "page.name", 1.0)];
+    let sort = vec![ReportSort { format: "page.symbolz".into(), descending: false }];
+    let wrong = [
+        ReportDef { filter: "page.symbolz > 0".into(), columns: name(), ..ReportDef::default() },
+        ReportDef { sorts: sort, columns: name(), ..ReportDef::default() },
+        ReportDef { columns: vec![col("Devices", "page.symbolz", 1.0)], ..ReportDef::default() },
+        ReportDef { groups: vec!["page.symbolz".into()], columns: name(), ..ReportDef::default() },
+        ReportDef { root: ReportRoot::Cable, columns: vec![col("Devices", "page.symbolz", 1.0)], ..ReportDef::default() },
+    ];
+    for def in wrong {
+        let error = run(&prj, &def).unwrap_err();
+        assert!(error.contains("page.symbolz"), "{error}");
+    }
+    // Only some functions are terminals: their properties are no mistake in a filter of functions.
+    let terminals = ReportDef { root: ReportRoot::Function, filter: "terminal.strip <> \"\"".into(), columns: vec![col("Strip", "terminal.strip", 1.0)], ..ReportDef::default() };
+    let t = run(&prj, &terminals).unwrap();
+    assert!(!t.rows.is_empty() && t.rows.iter().all(|r| r[0].starts_with(['-', '=', '+'])), "{:?}", t.rows);
+}
+
+#[test]
+fn a_sort_compares_all_rows_the_same_way() {
+    let mut prj = Project::default();
+    prj.pages = ["10", "2a", "1.10", "9", "1.9", "-5", "-4x", "-3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    let def = ReportDef { sorts: vec![ReportSort { format: "page.name".into(), descending: false }], columns: vec![col("Page", "page.name", 1.0)], ..ReportDef::default() };
+    let names: Vec<String> = run(&prj, &def).unwrap().rows.into_iter().map(|mut r| r.remove(0)).collect();
+    assert_eq!(names, ["-3", "-4x", "-5", "1.9", "1.10", "2a", "9", "10"]);
+
+    let power = |x: f64, unit: &str| Value::quantity(x, UnitGroup::Power.unit(unit).unwrap());
+    let (small, large) = (power(900.0, "W"), power(1.5, "kW"));
+    assert!(all_amounts([&large, &Value::Empty, &small].into_iter()));
+    assert_eq!(compare(&small, &large, true), Ordering::Less);
+    assert_eq!(compare(&Value::Empty, &small, true), Ordering::Less);
+    assert!(!all_amounts([&small, &Value::Num(1.0)].into_iter()), "a quantity and a number have no common value");
+    assert!(!all_amounts([&Value::Num(1.0), &Value::Text("2".into())].into_iter()));
+    assert!(!all_amounts([&Value::Empty].into_iter()));
+}
+
+#[test]
 fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_columns_mark_tags() {
     let prj = demo_project();
     let def = ReportDef {
@@ -170,9 +334,6 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
         let (page, id) = target.unwrap_or_else(|| panic!("{} has a target", row[0]));
         let s = prj.pages[page].symbols.iter().find(|s| s.id == id).expect("a symbol");
         assert_eq!(s.tag, row[0]);
-        let main = |s: &openecraft_core::model::SymbolInst| matches!(prj.symbol(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. }));
-        let has_main = prj.pages.iter().flat_map(|p| &p.symbols).any(|x| x.tag == row[0] && main(x));
-        assert_eq!(main(s), has_main, "{}: the main function when there is one", row[0]);
     }
     let mut prj = prj;
     let tag = prj.cables[0].tag.clone();
@@ -187,6 +348,44 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
         assert_eq!(*target, defined, "{}", row[0]);
     }
     assert!(cables.targets.contains(&Some((last, id))));
+}
+
+#[test]
+fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
+    let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };
+    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+        let list = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
+        let t = run(&prj, &def).unwrap();
+        let places: HashMap<&str, Target> = t.rows.iter().zip(&t.targets).map(|(r, target)| (r[0].as_str(), *target)).collect();
+        assert!(!list.rows.is_empty());
+        for (row, target) in list.rows.iter().zip(&list.targets) {
+            assert_eq!(places.get(row[0].as_str()), Some(target), "{}", row[0]);
+        }
+    }
+}
+
+#[test]
+fn a_header_of_the_catalog_is_translated_and_the_same_text_of_a_user_is_not() {
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = demo_project();
+    let shipped = ReportDef { name: "pages".into(), columns: vec![col("Page", "page.name", 1.0)], ..ReportDef::default() };
+    prj.forms.report_defs = vec![shipped.clone()];
+    let read = Project::from_json(&prj.to_json()).unwrap();
+    with_lang(Lang::De, || {
+        assert_eq!(run(&prj, &shipped).unwrap().header_texts(), ["Seite"]);
+        assert_eq!(run(&read, &read.forms.report_defs[0]).unwrap().header_texts(), ["Page"]);
+    });
+}
+
+#[test]
+fn the_target_moves_with_its_row_and_a_group_leads_to_its_first_object() {
+    let mut prj = Project::default();
+    prj.pages = ["2", "1", "3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, if *n == "2" { "b" } else { "a" }, PageKind::Schematic)).collect();
+    let sorts = vec![ReportSort { format: "page.name".into(), descending: false }];
+    let def = ReportDef { sorts, columns: vec![col("Page", "page.name", 1.0)], total: true, ..ReportDef::default() };
+    assert_eq!(run(&prj, &def).unwrap().targets, [Some((1, 0)), Some((0, 0)), Some((2, 0)), None]);
+    let grouped = ReportDef { groups: vec!["page.description".into()], ..def };
+    assert_eq!(run(&prj, &grouped).unwrap().targets, [Some((1, 0)), Some((0, 0)), None]);
 }
 
 #[test]
