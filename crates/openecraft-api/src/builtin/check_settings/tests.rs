@@ -79,7 +79,7 @@ fn a_finding_keeps_its_key_across_runs_and_unrelated_edits() {
     assert!(before.iter().any(|k| k.starts_with("devices.")), "{before:?}");
     assert_eq!(keys(&s), before, "a second run gives the same keys");
     // An edit elsewhere: every finding before is still found by its key.
-    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 120, "y": 120, "tag": "-K98" })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "2", "symbol": "coil", "x": 60, "y": 60, "tag": "-K98" })).unwrap();
     let after = keys(&s);
     assert!(after.len() > before.len(), "the new coil has findings of its own");
     assert!(before.is_subset(&after), "lost: {:?}", before.difference(&after).collect::<Vec<_>>());
