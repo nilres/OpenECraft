@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Barra de cobre {}: {} trechos precisam 
 Copper-bonded steel	Aço cobreado
 Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
 Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
+Core {}	Veia {}
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
@@ -1546,6 +1547,8 @@ Plug data of {} without pins	Dados de plugue de {} sem pinos
 Plug female socket	Soquete fêmea de plugue
 Plug male pin	Pino macho de plugue
 Plug pin and socket	Pino e soquete de plugue
+Plug pin {}	Pino de plugue {}
+Plug pins	Pinos de plugue
 Plug tag, e.g. -X10 (default: all plugs)	Identificação do conector, p. ex. -X10 (padrão: todos os conectores)
 Plug, socket outlet	Plugue, tomada
 Plug-in jumper	Ponte de encaixe
@@ -2118,6 +2121,7 @@ Terminal parts	Peças das pontas
 Terminal strip data of {} without terminals	Dados de régua de bornes de {} sem bornes
 Terminal strip overview	Visão geral de réguas de bornes
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
+Terminal {}	Borne {}
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)

@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků v
 Copper-bonded steel	Poměděná ocel
 Copy ({}) of the archive of {}	Kopie ({}) archivu z {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) archivu z {}: {}
+Core {}	Žíla {}
 Core {} occurs more than once on cable {}	Žíla {} se na kabelu {} vyskytuje více než jednou
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
@@ -1546,6 +1547,8 @@ Plug data of {} without pins	Data konektoru {} bez kolíků
 Plug female socket	Zdířka konektoru
 Plug male pin	Kolík konektoru
 Plug pin and socket	Kolík a zdířka konektoru
+Plug pin {}	Kolík konektoru {}
+Plug pins	Kolíky konektorů
 Plug tag, e.g. -X10 (default: all plugs)	Označení konektoru, např. -X10 (výchozí: všechny konektory)
 Plug, socket outlet	Zástrčka, zásuvka
 Plug-in jumper	Zásuvná propojka
@@ -2118,6 +2121,7 @@ Terminal parts	Díly koncovek
 Terminal strip data of {} without terminals	Data svorkovnice {} bez svorek
 Terminal strip overview	Přehled svorkovnic
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
+Terminal {}	Svorka {}
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)

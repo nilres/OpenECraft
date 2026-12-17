@@ -590,7 +590,6 @@ Connection classes	连接类别列表
 Connection definition point	连接定义点
 Connection definition point: defines number, colour, cross-section and cable core of a connection	连接定义点：定义连接的编号、颜色、截面积和电缆芯线
 Connection point designations	连接点标识
-Connection point {}	连接点 {}
 Connection points 1 and 2 are connected inside	连接点 1 和 2 在内部相连
 Connection:	连接：
 Connections ({})	连接（{}）

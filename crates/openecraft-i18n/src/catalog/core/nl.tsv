@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} bu
 Copper-bonded steel	Verkoperd staal
 Copy ({}) of the archive of {}	Kopie ({}) van het archief van {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) van het archief van {}: {}
+Core {}	Ader {}
 Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
@@ -1547,6 +1548,8 @@ Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
 Plug male pin	Stekkerpen
 Plug pin and socket	Stekkerpen en -bus
+Plug pin {}	Stekkerpen {}
+Plug pins	Stekkerpennen
 Plug tag, e.g. -X10 (default: all plugs)	Connectorcode, bijv. -X10 (standaard: alle connectoren)
 Plug, socket outlet	Stekker, wandcontactdoos
 Plug-in jumper	Insteekbrug
@@ -2119,6 +2122,7 @@ Terminal parts	Artikelen draadeinden
 Terminal strip data of {} without terminals	Klemmenstrookgegevens van {} zonder klemmen
 Terminal strip overview	Overzicht klemmenstroken
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
+Terminal {}	Klem {}
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)

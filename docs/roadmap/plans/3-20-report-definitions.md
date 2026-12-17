@@ -168,8 +168,8 @@ the formats moves to PR 8, and the PR says why.
 - **Cell differences hidden in today's code:** rounding, unit display, sort order of equal keys. The equality test
   shows them. The fix goes into the evaluator only when it is a general rule; otherwise into the definition.
 - **Root kinds without an `Object`:** terminals, PLC points, connections, wires and hoses. Terminals and PLC points
-  are functions with a filter. Connections and wires need an `Object` kind of their own (2.20). Until then, their
-  reports keep a code step.
+  are functions with a filter. Connections, hoses and PLC points are rows of the analysis (`DerivedKind`); wires
+  have no root yet.
 
 ## Open questions for the maintainer
 

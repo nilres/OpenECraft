@@ -599,7 +599,6 @@ Connection classes	Verbindingsklassen
 Connection definition point	Verbindingsdefinitiepunt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
-Connection point {}	Aansluitpunt {}
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
 Connection:	Verbinding:
 Connections ({})	Verbindingen ({})

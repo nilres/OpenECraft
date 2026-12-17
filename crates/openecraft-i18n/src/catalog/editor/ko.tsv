@@ -588,7 +588,6 @@ Connection classes	연결 클래스 목록
 Connection definition point	연결 정의점
 Connection definition point: defines number, colour, cross-section and cable core of a connection	연결 정의점: 연결의 번호, 색상, 단면적 및 케이블 심선을 정의합니다
 Connection point designations	연결 지점 명칭
-Connection point {}	연결 지점 {}
 Connection points 1 and 2 are connected inside	연결 지점 1과 2는 내부에서 연결되어 있습니다
 Connection:	연결:
 Connections ({})	연결({})

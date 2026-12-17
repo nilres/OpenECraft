@@ -599,7 +599,6 @@ Connection classes	Bağlantı sınıfları
 Connection definition point	Bağlantı tanım noktası
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bağlantı tanım noktası: bir bağlantının numarasını, rengini, kesitini ve kablo damarını belirler
 Connection point designations	Bağlantı noktası tanımları
-Connection point {}	Bağlantı noktası {}
 Connection points 1 and 2 are connected inside	Bağlantı noktaları 1 ve 2 içeriden bağlı
 Connection:	Bağlantı:
 Connections ({})	Bağlantılar ({})

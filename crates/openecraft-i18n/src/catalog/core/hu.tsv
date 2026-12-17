@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítá
 Copper-bonded steel	Rézbevonatú acél
 Copy ({}) of the archive of {}	A(z) {1} napi archívum másolata ({0})
 Copy ({}) of the archive of {}: {}	A(z) {1} napi archívum másolata ({0}): {2}
+Core {}	{}. ér
 Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
@@ -1546,6 +1547,8 @@ Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
 Plug male pin	Csatlakozódugó-tű
 Plug pin and socket	Csatlakozódugó tűvel és hüvellyel
+Plug pin {}	{}. csatlakozódugó-érintkező
+Plug pins	Csatlakozódugó-érintkezők
 Plug tag, e.g. -X10 (default: all plugs)	Csatlakozó jelölése, pl. -X10 (alapértelmezés: minden csatlakozó)
 Plug, socket outlet	Csatlakozódugó, dugaszolóaljzat
 Plug-in jumper	Dugaszolható áthidaló
@@ -2118,6 +2121,7 @@ Terminal parts	Végződések cikkszámai
 Terminal strip data of {} without terminals	{} sorkapocsléc-adatai sorkapcsok nélkül
 Terminal strip overview	Sorkapocsléc-áttekintés
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
+Terminal {}	{}. sorkapocs
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)

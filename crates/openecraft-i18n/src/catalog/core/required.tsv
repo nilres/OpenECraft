@@ -503,6 +503,7 @@ Copper bar {}: {} segments need {} bends	Kupferschiene {}: {} Abschnitte brauche
 Copper-bonded steel	Verkupferter Stahl	Acier cuivré	Acero cobreado
 Copy ({}) of the archive of {}	Kopie ({}) des Archivs vom {}	Copie ({}) de l'archive du {}	Copia ({}) del archivo del {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) des Archivs vom {}: {}	Copie ({}) de l'archive du {} : {}	Copia ({}) del archivo del {}: {}
+Core {}	Ader {}	Âme {}	Núcleo {}
 Core {} occurs more than once on cable {}	Ader {} kommt am Kabel {} mehr als einmal vor	Le conducteur {} apparaît plus d'une fois sur le câble {}	El conductor {} aparece más de una vez en la manguera {}
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
@@ -1838,6 +1839,8 @@ Plug data of {} without pins	Steckerdaten von {} ohne Pins	Données du connecteu
 Plug female socket	Steckerbuchse	Douille femelle de connecteur	Hembra de conector
 Plug male pin	Steckerstift	Broche mâle de connecteur	Pin macho de conector
 Plug pin and socket	Steckerstift und Buchse	Broche et douille de connecteur	Pin y hembra de conector
+Plug pin {}	Steckerstift {}	Broche de connecteur {}	Pin de conector {}
+Plug pins	Steckerstifte	Broches de connecteur	Pines de conector
 Plug tag, e.g. -X10 (default: all plugs)	Steckerkennzeichen, z. B. -X10 (Standard: alle Stecker)	Repère du connecteur, p. ex. -X10 (par défaut : tous les connecteurs)	Identificador del conector, p. ej. -X10 (por defecto: todos los conectores)
 Plug, socket outlet	Stecker, Steckdose	Fiche, prise de courant	Clavija, toma de corriente
 Plug-in jumper	Steckbrücke	Pont enfichable	Puente enchufable
@@ -2472,6 +2475,7 @@ Terminal strip overview	Klemmenleistenübersicht	Vue d'ensemble des borniers	Vis
 Terminal strips and PLC addresses	Klemmenleisten und SPS-Adressen	Borniers et adresses API	Regleteros y direcciones de PLC
 Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à quatre points de raccordement	Borna con cuatro puntos de conexión
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
+Terminal {}	Klemme {}	Borne {}	Borne {}
 Terminal, square (CH)	Klemme, quadratisch (CH)	Borne, carrée (CH)	Borne, cuadrado (CH)
 Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
 Termination (to)	Abschluss (nach)	Terminaison (à)	Terminación (hasta)

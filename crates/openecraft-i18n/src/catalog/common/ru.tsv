@@ -121,6 +121,7 @@ Connecting…	Подключение…
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
 Connection point	Точка подключения
+Connection point {}	Точка подключения {}
 Connection points	Точки подключения
 Connections	Соединения
 Connector	Разъём

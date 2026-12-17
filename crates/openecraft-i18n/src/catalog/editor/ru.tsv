@@ -598,7 +598,6 @@ Connection classes	Классы соединений
 Connection definition point	Точка определения соединения
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Точка определения соединения: задаёт номер, цвет, сечение и жилу кабеля соединения
 Connection point designations	Обозначения точек подключения
-Connection point {}	Точка подключения {}
 Connection points 1 and 2 are connected inside	Точки подключения 1 и 2 соединены внутри
 Connection:	Соединение:
 Connections ({})	Соединения ({})

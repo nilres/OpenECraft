@@ -126,7 +126,7 @@ fn a_report_asked_for_by_a_report_does_not_lock_up() {
     assert_eq!(*an.report(&prj, ReportId::new("outer")).unwrap(), *an.report(&prj, ReportId::new(&inner)).unwrap());
 }
 
-const DIAGRAMS: [ReportKind; 3] = [ReportKind::TerminalDiagram, ReportKind::TerminalStripOverview, ReportKind::DeviceConnections];
+const DIAGRAMS: [ReportKind; 3] = [ReportKind::TerminalDiagram, ReportKind::TerminalStripOverview, ReportKind::ConnectionList];
 
 /// An example with strips: the terminal diagram has rows.
 fn with_strips() -> (&'static str, Project) {
@@ -587,7 +587,15 @@ fn the_device_list_declares_its_reads_and_gives_the_table_of_its_function() {
 }
 
 /// The reports that run from a definition shipped with the program (`report_def::shipped`).
-const SHIPPED: [ReportKind; 3] = [ReportKind::PlcAssignment, ReportKind::TubingList, ReportKind::PctLoops];
+const SHIPPED: [ReportKind; 7] = [
+    ReportKind::PlcAssignment,
+    ReportKind::TubingList,
+    ReportKind::PctLoops,
+    ReportKind::TerminalConnections,
+    ReportKind::PinConnections,
+    ReportKind::DeviceConnections,
+    ReportKind::CableConnections,
+];
 
 #[test]
 fn the_shipped_definitions_are_kept_by_what_they_do_not_read_and_follow_what_they_read() {
@@ -609,11 +617,12 @@ fn the_shipped_definitions_are_kept_by_what_they_do_not_read_and_follow_what_the
         assert_eq!(an.reports_computed(), 1, "{k:?}");
 
         match k {
-            ReportKind::PlcAssignment => {
+            ReportKind::PlcAssignment | ReportKind::TerminalConnections | ReportKind::PinConnections | ReportKind::DeviceConnections => {
                 let (page, id) = before.targets[0].unwrap();
                 prj.pages[page].symbols.iter_mut().find(|s| s.id == id).unwrap().tag.push('9');
             }
             ReportKind::TubingList => prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "99 mm".into()),
+            ReportKind::CableConnections => prj.cables.iter_mut().for_each(|c| c.length += 1.5),
             _ => prj.pct_loops.push(openecraft_core::process::PctLoop { name: "E5".into(), ..Default::default() }),
         }
         let an = analysis(&prj, &mut cache, &reports);
@@ -785,6 +794,11 @@ fn defs() -> Vec<openecraft_core::forms::ReportDef> {
         def("tubing", ReportRoot::Tubing, &["type", "part", "pieces"]),
         def("loops", ReportRoot::PctLoop, &["name", "devices"]),
         def("markers", ReportRoot::Marker, &["text", "count", "group"]),
+        def("connections", ReportRoot::Connection, &["key", "from", "to_device", "cross_section", "page", "to_page"]),
+        def("terminals", ReportRoot::Terminal, &["strip", "side", "target", "page"]),
+        def("plug_pins", ReportRoot::PlugPin, &["plug", "pin", "target", "page"]),
+        def("points", ReportRoot::ConnectionPoint, &["device", "point", "function", "target", "page"]),
+        def("cores", ReportRoot::CableCore, &["cable", "core", "source", "potential", "reserve"]),
     ]
 }
 
@@ -802,6 +816,7 @@ fn with_definitions(mut prj: Project) -> Project {
 fn definition_projects() -> Vec<(String, Project)> {
     let mut projects = vec![("demo".to_string(), openecraft_core::sample::demo_project()), ("bench".to_string(), openecraft_core::sample::bench_project(60, 2026))];
     projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    projects.push(("frames".to_string(), with_frames()));
     projects.into_iter().map(|(on, prj)| (on, with_definitions(prj))).collect()
 }
 
@@ -856,6 +871,11 @@ fn what_the_formats_of_a_definition_read_is_in_its_areas() {
                             "tubing" => root_areas(&ReportRoot::Tubing).to_vec(),
                             "loop" => root_areas(&ReportRoot::PctLoop).to_vec(),
                             "marker" => root_areas(&ReportRoot::Marker).to_vec(),
+                            "connection" => root_areas(&ReportRoot::Connection).to_vec(),
+                            "terminal" => root_areas(&ReportRoot::Terminal).to_vec(),
+                            "plug_pin" => root_areas(&ReportRoot::PlugPin).to_vec(),
+                            "connection_point" => root_areas(&ReportRoot::ConnectionPoint).to_vec(),
+                            "cable_core" => root_areas(&ReportRoot::CableCore).to_vec(),
                             other => panic!("{}: a read of an unknown kind {other:?} ({read:?}) on {on}", d.name),
                         };
                         if read.key.starts_with("project.") {
@@ -1003,6 +1023,43 @@ fn a_definition_and_the_device_list_follow_the_settings_of_this_computer_a_forma
         let shows = |t: &openecraft_core::table::Table, text: &str| t.rows.iter().any(|r| r.iter().any(|c| c == text));
         assert!(shows(&first, "4321") && shows(&other, "4322") && !shows(&other, "4321"), "{id:?}");
     }
+}
+
+#[test]
+fn the_connection_list_shows_the_columns_numbered_over_the_project_as_its_function() {
+    let reports = builtin();
+    let k = ReportKind::ConnectionList;
+    let mut prj = with_frames();
+    let each = analysis(&prj, &mut QueryDb::default(), &reports).report(&prj, k).unwrap();
+    prj.forms.frames.last_mut().unwrap().column_numbering = openecraft_core::frame::ColumnNumbering::Project;
+    let an = analysis(&prj, &mut QueryDb::default(), &reports);
+    same_as_the_function(&prj, &an, &reports, &[k], "columns over the project");
+    assert_ne!(each.rows, an.report(&prj, k).unwrap().rows);
+}
+
+#[test]
+fn a_connection_definition_follows_the_connections() {
+    use openecraft_analysis::report_def::run;
+    let mut prj = openecraft_core::sample::bench_project(30, 1);
+    prj.forms.report_defs = defs();
+    let def = prj.forms.report_defs.iter().find(|d| d.name == "def_connections").unwrap().clone();
+    let id = ReportId::new("def_connections");
+    let mut cache = QueryDb::default();
+    let before = with_defs(&prj, &mut cache).report(&prj, id).unwrap();
+    assert!(!before.rows.is_empty());
+    prj.revisions.push(Default::default());
+    let an = with_defs(&prj, &mut cache);
+    assert!(Arc::ptr_eq(&before, &an.report(&prj, id).unwrap()));
+    assert_eq!(an.reports_computed(), 1);
+    for p in prj.pages.iter_mut() {
+        p.wires.clear();
+    }
+    let an = with_defs(&prj, &mut cache);
+    let after = an.report(&prj, id).unwrap();
+    assert_eq!(an.reports_computed(), 2);
+    assert!(after.rows.len() < before.rows.len());
+    assert_eq!(*after, run(&prj, &an, &def).unwrap());
+    assert!(an.reports_undeclared().is_empty());
 }
 
 #[test]

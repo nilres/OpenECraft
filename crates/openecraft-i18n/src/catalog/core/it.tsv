@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono 
 Copper-bonded steel	Acciaio ramato
 Copy ({}) of the archive of {}	Copia ({}) dell'archivio del {}
 Copy ({}) of the archive of {}: {}	Copia ({}) dell'archivio del {}: {}
+Core {}	Anima {}
 Core {} occurs more than once on cable {}	L'anima {} compare più di una volta sul cavo {}
 Cores used	Anime utilizzate
 Cores × cross-section	Anime × sezione
@@ -1546,6 +1547,8 @@ Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
 Plug male pin	Pin connettore maschio
 Plug pin and socket	Pin connettore maschio e femmina
+Plug pin {}	Pin del connettore {}
+Plug pins	Pin dei connettori
 Plug tag, e.g. -X10 (default: all plugs)	Sigla del connettore, ad es. -X10 (predefinito: tutti i connettori)
 Plug, socket outlet	Spina, presa
 Plug-in jumper	Ponticello a innesto
@@ -2118,6 +2121,7 @@ Terminal parts	Articoli delle estremità
 Terminal strip data of {} without terminals	Dati della morsettiera di {} senza morsetti
 Terminal strip overview	Panoramica morsettiere
 Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
+Terminal {}	Morsetto {}
 Terminal, square (CH)	Morsetto, quadrato (CH)
 Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
