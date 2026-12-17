@@ -205,7 +205,7 @@ fn a_definition_of_a_newer_version_is_kept_as_it_is_and_says_so() {
 
 #[test]
 fn the_table_of_a_code_step_fits_its_columns_or_is_refused() {
-    use openecraft_core::ext::ReportStepFn;
+    use openecraft_core::ext::{ReportStep, ReportStepFn};
     let prj = demo_project();
     let an = Analysis::build(&prj);
     let def = ReportDef { name: "pages".into(), columns: vec![col("Page", "page.name", 1.0)], code: "odd".into(), ..ReportDef::default() };
