@@ -1,15 +1,12 @@
-//! What the terminal diagram adds to a row, the terminal line-up and strip overview, and the
-//! legend of the panel layout.
+//! What the terminal diagram adds to a row and the legend of the panel layout.
 
 use openecraft_core::panel::PanelItemExt;
 use super::Table;
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{pin_designation, Connection, Netlist, PinRef};
+use openecraft_core::netlist::{pin_designation, Connection, PinRef};
 use openecraft_core::panel::ItemKind;
-use openecraft_core::strips::ElementKind;
-use openecraft_i18n::{tr, tr_const};
-use std::collections::BTreeMap;
+use openecraft_i18n::tr_const;
 
 /// The conductor a terminal carries: `PE` and `N` for PE and N terminals (also those of
 /// the national sets), otherwise by
@@ -86,100 +83,6 @@ pub(super) fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, 
     let named = conductor(prj, sym, &r.potential);
     let conductor = if named.is_empty() { phase.unwrap_or("").to_string() } else { named.to_string() };
     [kind, conductor, side(false), side(true)]
-}
-
-/// The strips on the rail element by element: position, part, width and where the
-/// element sits along the strip.
-pub(super) fn terminal_lineup(prj: &Project) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Strip"), 0.7),
-        (tr_const!("Pos"), 0.4),
-        (tr_const!("Element"), 1.0),
-        (tr_const!("Designation"), 0.8),
-        (tr_const!("Jumper"), 0.5),
-        (tr_const!("Part number"), 1.6),
-        (tr_const!("Width (mm)"), 0.7),
-        (tr_const!("Position (mm)"), 1.0),
-    ]);
-    for strip in openecraft_core::strips::strip_tags(prj) {
-        let data = prj.strips.get(&strip).cloned().unwrap_or_default();
-        let terms = openecraft_core::strips::terminals(prj, &strip);
-        let mut x = 0.0;
-        for (i, e) in openecraft_core::strips::strip_layout(prj, &strip).into_iter().enumerate() {
-            let (title, label, target) = match &e.kind {
-                ElementKind::Terminal(l) => {
-                    let target = terms.iter().find(|t| &t.label == l).map(|t| (t.page, t.id));
-                    (tr("Terminal"), l.clone(), target)
-                }
-                ElementKind::Spare(l) => (tr("Spare terminal"), l.clone(), None),
-                ElementKind::EndBracket => (tr("End bracket"), String::new(), None),
-                ElementKind::EndPlate => (tr("End plate"), String::new(), None),
-            };
-            let jumper = e.at_level(1).and_then(|l| data.jumpers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
-            let row = vec![
-                strip.clone(),
-                (i + 1).to_string(),
-                title.into(),
-                label,
-                jumper,
-                e.part.clone(),
-                format!("{:.1}", e.width),
-                format!("{:.1} – {:.1}", x, x + e.width),
-            ];
-            x += e.width;
-            t.push(row, target);
-        }
-    }
-    t
-}
-
-/// One row per strip: terminals, spares, connected terminals, jumpers, length on the
-/// rail, parts and pages.
-pub(super) fn strip_overview(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Strip"), 0.7),
-        (tr_const!("Description"), 1.5),
-        (tr_const!("Enclosure"), 0.7),
-        (tr_const!("Terminals"), 0.6),
-        (tr_const!("Spare"), 0.5),
-        (tr_const!("Connected"), 0.6),
-        (tr_const!("Jumpers"), 0.5),
-        (tr_const!("Length (mm)"), 0.7),
-        (tr_const!("Parts"), 1.6),
-        (tr_const!("Pages"), 1.0),
-    ]);
-    for strip in openecraft_core::strips::strip_tags(prj) {
-        let terms = openecraft_core::strips::terminals(prj, &strip);
-        let rows = openecraft_core::strips::rows(prj, &strip, nl, open);
-        let layout = openecraft_core::strips::strip_layout(prj, &strip);
-        let spares = prj.strips.get(&strip).map(|d| d.spares).unwrap_or(0);
-        let connected = rows.iter().filter(|r| r.terminal.is_some() && !(r.external.is_empty() && r.internal.is_empty())).count();
-        let mut parts: BTreeMap<&str, usize> = BTreeMap::new();
-        for e in layout.iter().filter(|e| !e.part.is_empty()) {
-            *parts.entry(e.part.as_str()).or_default() += 1;
-        }
-        let parts: Vec<String> = parts.iter().map(|(p, n)| if *n > 1 { format!("{n}× {p}") } else { p.to_string() }).collect();
-        let mut pages: Vec<String> = terms.iter().map(|t| prj.pages[t.page].name.clone()).collect();
-        pages.dedup();
-        let enclosure = prj.layout.find_device(&strip).map(|(e, _)| prj.layout.enclosures[e].name.clone()).unwrap_or_default();
-        let length: f32 = layout.iter().map(|e| e.width).sum();
-        t.push(
-            vec![
-                strip.clone(),
-                prj.devices.get(&strip).map(|d| d.description.clone()).unwrap_or_default(),
-                enclosure,
-                terms.len().to_string(),
-                spares.to_string(),
-                connected.to_string(),
-                openecraft_core::strips::strip_jumpers(prj, &strip).len().to_string(),
-                format!("{length:.1}"),
-                parts.join(", "),
-                pages.join(", "),
-            ],
-            terms.first().map(|t| (t.page, t.id)),
-        );
-    }
-    t
 }
 
 /// Legend of the panel layout: the devices of every enclosure numbered top to bottom,

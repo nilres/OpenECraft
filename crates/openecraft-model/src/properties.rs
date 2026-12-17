@@ -1105,6 +1105,10 @@ pub enum DerivedKind {
     ConnectionPoint,
     /// A connection on a core of a cable, or a core without one.
     CableCore,
+    /// A terminal strip.
+    TerminalStrip,
+    /// An element of a terminal strip on the rail: a terminal, a spare terminal, an end bracket or an end plate.
+    StripElement,
 }
 
 impl DerivedKind {
@@ -1122,6 +1126,8 @@ impl DerivedKind {
             DerivedKind::PlugPin => "plug_pin",
             DerivedKind::ConnectionPoint => "connection_point",
             DerivedKind::CableCore => "cable_core",
+            DerivedKind::TerminalStrip => "terminal_strip",
+            DerivedKind::StripElement => "strip_element",
         }
     }
 
@@ -1151,6 +1157,8 @@ impl DerivedKind {
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
             ],
+            DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
+            DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
         }
     }
 
@@ -1192,6 +1200,8 @@ impl Object {
             Object::Derived(DerivedKind::PlugPin, i) => tr_fmt!("Plug pin {}", i + 1),
             Object::Derived(DerivedKind::ConnectionPoint, i) => tr_fmt!("Connection point {}", i + 1),
             Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
+            Object::Derived(DerivedKind::TerminalStrip, i) => tr_fmt!("Terminal strip {}", i + 1),
+            Object::Derived(DerivedKind::StripElement, i) => tr_fmt!("Strip element {}", i + 1),
         }
     }
 

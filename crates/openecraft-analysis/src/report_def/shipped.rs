@@ -26,7 +26,11 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
 /// The definition a built-in report runs from, none for one that keeps its function. The
 /// potential list keeps its function: a long `connection_points` value would exceed the
 /// formula's value limit (`MAX_SIZE`). So does the connection list: its definition takes
-/// more than twice as long.
+/// more than twice as long, as do those of the copper bars, the panel legend and the hose
+/// configuration. So do the reports with a total or summary row that says what it sums (hose
+/// list, cable totals, harness data, installation circuits), with a heading row before its
+/// members (fluid device groups) and with columns that the structure settings choose (table
+/// of contents).
 pub fn shipped(k: ReportKind) -> Option<ReportDef> {
     let (root, filter, columns) = match k {
         ReportKind::PlcAssignment => (
@@ -96,6 +100,36 @@ pub fn shipped(k: ReportKind) -> Option<ReportDef> {
                 col(tr_const!("Wire no."), "number", 0.7),
                 col(tr_const!("Potential"), "potential", 0.9),
                 col(tr_const!("Cross-section"), "cross_section", 0.8),
+            ],
+        ),
+        ReportKind::TerminalStripOverview => (
+            ReportRoot::TerminalStrip,
+            "",
+            vec![
+                col(tr_const!("Strip"), "strip", 0.7),
+                col(tr_const!("Description"), "description", 1.5),
+                col(tr_const!("Enclosure"), "enclosure", 0.7),
+                col(tr_const!("Terminals"), "terminals", 0.6),
+                col(tr_const!("Spare"), "spares", 0.5),
+                col(tr_const!("Connected"), "connected", 0.6),
+                col(tr_const!("Jumpers"), "jumpers", 0.5),
+                col(tr_const!("Length (mm)"), "length_text", 0.7),
+                col(tr_const!("Parts"), "parts", 1.6),
+                col(tr_const!("Pages"), "pages", 1.0),
+            ],
+        ),
+        ReportKind::TerminalLineup => (
+            ReportRoot::StripElement,
+            "",
+            vec![
+                col(tr_const!("Strip"), "strip", 0.7),
+                col(tr_const!("Pos"), "number", 0.4),
+                col(tr_const!("Element"), "element", 1.0),
+                col(tr_const!("Designation"), "designation", 0.8),
+                col(tr_const!("Jumper"), "jumper", 0.5),
+                col(tr_const!("Part number"), "part", 1.6),
+                col(tr_const!("Width (mm)"), "width_text", 0.7),
+                col(tr_const!("Position (mm)"), "place", 1.0),
             ],
         ),
         _ => return None,

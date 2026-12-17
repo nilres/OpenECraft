@@ -6,6 +6,7 @@ use openecraft_core::model::{Page, PageKind, ReportKind};
 use openecraft_core::netlist::{pin_designation, PinRef};
 use openecraft_core::sample::{demo_project, EXAMPLES};
 use openecraft_i18n::tr;
+use std::collections::BTreeMap;
 
 fn col(header: &'static str, format: &str, width: f32) -> ReportColumn {
     ReportColumn { header: header.into(), format: format.into(), width, ..ReportColumn::default() }
@@ -657,8 +658,106 @@ fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
         ReportKind::PinConnections => pin_table(prj, &an.connections),
         ReportKind::DeviceConnections => device_table(prj, &an.index, &an.connections),
         ReportKind::CableConnections => cable_table(prj, &an.connections),
+        ReportKind::TerminalStripOverview => strip_table(prj, &an.netlist, &an.open),
+        ReportKind::TerminalLineup => lineup_table(prj),
         _ => panic!("{k:?} is shipped: write down its table here"),
     }
+}
+
+// The old functions of the reports on terminal strips, as they were.
+
+/// The strips on the rail element by element: position, part, width and where the
+/// element sits along the strip.
+fn lineup_table(prj: &Project) -> Table {
+    let mut t = Table::with_widths(&[
+        ("Strip", 0.7),
+        ("Pos", 0.4),
+        ("Element", 1.0),
+        ("Designation", 0.8),
+        ("Jumper", 0.5),
+        ("Part number", 1.6),
+        ("Width (mm)", 0.7),
+        ("Position (mm)", 1.0),
+    ]);
+    for strip in openecraft_core::strips::strip_tags(prj) {
+        let data = prj.strips.get(&strip).cloned().unwrap_or_default();
+        let terms = openecraft_core::strips::terminals(prj, &strip);
+        let mut x = 0.0;
+        for (i, e) in openecraft_core::strips::strip_layout(prj, &strip).into_iter().enumerate() {
+            let (title, label, target) = match &e.kind {
+                openecraft_core::strips::ElementKind::Terminal(l) => {
+                    let target = terms.iter().find(|t| &t.label == l).map(|t| (t.page, t.id));
+                    (tr("Terminal"), l.clone(), target)
+                }
+                openecraft_core::strips::ElementKind::Spare(l) => (tr("Spare terminal"), l.clone(), None),
+                openecraft_core::strips::ElementKind::EndBracket => (tr("End bracket"), String::new(), None),
+                openecraft_core::strips::ElementKind::EndPlate => (tr("End plate"), String::new(), None),
+            };
+            let jumper = e.at_level(1).and_then(|l| data.jumpers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
+            let row = vec![
+                strip.clone(),
+                (i + 1).to_string(),
+                title.into(),
+                label,
+                jumper,
+                e.part.clone(),
+                format!("{:.1}", e.width),
+                format!("{:.1} – {:.1}", x, x + e.width),
+            ];
+            x += e.width;
+            t.push(row, target);
+        }
+    }
+    t
+}
+
+/// One row per strip: terminals, spares, connected terminals, jumpers, length on the
+/// rail, parts and pages.
+fn strip_table(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
+    let mut t = Table::with_widths(&[
+        ("Strip", 0.7),
+        ("Description", 1.5),
+        ("Enclosure", 0.7),
+        ("Terminals", 0.6),
+        ("Spare", 0.5),
+        ("Connected", 0.6),
+        ("Jumpers", 0.5),
+        ("Length (mm)", 0.7),
+        ("Parts", 1.6),
+        ("Pages", 1.0),
+    ]);
+    for strip in openecraft_core::strips::strip_tags(prj) {
+        let terms = openecraft_core::strips::terminals(prj, &strip);
+        let rows = openecraft_core::strips::rows(prj, &strip, nl, open);
+        let layout = openecraft_core::strips::strip_layout(prj, &strip);
+        let spares = prj.strips.get(&strip).map(|d| d.spares).unwrap_or(0);
+        let connected = rows.iter().filter(|r| r.terminal.is_some() && !(r.external.is_empty() && r.internal.is_empty())).count();
+        let mut parts: BTreeMap<&str, usize> = BTreeMap::new();
+        for e in layout.iter().filter(|e| !e.part.is_empty()) {
+            *parts.entry(e.part.as_str()).or_default() += 1;
+        }
+        let parts: Vec<String> = parts.iter().map(|(p, n)| if *n > 1 { format!("{n}× {p}") } else { p.to_string() }).collect();
+        let mut pages: Vec<String> = terms.iter().map(|t| prj.pages[t.page].name.clone()).collect();
+        pages.dedup();
+        let enclosure = prj.layout.find_device(&strip).map(|(e, _)| prj.layout.enclosures[e].name.clone()).unwrap_or_default();
+        let length: f32 = layout.iter().map(|e| e.width).sum();
+        t.push(
+            vec![
+                strip.clone(),
+                prj.devices.get(&strip).map(|d| d.description.clone()).unwrap_or_default(),
+                enclosure,
+                terms.len().to_string(),
+                spares.to_string(),
+                connected.to_string(),
+                openecraft_core::strips::strip_jumpers(prj, &strip).len().to_string(),
+                format!("{length:.1}"),
+                parts.join(", "),
+                pages.join(", "),
+            ],
+            terms.first().map(|t| (t.page, t.id)),
+        );
+    }
+    t
 }
 
 /// The columns of a connection report at connection points.
@@ -935,13 +1034,24 @@ fn typed_values() -> Project {
     prj
 }
 
+/// The demo with what the reports on terminal strips tell apart: spare terminals and jumpers on two levels.
+fn strip_values() -> Project {
+    let mut prj = demo_project();
+    prj.info.name = "strips".into();
+    let strip = prj.strips.entry("-X1".into()).or_default();
+    strip.spares = 2;
+    strip.jumpers = [("1".to_string(), 1), ("3".to_string(), 2)].into();
+    prj
+}
+
 /// The guard of the shipped definitions, which run instead of their report functions: each is named
-/// as its report, gives the table of that function on the demo, every example, [`typed_values`] and [`connection_values`] in
+/// as its report, gives the table of that function on the demo, every example, [`typed_values`], [`connection_values`] and
+/// [`strip_values`] in
 /// English and in German, has rows on some project and declares its reads in the built-in reports.
 #[test]
 fn every_shipped_definition_gives_the_table_of_its_function_and_declares_its_reads() {
     use openecraft_i18n::{with_lang, Lang};
-    let projects: Vec<(Project, Analysis)> = [demo_project(), typed_values(), connection_values()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)())).map(|p| {
+    let projects: Vec<(Project, Analysis)> = [demo_project(), typed_values(), connection_values(), strip_values()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)())).map(|p| {
         let an = Analysis::build(&p);
         (p, an)
     }).collect();
@@ -967,7 +1077,7 @@ fn every_shipped_definition_gives_the_table_of_its_function_and_declares_its_rea
         assert!(r.reads.is_some() && r.key.is_some(), "{}", k.name());
         assert_eq!(r.areas, areas(&def), "{}", k.name());
     }
-    assert!(shipped_kinds >= 7);
+    assert!(shipped_kinds >= 9);
 }
 
 #[test]
