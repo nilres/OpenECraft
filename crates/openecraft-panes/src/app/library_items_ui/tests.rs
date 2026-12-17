@@ -43,11 +43,52 @@ fn the_rows_show_the_revisions_and_changed_date_of_the_history() {
     assert_eq!(time_text("someday"), "someday");
 }
 
+/// Draws the pane at the time `now` until no job is left; the number of rows shown.
+fn shown(ctx: &egui::Context, session: &Session, st: &mut LibraryItemsUi, now: f64) -> usize {
+    let start = std::time::Instant::now();
+    loop {
+        let input = egui::RawInput { time: Some(now), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000., 700.))), ..Default::default() };
+        ctx.run_ui(input, |ui| library_items_pane(session, st, ui)).drop_without_applying_deltas();
+        if st.job.is_none() {
+            return st.listing().map_or(0, |l| l.rows.len());
+        }
+        assert!(start.elapsed().as_secs() < 30, "the job does not finish");
+        std::thread::yield_now();
+    }
+}
+
+fn add_symbol(session: &mut Session, key: &str) {
+    session.edit(openecraft_core::engine::Origin::Editor, "add_symbol", |p| p.symbols.push(openecraft_core::model::symlib::UserSymbol { key: key.into(), name: "New".into(), ..Default::default() }));
+}
+
 #[test]
-fn the_listing_is_made_again_after_a_change() {
+fn the_listing_is_made_beside_the_window_and_again_after_a_change_but_not_at_every_write() {
+    let ctx = egui::Context::default();
     let mut session = Session::new(demo_project(), None);
     let mut st = LibraryItemsUi::default();
-    let before = st.listing(&session).rows.len();
-    session.edit(openecraft_core::engine::Origin::Editor, "add_symbol", |p| p.symbols.push(openecraft_core::model::symlib::UserSymbol { key: "user:new".into(), name: "New".into(), ..Default::default() }));
-    assert_eq!(st.listing(&session).rows.len(), before + 1);
+    st.update(&session, &ctx, 10.0);
+    assert!(st.made.is_some(), "a job was started");
+    let before = shown(&ctx, &session, &mut st, 10.0);
+    assert!(before > 0);
+    add_symbol(&mut session, "user:new");
+    assert_eq!(shown(&ctx, &session, &mut st, 10.5), before, "the rows before stay until the time is over");
+    assert_eq!(shown(&ctx, &session, &mut st, 10.0 + EVERY), before + 1);
+    add_symbol(&mut session, "user:newer");
+    st.refresh();
+    assert_eq!(shown(&ctx, &session, &mut st, 10.1 + EVERY), before + 2, "Refresh does not wait");
+}
+
+#[test]
+fn an_item_that_is_gone_is_selected_no_longer() {
+    let ctx = egui::Context::default();
+    let session = Session::new(demo_project(), None);
+    let mut st = LibraryItemsUi::default();
+    shown(&ctx, &session, &mut st, 1.0);
+    let row = st.listing().unwrap().rows[0].clone();
+    st.selected = Some((row.kind, row.id));
+    shown(&ctx, &session, &mut st, 2.0);
+    assert!(st.selected.is_some());
+    st.selected = Some(("symbol".into(), "of another project".into()));
+    shown(&ctx, &session, &mut st, 3.0);
+    assert!(st.selected.is_none());
 }

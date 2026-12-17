@@ -35,7 +35,7 @@ projects (`.oecp`) and the project server, which have no `history/` (section 7).
 
 ## Current state (`master`)
 
-- **Item files** `crates/openecraft-core/src/storage/library.rs` (3.4 slices 1 to 3, #544, #604 and #686): the 17 kinds of
+- **Item files** `crates/openecraft-core/src/storage/library.rs` (3.4 slices 1 to 3, #544, #604 and #686): the 19 kinds of
   `KINDS` are written as `library/general/<kind>/<stem>.json` (the folder names of the code are the singular kind
   names, not the plural ones of storage.md's tree), the order as `library/general/<kind>.order.json`. The file is an
   `Envelope { format, id, kind, standard, key, name, item }` written by `storage::canonical`. `extract_kinds` puts the
@@ -43,7 +43,7 @@ projects (`.oecp`) and the project server, which have no `history/` (section 7).
   `List` and `Whole` sources, while `Map` (`report_form`) and `One` (`plot_style_table`, `dictionary`) keep their key
   in the envelope only. `restore` puts the items back before `storage::join`. No hash, revision or date anywhere.
 - **IDs** `crates/openecraft-model/src/identity.rs` (model types moved there by #592): `Project::library_ids` holds the
-  UUIDv7 by kind and key, `library_keys` lists the keys of the 17 kinds, `library_id` falls back to
+  UUIDv7 by kind and key, `library_keys` lists the keys of the 19 kinds, `library_id` falls back to
   `derived_library_id`, `sync_library_ids` / `follow_library_ids` keep an ID through a rename.
 - **Folder store** `crates/openecraft-core/src/store/layout.rs`: `ProjectFolder::read` reads every
   `library::is_file` file and hashes it with SHA-256 into `Seen`; `save` and `commit` write the library files first
@@ -51,7 +51,7 @@ projects (`.oecp`) and the project server, which have no `history/` (section 7).
   `create_at_in` refuses a folder that is not empty and saves `prj.as_new_project()` ("a project of its own"); it
   serves Save as into a new folder and `import`. `ProjectFolderStore::save_to` opens a new store for every save
   (`openecraft-panes/src/io.rs`, `cli/src/session.rs`), so nothing of one open lives in the store between saves.
-  `FOLDER_LAYOUT` is 11.
+  `FOLDER_LAYOUT` is 13.
 - **File system** `crates/openecraft-base/src/fsys.rs`: no append; `write_atomic` always writes `<path>.tmp` and
   renames it, so two writers of one path share the temporary file; `Lock::take` is an exclusive lock file made with
   `create_new` and a nonce of the file system (works in the browser). A lock left by a killed program stays until
@@ -115,8 +115,8 @@ Plant A/
   | Source (`storage::library::Source`) | Kinds | Naming field, inside the hashed item |
   | --- | --- | --- |
   | `List` | `part`, `symbol` | `number`, `key` |
-  | `Whole` | `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `table`, `page_template`, `layer`, `rule_set`, `labeling_scheme` | `name` (`labeling_scheme`: items of the nested field `marking/schemes` of `project.json`) |
-  | `Whole` | `function_definition`, `property` | `key` |
+  | `Whole` | `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `table`, `page_template`, `layer`, `rule_set`, `labeling_scheme`, `report_definition` | `name` (`labeling_scheme`: items of the nested field `marking/schemes` of `project.json`) |
+  | `Whole` | `function_definition`, `property`, `page_type` | `key` |
   | `Map` | `report_form` | none: the key (the report) is the envelope's only, so not hashed |
   | `One` | `plot_style_table`, `dictionary` | none: the key is always `project` |
 
@@ -292,8 +292,8 @@ together") with the removals added:
   `working_copy`; the command in `openecraft-api`; the host access in `openecraft-assistant`; the pane and dialog in
   `openecraft-panes` and the shell. No `CORE_RULES` change. `forms` and `openecraft-model`'s `properties` stay
   untouched (PR 6). docs/architecture.md's paragraph on `storage` and `store` names the new modules.
-- **No layout raised:** the item files, `project.json` and the order files are unchanged; `FOLDER_LAYOUT` stays 11
-  and `ARCHIVE_VERSION` 6; `folded.json` is unchanged. A build before this one opens the folder, ignores `history/`
+- **No layout raised:** the item files, `project.json` and the order files are unchanged; `FOLDER_LAYOUT` stays 13
+  and `ARCHIVE_VERSION` 8; `folded.json` is unchanged. A build before this one opens the folder, ignores `history/`
   and carries it in its archives and backups (it already does); its saves make no revision lines, which shows as a
   gap (section 4).
 - **Split projects and the project server** (`.oecp`, `storage::folder`) have no `history/`: their items show
@@ -328,7 +328,7 @@ the editor, the session crate and the command line keep one per open project; `c
 - Save as and an import from `.oec` write no history and no entries, and the first change of an item there names
   the hash it came with;
 - the item files of every example are byte for byte unchanged; after a save with a writer every file outside
-  `history/` (item, order and record files, `project.json`, the manifest with layout 11) equals that of a save
+  `history/` (item, order and record files, `project.json`, the manifest with layout 13) equals that of a save
   without one, so a build before, which already carries `history/`, reads the folder as today.
 
 As built: the editor's session name is 8 random hex digits (two opens of one working copy on one day must not
@@ -338,10 +338,14 @@ over and lines given up are told by the front ends with their other notes (the e
 answer). The branch is read at every write: a program open across a `git switch` writes to the segment of the new
 branch (the editor to a new session name); a reftable repository, whose `HEAD` file names no branch, writes to `cli`.
 A save that fails after writing item files keeps their line pending for the next save; while lines are pending the
-lock is tried once without waiting. The sequence number is raised from the last lines of the working copy's segments
-of the newest day only. A save that records edits of two origins writes one
-line named after the last step's origin: the editor and the command line write per operation, so a save holds one
-step. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
+lock is tried once without waiting. A commit takes its files into place as one step (3.26 PR 2) and the line follows the
+step: one that did not begin gives no line, one that stopped keeps its line pending for the commit that finishes it. A
+crash between the step and its line, or before a stopped step is finished by the next open, leaves a gap ("changed
+outside the history"). A line after one cut off by a crash starts on a line of its own. The sequence number is raised from the last lines of the working copy's segments
+of the newest day only. A fold of the editor
+holds the steps of up to 10 s (3.26 PR 2) and writes one line, with the hashes before and after the fold, named after
+the last of its steps that changed library items (`undo` and `redo` as in the journal); a line per step comes with
+3.26 PR 4. "With the computer record deleted too" is tested as a record set back (the working copy found, its number
 behind the segments) and as a record lost (a new working copy, whose numbers never meet the old ones).
 
 **PR 3 (M). Revisions shown.** `store::history::library` (section 4) with the order, gaps and skipped lines; the
@@ -360,12 +364,12 @@ only writes them; revisions linked both ways (a revert on two working copies) ar
 gives `notes` (what `LibraryHistory::check` reports) and `skipped_lines`; there is no folder check in the shared
 `check` tool, which knows no folder: the command line's `check` of a project folder adds the notes as its warning,
 and the pane shows them above the list (the writer's notes of a lock taken over and lines given up are already
-shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved and by
-*Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
+shown by both front ends, PR 2). The pane re-reads the history when the project changes or is saved (a job
+beside the window, every two seconds at most) and by *Refresh*; its rows and its drawing are one module, `openecraft-panes/src/app/library_items_ui.rs` (the rows,
 `Listing`, without UI code and unit tested), in a ribbon group *Library* of the *Master data* tab; dates are shown
-in UTC; it does not group revisions by session and day yet (question 7). The author is a setting of this computer,
-`project.revision_author` (refused for the project like the start settings), set in *Settings › Author* or with
-`set_setting_level`; the command line's option `--author` wins over it for a run and gives way to a command's own
+in UTC; it does not group revisions by session and day yet (question 7). The author is the identity
+the user set for creators and editors (`project.identity`, F27B.9, *Settings › General*; one setting for the name,
+not two), else the login name; the command line's option `--author` wins over it for a run and gives way to a command's own
 parameter of that name after the command (`import_pdf_comments --author`).
 
 **PR 4 (M). The sync rule, the tools and the editor's host.** `store::library_sync` (section 5) with the tombstone

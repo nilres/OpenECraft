@@ -205,9 +205,19 @@ pub fn install_computer() {
 /// files of the user, the workstation and the company the command line reads too. The
 /// browser has none: there a setting comes from the project or the program default.
 pub fn install_settings() {
-    for note in openecraft_client::places::install_settings() {
+    let notes = openecraft_client::places::install_settings();
+    for note in &notes {
         log::warn!("{note}");
     }
+    *SETTINGS_NOTES.lock().unwrap_or_else(|e| e.into_inner()) = notes;
+}
+
+static SETTINGS_NOTES: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+
+/// The notes of reading the settings files at start ([`install_settings`]), once: the
+/// editor shows them as a message.
+pub fn take_settings_notes() -> Vec<String> {
+    std::mem::take(&mut *SETTINGS_NOTES.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 /// Keeps a setting as the user's default for every project: the user's settings file.
@@ -321,10 +331,10 @@ impl WebTarget {
 
     /// What saving `prj` writes (`archive`: the archive of the project) and, for a
     /// folder, its files after that.
-    pub fn write(&self, prj: &Project, archive: impl FnOnce() -> Vec<u8>) -> Result<(Write, Option<Files>), String> {
+    pub fn write(&self, prj: &Project, archive: impl FnOnce() -> Result<Vec<u8>, String>) -> Result<(Write, Option<Files>), String> {
         match self {
-            WebTarget::File { archive: true, .. } => Ok((Write::File(archive()), None)),
-            WebTarget::File { .. } => Ok((Write::File(prj.to_json().into_bytes()), None)),
+            WebTarget::File { archive: true, .. } => Ok((Write::File(archive()?), None)),
+            WebTarget::File { .. } => Ok((Write::File(prj.checked_json()?.into_bytes()), None)),
             WebTarget::Folder { dir, index, files, .. } => {
                 // A large record keeps the file of its own it has (`storage::split_in`).
                 let mut new = openecraft_core::storage::split_in(prj, &|name| files.contains_key(name))?;
@@ -428,7 +438,7 @@ pub fn write_project(io: &FileIo, path: &str, prj: &Project, tracked: &mut Optio
         if let Ok(bytes) = std::fs::read(path) {
             openecraft_core::archive::refuse_newer_file(&bytes)?;
         }
-        io.save_to(path, &prj.to_json()).map(|_| 0)
+        io.save_to(path, &prj.checked_json()?).map(|_| 0)
     }
 }
 

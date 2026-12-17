@@ -484,7 +484,7 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
     let folder = s.folder();
     let older = openecraft_api::builtin::library::forms_without_older(&openecraft_core::fsys::Native, folder.as_deref(), s.project()?, &mut lib)?;
     let n = edit_copy(s, "parts_company_forms", |prj| Ok(forms::merge(prj, lib)))?;
-    Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "frames": n.frames, "shadowed": n.shadowed, "older": older }))
+    Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "report_definitions": n.report_defs, "frames": n.frames, "shadowed": n.shadowed, "older": older }))
 }
 
 fn publish_company_forms(s: &mut Session) -> Result<Value, String> {
@@ -494,7 +494,7 @@ fn publish_company_forms(s: &mut Session) -> Result<Value, String> {
     }
     let json = serde_json::to_string(&lib).unwrap_or_default();
     s.server.save_library(openecraft_parts::api::FORMS_LIBRARY, &json)?;
-    Ok(json!({ "title_blocks": lib.title_blocks.len(), "schemes": lib.schemes.len(), "frames": lib.frames.len(), "bytes": json.len() }))
+    Ok(json!({ "title_blocks": lib.title_blocks.len(), "schemes": lib.schemes.len(), "report_definitions": lib.report_defs.len(), "frames": lib.frames.len(), "bytes": json.len() }))
 }
 
 fn grid_profiles(s: &mut Session, a: &Args) -> Result<Value, String> {
