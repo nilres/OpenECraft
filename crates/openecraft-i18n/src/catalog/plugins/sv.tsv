@@ -12,6 +12,7 @@ A page named {} already exists	Det finns redan en sida med namnet {}
 A page needs a name	En sida behöver ett namn
 A page type key is lower case letters, digits and _: {}	En sidtypsnyckel består av gemener, siffror och _: {}
 A page type that connects automatically must be analysed	En sidtyp som ansluter automatiskt måste analyseras
+A report definition named {} exists already	Det finns redan en rapportdefinition med namnet {}
 A segment cannot be moved below itself	Ett segment kan inte flyttas under sig självt
 A segment needs two different nodes	Ett avsnitt behöver två olika noder
 A standard cannot hold {} yet: only {}	En standard kan inte innehålla {} ännu: bara {}
@@ -275,6 +276,7 @@ Deletes a page template of the project	Tar bort en sidmall i projektet
 Deletes a plot frame of the project that no page uses	Tar bort en ritningsram i projektet som ingen sida använder
 Deletes a potential definition	Tar bort en potentialdefinition
 Deletes a region; the devices in it take the structure of the place around	Tar bort ett område; apparaterna i det får omgivningens struktur
+Deletes a report definition of the project	Tar bort en rapportdefinition i projektet
 Deletes a simulation scenario	Tar bort ett simuleringsscenario
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Tar bort en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den får standarden
 Deletes a wire colour code of the project that no wire or potential uses	Tar bort en ledarfärgskod för projektet som ingen ledare eller potential använder
@@ -501,6 +503,7 @@ Id of the panel item (from mounting_list)	Layoutobjektets ID (från mounting_lis
 Id of the path or reservation	ID för vägen eller reservationen
 Id of the region	Områdets id
 Id of the text	Textens ID
+Id of the wire	Ledningens ID
 Identifier or code of the same level to put it before; empty: at the end	Beteckning eller kod på samma nivå som den ska placeras före; tom: sist
 Identifier, e.g. A1 or CAB1	Beteckning, t.ex. A1 eller CAB1
 Ids of interruption points	ID:n för avbrottspunkter
@@ -527,6 +530,7 @@ Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkte
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
 Invalid item number: {}	Ogiltigt objektnummer: {}
 Invalid region type: {}	Ogiltig områdestyp: {}
+Invalid report definition: {}	Ogiltig rapportdefinition: {}
 Invalid segment name: {}	Ogiltigt segmentnamn: {}
 Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
 Invalid value for {}: {}	Ogiltigt värde för {}: {}
@@ -616,6 +620,7 @@ Lists the PCT loops of the pre-planning and of the P&ID instruments with their d
 Lists the T-junctions, corners, crossings and bridges with their routing and the wires of their connection	Listar T-stycken, hörn, korsningar och bryggor med deras dragning och förbindelsens ledare
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Listar tillbehör som passar till en artikel eller en enhets artiklar, och de artiklar ett tillbehör passar till (projektartiklar, inbyggda och medföljande kataloger)
 Lists the checks of the project check (built-in and of plugins) and whether they run	Listar kontrollerna i projektkontrollen (inbyggda och från plugins) och om de körs
+Lists the code steps of plugins a report definition can name (code): name and title	Listar pluginens kodsteg som en rapportdefinition kan namnge (code): namn och titel
 Lists the connection classes with the number of wires that refer to each	Listar förbindelseklasserna med antalet ledningar som hänvisar till var och en
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Listar kopparskenorna i utvikt form: längd, bockningar i ordning, hål, problem och kapningen från lagerlängder
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Listar enhetsbeskrivningarna för PLC-hårdvara: importerade, från projektartiklarna och de inbyggda generiska
@@ -653,6 +658,7 @@ Lists the reference drawings (DXF / DWG of other trades) of the pages and the le
 Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Listar områdena på en sida (eller på alla sidor) med deras kontur, vad de ger och apparaterna som får det
 Lists the report blocks as a tree by structure level (function, then location) with their pages; fixed pages output from another project are marked frozen	Listar rapportblocken som ett träd efter strukturnivå (funktion, sedan plats) med deras sidor; fasta sidor från ett annat projekt är markerade som frysta
 Lists the report blocks with their report, scheme, groups and generated pages	Listar rapportblocken med deras rapport, schema, grupper och genererade sidor
+Lists the report definitions stored in the project	Listar rapportdefinitionerna som är lagrade i projektet
 Lists the report schemes (named report forms) with their settings	Listar rapportschemana (namngivna rapportformulär) med deras inställningar
 Lists the reports (built-in and of plugins): name for report and title	Listar rapporterna (inbyggda och från plugins): namn för report och titel
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Listar skåplayoutens dragna ledningar som en inkopplingschecklista med ändbehandling, status och förlopp
@@ -770,6 +776,7 @@ Name of the page	Sidans namn
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Platshållarens namn, t.ex. POWER_KW för {POWER_KW}: bokstäver, siffror och _
 Name of the prompt	Promptens namn
 Name of the region	Områdets namn
+Name of the report definition	Rapportdefinitionens namn
 Name of the report scheme (empty: the standard form of the report)	Rapportschemats namn (tomt: rapportens standardformulär)
 Name of the safety function to remove	Namn på säkerhetsfunktionen som ska tas bort
 Name of the scenario	Scenariots namn
@@ -825,6 +832,7 @@ No potential definition {}	Ingen potentialdefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referensritning {}
 No region with id {}	Inget område med id {}
+No report definition named {}	Ingen rapportdefinition med namnet {}
 No routed item {}	Inget draget objekt {}
 No routing path or reservation {}	Ingen dragningsväg eller reservation {}
 No rule for {} and {}	Ingen regel för {} och {}
@@ -981,6 +989,7 @@ Placed by hand: Y offset of its first contact from the insertion point in mm	Pla
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Platshållarvärden KEY=värde; KEY2=värde (får använda {OPTION})
 Places a PLC card (I/O module) in a station: rack, slot, start addresses and device description; readdresses its points	Placerar ett PLC-kort (I/O-modul) i en station: rack, kortplats, startadresser och enhetsbeskrivning; adresserar om dess punkter
 Places a bridge where four wires meet: the connection comes in at one side and goes to the three others, the opposite side first, then the left / upper, then the right / lower	Placerar en brygga där fyra ledare möts: förbindelsen kommer in på en sida och går till de tre andra, den motsatta först, sedan vänster / övre, sedan höger / nedre
+Places a connection definition point on a wire by its id and the share of its length from its start; the connection takes its number, colour, cross-section and connection class	Placerar en förbindelsedefinitionspunkt på en ledning efter dess ID och andelen av dess längd från början; förbindelsen får dess nummer, färg, tvärsnitt och förbindelseklass
 Places a connection definition point on a wire; the connection takes its number, colour, cross-section and connection class	Placerar en förbindelsedefinitionspunkt på en ledning; förbindelsen får dess nummer, färg, tvärsnitt och förbindelseklass
 Places a corner: two wires meet there at a right angle, and connection points facing its arms are wired to it	Placerar ett hörn: där möts två ledare i rät vinkel, och anslutningspunkter som är vända mot dess armar kopplas till det
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Placerar ett riktat T-stycke där tre ledare möts: det anger den apparat som förbindelsens två ledare utgår från (källan) och ordningen på deras mål i stället för schemats ordning
@@ -1158,6 +1167,7 @@ Rows of the pattern	Mönstrets rader
 Rule libraries of standards and customer rule sets with the limits in effect; enables, disables, adds or removes them	Regelbibliotek för standarder och kundregelverk med gällande gränsvärden; aktiverar, inaktiverar, lägger till eller tar bort dem
 Rule number, from 1	Regelnummer, från 1
 Run the check	Kör kontrollen
+Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format	Kör en rapportdefinition utan att spara den: objekten av ett slag som ett filter behåller, sorterade, med en kolumn per format
 Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page	Kör kommandon efter varandra som en enda ändring: ett ångra-steg, med kontroller, rapporter och ritning uppdaterade en gång i slutet. Om ett kommando misslyckas tas hela batchen tillbaka och felet anger steget (räknat från 0). Bara kommandon från tilläggen kan vara steg, inte sessionens verktyg som undo, save_project eller add_page
 SVG, HTML, PDF, DXF and DWG of the pages, production and PLC lists, harness and PLC exchange files, the panel layout in 3D and the translation dictionary	SVG, HTML, PDF, DXF och DWG för sidorna, produktions- och PLC-listor, utbytesfiler för kabelstammar och PLC, skåplayouten i 3D och översättningsordlistan
 Safety function to add or replace (by name): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}	Säkerhetsfunktion att lägga till eller ersätta (efter namn): {name, description, required: A…E, subsystems: [{name, devices, channel2, category: B|One|Two|Three|Four, dc, operations, mttfd, ccf}]}
@@ -1213,6 +1223,7 @@ Settings levels	Inställningsnivåer
 Settings of the project resolved through the program default, company, workstation, user and project levels	Projektets inställningar, bestämda via nivåerna programmets standard, företag, arbetsstation, användare och projekt
 Share of the capacity kept free in percent	Andel av kapaciteten som hålls ledig, i procent
 Share of the opening that frame and bars take, 0 to less than 1	Den andel av öppningen som karm och spröjs tar, 0 till mindre än 1
+Share of the wire's length from its start, 0 to 1	Andel av ledningens längd från början, 0 till 1
 Shield connected at: both, first, second or none	Skärm ansluten vid: both, first, second eller none
 Shift downwards in mm	Förskjutning nedåt i mm
 Shift to the right in mm	Förskjutning åt höger i mm
@@ -1300,6 +1311,7 @@ Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|of
 Stock bar	Lagerstång
 Stock length of rails, ducts and busbars	Lagerlängd för skenor, kanaler och samlingsskenor
 Stock length of the bars	Skenornas lagerlängd
+Stores a report definition in the project, a report of its name beside the built-in ones; a definition of the same name is replaced	Lagrar en rapportdefinition i projektet, en rapport med dess namn bredvid de inbyggda; en definition med samma namn ersätts
 Stores the calibrated factors	Sparar de kalibrerade faktorerna
 Strip along the walls that is no part of the working plane, in mm (default 500)	Remsa längs väggarna som inte ingår i arbetsplanet, i mm (standard 500)
 Structure identifiers, aspects, work areas and letter codes	Strukturbeteckningar, aspekter, arbetsområden och bokstavskoder
@@ -1373,6 +1385,8 @@ The counters this computer kept for the project, by client number	Räknarna som 
 The counting step must be at least 1	Räknesteget måste vara minst 1
 The cross references (default: shown)	Korsreferenserna (standard: visas)
 The cycle time has to be between 1 and 10000 ms	Cykeltiden måste ligga mellan 1 och 10000 ms
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dess namn (snake_case) och titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (ett steg från list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Apparaterna får inte plats på skena {}
 The drawing as DXF text	Ritningen som DXF-text
 The end: from or to	Änden: from eller to
@@ -1390,6 +1404,7 @@ The linked file, relative to the project folder or absolute	Den länkade filen, 
 The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place	Armaturerna i rummets tak finns kvar och lyser med fältet; utan: fältet tar deras plats
 The message text, kept for the list of accepted messages	Meddelandetexten, som sparas för listan över godkända meddelanden
 The name must not be empty	Namnet får inte vara tomt
+The name of a report definition must be snake_case: {}	Namnet på en rapportdefinition måste vara snake_case: {}
 The name of that file	Namnet på den filen
 The number of copies must be between 1 and 100	Antalet kopior måste ligga mellan 1 och 100
 The number of cores must be from 1 to 60	Antalet ledare måste vara från 1 till 60
@@ -1412,6 +1427,7 @@ The reference point of the plot has no latitude and longitude: give both	Tomtens
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Områdena som innehåller en punkt eller en symbol, det innersta först, och strukturen som gäller där
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel av dagsljuset som smutsen lämnar på fönstrens glas, över 0 upp till 1 (standard 0,9)
+The share of the wire's length must be from 0 to 1	Andelen av ledningens längd måste vara mellan 0 och 1
 The standard to copy it from (default: the one it resolves from)	Standarden att kopiera från (standard: den den löses från)
 The standard to copy it into	Standarden att kopiera till
 The standard to remove it from	Standarden att ta bort det från
@@ -1674,6 +1690,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is not a message code as shown by check (e.g. wires.3f9a1c)	{} är ingen meddelandekod som check visar (t.ex. wires.3f9a1c)
 {} is not a message fingerprint as shown by check (code:hash:item)	{} är inget meddelandefingeravtryck som check visar (code:hash:item)
 {} is not in that section	{} ligger inte i det avsnittet
+{} is the name of a built-in report	{} är namnet på en inbyggd rapport
 {} is the source language	{} är källspråket
 {} must be 0 or one of {}	{} måste vara 0 eller en av {}
 {} must be at least {}	{} måste vara minst {}

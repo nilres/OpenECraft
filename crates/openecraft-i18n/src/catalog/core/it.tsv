@@ -336,7 +336,6 @@ Conductor class	Classe del conduttore
 Conductors selected for current-carrying capacity and voltage drop	Conduttori scelti per portata e caduta di tensione
 Conduit	Tubo protettivo
 Connected	Collegato
-Connection definition point on page {} is not applied to its connection	Il punto di definizione collegamento a pagina {} non è applicato al suo collegamento
 Connection definition point on page {} is not on a wire	Il punto di definizione collegamento a pagina {} non si trova su un conduttore
 Connection definitions	Definizioni di collegamento
 Connection list	Lista collegamenti
@@ -347,6 +346,7 @@ Connection point {} lies on another one.	Il punto di connessione {} si trova su 
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Il simbolo di collegamento a pagina {} cabla il suo collegamento ad anello: i simboli del collegamento gli danno più fili di quanti ne servano ai suoi dispositivi
 Connection symbols	Simboli di collegamento
 Connection type	Tipo di connessione
+Connection {}	Collegamento {}
 Connection {} has contradicting connection definition points	Il collegamento {} ha punti di definizione collegamento in contraddizione
 Connections of the conductors	Connessioni dei conduttori
 Connector pin-outs and flat cables	Piedinature dei connettori e cavi piatti
@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono 
 Copper-bonded steel	Acciaio ramato
 Copy ({}) of the archive of {}	Copia ({}) dell'archivio del {}
 Copy ({}) of the archive of {}: {}	Copia ({}) dell'archivio del {}: {}
+Core {}	Anima {}
 Core {} occurs more than once on cable {}	L'anima {} compare più di una volta sul cavo {}
 Cores used	Anime utilizzate
 Cores × cross-section	Anime × sezione
@@ -466,6 +467,7 @@ Daylight: no window to the sky	Luce diurna: nessuna finestra verso il cielo
 Daylight: the room has no window to the sky, asked for {}	Luce diurna: il locale non ha finestre verso il cielo, richiesto {}
 Default {} ({})	Predefinito {} ({})
 Definition	Definizione
+Definition points on no line	Punti di definizione su nessuna linea
 Degree	Grado
 Degree Celsius	Grado Celsius
 Degree Fahrenheit	Grado Fahrenheit
@@ -867,6 +869,7 @@ Hose	Tubo flessibile
 Hose configuration	Configurazione tubi flessibili
 Hose defaults	Valori predefiniti dei tubi flessibili
 Hose list	Lista tubi flessibili
+Hose {}	Tubo flessibile {}
 Hose {} – {} without length	Tubo flessibile {} – {} senza lunghezza
 Hose {} – {}: length {} m shorter than the routed {} m	Tubo flessibile {} – {}: lunghezza {} m inferiore ai {} m instradati
 Hose {}: different media on its wires ({})	Tubo flessibile {}: fluidi diversi sui suoi conduttori ({})
@@ -874,6 +877,7 @@ Hose {}: different nominal sizes on its wires ({})	Tubo flessibile {}: diametri 
 Hose {}: length {} m shorter than its 3D route of {} m	Tubo flessibile {}: lunghezza {} m inferiore al suo percorso 3D di {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Tubo flessibile {}: linea di pressione {} collegata a ritorno / scarico {}
 Hose {}: rated for {} bar, operating pressure {} bar	Tubo flessibile {}: dimensionato per {} bar, pressione di esercizio {} bar
+Hoses	Tubi flessibili
 Hour	Ora
 Hour meter	Contaore
 House connection box	Cassetta di allacciamento
@@ -1039,6 +1043,7 @@ Limit switch NO (NFPA)	Finecorsa NA (NFPA)
 Line reactor	Reattanza di rete
 Linear motor 3-phase	Motore lineare trifase
 Lines of the type {} are drawn dashed.	Le linee del tipo {} vengono disegnate tratteggiate.
+List of values	Elenco di valori
 Literal braces	Parentesi graffe letterali
 Litre per minute	Litro al minuto
 Litre per second	Litro al secondo
@@ -1104,11 +1109,13 @@ Manual switch NO, latching	Interruttore manuale NA, con ritenuta
 Manual work	Lavorazione manuale
 Manufacturer's table	Tabella del produttore
 Manufacturing line (stations as levels)	Linea di produzione (stazioni come livelli)
+Marker {}	Marcatore {}
 Marking (CSV)	Marcatura (CSV)
 Marking (Excel)	Marcatura (Excel)
 Mass	Massa
 Mating faces	Facce di accoppiamento
 Max. pressure (bar)	Pressione max. (bar)
+Maximum	Massimo
 Maximum ambient temperature	Temperatura ambiente massima
 Maximum conductor cross-section	Sezione massima del conduttore
 Maximum installation altitude	Altitudine d'installazione massima
@@ -1146,6 +1153,7 @@ Millibar	Millibar
 Millimetre	Millimetro
 Millisecond	Millisecondo
 Millivolt	Millivolt
+Minimum	Minimo
 Minimum ambient temperature	Temperatura ambiente minima
 Minimum bending radius	Raggio di curvatura minimo
 Minimum clearance	Distanza minima
@@ -1241,6 +1249,8 @@ Names panel item {}, which the files do not have	Nomina l'elemento del quadro {}
 Names section {}, which the files do not have	Nomina la sezione {}, che i file non hanno
 Names structure identifier row {}, which the files do not have	Nomina la riga {} degli identificatori di struttura, che i file non hanno
 Names {}, which the files do not have	Nomina {}, che i file non hanno
+Net {}	Rete {}
+Nets	Reti
 Network (m)	Rete (m)
 Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Conduttori di neutro e di protezione identificati
@@ -1403,6 +1413,7 @@ Overvoltage relay	Relè di massima tensione
 Own item {}	Voce propria {}
 P&ID / process (ISO 10628)	P&ID / processo (ISO 10628)
 P&ID number	Numero P&ID
+PCT loop {}	Loop PCT {}
 PCT loop {} has no instrument in the P&ID	Il loop PCT {} non ha strumenti nel P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Il loop PCT {} è nel P&ID ma non nella preprogettazione
 PCT loop {}: devices not in the schematic yet: {}	Loop PCT {}: dispositivi non ancora nello schema: {}
@@ -1424,6 +1435,7 @@ PLC card 8 digital outputs	Scheda PLC 8 uscite digitali
 PLC card data of {} without PLC points	Dati della scheda PLC di {} senza punti PLC
 PLC card {} is not assigned to a station	La scheda PLC {} non è assegnata a una stazione
 PLC card {}: station {} does not exist	Scheda PLC {}: la stazione {} non esiste
+PLC channel {}	Canale PLC {}
 PLC connection point	Punto di connessione PLC
 PLC data	Dati PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Commenti dei dispositivi PLC per Mitsubishi GX Works (CSV)
@@ -1537,6 +1549,8 @@ Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
 Plug male pin	Pin connettore maschio
 Plug pin and socket	Pin connettore maschio e femmina
+Plug pin {}	Pin del connettore {}
+Plug pins	Pin dei connettori
 Plug tag, e.g. -X10 (default: all plugs)	Sigla del connettore, ad es. -X10 (predefinito: tutti i connettori)
 Plug, socket outlet	Spina, presa
 Plug-in jumper	Ponticello a innesto
@@ -2111,6 +2125,7 @@ Terminal parts	Articoli delle estremità
 Terminal strip data of {} without terminals	Dati della morsettiera di {} senza morsetti
 Terminal strip overview	Panoramica morsettiere
 Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
+Terminal {}	Morsetto {}
 Terminal, square (CH)	Morsetto, quadrato (CH)
 Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
@@ -2234,6 +2249,8 @@ The record of the key {} has the ID {}	Il record della chiave {} ha l'ID {}
 The record {} belongs in {}	Il record {} va in {}
 The reference drawing has no scale	Il disegno di riferimento non ha una scala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Il circuito a relè del livello 2 montato in un armadio su due livelli di montaggio: interruttore automatico e morsettiera sulla piastra di montaggio, il relè su una piastra su distanziali davanti ad essa con la propria guida di montaggio e la propria canalina, pulsanti e lampade nella porta; i fili tra i due livelli sono instradati in 3D attorno alla piastra e forniscono le loro lunghezze, la piastra ha il proprio schema di foratura e i suoi distanziali sono forati nella piastra di montaggio.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	La definizione di report usa {}, che questa versione di OpenECraft non conosce: potrebbe richiedere una versione più recente
+The report step {} gave a row with {} values for {} columns	Il passo di report {} ha dato una riga con {} valori per {} colonne
 The representation type {} is not active in this project	Il tipo di rappresentazione {} non è attivo in questo progetto
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	L'illuminamento richiesto non può essere negativo, l'uniformità è compresa tra 0 e 1
 The result of a format needs at least one part	Il risultato di un formato richiede almeno una parte
@@ -2339,7 +2356,9 @@ Tripping characteristic	Caratteristica di intervento
 Trunking	Canalina
 Tube	Tubo
 Tubes	Tubi
+Tubing	Tubi
 Tubing / piping list	Lista tubi / tubazioni
+Tubing {}	Tubo {}
 Turned once (quarter landing)	Con una svolta (pianerottolo d'angolo)
 Turned twice (two quarter landings)	Con due svolte (due pianerottoli d'angolo)
 Twin ferrule	Puntalino doppio
@@ -2379,6 +2398,7 @@ Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown macro	Macro sconosciuta
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown object: {}	Oggetto sconosciuto: {}
+Unknown report step: {}	Passo di report sconosciuto: {}
 Unknown representation type: {}	Tipo di rappresentazione sconosciuto: {}
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}

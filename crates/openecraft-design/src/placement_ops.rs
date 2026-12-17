@@ -87,7 +87,12 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     } else if !placement {
         return Err(placements::no_placement(&tag));
     }
-    let mut new = SymbolInst { id: prj.new_id(), sym: sym.to_string(), pos, rot, mirror, pins: def.pins.iter().map(|pin| pin.label.to_string()).collect(), ..SymbolInst::default() };
+    // Drawn with a symbol of the same kind it shows the connection point designations of the function.
+    let pins = match old.func == def.func && f.pins.len() == def.pins.len() {
+        true => f.pins.clone(),
+        false => def.pins.iter().map(|pin| pin.label.to_string()).collect(),
+    };
+    let mut new = SymbolInst { id: prj.new_id(), sym: sym.to_string(), pos, rot, mirror, pins, ..SymbolInst::default() };
     new.set_tag(tag);
     properties::apply_default_scheme(prj, &mut new);
     let new_id = new.id;

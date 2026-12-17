@@ -339,7 +339,6 @@ Conductor class	Klasa żyły
 Conductors selected for current-carrying capacity and voltage drop	Przewody dobrane pod względem obciążalności i spadku napięcia
 Conduit	Rura instalacyjna
 Connected	Zajęte
-Connection definition point on page {} is not applied to its connection	Punkt definicji połączenia na stronie {} nie został zastosowany do swojego połączenia
 Connection definition point on page {} is not on a wire	Punkt definicji połączenia na stronie {} nie leży na przewodzie
 Connection definitions	Definicje połączeń
 Connection list	Lista połączeń
@@ -350,6 +349,7 @@ Connection point {} lies on another one.	Punkt połączenia {} leży na innym.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol połączenia na stronie {} łączy swoje połączenie w pętlę: symbole połączenia dają mu więcej przewodów, niż potrzebują jego urządzenia
 Connection symbols	Symbole połączeń
 Connection type	Rodzaj przyłącza
+Connection {}	Połączenie {}
 Connection {} has contradicting connection definition points	Połączenie {} ma sprzeczne punkty definicji połączenia
 Connections of the conductors	Połączenia przewodów
 Connector pin-outs and flat cables	Rozkłady pinów złączy i kable płaskie
@@ -403,6 +403,7 @@ Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga
 Copper-bonded steel	Stal miedziowana
 Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
 Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
+Core {}	Żyła {}
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
@@ -473,6 +474,7 @@ Daylight: no window to the sky	Światło dzienne: brak okna skierowanego na nieb
 Daylight: the room has no window to the sky, asked for {}	Światło dzienne: pomieszczenie nie ma okna skierowanego na niebo, wymagane {}
 Default {} ({})	Domyślnie {} ({})
 Definition	Definicja
+Definition points on no line	Punkty definicji poza linią
 Degree	Stopień
 Degree Celsius	Stopień Celsjusza
 Degree Fahrenheit	Stopień Fahrenheita
@@ -877,6 +879,7 @@ Hose	Wąż
 Hose configuration	Konfiguracja węży
 Hose defaults	Wartości domyślne węży
 Hose list	Lista węży
+Hose {}	Wąż {}
 Hose {} – {} without length	Wąż {} – {} bez długości
 Hose {} – {}: length {} m shorter than the routed {} m	Wąż {} – {}: długość {} m krótsza niż poprowadzone {} m
 Hose {}: different media on its wires ({})	Wąż {}: różne media na jego przewodach ({})
@@ -884,6 +887,7 @@ Hose {}: different nominal sizes on its wires ({})	Wąż {}: różne średnice n
 Hose {}: length {} m shorter than its 3D route of {} m	Wąż {}: długość {} m krótsza niż jego trasa 3D o długości {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Wąż {}: przewód ciśnieniowy {} połączony z powrotem / odpowietrzeniem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Wąż {}: przewidziany na {} bar, ciśnienie robocze {} bar
+Hoses	Węże
 Hour	Godzina
 Hour meter	Licznik godzin pracy
 House connection box	Złącze kablowe
@@ -1049,6 +1053,7 @@ Limit switch NO (NFPA)	Wyłącznik krańcowy NO (NFPA)
 Line reactor	Dławik sieciowy
 Linear motor 3-phase	Silnik liniowy 3-fazowy
 Lines of the type {} are drawn dashed.	Linie typu {} są rysowane jako kreskowe.
+List of values	Lista wartości
 Literal braces	Nawiasy klamrowe (dosłownie)
 Litre per minute	Litr na minutę
 Litre per second	Litr na sekundę
@@ -1114,11 +1119,13 @@ Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
 Manual work	Praca ręczna
 Manufacturer's table	Tabela producenta
 Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
+Marker {}	Oznacznik {}
 Marking (CSV)	Oznaczenia (CSV)
 Marking (Excel)	Oznaczenia (Excel)
 Mass	Masa
 Mating faces	Strony styku
 Max. pressure (bar)	Maks. ciśnienie (bar)
+Maximum	Maksimum
 Maximum ambient temperature	Maksymalna temperatura otoczenia
 Maximum conductor cross-section	Maksymalny przekrój przewodu
 Maximum installation altitude	Maksymalna wysokość ustawienia
@@ -1156,6 +1163,7 @@ Millibar	Milibar
 Millimetre	Milimetr
 Millisecond	Milisekunda
 Millivolt	Miliwolt
+Minimum	Minimum
 Minimum ambient temperature	Minimalna temperatura otoczenia
 Minimum bending radius	Minimalny promień gięcia
 Minimum clearance	Minimalny odstęp
@@ -1251,6 +1259,8 @@ Names panel item {}, which the files do not have	Wskazuje element szafy {}, któ
 Names section {}, which the files do not have	Wskazuje sekcję {}, której nie ma w plikach
 Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
+Net {}	Sieć {}
+Nets	Sieci
 Network (m)	Sieć (m)
 Neutral (N)	Przewód neutralny (N)
 Neutral and protective conductors identified	Przewody neutralne i ochronne oznaczone
@@ -1414,6 +1424,7 @@ Overvoltage relay	Przekaźnik nadnapięciowy
 Own item {}	Własny punkt {}
 P&ID / process (ISO 10628)	P&ID / procesy (ISO 10628)
 P&ID number	Numer P&ID
+PCT loop {}	Pętla AKPiA {}
 PCT loop {} has no instrument in the P&ID	Pętla AKPiA {} nie ma przyrządu na schemacie P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Pętla AKPiA {} jest na schemacie P&ID, ale nie w planowaniu wstępnym
 PCT loop {}: devices not in the schematic yet: {}	Pętla AKPiA {}: urządzenia jeszcze nie na schemacie: {}
@@ -1435,6 +1446,7 @@ PLC card 8 digital outputs	Karta PLC 8 wyjść cyfrowych
 PLC card data of {} without PLC points	Dane karty PLC {} bez punktów PLC
 PLC card {} is not assigned to a station	Karta PLC {} nie jest przypisana do stacji
 PLC card {}: station {} does not exist	Karta PLC {}: stacja {} nie istnieje
+PLC channel {}	Kanał PLC {}
 PLC connection point	Punkt połączenia PLC
 PLC data	Dane PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Komentarze urządzeń PLC dla Mitsubishi GX Works (CSV)
@@ -1549,6 +1561,8 @@ Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
 Plug male pin	Pin męski wtyku
 Plug pin and socket	Pin i gniazdo wtyku
+Plug pin {}	Pin wtyku {}
+Plug pins	Piny wtyków
 Plug tag, e.g. -X10 (default: all plugs)	Oznaczenie złącza, np. -X10 (domyślnie: wszystkie złącza)
 Plug, socket outlet	Wtyczka, gniazdo wtyczkowe
 Plug-in jumper	Mostek wtykowy
@@ -2126,6 +2140,7 @@ Terminal parts	Części końcówek
 Terminal strip data of {} without terminals	Dane listwy zaciskowej {} bez zacisków
 Terminal strip overview	Przegląd listew zaciskowych
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
+Terminal {}	Zacisk {}
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
@@ -2251,6 +2266,8 @@ The record of the key {} has the ID {}	Rekord klucza {} ma ID {}
 The record {} belongs in {}	Rekord {} należy do {}
 The reference drawing has no scale	Rysunek referencyjny nie ma skali
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Układ przekaźnikowy z poziomu 2 zabudowany w szafie na dwóch poziomach montażowych: wyłącznik nadprądowy i listwa zaciskowa na płycie montażowej, przekaźnik na płycie na kołkach dystansowych przed nią z własną szyną montażową i korytkiem kablowym, przyciski i lampki w drzwiach; przewody między dwoma poziomami są prowadzone w 3D wokół płyty i podają swoje długości, płyta ma własny plan wierceń, a jej kołki dystansowe są wiercone w płycie montażowej.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Definicja raportu używa {}, czego ta wersja OpenECraft nie zna: może wymagać nowszej wersji
+The report step {} gave a row with {} values for {} columns	Krok raportu {} zwrócił wiersz z liczbą wartości {} dla liczby kolumn {}
 The representation type {} is not active in this project	Typ reprezentacji {} nie jest aktywny w tym projekcie
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Wymagane natężenie oświetlenia nie może być ujemne, równomierność mieści się między 0 a 1
 The result of a format needs at least one part	Wynik formatu wymaga co najmniej jednej części
@@ -2357,7 +2374,9 @@ Tripping characteristic	Charakterystyka wyzwalania
 Trunking	Kanał kablowy
 Tube	Przewód rurowy (wąż)
 Tubes	Węże
+Tubing	Rury
 Tubing / piping list	Lista rur / przewodów rurowych
+Tubing {}	Rura {}
 Turned once (quarter landing)	Zabiegowe raz (spocznik narożny)
 Turned twice (two quarter landings)	Zabiegowe dwa razy (dwa spoczniki narożne)
 Twin ferrule	Tulejka podwójna
@@ -2397,6 +2416,7 @@ Unknown letter-code class: {}	Nieznana klasa kodu literowego: {}
 Unknown macro	Nieznane makro
 Unknown name {} in the formula	Nieznana nazwa {} w formule
 Unknown object: {}	Nieznany obiekt: {}
+Unknown report step: {}	Nieznany krok raportu: {}
 Unknown representation type: {}	Nieznany typ reprezentacji: {}
 Unknown revision	Nieznana rewizja
 Unknown settings level: {}	Nieznany poziom ustawień: {}

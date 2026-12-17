@@ -577,6 +577,12 @@ glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer av
 repère, adresse et désignations. Commande :
 `list_unplaced`.
 
+La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
+ses éléments dans l'implantation d'armoire, chacun avec son type de représentation
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), sa
+position et si ses points de connexion sont évalués (`analysed`) ; un appareil placé nulle
+part a une liste vide.
+
 ## Langues
 
 Anglais, allemand, français, espagnol, portugais (Brésil), italien, néerlandais,

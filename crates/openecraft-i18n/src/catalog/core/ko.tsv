@@ -322,7 +322,6 @@ Conductor class	도체 등급
 Conductors selected for current-carrying capacity and voltage drop	허용 전류와 전압 강하에 따라 도체 선정
 Conduit	전선관
 Connected	연결됨
-Connection definition point on page {} is not applied to its connection	페이지 {}의 연결 정의점이 해당 연결에 적용되지 않았습니다
 Connection definition point on page {} is not on a wire	페이지 {}의 연결 정의점이 전선 위에 있지 않습니다
 Connection definitions	연결 정의
 Connection list	연결 목록
@@ -333,6 +332,7 @@ Connection point {} lies on another one.	연결 지점 {}이(가) 다른 연결 
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	페이지 {}의 연결 기호가 연결을 고리 모양으로 배선합니다: 연결의 기호가 장치에 필요한 것보다 많은 전선을 만듭니다
 Connection symbols	연결 기호
 Connection type	연결 유형
+Connection {}	연결 {}
 Connection {} has contradicting connection definition points	연결 {}에 서로 모순되는 연결 정의점이 있습니다
 Connections of the conductors	도체의 접속
 Connector pin-outs and flat cables	커넥터 핀 배치와 리본 케이블
@@ -383,6 +383,7 @@ Copper bar {}: {} segments need {} bends	동바 {}: 구간 {}개에는 굽힘 {}
 Copper-bonded steel	동피복강
 Copy ({}) of the archive of {}	{1} 아카이브의 사본({0})
 Copy ({}) of the archive of {}: {}	{1} 아카이브의 사본({0}): {2}
+Core {}	심선 {}
 Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
@@ -450,6 +451,7 @@ Daylight: no window to the sky	주광: 하늘로 난 창문 없음
 Daylight: the room has no window to the sky, asked for {}	주광: 방에 하늘로 난 창문이 없으며 {}이(가) 요구됩니다
 Default {} ({})	기본값 {} ({})
 Definition	정의
+Definition points on no line	선 위에 없는 정의점
 Degree	도
 Delete projects	프로젝트 삭제
 Delivery date	납품일
@@ -842,6 +844,7 @@ Hose	호스
 Hose configuration	호스 구성
 Hose defaults	호스 기본값
 Hose list	호스 목록
+Hose {}	호스 {}
 Hose {} – {} without length	길이 없는 호스 {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	호스 {0} – {1}: 길이 {2} m가 배선 경로 {3} m보다 짧음
 Hose {}: different media on its wires ({})	호스 {}: 전선마다 매체가 다름({})
@@ -849,6 +852,7 @@ Hose {}: different nominal sizes on its wires ({})	호스 {}: 전선마다 호�
 Hose {}: length {} m shorter than its 3D route of {} m	호스 {0}: 길이 {1} m가 3D 경로 {2} m보다 짧음
 Hose {}: pressure line {} connected to return / exhaust {}	호스 {0}: 압력 라인 {1}이(가) 리턴 / 배기 {2}에 연결됨
 Hose {}: rated for {} bar, operating pressure {} bar	호스 {0}: 정격 {1} bar, 작동 압력 {2} bar
+Hoses	호스
 Hour	시간
 Hour meter	운전 시간계
 House connection box	인입함
@@ -997,6 +1001,7 @@ Limit switch NO (NFPA)	리밋 스위치 a접점(NFPA)
 Line reactor	라인 리액터
 Linear motor 3-phase	3상 리니어 모터
 Lines of the type {} are drawn dashed.	{} 유형의 선은 파선으로 그려집니다.
+List of values	값 목록
 Literal braces	중괄호(리터럴)
 Litre per minute	분당 리터
 Litre per second	초당 리터
@@ -1061,11 +1066,13 @@ Manual switch NO, latching	수동 스위치 a접점, 래칭
 Manual work	수작업
 Manufacturer's table	제조업체 표
 Manufacturing line (stations as levels)	제조 라인(스테이션을 레벨로)
+Marker {}	마커 {}
 Marking (CSV)	마킹(CSV)
 Marking (Excel)	마킹(Excel)
 Mass	질량
 Mating faces	결합면
 Max. pressure (bar)	최대 압력(bar)
+Maximum	최대
 Maximum ambient temperature	최대 주위 온도
 Maximum conductor cross-section	최대 도체 단면적
 Maximum installation altitude	최대 설치 고도
@@ -1102,6 +1109,7 @@ Millibar	밀리바
 Millimetre	밀리미터
 Millisecond	밀리초
 Millivolt	밀리볼트
+Minimum	최소
 Minimum ambient temperature	최소 주위 온도
 Minimum bending radius	최소 굽힘 반경
 Minimum clearance	최소 이격 거리
@@ -1196,6 +1204,8 @@ Names panel item {}, which the files do not have	파일에 없는 패널 항목 
 Names section {}, which the files do not have	파일에 없는 구역 {}을(를) 가리킵니다
 Names structure identifier row {}, which the files do not have	파일에 없는 구조 식별자 행 {}을(를) 가리킵니다
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
+Net {}	네트 {}
+Nets	네트
 Network (m)	네트워크(m)
 Neutral (N)	중성선(N)
 Neutral and protective conductors identified	중성선과 보호 도체 표시됨
@@ -1349,6 +1359,7 @@ Overvoltage relay	과전압 릴레이
 Own item {}	자체 항목 {}
 P&ID / process (ISO 10628)	P&ID / 공정(ISO 10628)
 P&ID number	P&ID 번호
+PCT loop {}	PCT 루프 {}
 PCT loop {} has no instrument in the P&ID	PCT 루프 {}에 P&ID의 계기가 없습니다
 PCT loop {} is in the P&ID but not in the pre-planning	PCT 루프 {}이(가) P&ID에는 있지만 사전 계획에는 없습니다
 PCT loop {}: devices not in the schematic yet: {}	PCT 루프 {}: 아직 회로도에 없는 장치: {}
@@ -1370,6 +1381,7 @@ PLC card 8 digital outputs	PLC 카드 디지털 출력 8점
 PLC card data of {} without PLC points	PLC 포인트가 없는 {}의 PLC 카드 데이터
 PLC card {} is not assigned to a station	PLC 카드 {}이(가) 스테이션에 지정되지 않았습니다
 PLC card {}: station {} does not exist	PLC 카드 {0}: 스테이션 {1}이(가) 없습니다
+PLC channel {}	PLC 채널 {}
 PLC connection point	PLC 연결 지점
 PLC data	PLC 데이터
 PLC device comments for Mitsubishi GX Works (CSV)	Mitsubishi GX Works용 PLC 디바이스 주석(CSV)
@@ -1481,6 +1493,8 @@ Plug data of {} without pins	핀이 없는 {}의 플러그 데이터
 Plug female socket	플러그 암 소켓
 Plug male pin	플러그 수 핀
 Plug pin and socket	플러그 핀 및 소켓
+Plug pin {}	플러그 핀 {}
+Plug pins	플러그 핀
 Plug tag, e.g. -X10 (default: all plugs)	플러그 태그, 예: -X10 (기본값: 모든 플러그)
 Plug, socket outlet	플러그, 콘센트
 Plug-in jumper	플러그인 점퍼
@@ -2048,6 +2062,7 @@ Terminal parts	단말 부품
 Terminal strip data of {} without terminals	단자가 없는 {}의 단자대 데이터
 Terminal strip overview	단자대 개요
 Terminal strips and PLC addresses	단자대 및 PLC 주소
+Terminal {}	단자 {}
 Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
 Termination (to)	마감(끝)
@@ -2156,6 +2171,8 @@ The record of the key {} has the ID {}	키 {}의 레코드 ID는 {}입니다
 The record {} belongs in {}	레코드 {}은(는) {}에 있어야 합니다
 The reference drawing has no scale	참조 도면에 배율이 없습니다
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	레벨 2의 릴레이 회로를 장착 레벨이 두 개인 외함에 넣은 예: 장착 플레이트에 차단기와 단자대, 그 앞 스페이서 위의 판에 릴레이와 전용 장착 레일 및 케이블 덕트, 도어에 누름 버튼과 램프. 두 레벨 사이의 전선은 판을 돌아 3D로 배선되어 길이를 제공하고, 판에는 전용 드릴링 패턴이 있으며 스페이서는 장착 플레이트에 드릴링됩니다.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	보고서 정의가 이 버전의 OpenECraft에서 알 수 없는 {}을(를) 사용합니다: 최신 버전이 필요할 수 있습니다
+The report step {} gave a row with {} values for {} columns	보고서 단계 {}에서 값이 {}개인 행을 반환했지만 열은 {}개입니다
 The representation type {} is not active in this project	표현 유형 {}은(는) 이 프로젝트에서 활성화되어 있지 않습니다
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	필요 조도는 음수일 수 없으며 균제도는 0~1 사이입니다
 The result of a format needs at least one part	형식의 결과에는 부분이 하나 이상 필요합니다
@@ -2259,7 +2276,9 @@ Tripping characteristic	트립 특성
 Trunking	케이블 덕트
 Tube	튜브
 Tubes	튜브
+Tubing	튜브
 Tubing / piping list	튜브 / 배관 목록
+Tubing {}	튜브 {}
 Turned once (quarter landing)	한 번 꺾임 (모서리 참)
 Turned twice (two quarter landings)	두 번 꺾임 (모서리 참 두 개)
 Twin ferrule	이중 페룰
@@ -2299,6 +2318,7 @@ Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown macro	알 수 없는 매크로
 Unknown name {} in the formula	수식에 알 수 없는 이름 {}이(가) 있습니다
 Unknown object: {}	알 수 없는 개체: {}
+Unknown report step: {}	알 수 없는 보고서 단계: {}
 Unknown representation type: {}	알 수 없는 표현 유형: {}
 Unknown revision	알 수 없는 개정
 Unknown settings level: {}	알 수 없는 설정 수준: {}

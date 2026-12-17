@@ -336,7 +336,6 @@ Conductor class	Клас провідника
 Conductors selected for current-carrying capacity and voltage drop	Провідники вибрані за допустимим струмом і спадом напруги
 Conduit	Монтажна труба
 Connected	Зайнято
-Connection definition point on page {} is not applied to its connection	Точку визначення з’єднання на сторінці {} не застосовано до її з’єднання
 Connection definition point on page {} is not on a wire	Точка визначення з’єднання на сторінці {} не лежить на проводі
 Connection definitions	Визначення з’єднань
 Connection list	Перелік з’єднань
@@ -347,6 +346,7 @@ Connection point {} lies on another one.	Точка підключення {} л
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ з'єднання на сторінці {} з'єднує своє з'єднання в петлю: символи з'єднання дають йому більше проводів, ніж потрібно його пристроям
 Connection symbols	Символи з'єднань
 Connection type	Тип підключення
+Connection {}	З’єднання {}
 Connection {} has contradicting connection definition points	З’єднання {} має суперечливі точки визначення з’єднання
 Connections of the conductors	З'єднання провідників
 Connector pin-outs and flat cables	Розпіновки роз'ємів і плоскі кабелі
@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ді�
 Copper-bonded steel	Обміднена сталь
 Copy ({}) of the archive of {}	Копія ({}) архіву від {}
 Copy ({}) of the archive of {}: {}	Копія ({}) архіву від {}: {}
+Core {}	Жила {}
 Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
@@ -466,6 +467,7 @@ Daylight: no window to the sky	Денне світло: немає вікна, �
 Daylight: the room has no window to the sky, asked for {}	Денне світло: приміщення не має вікна, що виходить на небо, потрібно {}
 Default {} ({})	Типово {} ({})
 Definition	Визначення
+Definition points on no line	Точки визначення поза лінією
 Degree	Градус
 Degree Celsius	Градус Цельсія
 Degree Fahrenheit	Градус Фаренгейта
@@ -867,6 +869,7 @@ Hose	Шланг
 Hose configuration	Конфігурація шлангів
 Hose defaults	Параметри шлангів за замовчуванням
 Hose list	Перелік шлангів
+Hose {}	Шланг {}
 Hose {} – {} without length	Шланг {} – {} без довжини
 Hose {} – {}: length {} m shorter than the routed {} m	Шланг {} – {}: довжина {} м менша за прокладені {} м
 Hose {}: different media on its wires ({})	Шланг {}: різні середовища на його проводах ({})
@@ -874,6 +877,7 @@ Hose {}: different nominal sizes on its wires ({})	Шланг {}: різні н�
 Hose {}: length {} m shorter than its 3D route of {} m	Шланг {}: довжина {} м менша за його 3D-трасу {} м
 Hose {}: pressure line {} connected to return / exhaust {}	Шланг {}: напірну лінію {} з’єднано зі зливом / випуском {}
 Hose {}: rated for {} bar, operating pressure {} bar	Шланг {}: розрахований на {} bar, робочий тиск {} bar
+Hoses	Шланги
 Hour	Година
 Hour meter	Лічильник мотогодин
 House connection box	Вступний щит
@@ -1039,6 +1043,7 @@ Limit switch NO (NFPA)	Кінцевий вимикач, замикальний (
 Line reactor	Мережевий дросель
 Linear motor 3-phase	Лінійний двигун трифазний
 Lines of the type {} are drawn dashed.	Лінії типу {} малюються штриховими.
+List of values	Список значень
 Literal braces	Фігурні дужки (буквально)
 Litre per minute	Літр за хвилину
 Litre per second	Літр за секунду
@@ -1104,11 +1109,13 @@ Manual switch NO, latching	Ручний вимикач, замикальний, 
 Manual work	Ручна робота
 Manufacturer's table	Таблиця виробника
 Manufacturing line (stations as levels)	Виробнича лінія (станції як рівні)
+Marker {}	Маркер {}
 Marking (CSV)	Маркування (CSV)
 Marking (Excel)	Маркування (Excel)
 Mass	Маса
 Mating faces	Боки з'єднання
 Max. pressure (bar)	Макс. тиск (bar)
+Maximum	Максимум
 Maximum ambient temperature	Максимальна температура навколишнього середовища
 Maximum conductor cross-section	Максимальний переріз провідника
 Maximum installation altitude	Максимальна висота встановлення
@@ -1146,6 +1153,7 @@ Millibar	Мілібар
 Millimetre	Міліметр
 Millisecond	Мілісекунда
 Millivolt	Мілівольт
+Minimum	Мінімум
 Minimum ambient temperature	Мінімальна температура навколишнього середовища
 Minimum bending radius	Мінімальний радіус згину
 Minimum clearance	Мінімальна відстань
@@ -1241,6 +1249,8 @@ Names panel item {}, which the files do not have	Посилається на е�
 Names section {}, which the files do not have	Посилається на розділ {}, якого немає у файлах
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
+Net {}	Мережа {}
+Nets	Мережі
 Network (m)	Мережа (м)
 Neutral (N)	Нейтральний провідник (N)
 Neutral and protective conductors identified	Нульові та захисні провідники позначені
@@ -1403,6 +1413,7 @@ Overvoltage relay	Реле максимальної напруги
 Own item {}	Власний пункт {}
 P&ID / process (ISO 10628)	P&ID / технологія (ISO 10628)
 P&ID number	Номер P&ID
+PCT loop {}	Контур КВПіА {}
 PCT loop {} has no instrument in the P&ID	Контур КВПіА {} не має приладу на P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Контур КВПіА {} є на P&ID, але не в попередньому плануванні
 PCT loop {}: devices not in the schematic yet: {}	Контур КВПіА {}: пристрої, яких ще немає на схемі: {}
@@ -1424,6 +1435,7 @@ PLC card 8 digital outputs	Плата ПЛК, 8 дискретних виход�
 PLC card data of {} without PLC points	Дані плати ПЛК {} без точок ПЛК
 PLC card {} is not assigned to a station	Плату ПЛК {} не призначено станції
 PLC card {}: station {} does not exist	Плата ПЛК {}: станція {} не існує
+PLC channel {}	Канал ПЛК {}
 PLC connection point	Точка підключення ПЛК
 PLC data	Дані ПЛК
 PLC device comments for Mitsubishi GX Works (CSV)	Коментарі пристроїв ПЛК для Mitsubishi GX Works (CSV)
@@ -1537,6 +1549,8 @@ Plug data of {} without pins	Дані штекера {} без штирів
 Plug female socket	Гніздо штекера
 Plug male pin	Штир штекера
 Plug pin and socket	Штир і гніздо штекера
+Plug pin {}	Штир штекера {}
+Plug pins	Штирі штекерів
 Plug tag, e.g. -X10 (default: all plugs)	Позначення роз'єму, напр. -X10 (типово: усі роз'єми)
 Plug, socket outlet	Вилка, штепсельна розетка
 Plug-in jumper	Вставна перемичка
@@ -2111,6 +2125,7 @@ Terminal parts	Артикули наконечників
 Terminal strip data of {} without terminals	Дані клемної колодки {} без клем
 Terminal strip overview	Огляд клемних колодок
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
+Terminal {}	Клема {}
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
@@ -2234,6 +2249,8 @@ The record of the key {} has the ID {}	Запис ключа {} має ID {}
 The record {} belongs in {}	Запис {} має бути в {}
 The reference drawing has no scale	В опорного креслення немає масштабу
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейна схема рівня 2, вбудована в шафу на двох монтажних рівнях: автоматичний вимикач і клемна колодка на монтажній панелі, реле на панелі на стійках перед нею з власною монтажною рейкою та кабельним каналом, кнопки й лампи у дверях; проводи між двома рівнями прокладаються в 3D навколо панелі й дають свої довжини, панель має власне креслення свердління, а її стійки свердляться в монтажній панелі.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Визначення звіту використовує {}, невідоме цій версії OpenECraft: можливо, потрібна новіша версія
+The report step {} gave a row with {} values for {} columns	Крок звіту {} повернув рядок, де значень: {}, а стовпців: {}
 The representation type {} is not active in this project	Тип подання {} не активний у цьому проєкті
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Потрібна освітленість не може бути від’ємною, рівномірність лежить між 0 і 1
 The result of a format needs at least one part	Результату формату потрібна принаймні одна частина
@@ -2339,7 +2356,9 @@ Tripping characteristic	Характеристика розчеплення
 Trunking	Кабельний короб
 Tube	Трубка
 Tubes	Шланги
+Tubing	Труби
 Tubing / piping list	Перелік труб / шлангів
+Tubing {}	Труба {}
 Turned once (quarter landing)	З одним поворотом (кутовий майданчик)
 Turned twice (two quarter landings)	З двома поворотами (два кутові майданчики)
 Twin ferrule	Подвійний наконечник-гільза
@@ -2379,6 +2398,7 @@ Unknown letter-code class: {}	Невідомий клас літерного к�
 Unknown macro	Невідомий макрос
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown object: {}	Невідомий об’єкт: {}
+Unknown report step: {}	Невідомий крок звіту: {}
 Unknown representation type: {}	Невідомий тип подання: {}
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}

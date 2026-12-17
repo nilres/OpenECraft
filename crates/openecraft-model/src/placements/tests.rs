@@ -153,3 +153,17 @@ fn auxiliary_changes_main_functions_only() {
     s.auxiliary = false;
     assert!(!serde_json::to_string(&s).unwrap().contains("auxiliary"));
 }
+
+#[test]
+fn a_property_of_a_function_is_read_without_a_search_for_its_placements() {
+    use crate::properties::{get, keep_device_symbols, Object};
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", crate::model::PageKind::Schematic)], ..Default::default() };
+    for id in 10..13 {
+        prj.pages[0].symbols.push(SymbolInst { id, tag: "-K1".into(), function_text: format!("Text {id}"), ..Default::default() });
+    }
+    let _kept = keep_device_symbols(&prj);
+    for id in 10..13 {
+        assert_eq!(get(&prj, &Object::Function(id), "function.function_text"), format!("Text {id}"));
+    }
+    assert!(prj.places().is_empty(), "every entry is a search through the pages");
+}

@@ -437,7 +437,6 @@ Conductor kind	Leiterart	Type de conducteur	Tipo de conductor
 Conductors selected for current-carrying capacity and voltage drop	Leiter nach Strombelastbarkeit und Spannungsfall ausgewählt	Conducteurs choisis selon le courant admissible et la chute de tension	Conductores elegidos según la intensidad admisible y la caída de tensión
 Conduit	Installationsrohr	Conduit	Tubo protector
 Connected	Belegt	Raccordées	Conectadas
-Connection definition point on page {} is not applied to its connection	Verbindungsdefinitionspunkt auf Seite {} ist nicht auf seine Verbindung angewendet	Le point de définition de liaison en page {} n'est pas appliqué à sa liaison	El punto de definición de conexión en la página {} no está aplicado a su conexión
 Connection definition point on page {} is not on a wire	Verbindungsdefinitionspunkt auf Seite {} liegt nicht auf einer Verbindung	Le point de définition de liaison en page {} n'est pas sur un fil	El punto de definición de conexión en la página {} no está sobre un cable
 Connection definitions	Verbindungsdefinitionen	Définitions de connexion	Definiciones de conexión
 Connection list	Verbindungsliste	Liste des liaisons	Lista de conexiones
@@ -449,6 +448,7 @@ Connection scope	Verbindungsbereich	Portée de connexion	Ámbito de conexión
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Verbindungssymbol auf Seite {} verdrahtet seine Verbindung in einer Schleife: die Symbole der Verbindung geben ihr mehr Drähte, als ihre Geräte brauchen	Le symbole de liaison en page {} câble sa liaison en boucle : les symboles de la liaison lui donnent plus de fils que ses appareils n'en ont besoin	El símbolo de conexión en la página {} cablea su conexión en bucle: los símbolos de la conexión le dan más hilos de los que necesitan sus dispositivos
 Connection symbols	Verbindungssymbole	Symboles de liaison	Símbolos de conexión
 Connection type	Anschlussart	Type de raccordement	Tipo de conexión
+Connection {}	Verbindung {}	Liaison {}	Conexión {}
 Connection {} has contradicting connection definition points	Verbindung {} hat widersprüchliche Verbindungsdefinitionspunkte	La liaison {} a des points de définition contradictoires	La conexión {} tiene puntos de definición contradictorios
 Connections of the conductors	Verbindungen der Leiter	Connexions des conducteurs	Conexiones de los conductores
 Connector pin-outs and flat cables	Steckerbelegungen und Flachbandkabel	Brochages des connecteurs et câbles plats	Asignación de pines de conectores y cables planos
@@ -503,6 +503,7 @@ Copper bar {}: {} segments need {} bends	Kupferschiene {}: {} Abschnitte brauche
 Copper-bonded steel	Verkupferter Stahl	Acier cuivré	Acero cobreado
 Copy ({}) of the archive of {}	Kopie ({}) des Archivs vom {}	Copie ({}) de l'archive du {}	Copia ({}) del archivo del {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) des Archivs vom {}: {}	Copie ({}) de l'archive du {} : {}	Copia ({}) del archivo del {}: {}
+Core {}	Ader {}	Âme {}	Núcleo {}
 Core {} occurs more than once on cable {}	Ader {} kommt am Kabel {} mehr als einmal vor	Le conducteur {} apparaît plus d'une fois sur le câble {}	El conductor {} aparece más de una vez en la manguera {}
 Cores used	Adern belegt	Âmes utilisées	Núcleos usados
 Cores × cross-section	Adern × Querschnitt	Âmes × section	Núcleos × sección
@@ -577,6 +578,7 @@ Daylight: no window to the sky	Tageslicht: kein Fenster zum Himmel	Lumière du j
 Daylight: the room has no window to the sky, asked for {}	Tageslicht: der Raum hat kein Fenster zum Himmel, gefordert {}	Lumière du jour : la salle n'a aucune fenêtre vers le ciel, demandé {}	Luz diurna: la sala no tiene ninguna ventana hacia el cielo, requerido {}
 Default {} ({})	Vorgabe {} ({})	Par défaut {} ({})	Por defecto {} ({})
 Definition	Definition	Définition	Definición
+Definition points on no line	Definitionspunkte auf keiner Verbindung	Points de définition sur aucun fil	Puntos de definición sin línea
 Degree	Grad	Degré	Grado
 Degree Celsius	Grad Celsius	Degré Celsius	Grado Celsius
 Degree Fahrenheit	Grad Fahrenheit	Degré Fahrenheit	Grado Fahrenheit
@@ -1035,6 +1037,7 @@ Hose	Schlauch	Flexible	Manguera
 Hose configuration	Schlauchkonfiguration	Configuration des flexibles	Configuración de mangueras
 Hose defaults	Schlauchvorgaben	Valeurs par défaut des flexibles	Valores predeterminados de mangueras
 Hose list	Schlauchliste	Liste des flexibles	Lista de mangueras
+Hose {}	Schlauch {}	Flexible {}	Manguera {}
 Hose {} – {} without length	Schlauch {} – {} ohne Länge	Flexible {} – {} sans longueur	Manguera {} – {} sin longitud
 Hose {} – {}: length {} m shorter than the routed {} m	Schlauch {} – {}: Länge {} m kürzer als die verlegten {} m	Flexible {} – {} : longueur {} m inférieure aux {} m routés	Manguera {} – {}: longitud {} m menor que los {} m tendidos
 Hose {}: different media on its wires ({})	Schlauch {}: verschiedene Medien an seinen Verbindungen ({})	Flexible {} : fluides différents sur ses liaisons ({})	Manguera {}: medios diferentes en sus conexiones ({})
@@ -1042,6 +1045,7 @@ Hose {}: different nominal sizes on its wires ({})	Schlauch {}: verschiedene Nen
 Hose {}: length {} m shorter than its 3D route of {} m	Schlauch {}: Länge {} m kürzer als seine 3D-Verlegung von {} m	Tuyau {} : longueur {} m plus courte que son tracé 3D de {} m	Manguera {}: longitud {} m menor que su recorrido 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Schlauch {}: Druckleitung {} mit Rücklauf / Entlüftung {} verbunden	Flexible {} : conduite de pression {} reliée au retour / à l'échappement {}	Manguera {}: línea de presión {} conectada al retorno / escape {}
 Hose {}: rated for {} bar, operating pressure {} bar	Schlauch {}: ausgelegt für {} bar, Betriebsdruck {} bar	Flexible {} : prévu pour {} bar, pression de service {} bar	Manguera {}: apta para {} bar, presión de servicio {} bar
+Hoses	Schläuche	Flexibles	Mangueras
 Hot water	Warmwasser	Eau chaude	Agua caliente
 Hour	Stunde	Heure	Hora
 Hour meter	Betriebsstundenzähler	Compteur horaire	Contador de horas
@@ -1240,6 +1244,7 @@ Lines of the type {} are drawn dashed.	Linien vom Typ {} werden gestrichelt geze
 Link {} joins two building entries of the same room	Verbindung {} verbindet zwei Gebäudeeinführungen desselben Raums	La liaison {} relie deux entrées de bâtiment de la même pièce	El enlace {} une dos entradas de edificio de la misma sala
 Link {}: a building entry it joins no longer exists	Verbindung {}: eine verbundene Gebäudeeinführung existiert nicht mehr	Liaison {} : une entrée de bâtiment qu'elle relie n'existe plus	Enlace {}: una entrada de edificio que une ya no existe
 Liquid level	Füllstand	Niveau	Nivel
+List of values	Liste der Werte	Liste des valeurs	Lista de valores
 Literal braces	Geschweifte Klammern (wörtlich)	Accolades littérales	Llaves literales
 Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
@@ -1318,12 +1323,14 @@ Manual switch NO, latching	Handschalter Schließer, rastend	Commutateur manuel N
 Manual work	Handarbeit	Travail manuel	Trabajo manual
 Manufacturer's table	Herstellertabelle	Tableau du fabricant	Tabla del fabricante
 Manufacturing line (stations as levels)	Fertigungslinie (Stationen als Ebenen)	Ligne de fabrication (postes comme niveaux)	Línea de fabricación (estaciones como niveles)
+Marker {}	Beschriftung {}	Repère {}	Marcador {}
 Marking (CSV)	Beschriftung (CSV)	Repérage (CSV)	Marcado (CSV)
 Marking (Excel)	Beschriftung (Excel)	Repérage (Excel)	Marcado (Excel)
 Mass	Masse	Masse	Masa
 Matches nothing in the project	Passt zu nichts im Projekt	Ne correspond à rien dans le projet	No coincide con nada del proyecto
 Mating faces	Steckseiten	Faces d'accouplement	Caras de acoplamiento
 Max. pressure (bar)	Max. Druck (bar)	Pression max. (bar)	Presión máx. (bar)
+Maximum	Maximum	Maximum	Máximo
 Maximum ambient temperature	Maximale Umgebungstemperatur	Température ambiante maximale	Temperatura ambiente máxima
 Maximum conductor cross-section	Maximaler Leiterquerschnitt	Section de conducteur maximale	Sección máxima del conductor
 Maximum installation altitude	Maximale Aufstellhöhe	Altitude d'installation maximale	Altitud de instalación máxima
@@ -1362,6 +1369,7 @@ Millibar	Millibar	Millibar	Milibar
 Millimetre	Millimeter	Millimètre	Milímetro
 Millisecond	Millisekunde	Milliseconde	Milisegundo
 Millivolt	Millivolt	Millivolt	Milivoltio
+Minimum	Minimum	Minimum	Mínimo
 Minimum ambient temperature	Minimale Umgebungstemperatur	Température ambiante minimale	Temperatura ambiente mínima
 Minimum bending radius	Minimaler Biegeradius	Rayon de courbure minimal	Radio de curvatura mínimo
 Minimum clearance	Mindestabstand	Distance minimale	Distancia mínima
@@ -1465,6 +1473,8 @@ Names panel item {}, which the files do not have	Nennt das Aufbauelement {}, das
 Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Dateien nicht haben	Nomme la section {}, que les fichiers n'ont pas	Nombra la sección {}, que los archivos no tienen
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
 Names {}, which the files do not have	Nennt {}, das die Dateien nicht haben	Nomme {}, que les fichiers n'ont pas	Nombra {}, que los archivos no tienen
+Net {}	Netz {}	Réseau {}	Red {}
+Nets	Netze	Réseaux	Redes
 Network (m)	Netz (m)	Réseau (m)	Red (m)
 Neutral (N)	Neutralleiter (N)	Neutre (N)	Neutro (N)
 Neutral and protective conductors identified	Neutral- und Schutzleiter gekennzeichnet	Conducteurs neutre et de protection repérés	Conductores neutro y de protección identificados
@@ -1676,10 +1686,11 @@ Own item {}	Eigener Punkt {}	Point propre {}	Punto propio {}
 Own meter	Eigener Zähler	Compteur propre	Contador propio
 P&ID / process (ISO 10628)	R&I / Verfahrenstechnik (ISO 10628)	P&ID / procédé (ISO 10628)	P&ID / proceso (ISO 10628)
 P&ID number	R&I-Nummer	Numéro P&ID	Número P&ID
+PCT loop {}	PLT-Stelle {}	Boucle CCP {}	Lazo PCT {}
 PCT loop {} has no instrument in the P&ID	PLT-Stelle {} hat kein Instrument im R&I-Fließschema	La boucle CCP {} n'a pas d'instrument dans le P&ID	El lazo PCT {} no tiene instrumento en el P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	PLT-Stelle {} ist im R&I-Fließschema, aber nicht in der Vorplanung	La boucle CCP {} est dans le P&ID mais pas dans la pré-étude	El lazo PCT {} está en el P&ID pero no en la preplanificación
 PCT loop {}: devices not in the schematic yet: {}	PLT-Stelle {}: Betriebsmittel noch nicht im Schaltplan: {}	Boucle CCP {} : appareils pas encore dans le schéma : {}	Lazo PCT {}: equipos aún no en el esquema: {}
-PCT loops	PCT-Stellen	Boucles PCT	Lazos PCT
+PCT loops	PLT-Stellen	Boucles CCP	Lazos PCT
 PDF document	PDF-Dokument	Document PDF	Documento PDF
 PDF document (bookmarks, linked cross references)	PDF-Dokument (Lesezeichen, verlinkte Querverweise)	Document PDF (signets, renvois liés)	Documento PDF (marcadores, referencias cruzadas enlazadas)
 PDF/A-3b for archiving (fonts embedded, XMP metadata, sRGB output intent)	PDF/A-3b zur Archivierung (Schriften eingebettet, XMP-Metadaten, sRGB-Ausgabebedingung)	PDF/A-3b pour l'archivage (polices incorporées, métadonnées XMP, condition de sortie sRGB)	PDF/A-3b para archivar (fuentes incrustadas, metadatos XMP, intención de salida sRGB)
@@ -1702,6 +1713,7 @@ PLC channel address	SPS-Kanaladresse	Adresse du canal API	Dirección del canal P
 PLC channel comment	SPS-Kanalkommentar	Commentaire du canal API	Comentario del canal PLC
 PLC channel data type	SPS-Kanaldatentyp	Type de données du canal API	Tipo de datos del canal PLC
 PLC channel symbol	SPS-Kanalsymbol	Symbole du canal API	Símbolo del canal PLC
+PLC channel {}	SPS-Kanal {}	Canal API {}	Canal PLC {}
 PLC connection point	SPS-Anschlusspunkt	Point de connexion API	Punto de conexión PLC
 PLC data	SPS-Daten	Données API	Datos PLC
 PLC device comments for Mitsubishi GX Works (CSV)	SPS-Operandenkommentare für Mitsubishi GX Works (CSV)	Commentaires d'opérandes API pour Mitsubishi GX Works (CSV)	Comentarios de operandos PLC para Mitsubishi GX Works (CSV)
@@ -1829,6 +1841,8 @@ Plug data of {} without pins	Steckerdaten von {} ohne Pins	Données du connecteu
 Plug female socket	Steckerbuchse	Douille femelle de connecteur	Hembra de conector
 Plug male pin	Steckerstift	Broche mâle de connecteur	Pin macho de conector
 Plug pin and socket	Steckerstift und Buchse	Broche et douille de connecteur	Pin y hembra de conector
+Plug pin {}	Steckerstift {}	Broche de connecteur {}	Pin de conector {}
+Plug pins	Steckerstifte	Broches de connecteur	Pines de conector
 Plug tag, e.g. -X10 (default: all plugs)	Steckerkennzeichen, z. B. -X10 (Standard: alle Stecker)	Repère du connecteur, p. ex. -X10 (par défaut : tous les connecteurs)	Identificador del conector, p. ej. -X10 (por defecto: todos los conectores)
 Plug, socket outlet	Stecker, Steckdose	Fiche, prise de courant	Clavija, toma de corriente
 Plug-in jumper	Steckbrücke	Pont enfichable	Puente enchufable
@@ -2465,6 +2479,7 @@ Terminal strip overview	Klemmenleistenübersicht	Vue d'ensemble des borniers	Vis
 Terminal strips and PLC addresses	Klemmenleisten und SPS-Adressen	Borniers et adresses API	Regleteros y direcciones de PLC
 Terminal with four connection points	Klemme mit vier Anschlusspunkten	Borne à quatre points de raccordement	Borna con cuatro puntos de conexión
 Terminal with four connection points, square (CH)	Klemme mit vier Anschlusspunkten, quadratisch (CH)	Borne à quatre points de raccordement, carrée (CH)	Borna con cuatro puntos de conexión, cuadrada (CH)
+Terminal {}	Klemme {}	Borne {}	Borne {}
 Terminal, square (CH)	Klemme, quadratisch (CH)	Borne, carrée (CH)	Borne, cuadrado (CH)
 Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
 Termination (to)	Abschluss (nach)	Terminaison (à)	Terminación (hasta)
@@ -2663,6 +2678,8 @@ The relay circuit of level 2 built into a cabinet on two mounting levels: circui
 The released state before the changes	Der freigegebene Stand vor den Änderungen	L'état libéré avant les modifications	El estado liberado antes de los cambios
 The replacement table {} is used by the format of {}	Die Ersetzungstabelle {} wird vom Format von {} verwendet	La table de remplacement {} est utilisée par le format de {}	La tabla de sustitución {} la usa el formato de {}
 The replacement {} must be one of the accepted characters	Der Ersatz {} muss eines der angenommenen Zeichen sein	Le remplacement {} doit être l'un des caractères acceptés	El sustituto {} debe ser uno de los caracteres aceptados
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Die Auswertungsdefinition verwendet {}, das diese Version von OpenECraft nicht kennt: Sie benötigt möglicherweise eine neuere Version	La définition de rapport utilise {}, que cette version d'OpenECraft ne connaît pas : elle a peut-être besoin d'une version plus récente	La definición de informe usa {}, que esta versión de OpenECraft no conoce: puede que necesite una versión más reciente
+The report step {} gave a row with {} values for {} columns	Der Auswertungsschritt {} lieferte eine Zeile mit {} Werten für {} Spalten	L'étape de rapport {} a donné une ligne de {} valeurs pour {} colonnes	El paso de informe {} dio una fila con {} valores para {} columnas
 The representation type {} is not active in this project	Die Darstellungsart {} ist in diesem Projekt nicht aktiv	Le type de représentation {} n'est pas actif dans ce projet	El tipo de representación {} no está activo en este proyecto
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Die geforderte Beleuchtungsstärke kann nicht negativ sein, die Gleichmäßigkeit liegt zwischen 0 und 1	L'éclairement requis ne peut pas être négatif, l'uniformité est comprise entre 0 et 1	La iluminancia requerida no puede ser negativa, la uniformidad está entre 0 y 1
 The result of a format needs at least one part	Das Ergebnis eines Formats braucht mindestens einen Teil	Le résultat d'un format a besoin d'au moins une partie	El resultado de un formato necesita al menos una parte
@@ -2787,7 +2804,9 @@ Tripping characteristic	Auslösecharakteristik	Courbe de déclenchement	Caracter
 Trunking	Kabelkanal	Goulotte	Canaleta
 Tube	Rohr (Schlauch)	Tube	Tubo flexible
 Tubes	Schläuche	Tuyaux	Tubos
+Tubing	Rohrmaterial	Tubes	Tubos
 Tubing / piping list	Rohr- / Schlauchmaterialliste	Liste des tubes / tuyauteries	Lista de tubos / tuberías
+Tubing {}	Rohrmaterial {}	Tube {}	Tubo {}
 Turned once (quarter landing)	Einmal gewinkelt (Viertelpodest)	Tournant une fois (palier d'angle)	Girada una vez (descansillo de esquina)
 Turned twice (two quarter landings)	Zweimal gewinkelt (zwei Viertelpodeste)	Tournant deux fois (deux paliers d'angle)	Girada dos veces (dos descansillos de esquina)
 Twin ferrule	Zwillingsaderendhülse	Embout double	Puntera doble
@@ -2840,6 +2859,7 @@ Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
+Unknown report step: {}	Unbekannter Auswertungsschritt: {}	Étape de rapport inconnue : {}	Paso de informe desconocido: {}
 Unknown representation type: {}	Unbekannte Darstellungsart: {}	Type de représentation inconnu : {}	Tipo de representación desconocido: {}
 Unknown revision	Unbekannte Revision	Révision inconnue	Revisión desconocida
 Unknown settings level: {}	Unbekannte Einstellungsebene: {}	Niveau de réglages inconnu : {}	Nivel de ajustes desconocido: {}
