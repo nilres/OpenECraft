@@ -267,6 +267,8 @@ Archive project…	Archivovat projekt…
 Arms	Ramena
 Arrange	Uspořádat
 Array	Pole
+Arrow at the end	Šipka na konci
+Arrow at the start	Šipka na začátku
 As a click on the page: a switch changes over, a push button is pressed for a moment	Jako kliknutí na stránce: spínač se přepne, tlačítko se krátce stiskne
 As defined by the check	Podle definice kontroly
 As set all year	Celoročně podle nastavení
@@ -543,6 +545,7 @@ Close page tab	Zavřít kartu stránky
 Close project	Zavřít projekt
 Close shared project	Zavřít sdílený projekt
 Closed / filled	Uzavřené / vyplněné
+Closed arrow	Uzavřená šipka
 Closed curve	Uzavřená křivka
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
@@ -1063,6 +1066,7 @@ File {}	Soubor {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CSV, JSON, KiCad, FreeCAD)
 Fill	Vyplnit
 Filled	Vyplněné
+Filled arrow	Vyplněná šipka
 Filter connections…	Filtrovat spojení…
 Filter…	Filtr…
 Find	Najít
@@ -1750,6 +1754,7 @@ Next wire	Další vodič
 No PLC cards in the project.	V projektu nejsou žádné karty PLC.
 No PLC inputs / outputs placed.	Nejsou umístěny žádné vstupy / výstupy PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Žádné příslušenství: vývodky, konektory, stínicí svorky … se zahrnou do kusovníku a zkontrolují vůči kabelu.
+No arrow	Bez šipky
 No blind	Bez stínění
 No blinds	Žádné stínění
 No bus systems.	Žádné sběrnicové systémy.
@@ -1895,6 +1900,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
 Open archive…	Otevřít archiv…
+Open arrow	Otevřená šipka
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
 Open demo project	Otevřít ukázkový projekt
