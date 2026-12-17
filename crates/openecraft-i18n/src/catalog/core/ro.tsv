@@ -340,7 +340,6 @@ Conductors selected for current-carrying capacity and voltage drop	Conductoare a
 Conduit	Tub de protecție
 Connected	Ocupat
 Connection definition point on page {} is not on a wire	Punctul de definire a conexiunii de pe pagina {} nu se află pe un conductor
-Connection definitions	Definiții de conexiune
 Connection list	Listă de conexiuni
 Connection point descriptions	Descrieri ale punctelor de conexiune
 Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
@@ -351,6 +350,7 @@ Connection symbols	Simboluri de conexiune
 Connection type	Tip de conexiune
 Connection {}	Conexiunea {}
 Connection {} has contradicting connection definition points	Conexiunea {} are puncte de definire a conexiunii contradictorii
+Connection {} is drawn: its planned definition point on page {} is not read	Conexiunea {} este desenată: punctul de definire planificat de pe pagina {} nu este citit
 Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
 Connector pin-outs: mating faces and pin tables (SVG)	Configurația pinilor conectorilor: fețe de cuplare și tabele de pini (SVG)
@@ -474,6 +474,7 @@ Default folder of templates	Folderul implicit al șabloanelor
 Default {} ({})	Implicit {} ({})
 Definition	Definiție
 Definition points on no line	Puncte de definire în afara unei linii
+Definition points that contradict each other	Puncte de definire care se contrazic
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit

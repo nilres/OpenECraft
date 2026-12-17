@@ -343,7 +343,6 @@ Conductors selected for current-carrying capacity and voltage drop	Przewody dobr
 Conduit	Rura instalacyjna
 Connected	Zajęte
 Connection definition point on page {} is not on a wire	Punkt definicji połączenia na stronie {} nie leży na przewodzie
-Connection definitions	Definicje połączeń
 Connection list	Lista połączeń
 Connection point descriptions	Opisy punktów połączeń
 Connection point {} is in more than one pair the current passes through	Punkt połączenia {} występuje w więcej niż jednej parze, przez którą przepływa prąd
@@ -354,6 +353,7 @@ Connection symbols	Symbole połączeń
 Connection type	Rodzaj przyłącza
 Connection {}	Połączenie {}
 Connection {} has contradicting connection definition points	Połączenie {} ma sprzeczne punkty definicji połączenia
+Connection {} is drawn: its planned definition point on page {} is not read	Połączenie {} jest narysowane: jego planowany punkt definicji na stronie {} nie jest odczytywany
 Connections of the conductors	Połączenia przewodów
 Connector pin-outs and flat cables	Rozkłady pinów złączy i kable płaskie
 Connector pin-outs: mating faces and pin tables (SVG)	Rozkłady pinów złączy: strony styku i tabele pinów (SVG)
@@ -481,6 +481,7 @@ Default folder of templates	Domyślny folder szablonów
 Default {} ({})	Domyślnie {} ({})
 Definition	Definicja
 Definition points on no line	Punkty definicji poza linią
+Definition points that contradict each other	Sprzeczne punkty definicji
 Degree	Stopień
 Degree Celsius	Stopień Celsjusza
 Degree Fahrenheit	Stopień Fahrenheita
