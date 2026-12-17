@@ -284,7 +284,7 @@ pub fn add_ctx_commands(reg: &mut Registry, specs: &[CtxSpec]) -> Result<(), Str
 pub const TYPED: &[&str] = &[
     // pages
     "list_pages", "get_page", "list_cross_references", "list_sections",
-    "delete_page", "duplicate_pages", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
+    "list_page_types", "define_page_type", "set_page_type", "delete_page", "duplicate_pages", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
     "add_device_part", "set_device_part_quantity", "add_accessory",
     // structure
@@ -294,7 +294,7 @@ pub const TYPED: &[&str] = &[
     // drawing
     "merge_symbol_definitions", "set_pin_connection_directions", "set_pin_designation_side", "import_ema", "set_symbol_junction_paths", "wire_settings",
     "insert_macro", "create_symbol_from_image", "import_eplan_symbol_definitions", "make_macro", "list_symbols", "place_symbol", "place_part", "update_symbol", "place_pin_label", "place_contact_image", "add_wire", "connect", "update_wire",
-    "add_text", "update_text", "add_shape", "update_shape", "move_layer", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "bring_to_front", "send_to_back", "place_interruption_texts", "copy_items", "delete_items",
+    "add_text", "update_text", "add_shape", "update_shape", "move_layer", "move_symbol", "rename_layer", "remove_layer", "move_items", "move_wire_end", "align_items", "distribute_items", "bring_to_front", "send_to_back", "place_interruption_texts", "copy_items", "delete_items",
     "route", "autoconnect", "preview_core_labels", "align_core_labels", "preview_cable_definition", "apply_cable_definition", "add_cable_definition",
     "add_connection_definition", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle

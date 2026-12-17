@@ -95,7 +95,7 @@ pub fn builtin() -> Vec<Check> {
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
-        entry("translations", tr_const!("Project languages"), |prj, _| check_translations(prj)),
+        Check::declared("translations", tr_const!("Project languages"), untranslated, |counts| check_translations(counts)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
         reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)),
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
@@ -319,16 +319,22 @@ fn check_foreign_keys(keys: &[(String, String, u64)]) -> Vec<Issue> {
     keys.iter().map(|(system, foreign, _)| openecraft_core::issue!(Severity::Info, None, "The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it", foreign, system)).collect()
 }
 
+/// The number of project text lines without a translation, for each target language: all the
+/// `translations` check reads, so that an edit that changes none of them leaves its issues. The source
+/// language misses nothing, also when it is still among the targets (`translation::missing`).
+fn untranslated(prj: &Project) -> Vec<(String, usize)> {
+    let lines = openecraft_core::translation::source_lines(prj);
+    let targets = prj.languages.targets.iter().filter(|l| **l != prj.languages.source);
+    targets.map(|l| (l.clone(), lines.iter().filter(|line| prj.languages.lookup(line, l).is_none()).count())).collect()
+}
+
 /// Project texts without a translation into a target language.
-fn check_translations(prj: &Project) -> Vec<Issue> {
-    let mut v = Vec::new();
-    for lang in &prj.languages.targets {
-        let n = openecraft_core::translation::missing(prj, lang).len();
-        if n > 0 {
-            v.push(openecraft_core::issue!(Severity::Info, None, "{} texts are not translated into {}", n, openecraft_core::translation::language_name(lang)));
-        }
-    }
-    v
+fn check_translations(counts: &[(String, usize)]) -> Vec<Issue> {
+    counts
+        .iter()
+        .filter(|(_, n)| *n > 0)
+        .map(|(lang, n)| openecraft_core::issue!(Severity::Info, None, "{} texts are not translated into {}", n, openecraft_core::translation::language_name(lang)))
+        .collect()
 }
 
 /// Project check ("Prüfläufe"): finds typical engineering mistakes.
@@ -550,7 +556,7 @@ fn check_layout(prj: &Project) -> Vec<Issue> {
 fn check_open_wire_ends(prj: &Project) -> Vec<Issue> {
     const EDGE: f32 = 12.0;
     let mut v = Vec::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| pg.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.analysed(pg)) {
         let area = openecraft_core::frame::of_page(prj, pi).area();
         let at_edge = |x: f32| x - area.min.x <= EDGE || area.max.x - x <= EDGE;
         for (id, q) in openecraft_core::netlist::open_wire_ends(prj, pg).into_iter().filter(|(_, q)| !at_edge(q.x)) {
@@ -674,7 +680,7 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     }
     if !prj.potentials.is_empty() {
         let mut undefined: BTreeMap<String, (usize, u64)> = BTreeMap::new();
-        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for s in &pg.symbols {
                 let pot = prj.symbol(&s.sym).map(|d| d.func == Func::Potential).unwrap_or(false);
                 if pot && !s.label.is_empty() && prj.potential(&s.label).is_none() {

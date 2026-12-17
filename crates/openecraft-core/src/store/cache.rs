@@ -302,15 +302,14 @@ impl Cached {
     }
 }
 
-/// Writes the cache of `prj`, read from the files `files` of the folder `dir` (stamps and
-/// SHA-256 hashes; the embedded files are added), through a temporary file and a rename.
-/// Returns whether it was written: a project whose pages share an id has none, nor one with
-/// an embedded file the files hold under another name than its content gives. The open-time
-/// indexes of `prj` are written after the sections (`storage::indexes`).
-pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files) -> Result<bool, String> {
-    let Some(encoded) = sections::encode(prj, CODEC)? else { return Ok(false) };
-    // A document read from a file of another name than its content gives
-    // (`storage::embedded_path`), which the cache would look for: none.
+/// Writes the cache of the sections `encoded` (in [`CODEC`]) of the files `files` of the folder
+/// `dir` (stamps and SHA-256 hashes; the embedded files are added), through a temporary file
+/// and a rename. Returns whether it was written: not when a section names an embedded file
+/// that is not among the files. The open-time indexes of `prj` are written after the
+/// sections (`storage::indexes`).
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, prj: &Project, files: Files) -> Result<bool, String> {
+    // A document the folder does not hold under the name of the section: the cache would
+    // look for it.
     let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
     if !encoded.documents.iter().all(read) {
         return Ok(false);

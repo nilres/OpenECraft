@@ -668,17 +668,17 @@ fn a_document_under_a_name_of_another_version_opens_without_a_cache() {
         assert!(!fs.exists(&dir().join(DIR)), "no `.cache/` for a cache not written");
     }
     // A document of the project data whose file holds another content than its name says:
-    // its section would name it by its content.
+    // its section names the file as the project data does.
     let mut prj = demo_project();
     prj.info.logo = Some(crate::model::forms::Picture { file: Document::new("logo.png", b"logo"), px: [1, 1] });
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &prj);
     change_document(&fs, str::to_string, Some(b"other logo"));
-    for _ in 0..2 {
+    for expected in [Opened::Written, Opened::Cache] {
         let (loaded, opened) = folder.open_project(true).unwrap();
         assert_eq!(loaded.project.info.logo.as_ref().unwrap().file.bytes().unwrap(), b"other logo");
-        assert_eq!(opened, Opened::Files);
-        assert!(!fs.exists(&dir().join(DIR)));
+        assert_eq!(opened, expected);
+        assert!(loaded.project == from_files(&folder));
     }
 }
 
@@ -835,6 +835,42 @@ fn a_checkout_that_changes_three_pages_reads_three_page_files() {
     assert!(loaded.project.pages[1..4].iter().all(|pg| pg.name.ends_with(" (checked out)")));
     assert!(loaded.project == from_files(&folder));
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+}
+
+#[test]
+fn what_only_a_file_put_back_uses_is_not_dropped_from_the_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let mut prj = demo_project();
+    prj.pages[0].function = "FX".into();
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    // The page no longer names the structure row when the cache is written: the project drops
+    // the row, its file still holds it.
+    let page = dir().join(sections::page_section(prj.pages[0].id));
+    let before = fs.read(&page).unwrap();
+    let mut fields: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&before).unwrap();
+    assert!(fields.remove("function").is_some());
+    fs.write(&page, serde_json::to_string_pretty(&fields).unwrap().as_bytes()).unwrap();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Written);
+    assert!(loaded.project.structures.segments.iter().all(|row| row.identifier != "FX"));
+    // The page put back (`git checkout` of the file): its row is there again.
+    fs.write(&page, &before).unwrap();
+    assert_eq!(patched(&folder).pages[0].function, "FX");
+}
+
+#[test]
+fn a_field_of_a_drawing_this_version_does_not_know_stays_as_in_a_full_open() {
+    let fs: Fs = MemoryFs::shared();
+    let prj = with_document();
+    let folder = folder_at(&fs, MANIFEST, &prj);
+    let drawing = dir().join(graphics::path(prj.pages.last().unwrap().id));
+    let mut fields: serde_json::Map<String, serde_json::Value> = serde_json::from_slice(&fs.read(&drawing).unwrap()).unwrap();
+    fields.insert("of_a_later_version".into(), serde_json::json!([1, 2]));
+    fs.write(&drawing, serde_json::to_string_pretty(&fields).unwrap().as_bytes()).unwrap();
+    assert!(!from_files(&folder).pages.last().unwrap().extra.is_empty());
+    for _ in 0..2 {
+        same_as_files(&folder);
+    }
 }
 
 #[test]
