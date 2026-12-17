@@ -495,7 +495,8 @@ fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
     let file = dir.join("plant.oec");
     let path = file.to_str().unwrap();
     let on_disk = || archive::file_format(&std::fs::read(&file).unwrap());
-    let raise = |s: &mut Session| s.edit("", |p| p.pages[0].symbols.push(SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), auxiliary: true, ..Default::default() })).unwrap();
+    // A main function keeps the other one auxiliary.
+    let raise = |s: &mut Session| s.edit("", |p| p.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }))).unwrap();
     let mut s = session();
     s.replace(Project::default(), None);
     s.save(Some(path)).unwrap();

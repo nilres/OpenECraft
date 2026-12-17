@@ -4054,8 +4054,9 @@ fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
     let on_disk = || layout::format_on_disk(&openecraft_core::fsys::Native, &manifest);
     assert_eq!(on_disk(), Some(FORMAT));
     let mut s = open_folder(&manifest);
+    // A main function keeps the other one auxiliary.
     let raise = |s: &mut Session| {
-        s.prj.test_edit().pages[0].symbols.push(SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), auxiliary: true, ..Default::default() });
+        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
         s.commit(true);
     };
     raise(&mut s);

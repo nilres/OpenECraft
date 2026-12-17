@@ -872,7 +872,8 @@ fn saving_in_the_newest_format_asks_and_keeps_the_original() {
     std::fs::write(&file, &original).unwrap();
     let (mut app, ctx) = app();
     app.replace_project(prj, Some(file.display().to_string()));
-    app.session.prj.test_edit().pages[0].symbols.push(SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), auxiliary: true, ..Default::default() });
+    // A main function keeps the other one auxiliary.
+    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
     app.session.commit(true);
     app.save(&ctx, false);
     app.save(&ctx, false);
