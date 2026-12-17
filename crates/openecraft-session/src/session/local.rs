@@ -446,14 +446,16 @@ impl Session {
     /// Every way a session gives up its host (close, another project, another folder) goes
     /// through here: it answers the guests of this program first ([`Session::answer_last_requests`])
     /// and folds what they sent into the folder they edit, then drops the host and the requests
-    /// it holds (a guest of another program asks its next host again).
-    pub(super) fn leave_host(&mut self) {
-        if self.host.is_some() {
+    /// it holds (a guest of another program asks its next host again). Whether it folded: only
+    /// steps, as [`Session::fold_committed`] (the project of the start stays out).
+    pub(super) fn leave_host(&mut self) -> bool {
+        let folded = self.host.is_some() && {
             self.answer_last_requests();
-            self.fold_now();
-        }
+            self.fold_committed()
+        };
         self.requests.clear();
         self.host = None;
+        folded
     }
 
     /// Before a host closes: answers what guests of this program sent it that it has not

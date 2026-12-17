@@ -31,6 +31,31 @@ fn stored_name(manifest: &std::path::Path) -> String {
     ProjectFolder::open(manifest).unwrap().load().unwrap().project.info.name
 }
 
+/// A wire changed by an edit that places no definition points takes them along in the same
+/// undo step, so that opening the project again binds nothing anew.
+#[test]
+fn definition_points_follow_their_wire_in_the_step_that_changes_it() {
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|pg| !pg.wires.is_empty()).unwrap();
+    let (id, pos) = (prj.new_id(), prj.pages[page].wires[0].point_at(0.5));
+    prj.pages[page].conn_defs.push(openecraft_core::model::ConnDef { id, pos, ..Default::default() });
+    let mut s = Session::new(prj, None);
+    let point = |s: &Session| s.prj.pages[page].conn_defs.iter().find(|c| c.id == id).unwrap().clone();
+    let before = point(&s);
+    assert_ne!(before.line, 0);
+    let bend = openecraft_core::geom::p(12.0, 12.0);
+    s.prj.test_edit().pages[page].wires.iter_mut().find(|w| w.id == before.line).unwrap().bend = Some([bend, bend]);
+    s.commit(true);
+    let after = point(&s);
+    assert!(after.pos != before.pos && after.line == before.line, "{after:?}");
+    let mut opened = (*s.prj).clone();
+    opened.normalize();
+    assert_eq!(opened.pages[page].conn_defs, s.prj.pages[page].conn_defs);
+    s.undo();
+    assert_eq!(point(&s), before);
+    assert!(!s.dirty());
+}
+
 #[test]
 fn a_commit_writes_the_change_to_the_project_folder_and_undo_writes_it_back() {
     let (_dir, manifest) = project_folder("per-op");
@@ -1748,6 +1773,60 @@ fn the_table_of_a_plugin_on_the_page_shown_is_made_beside_the_window() {
     let here = std::thread::current().id();
     let calls = calls.lock().unwrap();
     assert!(!calls.is_empty() && calls.iter().all(|(t, _)| *t != here), "{calls:?}");
+}
+
+#[test]
+fn the_table_of_a_definition_on_the_page_shown_is_made_beside_the_window() {
+    use openecraft_core::forms::{ReportColumn, ReportDef};
+    use openecraft_core::report_blocks::{generate_all_with, page_table, ReportBlock};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let kind = ReportId::new("project_names");
+    prj.forms.report_defs.push(ReportDef { name: "project_names".into(), columns: ["project.name", "project.undo_steps"].map(|f| ReportColumn { header: f.into(), format: f.into(), ..Default::default() }).into(), ..Default::default() });
+    prj.report_blocks.push(ReportBlock { name: "Names".into(), kind, auto: true, ..Default::default() });
+    let reports = plugins.reports_of(&prj);
+    generate_all_with(&mut prj, reports).unwrap();
+    let mut s = Session::new(prj, None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    s.page = s.prj.pages.iter().position(|p| p.kind == PageKind::Report(kind)).unwrap();
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "Edited");
+    s.refresh(&plugins, false);
+    let before = s.analysis.reports_computed();
+    drain(&queue);
+    assert!(s.analysis.reports_computed() > before, "made by the build");
+    settle(&mut s, &plugins, &queue);
+    let table = page_table(&s.prj, &s.analysis, s.page).unwrap();
+    assert!(!table.rows.is_empty() && table.rows.iter().all(|r| r[0] == "Edited"), "{:?}", table.rows);
+
+    // The window asked the analysis before for its table meanwhile; the next edit still gives a new one.
+    rename(&mut s, "Again");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    let shown = |s: &Session| page_table(&s.prj, &s.analysis, s.page).unwrap().rows[0].clone();
+    assert_eq!(shown(&s)[0], "Edited", "the analysis shown gives its table");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(shown(&s)[0], "Again");
+    rename(&mut s, "Last");
+    s.refresh(&plugins, false);
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(shown(&s)[0], "Last");
+
+    // After a change of a setting of this computer the window computes nothing: the next analysis does.
+    let before = shown(&s)[1].clone();
+    assert_ne!(before, "4321");
+    let levels = || Levels { user: [(UNDO_STEPS.to_string(), "4321".to_string())].into(), ..Default::default() };
+    assert_eq!(with_levels(levels(), || shown(&s))[1], before);
+    with_levels(levels(), || {
+        s.set_runner(None);
+        s.invalidate();
+        s.refresh(&plugins, false);
+        assert_eq!(shown(&s)[1], "4321");
+    });
 }
 
 #[test]
@@ -3737,6 +3816,110 @@ fn a_batch_is_one_undo_step_written_once_and_a_failing_one_changes_nothing() {
     assert_eq!(s.prj, before);
     assert!(s.history.can_redo(), "the batch undone before can still be redone");
     let _ = std::fs::remove_dir_all(dir);
+}
+
+/// -K1 (id 100) with its further placements 200 and 300 on two other pages.
+fn placed_thrice() -> Session {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let symbol = |id: u64, function: u64| {
+        let mut s = SymbolInst { id, sym: "coil".into(), pos: openecraft_core::geom::p(40.0, 40.0), function, ..SymbolInst::default() };
+        s.set_tag("-K1");
+        s
+    };
+    let mut prj = Project { next_id: 1000, ..Project::default() };
+    prj.pages = (1..=3).map(|i| Page::new(i, &i.to_string(), "", PageKind::Schematic)).collect();
+    prj.pages[0].symbols.push(SymbolInst { function_text: "Pump".into(), ..symbol(100, 0) });
+    prj.pages[1].symbols.push(symbol(200, 100));
+    prj.pages[2].symbols.push(symbol(300, 100));
+    prj.foreign_keys.put("ERP", "4711", Some(100));
+    prj.sync_device_ids();
+    Session::new(prj, None)
+}
+
+fn links(s: &Session) -> Vec<(u64, u64, String, String)> {
+    s.prj.pages.iter().flat_map(|p| &p.symbols).map(|s| (s.id, s.function, s.tag.clone(), s.function_text.clone())).collect()
+}
+
+fn row(id: u64, function: u64, tag: &str, text: &str) -> (u64, u64, String, String) {
+    (id, function, tag.into(), text.into())
+}
+
+#[test]
+fn retagging_the_function_takes_its_placements_along_and_undo_returns_both() {
+    use openecraft_core::engine::{Origin, PropRef, Value};
+    let mut s = placed_thrice();
+    let before = s.prj.project.clone();
+    s.edit_typed(Origin::Editor, "retag", |p| Ok(vec![TypedOp::set(p, 100, PropRef::SymbolTag, Value::Text("-K7".into())).unwrap()])).unwrap();
+    assert_eq!(links(&s), [row(100, 0, "-K7", "Pump"), row(200, 100, "-K7", ""), row(300, 100, "-K7", "")]);
+    assert!(s.prj.device_ids_current());
+    s.undo();
+    assert_eq!(s.prj.project, before);
+    s.redo();
+    assert_eq!(links(&s)[1], row(200, 100, "-K7", ""));
+    // The tag of a placement alone is not its own.
+    let e = s.edit_typed(Origin::Editor, "retag", |p| Ok(vec![TypedOp::set(p, 200, PropRef::SymbolTag, Value::Text("-K8".into())).unwrap()])).unwrap_err();
+    assert!(e.contains("placement"), "{e}");
+    assert_eq!(links(&s)[1], row(200, 100, "-K7", ""));
+}
+
+#[test]
+fn deleting_the_function_hands_it_to_the_first_placement() {
+    use openecraft_core::engine::Origin;
+    let mut s = placed_thrice();
+    let before = s.prj.project.clone();
+    s.edit_typed(Origin::Editor, "delete", |p| Ok(vec![TypedOp::delete(p, 100).unwrap()])).unwrap();
+    assert_eq!(links(&s), [row(200, 0, "-K1", "Pump"), row(300, 200, "-K1", "")]);
+    assert_eq!(s.prj.foreign_keys.object("ERP", "4711"), Some(200));
+    s.undo();
+    assert_eq!(s.prj.project, before, "one undo step");
+    // With its page it is gone too.
+    s.edit_typed(Origin::Editor, "delete", |p| Ok(vec![TypedOp::delete(p, 1).unwrap()])).unwrap();
+    assert_eq!(links(&s)[0], row(200, 0, "-K1", "Pump"));
+    s.undo();
+    // All symbols in one step: nothing is left to take over.
+    s.edit_typed(Origin::Editor, "delete", |p| Ok([100, 200, 300].iter().map(|id| TypedOp::delete(p, *id).unwrap()).collect())).unwrap();
+    assert!(links(&s).is_empty());
+    s.undo();
+    assert_eq!(s.prj.project, before);
+}
+
+#[test]
+fn an_inactive_option_keeps_the_link() {
+    let mut s = placed_thrice();
+    s.edit(openecraft_core::engine::Origin::Editor, "option", |p| {
+        p.model_options.options.push(openecraft_core::options::ModelOption { name: "A".into(), active: true, ..Default::default() });
+        openecraft_core::options::assign(p, "A", &[100]).unwrap();
+        openecraft_core::options::set_active(p, "A", false).unwrap();
+    });
+    assert_eq!(links(&s), [row(200, 100, "-K1", ""), row(300, 100, "-K1", "")]);
+    s.edit(openecraft_core::engine::Origin::Editor, "option", |p| openecraft_core::options::set_active(p, "A", true).unwrap());
+    let function = s.prj.pages[1].symbols[0].function;
+    assert_eq!((function, s.prj.function_of(&s.prj.pages[1].symbols[0]).function_text.as_str()), (100, "Pump"));
+}
+
+#[test]
+fn text_written_onto_a_placement_is_refused() {
+    let mut s = placed_thrice();
+    let before = s.prj.project.clone();
+    s.prj.test_edit().pages[1].symbols[0].function_text = "Lost".into();
+    assert!(s.commit(true));
+    let refused = std::mem::take(&mut s.refused);
+    assert!(refused.len() == 1 && refused[0].contains("at its function"), "{refused:?}");
+    assert_eq!(s.prj.project.pages, before.pages);
+    // Moving it is fine.
+    s.prj.test_edit().pages[1].symbols[0].pos.x += 20.0;
+    assert!(s.commit(true) && s.refused.is_empty());
+}
+
+#[test]
+fn a_placement_of_a_protected_device_can_be_deleted_and_its_function_not() {
+    use openecraft_core::engine::Origin;
+    let mut s = placed_thrice();
+    let device = s.prj.device_id("-K1").unwrap();
+    s.edit(Origin::Editor, openecraft_core::model::protection::SET_PROTECTION, |p| p.protection.devices.insert(device, Default::default()));
+    s.edit_typed(Origin::Editor, "delete", |p| Ok(vec![TypedOp::delete(p, 300).unwrap()])).unwrap();
+    assert!(s.edit_typed(Origin::Editor, "delete", |p| Ok(vec![TypedOp::delete(p, 100).unwrap()])).is_err());
+    assert_eq!(links(&s).len(), 2);
 }
 
 /// A project folder on a file system of its own (the browser's private one, here in memory),
