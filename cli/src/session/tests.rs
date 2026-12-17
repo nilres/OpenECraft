@@ -752,3 +752,79 @@ fn a_failed_tool_keeps_the_undo_steps_of_a_project_with_a_value_that_is_no_numbe
     assert!(s.can_undo(), "the undo steps are kept");
     assert_eq!(s.steps(), steps, "no step, no replacement");
 }
+
+/// Review of PR 9: `save` to a project file of a project whose drawing cannot be read fails and
+/// writes nothing, never an empty file.
+#[test]
+fn save_to_a_project_file_of_a_drawing_that_cannot_be_read_writes_nothing() {
+    let dir = temp_dir("session-save-damaged");
+    let mut prj = openecraft_core::sample::demo_project();
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolder::create_at(&manifest, &prj).unwrap();
+    let damaged = dir.join("plant").join(openecraft_core::storage::graphics::path(prj.pages[0].id));
+    std::fs::write(&damaged, b"{\"shapes\": [{\"id\": ").unwrap();
+    let mut s = session();
+    s.open(manifest.to_str().unwrap()).unwrap();
+    let file = dir.join("Plant.oec");
+    std::fs::write(&file, openecraft_core::sample::demo_project().to_json()).unwrap();
+    let before = std::fs::read(&file).unwrap();
+    assert!(s.save(Some(file.to_str().unwrap())).is_err());
+    assert_eq!(std::fs::read(&file).unwrap(), before, "the file stays as it was");
+}
+
+#[test]
+fn further_placements_follow_the_edits_of_the_tools() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let symbol = |id: u64, function: u64, text: &str| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), function, function_text: text.into(), ..Default::default() };
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    prj.pages[0].symbols.push(symbol(100, 0, "Pump"));
+    prj.pages[1].symbols.push(symbol(200, 100, ""));
+    let mut s = session();
+    s.replace(prj, None);
+    s.edit("", |p| p.pages[0].symbols[0].set_tag("-K7")).unwrap();
+    assert_eq!(s.project().unwrap().pages[1].symbols[0].tag, "-K7");
+    assert!(s.edit("", |p| p.pages[1].symbols[0].function_text = "Lost".into()).is_err());
+    s.edit("", |p| p.pages[0].symbols.clear()).unwrap();
+    let heir = &s.project().unwrap().pages[1].symbols[0];
+    assert_eq!((heir.function, heir.function_text.as_str()), (0, "Pump"));
+    s.undo().unwrap();
+    assert_eq!(s.project().unwrap().pages[1].symbols[0].function, 100);
+}
+
+#[test]
+fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
+    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    let dir = temp_dir("session-raise");
+    let file = dir.join("plant.oec");
+    let path = file.to_str().unwrap();
+    let on_disk = || archive::file_format(&std::fs::read(&file).unwrap());
+    // A main function keeps the other one auxiliary.
+    let raise = |s: &mut Session| s.edit("", |p| p.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }))).unwrap();
+    let mut s = session();
+    s.replace(Project::default(), None);
+    s.save(Some(path)).unwrap();
+    let original = std::fs::read(&file).unwrap();
+    assert_eq!(on_disk(), FORMAT);
+    let backup = dir.join(format!("plant.oec.format{FORMAT}.bak"));
+    // Another session opens it: refused without consent, the changes stay.
+    let mut other = session();
+    other.open(path).unwrap();
+    assert!(other.not_written().is_none());
+    raise(&mut other);
+    let e = other.save(None).unwrap_err();
+    assert!(e.contains("pass upgrade") && other.not_written().as_deref() == Some(e.as_str()), "{e}");
+    assert!(other.unsaved() && !backup.exists());
+    assert_eq!(std::fs::read(&file).unwrap(), original);
+    other.agree_upgrade();
+    other.save(None).unwrap();
+    assert_eq!(std::fs::read(&backup).unwrap(), original);
+    assert_eq!(on_disk(), NEWEST_FORMAT);
+    // The session that wrote the file first is asked nothing.
+    std::fs::write(&file, &original).unwrap();
+    std::fs::remove_file(&backup).unwrap();
+    raise(&mut s);
+    s.save(None).unwrap();
+    assert!(on_disk() == NEWEST_FORMAT && !backup.exists());
+}
