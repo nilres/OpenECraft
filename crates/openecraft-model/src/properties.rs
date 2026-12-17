@@ -1342,7 +1342,10 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
         parts.entry(p.number.clone()).or_insert(i);
     }
     for v in places.values_mut() {
-        v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
+        v.sort_by_key(|&(pi, i)| {
+            let s = &prj.pages[pi].symbols[i];
+            !matches!(table.get(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. }))
+        });
     }
     let kept = DeviceSymbols { project: prj, places, by_id, parts };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }

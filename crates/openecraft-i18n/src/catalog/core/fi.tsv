@@ -2251,9 +2251,9 @@ The record of the key {} has the ID {}	Avaimen {} tietueen tunnus on {}
 The record {} belongs in {}	Tietue {} kuuluu tiedostoon {}
 The reference drawing has no scale	Viitepiirustuksella ei ole mittakaavaa
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Tason 2 relekytkentä rakennettuna kaappiin kahdelle asennustasolle: johdonsuojakatkaisija ja riviliitinrivi asennuslevyllä, rele sen edessä välitapeilla olevalla levyllä omalla asennuskiskollaan ja johtokourullaan, painikkeet ja merkkilamput ovessa; kahden tason väliset johtimet reititetään 3D:nä levyn ympäri ja antavat pituutensa, levyllä on oma porauskuvansa ja sen välitapit porataan asennuslevyyn.
-The representation type {} is not active in this project	Esitystyyppi {} ei ole käytössä tässä projektissa
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Raporttimääritys käyttää kohdetta {}, jota tämä OpenECraftin versio ei tunne: se saattaa vaatia uudemman version
 The report step {} gave a row with {} values for {} columns	Raporttivaihe {} antoi rivin, jossa on {} arvoa, kun sarakkeita on {}
+The representation type {} is not active in this project	Esitystyyppi {} ei ole käytössä tässä projektissa
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Vaadittu valaistusvoimakkuus ei voi olla negatiivinen, tasaisuus on 0–1
 The result of a format needs at least one part	Muodon tulos tarvitsee vähintään yhden osan
 The revision is already released	Revisio on jo vapautettu
@@ -2400,8 +2400,8 @@ Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
-Unknown representation type: {}	Tuntematon esitystyyppi: {}
 Unknown report step: {}	Tuntematon raporttivaihe: {}
+Unknown representation type: {}	Tuntematon esitystyyppi: {}
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown symbol '{}'	Tuntematon symboli '{}'

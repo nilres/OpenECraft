@@ -2663,3 +2663,16 @@ fn polylines_and_polygons_become_splines_by_an_option() {
         assert!(e.contains(text), "{args}: {e}");
     }
 }
+
+#[test]
+fn a_function_placed_once_more_shows_its_connection_point_designations() {
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    let pins = |prj: &Project, page: usize| prj.pages[page].symbols.last().unwrap().pins.clone();
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == 402).unwrap().pins = vec!["23".into(), "24".into()];
+    let after = step(&p, &prj, "place_function", json!({"id": 402, "page": "3", "symbol": "no", "x": 60, "y": 60}), true, &[3]);
+    assert_eq!(pins(&after, 2), ["23", "24"]);
+    // A symbol of another kind has its own.
+    let after = step(&p, &prj, "place_function", json!({"id": 402, "page": "3", "symbol": "coil", "x": 60, "y": 60}), true, &[3]);
+    assert_ne!(pins(&after, 2), ["23", "24"]);
+}

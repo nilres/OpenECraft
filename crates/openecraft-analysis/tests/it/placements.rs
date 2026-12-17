@@ -599,3 +599,16 @@ fn page_with_text(name: &str, text: &str) -> Page {
     page.texts.push(TextItem { id: FUNCTION, text: text.into(), ..Default::default() });
     page
 }
+
+#[test]
+fn the_kept_symbols_of_a_device_begin_with_the_chosen_main_function() {
+    let mut prj = two_coils();
+    openecraft_core::placement_ops::set_main(&mut prj, 401).unwrap();
+    let values = || ["device.main_position", "device.main_reference", "device.main_function"].map(|key| properties::get(&prj, &Object::Device("-K1".into()), key));
+    let plain = values();
+    let kept = properties::keep_device_symbols(&prj);
+    assert_eq!(values(), plain);
+    drop(kept);
+    prj.pages[0].symbols.retain(|s| s.id != 400);
+    assert_eq!(properties::get(&prj, &Object::Device("-K1".into()), "device.main_position"), plain[0], "the place of the chosen one");
+}

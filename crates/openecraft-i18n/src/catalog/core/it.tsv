@@ -2249,9 +2249,9 @@ The record of the key {} has the ID {}	Il record della chiave {} ha l'ID {}
 The record {} belongs in {}	Il record {} va in {}
 The reference drawing has no scale	Il disegno di riferimento non ha una scala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Il circuito a relè del livello 2 montato in un armadio su due livelli di montaggio: interruttore automatico e morsettiera sulla piastra di montaggio, il relè su una piastra su distanziali davanti ad essa con la propria guida di montaggio e la propria canalina, pulsanti e lampade nella porta; i fili tra i due livelli sono instradati in 3D attorno alla piastra e forniscono le loro lunghezze, la piastra ha il proprio schema di foratura e i suoi distanziali sono forati nella piastra di montaggio.
-The representation type {} is not active in this project	Il tipo di rappresentazione {} non è attivo in questo progetto
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	La definizione di report usa {}, che questa versione di OpenECraft non conosce: potrebbe richiedere una versione più recente
 The report step {} gave a row with {} values for {} columns	Il passo di report {} ha dato una riga con {} valori per {} colonne
+The representation type {} is not active in this project	Il tipo di rappresentazione {} non è attivo in questo progetto
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	L'illuminamento richiesto non può essere negativo, l'uniformità è compresa tra 0 e 1
 The result of a format needs at least one part	Il risultato di un formato richiede almeno una parte
 The revision is already released	La revisione è già rilasciata
@@ -2398,8 +2398,8 @@ Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown macro	Macro sconosciuta
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown object: {}	Oggetto sconosciuto: {}
-Unknown representation type: {}	Tipo di rappresentazione sconosciuto: {}
 Unknown report step: {}	Passo di report sconosciuto: {}
+Unknown representation type: {}	Tipo di rappresentazione sconosciuto: {}
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'

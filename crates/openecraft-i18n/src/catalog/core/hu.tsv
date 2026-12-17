@@ -2249,9 +2249,9 @@ The record of the key {} has the ID {}	A(z) {} kulcs rekordjának azonosítója 
 The record {} belongs in {}	A(z) {} rekord helye: {}
 The reference drawing has no scale	A referenciarajznak nincs léptéke
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	A 2. szint relés kapcsolása két szerelési szintű szekrénybe építve: kismegszakító és sorkapocsléc a szerelőlapon, a relé előtte távtartókon álló lapon saját szerelősínnel és kábelcsatornával, nyomógombok és lámpák az ajtóban; a két szint közötti vezetékek 3D-ben a lap körül futnak és megadják a hosszukat, a lapnak saját furatképe van, távtartóit pedig a szerelőlapba fúrják.
-The representation type {} is not active in this project	A(z) {} ábrázolástípus nem aktív ebben a projektben
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	A kimutatásdefiníció ezt használja: {}, amelyet az OpenECraft e verziója nem ismer: lehet, hogy újabb verzió szükséges hozzá
 The report step {} gave a row with {} values for {} columns	A(z) {} kimutatáslépés {} értéket tartalmazó sort adott {} oszlophoz
+The representation type {} is not active in this project	A(z) {} ábrázolástípus nem aktív ebben a projektben
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Az előírt megvilágítás nem lehet negatív, az egyenletesség 0 és 1 között van
 The result of a format needs at least one part	Egy formátum eredményéhez legalább egy rész szükséges
 The revision is already released	A revízió már ki van adva
@@ -2398,8 +2398,8 @@ Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
-Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
 Unknown report step: {}	Ismeretlen kimutatáslépés: {}
+Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'

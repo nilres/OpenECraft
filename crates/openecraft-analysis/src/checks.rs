@@ -115,13 +115,14 @@ pub fn builtin() -> Vec<Check> {
 /// ([`openecraft_core::representation::ACTIVE_TYPES`], which may come from the settings of this computer): page, id, tag and type.
 fn of_inactive_types(prj: &Project) -> Vec<(usize, u64, String, &'static str)> {
     use openecraft_core::representation::{is_active, symbol_type, TYPES};
-    if TYPES.iter().all(|ty| is_active(prj, ty)) {
+    let inactive: Vec<&str> = TYPES.iter().filter(|ty| ty.has_function && !is_active(prj, ty)).map(|ty| ty.key).collect();
+    if inactive.is_empty() {
         return Vec::new();
     }
     let mut v = Vec::new();
     for (pi, s) in prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().map(move |s| (pi, s))).filter(|(_, s)| !s.tag.is_empty() && !s.is_cable_symbol()) {
         let ty = symbol_type(prj, pi, &s.sym);
-        if ty.has_function && !is_active(prj, ty) && prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()) {
+        if inactive.contains(&ty.key) && prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()) {
             v.push((pi, s.id, s.tag.clone(), ty.key));
         }
     }

@@ -2249,9 +2249,9 @@ The record of the key {} has the ID {}	Запись ключа {} имеет ID 
 The record {} belongs in {}	Запись {} должна быть в {}
 The reference drawing has no scale	У опорного чертежа нет масштаба
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейная схема уровня 2, встроенная в шкаф на двух монтажных уровнях: автоматический выключатель и клеммная колодка на монтажной панели, реле на панели на стойках перед ней с собственной монтажной рейкой и кабельным каналом, кнопки и лампы в двери; провода между двумя уровнями прокладываются в 3D вокруг панели и дают свои длины, у панели свой чертёж сверления, а её стойки сверлятся в монтажной панели.
-The representation type {} is not active in this project	Тип представления {} не активен в этом проекте
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Определение отчёта использует {}, неизвестное этой версии OpenECraft: возможно, требуется более новая версия
 The report step {} gave a row with {} values for {} columns	Шаг отчёта {} вернул строку, где значений: {}, а столбцов: {}
+The representation type {} is not active in this project	Тип представления {} не активен в этом проекте
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Требуемая освещённость не может быть отрицательной, равномерность лежит между 0 и 1
 The result of a format needs at least one part	Результату формата нужна хотя бы одна часть
 The revision is already released	Ревизия уже выпущена
@@ -2398,8 +2398,8 @@ Unknown letter-code class: {}	Неизвестный класс буквенно
 Unknown macro	Неизвестный макрос
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
-Unknown representation type: {}	Неизвестный тип представления: {}
 Unknown report step: {}	Неизвестный шаг отчёта: {}
+Unknown representation type: {}	Неизвестный тип представления: {}
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown symbol '{}'	Неизвестный символ '{}'
