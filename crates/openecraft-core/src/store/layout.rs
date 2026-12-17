@@ -292,13 +292,24 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
     if !conv.converted() {
         return Ok(None);
     }
-    let backup = backup_path(manifest, conv.from)?;
+    keep_original(manifest, conv.from).map(Some)
+}
+
+/// Keeps the folder of `manifest`, of the format `from`, as it is on the disk: a copy of it
+/// beside it ([`backup_path`]). Returns the copy.
+pub fn keep_original(manifest: &Path, from: u32) -> Result<PathBuf, String> {
+    let backup = backup_path(manifest, from)?;
     let fs: &dyn FileSystem = &fsys::Native;
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
     if !fs.exists(&backup) {
         copy_dir(fs, &dir, &backup)?;
     }
-    Ok(Some(backup))
+    Ok(backup)
+}
+
+/// The file format the index of the project folder of `manifest` names (none: it cannot be read).
+pub fn format_on_disk(fs: &dyn FileSystem, manifest: &Path) -> Option<u32> {
+    storage::index_format(&fs.read(&folder_of(manifest).join(INDEX_FILE)).ok()?)
 }
 
 /// Reorganises a project folder (roadmap 3.23): keeps a copy of the folder beside it as
