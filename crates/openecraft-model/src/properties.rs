@@ -1145,10 +1145,12 @@ impl DerivedKind {
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
                 "harness", "route_traced",
             ],
-            DerivedKind::Terminal => &["strip", "terminal", "side", "target", "number", "cable", "core", "color", "cross_section", "page"],
-            DerivedKind::PlugPin => &["plug", "pin", "side", "target", "number", "cable", "core", "color", "cross_section", "page"],
-            DerivedKind::ConnectionPoint => &["device", "point", "function", "side", "target", "number", "cable", "core", "color", "cross_section", "page"],
-            DerivedKind::CableCore => &["cable", "type", "length", "source", "core", "target", "number", "potential", "cross_section", "reserve"],
+            DerivedKind::Terminal => &["strip", "terminal", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::PlugPin => &["plug", "pin", "side", "side_code", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::ConnectionPoint => &["device", "point", "function", "symbol", "target", "number", "cable", "core", "color", "cross_section", "page"],
+            DerivedKind::CableCore => &[
+                "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
+            ],
         }
     }
 

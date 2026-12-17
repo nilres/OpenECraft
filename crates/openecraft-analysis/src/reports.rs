@@ -145,7 +145,15 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
         ReportKind::PotentialList => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(potential_list(&rd.view(&project), rd.netlist()))))),
-        ReportKind::ConnectionList => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(connection_list(&rd.view(&project), rd.connections()))))),
+        // The scope of the caller is that of the project: the view needs its own, or every row adds up the columns of the
+        // pages before it.
+        ReportKind::ConnectionList => Some((
+            vec![Pages, Rest, Connections],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_list(&prj, rd.connections())))
+            }),
+        )),
         ReportKind::TerminalLineup => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(diagrams::terminal_lineup(&rd.view(&project)))))),
         // The property columns read the project information when a format shows it (`project.name`).
         ReportKind::DeviceList => Some((vec![Pages, Rest, Info, Index], Arc::new(move |rd: &Reader| Ok(device_list(&rd.view(&[Pages, Rest, Info]), rd.index(), &openecraft_core::tables::ViewUnits::new()))))),

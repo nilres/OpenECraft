@@ -89,7 +89,7 @@ pub fn shipped(k: ReportKind) -> Option<ReportDef> {
             vec![
                 col(tr_const!("Cable"), "cable", 0.8),
                 col(tr_const!("Type"), "type", 1.1),
-                col(tr_const!("Length (m)"), "length", 0.6),
+                col(tr_const!("Length (m)"), "length_text", 0.6),
                 col(tr_const!("Source"), "source", 1.4),
                 col(tr_const!("Core"), "core", 0.6),
                 col(tr_const!("Target"), "target", 1.4),
