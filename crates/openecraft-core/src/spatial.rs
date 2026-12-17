@@ -317,7 +317,7 @@ impl PageIndex {
             }
             geo.push(Prim::Seg(c.a, c.b));
         }
-        for (i, c) in page.conn_defs.iter().enumerate() {
+        for (i, c) in page.conn_defs.iter().enumerate().filter(|(_, c)| !c.hidden && c.planned().is_none()) {
             item(Kind::ConnDef, i, R::from_points(c.pos, c.pos));
         }
         for (i, j) in page.junctions.iter().enumerate() {

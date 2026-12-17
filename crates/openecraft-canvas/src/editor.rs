@@ -9,7 +9,7 @@ use openecraft_ui::part_editor::PartDrag;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::geom::{cubic_points_within, dist_to_segment, p, Cubic, P, R, GRID};
 use openecraft_core::frame::PlotFrame;
-use openecraft_core::index::{Index, Loc};
+use openecraft_core::index::Index;
 use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::model::*;
 use openecraft_core::ops::{self, Clip, PlaceCtx};
@@ -1385,8 +1385,12 @@ impl Editor {
         if self.page_links_of != Some(page_id) {
             return None;
         }
-        let tol = (2. / self.zoom).max(0.3);
-        self.page_links.iter().find(|(r, _)| r.expand(tol).contains(q)).map(|l| l.1)
+        [0.0, self.link_tolerance()].into_iter().find_map(|tol| self.page_links.iter().find(|(r, _)| r.expand(tol).contains(q))).map(|l| l.1)
+    }
+
+    /// How far beside a cross reference a click still follows it (mm).
+    fn link_tolerance(&self) -> f32 {
+        (2. / self.zoom).max(0.3)
     }
 
     /// The cross reference at `q`: the page it leads to and the function it names
@@ -1395,23 +1399,15 @@ impl Editor {
     pub fn link_at(&self, prj: &Project, idx: &Index, page_i: usize, q: P) -> Option<(usize, u64)> {
         let page = &prj.pages[page_i];
         let target = self.linked_page(page.id, q)?;
-        let tol = (2. / self.zoom).max(0.3);
-        let counterpart = page.symbols.iter().find_map(|s| {
-            let def = prj.symbol(&s.sym)?;
-            let links = render::symbol_links(prj, idx, page_i, &def, s);
-            let (i, &(_, to)) = links.iter().enumerate().find(|(_, (r, _))| r.expand(tol).contains(q))?;
-            if def.func == Func::Interruption {
-                let others = idx.interruption_targets(prj, &s.interruption_key(), s.id);
-                return others.iter().find(|l| l.page == to).or(others.first()).copied();
-            }
-            // A coil and its contacts (and the other functions of a device) refer to each
-            // other: the n-th reference to a page is the n-th function of the device there.
-            let d = idx.devices.get(&s.tag).filter(|_| !s.tag.is_empty())?;
-            let there: Vec<&Loc> = d.mains.iter().chain(&d.auxs).chain(&d.others).chain(&d.boxes).chain(&d.overviews).filter(|l| l.page == to && l.sym_id != s.id).collect();
-            let nth = links[..i].iter().filter(|l| l.1 == to).count();
-            there.get(nth).or(there.first()).map(|l| **l)
+        // The references of one text touch: the one under the pointer wins over one within the tolerance.
+        let counterpart = [0.0, self.link_tolerance()].into_iter().find_map(|tol| {
+            page.symbols.iter().find_map(|s| {
+                let def = prj.symbol(&s.sym)?;
+                let links = render::symbol_targets(prj, idx, page_i, &def, s);
+                links.iter().find(|(r, ..)| r.expand(tol).contains(q)).map(|&(_, to, id)| (to, id))
+            })
         });
-        Some(counterpart.map_or((target, 0), |l| (l.page, l.sym_id)))
+        Some(counterpart.unwrap_or((target, 0)))
     }
 
     /// Hit test: returns the id of the item under `q` (world), preferring texts and
@@ -2441,7 +2437,7 @@ impl Editor {
             match ev {
                 egui::Event::Cut if !self.selection.is_empty() => {
                     let items = self.items(prj, page_i);
-                    let clip = ops::copy_with_data(prj, page_i, &items);
+                    let clip = ops::cut_with_data(prj, page_i, &items);
                     let text = clip.to_text();
                     ui.ctx().copy_text(text.clone());
                     let page = &mut prj.write().pages[page_i];

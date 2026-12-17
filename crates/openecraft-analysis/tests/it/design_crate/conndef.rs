@@ -31,34 +31,32 @@ fn with_points() -> Vec<(&'static str, Project)> {
     v
 }
 
-/// Decision 8 of plan 2.20: once the points are applied, reading them gives what the
-/// wires give; with the numbers taken off the wires the points alone give them.
+/// Decision 8 of plan 2.20, after PR 4: the numbers of the samples are on points placed
+/// for them, one per numbered connection; points placed by hand that give the same values
+/// change nothing.
 #[test]
 fn reading_the_points_equals_reading_the_wires_in_every_sample() {
     let mut placed = 0;
+    let mut numbered = 0;
     for (key, prj) in with_points() {
         let mut bare = prj.clone();
-        bare.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+        bare.pages.iter_mut().for_each(|pg| pg.conn_defs.retain(|c| c.hidden));
         let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
-        placed += prj.pages.iter().map(|pg| pg.conn_defs.len()).sum::<usize>();
+        placed += prj.pages.iter().map(|pg| pg.conn_defs.iter().filter(|c| !c.hidden).count()).sum::<usize>();
         assert_eq!(connections(&prj, &nl, &open), connections(&bare, &nl, &open), "{key}: connections");
-        let mut points_only = prj.clone();
-        let index = Index::all(&prj);
-        for unit in wirenum::units(&prj, &open).iter().filter(|u| !conndef::values_of(&conndef::definition_points_of(&index, &u.wires)).number.text.is_empty()) {
-            for &(pi, id) in &unit.wires {
-                let w = points_only.pages[pi].wires.iter_mut().find(|w| w.id == id).unwrap();
-                (w.number, w.number_fixed) = (String::new(), false);
-            }
-        }
-        assert_eq!(connections(&points_only, &nl, &open), connections(&bare, &nl, &open), "{key}: connections from the points alone");
+        let (index, bare_index) = (Index::all(&prj), Index::all(&bare));
         for unit in wirenum::units(&prj, &open) {
             let number = wirenum::number_of(&bare, &unit);
             assert_eq!(wirenum::number_of(&prj, &unit), number, "{key}: number of {:?}", unit.wires);
             let given = conndef::values_of(&conndef::definition_points_of(&index, &unit.wires)).number;
             assert!(given.text.is_empty() || given.text == number, "{key}: point {given:?} on {number}");
+            let carriers = conndef::definition_points_of(&bare_index, &unit.wires).len();
+            assert_eq!(carriers, usize::from(!number.is_empty()), "{key}: points of {number}");
+            numbered += carriers;
         }
     }
     assert!(placed > 100, "{placed} points");
+    assert!(numbered > 100, "{numbered} numbers on points");
 }
 
 fn sym(prj: &mut Project, key: &str, pos: P) -> u64 {
@@ -95,6 +93,7 @@ fn the_point(prj: &Project, id: u64) -> &ConnDef {
 
 /// The connections through the incremental queries and through a full build, equal; the
 /// connection that carries the point `id` has `number`, read from the point alone.
+#[allow(deprecated)]
 fn read(prj: &Project, q: &mut NetQueries, id: u64, number: &str, step: &str) -> Vec<Connection> {
     let c = the_point(prj, id);
     assert!(prj.pages[0].wires.iter().any(|w| w.id == c.line && c.lies_on(w)), "{step}: {c:?}");
@@ -291,6 +290,179 @@ fn a_point_holds_through_rotating_mirroring_and_dragging_the_line() {
     assert!(prj.pages[0].wires.iter().any(|w| w.id == line));
 }
 
+/// Decision 7 of plan 2.20 (PR 5): two points on a line joined from two give different
+/// numbers; the one nearer the source of the connection wins in every reader, though its
+/// ID is the higher one, and the check reports the connection once.
+#[test]
+fn two_points_on_a_joined_line_give_the_value_nearer_the_source_and_one_issue() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    prj.pages[0].symbols[0].tag = "-S1".into();
+    prj.pages[0].symbols[1].tag = "-S2".into();
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    let mid = p(a.x, (a.y + b.y) / 2.0);
+    wire(&mut prj, a, mid);
+    wire(&mut prj, mid, b);
+    let far = point(&mut prj, p(a.x, b.y - 5.0), "W2");
+    let near = point(&mut prj, p(a.x, a.y + 5.0), "W1");
+    assert!(near > far);
+    assert_eq!(routing::merge_collinear(&prj.symbol_table(), &mut prj.pages[0]), 1);
+    assert_eq!(prj.pages[0].wires.len(), 1);
+    assert_eq!(the_point(&prj, near).line, the_point(&prj, far).line, "both on the joined line");
+
+    let mut q = NetQueries::default();
+    let conns = read(&prj, &mut q, near, "W1", "joined");
+    assert_eq!(conns.len(), 1);
+    assert_eq!(prj.pages[0].symbols[conns[0].a.sym].id, top, "the source");
+    let open = Netlist::build(&prj, false);
+    let unit = &open.nets[open.wire_net[&the_point(&prj, near).line]];
+    assert_eq!(wirenum::number_of(&prj, unit), "W1");
+    let nl = Netlist::build(&prj, true);
+    let rows = openecraft_core::tables::rows(&prj, &nl, &open, openecraft_core::tables::TableKind::Connections);
+    assert_eq!(rows.iter().map(|r| r.cells[3].as_str()).collect::<Vec<_>>(), ["W1"]);
+
+    let issues = conndef::conflicts(&prj, &open);
+    assert_eq!(issues.iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, far))], "one issue, on the point that loses");
+    let check = openecraft_analysis::checks::builtin().into_iter().find(|c| c.name == "conflicting_definition_points").unwrap();
+    assert_eq!((check.run)(&prj, &openecraft_core::analysis::Analysis::build(&prj)).unwrap().len(), 1);
+
+    // The same values say nothing.
+    prj.pages[0].conn_defs.iter_mut().for_each(|c| c.number = "W1".into());
+    assert!(conndef::conflicts(&prj, &open).is_empty());
+
+    // The colour nearer the source goes onto the wire, applied in any order.
+    for (id, color) in [(far, "RD"), (near, "BU")] {
+        prj.pages[0].conn_defs.iter_mut().find(|c| c.id == id).unwrap().color = color.into();
+    }
+    conndef::apply_all(&mut prj);
+    assert_eq!(prj.pages[0].wires[0].color, "BU");
+    assert_eq!(connections(&prj, &nl, &open)[0].color, "BU");
+    assert_eq!(conndef::conflicts(&prj, &open).iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, far))]);
+}
+
+/// Numbered per wire, points on two wires of one connection still give it one colour.
+#[test]
+fn numbered_per_wire_the_colours_of_a_connection_still_conflict() {
+    let mut prj = Project::default();
+    prj.wire_numbering.per = NumberPer::Wire;
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let other = sym(&mut prj, "lamp", p(100.0, 100.0));
+    let (a, b, c) = (pins(&prj, top)[1], pins(&prj, lamp)[0], pins(&prj, other)[0]);
+    wire(&mut prj, a, b);
+    wire(&mut prj, b, c);
+    let blue = point(&mut prj, p(a.x, (a.y + b.y) / 2.0), "");
+    let red = point(&mut prj, p((b.x + c.x) / 2.0, b.y + (c.y - b.y) / 2.0), "");
+    for (id, color) in [(blue, "BU"), (red, "RD")] {
+        prj.pages[0].conn_defs.iter_mut().find(|c| c.id == id).unwrap().color = color.into();
+    }
+    let open = Netlist::build(&prj, false);
+    assert_eq!(wirenum::units_of(&prj, &open.nets[open.wire_net[&the_point(&prj, blue).line]]).len(), 2, "a number per wire");
+    assert_eq!(conndef::conflicts(&prj, &open).iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, red))]);
+    // Their numbers may differ.
+    prj.pages[0].conn_defs.iter_mut().for_each(|c| (c.color, c.number) = (String::new(), c.id.to_string()));
+    assert!(conndef::conflicts(&prj, &open).is_empty());
+}
+
+/// A point planned for a connection that is drawn since is reported: it is not read.
+#[test]
+fn a_planned_point_of_a_drawn_connection_is_reported() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 1)), to: Some(conndef::PinKey(lamp, 0)), color: "VT".into(), ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert!(conndef::drawn_plans(&prj, &connections(&prj, &nl, &open)).is_empty(), "not drawn yet");
+    let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+    wire(&mut prj, a, b);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let conns = connections(&prj, &nl, &open);
+    assert_eq!(conns.len(), 1, "listed once, as drawn");
+    assert!(conndef::conflicts(&prj, &open).is_empty());
+    assert_eq!(conndef::drawn_plans(&prj, &conns).iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, id))]);
+}
+
+/// F06.8: a point on no line names a connection not drawn yet by its two connection
+/// points; it is listed with the values of the point and no wires, and every check and
+/// report takes it.
+#[test]
+fn an_unplaced_connection_is_listed_with_the_values_of_its_point() {
+    let mut prj = demo_project();
+    let with_pins: Vec<u64> = prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| !s.tag.is_empty() && prj.symbol(&s.sym).is_some_and(|d| !d.pins.is_empty())).map(|s| s.id).collect();
+    let (s1, s2) = (with_pins[0], *with_pins.last().unwrap());
+    let id = prj.new_id();
+    let (from, to) = (conndef::PinKey(s1, 0), conndef::PinKey(s2, 0));
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), number: "W99".into(), color: "VT".into(), ..Default::default() });
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let all = connections(&prj, &nl, &open);
+    let key = openecraft_core::model::connection::ConnectionKey::new(from.into(), to.into());
+    let planned: Vec<&Connection> = all.iter().filter(|c| c.wires.is_empty() && c.key == key).collect();
+    assert_eq!(planned.len(), 1, "{all:?}");
+    assert_eq!((planned[0].number.as_str(), planned[0].color.as_str(), planned[0].route_traced), ("W99", "VT", false));
+    assert_eq!(prj.pages[planned[0].a.page].symbols[planned[0].a.sym].id, s1, "from is the source");
+    let mut q = NetQueries::default();
+    q.sync(&prj);
+    let (qnl, qopen) = q.netlists(&prj);
+    assert_eq!(*q.connections(&prj, &qnl, &qopen), all, "incremental and full build");
+    assert!(conndef::orphans(&prj).is_empty());
+
+    let an = openecraft_analysis::checked_analysis(&prj);
+    for r in an.reports() {
+        let _ = an.report(&prj, ReportId::new(&r.name));
+    }
+    // The exports that write connections take one with no wires.
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let none = serde_json::Map::new();
+    for e in plugins.exporters().filter(|e| e.name.starts_with("wire_") || e.name.starts_with("harness_") || ["kbl", "kbl_zip", "nailboard", "pinouts", "kicad_netlist", "marking"].contains(&e.name.as_str())) {
+        let _ = (e.run)(&prj, &an, &openecraft_core::params::Args(&none));
+    }
+    // Its symbol deleted, the point names no connection and is reported.
+    prj.pages.iter_mut().for_each(|pg| pg.symbols.retain(|s| s.id != s2));
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert!(!connections(&prj, &nl, &open).iter().any(|c| c.wires.is_empty()));
+    assert_eq!(conndef::orphans(&prj).iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, id))]);
+}
+
+/// Decision 7 of plan 2.20: the point nearer the source the connection names wins, traced
+/// or not, whichever end was placed first and however the source is chosen.
+#[test]
+fn the_point_nearer_the_source_the_connection_names_wins() {
+    for case in 0..8 {
+        let (lamp_first, by_tag, traced) = (case & 1 != 0, case & 2 != 0, case & 4 != 0);
+        let mut prj = Project::default();
+        if by_tag {
+            prj.wire_settings.source_by = SourceBy::TagOrder;
+        }
+        let (top, lamp) = if lamp_first {
+            let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+            (sym(&mut prj, "no", p(40.0, 20.0)), lamp)
+        } else {
+            let top = sym(&mut prj, "no", p(40.0, 20.0));
+            (top, sym(&mut prj, "lamp", p(40.0, 100.0)))
+        };
+        for (id, tag) in [(top, "-S2"), (lamp, "-S1")] {
+            prj.pages[0].symbols.iter_mut().find(|s| s.id == id).unwrap().tag = tag.into();
+        }
+        let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
+        let line = wire(&mut prj, a, b);
+        if traced {
+            prj.pages[0].wires.iter_mut().for_each(|w| w.explicit_junctions = Some(true));
+        }
+        point(&mut prj, p(a.x, a.y + 5.0), "WA");
+        point(&mut prj, p(a.x, b.y - 5.0), "WB");
+        let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+        let conns = connections(&prj, &nl, &open);
+        assert_eq!((conns.len(), conns[0].route_traced), (1, traced));
+        let near_source = if prj.pages[0].symbols[conns[0].a.sym].id == top { "WA" } else { "WB" };
+        let case = format!("lamp first: {lamp_first}, by tag: {by_tag}, traced: {traced}");
+        assert_eq!(conns[0].number, near_source, "{case}");
+        let unit = &open.nets[open.wire_net[&line]];
+        assert_eq!(wirenum::number_of(&prj, unit), near_source, "the label agrees, {case}");
+    }
+}
+
 /// Two connections, each from a contact to a lamp, with the wires `(first, second)`.
 fn two_connections() -> (Project, [u64; 2]) {
     let mut prj = Project::default();
@@ -320,7 +492,7 @@ fn the_number_a_point_overrides_is_free_again() {
     let id = point(&mut prj, p(40.0, 40.0), "W7");
     let after = renumber(&mut prj, false);
     assert_eq!((after[0].as_str(), &after[1]), ("W7", &before[0]), "the first number is given to the second connection");
-    assert_eq!(prj.pages[0].wires.iter().find(|w| w.id == first).unwrap().number, "", "not on two wires");
+    assert!(prj.pages[0].conn_defs.iter().all(|c| c.id == id || c.line != first), "not on two wires");
     prj.pages[0].conn_defs.retain(|c| c.id != id);
     let last = renumber(&mut prj, false);
     assert_ne!(last[0], last[1]);
@@ -339,8 +511,8 @@ fn overwriting_leaves_no_automatic_number_on_a_point() {
     assert!(renumber(&mut prj, false)[0].starts_with('N'), "still numbered automatically");
 }
 
-/// Regression: the wire holds the number of its point too (placed by an older version, or
-/// typed); a cut above the point leaves it on one connection only.
+/// Regression: a point placed for it holds the number of the point too (placed by an older
+/// version); a cut above the point leaves it on one connection only.
 #[test]
 fn a_cut_leaves_the_number_of_a_point_on_one_connection() {
     let mut prj = Project::default();
@@ -348,7 +520,8 @@ fn a_cut_leaves_the_number_of_a_point_on_one_connection() {
     let lamp = sym(&mut prj, "lamp", p(40.0, 140.0));
     let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
     let line = wire(&mut prj, a, b);
-    (prj.pages[0].wires[0].number, prj.pages[0].wires[0].number_fixed) = ("W7".into(), true);
+    prj.fix_next_id();
+    conndef::set_number(&mut prj, &[(0, line)], "W7", true);
     let id = point(&mut prj, p(40.0, 120.0), "W7");
     let sensor = sym(&mut prj, "prox", p(40.0, 60.0));
     assert_eq!(routing::insert_into_wires(&mut prj, 0, &BTreeSet::from([sensor])), 1);
@@ -357,4 +530,67 @@ fn a_cut_leaves_the_number_of_a_point_on_one_connection() {
     for c in connections(&prj, &nl, &open) {
         assert_eq!(c.number, if c.wires.contains(&(0, of)) { "W7" } else { "" }, "{line}: {c:?}");
     }
+}
+
+/// Regression: a plan between two connection points of one net that no drawn connection joins is
+/// listed as not drawn, so the check does not call it drawn.
+#[test]
+fn a_plan_between_points_not_joined_directly_is_not_reported_as_drawn() {
+    let mut prj = Project::default();
+    let ends = [("no", p(40.0, 20.0), 1), ("lamp", p(40.0, 100.0), 0), ("lamp", p(100.0, 100.0), 0)].map(|(key, pos, pin)| conndef::PinKey(sym(&mut prj, key, pos), pin));
+    let at = ends.map(|e| pins(&prj, e.0)[e.1]);
+    wire(&mut prj, at[0], at[1]);
+    wire(&mut prj, at[1], at[2]);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let drawn = connections(&prj, &nl, &open);
+    assert_eq!(drawn.len(), 2);
+    let key = |a: usize, b: usize| openecraft_core::model::connection::ConnectionKey::new(ends[a].into(), ends[b].into());
+    let (a, b) = [(0, 1), (1, 2), (0, 2)].into_iter().find(|&(a, b)| drawn.iter().all(|c| c.key != key(a, b))).unwrap();
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(ends[a]), to: Some(ends[b]), color: "VT".into(), ..Default::default() });
+    let all = connections(&prj, &nl, &open);
+    assert!(all.iter().any(|c| c.key == key(a, b) && c.wires.is_empty()));
+    assert!(conndef::drawn_plans(&prj, &all).is_empty());
+}
+
+/// Regression: the number of a planned connection is not given to a drawn one.
+#[test]
+fn numbering_leaves_out_the_number_of_a_planned_connection() {
+    let (mut prj, _) = two_connections();
+    let [first, _] = renumber(&mut prj, false);
+    let (a, b) = (prj.pages[0].symbols[0].id, prj.pages[0].symbols[3].id);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(a, 0)), to: Some(conndef::PinKey(b, 1)), number: first.clone(), fixed: true, ..Default::default() });
+    let numbers = renumber(&mut prj, false);
+    assert!(numbers.iter().all(|n| !n.is_empty() && *n != first), "{numbers:?}");
+}
+
+/// Regression: points placed by hand with two numbers are reported by their check alone.
+#[test]
+fn two_numbers_placed_by_hand_are_reported_once() {
+    let (mut prj, _) = two_connections();
+    point(&mut prj, p(40.0, 40.0), "W1");
+    point(&mut prj, p(40.0, 60.0), "W2");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert_eq!(conndef::conflicts(&prj, &open).len(), 1);
+    let issues = openecraft_analysis::checks::check_wires(&prj, &nl, &open);
+    assert!(!issues.iter().any(|i| i.message().contains("Different wire numbers")));
+}
+
+/// Regression: a plan to a symbol of an inactive option is not lost, and select all leaves it out.
+#[test]
+fn a_plan_to_a_parked_symbol_is_no_orphan_and_is_not_selected_with_the_drawing() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 1)), to: Some(conndef::PinKey(lamp, 0)), ..Default::default() });
+    assert!(!openecraft_core::ops::all_ids(&prj.pages[0]).contains(&id));
+    openecraft_core::options::define(&mut prj, "Lamp", "", "").unwrap();
+    openecraft_core::options::assign(&mut prj, "Lamp", &[lamp]).unwrap();
+    openecraft_core::options::set_active(&mut prj, "Lamp", false).unwrap();
+    assert!(conndef::orphans(&prj).is_empty());
+    openecraft_core::options::remove(&mut prj, "Lamp").unwrap();
+    prj.pages[0].symbols.retain(|s| s.id != lamp);
+    assert_eq!(conndef::orphans(&prj).len(), 1);
 }
