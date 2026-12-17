@@ -1449,8 +1449,8 @@ The value must be a number	Värdet måste vara ett tal
 The value of the input {} must be a text	Värdet på inmatningen {} måste vara en text
 The value of {} must be a text, a number or true/false	Värdet av {} måste vara en text, ett tal eller true/false
 The value; empty removes the project's value	Värdet; tomt tar bort projektets värde
-The view {} has no group {}	Vyn {} har ingen grupp {}
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Värdena är texter på källspråket: ordlistan översätter dem och missing_words listar dem (endast textegenskaper; utelämnat behåller en omdefinition markeringen)
+The view {} has no group {}	Vyn {} har ingen grupp {}
 The width factor must be from 0.1 to 10	Breddfaktorn måste vara från 0,1 till 10
 The wire has no length	Förbindningen har ingen längd
 The wire that jumps: vertical or horizontal	Ledningen som hoppar: vertical eller horizontal

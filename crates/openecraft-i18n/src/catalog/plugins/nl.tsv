@@ -1449,8 +1449,8 @@ The value must be a number	De waarde moet een getal zijn
 The value of the input {} must be a text	De waarde van de invoer {} moet een tekst zijn
 The value of {} must be a text, a number or true/false	De waarde van {} moet een tekst, een getal of true/false zijn
 The value; empty removes the project's value	De waarde; leeg verwijdert de waarde van het project
-The view {} has no group {}	De weergave {} heeft geen groep {}
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	De waarden zijn teksten in de brontaal: het woordenboek vertaalt ze en missing_words toont ze (alleen teksteigenschappen; weggelaten houdt een herdefinitie de markering)
+The view {} has no group {}	De weergave {} heeft geen groep {}
 The width factor must be from 0.1 to 10	De breedtefactor moet tussen 0,1 en 10 liggen
 The wire has no length	De verbinding heeft geen lengte
 The wire that jumps: vertical or horizontal	De draad die springt: vertical of horizontal

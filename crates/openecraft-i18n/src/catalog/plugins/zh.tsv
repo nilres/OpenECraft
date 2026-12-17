@@ -1434,8 +1434,8 @@ The value must be a number	值必须是数字
 The value of the input {} must be a text	输入 {} 的值必须是文本
 The value of {} must be a text, a number or true/false	{} 的值必须是文本、数字或 true/false
 The value; empty removes the project's value	值；留空则删除项目的值
-The view {} has no group {}	视图 {} 没有组 {}
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	这些值是源语言的文本：词典翻译它们，missing_words 列出它们（仅限文本属性；省略时重新定义保留该标记）
+The view {} has no group {}	视图 {} 没有组 {}
 The width factor must be from 0.1 to 10	宽度系数必须在 0.1 到 10 之间
 The wire has no length	连接没有长度
 The wire that jumps: vertical or horizontal	跳线的导线：vertical 或 horizontal

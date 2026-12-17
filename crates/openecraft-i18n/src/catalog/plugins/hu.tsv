@@ -1449,8 +1449,8 @@ The value must be a number	Az értéknek számnak kell lennie
 The value of the input {} must be a text	A(z) {} bevitel értékének szövegnek kell lennie
 The value of {} must be a text, a number or true/false	A(z) {} értékének szövegnek, számnak vagy true/false értéknek kell lennie
 The value; empty removes the project's value	Az érték; üresen a projekt értékét eltávolítja
-The view {} has no group {}	A(z) {} nézetnek nincs {} csoportja
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Az értékek forrásnyelvű szövegek: a szótár lefordítja őket, a missing_words felsorolja őket (csak szöveges tulajdonságok; elhagyva az újradefiniálás megtartja a jelölést)
+The view {} has no group {}	A(z) {} nézetnek nincs {} csoportja
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
 The wire has no length	A kapcsolatnak nincs hossza
 The wire that jumps: vertical or horizontal	Az átugró vezeték: vertical vagy horizontal

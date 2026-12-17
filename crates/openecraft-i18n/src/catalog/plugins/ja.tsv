@@ -1434,8 +1434,8 @@ The value must be a number	値は数値である必要があります
 The value of the input {} must be a text	入力 {} の値はテキストである必要があります
 The value of {} must be a text, a number or true/false	{} の値はテキスト、数値、または true/false である必要があります
 The value; empty removes the project's value	値。空にするとプロジェクトの値を削除します
-The view {} has no group {}	ビュー {} にグループ {} はありません
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	値はソース言語のテキストです：辞書が翻訳し、missing_words が一覧表示します（テキストプロパティのみ。省略すると再定義でフラグが保持されます）
+The view {} has no group {}	ビュー {} にグループ {} はありません
 The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でなければなりません
 The wire has no length	接続に長さがありません
 The wire that jumps: vertical or horizontal	ジャンプする配線: vertical または horizontal

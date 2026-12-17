@@ -1449,8 +1449,8 @@ The value must be a number	Il valore deve essere un numero
 The value of the input {} must be a text	Il valore dell'input {} deve essere un testo
 The value of {} must be a text, a number or true/false	Il valore di {} deve essere un testo, un numero o true/false
 The value; empty removes the project's value	Il valore; vuoto rimuove il valore del progetto
-The view {} has no group {}	La vista {} non ha nessun gruppo {}
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	I valori sono testi nella lingua di origine: il dizionario li traduce e missing_words li elenca (solo proprietà di testo; se omesso, una ridefinizione mantiene il contrassegno)
+The view {} has no group {}	La vista {} non ha nessun gruppo {}
 The width factor must be from 0.1 to 10	Il fattore di larghezza deve essere da 0,1 a 10
 The wire has no length	Il collegamento non ha lunghezza
 The wire that jumps: vertical or horizontal	Il filo che salta: vertical o horizontal

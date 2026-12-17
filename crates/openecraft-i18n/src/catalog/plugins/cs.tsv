@@ -1449,8 +1449,8 @@ The value must be a number	Hodnota musí být číslo
 The value of the input {} must be a text	Hodnota vstupu {} musí být text
 The value of {} must be a text, a number or true/false	Hodnota {} musí být text, číslo nebo true/false
 The value; empty removes the project's value	Hodnota; prázdná odstraní hodnotu projektu
-The view {} has no group {}	Pohled {} nemá skupinu {}
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	Hodnoty jsou texty ve zdrojovém jazyce: slovník je překládá a missing_words je vypíše (jen textové vlastnosti; při vynechání nová definice příznak zachová)
+The view {} has no group {}	Pohled {} nemá skupinu {}
 The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 10
 The wire has no length	Spoj nemá délku
 The wire that jumps: vertical or horizontal	Vodič, který přeskakuje: vertical nebo horizontal

@@ -1434,8 +1434,8 @@ The value must be a number	값은 숫자여야 합니다
 The value of the input {} must be a text	입력 {}의 값은 텍스트여야 합니다
 The value of {} must be a text, a number or true/false	{}의 값은 텍스트, 숫자 또는 true/false여야 합니다
 The value; empty removes the project's value	값. 비워 두면 프로젝트의 값을 제거합니다
-The view {} has no group {}	보기 {}에 그룹 {}이(가) 없습니다
 The values are texts in the source language: the dictionary translates them and missing_words lists them (text properties only; left out, a redefinition keeps the flag)	값은 원본 언어의 텍스트입니다: 사전이 번역하고 missing_words가 나열합니다(텍스트 속성만; 생략하면 재정의 시 표시가 유지됨)
+The view {} has no group {}	보기 {}에 그룹 {}이(가) 없습니다
 The width factor must be from 0.1 to 10	폭 계수는 0.1에서 10 사이여야 합니다
 The wire has no length	연결의 길이가 없습니다
 The wire that jumps: vertical or horizontal	점프하는 전선: vertical 또는 horizontal
