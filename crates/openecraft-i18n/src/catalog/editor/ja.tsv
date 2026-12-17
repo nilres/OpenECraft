@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 件の参照図面がファイルへのリンクを失いました。もう一度リンクしてください。
 1 symbol of the plugins added to the project library	プラグインのシンボル 1 個をプロジェクトライブラリに追加しました
 1 window	ウインドウ 1
-1. File › New creates a project (or open the demo from File › Start).	1. ファイル › 新規でプロジェクトを作成します（またはファイル › 開始からデモを開きます）。
+1. File › New creates a project (or open the demo from the welcome page).	1. ファイル › 新規でプロジェクトを作成します（またはスタートページからデモを開きます）。
 2D and 3D environment	2D および 3D 環境
 3D macro	3D マクロ
 3D macro {} inserted	3D マクロ {} を挿入しました
@@ -538,7 +538,7 @@ Closed / filled	閉じた図形 / 塗りつぶし
 Closed curve	閉じた曲線
 Closed {} on the project server	プロジェクトサーバーで {} を閉じました
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft を閉じ、ダウンロードした更新をインストールして再起動します
-Closes the project, asking to save unsaved changes, and shows the start page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
+Closes the project, asking to save unsaved changes, and shows the welcome page	プロジェクトを閉じます。未保存の変更があれば保存するか確認し、スタートページを表示します
 Code step	コードステップ
 Codes of the classes	クラスのコード
 Codes of the structure management	構造管理のコード
@@ -980,6 +980,7 @@ Every command of the editor and of the plugins by name	エディターとプラ�
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
 Every project without a value of its own takes this one	独自の値を持たないすべてのプロジェクトがこの値を使います
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	起動のたびにプロジェクトなしで開始します：最近のプロジェクト、デモとサンプルのプロジェクト、チュートリアル
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
 Everything	すべて
@@ -1042,8 +1043,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	ファイル名
 File of another system (connector)	他のシステムのファイル (コネクター)
 File {}	ファイル {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	起動のたびにファイル › 開始：最近のプロジェクト、デモとサンプルのプロジェクト、プロジェクトサーバーのプロジェクト
-File › Start: new, recent, demo and example projects and the tutorial	ファイル › 開始：新規、最近、デモ、サンプルのプロジェクトとチュートリアル
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	他のシステムのファイル (CSV、JSON, KiCad, FreeCAD)
 Fill	入力
 Filled	塗りつぶし
@@ -2616,7 +2615,7 @@ Show the pane below its tabs	ペインをタブの下に表示
 Show the pane beside its tabs	ペインをタブの横に表示
 Show the pane in a window of its own, to move to another monitor and maximize	ペインを独立したウィンドウで表示し、別のモニターに移して最大化できます
 Show the ribbon	リボンを表示
-Show the start page	スタートページを表示
+Show the welcome page	スタートページを表示
 Show this wire	この電線を表示
 Show who may use the project	プロジェクトを使用できるユーザーを表示
 Shown	表示
@@ -3241,6 +3240,7 @@ Weather	気象
 Weather file …	気象ファイル…
 Web at cutouts	切り欠きの残し幅
 Web between holes	穴間の残し幅
+Welcome page	スタートページ
 Welcome to OpenECraft	OpenECraft へようこそ
 What is new	新機能
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	盤レイアウトまたは3Dビューで選択したものを回路図のそのページで表示：デバイスの主機能、接続の電線、ケーブルの心線
@@ -3729,14 +3729,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ 円
 ☐ Rect	☐ 四角形
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 競合: 前回のエクスポート以降にプロジェクトと相手システムの両方で変更されています。選択した競合は上書きされます
-⚠ Problem	⚠ 問題
 ⚠ conflict	⚠ 競合
 ✔ All items are mounted.	✔ すべてのアイテムが取付済みです。
 ✔ All wires are wired.	✔ すべての電線が配線済みです。
-✔ Mounted	✔ 取付済み
 ✔ No problems found.	✔ 問題は見つかりませんでした。
 ✔ The project data is consistent.	✔ プロジェクトデータに矛盾はありません。
-✔ Wired	✔ 配線済み
 ➕ Default value	➕ 既定値
 ➕ Image	➕ 画像
 ➕ Insert (click into the page)	➕ 挿入 (ページ内をクリック)

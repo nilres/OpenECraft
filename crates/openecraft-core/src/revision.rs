@@ -121,6 +121,7 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Mirrored"), o.mirror.to_string(), n.mirror.to_string()),
         (tr_const!("Further placement of"), placement_of(o), placement_of(n)),
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
+        (tr_const!("Auxiliary function"), o.auxiliary.to_string(), n.auxiliary.to_string()),
     ]);
     let keys: std::collections::BTreeSet<&String> = o.values.keys().chain(n.values.keys()).collect();
     for k in keys {

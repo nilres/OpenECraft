@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 disegno di riferimento ha perso il collegamento al suo file: collegalo di nuovo.
 1 symbol of the plugins added to the project library	1 simbolo dei plugin aggiunto alla libreria del progetto
 1 window	1 finestra
-1. File › New creates a project (or open the demo from File › Start).	1. File › Nuovo crea un progetto (oppure apri la demo da File › Inizio).
+1. File › New creates a project (or open the demo from the welcome page).	1. File › Nuovo crea un progetto (oppure apri la demo dalla pagina iniziale).
 2D and 3D environment	Ambiente 2D e 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro 3D {} inserita
@@ -545,7 +545,7 @@ Closed / filled	Chiuso / pieno
 Closed curve	Curva chiusa
 Closed {} on the project server	{} chiuso sul server di progetto
 Closes OpenECraft, installs the downloaded update and starts it again	Chiude OpenECraft, installa l'aggiornamento scaricato e lo riavvia
-Closes the project, asking to save unsaved changes, and shows the start page	Chiude il progetto, chiedendo di salvare le modifiche non salvate, e mostra la pagina iniziale
+Closes the project, asking to save unsaved changes, and shows the welcome page	Chiude il progetto, chiedendo di salvare le modifiche non salvate, e mostra la pagina iniziale
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Passo di codice
 Codes of the classes	Codici delle classi
@@ -994,6 +994,7 @@ Every command of the editor and of the plugins by name	Tutti i comandi dell'edit
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Ogni collegamento riceve un numero per tutti i suoi conduttori; i due lati di un morsetto sono collegamenti separati.
 Every item of the scope that meets the conditions must meet the requirement.	Ogni elemento dell'ambito che soddisfa le condizioni deve soddisfare il requisito.
 Every project without a value of its own takes this one	Ogni progetto senza un valore proprio usa questo
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Ogni avvio inizia senza progetto: progetti recenti, i progetti dimostrativi e di esempio e il tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Ogni strumento è un riquadro: trascina la sua scheda accanto alla pagina, nei navigatori o fuori come finestra.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Ogni conduttore tra due punti di connessione riceve un proprio numero, ad es. per conduttori pretagliati: un collegamento da A attraverso B a C ne riceve due.
 Everything	Tutto
@@ -1057,8 +1058,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Nome file
 File of another system (connector)	File di un altro sistema (connettore)
 File {}	File {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	File › Inizio a ogni avvio: progetti recenti, i progetti dimostrativi e di esempio e i progetti del server dei progetti
-File › Start: new, recent, demo and example projects and the tutorial	File › Inizio: progetti nuovi, recenti, dimostrativi e di esempio e il tutorial
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	File di altri sistemi (CSV, JSON, KiCad, FreeCAD)
 Fill	Compila
 Filled	Pieno
@@ -2663,7 +2662,7 @@ Show the pane below its tabs	Mostra il riquadro sotto le sue schede
 Show the pane beside its tabs	Mostra il riquadro accanto alle sue schede
 Show the pane in a window of its own, to move to another monitor and maximize	Mostra il riquadro in una finestra propria, da spostare su un altro monitor e ingrandire
 Show the ribbon	Mostra la barra multifunzione
-Show the start page	Mostra la pagina iniziale
+Show the welcome page	Mostra la pagina iniziale
 Show this wire	Mostra questo conduttore
 Show who may use the project	Mostra chi può usare il progetto
 Shown	Mostrato
@@ -3304,6 +3303,7 @@ Weather	Meteo
 Weather file …	File meteo …
 Web at cutouts	Nervatura alle forature
 Web between holes	Nervatura tra i fori
+Welcome page	Pagina iniziale
 Welcome to OpenECraft	Benvenuto in OpenECraft
 What is new	Novità
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ciò che è selezionato nel layout del quadro o nella vista 3D, sulla sua pagina dello schema: la funzione principale di un dispositivo, i conduttori di una connessione, le anime di un cavo
@@ -3805,14 +3805,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cerchio
 ☐ Rect	☐ Rett.
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflitti: modificati nel progetto e nell'altro sistema dall'ultima esportazione; i conflitti selezionati vengono sovrascritti
-⚠ Problem	⚠ Problema
 ⚠ conflict	⚠ conflitto
 ✔ All items are mounted.	✔ Tutti gli elementi sono montati.
 ✔ All wires are wired.	✔ Tutti i conduttori sono cablati.
-✔ Mounted	✔ Montato
 ✔ No problems found.	✔ Nessun problema rilevato.
 ✔ The project data is consistent.	✔ I dati del progetto sono coerenti.
-✔ Wired	✔ Cablato
 ➕ Default value	➕ Valore predefinito
 ➕ Image	➕ Immagine
 ➕ Insert (click into the page)	➕ Inserisci (fai clic nella pagina)

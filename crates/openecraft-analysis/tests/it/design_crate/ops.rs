@@ -523,6 +523,36 @@ fn devices_get_the_page_structure() {
     assert_eq!(new_symbol(&mut prj, 1, &ctx, &term, p(80.0, 40.0), 0, false).tag, "=A1+CAB1-X1");
 }
 
+/// Without a strip placed or selected before, a terminal starts the next free strip at
+/// number 1 and not one more terminal of `-X1` (#743).
+#[test]
+fn a_terminal_without_a_last_strip_starts_the_next_free_one() {
+    let mut prj = structured();
+    let term = prj.symbol("term").unwrap();
+    let mut ctx = PlaceCtx::default();
+    let place = |prj: &mut Project, ctx: &PlaceCtx, x: f32| {
+        let s = new_symbol(prj, 0, ctx, &term, p(x, 40.0), 0, false);
+        prj.pages[0].symbols.push(s.clone());
+        (s.tag, s.label)
+    };
+    let is = |tag: &str, label: &str| (tag.to_string(), label.to_string());
+    assert_eq!(place(&mut prj, &ctx, 40.0), is("-X1", "1"));
+    assert_eq!(place(&mut prj, &ctx, 80.0), is("-X2", "1"));
+    // The strip used last, or given to the command, goes on counting.
+    ctx.last_strip = Some("-X1".into());
+    assert_eq!(place(&mut prj, &ctx, 120.0), is("-X1", "2"));
+    // A strip defined without placed terminals is taken.
+    prj.strips.entry("-X3".into()).or_default();
+    ctx.last_strip = None;
+    assert_eq!(place(&mut prj, &ctx, 160.0), is("-X4", "1"));
+    // The project's format for the letter names the strip by its place.
+    prj.device_tags.by_format = true;
+    prj.device_tags.letters.insert("X".into(), "{letter}{page:2}.{column}".into());
+    let expected = prj.preview_device_tag(Some((0, p(200.0, 40.0))), "", "X", &BTreeSet::new());
+    assert!(expected.starts_with("-X0") && expected.contains('.'), "{expected}");
+    assert_eq!(place(&mut prj, &ctx, 200.0), is(&expected, "1"));
+}
+
 #[test]
 fn paste_moves_devices_into_the_target_structure() {
     let mut prj = structured();

@@ -500,7 +500,7 @@ pub fn refreshed(prj: &Project) -> Vec<(usize, FormatDef)> {
         for id in ids {
             let Some(key) = schema.by_id(id).map(|x| x.key.clone()) else { continue };
             let (g, n) = rewrite(&f, |b, old| (b.id == id && !names_key(old, &key)).then(|| key.clone()));
-            if n > 0 && fits(prj, d, &g, id) {
+            if n > 0 && fits(prj, &classes_of(d), &g, id) {
                 f = g;
                 changed = true;
             }

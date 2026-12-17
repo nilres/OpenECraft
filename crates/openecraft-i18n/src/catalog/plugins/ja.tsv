@@ -330,6 +330,7 @@ Draw wires in their colour	電線を色付きで描画
 Draw wires to the connection points facing its free arms	空いている側に向き合う接続点へ接続線を描きます
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	図面の尺度: ページ上の 1 mm あたりの実長 (例: 1 : 50 では 50、図形のサイズと新しい寸法)
 Draws a circuit from a description on a new page	説明から新しいページに回路を描きます
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	デバイスの機能をもう一度描画します (例: 単線で、または概要ページに)。新しいシンボルはその機能のデータを表示します。単線でのみ描画された機能は、この方法で複線シンボルを取得します。表現タイプはページとシンボルによって決まります。page と symbol の代わりに enclosure を指定すると、主機能のデバイスを盤レイアウトに配置します
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	ページをプレビューの表示どおりに SVG として描画します。オプション：白黒、要素を中央に、印刷されないレイヤーの要素も含め、相互参照なし（いずれも既定ではオフ）
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	任意の形の輪郭を持つ領域を描きます。主機能がその中にあるデバイスは、ページの代わりにその構造識別子を受け取ります
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	2 つの接続ポイント間に電線を描画します。例: -K1:A1 から -S1:14 へ (あいまいな場合は #id:pin、電位の場合は名前、名称のない点の場合は 1、2…)
@@ -366,6 +367,7 @@ End holes from the bar end as a multiple of the width	バー端からの端部�
 End: device tag and connection point, e.g. -S1:14	終点: デバイスタグと接続ポイント (例: -S1:14)
 Escape route: its id as calculate_emergency_lighting shows it	避難経路: calculate_emergency_lighting が示す ID
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	接続のソースと接続先を1ステップで入れ替えます。各端の端末処理とその他のデータはその接続点に残ります
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	配置のシンボルを、接続ポイントの数が同じシンボルに交換します。データと電線は保持されます。update_symbol では数が異なるシンボルも使用できます
 Explain a page	ページを説明
 Explains the circuits and devices of a page	ページの回路とデバイスを説明します
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports の形式でプロジェクトをエクスポートします。バイナリ形式 (dwg、jt) には出力ファイルが必要です
@@ -532,8 +534,12 @@ Invalid title block elements: {}	無効な表題欄要素: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
 Item id	アイテム ID
 Item id of the frame	フレームの要素 ID
+Item id of the symbol (list_placements)	シンボルのアイテム ID (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	機能のシンボル、またはその配置のいずれかのシンボルのアイテム ID (list_placements)
+Item id of the symbol or the panel item (list_placements)	シンボルまたは盤レイアウトのアイテム ID (list_placements)
 Item ids	アイテム ID
 Item numbers	項目番号
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	アイテム {} は盤レイアウトにあります: set_panel_item または place_panel_device で変更してください
 Items drawn selected, which centre_view shows (in the editor: default the selection)	選択状態で描画される要素。centre_view はこれを表示します（エディターでは既定で選択範囲）
 Its name	その名前
 Jumper number	ジャンパー番号
@@ -697,6 +703,7 @@ Machine of the copper bars	銅バーの機械
 Machine of the sheet metal faces	板金面の機械
 Machine {} is in use	機械 {} は使用中です
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	保守率: ランプの劣化と表面の汚れの後に残る光の割合、0より大きく1まで(初期値 0.8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	機能をそのデバイスの主機能にします。デバイスの他の主機能のシンボルは補助機能になります
 Makes pages or page items content of a project option	ページまたはページアイテムをプロジェクトオプションの内容にします
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	プラグのピンの電線をフラットケーブルの心線にします: IDC コネクタと同様にピン n に心線 n
 Manufacturer to prefer	優先するメーカー
@@ -729,6 +736,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	プラグのピンを別のピンの前に移動します。番号は振り直しません
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	レポートフォームの表示されている列を別の表示されている列の前に移動します。非表示の列は非表示のままです
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	構造識別子を同じレベルの識別子の間で、またはページアスペクトのコードをコードの間で移動します。番号は振り直しません
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	デバイスのシンボルを移動します。別のページにも移動できます。ID、タグ、リンクは保持され、元のページの電線はそのページに残ります。同じページ内では move_items で複数のアイテムを移動できます
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	挿入センターでプロジェクトライブラリのシンボルを同じライブラリの別のシンボルの前に移動します。変わるのは並べ替えキーだけです
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	端子を端子台の別の端子の前に移動します。シンボルに段がある端子台ではブロック全体が移動します。番号は振り直しません
 Moves an air-termination rod, changes its height, renames or removes it	突針を移動し、高さを変更し、名前を変更または削除します
@@ -929,6 +937,7 @@ Page macro that generates its schematic	回路図を生成するページマク�
 Page name (default: all pages)	ページ名（既定：すべてのページ）
 Page name (default: next number)	ページ名 (既定: 次の番号)
 Page template (list_page_templates) instead of kind	kind の代わりのページテンプレート (list_page_templates)
+Page to move it to (default: its page)	移動先のページ (既定: シンボルのあるページ)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	ページ {0} はページタイプ {1} を取れません：その種類のタイプ ({2}) に基づいていません
 Page {} holds functions, which a graphic page type does not take: {}	ページ {} には、グラフィックページタイプが受け付けない機能があります：{}
 Page {} is generated and cannot be edited	ページ {} は生成されたページのため編集できません
@@ -938,6 +947,7 @@ Panel manufacturing	盤製造
 Panel of a field grid: with its plastic cover (false: taken off)	フィールドグリッドのパネル: 樹脂カバー付き (false: 取り外し)
 Paper height in mm (custom paper)	用紙の高さ (mm、カスタム用紙)
 Paper width in mm (custom paper)	用紙の幅 (mm、カスタム用紙)
+Parameter {} does not go with {}	パラメーター {} は {} と一緒に使用できません
 Parameters of the prompt	プロンプトのパラメーター
 Part lifecycle	部品のライフサイクル
 Part number of a luminaire for the ceiling	天井用照明器具の部品番号
@@ -977,7 +987,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	3本の接続線が交わる点に方向付きT分岐を置きます。回路図の順序ではなく、接続の2本の線がどの機器から出るか（源）と目標の順序を指定します
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	2本の接続線が交わる点に方向付き交差を置きます。両者を接続し、線の各端はまず直進、次に横方向の一つの側へ配線されます
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	ページに部品を配置します: 主機能のシンボルを接続ポイント名付きで、部品を割り当てた新しいデバイスとして配置します (プロジェクト部品とサンプルカタログ)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	ページにシンボルを配置します。タグを指定しない場合は次の空きタグが使用されます。補助接点にはそのデバイスの次の空き接点番号が付きます
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	ページにシンボルを独立した機能として配置します。既存の機能をもう一度描画するには place_function を使用します。タグを指定しない場合は次の空きタグが使用されます。補助接点にはそのデバイスの次の空き接点番号が付きます
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	エンクロージャー (+CAB1)、デバイス (-M1)、または機械の取付場所 (+M1) をフィールドルートネットワークのノードに配置します
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	エンクロージャーの付属品 (ファン、フィルター、ケーブルグランド、照明、ハンドル、PE バー) を面に配置します
 Places of the group (0 = not limited)	グループの位置数 (0 = 制限なし)
@@ -1099,6 +1109,7 @@ Removes a report block; the pages it generated stay	レポートブロックを�
 Removes a routing path or reservation	配線経路または予約領域を削除します
 Removes a segment with everything below it	セグメントをその下位のすべてとともに削除します
 Removes a station; its cards stay unassigned, its bus connections are removed	ステーションを削除します。そのカードは未割り当てのまま残り、バス接続は削除されます
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	デバイスのシンボルを削除します。シンボルが機能のデータを保持している場合は、追加の配置がデータを引き継ぎます。主機能の配置が 1 つしかない場合、その配置は削除されません (デバイスの削除は delete_device)。盤レイアウトからデバイスを削除することもできます
 Removes a user property with all its values and placements	ユーザープロパティをそのすべての値と配置とともに削除します
 Removes the bus connection of a port	ポートのバス接続を削除します
 Removes the bus system with its connections	バスシステムをその接続と共に削除します
