@@ -97,15 +97,24 @@ fn meets(a: Option<PropRef>, b: Option<PropRef>) -> bool {
     a.is_none() || b.is_none() || a == b
 }
 
-/// The writes not undone, per target, oldest first.
+/// The writes not undone, per target, oldest first. Those of the first client are noted only from the
+/// first write of a second one on: the ones before lie under every write of the others, which is what a
+/// write that is not noted stands for ([`Writers::conflicts`]), so a session of one client keeps none.
 #[derive(Clone, Debug, Default)]
 pub struct Writers {
+    first: Option<ClientId>,
+    /// A second client wrote.
+    shared: bool,
     by: HashMap<Target, Vec<(ClientId, Option<PropRef>)>>,
 }
 
 impl Writers {
     /// Notes the writes of an applied (or redone) step.
     pub fn record(&mut self, txn: &Txn) {
+        self.shared |= *self.first.get_or_insert(txn.client) != txn.client;
+        if !self.shared {
+            return;
+        }
         for w in txn_writes(txn) {
             self.by.entry(w.target).or_default().push((txn.client, w.prop));
         }
@@ -126,7 +135,7 @@ impl Writers {
     }
 
     /// The writes of other clients after those of `txn` that meet them: empty when undoing `txn`
-    /// takes back nothing of theirs. A write of `txn` that is not noted (a rebase came after it)
+    /// takes back nothing of theirs. A write of `txn` that is not noted (it came before a rebase or the second client)
     /// counts every write of the others.
     pub fn conflicts(&self, txn: &Txn) -> Vec<Conflict> {
         let mut out: Vec<Conflict> = Vec::new();
@@ -143,10 +152,10 @@ impl Writers {
         out
     }
 
-    /// Forgets every write: a rebase or a replace of the project, which no step is undone across
-    /// unchanged.
-    pub fn clear(&mut self) {
-        self.by.clear();
+    /// Forgets every write: a rebase, across which only the steps of `first` stay, or a replace of the
+    /// project (`None`), across which no step stays.
+    pub fn clear(&mut self, first: Option<ClientId>) {
+        *self = Writers { first, ..Writers::default() };
     }
 }
 

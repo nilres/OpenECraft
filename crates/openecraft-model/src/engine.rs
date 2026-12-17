@@ -296,7 +296,7 @@ impl Engine {
         steps(self.redo.get_mut(&client), &forwards, false);
         self.undo.retain(|c, _| *c == client);
         self.redo.retain(|c, _| *c == client);
-        self.writers.clear();
+        self.writers.clear(Some(client));
         let kept = |txns: Option<&mut Vec<Txn>>| {
             let Some(txns) = txns else { return Vec::new() };
             let stay: Vec<bool> = txns.iter().map(|t| !t.ops.is_empty()).collect();
@@ -317,7 +317,7 @@ impl Engine {
         self.prj = prj;
         self.undo.clear();
         self.redo.clear();
-        self.writers.clear();
+        self.writers.clear(None);
         self.log.clear();
         self.log.push(Kind::Do, Txn::new(client, origin, command, time_ms, vec![Op::ReplaceProject]));
     }
