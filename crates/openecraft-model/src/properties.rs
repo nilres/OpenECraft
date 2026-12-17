@@ -1111,8 +1111,11 @@ impl DerivedKind {
                 "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
                 "slot", "byte", "bit",
             ],
-            DerivedKind::Hose => &["number", "from", "to", "medium", "size", "color", "length", "page"],
-            DerivedKind::Tubing => &["type", "size", "medium", "part", "pieces", "length", "bends", "fittings"],
+            DerivedKind::Hose => &[
+                "number", "from", "to", "medium", "medium_code", "size", "color", "length", "page", "routed", "cut_length", "type", "kind", "part", "fitting_from",
+                "fitting_to", "pressure", "bends",
+            ],
+            DerivedKind::Tubing => &["type", "kind", "size", "medium", "medium_code", "part", "pieces", "length", "bends", "fittings"],
         }
     }
 

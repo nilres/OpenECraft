@@ -414,13 +414,35 @@ impl DerivedRows {
         Self::new(DerivedKind::PlcChannel, rows)
     }
 
-    /// The hoses of the open netlist in the order of the hose list, each leading to the symbol at its first end.
+    /// The hoses of the open netlist in the order of the hose list, each leading to the symbol at its first end: its cells
+    /// there and its configuration. `medium_code` and `kind` are the medium and the `type` as the command line names
+    /// them, the same in every language; `routed` says that the length is that of the panel layout, not a set one.
     fn hoses(prj: &Project, open: &Netlist) -> Self {
         let rows = fluid::hoses(prj, open)
             .iter()
             .map(|h| {
-                let mut values = crate::reports::hose_cells(prj, h).map(|v| text_value(&v)).to_vec();
-                values[6] = metres(h.effective_length());
+                let c = &h.config;
+                let [number, from, to, medium, size, color, _, page] = crate::reports::hose_cells(prj, h);
+                let values = vec![
+                    text_value(&number),
+                    text_value(&from),
+                    text_value(&to),
+                    text_value(&medium),
+                    text_value(h.medium.code()),
+                    quantity_value(&size, UnitGroup::Length),
+                    text_value(&color),
+                    measured(h.effective_length(), UnitGroup::Length, "m"),
+                    text_value(&page),
+                    Value::Bool(h.length <= 0.0 && h.routed.is_some()),
+                    measured(h.cut_length(prj.fluid.allowance), UnitGroup::Length, "m"),
+                    text_value(c.line.title()),
+                    text_value(c.line.code()),
+                    text_value(&c.part),
+                    text_value(&c.fitting_a),
+                    text_value(&c.fitting_b),
+                    measured(c.pressure, UnitGroup::Pressure, "bar"),
+                    h.routed.as_ref().map_or(Value::Empty, |r| Value::Num(r.bends as f64)),
+                ];
                 (values, Some((h.a.page, prj.pages[h.a.page].symbols[h.a.sym].id)))
             })
             .collect();
@@ -433,8 +455,19 @@ impl DerivedRows {
         let rows = fluid::tubing(prj, &fluid::hoses(prj, open))
             .iter()
             .map(|m| {
-                let mut values = crate::reports::tubing_cells(m).map(|v| text_value(&v)).to_vec();
-                (values[4], values[5], values[6]) = (Value::Num(m.pieces as f64), metres(m.length), Value::Num(m.bends as f64));
+                let [line, size, medium, part, _, _, _, fittings] = crate::reports::tubing_cells(m);
+                let values = vec![
+                    text_value(&line),
+                    text_value(m.line.code()),
+                    quantity_value(&size, UnitGroup::Length),
+                    text_value(&medium),
+                    text_value(m.medium.code()),
+                    text_value(&part),
+                    Value::Num(m.pieces as f64),
+                    measured(m.length, UnitGroup::Length, "m"),
+                    Value::Num(m.bends as f64),
+                    text_value(&fittings),
+                ];
                 (values, None)
             })
             .collect();
@@ -442,12 +475,12 @@ impl DerivedRows {
     }
 }
 
-/// A length in metres; empty when it is not set.
-fn metres(length: f32) -> Value {
-    if length > 0.0 {
-        Value::Num(f64::from(length))
-    } else {
-        Value::Empty
+/// A stored `f32` in `unit` of `group` as a quantity with the digits it shows (`100.3`, not the `100.30000305` an `f64`
+/// makes of it); empty when it is not set.
+fn measured(x: f32, group: UnitGroup, unit: &str) -> Value {
+    match (x.to_string().parse::<f64>(), group.unit(unit)) {
+        (Ok(x), Some(unit)) if x.is_finite() && x > 0.0 => Value::quantity(x, unit),
+        _ => Value::Empty,
     }
 }
 
