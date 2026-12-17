@@ -3642,7 +3642,8 @@ fn a_check_of_one_page_brings_its_messages_up_to_date_until_the_next_full_check(
     let run = openecraft_api::CheckRun { scope: openecraft_api::RunScope::Pages(vec![pages[0]]), ..Default::default() };
     assert!(s.check_scoped(&plugins, &run));
     assert_eq!(unreadable(&s), [pages[0]], "only the page checked has the messages of now");
-    let elsewhere = |issues: &[Issue]| -> Vec<Issue> { issues.iter().filter(|i| !run.covers(i)).cloned().collect() };
+    let covers = run.covering(&s.prj);
+    let elsewhere = |issues: &[Issue]| -> Vec<Issue> { issues.iter().filter(|i| !covers(i)).cloned().collect() };
     assert_eq!(elsewhere(&s.analysis.issues), elsewhere(&before), "the other messages stay as they were");
     assert!(s.issues_outdated(), "still of an earlier state for the rest of the project");
 
