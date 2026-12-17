@@ -22,7 +22,7 @@ pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
                 None => {}
             }
             if !s.accepted.is_empty() {
-                let id = i.fingerprint();
+                let id = i.finding_key();
                 i.accepted = s.accepted.iter().any(|a| a.id == id);
             }
             Some(i)
@@ -37,7 +37,7 @@ pub fn is_enabled(prj: &Project, check: &str) -> bool {
 
 /// Accepts a message as checked (or takes the acceptance back with `accept` false).
 pub fn accept(prj: &mut Project, issue: &Issue, accept: bool, note: &str, user: &str, date: &str) {
-    let id = issue.fingerprint();
+    let id = issue.finding_key();
     prj.check_settings.accepted.retain(|a| a.id != id);
     if accept {
         prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into() });
@@ -76,7 +76,7 @@ const SCHEME_KEYS: [&str; 3] = ["disabled", "levels", "accepted"];
 /// Accepted messages that no check reports any more (the object changed or the
 /// problem was solved).
 pub fn stale_accepted<'a>(prj: &'a Project, issues: &[Issue]) -> Vec<&'a crate::model::checks::Accepted> {
-    let live: std::collections::HashSet<String> = issues.iter().map(Issue::fingerprint).collect();
+    let live: std::collections::HashSet<String> = issues.iter().map(Issue::finding_key).collect();
     prj.check_settings.accepted.iter().filter(|a| !live.contains(&a.id)).collect()
 }
 

@@ -155,6 +155,19 @@ fn the_kinds_are_those_the_project_keeps_ids_of() {
     }
 }
 
+/// A library sync puts the items of every kind into the project, also of a kind added later.
+#[test]
+fn the_items_of_every_kind_can_be_taken() {
+    let from = with_every_kind();
+    let mut out = demo_project();
+    assert_ne!(out.library_keys(), from.library_keys());
+    for kind in kinds() {
+        take_kind(&mut out, &from, kind);
+    }
+    assert_eq!(out.library_keys(), from.library_keys());
+    assert_eq!(out.library_ids, from.library_ids);
+}
+
 #[test]
 fn every_kind_is_a_file_with_its_id_and_the_same_bytes_under_every_save() {
     let prj = with_every_kind();

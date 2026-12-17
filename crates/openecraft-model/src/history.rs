@@ -300,6 +300,13 @@ impl History {
         self.engine.unload_graphics(of, keep)
     }
 
+    /// Puts the drawings of the committed project held in memory on disk where `binder` names
+    /// a file that holds them (`Project::bind_graphics`), as in the project, so that the pages
+    /// of both stay equal without loading.
+    pub fn bind_graphics(&mut self, binder: &crate::model::page_graphics::Binder<'_>) -> usize {
+        self.engine.bind_graphics(binder)
+    }
+
     /// Tries the graphics file of the page `page` again in the committed project
     /// (`Page::retry_graphics`).
     pub fn retry_graphics(&mut self, page: u64) -> bool {
