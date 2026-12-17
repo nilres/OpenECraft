@@ -98,9 +98,11 @@ that cross, touch or run over each other); regions that overlap without one lyin
 the other while they are of one type, give one aspect or give a value of one property;
 regions that overlap a structure box so while both set one aspect; devices on the common
 edge of two regions that give them different values; and devices inside a region whose
-tag has another value for an aspect the region gives. Regions are drawn with a dash-dot
-outline; they cannot be clicked yet, a selection window across their outline selects
-them, and drawing them in the editor follows. A project with regions is written in file
+tag has another value for an aspect the region gives. *Insert › Region* draws one: click its corners, end the outline with a double click,
+Enter or a right click, then set its name, type, identifiers and values in the
+*Properties*; a region is picked at its outline and its corners are dragged by their
+grips. Regions are drawn on screen with a dash-dot outline and their name and
+identifiers, and are left out of prints and exports. A project with regions is written in file
 format 10. Commands `add_region`, `update_region`, `delete_region`, `list_regions`,
 `get_regions_at`.
 
@@ -176,7 +178,7 @@ it. Commands: `define_structure` (aspect `document`),
 Contacts show where their coil is (`/3.4`), coils show a
 contact image with all contacts and their locations, interruption points reference their
 counterparts on other pages. *Connections › Cross references…* sets the format (prefix,
-separator, row: `/3.4`, `3-4`, `/3.4.B`), when the structure of the target page is
+separator, row, row separator: `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), when the structure of the target page is
 shown (when it differs, always, never), how the target page is named (its full name,
 or only its number within the section when it is in the section of the page the
 reference is on: `/19.4` instead of `/1.4.19.4` on page `1.4.14`), what interruption points refer to (all other points, star from the first
@@ -192,6 +194,24 @@ PLC inputs and outputs refer to the main function of their card, the PLC box or 
 box with the same tag (`/2.1`), and that main function lists them, as a main function
 lists its contacts; points without such a box refer to nothing.
 
+A main function lists its auxiliary contacts, and its contact image shows them, in the
+order of the device definition: first the contacts the function templates of its parts
+define, in their order, then the others by connection point designation, numeric ones
+first (`13` before `43`), then the others (fewer characters first: `A1` before `11a`),
+then those without; equal ones in schematic order. *Show only the first cross reference
+to each representation type* makes a contact name only the first of several main
+functions of its device, and a main function only its first device box, instead of the
+list. A function placed outside the plot frame is named by its page alone (`/3`); the
+references at it still show page and column of the functions inside. *Cross
+references* in *Property placement* of a function and in the *Device* tab of a device
+switches the references: *Automatic* as drawn so far, *Never* none, *Always* also
+those that a function of the same device right beside it shows already; a function
+without a value of its own takes its device's (the properties
+`function.xref_display` and `device.xref_display`, which also take a value of the
+function definition or the project). *Never* also leaves out the contact image of a main
+function and the cross reference of an interruption point. Commands:
+`set_cross_references --first_only`, `set_properties`.
+
 Coils and thermal overload relays draw their contact image below the symbol, right of
 its connection points, so that it stays clear of the conductors of all poles. *Contact
 image of coils and overload relays* switches it off; *Also for other devices with
@@ -200,7 +220,8 @@ functions one too, listing their contacts. *Below the symbol* or *At the bottom 
 page* sets where it goes; a symbol can have its own place in *Property placement*, and
 dragging the contact image of a selected symbol places it by hand (*Reset* puts it back).
 *Contacts with connection points* draws a row per contact with its connection points and
-its cross reference; *Cross with cross references* draws the classic cross instead: a
+its cross reference, and a row with its own symbol for an auxiliary function that is no
+contact (a shunt trip, a motor operator), which the cross leaves to the tag block; *Cross with cross references* draws the classic cross instead: a
 normally open and a normally closed contact above a line (the main contacts left of them,
 if there are any) and the cross references of the contacts below it in their columns, a
 changeover contact in both. Commands:
@@ -239,7 +260,7 @@ Command: `place_interruption_texts`.
 The texts can stand upright, as on drawings where the points at the ends of vertical
 conductors are lettered along the conductor. *Turn along a vertical conductor* in the
 properties does that for a vertical point (the box is off for horizontal points, whose
-texts already run along the conductor): the name and the cross reference in one line left
+texts already run along the conductor): the name and the cross reference in one line right
 of the conductor, reading from bottom to top and running back from the connection point.
 Turning puts the side on automatic and drops the texts placed by hand; choosing another
 side afterwards takes the turn back. A text placed by hand has an angle of its own in
@@ -310,6 +331,8 @@ point, `@length<angle` in degrees, Enter acts like a click of the current tool, 
 centres), *Distribute* (evenly, horizontally or vertically), *Move selection by…*
 and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
+*Home › Bring to front* and *Send to back* draw the selected symbols, texts, pictures and
+shapes over or under the others of their kind (commands `bring_to_front`, `send_to_back`).
 
 **Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
 window while a placing or drawing tool, or *Set base point*, waits for a point on the page
@@ -329,11 +352,28 @@ page pane has one base point: setting it on another page moves it there, and a s
 page pane has its own. The status bar then shows the position of the cursor on that page
 relative to it, marked Δ, until *Reset base point*. *Coordinates in grid units* counts
 the coordinates of the status bar in steps of the grid, marked with × and the grid size.
-*Increment* is the step of the arrow keys that move the selection: the grid size unless
+*Increment* is the step of the arrow keys that move the selection or the keyboard cursor: the grid size unless
 another step is chosen. Base point, increment and grid units belong to the editor, like
 zoom, and are not saved in the project; opening or creating a project forgets the base
 point. F8 and the window work for a page in the main window and are off while the page
 worked in is in a window of its own; there, use the coordinate field of the status bar.
+
+**Keyboard cursor** (*Edit › Coordinates › Keyboard cursor*, F9): a point on the page
+that the keys move, drawn as a square with four arms, apart from the crosshair of the
+pointer. The arrow keys move it by the increment. While something is selected and the
+cursor is hidden they move the selection as before; otherwise the first arrow key shows
+the cursor at the pointer (else at the last point or in the middle of the page), on the
+steps of the increment from the base point. Shift with an arrow key jumps to the next
+insertion or element point that way: insertion and connection points of symbols,
+junctions, wire ends, texts and the points of shapes, the nearest one within 45 degrees
+of the direction first (Alt with an arrow key stays *View back* and *View forward*).
+Enter clicks at the cursor with the tool in use: it selects, places a symbol or a text or
+adds a point to a wire or shape; Enter again on the point placed last ends the wire,
+polyline or polygon. The status bar shows the position of the cursor, relative to the
+base point, and the view follows the cursor when it leaves the page pane. Moving or
+pressing the mouse over the page gives the page back to the pointer; F9 shows or hides
+the cursor. The keys stay with a text field that has the keyboard; they can be changed in
+*File › Settings › Keys and gestures*.
 
 ## Texts
 
@@ -354,8 +394,11 @@ MCP: `add_text`, `update_text`.
 ## Schematic graphics
 
 Lines, rectangles, circles, ellipses, arcs, sectors (*Insert › Graphics › Sector*:
-centre, start point and end point, closed by the two radii), polylines and
-polygons (width, colour, dashed, filled), dimensions (aligned / horizontal / vertical,
+centre, start point and end point, closed by the two radii), polylines,
+polygons, splines (*Insert › Graphics › Spline*: a smooth curve through the clicked
+points, a centripetal Catmull-Rom curve, open or closed by *Closed curve* in its
+properties; Bézier curves in the PDF and SVG export, a polyline along the curve in the DXF
+and DWG export) (width, colour, dashed, filled), dimensions (aligned / horizontal / vertical,
 scale, unit), PNG / JPEG images (also in the PDF and SVG export). **Layers**
 (navigator › Layers): visible, locked, printed, colour, line type, line weight, text height,
 bold / italic, transparency and plot style name; new items land on the default layer of their kind;
@@ -368,7 +411,7 @@ other projects as a settings scheme (the whole scheme carries them too).
 A selected item shows **grips** that change its size or shape while dragged, on the
 grid: the corners and edge middles of rectangles, ellipses, structure boxes and device
 boxes, the corners of images (the aspect ratio is kept), the ends and corner points of
-lines, polylines, polygons and dimensions, four points on a circle for its radius and
+lines, polylines, polygons and dimensions, the points a spline runs through, four points on a circle for its radius and
 both ends of an arc or a sector. A round **turning handle** above a selected shape, image or text
 turns it about its middle, in steps of 15° (1° with Alt held) with the angle shown
 beside the pointer; rectangles, ellipses and images keep the angle (*Rotation* in their
@@ -382,7 +425,8 @@ equipment layouts and floor plans drawn to scale.
 
 Command line / MCP: `add_shape` draws a line, rectangle, circle, ellipse, arc, sector,
 polyline or polygon with its points, line type (solid or dashed), line width, colour,
-fill and layer and returns its id; `update_shape` changes its points and pen. A shape
+fill and layer and returns its id; `update_shape` changes its points and pen. `spline`
+makes a polyline or polygon the smooth curve through its points. A shape
 draws dash-dot on a layer of that line type.
 
 ## Wire crossings and T-connections
@@ -395,7 +439,9 @@ dot, so that it never looks like a crossing. *Connections › Wire crossings…*
 both with a preview; the setting is saved with the project and in settings schemes
 and applies to the canvas and the PDF, SVG and DXF export alike. Command line / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`).
+`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). The same
+dialog sets which end of a connection is its source ([Source and
+target](connections.md#source-and-target)).
 
 A wire that ends on the connection point of a device belongs to that point: a wire
 running across the point is not connected there (no T-connection, no dot) unless a
@@ -424,14 +470,22 @@ turns and mirrors with the symbol and never moves the connection point. Command:
 `place_pin_label`. The designation of a symbol with a single connection point (such as a
 device connection point) is dragged freely and keeps its alignment.
 
+A symbol of your own can name the side each designation is tried on first: select a
+connection point in the symbol editor and choose *Designation side*. Give the upper
+connection points of a four-pole breaker the same side, and 1, 3, 5 and 7 stay in one
+row where something would push one of them aside otherwise. The side turns and mirrors
+with every placed symbol; texts or wires in the way still move a designation, and a side
+chosen on a placed symbol comes first. Command: `set_pin_designation_side`.
+
 Placed automatically, the tag block sits left of a vertical symbol and above a
 horizontal one. Where it would run into a neighbouring symbol there, it goes on the
 other side, above or below, whichever is first clear of symbols and wires with all its
 lines, the cross references included. The tag of
 a function right beside one of the same device in the same row (such as surge
 arresters drawn pole by pole) is shown once, at the first of them, like the strip tag
-of a row of terminals and the plug tag of a row of plug pins and sockets. A tag block
-placed by hand stays where it is.
+of a row of terminals and the plug tag of a row of plug pins and sockets; so are the
+cross references the first one shows too (a main contact beside an auxiliary contact
+keeps its own). A tag block placed by hand stays where it is.
 
 PLC inputs and outputs write their card tag and their address in fields of their own;
 their tag block holds their function text and is placed, dragged and set in *Property
@@ -458,6 +512,12 @@ channels of PLC cards with a device description that have no input / output symb
 that no potential connection point carries yet; drag one into the page (or click it, then
 into the page) to place it with tag, address and designations. Command:
 `list_unplaced`.
+
+Where a device appears, the command `list_placements` lists: its symbols on the pages and
+its items in the panel layout, each with its representation type (`multi_line`,
+`single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), its position and
+whether its connection points are evaluated (`analysed`); a device placed nowhere has an
+empty list.
 
 ## Languages
 

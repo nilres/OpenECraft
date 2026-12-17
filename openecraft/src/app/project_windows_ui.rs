@@ -5,8 +5,11 @@ pub(crate) use openecraft_panes::app::project_windows_ui::*;
 
 /// The mouse is down or a field has the focus in the viewport being drawn. egui keeps
 /// a field's focus when the window loses the system's focus: it counts only meanwhile.
+/// The chat field of the AI assistant edits no project: it keeps the focus while the
+/// assistant works, whose `undo` would otherwise wait for it.
 pub(super) fn viewport_busy(ctx: &egui::Context) -> bool {
-    ctx.input(|i| i.pointer.any_down()) || (ctx.input(|i| i.viewport().focused != Some(false)) && ctx.memory(|m| m.focused().is_some()))
+    let field = ctx.memory(|m| m.focused()).is_some_and(|id| id != super::assistant_ui::chat_input());
+    ctx.input(|i| i.pointer.any_down()) || (ctx.input(|i| i.viewport().focused != Some(false)) && field)
 }
 
 impl App {
@@ -28,6 +31,7 @@ impl App {
         std::mem::swap(&mut self.editor, &mut p.editor);
         std::mem::swap(&mut self.review_ui, &mut p.review_ui);
         p.project = std::mem::replace(&mut self.current, project);
+        self.lighting.follow_project();
         // Keys and gestures are settings of the user, not of a project: they go along.
         self.editor.shortcuts = p.editor.shortcuts.clone();
         self.editor.gestures = p.editor.gestures.clone();
@@ -92,7 +96,11 @@ impl App {
     /// A project whose window was closed is closed; with unsaved changes its window
     /// comes back instead, with a note.
     fn close_orphans(&mut self, ctx: &egui::Context) {
-        for n in self.projects.orphans(&self.shell.windows) {
+        let orphans = self.projects.orphans(&self.shell.windows);
+        if !orphans.is_empty() {
+            self.fold_projects();
+        }
+        for n in orphans {
             self.activate(MAIN);
             let dirty = self.session_of(n).is_some_and(|s| s.dirty());
             if dirty {
@@ -102,6 +110,8 @@ impl App {
             } else {
                 self.parked.retain(|p| p.project != n);
                 self.forms_ui.forget_typed(n);
+                self.plugins_ui.forget_project(n);
+                self.report_designer_ui.forget_project(n);
                 self.projects.close(n);
             }
         }
@@ -133,9 +143,11 @@ impl App {
     /// new project). Not in the browser, which has one window.
     pub(super) fn project_in_new_window(&mut self, ctx: &egui::Context, open: bool) {
         if open {
+            // The folder chosen may be open here: it is read with the last edits.
+            self.fold_projects();
             self.io.open(ctx, Purpose::ProjectInWindow);
         } else {
-            self.open_project_window(Project::new_with_id(), None);
+            self.open_project_window(self.signed(Project::new_with_id()), None);
         }
     }
 

@@ -159,7 +159,7 @@ impl App {
 
     /// A category of the macro list and the levels below it.
     fn macro_node(&self, ui: &mut egui::Ui, node: &CatalogNode, searching: bool, pick: &mut Option<String>) {
-        egui::CollapsingHeader::new(RichText::new(&node.title).strong()).id_salt(("mcat", &node.prefix)).default_open(true).open(searching.then_some(true)).show(ui, |ui| {
+        openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(&node.title).strong()).default_open(true).open(searching.then_some(true)), ("mcat", &node.prefix), |ui| {
             for child in &node.children {
                 self.macro_node(ui, child, searching, pick);
             }
@@ -259,7 +259,7 @@ impl App {
                         }
                         let loose: Vec<&str> = tree.items.iter().filter_map(|(_, e)| match e { Entry::Macro(n) => Some(n.as_str()), _ => None }).collect();
                         if !loose.is_empty() {
-                            egui::CollapsingHeader::new(RichText::new(tr("(no category)")).strong()).id_salt("mcat_none").default_open(true).show(ui, |ui| {
+                            openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(tr("(no category)")).strong()).default_open(true), "mcat_none", |ui| {
                                 for name in loose {
                                     self.macro_row(ui, name, &mut pick);
                                 }
@@ -700,7 +700,7 @@ impl App {
 
     pub(super) fn marking_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
-        let markers = marking::markers(&self.session.prj, &self.session.analysis.connections);
+        let markers = marking::markers(&self.session.prj, &self.session.analysis.index, &self.session.analysis.connections);
         let material = marking::material(&markers);
         let mut choices: Vec<(String, String)> = self
             .parts_db
@@ -773,7 +773,7 @@ impl App {
         }
         if let Some(excel) = export {
             let scheme = marking::scheme(&self.session.prj.marking, None).unwrap_or_default();
-            let markers = marking::markers(&self.session.prj, &self.session.analysis.connections);
+            let markers = marking::markers(&self.session.prj, &self.session.analysis.index, &self.session.analysis.connections);
             if excel {
                 self.export_bytes(ctx, "marking.xlsx".into(), ("Excel", "xlsx"), &marking::xlsx(&markers, &scheme));
             } else {

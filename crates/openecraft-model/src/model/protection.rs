@@ -43,9 +43,15 @@ impl Protections {
 
 /// Why the step from `before` to `after`, made by `command`, is refused; `None` when it may be committed.
 /// A protected page or function must stay as it was (a page with all it holds), a protected device keeps
-/// its parts and every function it has; only [`SET_PROTECTION`] changes the protections.
-// shortcut: a scan of the symbols per protected object, fine for a few hundred; index by id when projects protect thousands.
+/// its parts and every function it has; only [`SET_PROTECTION`] changes the protections. The refusal is of the
+/// kind `locked` (`openecraft_base::error_kind`).
 pub fn refused(before: &Project, after: &Project, command: &str) -> Option<String> {
+    use openecraft_base::error_kind::{coded, ErrorKind};
+    reason(before, after, command).map(|r| coded(ErrorKind::Locked, r))
+}
+
+// shortcut: a scan of the symbols per protected object, fine for a few hundred; index by id when projects protect thousands.
+fn reason(before: &Project, after: &Project, command: &str) -> Option<String> {
     if before.protection != after.protection && command != SET_PROTECTION {
         return Some(tr_fmt!("Only the command {} changes what is protected", SET_PROTECTION));
     }
@@ -65,7 +71,7 @@ pub fn refused(before: &Project, after: &Project, command: &str) -> Option<Strin
     for &id in pr.devices.keys() {
         let Some(tag) = before.names.tag_of(id) else { continue };
         let parts = |p: &Project| p.names.tag_of(id).and_then(|t| p.devices.get(t)).map(|d| d.parts.clone()).unwrap_or_default();
-        let functions_kept = before.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.device.id() == Some(id)).all(|s| symbol(after, s.id).is_some_and(|a| a.device.id() == Some(id)));
+        let functions_kept = before.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| !s.is_placement() && s.device.id() == Some(id)).all(|s| symbol(after, s.id).is_some_and(|a| a.device.id() == Some(id)));
         if parts(before) != parts(after) || !functions_kept {
             return Some(tr_fmt!("Device {} is protected: its parts cannot be changed and its functions cannot be deleted", tag));
         }

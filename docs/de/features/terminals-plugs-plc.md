@@ -2,7 +2,7 @@
 
 Klemmenleisten mit Etagenklemmen und Zubehör, Stecker, SPS-Karten mit dem Austausch zu SPS-Programmierwerkzeugen und die Beschriftungen für die Werkstatt.
 
-Eine Klemme, die neben anderen in einer Reihe der Seite platziert wird, setzt deren Klemmenleiste mit der nächsten Nummer fort; eine Klemme darüber oder darunter beginnt eine neue Klemmenleiste mit dem nächsten freien Kennzeichen (`-X2`, wenn `-X1` existiert) und der Nummer 1.
+Eine neue Klemme kommt mit der nächsten Nummer in die Klemmenleiste der zuletzt platzierten oder ausgewählten Klemme; ohne eine solche beginnt sie mit Nummer 1 eine neue Klemmenleiste mit dem nächsten freien Kennzeichen (`-X2`, wenn es `-X1` gibt), benannt nach dem Format der Betriebsmittelkennzeichen des Projekts.
 
 ## Klemmenleisteneditor
 

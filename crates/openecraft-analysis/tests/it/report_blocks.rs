@@ -7,7 +7,8 @@ use openecraft_core::forms::{FilterOp, RowFilter, SortKey};
 
 /// Generates all report blocks with the built-in reports.
 fn generate_all(prj: &mut Project) -> Result<usize, String> {
-    generate_all_with(prj, builtin_reports())
+    let reports = builtin_reports(prj);
+    generate_all_with(prj, reports)
 }
 
 fn block(name: &str, kind: ReportKind) -> ReportBlock {
@@ -321,10 +322,13 @@ fn a_page_continues_on_following_pages_that_follow_the_rows() {
     let an = openecraft_analysis::checked_analysis(&prj);
     assert!(page_table(&prj, &an, pages[0]).unwrap().continued);
     // Fewer rows per page: the block follows with more pages; nothing to do when unchanged.
+    assert!(!outdated(&prj, &an));
     assert_eq!(follow(&mut prj, &an), 0);
     prj.forms.schemes[0].form.rows = 2;
+    assert!(outdated(&prj, &an), "what follow does next is known without a copy");
     assert_eq!(follow(&mut prj, &an), 1);
     assert_eq!(report_pages(&prj, Some("R1")).len(), rows.div_ceil(2));
+    assert!(!outdated(&prj, &an));
     assert_eq!(follow(&mut prj, &an), 0);
     // A page moved elsewhere by the user stays there, with its own view.
     let pages = report_pages(&prj, Some("R1"));

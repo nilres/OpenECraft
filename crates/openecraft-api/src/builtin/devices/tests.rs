@@ -247,3 +247,53 @@ fn renaming_a_cable_moves_its_id_with_one_rename_op() {
     assert_eq!(assert_renames_by_id(&p, &prj, "rename_cable", json!({ "cable": "-W77", "tag": "-W78" })), 1);
     assert_eq!(assert_renames_by_id(&p, &prj, "rename_symbol_device", json!({ "id": symbol, "new_tag": "-W79" })), 1);
 }
+
+#[test]
+fn list_placements_names_the_representation_type_of_every_place_of_a_device() {
+    let mut s = demo_session();
+    let out = run(&mut s, "list_placements", json!({ "tag": "-M1" })).unwrap();
+    let rows = out.as_array().unwrap();
+    assert!(!rows.is_empty());
+    for r in rows {
+        assert_eq!(r["type"], "multi_line");
+        assert!(r["page"].is_string() && r["enclosure"].is_null());
+        assert_eq!((&r["main_allowed"], &r["analysed"]), (&json!(true), &json!(true)));
+        assert!(r["function"] == r["id"] && r["main"].is_boolean());
+    }
+    assert!(rows.iter().any(|r| r["main"] == true));
+    // A planned device is one, placed nowhere; a symbol without a tag belongs to none.
+    s.project_mut().unwrap().devices.entry("-M99".into()).or_default();
+    assert_eq!(run(&mut s, "list_placements", json!({ "tag": " -M99 " })).unwrap(), json!([]));
+    for unknown in ["-NOPE", ""] {
+        assert!(run(&mut s, "list_placements", json!({ "tag": unknown })).unwrap_err().contains("No device"), "{unknown:?}");
+    }
+}
+
+#[test]
+fn new_devices_take_their_tags_by_the_format_of_the_project() {
+    let mut s = new_session();
+    let set = run(&mut s, "device_tags", json!({ "by_format": true, "format": "{letter}{page:2}.{column}{row}" })).unwrap();
+    assert_eq!((set["by_format"].as_bool(), set["format"].as_str(), set["reuse"].as_str()), (Some(true), Some("{letter}{page:2}.{column}{row}"), Some("never")));
+    // Settings that cannot be read change nothing.
+    assert!(run(&mut s, "device_tags", json!({ "format": "{page}.{n}" })).is_err());
+    assert!(run(&mut s, "device_tags", json!({ "letter": "Q" })).is_err());
+    assert!(run(&mut s, "device_tags", json!({ "reuse": "sometimes" })).is_err());
+    assert_eq!(s.project().unwrap().device_tags.format, "{letter}{page:2}.{column}{row}");
+    run(&mut s, "device_tags", json!({ "letter": "Q", "letter_format": "{letter}{page}{n:2}" })).unwrap();
+    let prj = s.project().unwrap();
+    let page = prj.pages[0].name.clone();
+    let f = openecraft_core::frame::of_page(prj, 0);
+    let (x, y) = (f.area().min.x + f.column_width() * 1.5, f.area().min.y + f.row_height() * 1.5);
+    let padded = format!("{page:0>2}");
+    let next = run(&mut s, "next_device_tag", json!({ "letter": "K", "page": page, "x": x, "y": y })).unwrap();
+    assert_eq!(next["tag"], format!("-K{padded}.2B"));
+    assert_eq!(run(&mut s, "next_device_tag", json!({ "letter": "Q", "page": page, "x": x, "y": y })).unwrap()["tag"], format!("-Q{page}01"));
+    assert_eq!(run(&mut s, "next_device_tag", json!({ "letter": "K" })).unwrap()["tag"], "-K1");
+    run(&mut s, "place_symbol", json!({ "page": page, "symbol": "coil", "x": x, "y": y })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": page, "symbol": "coil", "x": x, "y": y + 1.0 })).unwrap();
+    let tags: Vec<String> = s.project().unwrap().pages[0].symbols.iter().map(|s| s.tag.clone()).collect();
+    assert_eq!(tags[tags.len() - 2..], [format!("-K{padded}.2B"), format!("-K{padded}.2B.2")]);
+    // The offline run takes the project's format when none is given, and widths in a format given.
+    run(&mut s, "renumber_devices", json!({ "format": "{letter}{page:3}{n}", "dry_run": true })).unwrap();
+    assert!(run(&mut s, "renumber_devices", json!({ "dry_run": true })).unwrap()["renamed"].as_array().unwrap().is_empty());
+}

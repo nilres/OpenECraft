@@ -45,10 +45,11 @@ pub fn refused(error: &str) -> bool {
 }
 
 /// The plugins of the editor before it loads plugin folders and switches plugins off: the
-/// built-in ones, the tools of the AI assistant keeping their names. The worker starts
+/// built-in ones, the tools of the AI assistant (`output::TOOLS`, `output::HOSTED`) keeping their names. The worker starts
 /// from the same.
 pub fn plugins(today: Option<fn() -> String>) -> Plugins {
-    let mut plugins = Plugins::new(openecraft_api::output::TOOLS.iter().map(|t| t.name));
+    let output = openecraft_api::output::TOOLS.iter().map(|t| t.name);
+    let mut plugins = Plugins::new(output.chain(openecraft_api::output::HOSTED.iter().map(|t| t.name)));
     plugins.today = today;
     plugins
 }
@@ -106,7 +107,7 @@ pub fn check(input: &str) -> Result<String, String> {
         // One that cannot be read is searched.
         let _ = cache.adopt_routing(routing);
     }
-    let an = openecraft_i18n::with_lang(lang, || analyse(&prj, &mut cache, None, plugins.reports().cloned(), |p, a, q| plugins.check_in(q, p, a), &|_| {}));
+    let an = openecraft_i18n::with_lang(lang, || analyse(&prj, &mut cache, None, plugins.reports_of(&prj), |p, a, q| plugins.check_in(q, p, a), &|_| {}));
     write_issues(&an.issues)
 }
 

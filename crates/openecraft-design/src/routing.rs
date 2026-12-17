@@ -9,7 +9,7 @@ use crate::symlib::Symbols;
 use crate::symbols::Func;
 use crate::model::*;
 use std::cmp::Reverse;
-use std::collections::{BTreeSet, BinaryHeap, HashMap};
+use std::collections::{BTreeSet, BinaryHeap, HashMap, HashSet};
 
 /// Points closer than this touch.
 const TOUCH: f32 = 0.01;
@@ -65,7 +65,7 @@ fn pin_used(symbols:&Symbols,page: &Page, all: &[(u64, P, P)], sym: u64, q: P, d
             other.is_some_and(|o| parallel(o - q) && (o.x - q.x) * dir.x + (o.y - q.y) * dir.y > 0.0) || (on_segment_interior(q, w.a, w.b) && parallel(w.b - w.a))
         }) || all.iter().any(|(id, o, _)| *id != sym && o.same(q));
     }
-    let side_contact=page.symbols.iter().find(|s|s.id==sym).and_then(|s|symbols.get(&s.sym)).is_some_and(|d|!d.func.has_tag());
+    let side_contact=page.symbols.iter().find(|s|s.id==sym).is_some_and(|s|symbols.get(&s.sym).is_some_and(|d|!s.func(&d).has_tag()));
     page.wires.iter().any(|w| w.a.same(q) || w.b.same(q) || (side_contact || !w.requires_explicit_junctions(page)) && on_segment_interior(q, w.a, w.b))
         || all.iter().any(|(id, o, _)| *id != sym && o.same(q))
 }
@@ -196,6 +196,7 @@ pub fn insert_into_wires(prj: &mut Project, page: usize, ids: &BTreeSet<u64>) ->
     let pg = &prj.pages[page];
     let all = pins(&symbols, pg);
     let mut cuts: Vec<(u64, P, P)> = Vec::new();
+    let mut added_to: Vec<(u64, u64)> = Vec::new();
     for s in pg.symbols.iter().filter(|s| ids.contains(&s.id)) {
         let own: Vec<(P, P)> = all.iter().filter(|(id, _, _)| *id == s.id).map(|&(_, q, d)| (q, d)).collect();
         let faces = |q: P, to: P| own.iter().any(|&(o, d)| o.same(q) && (to - q).x * d.x + (to - q).y * d.y > TOUCH);
@@ -227,10 +228,6 @@ pub fn insert_into_wires(prj: &mut Project, page: usize, ids: &BTreeSet<u64>) ->
         let mut pieces = [(w.a, first), (last, w.b)].into_iter().filter(|(a, b)| !a.same(*b));
         if let Some(kept) = prj.pages[page].wires.iter_mut().find(|x| x.id == id) {
             (kept.a, kept.b) = pieces.next().unwrap_or((w.a, first));
-            // A new connection: automatic numbering gives it its number.
-            if !kept.number_fixed {
-                kept.number.clear();
-            }
         }
         if let Some((a, b)) = pieces.next() {
             let nid = prj.new_id();
@@ -239,8 +236,6 @@ pub fn insert_into_wires(prj: &mut Project, page: usize, ids: &BTreeSet<u64>) ->
                 a,
                 b,
                 labels: Vec::new(),
-                number: String::new(),
-                number_fixed: false,
                 cable: String::new(),
                 cable_ref: Default::default(),
                 core: String::new(),
@@ -249,7 +244,30 @@ pub fn insert_into_wires(prj: &mut Project, page: usize, ids: &BTreeSet<u64>) ->
                 ..w
             };
             prj.pages[page].wires.push(added);
+            added_to.push((id, nid));
         }
+    }
+    // A new connection: automatic numbering gives it its number, the point placed for an
+    // automatic one goes. A point placed by hand stays where it is, on the piece there (not on a
+    // wire crossing it); one under the symbol keeps its line and is an orphan.
+    let pg = &mut prj.pages[page];
+    pg.conn_defs.retain(|c| !(c.hidden && !c.fixed && cuts.iter().any(|cut| cut.0 == c.line)));
+    for c in pg.conn_defs.iter_mut().filter(|c| !c.hidden && cuts.iter().any(|cut| cut.0 == c.line)) {
+        let of = c.line;
+        let pieces: Vec<Wire> = pg.wires.iter().filter(|w| w.id == of || added_to.contains(&(of, w.id))).cloned().collect();
+        c.bind(&pieces);
+    }
+    // One placed for a number set by hand stays with the kept piece, wherever the cut is.
+    for c in pg.conn_defs.iter_mut().filter(|c| c.hidden && cuts.iter().any(|cut| cut.0 == c.line)) {
+        if let Some(w) = pg.wires.iter().find(|w| w.id == c.line) {
+            (c.t, c.pos) = (0.5, w.at_share(0.5));
+        }
+    }
+    // The number goes with the point placed by hand that gives it: the kept piece is the new
+    // connection then.
+    for &(of, new) in &added_to {
+        let gone: Vec<String> = pg.conn_defs.iter().filter(|c| !c.hidden && c.line == new && !c.number.is_empty()).map(|c| c.number.clone()).collect();
+        pg.conn_defs.retain(|c| !(c.hidden && c.line == of && gone.contains(&c.number)));
     }
     cuts.len()
 }
@@ -336,9 +354,11 @@ pub struct Before {
 impl Before {
     pub fn of(page: &Page, sel: &BTreeSet<u64>) -> Before {
         let free = page.conn_defs.iter().filter(|c| !sel.contains(&c.id));
+        // A point is held on its line; one that is not (not bound yet) by the wire under it.
+        // The share comes from the wire as it is now: edits that stretch a wire leave `t` behind.
         let points = free.filter_map(|c| {
-            let w = conndef::wire_at(page, c.pos)?;
-            Some(HeldPoint { id: c.id, pos: c.pos, wire: w.id, along: w.a.dist(c.pos) / w.a.dist(w.b).max(TOUCH) })
+            let w = conndef::wire_of(page, c)?;
+            Some(HeldPoint { id: c.id, pos: c.pos, wire: w.id, along: w.share_at(c.pos) })
         });
         let lines = page.cable_defs.iter().filter(|c| !sel.contains(&c.id)).filter_map(|c| {
             let wires = cabledef::crossed_wires(page, c.a, c.b);
@@ -472,6 +492,7 @@ impl Moving {
         }
         let joined = join_changed(&prj.symbol_table(), &mut prj.pages[page], &self.shapes).len();
         insert_into_wires(prj, page, &self.symbols);
+        prj.pages[page].bind_points();
         joined
     }
 
@@ -609,8 +630,20 @@ fn hold_ends(prj: &mut Project, page_i: usize, before: &Before, held: &[HeldEnd]
 
 /// Rotates a selection by 90 degrees; attached wires stay square.
 pub fn rotate(prj: &mut Project, page: usize, sel: &BTreeSet<u64>) {
+    turn(prj, page, sel, 1);
+}
+
+/// Rotates a selection back by 90 degrees: three quarter turns, with the attached
+/// wires squared once, as for one quarter turn.
+pub fn rotate_back(prj: &mut Project, page: usize, sel: &BTreeSet<u64>) {
+    turn(prj, page, sel, 3);
+}
+
+fn turn(prj: &mut Project, page: usize, sel: &BTreeSet<u64>, quarters: u8) {
     let before = Before::of(&prj.pages[page], sel);
-    ops::rotate(&prj.symbol_table(), &mut prj.pages[page], sel);
+    for _ in 0..quarters {
+        ops::rotate(&prj.symbol_table(), &mut prj.pages[page], sel);
+    }
     square_wires(prj, page, &before);
 }
 
@@ -622,7 +655,8 @@ pub fn mirror(prj: &mut Project, page: usize, sel: &BTreeSet<u64>) {
 }
 
 /// Turns symbol `id` to rotation `rot` (quarter turns clockwise) and mirrors it as
-/// `mirror` says, with its wires (see [`rotate`], [`mirror`]).
+/// `mirror` says, with its wires (see [`rotate`], [`mirror`]). Three quarter turns are
+/// one turn back: its wires are squared once, as for a single quarter turn.
 pub fn orient(prj: &mut Project, page: usize, id: u64, rot: u8, mirror: bool) {
     let Some(s) = prj.pages[page].symbols.iter().find(|s| s.id == id) else { return };
     let (turns, flip) = ((rot % 4 + 4 - s.rot % 4) % 4, s.mirror != mirror);
@@ -630,8 +664,9 @@ pub fn orient(prj: &mut Project, page: usize, id: u64, rot: u8, mirror: bool) {
     if flip {
         self::mirror(prj, page, &sel);
     }
-    for _ in 0..turns {
-        rotate(prj, page, &sel);
+    match turns {
+        3 => rotate_back(prj, page, &sel),
+        n => (0..n).for_each(|_| rotate(prj, page, &sel)),
     }
 }
 
@@ -708,21 +743,31 @@ fn point_along(pts: &[P], mut at: f32) -> P {
 
 /// Keeps the points of `before` on their wires. `bent` holds the wires that were
 /// split or routed anew, with their course and the wires that now run it; a point
+/// still on its wire stays, also where another one crosses it, and a point
 /// that left its wire takes the same share of its length, or a place near it where no
 /// other wire takes it.
 fn place_points(page: &mut Page, before: &Before, bent: &HashMap<u64, (Vec<P>, Vec<u64>)>) {
-    for h in &before.points {
+    // A point on a wire that is as it was and where it was stays as it is.
+    let now: HashMap<u64, (P, u64)> = page.conn_defs.iter().map(|c| (c.id, (c.pos, c.line))).collect();
+    let was: HashMap<u64, &Wire> = before.wires.iter().map(|w| (w.id, w)).collect();
+    let same: HashSet<u64> = page.wires.iter().filter(|w| was.get(&w.id).is_some_and(|o| o.a == w.a && o.b == w.b && o.bend == w.bend)).map(|w| w.id).collect();
+    for h in before.points.iter().filter(|h| bent.contains_key(&h.wire) || !same.contains(&h.wire) || now.get(&h.id) != Some(&(h.pos, h.wire))) {
         let (line, owners) = match (bent.get(&h.wire), page.wires.iter().find(|w| w.id == h.wire)) {
             (Some((l, o)), _) => (l.clone(), o.clone()),
-            (None, Some(w)) => (vec![w.a, w.b], vec![w.id]),
+            (None, Some(w)) => (w.drawn_points(), vec![w.id]),
             (None, None) => continue,
         };
+        let on_line = |q: P| page.wires.iter().any(|x| owners.contains(&x.id) && x.distance_to(q) < ON_WIRE);
         let own = |q: P| conndef::wire_at(page, q).is_some_and(|x| owners.contains(&x.id));
         let len: f32 = line.windows(2).map(|s| s[0].dist(s[1])).sum();
         let at = |steps: f32| point_along(&line, (h.along * len + steps * GRID).clamp(0.0, len));
-        let pos = if own(h.pos) { h.pos } else { [0.0, 1.0, -1.0, 2.0, -2.0].map(at).into_iter().find(|q| own(*q)).unwrap_or_else(|| at(0.0)) };
+        let pos = if on_line(h.pos) { h.pos } else { [0.0, 1.0, -1.0, 2.0, -2.0].map(at).into_iter().find(|q| own(*q)).unwrap_or_else(|| at(0.0)) };
+        // The piece of its course the point is on now becomes its line.
+        let pieces: Vec<Wire> = page.wires.iter().filter(|w| owners.contains(&w.id)).cloned().collect();
         if let Some(c) = page.conn_defs.iter_mut().find(|c| c.id == h.id) {
             c.pos = pos;
+            c.line = if owners.contains(&c.line) { c.line } else { h.wire };
+            c.bind(&pieces);
         }
     }
 }
@@ -745,6 +790,19 @@ fn place_junctions(page: &mut Page, before: &Before) {
             j.pos = to;
         }
     }
+}
+
+/// The corner wire `leg` folded away into the wire `into`: its labels move there at
+/// the places they had, its connection definition points stay on that wire.
+fn fold_leg(page: &mut Page, leg: &Wire, into: u64, splits: &mut Splits) {
+    let Some(w) = page.wires.iter_mut().find(|x| x.id == into) else { return };
+    for mut label in leg.labels.iter().cloned() {
+        label.rebase(leg, w.a, w.b);
+        if !w.labels.contains(&label) {
+            w.labels.push(label);
+        }
+    }
+    splits.points.insert(leg.id, (vec![w.a, w.b], vec![into]));
 }
 
 /// Redistributes placed labels once when a stretched wire becomes several legs.
@@ -928,7 +986,9 @@ fn place_lines(page: &mut Page, before: &Before, split: &HashMap<u64, Vec<u64>>)
 /// Squares the wires that a move left diagonal; `before` holds the page as it was.
 /// A wire keeps its direction: its far end slides along the wire at that end when
 /// this connects nothing new (an open end, a corner, or a junction on a run of wires
-/// such as a rail), otherwise the wire gets a jog or a route. One that cannot be
+/// such as a rail), otherwise the wire gets a jog or a route. A corner whose wire
+/// shrinks to nothing that way is dropped and the wire joins the one in line after it,
+/// so turning a symbol back straightens what turning it bent. One that cannot be
 /// squared without touching other connections stays as it is. With rerouting on
 /// ([`WireSettings::reroute`]) a wire that does not slide along a run, or meets a
 /// corner, is routed anew with the corners after it ([`reroute`]). Connection
@@ -950,6 +1010,7 @@ pub fn square_wires(prj: &mut Project, page_i: usize, before: &Before) {
     let all: Vec<(u64, P, P)> = pins(&symbols, pg).into_iter().filter(|(id, _, _)| !pg.junctions.iter().any(|j| j.id == *id)).collect();
     let cx = Ctx { symbols: &symbols, area, all: &all, before };
     let mut splits = Splits::default();
+    let mut folded = Vec::new();
     for (id, a_moved, vertical) in bent {
         pending.remove(&id);
         let page = &mut prj.pages[page_i];
@@ -969,10 +1030,16 @@ pub fn square_wires(prj: &mut Project, page_i: usize, before: &Before) {
             }
             _ => None,
         };
+        // The corner folds away where its wire ends at `to`, is like this one and no
+        // cable definition line crosses it (that line would have nothing to cross): the
+        // wire runs straight on and takes its labels and points.
+        let leg_wire = corner.and_then(|n| page.wires.iter().find(|x| x.id == n)).cloned();
+        let crossed = |n: &Wire| before.lines.iter().any(|h| h.wires.contains(&n.id));
+        let folds = leg_wire.as_ref().is_some_and(|n| (n.a.same(to) || n.b.same(to)) && n.same_properties(&w) && !crossed(n));
         let settled = |x: &Wire| x.id == id || pending.contains(&x.id);
         let leg = |page: &Page, a: P, b: P| unobstructed(&symbols, page, &all, a, b, &ends);
         let slides = match corner {
-            Some(n) => without(page, |x| settled(x) || x.id == n, |page| leg(page, m, to) && leg(page, f, to) && free(page, &all, to)),
+            Some(n) => without(page, |x| settled(x) || x.id == n, |page| leg(page, m, to) && leg(page, f, to) && (folds || free(page, &all, to))),
             None if open => without(page, settled, |page| leg(page, m, to) && free(page, &all, to)),
             None => !pin_at_f && without(page, settled, |page| leg(page, m, to) && on_run(page, f, to)),
         };
@@ -987,6 +1054,10 @@ pub fn square_wires(prj: &mut Project, page_i: usize, before: &Before) {
                 } else if x.b.same(f) {
                     x.b = to;
                 }
+            }
+            if let Some(n) = leg_wire.filter(|_| folds) {
+                fold_leg(page, &n, id, &mut splits);
+                folded.push(id);
             }
             continue;
         }
@@ -1015,6 +1086,9 @@ pub fn square_wires(prj: &mut Project, page_i: usize, before: &Before) {
     ops::cleanup_wires(&mut prj.pages[page_i]);
     place_junctions(&mut prj.pages[page_i], before);
     place_lines(&mut prj.pages[page_i], before, &splits.lines);
+    merge_collinear_where(&symbols, &mut prj.pages[page_i], |w, v| folded.contains(&w.id) || folded.contains(&v.id));
+    // Points moved with the selection, and those whose wire the clean-up took.
+    prj.pages[page_i].bind_points();
 }
 
 const DIRS: [(i32, i32); 4] = [(1, 0), (-1, 0), (0, 1), (0, -1)];
@@ -1059,7 +1133,7 @@ pub fn search(symbols: &Symbols, page: &Page, area: R, a: P, b: P, costs: Costs)
     let boxes: Vec<R> = page
         .symbols
         .iter()
-        .filter_map(|s| symbols.get(&s.sym).filter(|d| d.func != Func::Graphic).map(|d| s.bounds(&d)))
+        .filter_map(|s| symbols.get(&s.sym).filter(|d| s.func(d) != Func::Graphic).map(|d| s.bounds(&d)))
         .collect();
     let blocked = |c: (i32, i32)| {
         if c == start || c == goal {
@@ -1206,5 +1280,11 @@ fn merge_collinear_where(symbols: &Symbols, page: &mut Page, pick: impl Fn(&Wire
         removed.push((page.wires[j].id, page.wires[i].id));
         page.wires.remove(j);
     }
+    // The points of joined wires go to the wire they form, where they are.
+    for c in page.conn_defs.iter_mut().filter(|c| removed.iter().any(|&(r, k)| c.line == r || c.line == k)) {
+        c.line = joined_into(&removed, c.line);
+        c.bind(&page.wires);
+    }
+    crate::model::connection::join_numbers(&mut page.conn_defs, &removed.iter().map(|r| joined_into(&removed, r.1)).collect());
     removed
 }

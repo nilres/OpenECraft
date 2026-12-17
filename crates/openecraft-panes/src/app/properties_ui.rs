@@ -426,6 +426,11 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
         ui.label(tr("Protection"));
         protection_picker(ui, &mut d.protection);
         ui.end_row();
+        if matches!(d.ty, DataType::Text | DataType::MultiLine) {
+            ui.label(tr("Translation"));
+            ui.checkbox(&mut d.translate, tr("Translate the values")).on_hover_text(tr("The values are texts in the source language: the dictionary translates them and the missing words list them"));
+            ui.end_row();
+        }
         ui.label(tr("Description"));
         ui.text_edit_singleline(&mut d.description);
         ui.end_row();
@@ -546,6 +551,9 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 through_label(ui, &d);
                 ui.end_row();
             }
+            ui.label(tr("Potential continues through the poles"));
+            ui.label(if d.passes_potential() { tr("Yes") } else { tr("No") }).on_hover_text(tr("The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1"));
+            ui.end_row();
         });
         ui.label(RichText::new(tr("Property groups")).strong());
         ui.label(d.category.groups().iter().map(|g| g.title()).collect::<Vec<_>>().join(", "));
@@ -599,6 +607,12 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
             ui.horizontal(|ui| through_field(ui, &mut def, &points));
             ui.end_row();
         }
+        ui.label(tr("Potential continues through the poles"));
+        let mut passes = def.passes_potential();
+        if ui.checkbox(&mut passes, "").on_hover_text(tr("The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1")).changed() {
+            def.pass_potential = Some(passes);
+        }
+        ui.end_row();
         ui.label(tr("Placement scheme"));
         let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
         egui::ComboBox::from_id_salt("fn_scheme").selected_text(shown).show_ui(ui, |ui| {
@@ -926,11 +940,12 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
                 } else if classes {
                     letter_codes::classes(prj)
                 } else {
-                    d.choices.iter().map(|c| (c.clone(), c.clone())).collect()
+                    d.choices.iter().map(|c| (c.clone(), d.choice_title(c))).collect()
                 };
                 // The class of a device without its own: the one of its symbol or part.
                 let inherited = match obj {
                     Object::Device(tag) if classes => letter_codes::class_of_device(prj, tag).map(|c| letter_codes::class_title_in(prj, &c.class)).unwrap_or_default(),
+                    _ if d.ty == DataType::Choice => d.choice_title(&inherited),
                     _ => inherited.clone(),
                 };
                 let shown = if v.is_empty() { inherited } else { options.iter().find(|o| o.0 == v).map_or_else(|| d.format(&v), |o| o.1.clone()) };

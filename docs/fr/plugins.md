@@ -6,11 +6,12 @@ OpenECraft s'étend par la crate `openecraft-api`. Un plugin ajoute
 | --- | --- | --- | --- |
 | Commande | fonction sur le projet avec des paramètres typés, renvoie du JSON | volet *Commandes de plugin* (onglet *Plugins* : chaque commande par plugin avec une recherche ; les favoris, dans l'ordre que leur donnent *Monter* / *Descendre* dans le volet, les commandes utilisées récemment et un menu par plugin externe sur l'onglet ; un formulaire pour les paramètres) et la recherche de commandes | une commande / un outil à part entière |
 | Contrôle | ajoute des messages au contrôle du projet | volet *Messages* | `check` |
-| Rapport | tableau généré à partir du projet | volet *Rapports*, pages de rapport et blocs de rapports | `report --kind <name>` |
+| Rapport | tableau généré à partir du projet, ou qui dépend du projet (`reg.report_source(…)`), ou une étape de code de définitions de rapport (`reg.report_step(…)`) | volet *Rapports*, pages de rapport et blocs de rapports | `report --kind <name>` |
 | Exportateur | fichier généré à partir du projet | *Fichier › Export* | `export --format <name>` |
 | Importateur | fichier de projet d'un autre programme, lu comme nouveau projet | *Fichier › Import › Importer le projet d'un autre programme…* et *Fichier › Ouvrir* | `import_project` |
 | Merger | fichier d'un autre système dont les enregistrements sont importés dans le projet ouvert, montrés d'abord comme proposition | *Fichier › Import › Importer dans le projet ouvert* | `import_into` |
 | Invite | tâche pour un assistant IA, rédigée à partir du projet et de ses paramètres | `/name` dans le volet *Assistant IA* | `list_prompts`, `get_prompt` ; MCP `prompts/list`, `prompts/get` |
+| Bouton du ruban | bouton avec un titre dans un groupe, qui lance une commande du même plugin (`Registry::ribbon_button`) | onglet *Plugins* | listé par `plugins` |
 
 Un importateur lit les octets d'un fichier et répond par un projet à part entière et, en
 phrases, par ce que le fichier contient et que le projet ne contient pas
@@ -39,6 +40,9 @@ une commande qui échoue ne change rien, et les ajustements qui la suivent (appa
 suivent les cadres de structure et les régions, presse-étoupes) font partie de la même étape. Le projet
 renvoyé par un plugin externe est enregistré comme la différence avec le projet
 reçu. Une modification qui ne peut pas devenir une étape d'annulation (elle ne correspond pas au projet tel que validé en dernier) est refusée : la commande échoue et le projet reste tel qu'il était.
+Les commandes de tout plugin peuvent s'exécuter en lot (l'outil `batch`, `Plugins::run_batch`) : une
+seule étape pour toutes, l'analyse, les pages de rapport qui suivent et l'écriture d'un dossier de
+projet une fois à la fin ; si l'une échoue, tout le lot est annulé et l'erreur indique son étape, comptée à partir de 0.
 
 Un plugin Rust peut enregistrer une commande avec `reg.command_ctx(name, help, params, body)`
 au lieu de `reg.command(…)` : le corps reçoit un `Ctx` (`project`, `set`, `create`,
@@ -69,12 +73,18 @@ rapports et exports de projet de `openecraft-core`, les statistiques du projet, 
 de l'implantation d'armoire, la fabrication d'armoires, le cycle de vie des articles, et un
 plugin par domaine de commandes de projet (pages, feuilles, dessin, boîtes d'appareil,
 appareils, connecteurs, automates, potentiels, génie des procédés, schémas unifilaires,
-tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, baies
+tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, éclairage, baies
 19 pouces, cheminement, câblage de terrain, câblage, faisceaux, intégration, langues,
 éléments de bibliothèque, structure, régions, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
 liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), des corps qui passent par un `Ctx` ; la ligne de
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
-`cli/`. Les contrôles de projet eux-mêmes sont des entrées de registre de
+`cli/`. Les outils qu'une interface avec un projet ouvert exécute
+elle-même, parce qu'ils ont besoin de son historique d'annulation, de son fichier ou de l'ordinateur
+(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), sont
+définis une seule fois dans `openecraft_api::output::HOSTED`, et ce qu'ils changent dans le projet
+est partagé ; le serveur MCP et l'assistant IA de l'éditeur les exécutent sur le projet ouvert, chaque modification y
+étant une étape d'annulation, et ses `find_tools` et `describe_tool` nomment les outils du serveur
+sans interface qu'il laisse de côté, avec la raison. Les contrôles de projet eux-mêmes sont des entrées de registre de
 `openecraft_core::checks` (un `Check` par domaine, avec un nom en snake_case), et les types
 de registre, les paramètres et les tableaux sont définis dans
 `openecraft_core::{ext, params, table}`. Un plugin implémente `Plugin` :
@@ -127,7 +137,13 @@ tel qu'il est affiché, dans son nom ou dans un mot-clé, sans tenir compte de l
 espaces ni de la ponctuation (`Report::matches`) : ainsi `VDE 0100 600` trouve le rapport
 de vérification par `DIN VDE 0100-600`.
 
-Les tables des rapports sont des requêtes (`openecraft_core::report_queries`) : elles sont conservées tant que le projet et la langue restent inchangés. Un rapport ajouté avec `reg.report(…)` lit tout, sa table est donc recalculée à chaque analyse, comme avant. Un rapport peut déclarer ce qu'il lit : `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)` (ou `Report::reads` et `Report::areas` d'un rapport intégré) donne une fonction d'un `Reader`, dont `view(&[Area::Pages, Area::Rest])` livre le projet avec ces seules zones (le reste est vide) et dont `netlist()`, `open()`, `connections()`, `index()` et `ends()` livrent ce que l'analyse a dérivé ; sa table est alors conservée tant que ces zones, la langue et le `stamp` facultatif (un nombre pour ce que le rapport lit en plus, comme les modèles d'appareils de la simulation) ne changent pas. La lecture d'une zone non déclarée est signalée par `Analysis::reports_undeclared` ; les tests des rapports vérifient qu'il n'y en a aucune. Les contrôles sont des requêtes de la même façon : `reg.check(…)` lit tout et s'exécute à chaque analyse ; `reg.check(…).check_reads(&[Area::Pages, Area::Rest, Area::Netlist], |rd| …)` (ou `Check::reading` d'un contrôle intégré) trouve les messages par le même `Reader`, et `Check::declared` compare à la place une partie du projet ; leurs messages sont conservés dans les `CheckQueries` de la `QueryDb` de la session tant que ce qu'ils lisent et la langue ne changent pas. `Area::Ends` (les extrémités de fils de l'analyse), `Area::Forms`, `Area::Template` et `Area::Info` (les informations du projet) servent aux rapports comme aux contrôles. La lecture d'une zone qu'un contrôle n'a pas déclarée est signalée par `CheckQueries::undeclared`. Une entrée du registre est l'unité de la requête ; aucune interface ne garde son propre cache à côté. Un rapport d'un plugin externe déclare ce qu'il lit avec `reads` dans son entrée de `describe` : une liste de `layout`, `parts`, `pages` et `rest`. La requête `report` porte alors le projet avec ces seules zones, et la table est conservée tant qu'elles ne changent pas ; sans `reads`, ou avec un nom que l'hôte ne connaît pas, le rapport lit tout. Un plugin externe n'a pas de `stamp`. Un contrôle d'un plugin externe déclare ce qu'il lit de la même façon, avec `reads` dans son entrée de `describe` : la requête `check` porte alors le projet avec ces seules zones, et ses messages sont conservés tant qu'elles ne changent pas.
+Les rapports qui dépendent du projet viennent de `reg.report_source(|prj, _steps| …)` : une fonction qui les donne pour le projet demandé, listés après les rapports fixes par `Plugins::reports_of(&prj)` (et trouvés par `Plugins::report_of`) dans le volet *Rapports*, `list_reports`, `report --kind`, les pages de rapport, les blocs de rapports et le site web. Un nom qu'un rapport fixe porte déjà est omis. Le plugin intégré `project_reports` publie ainsi les définitions de rapport du projet (`forms.report_defs`, feuille de route 3.20) : `define_report` en enregistre une, `list_report_definitions` les liste et `delete_report` en supprime une ; une définition s'exécute sur le projet pour lequel elle est demandée, sa table suit donc chaque changement de la définition. Un plugin externe les offre avec `"report_source": true` dans sa réponse à `describe` : l'hôte demande alors `list_reports`.
+
+Une définition de rapport peut se terminer par une étape de code (`ReportDef::code`) : `reg.report_step(name, title, |prj, an, table| …)` reçoit la table de la définition et donne la table affichée, pour ce que les formats ne peuvent pas exprimer (schémas, calculs). La source de rapports de `project_reports` reçoit les étapes de tous les plugins activés (`reg.report_source(|prj, steps| …)`), si bien que l'étape d'un plugin quelconque sert les définitions de chaque projet ; une définition qui nomme une étape qu'aucun plugin activé n'a, ou dont l'étape échoue, donne une table qui le dit (`Table::failed` : ses blocs de rapports gardent leurs pages), jamais la table sans l'étape. Une ligne avec plus de valeurs que de colonnes est refusée, une ligne plus courte est complétée. `list_report_steps` liste les étapes. Un plugin externe les déclare avec `report_steps` dans sa réponse à `describe` et répond à la requête `report_step`.
+
+Une étape enregistrée avec `reg.report_step` lit tout, si bien que la définition qui la nomme est recalculée à chaque analyse. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` déclare ce que l'étape lit : elle reçoit la table et un `Reader` de ces zones (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`), et la table de la définition est conservée tant que les zones de la définition, celles de l'étape et la définition restent inchangées. Chaque enregistrement d'une étape est un autre pour les requêtes, si bien qu'un plugin rechargé ne sert jamais une table de son étape d'avant. `list_report_steps` donne les zones d'une telle étape dans `reads`. Un plugin externe les déclare avec `reads` d'une étape dans `report_steps` (`layout`, `parts`, `pages`, `rest`, comme pour les rapports) : la requête `report_step` porte alors le projet avec ces zones seulement ; sans `reads`, ou avec un nom que l'hôte ne connaît pas, l'étape lit tout.
+
+Les tables des rapports sont des requêtes (`openecraft_core::report_queries`) : elles sont conservées tant que le projet et la langue restent inchangés. Un rapport ajouté avec `reg.report(…)` lit tout, sa table est donc recalculée à chaque analyse, comme avant. Un rapport peut déclarer ce qu'il lit : `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)` (ou `Report::reads` et `Report::areas` d'un rapport intégré) donne une fonction d'un `Reader`, dont `view(&[Area::Pages, Area::Rest])` livre le projet avec ces seules zones (le reste est vide) et dont `netlist()`, `open()`, `connections()`, `index()` et `ends()` livrent ce que l'analyse a dérivé ; sa table est alors conservée tant que ces zones, la langue et le `stamp` facultatif (un nombre pour ce que le rapport lit en plus, comme les modèles d'appareils de la simulation) ne changent pas. La lecture d'une zone non déclarée est signalée par `Analysis::reports_undeclared` ; les tests des rapports vérifient qu'il n'y en a aucune. Un rapport dont les fonctions sont refaites pour chaque projet (une source de rapports) fixe `Report::key`, un nombre pour ce qu'il calcule : les requêtes le reconnaissent alors à ce nombre au lieu des adresses de ses fonctions, et sa table est conservée d'une analyse à l'autre. Une définition de rapport sans étape de code déclare ainsi ce qu'elle lit : `Area::Pages`, `Area::Rest` et `Area::Info`, plus les zones de l'analyse que prend sa racine (`Area::Netlist` pour les réseaux et les voies d'automate, `Area::Open` pour les flexibles et les tubes, `Area::Index` pour les boucles CCP, `Area::Index` et `Area::Connections` pour les repères et les points de connexion, `Area::Connections` pour les liaisons, les bornes, les broches de connecteur et les âmes de câble) ; sa clé est la définition elle-même, si bien que modifier une autre définition ou un cartouche conserve sa table. Son `stamp` est celui des paramètres de cet ordinateur (`settings::stamp`), qu'un format peut montrer. Une définition avec une étape de code qui déclare ce qu'elle lit y ajoute les zones de l'étape, et son enregistrement à la clé ; avec une autre, elle lit tout. Une table en échec (un plugin sans réponse à temps, une erreur) n'est pas conservée : l'analyse suivante redemande. Les rapports intégrés portés de `project_reports` s'exécutent à partir de définitions de rapport livrées avec le programme (`report_def::shipped` : la liste d'affectation API, la liste des tubes / tuyauteries, la vue d'ensemble des boucles CCP et les plans de raccordement des bornes, des broches, des appareils et des câbles), déclarent ce qu'ils lisent comme les définitions d'un projet et gardent leurs noms : une définition d'un projet portant l'un d'eux est refusée, sous un autre nom elle peut montrer les mêmes lignes. Les contrôles sont des requêtes de la même façon : `reg.check(…)` lit tout et s'exécute à chaque analyse ; `reg.check(…).check_reads(&[Area::Pages, Area::Rest, Area::Netlist], |rd| …)` (ou `Check::reading` d'un contrôle intégré) trouve les messages par le même `Reader`, et `Check::declared` compare à la place une partie du projet ; leurs messages sont conservés dans les `CheckQueries` de la `QueryDb` de la session tant que ce qu'ils lisent et la langue ne changent pas. `Area::Ends` (les extrémités de fils de l'analyse), `Area::Forms`, `Area::Template`, `Area::Info` (les informations du projet) et `Area::Printing` (les calques et les révisions avec lesquels une page est imprimée) servent aux rapports comme aux contrôles. La lecture d'une zone qu'un contrôle n'a pas déclarée est signalée par `CheckQueries::undeclared`. Une entrée du registre est l'unité de la requête ; aucune interface ne garde son propre cache à côté. Un rapport d'un plugin externe déclare ce qu'il lit avec `reads` dans son entrée de `describe` : une liste de `layout`, `parts`, `pages` et `rest`. La requête `report` porte alors le projet avec ces seules zones, et la table est conservée tant qu'elles ne changent pas ; sans `reads`, ou avec un nom que l'hôte ne connaît pas, le rapport lit tout. Un plugin externe n'a pas de `stamp`. Un contrôle d'un plugin externe déclare ce qu'il lit de la même façon, avec `reads` dans son entrée de `describe` : la requête `check` porte alors le projet avec ces seules zones, et ses messages sont conservés tant qu'elles ne changent pas.
 
 Les textes donnés comme `&'static str` sont des entrées anglaises du catalogue (`tr_const!`,
 voir AGENTS.md) et sont affichés traduits. Les messages d'un contrôle portent soit un texte
@@ -229,7 +245,7 @@ Pour chaque requête, OpenECraft démarre le programme (`run`, dans le dossier d
 (Python est démarré avec `PYTHONUTF8=1` et `PYTHONIOENCODING=utf-8` ; là où `python3` n'est
 pas installé, comme sous Windows, `python` est démarré à la place). Chaque requête
 a `"api": 1`, une `method` et `lang`, le code de la langue dans laquelle l'hôte écrit ses textes (`en`, `de`, `fr`, …), pour les textes qu'un plugin écrit dans la langue de l'utilisateur. Une réponse `{"error": "message"}` (ou un code de sortie non
-nul, avec le message sur stderr) est une erreur. `project` est le projet tel qu'il est dans
+nul, avec le message sur stderr) est une erreur. Une réponse d'erreur peut nommer le type de l'erreur par un `code` facultatif, l'un des codes de la [ligne de commande](command-line.md#codes-derreur-et-fichier-journal) (`{"error": "No pump P9", "code": "not_found"}`) ; l'hôte le transmet à la ligne de commande, au serveur MCP et à l'éditeur, et un code inconnu ou absent vaut `failed`. Un plugin Rust le nomme avec `openecraft_api::coded(ErrorKind::NotFound, message)`, une interface le lit avec `openecraft_api::kind_of` ; `API_VERSION` ne change pas. `project` est le projet tel qu'il est dans
 un fichier `.oec`. Un programme qui n'a pas répondu après 5 minutes est arrêté et la requête
 échoue. Les plugins s'exécutent avec les droits de l'utilisateur : ne chargez que des
 dossiers de plugins auxquels vous faites confiance.
@@ -246,18 +262,55 @@ fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source` : le plugin répond à `list_reports` ; `report_steps` : étapes de code de définitions de rapport, auxquelles répond `report_step` ; un hôte qui ne les connaît pas les ignore) (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports et le `scope` des contrôles aussi : `"local"` lorsque les constats ne dépendent que des objets demandés et de leurs voisins, `"global"` (par défaut) lorsqu'ils dépendent de tout le projet, comme les noms en double ; un hôte qui ne connaît pas `scope` l'ignore ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
-| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
+| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien. Un contrôle qui déclare `"pages": true` dans `describe` est local et est interrogé avec `"pages": [<page index>, …]` par une exécution sur certaines pages, en une requête : il répond avec les messages de ces pages (l'hôte ne garde que ceux-là) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
+| `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – demandé seulement à un plugin avec `"report_source": true` : les rapports qu'il offre pour ce projet, chacun exécuté avec `report` comme un rapport fixe ; un nom qu'un rapport fixe porte déjà, ou qui n'est pas en snake_case, est omis, et une erreur n'en liste aucun |
+| `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – demandé seulement à un plugin avec `report_steps` : la table d'une définition de rapport qui nomme l'étape, en-têtes traduits, `targets` un par ligne (`null` : aucun) ; la réponse est la table affichée, lue comme la réponse à `report` ; `widths` (largeurs relatives des colonnes), `sum_rows` (combien des dernières lignes sont des totaux et non des données), `not_summed` (colonnes dont la valeur n'y est pas une somme), `tag_columns` (colonnes de repères d'appareil) et `device_link_columns` (colonnes dont les repères mènent à leurs appareils) sont facultatifs : absents, ceux de la requête restent valables si les en-têtes sont les mêmes |
+| `{"method": "pane", "name", "project"}` | comme `report` : le tableau que le panneau affiche |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything"}` | toute réponse ; une `error` est affichée, la modification reste |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texte ; `changed` facultatif : les noms que le plugin a modifiés parce que la cible ne les accepte pas, comme le déclare `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`) ; les interfaces les affichent ; `params` contient ce que l'interface a transmis : par convention `page`, le nom d'une page, et `file`, le nom du fichier ; `charset`, les caractères d'un profil d'exportation, à un exportateur avec `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` est le contenu du fichier, encodé en base64 ; `left_out` (facultatif) dit en phrases ce que le fichier contient et que le projet ne contient pas |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – demandé seulement à un importateur décrit avec `"notes": true` : ce qu'il faut savoir du fichier avant de l'importer, en phrases ; une phrase peut être suivie de lignes de détails (après `\n`), que l'éditeur liste en dessous |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – demandé seulement à un merger listé sous `mergers` ; `source` (facultatif) : les colonnes de l'enregistrement telles que le fichier les nomme, lues par un schéma d'importation ; `left_out` (facultatif) comme pour `import` |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "la requête pour le modèle"}` – demandé seulement pour une invite de `describe` |
 
+Un bouton du ruban de `ribbon` est une donnée : la `command` du plugin qu'il lance (une
+commande que le plugin décrit, sinon le plugin n'est pas chargé), son `title` (par défaut : le
+nom de la commande) et son `group` (par défaut : le nom du plugin). L'éditeur montre les
+boutons dans l'onglet Plugins du ruban ; `plugins` les liste. Aucune requête ne suit.
+
+Un panneau de `panes` est un tableau du projet ouvert : son `name`, son `title` (par défaut :
+le nom) et son `help` (ce qu'il montre). L'éditeur le montre dans Affichage › Panneaux ›
+Panneaux de plugin et le redemande après chaque modification du projet (`pane`, répondu comme
+`report`) ; `plugin_pane` le lit en ligne de commande et dans MCP. Un plugin intégré en ajoute
+un avec `reg.pane(name, title, help, |prj| …)`.
+
+Un symbole de `symbols` est un symbole utilisateur tel qu'un fichier de projet le stocke
+(`UserSymbol` : `key`, `name`, `library`, `letter`, `prims`, …) ; sa clé commence par `user:`
+et aucun autre plugin ne l'a. Une commande qui le nomme comme `symbol` (`place_symbol`) met la
+définition dans la bibliothèque du projet dans la même étape, et Ajouter les symboles des
+plugins dans l'onglet Plugins les ajoute tous, de sorte que le projet les dessine sans le
+plugin. Le projet garde sa définition : ni une version ultérieure du plugin ni un symbole du
+plugin sous une clé que le projet a ne la remplace ; choisissez donc des clés propres
+(`user:<plugin>_…`). `plugins` liste leurs clés. Un plugin intégré en ajoute un avec `reg.symbol(…)`.
+
+Un événement de `events` signale au plugin que le projet a changé : `changed` est le seul pour
+l'instant (un autre nom empêche de charger le plugin). Il arrive une fois la modification
+validée, un pour une étape, un lot ou une annulation, depuis l'éditeur, la ligne de commande et
+MCP de la même façon, et un projet ouvert n'est pas une modification. Il nomme ce qui a changé,
+jamais les valeurs : les identifiants cachés des `pages` et des `enclosures`, les autres `areas`
+(`pages`, `layout` ou un champ du projet), ou `everything`. Il ne porte pas de projet, pour qu'un
+événement coûte peu ; le plugin lit le projet avec sa commande suivante. Une erreur que le
+plugin répond est affichée et la modification reste. L'éditeur n'attend pas le plugin : ce qui
+change pendant qu'il travaille forme un seul événement ensuite. La ligne de commande et MCP
+attendent. Un programme qui n'a pas répondu à un événement après 30 secondes est arrêté. Un plugin intégré ajoute un gestionnaire
+avec `reg.on_change(name, |prj, event| …)`, qui lit le projet et ne peut pas le modifier.
+
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
-`points` (liste de `[x, y]` en mm), `object` (objet JSON). `required` vaut `true` par défaut.
+`points` (liste de `[x, y]` en mm), `object` (objet JSON), `list` (tableau JSON ; un hôte
+antérieur ne le connaît pas). `required` vaut `true` par défaut.
 
 Un modèle d'appareil de `device_models` est fait de données : les `symbols` (clés) qu'il
 représente, le `kind` de la fonction comme dans les articles (`Coil`, `Signal`, `No`, …),
@@ -278,6 +331,8 @@ Une commande qui répond par une erreur laisse le projet inchangé, dans l'édit
 serveur MCP aussi.
 
 Les identifiants de structure sont sous forme de texte dans `project.structures` (`entries` par aspect, comme dans un fichier modèle de structure), sans les identifiants cachés de leurs niveaux. L'hôte reporte les identifiants sur le projet que renvoie une commande, par aspect et identifiant ; un projet renvoyé avec des lignes `segments` fonctionne aussi. Une entrée peut avoir une `sort_key`, la place manuelle de l'identifiant parmi ceux de son niveau (`move_structure`) : facultative, en caractères base 62 (`0-9A-Za-z`) ne finissant pas par `0`, comparée dans le simple ordre des octets (`"10"` vient avant `"2"`) ; les identifiants avec une clé viennent avant ceux sans clé, qui suivent par texte, et un niveau dont une clé enfreint ces règles reçoit de nouvelles clés à son prochain déplacement. Un plugin qui omet les clés garde l'ordre qu'avait l'hôte. `API_VERSION` reste inchangé.
+
+Le numéro d'une connexion est sur ses points de définition de liaison, `conn_defs[].number` (et `fixed`), la source. Pour les plugins écrits avant, l'hôte le met aussi sur chaque fil de la connexion dans le projet qu'il envoie, `wires[].number` (et `number_fixed: true` là où il est fixé à la main) : un miroir, non enregistré avec le projet. Un numéro de fil qu'une commande renvoie tel qu'elle l'a reçu ne change rien ; un numéro modifié devient celui de sa connexion, quel que soit le fil qui le porte (de plusieurs fils modifiés d'une connexion, le dernier) ; un numéro vide n'en retire aucun. `API_VERSION` reste inchangé.
 
 Chaque page de `project` a un type `kind` : `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` ou `"Document"`, et pour une page qui montre quelque chose du projet, ce
@@ -323,6 +378,13 @@ description de la commande) : lorsque la modification changerait des pages libé
 pour ces pages exactement et relance la commande, dans la même étape d'annulation ; sans lui la commande échoue avec une
 erreur qui nomme les pages et le paramètre. Une commande refuse des pages libérées avec `openecraft_core::model::released::Refusal`
 (`refuse()` donne le texte de l'erreur) ; un plugin en Rust ou externe n'a le paramètre que s'il le déclare lui-même.
+
+Les exécutions de contrôle sur une portée (une page, la sélection, un nœud de structure, un appareil, seulement
+les messages acceptés ; outil `check`) n'exécutent un contrôle local doté d'une entrée pour certaines pages que sur les
+pages de la portée, en un appel : `Check::on_pages(run)` ou `.check_pages(|prj, analysis, pages| …)` après `reg.check(…)`
+donnent cette entrée, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` vérifie une portée.
+Tout autre contrôle s'exécute en entier, et seuls ses messages sur les pages ou objets de la portée sont
+gardés ; un message sans page n'appartient à aucune portée sauf au projet entier.
 
 `describe` est demandé une fois au chargement du plugin ; les contrôles s'exécutent après
 chaque modification du projet dans l'éditeur, ils doivent donc répondre vite. Les paramètres
@@ -400,6 +462,12 @@ l'instance. Les extrémités de fil enregistrées se connectent toujours.
 `set_pin_connection_directions` accepte `symbol`, `pin` et `directions` (`"up,right"`,
 `"all"` ou `"none"`) ; l'éditeur de symboles expose les mêmes directions. Les nouveaux fils
 automatiques utilisent ces directions.
+Les symboles utilisateur peuvent aussi fournir `pin_label_sides`, une table associant des
+indices de broche à partir de zéro au côté (`left`, `right`, `above`, `below`, dans
+l'orientation propre du symbole) que le placement automatique essaie en premier pour la
+désignation de ce point de connexion ; les autres côtés suivent s'il est occupé.
+`set_pin_designation_side` accepte `symbol`, `pin` et `side` (l'un d'eux ou `auto`) ;
+l'éditeur de symboles expose les mêmes côtés.
 La propriété de page `page.explicit_wire_junctions` rend non conducteurs les croisements
 d'une extrémité avec l'intérieur d'un fil, sauf si une jonction les relie, et les ports
 d'appareil ne se connectent qu'aux extrémités de fil dessinées. Les rattachements internes
@@ -495,9 +563,67 @@ chaque connexion physique. Le tableau modifiable des connexions ajoute Type de c
 après ses neuf colonnes d'origine ; les rapports de connexions comprennent la même valeur.
 Vide signifie non précisé.
 
+Les classes de liaison (`Project.connection_classes` : `name`, `color`, `cross_section`,
+`wire_type`, `description`) donnent aux fils des valeurs communes sans relier leurs
+réseaux. Un fil se rapporte à une classe par son nom (`Wire.class`), un point de
+définition de liaison donne à sa liaison la classe qu'il porte (`ConnDef.class`) ; les deux
+sont vides et absents du fichier tant qu'aucune classe n'est utilisée. La couleur et la
+section d'un fil viennent de la valeur par défaut du projet, puis du potentiel, puis de la
+classe (la sienne, sinon celle d'un fil relié à lui), puis de ce qui est défini sur le
+fil, un fil relié à lui ou son point de définition, la plus proche l'emportant ; renommer
+ou supprimer une classe dont des fils se trouvent sur des pages publiées est refusé sans
+`start_revision` ; `get_page` (`resulting_color`, `resulting_cross_section`), la liste des
+fils, les couleurs des fils sur les pages et les repères de couleur et de section des fils les lisent de la même façon, et `list_connections` prend le
+`wire_type` de la classe là où le fil n'en a pas. Les conducteurs de câble gardent les
+valeurs de leur câble. `list_connection_classes` liste les classes avec leur nombre de
+fils, `set_connection_class` en crée ou en modifie une (`new_name` la renomme avec ses
+fils), `remove_connection_class` en supprime une : ses fils et points de définition
+perdent la classe et reprennent leurs valeurs du potentiel ou de la valeur par défaut
+(`wires_released`). `update_wire` et `add_connection_definition` acceptent `class` (vide :
+aucune ; un nom inconnu est refusé).
+
 La fonctionnalité `physical_wire_routes` annonce un suivi des conducteurs qui tient compte
 des contacts. `list_connections` comprend `route_traced` et `wires` (identifiant de page
-natif et identifiant de fil). Lorsque `route_traced` vaut false, la liste des fils est la
+natif et identifiant de fil). Chaque liaison a aussi une `key`, ses deux points de
+connexion triés, écrite `<id de symbole>:<broche>-<id de symbole>:<broche>` (indice de
+broche à partir de 0) : échanger les extrémités, renommer ou déplacer la conserve, reconnecter
+une extrémité la change. Les points d'un réseau de trois points ou plus sans parcours dessinés
+(`route_traced` vaut false) sont chaînés dans leur ordre sur les pages et dans les armoires :
+un autre appareil dans le réseau, un autre ordre des pages ou un autre emplacement peut donner
+d'autres paires, donc d'autres clés. Des conducteurs de câble parallèles entre les deux mêmes
+points sont des liaisons de même clé. L'objet `connection:<key>` désigne la paire de points ;
+il n'a de propriétés que dans une définition de rapport avec `"root": "connection"`
+(`from`, `connection.from`, …).
+Un point de définition de liaison (`ConnDef`) est lié à sa ligne : `line` est
+l'identifiant de son fil et `t` la part de la longueur dessinée du fil depuis son extrémité `a` (de
+0 à 1) ; `pos` reste à côté pour les versions qui ne connaissent pas ce lien, et un point
+sans ligne est lié par sa position à l'ouverture du projet. Déplacer, étirer, courber ou recâbler
+le fil, le couper par un symbole inséré et le joindre à un fil aligné gardent le point sur
+son morceau de ligne ; un point sur aucune ligne est signalé par la vérification
+`orphan_definition_point`. `targets` est conservé dans le
+fichier, rien ne l'utilise encore ; `fixed` marque un numéro saisi à la main.
+`place_definition_point` place un point par `line` et `t` (refusé hors de 0 à 1 ou pour un
+fil qui n'est pas sur la page) ; il prend les valeurs de `add_connection_definition`. Avec
+`line` 0, il place un point sur aucune ligne qui préplanifie la liaison entre `from` et
+`to`, deux points de raccordement écrits `<id du symbole>:<broche>` (refusé pour un point
+inconnu ou deux fois le même) : `list_connections` liste cette liaison avec les valeurs du
+point et sans `wires` tant qu'aucune liaison dessinée n'a sa clé, et un point dont le point
+de raccordement a disparu est signalé par `orphan_definition_point`. Planifier de nouveau la même liaison
+modifie son point ; un point planifié dont la liaison est dessinée est signalé par
+`conflicting_definition_points`. La numérotation automatique ne donne pas son numéro à
+une autre liaison.
+Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
+une liaison entre deux points de raccordement celui qui est le plus près de sa source le
+long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`
+signale une liaison dont les points placés donnent des valeurs différentes (elle remplace
+la vérification `connection_definitions`). Sur ses fils, il n'y a pas de numéro : placer ou modifier un point met ses autres valeurs
+sur les fils (`wires_changed` les compte) mais pas son numéro. `update_wire number=` et la
+numérotation des fils écrivent le numéro sur les points de la liaison ; une liaison sans
+point reçoit un point placé pour son numéro (`hidden: true`, dessiné seulement comme numéro
+de fil). Les numéros de fil d'un fichier plus ancien passent sur de tels points à
+l'ouverture.
+`get_page`, `trace_wire_routes` et `update_wire` répondent avec le numéro des points.
+Lorsque `route_traced` vaut false, la liste des fils est la
 portée de propriétés existante à l'échelle du réseau, non un chemin démontré de point à
 point. Les pages à jonctions explicites gardent séparés les sommets propres à chaque fil
 jusqu'à ce qu'une extrémité valide, une jonction ou un contact directionnel de broche les
@@ -769,9 +895,17 @@ primaires.
 
 Les hôtes qui annoncent `placed_wire_labels` conservent `Wire.labels` même lorsque
 `hide_labels` supprime les étiquettes automatiques. Chaque disposition contient `kind`
-(`Core`, `Cable`, `Number` ou `Color`), la fraction de rattachement `along` (0..1 de a à b),
+(`Core`, `Cable`, `Number`, `Color` ou `CrossSection`), la fraction de rattachement `along` (0..1 de a à b),
 `offset` en mm du dessin, `size`, `anchor`, `angle` et une `color` RVB facultative.
-Le texte vient du fil propriétaire courant. `update_wire` accepte
+Le texte vient du fil propriétaire courant ; `Color` et `CrossSection` affichent la
+valeur résultante, `resulting_color` et `resulting_cross_section` de `get_page` : celle
+du fil, sinon celle définie sur un autre fil de son tronçon, sinon pour un conducteur de
+câble celle tirée du câble et de la désignation du conducteur, sinon celle du potentiel,
+sinon les valeurs par défaut des fils (PE ne prend jamais la couleur par défaut, et un
+potentiel défini sans couleur ne se replie pas sur les valeurs par défaut). Les hôtes qui
+annoncent `wire_cross_section_labels` connaissent le type `CrossSection` et dessinent
+ces valeurs résultantes ; les hôtes sans cette fonction ne peuvent pas charger un projet
+avec ce type. Un type inconnu par ailleurs se charge comme `Unknown` sans rien dessiner. `update_wire` accepte
 `labels: {"items": [...]}` pour remplacer les dispositions, ou un tableau items vide pour
 les retirer. Des dispositions invalides rejettent toute la commande. Les étiquettes suivent
 leur fil pendant l'édition et sont redistribuées une fois lorsque le routage crée de
@@ -853,6 +987,13 @@ La commande commune `set_frame` accepte un `artwork: {"items": [...]}` JSON facu
 rétablit le cadre généré. `list_frames` comprend le dessin. Le canevas, l'aperçu du cadre
 et les exports utilisent le même moteur de rendu. Les fichiers de projet plus anciens
 gardent les cadres générés.
+Les textes du dessin remplissent les champs des cartouches et `{frame.column}` /
+`{frame.row}` (la colonne et la ligne au niveau du texte). Les hôtes qui annoncent
+`plot_frame_numbering` acceptent `forms.frames[].column_numbering` : `"page"` (omis), `"project"` ou `{"structure": "Function"}` (un aspect : les colonnes
+se suivent sur les pages qui ont les mêmes identifiants de cet aspect et des aspects
+au-dessus) ; `set_frame` et `list_frames` le prennent et le donnent sous la forme `page`,
+`project` ou la clé d'un aspect (`function`, `location` …). Le champ est facultatif ;
+`API_VERSION` ne change pas.
 
 ### Images de cartouche et styles de texte
 
@@ -933,8 +1074,10 @@ Les aperçus de bibliothèque/fantômes sans contexte de projet laissent vide la
 renvoi.
 
 La commande commune `list_cross_references` renvoie pour chaque fonction `id`, `page`,
-`tag`, le `text` multiligne et les `references` (texte et page cible, null pour les cibles
-manquantes). Les filtres facultatifs `id` et `page` utilisent les identifiants de symbole
+`tag`, le `text` multiligne et les `references` (`text`, page cible `page`, null pour les cibles
+manquantes, et `id`, le symbole vers lequel il mène, null pour un appareil fluidique lié). Une
+fonction dessinée plusieurs fois liste ses placements supplémentaires après les autres fonctions,
+par type de représentation (un de chaque avec `first_only`) ; un placement renvoie à sa fonction. Les filtres facultatifs `id` et `page` utilisent les identifiants de symbole
 natifs et les noms de page.
 La propriété est aussi disponible par `get_properties` et les sélecteurs de propriétés ;
 `set_properties` rejette les tentatives de figer sa valeur calculée.
@@ -954,7 +1097,17 @@ Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`.
 
 Régions (feuille de route 2.37) : le plugin intégré `regions` a les commandes `add_region` (`page`, `points`, `name`, `kind`, les six aspects, `values`), `update_region`, `delete_region`, `list_regions` et `get_regions_at` (`x` et `y` ou `symbol`). `define_property` prend `inherit_from_region` : un objet sans valeur propre prend la valeur de la région la plus intérieure autour de lui qui en a une. Omis, une redéfinition garde l'indicateur ; demandé, il est refusé pour les classes autres qu'appareil, fonction, borne et point de raccordement d'automate, pour un format et pour une définition qui n'autorise aucune valeur par objet, et une redéfinition qui le garde là où il ne peut plus s'appliquer l'abandonne. `list_property_definitions` affiche `inherit_from_region`, `get_properties` affiche `origin` `region`, et `get_page` liste les `regions` de la page. Une valeur vide dans `values` supprime toujours la valeur ; un tableau ou un objet comme valeur est refusé. `points` peut répéter le premier sommet à la fin (il est omis) ; un sommet à plus de 1000000 mm de l'origine est refusé. `assign_model_option` omet les régions (elles suivent leur page) et répond avec `skipped_regions` et une `note`. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangé.
 
+Mots manquants (feuille de route 2.35) : le plugin intégré `languages` a la commande `missing_words` (`language` facultatif) : pour chaque langue cible du projet (ou celle donnée) `language` et `words`, les lignes distinctes des textes du projet sans traduction, chacune avec ses `places` (`kind` : `project`, `page`, `symbol`, `text`, `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop` ou `revision` ; `page` ; `object`, son id ou son repère ; `field`). `define_property` prend `translate` : les valeurs d'une propriété texte ou texte multiligne sont des textes dans la langue source, que le dictionnaire traduit dans les sorties d'une autre langue et que `missing_words` liste. Le demander pour un autre type est refusé, une redéfinition sans lui garde l'indicateur, et une définition passée à un autre type le perd. `list_property_definitions` affiche `translate`. Le contrôle `translations` déclare ce qu'il lit. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangée.
+
+Dictionnaire système (feuille de route 3.11) : un dictionnaire partagé par tous les projets d'un ordinateur, au format CSV de l'export du dictionnaire (première colonne la ligne source, une colonne par code de langue, points-virgules ou tabulations), dans le fichier que nomme `OPENECRAFT_DICTIONARY`, sinon `dictionary.csv` dans le dossier de données de l'éditeur ; l'éditeur et la ligne de commande le lisent au démarrage. `OPENECRAFT_DICTIONARY` doit nommer un chemin absolu ; une écriture remplace le fichier en entier par un renommage, de sorte qu'un programme qui le lit au même moment voit l'ancien ou le nouveau dictionnaire. Le code de langue en tête de la première colonne reste avec chaque ligne (`import_system_dictionary` compte des lignes dans `imported`) : une ligne que le dictionnaire a dans une autre langue et pas dans la langue source du projet ne reçoit aucune traduction. Il ne modifie aucun projet de lui-même : `missing_words` donne à chaque ligne la traduction qu'il en a dans `system` (un code avec région, `de-de`, sert `de` et inversement), et la commande `take_system_translations` de `languages` les copie dans le dictionnaire du projet en une seule étape d'annulation (`taken`). Les outils de ligne de commande `import_system_dictionary` (`path` ou `csv`, `file` facultatif) y ajoutent les traductions d'un CSV, les nouvelles l'emportant, et `system_dictionary` (`file` facultatif) affiche son `file`, ses `entries` et ses `languages` ; le serveur MCP de l'éditeur laisse les deux au serveur sans interface. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangée.
+
 Textes de propriétés placés : la commande `remove_placed_property` (`id`, `key`) du plugin intégré `properties` supprime le texte de la clé, chaque copie de celle-ci, et répond avec `removed` et `placed` ; une clé non placée sur le symbole et une clé à laquelle un autre texte du symbole est ancré sont refusées. `get_page` liste les `placed_properties` de chaque symbole : `key`, `dx`, `dy`, `size`, `hidden` et `dock_to`. `place_property` et `remove_placed_property` ignorent les espaces autour de `key`. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangé.
+
+Placements supplémentaires : un symbole qui montre une fonction dessinée ailleurs (feuille de route 2.19) a dans `get_page` `placement_of`, l'identifiant du symbole de cette fonction ; ses `label` et `function_text` sont ceux de la fonction. `update_symbol` avec `label` ou `function_text` et les commandes de propriétés modifient la fonction, et sont refusées là où elle est dessinée sur une page validée.
+
+Opérations sur les placements (feuille de route 2.19) : le plugin intégré `drawing` a cinq commandes pour les symboles d'un appareil. `id` est l'identifiant d'un symbole ; `list_placements` donne aussi pour chaque symbole `function`, l'identifiant du symbole qui porte sa fonction, et `main`, qui dit si cette fonction est la fonction principale de l'appareil ou pourrait l'être. `place_function` (`id`, `page`, `symbol`, `x`, `y`, en option `rotation` et `mirror`) dessine une fois de plus la fonction de `id`, une fonction ou l'un de ses placements. Le nouveau symbole est un placement supplémentaire et doit être un symbole unifilaire ou de vue d'ensemble ; sur une page de vue d'ensemble, tout symbole convient sauf un symbole P&ID. Une fonction dessinée seulement en unifilaire prend son symbole multifilaire sur une page de schéma : le nouveau symbole est alors la fonction et l'ancien son placement, et la réponse l'indique dans `function_moved` (`from`, `to`). La commande le refuse lorsqu'un autre symbole porte la fonction principale de l'appareil (une fonction auxiliaire le reste à côté), lorsque la seule fonction principale deviendrait un contact, et pour un symbole P&ID. `move_placement` (`id`, `x`, `y`, en option `page`) déplace un symbole, aussi vers une autre page ; il garde son identifiant, son repère et ses liens, et les fils de la page qu'il quitte y restent. Les deux refusent une page graphique, un type de représentation qui n'est pas actif et un deuxième placement d'un type autre que `overview` ; `move_placement` refuse aussi de mettre la fonction elle-même sur une page de vue d'ensemble, sauf si son symbole est un symbole de vue d'ensemble, ainsi que la seule fonction principale d'un appareil, dessinée en unifilaire. `replace_symbol` (`id`, `symbol`) échange le symbole contre un autre ayant le même nombre de points de connexion et refuse un autre nombre, que `update_symbol` accepte ; avec les deux, un placement supplémentaire le reste. Un échange qui change le type de représentation est contrôlé comme un déplacement et refusé s'il laisse l'appareil sans fonction principale. Ces trois commandes répondent avec le symbole, sa `page` et son type de représentation (`type`), les deux premières aussi avec `wires_cut` quand le symbole a été inséré dans des fils. `remove_placement` (`id`) retire un symbole et répond avec `removed`, `tag` et `function`, le symbole qui porte maintenant la fonction, ou `null` quand la fonction a disparu avec son seul symbole. Elle refuse le seul placement de la fonction principale ; une vue d'ensemble ou un élément de l'implantation d'armoire ne compte pas comme un autre. `set_main_function` (`id`) fait de la fonction la fonction principale de son appareil : les autres symboles d'une fonction principale de celui-ci deviennent des fonctions auxiliaires. Elle répond avec `tag`, `main` et `auxiliary` (leurs identifiants), et refuse une fonction qui n'est dans aucune représentation pouvant porter la fonction principale et, à côté d'autres fonctions, un symbole qui ne dessine pas de fonction principale, comme un contact. Un appareil auquel il ne reste que des fonctions auxiliaires (sa fonction principale supprimée ou dotée d'un autre repère, une copie) reçoit la première comme fonction principale. Les cinq refusent un symbole qui n'appartient à aucun appareil, un rail, une goulotte ou un autre élément de l'implantation d'armoire qui n'est pas un appareil et une modification sur une page validée. Le type de représentation découle de la page et du symbole. Le réglage de projet `project.active_representation_types` liste les types actifs, leurs clés séparées par des virgules (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, … ; vide : tous), et refuse une clé inconnue ; le contrôle `representation_types` avertit des symboles d'appareils dessinés dans un autre type. Quand une fonction passe à un autre symbole, par `remove_placement`, `place_function` ou la suppression de son symbole, ce symbole avec son propre identifiant est désormais la fonction : lisez l'identifiant dans la réponse ou de nouveau dans `list_placements`. Les ajouts sont rétrocompatibles ; `API_VERSION` est inchangée.
+
+Placements dans l'implantation d'armoire (feuille de route 2.19) : un élément d'un appareil entier est le placement `panel_2d` de la fonction principale de son appareil. `list_placements` donne aussi `function` et `main` pour lui ; `function` est `null` pour une borne ou un article placés seuls et pour un appareil sans fonction principale. Rien n'est enregistré pour cela : après `set_main_function`, l'élément appartient à la nouvelle fonction principale, et `rename_device` renomme l'élément avec l'appareil. `place_function` avec `enclosure` (`face` en option) au lieu de `page` et `symbol` y place l'appareil de la fonction principale `id` (`id` peut aussi être l'élément d'un appareil entier dans l'implantation d'armoire : il représente sa fonction), avec l'article et la taille tirés de ses articles, et répond avec l'élément, son `enclosure`, son `type` et sa `function`. Elle refuse une fonction qui n'est pas la principale, un appareil déjà présent dans l'implantation d'armoire (aussi avec son groupe d'appareils ou son distributeur), un local, ainsi que `page`, `symbol`, `rotation` ou `mirror` à côté de `enclosure`. `remove_placement` retire l'élément `id` d'un appareil de l'implantation d'armoire ; ce qui est monté dessus reste. Sa `function` est la fonction que l'élément montrait et qui reste dans le schéma, ou `null` là où `list_placements` donne `null`. `move_placement`, `set_main_function` et `replace_symbol` refusent un élément de l'implantation d'armoire : `set_panel_item` le déplace. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
 
 ### Normes ordonnées
 
@@ -967,7 +1120,7 @@ Le plugin intégré `standards` a les commandes `list_standards`, `set_standards
 `list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
 du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
-`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme` ; un autre
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition` ; un autre
 nom est une erreur qui les énumère.
 
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
@@ -1003,4 +1156,33 @@ change pas.
 
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```
+
+### Types de page
+
+Chaque page a un type de page, un élément de bibliothèque (type `page_type`) qui décide du comportement de la page : `list_page_types` liste les types intégrés (un par genre de page : `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) et ceux du projet avec `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` et `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) ajoute ou modifie un type du projet basé sur un type intégré (un nouveau type commence avec les indicateurs de sa base ; un type portant la clé d'un type intégré prend sa place ; une modification que les pages du type ne pourraient pas prendre est refusée) ; `set_page_type` (`page`, `type`) donne à une page un type basé sur le type intégré de son genre et refuse un type graphique pour une page avec des fonctions. La liste des réseaux ne prend que les pages d'un type `analysed`. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+
+### Source et cible des connexions
+
+Les hôtes qui annoncent `connection_source_target` donnent à chaque connexion de
+`list_connections` sa source comme `from` et sa cible comme `to`. La première règle qui
+décide l'emporte : une permutation des extrémités (`layout.connection_sources`, des paires
+`source` et `target` de points de connexion comme `-K1:13`), une présélection sur un point de
+connexion d'une fonction placée (`pin_ends` du symbole, index du point vers `Source` ou
+`Target` ; deux extrémités avec la même présélection ne décident rien), la source qu'indique
+un dessin (jonctions en T orientées, cibles de fils dessinées, câbles d'une page avec un
+câble par connexion), puis l'option du projet `wire_settings.source_by` : `Placement` (par
+défaut, l'extrémité placée en premier : page, puis de gauche à droite, de haut en bas) ou
+`TagOrder` (l'extrémité dont le repère avec ses identifiants de structure vient en premier,
+puis le point de connexion ; les extrémités sans repère gardent le placement).
+`wire_settings` accepte `source_by` (`placement` ou `tag_order`).
+`exchange_connection_ends` (plugin `wiring`, `from`, `to`) permute les extrémités d'une
+connexion en une étape ; les terminaisons et les autres données de chaque extrémité sont
+enregistrées par point de connexion et changent donc de rôle avec lui.
+`set_connection_point_end` (`id`, `pin`, `end` : `source`, `target` ou `none`) définit la
+présélection. Les anciens fichiers se chargent sans changement ; les ajouts sont
+rétrocompatibles et `API_VERSION` ne change pas.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
 ```

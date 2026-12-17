@@ -2,7 +2,7 @@
 
 Terminal strips with multi-level terminals and accessories, plugs, PLC cards with the exchange to PLC programming tools, and the markers for the workshop.
 
-A terminal placed beside others in a row of the page continues their strip with the next number; one placed above or below them starts a new strip at the next free tag (`-X2` when `-X1` exists) with number 1.
+A new terminal joins the strip of the terminal placed or selected last with the next number; without one it starts a new strip with number 1 at the next free tag (`-X2` when `-X1` exists), named by the device tag format of the project.
 
 ## Terminal strip editor
 

@@ -41,18 +41,26 @@ fn same_label(a: &WireLabel, b: &WireLabel) -> bool {
         && a.color == b.color
 }
 
-/// The fields of a symbol the pane edits by typing, besides its tag and its turn.
+/// The fields of a symbol the pane edits by typing, besides its tag and its turn. The label and
+/// the text of a further placement are those of its function.
 #[derive(Clone, Debug)]
 pub struct SymbolFields {
     pub label: String,
     pub function_text: String,
     pub pins: Vec<String>,
     pub pin_label: Option<PinLabel>,
+    pub pin_ends: std::collections::BTreeMap<usize, openecraft_core::model::ConnectionEnd>,
 }
 
 impl SymbolFields {
+    /// The fields of `s` as the pane shows them.
+    pub fn shown(prj: &Project, s: &SymbolInst) -> SymbolFields {
+        let f = prj.function_of(s);
+        SymbolFields { label: f.label.clone(), function_text: f.function_text.clone(), ..SymbolFields::of(s) }
+    }
+
     pub fn of(s: &SymbolInst) -> SymbolFields {
-        SymbolFields { label: s.label.clone(), function_text: s.function_text.clone(), pins: s.pins.clone(), pin_label: s.pin_label }
+        SymbolFields { label: s.label.clone(), function_text: s.function_text.clone(), pins: s.pins.clone(), pin_label: s.pin_label, pin_ends: s.pin_ends.clone() }
     }
 
     /// Equal, the numbers compared by their bits (a number that is not a number equals itself).
@@ -60,6 +68,7 @@ impl SymbolFields {
         self.label == other.label
             && self.function_text == other.function_text
             && self.pins == other.pins
+            && self.pin_ends == other.pin_ends
             && match (self.pin_label, other.pin_label) {
                 (Some(a), Some(b)) => same_p(a.offset, b.offset) && a.anchor == b.anchor,
                 (None, None) => true,
@@ -67,11 +76,18 @@ impl SymbolFields {
             }
     }
 
-    fn put(self, s: &mut SymbolInst) {
-        s.label = self.label;
-        s.function_text = self.function_text;
+    /// Writes what differs from `before` to the symbol, the label and the text to its function.
+    fn put(self, before: &SymbolFields, prj: &mut Project, pi: usize, si: usize) -> Result<(), String> {
+        if self.label != before.label || self.function_text != before.function_text {
+            let f = function_mut(prj, pi, si)?;
+            f.label = self.label;
+            f.function_text = self.function_text;
+        }
+        let s = &mut prj.pages[pi].symbols[si];
         s.pins = self.pins;
         s.pin_label = self.pin_label;
+        s.pin_ends = self.pin_ends;
+        Ok(())
     }
 }
 
@@ -81,6 +97,7 @@ pub struct WireFields {
     pub color: String,
     pub cross_section: String,
     pub wire_type: String,
+    pub class: String,
     pub hide_labels: bool,
     pub explicit_junctions: Option<bool>,
     pub cable: String,
@@ -96,6 +113,7 @@ impl WireFields {
             color: w.color.clone(),
             cross_section: w.cross_section.clone(),
             wire_type: w.wire_type.clone(),
+            class: w.class.clone(),
             hide_labels: w.hide_labels,
             explicit_junctions: w.explicit_junctions,
             cable: w.cable.clone(),
@@ -111,6 +129,7 @@ impl WireFields {
         self.color == other.color
             && self.cross_section == other.cross_section
             && self.wire_type == other.wire_type
+            && self.class == other.class
             && self.hide_labels == other.hide_labels
             && self.explicit_junctions == other.explicit_junctions
             && self.cable == other.cable
@@ -125,6 +144,7 @@ impl WireFields {
         w.color = self.color;
         w.cross_section = self.cross_section;
         w.wire_type = self.wire_type;
+        w.class = self.class;
         w.hide_labels = self.hide_labels;
         w.explicit_junctions = self.explicit_junctions;
         // The cable is bound again by the next commit; a cable left as it is keeps its binding.
@@ -172,8 +192,8 @@ pub enum Open {
     FunctionText { page: PageRef, symbols: Vec<u64>, text: String },
     /// The mirror of several symbols, written as it is (their wires stay).
     Mirror { page: PageRef, symbols: Vec<u64>, mirror: bool },
-    /// Colour, cross-section and type of several wires.
-    Wires { page: PageRef, wires: Vec<u64>, color: String, cross_section: String, wire_type: String },
+    /// Colour, cross-section, type and class of several wires: only the fields given, the others stay as each wire has them.
+    Wires { page: PageRef, wires: Vec<u64>, color: Option<String>, cross_section: Option<String>, wire_type: Option<String>, class: Option<String> },
     Wire { page: PageRef, wire: u64, before: Box<WireFields>, after: Box<WireFields> },
     /// The number of a connection: its wires as (page, wire id).
     WireNumber { wires: Vec<(PageRef, u64)>, number: String },
@@ -249,6 +269,17 @@ fn symbol_at(prj: &Project, page: PageRef, id: u64) -> Result<(usize, usize), St
     prj.pages[pi].symbols.iter().position(|s| s.id == id).map(|si| (pi, si)).ok_or_else(|| tr_fmt!("No symbol with id {}", id))
 }
 
+/// The function an edit of the label or the text of a symbol goes to: the symbol itself, at its
+/// place (an old file can have its id twice), or the function of a further placement.
+fn function_mut(prj: &mut Project, pi: usize, si: usize) -> Result<&mut SymbolInst, String> {
+    let (id, placement) = (prj.pages[pi].symbols[si].id, prj.pages[pi].symbols[si].is_placement());
+    if !placement {
+        return Ok(&mut prj.pages[pi].symbols[si]);
+    }
+    let function = prj.editable_function(id)?;
+    prj.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == function).ok_or_else(|| tr_fmt!("No symbol with id {}", id))
+}
+
 fn wire_at(prj: &Project, page: PageRef, id: u64) -> Result<(usize, usize), String> {
     let pi = page_at(prj, page)?;
     prj.pages[pi].wires.iter().position(|w| w.id == id).map(|wi| (pi, wi)).ok_or_else(|| tr_fmt!("No wire with id {}", id))
@@ -275,7 +306,7 @@ impl Open {
             Open::FunctionText { page, symbols, text } => {
                 for id in symbols {
                     let (pi, si) = symbol_at(prj, page, id)?;
-                    prj.pages[pi].symbols[si].function_text.clone_from(&text);
+                    function_mut(prj, pi, si)?.function_text.clone_from(&text);
                 }
             }
             Open::Mirror { page, symbols, mirror } => {
@@ -284,13 +315,15 @@ impl Open {
                     prj.pages[pi].symbols[si].mirror = mirror;
                 }
             }
-            Open::Wires { page, wires, color, cross_section, wire_type } => {
+            Open::Wires { page, wires, color, cross_section, wire_type, class } => {
                 for id in wires {
                     let (pi, wi) = wire_at(prj, page, id)?;
                     let w = &mut prj.pages[pi].wires[wi];
-                    w.color.clone_from(&color);
-                    w.cross_section.clone_from(&cross_section);
-                    w.wire_type.clone_from(&wire_type);
+                    for (field, value) in [(&mut w.color, &color), (&mut w.cross_section, &cross_section), (&mut w.wire_type, &wire_type), (&mut w.class, &class)] {
+                        if let Some(v) = value {
+                            field.clone_from(v);
+                        }
+                    }
                 }
             }
             Open::Wire { page, wire, before, after } => {
@@ -311,10 +344,14 @@ impl Open {
             Open::ConnectionHarness { a, b, tag } => assign_harness(prj, &[(a, b)], &tag)?,
             Open::Symbol { page, symbol, before, after } => {
                 let (pi, si) = symbol_at(prj, page, symbol)?;
-                if !SymbolFields::of(&prj.pages[pi].symbols[si]).same(&before) {
+                if !SymbolFields::shown(prj, &prj.pages[pi].symbols[si]).same(&before) {
                     return Err(changed().to_string());
                 }
-                after.put(&mut prj.pages[pi].symbols[si]);
+                let turned = before.pin_ends != after.pin_ends;
+                after.put(&before, prj, pi, si)?;
+                if turned {
+                    openecraft_core::netlist::ends::align_routes(prj);
+                }
             }
             Open::Orient { page, symbol, mirror } => {
                 let (pi, si) = symbol_at(prj, page, symbol)?;
@@ -330,14 +367,15 @@ impl Open {
                 if prj.pages[pi].symbols[si].tag != tag {
                     return Err(changed().to_string());
                 }
-                panel::set_terminal_key(prj, &tag, symbol, &key)?;
+                let terminal = if prj.pages[pi].symbols[si].is_placement() { prj.editable_function(symbol)? } else { symbol };
+                panel::set_terminal_key(prj, &tag, terminal, &key)?;
             }
             Open::TerminalLevel { page, symbol, tag, level } => {
                 let (pi, si) = symbol_at(prj, page, symbol)?;
                 if prj.pages[pi].symbols[si].tag != tag {
                     return Err(changed().to_string());
                 }
-                let terminal = strips::terminals(prj, &tag).into_iter().find(|t| t.id == symbol).ok_or_else(|| tr_fmt!("No symbol with id {}", symbol))?;
+                let terminal = strips::terminal_at(prj, pi, si).ok_or_else(|| tr_fmt!("No symbol with id {}", symbol))?;
                 panel::refitting(prj, &tag, |prj| strips::set_level(prj, &tag, &terminal, level))?;
             }
             Open::DeviceBox { page, id, edit } => {
@@ -430,7 +468,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             let (pi, si) = symbol_at(prj, page, symbol)?;
             let s = prj.pages[pi].symbols[si].clone();
             // A terminal with a level of its own moves to another strip only where its level is free there.
-            if prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Terminal) {
+            if prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal) {
                 strips::check_strip_change(prj, pi, si, &tag)?;
             }
             let points = if device_boxes::is_box(&s) { device_boxes::points_of(prj, &prj.pages[pi], s.id) } else { Vec::new() };
@@ -444,7 +482,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
         Step::RenumberContact { page, symbol } => edit_copy(session, "renumber_contact", |prj| {
             let (pi, si) = symbol_at(prj, page, symbol)?;
             let s = &prj.pages[pi].symbols[si];
-            let Some(Func::Aux(kind)) = prj.symbol(&s.sym).map(|d| d.func) else { return Err(tr_fmt!("No symbol with id {}", symbol)) };
+            let Some(Func::Aux(kind)) = prj.symbol(&s.sym).map(|d| s.func(&d)) else { return Err(tr_fmt!("No symbol with id {}", symbol)) };
             let pins = ops::next_contact_pins(prj, &s.tag, kind, Some(s.id));
             prj.pages[pi].symbols[si].pins = pins;
             Ok(())

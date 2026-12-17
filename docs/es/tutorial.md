@@ -29,15 +29,20 @@ pasos siguientes se pueden probar en él.
   muestran en los cajetines (nombre, cliente, autor) y el marco y el cajetín
   predeterminados.
 - El proyecto se guarda como un único archivo `.oec` (*Archivo › Guardar*, Ctrl+S). En el
-  navegador, el proyecto se conserva en el almacenamiento del navegador y se descarga con
-  *Archivo › Descargar proyecto*. Para el control de versiones (git), la versión de
+  navegador, el proyecto se conserva como carpeta de proyecto en el sistema de archivos
+  privado del navegador, escrita archivo por archivo (un proyecto que una versión anterior
+  guardaba en el almacenamiento del navegador se traslada allí), y se descarga con
+  *Archivo › Descargar proyecto*. Una carpeta de proyecto (`.oecproj`) abierta allí se copia
+  en ese sistema de archivos y se guarda con cada cambio (*Archivo › Guardar* no descarga nada
+  para ella); *Archivo › Abrir proyecto* la
+  lista. Para el control de versiones (git), la versión de
   escritorio lo guarda también como proyecto dividido (*Archivo › Guardar como proyecto
   dividido…*): una carpeta con el índice `<name>.oecp` y un archivo pequeño por página,
   dispositivo y artículo, de modo que un cambio solo toca los archivos a los que afecta.
 - El primer *Archivo › Guardar* de un proyecto nuevo escribe, en la versión de escritorio, una **carpeta de proyecto** `Name.oecproj` (la carpeta contiene el archivo `Name.oecproj` con el nombre, el formato
   de archivo, el ID del proyecto y las normas, `project.json`, las carpetas `pages`,
   `data`, `documents` para los archivos incrustados, `models` y, cuando el proyecto las
-  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe, conjunto de reglas y esquema de marcado, y uno para la tabla de estilos de trazado y otro para el diccionario, en
+  usa, `library` con un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe, conjunto de reglas, esquema de marcado y definición de informe, y uno para la tabla de estilos de trazado y otro para el diccionario, en
   `library/general/<kind>/`). Después, una carpeta de proyecto se guarda con cada cambio, también al deshacer y rehacer: ya no hay nada que guardar, y *Archivo › Guardar como…* escribe una
   carpeta nueva. Esa carpeta es un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano (en el gestor de archivos) conserva el ID de su original: si se abre mientras el original sigue donde este ordenador lo abrió por última vez, el editor pregunta si la copia recibe un nuevo ID de proyecto (*Dar nuevo ID*) o lo conserva (*Conservar*, para una copia que ha de continuar como el mismo proyecto); *Archivo › Información del proyecto › Nuevo ID de proyecto* da uno más tarde. Por una carpeta movida no se pregunta, ni por ninguna carpeta dentro de un árbol de trabajo de git, donde una copia no se distingue de un clon. La carpeta que este ordenador abrió primero cuenta como el original. *Archivar proyecto…* (`.oecz`) empaqueta la carpeta, con sus archivos
   `library`, en un solo archivo para enviar. Límites: un guardado escribe varios archivos
@@ -45,7 +50,7 @@ pasos siguientes se pueden probar en él.
   en mitad del guardado puede dejar una mezcla de archivos antiguos y nuevos; conserve
   una copia o use git. Antes del primer cambio de un día la carpeta guarda una copia de
   seguridad de sus archivos de proyecto, `backup.oecz` (se abre como cualquier archivo
-  comprimido; la hecha por otra versión se guarda siete días). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio lee los archivos y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad. Una carpeta en la que una
+  comprimido; la hecha por otra versión se guarda siete días). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio, como la que sigue a un git checkout o pull, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad. Una carpeta en la que una
   fusión de git dejó un archivo con las dos versiones, o un archivo que no es JSON
   válido, no se abre: el mensaje nombra el archivo y la fecha de la copia. Si hay
   archivos cambiados desde la última escritura de la aplicación (una fusión, un pull) y
@@ -123,7 +128,9 @@ pasos siguientes se pueden probar en él.
   definidos que aún no están en ninguna página.
 - Los puntos de interrupción (*Insertar › Punto de interrupción*) llevan una red de una
   página a otra; sus referencias cruzadas se ajustan en *Conexiones › Referencias
-  cruzadas…* (estrella o cadena).
+  cruzadas…* (estrella o cadena). En una cadena, un punto cuya flecha apunta a la
+  derecha o hacia abajo sigue en la página siguiente; *Dirección en la cadena* en sus
+  propiedades lo hace entrante o saliente sea cual sea su flecha.
 - *Conexiones › Numeración de hilos…* numera las conexiones (por potencial, por página,
   formatos como `{page}.{n}`); un número escrito en las propiedades de un hilo se
   conserva. *Un número por hilo* da en su lugar a cada hilo entre dos puntos de
@@ -232,6 +239,11 @@ pasos siguientes se pueden probar en él.
   producción, el marcado (con esquemas de marcado para programas de marcado), KBL de
   mazos y planos de clavos, tablas de PLC, AutomationML y formatos 3D. Las exportaciones
   con opciones las piden primero.
+- Cada identificación de dispositivo de la Lista de materiales y de la Lista de
+  dispositivos lleva a la Función principal de su dispositivo: en el PDF a su lugar en
+  la página, en el editor con Ctrl + clic o un doble clic en la identificación a su
+  página. Una fila de la Lista de dispositivos cuyo dispositivo no tiene Función
+  principal lleva, como antes, a su página en conjunto.
 - *Archivo › Imprimir* abre todas las páginas o la página actual en el navegador con su
   diálogo de impresión.
 - *Datos de proyecto › Exportar como PDF en idioma* escribe el PDF en uno de los idiomas

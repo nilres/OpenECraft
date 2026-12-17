@@ -114,9 +114,11 @@ de la otra cuando son de un mismo tipo, dan un mismo aspecto o un valor de una m
 propiedad; las regiones que solapan así un recuadro de estructura cuando ambos fijan un
 mismo aspecto; los dispositivos en el borde común de dos regiones que les dan valores
 distintos; y los dispositivos dentro de una región cuyo identificador tiene otro valor
-para un aspecto que la región da. Las regiones se dibujan con un contorno de trazo y
-punto; aún no se pueden pulsar, un marco de selección que cruza su contorno las
-selecciona, y su dibujo en el editor vendrá después. Un proyecto con regiones se escribe
+para un aspecto que la región da. *Insertar › Región* dibuja una: haz clic en sus esquinas, completa el contorno con doble
+clic, Enter o clic derecho y luego define su nombre, tipo, identificadores y valores en
+las *Propiedades*; una región se selecciona por su contorno y sus esquinas se arrastran
+por sus tiradores. Las regiones se dibujan en pantalla con un contorno de trazo y punto,
+su nombre y sus identificadores, y se omiten en las impresiones y exportaciones. Un proyecto con regiones se escribe
 en el formato de archivo 10. Comandos `add_region`, `update_region`, `delete_region`,
 `list_regions`, `get_regions_at`.
 
@@ -200,7 +202,7 @@ páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_pa
 Los contactos muestran dónde está su bobina (`/3.4`), las bobinas muestran una
 imagen de contactos con todos los contactos y sus posiciones, y los puntos de
 interrupción remiten a sus homólogos en otras páginas. *Conexiones › Referencias
-cruzadas…* fija el formato (prefijo, separador, fila: `/3.4`, `3-4`, `/3.4.B`), cuándo
+cruzadas…* fija el formato (prefijo, separador, fila, separador de fila: `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), cuándo
 se muestra la estructura de la página de destino (cuando difiere, siempre, nunca), cómo
 se nombra la página de destino (su nombre completo, o solo su número dentro de la sección
 cuando está en la sección de la página de la referencia: `/19.4` en lugar de `/1.4.19.4`
@@ -220,6 +222,26 @@ o caja negra con el mismo identificador (`/2.1`), y esa función principal las e
 como una función principal enumera sus contactos; los puntos sin una caja así no
 remiten a nada.
 
+Una función principal enumera sus contactos auxiliares, y su imagen de contactos los
+muestra, en el orden de la definición del dispositivo: primero los contactos que definen
+las plantillas de funciones de sus artículos, en su orden, luego los demás por
+designación del punto de conexión, los numéricos primero (`13` antes de `43`), luego
+los otros (menos caracteres primero: `A1` antes de `11a`), luego los que no tienen; los
+iguales en el orden del esquema. *Mostrar solo la primera referencia cruzada de cada
+tipo de representación* hace que un contacto nombre solo la primera de varias
+funciones principales de su dispositivo, y una función principal solo su primera caja
+de dispositivo, en lugar de la lista. Una función colocada fuera del marco de plano se
+nombra solo por su página (`/3`); las referencias en ella siguen mostrando página y
+columna de las funciones de dentro. *Referencias cruzadas* en *Colocación de
+propiedades* de una función y en la pestaña *Dispositivo* de un dispositivo ajusta las
+referencias: *Automático* como se dibujaba, *Nunca* ninguna, *Siempre* también las que
+ya muestra una función del mismo dispositivo justo al lado; una función sin valor
+propio toma el de su dispositivo (las propiedades `function.xref_display` y
+`device.xref_display`, que también toman un valor de la definición de función o del
+proyecto). *Nunca* omite también la imagen de contactos de una función principal y la
+referencia cruzada de un punto de interrupción. Comandos: `set_cross_references --first_only`,
+`set_properties`.
+
 Las bobinas y los relés térmicos dibujan su imagen de contactos debajo del símbolo, a la
 derecha de sus puntos de conexión, de modo que deja libres los conductores de todos los
 polos. *Imagen de contactos de bobinas y relés térmicos* la desactiva; *También para
@@ -229,7 +251,8 @@ del símbolo* o *En la parte inferior de la página* fija dónde va; un símbolo
 su propia posición en *Colocación de propiedades*, y arrastrar la imagen de contactos de
 un símbolo seleccionado la coloca a mano (*Restablecer* la devuelve). *Contactos con
 puntos de conexión* dibuja una fila por contacto con sus puntos de conexión y su
-referencia cruzada; *Cruz con referencias cruzadas* dibuja en su lugar la cruz clásica: un
+referencia cruzada, y una fila con su propio símbolo para una función auxiliar que no es un
+contacto (un disparador, un mando motorizado), que la cruz deja al bloque del identificador; *Cruz con referencias cruzadas* dibuja en su lugar la cruz clásica: un
 contacto NA y un contacto NC sobre una línea (los contactos principales a su izquierda, si
 los hay) y debajo las referencias cruzadas de los contactos en sus columnas, un contacto
 conmutado en ambas. Comandos:
@@ -273,7 +296,7 @@ Los textos pueden quedar de pie, como en los esquemas donde los puntos en los ex
 conductores verticales se rotulan a lo largo del conductor. *Girar a lo largo de un
 conductor vertical* en las propiedades lo hace para un punto vertical (la casilla está
 desactivada en los puntos horizontales, cuyos textos ya siguen el conductor): el nombre y
-la referencia cruzada en una línea a la izquierda del conductor, leídos de abajo arriba y
+la referencia cruzada en una línea a la derecha del conductor, leídos de abajo arriba y
 partiendo del punto de conexión. Girar pone el lado en automático y descarta los textos
 colocados a mano; elegir después otro lado deshace el giro. Un texto colocado a mano
 tiene su propio ángulo en grados, en sentido antihorario en la página (90: de abajo
@@ -351,7 +374,9 @@ campo de coordenadas en la barra de estado (`x y` desde el punto base o `@dx dy`
 (bordes o centros), *Distribuir* (uniformemente, en horizontal o en vertical), *Mover la
 selección…* y *Copia múltiple…* (n copias a una distancia fija, identificadores y
 números de borne nuevos); los extremos de hilo unidos siguen. Comandos: `align_items`,
-`distribute_items`, `copy_items`.
+`distribute_items`, `copy_items`. *Inicio › Traer al frente* y *Enviar al fondo* dibujan
+los símbolos, textos, imágenes y formas seleccionados sobre o debajo de los demás de su
+tipo (comandos `bring_to_front`, `send_to_back`).
 
 **Coordenadas** (*Edición › Coordenadas*): *Introducir coordenadas…* (F8) abre una
 pequeña ventana mientras una herramienta de colocar o dibujar, o *Fijar punto base*,
@@ -374,11 +399,29 @@ tiene el suyo. La barra de estado muestra entonces la posición del cursor en es
 respecto a él, marcada con Δ, hasta *Restablecer punto base*. *Coordenadas en unidades de
 rejilla* cuenta las coordenadas de la barra de estado en pasos de la rejilla, marcadas con
 × y el tamaño de la rejilla. *Incremento* es el paso de las teclas de flecha que mueven la
-selección: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
+selección o el cursor de teclado: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
 incremento y las unidades de rejilla pertenecen al editor, como el zoom, y no se guardan
 en el proyecto; abrir o crear un proyecto olvida el punto base. F8 y la ventana actúan
 para una página de la ventana principal y están desactivados mientras la página en uso
 está en una ventana propia; allí, use el campo de coordenadas de la barra de estado.
+
+**Cursor de teclado** (*Edición › Coordenadas › Cursor de teclado*, F9): un punto de la
+página que mueven las teclas, dibujado como un cuadrado con cuatro brazos, distinto de la
+cruz del puntero. Las teclas de flecha lo mueven el incremento. Mientras haya algo
+seleccionado y el cursor esté oculto, mueven la selección como antes; si no, la primera
+tecla de flecha muestra el cursor en el puntero (si no, en el último punto o en el centro
+de la página), sobre los pasos del incremento desde el punto base. Mayús con una tecla de
+flecha salta al siguiente punto de inserción o de elemento en esa dirección: puntos de
+inserción y de conexión de los símbolos, uniones, extremos de las conexiones, textos y
+los puntos de las formas, primero el más cercano a menos de 45 grados de la dirección
+(Alt con una tecla de flecha sigue siendo *Vista anterior* y *Vista siguiente*). Intro
+hace clic en el cursor con la herramienta en uso: selecciona, coloca un símbolo o un
+texto o añade un punto a una conexión o una forma; Intro de nuevo sobre el último punto
+colocado termina la conexión, la polilínea o el polígono. La barra de estado muestra la
+posición del cursor respecto al punto base, y la vista sigue al cursor cuando sale del
+panel de la página. Mover o pulsar el ratón sobre la página devuelve la página al
+puntero; F9 muestra u oculta el cursor. Las teclas se quedan con un campo de texto que
+tiene el teclado; se cambian en *Archivo › Ajustes › Teclas y gestos*.
 
 ## Textos
 
@@ -401,8 +444,11 @@ MCP: `add_text`, `update_text`.
 ## Gráficos del esquema
 
 Líneas, rectángulos, círculos, elipses, arcos, sectores (*Insertar › Gráficos › Sector*:
-centro, punto inicial y punto final, cerrado por los dos radios), polilíneas y
-polígonos (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
+centro, punto inicial y punto final, cerrado por los dos radios), polilíneas,
+polígonos, splines (*Insertar › Gráficos › Spline*: una curva suave que pasa por los puntos
+pulsados, una curva de Catmull-Rom centrípeta, abierta o cerrada con *Curva cerrada* en sus
+propiedades; curvas de Bézier en la exportación PDF y SVG, una polilínea a lo largo de la
+curva en la exportación DXF y DWG) (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
 verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación PDF y SVG).
 **Capas** (navegador › Capas): visible, bloqueada, impresa, color, tipo de línea, grosor, altura de texto,
 negrita / cursiva, transparencia y nombre del estilo de trazado; los elementos nuevos van a la capa
@@ -415,7 +461,7 @@ Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se
 mantiene la relación de aspecto), los extremos y vértices de líneas, polilíneas, polígonos
-y cotas, cuatro puntos de un círculo para su radio y ambos extremos de un arco o de un sector. Un
+y cotas, los puntos por los que pasa una spline, cuatro puntos de un círculo para su radio y ambos extremos de un arco o de un sector. Un
 **tirador de giro** redondo sobre una forma, imagen o texto seleccionado lo gira
 alrededor de su centro, en pasos de 15° (1° con Alt pulsada), con el ángulo junto al
 puntero; los rectángulos, elipses e imágenes guardan el ángulo (*Rotación* en sus
@@ -430,7 +476,8 @@ planos de implantación y planos de planta sencillos dibujados a escala.
 Línea de comandos / MCP: `add_shape` dibuja una línea, un rectángulo, un círculo, una
 elipse, un arco, un sector, una polilínea o un polígono con sus puntos, tipo de línea
 (continuo o discontinuo), grosor de línea, color, relleno y capa, y devuelve su ID;
-`update_shape` cambia sus puntos y su pluma. Una forma se dibuja en trazo y punto en una
+`update_shape` cambia sus puntos y su pluma. `spline` convierte una polilínea o un polígono
+en la curva suave que pasa por sus puntos. Una forma se dibuja en trazo y punto en una
 capa de ese tipo de línea.
 
 ## Cruces de hilos y conexiones en T
@@ -444,7 +491,9 @@ cruce. *Conexiones › Cruces de cables…* fija ambos con una vista previa; el 
 guarda con el proyecto y en los esquemas de ajustes y se aplica por igual al lienzo y a
 la exportación PDF, SVG y DXF. Línea de comandos / MCP:
 `wire_settings` (`jump`: none, arc, bridge, gap; `jump_wire`: vertical, horizontal;
-`tee`: dot, large_dot, none; `reroute`).
+`tee`: dot, large_dot, none; `reroute`; `source_by`: placement, tag_order). El mismo
+diálogo fija qué extremo de una conexión es su origen ([Origen y
+destino](connections.md#origen-y-destino)).
 
 Un hilo que termina en el punto de conexión de un dispositivo pertenece a ese punto: un
 hilo que pasa por encima del punto no está conectado allí (ninguna conexión en T, ningún
@@ -476,6 +525,14 @@ con el símbolo y nunca mueve el punto de conexión. Comando:
 `place_pin_label`. La designación de un símbolo con un único punto de conexión (como un
 punto de conexión del dispositivo) se arrastra libremente y conserva su alineación.
 
+Un símbolo propio puede indicar el lado en que se prueba primero cada designación:
+seleccione un punto de conexión en el editor de símbolos y elija *Lado de la designación*.
+Dé el mismo lado a los puntos de conexión superiores de un interruptor tetrapolar, y 1, 3, 5
+y 7 quedan en una fila donde, si no, algo apartaría a uno de ellos. El lado gira y se
+refleja con cada símbolo colocado; los textos o hilos que estorban siguen desplazando una
+designación, y un lado elegido en un símbolo colocado tiene prioridad. Comando:
+`set_pin_designation_side`.
+
 Colocado automáticamente, el bloque de identificador queda a la izquierda de un símbolo
 vertical y encima de uno horizontal. Donde allí chocaría con un símbolo vecino, pasa al
 otro lado, encima o debajo, lo primero que quede libre de símbolos y de hilos con todas
@@ -483,8 +540,10 @@ sus líneas, incluidas las referencias cruzadas. El identificador de
 una función situada justo al lado de otra del mismo dispositivo en la misma fila (como
 los descargadores de sobretensiones dibujados polo a polo) se muestra una vez, en la
 primera de ellas, como el identificador de regleta de una fila de bornes y el
-identificador de conector de una fila de clavijas y casquillos. Un bloque de
-identificador colocado a mano se queda donde está.
+identificador de conector de una fila de clavijas y casquillos; lo mismo las
+referencias cruzadas que la primera también muestra (un contacto principal junto a un
+contacto auxiliar conserva las suyas). Un bloque de identificador colocado a mano se
+queda donde está.
 
 Las entradas y salidas del PLC escriben el identificador de su tarjeta y su dirección en
 campos propios; su bloque de identificador contiene su texto de función y se coloca, se
@@ -515,6 +574,12 @@ definidos en el proyecto que ningún punto de conexión de potencial lleva todav
 arrastre uno a la página (o haga clic en él y después en la página) para colocarlo con
 identificador, dirección y designaciones. Comando:
 `list_unplaced`.
+
+El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
+páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), su
+posición y si se evalúan sus puntos de conexión (`analysed`); un dispositivo que no está
+colocado en ninguna parte tiene una lista vacía.
 
 ## Idiomas
 

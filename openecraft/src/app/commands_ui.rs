@@ -2,10 +2,13 @@ use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
 use openecraft_core::arrange::Align;
+use openecraft_core::lighting::SceneKind;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
+use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
+use openecraft_core::symlib;
 pub(crate) use openecraft_panes::app::commands_ui::*;
 use super::plugins_ui::run_named;
 use serde_json::json;
@@ -31,6 +34,15 @@ fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: 
 }
 
 impl App {
+    /// The ends of the connection of the selected wire on the current page, as (source, target).
+    pub(super) fn selected_connection(&self) -> Option<[String; 2]> {
+        let prj = &self.session.prj;
+        let page = self.session.page;
+        let wire = self.editor.selection.iter().find(|id| prj.pages.get(page).is_some_and(|p| p.wires.iter().any(|w| w.id == **id)))?;
+        let c = openecraft_core::netlist::ends::of_wire(prj, self.session.analysis.connections.as_slice(), page, *wire)?;
+        Some([openecraft_core::netlist::pin_designation(prj, c.a), openecraft_core::netlist::pin_designation(prj, c.b)])
+    }
+
     /// Whether a command can run now.
     pub(super) fn cmd_enabled(&self, cmd: Cmd) -> bool {
         let has_sel = !self.editor.selection.is_empty();
@@ -48,10 +60,13 @@ impl App {
         }
         match cmd {
             Cmd::Undo => self.session.can_undo(),
+            Cmd::AddPluginSymbols => self.plugins.symbols().any(|s| self.session.prj.symbol(&s.key).is_none()),
             Cmd::Redo => self.session.history.can_redo(),
             // Rotate turns the symbol to place while a placing tool is active.
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
-            Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
+            // In the lighting view Delete takes the furniture or the task area picked.
+            Cmd::Delete if self.active_doc == Pane::LightingView => self.lighting.can_delete(),
+            Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::BringToFront | Cmd::SendToBack | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.is_some(),
             Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
@@ -70,13 +85,17 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
-            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer() && self.can_rename_cable(),
-            Cmd::NewTerminalStrip => !self.remote.viewer(),
-            Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
+            Cmd::EditSymbol => self.selected_symbol().is_some(),
+            Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
+            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
+            Cmd::NewTerminalStrip => !self.view_only(),
+            Cmd::EditFormat => !self.view_only() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
+            Cmd::LightingArrange => self.lighting.can_arrange(),
+            Cmd::LightingFurniture | Cmd::LightingTaskArea | Cmd::LightingObserver | Cmd::LightingEscapeRoute => self.lighting.can_furnish(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
-            Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
+            Cmd::DeleteCompletely => has_sel && !self.view_only(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
             Cmd::View3dInWindow => self.own_windows,
             Cmd::PageInWindow => {
@@ -100,7 +119,7 @@ impl App {
             Cmd::DownloadUpdate => matches!(self.updater.state(), crate::updater::State::Offered { .. } | crate::updater::State::Downloaded { .. }),
             Cmd::SkipUpdate => self.updater.skippable().is_some(),
             Cmd::InsertRefDrawing => pages > 0,
-            Cmd::ReloadRefDrawings => !openecraft_core::ref_drawing::all(&self.session.prj).is_empty(),
+            Cmd::ReloadRefDrawings => openecraft_core::ref_drawing::any(&self.session.prj),
             Cmd::PostponeUpdate => self.updater.postponable(),
             Cmd::SaveAs | Cmd::SaveAsSplit => FileIo::can_save_in_place(),
             Cmd::NewProjectId => self.session.saves_per_operation(),
@@ -128,15 +147,34 @@ impl App {
             Cmd::EnterCoordinates => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none() && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
             Cmd::SetBasePoint => pages > 0 && self.active_doc.is_page() && !self.closed,
             Cmd::ResetBasePoint => self.page_id().is_some_and(|id| self.editor.coords.base_on(id).is_some()),
+            // The keys reach the page of the main window, as for Enter coordinates.
+            Cmd::KeyboardCursor => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none(),
             _ => true,
         }
+    }
+
+    /// The project in front may only be viewed here: a viewer of a shared project, or a folder of
+    /// the browser another tab edits.
+    pub(super) fn view_only(&self) -> bool {
+        self.remote.viewer() || self.edited_in_another_tab()
+    }
+
+    /// The main project is a folder of the browser another tab edits.
+    pub(super) fn main_view_only(&self) -> bool {
+        self.remote.viewer() || self.browser_read_only
+    }
+
+    /// The project in front is the main one, a folder of the browser another tab edits; the project
+    /// of another window is not.
+    pub(super) fn edited_in_another_tab(&self) -> bool {
+        self.browser_read_only && self.current == crate::projects::MAIN
     }
 
     /// Whether the current page can be edited by this user (no page while the
     /// simulation runs).
     pub(super) fn page_editable(&self) -> bool {
         let page = self.session.page;
-        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.remote.viewer())
+        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.view_only())
     }
 
     /// The grid size of the session's page: its own or the user's. Worked out from the session, not
@@ -177,6 +215,7 @@ impl App {
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::GridUnits => self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.active(),
             Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
             Cmd::FreezePage => self.page_frozen(),
@@ -192,6 +231,19 @@ impl App {
             Cmd::WorkspaceReview => self.workspace == Workspace::Review,
             Cmd::WorkspacePreplanning => self.workspace == Workspace::Preplanning,
             Cmd::WorkspaceSimulation => self.workspace == Workspace::Simulation,
+            Cmd::WorkspaceLighting => self.workspace == Workspace::Lighting,
+            Cmd::LightingCalculate => self.lighting.calculating(),
+            Cmd::Lighting3d => self.lighting.view.space,
+            Cmd::LightingColours => self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values,
+            Cmd::LightingGlare => self.lighting.view.show.glare,
+            Cmd::LightingEmergency => self.lighting.view.show.scene == SceneKind::Emergency,
+            Cmd::LightingDaylight => self.lighting.view.show.scene == SceneKind::Daylight,
+            Cmd::LightingWithDaylight => self.lighting.view.show.scene == SceneKind::WithDaylight,
+            Cmd::LightingMoment => self.lighting.view.show.scene == SceneKind::Moment,
+            Cmd::LightingAutonomy => self.lighting.view.show.scene == SceneKind::Autonomy,
+            Cmd::LightingSunHours => self.lighting.view.show.scene == SceneKind::SunHours,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -200,6 +252,7 @@ impl App {
             Cmd::ConnDefTool => *tool == Tool::ConnDef,
             Cmd::CableDefTool => *tool == Tool::CableDef,
             Cmd::StructureBoxTool => *tool == Tool::StructureBox,
+            Cmd::RegionTool => *tool == Tool::Region,
             Cmd::JunctionTool => *tool == Tool::Junction(JunctionKind::Tee),
             Cmd::CornerTool => *tool == Tool::Junction(JunctionKind::Corner),
             Cmd::CrossingTool => *tool == Tool::Junction(JunctionKind::Crossing),
@@ -212,6 +265,7 @@ impl App {
             Cmd::EllipseTool => *tool == Tool::Ellipse,
             Cmd::ArcTool => *tool == Tool::Arc,
             Cmd::SectorTool => *tool == Tool::Sector,
+            Cmd::SplineTool => *tool == Tool::Spline,
             Cmd::PolylineTool => *tool == Tool::Polyline,
             Cmd::PolygonTool => *tool == Tool::Polygon,
             Cmd::CommentTool => *tool == Tool::Comment,
@@ -262,6 +316,12 @@ impl App {
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+    }
+
+    /// The user symbol of the project the selection is placed with, if any: its
+    /// definition is what the symbol editor edits.
+    pub(super) fn selected_symbol(&self) -> Option<String> {
+        symlib::selected(&self.session.prj, self.session.page, &self.editor.selection)
     }
 
     /// Undoes `k` steps and refreshes the analysis: the panes drawn later in this frame
@@ -379,7 +439,11 @@ impl App {
             Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
-            Cmd::CheckInVault => self.check_in_project(),
+            Cmd::CheckInVault => {
+                if let Err(e) = self.check_in_project() {
+                    self.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            }
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
             Cmd::InsertRefDrawing => self.io.open(ctx, Purpose::RefDrawing(crate::io::RefTarget::New(openecraft_core::ref_drawing::Owner::Page(self.session.page)))),
             Cmd::ReloadRefDrawings => self.reload_ref_drawings(ctx, None),
@@ -397,8 +461,9 @@ impl App {
             Cmd::PrintAll | Cmd::PrintPage => {
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
-                let html = openecraft_core::svg::print_document_pages(&self.session.prj, &self.session.analysis, &sel, Default::default());
-                if let Err(e) = openecraft_ui::io::print_html(&html) {
+                let (prj, an) = (&self.session.prj, &self.session.analysis);
+                let html = drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
+                if let Err(e) = html.and_then(|html| openecraft_ui::io::print_html(&html)) {
                     self.notify_error(ctx, tr_fmt!("Printing failed: {}", e));
                 }
             }
@@ -422,7 +487,7 @@ impl App {
             Cmd::Paste if self.active_doc == Pane::LayoutView => self.panel_ui.paste(),
             Cmd::Cut | Cmd::Copy => {
                 let items = self.editor.items(&self.session.prj, page);
-                let clip = ops::copy_with_data(&self.session.prj, page, &items);
+                let clip = if cmd == Cmd::Cut { ops::cut_with_data(&self.session.prj, page, &items) } else { ops::copy_with_data(&self.session.prj, page, &items) };
                 let text = clip.to_text();
                 ctx.copy_text(text.clone());
                 self.editor.copied(clip, text, self.session.prj.pages[page].id);
@@ -441,6 +506,10 @@ impl App {
                 }
             }
             Cmd::MultipleCopy => self.arrange_ui.show_copy = true,
+            Cmd::AddPluginSymbols => match super::plugins_ui::add_plugin_symbols(&mut self.session, &self.plugins) {
+                Ok(n) => self.notify(ctx, super::counted(n, tr("1 symbol of the plugins added to the project library"), tr_fmt!("{} symbols of the plugins added to the project library", n))),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Cmd::MoveBy => self.arrange_ui.show_move = true,
             Cmd::AlignCoreLabels => self.start_core_label_alignment(),
             Cmd::NewSchematicPage => self.add_page(PageKind::Schematic),
@@ -486,6 +555,11 @@ impl App {
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
+            Cmd::Delete if self.active_doc == Pane::LightingView => {
+                if let Some(e) = self.lighting.delete_picked(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::Delete => {
                 let items = self.editor.items(&self.session.prj, page);
                 self.delete_items(page, &items, "delete");
@@ -519,6 +593,16 @@ impl App {
                     }
                 }
             }
+            Cmd::BringToFront | Cmd::SendToBack => {
+                let (front, name) = if cmd == Cmd::BringToFront { (true, "bring_to_front") } else { (false, "send_to_back") };
+                let sel = self.editor.selection.clone();
+                if let Err(e) = step(&mut self.session, name, |prj| {
+                    ops::restack(&mut prj.pages[page], &sel, front);
+                    Ok(())
+                }) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::Find => {
                 self.find_ui.open = true;
                 // Also a Find pane hidden to an edge or in a tab behind another.
@@ -541,6 +625,7 @@ impl App {
             Cmd::ConnDefTool => self.set_tool(Tool::ConnDef),
             Cmd::CableDefTool => self.set_tool(Tool::CableDef),
             Cmd::StructureBoxTool => self.set_tool(Tool::StructureBox),
+            Cmd::RegionTool => self.set_tool(Tool::Region),
             Cmd::JunctionTool => self.set_tool(Tool::Junction(JunctionKind::Tee)),
             Cmd::CornerTool => self.set_tool(Tool::Junction(JunctionKind::Corner)),
             Cmd::CrossingTool => self.set_tool(Tool::Junction(JunctionKind::Crossing)),
@@ -558,6 +643,7 @@ impl App {
             Cmd::EllipseTool => self.set_tool(Tool::Ellipse),
             Cmd::ArcTool => self.set_tool(Tool::Arc),
             Cmd::SectorTool => self.set_tool(Tool::Sector),
+            Cmd::SplineTool => self.set_tool(Tool::Spline),
             Cmd::PolylineTool => self.set_tool(Tool::Polyline),
             Cmd::PolygonTool => self.set_tool(Tool::Polygon),
             Cmd::InsertImage => self.io.open(ctx, Purpose::Image),
@@ -580,6 +666,7 @@ impl App {
                 self.editor.coords.picking_base = false;
             }
             Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,
+            Cmd::KeyboardCursor => self.editor.key_cursor.toggle(),
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
@@ -608,6 +695,17 @@ impl App {
                 Ok(n) => self.notify(ctx, tr_fmt!("{} wires changed", n)),
                 Err(e) => self.notify_error(ctx, e),
             },
+            Cmd::ExchangeConnectionEnds => {
+                if let Some([from, to]) = self.selected_connection() {
+                    match command_step(&mut self.session, &self.plugins, "exchange_connection_ends", json!({ "from": from, "to": to })) {
+                        Ok(v) => {
+                            let end = |k: &str| v[k].as_str().unwrap_or_default().to_string();
+                            self.notify(ctx, tr_fmt!("The connection runs from {} to {} now", end("source"), end("target")));
+                        }
+                        Err(e) => self.notify_error(ctx, e),
+                    }
+                }
+            }
             Cmd::Properties => self.open_properties(ctx),
             Cmd::EditFormat => self.open_format_any(),
             Cmd::RenameCable => {
@@ -621,6 +719,16 @@ impl App {
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
                     self.parts_ui.select_for(&tag);
+                }
+            }
+            Cmd::EditSymbol => {
+                if let Some(key) = self.selected_symbol() {
+                    self.symed.stop_drag();
+                    self.symed.sel = Some(key);
+                    self.symed.hit = None;
+                    self.symed.start = None;
+                    self.symed.fit_pending = true;
+                    self.show_pane(Pane::Tool(ToolPane::SymbolEditor));
                 }
             }
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
@@ -683,7 +791,14 @@ impl App {
             Cmd::WorkspaceReview => self.set_workspace(Workspace::Review),
             Cmd::WorkspacePreplanning => self.set_workspace(Workspace::Preplanning),
             Cmd::WorkspaceSimulation => self.set_workspace(Workspace::Simulation),
-            Cmd::SaveWorkspace => self.layout_name = Some(String::new()),
+            Cmd::WorkspaceLighting => self.set_workspace(Workspace::Lighting),
+            Cmd::SaveWorkspace => {
+                self.layout_name = Some(String::new());
+                self.layout_description.clear();
+            }
+            Cmd::ManageWorkspaces => self.manage_layouts(),
+            Cmd::ImportWorkspaces => self.io.open(ctx, Purpose::Workspaces),
+            Cmd::ExportWorkspaces => self.export_layouts(ctx, &[]),
             Cmd::ResetLayout => self.reset_layout(),
             Cmd::View3dInWindow => {
                 if self.workspace.is_workshop() {
@@ -716,7 +831,8 @@ impl App {
             Cmd::FullScreen => self.toggle_full_screen(ctx),
             Cmd::MinimizeRibbon => self.shell.ribbon_minimized = !self.shell.ribbon_minimized,
             // ------------------------------------------------------------ engineering
-            Cmd::DeviceNumbering => self.numbering_ui.show_devices = true,
+            Cmd::DeviceNumbering => self.open_device_numbering(),
+            Cmd::DeviceTags => self.settings.open_at(settings_ui::Node::DeviceTags),
             Cmd::WireNumbering => self.settings.open_at(settings_ui::Node::WireNumbering),
             Cmd::UpdateReportBlocks => self.generate_report_blocks(ctx),
             Cmd::CheckSettings => self.settings.open_at(settings_ui::Node::Checks),
@@ -856,6 +972,44 @@ impl App {
             Cmd::SimulationRun => self.simulation_toggle(),
             Cmd::SimulationPause => self.simulation.sim.paused = !self.simulation.sim.paused,
             Cmd::SimulationStep => self.simulation.sim.step(),
+            // ------------------------------------------------------------ lighting
+            Cmd::LightingCalculate => self.lighting.toggle_calculation(),
+            Cmd::LightingFit => self.lighting.view.fit_pending = true,
+            Cmd::LightingArrange => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.arrange(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingTaskArea => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_task_area(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingObserver => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_observer(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingEscapeRoute => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.add_escape_route(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
+            Cmd::LightingEmergency => self.lighting.toggle_scene(SceneKind::Emergency),
+            Cmd::LightingDaylight => self.lighting.toggle_scene(SceneKind::Daylight),
+            Cmd::LightingWithDaylight => self.lighting.toggle_scene(SceneKind::WithDaylight),
+            Cmd::LightingMoment => self.lighting.toggle_scene(SceneKind::Moment),
+            Cmd::LightingAutonomy => self.lighting.toggle_scene(SceneKind::Autonomy),
+            Cmd::LightingSunHours => self.lighting.toggle_scene(SceneKind::SunHours),
+            Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
+            Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values = !self.lighting.view.show.values,
+            Cmd::LightingGlare => self.lighting.view.show.glare = !self.lighting.view.show.glare,
             Cmd::SimulationReset => {
                 let paused = self.simulation.sim.paused;
                 self.simulation_start();
@@ -945,6 +1099,26 @@ impl App {
         }
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
+            Cmd::LightingLevel => super::lighting_ui::lighting_level_menu(&self.session.prj, &mut self.lighting.view, ui),
+            Cmd::LightingFurniture => {
+                if let Some(e) = super::lighting_ui::lighting_furniture_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingMomentSet => {
+                if let Some(e) = super::lighting_ui::lighting_moment_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingBlinds => {
+                if let Some(e) = super::lighting_ui::lighting_blinds_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingWeather => {
+                let ask = super::lighting_ui::lighting_weather_menu(&mut self.session, &self.plugins, &mut self.lighting, ui);
+                self.lighting_year_asked(&ctx, ask);
+            }
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
@@ -1262,6 +1436,13 @@ impl App {
         if self.dialogs.begin(esc && !peek, &order) {
             ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape));
         }
+        self.dialogs.tab(ctx);
+        // Ctrl+Tab goes to the tabs in front before Next page tab: taken only when there
+        // are some (not `zip`, which would take it always).
+        self.tab_step = match self.tabbed_front() {
+            Some(front) => openecraft_ui::tabs::take(ctx).map(|back| (front, back)),
+            None => None,
+        };
         if self.recording.is_some() {
             self.record_shortcut(ctx);
             return;
@@ -1269,9 +1450,11 @@ impl App {
         if self.ribbon.tips.is_some() {
             return;
         }
+        self.backstage_keys(ctx);
         let page_active = self.active_doc.is_page() && self.backstage.is_none();
         self.editor.keys_active = page_active && !self.search.is_open();
         self.panel_ui.keys_active = self.active_doc == Pane::LayoutView;
+        self.lighting.view.keys_active = self.active_doc == Pane::LightingView && self.backstage.is_none();
         self.shortcut_commands(ctx, page_active);
         if self.page_list_worked_in() && !ctx.text_edit_focused() {
             self.page_list_clipboard(ctx);
@@ -1279,6 +1462,30 @@ impl App {
         if self.backstage.is_some() && ctx.input(|i| i.key_pressed(Key::Escape)) {
             self.backstage = None;
         }
+    }
+
+    /// The tabs Ctrl+Tab switches: those of the dialog on top, or of the Properties pane
+    /// worked in while no dialog is open.
+    fn tabbed_front(&self) -> Option<Tabbed> {
+        let top = |source: &str| self.dialogs.top == Some(dialog::dialog_id(source));
+        if top("settings") {
+            Some(Tabbed::Settings)
+        } else if top("properties") || (self.dialogs.top.is_none() && self.active_pane == Some(Pane::Properties)) {
+            Some(Tabbed::Properties)
+        } else if top("format") {
+            Some(Tabbed::Format)
+        } else {
+            None
+        }
+    }
+
+    /// Ctrl+Tab for the tabs `t`: whether it goes back. Taken once.
+    pub(super) fn tab_step(&mut self, t: Tabbed) -> Option<bool> {
+        let (front, back) = self.tab_step?;
+        (front == t).then(|| {
+            self.tab_step = None;
+            back
+        })
     }
 
     /// The page list is the pane clicked last and is shown in the main window (docked or
@@ -1443,6 +1650,14 @@ impl App {
             }
         }
     }
+}
+
+/// The tabs Ctrl+Tab switches in the editor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Tabbed {
+    Settings,
+    Properties,
+    Format,
 }
 
 #[cfg(test)]

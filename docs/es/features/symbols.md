@@ -1,6 +1,6 @@
 # Símbolos y bibliotecas
 
-Las bibliotecas de símbolos integradas (IEC, NFPA / JIC, GB, GOST, JIS, técnica de fluidos, P&ID, unifilar) y el editor de símbolos para símbolos propios.
+Las bibliotecas de símbolos integradas (IEC, NFPA / JIC, GB, GOST, JIS, CH, técnica de fluidos, P&ID, unifilar) y el editor de símbolos para símbolos propios.
 
 ## Biblioteca de símbolos IEC 60617
 
@@ -55,11 +55,18 @@ las letras de dispositivo de GB/T 7159 (`KM`, `KA`,
 `QF`, `SB`, `HL` …), GOST 2.710 (`KM`, `KK`, `QF`, `SB`, `HL` …) y JIS C 0401
 (`MC`, `MCCB`, `PBS`, `PL`, `THR` …), de modo que los dispositivos colocados se numeran
 `-KM1`, `-MCCB1`; se dibujan como los símbolos IEC, que GB/T 4728 y JIS C 0617 adoptan
-(las proporciones ESKD de los dibujos GOST no se reproducen). Los símbolos propios se
+(las proporciones ESKD de los dibujos GOST no se reproducen). El juego suizo (CH) dibuja
+el borne, los bornes PE y N y la borna con cuatro puntos de conexión con un contorno
+cuadrado en lugar del círculo; conservan la letra `X` y funcionan como los bornes IEC en
+las regletas de bornes, la numeración y los informes. Los símbolos propios se
 dibujan en el editor de símbolos (líneas, rectángulos, círculos, textos, campos de
 identificador / etiqueta, puntos de conexión en la rejilla de 4 mm, función como función
 principal, contacto, borne, punto de PLC), o se copian de un símbolo integrado; se
 guardan en el proyecto y se intercambian como archivos de biblioteca.
+**Editar símbolo** en el menú contextual de un símbolo colocado o, para el seleccionado,
+en *Datos maestros › Símbolos* abre el editor de
+símbolos en su definición; un cambio en él vale para cada colocación del símbolo en el
+proyecto.
 **Desde imagen…** hace un símbolo de una imagen (PNG, JPEG) o de un dibujo SVG, con el
 nombre del archivo: una imagen se convierte en una imagen de 40 mm de ancho según su
 relación de aspecto, un dibujo SVG en sus líneas, formas y textos; la esquina superior
