@@ -184,9 +184,14 @@ fn live_reference_rows_flow_and_keep_page_links_under_every_symbol_transform() {
 fn neighbours_keep_the_references_to_their_own_placements() {
     let mut prj = Project::default();
     let symbol = |id: u64, sym: &str, x: f32, y: f32, function: u64| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: p(x, y), function, ..Default::default() };
+    let page = |name: &str, kind, symbols| {
+        let mut page = Page::new(0, name, "", kind);
+        page.symbols = symbols;
+        page
+    };
     prj.pages = vec![
-        Page { name: "1".into(), symbols: vec![symbol(7, "coil", 200., 200., 0), symbol(8, "no", 100., 100., 0), symbol(9, "no", 108., 100., 0)], ..Default::default() },
-        Page { name: "2".into(), kind: PageKind::Overview, symbols: vec![symbol(18, "no", 100., 60., 8), symbol(19, "no", 100., 100., 9)], ..Default::default() },
+        page("1", PageKind::Schematic, vec![symbol(7, "coil", 200., 200., 0), symbol(8, "no", 100., 100., 0), symbol(9, "no", 108., 100., 0)]),
+        page("2", PageKind::Overview, vec![symbol(18, "no", 100., 60., 8), symbol(19, "no", 100., 100., 9)]),
     ];
     let idx = Index::build(&prj);
     let ids = |i: usize| {
