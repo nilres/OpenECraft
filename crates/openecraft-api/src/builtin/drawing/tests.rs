@@ -2793,3 +2793,20 @@ fn a_function_placed_once_more_shows_its_connection_point_designations() {
     let after = step(&p, &prj, "place_function", json!({"id": 402, "page": "3", "symbol": "coil", "x": 60, "y": 60}), true, &[3]);
     assert_ne!(pins(&after, 2), ["23", "24"]);
 }
+
+#[test]
+fn place_function_refuses_a_device_mounted_with_its_fluid_group_or_valve() {
+    use crate::builtin::step_testing::refused;
+    let (p, _) = setup();
+    let mut prj = with_enclosure();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 900, tag: "-QM1".into(), ..Default::default() });
+    let args = json!({"id": 400, "enclosure": "CAB", "x": 100, "y": 100});
+    let placed = "already placed as panel_2d in enclosure CAB";
+    let mut coil = prj.clone();
+    coil.fluid.links.insert("-QM1".into(), vec!["-K1".into()]);
+    assert!(refused(&p, &coil, "place_function", args.clone()).contains(placed));
+    let mut member = prj.clone();
+    member.fluid.groups.push(openecraft_core::electrofluid::DeviceGroup { tag: "-QM1".into(), members: vec!["-K1".into()], ..Default::default() });
+    assert!(refused(&p, &member, "place_function", args.clone()).contains(placed));
+    step(&p, &prj, "place_function", args, true, &[]);
+}

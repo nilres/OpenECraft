@@ -131,6 +131,10 @@ pub fn place_in_panel(prj: &mut Project, id: u64, enclosure: usize, face: Face, 
     if let Some((e, _)) = items().find(|(_, it)| it.tag == tag && placements::item_function(prj, it).is_some()) {
         return Err(tr_fmt!("{}: the function is already placed as {} in enclosure {}", tag, ty.key, e.name));
     }
+    // Mounted with another item: a member of a placed fluid group, the coil of a placed valve.
+    if let Some((e, _)) = panel::locate(prj, &tag).filter(|(_, it)| it.tag != tag) {
+        return Err(tr_fmt!("{}: the function is already placed as {} in enclosure {}", tag, ty.key, prj.layout.enclosures[e].name));
+    }
     panel::place_device_on(prj, enclosure, &tag, at, face).ok_or_else(|| tr_fmt!("No enclosure {}", enclosure + 1))
 }
 
