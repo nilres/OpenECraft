@@ -151,6 +151,17 @@ fn the_tones_of_the_widgets_keep_contrast() {
                     ("ok", c.ok, over(t.ok_bg, below)),
                 ]);
             }
+            for below in [t.card, t.content, t.row_alt] {
+                pairs.extend([
+                    ("error text", c.error, below),
+                    ("warning text", c.warning, below),
+                    ("ok text", c.ok, below),
+                    ("locked text", c.lock, below),
+                    ("info text", c.info, below),
+                    ("changed text", c.changed, below),
+                    ("neutral text", c.neutral, below),
+                ]);
+            }
             for (what, fg, bg) in pairs {
                 assert!(contrast(fg, bg) >= 4.5, "{what}, dark {dark}, text contrast {amount}: {:.2}", contrast(fg, bg));
             }
