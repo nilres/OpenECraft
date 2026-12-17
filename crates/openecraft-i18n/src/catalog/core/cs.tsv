@@ -76,6 +76,7 @@ Accuracy class	Třída přesnosti
 Activate option {} first: it hides content of these pages	Nejprve aktivujte volbu {}: skrývá obsah těchto stránek
 Activate option {} in the subproject first	Nejprve aktivujte volbu {} v podprojektu
 Activate option {} in the target project first	Nejprve aktivujte volbu {} v cílovém projektu
+Active representation types	Aktivní typy zobrazení
 Actuated by	Ovládáno
 Actuation	Ovládání
 Actuator type	Typ ovladače
@@ -336,7 +337,6 @@ Conductors selected for current-carrying capacity and voltage drop	Vodiče zvole
 Conduit	Elektroinstalační trubka
 Connected	Obsazeno
 Connection definition point on page {} is not on a wire	Bod definice spojení na stránce {} neleží na vodiči
-Connection definitions	Definice spojení
 Connection list	Seznam spojení
 Connection point descriptions	Popisy přípojných bodů
 Connection point {} is in more than one pair the current passes through	Přípojný bod {} je ve více než jednom páru, kterým prochází proud
@@ -347,6 +347,7 @@ Connection symbols	Symboly spojení
 Connection type	Typ připojení
 Connection {}	Spojení {}
 Connection {} has contradicting connection definition points	Spojení {} má protichůdné body definice spojení
+Connection {} is drawn: its planned definition point on page {} is not read	Spojení {} je nakresleno: jeho plánovaný bod definice na stránce {} se nečte
 Connections of the conductors	Spoje vodičů
 Connector pin-outs and flat cables	Zapojení konektorů a ploché kabely
 Connector pin-outs: mating faces and pin tables (SVG)	Zapojení konektorů: čelní strany a tabulky pinů (SVG)
@@ -467,6 +468,7 @@ Daylight: the room has no window to the sky, asked for {}	Denní světlo: místn
 Default {} ({})	Výchozí {} ({})
 Definition	Definice
 Definition points on no line	Body definice mimo vedení
+Definition points that contradict each other	Protichůdné body definice
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
@@ -1470,6 +1472,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Stránka
 Page {} is released: it cannot be changed	Stránka {} je uvolněna: nelze ji změnit
 Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
 Page {} shows an enclosure that no longer exists	Stránka {} zobrazuje skříň, která již neexistuje
+Page {} takes no placements of functions: its symbols are graphics	Stránka {} nepřijímá umístění funkcí: její symboly jsou grafika
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Stránka {}: identifikátor struktury stránky, rámečku struktury nebo oblasti odkazuje na řádek {}, který v souboru chybí: nastavte jej znovu
 Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexistuje
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
@@ -1621,7 +1624,6 @@ Pressure switch NO	Tlakový spínač spínací
 Pressure switch NO (NFPA)	Tlakový spínač, spínací (NFPA)
 Primary voltage	Primární napětí
 Printed circuit board {}	Deska plošných spojů {}
-Problem	Problém
 Process component	Procesní komponenta
 Process connection	Procesní přípojka
 Process function	Procesní funkce
@@ -1758,6 +1760,7 @@ Report form	Formulář výkazu
 Report kind	Druh výkazu
 Report pages	Stránky výkazů
 Report {} is not available: the plugin that provides it is not loaded	Výkaz {} není k dispozici: zásuvný modul, který ho poskytuje, není načten
+Representation types	Typy zobrazení
 Residual current circuit breaker 1-pole + N (RCBO)	Proudový chránič s nadproudovou ochranou 1pólový + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Proudový chránič s nadproudovou ochranou 2pólový (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Proudový chránič s nadproudovou ochranou 3pólový + N (RCBO)
@@ -2085,6 +2088,7 @@ Switches / Sensors	Spínače / snímače
 Switches, pushbuttons	Spínače, tlačítka
 Switching frequency	Četnost spínání
 Switching output	Spínací výstup
+Symbol {} belongs to no device: it is no placement of a function	Symbol {} nepatří k žádnému přístroji: není umístěním funkce
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboly jako jednotlivé čáry a texty místo bloků s označeními zařízení a připojovacími body jako atributy
 Syntax error in the formula at {}	Chyba syntaxe ve vzorci na místě {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-kus na straně {} neodpovídá svým vodičům: potřebuje jeden vodič ve svém směru, dva napříč a žádný připojovací bod v místě
@@ -2247,6 +2251,7 @@ The reference drawing has no scale	Referenční výkres nemá měřítko
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reléový obvod z úrovně 2 zabudovaný do rozváděče na dvou montážních úrovních: jistič a svorkovnice na montážní desce, relé na desce na distančních sloupcích před ní s vlastní montážní lištou a kabelovým žlabem, tlačítka a signálky ve dveřích; vodiče mezi oběma úrovněmi se vedou ve 3D kolem desky a udávají své délky, deska má vlastní vrtací plán a její distanční sloupky se vrtají do montážní desky.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Definice výkazu používá {}, které tato verze OpenECraft nezná: možná vyžaduje novější verzi
 The report step {} gave a row with {} values for {} columns	Krok výkazu {} vrátil řádek s počtem hodnot {} pro počet sloupců {}
+The representation type {} is not active in this project	Typ zobrazení {} není v tomto projektu aktivní
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Požadovaná osvětlenost nemůže být záporná, rovnoměrnost leží mezi 0 a 1
 The result of a format needs at least one part	Výsledek formátu potřebuje alespoň jednu část
 The revision is already released	Revize je již uvolněna
@@ -2393,6 +2398,7 @@ Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown macro	Neznámé makro
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown object: {}	Neznámý objekt: {}
+Unknown representation type: {}	Neznámý typ zobrazení: {}
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown symbol '{}'	Neznámý symbol '{}'
@@ -2858,6 +2864,8 @@ yellow	žlutá
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} FV pole {}: {} není zařízení s daty FV vstupu
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: jeho volný okraj by narazil do boku rozváděče
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: {} na jeho zadní straně by narazil do boku rozváděče
+{}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} nekreslí hlavní funkci; nejprve symbol vyměňte
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: počet přípojných bodů symbolu {} je {}, nakreslený symbol jich má {}
 {}: symbol {} is no function of this device	{}: symbol {} není funkcí tohoto přístroje
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
@@ -2872,12 +2880,17 @@ yellow	žlutá
 {}: the busbar {} of earth electrode {} does not exist	{}: přípojnice {} zemniče {} neexistuje
 {}: the class {} has the letter code {} in {}	{}: třída {} má písmenný kód {} v {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: výřez pro {} přesahuje spáru mezi křídly dveří a vyřezává se ručně
+{}: the device has its main function at symbol {}; place that function instead	{}: hlavní funkce přístroje je u symbolu {}; umístěte místo toho tuto funkci
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: přístroj nemá hlavní funkci k umístění do rozvržení rozváděče; použijte place_panel_device
 {}: the device {} of PV array {} does not exist	{}: zařízení {} FV pole {} neexistuje
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: přístroje na přípojnicovém systému {} odebírají {} A při součiniteli soudobosti {}, nad jeho jmenovitým proudem {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: uzemňovací přípojnice {} FV pole {} neexistuje
 {}: the freestanding PV array {} stands on {}	{}: pozemní FV pole {} stojí na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: pozemní FV pole {} a {} se překrývají
-{}: the function has a single-line placement already	{}: funkce už má jednopólové umístění
+{}: the function is already placed as {} in enclosure {}	{}: funkce je již umístěna jako {} ve skříni {}
+{}: the function is already placed as {} on page {}	{}: funkce je již umístěna jako {} na stránce {}
+{}: the function is in no representation that can hold the main function	{}: funkce nemá žádné zobrazení, které může nést hlavní funkci
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: samotnou funkci nelze nakreslit na stránku přehledu {}; umístěte ji tam pomocí place_function
 {}: the function texts of the two symbols differ	{}: texty funkcí obou symbolů se liší
 {}: the further designation {} is not a reference designation	{}: další označení {} není referenční označení
 {}: the further designation {} is the tag of another device	{}: další označení {} je označení jiného přístroje
@@ -2887,12 +2900,14 @@ yellow	žlutá
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrana před bleskem nemá zdi, podél kterých by vedla: budova nemá místnosti ani střechy
 {}: the module {} of PV array {} has no electrical data	{}: modul {} FV pole {} nemá elektrická data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: páry, kterými prochází proud, neodpovídají přípojným bodům jeho definice funkce, výpočty tam končí
+{}: the representation type {} is not active in this project	{}: typ zobrazení {} není v tomto projektu aktivní
 {}: the station has no port {}	{}: stanice nemá port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: stringy FV pole {} spojují {} modulů, pole má {}
 {}: the symbol is the function of further placements	{}: symbol je funkcí dalších umístění
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) je větší než pracovní prostor {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} má tloušťku {} mm, {} zpracuje nejvýše {} mm
 {}: there is no letter-code class {}	{}: třída písmenného kódu {} neexistuje
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: toto je jediné umístění hlavní funkce; přesuňte roli pomocí set_main_function nebo odstraňte přístroj pomocí delete_device
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %
 {}: wire colour {} differs from the potential definition ({})	{}: barva vodiče {} se liší od definice potenciálu ({})
 {}: wire without core designation	{}: vodič bez označení žíly
