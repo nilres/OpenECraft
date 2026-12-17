@@ -1441,6 +1441,38 @@ impl ProjectFolder {
         result
     }
 
+    /// A change of the file format (standards that gained or lost their items) goes to the
+    /// manifest too, which older versions read before the project: in the same step.
+    /// A manifest left damaged or half-merged is kept for the user to resolve, as by `save`.
+    /// Under a lease a raised layout goes with it, before the files.
+    fn stage_format(&self, changes: &Changeset, manifest: &mut Option<Manifest>, writes: &mut Vec<(String, Vec<u8>)>, saved: &mut Saved) -> Result<(), String> {
+        let format = changes.records.get(storage::INDEX).and_then(|index| changes.format.or_else(|| storage::index_format(index)));
+        debug_assert!(changes.format.is_none() || format == changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)));
+        if let Some(format) = format {
+            let base = match &*manifest {
+                Some(raised) => Ok(Some(raised.clone())),
+                None => self.disk_manifest(),
+            };
+            match base {
+                Err(_) => saved.foreign += 1,
+                Ok(base) => {
+                    let base = base.unwrap_or_else(|| self.manifest.clone());
+                    if base.format != format {
+                        let changed = Manifest { format, ..base };
+                        if manifest.is_some() {
+                            *manifest = Some(changed);
+                        } else {
+                            let name = self.manifest_path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+                            writes.push((name, manifest_json(&changed)?.into_bytes()));
+                        }
+                        saved.changed += 1;
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
     fn commit_touching(&self, changes: &Changeset, seq: Option<u64>, retry: &fold::Retry, touched: &mut Touched) -> Result<Saved, fold::Stopped> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let under = self.lease.as_ref().map(lease::Held::may_save).transpose().map_err(|e| e.to_string())?;
@@ -1499,7 +1531,6 @@ impl ProjectFolder {
                 Some(_) => manifest = self.stamped(FOLDER_LAYOUT)?,
             }
         }
-        let raised = manifest.is_some();
         if self.manifest.layout < FOLDER_LAYOUT {
             match under {
                 None => attribute_own_files(fs, dir, self.manifest.layout)?,
@@ -1549,34 +1580,7 @@ impl ProjectFolder {
         for rel in &gone {
             seen.remove(rel);
         }
-        // A change of the file format (standards that gained or lost their items) goes to the
-        // manifest too, which older versions read before the project: in the same step.
-        // A manifest left damaged or half-merged is kept for the user to resolve, as by `save`.
-        // Under a lease a raised layout goes with it, before the files.
-        let format = changes.records.get(storage::INDEX).and_then(|index| changes.format.or_else(|| storage::index_format(index)));
-        debug_assert!(changes.format.is_none() || format == changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)));
-        if let Some(format) = format {
-            let base = match &manifest {
-                Some(raised) => Ok(Some(raised.clone())),
-                None => self.disk_manifest(),
-            };
-            match base {
-                Err(_) => saved.foreign += 1,
-                Ok(base) => {
-                    let base = base.unwrap_or_else(|| self.manifest.clone());
-                    if base.format != format {
-                        let changed = Manifest { format, ..base };
-                        if raised {
-                            manifest = Some(changed);
-                        } else {
-                            let name = self.manifest_path.file_name().unwrap_or_default().to_string_lossy().into_owned();
-                            staged.writes.push((name, manifest_json(&changed)?.into_bytes()));
-                        }
-                        saved.changed += 1;
-                    }
-                }
-            }
-        }
+        self.stage_format(changes, &mut manifest, &mut staged.writes, &mut saved)?;
         // The record of the hashes, and the folded number, after the files: in the same step. The
         // record is a cache: a folder of the journal that cannot be made (a file in its place) leaves
         // both out instead of failing the step.
