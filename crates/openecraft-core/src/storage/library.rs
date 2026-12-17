@@ -1072,7 +1072,12 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "plot_style_table" => out.plot_table = from.plot_table.clone(),
         "dictionary" => out.languages.dictionary = from.languages.dictionary.clone(),
         "labeling_scheme" => out.marking.schemes = from.marking.schemes.clone(),
-        _ => return,
+        "page_type" => out.page_types = from.page_types.clone(),
+        "report_definition" => out.forms.report_defs = from.forms.report_defs.clone(),
+        _ => {
+            debug_assert!(false, "a library sync does not take the kind {kind}");
+            return;
+        }
     }
     match from.library_ids.get(kind) {
         Some(ids) => _ = out.library_ids.insert(kind.to_string(), ids.clone()),

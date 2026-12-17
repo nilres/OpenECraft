@@ -65,11 +65,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   a change of a project folder that is not written says so too (`warning`). The first
   write keeps the original as `<file>.format<N>.bak` (`<folder>.format<N>.bak`, a copy of
   the whole folder without `.git`, for a project folder or split project) and then writes
-  the current format. `--project` reads it but refuses to write it: upgrade it with
-  `convert_project`, which keeps the original the same way and converts a project folder
+  the current format. `--project` reads it but refuses to write it without `--upgrade`
+  (`run_script` too): pass that, or upgrade it with `convert_project`, which keeps the original the same way and converts a project folder
   in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
+  The same consent is needed when a project of the file formats 8 to 10 comes to need
+  format 11 (connection numbers, planned connections, further placements or auxiliary
+  functions of a device), which OpenECraft 0.1.6 and older cannot open. A project this
+  session saved first is written without it.
 - **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
   several projects (project files, project folders, split projects or archives) into a
   folder, each stored as its original; without `--files` it copies the open project
@@ -124,6 +128,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   settings file of the user alone: a company or workstation file that holds it gets a
   note, and `set_setting_level` refuses it there. The notes of reading the settings files
   are shown by the editor at start.
+- **Environment of the user**: `project.handle_size` is the size of the grips of a
+  selected item in the flat views and of the control points of the 3D view (7 px without
+  a value, 3 to 30), `project.key_point_radius` how near the pointer snaps to a key point
+  of the object snap (10 px, 2 to 50) and `project.key_point_time` how long its marker
+  stays after the pointer left it (0 ms, 0 to 10,000). `project.selection_color`,
+  `project.highlight_color` and `project.new_object_color` (written `#rrggbb`) paint
+  what is selected, what is highlighted and the preview of what is placed in the page
+  editor, the panel layout and the 3D view in place of the colours of the theme;
+  `project.hide_axis_triad` hides the axis triad of the 3D view. They are settings of
+  this computer, like `project.recent_projects`: `set_setting_level --level user --key
+  handle_size --value 12` keeps one, and *Settings › 2D and 3D environment* of the editor
+  writes the same file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),

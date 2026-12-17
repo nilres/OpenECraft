@@ -856,3 +856,40 @@ fn save_in_the_question_waits_for_the_worker_of_a_folder_kept_in_the_browser() {
     app.perform(&ctx, r);
     assert_eq!(app.session.prj.info.name, openecraft_core::model::Project::new_default().info.name);
 }
+
+/// Save asks before a project file of the format 8 is written in the newest format: Cancel writes
+/// nothing, Upgrade keeps the original beside it first.
+#[test]
+fn saving_in_the_newest_format_asks_and_keeps_the_original() {
+    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    let dir = std::env::temp_dir().join(format!("openecraft-raise-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("plant.oec");
+    let mut prj = openecraft_core::model::Project::default();
+    prj.normalize();
+    let original = prj.to_json();
+    std::fs::write(&file, &original).unwrap();
+    let (mut app, ctx) = app();
+    app.replace_project(prj, Some(file.display().to_string()));
+    // A main function keeps the other one auxiliary.
+    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+    app.session.commit(true);
+    app.save(&ctx, false);
+    app.save(&ctx, false);
+    assert_eq!(app.raised.len(), 1, "asked once at a time");
+    assert!(app.saves_under_way());
+    let backup = format!("plant.oec.format{FORMAT}.bak");
+    let r = app.raised.remove(0);
+    assert!(r.question.contains(&backup) && r.question.contains(&NEWEST_FORMAT.to_string()), "{}", r.question);
+    assert!(app.session.dirty() && !dir.join(&backup).exists());
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), original);
+    app.agree_raised(&ctx, r);
+    assert!(!app.session.dirty() && app.raised.is_empty());
+    assert_eq!(std::fs::read_to_string(dir.join(&backup)).unwrap(), original);
+    assert_eq!(openecraft_core::archive::file_format(&std::fs::read(&file).unwrap()), NEWEST_FORMAT);
+    // Saved again without a question.
+    app.save(&ctx, false);
+    assert!(app.raised.is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
