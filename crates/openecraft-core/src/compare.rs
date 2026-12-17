@@ -12,6 +12,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 pub use crate::model::compare::{Baseline, Stored};
 
+pub mod changes;
+
 /// The project as stored in a baseline: without revisions, baselines and review.
 pub fn stored_copy(prj: &Project) -> Project {
     let mut copy = prj.clone();
