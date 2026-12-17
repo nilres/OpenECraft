@@ -17,7 +17,7 @@ impl App {
         let mut action = None;
         let mut typed = Vec::new();
         ui.scope(|ui| {
-            openecraft_panes::ui_kit::segmented_tabs(
+            openecraft_ui::ui_kit::segmented_tabs(
                 ui,
                 "projects_tabs",
                 &[
@@ -55,13 +55,12 @@ impl App {
             Some(Action::Archive) => {
                 let st = &self.projects_ui;
                 let opts = ArchiveOptions { comment: st.comment.clone(), date: fs::today(), pdf: st.pdf.then_some(openecraft_pdf::pdf::document_with), compact: st.compact };
-                let reports: Vec<_> = self.plugins.reports().cloned().collect();
+                let reports = self.plugins.reports_of(&self.session.prj);
                 let folder = self.session.file_name.as_deref().map(std::path::Path::new).filter(|p| openecraft_core::store::layout::is_manifest(p));
                 let packed = folder.and_then(|p| openecraft_core::store::ProjectFolder::open(p).ok()).map(|f| f.archive_with(&self.session.prj, &opts, reports.clone()));
-                let bytes = match packed {
-                    Some(Ok(bytes)) => bytes,
-                    Some(Err(e)) => return self.notify(ctx, e),
-                    None => archive::archive_with(&self.session.prj, &opts, reports),
+                let bytes = match packed.unwrap_or_else(|| archive::archive_with(&self.session.prj, &opts, reports)) {
+                    Ok(bytes) => bytes,
+                    Err(e) => return self.notify(ctx, e),
                 };
                 self.export_bytes(ctx, self.suggested_name(archive::ARCHIVE_EXT), (tr("OpenECraft project archive"), archive::ARCHIVE_EXT), &bytes);
             }
@@ -105,7 +104,7 @@ impl App {
         }
         let mut action = None;
         let st = &mut self.projects_ui;
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::FolderOpen, tr("Add folder…")).on_hover_text(tr("Adds the project files and archives of a folder and its subfolders")).clicked() {
                     if let Some(folder) = fs::pick_folder() {
@@ -148,8 +147,8 @@ impl App {
         let found: Vec<Entry> = st.db.search(&st.query).into_iter().cloned().collect();
         let open_file = self.session.file_name.clone();
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            egui::ScrollArea::horizontal().id_salt("project_db").auto_shrink([false, true]).show(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            egui::ScrollArea::both().id_salt("project_db").max_height(260.0).auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new("project_db_grid").striped(true).num_columns(9).spacing([10.0, 4.0]).show(ui, |ui| {
                     ui.label("");
                     for h in [tr("Name"), tr("Description"), tr("Company"), tr("Date"), tr("Revision"), tr("Pages"), tr("Check"), tr("File")] {
@@ -202,7 +201,7 @@ impl App {
                 ui.weak(tr("No projects. Add a folder with project files."));
             }
             let selected: Vec<String> = st.selected.iter().filter(|p| st.db.entries.iter().any(|e| &e.path == *p && e.error.is_empty())).cloned().collect();
-            openecraft_panes::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr_fmt!("{} projects selected", selected.len()));
                 if ui.add_enabled(!selected.is_empty(), egui::Button::new(tr("Verify selected"))).clicked() {
@@ -224,8 +223,8 @@ impl App {
         });
         let selected: Vec<String> = st.selected.iter().filter(|p| st.db.entries.iter().any(|e| &e.path == *p && e.error.is_empty())).cloned().collect();
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Change project properties of the selected projects"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Change project properties of the selected projects"));
             ui.horizontal_wrapped(|ui| {
                 egui::ComboBox::from_id_salt("batch_op").selected_text(st.op.title()).show_ui(ui, |ui| {
                     for op in [BatchOp::Set, BatchOp::Remove, BatchOp::Replace, BatchOp::Rename] {
@@ -281,11 +280,10 @@ impl App {
         let scope = self.projects_ui.copy_scope;
         // The copy of an archive with a PDF gets a PDF again.
         let opts = ArchiveOptions { date: fs::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
-        let reports: Vec<_> = self.plugins.reports().cloned().collect();
         let mut log = Vec::new();
         for path in paths {
             // The whole path: projects of the same name in different folders are told apart.
-            match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &reports) {
+            match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &|p| self.plugins.reports_of(p)) {
                 Ok(to) => log.push(tr_fmt!("{}: copied to {}", path, to.display())),
                 Err(e) => log.push(format!("{path}: {e}")),
             }
@@ -318,7 +316,7 @@ impl App {
                 }
                 continue;
             }
-            match b.apply_on_disk(&path, &date, true, Some((openecraft_pdf::pdf::document_with, openecraft_analysis::reports::builtin()))) {
+            match b.apply_on_disk(&path, &date, true, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| self.plugins.reports_of(p)))) {
                 Ok((c, Some(entry))) => {
                     log.push(tr_fmt!("{}: {} changes saved", name, c.len()));
                     self.projects_ui.db.upsert(entry);
@@ -340,10 +338,10 @@ impl App {
         let page_name = |id: &u64| self.session.prj.pages.iter().find(|p| p.id == *id).map(|p| p.name.clone()).unwrap_or_else(|| "?".into());
         let mut discard = None;
         let on = commands_on(&self.plugins);
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             if let Some(p) = &self.session.prj.subprojects.parent {
                 ui.label(tr_fmt!("This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.", p.name, p.project, p.exported));
-                openecraft_panes::ui_kit::hairline(ui);
+                openecraft_ui::ui_kit::hairline(ui);
             }
             if self.session.prj.subprojects.children.is_empty() {
                 ui.weak(tr("No subprojects were taken out of this project."));
@@ -376,8 +374,8 @@ impl App {
             }
         });
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Take out a subproject"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Take out a subproject"));
             egui::Grid::new("new_subproject").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                 ui.label(tr("Name"));
                 ui.text_edit_singleline(&mut st.sub_name);
@@ -433,7 +431,7 @@ impl App {
             Ok(s) => s,
             Err(e) => return self.notify_error(ctx, e),
         };
-        match self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
+        match sub.checked_json().and_then(|json| self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &json)) {
             Ok(Some(path)) => {
                 let step = Step::Extract { name: st.sub_name.clone(), description: st.sub_description.clone(), pages, date };
                 if let Err(e) = projects_step(&mut self.session, &self.plugins, step) {
@@ -471,7 +469,7 @@ impl App {
         let off = plugin_off();
         // Why a control is greyed out when the plugin is off; otherwise its own reason shows (or none).
         let why = |r: egui::Response| if on { r } else { r.on_disabled_hover_text(off) };
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.weak(tr("Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported."));
             if let Some(o) = self.session.prj.model_options.option_of(page_id) {
                 ui.label(tr_fmt!("The current page belongs to option {}.", o.name));
@@ -522,7 +520,7 @@ impl App {
                 });
             });
             let st = &mut self.projects_ui;
-            openecraft_panes::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             ui.horizontal_wrapped(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut st.new_option).hint_text(tr("New option")).desired_width(160.0));
                 if why(ui.add_enabled_ui(on && !st.new_option.trim().is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Add"))).inner).clicked() {
@@ -550,9 +548,9 @@ impl App {
     fn archive_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
         let mut action = None;
         let st = &mut self.projects_ui;
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.label(tr_fmt!("File format version {}. Files of older versions are converted when they are opened.", NEWEST_FORMAT));
-            openecraft_panes::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             ui.weak(tr("An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own."));
             ui.weak(tr("A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project."));
             egui::Grid::new("archive_opts").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
@@ -578,7 +576,7 @@ impl App {
 
     fn verification_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
         let mut action = None;
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.weak(tr("Checks the project data (ids, references, device data, options, subprojects) together with the engineering checks."));
             ui.horizontal_wrapped(|ui| {
                 if ui.button(tr("Verify project")).clicked() {
@@ -597,7 +595,7 @@ impl App {
                 ui.label(format!("✔ {r}"));
             }
             let Some(v) = &st.result else { return };
-            openecraft_panes::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             ui.label(tr_fmt!(
                 "{} errors, {} warnings, {} notes in the project data; engineering check: {} errors, {} warnings",
                 v.count(Severity::Error),

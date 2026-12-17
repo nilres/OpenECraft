@@ -100,7 +100,7 @@ pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
     egui::ScrollArea::vertical().id_salt("template_pane").auto_shrink([false, false]).show(ui, |ui| {
         ui.weak(tr("Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold."));
         ui.add_space(4.0);
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             egui::Grid::new("template_info").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                 ui.label(tr("Name"));
                 ui.add(egui::TextEdit::singleline(&mut prj.template.name).hint_text(name_hint).desired_width(260.0));
@@ -111,8 +111,8 @@ pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
             });
         });
         ui.add_space(6.0);
-        crate::ui_kit::card(ui, |ui| {
-            crate::ui_kit::card_header_with(ui, tr("Parameters"), |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header_with(ui, tr("Parameters"), |ui| {
                 if icons::text_button(ui, Icon::Plus, tr("Parameter")).clicked() {
                     steps.push(Step::AddParameter);
                 }
@@ -142,8 +142,8 @@ pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
             });
         });
         ui.add_space(6.0);
-        crate::ui_kit::card(ui, |ui| {
-            crate::ui_kit::card_header_with(ui, tr("Formulas"), |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header_with(ui, tr("Formulas"), |ui| {
                 if icons::text_button(ui, Icon::Plus, tr("Formula")).on_hover_text(tr("sqrt, abs, round(x, digits), ceil, floor, min, max, if(condition, then, else), step(x, limit, value, …, otherwise); & joins texts")).clicked() {
                     steps.push(Step::AddFormula);
                 }
@@ -169,8 +169,8 @@ pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
             });
         });
         ui.add_space(6.0);
-        crate::ui_kit::card(ui, |ui| {
-            crate::ui_kit::card_header(ui, tr("Page conditions"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Page conditions"));
             egui::ScrollArea::horizontal().id_salt("template_pages_scroll").auto_shrink([false, true]).show(ui, |ui| {
                 egui::Grid::new("template_pages").striped(true).num_columns(3).spacing([10.0, 4.0]).show(ui, |ui| {
                     for h in [tr("Page"), tr("Description"), tr("Condition")] {
@@ -187,7 +187,7 @@ pub fn template_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
             });
         });
         ui.add_space(6.0);
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             for p in &problems {
                 ui.colored_label(crate::style::lock(), p);
             }

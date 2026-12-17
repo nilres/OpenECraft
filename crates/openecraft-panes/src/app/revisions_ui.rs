@@ -80,7 +80,10 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
         if r.name.is_empty() {
             r.name = revision::next_name(&session.prj);
             r.date = session.prj.info.date.clone();
-            r.author = session.prj.info.creator.clone();
+            r.author = match user.trim() {
+                "" => openecraft_core::settings::signer(&[], &session.prj.info.creator),
+                user => user.to_string(),
+            };
         }
         let mut wf = session.prj.workflow.clone();
         let mut page_locked = session.prj.pages[session.page].locked;
@@ -88,7 +91,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
         let open_rev = revision::open_revision(&session.prj);
         ui.scope(|ui| {
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                crate::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     egui::ScrollArea::horizontal().id_salt("revs_scroll").auto_shrink([false, true]).show(ui, |ui| {
                         egui::Grid::new("revs").striped(true).num_columns(5).spacing([10.0, 4.0]).show(ui, |ui| {
                             for h in [tr("Index"), tr("Status"), tr("Date"), tr("Author"), tr("Description")] {
@@ -112,7 +115,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                 });
 
                 ui.add_space(6.0);
-                crate::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     egui::CollapsingHeader::new(RichText::new(tr("Approval workflow")).strong()).id_salt("workflow").default_open(wf.active()).show(ui, |ui| {
                         let rui = &mut *st;
                         if !rui.editing_approvers {
@@ -142,7 +145,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
 
                 ui.add_space(6.0);
                 if let Some(i) = open_rev {
-                    crate::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card(ui, |ui| {
                         let rev = &session.prj.revisions[i];
                         let s = revision::status(&session.prj, i);
                         ui.horizontal_wrapped(|ui| {
@@ -210,9 +213,9 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                         });
                     });
                 } else {
-                    crate::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card(ui, |ui| {
                         let rui = &mut *st;
-                        crate::ui_kit::card_header(ui, tr("New revision"));
+                        openecraft_ui::ui_kit::card_header(ui, tr("New revision"));
                         egui::Grid::new("newrev").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                             ui.label(tr("Index"));
                             ui.add(egui::TextEdit::singleline(&mut rui.name).desired_width(60.0));
@@ -238,7 +241,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                 }
 
                 ui.add_space(6.0);
-                crate::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
                         ui.label(tr_fmt!("{} of {} pages locked", locked, session.prj.pages.len()));
                         if ui.button(tr("Lock all")).clicked() {
@@ -251,10 +254,10 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                     });
                 });
                 ui.add_space(6.0);
-                crate::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
                         let since = revision::last_released(&session.prj).map(|r| r.name.clone()).unwrap_or_default();
-                        crate::ui_kit::card_header(ui, &if since.is_empty() { tr("Changes").to_string() } else { tr_fmt!("Changes since revision {}", since) });
+                        openecraft_ui::ui_kit::card_header(ui, &if since.is_empty() { tr("Changes").to_string() } else { tr_fmt!("Changes since revision {}", since) });
                         ui.checkbox(&mut *marks, tr("Revision marks"));
                         out.overview = icons::text_button(ui, Icon::Report, tr("Revision overview")).clicked();
                     });

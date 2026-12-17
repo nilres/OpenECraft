@@ -20,7 +20,7 @@ impl App {
         let mut actions = Vec::new();
         let mut el = self.session.prj.electrical.clone();
         ui.scope(|ui| {
-            openecraft_panes::ui_kit::segmented_tabs(
+            openecraft_ui::ui_kit::segmented_tabs(
                 ui,
                 "electrical_tabs",
                 &[
@@ -157,8 +157,8 @@ impl App {
     }
 
     fn supply_tab(&mut self, ui: &mut egui::Ui, el: &mut Electrical) {
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Supply"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Supply"));
             egui::Grid::new("el_supply").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                 let s = &mut el.supply;
                 ui.label(tr("Voltage (line to line)"));
@@ -223,8 +223,8 @@ impl App {
             ui.weak(tr_fmt!("At the supply point: Ik3 max {} kA, Ik1 min {} kA", format!("{:.2}", src.ik3 / 1000.0), format!("{:.2}", src.ik1 / 1000.0)));
         });
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Installation conditions of the conductors"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Installation conditions of the conductors"));
             egui::Grid::new("el_conditions").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                 let c = &mut el.conditions;
                 ui.label(tr("Ambient temperature"));
@@ -247,8 +247,8 @@ impl App {
         });
         ui.add_space(6.0);
         let l = rules::limits(&self.session.prj);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Limits in effect"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Limits in effect"));
             let yes = |b: bool| if b { tr("yes") } else { tr("no") };
             egui::Grid::new("el_limits").num_columns(2).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
                 for (label, value) in [
@@ -276,8 +276,8 @@ impl App {
         ui.weak(tr("Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream."));
         for (k, id) in [(ReportKind::ShortCircuit, "el_sc"), (ReportKind::Selectivity, "el_sel")] {
             ui.add_space(6.0);
-            openecraft_panes::ui_kit::card(ui, |ui| {
-                openecraft_panes::ui_kit::card_header_with(ui, k.title(), |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card_header_with(ui, k.title(), |ui| {
                     if icons::text_button(ui, Icon::Report, tr("Report")).clicked() {
                         *report = Some(k.into());
                     }
@@ -288,8 +288,8 @@ impl App {
             });
         }
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header_with(ui, tr("Manufacturer's coordination tables"), |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header_with(ui, tr("Manufacturer's coordination tables"), |ui| {
                 if icons::text_button(ui, Icon::Plus, tr("Entry")).clicked() {
                     actions.push(Action::AddCoordination);
                 }
@@ -324,8 +324,8 @@ impl App {
         ui.weak(tr("Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies."));
         for (k, id) in [(ReportKind::LoadCalculation, "el_loads"), (ReportKind::PowerSupplyBudget, "el_psu")] {
             ui.add_space(6.0);
-            openecraft_panes::ui_kit::card(ui, |ui| {
-                openecraft_panes::ui_kit::card_header_with(ui, k.title(), |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card_header_with(ui, k.title(), |ui| {
                     if icons::text_button(ui, Icon::Report, tr("Report")).clicked() {
                         *report = Some(k.into());
                     }
@@ -338,7 +338,7 @@ impl App {
     }
 
     fn safety_tab(&mut self, ui: &mut egui::Ui, el: &mut Electrical, report: &mut Option<ReportId>, actions: &mut Vec<Action>) {
-        openecraft_panes::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if icons::text_button(ui, Icon::Plus, tr("Safety function")).clicked() {
                     actions.push(Action::AddSafety);
@@ -352,7 +352,7 @@ impl App {
         let evaluations: Vec<safety::Evaluation> = self.session.prj.electrical.safety.iter().map(|f| safety::evaluate(&self.session.prj, f)).collect();
         for (fi, (f, e)) in el.safety.iter_mut().zip(&evaluations).enumerate() {
             ui.add_space(6.0);
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.add(egui::TextEdit::singleline(&mut f.name).desired_width(160.0));
                     ui.add(egui::TextEdit::singleline(&mut f.description).hint_text(tr("Description")).desired_width(240.0));
@@ -404,8 +404,8 @@ impl App {
     }
 
     fn rules_tab(&mut self, ctx: &egui::Context, ui: &mut egui::Ui, el: &mut Electrical, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, actions: &mut Vec<Action>) {
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Rule libraries"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Rule libraries"));
             for lib in rules::library() {
                 let mut on = el.standards.contains(&lib.id);
                 ui.horizontal_wrapped(|ui| {
@@ -418,9 +418,9 @@ impl App {
             }
         });
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                openecraft_panes::ui_kit::card_header(ui, tr("Customer rule sets"));
+                openecraft_ui::ui_kit::card_header(ui, tr("Customer rule sets"));
                 if icons::text_button(ui, Icon::Plus, tr("Rule set")).clicked() {
                     actions.push(Action::AddRuleSet);
                 }
@@ -450,13 +450,13 @@ impl App {
                 });
             }
             if let Some((ri, r)) = self.electrical_ui.rule_set.and_then(|i| Some((i, el.rule_sets.get_mut(i)?))) {
-                openecraft_panes::ui_kit::hairline(ui);
+                openecraft_ui::ui_kit::hairline(ui);
                 rule_set_editor(ui, ri, r, actions);
             }
         });
         ui.add_space(6.0);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header_with(ui, ReportKind::Verification.title(), |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header_with(ui, ReportKind::Verification.title(), |ui| {
                 if icons::text_button(ui, Icon::Report, tr("Report")).clicked() {
                     *report = Some(ReportKind::Verification.into());
                 }

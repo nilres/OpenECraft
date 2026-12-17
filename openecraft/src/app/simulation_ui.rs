@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::simulation::{Fault, Step};
 use openecraft_canvas::simulation::{fault_title, reading_ui, rgb};
 use openecraft_core::simulation::st::{Type, Value};
@@ -173,7 +174,7 @@ impl App {
         let (mut apply, mut discard, mut set) = (false, false, None);
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             let edit = &mut self.simulation.program;
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.weak(tr("Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR."));
                 ui.add(egui::TextEdit::multiline(&mut edit.text).code_editor().desired_rows(12).desired_width(f32::INFINITY).hint_text(PROGRAM_EXAMPLE));
                 ui.horizontal_wrapped(|ui| {
@@ -207,7 +208,7 @@ impl App {
                 return;
             }
             ui.add_space(6.0);
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::ScrollArea::horizontal().id_salt("simulation_watch_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("simulation_watch").striped(true).num_columns(5).spacing([10.0, 3.0]).show(ui, |ui| {
                         for h in [tr("Variable"), tr("Address"), tr("Type"), tr("Value"), tr("Set by hand")] {
@@ -292,7 +293,7 @@ impl App {
             ui.weak(tr("Run the simulation to record its timing diagram."));
             return;
         };
-        openecraft_panes::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Time span"));
                 let name = |span: f64| if span == 0.0 { tr("Everything").to_string() } else { tr_fmt!("Last {} s", span) };
@@ -345,20 +346,23 @@ impl App {
         };
         let mut file = None;
         if ui.button(tr("This page in the simulated state (SVG)")).clicked() {
-            file = Some(("simulation.svg", ("SVG", "svg"), snapshot::page_svg(run, prj, an, page)));
+            file = Some(("simulation.svg", ("SVG", "svg"), drawings_read(|| snapshot::page_svg(run, prj, an, page))));
         }
         if ui.button(tr("All pages in the simulated state (PDF)")).clicked() {
             let all: Vec<usize> = (0..prj.pages.len()).collect();
-            file = Some(("simulation.pdf", ("PDF", "pdf"), openecraft_formats::simulation::pages_pdf(run, prj, an, &all)));
+            file = Some(("simulation.pdf", ("PDF", "pdf"), drawings_read(|| openecraft_formats::simulation::pages_pdf(run, prj, an, &all))));
         }
         if ui.button(tr("Timing diagram (SVG)")).clicked() {
-            file = Some(("timing_diagram.svg", ("SVG", "svg"), snapshot::timing_svg(&self.simulation.sim.diagram(), run.time())));
+            file = Some(("timing_diagram.svg", ("SVG", "svg"), Ok(snapshot::timing_svg(&self.simulation.sim.diagram(), run.time()))));
         }
         if ui.button(tr("Recorded values (CSV)")).clicked() {
-            file = Some(("simulation.csv", ("CSV", "csv"), self.simulation.sim.diagram().csv(run.time())));
+            file = Some(("simulation.csv", ("CSV", "csv"), Ok(self.simulation.sim.diagram().csv(run.time()))));
         }
         if let Some((name, filter, content)) = file {
-            self.export(&ctx, name.into(), filter, content);
+            match content {
+                Ok(content) => self.export(&ctx, name.into(), filter, content),
+                Err(e) => self.notify_error(&ctx, tr_fmt!("Export failed: {}", e)),
+            }
             ui.close();
         }
     }
@@ -384,7 +388,7 @@ impl App {
 
     pub(super) fn simulation_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        openecraft_panes::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 for c in [Cmd::SimulationRun, Cmd::SimulationPause, Cmd::SimulationStep, Cmd::SimulationReset] {
                     self.cmd_button(ui, c);
@@ -395,15 +399,15 @@ impl App {
             });
         });
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 if self.simulation.sim.running() {
                     legend(ui);
-                    openecraft_panes::ui_kit::hairline(ui);
+                    openecraft_ui::ui_kit::hairline(ui);
                     self.simulation_devices(ui, &ctx);
                 } else {
                     ui.weak(tr("Run the simulation to operate the push buttons and switches on the page and to see which wires are live."));
                 }
-                openecraft_panes::ui_kit::hairline(ui);
+                openecraft_ui::ui_kit::hairline(ui);
                 let mut bounce = self.session.prj.simulation.bounce;
                 if ui.checkbox(&mut bounce, tr("Contacts bounce when they close")).changed() {
                     let args = Map::from_iter([("contact_bounce".to_string(), bounce.into())]);
@@ -413,9 +417,9 @@ impl App {
                 }
             });
             ui.add_space(6.0);
-            openecraft_panes::ui_kit::card(ui, |ui| self.simulation_motions(ui, &ctx));
+            openecraft_ui::ui_kit::card(ui, |ui| self.simulation_motions(ui, &ctx));
             ui.add_space(6.0);
-            openecraft_panes::ui_kit::card(ui, |ui| self.simulation_scenarios(ui, &ctx));
+            openecraft_ui::ui_kit::card(ui, |ui| self.simulation_scenarios(ui, &ctx));
         });
     }
 

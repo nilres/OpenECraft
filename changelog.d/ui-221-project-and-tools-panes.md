@@ -1,3 +1,4 @@
-### Changed
-- Editor: applied the tonal-card, toolbar, and segmented-tabs design system and fixed layout/scroll issues across Project data (Reports, Report blocks, Tables, Revisions, Compare, Import preview, Change requests, Languages, Configurator, Project template, Projects) and Tools (AI assistant, Electrical calculations, Simulation, Timing diagram, PLC program, Inspection, Process, Integration, Project server, Vault) panes.
-- Editor: fixed the 7th-column grid shift in Projects > Options when a condition is invalid, fixed 2-letter source language editing in Project languages, and pinned bottom footers in Import preview and AI assistant.
+- **Panes of the project and the tools:** reports, revisions, comparison, import preview, change requests, languages, configurator, project template, projects, AI assistant, electrical calculations, simulation, inspection, process, integration, project server and Vault are divided into cards; lists with details beside them have a border to drag, and wide tables scroll sideways on their own.
+- **Languages:** the source language of the project can be typed letter by letter; before, the field took the first letter back.
+- **Projects › Options:** a condition that cannot be evaluated no longer pushes the columns after it out of line, and its mark says why.
+- **Import preview and AI assistant:** the buttons and the input stay at the bottom of the pane, however long the list above is.

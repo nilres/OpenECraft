@@ -103,7 +103,7 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
     let mut steps = Vec::new();
     let mut jump = None;
     ui.scope(|ui| {
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(RichText::new(tr("Compare with")).strong());
                 let current_name = st.source.as_ref().map(|s| s.0.clone());
@@ -128,7 +128,7 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
                 }
             });
         });
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Baselines ({})", session.prj.baselines.len())).strong()).id_salt("baselines").show(ui, |ui| {
                 ui.weak(tr("A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one."));
                 egui::ScrollArea::horizontal().id_salt("baseline_list_scroll").auto_shrink([false, true]).show(ui, |ui| {
@@ -169,9 +169,9 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
             ui.label(tr_fmt!("No differences to {}.", name));
             return;
         }
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                crate::ui_kit::card_header(ui, &tr_fmt!("{} differences to {}", diffs.len(), name));
+                openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("{} differences to {}", diffs.len(), name));
                 if ui.small_button(tr("All")).clicked() {
                     st.checked = diffs.iter().map(|d| d.item.clone()).collect();
                 }

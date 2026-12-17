@@ -27,8 +27,8 @@ impl App {
             egui::ScrollArea::vertical().id_salt("config_pane").auto_shrink([false, false]).show(ui, |ui| {
                 ui.weak(tr("Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders."));
                 ui.add_space(4.0);
-                openecraft_panes::ui_kit::card(ui, |ui| {
-                    openecraft_panes::ui_kit::card_header_with(ui, tr("Options"), |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card_header_with(ui, tr("Options"), |ui| {
                         if icons::text_button(ui, Icon::Plus, tr("Option")).clicked() {
                             steps.push(Step::AddOption);
                         }
@@ -63,8 +63,8 @@ impl App {
                     });
                 });
                 ui.add_space(6.0);
-                openecraft_panes::ui_kit::card(ui, |ui| {
-                    openecraft_panes::ui_kit::card_header_with(ui, tr("Rules"), |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card_header_with(ui, tr("Rules"), |ui| {
                         if ui.add_enabled_ui(!page_macros.is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Rule"))).inner.clicked() {
                             steps.push(Step::AddRule(page_macros[0].0.clone()));
                         }
@@ -103,7 +103,7 @@ impl App {
                     });
                 });
                 ui.add_space(6.0);
-                openecraft_panes::ui_kit::card(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     for p in &problems {
                         ui.colored_label(crate::style::lock(), p);
                     }

@@ -40,7 +40,7 @@ impl App {
         // The server's id counter, which opening moved on (`normalize`): no change of the user.
         self.session.sync(|p| openecraft_core::model::Project { next_id, ..p.clone() });
         // Undo must not go back to the project opened before.
-        self.session.history.replace(&self.session.prj, "open_remote");
+        self.session.restart_history("open_remote");
         let rev = self.session.history.rev;
         self.session.mark_saved();
         self.remote.checked_rev = rev;
@@ -298,6 +298,11 @@ impl App {
                 self.notify_warning(ctx, tr_fmt!("Not changed: {}. Your version is kept in the Project server pane.", who.join(", ")));
             }
         }
+        // What went back with the refused changes needs no lock.
+        let free: Vec<Target> = match &self.remote.shared {
+            Some(sh) if !held.is_empty() => sh.unlocked_changes(&self.session.prj).into_iter().filter(|t| free.contains(t)).collect(),
+            _ => free,
+        };
         if !free.is_empty() {
             self.remote.lock(free);
         }
@@ -396,15 +401,20 @@ impl App {
         sh.owns(Target::Page(id)).then(|| ("✏".to_string(), crate::style::ok()))
     }
 
-    /// The user holding the lock of the current page (another session).
     /// Page `page` is locked by another user of the shared project.
     pub(super) fn page_held_by_other(&self, page: usize) -> bool {
         let Some(id) = self.session.prj.pages.get(page).map(|p| p.id) else { return false };
         self.front_shared().is_some_and(|sh| sh.holder(Target::Page(id)).is_some())
     }
 
+    /// The user holding the lock of the current page (another session).
     pub(super) fn page_locked_by(&self) -> Option<String> {
-        let id = self.session.prj.pages.get(self.session.page)?.id;
+        self.page_holder(self.session.page)
+    }
+
+    /// The other user holding the lock of page `page`.
+    pub(super) fn page_holder(&self, page: usize) -> Option<String> {
+        let id = self.session.prj.pages.get(page)?.id;
         Some(self.front_shared()?.holder(Target::Page(id))?.user.clone())
     }
 
@@ -432,9 +442,11 @@ impl App {
                 let mut remember_changed = false;
                 let sign_in = editable || self.remote.link == Link::SignedOut;
                 let mut retry_token = false;
-                openecraft_panes::ui_kit::card(ui, |ui| {
+                // Signed out of an open project: the sign-in is what is asked for.
+                let signed_out = (connected && sign_in).then_some(true);
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     let field_w = (ui.available_width() - 130.0).clamp(150.0, 300.0);
-                    egui::CollapsingHeader::new(RichText::new(tr("Sign-in")).strong()).id_salt("remote_login_card").default_open(!connected).show(ui, |ui| {
+                    egui::CollapsingHeader::new(RichText::new(tr("Sign-in")).strong()).id_salt("remote_login_card").default_open(!connected).open(signed_out).show(ui, |ui| {
                         egui::Grid::new("remote_login").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                             ui.label(tr("Server"));
                             ui.add_enabled(editable, egui::TextEdit::singleline(&mut self.remote.url).desired_width(field_w));
@@ -513,9 +525,10 @@ impl App {
                                 }
                             });
                         }
-                        if !self.remote.sign_in.notice.is_empty() { ui.label(&self.remote.sign_in.notice); }
-                        if !self.remote.sign_in.preference_error.is_empty() { ui.colored_label(crate::style::error(), &self.remote.sign_in.preference_error); }
                     });
+                    // Outside of the header, so that they are seen with the sign-in closed.
+                    if !self.remote.sign_in.notice.is_empty() { ui.label(&self.remote.sign_in.notice); }
+                    if !self.remote.sign_in.preference_error.is_empty() { ui.colored_label(crate::style::error(), &self.remote.sign_in.preference_error); }
                     ui.horizontal_wrapped(|ui| {
                         if ui.add_enabled_ui(!self.remote.busy(), |ui| icons::text_button(ui, Icon::Rotate, tr("List projects"))).inner.clicked() {
                             self.remote.list();
@@ -528,9 +541,9 @@ impl App {
                 });
                 ui.add_space(6.0);
                 if connected {
-                    openecraft_panes::ui_kit::card(ui, |ui| self.shared_section(ui))
+                    openecraft_ui::ui_kit::card(ui, |ui| self.shared_section(ui))
                 } else {
-                    openecraft_panes::ui_kit::card(ui, |ui| self.projects_section(ui));
+                    openecraft_ui::ui_kit::card(ui, |ui| self.projects_section(ui));
                     None
                 }
             }).inner
@@ -745,7 +758,7 @@ impl App {
             KeptAction::TakeOver => {}
             KeptAction::Export => {
                 let name = format!("{} r{}.{}", k.name, k.revision, crate::io::PROJECT_EXT);
-                match self.io.save_as(&name, (tr("OpenECraft project"), crate::io::PROJECT_EXT), &k.project.to_json()) {
+                match k.project.checked_json().and_then(|json| self.io.save_as(&name, (tr("OpenECraft project"), crate::io::PROJECT_EXT), &json)) {
                     Ok(Some(path)) => self.notify_ok(&ctx, tr_fmt!("Saved {}", crate::io::short_name(&path))),
                     Ok(None) => {}
                     Err(e) => self.notify_error(&ctx, e),

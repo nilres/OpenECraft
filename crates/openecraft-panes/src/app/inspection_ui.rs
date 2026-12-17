@@ -53,7 +53,7 @@ pub fn inspection_pane(session: &mut Session, st: &mut InspectionUi, user: &str,
     };
     let mut changes = Vec::new();
     let (mut jump, mut excel, mut reports) = (None, false, false);
-    crate::ui_kit::toolbar(ui, |ui| {
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.strong(tr_fmt!("{} circuits", report.circuits.len()));
             for v in [Verdict::Failed, Verdict::Incomplete, Verdict::NotTested, Verdict::Passed] {
@@ -77,13 +77,13 @@ pub fn inspection_pane(session: &mut Session, st: &mut InspectionUi, user: &str,
         }
     });
     egui::ScrollArea::vertical().id_salt("inspection").auto_shrink([false, false]).show(ui, |ui| {
-        crate::ui_kit::card(ui, |ui| report_card(ui, st, &report, &mut changes));
+        openecraft_ui::ui_kit::card(ui, |ui| report_card(ui, st, &report, &mut changes));
         if !report.sources.is_empty() {
             ui.add_space(6.0);
             ui.strong(tr("SELV, PELV and separation"));
             for s in &report.sources {
                 ui.add_space(4.0);
-                crate::ui_kit::card(ui, |ui| source_card(ui, st, s, &mut changes));
+                openecraft_ui::ui_kit::card(ui, |ui| source_card(ui, st, s, &mut changes));
             }
             ui.add_space(6.0);
             ui.strong(tr("Circuits"));
@@ -100,7 +100,7 @@ pub fn inspection_pane(session: &mut Session, st: &mut InspectionUi, user: &str,
         }
         for c in shown {
             ui.add_space(4.0);
-            crate::ui_kit::card(ui, |ui| circuit_card(ui, st, c, &mut changes, &mut jump));
+            openecraft_ui::ui_kit::card(ui, |ui| circuit_card(ui, st, c, &mut changes, &mut jump));
         }
     });
     apply_inspection(session, st, user, changes, &report);

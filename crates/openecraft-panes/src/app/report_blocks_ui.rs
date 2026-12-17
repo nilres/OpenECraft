@@ -84,7 +84,7 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             let prj = &session.prj;
             let mut blocks = prj.report_blocks.clone();
             let mut new_name = None;
-            crate::ui_kit::toolbar(ui, |ui| {
+            openecraft_ui::ui_kit::toolbar(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     if icons::text_button(ui, Icon::Plus, tr("New block")).clicked() {
                         let name = (1..).map(|i| tr_fmt!("Block {}", i)).find(|n| !blocks.iter().any(|b| &b.name == n)).unwrap_or_default();
@@ -101,8 +101,8 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
             }
             egui::Panel::bottom("report_blocks_output").frame(egui::Frame::NONE).show(ui, |ui| {
                 ui.add_space(4.0);
-                crate::ui_kit::card(ui, |ui| {
-                    crate::ui_kit::card_header(ui, tr("Output to another project"));
+                openecraft_ui::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card_header(ui, tr("Output to another project"));
                     ui.horizontal_wrapped(|ui| {
                         ui.radio_value(&mut ru.output_block, false, tr("All report pages"));
                         ui.add_enabled_ui(ru.selected.is_some(), |ui| ui.radio_value(&mut ru.output_block, true, tr("Pages of the selected block")));
@@ -116,8 +116,8 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                     });
                 });
             });
-            egui::Panel::left("report_blocks_tree").resizable(true).default_size(240.0).min_size(140.0).frame(egui::Frame::NONE).show(ui, |ui| {
-                crate::ui_kit::card(ui, |ui| {
+            egui::Panel::left("report_blocks_tree").resizable(true).default_size(240.0).min_size(140.0).frame(egui::Frame::NONE.inner_margin(egui::Margin { right: 6, ..Default::default() })).show(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     egui::ScrollArea::vertical().id_salt("rbtree_scroll").auto_shrink([false, false]).show(ui, |ui| {
                         let tree = report_blocks::block_tree(prj, &BlockLevel::default());
                         level_rows(ui, prj, &tree, ru, &mut action);
@@ -127,9 +127,9 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
                     });
                 });
             });
-            egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| {
+            egui::CentralPanel::default().frame(egui::Frame::NONE.inner_margin(egui::Margin { left: 6, ..Default::default() })).show(ui, |ui| {
                 egui::ScrollArea::vertical().id_salt("rbdetail_scroll").auto_shrink([false, false]).show(ui, |ui| {
-                    crate::ui_kit::card(ui, |ui| {
+                    openecraft_ui::ui_kit::card(ui, |ui| {
                         let Some(i) = ru.selected else {
                             ui.weak(tr("Select a report block."));
                             return;
@@ -359,8 +359,16 @@ pub fn level_notice(designation: &str, done: &report_blocks::Generated) -> Strin
 /// generated nothing changes and no step is made.
 pub fn generate_all(session: &mut Session) -> Result<usize, String> {
     let mut n = 0;
+    // The reports of the plugins (with the code steps of report definitions), then those the analysis may not know yet.
+    let known = session.analysis.reports().to_vec();
     edit_copy(session, "generate_report_blocks", |prj| {
-        n = report_blocks::generate_all_with(prj, openecraft_analysis::reports::builtin())?;
+        let mut reports = known;
+        for r in openecraft_analysis::builtin_reports(prj) {
+            if !reports.iter().any(|o| o.name == r.name) {
+                reports.push(r);
+            }
+        }
+        n = report_blocks::generate_all_with(prj, reports)?;
         Ok(())
     })?;
     Ok(n)

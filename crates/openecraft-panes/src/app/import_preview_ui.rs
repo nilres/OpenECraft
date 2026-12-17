@@ -330,7 +330,7 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
     let mut out = ImportPreviewOut::default();
     let mut apply = false;
     let mut discard = false;
-    crate::ui_kit::toolbar(ui, |ui| {
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::FolderOpen, tr("File…")).clicked() {
                 out.open_file = true;
@@ -349,7 +349,7 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
     let whole = st.whole();
     let params = src.params().to_vec();
     if !params.is_empty() || !whole {
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             for (p, t) in params.iter().zip(st.texts.iter_mut()) {
                 if super::plugins_ui::param_row(ui, p, t) {
                     st.dirty = true;
@@ -363,7 +363,7 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
     }
     egui::Panel::bottom("import_preview_footer").frame(egui::Frame::NONE).show(ui, |ui| {
         ui.add_space(4.0);
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 let n = st.checked.len();
                 apply = if whole {
@@ -383,7 +383,7 @@ pub fn import_preview_pane(session: &mut Session, st: &mut ImportPreviewUi, ui: 
             ui.colored_label(crate::style::error(), tr_fmt!("{} cannot be read: {}", file_name, e));
         }
         Some(Ok(p)) => {
-            crate::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.label(tr_fmt!(
                     "System {}: {} new, {} changed, {} unchanged, {} ambiguous",
                     p.system,
@@ -579,7 +579,7 @@ fn column_row(ui: &mut egui::Ui, id: &str, title: &str, c: &mut ColumnMap, colum
 /// The editor of an import scheme; `stored`: the project has a scheme of its name.
 fn scheme_editor(ui: &mut egui::Ui, s: &mut ImportScheme, columns: &[String], stored: bool) -> Option<SchemeClick> {
     let mut click = None;
-    crate::ui_kit::hairline(ui);
+    openecraft_ui::ui_kit::hairline(ui);
     egui::ScrollArea::horizontal().id_salt("import_scheme_editor_scroll").auto_shrink([false, true]).show(ui, |ui| {
         egui::Grid::new("import_scheme_editor").num_columns(3).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("Name"));

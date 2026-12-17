@@ -14,7 +14,7 @@ impl App {
         let mut actions = Vec::new();
         ui.scope(|ui| {
             let ui_state = &mut self.integration_ui;
-            openecraft_panes::ui_kit::toolbar(ui, |ui| {
+            openecraft_ui::ui_kit::toolbar(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(tr("Connector"));
                     let c = &CONNECTORS[ui_state.connector.min(CONNECTORS.len() - 1)];
@@ -51,7 +51,7 @@ impl App {
                     }
                 });
             });
-            openecraft_panes::ui_kit::segmented_tabs(
+            openecraft_ui::ui_kit::segmented_tabs(
                 ui,
                 "integration_tabs",
                 &[
@@ -160,7 +160,7 @@ impl App {
     }
 
     fn integration_profiles(&mut self, ui: &mut egui::Ui, actions: &mut Vec<Action>) {
-        openecraft_panes::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.label(RichText::new(tr("A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.")).weak());
             ui.horizontal_wrapped(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut self.integration_ui.new_profile).hint_text(tr("Profile name")).desired_width(160.0));

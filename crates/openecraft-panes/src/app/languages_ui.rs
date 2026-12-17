@@ -56,11 +56,12 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
     let missing: Vec<(String, usize)> = session.prj.languages.targets.iter().map(|l| (l.clone(), translation::missing(&session.prj, l).len())).collect();
     let mut langs = session.prj.languages.clone();
     ui.scope(|ui| {
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.weak(tr("Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language."));
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Source language"));
-                let src_id = ui.make_persistent_id("languages_source_edit");
+                // What is typed is kept while the field has the focus: one letter is no code yet.
+                let src_id = egui::Id::unique("languages_source_edit");
                 let mut src = ui.data(|d| d.get_temp::<String>(src_id)).unwrap_or_else(|| langs.source.clone());
                 let resp = ui.add(egui::TextEdit::singleline(&mut src).id(src_id).desired_width(50.0));
                 if resp.has_focus() {
@@ -140,7 +141,7 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
                             continue;
                         }
                     }
-                    ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate()).on_hover_text(line.as_str());
+                    ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate());
                     for l in &targets {
                         let mut value = tr_map.get(l).cloned().unwrap_or_default();
                         if ui.add(egui::TextEdit::singleline(&mut value).desired_width(width)).changed() {

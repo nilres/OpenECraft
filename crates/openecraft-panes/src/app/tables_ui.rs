@@ -91,12 +91,12 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
     ui.scope(|ui| {
         let tabs: Vec<(TableKind, &str)> = TableKind::ALL.iter().map(|&k| (k, k.title())).collect();
         let prev = st.kind;
-        crate::ui_kit::segmented_tabs(ui, "tables_tabs", &tabs, &mut st.kind);
+        openecraft_ui::ui_kit::segmented_tabs(ui, "tables_tabs", &tabs, &mut st.kind);
         if st.kind != prev {
             st.buffer.clear();
         }
         ui.add_space(4.0);
-        crate::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Filter"));
                 ui.add(egui::TextEdit::singleline(&mut st.filter).desired_width(140.0));

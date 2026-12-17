@@ -8,7 +8,7 @@ use super::typed_text::{parse_tags, typed_text};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
-use openecraft_core::engine::{FieldValue, Object, Op, Origin, TypedOp};
+use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
 use openecraft_core::fluid::{self, Medium};
 use openecraft_core::model::{Project, ReportId, ReportKind, Wire};
 use openecraft_core::netlist::Net;
@@ -72,32 +72,23 @@ pub struct HoseProps {
     pub hose: Option<fluid::HoseConfig>,
 }
 
-/// Sets the hose form's values on a wire: the properties `props` (texts trimmed) where given, and
-/// the hose number `number` where given, fixed unless empty (as `wirenum::set`).
-pub fn set_hose(w: &mut Wire, props: Option<&HoseProps>, number: Option<&str>) {
-    if let Some(p) = props {
-        (w.medium, w.cross_section, w.color, w.length) = (p.medium, p.size.trim().to_string(), p.color.trim().to_string(), p.length);
-        w.hose = p.hose.clone();
-    }
-    if let Some(n) = number {
-        w.number = n.trim().to_string();
-        w.number_fixed = !w.number.is_empty();
-    }
+/// Sets the hose form's properties `props` (texts trimmed) on a wire.
+pub fn set_hose(w: &mut Wire, p: &HoseProps) {
+    (w.medium, w.cross_section, w.color, w.length) = (p.medium, p.size.trim().to_string(), p.color.trim().to_string(), p.length);
+    w.hose = p.hose.clone();
 }
 
-/// The ops that change each wire of `net` by `f`, one for every wire that differs afterwards.
-pub fn wire_ops(prj: &Project, net: &Net, f: impl Fn(&mut Wire)) -> Vec<Op> {
-    let mut ops = Vec::new();
+/// Sets the hose form's values on the hose `net`: the properties `props` on each of its wires where
+/// given, and the hose number `number` (trimmed) where given, fixed unless empty (`wirenum::set`).
+pub fn edit_hose(prj: &mut Project, net: &Net, props: Option<&HoseProps>, number: Option<&str>) {
     for (pi, wid) in &net.wires {
-        let Some(pg) = prj.pages.get(*pi) else { continue };
-        let Some(w) = pg.wires.iter().find(|w| w.id == *wid) else { continue };
-        let mut after = w.clone();
-        f(&mut after);
-        if after != *w {
-            ops.push(Op::Typed(TypedOp::Update { object: w.id, page: pg.id, before: Object::Wire(Box::new(w.clone())), after: Object::Wire(Box::new(after)) }));
+        if let (Some(p), Some(w)) = (props, prj.pages.get_mut(*pi).and_then(|pg| pg.wires.iter_mut().find(|w| w.id == *wid))) {
+            set_hose(w, p);
         }
     }
-    ops
+    if let Some(n) = number.map(str::trim) {
+        openecraft_core::wirenum::set(prj, net, n, !n.is_empty());
+    }
 }
 
 /// What the user did in the pane, done after drawing as one undo step each.
@@ -198,7 +189,7 @@ pub struct ProcessOut {
 pub fn process_pane(session: &mut Session, plugins: &Plugins, st: &mut ProcessUi, ui: &mut egui::Ui) -> ProcessOut {
     let (mut jump, mut report, mut action) = (None, None, None);
     ui.scope(|ui| {
-        crate::ui_kit::segmented_tabs(
+        openecraft_ui::ui_kit::segmented_tabs(
             ui,
             "process_tabs",
             &[
@@ -225,7 +216,7 @@ pub fn process_pane(session: &mut Session, plugins: &Plugins, st: &mut ProcessUi
 
 pub fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>) {
     let mut fluid = session.prj.fluid.clone();
-    crate::ui_kit::card(ui, |ui| {
+    openecraft_ui::ui_kit::card(ui, |ui| {
         ui.weak(tr("Wires between the ports of fluid power and P&ID symbols are hoses / pipes: their own nets, numbered with the wire numbering, listed in the hose list."));
         let f = &mut fluid;
         ui.horizontal_wrapped(|ui| {
@@ -265,8 +256,8 @@ pub fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(us
     });
     open_fluid(session, fluid);
     ui.add_space(6.0);
-    crate::ui_kit::card(ui, |ui| {
-        crate::ui_kit::card_header(ui, tr("Fluid netlist"));
+    openecraft_ui::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card_header(ui, tr("Fluid netlist"));
         let nets = fluid::fluid_nets(&session.prj, &session.analysis.open);
         egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
             egui::Grid::new("fluidnets").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
@@ -292,7 +283,7 @@ pub fn hoses_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(us
 }
 
 pub fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<ReportId>, action: &mut Option<Action>) {
-    crate::ui_kit::toolbar(ui, |ui| {
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("Group")).clicked() {
                 *action = Some(Action::AddGroup);
@@ -332,7 +323,7 @@ pub fn groups_tab(session: &mut Session, ui: &mut egui::Ui, report: &mut Option<
 }
 
 pub fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, action: &mut Option<Action>) {
-    crate::ui_kit::toolbar(ui, |ui| {
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Rotate, tr("Synchronize")).on_hover_text(tr("Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts")).clicked() {
                 *action = Some(Action::Synchronize);
@@ -397,7 +388,7 @@ pub fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egu
 pub fn loops_tab(session: &mut Session, ui: &mut egui::Ui, jump: &mut Option<(usize, u64)>, report: &mut Option<ReportId>, action: &mut Option<Action>) {
     let idx = openecraft_core::index::Index::build(&session.prj);
     let loops = process::loops(&session.prj, &idx);
-    crate::ui_kit::toolbar(ui, |ui| {
+    openecraft_ui::ui_kit::toolbar(ui, |ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("Loop")).clicked() {
                 *action = Some(Action::AddLoop);

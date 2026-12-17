@@ -74,7 +74,7 @@ pub fn requests_pane(session: &mut Session, st: &mut RequestsUi, user: &str, ui:
         let mut new = false;
         let mut export = None;
         ui.scope(|ui| {
-            crate::ui_kit::toolbar(ui, |ui| {
+            openecraft_ui::ui_kit::toolbar(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     new = icons::text_button(ui, Icon::Plus, tr("New request")).clicked();
                     out.import = icons::text_button(ui, Icon::FolderOpen, tr("Import…")).on_hover_text(tr("CSV or JSON from another system; known numbers are updated")).clicked();
@@ -87,8 +87,8 @@ pub fn requests_pane(session: &mut Session, st: &mut RequestsUi, user: &str, ui:
                     ui.checkbox(&mut st.show_done, tr("Rejected and closed ones too"));
                 });
             });
-            egui::Panel::left("request_list").resizable(true).default_size(300.0).min_size(160.0).frame(egui::Frame::NONE).show(ui, |ui| {
-                crate::ui_kit::card(ui, |ui| {
+            egui::Panel::left("request_list").resizable(true).default_size(300.0).min_size(160.0).frame(egui::Frame::NONE.inner_margin(egui::Margin { right: 6, ..Default::default() })).show(ui, |ui| {
+                openecraft_ui::ui_kit::card(ui, |ui| {
                     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                         for r in review::sorted_requests(&session.prj) {
                             if r.status.is_done() && !st.show_done && st.selected != Some(r.id) {
@@ -112,12 +112,12 @@ pub fn requests_pane(session: &mut Session, st: &mut RequestsUi, user: &str, ui:
                     });
                 });
             });
-            egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| {
+            egui::CentralPanel::default().frame(egui::Frame::NONE.inner_margin(egui::Margin { left: 6, ..Default::default() })).show(ui, |ui| {
                 egui::ScrollArea::vertical().id_salt("request_details").auto_shrink([false, false]).show(ui, |ui| {
                     match st.selected.and_then(|id| session.prj.review.request(id).cloned()) {
                         Some(r) => request_details(session, st, user, &mut out, &mut drawn, ui, r),
                         None => {
-                            crate::ui_kit::card(ui, |ui| {
+                            openecraft_ui::ui_kit::card(ui, |ui| {
                                 ui.weak(tr("Select a request."));
                             });
                         }
@@ -208,7 +208,7 @@ pub fn requests_step(session: &mut Session, step: Step) -> Result<u64, String> {
 pub fn request_details(session: &Session, st: &mut RequestsUi, user: &str, out: &mut RequestsOut, drawn: &mut Drawn, ui: &mut egui::Ui, r: ChangeRequest) {
     {
         let mut e = r.clone();
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             egui::Grid::new(("request", r.id)).num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
                 ui.label(tr("Number"));
                 ui.text_edit_singleline(&mut e.number);
@@ -274,7 +274,7 @@ pub fn request_details(session: &Session, st: &mut RequestsUi, user: &str, out: 
         ui.add_space(6.0);
         let mut goto = None;
         let mut show_comment = None;
-        let (add_comment, delete) = crate::ui_kit::card(ui, |ui| {
+        let (add_comment, delete) = openecraft_ui::ui_kit::card(ui, |ui| {
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Affected pages ({})", e.pages.len())).strong()).id_salt(("request_pages", r.id)).show(ui, |ui| {
                 for (i, pg) in session.prj.pages.iter().enumerate() {
                     let mut on = e.pages.contains(&pg.id);
@@ -292,16 +292,16 @@ pub fn request_details(session: &Session, st: &mut RequestsUi, user: &str, out: 
                     });
                 }
             });
-            crate::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             let comments: Vec<(u64, u64, String)> = session.prj.review.live_comments().filter(|c| c.request == r.id).map(|c| (c.id, c.page, format!("#{} {}: {}", session.prj.review.comment_number(c.id), c.status.title(), c.text.lines().next().unwrap_or("")))).collect();
-            crate::ui_kit::card_header(ui, &tr_fmt!("Comments ({})", comments.len()));
+            openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("Comments ({})", comments.len()));
             for (id, page, text) in comments {
                 if ui.link(text).clicked() {
                     show_comment = Some((id, page));
                 }
             }
             let add_comment = icons::text_button(ui, Icon::Comment, tr("Comment on the current page")).on_hover_text(tr("Linked to this request")).clicked();
-            crate::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             let delete = icons::text_button(ui, Icon::Delete, tr("Delete request")).clicked();
             (add_comment, delete)
         });
