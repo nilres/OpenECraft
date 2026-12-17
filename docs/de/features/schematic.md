@@ -204,7 +204,7 @@ Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (
 Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen
 Kontaktspiegel mit allen Kontakten und deren Orten, Unterbrechungspunkte verweisen auf
 ihre Gegenstücke auf anderen Seiten. *Verbindungen › Querverweise…* legt das Format fest
-(Präfix, Trennzeichen, Zeile: `/3.4`, `3-4`, `/3.4.B`), wann die Struktur der Zielseite
+(Präfix, Trennzeichen, Zeile, Zeilentrennzeichen: `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), wann die Struktur der Zielseite
 gezeigt wird (wenn sie abweicht, immer, nie), wie die Zielseite genannt wird (mit vollem
 Namen oder nur mit ihrer Nummer im Abschnitt, wenn sie im Abschnitt der Seite mit dem
 Verweis liegt: `/19.4` statt `/1.4.19.4` auf Seite `1.4.14`), worauf Unterbrechungspunkte verweisen (alle anderen Punkte, Stern vom ersten
@@ -250,7 +250,9 @@ auf der Seite* legt fest, wo er steht; ein Symbol kann in der *Eigenschaftsplatz
 einen eigenen Platz haben, und Ziehen am Kontaktspiegel eines markierten Symbols
 platziert ihn von Hand (*Zurücksetzen* bringt ihn zurück). *Kontakte mit
 Anschlusspunkten* zeichnet eine Zeile je Kontakt mit seinen Anschlusspunkten und seinem
-Querverweis; *Kreuz mit Querverweisen* zeichnet stattdessen das klassische Kreuz: ein
+Querverweis und eine Zeile mit dem
+eigenen Symbol für eine Hilfsfunktion, die kein Kontakt ist (ein Arbeitsstromauslöser, ein
+Motorantrieb), die das Kreuz dem Kennzeichenblock überlässt; *Kreuz mit Querverweisen* zeichnet stattdessen das klassische Kreuz: ein
 Schließer und ein Öffner über einer Linie (die Hauptkontakte links davon, wenn es welche
 gibt) und darunter die Querverweise der Kontakte in ihren Spalten, einen Wechsler in
 beiden. Befehle:
@@ -579,6 +581,12 @@ definierten Potenziale, die noch kein Potenzialanschlusspunkt trägt; eines davo
 Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen, Adresse
 und Bezeichnungen zu platzieren. Befehl:
 `list_unplaced`.
+
+Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
+Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), ihrer
+Position und der Angabe, ob ihre Anschlüsse ausgewertet werden (`analysed`); ein
+Betriebsmittel, das nirgends platziert ist, hat eine leere Liste.
 
 ## Sprachen
 

@@ -1025,7 +1025,7 @@ fn rename_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn list_function_parts(prj: &Project, _: &Args) -> Result<Value, String> {
-    let rows = prj.pages.iter().flat_map(|page| page.symbols.iter().map(|s| {
+    let rows = prj.pages.iter().flat_map(|page| page.symbols.iter().filter(|s| !s.is_placement()).map(|s| {
         let object = Object::Function(s.id);
         let value = |key: &str| properties::get(prj, &object, key);
         json!({

@@ -148,7 +148,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   démarrage, sur la dernière page affichée avec les boîtes de dialogue alors ouvertes
   (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
   encore ouvert, et `set_setting` les refuse), et les réglages de l'utilisateur
-  ci-dessus ; d'autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
+  ci-dessus ; d'autres de la boîte de dialogue des paramètres suivront. `project.active_representation_types` liste les types de représentation
+  que le projet utilise, leurs clés séparées par des virgules (`multi_line,single_line` ;
+  vide : tous) : un symbole d'un autre type ne peut pas être placé avec `place_function` ou
+  `move_placement`, et un contrôle signale ceux déjà dessinés. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.
 - **Espaces de travail** : les espaces de travail enregistrés de l'éditeur vont dans un
   fichier avec *Affichage › Espaces de travail › Exporter les espaces de travail…* et
@@ -491,7 +494,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'une requête), `describe_tool` (description et paramètres) et `call_tool` (appelle
   n'importe quel outil par son nom). Des noms séparés par des virgules choisissent d'autres
   outils, `parts_*` tous les outils commençant par `parts_`, `*` tous les outils
-  (p. ex. `core,panel*,parts_*`).
+  (p. ex. `core,panel*,parts_*`). Nommer des outils limite le serveur à ceux-ci :
+  `find_tools`, `describe_tool` et `call_tool` ne trouvent, décrivent et appellent alors
+  que les outils nommés. Le serveur parle la révision MCP sans état `2026-07-28`
+  (`server/discover`, sans poignée de main) et les révisions à poignée de main
+  `2025-11-25`, `2025-06-18`, `2025-03-26` et `2024-11-05`.
 - Chaque outil du serveur MCP a un titre (son nom en mots) et des annotations, d'après
   lesquelles un client décide de demander ou non à son utilisateur avant un appel :
   `readOnlyHint` pour un outil qui ne modifie rien du projet (`list_…`, `get_…`, `check`,
