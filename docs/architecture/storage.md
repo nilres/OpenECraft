@@ -407,7 +407,8 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   `GraphicsSource::cells`) whose drawing the new folder's
   file holds (same hash, or read once and hashed) reads that file from now on, unloaded; one the new folder lacks
   (an undo step of a deleted page) is loaded, so the old folder may go. Drawings held in memory go on disk where the
-  new files hold them (`binder`). Saved as `.oec` or `.oecp`, the drawings on disk are loaded
+  new files hold them (`binder`). The drawn IDs of a file another program changes in the new folder reach the
+  ID counter of the project as those of the folder it was read from (`FolderGraphics::share_ids`). Saved as `.oec` or `.oecp`, the drawings on disk are loaded
   (`layout::hold_drawings`): the file holds them all; a project detached from its folder keeps them on disk. A read
   that keeps nothing (`with_graphics`, on a job) and the load of a cell before a save writes its file take a lock of
   the cell in turn: the job reads the file as it was. Equality of a page on disk not loaded and one in memory
