@@ -419,6 +419,9 @@ Coils and contacts	Spulen und Kontakte	Bobines et contacts	Bobinas y contactos
 Coils, valves, lamps, heaters and motors	Spulen, Ventile, Leuchten, Heizungen und Motoren	Bobines, vannes, voyants, chauffages et moteurs	Bobinas, válvulas, lámparas, calefactores y motores
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
+Colour of highlighted objects	Farbe hervorgehobener Objekte	Couleur des objets mis en évidence	Color de los objetos resaltados
+Colour of new objects being placed	Farbe neuer Objekte beim Platzieren	Couleur des nouveaux objets en cours de placement	Color de los objetos nuevos al colocarlos
+Colour of selected objects	Farbe ausgewählter Objekte	Couleur des objets sélectionnés	Color de los objetos seleccionados
 Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta la columna Segment
 Column of the main function	Spalte der Hauptfunktion	Colonne de la fonction principale	Columna de la función principal
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
@@ -655,6 +658,7 @@ Disconnector 4-pole	Trennschalter 4-polig	Sectionneur 4 pôles	Seccionador 4 pol
 Disconnector 4-pole, lockable	Trennschalter 4-polig, abschließbar	Sectionneur 4 pôles, cadenassable	Seccionador 4 polos, bloqueable
 Dishwasher	Geschirrspüler	Lave-vaisselle	Lavavajillas
 Displacement	Verdrängungsvolumen	Cylindrée	Cilindrada
+Distance at which the pointer snaps to a key point	Abstand, ab dem der Zeiger auf einen Fangpunkt springt	Distance à laquelle le pointeur s'accroche à un point clé	Distancia a la que el puntero se ajusta a un punto clave
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
@@ -1014,6 +1018,7 @@ Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
 Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
 Height of the room	Raumhöhe	Hauteur de la salle	Altura de la sala
 Hertz	Hertz	Hertz	Hercio
+Hide the axis triad of the 3D view	Achsenkreuz der 3D-Ansicht ausblenden	Masquer le trièdre des axes de la vue 3D	Ocultar el triedro de ejes de la vista 3D
 High-risk task area	Arbeitsplatz mit besonderer Gefährdung	Zone de travail à haut risque	Área de tarea de alto riesgo
 Higher-level product (-)	Übergeordnetes Produkt (-)	Produit de niveau supérieur (-)	Producto de nivel superior (-)
 Higher-level product of the page	Übergeordnetes Produkt der Seite	Produit de niveau supérieur de la page	Producto de nivel superior de la página
@@ -2298,6 +2303,7 @@ Single-pole switching devices in the line conductors	Einpolige Schaltgeräte in 
 Siren	Sirene	Sirène	Sirena
 Site address	Adresse des Aufstellorts	Adresse du site	Dirección del emplazamiento
 Size (mm)	Größe (mm)	Taille (mm)	Tamaño (mm)
+Size of the grips of a selected item	Größe der Griffe eines ausgewählten Elements	Taille des poignées d'un élément sélectionné	Tamaño de los tiradores de un elemento seleccionado
 Skipped	Übersprungen	Ignoré	Omitido
 Slats	Lamellen	Lames	Lamas
 Slats are above 0 and at most 500 mm wide and apart	Lamellen sind über 0 und höchstens 500 mm breit und voneinander entfernt	Les lames ont une largeur et un écartement supérieurs à 0 et d'au plus 500 mm	Las lamas tienen una anchura y una separación superiores a 0 y de 500 mm como máximo
@@ -2601,6 +2607,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The inner wall leaves the room	Die Innenwand verlässt den Raum	Le mur intérieur sort de la salle	La pared interior sale de la sala
 The installation page of {} is full	Die Installationsseite von {} ist voll	La page d'installation de {} est pleine	La página de instalación de {} está llena
 The item is no frame in an opening of a side wall	Das Element ist kein Rahmen in einer Öffnung einer Seitenwand	L'élément n'est pas un cadre dans une ouverture d'une paroi latérale	El elemento no es un marco en una abertura de una pared lateral
+The key of a library item needs its kind	Der Schlüssel eines Bibliothekselements braucht seine Art	La clé d'un élément de bibliothèque a besoin de son type	La clave de un elemento de biblioteca necesita su tipo
 The key {} is no ID of the form client.counter	Der Schlüssel {} ist keine ID der Form client.counter	La clé {} n'est pas un ID de la forme client.counter	La clave {} no es un ID de la forma client.counter
 The key {} is written more than once	Der Schlüssel {} ist mehrmals geschrieben	La clé {} est écrite plusieurs fois	La clave {} está escrita más de una vez
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Die Art der in Grundrissen als {} gezeichneten Geräte: sie stehen in ihren Räumen als Geräteanschlussdosen	Le type des appareils dessinés comme {} dans les plans : ils figurent dans leurs salles comme boîtes de raccordement d'appareil	El tipo de los aparatos dibujados como {} en los planos: figuran en sus salas como cajas de conexión de aparato
@@ -2709,6 +2716,7 @@ The rules of {} have not been compared with their documents: check them there	Di
 The scale of the floor plan must be greater than 0	Der Maßstab des Grundrisses muss größer als 0 sein	L'échelle du plan doit être supérieure à 0	La escala del plano debe ser mayor que 0
 The separator of join stays its first argument	Das Trennzeichen von join bleibt sein erstes Argument	Le séparateur de join reste son premier argument	El separador de join sigue siendo su primer argumento
 The slanted walls of {} rooms: they got corners at right angles	Die schrägen Wände von {} Räumen: sie haben rechtwinklige Ecken bekommen	Les murs en biais de {} salles : ils ont reçu des angles droits	Las paredes oblicuas de {} salas: han recibido esquinas en ángulo recto
+The source has no file of the library item {}	Die Quelle hat keine Datei des Bibliothekselements {}	La source n'a pas de fichier de l'élément de bibliothèque {}	El origen no tiene ningún archivo del elemento de biblioteca {}
 The step must be 1 or more	Der Schritt muss 1 oder mehr sein	Le pas doit être d'au moins 1	El paso debe ser 1 o más
 The subproject needs a name	Das Teilprojekt braucht einen Namen	Le sous-projet doit avoir un nom	El subproyecto necesita un nombre
 The supply is {}, the grid operator provides a {} ({})	Die Einspeisung ist {}, der Netzbetreiber stellt ein {} bereit ({})	L'alimentation est en {}, le gestionnaire de réseau fournit un {} ({})	La alimentación es {}, la distribuidora ofrece un {} ({})
@@ -2763,6 +2771,7 @@ Through-beam transmitter	Einweg-Lichtschranke Sender	Émetteur de barrière phot
 Thyristor	Thyristor	Thyristor	Tiristor
 Tightening torque	Anzugsdrehmoment	Couple de serrage	Par de apriete
 Tilted on a flat roof	Aufgeständert auf einem Flachdach	Incliné sur un toit plat	Inclinado en una cubierta plana
+Time a key point stays marked after the pointer left it	Dauer, die ein Fangpunkt markiert bleibt, nachdem der Zeiger ihn verlassen hat	Durée pendant laquelle un point clé reste marqué après le départ du pointeur	Tiempo que un punto clave sigue marcado después de que el puntero lo deja
 Time function	Zeitfunktion	Fonction de temporisation	Función de tiempo
 Time range	Zeitbereich	Plage de temps	Rango de tiempo
 Time relay coil KT (GB)	Spule Zeitrelais KT (GB)	Bobine de relais temporisé KT (GB)	Bobina de relé temporizado KT (GB)
@@ -3158,6 +3167,7 @@ yellow	gelb	jaune	amarillo
 {} cannot be changed for the project	{} kann nicht für das Projekt geändert werden	{} ne peut pas être modifié pour le projet	{} no se puede cambiar para el proyecto
 {} cannot be removed	{} kann nicht entfernt werden	{} ne peut pas être supprimé	{} no se puede quitar
 {} cannot be renamed	{} kann nicht umbenannt werden	{} ne peut pas être renommé	{} no se puede renombrar
+{} cannot be taken: another library item of the project has this key and is kept (take that item's row too, or rename it first)	{} kann nicht übernommen werden: ein anderes Bibliothekselement des Projekts hat diesen Schlüssel und bleibt erhalten (übernehmen Sie auch die Zeile dieses Elements oder benennen Sie es zuerst um)	{} ne peut pas être repris : un autre élément de bibliothèque du projet a cette clé et est conservé (reprenez aussi la ligne de cet élément ou renommez-le d'abord)	{} no se puede tomar: otro elemento de biblioteca del proyecto tiene esta clave y se conserva (tome también la fila de ese elemento o cámbiele el nombre primero)
 {} cards were found by their ID although their device tag changed	{} Karten wurden über ihre ID gefunden, obwohl sich ihr Betriebsmittelkennzeichen geändert hat	{} cartes ont été trouvées par leur ID bien que leur repère d'appareil ait changé	Se encontraron {} tarjetas por su ID aunque cambió su designación de dispositivo
 {} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} Änderungen des Operationsjournals widersprechen Änderungen, die inzwischen an den Dateien vorgenommen wurden: die Dateien behalten ihre Werte	{} modifications du journal des transactions entrent en conflit avec des modifications apportées entre-temps aux fichiers : les fichiers gardent leurs valeurs	{} cambios del diario de operaciones entran en conflicto con cambios hechos entretanto en los archivos: los archivos conservan sus valores
 {} changes of the operation journal were not in the files yet: they were replayed	{} Änderungen des Operationsjournals waren noch nicht in den Dateien: sie wurden erneut angewendet	{} modifications du journal des transactions n'étaient pas encore dans les fichiers : elles ont été rejouées	{} cambios del diario de operaciones aún no estaban en los archivos: se volvieron a aplicar
@@ -3208,6 +3218,7 @@ yellow	gelb	jaune	amarillo
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} enthält einen ungelösten Merge-Konflikt von git: die Datei wurde als Text zusammengeführt. Übernehmen Sie eine Version der Datei (git checkout --ours oder --theirs) und richten Sie dann den Merge-Treiber für geteilte Projekte ein (merge_project_file), bevor Sie erneut zusammenführen	{} contient un conflit de fusion git non résolu : le fichier a été fusionné comme du texte. Reprenez une version du fichier (git checkout --ours ou --theirs), puis configurez le pilote de fusion des projets fractionnés (merge_project_file) avant de fusionner à nouveau	{} contiene un conflicto de fusión de git sin resolver: el archivo se fusionó como texto. Tome una versión del archivo (git checkout --ours o --theirs) y configure después el controlador de fusión para proyectos divididos (merge_project_file) antes de volver a fusionar
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} enthält beide Seiten eines Merge-Konflikts: Lösen Sie den Konflikt in git und öffnen Sie das Projekt dann erneut	{} contient les deux côtés d'un conflit de fusion : résolvez le conflit dans git, puis rouvrez le projet	{} contiene ambos lados de un conflicto de fusión: resuelva el conflicto en git y vuelva a abrir el proyecto
 {} holds its project in project.oecdb, which this version no longer reads. The JSON files from before the conversion are in {}.	{} enthält sein Projekt in project.oecdb, das diese Version nicht mehr liest. Die JSON-Dateien von vor der Umwandlung liegen in {}.	{} contient son projet dans project.oecdb, que cette version ne lit plus. Les fichiers JSON antérieurs à la conversion se trouvent dans {}.	{} guarda su proyecto en project.oecdb, que esta versión ya no lee. Los archivos JSON anteriores a la conversión están en {}.
+{} holds no library items (no folder library)	{} enthält keine Bibliothekselemente (kein Ordner library)	{} ne contient aucun élément de bibliothèque (pas de dossier library)	{} no contiene elementos de biblioteca (no hay carpeta library)
 {} in all	{} insgesamt	{} au total	{} en total
 {} is a built-in function definition	{} ist eine eingebaute Funktionsdefinition	{} est une définition de fonction intégrée	{} es una definición de función integrada
 {} is a built-in property	{} ist eine eingebaute Eigenschaft	{} est une propriété intégrée	{} es una propiedad integrada
@@ -3242,6 +3253,7 @@ yellow	gelb	jaune	amarillo
 {} is no ID: an ID is a whole number of a client and a counter	{} ist keine ID: Eine ID ist eine ganze Zahl aus Client und Zähler	{} n'est pas un ID : un ID est un nombre entier formé d'un client et d'un compteur	{} no es un ID: un ID es un número entero formado por un cliente y un contador
 {} is no cabinet: only cabinets have a form of internal separation	{} ist kein Schaltschrank: Nur Schaltschränke haben eine Form der inneren Unterteilung	{} n’est pas une armoire : seules les armoires ont une forme de séparation interne	{} no es un armario: solo los armarios tienen una forma de separación interna
 {} is no cabinet: only cabinets have mounting planes	{} ist kein Schaltschrank: Nur Schaltschränke haben Montageebenen	{} n'est pas une armoire : seules les armoires ont des plans de montage	{} no es un armario: solo los armarios tienen planos de montaje
+{} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)	{} ist kein Bibliothekselement des Abgleichs, das übernommen werden kann (Namen sind <kind>:<key>, wie der Probelauf sie auflistet)	{} n'est pas un élément de bibliothèque de la synchronisation pouvant être repris (les noms sont <kind>:<key>, tels que l'essai à blanc les liste)	{} no es un elemento de biblioteca de la sincronización que se pueda tomar (los nombres son <kind>:<key>, como los lista la prueba)
 {} is no luminaire for the ceiling	{} ist keine Deckenleuchte	{} n'est pas un luminaire de plafond	{} no es una luminaria de techo
 {} is no protective device of a final circuit in the schematic	{} ist kein Schutzorgan eines Endstromkreises im Schaltplan	{} n'est pas un appareil de protection d'un circuit terminal du schéma	{} no es un dispositivo de protección de un circuito final del esquema
 {} is no socket outlet, switch, light or heating element	{} ist weder Steckdose noch Schalter, Leuchte oder Heizelement	{} n'est ni une prise, ni un interrupteur, ni un luminaire, ni un élément chauffant	{} no es una toma de corriente, un interruptor, una luminaria ni un elemento calefactor
@@ -3286,6 +3298,7 @@ yellow	gelb	jaune	amarillo
 {} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behält seine Struktur: seine Hauptfunktionen liegen in verschiedenen Strukturkästen oder Regionen ({})	{} garde sa structure : ses fonctions principales se trouvent dans des cadres de structure ou des régions différents ({})	{} conserva su estructura: sus funciones principales están en recuadros de estructura o regiones distintos ({})
 {} keeps its structure: {} exists already	{} behält seine Struktur: {} existiert bereits	{} garde sa structure : {} existe déjà	{} conserva su estructura: {} ya existe
 {} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)	{} Arten von Datensätzen oder Zeichnungen auf den Stromlaufplanseiten konnten nicht gelesen werden (fehlende Zeichnungen, unbekannte Datensätze)	{} types d'enregistrements ou de dessins sur les pages de schéma n'ont pas pu être lus (dessins manquants, enregistrements inconnus)	{} tipos de registros o dibujos de las páginas de esquema no se pudieron leer (dibujos que faltan, registros desconocidos)
+{} library items were changed on both sides without a history: their dates are those of their files	{} Bibliothekselemente wurden auf beiden Seiten ohne Verlauf geändert: ihre Daten sind die ihrer Dateien	{} éléments de bibliothèque ont été modifiés des deux côtés sans historique : leurs dates sont celles de leurs fichiers	{} elementos de biblioteca se cambiaron en ambos lados sin historial: sus fechas son las de sus archivos
 {} library items were changed outside the history (by an older version, a merge or by hand); their next change links them again	{} Bibliothekselemente wurden außerhalb des Verlaufs geändert (von einer älteren Version, einem Merge oder von Hand); ihre nächste Änderung verknüpft sie wieder	{} éléments de bibliothèque ont été modifiés hors de l'historique (par une version plus ancienne, une fusion ou à la main) ; leur prochaine modification les relie à nouveau	{} elementos de biblioteca se cambiaron fuera del historial (por una versión anterior, una fusión o a mano); su próximo cambio los vuelve a enlazar
 {} lies on the common edge of the regions {} and {}, which give it different values	{} liegt auf der gemeinsamen Kante der Regionen {} und {}, die ihm verschiedene Werte geben	{} se trouve sur le bord commun des régions {} et {}, qui lui donnent des valeurs différentes	{} está en el borde común de las regiones {} y {}, que le dan valores distintos
 {} lies outside page {}	{} liegt außerhalb von Seite {}	{} se trouve hors de la page {}	{} está fuera de la página {}
@@ -3338,6 +3351,7 @@ yellow	gelb	jaune	amarillo
 {} structure identifiers of pages and structure boxes saved as row ids	{} Strukturkennzeichen von Seiten und Strukturboxen werden als Zeilen-IDs gespeichert	{} identifiants de structure des pages et des cadres de structure enregistrés comme identifiants de ligne	{} identificadores de estructura de páginas y cuadros de estructura guardados como identificadores de fila
 {} structure identifiers of report blocks and pre-planning saved as row ids	{} Strukturkennzeichen von Berichtsblöcken und der Vorplanung werden als Zeilen-IDs gespeichert	{} identifiants de structure des blocs de rapport et de la pré-planification enregistrés comme identifiants de ligne	{} identificadores de estructura de bloques de informe y de la planificación previa guardados como identificadores de fila
 {} symbols, {} wires, {} texts / graphics	{} Symbole, {} Leitungen, {} Texte / Grafiken	{} symboles, {} fils, {} textes / graphiques	{} símbolos, {} hilos, {} textos / gráficos
+{} takes a colour written #rrggbb, not {}	{} nimmt eine Farbe in der Form #rrggbb, nicht {}	{} prend une couleur écrite #rrggbb, pas {}	{} admite un color escrito #rrggbb, no {}
 {} takes a whole number from {} to {}	{} nimmt eine ganze Zahl von {} bis {}	{} prend un nombre entier de {} à {}	{} admite un número entero de {} a {}
 {} takes no named values	{} nimmt keine benannten Werte	{} ne prend pas de valeurs nommées	{} no admite valores con nombre
 {} takes {} values	{} nimmt {} Werte an	{} prend {} valeurs	{} admite {} valores
