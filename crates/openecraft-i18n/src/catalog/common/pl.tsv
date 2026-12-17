@@ -42,6 +42,7 @@ At rest	W spoczynku
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
+Average	Średnia
 Average illuminance	Średnie natężenie oświetlenia
 Barrier	Osłona
 Below	Poniżej
@@ -185,6 +186,7 @@ Diode	Dioda
 Direction	Kierunek
 Discard	Odrzuć
 Discard changes	Odrzuć zmiany
+Discard the unsaved changes of {}?	Odrzucić niezapisane zmiany w {}?
 Disconnector, main switch	Odłącznik, wyłącznik główny
 Display	Wyświetlanie
 Document	Dokument
@@ -453,7 +455,6 @@ No protection {}	Brak ochrony {}
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
 No report block {}	Brak bloku raportu {}
-No report definition named {}	Brak definicji raportu o nazwie {}
 No room named {}	Brak pomieszczenia o nazwie {}
 No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
 No rule {}	Brak reguły {}
@@ -778,7 +779,6 @@ Structure	Struktura
 Subproject name	Nazwa podprojektu
 Subsystem	Podsystem
 Successor	Następca
-Sum	Suma
 Summary	Podsumowanie
 Supplier	Dostawca
 Supply	Zasilanie mediami
@@ -814,6 +814,7 @@ Texts	Teksty
 The PLC plugin is switched off	Wtyczka PLC jest wyłączona
 The change could not be made an undo step and was not made	Zmiana nie mogła zostać krokiem cofania i nie została wykonana
 The doors shown closed (otherwise they are left out and the inside shows)	Drzwi pokazane jako zamknięte (w przeciwnym razie są pomijane i widać wnętrze)
+The first {} of {} rows	Pierwsze {} z {} wierszy
 The freestanding PV array {} stands outside the plot boundary	Naziemne pole PV {} stoi poza granicą działki
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Olśnienie jest oceniane na przyjętych miejscach siedzących: w siatce, na siedząco, patrząc wzdłuż obu osi pomieszczenia
 The glare rating UGR {} is above its limit of {}	Wskaźnik olśnienia UGR {} przekracza swoją wartość graniczną {}

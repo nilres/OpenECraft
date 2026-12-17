@@ -66,7 +66,11 @@ type At = (Object, Option<Node>);
 
 /// The table of a report definition after its code step (`ReportDef::code`), one of `steps`.
 pub fn run_with(prj: &Project, an: &Analysis, def: &ReportDef, steps: &ReportSteps) -> Result<Table, String> {
-    let table = run(prj, def)?;
+    after_step(prj, an, def, run(prj, def)?, steps)
+}
+
+/// `table`, the rows of `def`, after its code step; without one as it is.
+pub fn after_step(prj: &Project, an: &Analysis, def: &ReportDef, table: Table, steps: &ReportSteps) -> Result<Table, String> {
     if def.code.is_empty() {
         return Ok(table);
     }
@@ -101,6 +105,12 @@ fn fitted(step: &str, mut t: Table, pages: usize) -> Result<Table, String> {
 /// The table of a report definition without its code step; a format that does not parse or names a property that
 /// the objects of the root do not have is refused.
 pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
+    run_until(prj, def, &|| false)
+}
+
+/// Whether `def` can run: it names nothing this version does not know, its formats parse and name properties that the
+/// objects of the root have. Reads no rows.
+pub fn check(prj: &Project, def: &ReportDef) -> Result<(), String> {
     if let Some(name) = def.unknown() {
         return Err(tr_fmt!("The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version", name));
     }
@@ -111,8 +121,17 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
             return Err(error);
         }
     }
+    Ok(())
+}
+
+/// [`run`] for a job beside the window: ends soon once `cancelled`, with an error or a table that is no use.
+pub fn run_until(prj: &Project, def: &ReportDef, cancelled: &dyn Fn() -> bool) -> Result<Table, String> {
+    check(prj, def)?;
     let _kept = keep_device_symbols(prj);
     let eval = |(obj, element): &At, text: &str| -> Value {
+        if cancelled() {
+            return Value::Empty;
+        }
         let found = match element {
             None => evaluate_text(prj, obj, text),
             Some(element) => evaluate_at(prj, obj, element, text),
@@ -125,6 +144,9 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
     let each = def.each.trim();
     let mut rows: Vec<(At, Target, Vec<Value>)> = Vec::new();
     for (obj, target) in objects(prj, &def.root) {
+        if cancelled() {
+            return Err(String::new());
+        }
         let whole = (obj, None);
         if !def.filter.trim().is_empty() && !eval(&whole, &def.filter).truth() {
             continue;

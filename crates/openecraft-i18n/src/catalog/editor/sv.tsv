@@ -310,7 +310,6 @@ Automatic configuration	Automatisk konfiguration
 Automatic placement	Automatisk placering
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisk: som ritningen avgör; Aldrig: inga korsreferenser; Alltid: även de som funktionen bredvid av samma enhet visar
 Automatic: {}	Automatiskt: {}
-Average	Medel
 Avoid:	Undvik:
 Back	Tillbaka
 Back to its automatic place	Tillbaka till den automatiska platsen
@@ -1495,7 +1494,6 @@ Linked file	Länkad fil
 Linked to this request	Länkad till den här begäran
 Links between buildings	Förbindelser mellan byggnader
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Länkar magnetventiler med spolen med samma nummer (-QM3 › -MB3) och kopierar funktionstexter
-List of values	Lista med värden
 List projects	Lista projekt
 Listening on {}	Lyssnar på {}
 Live	Spänningsförande
@@ -1576,7 +1574,6 @@ Master data	Grunddata
 Max. pressure	Max. tryck
 Max. width	Max. bredd
 Maximize	Maximera
-Maximum	Maximum
 Maximum fill of a carrier	Högsta fyllnadsgrad för en kabelbärare
 Mean: typical operation	Medel: typisk drift
 Measure	Mät
@@ -1599,7 +1596,6 @@ Millimetres of the drawing per millimetre of the page	Millimeter av ritningen pe
 Min. bend radius	Min. böjradie
 Minimize	Minimera
 Minimize the ribbon	Minimera menyfliksområdet
-Minimum	Minimum
 Mirror	Spegelvänd
 Mirror (selection or symbol being placed)	Spegla (markering eller symbol som placeras)
 Mixed	Blandat
@@ -2934,6 +2930,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Rummens dagsljus över tomtens väderår beräknas himmelsruta för himmelsruta; belysningsvyn och årets panel visar det när det är klart.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Rummens dagsljus över tomtens väderår: den andel av användningstimmarna där det ensamt når den krävda belysningsstyrkan, de för mörka och för ljusa timmarna, soltimmarna och varje timme under året för det valda rummet
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dagarna från vänster till höger, varje dags timmar nerifrån och upp, i färgerna för medelbelysningsstyrkan över arbetsplanet; linjerna markerar användningstimmarna
+The definition was changed meanwhile: Save replaces that version	Definitionen har ändrats under tiden: Spara ersätter den versionen
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Apparaten eller kopplingsdosan i gruppen som nästa apparats kabel kommer från: gruppen förgrenas där
 The devices do not fit onto the rail	Apparaterna får inte plats på skenan
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens apparater med tillstånd, spänning och ström samt projektets scenarier

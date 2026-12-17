@@ -306,7 +306,6 @@ Automatic configuration	自動構成
 Automatic placement	自動配置
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	自動：図面の判断どおり。表示しない：相互参照なし。常に：同じ機器の隣の機能が表示するものも
 Automatic: {}	自動: {}
-Average	平均
 Avoid:	回避:
 Back	戻る
 Back to its automatic place	自動の位置に戻す
@@ -1469,7 +1468,6 @@ Linked data	リンクされたデータ
 Linked file	リンクされたファイル
 Linked to this request	この依頼にリンク
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	電磁弁を同じ番号のコイル (-QM3 › -MB3) とリンクし、機能テキストをコピーします
-List of values	値のリスト
 List projects	プロジェクトを一覧表示
 Listening on {}	{} で待機中
 Live	通電中
@@ -1550,7 +1548,6 @@ Master data	マスターデータ
 Max. pressure	最大圧力
 Max. width	最大幅
 Maximize	最大化
-Maximum	最大
 Maximum fill of a carrier	支持材の最大占有率
 Mean: typical operation	平均：通常運転
 Measure	測定
@@ -1573,7 +1570,6 @@ Millimetres of the drawing per millimetre of the page	ページの 1 ミリメ�
 Min. bend radius	最小曲げ半径
 Minimize	最小化
 Minimize the ribbon	リボンを最小化
-Minimum	最小
 Mirror	反転
 Mirror (selection or symbol being placed)	反転 (選択内容または配置中のシンボル)
 Mixed	混在
@@ -2884,6 +2880,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	部屋の年間の昼光は、敷地の年間気象に基づき、天空パッチごとに計算されます。完了すると照明ビューと年間ペインに表示されます。
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	敷地の年間気象に基づく部屋の昼光: 昼光だけで必要照度に達する使用時間の割合、暗すぎる時間と明るすぎる時間、日照時間、そして選んだ部屋の1年の各時間
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	左から右へ日、各日の時間を下から上へ、作業面の平均照度の色で表示。線は使用時間を示します
+The definition was changed meanwhile: Save replaces that version	その間に定義が変更されました。保存するとその版が置き換えられます
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	次の機器のケーブルの接続元となる回路の機器またはジャンクションボックス：回路はそこで分岐します
 The devices do not fit onto the rail	デバイスがレールに収まりません
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	シミュレーションのデバイスとその状態、電圧、電流、およびプロジェクトのシナリオ

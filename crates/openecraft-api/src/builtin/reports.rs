@@ -145,8 +145,15 @@ fn define_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-/// Whether `def` may be stored: a snake_case name that no built-in report has, formats that parse.
-pub fn check_definition(prj: &Project, def: &ReportDef) -> Result<(), String> {
+/// Whether `def` may be stored and runs on the project as it is.
+fn check_definition(prj: &Project, def: &ReportDef) -> Result<(), String> {
+    check_item(prj, def)?;
+    openecraft_analysis::report_def::run(prj, def).map(|_| ())
+}
+
+/// Whether `def` may be stored: a snake_case name that no built-in report has, formats that parse. Makes no rows: the
+/// report designer asks on the thread of the window.
+pub fn check_item(prj: &Project, def: &ReportDef) -> Result<(), String> {
     if !crate::is_snake_case(&def.name) {
         return Err(tr_fmt!("The name of a report definition must be snake_case: {}", def.name));
     }
@@ -157,13 +164,16 @@ pub fn check_definition(prj: &Project, def: &ReportDef) -> Result<(), String> {
     if !def.code.is_empty() && !crate::is_snake_case(&def.code) {
         return Err(tr_fmt!("Unknown report step: {}", def.code));
     }
-    openecraft_analysis::report_def::run(prj, def).map(|_| ())
+    openecraft_analysis::report_def::check(prj, def)
 }
 
 /// Stores a checked definition in the place of the one named `replacing` (`define_report`, the report designer):
 /// that one renamed and changed, else a definition of the same name, else a new one at the end. Another
-/// definition of the new name is refused.
+/// definition of the new name is refused, and so is renaming one that report blocks or pages use.
 pub fn store_definition(prj: &mut Project, replacing: &str, def: ReportDef) -> Result<(), String> {
+    if def.name != replacing && prj.forms.report_defs.iter().any(|d| d.name == replacing) {
+        unused(prj, replacing)?;
+    }
     let defs = &mut prj.forms.report_defs;
     if def.name != replacing && defs.iter().any(|d| d.name == def.name) {
         return Err(tr_fmt!("A report definition named {} exists already", def.name));
@@ -196,15 +206,28 @@ fn users_of_report(prj: &Project, name: &str) -> Vec<String> {
     blocks.chain(pages.filter(own).map(|p| p.name.clone())).collect()
 }
 
+/// Refuses to take away the name of a report that report blocks or pages use.
+fn unused(prj: &Project, name: &str) -> Result<(), String> {
+    let users = users_of_report(prj, name);
+    if users.is_empty() {
+        Ok(())
+    } else {
+        Err(tr_fmt!("{} is used by: {}", name, users.join(", ")))
+    }
+}
+
+/// Deletes the definition `name` (`delete_report`, the report designer); one that report blocks or pages use is refused.
+pub fn delete_definition(prj: &mut Project, name: &str) -> Result<(), String> {
+    unused(prj, name)?;
+    let i = prj.forms.report_defs.iter().position(|d| d.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report definition named {}", name)))?;
+    prj.forms.report_defs.remove(i);
+    Ok(())
+}
+
 fn delete_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
-        let users = users_of_report(prj, name);
-        if !users.is_empty() {
-            return Err(tr_fmt!("{} is used by: {}", name, users.join(", ")));
-        }
-        let i = prj.forms.report_defs.iter().position(|d| d.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report definition named {}", name)))?;
-        prj.forms.report_defs.remove(i);
+        delete_definition(prj, name)?;
         Ok(json!({ "removed": name }))
     })
 }

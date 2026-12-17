@@ -1345,6 +1345,7 @@ impl App {
     fn replace_project_in(&mut self, fs: Option<openecraft_core::fsys::Fs>, read_only: bool, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
         self.forms_ui.forget_typed(self.current);
+        self.report_designer_ui.forget_project(self.current);
         self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();

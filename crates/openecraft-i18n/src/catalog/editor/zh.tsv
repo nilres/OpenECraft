@@ -306,7 +306,6 @@ Automatic configuration	自动组态
 Automatic placement	自动放置
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	自动：由图纸决定；从不：无交叉引用；始终：也显示同一设备相邻功能显示的引用
 Automatic: {}	自动：{}
-Average	平均
 Avoid:	避开：
 Back	返回
 Back to its automatic place	恢复到自动位置
@@ -1470,7 +1469,6 @@ Linked data	链接的数据
 Linked file	关联文件
 Linked to this request	已关联到此请求
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	将电磁阀与编号相同的线圈关联 (-QM3 › -MB3) 并复制功能文本
-List of values	值列表
 List projects	列出项目
 Listening on {}	运行于 {}
 Live	带电
@@ -1551,7 +1549,6 @@ Master data	主数据
 Max. pressure	最大压力
 Max. width	最大宽度
 Maximize	最大化
-Maximum	最大值
 Maximum fill of a carrier	电缆桥架的最大填充率
 Mean: typical operation	平均：典型运行
 Measure	测量
@@ -1574,7 +1571,6 @@ Millimetres of the drawing per millimetre of the page	图纸的毫米数，对�
 Min. bend radius	最小弯曲半径
 Minimize	最小化
 Minimize the ribbon	最小化功能区
-Minimum	最小值
 Mirror	镜像
 Mirror (selection or symbol being placed)	镜像（所选内容或正在放置的符号）
 Mixed	混合
@@ -2884,6 +2880,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	房间在场地全年气象下的日光按天空分块逐块计算；完成后照明视图和年窗格会显示它。
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	房间在场地全年气象下的日光：仅靠日光即达到要求照度的使用小时占比、过暗和过亮的小时数、日照小时数，以及所选房间一年中的每个小时
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	各天从左到右，每天的各小时从下到上，以工作面平均照度的颜色表示；线条标出使用小时
+The definition was changed meanwhile: Save replaces that version	定义在此期间已更改：保存将替换该版本
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	下一个设备的电缆所来自的回路设备或接线盒：回路在此分支
 The devices do not fit onto the rail	设备无法放入导轨
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	仿真的设备及其状态、电压和电流，以及项目的场景

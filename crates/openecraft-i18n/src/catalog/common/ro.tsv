@@ -42,6 +42,7 @@ At rest	În repaus
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
+Average	Medie
 Average illuminance	Iluminare medie
 Barrier	Barieră
 Below	Dedesubt
@@ -184,6 +185,7 @@ Diode	Diodă
 Direction	Direcție
 Discard	Renunțare
 Discard changes	Renunță la modificări
+Discard the unsaved changes of {}?	Renunțați la modificările nesalvate din {}?
 Disconnector, main switch	Separator, întrerupător principal
 Display	Afișare
 Document	Document
@@ -449,7 +451,6 @@ No protection {}	Nicio protecție {}
 No protective measure of its own	Fără măsură de protecție proprie
 No report block named {}	Niciun bloc de raport cu numele {}
 No report block {}	Niciun bloc de raport {}
-No report definition named {}	Nicio definiție de raport cu numele {}
 No room named {}	Nicio încăpere cu numele {}
 No routed wire {} – {}	Niciun conductor pozat {} – {}
 No rule {}	Nicio regulă {}
@@ -774,7 +775,6 @@ Structure	Structură
 Subproject name	Nume subproiect
 Subsystem	Subsistem
 Successor	Succesor
-Sum	Sumă
 Summary	Rezumat
 Supplier	Furnizor
 Supply	Alimentare
@@ -810,6 +810,7 @@ Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
+The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii
 The glare rating UGR {} is above its limit of {}	Indicele de orbire UGR {} depășește limita sa de {}

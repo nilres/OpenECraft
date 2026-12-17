@@ -310,7 +310,6 @@ Automatic configuration	Automatická konfigurace
 Automatic placement	Automatické umístění
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automaticky: jak rozhodne výkres; Nikdy: žádné křížové odkazy; Vždy: i ty, které ukazuje sousední funkce téhož zařízení
 Automatic: {}	Automaticky: {}
-Average	Průměr
 Avoid:	Vyhnout se:
 Back	Zpět
 Back to its automatic place	Zpět na automatické místo
@@ -1495,7 +1494,6 @@ Linked file	Propojený soubor
 Linked to this request	Propojeno s tímto požadavkem
 Links between buildings	Propojení mezi budovami
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Propojí elektromagnetické ventily s cívkou stejného čísla (-QM3 › -MB3) a zkopíruje texty funkcí
-List of values	Seznam hodnot
 List projects	Vypsat projekty
 Listening on {}	Naslouchá na {}
 Live	Pod napětím
@@ -1576,7 +1574,6 @@ Master data	Kmenová data
 Max. pressure	Max. tlak
 Max. width	Max. šířka
 Maximize	Maximalizovat
-Maximum	Maximum
 Maximum fill of a carrier	Maximální zaplnění nosné konstrukce
 Mean: typical operation	Střední: typický provoz
 Measure	Měřit
@@ -1599,7 +1596,6 @@ Millimetres of the drawing per millimetre of the page	Milimetry výkresu na mili
 Min. bend radius	Min. poloměr ohybu
 Minimize	Minimalizovat
 Minimize the ribbon	Minimalizovat pás karet
-Minimum	Minimum
 Mirror	Zrcadlit
 Mirror (selection or symbol being placed)	Zrcadlit (výběr nebo umísťovaný symbol)
 Mixed	Smíšené
@@ -2934,6 +2930,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Denní světlo místností za meteorologický rok pozemku se počítá pole oblohy po poli oblohy; zobrazení osvětlení a panel roku ho ukážou, až bude hotovo.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Denní světlo místností za meteorologický rok pozemku: podíl hodin využití, v nichž samo dosáhne požadované osvětlenosti, příliš tmavé a příliš světlé hodiny, hodiny slunce a každá hodina roku vybrané místnosti
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dny zleva doprava, hodiny každého zdola nahoru, v barvách průměrné osvětlenosti přes pracovní rovinu; čáry vyznačují hodiny využití
+The definition was changed meanwhile: Save replaces that version	Definice se mezitím změnila: Uložit nahradí tuto verzi
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Přístroj nebo odbočná krabice obvodu, ze které vede kabel dalšího přístroje: tam se obvod větví
 The devices do not fit onto the rail	Přístroje se na lištu nevejdou
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Přístroje simulace s jejich stavem, napětím a proudem a scénáře projektu

@@ -547,6 +547,22 @@ pub enum ReportRoot {
 }
 
 impl ReportRoot {
+    /// The kinds this version knows, in the order they are offered; a new one is entered here and in
+    /// [`ReportRoot::title`].
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part];
+
+    /// The name of the kind as it is shown; that of a newer version as it is stored.
+    pub fn title(&self) -> &str {
+        match self {
+            ReportRoot::Page => tr("Pages"),
+            ReportRoot::Device => tr("Devices"),
+            ReportRoot::Function => tr("Functions"),
+            ReportRoot::Cable => tr("Cables"),
+            ReportRoot::Part => tr("Parts"),
+            ReportRoot::Unknown(name) => name,
+        }
+    }
+
     /// The kind of object whose properties the formats of a definition read.
     pub fn class(&self) -> ObjectClass {
         match self {
@@ -604,4 +620,22 @@ pub enum Aggregate {
     /// The name of one of a newer version, as [`ReportRoot::Unknown`].
     #[serde(untagged)]
     Unknown(String),
+}
+
+impl Aggregate {
+    /// The aggregates this version knows, in the order they are offered.
+    pub const ALL: &'static [Aggregate] = &[Aggregate::Count, Aggregate::Sum, Aggregate::Min, Aggregate::Max, Aggregate::Avg, Aggregate::List];
+
+    /// The name of the aggregate as it is shown; that of a newer version as it is stored.
+    pub fn title(&self) -> &str {
+        match self {
+            Aggregate::Count => tr("Count"),
+            Aggregate::Sum => tr("Sum"),
+            Aggregate::Min => tr("Minimum"),
+            Aggregate::Max => tr("Maximum"),
+            Aggregate::Avg => tr("Average"),
+            Aggregate::List => tr("List of values"),
+            Aggregate::Unknown(name) => name,
+        }
+    }
 }

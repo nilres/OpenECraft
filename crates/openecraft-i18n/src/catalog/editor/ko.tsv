@@ -306,7 +306,6 @@ Automatic configuration	자동 구성
 Automatic placement	자동 배치
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	자동: 도면이 결정; 안 함: 상호 참조 없음; 항상: 같은 장치의 옆 기능이 표시하는 것도
 Automatic: {}	자동: {}
-Average	평균
 Avoid:	회피:
 Back	뒤로
 Back to its automatic place	자동 위치로 되돌리기
@@ -1467,7 +1466,6 @@ Linked data	연결된 데이터
 Linked file	연결된 파일
 Linked to this request	이 요청에 연결됨
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	솔레노이드 밸브를 번호가 같은 코일과 연결하고(-QM3 › -MB3) 기능 텍스트를 복사합니다
-List of values	값 목록
 List projects	프로젝트 나열
 Listening on {}	{}에서 수신 대기 중
 Live	통전 중
@@ -1548,7 +1546,6 @@ Master data	마스터 데이터
 Max. pressure	최대 압력
 Max. width	최대 너비
 Maximize	최대화
-Maximum	최대
 Maximum fill of a carrier	케이블 지지대의 최대 충전율
 Mean: typical operation	평균: 일반 운전
 Measure	측정
@@ -1571,7 +1568,6 @@ Millimetres of the drawing per millimetre of the page	페이지 1밀리미터당
 Min. bend radius	최소 굽힘 반경
 Minimize	최소화
 Minimize the ribbon	리본 최소화
-Minimum	최소
 Mirror	대칭
 Mirror (selection or symbol being placed)	대칭(선택 항목 또는 배치 중인 심볼)
 Mixed	혼합
@@ -2881,6 +2877,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	방의 연간 주광은 부지의 연간 기상에 대해 하늘 패치별로 계산됩니다. 완료되면 조명 보기와 연간 창에 표시됩니다.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	부지의 연간 기상에 대한 방의 주광: 주광만으로 필요 조도에 도달하는 사용 시간의 비율, 너무 어둡거나 너무 밝은 시간, 일조 시간, 그리고 선택한 방의 연간 모든 시간
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	왼쪽에서 오른쪽으로 날, 아래에서 위로 각 날의 시간을, 작업면 평균 조도의 색으로 표시합니다. 선은 사용 시간을 나타냅니다
+The definition was changed meanwhile: Save replaces that version	그동안 정의가 변경되었습니다. 저장하면 그 버전이 바뀝니다
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	다음 장치의 케이블이 시작되는 회로의 장치 또는 정션 박스: 회로가 그곳에서 분기됩니다
 The devices do not fit onto the rail	장치가 레일에 맞지 않습니다
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	시뮬레이션의 장치와 그 상태, 전압, 전류 및 프로젝트의 시나리오

@@ -310,7 +310,6 @@ Automatic configuration	Automatische configuratie
 Automatic placement	Automatische plaatsing
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatisch: zoals de tekening bepaalt; Nooit: geen kruisverwijzingen; Altijd: ook die welke de functie ernaast van hetzelfde apparaat toont
 Automatic: {}	Automatisch: {}
-Average	Gemiddeld
 Avoid:	Vermijden:
 Back	Terug
 Back to its automatic place	Terug naar de automatische plaats
@@ -1495,7 +1494,6 @@ Linked file	Gekoppeld bestand
 Linked to this request	Gekoppeld aan dit verzoek
 Links between buildings	Verbindingen tussen gebouwen
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Koppelt magneetventielen aan de spoel met hetzelfde nummer (-QM3 › -MB3) en kopieert functieteksten
-List of values	Lijst met waarden
 List projects	Projecten weergeven
 Listening on {}	Luistert op {}
 Live	Onder spanning
@@ -1576,7 +1574,6 @@ Master data	Stamgegevens
 Max. pressure	Max. druk
 Max. width	Max. breedte
 Maximize	Maximaliseren
-Maximum	Maximum
 Maximum fill of a carrier	Maximale vulling van een kabeldrager
 Mean: typical operation	Gemiddeld: typisch bedrijf
 Measure	Meten
@@ -1599,7 +1596,6 @@ Millimetres of the drawing per millimetre of the page	Millimeter van de tekening
 Min. bend radius	Min. buigradius
 Minimize	Minimaliseren
 Minimize the ribbon	Het lint minimaliseren
-Minimum	Minimum
 Mirror	Spiegelen
 Mirror (selection or symbol being placed)	Spiegelen (selectie of symbool dat wordt geplaatst)
 Mixed	Gemengd
@@ -2934,6 +2930,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Het daglicht van de ruimtes over het weerjaar van het perceel wordt hemelvlak voor hemelvlak berekend; de verlichtingsweergave en het paneel van het jaar tonen het als het klaar is.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Het daglicht van de ruimtes over het weerjaar van het perceel: het aandeel van de gebruiksuren waarin het alleen de vereiste verlichtingssterkte haalt, de te donkere en te heldere uren, de zonuren, en elk uur van het jaar van de gekozen ruimte
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	De dagen van links naar rechts, de uren van elk van onder naar boven, in de kleuren van de verlichtingssterkte gemiddeld over het werkvlak; de lijnen markeren de gebruiksuren
+The definition was changed meanwhile: Save replaces that version	De definitie is intussen gewijzigd: Opslaan vervangt die versie
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Het apparaat of de aftakdoos van de groep waar de kabel van het volgende apparaat vandaan komt: daar vertakt de groep
 The devices do not fit onto the rail	De apparaten passen niet op de rail
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	De apparaten van de simulatie met hun toestand, spanning en stroom, en de scenario's van het project

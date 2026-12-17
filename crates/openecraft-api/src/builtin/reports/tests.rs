@@ -310,6 +310,14 @@ fn a_definition_that_a_report_block_or_page_uses_is_not_deleted() {
     let error = delete(&used).unwrap_err();
     assert!(error.contains("Parts") && error.contains("S77"), "{error}");
     assert!(delete(&stored).is_ok());
+    // Nor does it get another name, which would leave the block and the page without it; a new title is no matter.
+    let mut def = stored.forms.report_defs[0].clone();
+    def.name = "parts".into();
+    assert_eq!(store_definition(&mut used, "parts_by_number", def.clone()).unwrap_err(), error);
+    store_definition(&mut stored.clone(), "parts_by_number", def.clone()).unwrap();
+    (def.name, def.title) = ("parts_by_number".into(), "Other".into());
+    store_definition(&mut used, "parts_by_number", def).unwrap();
+    assert_eq!(used.forms.report_defs[0].title, "Other");
 }
 
 #[test]

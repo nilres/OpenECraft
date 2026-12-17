@@ -42,6 +42,7 @@ At rest	初始状态
 Automatic	自动
 Automation	自动化
 Aux	辅助
+Average	平均
 Average illuminance	平均照度
 Below	下方
 Bill of materials	物料清单
@@ -180,6 +181,7 @@ Diode	二极管
 Direction	方向
 Discard	放弃
 Discard changes	放弃更改
+Discard the unsaved changes of {}?	要放弃 {} 未保存的更改吗？
 Disconnector, main switch	隔离开关、主开关
 Display	显示
 Document	文档
@@ -444,7 +446,6 @@ No protection {}	没有保护 {}
 No protective measure of its own	没有自身的保护措施
 No report block named {}	没有名为 {} 的报表块
 No report block {}	没有报表块 {}
-No report definition named {}	没有名为 {} 的报表定义
 No room named {}	没有名为 {} 的房间
 No routed wire {} – {}	没有已布线的导线 {} – {}
 No rule {}	没有规则 {}
@@ -768,7 +769,6 @@ Structure	结构
 Subproject name	子项目名称
 Subsystem	子系统
 Successor	后续产品
-Sum	总和
 Summary	摘要
 Supplier	供应商
 Supply	供给
@@ -804,6 +804,7 @@ Texts	文本
 The PLC plugin is switched off	PLC 插件已关闭
 The change could not be made an undo step and was not made	无法将此更改记录为撤销步骤，因此未执行
 The doors shown closed (otherwise they are left out and the inside shows)	显示关闭的门（否则省略门，可看到内部）
+The first {} of {} rows	前 {} 行，共 {} 行
 The freestanding PV array {} stands outside the plot boundary	地面光伏阵列 {} 位于场地边界之外
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	眩光按假定座位评定：在网格上，坐姿，沿房间两轴方向看
 The glare rating UGR {} is above its limit of {}	眩光评级 UGR {} 超出其限值 {}

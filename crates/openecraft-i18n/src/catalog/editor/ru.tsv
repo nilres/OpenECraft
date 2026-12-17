@@ -310,7 +310,6 @@ Automatic configuration	Автоматическая конфигурация
 Automatic placement	Автоматическое размещение
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Автоматически: как решает чертёж; Никогда: без перекрёстных ссылок; Всегда: также те, что показывает соседняя функция того же устройства
 Automatic: {}	Автоматически: {}
-Average	Среднее
 Avoid:	Избегать:
 Back	Назад
 Back to its automatic place	Вернуть на автоматическое место
@@ -1494,7 +1493,6 @@ Linked file	Связанный файл
 Linked to this request	Связано с этим запросом
 Links between buildings	Связи между зданиями
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Связывает электромагнитные клапаны с катушкой с тем же номером (-QM3 › -MB3) и копирует тексты функций
-List of values	Список значений
 List projects	Список проектов
 Listening on {}	Прослушивание {}
 Live	Под напряжением
@@ -1575,7 +1573,6 @@ Master data	Основные данные
 Max. pressure	Макс. давление
 Max. width	Макс. ширина
 Maximize	Развернуть
-Maximum	Максимум
 Maximum fill of a carrier	Максимальное заполнение кабельной конструкции
 Mean: typical operation	Средняя: типичная работа
 Measure	Измерить
@@ -1598,7 +1595,6 @@ Millimetres of the drawing per millimetre of the page	Миллиметры че�
 Min. bend radius	Мин. радиус изгиба
 Minimize	Свернуть
 Minimize the ribbon	Свернуть ленту
-Minimum	Минимум
 Mirror	Отразить
 Mirror (selection or symbol being placed)	Отразить (выделенное или размещаемый символ)
 Mixed	Разные
@@ -2933,6 +2929,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Дневной свет помещений за год погоды участка рассчитывается по сегментам неба; вид освещения и панель года показывают его, когда он готов.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Дневной свет помещений за год погоды участка: доля часов использования, в которые он один достигает требуемой освещённости, слишком тёмные и слишком яркие часы, часы солнца и каждый час года выбранного помещения
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Дни слева направо, часы каждого снизу вверх, в цветах освещённости в среднем по рабочей плоскости; линии отмечают часы использования
+The definition was changed meanwhile: Save replaces that version	Определение тем временем изменилось: «Сохранить» заменит эту версию
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Устройство или распределительная коробка цепи, от которой идёт кабель следующего устройства: там цепь разветвляется
 The devices do not fit onto the rail	Устройства не помещаются на рейку
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Устройства симуляции с их состоянием, напряжением и током, а также сценарии проекта

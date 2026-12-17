@@ -454,7 +454,8 @@ impl App {
             T::SymbolEditor => self.symbol_editor_pane(ui),
             T::Forms => self.forms_pane(ui),
             T::ReportDesigner => {
-                if let Some((page, id)) = super::report_designer_ui::report_designer_pane(&mut self.session, &mut self.report_designer_ui, ui) {
+                let view_only = self.view_only();
+                if let Some((page, id)) = super::report_designer_ui::report_designer_pane(&mut self.session, &mut self.report_designer_ui, &self.plugins, self.current, view_only, ui) {
                     self.goto(page, id);
                 }
             }

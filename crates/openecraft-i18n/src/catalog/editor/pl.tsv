@@ -310,7 +310,6 @@ Automatic configuration	Konfiguracja automatyczna
 Automatic placement	Automatyczne rozmieszczenie
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatycznie: jak zdecyduje rysunek; Nigdy: bez odsyłaczy; Zawsze: także te, które pokazuje sąsiednia funkcja tego samego urządzenia
 Automatic: {}	Automatycznie: {}
-Average	Średnia
 Avoid:	Omijaj:
 Back	Wstecz
 Back to its automatic place	Powrót do automatycznego miejsca
@@ -1496,7 +1495,6 @@ Linked file	Powiązany plik
 Linked to this request	Powiązane z tym wnioskiem
 Links between buildings	Połączenia między budynkami
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Wiąże zawory elektromagnetyczne z cewką o tym samym numerze (-QM3 › -MB3) i kopiuje teksty funkcji
-List of values	Lista wartości
 List projects	Wyświetl projekty
 Listening on {}	Nasłuchuje na {}
 Live	Pod napięciem
@@ -1577,7 +1575,6 @@ Master data	Dane podstawowe
 Max. pressure	Maks. ciśnienie
 Max. width	Maks. szerokość
 Maximize	Maksymalizuj
-Maximum	Maksimum
 Maximum fill of a carrier	Maksymalne wypełnienie nośnika kabli
 Mean: typical operation	Średnia: typowa praca
 Measure	Zmierz
@@ -1600,7 +1597,6 @@ Millimetres of the drawing per millimetre of the page	Milimetry rysunku na milim
 Min. bend radius	Min. promień gięcia
 Minimize	Minimalizuj
 Minimize the ribbon	Minimalizuj wstążkę
-Minimum	Minimum
 Mirror	Odbij
 Mirror (selection or symbol being placed)	Odbicie lustrzane (zaznaczenie lub umieszczany symbol)
 Mixed	Mieszane
@@ -2935,6 +2931,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Światło dzienne pomieszczeń w ciągu roku pogodowego działki jest obliczane pole nieba po polu nieba; widok oświetlenia i panel roku pokazują je, gdy jest gotowe.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Światło dzienne pomieszczeń w ciągu roku pogodowego działki: udział godzin użytkowania, w których samo osiąga wymagane natężenie oświetlenia, godziny zbyt ciemne i zbyt jasne, godziny słońca oraz każda godzina roku wybranego pomieszczenia
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Dni od lewej do prawej, godziny każdego od dołu do góry, w kolorach natężenia oświetlenia średnio na płaszczyźnie roboczej; linie oznaczają godziny użytkowania
+The definition was changed meanwhile: Save replaces that version	Definicja zmieniła się w międzyczasie: Zapisz zastępuje tamtą wersję
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Urządzenie lub puszka rozgałęźna obwodu, z której wychodzi kabel następnego urządzenia: tam obwód się rozgałęzia
 The devices do not fit onto the rail	Urządzenia nie mieszczą się na szynie
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Urządzenia symulacji z ich stanem, napięciem i prądem oraz scenariusze projektu

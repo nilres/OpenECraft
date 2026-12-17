@@ -1,53 +1,188 @@
 //! Report designer (roadmap 3.20, PR 2): edits a report definition of the project – its kind of
-//! object, filter, rows per element, groups, sorts and columns as formats – with a live preview
-//! of its first rows. Saving stores the same item `define_report` stores, as one undo step.
+//! object, filter, rows per element, groups, sorts and columns as formats – with a preview of its
+//! first rows, which a job makes beside the window. Every project window has a draft of its own ([`Edit`]).
+//! Saving stores the same item `define_report` stores, as one undo step.
 
 use super::edit_copy;
 use super::electrical_ui::table_grid;
+use crate::jobs::{Ctx, Job};
 use crate::session::Session;
+use openecraft_analysis::report_def;
+use openecraft_api::builtin::reports;
+use openecraft_api::Plugins;
+use openecraft_core::analysis::Analysis;
+use openecraft_core::ext::ReportSteps;
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot, ReportSort};
 use openecraft_core::model::Project;
 use openecraft_core::table::Table;
-use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_i18n::{lang, tr, tr_const, tr_fmt, with_lang, Lang};
 use openecraft_ui::icons::{self, Icon};
 use std::borrow::Cow;
+use std::collections::HashMap;
 
-/// The rows the preview shows at most.
+/// The rows the preview shows at most, the total row apart.
 pub const PREVIEW_ROWS: usize = 50;
 
-/// The state of the pane: the definition being edited and the name it was loaded under.
+/// The seconds without a change after which the preview is made again: typing a format makes no report per key.
+const PAUSE: f64 = 0.4;
+
+/// The state of the pane: the definition edited in each project window.
 #[derive(Default)]
 pub struct ReportDesignerUi {
-    pub draft: ReportDef,
-    /// The name of the stored definition the draft replaces; empty for a new one.
-    pub from: String,
-    pub error: Option<String>,
-    /// The preview of the draft as it was last computed, with the draft it was computed for.
-    preview: Option<(ReportDef, Result<Table, String>)>,
+    edits: HashMap<u32, Edit>,
 }
 
 impl ReportDesignerUi {
-    /// Edits the stored definition `name`, or a new one when there is none.
-    pub fn load(&mut self, prj: &Project, name: &str) {
-        match prj.forms.report_defs.iter().find(|d| d.name == name) {
-            Some(d) => (self.draft, self.from) = (d.clone(), d.name.clone()),
-            None => (self.draft, self.from) = (new_definition(prj), String::new()),
-        }
-        self.error = None;
+    /// What is edited in the window `project`, which shows `prj`: its first definition to begin with, else a new one.
+    pub fn edit(&mut self, project: u32, prj: &Project) -> &mut Edit {
+        self.edits.entry(project).or_insert_with(|| {
+            let mut edit = Edit::default();
+            edit.load(prj, prj.forms.report_defs.first().map(|d| d.name.as_str()).unwrap_or_default());
+            edit
+        })
     }
 
-    /// The first rows of the draft's table, computed again when the draft changed.
-    pub fn preview(&mut self, prj: &Project) -> &Result<Table, String> {
-        if self.preview.as_ref().is_none_or(|(d, _)| *d != self.draft) {
-            let t = openecraft_analysis::report_def::run(prj, &self.draft).map(|mut t| {
-                t.rows.truncate(PREVIEW_ROWS);
-                t.targets.truncate(PREVIEW_ROWS);
-                t
-            });
-            self.preview = Some((self.draft.clone(), t));
-        }
-        &self.preview.as_ref().expect("computed above").1
+    /// Drops the draft of a window that was closed or shows another project now.
+    pub fn forget_project(&mut self, project: u32) {
+        self.edits.remove(&project);
     }
+}
+
+/// A definition being edited.
+#[derive(Default)]
+pub struct Edit {
+    pub draft: ReportDef,
+    /// The name of the stored definition the draft replaces; empty for a new one.
+    pub from: String,
+    /// What the draft began as: without a change it follows the project.
+    base: ReportDef,
+    /// The stored definition was changed elsewhere since, while the draft has changes of its own.
+    outside: bool,
+    /// The definition asked for while the draft has changes; empty: a new one.
+    ask: Option<String>,
+    pub error: Option<String>,
+    /// The last preview and what it was made of.
+    table: Option<(MadeOf, Result<Preview, String>)>,
+    job: Option<(MadeOf, Job<Result<Preview, String>>)>,
+    /// What a preview is wanted of, and since when (the time of the window, seconds).
+    wanted: Option<(MadeOf, f64)>,
+}
+
+/// What a preview was made of: the draft, the state of the project (`Prj::generation`), the language and whether a
+/// plugin had its code step.
+#[derive(Clone, PartialEq)]
+struct MadeOf {
+    draft: ReportDef,
+    generation: u64,
+    lang: Lang,
+    step: bool,
+}
+
+/// The table of a draft cut to [`PREVIEW_ROWS`] and its total row, with the number of rows it has.
+struct Preview {
+    table: Table,
+    rows: usize,
+}
+
+impl Edit {
+    /// Edits the stored definition `name`, or a new one when there is none.
+    pub fn load(&mut self, prj: &Project, name: &str) {
+        if let Some((_, job)) = &self.job {
+            job.cancel();
+        }
+        let stored = prj.forms.report_defs.iter().find(|d| !name.is_empty() && d.name == name).cloned();
+        let from = stored.as_ref().map(|d| d.name.clone()).unwrap_or_default();
+        let draft = stored.unwrap_or_else(|| new_definition(prj));
+        // The job stays until it ends, so that only one runs at a time.
+        *self = Edit { base: draft.clone(), draft, from, job: self.job.take(), ..Edit::default() };
+    }
+
+    /// Whether the draft has changes that are not stored.
+    pub fn changed(&self) -> bool {
+        self.draft != self.base
+    }
+
+    /// Edits the definition `name` (empty: a new one), after a question when the draft has changes.
+    fn open(&mut self, prj: &Project, name: &str) {
+        if self.changed() {
+            self.ask = Some(name.to_string());
+        } else {
+            self.load(prj, name);
+        }
+    }
+
+    /// Follows the project: undo, another user or an agent may have changed the stored definition. A draft without
+    /// changes shows it as it is now, one with changes is kept.
+    pub fn follow(&mut self, prj: &Project) {
+        let defs = &prj.forms.report_defs;
+        if !self.draft.name.is_empty() && (self.from.is_empty() || self.from == self.draft.name) && defs.contains(&self.draft) {
+            (self.from, self.base, self.outside) = (self.draft.name.clone(), self.draft.clone(), false);
+        } else if self.from.is_empty() {
+            self.outside = false;
+        } else if let Some(stored) = defs.iter().find(|d| d.name == self.from) {
+            if self.changed() {
+                self.outside = *stored != self.base;
+            } else {
+                (self.draft, self.base) = (stored.clone(), stored.clone());
+            }
+        } else {
+            // Gone (undo of its first save, deleted elsewhere): the draft is kept as a new one that is not stored.
+            self.from.clear();
+            (self.base, self.outside) = (ReportDef::default(), false);
+        }
+    }
+
+    /// Takes the preview a job has made and has it made again when the draft or the project changed, once neither
+    /// did for [`PAUSE`]; one job at a time, the one before is cancelled. `now` is the time of the window. Answers
+    /// whether the preview is the one of the draft.
+    fn refresh(&mut self, prj: &Project, generation: u64, plugins: &Plugins, ctx: &egui::Context, now: f64) -> bool {
+        let step = plugins.report_steps().any(|s| s.name == self.draft.code);
+        let of = MadeOf { draft: self.draft.clone(), generation, lang: lang(), step };
+        if self.wanted.as_ref().is_none_or(|(wanted, _)| *wanted != of) {
+            self.wanted = Some((of.clone(), now));
+            if let Some((_, job)) = &self.job {
+                job.cancel();
+            }
+        }
+        if let Some(done) = self.job.as_ref().and_then(|(_, job)| job.take()) {
+            if let Some((made_of, _)) = self.job.take().filter(|(_, job)| !job.is_cancelled()) {
+                self.table = Some((made_of, done.unwrap_or_else(Err)));
+            }
+        }
+        if self.table.as_ref().is_some_and(|(made_of, _)| *made_of == of) {
+            return true;
+        }
+        if self.job.is_some() {
+            return false;
+        }
+        let wait = self.wanted.as_ref().map_or(0.0, |(_, since)| since + PAUSE - now);
+        if self.table.is_some() && wait > 0.0 {
+            ctx.request_repaint_after(std::time::Duration::from_secs_f64(wait));
+            return false;
+        }
+        let (prj, def, steps, lang) = (prj.clone(), of.draft.clone(), plugins.report_step_map(), of.lang);
+        let work = move |c: &Ctx| with_lang(lang, || preview(&prj, &def, &steps, &|| c.cancelled()));
+        self.job = Some((of, Job::start_with(tr("Preview").to_string(), ctx, work)));
+        false
+    }
+}
+
+/// The first rows of the report of `def`, after its code step, as a report page shows it.
+fn preview(prj: &Project, def: &ReportDef, steps: &ReportSteps, cancelled: &dyn Fn() -> bool) -> Result<Preview, String> {
+    openecraft_core::frame::with_column_offsets(prj, || {
+        let mut table = report_def::run_until(prj, def, cancelled)?;
+        if !def.code.is_empty() && !cancelled() {
+            // The analysis is for the step alone; without one the table says so.
+            let an = if steps.contains_key(&def.code) { openecraft_analysis::builtin_analysis(prj) } else { Analysis::default() };
+            table = report_def::after_step(prj, &an, def, table, steps)?;
+        }
+        let rows = table.rows.len().saturating_sub(table.sum_rows);
+        if rows > PREVIEW_ROWS {
+            table.rows.drain(PREVIEW_ROWS..rows);
+            table.targets.drain(PREVIEW_ROWS..rows);
+        }
+        Ok(Preview { table, rows })
+    })
 }
 
 /// A new definition: a free name, a list of the pages with their names.
@@ -57,136 +192,181 @@ pub fn new_definition(prj: &Project) -> ReportDef {
 }
 
 /// Stores the draft in the place of the definition it was loaded from, as `define_report` does.
-pub fn save(prj: &mut Project, st: &ReportDesignerUi) -> Result<(), String> {
-    openecraft_api::builtin::reports::check_definition(prj, &st.draft)?;
-    openecraft_api::builtin::reports::store_definition(prj, &st.from, st.draft.clone())
+pub fn save(prj: &mut Project, st: &Edit) -> Result<(), String> {
+    reports::check_item(prj, &st.draft)?;
+    reports::store_definition(prj, &st.from, st.draft.clone())
 }
 
-/// Deletes the stored definition the draft was loaded from.
-pub fn delete(prj: &mut Project, name: &str) -> Result<(), String> {
-    let i = prj.forms.report_defs.iter().position(|d| d.name == name).ok_or_else(|| tr_fmt!("No report definition named {}", name))?;
-    prj.forms.report_defs.remove(i);
-    Ok(())
-}
-
-const ROOTS: [(ReportRoot, &str); 5] = [
-    (ReportRoot::Page, tr_const!("Pages")),
-    (ReportRoot::Device, tr_const!("Devices")),
-    (ReportRoot::Function, tr_const!("Functions")),
-    (ReportRoot::Cable, tr_const!("Cables")),
-    (ReportRoot::Part, tr_const!("Parts")),
-];
-
-const AGGREGATES: [(Option<Aggregate>, &str); 7] = [
-    (None, tr_const!("First value")),
-    (Some(Aggregate::Count), tr_const!("Count")),
-    (Some(Aggregate::Sum), tr_const!("Sum")),
-    (Some(Aggregate::Min), tr_const!("Minimum")),
-    (Some(Aggregate::Max), tr_const!("Maximum")),
-    (Some(Aggregate::Avg), tr_const!("Average")),
-    (Some(Aggregate::List), tr_const!("List of values")),
-];
-
-/// Draws the pane; gives the page and item of a preview row the user jumps to.
-pub fn report_designer_pane(session: &mut Session, st: &mut ReportDesignerUi, ui: &mut egui::Ui) -> Option<(usize, u64)> {
-    let names: Vec<String> = session.prj.forms.report_defs.iter().map(|d| d.name.clone()).collect();
-    if st.draft.name.is_empty() && st.from.is_empty() {
-        st.load(&session.prj, names.first().map(String::as_str).unwrap_or_default());
-    }
-    ui.horizontal(|ui| {
+/// Draws the pane for the window `project`; `view_only`: its project is only viewed here. Gives the page and item of
+/// a preview row the user jumps to.
+pub fn report_designer_pane(session: &mut Session, st: &mut ReportDesignerUi, plugins: &Plugins, project: u32, view_only: bool, ui: &mut egui::Ui) -> Option<(usize, u64)> {
+    let st = st.edit(project, &session.prj);
+    st.follow(&session.prj);
+    let names: Vec<String> = session.prj.forms.report_defs.iter().map(|d| d.name.clone()).filter(|n| !n.is_empty()).collect();
+    ui.horizontal_wrapped(|ui| {
         let shown = if st.from.is_empty() { tr("New report definition").to_string() } else { st.from.clone() };
         egui::ComboBox::from_id_salt("report_designer_pick").selected_text(shown).show_ui(ui, |ui| {
             for n in &names {
-                if ui.selectable_label(*n == st.from, n.as_str()).clicked() {
-                    st.load(&session.prj, n);
+                if ui.selectable_label(*n == st.from, n.as_str()).clicked() && *n != st.from {
+                    st.open(&session.prj, n);
                 }
             }
         });
         if icons::text_button(ui, Icon::Plus, tr("New")).clicked() {
-            st.load(&session.prj, "");
+            st.open(&session.prj, "");
         }
-        if icons::text_button(ui, Icon::Check, tr("Save")).on_hover_text(tr("Stores the definition in the project: a report of its name beside the built-in ones")).clicked() {
+        let why = |r: egui::Response| if view_only { r.on_disabled_hover_text(tr("Read only")) } else { r };
+        let can_save = !view_only && (st.from.is_empty() || st.changed());
+        let save_button = ui.add_enabled_ui(can_save, |ui| icons::text_button(ui, Icon::Check, tr("Save"))).inner;
+        if why(save_button).on_hover_text(tr("Stores the definition in the project: a report of its name beside the built-in ones")).clicked() {
             st.error = edit_copy(session, "define_report", |prj| save(prj, st)).err();
             if st.error.is_none() {
-                st.from = st.draft.name.clone();
+                (st.from, st.base, st.outside, st.ask) = (st.draft.name.clone(), st.draft.clone(), false, None);
             }
         }
-        let stored = !st.from.is_empty();
-        if ui.add_enabled_ui(stored, |ui| icons::button(ui, Icon::Delete, tr("Delete report definition"))).inner.clicked() {
-            let name = st.from.clone();
-            st.error = edit_copy(session, "delete_report", |prj| delete(prj, &name)).err();
-            if st.error.is_none() {
-                st.load(&session.prj, "");
+        let can_delete = !view_only && !st.from.is_empty();
+        if why(ui.add_enabled_ui(can_delete, |ui| icons::button(ui, Icon::Delete, tr("Delete report definition"))).inner).clicked() {
+            match edit_copy(session, "delete_report", |prj| reports::delete_definition(prj, &st.from)) {
+                Ok(()) => st.load(&session.prj, ""),
+                Err(e) => st.error = Some(e),
             }
         }
     });
+    if let Some(name) = st.ask.clone() {
+        ui.horizontal_wrapped(|ui| {
+            ui.colored_label(ui.visuals().warn_fg_color, tr_fmt!("Discard the unsaved changes of {}?", st.draft.name));
+            if ui.button(tr("Discard")).clicked() {
+                st.load(&session.prj, &name);
+            }
+            if ui.button(tr("Cancel")).clicked() {
+                st.ask = None;
+            }
+        });
+    }
+    if st.outside {
+        ui.horizontal_wrapped(|ui| {
+            ui.colored_label(ui.visuals().warn_fg_color, tr("The definition was changed meanwhile: Save replaces that version"));
+            if ui.button(tr("Reload")).clicked() {
+                let from = st.from.clone();
+                st.load(&session.prj, &from);
+            }
+        });
+    }
     if let Some(e) = &st.error {
         ui.colored_label(ui.visuals().error_fg_color, e.as_str());
     }
     ui.separator();
-    egui::ScrollArea::vertical().id_salt("report_designer_scroll").show(ui, |ui| {
-        definition_ui(ui, &mut st.draft);
-        ui.separator();
-        ui.strong(tr("Preview"));
-        let mut jump = None;
-        match st.preview(&session.prj) {
-            Ok(t) => table_grid(ui, "report_designer_preview", t, &mut jump),
-            Err(e) => {
-                ui.colored_label(ui.visuals().error_fg_color, e.as_str());
+    egui::ScrollArea::vertical()
+        .id_salt("report_designer_scroll")
+        .show(ui, |ui| {
+            definition_ui(ui, &mut st.draft, plugins);
+            ui.separator();
+            let now = ui.input(|i| i.time);
+            let current = st.refresh(&session.prj, session.prj.generation(), plugins, ui.ctx(), now);
+            ui.horizontal(|ui| {
+                ui.strong(tr("Preview"));
+                if !current {
+                    ui.spinner();
+                }
+            });
+            let mut jump = None;
+            match st.table.as_ref().map(|(_, made)| made) {
+                Some(Ok(p)) => {
+                    if p.rows > PREVIEW_ROWS {
+                        ui.weak(tr_fmt!("The first {} of {} rows", PREVIEW_ROWS, p.rows));
+                    }
+                    table_grid(ui, "report_designer_preview", &p.table, &mut jump);
+                }
+                Some(Err(e)) => {
+                    ui.colored_label(ui.visuals().error_fg_color, e.as_str());
+                }
+                None => {}
             }
-        }
-        jump
-    })
-    .inner
+            // The table may be of the project before its last change.
+            jump.filter(|(page, _)| *page < session.prj.pages.len())
+        })
+        .inner
 }
 
-fn definition_ui(ui: &mut egui::Ui, d: &mut ReportDef) {
+/// A text field as wide as the pane allows.
+fn field(ui: &mut egui::Ui, text: &mut String) -> egui::Response {
+    let width = (ui.available_width() - 40.0).clamp(120.0, 320.0);
+    ui.add(egui::TextEdit::singleline(text).desired_width(width))
+}
+
+fn definition_ui(ui: &mut egui::Ui, d: &mut ReportDef, plugins: &Plugins) {
     egui::Grid::new("report_designer_def").num_columns(2).show(ui, |ui| {
         ui.label(tr("Name"));
-        ui.text_edit_singleline(&mut d.name);
+        field(ui, &mut d.name);
         ui.end_row();
         ui.label(tr("Title"));
-        ui.text_edit_singleline(&mut d.title);
+        field(ui, &mut d.title);
         ui.end_row();
         ui.label(tr("A row for"));
-        let shown = ROOTS.iter().find(|(r, _)| *r == d.root).map(|(_, t)| tr(t)).unwrap_or_default();
+        let shown = d.root.title().to_string();
         egui::ComboBox::from_id_salt("report_designer_root").selected_text(shown).show_ui(ui, |ui| {
-            for (r, t) in ROOTS {
-                ui.selectable_value(&mut d.root, r, tr(t));
+            for r in ReportRoot::ALL {
+                ui.selectable_value(&mut d.root, r.clone(), r.title());
             }
         });
         ui.end_row();
         ui.label(tr("Filter"));
-        ui.text_edit_singleline(&mut d.filter).on_hover_text(tr("A format that gives true for the objects listed; empty: all of them"));
+        field(ui, &mut d.filter).on_hover_text(tr("A format that gives true for the objects listed; empty: all of them"));
         ui.end_row();
         ui.label(tr("A row per element of"));
-        ui.text_edit_singleline(&mut d.each).on_hover_text(tr("A set of each object, such as connection_points or device_parts; empty: a row per object"));
-        ui.end_row();
-        ui.label(tr("Groups"));
-        let mut groups = d.groups.join("\n");
-        if ui.add(egui::TextEdit::multiline(&mut groups).desired_rows(2)).on_hover_text(tr("One format per line: objects equal in all of them share a row")).changed() {
-            d.groups = groups.lines().map(str::to_string).filter(|g| !g.trim().is_empty()).collect();
-        }
+        field(ui, &mut d.each).on_hover_text(tr("A set of each object, such as connection_points or device_parts; empty: a row per object"));
         ui.end_row();
         ui.label(tr("Total row"));
         ui.checkbox(&mut d.total, "");
         ui.end_row();
         ui.label(tr("Code step"));
-        ui.text_edit_singleline(&mut d.code).on_hover_text(tr("A step of a plugin that changes the table (list_report_steps); empty: none"));
+        let steps: Vec<(&str, String)> = plugins.report_steps().map(|s| (s.name.as_str(), openecraft_api::params::text(&s.title).to_string())).collect();
+        let shown = match steps.iter().find(|(name, _)| *name == d.code) {
+            Some((_, title)) => title.clone(),
+            None if d.code.is_empty() => tr("(none)").to_string(),
+            None => d.code.clone(),
+        };
+        let combo = egui::ComboBox::from_id_salt("report_designer_code").selected_text(shown).show_ui(ui, |ui| {
+            ui.selectable_value(&mut d.code, String::new(), tr("(none)"));
+            for (name, title) in &steps {
+                ui.selectable_value(&mut d.code, name.to_string(), title.as_str());
+            }
+        });
+        combo.response.on_hover_text(tr("A step of a plugin that changes the table (list_report_steps); empty: none"));
         ui.end_row();
     });
     ui.separator();
-    ui.strong(tr("Sort by"));
+    ui.strong(tr("Groups")).on_hover_text(tr("One format per line: objects equal in all of them share a row"));
     let mut remove = None;
-    egui::Grid::new("report_designer_sorts").num_columns(3).show(ui, |ui| {
-        for (i, s) in d.sorts.iter_mut().enumerate() {
-            ui.text_edit_singleline(&mut s.format);
-            ui.checkbox(&mut s.descending, tr("Descending"));
+    egui::Grid::new("report_designer_groups").num_columns(2).show(ui, |ui| {
+        for (i, g) in d.groups.iter_mut().enumerate() {
+            field(ui, g);
             if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                 remove = Some(i);
             }
             ui.end_row();
         }
+    });
+    if let Some(i) = remove {
+        d.groups.remove(i);
+    }
+    if icons::text_button(ui, Icon::Plus, tr("Group")).clicked() {
+        d.groups.push(String::new());
+    }
+    ui.separator();
+    ui.strong(tr("Sort by"));
+    let mut remove = None;
+    egui::ScrollArea::horizontal().id_salt("report_designer_sorts_scroll").show(ui, |ui| {
+        egui::Grid::new("report_designer_sorts").num_columns(3).show(ui, |ui| {
+            for (i, s) in d.sorts.iter_mut().enumerate() {
+                ui.add(egui::TextEdit::singleline(&mut s.format).desired_width(220.0));
+                ui.checkbox(&mut s.descending, tr("Descending"));
+                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                    remove = Some(i);
+                }
+                ui.end_row();
+            }
+        });
     });
     if let Some(i) = remove {
         d.sorts.remove(i);
@@ -199,9 +379,14 @@ fn definition_ui(ui: &mut egui::Ui, d: &mut ReportDef) {
     columns_ui(ui, &mut d.columns);
 }
 
+/// The name of an aggregate of a column; none: the first value.
+fn aggregate_title(a: Option<&Aggregate>) -> &str {
+    a.map_or_else(|| tr("First value"), Aggregate::title)
+}
+
 fn columns_ui(ui: &mut egui::Ui, columns: &mut Vec<ReportColumn>) {
     let (mut remove, mut up) = (None, None);
-    egui::Grid::new("report_designer_columns").num_columns(9).striped(true).show(ui, |ui| {
+    let grid = |ui: &mut egui::Ui| {
         for h in [tr_const!("Header"), tr_const!("Format"), tr_const!("Width"), tr_const!("Aggregate"), tr_const!("Optional"), tr_const!("Device tags"), tr_const!("Device links")] {
             ui.strong(tr(h));
         }
@@ -210,15 +395,16 @@ fn columns_ui(ui: &mut egui::Ui, columns: &mut Vec<ReportColumn>) {
         ui.end_row();
         for (i, c) in columns.iter_mut().enumerate() {
             let mut header = c.header.to_string();
-            if ui.text_edit_singleline(&mut header).changed() {
+            if ui.add(egui::TextEdit::singleline(&mut header).desired_width(140.0)).changed() {
                 c.header = Cow::Owned(header);
             }
             ui.add(egui::TextEdit::singleline(&mut c.format).code_editor().desired_width(220.0));
             ui.add(egui::DragValue::new(&mut c.width).range(0.0..=20.0).clamp_existing_to_range(false).speed(0.1));
-            let shown = AGGREGATES.iter().find(|(a, _)| *a == c.aggregate).map(|(_, t)| tr(t)).unwrap_or_default();
+            let shown = aggregate_title(c.aggregate.as_ref()).to_string();
             egui::ComboBox::from_id_salt(("report_designer_aggregate", i)).selected_text(shown).show_ui(ui, |ui| {
-                for (a, t) in AGGREGATES {
-                    ui.selectable_value(&mut c.aggregate, a, tr(t));
+                ui.selectable_value(&mut c.aggregate, None, aggregate_title(None));
+                for a in Aggregate::ALL {
+                    ui.selectable_value(&mut c.aggregate, Some(a.clone()), a.title());
                 }
             });
             ui.checkbox(&mut c.optional, "").on_hover_text(tr("Left out when it is empty in every row"));
@@ -232,7 +418,9 @@ fn columns_ui(ui: &mut egui::Ui, columns: &mut Vec<ReportColumn>) {
             }
             ui.end_row();
         }
-    });
+    };
+    // Wider than a pane at the side of the window.
+    egui::ScrollArea::horizontal().id_salt("report_designer_columns_scroll").show(ui, |ui| egui::Grid::new("report_designer_columns").num_columns(9).striped(true).show(ui, grid));
     if let Some(i) = up {
         columns.swap(i - 1, i);
     }

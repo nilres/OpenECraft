@@ -310,7 +310,6 @@ Automatic configuration	Automaattinen kokoonpano
 Automatic placement	Automaattinen sijoittelu
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automaattinen: piirustuksen mukaan; Ei koskaan: ei ristiviittauksia; Aina: myös ne, jotka saman laitteen viereinen toiminto näyttää
 Automatic: {}	Automaattinen: {}
-Average	Keskiarvo
 Avoid:	Vältä:
 Back	Takaisin
 Back to its automatic place	Takaisin automaattiseen paikkaan
@@ -1508,7 +1507,6 @@ Linked file	Linkitetty tiedosto
 Linked to this request	Linkitetty tähän pyyntöön
 Links between buildings	Rakennusten väliset yhteydet
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Linkittää magneettiventtiilit samanumeroiseen kelaan (-QM3 › -MB3) ja kopioi toimintotekstit
-List of values	Arvoluettelo
 List projects	Luettele projektit
 Listening on {}	Kuuntelee osoitteessa {}
 Live	Jännitteinen
@@ -1589,7 +1587,6 @@ Master data	Perustiedot
 Max. pressure	Enimmäispaine
 Max. width	Enimmäisleveys
 Maximize	Suurenna
-Maximum	Maksimi
 Maximum fill of a carrier	Kannattimen suurin täyttöaste
 Mean: typical operation	Keski: tyypillinen käyttö
 Measure	Mittaa
@@ -1612,7 +1609,6 @@ Millimetres of the drawing per millimetre of the page	Piirustuksen millimetrit s
 Min. bend radius	Pienin taivutussäde
 Minimize	Pienennä
 Minimize the ribbon	Pienennä valintanauha
-Minimum	Minimi
 Mirror	Peilaa
 Mirror (selection or symbol being placed)	Peilaa (valinta tai sijoitettava symboli)
 Mixed	Sekalainen
@@ -2964,6 +2960,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Tilojen päivänvalo tontin säävuoden aikana lasketaan taivaanlaikku kerrallaan; valaistusnäkymä ja vuoden ruutu näyttävät sen, kun se on valmis.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Tilojen päivänvalo tontin säävuoden aikana: käyttötuntien osuus, jolloin se yksin saavuttaa vaaditun valaistusvoimakkuuden, liian tummat ja liian kirkkaat tunnit, aurinkotunnit ja valitun tilan jokainen vuoden tunti
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Päivät vasemmalta oikealle, kunkin päivän tunnit alhaalta ylös, työtason keskimääräisen valaistusvoimakkuuden väreissä; viivat merkitsevät käyttötunnit
+The definition was changed meanwhile: Save replaces that version	Määritelmä on muuttunut sillä välin: Tallenna korvaa sen version
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Ryhmän laite tai jakorasia, josta seuraavan laitteen kaapeli tulee: ryhmä haarautuu siinä
 The devices do not fit onto the rail	Laitteet eivät mahdu kiskolle
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simulaation laitteet tiloineen, jännitteineen ja virtoineen sekä projektin skenaariot

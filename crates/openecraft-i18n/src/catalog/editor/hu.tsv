@@ -310,7 +310,6 @@ Automatic configuration	Automatikus konfiguráció
 Automatic placement	Automatikus elhelyezés
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automatikus: ahogy a rajz dönt; Soha: nincs kereszthivatkozás; Mindig: azok is, amelyeket ugyanazon eszköz szomszédos funkciója mutat
 Automatic: {}	Automatikus: {}
-Average	Átlag
 Avoid:	Kerülendő:
 Back	Vissza
 Back to its automatic place	Vissza az automatikus helyére
@@ -1495,7 +1494,6 @@ Linked file	Kapcsolt fájl
 Linked to this request	Ehhez a kérelemhez kapcsolva
 Links between buildings	Épületek közötti kapcsolatok
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Összekapcsolja a mágnesszelepeket az azonos számú tekerccsel (-QM3 › -MB3), és átmásolja a funkciószövegeket
-List of values	Értékek listája
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
 Live	Feszültség alatt
@@ -1576,7 +1574,6 @@ Master data	Törzsadatok
 Max. pressure	Max. nyomás
 Max. width	Max. szélesség
 Maximize	Teljes méret
-Maximum	Maximum
 Maximum fill of a carrier	Kábeltartó maximális telítettsége
 Mean: typical operation	Átlagos: jellemző üzem
 Measure	Mérés
@@ -1599,7 +1596,6 @@ Millimetres of the drawing per millimetre of the page	A rajz milliméterei az ol
 Min. bend radius	Min. hajlítási sugár
 Minimize	Kis méret
 Minimize the ribbon	A menüszalag kis méretre állítása
-Minimum	Minimum
 Mirror	Tükrözés
 Mirror (selection or symbol being placed)	Tükrözés (kijelölés vagy az elhelyezés alatt álló szimbólum)
 Mixed	Vegyes
@@ -2934,6 +2930,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	A helyiségek nappali fényét a telek időjárási évében égfoltonként számítják; a világítási nézet és az év panelje megmutatja, ha kész.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	A helyiségek nappali fénye a telek időjárási évében: a használati órák hányada, amelyben egyedül eléri az előírt megvilágítást, a túl sötét és túl világos órák, a napsütéses órák és a kiválasztott helyiség év minden órája
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	A napok balról jobbra, mindegyik órái alulról felfelé, a munkasík átlagos megvilágításának színeiben; a vonalak a használati órákat jelölik
+The definition was changed meanwhile: Save replaces that version	A definíció időközben megváltozott: a Mentés azt a változatot lecseréli
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Az áramkör készüléke vagy kötődoboza, ahonnan a következő készülék kábele jön: ott ágazik el az áramkör
 The devices do not fit onto the rail	A készülékek nem férnek el a sínen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	A szimuláció készülékei állapotukkal, feszültségükkel és áramukkal, valamint a projekt forgatókönyvei

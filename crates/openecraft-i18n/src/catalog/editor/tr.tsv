@@ -310,7 +310,6 @@ Automatic configuration	Otomatik yapılandırma
 Automatic placement	Otomatik yerleştirme
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Otomatik: çizime göre; Hiçbir zaman: çapraz referans yok; Her zaman: aynı cihazın yanındaki fonksiyonun gösterdikleri de
 Automatic: {}	Otomatik: {}
-Average	Ortalama
 Avoid:	Kaçın:
 Back	Geri
 Back to its automatic place	Otomatik yerine geri al
@@ -1495,7 +1494,6 @@ Linked file	İlişkilendirilmiş dosya
 Linked to this request	Bu taleple bağlantılı
 Links between buildings	Binalar arası bağlantılar
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Solenoid valfleri aynı numaralı bobinle (-QM3 › -MB3) ilişkilendirir ve fonksiyon metinlerini kopyalar
-List of values	Değer listesi
 List projects	Projeleri listele
 Listening on {}	{} üzerinde dinleniyor
 Live	Gerilim altında
@@ -1576,7 +1574,6 @@ Master data	Ana veriler
 Max. pressure	Maks. basınç
 Max. width	Maks. genişlik
 Maximize	Ekranı kapla
-Maximum	Maksimum
 Maximum fill of a carrier	Bir taşıyıcının maksimum doluluğu
 Mean: typical operation	Ortalama: tipik çalışma
 Measure	Ölç
@@ -1599,7 +1596,6 @@ Millimetres of the drawing per millimetre of the page	Çizimin milimetresi, sayf
 Min. bend radius	Min. bükme yarıçapı
 Minimize	Simge durumuna küçült
 Minimize the ribbon	Şeridi küçült
-Minimum	Minimum
 Mirror	Yansıt
 Mirror (selection or symbol being placed)	Yansıt (seçim veya yerleştirilen sembol)
 Mixed	Karışık
@@ -2934,6 +2930,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Odaların arsanın hava durumu yılı boyunca gün ışığı gökyüzü parçası parçası hesaplanır; aydınlatma görünümü ve yıl bölmesi bittiğinde onu gösterir.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Odaların arsanın hava durumu yılı boyunca gün ışığı: yalnızca onun gerekli aydınlık şiddetine ulaştığı kullanım saatlerinin payı, çok karanlık ve çok parlak saatler, güneş saatleri ve seçilen odanın yılının her saati
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Günler soldan sağa, her birinin saatleri aşağıdan yukarıya, çalışma düzlemi üzerindeki ortalama aydınlık şiddetinin renkleriyle; çizgiler kullanım saatlerini işaretler
+The definition was changed meanwhile: Save replaces that version	Tanım bu arada değişti: Kaydet o sürümün yerini alır
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Bir sonraki cihazın kablosunun geldiği devrenin cihazı veya buatı: devre orada dallanır
 The devices do not fit onto the rail	Cihazlar raya sığmıyor
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simülasyonun cihazları durum, gerilim ve akımlarıyla birlikte ve projenin senaryoları

@@ -310,7 +310,6 @@ Automatic configuration	Configuração automática
 Automatic placement	Posicionamento automático
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automático: conforme o desenho; Nunca: sem referências cruzadas; Sempre: também as que a função ao lado do mesmo dispositivo mostra
 Automatic: {}	Automático: {}
-Average	Média
 Avoid:	Evitar:
 Back	Voltar
 Back to its automatic place	Voltar à posição automática
@@ -1495,7 +1494,6 @@ Linked file	Arquivo vinculado
 Linked to this request	Vinculado a esta solicitação
 Links between buildings	Ligações entre edifícios
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Vincula as válvulas solenoides à bobina de mesmo número (-QM3 › -MB3) e copia os textos de função
-List of values	Lista de valores
 List projects	Listar projetos
 Listening on {}	Escutando em {}
 Live	Energizado
@@ -1576,7 +1574,6 @@ Master data	Dados mestres
 Max. pressure	Pressão máx.
 Max. width	Largura máx.
 Maximize	Maximizar
-Maximum	Máximo
 Maximum fill of a carrier	Preenchimento máximo de um suporte
 Mean: typical operation	Média: operação típica
 Measure	Medir
@@ -1599,7 +1596,6 @@ Millimetres of the drawing per millimetre of the page	Milímetros do desenho por
 Min. bend radius	Raio mín. de curvatura
 Minimize	Minimizar
 Minimize the ribbon	Minimizar a faixa de opções
-Minimum	Mínimo
 Mirror	Espelhar
 Mirror (selection or symbol being placed)	Espelhar (seleção ou símbolo sendo posicionado)
 Mixed	Misto
@@ -2934,6 +2930,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	A luz do dia das salas ao longo do ano de clima do terreno é calculada porção de céu por porção de céu; a vista de iluminação e o painel do ano a mostram quando termina.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	A luz do dia das salas ao longo do ano de clima do terreno: a parcela das horas de uso em que ela sozinha atinge a iluminância exigida, as horas escuras e claras demais, as horas de sol e cada hora do ano da sala escolhida
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Os dias da esquerda para a direita, as horas de cada um de baixo para cima, nas cores da iluminância média sobre o plano de trabalho; as linhas marcam as horas de uso
+The definition was changed meanwhile: Save replaces that version	A definição mudou entretanto: Salvar substitui essa versão
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	O equipamento ou a caixa de derivação do circuito de onde vem o cabo do próximo equipamento: o circuito se ramifica ali
 The devices do not fit onto the rail	Os dispositivos não cabem no trilho
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Os dispositivos da simulação com seu estado, tensão e corrente, e os cenários do projeto

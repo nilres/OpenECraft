@@ -512,3 +512,21 @@ fn the_quantities_of_part_references_add_up_and_a_missing_part_keeps_its_number(
     let functions = ReportDef { each: "device_functions".into(), groups: Vec::new(), ..def };
     assert!(run(&prj, &functions).is_err(), "a function has no quantity");
 }
+
+#[test]
+fn a_cancelled_run_stops_and_a_check_reads_no_rows() {
+    let prj = openecraft_core::sample::demo_project();
+    let def = ReportDef { columns: vec![ReportColumn { format: "page.name".into(), ..ReportColumn::default() }], ..ReportDef::default() };
+    let asked = std::cell::Cell::new(0);
+    let cancel = || {
+        asked.set(asked.get() + 1);
+        asked.get() > 2
+    };
+    assert!(run_until(&prj, &def, &cancel).is_err());
+    assert_eq!(asked.get(), 3, "no page is read after the cancel");
+    assert_eq!(run_until(&prj, &def, &|| false).unwrap().rows, run(&prj, &def).unwrap().rows);
+    assert!(check(&prj, &def).is_ok());
+    for bad in [ReportDef { filter: "page.name &".into(), ..def.clone() }, ReportDef { root: ReportRoot::Unknown("net".into()), ..def }] {
+        assert_eq!(check(&prj, &bad).unwrap_err(), run(&prj, &bad).unwrap_err());
+    }
+}

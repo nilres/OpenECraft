@@ -310,7 +310,6 @@ Automatic configuration	Configurare automată
 Automatic placement	Plasare automată
 Automatic: as the drawing decides; Never: no cross references; Always: also those the function beside it of the same device shows	Automat: cum decide desenul; Niciodată: fără referințe încrucișate; Întotdeauna: și cele pe care le arată funcția alăturată a aceluiași dispozitiv
 Automatic: {}	Automat: {}
-Average	Medie
 Avoid:	Evitare:
 Back	Înapoi
 Back to its automatic place	Înapoi la locul automat
@@ -1495,7 +1494,6 @@ Linked file	Fișier legat
 Linked to this request	Legat de această cerere
 Links between buildings	Legături între clădiri
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Leagă electrovalvele de bobina cu același număr (-QM3 › -MB3) și copiază textele de funcție
-List of values	Listă de valori
 List projects	Listare proiecte
 Listening on {}	Ascultă pe {}
 Live	Sub tensiune
@@ -1576,7 +1574,6 @@ Master data	Date de bază
 Max. pressure	Presiune max.
 Max. width	Lățime max.
 Maximize	Maximizare
-Maximum	Maxim
 Maximum fill of a carrier	Grad maxim de umplere a unui suport de cabluri
 Mean: typical operation	Medie: funcționare tipică
 Measure	Măsurare
@@ -1599,7 +1596,6 @@ Millimetres of the drawing per millimetre of the page	Milimetri ai desenului pe 
 Min. bend radius	Rază min. de curbură
 Minimize	Minimizare
 Minimize the ribbon	Minimizarea panglicii
-Minimum	Minim
 Mirror	Oglindire
 Mirror (selection or symbol being placed)	Oglindire (selecția sau simbolul care se plasează)
 Mixed	Mixt
@@ -2934,6 +2930,7 @@ The daylight glare probability (DGP) of the windows the observer sees, and how i
 The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Lumina naturală a încăperilor pe anul meteorologic al terenului se calculează porțiune de cer cu porțiune de cer; vizualizarea iluminatului și panoul anului o afișează când este gata.
 The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Lumina naturală a încăperilor pe anul meteorologic al terenului: ponderea orelor de utilizare în care ea singură atinge iluminarea necesară, orele prea întunecate și prea luminoase, orele de soare și fiecare oră a anului pentru încăperea aleasă
 The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Zilele de la stânga la dreapta, orele fiecăreia de jos în sus, în culorile iluminării medii pe planul util; liniile marchează orele de utilizare
+The definition was changed meanwhile: Save replaces that version	Definiția s-a schimbat între timp: Salvare înlocuiește acea versiune
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Aparatul sau doza de derivație a circuitului de la care vine cablul următorului aparat: acolo circuitul se ramifică
 The devices do not fit onto the rail	Dispozitivele nu încap pe șină
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Dispozitivele simulării cu starea, tensiunea și curentul lor, precum și scenariile proiectului
