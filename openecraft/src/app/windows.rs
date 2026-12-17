@@ -50,6 +50,7 @@ impl App {
         self.export_form_window(ctx);
         self.import_form_window(ctx);
         self.save_layout_window(ctx);
+        self.manage_layouts_window(ctx);
         self.project_properties_window(ctx);
         self.parts_management_and_part_selection_window(ctx);
         self.page_properties_request();
@@ -193,7 +194,12 @@ impl App {
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("pick_project_folder")).show(ctx, |ui| {
             ui.set_width(380.0);
-            ui.label(tr_fmt!("{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.", crate::io::short_name(&index)));
+            let manifest = openecraft_core::store::layout::is_manifest(std::path::Path::new(&index));
+            ui.label(if manifest {
+                tr_fmt!("{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.", crate::io::short_name(&index))
+            } else {
+                tr_fmt!("{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.", crate::io::short_name(&index))
+            });
             ui.add_space(8.0);
             ui.horizontal(|ui| {
                 if ui.button(tr("Choose folder…")).clicked() {
@@ -208,7 +214,12 @@ impl App {
             self.pick_folder = None;
             if choose {
                 let name = index.clone();
-                self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::io::folder_files(&name, paths));
+                if openecraft_core::store::layout::is_manifest(std::path::Path::new(&index)) {
+                    // Every file of the project folder: it is copied whole.
+                    self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::browser_projects::picked_files(crate::io::short_name(&name), paths).map(|picked| picked.into_iter().map(|(at, _)| at).collect()).unwrap_or_default());
+                } else {
+                    self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::io::folder_files(&name, paths));
+                }
             }
             // The picker took the folder to start at already.
             self.release_handles();
@@ -468,7 +479,14 @@ impl App {
 
     /// The part selection and the small dialogs of the tools (they stay windows).
     pub(super) fn parts_management_and_part_selection_window(&mut self, ctx: &egui::Context) {
-        self.parts_ui.selector(ctx, &self.parts_db, self.session.prj.legacy_mut());
+        // Closed, the selection draws nothing; open, it only reads the project and the chosen part is a step.
+        if self.parts_ui.selector_open() {
+            if let Some((tag, number)) = self.parts_ui.selector(ctx, &self.parts_db, &self.session.prj) {
+                if let Err(e) = assign_part(&mut self.session, &self.parts_db, &tag, &number) {
+                    self.notify_error(ctx, e);
+                }
+            }
+        }
         self.rename_device_window(ctx);
         self.rename_cable_window(ctx);
         self.format_window(ctx);
@@ -481,6 +499,7 @@ impl App {
         self.copied_folder_window(ctx);
         self.copy_project_window(ctx);
         self.save_macro_dialog(ctx);
+        self.new_strip_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.save_template_window(ctx);
         self.plugins_windows(ctx);
@@ -498,7 +517,13 @@ impl App {
         // Built only for a search, so that an edit does not read the part files.
         // Kept per state, built again when the pane edited the text of a part between commits.
         let narrowing = if self.parts_ui.filters_project_text() { self.session.parts_narrowing() } else { None };
-        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut(), narrowing.as_deref());
+        // Drawn on a copy of the project: what the pane changed in the project's parts is an edit that stays open.
+        let may_edit = view_may_edit(&ctx, ui.max_rect());
+        let prj = self.view_copy.get(&self.session);
+        let actions = self.parts_ui.manager(ui, &mut self.parts_db, prj, narrowing.as_deref());
+        if let Err(e) = self.view_copy.finish(&mut self.session, may_edit) {
+            self.notify_error(&ctx, e);
+        }
         self.parts_actions(&ctx, actions);
     }
 

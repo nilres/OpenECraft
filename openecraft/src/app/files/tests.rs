@@ -51,11 +51,11 @@ fn sheets_of_all_pages_from_the_export_form() {
 
 #[test]
 fn opening_a_newer_project_keeps_the_open_one() {
-    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::NEWEST_FORMAT;
     let (mut app, ctx) = app();
     app.session.file_name = Some("open.oec".into());
     let prj = openecraft_core::sample::demo_project();
-    let text = prj.to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let text = prj.to_json().replacen(&format!("\"format\": {NEWEST_FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     // A project file, and a folder picked in the browser.
     let folder: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
         .map(|(name, content)| {
@@ -262,7 +262,7 @@ fn a_project_file_or_folder_dropped_onto_the_window_opens() {
 
     // With unsaved changes the question comes first.
     let (mut app, ctx) = self::app();
-    app.session.prj.legacy_mut().info.company = "Changed".into();
+    app.session.prj.test_edit().info.company = "Changed".into();
     app.session.commit(true);
     assert!(app.session.dirty());
     app.open_dropped(&ctx, vec![dropped(file.clone())], None);
@@ -348,7 +348,7 @@ fn a_question_about_a_drop_onto_a_window_is_about_the_project_of_that_window() {
     let n = *app.projects.ids().last().unwrap();
     let window = app.shell.windows.of_project(n).unwrap();
     app.bring_to_front(n);
-    app.session.prj.legacy_mut().info.company = "Unsaved".into();
+    app.session.prj.test_edit().info.company = "Unsaved".into();
     app.session.commit(true);
     app.open_dropped(&ctx, vec![dropped(file.clone())], Some(window));
     assert!(matches!(app.discard.pending(), Some(Replace::Dropped(p, ..)) if *p == n));
@@ -375,7 +375,7 @@ fn a_drop_never_replaces_an_action_waiting_for_its_answer() {
     let (mut app, ctx) = app();
     let file = std::env::temp_dir().join(format!("openecraft-drop-close-{}.oec", std::process::id()));
     std::fs::write(&file, Project::new_default().to_json()).unwrap();
-    app.session.prj.legacy_mut().info.company = "Unsaved".into();
+    app.session.prj.test_edit().info.company = "Unsaved".into();
     app.session.commit(true);
     app.request_replace(&ctx, Replace::Close { restart: false });
     let (current, front) = (app.current, app.projects.front);
@@ -485,12 +485,12 @@ fn the_copy_dialog_copies_the_project_it_was_opened_for_and_closes_with_it() {
 fn files_named_after_a_project_with_dots_keep_them() {
     use crate::app::vault_ui::What;
     let (mut app, _) = app();
-    app.session.prj.legacy_mut().info.name = "Plant 1.2".into();
+    app.session.prj.test_edit().info.name = "Plant 1.2".into();
     let erp = openecraft_integration::integration::CONNECTORS.iter().position(|c| c.id == "erp").unwrap();
     assert_eq!(app.vault_name_for(&What::Connector(erp)), "Plant 1.2_erp.csv");
     assert_eq!(app.vault_name_for(&What::Project), "Plant 1.2.oec");
     // An export keeps a name ending in what looks like an extension.
-    app.session.prj.legacy_mut().info.name = "Cabinet.x.x".into();
+    app.session.prj.test_edit().info.name = "Cabinet.x.x".into();
     let e = app.plugins.exporter("dxf").cloned().unwrap();
     let (name, _) = app.export_args(&e, None, Map::new(), false);
     assert_eq!(name, "Cabinet.x.x.dxf");
@@ -530,4 +530,329 @@ fn only_the_load_of_a_dropped_file_replaces_the_project_it_was_dropped_onto() {
     app.open_loaded_project(&ctx, &mut load(&opened, Purpose::ProjectInWindow), true);
     assert_eq!((app.projects.ids().len(), app.project_label(n).as_str()), (before + 1, "Dropped"));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+fn snapshot(app: &App) -> Project {
+    Project::clone(&app.session.prj)
+}
+
+fn file(purpose: Purpose, name: &str, bytes: impl Into<Vec<u8>>) -> Loaded {
+    Loaded { purpose, name: name.into(), bytes: bytes.into(), folder: None, handle: None }
+}
+
+fn errors(app: &App) -> Vec<String> {
+    app.messages.iter().filter(|m| m.level == crate::style::Level::Error).map(|m| m.text.clone()).collect()
+}
+
+/// Checks that `f` changed the project as one undo step named `command` whose undo and redo are exact.
+fn one_named_step(app: &mut App, command: &str, f: impl FnOnce(&mut App)) {
+    let (before, rev) = (snapshot(app), app.session.history.rev);
+    app.messages.clear();
+    f(app);
+    assert_eq!(errors(app), Vec::<String>::new(), "{command}");
+    let after = snapshot(app);
+    assert_ne!(after, before, "{command} changed nothing");
+    assert_eq!(app.session.history.rev, rev + 1, "{command}: one undo step");
+    assert_eq!(app.session.history.log().entries().last().unwrap().txn.command, command);
+    app.session.undo();
+    assert_eq!(snapshot(app), before, "{command}: undo");
+    app.session.redo();
+    assert_eq!(snapshot(app), after, "{command}: redo");
+}
+
+/// Checks that `f` reported an error and changed nothing, not even by a step.
+fn changes_nothing(app: &mut App, what: &str, f: impl FnOnce(&mut App)) {
+    let (before, rev, writes) = (snapshot(app), app.session.history.rev, app.session.prj.writes());
+    app.messages.clear();
+    f(app);
+    assert!(!errors(app).is_empty(), "{what}: no error told");
+    assert!(snapshot(app) == before, "{what} changed the project");
+    assert_eq!((app.session.history.rev, app.session.prj.writes()), (rev, writes), "{what} made a step or wrote");
+}
+
+const NETLIST: &str = r#"(export (version "E")
+  (design (source "io-board.kicad_sch") (tool "Eeschema 8.0.6"))
+  (components
+    (comp (ref "J1") (value "Conn_01x02") (footprint "TerminalBlock:TB_1x02") (libsource (lib "Connector") (part "Conn_01x02") (description "")))
+    (comp (ref "R1") (value "10k") (footprint "Resistor_SMD:R_0603") (libsource (lib "Device") (part "R") (description "Resistor"))))
+  (nets
+    (net (code "1") (name "+24V") (node (ref "J1") (pin "1") (pintype "passive")) (node (ref "R1") (pin "1") (pintype "passive")))
+    (net (code "2") (name "GND") (node (ref "J1") (pin "2") (pintype "passive")) (node (ref "R1") (pin "2") (pintype "passive")))))
+"#;
+
+const KICAD_SYMBOLS: &str = r#"(kicad_symbol_lib (version 20231120) (generator "kicad_symbol_editor")
+  (symbol "R" (in_bom yes) (on_board yes)
+    (property "Reference" "R" (at 2.032 0 90) (effects (font (size 1.27 1.27))))
+    (property "Value" "R" (at 0 0 90) (effects (font (size 1.27 1.27))))
+    (symbol "R_0_1" (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none))))
+    (symbol "R_1_1"
+      (pin passive line (at 0 3.81 270) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin passive line (at 0 -3.81 90) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))))
+"#;
+
+/// An EPLAN window macro with three contacts.
+fn ema() -> String {
+    let contact = |number: &str, pos: &str| format!(r#"<O17 A1="17/{number}" A1261="0" A1262="13" A1263="0" A185="{number}"><P150 P20013="Q"/><P11 P20406="X1"/><S40x1201 A762="{pos}"/><S61x183 A1061="0" A1063="0"><S16x1062 A161="1" A163=""/></S61x183></O17>"#);
+    format!(r#"<EplanPxfRoot Name="drive" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/>{}{}</MacroVariant></EplanPxfRoot>"#, contact("1", "0/0"), contact("2", "8/0"))
+}
+
+/// A PDF of one A4 landscape page with a note.
+fn commented_pdf() -> Vec<u8> {
+    let objs = [
+        (1, "<< /Type /Catalog /Pages 2 0 R >>"),
+        (2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>"),
+        (3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Annots [10 0 R] >>"),
+        (10, "<< /Type /Annot /Subtype /Text /Rect [72 523.28 92 543.28] /Contents (Use a thicker wire) /T (Anna) >>"),
+    ];
+    let mut out = String::from("%PDF-1.4\n");
+    for (n, body) in objs {
+        out.push_str(&format!("{n} 0 obj\n{body}\nendobj\n"));
+    }
+    out.push_str("trailer\n<< /Root 1 0 R >>\n%%EOF\n");
+    out.into_bytes()
+}
+
+fn png() -> Vec<u8> {
+    let mut out = std::io::Cursor::new(Vec::new());
+    image::RgbImage::new(2, 2).write_to(&mut out, image::ImageFormat::Png).unwrap();
+    out.into_inner()
+}
+
+#[test]
+fn every_file_import_is_one_named_step_with_exact_undo_and_redo() {
+    let (mut app, ctx) = app();
+    let prj = snapshot(&app);
+    let forms = serde_json::to_string(&openecraft_core::forms::FormLibrary { title_blocks: vec![openecraft_core::forms::Form { name: "Imported block".into(), ..Default::default() }], ..Default::default() }).unwrap();
+    let kicad = openecraft_kicad::kicad::sym::import(KICAD_SYMBOLS, "Mine").unwrap();
+    let symbols = serde_json::to_string(&openecraft_core::symlib::SymbolLibrary { symbols: kicad }).unwrap();
+    let line = translation::source_lines(&prj).into_iter().next().unwrap();
+    let dictionary = format!("{};nl\n\"{}\";Ingevoerd\n", prj.languages.source, line.replace('"', "\"\""));
+    let templates = openecraft_core::page_templates::Library { page_templates: vec![openecraft_core::page_templates::from_page(&prj, 1, "Imported page")] }.to_json();
+    let mut other = prj.clone();
+    openecraft_core::review::add_request(&mut other, "Add an emergency stop", "Customer", "2026-12-01");
+    let requests = openecraft_core::review::requests_json(&other);
+    let mut other = prj.clone();
+    other.check_settings.disabled.push("imported_check".into());
+    let settings = openecraft_core::settings_scheme::export(&other);
+    let point = openecraft_core::plc::points(&prj, &app.session.analysis.netlist).into_iter().find(|p| !p.address.is_empty()).expect("the demo has PLC points");
+    let plc = format!("Address;Comment\n{};Imported comment\n", point.address);
+    let dxf = openecraft_dwg::dwg::sheets_dxf(&prj, &app.session.analysis, &[1], false).unwrap();
+    let styles = "PIAFILEVERSION_2.0,STBVER1\nlineweight_table{\n 0=0.0\n}\nplot_style{\n 0{\n  name=\"Normal\"\n  color=-1006632961\n  screen=100\n  lineweight=0\n }\n}\n";
+    let imports = [
+        (file(Purpose::Forms, "forms.json", forms), "import_forms"),
+        (file(Purpose::Symbols, "symbols.json", symbols), "import_symbols"),
+        (file(Purpose::Dictionary, "dictionary.csv", dictionary), "import_dictionary"),
+        (file(Purpose::PageTemplates, "templates.json", templates), "import_page_templates"),
+        (file(Purpose::ChangeRequests, "requests.json", requests), "import_change_requests"),
+        (file(Purpose::PdfComments, "project.pdf", commented_pdf()), "import_pdf_comments"),
+        (file(Purpose::SettingsScheme, "scheme.json", settings), "import_settings"),
+        (file(Purpose::PlcTable, "symbols.csv", plc), "import_plc_symbol_table"),
+        (file(Purpose::PlotStyles, "styles.stb", styles), "import_plot_styles"),
+        (file(Purpose::Logo, "logo.png", png()), "set_logo"),
+        (file(Purpose::Drawing, "drawing.dxf", dxf), "import_dxf"),
+        (file(Purpose::KicadBoard, "board.net", NETLIST), "import_kicad_board"),
+        (file(Purpose::Symbols, "mine.kicad_sym", KICAD_SYMBOLS), "import_kicad_symbols"),
+        (file(Purpose::Symbols, "drive.ema", ema()), "import_ema"),
+    ];
+    for (loaded, command) in imports {
+        one_named_step(&mut app, command, |app| app.file_loaded(&ctx, loaded));
+    }
+}
+
+#[test]
+fn file_imports_that_fail_change_nothing() {
+    let (mut app, ctx) = app();
+    // Read, but refused by the project: a page name several pages have.
+    let mut other = snapshot(&app);
+    other.pages[0].name = "1".into();
+    openecraft_core::review::add_request(&mut other, "Add an emergency stop", "Customer", "2026-12-01");
+    let id = other.review.requests[0].id;
+    other.review.requests.iter_mut().find(|r| r.id == id).unwrap().pages = vec![other.pages[0].id];
+    let requests = openecraft_core::review::requests_json(&other);
+    let name = app.session.prj.pages[0].name.clone();
+    app.session.edit(openecraft_core::engine::Origin::Editor, "rename", |prj| prj.pages[1].name = name);
+    let failing = [
+        file(Purpose::Forms, "forms.json", "[1]"),
+        file(Purpose::Symbols, "symbols.json", "[1]"),
+        file(Purpose::Dictionary, "dictionary.csv", ""),
+        file(Purpose::PageTemplates, "templates.json", "[1]"),
+        file(Purpose::ChangeRequests, "requests.json", requests),
+        file(Purpose::PdfComments, "project.pdf", "no pdf"),
+        file(Purpose::SettingsScheme, "scheme.json", "[1]"),
+        file(Purpose::PlcTable, "symbols.csv", ""),
+        file(Purpose::PlotStyles, "styles.ctb", "no table"),
+        file(Purpose::Drawing, "drawing.dxf", "no drawing"),
+        file(Purpose::KicadBoard, "board.net", "(export)"),
+        file(Purpose::Symbols, "mine.kicad_sym", "(kicad_symbol_lib (symbol"),
+        file(Purpose::Symbols, "drive.ema", "<no macro"),
+    ];
+    for loaded in failing {
+        let what = loaded.name.clone();
+        changes_nothing(&mut app, &what, |app| app.file_loaded(&ctx, loaded));
+    }
+}
+
+#[test]
+fn kicad_files_and_window_macros_are_refused_with_their_plugin_off() {
+    let (mut app, ctx) = app();
+    app.plugins.set_enabled("integration", false);
+    app.plugins.set_enabled("drawing", false);
+    let refused = [
+        (file(Purpose::Symbols, "mine.kicad_sym", KICAD_SYMBOLS), "The plugin Integration is switched off"),
+        (file(Purpose::KicadBoard, "board.net", NETLIST), "The plugin Integration is switched off"),
+        (file(Purpose::Symbols, "drive.ema", ema()), "The plugin Drawing is switched off"),
+    ];
+    for (loaded, reason) in refused {
+        let what = loaded.name.clone();
+        changes_nothing(&mut app, &what, |app| app.file_loaded(&ctx, loaded));
+        assert_eq!(errors(&app), [reason]);
+    }
+    assert!(app.macro_lib.macros.iter().all(|m| m.name != "drive"), "no window macro of a refused import");
+}
+
+#[test]
+fn imported_parts_refresh_the_project_as_one_named_step() {
+    let (mut app, ctx) = app();
+    let mut part = app.session.prj.parts.first().cloned().expect("the demo has parts");
+    part.description = "Imported description".into();
+    let source = openecraft_edz::report::Source::read("parts.csv", b"number;description\n");
+    one_named_step(&mut app, "import_parts", |app| app.add_parts(&ctx, Ok(vec![part.clone()]), false, source));
+    assert_eq!(app.session.prj.parts.iter().find(|p| p.number == part.number).unwrap().description, "Imported description");
+    assert!(app.parts_db.parts.iter().any(|p| p.number == part.number && p.description == "Imported description"));
+}
+
+#[test]
+fn a_model_read_for_a_part_of_the_project_is_one_named_step() {
+    let (mut app, ctx) = app();
+    let number = app.session.prj.parts.first().expect("the demo has parts").number.clone();
+    let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="20mm" height="40mm" viewBox="0 0 20 40"><rect x="0" y="0" width="20" height="40"/></svg>"#;
+    let read = || pe::read_model(pe::ModelKind::Front2d, "front.svg", svg);
+    app.parts_ui.ask_model(crate::parts_ui::Source::Project, number.clone());
+    one_named_step(&mut app, "assign_model", |app| app.model_read(&ctx, "front.svg", read()));
+    assert!(app.session.prj.parts.iter().find(|p| p.number == number).unwrap().model_2d.is_some());
+    // A model for a part of the database is no change of the project.
+    let (before, rev) = (snapshot(&app), app.session.history.rev);
+    let db = app.parts_db.parts.first().expect("the database has parts").number.clone();
+    app.parts_ui.ask_model(crate::parts_ui::Source::Database, db);
+    app.model_read(&ctx, "front.svg", read());
+    assert!(snapshot(&app) == before && app.session.history.rev == rev);
+}
+
+#[test]
+fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure() {
+    use openecraft_core::symbols::{Func, PlcChannel};
+    let (mut app, ctx) = app();
+    // A PLC channel of the protected device -A3 without a part: the imported card would be linked to it.
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    let mut prj = Project::new_default();
+    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
+    prj.names.insert("-A3".into(), 900);
+    prj.protection.devices.insert(900, openecraft_core::model::protection::Source::Manual);
+    app.session = crate::session::Session::new(prj, None);
+    let mut card = parts::Part { number: "BEC.EL3174".into(), ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    let source = openecraft_edz::report::Source::read("parts.csv", b"number;description\n");
+    // Refused at the commit: the project is taken back, no undo step stays.
+    let (before, steps, db) = (snapshot(&app), app.session.history.log().entries().len(), app.parts_db.parts.clone());
+    app.messages.clear();
+    app.add_parts(&ctx, Ok(vec![card]), false, source);
+    assert!(snapshot(&app) == before, "the project is as it was");
+    assert_eq!(app.session.history.log().entries().len(), steps, "no undo step");
+    assert!(!errors(&app).is_empty(), "the failure is told");
+    assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
+    assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
+}
+
+/// The editor with a project folder on a file system of its own (the browser's private one,
+/// here in memory), as a folder kept in the browser is opened.
+fn app_on_own_file_system() -> (App, egui::Context, openecraft_core::fsys::Fs) {
+    let (mut app, ctx) = app();
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let manifest = std::path::PathBuf::from("/openecraft/projects/plant-1/plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create_in(&fs, &manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let loaded = openecraft_core::store::ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    app.replace_project_in(Some(fs.clone()), false, loaded.project, Some(manifest.display().to_string()));
+    assert!(app.session.saves_per_operation() && app.session.on_own_file_system());
+    (app, ctx, fs)
+}
+
+/// Save on a folder kept in the browser downloads nothing: the folder is saved with every change.
+#[test]
+fn save_on_a_folder_kept_in_the_browser_keeps_it_there() {
+    let (mut app, ctx, _fs) = app_on_own_file_system();
+    let file = app.session.file_name.clone();
+    app.save(&ctx, false);
+    assert_eq!(app.session.file_name, file);
+    assert!(app.session.saves_per_operation() && app.session.on_own_file_system());
+    assert!(app.messages.last().is_some_and(|m| m.detail.contains("saved with every change") || m.text.contains("saved with every change")));
+}
+
+/// The worker could not make a change: the folder takes no more, so Save no longer tells that it
+/// is saved there and downloads the project.
+#[test]
+fn a_folder_kept_in_the_browser_that_cannot_be_written_is_downloaded_by_save() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    use openecraft_core::fsys::FileSystem;
+    let (mut app, _ctx) = app();
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    mirror.load(mirror.id(), 0, vec![(std::path::PathBuf::from("/projects"), None)]).unwrap();
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create_in(&fs, &manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let project = openecraft_core::store::ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
+    app.replace_project_in(Some(fs), false, project, Some(manifest.display().to_string()));
+    assert!(app.kept_in_browser());
+    app.session.prj.test_edit().info.name = "Edited".into();
+    app.session.commit(true);
+    app.session.fold_now();
+    let batch = mirror.take();
+    mirror.fail(batch.mirror, batch.first, "QuotaExceededError");
+    assert!(app.session.poll_disk());
+    assert!(!app.kept_in_browser() && app.session.dirty());
+}
+
+/// Saved as a file elsewhere (a download in the browser): the folder kept is no longer the
+/// project's, and a read-only tab is read only no more.
+#[test]
+fn a_folder_kept_in_the_browser_saved_elsewhere_leaves_it() {
+    let (mut app, ctx, _fs) = app_on_own_file_system();
+    app.browser_read_only = true;
+    app.saved(&ctx, Ok(Some(("plant.oecp".into(), 0))));
+    assert!(!app.session.on_own_file_system() && !app.session.saves_per_operation());
+    assert!(!app.browser_read_only && !app.view_only());
+}
+
+/// The unsaved-changes question on a folder kept in the browser whose last change its worker
+/// has not confirmed yet: Save waits for the worker, then the action runs.
+#[test]
+fn save_in_the_question_waits_for_the_worker_of_a_folder_kept_in_the_browser() {
+    use openecraft_core::fsys::mirror::MirrorFs;
+    let (mut app, ctx) = app();
+    let mirror = std::sync::Arc::new(MirrorFs::new(1));
+    mirror.load(openecraft_core::fsys::FileSystem::id(&*mirror), 0, vec![(std::path::PathBuf::from("/projects"), None)]).unwrap();
+    let fs: openecraft_core::fsys::Fs = mirror.clone();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    openecraft_core::store::ProjectFolderStore::create_in(&fs, &manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let loaded = openecraft_core::store::ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap();
+    app.replace_project_in(Some(fs.clone()), false, loaded.project, Some(manifest.display().to_string()));
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, batch.last());
+    app.session.prj.test_edit().info.name = "Edited".into();
+    app.session.commit(true);
+    app.session.fold_now();
+    assert!(app.session.awaiting_disk());
+    app.request_replace(&ctx, crate::app::Replace::Project(Box::new(openecraft_core::model::Project::new_default()), None));
+    assert!(app.discard.pending().is_some());
+    app.discard.save();
+    app.save(&ctx, false);
+    assert!(app.discard.after_save(!app.unsaved_projects(false).is_empty(), app.saves_under_way()).is_none());
+    assert!(app.discard.saving() && !app.discard.not_saved, "the question waits for the worker");
+    let batch = mirror.take();
+    mirror.confirm(batch.mirror, batch.last());
+    assert!(app.session.poll_disk() && !app.session.dirty());
+    let r = app.discard.after_save(!app.unsaved_projects(false).is_empty(), app.saves_under_way()).expect("the action runs once saved");
+    app.perform(&ctx, r);
+    assert_eq!(app.session.prj.info.name, openecraft_core::model::Project::new_default().info.name);
 }

@@ -37,6 +37,22 @@ fn mounting_marks_follow_their_edits_and_ignore_the_rest() {
 }
 
 #[test]
+fn translations_skips_the_source_language_and_follows_the_dictionary() {
+    let (check, mut q) = (declared("translations"), CheckQueries::default());
+    let mut prj = Project { pages: Vec::new(), ..Project::default() };
+    prj.info.description = "Motor".into();
+    // The source changed to a language that is still a target (the Languages pane allows it).
+    prj.languages.source = "de".into();
+    prj.languages.targets = vec!["de".into(), "fr".into()];
+    let found = q.issues(&check, &prj, &Analysis::default()).unwrap();
+    assert_eq!(found, (check.run)(&prj, &Analysis::default()).unwrap(), "the query gives what the function gives");
+    assert_eq!(found.len(), 1, "the source language misses nothing: {found:?}");
+    assert!(found[0].message().contains("(fr)"), "{found:?}");
+    openecraft_core::translation::set(&mut prj, "Motor", "fr", "Moteur");
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+}
+
+#[test]
 fn integration_reports_a_blocked_part_until_it_is_released() {
     let (check, mut q, mut prj) = (declared("integration"), CheckQueries::default(), Project::default());
     prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false }], ..Default::default() });
@@ -187,7 +203,9 @@ fn the_cache_of_the_analysis_keeps_the_declared_checks_through_the_host() {
     let ran = cache.checks_mut().recomputed();
     prj.info.name.push('x');
     assert_eq!(run(&mut cache, &prj), first);
-    assert_eq!(cache.checks_mut().recomputed(), ran, "nothing a declared check reads changed");
+    // Only the readability reads the project information: texts print it through their
+    // placeholders, so a new name can move a text onto another.
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1, "only the readability ran again");
     prj.pages[0].description.push('x');
     run(&mut cache, &prj);
     assert!(cache.checks_mut().recomputed() > ran, "the checks that read the pages ran again");
@@ -310,4 +328,49 @@ fn open_wire_ends_is_kept_by_an_unrelated_edit_and_runs_again_after_an_edit_of_a
     assert_eq!(cache.checks_mut().recomputed(), ran + 2);
     assert_ne!(moved, open);
     assert_eq!(moved, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
+}
+
+#[test]
+fn a_page_of_a_type_that_is_not_analysed_leaves_the_checks_and_comes_back() {
+    use openecraft_core::model::page_types::PageType;
+    let check = declared("open_wire_ends");
+    let mut prj = example("conveyor");
+    let page = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic).expect("a schematic");
+    let id = prj.new_id();
+    let (a, b) = (openecraft_core::geom::P { x: 200.0, y: 271.0 }, openecraft_core::geom::P { x: 208.0, y: 271.0 });
+    prj.pages[page].wires.push(openecraft_core::model::Wire { id, a, b, ..Default::default() });
+    let mut cache = QueryDb::default();
+    let open = ask(&mut cache, &check, &prj);
+    let on_page = |issues: &[openecraft_core::issue::Issue]| issues.iter().filter(|i| i.target.is_some_and(|(pi, _)| pi == page)).count();
+    assert!(on_page(&open) > 0, "{open:?}");
+    // A draft type, not analysed: the page leaves the check.
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages[page].type_key = "draft".into();
+    let draft = ask(&mut cache, &check, &prj);
+    assert_eq!(on_page(&draft), 0, "{draft:?}");
+    assert_eq!(draft, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
+    // Only the flag of the type changes: the check runs again and the page is back.
+    let ran = cache.checks_mut().recomputed();
+    prj.page_types[0].analysed = true;
+    let back = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    assert_eq!(back, open);
+}
+
+#[test]
+fn readability_reads_the_layers_the_pages_are_printed_with() {
+    use openecraft_core::geom::P;
+    use openecraft_core::model::{graphics::Layer, TextItem, Wire};
+    let check = declared("readability");
+    let mut prj = Project::default();
+    prj.layers.push(Layer { name: "Notes".into(), visible: true, print: true, ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 1, a: P { x: 100.0, y: 200.0 }, b: P { x: 220.0, y: 200.0 }, ..Default::default() });
+    prj.pages[0].texts.push(TextItem { id: 2, pos: P { x: 150.0, y: 200.0 }, text: "On the wire".into(), layer: "Notes".into(), ..Default::default() });
+    let mut cache = QueryDb::default();
+    assert_eq!(ask(&mut cache, &check, &prj).len(), 1, "a printed text on a wire");
+    // A layer that is not printed is not on the paper: its text hides nothing.
+    prj.layers[0].print = false;
+    assert_eq!(ask(&mut cache, &check, &prj), Vec::new());
+    prj.layers[0].print = true;
+    assert_eq!(ask(&mut cache, &check, &prj).len(), 1);
 }

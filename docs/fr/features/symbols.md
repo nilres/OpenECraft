@@ -1,6 +1,6 @@
 # Symboles et bibliothèques
 
-Les bibliothèques de symboles intégrées (IEC, NFPA / JIC, GB, GOST, JIS, fluidique, P&ID, unifilaire) et l'éditeur de symboles pour les symboles personnels.
+Les bibliothèques de symboles intégrées (IEC, NFPA / JIC, GB, GOST, JIS, CH, fluidique, P&ID, unifilaire) et l'éditeur de symboles pour les symboles personnels.
 
 ## Bibliothèque de symboles IEC 60617
 
@@ -55,12 +55,19 @@ le Japon (JIS) portent les lettres d'appareil de GB/T 7159 (`KM`, `KA`,
 `QF`, `SB`, `HL` …), GOST 2.710 (`KM`, `KK`, `QF`, `SB`, `HL` …) et JIS C 0401
 (`MC`, `MCCB`, `PBS`, `PL`, `THR` …), de sorte que les appareils placés sont numérotés
 `-KM1`, `-MCCB1` ; ils sont dessinés comme les symboles IEC, que GB/T 4728 et JIS C 0617
-adoptent (les proportions ESKD des dessins GOST ne sont pas reproduites). Les symboles
+adoptent (les proportions ESKD des dessins GOST ne sont pas reproduites). Le jeu suisse
+(CH) dessine la borne, les bornes PE et N et la borne à quatre points de raccordement
+avec un contour carré au lieu du cercle ; elles gardent la lettre `X` et se comportent
+comme les bornes IEC dans les borniers, la numérotation et les rapports. Les symboles
 personnels se dessinent dans l'éditeur de symboles (lignes, rectangles, cercles, textes,
 champs de repère / d'étiquette, points de connexion sur la grille de 4 mm, fonction telle
 que fonction principale, contact, borne, point API), ou se copient à partir d'un symbole
 intégré ; ils sont enregistrés dans le projet et échangés sous forme de fichiers de
 bibliothèque.
+**Modifier le symbole** dans le menu contextuel d'un symbole placé ou, pour le symbole
+sélectionné, sous *Données de base › Symboles* ouvre l'éditeur de
+symboles sur sa définition ; une modification de celui-ci vaut pour chaque placement du
+symbole dans le projet.
 **Depuis une image…** fait un symbole d'une image (PNG, JPEG) ou d'un dessin SVG, nommé
 d'après le fichier : une image devient une image de 40 mm de large selon ses proportions,
 un dessin SVG ses lignes, formes et textes ; le coin supérieur gauche est le point

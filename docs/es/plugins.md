@@ -6,10 +6,12 @@ OpenECraft se amplía mediante el crate `openecraft-api`. Un plugin añade
 | --- | --- | --- | --- |
 | Comando | función sobre el proyecto con parámetros tipados, devuelve JSON | panel *Comandos de plugin* (pestaña *Plugins*: cada comando por plugin con una búsqueda; favoritos, en el orden que les dan *Subir* / *Bajar* en el panel, comandos usados recientemente y un menú por plugin externo en la pestaña; un formulario para los parámetros) y la búsqueda de comandos | un comando / una herramienta propios |
 | Comprobación | añade incidencias a la comprobación del proyecto | panel *Mensajes* | `check` |
-| Informe | tabla generada a partir del proyecto | panel *Informes*, páginas de informe y bloques de informes | `report --kind <name>` |
+| Informe | tabla generada a partir del proyecto, o una que depende del proyecto (`reg.report_source(…)`), o un paso de código de definiciones de informe (`reg.report_step(…)`) | panel *Informes*, páginas de informe y bloques de informes | `report --kind <name>` |
 | Exportador | archivo generado a partir del proyecto | *Archivo › Exportación* | `export --format <name>` |
 | Importador | archivo de proyecto de otro programa, leído como proyecto nuevo | *Archivo › Importación › Importar proyecto de otro programa…* y *Archivo › Abrir* | `import_project` |
+| Merger | archivo de otro sistema cuyos registros se importan en el proyecto abierto, mostrados primero como propuesta | *Archivo › Importación › Importar en el proyecto abierto* | `import_into` |
 | Instrucción | tarea para un asistente de IA, escrita a partir del proyecto y sus parámetros | `/name` en el panel *Asistente de IA* | `list_prompts`, `get_prompt`; MCP `prompts/list`, `prompts/get` |
+| Botón de la cinta de opciones | botón con un título en un grupo que inicia un comando del mismo plugin (`Registry::ribbon_button`) | pestaña *Plugins* | listado por `plugins` |
 
 Un importador lee los bytes de un archivo y responde con un proyecto propio y, en
 frases, con lo que el archivo contiene y el proyecto no (`Registry::importer`, con las
@@ -21,6 +23,8 @@ de importarlo (`Registry::notes`): el editor muestra estas frases sobre los par�
 la línea de comandos con `import_project --inspect`. El plugin integrado
 `project_imports` lee los proyectos de Elektroplanung (`.epr`) y las exportaciones de proyecto de EPLAN
 (`.epj`); con `.epr` nombra también las hojas que no caben en su página.
+
+Un merger (`Registry::merger`) lee un archivo de otro sistema en registros (`interchange::Incoming`: el sistema y, por registro, su ID externo, su clave y sus campos) y nunca escribe. El host asigna cada registro a un objeto del proyecto abierto, primero por la clave externa del sistema, luego por su clave (la designación de dispositivo), si no es nuevo; un registro que coincide de más de una manera se lista como ambiguo, nunca se adivina. `import_into` muestra la propuesta (añadido, cambiado con el valor antiguo y el nuevo, sin cambios, ambiguo) y con `dry_run` false la hace un solo paso de deshacer que también guarda las claves externas de los objetos nuevos. El plugin integrado `project_imports` tiene `device_list`, una lista de dispositivos en CSV (columnas `tag`, `id`, `description`, `part`). Un esquema de importación del proyecto (`set_import_scheme`, `list_import_schemes`, `remove_import_scheme`; *Esquema de importación* en la vista previa) lee un archivo cuyas columnas tienen otros nombres: la columna de la clave, del ID externo y de cada campo, cada una con una conversión (pasos separados por `|`: `trim`, `upper`, `lower`, `prefix:`, `suffix:`, `strip:`, `replace:viejo=nuevo`), y qué ocurre con un objeto con una clave del sistema que el archivo ya no nombra (`leave`; `mark`: listado; `delete`: propuesto para eliminar, eliminado solo si se elige); `import_into` lo toma como `scheme`. Un merger guarda cada columna de un registro tal como la nombra el archivo en `source`, que lee un esquema. Las mismas filas describen dos importaciones integradas que no son mergers: `import_integration` (ERP, PDM, PLM) responde con ellas en `rows` (un registro que no coincide con nada es ambiguo) y guarda los números de documento de las páginas que cambia como claves externas del conector, de modo que una página renombrada entretanto se encuentra por su número; `import_automationml` con `dry_run` responde con una propuesta cuyo `whole` es true (se aplica completa: estaciones, sistemas de bus, módulos) y guarda el ID de cada módulo como clave externa del sistema `automationml`, de modo que se vuelve a encontrar una tarjeta cuya designación de dispositivo cambió. Un proyecto tiene un ID propio (`ProjectInfo::id`, que recibe cada proyecto nuevo; un proyecto de una versión anterior no lo tiene): el GUID de un objeto en los archivos de intercambio se deriva de él y del ID del objeto (`objectid::guid`, `Project::guid`), por lo que se mantiene cuando el objeto se renombra, y la importación encuentra el objeto por él sin guardar una clave (`objectid::object_of_guid`), también si se ha borrado entretanto (listado como ambiguo). El sistema de estos ID es `openecraft` (`interchange::OWN`): el exportador `device_list` escribe la lista de equipos con ellos por defecto (`system` nombra otro sistema cuyas claves recibe el archivo, también en un perfil de exportación), de modo que una lista editada en otro lugar vuelve por el merger `device_list` con el sistema `openecraft`; la exportación AutomationML da a cada módulo el GUID de su equipo.
 
 Una instrucción (`Registry::prompt`) es una tarea frecuente para un asistente de IA: su
 texto, para el modelo y en inglés, se escribe a partir del proyecto y de los parámetros
@@ -34,14 +38,21 @@ transacción del registro de operaciones del proyecto (con el nombre del comando
 interfaz), un comando que falla no cambia nada, y los ajustes que lo siguen (aparatos que
 siguen los marcos de estructura y las regiones, prensaestopas) forman parte del mismo paso. El proyecto
 que devuelve un plugin externo se registra como la diferencia con el proyecto recibido.
+Un cambio que no puede ser un paso de deshacer (no encaja con el proyecto tal como se
+confirmó por última vez) se rechaza: el comando falla y el proyecto queda como estaba.
+Los comandos de cualquier plugin pueden ejecutarse en lote (la herramienta `batch`, `Plugins::run_batch`):
+un solo paso para todos, con el análisis, las páginas de informe que siguen y la escritura de una
+carpeta de proyecto una vez al final; si uno falla, se revierte todo el lote y el error indica su paso, contado desde 0.
 
 Un plugin de Rust puede registrar un comando con `reg.command_ctx(name, help, params, body)`
 en lugar de `reg.command(…)`: el cuerpo recibe un `Ctx` (`project`, `set`, `create`,
 `delete`, `edit`) en lugar de un `&mut Project`, y lo que cambia se registra como
 operaciones tipadas, de modo que deshacer y rehacer conservan los ids de lo que el comando
-creó, borró y movió. `Command` tiene un nuevo campo público `ctx` (`None` en los demás
-comandos) y lo construye el registro; el código que construye un literal `Command { … }`
+creó, borró y movió. `Command` tiene un nuevo campo público `ctx` (`None` en los comandos
+que registra `reg.command`; los comandos de plugins externos tienen uno) y lo construye el registro; el código que construye un literal `Command { … }`
 debe añadirlo.
+El tipo de tabla `builtin::Spec` y `builtin::add_commands` de `openecraft-api` se han
+eliminado: un comando integrado es una entrada `CtxSpec` (`add_ctx_commands`).
 `openecraft-cli plugins` lista los plugins cargados, *Herramientas › Gestionar plugins* en
 el editor los activa y desactiva (el editor lo recuerda).
 
@@ -60,11 +71,17 @@ informes y exportaciones de proyecto de `openecraft-core`, estadísticas del pro
 comprobaciones del diseño del armario, fabricación del armario, ciclo de vida de los
 artículos, y un plugin por área de comandos de proyecto (páginas, hojas, dibujo, cajas de
 dispositivo, dispositivos, conectores, PLC, potenciales, ingeniería de procesos, esquemas
-unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, bastidores de 19 pulgadas, tendido, cableado
+unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, iluminación, bastidores de 19 pulgadas, tendido, cableado
 de campo, cableado, mazos, integración, idiomas, elementos de biblioteca, estructura, regiones, propiedades, configurador,
 bloques de informes, gestión del proyecto). Un área lista sus comandos en una tabla
 `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), cuerpos que pasan por un `Ctx`; la línea de comandos y el servidor MCP los
-ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las propias
+ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las herramientas que una interfaz con
+un proyecto abierto ejecuta ella misma, porque necesitan su historial de deshacer, su archivo o el
+equipo (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
+`add_title_block_image`, `batch`), se definen una sola vez en `openecraft_api::output::HOSTED`, y lo que
+cambian en el proyecto es compartido; el servidor MCP y el asistente de IA del editor las ejecutan en el proyecto
+abierto, cada cambio un paso de deshacer allí, y sus `find_tools` y `describe_tool` nombran las
+herramientas del servidor sin interfaz que deja fuera, con el motivo. Las propias
 comprobaciones del proyecto son entradas del registro de `openecraft_core::checks` (un
 `Check` por área, con un nombre en snake_case), y las clases del registro, los parámetros y
 las tablas se definen en
@@ -103,6 +120,14 @@ las variables de PLC, `with_max_len`). El exportador convierte sus nombres con
 editor muestra los nombres cambiados tras la exportación, `export` de la línea de comandos y
 de MCP los lista en `changed`, y `list_exports` indica el `accepts` de cada exportador.
 
+Un perfil de exportación del proyecto (`set_export_profile`, `list_export_profiles`,
+`remove_export_profile`; en *Perfiles de exportación del proyecto* en Archivo › Exportar) es
+una exportación con sus ajustes para un destino: el exportador, el idioma, los valores de
+sus parámetros como texto y los caracteres que acepta el destino. `export` lo toma como
+`profile` (los demás parámetros indicados tienen prioridad); un exportador con `accepts`
+recibe entonces esos caracteres como parámetro `charset` (el JSON de `accepts`;
+`interchange::charset_of`) y escribe sus nombres con ellos en lugar de los suyos.
+
 `keywords` son términos de búsqueda adicionales del informe añadido en último lugar, sin
 traducir: las normas que sigue y otros nombres. El panel *Informes*, `list_reports`
 (`search`) y el sitio web encuentran un informe por cada palabra de la búsqueda en su
@@ -110,7 +135,13 @@ título tal como se muestra, en su nombre o en una palabra clave, sin distinguir
 espacios ni puntuación (`Report::matches`), de modo que `VDE 0100 600` encuentra el informe
 de inspección y ensayo por `DIN VDE 0100-600`.
 
-Las tablas de los informes son consultas (`openecraft_core::report_queries`): se conservan mientras el proyecto y el idioma no cambien. Un informe añadido con `reg.report(…)` lee todo, por lo que su tabla se recalcula con cada análisis, como antes. Un informe puede declarar lo que lee: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)` (o `Report::reads` y `Report::areas` de uno integrado) da una función de un `Reader`, cuyo `view(&[Area::Pages, Area::Rest])` entrega el proyecto con solo esas áreas (el resto está vacío) y cuyos `netlist()`, `open()`, `connections()`, `index()` y `ends()` entregan lo que el análisis derivó; su tabla se conserva entonces mientras esas áreas, el idioma y el `stamp` opcional (un número para lo que el informe lee además, como los modelos de dispositivos de la simulación) no cambien. La lectura de un área no declarada la nombra `Analysis::reports_undeclared`; las pruebas de los informes comprueban que no hay ninguna. Las comprobaciones son consultas de la misma manera: `reg.check(…)` lee todo y se ejecuta con cada análisis; `reg.check(…).check_reads(&[Area::Pages, Area::Rest, Area::Netlist], |rd| …)` (o `Check::reading` de una integrada) encuentra las incidencias mediante el mismo `Reader`, y `Check::declared` compara en su lugar una parte del proyecto; sus incidencias se conservan en las `CheckQueries` de la `QueryDb` de la sesión mientras lo que leen y el idioma no cambien. `Area::Ends` (los extremos de hilos del análisis), `Area::Forms`, `Area::Template` y `Area::Info` (la información del proyecto) sirven a informes y comprobaciones por igual. La lectura de un área que una comprobación no declaró la nombra `CheckQueries::undeclared`. Una entrada del registro es la unidad de la consulta; ningún front end guarda su propia caché al lado. Un informe de un plugin externo declara lo que lee con `reads` en su entrada de `describe`: una lista de `layout`, `parts`, `pages` y `rest`. La solicitud `report` lleva entonces el proyecto con solo esas áreas, y la tabla se conserva mientras no cambien; sin `reads`, o con un nombre que el host no conoce, el informe lo lee todo. Un plugin externo no tiene `stamp`. Una comprobación de un plugin externo declara lo que lee de la misma manera, con `reads` en su entrada de `describe`: la solicitud `check` lleva entonces el proyecto con solo esas áreas, y sus incidencias se conservan mientras no cambien.
+Los informes que dependen del proyecto vienen de `reg.report_source(|prj, _steps| …)`: una función que los da para el proyecto solicitado, listados tras los informes fijos por `Plugins::reports_of(&prj)` (y encontrados por `Plugins::report_of`) en el panel *Informes*, `list_reports`, `report --kind`, las páginas de informe, los bloques de informes y el sitio web. Un nombre que ya tiene un informe fijo se omite. El plugin integrado `project_reports` publica así las definiciones de informe del proyecto (`forms.report_defs`, hoja de ruta 3.20): `define_report` guarda una, `list_report_definitions` las lista y `delete_report` elimina una; una definición se ejecuta sobre el proyecto para el que se solicita, por lo que su tabla sigue cada cambio de la definición. Un plugin externo los ofrece con `"report_source": true` en su respuesta a `describe`: el host solicita entonces `list_reports`.
+
+Una definición de informe puede terminar en un paso de código (`ReportDef::code`): `reg.report_step(name, title, |prj, an, table| …)` recibe la tabla de la definición y entrega la tabla mostrada, para lo que los formatos no pueden expresar (diagramas, cálculos). La fuente de informes de `project_reports` recibe los pasos de todos los plugins activados (`reg.report_source(|prj, steps| …)`), de modo que un paso de cualquier plugin sirve a las definiciones de todos los proyectos; una definición que nombra un paso que ningún plugin activado tiene, o cuyo paso falla, da una tabla que lo dice (`Table::failed`: sus bloques de informes conservan sus páginas), nunca la tabla sin el paso. Una fila con más valores que columnas se rechaza, una más corta se completa. `list_report_steps` lista los pasos. Un plugin externo los declara con `report_steps` en su respuesta a `describe` y responde a la solicitud `report_step`.
+
+Un paso registrado con `reg.report_step` lee todo, de modo que la definición que lo nombra se calcula de nuevo en cada análisis. `reg.report_step_reads(name, title, &[Area::…], |rd, table| …)` declara lo que lee el paso: recibe la tabla y un `Reader` de esas áreas (`Layout`, `Parts`, `Pages`, `Rest`, `Netlist`, `Open`, `Connections`, `Index`, `Ends`, `Forms`, `Template`, `Info`, `Printing`), y la tabla de la definición se conserva mientras las áreas de la definición, las del paso y la definición sigan igual. Cada registro de un paso es otro para las consultas, de modo que un plugin cargado de nuevo nunca sirve una tabla de su paso anterior. `list_report_steps` da las áreas de un paso así como `reads`. Un plugin externo las declara con `reads` de un paso en `report_steps` (`layout`, `parts`, `pages`, `rest`, como en los informes): la solicitud `report_step` lleva entonces el proyecto solo con esas áreas; sin `reads`, o con un nombre que el host no conoce, el paso lee todo.
+
+Las tablas de los informes son consultas (`openecraft_core::report_queries`): se conservan mientras el proyecto y el idioma no cambien. Un informe añadido con `reg.report(…)` lee todo, por lo que su tabla se recalcula con cada análisis, como antes. Un informe puede declarar lo que lee: `reg.report(…).reads(&[Area::Pages, Area::Rest, Area::Netlist], stamp, |rd| …)` (o `Report::reads` y `Report::areas` de uno integrado) da una función de un `Reader`, cuyo `view(&[Area::Pages, Area::Rest])` entrega el proyecto con solo esas áreas (el resto está vacío) y cuyos `netlist()`, `open()`, `connections()`, `index()` y `ends()` entregan lo que el análisis derivó; su tabla se conserva entonces mientras esas áreas, el idioma y el `stamp` opcional (un número para lo que el informe lee además, como los modelos de dispositivos de la simulación) no cambien. La lectura de un área no declarada la nombra `Analysis::reports_undeclared`; las pruebas de los informes comprueban que no hay ninguna. Un informe cuyas funciones se crean de nuevo para cada proyecto (una fuente de informes) fija `Report::key`, un número para lo que calcula: las consultas lo reconocen entonces por ese número en lugar de por las direcciones de sus funciones, y su tabla se conserva de un análisis a otro. Una definición de informe sin paso de código declara así lo que lee: `Area::Pages`, `Area::Rest` y `Area::Info`, más las áreas del análisis que toma su raíz (`Area::Netlist` para redes y canales de PLC, `Area::Open` para mangueras y tubos, `Area::Index` para lazos PCT, `Area::Index` y `Area::Connections` para marcadores y puntos de conexión, `Area::Connections` para conexiones, bornes, pines de conector y núcleos de cable); su clave es la propia definición, de modo que editar otra definición o un cajetín conserva su tabla. Su `stamp` es el de los ajustes de este equipo (`settings::stamp`), que un formato puede mostrar. Una definición con un paso de código que declara lo que lee añade las áreas del paso, y su registro a la clave; con otro lo lee todo. Una tabla fallida (un plugin sin respuesta a tiempo, un error) no se conserva: el siguiente análisis pregunta de nuevo. Los informes integrados portados de `project_reports` se ejecutan a partir de definiciones de informe incluidas con el programa (`report_def::shipped`: la lista de asignación PLC, la lista de tubos / tuberías, el resumen de lazos PCT y los esquemas de conexión de bornes, pines, equipos y cables), declaran lo que leen como las definiciones de un proyecto y mantienen sus nombres: una definición de un proyecto con uno de ellos se rechaza, con otro nombre puede mostrar las mismas filas. Las comprobaciones son consultas de la misma manera: `reg.check(…)` lee todo y se ejecuta con cada análisis; `reg.check(…).check_reads(&[Area::Pages, Area::Rest, Area::Netlist], |rd| …)` (o `Check::reading` de una integrada) encuentra las incidencias mediante el mismo `Reader`, y `Check::declared` compara en su lugar una parte del proyecto; sus incidencias se conservan en las `CheckQueries` de la `QueryDb` de la sesión mientras lo que leen y el idioma no cambien. `Area::Ends` (los extremos de hilos del análisis), `Area::Forms`, `Area::Template`, `Area::Info` (la información del proyecto) y `Area::Printing` (las capas y las revisiones con las que se imprime una página) sirven a informes y comprobaciones por igual. La lectura de un área que una comprobación no declaró la nombra `CheckQueries::undeclared`. Una entrada del registro es la unidad de la consulta; ningún front end guarda su propia caché al lado. Un informe de un plugin externo declara lo que lee con `reads` en su entrada de `describe`: una lista de `layout`, `parts`, `pages` y `rest`. La solicitud `report` lleva entonces el proyecto con solo esas áreas, y la tabla se conserva mientras no cambien; sin `reads`, o con un nombre que el host no conoce, el informe lo lee todo. Un plugin externo no tiene `stamp`. Una comprobación de un plugin externo declara lo que lee de la misma manera, con `reads` en su entrada de `describe`: la solicitud `check` lleva entonces el proyecto con solo esas áreas, y sus incidencias se conservan mientras no cambien.
 
 Los textos dados como `&'static str` son entradas del catálogo en inglés (`tr_const!`,
 véase AGENTS.md) y se muestran traducidos. Las incidencias de una comprobación llevan o
@@ -212,7 +243,7 @@ un objeto JSON en su stdin y lee un objeto JSON de su stdout, ambos en UTF-8
 (Python se inicia con `PYTHONUTF8=1` y `PYTHONIOENCODING=utf-8`; donde `python3` no está
 instalado, como en Windows, se inicia `python` en su lugar). Cada petición
 tiene `"api": 1`, un `method` y `lang`, el código del idioma en el que el host escribe sus textos (`en`, `de`, `fr`, …), para los textos que un plugin escribe en el idioma del usuario. Una respuesta `{"error": "message"}` (o un código de salida
-distinto de cero, con el mensaje en stderr) es un error. `project` es el proyecto como en
+distinto de cero, con el mensaje en stderr) es un error. Una respuesta de error puede nombrar el tipo del error con un `code` opcional, uno de los códigos de la [línea de comandos](command-line.md#códigos-de-error-y-archivo-de-registro) (`{"error": "No pump P9", "code": "not_found"}`); el host lo pasa a la línea de comandos, al servidor MCP y al editor, y un código desconocido o ausente es `failed`. Un plugin en Rust lo nombra con `openecraft_api::coded(ErrorKind::NotFound, message)`, una interfaz lo lee con `openecraft_api::kind_of`; `API_VERSION` no cambia. `project` es el proyecto como en
 un archivo `.oec`. Un programa que no ha respondido al cabo de 5 minutos se detiene y la
 petición falla. Los plugins se ejecutan con los derechos del usuario: cargue solo carpetas
 de plugins en las que confíe.
@@ -229,17 +260,56 @@ editor más antiguo.
 
 | Petición | Respuesta |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (todas las listas son opcionales, también `params` de los exportadores, `keywords` de los informes y `scope` de las comprobaciones: `"local"` cuando los hallazgos dependen solo de los objetos consultados y sus vecinos, `"global"` (por defecto) cuando dependen de todo el proyecto, como los nombres duplicados; un host que no conoce `scope` lo ignora; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: el plugin responde a `list_reports`; `report_steps`: pasos de código de definiciones de informe, a los que responde `report_step`; un host que no los conoce los ignora) (todas las listas son opcionales, también `params` de los exportadores, `keywords` de los informes y `scope` de las comprobaciones: `"local"` cuando los hallazgos dependen solo de los objetos consultados y sus vecinos, `"global"` (por defecto) cuando dependen de todo el proyecto, como los nombres duplicados; un host que no conoce `scope` lo ignora; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` solo si el comando lo modificó |
-| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada |
+| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada. Una comprobación que declara `"pages": true` en `describe` es local y una ejecución sobre algunas páginas la consulta en una petición con `"pages": [<page index>, …]`: responde con los mensajes de esas páginas (el host solo guarda esos) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` opcional, uno por fila (`null`: ninguno): adónde lleva la fila, un enlace en la página de informe y en el PDF; `item` opcional, una página que el proyecto no tiene no lleva a ninguna parte |
-| `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texto; `changed` opcional: los nombres que el plugin cambió porque el destino no los acepta, según declara `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); las interfaces los muestran; `params` contiene lo que pasó la interfaz: por convención `page`, el nombre de una página, y `file`, el nombre del archivo) |
+| `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – solo se solicita a un plugin con `"report_source": true`: los informes que ofrece para este proyecto, cada uno ejecutado con `report` como uno fijo; un nombre que ya tiene un informe fijo, o uno que no está en snake_case, se omite, y un error no lista ninguno |
+| `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – solo se solicita a un plugin con `report_steps`: la tabla de una definición de informe que nombra el paso, encabezados traducidos, `targets` uno por fila (`null`: ninguno); la respuesta es la tabla mostrada, leída como la respuesta a `report`; `widths` (anchos relativos de las columnas), `sum_rows` (cuántas de las últimas filas son totales y no datos), `not_summed` (columnas cuyo valor allí no es una suma), `tag_columns` (columnas de identificadores de dispositivo) y `device_link_columns` (columnas cuyos identificadores llevan a sus dispositivos) son opcionales: si faltan, siguen valiendo los de la petición cuando los encabezados son los mismos |
+| `{"method": "pane", "name", "project"}` | como `report`: la tabla que muestra el panel |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything"}` | cualquier respuesta; un `error` se muestra, el cambio se queda |
+| `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (texto; `changed` opcional: los nombres que el plugin cambió porque el destino no los acepta, según declara `accepts` de `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); las interfaces los muestran; `params` contiene lo que pasó la interfaz: por convención `page`, el nombre de una página, y `file`, el nombre del archivo; `charset`, los caracteres de un perfil de exportación, a un exportador con `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` es el contenido del archivo, codificado en base64; `left_out` (opcional) dice en frases lo que el archivo contiene y el proyecto no |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – solo se pide a un importador descrito con `"notes": true`: lo que hay que saber del archivo antes de importarlo, en frases; a una frase pueden seguirle líneas de detalles (tras `\n`), que el editor enumera debajo |
+| `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – solo se pide a un merger listado en `mergers`; `source` (opcional): las columnas del registro tal como las nombra el archivo, leídas por un esquema de importación; `left_out` (opcional) como en `import` |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "la solicitud para el modelo"}` – solo se pide para una instrucción de `describe` |
 
+Un botón de la cinta de opciones de `ribbon` es un dato: el `command` del plugin que inicia (uno
+que el plugin describe; si no, el plugin no se carga), su `title` (por defecto: el nombre del
+comando) y su `group` (por defecto: el nombre del plugin). El editor muestra los botones en la
+pestaña Plugins de la cinta de opciones; `plugins` los lista. No sigue ninguna solicitud.
+
+Un panel de `panes` es una tabla del proyecto abierto: su `name`, su `title` (por defecto: el
+nombre) y su `help` (lo que muestra). El editor lo muestra en Ver › Paneles › Paneles de
+plugin y lo vuelve a pedir tras cada cambio del proyecto (`pane`, respondido como `report`);
+`plugin_pane` lo lee en la línea de comandos y en MCP. Un plugin integrado añade uno con
+`reg.pane(name, title, help, |prj| …)`.
+
+Un símbolo de `symbols` es un símbolo de usuario tal como lo guarda un archivo de proyecto
+(`UserSymbol`: `key`, `name`, `library`, `letter`, `prims`, …); su clave empieza por `user:` y
+ningún otro plugin la tiene. Un comando que lo nombra como `symbol` (`place_symbol`) pone la
+definición en la biblioteca del proyecto en el mismo paso, y Añadir símbolos de plugins en la
+pestaña Plugins los añade todos, de modo que el proyecto los dibuja sin el plugin. El
+proyecto conserva su definición: ni una versión posterior del plugin ni un símbolo del plugin
+con una clave que el proyecto tiene la sustituye; conviene usar claves propias
+(`user:<plugin>_…`). `plugins` lista sus claves. Un plugin integrado añade uno con `reg.symbol(…)`.
+
+Un evento de `events` avisa al plugin de que el proyecto ha cambiado: `changed` es el único por
+ahora (otro nombre impide cargar el plugin). Llega después de confirmar el cambio, uno por paso,
+lote o deshacer, desde el editor, la línea de comandos y MCP por igual, y un proyecto abierto no
+es un cambio. Nombra lo que cambió, nunca los valores: los identificadores ocultos de las
+`pages` y los `enclosures`, las demás `areas` (`pages`, `layout` o un campo del proyecto), o
+`everything`. No lleva el proyecto, para que un evento cueste poco; el plugin lee el proyecto
+con su siguiente comando. Un error que el plugin responde se muestra y el cambio se queda. El
+editor no espera al plugin: lo que cambia mientras trabaja es un solo evento después. La línea
+de comandos y MCP esperan. Un programa que no ha respondido a un evento tras 30 segundos se
+detiene. Un
+plugin integrado añade un manejador con `reg.on_change(name, |prj, event| …)`, que lee el
+proyecto y no puede cambiarlo.
+
 Clases de parámetros: `str`, `int`, `num`, `bool`, `ids` (lista de identificadores de
-elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON). `required` es `true`
+elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON), `list` (arreglo JSON;
+un anfitrión anterior no lo conoce). `required` es `true`
 por defecto.
 
 Un modelo de dispositivo de `device_models` son datos: los `symbols` (claves) que
@@ -260,6 +330,8 @@ Un comando que responde con un error deja el proyecto sin cambios, también en e
 en el servidor MCP.
 
 Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. `API_VERSION` no cambia.
+
+El número de una conexión está en sus puntos de definición de conexión, `conn_defs[].number` (y `fixed`), la fuente. Para los plugins escritos antes, el host también lo pone en cada hilo de la conexión en el proyecto que envía, `wires[].number` (y `number_fixed: true` donde está fijado a mano): un espejo, no guardado con el proyecto. Un número de hilo que un comando devuelve tal como lo recibió no cambia nada; uno cambiado pasa a ser el número de su conexión, sea cual sea el hilo que lo lleva (de varios hilos cambiados de una conexión, el último); uno vacío no quita ningún número. `API_VERSION` no cambia.
 
 Cada página de `project` tiene un tipo `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` o `"Document"`, y para una página que muestra algo del proyecto, lo que
@@ -305,6 +377,13 @@ descripción del comando): cuando el cambio editaría páginas liberadas, el hos
 esas páginas y ejecuta el comando otra vez, en el mismo paso de deshacer; sin él el comando falla con un error que nombra
 las páginas y el parámetro. Un comando rechaza páginas liberadas con `openecraft_core::model::released::Refusal`
 (`refuse()` es el texto del error); un plugin en Rust o externo solo tiene el parámetro si lo declara él mismo.
+
+Las ejecuciones de comprobación con alcance (una página, la selección, un nodo de estructura, un dispositivo,
+solo los mensajes aceptados; herramienta `check`) ejecutan una comprobación local con una entrada para algunas páginas
+solo en las páginas del alcance, en una llamada: `Check::on_pages(run)` o `.check_pages(|prj, analysis, pages| …)` después de
+`reg.check(…)` dan esa entrada, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` comprueba un alcance.
+Cualquier otra comprobación se ejecuta entera, y solo se guardan sus mensajes en las páginas u objetos del
+alcance; un mensaje sin página no pertenece a ningún alcance salvo al proyecto entero.
 
 `describe` se pide una vez cuando se carga el plugin; las comprobaciones se ejecutan tras
 cada cambio del proyecto en el editor, por lo que deben responder con rapidez. Los ajustes
@@ -381,6 +460,12 @@ hilo guardados siempre conectan. `set_pin_connection_directions`
 acepta `symbol`, `pin` y `directions` (`"up,right"`, `"all"` o `"none"`); el
 editor de símbolos expone las mismas direcciones. Los hilos automáticos nuevos usan estas
 direcciones.
+Los símbolos de usuario también pueden suministrar `pin_label_sides`, un mapa de índices de
+pin basados en cero al lado (`left`, `right`, `above`, `below`, en la orientación propia
+del símbolo) que la colocación automática prueba primero para la designación de ese punto
+de conexión; si está ocupado, siguen los demás lados. `set_pin_designation_side` acepta
+`symbol`, `pin` y `side` (uno de ellos o `auto`); el editor de símbolos expone los mismos
+lados.
 La propiedad de página `page.explicit_wire_junctions` hace que los cruces de un extremo con
 el interior de un hilo no conduzcan salvo que un nodo de conexión los una, y los puertos de
 dispositivo conectan solo con extremos de hilo dibujados. Las fijaciones internas de
@@ -460,7 +545,7 @@ colocación existente en la página y los valores por defecto de los parámetros
 
 ### Macros de ventana de EPLAN
 
-El plugin de dibujo acepta XML de macros de ventana PXF con `import_ema` (parámetro `xml`). Su resultado lista las definiciones de símbolo nativas, los tipos de función, los identificadores de variante, las macros de varios dispositivos y las referencias sin resolver. Una reimportación conserva las definiciones editadas localmente. El comando `place_part` acepta una clave de símbolo `variant` opcional. La herramienta de archivos `import_eplan_symbols` de CLI y MCP lee un EMA, un EDZ, un XML de artículo acompañante o una carpeta de proveedor con un número de artículo seleccionado; sin número de artículo importa todas las macros de ventana bajo la carpeta, con un informe por archivo. La biblioteca de símbolos no contiene modelos 3D: una macro de ventana 3D sola da su modelo al artículo del proyecto indicado con `part`; si no, solo se informa de su tamaño. Una macro de ventana 2D no usa `part`.
+El plugin de dibujo acepta XML de macros de ventana PXF con `import_ema` (parámetro `xml`). Su resultado lista las definiciones de símbolo nativas, los tipos de función, los identificadores de variante, las macros de varios dispositivos y las referencias sin resolver. Una reimportación conserva las definiciones editadas localmente. El comando `place_part` acepta una clave de símbolo `variant` opcional: una variante importada del artículo, o cualquier símbolo del proyecto (dibujado o importado de KiCad) cuyos puntos de conexión son los de una función del artículo. La herramienta de archivos `import_eplan_symbols` de CLI y MCP lee un EMA, un EDZ, un XML de artículo acompañante o una carpeta de proveedor con un número de artículo seleccionado; sin número de artículo importa todas las macros de ventana bajo la carpeta, con un informe por archivo. La biblioteca de símbolos no contiene modelos 3D: una macro de ventana 3D sola da su modelo al artículo del proyecto indicado con `part`; si no, solo se informa de su tamaño. Una macro de ventana 2D no usa `part`.
 
 `import_eplan_symbol_definitions` (plugin de dibujo) lee las definiciones de símbolos `user:eplan-lib:LIBRARY:NUMBER:VARIANT` de una exportación de proyecto de EPLAN (parámetro `xml`, el texto PXF). `symbols` las indica (`IEC_symbol/20/0`, `IEC_symbol/20` para todas las variantes); sin ello, el comando lee los maestros que las macros de los artículos del proyecto no pudieron asignar y que aún no tienen definición, y con `refresh` también las definiciones del proyecto. Su resultado lista las `keys` leídas, el número `added`, las claves sustituidas `replaced` y los símbolos no encontrados `not_found`. `import_eplan_symbols` le pasa un archivo de exportación de proyecto.
 
@@ -478,10 +563,66 @@ física. La tabla de conexiones editable añade Tipo de conductor después de su
 columnas originales; los informes de conexiones incluyen el mismo valor. Vacío significa
 sin especificar.
 
+Las clases de conexión (`Project.connection_classes`: `name`, `color`, `cross_section`,
+`wire_type`, `description`) dan a los cables valores comunes sin unir sus redes. Un cable
+se refiere a una clase por su nombre (`Wire.class`), un punto de definición de conexión
+da a su conexión la clase que lleva (`ConnDef.class`); ambos están vacíos y no aparecen en
+el archivo mientras no se use ninguna clase. El color y la sección de un cable vienen del
+valor por defecto del proyecto, luego del potencial, luego de la clase (la suya, si no la
+de un cable unido a él) y luego de lo definido en el cable, en un cable unido a él o en
+su punto de definición, ganando el más cercano; renombrar o eliminar una clase cuyos
+cables están en páginas publicadas se rechaza sin `start_revision`; `get_page`
+(`resulting_color`, `resulting_cross_section`), la lista de cables y las etiquetas de color y
+sección de los cables los leen igual, y `list_connections` toma el `wire_type` de la clase donde el cable
+no tiene ninguno. Los conductores de un cable mantienen los valores de su cable.
+`list_connection_classes` lista las clases con su número de cables, `set_connection_class`
+crea o cambia una (`new_name` la renombra junto con sus cables), `remove_connection_class`
+elimina una: sus cables y puntos de definición pierden la clase y vuelven a tomar sus
+valores del potencial o del valor por defecto (`wires_released`). `update_wire` y
+`add_connection_definition` aceptan `class` (vacío: ninguna; un nombre desconocido se
+rechaza).
+
 La característica `physical_wire_routes` anuncia el seguimiento de conductores con
 conocimiento de los contactos.
 `list_connections` incluye `route_traced` y `wires` (identificador nativo de página e
 identificador de hilo).
+Cada conexión tiene además una `key`, sus dos puntos de conexión ordenados, escrita
+`<id de símbolo>:<pin>-<id de símbolo>:<pin>` (índice del pin desde 0): intercambiar los
+extremos, renombrar o mover la conserva, reconectar un extremo la cambia. Los puntos de una red
+de tres o más puntos sin recorridos dibujados (`route_traced` es falso) se encadenan en su
+orden en las páginas y en los armarios: otro aparato en la red, otro orden de las páginas u
+otro lugar puede dar otros pares y, por tanto, otras claves. Los conductores de cable paralelos
+entre los mismos dos puntos son conexiones con la misma clave. El objeto `connection:<key>`
+nombra el par de puntos; solo tiene propiedades en una definición de informe con
+`"root": "connection"` (`from`, `connection.from`, …).
+Un punto de definición de conexión (`ConnDef`) está ligado a su línea: `line` es el
+identificador de su hilo y `t` la fracción de la longitud dibujada del hilo desde su extremo `a`
+(de 0 a 1); `pos` se mantiene al lado para las versiones que no conocen este vínculo, y un
+punto sin línea se liga por su posición al abrir el proyecto. Mover, estirar, curvar o volver a
+trazar el hilo, cortarlo con un símbolo insertado y unirlo con un hilo alineado mantienen
+el punto en su tramo de la línea; un punto sin línea lo informa la comprobación
+`orphan_definition_point`. `targets` se conserva en el archivo,
+todavía nada lo usa; `fixed` marca un número puesto a mano.
+`place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a 1 o
+para un hilo que no está en la página); toma los valores de `add_connection_definition`.
+Con `line` 0 coloca un punto sin línea que planifica de antemano la conexión entre `from` y
+`to`, dos puntos de conexión escritos `<id del símbolo>:<pin>` (se rechaza uno desconocido o
+dos veces el mismo): `list_connections` lista esa conexión con los valores del punto y sin
+`wires` mientras ninguna conexión dibujada tenga su clave, y un punto cuyo punto de conexión
+ya no existe lo informa `orphan_definition_point`. Planificar de nuevo la misma conexión cambia
+su punto; un punto planificado cuya conexión está dibujada lo informa
+`conflicting_definition_points`. La numeración automática no da su número a
+otra conexión.
+El número de una conexión está en sus puntos de definición (los puntos colocados primero:
+en una conexión entre dos puntos de conexión el más cercano a su origen a lo largo de los
+hilos, si no el ID más bajo); la comprobación `conflicting_definition_points` informa de
+una conexión cuyos puntos colocados dan valores distintos (sustituye a la comprobación
+`connection_definitions`). En sus hilos no hay número: colocar o cambiar un punto pone sus otros
+valores en los hilos (`wires_changed` los cuenta) pero no su número. `update_wire number=`
+y la numeración de hilos escriben el número en los puntos de la conexión; una conexión sin
+punto recibe un punto colocado para su número (`hidden: true`, dibujado solo como número de
+hilo). Los números de hilo de un archivo más antiguo pasan a esos puntos al abrirlo.
+`get_page`, `trace_wire_routes` y `update_wire` responden con el número de los puntos.
 Cuando `route_traced` es falso, la lista de hilos es el ámbito de propiedades existente de
 toda la red, no un camino demostrado de punto a punto. Las páginas con nodos de conexión
 explícitos mantienen separados los vértices locales de cada hilo hasta que un extremo, un
@@ -761,9 +902,17 @@ asignaciones de dispositivo no primarias.
 
 Los anfitriones que anuncian `placed_wire_labels` conservan `Wire.labels` incluso cuando
 `hide_labels` suprime las etiquetas automáticas. Cada disposición contiene `kind` (`Core`,
-`Cable`, `Number` o `Color`), la fracción de fijación `along` (0..1 de a a b),
+`Cable`, `Number`, `Color` o `CrossSection`), la fracción de fijación `along` (0..1 de a a b),
 `offset` en mm de dibujo, `size`, `anchor`, `angle` y un `color` RGB opcional.
-El texto procede del hilo propietario actual. `update_wire` acepta
+El texto procede del hilo propietario actual; `Color` y `CrossSection` muestran el
+valor resultante, `resulting_color` y `resulting_cross_section` de `get_page`: el del
+hilo, si no el fijado en otro hilo de su tramo, si no para un conductor de cable el que
+dan el cable y la designación del conductor, si no el del potencial, si no los valores
+por defecto de los hilos (PE nunca toma el color por defecto, y un potencial definido
+sin color no recurre a los valores por defecto). Los anfitriones que anuncian
+`wire_cross_section_labels` conocen el tipo `CrossSection` y dibujan estos valores
+resultantes; los anfitriones sin esta función no pueden cargar un proyecto con ese tipo.
+Un tipo desconocido por lo demás se carga como `Unknown` y no dibuja nada. `update_wire` acepta
 `labels: {"items": [...]}` para sustituir las disposiciones, o una matriz items vacía para
 quitarlas. Las disposiciones no válidas rechazan todo el comando. Las etiquetas siguen a su
 hilo durante la edición y se redistribuyen una vez cuando el tendido crea tramos nuevos.
@@ -847,6 +996,14 @@ El comando compartido `set_frame` acepta el JSON opcional `artwork: {"items": [.
 restaura el marco generado. `list_frames` incluye el dibujo. El lienzo, la vista previa del
 marco y las exportaciones usan el mismo representador. Los archivos de proyecto más
 antiguos mantienen los marcos generados.
+Los textos del dibujo rellenan los marcadores de los cajetines y `{frame.column}` /
+`{frame.row}` (la columna y la fila en el texto). Los anfitriones que anuncian
+`plot_frame_numbering` aceptan `forms.frames[].column_numbering`:
+`"page"` (omitido), `"project"` o `{"structure": "Function"}` (un aspecto: las columnas
+siguen contando por las páginas con los mismos identificadores de ese aspecto y de los
+aspectos superiores); `set_frame` y `list_frames` lo admiten y lo dan como `page`, `project`
+o la clave de un aspecto (`function`, `location` …). El campo es opcional; `API_VERSION` no
+cambia.
 
 ### Imágenes y estilos de texto de los cajetines
 
@@ -900,7 +1057,9 @@ Los anfitriones que anuncian `form_customization` aceptan estos campos adicional
   marcadores de posición `{rev.status}`, `{rev.approved_by}`, `{rev.approved_date}` y
   `{rev.N.approved_by|approved_date}` dan el estado y quién aprobó una revisión.
 - Los formularios de informe admiten `totals` (columnas sumadas debajo de la última fila),
-  `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
+  `hide_sums` (omite las sumas que el informe calcula por sí mismo, los precios de la
+  lista de materiales por moneda; si no, un formulario las incluye en su fila de total en
+  lugar de las filas de suma propias del informe), `shade_rows` y `align` (`{column: "Left" | "Center" | "Right"}`); las páginas de informe
   congeladas los mantienen en `totals`, `shade_rows` y `align` de su tabla.
 
 Comandos: `set_stamp`, `set_default_title_block` (`page_type`), `set_frame`
@@ -924,8 +1083,10 @@ Las vistas previas de biblioteca y las fantasma sin contexto de proyecto dejan v
 fila de referencia.
 
 El comando compartido `list_cross_references` devuelve de cada función su `id`, `page`,
-`tag`, el `text` de varias líneas y las `references` (texto y página de destino, null para
-los destinos ausentes). Los filtros opcionales `id` y `page` usan identificadores nativos
+`tag`, el `text` de varias líneas y las `references` (`text`, página de destino `page`, null para
+los destinos ausentes, e `id`, el símbolo al que lleva, null para un dispositivo de fluidos
+vinculado). Una función dibujada varias veces lista sus colocaciones adicionales después de las
+otras funciones, por tipo de representación (una de cada uno con `first_only`); una colocación remite a su función. Los filtros opcionales `id` y `page` usan identificadores nativos
 de símbolo y nombres de página.
 La propiedad está disponible también mediante `get_properties` y los selectores de
 propiedades; `set_properties` rechaza los intentos de congelar su valor calculado.
@@ -940,9 +1101,21 @@ Una ruta de propiedad nombra una propiedad de un objeto: `device.rated_power` (n
 {"path": "device.drive_power", "compare": "> 5 kW", "kind": "device"}
 ```
 
-Cada resultado tiene `object` (como lo lee `get_properties`), `title` y `value`. `define_property` admite también `id` (cambiar esa propiedad), `kinds` (clases de objeto separadas por comas), `unit_group` (p. ej. `power`), `bounds` (`min..max`) y `pattern`, y el tipo `quantity`; `list_property_definitions` muestra `id`, `kinds` y `unit_group`; `rename_property` da una nueva clave a una propiedad de usuario y conserva su `id`, valores y ubicaciones. Las adiciones son compatibles hacia atrás; `API_VERSION` no cambia. Ampliación posterior: `define_property` acepta `overrides` (los niveles en los que se puede fijar un valor, separados por comas: `project`, `function`, `object`; todos por defecto, `library` para ninguno), `set_properties` y `define_function` rechazan un valor en un nivel no permitido, `set_project_defaults` fija valores para todo el proyecto (el nivel entre la pieza y el valor por defecto de la definición; `get_properties` muestra `origin` `project` y `overridden`), y `reset_property` elimina el valor de un objeto para que se muestre de nuevo el heredado. Propiedades de bloque: `define_property` acepta `format` (el texto de un formato que calcula el valor, en el lenguaje de formatos; una nueva definición sin `format` conserva el formato, un texto vacío lo elimina), `list_property_definitions` lo muestra, `get_properties` muestra `error` donde un formato falla (el valor es entonces `#ERR`), y el comando `eval_format` (`object`, `text`) devuelve el valor como `text`, su `type`, los `steps` dados, las propiedades leídas `reads` y los `errors`. El comando `check_format` (`text`, `class` de la propiedad, `device` por defecto) comprueba el texto de un formato sin evaluarlo: `ok`, los `errors` (un error de sintaxis con su posición, un nombre que ninguna propiedad tiene), las propiedades leídas `reads` y su `cost`, los pasos estimados (el camino más largo por el formato compilado; una ruta que pasa por un conjunto cuenta con el tamaño que el conjunto puede tener en el proyecto); `expensive` dice que el coste supera el `limit` de 2000 pasos, lo que la comprobación `expensive_formats` señala para los formatos de las definiciones de propiedades. Cada formato se ejecuta compilado y su programa se guarda según el texto enlazado. Un valor puesto en un nivel de sustitución que la definición permite prevalece sobre el formato; sin uno (`overrides` `library`), `set_properties` lo rechaza. Los formatos que se leen entre sí comparten un presupuesto de 10000 pasos y se anidan como máximo 16 niveles; un ciclo da un error a cada propiedad que lo forma. Expresiones regulares y tablas de sustitución: los formatos tienen `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` y `regex_captures` (también patrones con referencias inversas y aserciones de contexto; un patrón que retrocede más allá de los pasos restantes da el error de un formato que supera su presupuesto) y `replace(value, table)`. Los comandos `define_replacement_table` (`name`, `entries` como objeto de valores y los textos que los sustituyen, `level` `project` o `global`, `fallback`) y `remove_replacement_table` (`name`, `level`) gestionan las tablas: las globales se exportan e importan con la biblioteca de propiedades, las del proyecto no. Una tabla que nombra un formato no se puede eliminar mientras sea la última de su nombre, y `check_format` señala un formato que nombre una tabla que ningún nivel tiene. Las adiciones son retrocompatibles. Ampliaciones de los formatos: las funciones de dirección `address_byte`, `address_bit`, `address_add(a, bits[, startbit, bitsize])`, `address_byte_add`, `address_word_add` y `address_next_even_byte` trabajan con direcciones de PLC escritas `byte.bit` (`2.3`, también tras un operando como `I0.6` o `%IX1.7`, que el resultado conserva; un número solo si es entero; el resultado es una dirección como texto), `error(text)` termina un formato con un valor de error (`#ERR`, el texto como error de la propiedad: su información sobre herramientas en el panel de propiedades y `error` en `get_properties`; `on_error` lo captura), y el comando `freeze_property` (`object`, `keys`) escribe el valor que calcula el formato de una propiedad como valor propio del objeto, en un solo paso de deshacer, donde la definición permite un valor propio en un objeto y ningún valor del objeto o del proyecto prevalece sobre el formato (`reset_property` vuelve a aplicar el formato). Las ampliaciones son retrocompatibles. Validación: `set_properties` y `set_project_defaults` rechazan un valor fuera de los `bounds` de su definición (una magnitud comparada en SI) y uno que no coincide entero con su `pattern`; `define_property` rechaza un `pattern` que no es una expresión regular y toma `protection` (`none`, `read_only`: solo las importaciones, los scripts y los plugins cambian los valores, el editor los muestra como no editables; `locked`: se rechaza todo cambio de un valor; una redefinición sin este parámetro conserva la protección), que `list_property_definitions` muestra. Las ampliaciones son retrocompatibles. Protección: el comando `set_protection` (`object`: `page:<name>`, `function:<id>` o `device:<tag>`; `off`; `source` `manual` o `automatic`) protege una página, una función o un equipo, o quita su protección; un comando o una edición que cambia o borra una página protegida (con lo que contiene) o una función protegida, cambia los artículos de un equipo protegido o borra una de sus funciones se rechaza con el motivo y no cambia nada; solo `set_protection` cambia las protecciones, y una `automatic` nunca quita una protección `manual`. La adición es compatible con versiones anteriores.
+Cada resultado tiene `object` (como lo lee `get_properties`), `title` y `value`. `define_property` admite también `id` (cambiar esa propiedad), `kinds` (clases de objeto separadas por comas), `unit_group` (p. ej. `power`), `bounds` (`min..max`) y `pattern`, y el tipo `quantity`; `list_property_definitions` muestra `id`, `kinds` y `unit_group`; `rename_property` da una nueva clave a una propiedad de usuario y conserva su `id`, valores y ubicaciones. Las adiciones son compatibles hacia atrás; `API_VERSION` no cambia. Ampliación posterior: `define_property` acepta `overrides` (los niveles en los que se puede fijar un valor, separados por comas: `project`, `function`, `object`; todos por defecto, `library` para ninguno), `set_properties` y `define_function` rechazan un valor en un nivel no permitido, `set_project_defaults` fija valores para todo el proyecto (el nivel entre la pieza y el valor por defecto de la definición; `get_properties` muestra `origin` `project` y `overridden`), y `reset_property` elimina el valor de un objeto para que se muestre de nuevo el heredado. Propiedades de bloque: `define_property` acepta `format` (el texto de un formato que calcula el valor, en el lenguaje de formatos; una nueva definición sin `format` conserva el formato, un texto vacío lo elimina), `list_property_definitions` lo muestra, `get_properties` muestra `error` donde un formato falla (el valor es entonces `#ERR`), y el comando `eval_format` (`object`, `text`) devuelve el valor como `text`, su `type`, los `steps` dados, las propiedades leídas `reads` y los `errors`. El comando `check_format` (`text`, `class` de la propiedad, `device` por defecto) comprueba el texto de un formato sin evaluarlo: `ok`, los `errors` (un error de sintaxis con su posición, un nombre que ninguna propiedad tiene), las propiedades leídas `reads` y su `cost`, los pasos estimados (el camino más largo por el formato compilado; una ruta que pasa por un conjunto cuenta con el tamaño que el conjunto puede tener en el proyecto); `expensive` dice que el coste supera el `limit` de 2000 pasos, lo que la comprobación `expensive_formats` señala para los formatos de las definiciones de propiedades. Cada formato se ejecuta compilado y su programa se guarda según el texto enlazado. Un valor puesto en un nivel de sustitución que la definición permite prevalece sobre el formato; sin uno (`overrides` `library`), `set_properties` lo rechaza. Los formatos que se leen entre sí comparten un presupuesto de 10000 pasos y se anidan como máximo 16 niveles; un ciclo da un error a cada propiedad que lo forma. Expresiones regulares y tablas de sustitución: los formatos tienen `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` y `regex_captures` (también patrones con referencias inversas y aserciones de contexto; un patrón que retrocede más allá de los pasos restantes da el error de un formato que supera su presupuesto) y `replace(value, table)`. Los comandos `define_replacement_table` (`name`, `entries` como objeto de valores y los textos que los sustituyen, `level` `project` o `global`, `fallback`) y `remove_replacement_table` (`name`, `level`) gestionan las tablas: las globales se exportan e importan con la biblioteca de propiedades, las del proyecto no. Una tabla que nombra un formato no se puede eliminar mientras sea la última de su nombre, y `check_format` señala un formato que nombre una tabla que ningún nivel tiene. Las adiciones son retrocompatibles. Ampliaciones de los formatos: las funciones de dirección `address_byte`, `address_bit`, `address_add(a, bits[, startbit, bitsize])`, `address_byte_add`, `address_word_add` y `address_next_even_byte` trabajan con direcciones de PLC escritas `byte.bit` (`2.3`, también tras un operando como `I0.6` o `%IX1.7`, que el resultado conserva; un número solo si es entero; el resultado es una dirección como texto), `error(text)` termina un formato con un valor de error (`#ERR`, el texto como error de la propiedad: su información sobre herramientas en el panel de propiedades y `error` en `get_properties`; `on_error` lo captura), y el comando `freeze_property` (`object`, `keys`) escribe el valor que calcula el formato de una propiedad como valor propio del objeto, en un solo paso de deshacer, donde la definición permite un valor propio en un objeto y ningún valor del objeto o del proyecto prevalece sobre el formato (`reset_property` vuelve a aplicar el formato). Las ampliaciones son retrocompatibles. `define_function` admite `through`, los pares de puntos de conexión que atraviesa la corriente (`1:2 3:4 5:6 N:N'`, separados por espacios, comas o puntos y comas; se rechaza un par que no sean dos designaciones unidas por un solo `:`), y las definiciones de función que lista `list_function_definitions` y que devuelve `define_function` lo muestran; un valor vacío no declara ninguno. Se rechaza un par que nombra un punto de conexión que no tienen las designaciones de la definición o, sin ellas, su símbolo (un punto de conexión sin designación no se puede nombrar: la definición necesita entonces designaciones propias), y también un par de un solo punto, un punto en dos pares y los pares de una definición cuya plantilla de función no es un instrumento de medida ni una función genérica (los pares que ya tiene se mantienen, sin uso, hasta que su plantilla vuelva a dejar pasar la corriente). Sin `through` una definición conserva los pares de su base, también los que ya no encajan; una llamada que fija `symbol` o `pins` los descarta (no declara ninguno) y rechaza los pares dados en `through` que no encajan; los pares que son los integrados del símbolo de la base siguen a un nuevo símbolo con pares integrados propios o a nuevos puntos de conexión. `through_inherited` es `true` para una definición de medidor o genérica sin pares propios (una integrada distinta de los contadores de energía `fn.energy_meter` y `fn.energy_meter_ct`, que tienen pares propios, una copia de ella, o una guardada antes de que declarara pares; sigue heredando cuando cambian su símbolo o sus puntos de conexión): toma los de la definición integrada del símbolo en el que está colocada, que nombran los puntos de conexión por las etiquetas de ese símbolo, sean cuales sean las designaciones de la definición, y `through` muestra los de su propio símbolo. Los pares propios nombran las designaciones de la definición: cuando las designaciones se escriben en otro orden, hay que volver a escribir los pares. Los contadores por transformadores (`kwh3_ct`) tienen una definición integrada propia, `fn.energy_meter_ct`. Las adiciones son compatibles con versiones anteriores. Validación: `set_properties` y `set_project_defaults` rechazan un valor fuera de los `bounds` de su definición (una magnitud comparada en SI) y uno que no coincide entero con su `pattern`; `define_property` rechaza un `pattern` que no es una expresión regular y toma `protection` (`none`, `read_only`: solo las importaciones, los scripts y los plugins cambian los valores, el editor los muestra como no editables; `locked`: se rechaza todo cambio de un valor; una redefinición sin este parámetro conserva la protección), que `list_property_definitions` muestra. Las ampliaciones son retrocompatibles. Protección: el comando `set_protection` (`object`: `page:<name>`, `function:<id>` o `device:<tag>`; `off`; `source` `manual` o `automatic`) protege una página, una función o un equipo, o quita su protección; un comando o una edición que cambia o borra una página protegida (con lo que contiene) o una función protegida, cambia los artículos de un equipo protegido o borra una de sus funciones se rechaza con el motivo y no cambia nada; solo `set_protection` cambia las protecciones, y una `automatic` nunca quita una protección `manual`. La adición es compatible con versiones anteriores.
 
 Regiones (hoja de ruta 2.37): el plugin integrado `regions` tiene los comandos `add_region` (`page`, `points`, `name`, `kind`, los seis aspectos, `values`), `update_region`, `delete_region`, `list_regions` y `get_regions_at` (`x` e `y` o `symbol`). `define_property` admite `inherit_from_region`: un objeto sin valor propio toma el valor de la región más interior a su alrededor que tenga uno. Si se omite, una redefinición conserva el indicador; si se pide, se rechaza para clases distintas de dispositivo, función, borne y punto de conexión de PLC, para un formato y para una definición que no permite un valor por objeto, y una redefinición que lo conserva donde ya no puede aplicarse lo descarta. `list_property_definitions` muestra `inherit_from_region`, `get_properties` muestra `origin` `region` y `get_page` enumera las `regions` de la página. Un valor vacío en `values` siempre elimina el valor; se rechaza una matriz o un objeto como valor. `points` puede repetir la primera esquina al final (se omite); se rechaza una esquina a más de 1000000 mm del origen. `assign_model_option` omite las regiones (siguen a su página) y responde con `skipped_regions` y una `note`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Palabras que faltan (hoja de ruta 2.35): el plugin integrado `languages` tiene el comando `missing_words` (`language` opcional): para cada idioma de destino del proyecto (o el indicado) `language` y `words`, las líneas distintas de los textos del proyecto sin traducción, cada una con sus `places` (`kind`: `project`, `page`, `symbol`, `text`, `device`, `cable`, `plc_card`, `harness`, `potential`, `pct_loop` o `revision`; `page`; `object`, su id o su identificador; `field`). `define_property` admite `translate`: los valores de una propiedad de texto o de texto multilínea son textos en el idioma de origen, que el diccionario traduce en las salidas de otro idioma y que `missing_words` lista. Pedirlo para otro tipo se rechaza, una redefinición sin él conserva la marca y una definición que pasa a otro tipo la pierde. `list_property_definitions` muestra `translate`. La comprobación `translations` declara lo que lee. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Diccionario del sistema (hoja de ruta 3.11): un diccionario que comparten todos los proyectos de un equipo, en el CSV de la exportación del diccionario (primera columna la línea de origen, una columna por código de idioma, punto y coma o tabulaciones), en el archivo que nombra `OPENECRAFT_DICTIONARY` o, si no, `dictionary.csv` en la carpeta de datos del editor; el editor y la línea de comandos lo leen al iniciar. `OPENECRAFT_DICTIONARY` debe nombrar una ruta absoluta; una escritura reemplaza el archivo entero con un cambio de nombre, de modo que un programa que lo lee a la vez ve el diccionario anterior o el nuevo. El código de idioma que encabeza la primera columna se queda con cada línea (`import_system_dictionary` cuenta líneas en `imported`): una línea que el diccionario tiene en otro idioma y no en el idioma de origen del proyecto no recibe traducción. No cambia ningún proyecto por sí mismo: `missing_words` da a cada línea la traducción que tiene en `system` (un código con región, `de-de`, sirve a `de` y al revés), y el comando `take_system_translations` de `languages` las copia al diccionario del proyecto en un solo paso de deshacer (`taken`). Las herramientas de línea de comandos `import_system_dictionary` (`path` o `csv`, `file` opcional) le añaden las traducciones de un CSV, ganando las nuevas, y `system_dictionary` (`file` opcional) muestra su `file`, sus `entries` y sus `languages`; el servidor MCP del editor deja ambas al servidor sin interfaz. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Textos de propiedades colocados: el comando `remove_placed_property` (`id`, `key`) del plugin integrado `properties` elimina el texto de la clave, cada copia de ella, y responde con `removed` y `placed`; se rechazan una clave no colocada en el símbolo y una clave a la que está acoplado otro texto del símbolo. `get_page` enumera las `placed_properties` de cada símbolo: `key`, `dx`, `dy`, `size`, `hidden` y `dock_to`. `place_property` y `remove_placed_property` ignoran los espacios alrededor de `key`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Colocaciones adicionales: un símbolo que muestra una función dibujada en otro lugar (hoja de ruta 2.19) tiene en `get_page` `placement_of`, el identificador del símbolo de esa función; su `label` y su `function_text` son los de la función. `update_symbol` con `label` o `function_text` y los comandos de propiedades cambian la función, y se rechazan donde está dibujada en una página liberada.
+
+Operaciones de colocaciones (hoja de ruta 2.19): el plugin integrado `drawing` tiene cinco comandos para los símbolos de un dispositivo. `id` es el identificador de un símbolo; `list_placements` indica además para cada símbolo `function`, el identificador del símbolo que lleva su función, y `main`, si esa función es la función principal del dispositivo o podría serlo. `place_function` (`id`, `page`, `symbol`, `x`, `y`, opcionales `rotation` y `mirror`) dibuja una vez más la función de `id`, una función o una de sus colocaciones. El símbolo nuevo es una colocación adicional y tiene que ser un símbolo unifilar o de vista general; en una página de vista general vale cualquier símbolo salvo uno P&ID. Una función dibujada solo en unifilar toma su símbolo multifilar en una página de esquema: entonces el símbolo nuevo es la función y el antiguo su colocación, y la respuesta lo indica en `function_moved` (`from`, `to`). El comando lo rechaza cuando otro símbolo tiene la función principal del dispositivo (una función auxiliar lo sigue siendo a su lado), cuando la única función principal pasaría a ser un contacto y con un símbolo P&ID. `move_placement` (`id`, `x`, `y`, opcional `page`) mueve un símbolo, también a otra página; conserva su identificador, su designación y sus enlaces, y los cables de la página que deja se quedan allí. Ambos rechazan una página gráfica, un tipo de representación que no está activo y una segunda colocación de un tipo distinto de `overview`; `move_placement` tampoco lleva la función misma a una página de vista general, salvo que su símbolo sea un símbolo de vista general, ni la única función principal de un dispositivo, dibujada en unifilar. `replace_symbol` (`id`, `symbol`) cambia el símbolo por uno con el mismo número de puntos de conexión y rechaza otro número, que `update_symbol` admite; con ambos, una colocación adicional lo sigue siendo. Un cambio de símbolo que cambia el tipo de representación se comprueba como un movimiento y se rechaza si deja el dispositivo sin función principal. Estos tres responden con el símbolo, su `page` y su tipo de representación (`type`), los dos primeros también con `wires_cut` cuando el símbolo se insertó en cables. `remove_placement` (`id`) quita un símbolo y responde con `removed`, `tag` y `function`, el símbolo que lleva ahora la función, o `null` cuando la función ha desaparecido con su único símbolo. Rechaza la única colocación de la función principal; una vista general o un elemento del diseño del armario no cuenta como otra. `set_main_function` (`id`) convierte la función en la función principal de su dispositivo: los demás símbolos de una función principal de este pasan a ser funciones auxiliares. Responde con `tag`, `main` y `auxiliary` (sus identificadores), y rechaza una función que no está en ninguna representación que pueda llevar la función principal y, junto a otras funciones, un símbolo que no dibuja una función principal, como un contacto. Un dispositivo al que solo le quedan funciones auxiliares (su función principal eliminada o con otra designación, una copia) recibe la primera como función principal. Los cinco rechazan un símbolo que no pertenece a ningún dispositivo, un carril, una canaleta u otro elemento del diseño del armario que no sea un dispositivo y un cambio en una página liberada. El tipo de representación resulta de la página y del símbolo. El ajuste del proyecto `project.active_representation_types` enumera los tipos activos, sus claves separadas por comas (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, …; vacío: todos), y rechaza una clave desconocida; la comprobación `representation_types` avisa de los símbolos de dispositivos dibujados en otro tipo. Cuando una función pasa a otro símbolo, por `remove_placement`, `place_function` o el borrado de su símbolo, ese símbolo con su propio identificador es la función desde entonces: lea el identificador en la respuesta o de nuevo en `list_placements`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Colocaciones en el diseño del armario (hoja de ruta 2.19): un elemento de un dispositivo entero es la colocación `panel_2d` de la función principal de su dispositivo. `list_placements` da también `function` y `main` para él; `function` es `null` para un borne o un artículo colocados por separado y para un dispositivo sin función principal. No se guarda nada para ello: después de `set_main_function` el elemento pertenece a la nueva función principal, y `rename_device` cambia el nombre del elemento junto con el dispositivo. `place_function` con `enclosure` (`face` opcional) en lugar de `page` y `symbol` coloca allí el dispositivo de la función principal `id` (`id` también puede ser el elemento de un dispositivo entero en el diseño del armario: representa su función), con el artículo y el tamaño de sus artículos, y responde con el elemento, su `enclosure`, `type` y `function`. Rechaza una función que no es la principal, un dispositivo que ya está en el diseño del armario (también con su grupo de dispositivos o su válvula), una sala, y `page`, `symbol`, `rotation` o `mirror` junto a `enclosure`. `remove_placement` quita el elemento `id` de un dispositivo del diseño del armario; lo que está montado encima se queda. Su `function` es la función que mostraba el elemento y que permanece en el esquema, o `null` donde `list_placements` da `null`. `move_placement`, `set_main_function` y `replace_symbol` rechazan un elemento del diseño del armario: `set_panel_item` lo mueve. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Normas ordenadas
 
@@ -955,7 +1128,7 @@ El plugin integrado `standards` tiene los comandos `list_standards`, `set_standa
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`; otro
 nombre es un error que los enumera.
 
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
@@ -991,4 +1164,32 @@ versiones anteriores; `API_VERSION` no cambia.
 
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```
+
+### Tipos de página
+
+Cada página tiene un tipo de página, un elemento de biblioteca (tipo `page_type`) que decide cómo se comporta la página: `list_page_types` lista los tipos integrados (uno por clase de página: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) y los del proyecto con `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` y `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) añade o cambia un tipo del proyecto basado en uno integrado (un tipo nuevo empieza con los indicadores de su base; un tipo con la clave de uno integrado ocupa su lugar; se rechaza un cambio que las páginas del tipo no podrían tomar); `set_page_type` (`page`, `type`) da a una página un tipo basado en el tipo integrado de su clase y rechaza un tipo gráfico para una página con funciones. La lista de redes solo toma las páginas de un tipo `analysed`. Las ampliaciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+### Origen y destino de las conexiones
+
+Los anfitriones que anuncian `connection_source_target` dan a cada conexión de
+`list_connections` su origen como `from` y su destino como `to`. Gana la primera regla que
+decide: un intercambio de los extremos (`layout.connection_sources`, pares de `source` y
+`target` como puntos de conexión del tipo `-K1:13`), una preselección en un punto de conexión
+de una función colocada (`pin_ends` del símbolo, índice del punto a `Source` o `Target`; dos
+extremos con la misma preselección no deciden nada), el origen que indica un dibujo
+(uniones en T orientadas, destinos de hilos dibujados, los cables de una página con un cable
+por conexión) y después la opción del proyecto `wire_settings.source_by`: `Placement` (por
+defecto, el extremo colocado primero: página, luego de izquierda a derecha, de arriba abajo)
+o `TagOrder` (el extremo cuya identificación con sus identificadores de estructura va
+primero, después el punto de conexión; los extremos sin identificación conservan la
+colocación). `wire_settings` acepta `source_by` (`placement` o `tag_order`).
+`exchange_connection_ends` (plugin `wiring`, `from`, `to`) intercambia los extremos de una
+conexión en un solo paso; las terminaciones y los demás datos de cada extremo se guardan por
+punto de conexión, así que cambian de papel con él. `set_connection_point_end` (`id`, `pin`,
+`end`: `source`, `target` o `none`) fija la preselección. Los archivos antiguos se cargan sin
+cambios; las ampliaciones son compatibles con versiones anteriores y `API_VERSION` no cambia.
+
+```json
+{"source": "-K2:A1", "target": "-K1:A1"}
 ```

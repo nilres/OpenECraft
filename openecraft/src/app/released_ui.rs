@@ -1,5 +1,4 @@
 use super::App;
-use openecraft_core::engine::Origin;
 use openecraft_core::model::{released::Refusal, Project};
 use openecraft_i18n::{tr, tr_fmt};
 pub(crate) use openecraft_panes::app::released_ui::*;
@@ -32,16 +31,20 @@ impl App {
             });
         });
         if start {
-            let date = openecraft_ui::io::today();
-            let result = self.session.edit_in_next_revision(Origin::Editor, prompt.command, &prompt.refusal, &date, |prj| (prompt.retry)(prj));
-            match result {
-                Ok(_) => return,
+            match self.start_revision(&prompt) {
+                Ok(()) => return,
                 Err(error) => prompt.error = Some(error),
             }
         }
         if open && !cancel {
             self.released = Some(prompt);
         }
+    }
+
+    /// Starts the next revision of `prompt` with its change, signed by the user of the editor ([`App::user_name`]).
+    pub(super) fn start_revision(&mut self, prompt: &Prompt) -> Result<(), String> {
+        let (date, author) = (self.today(), self.user_name());
+        start_revision(&mut self.session, prompt, &date, &author)
     }
 }
 

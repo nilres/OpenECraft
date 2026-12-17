@@ -3,6 +3,7 @@
 
 pub use openecraft_base::{format_lang, formula, fsys, geom, issue, item_number, keywords, parallel, params, qr, raster, sexpr, sort_key, table, ttf, units, uuid, wallscan, xlsx, xml, zip};
 
+pub mod allocation;
 pub mod block_format;
 pub mod changes;
 pub mod checks;
@@ -23,8 +24,10 @@ pub mod names;
 pub mod objectid;
 pub mod options;
 pub mod parts;
+pub mod placements;
 pub mod properties;
 pub mod props;
+pub mod representation;
 pub mod schema;
 pub mod sections;
 pub mod settings;

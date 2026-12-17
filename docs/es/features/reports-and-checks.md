@@ -118,6 +118,22 @@ actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyect
 también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
 sección de su planta); las páginas nuevas siguen a la página anterior.
 
+**Bloques de informes por nivel de estructura**: la función (`=`) y la ubicación (`+`)
+que un bloque de informes da a sus páginas lo sitúan en la estructura.
+`list_report_tree` lista los bloques como árbol por estos niveles (primero los niveles
+de función, `=A1` encima de `=A1.P2`, luego las ubicaciones, en el orden de la gestión
+de estructura) con sus páginas; las páginas fijas de otro proyecto se marcan `frozen`,
+las de un bloque que este proyecto no tiene se sitúan en el nivel de su propia
+estructura. `update_report_level` genera de nuevo las páginas de los bloques de un
+nivel y de los niveles inferiores (`--function A1`: `=A1` y `=A1.P2`, no `=A10`;
+`--location` lo acota, ninguno de los dos: todo el proyecto); los demás bloques
+conservan sus páginas y las páginas fijas se quedan como están. `delete_report_level`
+elimina los bloques de un nivel con las páginas que generaron (`remove_report_block`
+quita un bloque y conserva sus páginas); una página bloqueada o protegida lo impide.
+Cada uno es un paso de deshacer. El panel *Bloques de informes* muestra el mismo árbol,
+un bloque con el número de sus páginas y de las congeladas, y cada nivel tiene botones
+para generar de nuevo sus bloques y para eliminarlos.
+
 ## Formularios
 
 Los cajetines son listas de líneas, rectángulos, textos con marcadores de posición
@@ -167,11 +183,21 @@ y debajo de ella (*Rótulos de filas también a la derecha*, *Rótulos de column
 abajo*; `set_frame` con `margin_y`, `right_strip`, `bottom_strip`). Un marco tomado de una
 norma del proyecto (*Normas* abajo) se lista con su norma y no se puede editar: cópielo para
 cambiarlo.
+*Numeración de columnas* (`set_frame` con `column_numbering`) empieza las columnas de nuevo
+en cada página (*Empezar de nuevo en cada página*), las continúa por las páginas del proyecto (*En todo el
+proyecto*) o por las páginas de la misma estructura (p. ej. *Por la estructura: Función*:
+las páginas de `=A1` siguen contando juntas, `=A2` vuelve a empezar en 1). Las páginas sin
+franjas, como la portada, no añaden columnas, y las referencias cruzadas nombran las
+columnas que muestran las franjas. Textos especiales del marco: `{frame}`, `{frame.paper}`,
+`{frame.size}`, `{frame.columns}`, `{frame.rows}`, `{frame.column.first}` y
+`{frame.column.last}` en los cajetines; los textos de un dibujo de marco rellenan todos los
+marcadores de los cajetines y admiten además `{frame.column}` y `{frame.row}`, la columna y
+la fila en el texto.
 **Sello**: un texto grande que cruza cada página y sigue el flujo de trabajo de
 revisiones, p. ej. BORRADOR mientras se prepara una revisión, PARA APROBACIÓN en
 revisión, nada (o SEGÚN CONSTRUCCIÓN) cuando está liberada (*Formularios › Cajetines ›
 Sello*, `set_stamp`).
-**Biblioteca de la empresa**: los cajetines, los esquemas de informe y los marcos
+**Biblioteca de la empresa**: los cajetines, los esquemas de informe, las definiciones de informe y los marcos
 propios del proyecto se publican en el servidor de artículos y se cargan en otros
 proyectos (*Cajetines › Biblioteca de la empresa*, `parts_company_forms` (`publish`);
 publicar requiere el derecho a editar catálogos); los marcos que tiene una norma del
@@ -180,6 +206,7 @@ columnas, su orden (comando `move_report_column` para los informes integrados), 
 encabezado y las filas por página de informe, la alineación de
 cada columna, las columnas sumadas en una fila de totales bajo la última fila (con la
 unidad de sus valores) y el sombreado de una de cada dos filas.
+**Definiciones de informe** (hoja de ruta 3.20, primer paso): un informe hecho de formatos – los objetos de un tipo (páginas, aparatos, funciones, cables, artículos o las redes, canales PLC, mangueras, filas de tubos, lazos PCT, marcadores, conexiones, bornes, pines de conector, puntos de conexión o núcleos de cable del análisis) que conserva un filtro, ordenados por formatos, con una columna por formato; una columna marcada como opcional se omite cuando está vacía en todas las filas. Los formatos de grupo reúnen en una fila todos los objetos que dan los mismos valores; una columna muestra entonces el valor del primero de ellos o un agregado (`count`, `sum`, `min`, `max`, `avg` o `list` de los valores distintos), y puede seguir una fila de total. Un conjunto de cada objeto (`each`, como `connection_points`, `device_functions` o `device_parts`, un artículo por referencia de artículo del dispositivo, con un filtro si hace falta) da en su lugar una fila por elemento (ninguna para un objeto cuyo conjunto está vacío); los nombres se leen primero en el elemento y luego en el objeto (en un artículo, `quantity` es la cantidad de la referencia tal como se introdujo: la lista de materiales cuenta también los bornes de un regletero y los componentes de un conjunto, y omite artículos), y el filtro de la definición en el objeto. Una fila lleva a su página, función, dispositivo (su función principal) o cable (su línea de definición), la de un elemento a su función; una columna marcada con `tags` contiene identificadores de dispositivo, una marcada con `device_links` lista identificadores que llevan a sus dispositivos en las páginas de informe. `define_report` guarda una definición en el proyecto (una del mismo nombre se sustituye), `list_report_definitions` las lista y `delete_report` elimina una que no use ningún bloque de informes ni ninguna página; cada definición guardada es un informe con su nombre en el panel *Informes*, `list_reports`, `report --kind`, las páginas de informe y los bloques de informes. Una definición puede nombrar un paso de código de un plugin (`code`, listado por `list_report_steps`) que convierte su tabla en la tabla mostrada, para lo que los formatos no pueden expresar; sin ese plugin, o cuando el paso falla, el informe lo dice y sus bloques de informes conservan sus páginas; nunca muestra la tabla sin el paso. Una definición de una versión más reciente (un tipo de objeto o un agregado desconocido) se conserva tal cual y también lo dice. El panel *Diseñador de informes* (*Datos de proyecto › Informes*) edita las mismas definiciones: objetos, filtro, filas por elemento, grupos, ordenaciones, columnas y paso de código, con una vista previa de las primeras 50 filas; *Guardar* almacena la definición como `define_report`, en un paso de deshacer. La vista previa se calcula aparte de la ventana en cuanto se deja de escribir, con el paso de código. El borrador de una ventana de proyecto se conserva hasta cerrar el proyecto; un cambio de la definición guardada por deshacer o por otro usuario se muestra, o se avisa si el borrador tiene cambios. Una definición que usan bloques de informes o páginas conserva su nombre. `run_report_definition` ejecuta una definición dada en JSON sin guardarla (y sin su paso de código); el índice se genera a partir de una definición con las mismas filas que el informe integrado. Una red (`"root": "net"`) tiene las propiedades `name`, `named` (un nombre de potencial), `type`, `kind`, `voltage`, `color`, `cross_section` (de su potencial; `type` como se muestra, `kind` como se guarda: `L`, `N`, `Pe`, `DcPlus`, `DcMinus`, `Signal` u `Other`), `connection_points` y `pages`, además de las del proyecto (`project.name`), y lleva a su símbolo de potencial; con el filtro `named` da las filas del resumen de potenciales. Un canal PLC (`"root": "plc_channel"`, leído como `address` o `plc.address`) tiene las propiedades `card`, `address`, `type` (DI, DO, AI, AO o IO), `function_text`, `connected`, `location`, `symbolic`, `data_type`, `channel`, `terminal`, `station`, `controller`, `rack`, `slot`, `byte` y `bit` (la estación de la tarjeta y el controlador cuyo espacio de direcciones usa; `byte` y `bit` son los números de la dirección), además de las del proyecto, y lleva a su símbolo; da las filas de la lista de asignación PLC. Una manguera (`"root": "hose"`) tiene las propiedades `number`, `from`, `to`, `medium`, `medium_code`, `size`, `color`, `length` (una longitud en metros, la definida o, si no, la de la distribución del armario, vacía si no se conoce ninguna), `page`, `routed` (la longitud es la de la distribución), `cut_length`, `type`, `kind`, `part`, `fitting_from`, `fitting_to`, `pressure` y `bends` y lleva al símbolo de su primer extremo; da las filas de la lista de mangueras, cuyo total es la `sum` de `length`. Una fila de la lista de tubos / tuberías (`"root": "tubing"`) tiene las propiedades `type`, `kind`, `size`, `medium`, `medium_code`, `part`, `pieces`, `length`, `length_text` (la longitud como la muestra la lista: `1.20`, `–` sin longitud), `bends` y `fittings`. En ambas, `medium_code` (`compressed_air`) y `kind` (`hose`, `tube` o `pipe`) son el medio y el tipo en todos los idiomas; `if(length, format(value_of(length), "0.00"), "–")` muestra una longitud como las listas. Un lazo PCT (`"root": "pct_loop"`, leído como `name` o `loop.name`) tiene las propiedades `name`, `description`, `functions`, `variable`, `range`, `devices`, `status`, `status_code` (`planned`, `in_engineering` o `engineered`, en todos los idiomas), `variable_code` (la letra de función, `T`), `defined` (planificado, no solo encontrado en el P&ID) y `missing` (sus aparatos que aún no están en el esquema) y lleva a su primer instrumento; `functions`, `devices` y `missing` son listas (`"-K1" in devices`); da las filas de la lista de lazos PCT. Un marcador (`"root": "marker"`, leído como `text` o `marker.text`) tiene las propiedades `material`, `category`, `category_code` (`device`, `terminal`, `wire` o `cable`, en todos los idiomas), `text`, `count` (un número) y `enclosure`, además de `group`, aquello a lo que pertenece; da las filas del informe de marcado, y la `sum` de `count` agrupada por `material` da las piezas de material de marcado. Una conexión (`"root": "connection"`, leída como `from` o `connection.from`) tiene las propiedades `key` (sus dos puntos de conexión, como la da `list_connections`; los conductores o cables paralelos entre los mismos puntos dan filas con la misma `key`, cada una con sus propios valores), `number`, `potential`, `from` y `to` (los puntos de conexión), `from_device`, `to_device`, `page` y `to_page` (donde están dibujados sus extremos de origen y de destino), `color`, `cross_section`, `cable`, `core`, `wire_type`, `harness` y `route_traced` (sus hilos están dibujados de extremo a extremo; si no, en una red de tres o más puntos, el par puede venir solo del orden de las páginas), además de las propiedades del proyecto, y lleva al símbolo de su extremo de origen; da las filas de la lista de conexiones. Un borne (`"root": "terminal"`, leído como `strip` o `terminal.strip`) da una fila por conexión en su lado externo e interno, o una fila sin destino cuando no hay nada conectado; tiene las propiedades `strip`, `terminal`, `side`, `side_code` (`external` o `internal`, en todos los idiomas), `target`, `number`, `cable`, `core`, `color`, `cross_section` y `page` (del destino), y lleva a su símbolo; da las filas del esquema de conexión de bornes. Un pin de conector (`"root": "plug_pin"`) tiene `plug` y `pin` en lugar de `strip` y `terminal` y el `side_code` `socket` o `pin`, y un punto de conexión de un aparato (`"root": "connection_point"`) tiene `device`, `point` y `function` (el nombre de su símbolo), `symbol` (la clave de este, en todos los idiomas) y ningún `side`; dan las filas de los esquemas de conexión de pines y de equipos. Un núcleo (`"root": "cable_core"`, leído como `core` o `cable_core.core`) tiene las propiedades `cable`, `type`, `length` (del cable, una longitud en metros, vacía si no se indica), `length_text` (como la muestra el informe), `source`, `core`, `target`, `number`, `potential`, `cross_section` y `reserve` (verdadero en un núcleo sin nada conectado, cuyo `potential` es `Reserve` en el idioma del informe), y lleva al símbolo de su origen; da las filas del esquema de conexión de cables.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas
@@ -223,6 +250,42 @@ proyectos. Comandos:
 herramientas `export_check_scheme`, `import_check_scheme`; `check` muestra los códigos y
 las huellas.
 
+**En el editor web** la comprobación se ejecuta en un worker junto a la página, que así sigue
+respondiendo mientras tanto; *Cancelar* junto a *Comprobando el proyecto* en la barra de estado
+la detiene al instante. Los resultados mostrados son entonces los de un estado anterior: los
+contadores de la barra de estado y el título del panel Mensajes llevan un "?", el panel no los
+exporta y *Comprobar de nuevo* comprueba el proyecto en su estado actual. Tras añadir o eliminar
+páginas, aparatos o hilos, los mensajes que señalan un lugar se ocultan hasta la siguiente
+comprobación. En todas las plataformas, mientras se ejecuta una comprobación o después de
+cancelarla, los ajustes de comprobación no indican si un mensaje aceptado se sigue notificando.
+
+**Comprobaciones con alcance**: *Comprobar parte del proyecto* en el panel *Mensajes* vuelve a
+comprobar todo el proyecto y, mientras los mensajes son de un estado anterior (la comprobación
+se canceló o aún se ejecuta), también esta página, la selección o solo los mensajes aceptados:
+los mensajes de esa parte son los del proyecto tal como está ahora, los demás quedan como
+estaban hasta la próxima comprobación de todo el proyecto. La herramienta `check` toma el mismo
+alcance: `pages`, `structure` (las páginas de un nodo de estructura como `=A1+L1` o `==PRD`),
+`device` (los símbolos de un dispositivo o las definiciones de cable de un cable) o `ids`
+(objetos), `entire_project` (todo el proyecto sea cual sea el alcance), `completed_only` (solo
+los mensajes aceptados: los que se siguen encontrando quedan, los del alcance que ya no se
+encuentran se listan en `resolved`) y `scheme` (un archivo de esquema de comprobación o su JSON
+solo para esta ejecución). Una comprobación local con una entrada para algunas páginas
+(`readability`) solo se calcula para las páginas del alcance; cualquier otra comprobación se
+ejecuta entera y guarda sus mensajes en las páginas u objetos del alcance, así que un mensaje
+sin página solo forma parte de una comprobación de todo el proyecto.
+
+**Números de página y puntos de interrupción.** La comprobación *Números de página usados
+más de una vez* (`page_numbers`) avisa de una página cuyo nombre completo, su designación y su
+número, tiene una página anterior: las referencias cruzadas no pueden distinguir las páginas.
+Páginas de designaciones distintas pueden compartir un número (`&EFS/1`, `&EMA/1`). La
+comprobación *Sentidos de los puntos de interrupción*
+(`interruption_directions`) avisa, cuando los puntos de interrupción van de página en página,
+de un punto definido como entrante en la primera página de su nombre o como saliente en la
+última, y de uno cuya página siguiente (o anterior) del nombre no tiene ningún punto que entre
+(salga) allí; los puntos de la primera página cuentan como salientes y los de la última como
+entrantes, sea cual sea su flecha. Los puntos de interrupción sin contraparte y los símbolos no definidos los
+notifica la comprobación *Dispositivos y puntos de conexión*.
+
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, macros 3D,
 plantillas de página y su tabla de estilos de trazado en una lista ordenada de normas
 delante de General (`set_standards`). La comprobación avisa cuando un marco que usan las
@@ -230,3 +293,14 @@ páginas viene de una norma más abajo en la lista que la
 primera que tiene elementos de su tipo, para que no se tome por error un marco de una norma
 inferior; un elemento fijado a una norma (`pin_library_item`), también a General, es
 intencionado y no se notifica.
+
+**Legibilidad** (comprobación `readability`, *Legibilidad de las páginas*): las páginas
+de esquema, de vista general y de gráficos se dibujan como se imprimen, una a una, y la
+comprobación avisa donde un texto de un elemento se superpone a un texto de otro (dos
+bloques de identificador) o está sobre una conexión, una línea o el gráfico de otro
+símbolo. Los textos se miden con los anchos de la exportación PDF, de la línea base a la
+altura de las mayúsculas. Los textos y las líneas de un mismo elemento nunca cuentan
+unos contra otros: un símbolo dibuja las designaciones de sus puntos de conexión junto a
+sus conexiones y sus textos dentro de él a propósito. El mensaje nombra el elemento (su
+identificador o su texto) y aquello con lo que choca: un texto, un símbolo, un cable
+por su número o una línea por su posición; un clic selecciona el elemento.

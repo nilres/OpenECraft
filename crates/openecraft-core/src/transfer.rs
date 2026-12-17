@@ -38,8 +38,14 @@ pub struct Copied {
     pub title_blocks: Vec<String>,
     /// Names of the report schemes that came along.
     pub schemes: Vec<String>,
+    /// Names of the report definitions that came along with their pages.
+    pub report_defs: Vec<String>,
+    /// Keys of the page types that came along.
+    pub page_types: Vec<String>,
     /// Names of the layers that came along.
     pub layers: Vec<String>,
+    /// Names of the connection classes that came along with wires of the class.
+    pub connection_classes: Vec<String>,
     /// Names of the project options that came along with content of the pages.
     pub options: Vec<String>,
     /// Names of the options that came along without their configurator condition: it
@@ -60,7 +66,7 @@ pub struct Copied {
 impl Copied {
     /// How many definitions were copied because the target lacked them.
     pub fn definitions(&self) -> usize {
-        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.layers.len() + self.options.len() + self.networks.len() + self.properties.len()
+        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.report_defs.len() + self.page_types.len() + self.layers.len() + self.connection_classes.len() + self.options.len() + self.networks.len() + self.properties.len()
     }
 }
 
@@ -74,8 +80,7 @@ pub fn copies(kind: PageKind) -> bool {
 /// their devices, cables, parts and strips (property rows as text values), and with the
 /// symbol definitions only that `to` cannot draw from its own library.
 fn clip_for(from: &Project, page_i: usize, sel: &BTreeSet<u64>, to: &Project) -> Clip {
-    let mut clip = ops::copy(&from.pages[page_i], sel);
-    clip.include_project_data(from);
+    let mut clip = ops::copy_with_data(from, page_i, sel);
     clip.symbol_defs.retain(|d| to.symbol(&d.key).is_none());
     clip
 }
@@ -89,6 +94,20 @@ fn copy_layers<'a>(from: &Project, to: &mut Project, used: impl Iterator<Item = 
         if let Some(layer) = from.layers.iter().find(|l| &l.name == name) {
             to.layers.push(layer.clone());
             copied.layers.push(name.clone());
+        }
+    }
+}
+
+/// Copies the connection classes of `from` named in `used` (by wires and connection
+/// definition points) that `to` lacks.
+fn copy_classes<'a>(from: &Project, to: &mut Project, used: impl Iterator<Item = &'a String>, copied: &mut Copied) {
+    for name in used {
+        if to.connection_class(name).is_some() {
+            continue;
+        }
+        if let Some(class) = from.connection_class(name) {
+            to.connection_classes.push(class.clone());
+            copied.connection_classes.push(name.clone());
         }
     }
 }
@@ -123,7 +142,7 @@ fn copy_title_block(from: &Project, to: &mut Project, name: &str, copied: &mut C
     }
 }
 
-/// Copies the plot frame, title block and report scheme a page names when `to` has
+/// Copies the plot frame, title block, report definition and report scheme a page names when `to` has
 /// none of that name; with the name of its own `to` draws the page in its own. The frame
 /// is the one `from`'s standards find. A report scheme is one of the page's report kind.
 fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
@@ -135,6 +154,15 @@ fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut C
         }
     }
     copy_title_block(from, to, &page.title_block, copied);
+    if let PageKind::Report(kind) = page.kind {
+        let frozen = page.report.as_ref().is_some_and(|r| r.frozen.is_some());
+        if !frozen && !to.forms.report_defs.iter().any(|d| d.name == kind.as_str()) {
+            if let Some(d) = from.forms.report_defs.iter().find(|d| d.name == kind.as_str()) {
+                to.forms.report_defs.push(d.clone());
+                copied.report_defs.push(d.name.clone());
+            }
+        }
+    }
     let scheme = page.report.as_ref().map(|r| r.scheme.as_str()).unwrap_or_default();
     if let (PageKind::Report(kind), false) = (page.kind, scheme.is_empty()) {
         let of = |s: &&crate::model::forms::ReportScheme| s.kind == kind && s.name == scheme;
@@ -147,6 +175,17 @@ fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut C
     }
 }
 
+/// Copies the page type of the project `from` that `page` names when `to` has none of that key.
+fn copy_page_type(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
+    if page.type_key.is_empty() || to.page_types.iter().any(|t| t.key == page.type_key) {
+        return;
+    }
+    if let Some(t) = from.page_types.iter().find(|t| t.key == page.type_key) {
+        to.page_types.push(t.clone());
+        copied.page_types.push(t.key.clone());
+    }
+}
+
 /// Copies the symbols the pages use and the parts `parts` that `to` lacks from `from`.
 fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeSet<String>, copied: &mut Copied) {
     let keys: BTreeSet<&str> = pages.iter().flat_map(|p| p.symbols.iter()).map(|s| crate::symlib::scale_of(&s.sym).0).collect();
@@ -155,7 +194,8 @@ fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeS
             continue;
         }
         if let Some(def) = from.symbols.iter().find(|s| s.key == key) {
-            to.symbols.push(def.clone());
+            // Its place in the order of the source says nothing here.
+            to.symbols.push(crate::symlib::UserSymbol { sort_key: String::new(), ..def.clone() });
             copied.symbols.push(key.to_string());
         }
     }
@@ -222,6 +262,7 @@ fn rebased(path: &str, folders: Folders) -> Option<String> {
 fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) -> Project {
     let mut stage = from.without_pages();
     stage.pages = pages.iter().map(|&i| from.pages[i].clone()).collect();
+    crate::placements::detach_lone(&mut stage.pages.iter_mut().flat_map(|p| &mut p.symbols).collect::<Vec<_>>(), from, crate::properties::row_texts);
     let tags = tags_of(&stage.pages);
     // A device with nothing but rows has no entry of its own.
     for t in &tags {
@@ -427,21 +468,38 @@ fn copy_options(from: &Project, to: &mut Project, new: &BTreeMap<u64, u64>, copi
 /// source's folder is linked relative to the target's (`folders`), or by its absolute
 /// path for a target without a folder; without the source's folder it loses its link.
 pub fn copy_pages_between(from: &Project, pages: &[u64], to: &mut Project, at: usize, folders: Folders) -> Result<Copied, String> {
-    if pages.is_empty() {
+    let chosen = pages.iter().map(|id| from.pages.iter().position(|p| p.id == *id).ok_or_else(|| tr_fmt!("No page with id {}", id))).collect::<Result<Vec<_>, _>>()?;
+    copy_pages_at(from, &chosen, to, at, Some(folders))
+}
+
+/// Duplicates the pages `pages` (places) of `prj`, inserted at position `at` (clamped;
+/// `None`: after the last of them) in their order, as a copy into the same project: the copies get free page names and
+/// their devices, strips, plugs and cables new tags by the project's numbering, so that
+/// their cross references stay among the copies. Pages are addressed by their place,
+/// so that projects whose pages share ids or names are copied too.
+pub fn duplicate_pages(prj: &mut Project, pages: &[usize], at: Option<usize>) -> Result<Copied, String> {
+    let at = at.unwrap_or_else(|| pages.iter().max().map_or(prj.pages.len(), |i| i + 1));
+    let from = prj.clone();
+    copy_pages_at(&from, pages, prj, at, None)
+}
+
+/// Copies the pages at the places `chosen` of `from` into `to`, as
+/// [`copy_pages_between`]; `folders: None` for a copy within the project, whose
+/// reference drawings keep their paths.
+pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usize, folders: Option<Folders>) -> Result<Copied, String> {
+    if chosen.is_empty() {
         return Err(tr("Choose the pages to copy").into());
     }
-    let mut chosen = Vec::new();
-    for id in pages {
-        let i = from.pages.iter().position(|p| p.id == *id).ok_or_else(|| tr_fmt!("No page with id {}", id))?;
-        if !copies(from.pages[i].kind) {
-            return Err(tr_fmt!("Page {}: pages of the panel layout and of buildings stay in their project", from.pages[i].name));
+    for &i in chosen {
+        let pg = from.pages.get(i).ok_or_else(|| tr("No such page").to_string())?;
+        if !copies(pg.kind) {
+            return Err(tr_fmt!("Page {}: pages of the panel layout and of buildings stay in their project", pg.name));
         }
-        chosen.push(i);
     }
     let ids: BTreeSet<u64> = chosen.iter().flat_map(|&i| std::iter::once(from.pages[i].id).chain(crate::options::item_ids(&from.pages[i]))).collect();
     check_options(from, &ids, to)?;
     let mut copied = Copied::default();
-    let stage = staged(from, &chosen, to, &mut copied);
+    let stage = staged(from, chosen, to, &mut copied);
     let parts = copy_device_data(&stage, to, &mut copied);
     let tags = tags_of(&stage.pages);
     let values = stage.pages.iter().flat_map(|p| p.values.keys().chain(p.symbols.iter().flat_map(|s| s.values.keys())))
@@ -450,11 +508,16 @@ pub fn copy_pages_between(from: &Project, pages: &[u64], to: &mut Project, at: u
     copy_properties(&stage, to, values, &mut copied);
     copy_library(&stage, to, &stage.pages, &parts, &mut copied);
     let mut at = at.min(to.pages.len());
+    let numbers: BTreeSet<String> = to.pages.iter().flat_map(|p| p.conn_defs.iter().map(|c| &c.number)).filter(|n| !n.is_empty()).cloned().collect();
     // The new ids of each copied page by the old ones (a page chosen twice is copied twice).
     let mut new = BTreeMap::new();
-    for (pg, &i) in stage.pages.iter().zip(&chosen) {
+    // Those of all copied pages, for the placements of a function on another one.
+    let mut pages_new: Vec<(u64, BTreeMap<u64, u64>)> = Vec::new();
+    for (pg, &i) in stage.pages.iter().zip(chosen) {
         copy_page_forms(&stage, to, pg, &mut copied);
+        copy_page_type(&stage, to, pg, &mut copied);
         copy_layers(&stage, to, page_layers(pg), &mut copied);
+        copy_classes(&stage, to, pg.wires.iter().map(|w| &w.class).chain(pg.conn_defs.iter().map(|c| &c.class)), &mut copied);
         let mut page = pg.clone();
         new.clear();
         let mut renew = |id: &mut u64| {
@@ -474,14 +537,18 @@ pub fn copy_pages_between(from: &Project, pages: &[u64], to: &mut Project, at: u
         page.moved_lines.retain_mut(|l| new.get(&l.wire).map(|w| l.wire = *w).is_some());
         page.locked = false;
         page.generated = false;
-        for w in page.wires.iter_mut().filter(|w| !w.number_fixed) {
-            w.number.clear();
+        // A fixed number the target uses already (a copy within the project) would name two
+        // potentials: it goes, as with pasted objects; an automatic one goes anyway.
+        page.conn_defs.retain(|c| !c.hidden || (c.fixes_number() && !numbers.contains(&c.number)));
+        for c in page.conn_defs.iter_mut().filter(|c| numbers.contains(&c.number)) {
+            c.number.clear();
         }
         // A path relative to the source's folder would name another file in the target's.
-        for r in page.graphics_mut().ref_drawings_mut() {
-            match rebased(&r.path, folders) {
-                Some(path) => r.path = path,
-                None => copied.unlinked.push(std::mem::take(&mut r.path)),
+        for r in page.graphics_mut().ref_drawings_mut().iter_mut() {
+            match folders.map(|f| rebased(&r.path, f)) {
+                Some(Some(path)) => r.path = path,
+                Some(None) => copied.unlinked.push(std::mem::take(&mut r.path)),
+                None => {}
             }
         }
         // A report block of the source is no block of the target.
@@ -492,6 +559,17 @@ pub fn copy_pages_between(from: &Project, pages: &[u64], to: &mut Project, at: u
         copied.objects.extend(crate::options::item_ids(&page));
         at = ops::insert_page(to, at, page) + 1;
         copy_options(from, to, &new, &mut copied);
+        pages_new.push((copied.pages[copied.pages.len() - 1], new.clone()));
+    }
+    for (id, own) in &pages_new {
+        if let Some(page) = to.pages.iter_mut().find(|p| p.id == *id) {
+            let new = |f: u64| own.get(&f).or_else(|| pages_new.iter().find_map(|(_, new)| new.get(&f))).copied();
+            // A connection planned to a symbol that is not copied stays with the source.
+            let lone: BTreeSet<u64> = page.conn_defs.iter().filter(|c| c.planned().is_some_and(|(a, b)| new(a.0).is_none() || new(b.0).is_none())).map(|c| c.id).collect();
+            page.conn_defs.retain(|c| !lone.contains(&c.id));
+            copied.objects.retain(|id| !lone.contains(id));
+            crate::placements::remap(page, new);
+        }
     }
     to.move_values_to_rows();
     to.sync_device_ids();
@@ -519,6 +597,7 @@ pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Pro
     check_options(from, sel, to)?;
     let mut copied = Copied::default();
     copy_layers(from, to, clip_layers(&clip), &mut copied);
+    copy_classes(from, to, clip.wires.iter().map(|w| &w.class).chain(clip.conn_defs.iter().map(|c| &c.class)), &mut copied);
     let values = clip.symbols.iter().flat_map(|s| s.values.keys()).chain(clip.devices.values().flat_map(|d| d.values.keys())).chain(clip.cables.iter().flat_map(|c| c.values.keys()));
     copy_properties(from, to, values, &mut copied);
     let parts: BTreeSet<String> = to.parts.iter().map(|p| p.number.clone()).collect();

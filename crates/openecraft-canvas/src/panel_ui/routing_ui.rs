@@ -2,6 +2,7 @@
 //! mounting plate, the routed cables and tubes, the routing rules and the freezing of
 //! routes for production.
 
+use openecraft_core::engine::CopyOnWrite;
 use openecraft_core::routing3d::RoutingPathExt;
 use openecraft_core::panel::EnclosureExt;
 use super::{PanelUi, PATH_COLOR, RESERVE_COLOR, WIRE_HIGHLIGHT};
@@ -68,7 +69,7 @@ pub(super) struct RouteLine {
 fn route_end(prj: &Project, an: &Analysis, it: &openecraft_core::routing3d::RoutedItem, k: usize, dim: bool) -> super::scene3d::EndLook {
     let Some(w) = it.wire.and_then(|wi| an.wiring.get(wi)).filter(|_| it.kind == RouteKind::Wire) else { return Default::default() };
     // The route may run from the wire's `to` end.
-    let device = |at: &str| at.rsplit_once(':').map_or(at, |(d, _)| d).to_string();
+    let device = |at: &str| openecraft_core::model::device_ref::point_tag(at).to_string();
     let swapped = it.ends[0].tag != device(&w.from) && it.ends[0].tag == device(&w.to);
     let (at, other) = if (k == 0) != swapped { (&w.from, &w.to) } else { (&w.to, &w.from) };
     super::scene3d::wire_end(prj, &an.ends, at, other, &w.cross_section, dim)
@@ -573,7 +574,7 @@ impl PanelUi {
                 }
                 let (color, width) = match wire {
                     Some((_, w)) => {
-                        let (color, _, width) = super::wire_look(&w.color, selected, false, selected_wire.is_some());
+                        let (color, _, width) = super::wire_look(super::WireColors::of(prj), &w.color, selected, false, selected_wire.is_some());
                         (color, width)
                     }
                     None if selected => (WIRE_HIGHLIGHT, 3.0),
@@ -676,14 +677,14 @@ impl PanelUi {
 
     /// The menu entries of the control points of a wire, cable or tube right-clicked
     /// ([`RouteMenu`]): add one where it was clicked, remove the one clicked or all.
-    pub(super) fn control_menu(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis) {
+    pub(super) fn control_menu(&mut self, ui: &mut egui::Ui, prj: &mut CopyOnWrite<'_>, an: &Analysis) {
         let Some(menu) = self.route_menu.clone() else { return };
         if self.control_key(an).as_ref() != Some(&menu.key) {
             return;
         }
         let add = ui.button(tr("Add control point")).on_hover_text(tr("Lead the route through a point here: drag it to route the wire, cable or tube again, keeping its bend radius and clear of everything"));
         if add.clicked() {
-            self.status = match routing3d::add_control(prj, &an.routing, &menu.key, menu.at) {
+            self.status = match routing3d::add_control(prj.write(), &an.routing, &menu.key, menu.at) {
                 Ok(n) => {
                     self.control_watch = Some((menu.key.clone(), an.id));
                     tr_fmt!("Control point {} added to {}: routing again…", n + 1, menu.key)
@@ -694,7 +695,7 @@ impl PanelUi {
         }
         if let Some(n) = menu.handle {
             if ui.button(tr("Remove control point")).clicked() {
-                if let Err(e) = routing3d::remove_control(prj, &menu.key, Some(n)) {
+                if let Err(e) = routing3d::remove_control(prj.write(), &menu.key, Some(n)) {
                     self.status = e;
                 }
                 ui.close();
@@ -702,7 +703,7 @@ impl PanelUi {
         }
         let any = prj.layout.controls.iter().any(|c| c.key == menu.key);
         if ui.add_enabled(any, egui::Button::new(tr("Remove all control points"))).clicked() {
-            let _ = routing3d::remove_control(prj, &menu.key, None);
+            let _ = routing3d::remove_control(prj.write(), &menu.key, None);
             ui.close();
         }
         ui.separator();
@@ -890,7 +891,7 @@ impl PanelUi {
                         continue;
                     }
                     let wire = &an.wiring[wi];
-                    let (color, stripe, width) = super::wire_look(&wire.color, selected, done, selected_wire.is_some());
+                    let (color, stripe, width) = super::wire_look(super::WireColors::of(prj), &wire.color, selected, done, selected_wire.is_some());
                     (color, stripe, width, openecraft_core::harness::outer_diameter(&wire.cross_section), selected, RouteRef::Wire(wi))
                 }
                 (RouteKind::Wire, _) => continue,

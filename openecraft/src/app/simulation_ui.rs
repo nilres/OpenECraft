@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::model::page_graphics::drawings_read;
 use openecraft_core::model::simulation::{Fault, Step};
 use openecraft_canvas::simulation::{fault_title, reading_ui, rgb};
 use openecraft_core::simulation::st::{Type, Value};
@@ -27,6 +28,10 @@ impl App {
             sim.tick(f64::from(ctx.input(|i| i.stable_dt).min(0.1)));
             self.simulation.phase = ctx.input(|i| i.time).fract() as f32;
             ctx.request_repaint_after(std::time::Duration::from_millis(33));
+        }
+        // A short circuit comes before the trip it causes.
+        for message in self.simulation.sim.shorted() {
+            self.notify_warning(ctx, message);
         }
         for (tag, _, current) in self.simulation.sim.tripped() {
             self.notify_warning(ctx, tr_fmt!("{} has tripped at {} A", tag, scenario::rounded(current)));
@@ -335,20 +340,23 @@ impl App {
         };
         let mut file = None;
         if ui.button(tr("This page in the simulated state (SVG)")).clicked() {
-            file = Some(("simulation.svg", ("SVG", "svg"), snapshot::page_svg(run, prj, an, page)));
+            file = Some(("simulation.svg", ("SVG", "svg"), drawings_read(|| snapshot::page_svg(run, prj, an, page))));
         }
         if ui.button(tr("All pages in the simulated state (PDF)")).clicked() {
             let all: Vec<usize> = (0..prj.pages.len()).collect();
-            file = Some(("simulation.pdf", ("PDF", "pdf"), openecraft_formats::simulation::pages_pdf(run, prj, an, &all)));
+            file = Some(("simulation.pdf", ("PDF", "pdf"), drawings_read(|| openecraft_formats::simulation::pages_pdf(run, prj, an, &all))));
         }
         if ui.button(tr("Timing diagram (SVG)")).clicked() {
-            file = Some(("timing_diagram.svg", ("SVG", "svg"), snapshot::timing_svg(&self.simulation.sim.diagram(), run.time())));
+            file = Some(("timing_diagram.svg", ("SVG", "svg"), Ok(snapshot::timing_svg(&self.simulation.sim.diagram(), run.time()))));
         }
         if ui.button(tr("Recorded values (CSV)")).clicked() {
-            file = Some(("simulation.csv", ("CSV", "csv"), self.simulation.sim.diagram().csv(run.time())));
+            file = Some(("simulation.csv", ("CSV", "csv"), Ok(self.simulation.sim.diagram().csv(run.time()))));
         }
         if let Some((name, filter, content)) = file {
-            self.export(&ctx, name.into(), filter, content);
+            match content {
+                Ok(content) => self.export(&ctx, name.into(), filter, content),
+                Err(e) => self.notify_error(&ctx, tr_fmt!("Export failed: {}", e)),
+            }
             ui.close();
         }
     }

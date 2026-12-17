@@ -120,6 +120,9 @@ async fn create_list_and_open() {
     let req = CreateRequest { name: "plant 1".into(), user: "ben".into(), project: Project::default() };
     let (status, text) = error(&app, "POST", "/api/v1/projects", &req).await;
     assert_eq!((status, text.as_str()), (StatusCode::CONFLICT, "project 'Plant 1' already exists"));
+    // The answer names the kind: a taken name, where the status 409 is also that of a lock.
+    let answer: ApiError = serde_json::from_str(&call(&app, "POST", "/api/v1/projects", None, serde_json::to_string(&req).unwrap()).await.1).unwrap();
+    assert_eq!(answer.code.as_deref(), Some(openecraft_parts::api::error_codes::NAME_CONFLICT));
     let req = CreateRequest { name: "../x".into(), user: "ben".into(), project: Project::default() };
     assert_eq!(error(&app, "POST", "/api/v1/projects", &req).await.0, StatusCode::BAD_REQUEST);
     let req = CreateRequest { name: "x".into(), user: " ".into(), project: Project::default() };
@@ -433,6 +436,8 @@ async fn lock_errors_name_the_page_and_hide_other_sessions() {
     let _: Status = ok(&app, "POST", &format!("{path}/lock"), &lock(&anna.session)).await;
     let (status, text) = error(&app, "POST", &format!("{path}/lock"), &lock(&ben.session)).await;
     assert_eq!((status, text), (StatusCode::CONFLICT, format!("page {} is locked by anna", page.name)));
+    let answer: ApiError = serde_json::from_str(&call(&app, "POST", &format!("{path}/lock"), None, serde_json::to_string(&lock(&ben.session)).unwrap()).await.1).unwrap();
+    assert_eq!(answer.code.as_deref(), Some(openecraft_parts::api::error_codes::LOCKED));
     // The session of a lock is the key to it: only its owner sees it.
     let seen: Status = ok(&app, "POST", &format!("{path}/status"), &ben.session).await;
     assert_eq!(seen.locks.len(), 1);
@@ -501,6 +506,33 @@ async fn saves_with_a_base_revision_lock_free_changes_and_report_the_rest() {
     assert!(msg.contains(&format!("page {}", saved.project.pages[1].name)), "{msg}");
     let snap: Snapshot = ok(&app, "GET", path, &()).await;
     assert_eq!(snap.project.pages[0].description, "anna 1");
+}
+
+/// An older program drops the binding of the definition points: only the page its user changed
+/// counts as changed, and the points are stored bound.
+#[tokio::test]
+async fn a_save_without_the_lines_of_definition_points_changes_no_other_page() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{ConnDef, Wire};
+    let app = app(None);
+    let mut project = two_pages();
+    for pg in &mut project.pages {
+        pg.wires.push(Wire { id: 1000 + pg.id, a: p(20.0, 20.0), b: p(60.0, 20.0), ..Default::default() });
+        pg.conn_defs.push(ConnDef { id: 2000 + pg.id, pos: p(30.0, 20.0), ..Default::default() });
+    }
+    let req = CreateRequest { name: "Plant 1".into(), user: "anna".into(), project };
+    let anna: Opened = ok(&app, "POST", "/api/v1/projects", &req).await;
+    let mut a = anna.snapshot.project.clone();
+    for c in a.pages.iter_mut().flat_map(|pg| &mut pg.conn_defs) {
+        assert_ne!(c.line, 0, "bound by the server");
+        (c.line, c.t) = (0, 0.0);
+    }
+    a.pages[0].description = "changed".into();
+    let first = a.pages[0].id;
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
+    let saved: Snapshot = ok(&app, "PUT", "/api/v1/projects/Plant%201", &req).await;
+    assert_eq!(saved.locks.iter().map(|l| l.target).collect::<Vec<_>>(), [Target::Page(first)]);
+    assert!(saved.project.pages.iter().flat_map(|pg| &pg.conn_defs).all(|c| c.line != 0 && c.t == 0.25));
 }
 
 #[tokio::test]
@@ -1311,4 +1343,32 @@ async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open
     let saved: Snapshot = ok(&app, "PUT", path, &req).await;
     assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
     assert!(!saved.project.standards.libraries.is_empty());
+}
+
+#[tokio::test]
+async fn a_function_is_not_deleted_where_its_placement_is_locked() {
+    use openecraft_core::model::SymbolInst;
+    let app = app(None);
+    let anna = create(&app, "anna").await;
+    let path = "/api/v1/projects/Plant%201";
+    let (p1, p2) = (anna.snapshot.project.pages[0].id, anna.snapshot.project.pages[1].id);
+    let save = |project: &Project, base_revision: u64| SaveRequest { session: anna.session.clone(), project: project.clone(), base_revision, ..Default::default() };
+    let mut a = anna.snapshot.project.clone();
+    let symbol = |id: u64, function: u64, text: &str| SymbolInst { id, sym: "coil".into(), tag: "-K901".into(), function, function_text: text.into(), ..Default::default() };
+    let (f, s) = (a.new_id(), a.new_id());
+    a.pages[0].symbols.push(symbol(f, 0, "Pump"));
+    a.pages[1].symbols.push(symbol(s, f, ""));
+    let saved: Snapshot = ok(&app, "PUT", path, &SaveRequest { release: vec![Target::Page(p2)], ..save(&a, anna.snapshot.revision) }).await;
+    let ben = open(&app, "ben").await;
+    let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: ben.session.clone(), targets: vec![Target::Page(p2)] }).await;
+    let mut a = saved.project.clone();
+    a.pages[0].symbols.retain(|s| s.id != f);
+    openecraft_core::placements::changes(&a, &saved.project).apply(&mut a, &saved.project);
+    let after: Snapshot = ok(&app, "PUT", path, &save(&a, saved.revision)).await;
+    assert_eq!(after.project.pages, saved.project.pages, "neither half is taken over");
+    let mut ignored = after.ignored.clone();
+    ignored.sort();
+    let mut both = vec![Target::Page(p1), Target::Page(p2)];
+    both.sort();
+    assert_eq!(ignored, both);
 }

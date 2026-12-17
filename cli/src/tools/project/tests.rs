@@ -401,7 +401,7 @@ fn set_project_info_writes_a_setting_as_set_setting_does() {
     assert!(run(&mut s, "set_project_info", json!({ "properties": { "project.warn_moved": "maybe" } })).is_err());
     assert!(project_values(s.project().unwrap()).is_empty(), "a value the setting refuses is not stored");
     // A project of an older file: the field goes with the value removed.
-    s.legacy_mut().unwrap().wire_settings.warn_moved = true;
+    s.edit("", |p| p.wire_settings.warn_moved = true).unwrap();
     run(&mut s, "set_project_info", json!({ "properties": { "project.warn_moved": "" } })).unwrap();
     assert!(!project_values(s.project().unwrap()).contains_key(WARN_MOVED));
 }
@@ -435,4 +435,119 @@ fn the_project_info_is_one_named_step() {
     let steps = s.steps();
     run(&mut s, "set_project_info", json!({})).unwrap();
     assert_eq!(s.steps(), steps);
+}
+
+#[test]
+fn a_template_opened_to_be_edited_keeps_its_creator_empty() {
+    use openecraft_core::settings::{with_levels, Levels, IDENTITY};
+    let levels = || Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
+    let mut s = session();
+    with_levels(levels(), || run(&mut s, "new_project", json!({ "template": "Machine", "edit": true }))).unwrap();
+    assert_eq!(s.project().unwrap().info.creator, "");
+    with_levels(levels(), || run(&mut s, "new_project", json!({ "template": "Machine", "name": "Line 3", "discard": true }))).unwrap();
+    assert_eq!(s.project().unwrap().info.creator, "J. Doe");
+}
+
+#[test]
+fn a_device_list_is_imported_twice_into_the_open_project() {
+    let dir = temp_dir("project-import-into");
+    let file = dir.join("devices.csv");
+    std::fs::write(&file, "tag;id;description;part\n-K91;4711;Main contactor;3RT2015\n-F91;4712;Breaker;5SY6\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let dry = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp" })).unwrap();
+    assert_eq!((dry["added"].as_u64(), dry["applied"].as_bool()), (Some(2), Some(false)));
+    assert!(s.project().unwrap().devices.get("-K91").is_none(), "a dry run changes nothing");
+    let one = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "only": "-F91", "dry_run": false })).unwrap();
+    assert_eq!(one["added"].as_u64(), Some(1));
+    assert!(s.project().unwrap().devices.get("-K91").is_none(), "only the chosen record is imported");
+    run(&mut s, "undo", json!({})).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "dry_run": false })).unwrap();
+    assert_eq!(done["applied"], true);
+    let prj = s.project().unwrap();
+    assert_eq!(prj.foreign_keys.object("erp", "4711"), prj.device_id("-K91"));
+
+    std::fs::write(&file, "tag;id;description;part\n-K91;4711;Main contactor;3RT2016\n-F91;4712;Breaker;5SY6\n").unwrap();
+    let again = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "dry_run": false })).unwrap();
+    assert_eq!((again["changed"].as_u64(), again["unchanged"].as_u64(), again["added"].as_u64()), (Some(1), Some(1), Some(0)));
+    assert!(again["rows"].as_array().unwrap().iter().all(|r| r["matched"] == "foreign_key"), "{again}");
+    assert_eq!(s.project().unwrap().devices.get("-K91").unwrap().parts[0].number, "3RT2016");
+    // One undo step per import.
+    run(&mut s, "undo", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().devices.get("-K91").unwrap().parts[0].number, "3RT2015");
+    run(&mut s, "undo", json!({})).unwrap();
+    assert!(s.project().unwrap().devices.get("-K91").is_none() && s.project().unwrap().foreign_keys.is_empty());
+}
+
+#[test]
+fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
+    let dir = temp_dir("project-import-scheme");
+    let file = dir.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Materialnr;Artikel\nK91;100;3rt2015\nF91;101;5SY6\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path })).is_err(), "no tag column without a scheme");
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper" }], "missing": "delete" });
+    run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(2), Some("erp")), "{done}");
+    assert_eq!(s.project().unwrap().devices.get("-K91").unwrap().parts[0].number, "3RT2015");
+
+    std::fs::write(&file, "Kennzeichen;Materialnr;Artikel\nK91;100;3RT2015\n").unwrap();
+    let gone = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((gone["to_delete"].as_u64(), gone["deleted"].as_u64()), (Some(1), Some(0)), "a deletion only when named");
+    assert!(s.project().unwrap().devices.get("-F91").is_some());
+    let named = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "only": "-F91", "dry_run": false })).unwrap();
+    assert_eq!(named["deleted"].as_u64(), Some(1));
+    assert!(s.project().unwrap().devices.get("-F91").is_none());
+}
+
+#[test]
+fn a_batch_of_a_thousand_commands_analyses_once_and_undoes_as_one_step() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "set_report_scheme", json!({ "name": "Short", "kind": "device_list", "form": { "rows": 2 } })).unwrap();
+    run(&mut s, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "scheme": "Short", "per_group": false })).unwrap();
+    run(&mut s, "generate_report_blocks", json!({})).unwrap();
+    run(&mut s, "add_page", json!({ "name": "S1" })).unwrap();
+    let first = run(&mut s, "list_report_blocks", json!({})).unwrap()[0]["pages"][0].clone();
+    run(&mut s, "set_report_page", json!({ "page": first, "follow": true })).unwrap();
+    let text = |i: usize| json!({ "page": "S1", "x": 20 + (i % 90) * 4, "y": 20 + (i / 90) * 4, "text": format!("T{i}") });
+    // The report pages follow every command run alone: an analysis each.
+    let n = s.analyses;
+    for i in 0..3 {
+        run(&mut s, "add_text", text(i)).unwrap();
+    }
+    assert!(s.analyses - n >= 3);
+    let before = s.project().unwrap().clone();
+    let n = s.analyses;
+    let steps_of_batch: Vec<Value> = (0..1000).map(|i| json!({ "command": "add_text", "args": text(i + 3) })).collect();
+    let done = run(&mut s, "batch", json!({ "steps": steps_of_batch })).unwrap();
+    assert_eq!(s.analyses - n, 1, "a batch analyses once");
+    assert_eq!(done["steps"], 1000);
+    let after = s.project().unwrap().clone();
+    assert_eq!(after.pages.iter().find(|p| p.name == "S1").unwrap().texts.len(), 1003);
+    run(&mut s, "undo", json!({})).unwrap();
+    assert!(*s.project().unwrap() == before, "one undo takes the batch back");
+    run(&mut s, "redo", json!({})).unwrap();
+    assert!(*s.project().unwrap() == after, "one redo brings it again");
+}
+
+#[test]
+fn a_batch_with_a_failing_command_changes_nothing_and_names_it() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "add_page", json!({ "name": "S1" })).unwrap();
+    let (before, can_undo) = (s.project().unwrap().clone(), s.can_undo());
+    let steps = json!([
+        { "command": "add_text", "args": { "page": "S1", "x": 20, "y": 20, "text": "a" } },
+        { "command": "set_page", "args": { "page": "S1", "description": "Power" } },
+        { "command": "add_text", "args": { "page": "S9", "x": 20, "y": 20, "text": "b" } },
+    ]);
+    let e = run(&mut s, "batch", json!({ "steps": steps })).unwrap_err();
+    assert!(e.contains("Step 2 ") && e.contains("add_text"), "{e}");
+    assert!(*s.project().unwrap() == before);
+    assert_eq!((s.can_undo(), s.can_redo()), (can_undo, false));
 }

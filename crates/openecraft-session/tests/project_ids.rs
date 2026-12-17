@@ -44,10 +44,16 @@ fn copy_dir(from: &Path, to: &Path) {
     }
 }
 
+/// Adds a schematic page as one step of typed ops (the ops of what a copy changed); gives its id.
 fn add_page(s: &mut Session) -> u64 {
-    let id = s.prj.legacy_mut().new_id();
-    s.prj.legacy_mut().pages.push(Page::new(id, "9", "New", PageKind::Schematic));
-    s.commit(true);
+    let mut id = 0;
+    s.edit_typed(openecraft_core::engine::Origin::Editor, "add_page", |p| {
+        let mut next = p.clone();
+        id = next.new_id();
+        next.pages.push(Page::new(id, "9", "New", PageKind::Schematic));
+        Ok(openecraft_core::engine::diff(p, &next))
+    })
+    .unwrap();
     id
 }
 
@@ -61,7 +67,7 @@ fn save_as_goes_on_as_a_project_of_its_own() {
     add_page(&mut s);
     // Save as: the folder is written, then the project becomes a working copy of it.
     let path = dir.join("copy/Copy.oecproj");
-    ProjectFolderStore::save_to(&path, &s.prj).unwrap();
+    ProjectFolderStore::save_to(&path, &s.prj, None).unwrap();
     s.file_name = Some(path.display().to_string());
     s.work_on_copy();
     s.attach_store();
@@ -91,8 +97,9 @@ fn a_copy_made_by_hand_is_told_and_gets_an_id_of_its_own() {
     assert_ne!(s.prj.client, first.prj.client, "a number registered with the new ID");
     assert_eq!(s.prj.pages.len(), pages, "the project stays as it is");
     assert!(!s.dirty());
-    // The number is written with the first change, the folder opens as itself.
+    // The number is written with the first change (by its fold), the folder opens as itself.
     add_page(&mut s);
+    s.fold_now();
     assert!(dir.join("copy/data/clients").join(format!("{}.json", s.prj.client)).is_file());
     assert_eq!(open(&copy).copy_of(), None);
     assert_eq!(open(&original).copy_of(), None);

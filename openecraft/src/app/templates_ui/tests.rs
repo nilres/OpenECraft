@@ -199,7 +199,7 @@ fn a_project_from_a_template_takes_the_creator_and_date_chosen_and_the_template_
 fn a_name_and_creator_left_as_they_are_come_from_the_template() {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.session.prj.legacy_mut().info.creator = "J. Doe".into();
+    app.session.prj.test_edit().info.creator = "J. Doe".into();
     // The name the template computes from its parameters.
     app.ask_start(templates::builtin("Motor starter direct on line").unwrap());
     let mut s = app.templates_ui.start.take().unwrap();
@@ -231,7 +231,7 @@ fn a_name_and_creator_left_as_they_are_come_from_the_template() {
 fn a_template_counts_as_used_only_once_its_project_is_started() {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.session.prj.legacy_mut().info.company = "Changed".into();
+    app.session.prj.test_edit().info.company = "Changed".into();
     app.session.commit(true);
     app.ask_start(templates::builtin("Machine").unwrap());
     let s = app.templates_ui.start.take().unwrap();
@@ -251,17 +251,21 @@ fn a_template_counts_as_used_only_once_its_project_is_started() {
 fn a_template_without_creator_offers_the_user_and_not_the_creator_of_the_open_project() {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.session.prj.legacy_mut().info.creator = "M. Weber".into();
+    app.session.prj.test_edit().info.creator = "M. Weber".into();
     app.remote.user = "ns".into();
     let mut t = templates::builtin("Machine").unwrap();
     t.info.creator.clear();
     app.ask_start(t.clone());
     let s = app.templates_ui.start.take().unwrap();
     assert_eq!((s.creator.as_str(), s.date.clone()), ("ns", openecraft_ui::io::local_today()));
-    // Without a user the field stays empty.
+    // Without a user: the override identity, else the account name of this computer.
+    use openecraft_core::settings::{account_name, with_levels, Levels, IDENTITY};
     app.remote.user.clear();
-    app.ask_start(t);
-    assert_eq!(app.templates_ui.start.take().unwrap().creator, "");
+    with_levels(Levels::default(), || app.ask_start(t.clone()));
+    assert_eq!(app.templates_ui.start.take().unwrap().creator, account_name().trim());
+    let user = Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
+    with_levels(user, || app.ask_start(t));
+    assert_eq!(app.templates_ui.start.take().unwrap().creator, "J. Doe");
 }
 
 #[test]
@@ -282,7 +286,7 @@ fn a_template_file_is_started_through_the_same_questions() {
 fn a_template_file_asks_about_unsaved_changes_once() {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.session.prj.legacy_mut().info.company = "Changed".into();
+    app.session.prj.test_edit().info.company = "Changed".into();
     app.session.commit(true);
     // The file dialog opens without a question ...
     assert!(!app.replaces(crate::commands::Cmd::NewFromTemplateFile));
@@ -297,4 +301,30 @@ fn a_template_file_asks_about_unsaved_changes_once() {
     let s = app.templates_ui.start.take().unwrap();
     app.start_from_template(&ctx, &s);
     assert!(app.discard.pending().is_some());
+}
+
+#[test]
+fn a_project_from_a_template_without_a_creator_is_by_the_order_of_signers_and_a_cleared_creator_stays() {
+    use openecraft_core::settings::{account_name, with_levels, Levels, IDENTITY};
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.remote.user = account_name();
+    let mut t = templates::builtin("Machine").unwrap();
+    t.info.creator = String::new();
+    let levels = || Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
+    with_levels(levels(), || {
+        app.ask_start(t.clone());
+        let mut s = app.templates_ui.start.take().unwrap();
+        assert_eq!(s.creator, "J. Doe");
+        app.start_from_template(&ctx, &s);
+        assert_eq!(app.session.prj.info.creator, "J. Doe");
+        // A creator the user cleared stays cleared.
+        s.creator = String::new();
+        app.start_from_template(&ctx, &s);
+        assert_eq!(app.session.prj.info.creator, "");
+    });
+    app.remote.user = "bob".into();
+    app.remote.sign_in.signed_in = true;
+    with_levels(levels(), || app.ask_start(t));
+    assert_eq!(app.templates_ui.start.take().unwrap().creator, "bob");
 }
