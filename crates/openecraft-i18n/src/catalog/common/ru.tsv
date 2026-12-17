@@ -229,6 +229,7 @@ Face	Поверхность
 Failed	Сбой
 Fastening	Крепление
 Favorites	Избранное
+Field cables	Полевые кабели
 Field wiring	Полевой монтаж
 File	Файл
 Files	Файлы
@@ -877,6 +878,7 @@ Unknown parameter: {}	Неизвестный параметр: {}
 Unknown part: {}	Неизвестное изделие: {}
 Unknown property: {}	Неизвестное свойство: {}
 Unknown report scheme: {}	Неизвестная схема отчёта: {}
+Unknown report step: {}	Неизвестный шаг отчёта: {}
 Unknown report: {}	Неизвестный отчёт: {}
 Unknown scheme: {}	Неизвестная схема: {}
 Unknown segment	Неизвестный сегмент

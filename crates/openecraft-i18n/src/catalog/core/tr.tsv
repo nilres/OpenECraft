@@ -171,6 +171,7 @@ Blinds are lowered at {} of the {} windows to the sky	Güneşlikler gökyüzüne
 Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni {}, bilinmeyen {} kuşaklama noktasına başvuruyor
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
+Bonding {}	Eşpotansiyel bağlantı {}
 Both ends	Her iki uç
 Bounce time	Sıçrama süresi
 Brake (electromagnetic)	Fren (elektromanyetik)
@@ -192,6 +193,7 @@ Building 1	Bina 1
 Buildings, levels and shafts	Binalar, katlar ve şaftlar
 Bundle	Demet
 Bundle list	Demet listesi
+Bundle {}	Demet {}
 Bundle Ø {} mm	Demet Ø {} mm
 Buried	Toprağa gömülü
 Bus address	Bus adresi
@@ -679,6 +681,7 @@ Ferrule from	Başlangıçta yüksük
 Ferrule to	Bitişte yüksük
 Ferrule {} mm² {}	Yüksük {} mm² {}
 Field cable routing	Saha kablosu güzergâhı
+Field cable {}	Saha kablosu {}
 Field cable {} cannot be routed from {} to {}	Saha kablosu {}, {} ile {} arasında döşenemiyor
 Field cable {}: {} is not placed in the plant layout	Saha kablosu {}: {} tesis yerleşiminde yerleştirilmemiş
 Field devices	Saha cihazları
@@ -1816,6 +1819,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	DIALux ve Relux için odalar ve 
 Rooms and luminaires for DIALux and Relux (STF)	DIALux ve Relux için odalar ve armatürler (STF)
 Rooms without a level	Seviyesi olmayan odalar
 Round punch	Yuvarlak zımba
+Route {}	Güzergah {}
 Route {} has no control point {}	{} güzergâhında {} numaralı ara nokta yok
 Routing list (3D)	Yönlendirme listesi (3D)
 Row {} not found	{} satırı bulunamadı
@@ -2392,7 +2396,6 @@ Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown macro	Bilinmeyen makro
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
-Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'

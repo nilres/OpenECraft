@@ -26,7 +26,11 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
 /// The definition a built-in report runs from, none for one that keeps its function. The
 /// potential list keeps its function: a long `connection_points` value would exceed the
 /// formula's value limit (`MAX_SIZE`). So does the connection list: its definition takes
-/// more than twice as long.
+/// more than twice as long. So does the panel wiring: its total row stands between the routed
+/// wires and the open ones and says `Total` in a column of texts, where the total row of a
+/// definition comes last and has only aggregates. The field cable routing and the equipotential
+/// bonding keep theirs too: their definitions take more than twice as long (3000 rows: 23 vs 4 ms
+/// and 26 vs 2 ms), the evaluator's cost of a cell against lists that only copy texts.
 pub fn shipped(k: ReportKind) -> Option<ReportDef> {
     let (root, filter, columns) = match k {
         ReportKind::PlcAssignment => (
@@ -96,6 +100,37 @@ pub fn shipped(k: ReportKind) -> Option<ReportDef> {
                 col(tr_const!("Wire no."), "number", 0.7),
                 col(tr_const!("Potential"), "potential", 0.9),
                 col(tr_const!("Cross-section"), "cross_section", 0.8),
+            ],
+        ),
+        ReportKind::RoutingList => (
+            ReportRoot::Route,
+            "",
+            vec![
+                col(tr_const!("Kind"), "kind", 0.5),
+                col(tr_const!("Designation"), "designation", 1.2),
+                col(tr_const!("From"), "from", 1.0),
+                col(tr_const!("To"), "to", 1.0),
+                col(tr_const!("Class"), "class", 0.6),
+                col(tr_const!("Enclosures"), "enclosures", 0.9),
+                col(tr_const!("Length (mm)"), "length_text", 0.7),
+                col(tr_const!("Cut length (mm)"), "cut_length_text", 0.7),
+                col(tr_const!("Free air (mm)"), "free_air_text", 0.6),
+                col(tr_const!("Bundles"), "bundles", 0.5),
+                col(tr_const!("Status"), "status", 1.2),
+            ],
+        ),
+        ReportKind::BundleList => (
+            ReportRoot::Bundle,
+            "",
+            vec![
+                col(tr_const!("Bundle"), "name", 0.5),
+                col(tr_const!("Items"), "items", 0.5),
+                col(tr_const!("Diameter (mm)"), "diameter_text", 0.7),
+                col(tr_const!("Length (mm)"), "length_text", 0.7),
+                col(tr_const!("Classes"), "classes", 1.0),
+                col(tr_const!("Branches"), "branches", 0.6),
+                col(tr_const!("Cable ties"), "cable_ties", 0.6),
+                col(tr_const!("Contents"), "contents", 3.0),
             ],
         ),
         _ => return None,

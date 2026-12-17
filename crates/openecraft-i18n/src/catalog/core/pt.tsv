@@ -171,6 +171,7 @@ Blinds are lowered at {} of the {} windows to the sky	As persianas estão abaixa
 Bonding conductor {} refers to the unknown bonding point {}	O condutor de equipotencialização {} faz referência ao ponto de equipotencialização desconhecido {}
 Bonding conductor {} – {} has no cross-section	O condutor de equipotencialização {} – {} não tem seção transversal
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	O condutor de equipotencialização {} – {} tem {} mm², são necessários pelo menos {} mm²
+Bonding {}	Equipotencialização {}
 Both ends	Ambas as extremidades
 Bounce time	Tempo de repique
 Brake (electromagnetic)	Freio (eletromagnético)
@@ -192,6 +193,7 @@ Building 1	Edifício 1
 Buildings, levels and shafts	Edifícios, pavimentos e shafts
 Bundle	Feixe
 Bundle list	Lista de feixes
+Bundle {}	Feixe {}
 Bundle Ø {} mm	Feixe Ø {} mm
 Buried	Enterrado
 Bus address	Endereço de barramento
@@ -679,6 +681,7 @@ Ferrule from	Ponteira de
 Ferrule to	Ponteira para
 Ferrule {} mm² {}	Terminal tubular {} mm² {}
 Field cable routing	Roteamento de cabos de campo
+Field cable {}	Cabo de campo {}
 Field cable {} cannot be routed from {} to {}	O cabo de campo {} não pode ser roteado de {} para {}
 Field cable {}: {} is not placed in the plant layout	Cabo de campo {}: {} não está posicionado no layout da planta
 Field devices	Dispositivos de campo
@@ -1816,6 +1819,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Salas e luminárias para DIALux 
 Rooms and luminaires for DIALux and Relux (STF)	Salas e luminárias para DIALux e Relux (STF)
 Rooms without a level	Salas sem nível
 Round punch	Punção redondo
+Route {}	Rota {}
 Route {} has no control point {}	A rota {} não tem ponto de passagem {}
 Routing list (3D)	Lista de roteamento (3D)
 Row {} not found	Linha {} não encontrada
@@ -2393,7 +2397,6 @@ Unknown letter-code class: {}	Classe do código de letras desconhecida: {}
 Unknown macro	Macro desconhecida
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
-Unknown report step: {}	Etapa de relatório desconhecida: {}
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'

@@ -229,6 +229,7 @@ Face	Vlak
 Failed	Mislukt
 Fastening	Bevestiging
 Favorites	Favorieten
+Field cables	Veldkabels
 Field wiring	Veldbedrading
 File	Bestand
 Files	Bestanden
@@ -876,6 +877,7 @@ Unknown parameter: {}	Onbekende parameter: {}
 Unknown part: {}	Onbekend artikel: {}
 Unknown property: {}	Onbekende eigenschap: {}
 Unknown report scheme: {}	Onbekend rapportschema: {}
+Unknown report step: {}	Onbekende rapportstap: {}
 Unknown report: {}	Onbekend rapport: {}
 Unknown scheme: {}	Onbekend schema: {}
 Unknown segment	Onbekend segment

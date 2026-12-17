@@ -165,6 +165,7 @@ Blinds are lowered at {} of the {} windows to the sky	하늘로 난 창문 {1}�
 Bonding conductor {} refers to the unknown bonding point {}	본딩 도체 {}이(가) 알 수 없는 본딩 지점 {}을(를) 참조합니다
 Bonding conductor {} – {} has no cross-section	본딩 도체 {} – {}에 단면적이 없습니다
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	본딩 도체 {} – {}의 단면적은 {} mm²이며, 최소 {} mm²가 필요합니다
+Bonding {}	등전위 본딩 {}
 Both ends	양쪽 끝
 Bounce time	바운스 시간
 Brake (electromagnetic)	브레이크(전자식)
@@ -185,6 +186,7 @@ Building (levels and rooms as locations)	건물(층과 방을 위치로)
 Building 1	건물 1
 Bundle	번들
 Bundle list	번들 목록
+Bundle {}	번들 {}
 Bundle Ø {} mm	번들 Ø {} mm
 Buried	지중 매설
 Bus address	버스 주소
@@ -659,6 +661,7 @@ Ferrule from	시작 쪽 페룰
 Ferrule to	끝 쪽 페룰
 Ferrule {} mm² {}	페룰 {} mm² {}
 Field cable routing	필드 케이블 경로 설정
+Field cable {}	필드 케이블 {}
 Field cable {} cannot be routed from {} to {}	필드 케이블 {}을(를) {}에서 {}(으)로 포설할 수 없습니다
 Field cable {}: {} is not placed in the plant layout	필드 케이블 {}: {}이(가) 플랜트 레이아웃에 배치되지 않았습니다
 Field devices	필드 장치
@@ -1757,6 +1760,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	DIALux 및 Relux용 방과 조�
 Rooms and luminaires for DIALux and Relux (STF)	DIALux 및 Relux용 방과 조명기구 (STF)
 Rooms without a level	레벨 없는 방
 Round punch	원형 펀치
+Route {}	배선 경로 {}
 Route {} has no control point {}	경로 {}에 경유점 {}이(가) 없음
 Routing list (3D)	배선 경로 목록(3D)
 Row {} not found	행 {}을(를) 찾을 수 없음
@@ -2313,7 +2317,6 @@ Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown macro	알 수 없는 매크로
 Unknown name {} in the formula	수식에 알 수 없는 이름 {}이(가) 있습니다
 Unknown object: {}	알 수 없는 개체: {}
-Unknown report step: {}	알 수 없는 보고서 단계: {}
 Unknown revision	알 수 없는 개정
 Unknown settings level: {}	알 수 없는 설정 수준: {}
 Unknown symbol '{}'	알 수 없는 심볼 '{}'

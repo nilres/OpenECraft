@@ -229,6 +229,7 @@ Face	Plocha
 Failed	Selhalo
 Fastening	Upevnění
 Favorites	Oblíbené
+Field cables	Polní kabely
 Field wiring	Polní kabeláž
 File	Soubor
 Files	Soubory
@@ -877,6 +878,7 @@ Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
 Unknown report scheme: {}	Neznámé schéma výkazu: {}
+Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown scheme: {}	Neznámé schéma: {}
 Unknown segment	Neznámý segment

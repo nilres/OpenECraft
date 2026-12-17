@@ -171,6 +171,7 @@ Blinds are lowered at {} of the {} windows to the sky	Jaluzelele sunt coborâte 
 Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legătură echipotențială {} face referire la punctul de legătură echipotențială necunoscut {}
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
+Bonding {}	Legătură echipotențială {}
 Both ends	Ambele capete
 Bounce time	Timp de vibrație
 Brake (electromagnetic)	Frână (electromagnetică)
@@ -192,6 +193,7 @@ Building 1	Clădirea 1
 Buildings, levels and shafts	Clădiri, niveluri și puțuri
 Bundle	Mănunchi
 Bundle list	Listă de mănunchiuri
+Bundle {}	Fascicul {}
 Bundle Ø {} mm	Fascicul Ø {} mm
 Buried	Îngropat
 Bus address	Adresă de magistrală
@@ -679,6 +681,7 @@ Ferrule from	Manșon de capăt de la
 Ferrule to	Manșon de capăt la
 Ferrule {} mm² {}	Manșon {} mm² {}
 Field cable routing	Pozarea cablurilor de câmp
+Field cable {}	Cablu de câmp {}
 Field cable {} cannot be routed from {} to {}	Cablul de câmp {} nu poate fi pozat de la {} la {}
 Field cable {}: {} is not placed in the plant layout	Cablu de câmp {}: {} nu este plasat în planul de amplasare a instalației
 Field devices	Dispozitive de câmp
@@ -1816,6 +1819,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Încăperi și corpuri de ilumin
 Rooms and luminaires for DIALux and Relux (STF)	Încăperi și corpuri de iluminat pentru DIALux și Relux (STF)
 Rooms without a level	Încăperi fără nivel
 Round punch	Poanson rotund
+Route {}	Traseu {}
 Route {} has no control point {}	Traseul {} nu are punctul de trecere {}
 Routing list (3D)	Listă de pozare (3D)
 Row {} not found	Rândul {} nu a fost găsit
@@ -2393,7 +2397,6 @@ Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown object: {}	Obiect necunoscut: {}
-Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'

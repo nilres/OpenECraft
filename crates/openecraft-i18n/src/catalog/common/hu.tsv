@@ -231,6 +231,7 @@ Face	Felület
 Failed	Sikertelen
 Fastening	Rögzítés
 Favorites	Kedvencek
+Field cables	Terepi kábelek
 Field wiring	Terepi huzalozás
 File	Fájl
 Files	Fájlok
@@ -880,6 +881,7 @@ Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}
 Unknown property: {}	Ismeretlen tulajdonság: {}
 Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
+Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens

@@ -229,6 +229,7 @@ Face	Yta
 Failed	Misslyckad
 Fastening	Fastsättning
 Favorites	Favoriter
+Field cables	Fältkablar
 Field wiring	Fältkablage
 File	Arkiv
 Files	Filer
@@ -877,6 +878,7 @@ Unknown parameter: {}	Okänd parameter: {}
 Unknown part: {}	Okänd artikel: {}
 Unknown property: {}	Okänd egenskap: {}
 Unknown report scheme: {}	Okänt rapportschema: {}
+Unknown report step: {}	Okänt rapportsteg: {}
 Unknown report: {}	Okänd rapport: {}
 Unknown scheme: {}	Okänt schema: {}
 Unknown segment	Okänt segment

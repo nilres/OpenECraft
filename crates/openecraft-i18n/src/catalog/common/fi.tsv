@@ -229,6 +229,7 @@ Face	Pinta
 Failed	Epäonnistui
 Fastening	Kiinnitys
 Favorites	Suosikit
+Field cables	Kenttäkaapelit
 Field wiring	Kenttäjohdotus
 File	Tiedosto
 Files	Tiedostot
@@ -878,6 +879,7 @@ Unknown parameter: {}	Tuntematon parametri: {}
 Unknown part: {}	Tuntematon osa: {}
 Unknown property: {}	Tuntematon ominaisuus: {}
 Unknown report scheme: {}	Tuntematon raporttimalli: {}
+Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown report: {}	Tuntematon raportti: {}
 Unknown scheme: {}	Tuntematon skeema: {}
 Unknown segment	Tuntematon segmentti

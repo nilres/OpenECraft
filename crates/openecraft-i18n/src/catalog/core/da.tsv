@@ -171,6 +171,7 @@ Blinds are lowered at {} of the {} windows to the sky	Solafskærmningen er sænk
 Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} henviser til det ukendte udligningspunkt {}
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
+Bonding {}	Potentialudligning {}
 Both ends	Begge ender
 Bounce time	Prelletid
 Brake (electromagnetic)	Bremse (elektromagnetisk)
@@ -192,6 +193,7 @@ Building 1	Bygning 1
 Buildings, levels and shafts	Bygninger, etager og skakte
 Bundle	Bundt
 Bundle list	Bundtliste
+Bundle {}	Bundt {}
 Bundle Ø {} mm	Bundt-Ø {} mm
 Buried	Nedgravet
 Bus address	Busadresse
@@ -679,6 +681,7 @@ Ferrule from	Terminalrør fra
 Ferrule to	Terminalrør til
 Ferrule {} mm² {}	Terminalrør {} mm² {}
 Field cable routing	Føring af feltkabler
+Field cable {}	Feltkabel {}
 Field cable {} cannot be routed from {} to {}	Feltkabel {} kan ikke føres fra {} til {}
 Field cable {}: {} is not placed in the plant layout	Feltkabel {}: {} er ikke placeret i anlægslayoutet
 Field devices	Feltenheder
@@ -1816,6 +1819,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Rum og armaturer til DIALux og R
 Rooms and luminaires for DIALux and Relux (STF)	Rum og armaturer til DIALux og Relux (STF)
 Rooms without a level	Rum uden niveau
 Round punch	Rundt stempel
+Route {}	Føring {}
 Route {} has no control point {}	Føringen {} har intet støttepunkt {}
 Routing list (3D)	Føringsliste (3D)
 Row {} not found	Rækken {} blev ikke fundet
@@ -2392,7 +2396,6 @@ Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
-Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown symbol '{}'	Ukendt symbol '{}'
