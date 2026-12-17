@@ -27,8 +27,13 @@ ci-dessous peuvent y être essayées.
 - *Données de projet › Propriétés du projet…* contient les données du projet affichées
   dans les cartouches (nom, client, auteur) ainsi que le cadre et le cartouche par défaut.
 - Le projet est enregistré dans un seul fichier `.oec` (*Fichier › Enregistrer*, Ctrl+S).
-  Dans le navigateur, le projet est conservé dans le stockage du navigateur et téléchargé
-  avec *Fichier › Télécharger le projet*.
+  Dans le navigateur, le projet est conservé comme dossier de projet dans le système de
+  fichiers privé du navigateur, écrit fichier par fichier (un projet qu'une version
+  antérieure gardait dans le stockage du navigateur y est déplacé), et téléchargé avec
+  *Fichier › Télécharger le projet*. Un dossier de projet (`.oecproj`) ouvert là est copié
+  dans ce système de fichiers et enregistré à chaque modification (*Fichier › Enregistrer* ne
+  télécharge rien pour lui) ; *Fichier › Ouvrir le
+  projet* le liste.
   Pour la gestion de versions (git), la version de bureau l'enregistre aussi comme projet
   fractionné (*Fichier › Enregistrer comme projet fractionné…*) : un dossier avec l'index
   `<name>.oecp` et un petit fichier par page, appareil et article, de sorte qu'une
@@ -37,7 +42,7 @@ ci-dessous peuvent y être essayées.
   (le dossier contient le fichier `Name.oecproj` avec le nom, le format de fichier,
   l'ID du projet et les normes, `project.json`, les dossiers `pages`, `data`, `documents`
   pour les fichiers intégrés, `models` et, dès que le projet les utilise, `library` avec
-  un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page, calque, formulaire de rapport, jeu de règles et schéma de repérage, et un pour la table de styles de tracé et un pour le dictionnaire, dans `library/general/<kind>/`).
+  un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page, calque, formulaire de rapport, jeu de règles, schéma de repérage et définition de rapport, et un pour la table de styles de tracé et un pour le dictionnaire, dans `library/general/<kind>/`).
   Ensuite, un dossier de projet est enregistré à chaque modification, y compris annuler et rétablir : il n'y a plus rien à enregistrer, et *Fichier › Enregistrer sous…* écrit un
   nouveau dossier. Ce dossier est un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main (dans le gestionnaire de fichiers) garde l'ID de son original : ouvert alors que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, l'éditeur demande si la copie reçoit un nouvel ID de projet (*Donner un nouvel ID*) ou le garde (*Conserver*, pour une copie qui doit continuer comme le même projet) ; *Fichier › Informations sur le projet › Nouvel ID de projet* en donne un plus tard. Un dossier déplacé ne fait pas l'objet de la question, ni aucun dossier dans un arbre de travail git, où une copie ne se distingue pas d'un clone. Le dossier que cet ordinateur a ouvert en premier compte comme l'original. *Archiver le projet…* (`.oecz`) emballe le dossier, avec ses fichiers
   `library`, dans un seul fichier à envoyer. Limites : un enregistrement écrit plusieurs

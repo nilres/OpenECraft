@@ -71,7 +71,7 @@ pub const DIR: &str = ".cache";
 pub(super) const IGNORE_ALL: &[u8] = b"*\n";
 const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
-pub const FORMAT: u32 = 1;
+pub const FORMAT: u32 = 2;
 /// The codec this build writes.
 pub const CODEC: Codec = Codec::Json;
 /// The context of the key derived from the user's secret (BLAKE3 `derive_key`).
@@ -188,6 +188,15 @@ impl Drawn {
     }
 }
 
+/// The project of a cache ([`Cached::project`]).
+pub struct Decoded {
+    pub project: Project,
+    /// The embedded files read (`documents/<name>`).
+    pub named: BTreeSet<String>,
+    /// The drawings not joined, by page ([`Drawn`]).
+    pub drawn: BTreeMap<u64, Drawn>,
+}
+
 /// A cache read and checked: its header fits this build, the folder and the user.
 pub struct Cached {
     pub files: Files,
@@ -262,8 +271,7 @@ impl Cached {
     /// kept on disk (plan 3.27, section 6); a graphics file the cache knows at the hash of its
     /// stamp ([`Files::drawings`]) is not read at all (PR 11), only the presence of the embedded
     /// files it names is checked.
-    #[allow(clippy::type_complexity)]
-    pub fn project(&self, fs: &dyn FileSystem, dir: &Path, on_disk: bool) -> Result<(Project, BTreeSet<String>, BTreeMap<u64, Drawn>), String> {
+    pub fn project(&self, fs: &dyn FileSystem, dir: &Path, on_disk: bool) -> Result<Decoded, String> {
         self.project_of(fs, dir, &self.sections().collect::<Vec<_>>(), &self.files.stamps, &self.files.documents, on_disk)
     }
 
@@ -281,16 +289,7 @@ impl Cached {
     /// graphics files holding the hashes of the stamps `stamps`, the sections naming the
     /// embedded files `documents`: those of the cache with the files changed since applied
     /// (plan 3.27, section 3). `on_disk` as for [`Cached::project`].
-    #[allow(clippy::type_complexity)]
-    pub fn project_of(
-        &self,
-        fs: &dyn FileSystem,
-        dir: &Path,
-        sections: &[(&str, &[u8])],
-        stamps: &Table,
-        documents: &BTreeSet<String>,
-        on_disk: bool,
-    ) -> Result<(Project, BTreeSet<String>, BTreeMap<u64, Drawn>), String> {
+    pub fn project_of(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>, on_disk: bool) -> Result<Decoded, String> {
         let drawn: Vec<(String, String)> = sections
             .iter()
             .filter(|(name, _)| *name != sections::REST)
@@ -321,6 +320,11 @@ impl Cached {
             let mut read = BTreeMap::new();
             for (section, content) in std::mem::take(&mut drawn) {
                 let Some(id) = sections::page_id(&section) else { continue };
+                // A field this version does not know is kept by the read of the files only
+                // (`graphics::join_into`), as when the drawings are joined (`graphics::read_into`).
+                if graphics::unknown_fields(&content) {
+                    return Err(format!("{section}: a drawing with other fields"));
+                }
                 let hash = stamps.get(&graphics::path(id)).map(|stamp| stamp.hash.clone()).unwrap_or_default();
                 read.insert(id, (hash, content));
             }
@@ -348,7 +352,8 @@ impl Cached {
             }
         }
         let project = sections::decode(sections, self.codec, &drawn, &documents)?;
-        Ok((project, documents.keys().map(|path| path.strip_prefix(storage::EMBEDDED).unwrap_or(path).to_string()).collect(), apart))
+        let named = documents.keys().map(|path| path.strip_prefix(storage::EMBEDDED).unwrap_or(path).to_string()).collect();
+        Ok(Decoded { project, named, drawn: apart })
     }
 
     /// Writes this cache again with the files `files` (stamps taken anew, the same hashes) and
@@ -359,16 +364,14 @@ impl Cached {
     }
 }
 
-/// Writes the cache of `prj`, read from the files `files` of the folder `dir` (stamps and
-/// SHA-256 hashes; the embedded files are added), through a temporary file and a rename.
-/// Returns whether it was written: a project whose pages share an id has none, nor one with
-/// an embedded file the files hold under another name than its content gives. Once `stop`
-/// says so (checked before every section and before the rename), the write ends with
-/// [`STOPPED`] and the cache before stays.
-pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
-    let Some(encoded) = sections::encode(prj, CODEC)? else { return Ok(false) };
-    // A document read from a file of another name than its content gives
-    // (`storage::embedded_path`), which the cache would look for: none.
+/// Writes the cache of the sections `encoded` (in [`CODEC`]) of the files `files` of the folder
+/// `dir` (stamps and SHA-256 hashes; the embedded files are added), through a temporary file
+/// and a rename. Returns whether it was written: not when a section names an embedded file
+/// that is not among the files. Once `stop` says so (checked before every section and
+/// before the rename), the write ends with [`STOPPED`] and the cache before stays.
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
+    // A document the folder does not hold under the name of the section: the cache would
+    // look for it.
     let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
     if !encoded.documents.iter().all(read) {
         return Ok(false);

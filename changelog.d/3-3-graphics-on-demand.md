@@ -4,5 +4,5 @@
   32 pages shown last keep theirs. A save writes no drawing that was not loaded, a graphics
   file changed or removed by git after the open is taken when its page loads and named in a
   note, and one that cannot be read is shown on its page and never written over: Save as,
-  exports and revisions then stop with a message naming the page instead of copying it
-  without its drawing.
+  exports, printing and revisions then stop with a message naming the page instead of
+  copying it without its drawing, and showing the page again tries its file again.

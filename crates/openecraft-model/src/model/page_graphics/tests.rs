@@ -139,6 +139,7 @@ fn every_page_field_has_a_side() {
         grid: "engineering",
         document: "graphics",
         kind: "engineering",
+        type_key: "engineering",
         plan: "engineering",
         model: "engineering",
         report: "engineering",
@@ -488,4 +489,55 @@ fn ids_passed_after_the_open_raise_the_counter_of_their_client_only() {
     assert_eq!(prj.next_id, 42, "the drawn id 41 of a page put on disk is never given again");
     prj.pass_ids([]);
     assert_eq!(prj.next_id, 42);
+}
+
+#[test]
+fn a_drawing_that_could_not_be_read_is_tried_again_unless_the_page_was_edited() {
+    let source = Arc::new(Counted { damaged: true, ..Default::default() });
+    let mut pg = on_disk(&source);
+    assert!(!pg.retry_graphics(), "not read yet");
+    pg.graphics();
+    assert!(pg.retry_graphics());
+    assert!(pg.graphics_failed().is_none() && pg.graphics_if_loaded().is_none());
+    assert_eq!(pg.drawn_ids(), [1, 5, 2, 3], "what is known of it stays");
+    pg.graphics();
+    assert_eq!(source.loads(), 2);
+    pg.graphics_mut().shapes_mut().push(Shape { id: 8, ..Default::default() });
+    assert!(!pg.retry_graphics(), "its edits stay");
+    assert_eq!(pg.graphics().shapes().len(), 1);
+}
+
+#[test]
+fn a_project_with_a_drawing_that_cannot_be_read_is_no_empty_file() {
+    let source = Arc::new(Counted { damaged: true, ..Default::default() });
+    let mut prj = crate::model::Project { pages: vec![drawn()], ..Default::default() };
+    assert_eq!(prj.checked_json().unwrap(), prj.to_json());
+    prj.pages = vec![on_disk(&source)];
+    assert!(prj.checked_json().is_err_and(|e| e.contains("damaged")));
+    assert!(drawings_read(|| prj.to_json()).is_err(), "an export of the text fails too");
+}
+
+#[test]
+fn an_operation_draws_nothing_on_a_page_whose_drawing_cannot_be_read() {
+    use crate::engine::{Object, TypedOp};
+    let source = Arc::new(Counted { damaged: true, ..Default::default() });
+    let mut prj = crate::model::Project { pages: vec![on_disk(&source)], ..Default::default() };
+    let page = 77;
+    prj.pages[0].id = page;
+    let shape = TypedOp::create(&prj, page, Object::Shape(Box::new(Shape { id: 900, ..Default::default() })));
+    assert!(shape.apply(&mut prj).is_err_and(|e| e.to_string().contains("damaged")), "it would never be saved");
+    let text = TypedOp::create(&prj, page, Object::Text(Box::new(crate::model::TextItem { id: 901, ..Default::default() })));
+    text.apply(&mut prj).unwrap();
+}
+
+#[test]
+fn a_journal_line_with_a_page_whose_drawing_cannot_be_read_is_refused() {
+    use crate::engine::{journal::Line, ClientId, Object, Op, Origin, Txn, TypedOp};
+    let source = Arc::new(Counted { damaged: true, ..Default::default() });
+    let mut prj = crate::model::Project { pages: vec![on_disk(&source)], ..Default::default() };
+    prj.pages[0].id = 77;
+    let op = TypedOp::delete(&prj, prj.pages[0].id).unwrap();
+    assert!(matches!(&op, TypedOp::Delete { object: Object::Page(_), .. }));
+    let txn = Txn::new(ClientId(1), Origin::Cli, "delete_page", 0, vec![Op::Typed(op)]);
+    assert!(Line::at(1, 1, "s", &txn, 0).encode().is_err_and(|e| e.contains("damaged")));
 }
