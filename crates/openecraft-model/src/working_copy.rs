@@ -30,7 +30,8 @@
 //! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is left to a later pull request of 3.28
 
 use crate::fsys::{FileSystem, Native};
-use crate::model::Project;
+use crate::model::options::Item;
+use crate::model::{ConnDef, Page, Project};
 use crate::objectid::{Client, Clients};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -665,8 +666,9 @@ fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
 }
 
 /// Replaces the ids of `map` where the project keeps one as text: the page ids of the export
-/// baseline ([`BASELINE_PAGE_ID`]) and the objects a check message accepted was about (the
-/// last part of `Issue::finding_key`, `code:hash:items`).
+/// baseline ([`BASELINE_PAGE_ID`]), the objects a check message accepted was about (the
+/// last part of `Issue::finding_key`, `code:hash:items`) and the symbols a pre-planned definition
+/// point connects ([`ConnDef::planned`]).
 fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     // The protections are keyed by id (roadmap 2.36).
     for m in [&mut prj.protection.objects, &mut prj.protection.devices] {
@@ -683,6 +685,23 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     for accepted in &mut prj.check_settings.accepted {
         accepted.id = crate::issue::renumber_key(&accepted.id, |id| map.get(&id).copied());
     }
+    let plan = |c: &mut ConnDef| [&mut c.from, &mut c.to].into_iter().flatten().for_each(|end| end.0 = map.get(&end.0).copied().unwrap_or(end.0));
+    let plans = |pages: &[Page]| pages.iter().any(|pg| pg.conn_defs.iter().any(|c| c.from.is_some()));
+    let in_pages = |pages: &mut [Page]| pages.iter_mut().flat_map(|pg| &mut pg.conn_defs).for_each(plan);
+    in_pages(&mut prj.pages);
+    for parked in prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+        match &mut parked.item {
+            Item::Page(pg) => pg.conn_defs.iter_mut().for_each(plan),
+            Item::ConnDef(c) => plan(c),
+            _ => {}
+        }
+    }
+    for r in prj.revisions.iter_mut().filter(|r| plans(&r.pages.0)) {
+        in_pages(std::sync::Arc::make_mut(&mut r.pages.0).as_mut_slice());
+    }
+    for b in prj.baselines.iter_mut().filter(|b| plans(&b.project.0.pages)) {
+        in_pages(&mut std::sync::Arc::make_mut(&mut b.project.0).pages);
+    }
 }
 
 impl Project {
@@ -698,7 +717,7 @@ impl Project {
     /// as their JSON, read once. `Ok(None)`: there is no clash; an error names why a clash
     /// cannot be resolved.
     pub fn resolve_clash(&mut self, theirs: &serde_json::Value, base: Option<&serde_json::Value>, own: &str, counters: &BTreeMap<u16, u64>, retired: &BTreeSet<u16>) -> Result<Option<Renumbered>, String> {
-        use crate::objectid::{client_of, counter_of, make};
+        use crate::objectid::{client_of, given_counter, make};
         use openecraft_i18n::{tr, tr_fmt};
         if own.is_empty() {
             return Err(tr("This computer has no ID in the project").into());
@@ -752,7 +771,7 @@ impl Project {
             }
             None => Default::default(),
         };
-        let used = ours_ids.iter().chain(&theirs_ids).filter(|id| client_of(**id) == to).map(|id| counter_of(*id) + 1).max();
+        let used = ours_ids.iter().chain(&theirs_ids).filter(|id| client_of(**id) == to).filter_map(|id| Some(given_counter(*id)? + 1)).max();
         let start = counters.get(&to).copied().unwrap_or(0).max(used.unwrap_or(0));
         let ids: BTreeMap<u64, u64> = ours_ids.iter().filter(|id| from.contains(&client_of(**id)) && !pushed.contains(id)).zip(start..).map(|(old, counter)| (*old, make(to, counter))).collect();
         let range = prop_range(to);

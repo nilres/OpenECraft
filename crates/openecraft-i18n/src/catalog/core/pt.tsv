@@ -76,6 +76,7 @@ Accuracy class	Classe de exatidão
 Activate option {} first: it hides content of these pages	Ative primeiro a opção {}: ela oculta conteúdo destas páginas
 Activate option {} in the subproject first	Ative primeiro a opção {} no subprojeto
 Activate option {} in the target project first	Ative primeiro a opção {} no projeto de destino
+Active representation types	Tipos de representação ativos
 Actuated by	Acionado por
 Actuation	Acionamento
 Actuator type	Tipo de atuador
@@ -336,7 +337,6 @@ Conductors selected for current-carrying capacity and voltage drop	Condutores es
 Conduit	Eletroduto
 Connected	Conectado
 Connection definition point on page {} is not on a wire	O ponto de definição de conexão na página {} não está em um fio
-Connection definitions	Definições de conexão
 Connection list	Lista de conexões
 Connection point descriptions	Descrições dos pontos de conexão
 Connection point {} is in more than one pair the current passes through	O ponto de conexão {} está em mais de um par pelo qual a corrente passa
@@ -347,6 +347,7 @@ Connection symbols	Símbolos de conexão
 Connection type	Tipo de conexão
 Connection {}	Conexão {}
 Connection {} has contradicting connection definition points	A conexão {} tem pontos de definição de conexão contraditórios
+Connection {} is drawn: its planned definition point on page {} is not read	A conexão {} está desenhada: seu ponto de definição planejado na página {} não é lido
 Connections of the conductors	Conexões dos condutores
 Connector pin-outs and flat cables	Pinagens de conectores e cabos planos
 Connector pin-outs: mating faces and pin tables (SVG)	Pinagens dos conectores: faces de acoplamento e tabelas de pinos (SVG)
@@ -467,6 +468,7 @@ Daylight: the room has no window to the sky, asked for {}	Luz do dia: a sala nã
 Default {} ({})	Padrão {} ({})
 Definition	Definição
 Definition points on no line	Pontos de definição fora de uma linha
+Definition points that contradict each other	Pontos de definição contraditórios
 Degree	Grau
 Degree Celsius	Grau Celsius
 Degree Fahrenheit	Grau Fahrenheit
@@ -1470,6 +1472,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	A págin
 Page {} is released: it cannot be changed	A página {} está liberada: não pode ser alterada
 Page {} is released: unlock it to rename its devices	A página {} está liberada: desbloqueie-a para renomear seus dispositivos
 Page {} shows an enclosure that no longer exists	A página {} mostra um gabinete que não existe mais
+Page {} takes no placements of functions: its symbols are graphics	A página {} não aceita posicionamentos de funções: os seus símbolos são gráficos
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Página {}: um identificador de estrutura da página, de uma caixa de estrutura ou de uma região indica a linha {}, que falta no arquivo: defina-o novamente
 Page {}: its enclosure no longer exists	Página {}: seu gabinete não existe mais
 Page {}: mounting layout pages stay in the main project	Página {}: as páginas de layout de montagem permanecem no projeto principal
@@ -1758,6 +1761,7 @@ Report form	Formulário de relatório
 Report kind	Tipo de relatório
 Report pages	Páginas de relatório
 Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado
+Representation types	Tipos de representação
 Residual current circuit breaker 1-pole + N (RCBO)	Disjuntor DR unipolar + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Disjuntor DR bipolar (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Disjuntor DR tripolar + N (RCBO)
@@ -2085,6 +2089,7 @@ Switches / Sensors	Chaves / sensores
 Switches, pushbuttons	Chaves, botões
 Switching frequency	Frequência de manobras
 Switching output	Saída de comutação
+Symbol {} belongs to no device: it is no placement of a function	O símbolo {} não pertence a nenhum dispositivo: não é um posicionamento de uma função
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Símbolos como linhas e textos soltos em vez de blocos com as identificações dos dispositivos e os pontos de conexão como atributos
 Syntax error in the formula at {}	Erro de sintaxe na fórmula em {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A peça em T na página {} não corresponde aos seus fios: precisa de um fio na sua direção, dois transversais e nenhum ponto de conexão ali
@@ -2247,6 +2252,7 @@ The reference drawing has no scale	O desenho de referência não tem escala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	O circuito de relé do nível 2 montado num armário com dois níveis de montagem: disjuntor e régua de bornes na placa de montagem, o relé numa placa sobre espaçadores à frente dela com seu próprio trilho de montagem e sua própria canaleta, botões e lâmpadas na porta; os fios entre os dois níveis são roteados em 3D ao redor da placa e fornecem seus comprimentos, a placa tem seu próprio padrão de furação e seus espaçadores são furados na placa de montagem.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	A definição de relatório usa {}, que esta versão do OpenECraft não conhece: pode precisar de uma versão mais recente
 The report step {} gave a row with {} values for {} columns	A etapa de relatório {} retornou uma linha com {} valores para {} colunas
+The representation type {} is not active in this project	O tipo de representação {} não está ativo neste projeto
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	A iluminância exigida não pode ser negativa, a uniformidade fica entre 0 e 1
 The result of a format needs at least one part	O resultado de um formato precisa de pelo menos uma parte
 The revision is already released	A revisão já está liberada
@@ -2394,6 +2400,7 @@ Unknown macro	Macro desconhecida
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
 Unknown report step: {}	Etapa de relatório desconhecida: {}
+Unknown representation type: {}	Tipo de representação desconhecido: {}
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'
@@ -2859,6 +2866,8 @@ yellow	amarelo
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} do sistema fotovoltaico {}: {} não é um dispositivo com dados de entrada FV
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: sua borda livre bateria na lateral do armário
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: o quadro basculante {} não consegue girar para fora: {} na sua parte traseira bateria na lateral do armário
+{}: symbol {} draws no main function; exchange the symbol first	{}: o símbolo {} não desenha uma função principal; troque o símbolo primeiro
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: o símbolo {} tem {} pontos de conexão, o símbolo desenhado tem {}
 {}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
@@ -2873,12 +2882,17 @@ yellow	amarelo
 {}: the busbar {} of earth electrode {} does not exist	{}: o barramento {} do eletrodo de aterramento {} não existe
 {}: the class {} has the letter code {} in {}	{}: a classe {} tem o código de letras {} em {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: o recorte para {} ultrapassa a junta entre as folhas da porta e é feito à mão
+{}: the device has its main function at symbol {}; place that function instead	{}: a função principal do dispositivo está no símbolo {}; posicione essa função
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: o dispositivo não tem função principal para posicionar no layout do painel; use place_panel_device
 {}: the device {} of PV array {} does not exist	{}: o dispositivo {} do sistema fotovoltaico {} não existe
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: os dispositivos no sistema de barramento {} consomem {} A com o fator de diversidade {}, acima da sua corrente nominal {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: o barramento de aterramento {} do arranjo FV {} não existe
 {}: the freestanding PV array {} stands on {}	{}: o arranjo FV no solo {} fica sobre {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: os arranjos FV no solo {} e {} se sobrepõem
-{}: the function has a single-line placement already	{}: a função já tem um posicionamento unifilar
+{}: the function is already placed as {} in enclosure {}	{}: a função já está posicionada como {} no gabinete {}
+{}: the function is already placed as {} on page {}	{}: a função já está posicionada como {} na página {}
+{}: the function is in no representation that can hold the main function	{}: a função não está em nenhuma representação que possa conter a função principal
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: a própria função não pode ser desenhada na página de visão geral {}; posicione-a lá com place_function
 {}: the function texts of the two symbols differ	{}: os textos de função dos dois símbolos são diferentes
 {}: the further designation {} is not a reference designation	{}: a designação adicional {} não é uma designação de referência
 {}: the further designation {} is the tag of another device	{}: a designação adicional {} é o identificador de outro dispositivo
@@ -2888,12 +2902,14 @@ yellow	amarelo
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a proteção contra descargas atmosféricas não tem paredes para acompanhar: o edifício não tem ambientes nem telhados
 {}: the module {} of PV array {} has no electrical data	{}: o módulo {} do sistema fotovoltaico {} não tem dados elétricos
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: os pares pelos quais a corrente passa não correspondem aos pontos de conexão de sua definição de função, os cálculos param ali
+{}: the representation type {} is not active in this project	{}: o tipo de representação {} não está ativo neste projeto
 {}: the station has no port {}	{}: a estação não tem a porta {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: as strings do sistema fotovoltaico {} ligam {} módulos, o sistema tem {}
 {}: the symbol is the function of further placements	{}: o símbolo é a função de posicionamentos adicionais
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) é maior que a área de trabalho de {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} tem {} mm de espessura, {} aceita no máximo {} mm
 {}: there is no letter-code class {}	{}: não existe a classe de código de letras {}
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: este é o único posicionamento da função principal; transfira o papel com set_main_function ou exclua o dispositivo com delete_device
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %
 {}: wire colour {} differs from the potential definition ({})	{}: a cor de fio {} difere da definição do potencial ({})
 {}: wire without core designation	{}: fio sem designação de veia

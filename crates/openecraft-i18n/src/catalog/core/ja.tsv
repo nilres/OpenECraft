@@ -72,6 +72,7 @@ Accuracy class	精度等級
 Activate option {} first: it hides content of these pages	先にオプション {} を有効にしてください。このオプションはこれらのページの内容を非表示にします
 Activate option {} in the subproject first	先にサブプロジェクトでオプション {} を有効にしてください
 Activate option {} in the target project first	先にコピー先のプロジェクトでオプション {} を有効にしてください
+Active representation types	有効な表現タイプ
 Actuated by	操作元
 Actuation	操作
 Actuator type	操作部の種類
@@ -322,7 +323,6 @@ Conductors selected for current-carrying capacity and voltage drop	許容電流�
 Conduit	電線管
 Connected	接続済み
 Connection definition point on page {} is not on a wire	ページ {} の接続定義ポイントが電線上にありません
-Connection definitions	接続定義
 Connection list	接続リスト
 Connection point descriptions	接続ポイントの説明
 Connection point {} is in more than one pair the current passes through	接続ポイント {} は電流が通過する複数のペアにあります
@@ -333,6 +333,7 @@ Connection symbols	接続シンボル
 Connection type	接続タイプ
 Connection {}	接続 {}
 Connection {} has contradicting connection definition points	接続 {} に矛盾する接続定義ポイントがあります
+Connection {} is drawn: its planned definition point on page {} is not read	接続 {} は描画済みです: ページ {} の計画済み定義ポイントは読み取られません
 Connections of the conductors	導体の接続
 Connector pin-outs and flat cables	コネクタのピン配置とフラットケーブル
 Connector pin-outs: mating faces and pin tables (SVG)	コネクタのピン配置: 嵌合面とピン表 (SVG)
@@ -453,6 +454,7 @@ Daylight: the room has no window to the sky, asked for {}	昼光: 部屋に空�
 Default {} ({})	既定値 {} ({})
 Definition	定義
 Definition points on no line	線上にない定義ポイント
+Definition points that contradict each other	互いに矛盾する定義ポイント
 Degree	度
 Degree Celsius	セルシウス度
 Degree Fahrenheit	ファーレンハイト度
@@ -1431,6 +1433,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	ペー�
 Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
+Page {} takes no placements of functions: its symbols are graphics	ページ {} には機能を配置できません: このページのシンボルは図形です
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	ページ {}: ページ、構造ボックスまたは領域の構造識別子が行 {} を指していますが、ファイルにありません: もう一度設定してください
 Page {}: its enclosure no longer exists	ページ {}: エンクロージャーが存在しなくなりました
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
@@ -1717,6 +1720,7 @@ Report form	レポートフォーム
 Report kind	レポートの種類
 Report pages	レポートページ
 Report {} is not available: the plugin that provides it is not loaded	レポート {} は使用できません：提供するプラグインが読み込まれていません
+Representation types	表現タイプ
 Residual current circuit breaker 1-pole + N (RCBO)	過電流保護付漏電遮断器 1 極 + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	過電流保護付漏電遮断器 2 極 (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	過電流保護付漏電遮断器 3 極 + N (RCBO)
@@ -2042,6 +2046,7 @@ Switches / Sensors	スイッチ / センサー
 Switches, pushbuttons	スイッチ、押しボタン
 Switching frequency	開閉頻度
 Switching output	スイッチング出力
+Symbol {} belongs to no device: it is no placement of a function	シンボル {} はどのデバイスにも属していません: 機能の配置ではありません
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	記号を、機器記号と接続点を属性として持つブロックではなく、個別の線とテキストとして出力
 Syntax error in the formula at {}	数式の {} に構文エラーがあります
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
@@ -2189,6 +2194,7 @@ The reference drawing has no scale	参照図面に尺度がありません
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	レベル 2 のリレー回路を、取付レベルが 2 つあるエンクロージャーに組み込んだ例: 取付板に遮断器と端子台、その前のスペーサー上の板にリレーと専用の取付レールおよび配線ダクト、扉に押しボタンとランプ。2 つのレベルの間の電線は板を回って 3D で配線され長さが得られ、板には専用の穴あけ図があり、スペーサーは取付板に穴あけされます。
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	レポート定義はこのバージョンの OpenECraft が認識できない {} を使用しています: 新しいバージョンが必要な可能性があります
 The report step {} gave a row with {} values for {} columns	レポートステップ {} は {} 個の値を持つ行を返しましたが、列は {} 個です
+The representation type {} is not active in this project	表現タイプ {} はこのプロジェクトで有効になっていません
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	必要照度は負にできません。均斉度は0～1です
 The result of a format needs at least one part	書式の結果には少なくとも 1 つの部分が必要です
 The revision is already released	このリビジョンは既にリリースされています
@@ -2334,6 +2340,7 @@ Unknown macro	不明なマクロ
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown object: {}	不明なオブジェクト: {}
 Unknown report step: {}	不明なレポートステップ: {}
+Unknown representation type: {}	不明な表現タイプ: {}
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'
@@ -2792,6 +2799,8 @@ yellow	黄
 {}: string {} of PV array {}: {} is no device with PV input data	{0}：PVアレイ {2} のストリング {1}：{3} はPV入力データのある機器ではありません
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 空いている端がエンクロージャーの側面に当たります
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 背面の {} がエンクロージャーの側面に当たります
+{}: symbol {} draws no main function; exchange the symbol first	{}: シンボル {} は主機能を表しません。先にシンボルを交換してください
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: シンボル {} の接続ポイントは {} 個ですが、描画されているシンボルは {} 個です
 {}: symbol {} is no function of this device	{}: シンボル {} はこのデバイスの機能ではありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
@@ -2804,11 +2813,16 @@ yellow	黄
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません
 {}: the class {} has the letter code {} in {}	{}: クラス {} の英字コードは {} です ({})
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} の切り欠きが扉の左右の合わせ目にまたがっているため、手作業で加工します
+{}: the device has its main function at symbol {}; place that function instead	{}: デバイスの主機能はシンボル {} にあります。その機能を配置してください
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: デバイスには盤レイアウトに配置できる主機能がありません。place_panel_device を使用してください
 {}: the device {} of PV array {} does not exist	{0}：PVアレイ {2} の機器 {1} は存在しません
 {}: the earthing busbar {} of PV array {} does not exist	{0}：PVアレイ {2} の接地ブスバー {1} は存在しません
 {}: the freestanding PV array {} stands on {}	{}: 野立てPVアレイ {} が {} の上にあります
 {}: the freestanding PV arrays {} and {} stand on each other	{}: 野立てPVアレイ {} と {} が重なっています
-{}: the function has a single-line placement already	{}: この機能にはすでに単線の配置があります
+{}: the function is already placed as {} in enclosure {}	{}: この機能はすでに {} としてエンクロージャー {} に配置されています
+{}: the function is already placed as {} on page {}	{}: この機能はすでに {} としてページ {} に配置されています
+{}: the function is in no representation that can hold the main function	{}: この機能には、主機能を保持できる表現がありません
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: 機能そのものは概要ページ {} に描画できません。place_function でそこに配置してください
 {}: the function texts of the two symbols differ	{}: 2 つのシンボルの機能テキストが異なります
 {}: the further designation {} is not a reference designation	{}: 追加の指定 {} は参照指定ではありません
 {}: the further designation {} is the tag of another device	{}: 追加の指定 {} は別のデバイスのタグです
@@ -2818,12 +2832,14 @@ yellow	黄
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
 {}: the module {} of PV array {} has no electrical data	{0}：PVアレイ {2} のモジュール {1} には電気データがありません
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: 電流が通過するペアが機能定義の接続ポイントに合わないため、計算はそこで止まります
+{}: the representation type {} is not active in this project	{}: 表現タイプ {} はこのプロジェクトで有効になっていません
 {}: the station has no port {}	{}: ステーションにポート {} がありません
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：PVアレイ {} のストリングは {} 枚のモジュールを接続していますが、アレイには {} 枚です
 {}: the symbol is the function of further placements	{}: このシンボルは追加の配置の機能です
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) は {} の加工範囲より大きいです
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
 {}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: 主機能の配置はこれだけです。set_main_function で主機能を別の機能に移すか、delete_device でデバイスを削除してください
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています
 {}: wire colour {} differs from the potential definition ({})	{}: 電線色 {} が電位定義 ({}) と異なります
 {}: wire without core designation	{}: 心線名称のない電線

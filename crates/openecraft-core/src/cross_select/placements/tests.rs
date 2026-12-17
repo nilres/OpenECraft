@@ -1,6 +1,6 @@
 use super::*;
 use crate::model::page_types::PageType;
-use crate::model::Page;
+use crate::model::{Page, PageKind};
 use crate::panel::{Enclosure, PanelItem};
 use crate::sample::demo_project;
 
@@ -28,7 +28,7 @@ fn a_device_is_placed_on_a_schematic_page_as_a_single_line_symbol_on_an_overview
     let mut page = Page::new(0, "OV", "", PageKind::Overview);
     page.symbols.push(sym(9002, "motor3"));
     prj.pages.push(page);
-    prj.layout.enclosures.push(Enclosure { items: vec![PanelItem { id: 9003, tag: "-M1".into(), x: 10.0, y: 20.0, ..PanelItem::default() }], ..Enclosure::default() });
+    prj.layout.enclosures.push(Enclosure { items: vec![PanelItem { id: 9003, tag: "-M1".into(), x: 10.0, y: 20.0, ..PanelItem::default() }, PanelItem { id: 9004, kind: ItemKind::Rail, tag: "-M1".into(), ..PanelItem::default() }], ..Enclosure::default() });
     let all = placements(&prj, "-M1");
     let n = prj.pages.len();
     let found: Vec<(&str, Container, u64)> = all[multi.len()..].iter().map(|p| (p.ty.key, p.container, p.id)).collect();

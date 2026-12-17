@@ -205,11 +205,11 @@ fn a_definition_of_a_newer_version_is_kept_as_it_is_and_says_so() {
 
 #[test]
 fn the_table_of_a_code_step_fits_its_columns_or_is_refused() {
-    use openecraft_core::ext::ReportStepFn;
+    use openecraft_core::ext::{ReportStep, ReportStepFn};
     let prj = demo_project();
     let an = Analysis::build(&prj);
     let def = ReportDef { name: "pages".into(), columns: vec![col("Page", "page.name", 1.0)], code: "odd".into(), ..ReportDef::default() };
-    let with = |step: Arc<ReportStepFn>| run_with(&prj, &an, &def, &ReportSteps::from([("odd".to_string(), openecraft_core::ext::ReportStep { name: "odd".into(), title: "Odd".into(), run: step, reads: None })]));
+    let with = |step: Arc<ReportStepFn>| run_with(&prj, &an, &def, &ReportSteps::from([("odd".to_string(), ReportStep { name: "odd".into(), title: "Odd".into(), run: step, reads: None })]));
     let t = with(Arc::new(|prj: &Project, _: &Analysis, mut t: Table| {
         t.headers.push("More".into());
         t.targets = vec![Some((prj.pages.len(), 0)), Some((0, 0))];
@@ -788,6 +788,7 @@ fn cable_table(prj: &Project, conns: &[Connection]) -> Table {
 /// A project with what the connection reports tell apart: strips and plugs over several pages, terminals with two clamps
 /// on a side, with levels, jumpers and without wires, pins of a plug drawn apart, pages of other types in and outside the
 /// analysis, and cables with reserve cores, with one tag twice and without a tag.
+#[allow(deprecated)]
 fn connection_values() -> Project {
     use openecraft_core::geom::p;
     use openecraft_core::model::page_types::PageType;

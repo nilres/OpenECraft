@@ -70,12 +70,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`warning`). Das erste Schreiben bewahrt das Original als `<file>.format<N>.bak` auf
   (`<folder>.format<N>.bak`, eine Kopie des ganzen Ordners ohne `.git`, bei einem
   Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format.
-  `--project` liest es, schreibt es aber nicht: Konvertieren Sie es mit `convert_project`,
-  das das Original ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
+  `--project` liest es, schreibt es aber ohne `--upgrade` nicht (`run_script` ebenso):
+  Geben Sie das an oder konvertieren Sie es mit `convert_project`, das das Original
+  ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
   `vault_open --path` verlangt `upgrade`, wenn das lokale Projekt unter `path` ein älteres
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
+  Dieselbe Zustimmung ist nötig, wenn ein Projekt der Dateiformate 8 bis 10 das Format 11
+  braucht (Verbindungsnummern, vorgeplante Verbindungen, weitere Platzierungen oder
+  Hilfsfunktionen eines Betriebsmittels), das OpenECraft 0.1.6 und älter nicht öffnen
+  kann. Ein Projekt, das diese Sitzung selbst zuerst gespeichert hat, wird ohne sie geschrieben.
 - **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
   kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
   Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
@@ -150,7 +155,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   wieder öffnen lassen, auf der zuletzt gezeigten Seite mit den damals offenen Dialogen
   (für sie zählen nur die Ebenen dieses Computers: noch ist kein
   Projekt geöffnet, und `set_setting` lehnt sie ab), und die Einstellungen des Benutzers
-  oben; weitere des Einstellungsdialogs folgen. Im Browser zählen nur
+  oben; weitere des Einstellungsdialogs folgen. `project.active_representation_types` nennt die Darstellungsarten, die das
+  Projekt verwendet, ihre Schlüssel durch Kommas getrennt (`multi_line,single_line`; leer:
+  alle): Ein Symbol einer anderen Art lässt sich nicht mit `place_function` oder
+  `move_placement` platzieren, und eine Prüfung meldet die schon gezeichneten. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - **Arbeitsbereiche**: Die gespeicherten Arbeitsbereiche des Editors kommen mit
   *Ansicht › Arbeitsbereiche › Arbeitsbereiche exportieren…* in eine Datei und auf einem
@@ -470,7 +478,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Wörter einer Anfrage enthält), `describe_tool` (Beschreibung und Parameter) und
   `call_tool` (ruft ein beliebiges Werkzeug über seinen Namen auf). Durch Kommas
   getrennte Namen wählen andere Werkzeuge, `parts_*` alle Werkzeuge, die mit `parts_`
-  beginnen, `*` alle (z. B. `core,panel*,parts_*`).
+  beginnen, `*` alle (z. B. `core,panel*,parts_*`). Wer Werkzeuge nennt, beschränkt
+  den Server auf sie: `find_tools`, `describe_tool` und `call_tool` finden, beschreiben
+  und rufen dann nur die genannten Werkzeuge auf. Der Server spricht die zustandslose
+  MCP-Revision `2026-07-28` (`server/discover`, kein Handshake) und die
+  Handshake-Revisionen `2025-11-25`, `2025-06-18`, `2025-03-26` und `2024-11-05`.
 - Jedes Werkzeug des MCP-Servers hat einen Titel (seinen Namen in Wörtern) und
   Annotationen, nach denen ein Client entscheidet, ob er seinen Benutzer vor einem
   Aufruf fragt: `readOnlyHint` für ein Werkzeug, das nichts am Projekt ändert (`list_…`, `get_…`,

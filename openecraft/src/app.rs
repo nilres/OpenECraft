@@ -223,6 +223,8 @@ pub struct App {
     discard: crate::session::Guard<Replace>,
     /// A project of an older file format that waits for the user to agree to upgrade it.
     upgrade: crate::session::Guard<files::Upgrade>,
+    /// Projects whose save waits for the user to agree to the newest file format.
+    raised: Vec<files::Raised>,
     /// Recovery data is ready: the next close request is not cancelled.
     closing: bool,
     /// File › Close project: no project is open, the start page takes the place of the
@@ -363,6 +365,10 @@ pub struct App {
     ribbon: ribbon_ui::RibbonUi,
     /// Open page of the backstage (File tab).
     backstage: Option<crate::ribbon::Page>,
+    /// File › Open lists the projects of the project server instead of the recent ones.
+    open_server: bool,
+    /// The recent project File › Open shows the properties of.
+    open_preview: Option<String>,
     /// The entry of the backstage Up and Down moved to (index of `ribbon::backstage_entries`).
     backstage_cursor: Option<usize>,
     /// Ctrl+Tab (false) or Ctrl+Shift+Tab (true) of this frame for the tabs in front.
@@ -662,6 +668,7 @@ impl App {
             manage_layouts: None,
             discard: Default::default(),
             upgrade: Default::default(),
+            raised: Vec::new(),
             closing: false,
             closed,
             shutdown: None,
@@ -749,6 +756,8 @@ impl App {
             server_auto: crate::server_save::Auto::default(),
             ribbon,
             backstage: None,
+            open_server: false,
+            open_preview: None,
             backstage_cursor: None,
             tab_step: None,
             recent,
@@ -933,7 +942,7 @@ impl App {
             action => action,
         };
         // A restored copy that is gone without unsaved changes was closed (`let_go_gone`):
-        // there is nothing to keep or to show behind File › Start.
+        // there is nothing to keep or to show behind the welcome page.
         let empty = gone.is_some() && !unsaved && matches!(action, Action::Keep | Action::ShowStart);
         self.tell_gone(gone.as_deref(), unsaved, empty);
         if empty {
@@ -962,10 +971,10 @@ impl App {
         match action {
             Action::Keep => {}
             Action::ShowStart => {
-                // Unsaved work of the last session stays open behind File › Start;
+                // Unsaved work of the last session stays open behind the welcome page;
                 // otherwise no project is open until one is chosen there.
                 if unsaved {
-                    self.backstage = Some(crate::ribbon::Page::Start);
+                    self.show_welcome();
                     self.remote.list();
                 } else {
                     self.close_project();
@@ -1311,27 +1320,59 @@ impl App {
         prj
     }
 
-    /// The page of the File tab shown: the one chosen, File › Start while no project is
-    /// open.
-    fn backstage_page(&self) -> Option<crate::ribbon::Page> {
-        self.backstage.or(self.closed.then_some(crate::ribbon::Page::Start))
+    /// The ribbon, the status bar and between them File or the panes of the workspace.
+    fn main_panels(&mut self, ui: &mut egui::Ui, idx: &Index) {
+        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
+        egui::Panel::top("ribbon").show_separator_line(false).show(ui, |ui| self.ribbon_bar(ui));
+        self.drawing_window = None;
+        let status = egui::Frame::side_top_panel(ui.style()).fill(crate::style::tones(ui.visuals()).header);
+        egui::Panel::bottom("status").frame(status).show_separator_line(false).show(ui, |ui| self.status_bar(ui));
+        match self.backstage_page() {
+            Some(page) => {
+                let fill = ui.visuals().panel_fill;
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page));
+            }
+            None => {
+                let fill = ui.visuals().panel_fill;
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, idx));
+            }
+        }
     }
 
-    /// File › Close project and the start: no project stays open, File › Start takes the
-    /// place of the pages, the layout and the tools of the project (an empty project,
-    /// saved nowhere, stays behind it until a project is opened).
+    /// The page of the File tab shown; none: the workspace.
+    fn backstage_page(&self) -> Option<crate::ribbon::Page> {
+        self.backstage
+    }
+
+    /// The page File opens on: what the open project is, or where to open one.
+    pub(super) fn file_first_page(&self) -> crate::ribbon::Page {
+        if self.closed { crate::ribbon::Page::Open } else { crate::ribbon::Page::Info }
+    }
+
+    /// File › Close project and the start: no project stays open; the panes of the
+    /// project stay in their places, empty (an empty project, saved nowhere, stays behind
+    /// them until a project is opened), and the welcome page comes to the front.
     fn close_project(&mut self) {
         self.replace_project(self.new_project(), None);
         self.closed = true;
         self.floating.retain(|p| !crate::commands::pane_needs_project(*p));
+        self.show_welcome();
         self.remote.list();
+    }
+
+    /// The welcome page in front, unless Settings › On startup switched it off. Not over a
+    /// project opened at the start (the last one, a file opened from the file manager).
+    fn show_welcome(&mut self) {
+        if self.shell.welcome {
+            self.show_pane(Pane::Tool(ToolPane::Start));
+        }
     }
 
     /// A save of the main project is under way: the unsaved-changes question waits for it
     /// ([`crate::session::Guard::after_save`]).
     pub(super) fn saves_under_way(&self) -> bool {
         // A folder kept in the browser is saved once its worker confirmed the last write.
-        self.remote.busy() || self.vault.busy() || self.session_of(crate::projects::MAIN).is_some_and(crate::session::Session::awaiting_disk)
+        !self.raised.is_empty() || self.remote.busy() || self.vault.busy() || self.session_of(crate::projects::MAIN).is_some_and(crate::session::Session::awaiting_disk)
     }
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
@@ -1364,6 +1405,9 @@ impl App {
         }
         // A question about the project of the start-up is no longer about the open one.
         self.upgrade.cancel();
+        // Nor is one about saving the project replaced.
+        let current = self.current;
+        self.raised.retain(|r| r.project != current);
         // The files of a split project as they were just read, if this is that project.
         let tracked = self.opened.take();
         self.web_target = None;
@@ -1387,7 +1431,7 @@ impl App {
             }
         }
         if std::mem::take(&mut self.closed) {
-            // Opened from File › Start that stood alone: the project comes to the front.
+            // Opened from the welcome page: the project comes to the front.
             self.show_pane(crate::dock::main_document(self.workspace));
         }
         self.example = None;
@@ -1452,6 +1496,11 @@ impl App {
             ctx.request_repaint_after(wait);
         }
         self.send_to_browser();
+        let mut raised: Vec<u32> = self.session.take_raise().then_some(self.current).into_iter().collect();
+        raised.extend(self.parked.iter_mut().filter_map(|p| p.session.take_raise().then_some(p.project)));
+        for project in raised {
+            self.with_project(project, |app| app.ask_raised(ctx));
+        }
         self.tell_session_notes(ctx);
         can_commit
     }
@@ -1654,16 +1703,19 @@ impl App {
             return;
         }
         if self.closed {
-            // The dock and the windows of panes wait behind File › Start: a pane that
-            // needs no project opens as a window over it, wherever it is kept.
-            if !crate::commands::pane_needs_project(pane) {
+            // The panes of the project stay empty in their places until one is open.
+            if crate::commands::pane_needs_project(pane) {
+                return;
+            }
+            // The windows of panes wait for a project: a pane kept there floats meanwhile.
+            if self.shell.windows.find(pane).is_some() {
                 if !self.floating.contains(&pane) {
                     self.floating.push(pane);
                 }
                 self.raise = Some(pane);
                 self.active_pane = Some(pane);
+                return;
             }
-            return;
         }
         // A pane in a window of its own: its tab in front, the window too.
         if let Some(id) = self.shell.windows.find(pane) {
@@ -2045,19 +2097,7 @@ impl eframe::App for App {
         self.layout_frame();
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
-        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
-        egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
-        self.drawing_window = None;
-        egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
-        match self.backstage_page() {
-            Some(page) => {
-                egui::CentralPanel::default().show(ui, |ui| self.backstage_ui(ui, page));
-            }
-            None => {
-                let fill = ui.visuals().panel_fill;
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, &idx));
-            }
-        }
+        self.main_panels(ui, &idx);
         if !self.closed {
             self.pane_windows(&ctx, &idx);
         }

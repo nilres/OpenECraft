@@ -214,7 +214,7 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   de diffusion restent, comme tous les paramètres. Le serveur consigne qui a créé la copie,
   quand, et à partir de quel projet et de quelle révision.
 - *Fichier › Paramètres › Au démarrage* décide de ce que l'éditeur ouvre à son démarrage :
-  la page d'accueil avec les fichiers locaux et les projets du serveur, le dernier projet
+  la page d'accueil sans projet, le dernier projet
   (un projet du serveur est rouvert sur le serveur), la liste des projets du serveur ou un
   fichier ou un projet du serveur choisi. Sous *Rouvrir le dernier projet*, *Afficher la
   page affichée en dernier dans le projet rouvert* ouvre la page affichée à la fermeture
