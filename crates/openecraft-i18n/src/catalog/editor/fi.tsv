@@ -57,6 +57,7 @@
 1 symbol of the plugins added to the project library	1 laajennusten symboli lisätty projektikirjastoon
 1 window	1 ikkuna
 1. File › New creates a project (or open the demo from the welcome page).	1. Tiedosto › Uusi luo projektin (tai avaa esittely aloitussivulta).
+2D and 3D environment	2D- ja 3D-ympäristö
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} lisätty
 3D macro {} saved	3D-makro {} tallennettu
@@ -1428,6 +1429,7 @@ Keep this route when recalculating, as long as it is still possible	Säilytä t�
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
+Kept in the settings file of the user and used by every project.	Tallennetaan käyttäjän asetustiedostoon ja käytetään jokaisessa projektissa.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Tallennetaan käyttäjän asetustiedostoon. Projekti voi asettaa oman kumoamisvaiheiden määränsä; nimi ja viimeisimmät projektit ovat tämän tietokoneen asetuksia.
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
@@ -2955,6 +2957,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The baselines changed meanwhile	Lähtötasot ovat muuttuneet sillä välin
+The browser keeps no settings file: the environment keeps the program default.	Selaimella ei ole asetustiedostoa: ympäristö säilyttää ohjelman oletuksen.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Selain ei säilytä asetustiedostoa: nimi ja viimeisimmät projektit pitävät ohjelman oletuksen; kumoamisvaiheiden määrä tulee projektista tai ohjelman oletuksesta.
 The browser's file system cannot be used	Selaimen tiedostojärjestelmää ei voi käyttää
 The change request is gone	Muutospyyntöä ei enää ole

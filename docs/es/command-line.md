@@ -68,11 +68,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   también lo dice (`warning`). La primera escritura conserva el original como
   `<file>.format<N>.bak` (`<folder>.format<N>.bak`, una copia de la carpeta entera sin
   `.git`, en una carpeta de proyecto o un proyecto dividido) y luego escribe el formato
-  actual. `--project` lo lee pero no lo escribe: conviértalo con `convert_project`, que
+  actual. `--project` lo lee pero no lo escribe sin `--upgrade` (`run_script` tampoco):
+  pase esa opción o conviértalo con `convert_project`, que
   conserva el original de la misma forma y convierte una carpeta de proyecto en su sitio.
   `vault_open --path` pide `upgrade` cuando el proyecto local en `path` es de un formato
   anterior, y lo conserva de la misma forma. `batch_project_properties` no reescribe un
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
+  El mismo consentimiento hace falta cuando un proyecto de los formatos de archivo 8 a 10
+  necesita el formato 11 (números de conexión, conexiones planificadas, colocaciones adicionales
+  o funciones auxiliares de un dispositivo), que OpenECraft 0.1.6 y anteriores no pueden
+  abrir. Un proyecto que esta sesión guardó primero se escribe sin él.
 - **Copiar proyectos**: `copy_project --folder <carpeta> --files "a.oec;b.oecproj"` copia
   varios proyectos (archivos de proyecto, carpetas de proyecto, proyectos divididos o
   archivos comprimidos) en una carpeta, cada uno guardado como su original; sin `--files`
@@ -132,6 +137,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   se lee del archivo de ajustes del usuario: un archivo de la empresa o del puesto de
   trabajo que lo contenga recibe una nota, y `set_setting_level` lo rechaza allí. El
   editor muestra al iniciar las notas de la lectura de los archivos de ajustes.
+- **Entorno del usuario**: `project.handle_size` es el tamaño de los tiradores de un
+  elemento seleccionado en las vistas planas y de los puntos de paso de la vista 3D
+  (7 px sin valor, de 3 a 30), `project.key_point_radius` la distancia a la que el
+  puntero se ajusta a un punto clave de la referencia a objetos (10 px, de 2 a 50) y
+  `project.key_point_time` el tiempo que su marca sigue después de que el puntero lo deja
+  (0 ms, de 0 a 10.000). `project.selection_color`, `project.highlight_color` y
+  `project.new_object_color` (escritos `#rrggbb`) pintan lo seleccionado, lo resaltado y
+  la vista previa de lo que se coloca en el editor de páginas, el diseño del armario y la
+  vista 3D en lugar de los colores del tema; `project.hide_axis_triad` oculta el triedro
+  de ejes de la vista 3D. Son ajustes de este equipo, como `project.recent_projects`:
+  `set_setting_level --level user --key handle_size --value 12` guarda uno, y *Ajustes ›
+  Entorno 2D y 3D* del editor escribe el mismo archivo.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que
