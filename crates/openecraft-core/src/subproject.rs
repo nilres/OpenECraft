@@ -184,6 +184,9 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
         fresh(&mut pg.id, prj);
         crate::options::item_ids_mut(pg, |id| fresh(id, prj));
     }
+    for pg in &mut pages {
+        crate::placements::remap(pg, |id| moved.get(&id).copied());
+    }
     let pages_inserted = pages.len();
     // The property values of the replaced pages go with them; those of the inserted ones
     // come from the subproject (below, once the definitions are merged).
@@ -229,6 +232,11 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
         match prj.parts.iter_mut().find(|x| x.number == p.number) {
             Some(x) => *x = p.clone(),
             None => prj.parts.push(p.clone()),
+        }
+    }
+    for key in sub.pages.iter().map(|p| &p.type_key).filter(|k| !k.is_empty()) {
+        if !prj.page_types.iter().any(|t| t.key == *key) {
+            prj.page_types.extend(sub.page_types.iter().find(|t| t.key == *key).cloned());
         }
     }
     // The symbols first: the function definitions are checked against them.

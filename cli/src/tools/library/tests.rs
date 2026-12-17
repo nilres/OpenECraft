@@ -59,6 +59,21 @@ fn the_check_of_a_project_folder_names_damaged_lines_of_its_history() {
 }
 
 #[test]
+fn an_edit_the_folder_does_not_hold_yet_is_no_change_outside_the_history() {
+    let (mut s, _) = folder_session("library-history-unsaved");
+    let rename = |s: &mut Session, name: &str| {
+        s.edit("rename_symbol", |p| p.symbols.iter_mut().find(|u| u.key == "user:x").unwrap().name = name.into()).unwrap();
+        s.commit();
+    };
+    rename(&mut s, "X 1");
+    s.dry_run = true;
+    rename(&mut s, "X 2");
+    let one = run(&mut s, "library_history", json!({ "kind": "symbol", "key": "user:x" })).unwrap();
+    assert_eq!((one["revisions"].as_array().map(Vec::len), one["outside_history"].as_bool()), (Some(1), Some(false)), "{one}");
+    assert!(s.history_check().is_empty());
+}
+
+#[test]
 fn sync_library_keeps_the_newer_item_and_takes_it_the_other_way() {
     let (mut s, dir) = folder_session("library-sync");
     // A copy of the folder made by hand, edited twice by another session.

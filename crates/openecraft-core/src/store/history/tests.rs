@@ -445,7 +445,6 @@ fn save_as_and_an_import_start_without_history_and_the_first_change_names_the_ha
 
 #[test]
 fn a_save_with_a_writer_leaves_every_file_outside_the_history_as_a_save_without_one() {
-    assert_eq!(crate::store::layout::FOLDER_LAYOUT, 11);
     let rec = record();
     for example in crate::sample::EXAMPLES {
         let prj = (example.build)();
@@ -576,11 +575,15 @@ fn a_relative_gitdir_on_the_disk_gives_the_branch() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
-/// A file system whose writes of page files fail while `fail` is set (a page held open).
+/// A file system that refuses page files while `fail` is set: their new content beside them with
+/// `at_once` (a full disk), else only the rename into their place (a page held open).
 #[derive(Debug)]
 struct PagesFail {
     inner: Arc<MemoryFs>,
     fail: std::sync::atomic::AtomicBool,
+    at_once: bool,
+    /// Reads of the files whose path ends so are refused too (empty: none).
+    unreadable: &'static str,
 }
 
 impl PagesFail {
@@ -591,10 +594,13 @@ impl PagesFail {
 
 impl FileSystem for PagesFail {
     fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        if !self.unreadable.is_empty() && path.to_string_lossy().ends_with(self.unreadable) {
+            return Err(ErrorKind::PermissionDenied.into());
+        }
         self.inner.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
-        if self.refuses(path) {
+        if self.at_once && self.refuses(path) {
             return Err(ErrorKind::PermissionDenied.into());
         }
         self.inner.write(path, bytes)
@@ -635,34 +641,90 @@ impl FileSystem for PagesFail {
 }
 
 #[test]
-fn a_commit_that_fails_after_writing_an_item_file_keeps_its_line_for_the_next_one() {
+fn a_commit_that_stops_in_its_step_keeps_its_line_and_one_that_did_not_begin_has_none() {
+    for at_once in [true, false] {
+        let memory = MemoryFs::shared();
+        let failing = Arc::new(PagesFail { inner: memory.clone(), fail: false.into(), at_once, unreadable: "" });
+        let fs: Fs = failing.clone();
+        let manifest = PathBuf::from(format!("/mem/failing-{at_once}/plant/Plant.oecproj"));
+        let dir = manifest.parent().unwrap();
+        let rec = record();
+        let mut w = editor(&rec, "s");
+        let prj = with_items();
+        create(&fs, &manifest, &prj);
+        // The symbol and a page in one step.
+        let mut edited = rename_symbol(&prj);
+        edited.pages[0].name.push_str(" (edited)");
+        w.command = "edit_both".into();
+        failing.fail.store(true, std::sync::atomic::Ordering::SeqCst);
+        let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+        store.load().unwrap();
+        let changes = Changeset::between(Some(&prj), &edited).unwrap();
+        let quick = crate::store::fold::Retry { tries: 2, first: Duration::from_millis(1) };
+        let stopped = store.commit_folded(&changes, None, &quick, Some(&mut w)).unwrap_err();
+        assert_eq!(stopped.journaled, !at_once);
+        // The step that began is finished by the next commit; the other left every file as it was.
+        assert_eq!((w.pending(), lines(&*fs, dir).len()), (usize::from(!at_once), 0), "a failed commit writes no line");
+        failing.fail.store(false, std::sync::atomic::Ordering::SeqCst);
+        w.command = "retry".into();
+        store.commit_with(&changes, Some(&mut w)).unwrap();
+        let found = lines(&*fs, dir);
+        assert_eq!(found.len(), 1, "one line for the change, not one per try");
+        let (old, new) = (hash_of(&prj, "symbol", "user:x"), hash_of(&edited, "symbol", "user:x"));
+        let command = if at_once { "retry" } else { "edit_both" };
+        assert_eq!((found[0].1.command.as_str(), found[0].1.library[0].hash.as_deref(), found[0].1.library[0].prev.clone()), (command, Some(new.hash.as_str()), vec![old.hash]));
+        assert_eq!(w.pending(), 0);
+    }
+}
+
+#[test]
+fn a_line_after_one_cut_off_stays_a_line_of_its_own() {
     let memory = MemoryFs::shared();
-    let failing = Arc::new(PagesFail { inner: memory.clone(), fail: false.into() });
-    let fs: Fs = failing.clone();
-    let manifest = PathBuf::from("/mem/failing/plant/Plant.oecproj");
-    let dir = manifest.parent().unwrap();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/mem/torn/plant");
+    fs.create_dir_all(&dir).unwrap();
     let rec = record();
-    let mut w = editor(&rec, "s");
-    let prj = with_items();
-    create(&fs, &manifest, &prj);
-    // The symbol and a page in one step: the item file is written first, then the page fails.
-    let mut edited = rename_symbol(&prj);
-    edited.pages[0].name.push_str(" (edited)");
-    w.command = "edit_both".into();
-    failing.fail.store(true, std::sync::atomic::Ordering::SeqCst);
-    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
-    store.load().unwrap();
-    assert!(store.commit_with(&Changeset::between(Some(&prj), &edited).unwrap(), Some(&mut w)).is_err());
-    assert_eq!((w.pending(), lines(&*fs, dir).len()), (1, 0), "kept, not written by a failed commit");
-    // The retry finds the item file written already: the line kept goes with it.
-    failing.fail.store(false, std::sync::atomic::Ordering::SeqCst);
-    w.command = "retry".into();
-    store.commit_with(&Changeset::between(Some(&prj), &edited).unwrap(), Some(&mut w)).unwrap();
-    let found = lines(&*fs, dir);
-    assert_eq!(found.len(), 1);
-    let (old, new) = (hash_of(&prj, "symbol", "user:x"), hash_of(&edited, "symbol", "user:x"));
-    assert_eq!((found[0].1.command.as_str(), found[0].1.library[0].hash.as_deref(), found[0].1.library[0].prev.clone()), ("edit_both", Some(new.hash.as_str()), vec![old.hash]));
-    assert_eq!(w.pending(), 0);
+    let mut w = cli(&rec);
+    w.record(&fs, &dir, "p", entry(1));
+    let segment = dir.join(&lines(&*fs, &dir)[0].0);
+    // A crash or a full disk in the middle of a line.
+    fs.append(&segment, b"{\"v\":1,\"copy\":\"ab").unwrap();
+    w.record(&fs, &dir, "p", entry(2));
+    cli(&rec).record(&fs, &dir, "p", entry(3));
+    let text = String::from_utf8(fs.read(&segment).unwrap()).unwrap();
+    let read: Vec<Option<u64>> = text.lines().map(|l| serde_json::from_str::<Line>(l).ok().map(|l| l.seq)).collect();
+    assert_eq!(read, [Some(1), None, Some(2), Some(3)], "{text}");
+}
+
+#[test]
+fn a_line_is_named_after_the_last_step_that_changed_library_items() {
+    use crate::history::History;
+    let mut prj = with_items();
+    let mut history = History::new(&prj);
+    let mut step = |history: &mut History, origin: Origin, command: &str, edit: fn(&mut Project)| {
+        let before = prj.clone();
+        edit(&mut prj);
+        let ops = crate::engine::diff(&before, &prj).into_iter().map(crate::engine::Op::Typed).collect();
+        history.origin = origin;
+        assert!(history.track_ops(&prj, ops, command));
+    };
+    let named = |w: &Writer| (w.front_end.clone(), w.command.clone());
+    let pair = |front_end: &str, command: &str| (front_end.to_string(), command.to_string());
+    let mut w = Writer::editor();
+    // A fold of two steps: the assistant renamed the symbol, then the user renamed a page.
+    step(&mut history, Origin::Mcp, "rename_symbol", |p| p.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "X 1".into());
+    step(&mut history, Origin::Editor, "rename_page", |p| p.pages[0].name.push('!'));
+    w.follow(history.log(), Origin::Editor);
+    assert_eq!(named(&w), pair("editor-agent", "rename_symbol"));
+    // The fold failed: the next try has no new step and keeps the name.
+    w.follow(history.log(), Origin::Editor);
+    assert_eq!(named(&w), pair("editor-agent", "rename_symbol"));
+    let fs: Fs = MemoryFs::shared();
+    w.hold(&fs, Path::new("/mem/named/plant"), "p", entry(1));
+    // The line is made: what is written without a step of its own is a save.
+    step(&mut history, Origin::Mcp, "rename_page", |p| p.pages[0].name.push('!'));
+    w.follow(history.log(), Origin::Editor);
+    assert_eq!(named(&w), pair("editor", ""));
 }
 
 #[test]
@@ -983,4 +1045,71 @@ fn partial_copies_of_a_line_and_the_line_itself_add_up() {
     }
     let h = library(&*fs, &dir);
     assert_eq!((hashes(h.revisions("symbol", "X")), hashes(h.revisions("symbol", "Y"))), (vec!["x1"], vec!["y1"]), "Y keeps the revision of the full line, X has it once");
+}
+
+#[test]
+fn a_segment_that_cannot_be_read_is_named() {
+    let memory = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/unread/plant");
+    let fs: Fs = memory.clone();
+    put_segment(&fs, &dir, "a.jsonl", &[hand_line("aaaa0000", 1, "2026-12-07T12:00:00Z", "ann", "id1", "a", &["x"])]);
+    put_segment(&fs, &dir, "b.jsonl", &[hand_line("bbbb0000", 1, "2026-12-07T13:00:00Z", "bob", "id1", "b", &["a"])]);
+    let locked = PagesFail { inner: memory, fail: false.into(), at_once: false, unreadable: "b.jsonl" };
+    let h = library(&locked, &dir);
+    assert_eq!((h.unread, h.damaged, hashes(h.revisions("symbol", "id1"))), (1, 0, vec!["a"]));
+    assert_eq!(h.check(&[]).len(), 1);
+    assert_eq!(history_json(Some(&h), &[], None).unwrap()["unread_files"], 1);
+    // A folder that never had a history is no error.
+    assert_eq!(library(&*fs, Path::new("/mem/unread/none")), LibraryHistory::default());
+}
+
+#[test]
+fn an_item_is_not_called_changed_outside_the_history_while_changes_are_unsaved() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/unsaved/plant");
+    put_segment(&fs, &dir, "a.jsonl", &[hand_line("aaaa0000", 1, "2026-12-07T12:00:00Z", "ann", "id1", "a", &["x"])]);
+    let edited = item("id1", "edited");
+    let mut h = library(&*fs, &dir);
+    assert!(h.of(&edited).outside);
+    h.unsaved = true;
+    assert!(!h.of(&edited).outside && h.check(std::slice::from_ref(&edited)).is_empty());
+    assert!(h.of(&item("id1", "a")).changed.is_some(), "a saved item keeps its date");
+}
+
+#[test]
+fn revisions_linked_both_ways_keep_the_numbers_of_their_working_copy() {
+    let fs: Fs = MemoryFs::shared();
+    let dir = PathBuf::from("/mem/cycle/plant");
+    // Both copies go from a to b and back; the clock of bbbb was set back between its two lines.
+    put_segment(&fs, &dir, "a.jsonl", &[hand_line("aaaa0000", 1, "2026-12-01T00:00:00Z", "ann", "id1", "a", &["0"]), hand_line("aaaa0000", 2, "2026-12-05T00:00:00Z", "ann", "id1", "a", &["b"])]);
+    put_segment(&fs, &dir, "b.jsonl", &[hand_line("bbbb0000", 1, "2026-12-09T00:00:00Z", "bob", "id1", "b", &["a"]), hand_line("bbbb0000", 2, "2026-12-02T00:00:00Z", "bob", "id1", "b", &["a"])]);
+    let h = library(&*fs, &dir);
+    let order: Vec<(&str, u64)> = h.revisions("symbol", "id1").iter().map(|r| (&r.copy[..1], r.seq)).collect();
+    assert_eq!(order, [("a", 1), ("a", 2), ("b", 1), ("b", 2)]);
+}
+
+#[test]
+fn a_long_history_of_one_item_is_ordered_in_no_time() {
+    // Two working copies that take turns, the clock of one a year behind.
+    let revisions: Vec<Revision> = (0..6_000_u64)
+        .map(|n| Revision {
+            copy: if n % 2 == 0 { "aaaa0000" } else { "bbbb0000" }.into(),
+            seq: n,
+            client: String::new(),
+            session: String::new(),
+            time: String::new(),
+            at: Some(n as i64 - if n % 2 == 0 { 0 } else { 1_000_000 }),
+            author: String::new(),
+            front_end: String::new(),
+            command: String::new(),
+            key: String::new(),
+            hash: Some(format!("h{}", n + 1)),
+            prev: vec![format!("h{n}")],
+        })
+        .collect();
+    let mut mixed = revisions.clone();
+    mixed.reverse();
+    let start = std::time::Instant::now();
+    assert!(order(mixed) == revisions);
+    assert!(start.elapsed().as_secs() < 10, "{:?}", start.elapsed());
 }
