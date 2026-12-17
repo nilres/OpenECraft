@@ -55,7 +55,7 @@ fn the_lines_after_the_folded_number_are_replayed_in_their_order() {
     assert_eq!(drop_replayed(&*fs, dir, &replayed.segments, 6), 1);
     assert!(super::pending(&*fs, dir).unwrap().is_empty());
     // Their lines are kept in the history of their session.
-    let history = crate::store::history::read(&*fs, dir);
+    let history = crate::store::journal_history::read(&*fs, dir);
     assert_eq!(history.iter().flat_map(|s| s.lines.iter().map(|l| l.seq)).max(), Some(6));
     assert!(history.iter().all(|s| s.lines.iter().all(|l| l.session == "a1b2")));
 }

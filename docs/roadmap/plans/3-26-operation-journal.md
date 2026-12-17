@@ -155,7 +155,7 @@ segments after its next write. A project restored with unsaved changes (`attach_
   remove them where a project is handed on.
 
 Amended with PR 4: a segment is `history/<client>/<date>-<session>.jsonl` of the client, session and day of each
-line (`store::history::keep`), so a host that folds the lines of several clients writes each to its client's
+line (`store::journal_history::keep`), so a host that folds the lines of several clients writes each to its client's
 segment, and a replay that drops the segments of a killed session appends their lines to that session's segments.
 The header (the first line) names each followed segment with the length of its whole lines then and their BLAKE3
 hash, not the hash of the whole file: a segment may still grow after another followed it (the command line's
@@ -201,6 +201,7 @@ the durable order and the retried renames, the fold times of decision 2, the che
 4. Tests: a fold writes only touched files, equal files to a full save, a kill in the middle of a fold, continuous
 editing folds within 10 s, a file changed by another program is merged, not overwritten, a rename refused twice
 succeeds on retry. Amended with PR 2: the save journal of a project folder is `.save/fold.json` (`store::fold`),
+with the hashes of the new and the replaced files, so that finishing a stopped step overwrites no file changed since,
 and every commit of a project folder goes through it; a replacement folds and then opens a journal of a new
 editing session (not a new segment of the same one); the fold times are `FoldTimes` of the session, not yet
 settings of the editor; the folds of a branch switch, a git command and the pre-commit hook come with 3.29 and PR 5.
