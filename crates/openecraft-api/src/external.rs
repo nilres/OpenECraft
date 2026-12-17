@@ -531,6 +531,10 @@ struct IssueDesc {
     message: String,
     page: Option<usize>,
     item: Option<u64>,
+    /// Further objects of the finding and what tells it apart: both make its key.
+    #[serde(default)]
+    objects: Vec<u64>,
+    discriminator: Option<String>,
 }
 
 /// An issue of the plugin; `page` alone points at the page (item 0), a page the
@@ -538,7 +542,11 @@ struct IssueDesc {
 fn issue(d: IssueDesc, pages: usize) -> Issue {
     let severity = Severity::from_key(&d.severity).unwrap_or(Severity::Warning);
     let target = d.page.filter(|p| *p < pages).map(|p| (p, d.item.unwrap_or(0)));
-    Issue::plain(severity, d.message, target)
+    let found = Issue::plain(severity, d.message, target).about(d.objects);
+    match d.discriminator {
+        Some(by) => found.discriminated(by),
+        None => found,
+    }
 }
 
 impl Plugin for External {

@@ -665,8 +665,8 @@ fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
 }
 
 /// Replaces the ids of `map` where the project keeps one as text: the page ids of the export
-/// baseline ([`BASELINE_PAGE_ID`]) and the object a check message accepted was about (the
-/// last part of `Issue::fingerprint`, `code:hash:item`).
+/// baseline ([`BASELINE_PAGE_ID`]) and the objects a check message accepted was about (the
+/// last part of `Issue::finding_key`, `code:hash:items`).
 fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     // The protections are keyed by id (roadmap 2.36).
     for m in [&mut prj.protection.objects, &mut prj.protection.devices] {
@@ -681,11 +681,7 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
         }
     }
     for accepted in &mut prj.check_settings.accepted {
-        if let Some((head, item)) = accepted.id.rsplit_once(':') {
-            if let Some(id) = new(item) {
-                accepted.id = format!("{head}:{id}");
-            }
-        }
+        accepted.id = crate::issue::renumber_key(&accepted.id, |id| map.get(&id).copied());
     }
 }
 

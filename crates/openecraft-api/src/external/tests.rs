@@ -95,6 +95,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                     { "message": "hint" },
                     { "message": "page only", "page": 1 },
                     { "message": "no such page", "page": 999 },
+                    { "message": "pair 12", "page": 0, "item": 7, "objects": [3], "discriminator": "pair" },
                 ] }),
                 ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
                 ("export", _) => json!({ "content": "title" }),
@@ -144,6 +145,10 @@ fn external_plugins_answer_json_requests() {
     // A page without item points at the page; a page the project lacks at nothing.
     assert_eq!(issues[2].target, Some((1, 0)));
     assert_eq!(issues[3].target, None);
+    // Further objects and a discriminator make the key: the text does not.
+    assert_eq!((issues[4].object_ids(), issues[4].discriminator.as_deref()), (vec![3, 7], Some("pair")));
+    assert!(issues[4].finding_key().ends_with(":3+7"), "{}", issues[4].finding_key());
+    assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
     assert_eq!(table.rows, [["Plant 7"]]);

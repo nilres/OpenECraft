@@ -2843,7 +2843,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
     assert!(s.stale_accepted().is_none(), "nor is known which accepted message is still reported");
     s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
     assert!(s.issues_current() && s.stale_accepted().is_some());
-    let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().fingerprint();
+    let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     // Accepting a message that points at a place, and a text added: the places change.
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
         p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
@@ -2883,7 +2883,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_th
     let mut s = Session::new(crate::testing::with_errors(), None);
     s.refresh(&plugins, false);
     opened(&mut s, &plugins);
-    let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().fingerprint();
+    let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
         p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
     });

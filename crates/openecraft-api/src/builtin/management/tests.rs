@@ -55,7 +55,7 @@ fn remove_resolved_state_drops_messages_no_check_finds() {
     openecraft_core::checks::accept(&mut prj, &theirs, true, "", "", "");
     let done = step(&p, &prj, "remove_resolved_state", json!({}), true, &[]);
     assert_eq!(done.check_settings.accepted.len(), 1);
-    assert_eq!(done.check_settings.accepted[0].id, theirs.fingerprint());
+    assert_eq!(done.check_settings.accepted[0].id, theirs.finding_key());
 }
 
 #[test]
