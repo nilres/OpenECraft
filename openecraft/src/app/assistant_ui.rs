@@ -52,6 +52,14 @@ impl Workspace for Tools<'_> {
         Some((openecraft_core::fsys::native(), manifest.parent()?.to_path_buf()))
     }
 
+    fn fold(&mut self) -> Result<(), String> {
+        self.0.fold_committed();
+        if self.0.dirty() {
+            return Err("The project folder lacks the last changes of the project (it could not be written, or the user has not agreed to its newer file format), so its library history is out of date: ask the user to save the project in the editor, then try again".into());
+        }
+        Ok(())
+    }
+
     fn note_sync(&mut self, notes: Vec<openecraft_core::store::history::Synced>) {
         self.0.writer.note_sync(notes);
     }
