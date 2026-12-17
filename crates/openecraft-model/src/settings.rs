@@ -11,6 +11,7 @@ use crate::properties::{self, Object, Origin};
 use openecraft_i18n::{tr_const, tr_fmt};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::RwLock;
 
@@ -23,6 +24,10 @@ pub const REOPEN_PROJECT: &str = "project.reopen_last_project";
 
 /// A project reopened at the start shows the page that was shown when the editor ended.
 pub const REOPEN_PAGE: &str = "project.reopen_last_page";
+
+/// A project reopened at the start opens the dialogs again that were open when the editor
+/// ended.
+pub const REOPEN_DIALOGS: &str = "project.reopen_dialogs";
 
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
@@ -68,7 +73,7 @@ impl SettingLevel {
 }
 
 /// The values of the levels of this computer, by setting key.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Hash)]
 pub struct Levels {
     pub company: Values,
     pub workstation: Values,
@@ -198,6 +203,14 @@ pub fn installed() -> Levels {
     OVERRIDE.with(|o| o.borrow().clone()).unwrap_or_else(|| LEVELS.read().unwrap_or_else(|e| e.into_inner()).clone())
 }
 
+/// A number for the levels in place, another one when a value of them changes: for a report that can show a setting
+/// (`Report::stamp`), since the levels are no part of the project.
+pub fn stamp() -> u64 {
+    let mut h = DefaultHasher::new();
+    installed().hash(&mut h);
+    h.finish()
+}
+
 /// Runs `f` with `levels` in place of the installed ones on this thread alone (tests: the
 /// installed levels are shared by every thread).
 #[doc(hidden)]
@@ -290,11 +303,12 @@ const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
 
 /// A setting of this computer alone: the project level neither takes nor gives a value
 /// ([`IDENTITY`]: a project file must not sign for its users; [`REOPEN_PROJECT`],
-/// [`REOPEN_PAGE`] and [`RECENT_PROJECTS`]: asked before a project is open; the settings
-/// of the environment ([`ENVIRONMENT`]): how this computer shows every project; the paths,
-/// the category tree and the backup ([`PATHS`]): the folders and files of this computer).
+/// [`REOPEN_PAGE`], [`REOPEN_DIALOGS`] and [`RECENT_PROJECTS`]: asked before a project is open;
+/// the settings of the environment ([`ENVIRONMENT`]): how this computer shows every project;
+/// the paths, the category tree and the backup ([`PATHS`]): the folders and files of this
+/// computer).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS) || ENVIRONMENT.contains(&key) || PATHS.contains(&key)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | REOPEN_DIALOGS | IDENTITY | RECENT_PROJECTS) || ENVIRONMENT.contains(&key) || PATHS.contains(&key)
 }
 
 /// The size of the grips of a selected item in the flat views and of the control points
@@ -460,9 +474,9 @@ pub fn identity_or(fallback: &str) -> String {
 
 /// Who signs a record (comments, markups, approvals, revisions, the creator of a new
 /// project): a name the project server or the sign-in knows (`known`, in this order: the
-/// caller the server names, the signed-in user, the typed sign-in name), else the override
-/// identity, else `fallback` (the account name or the project's creator). Every front end
-/// asks it.
+/// user of the open shared project, the caller the server names, the signed-in user, the
+/// typed sign-in name), else the override identity, else `fallback` (the account name or
+/// the project's creator). Every front end asks it.
 pub fn signer(known: &[&str], fallback: &str) -> String {
     match known.iter().map(|k| k.trim()).find(|k| !k.is_empty()) {
         Some(name) => name.to_string(),

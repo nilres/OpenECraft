@@ -555,12 +555,15 @@ impl Remote {
     }
 
     /// The names the project server or the sign-in knows the user by, in the order they
-    /// sign records (`settings::signer`): the caller the server names (a sign-in with the
-    /// server or with Cloudflare Access in front of it), the signed-in user, the user name
-    /// typed (one other than the account name this computer starts with).
+    /// sign records (`settings::signer`): the user of the open shared project (its locks
+    /// are held by that name, also while the sign-in has expired), the caller the server
+    /// names (a sign-in with the server or with Cloudflare Access in front of it), the
+    /// signed-in user, the user name typed (one other than the account name this computer
+    /// starts with).
     pub fn known_names(&self) -> Vec<&str> {
+        let session = self.shared.as_ref().map(|s| s.session.user.as_str());
         let typed = self.user.trim() != openecraft_core::settings::account_name().trim();
-        [self.identity.as_deref(), self.sign_in.signed_in.then_some(self.user.as_str()), typed.then_some(self.user.as_str())].into_iter().flatten().collect()
+        [session, self.identity.as_deref(), self.sign_in.signed_in.then_some(self.user.as_str()), typed.then_some(self.user.as_str())].into_iter().flatten().collect()
     }
 
     pub fn open(&mut self, name: &str) {

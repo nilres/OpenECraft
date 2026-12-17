@@ -1,5 +1,16 @@
 use super::*;
 
+#[test]
+fn the_stamp_follows_the_values_of_the_levels_and_the_level_they_are_at() {
+    let one = |value: &str| Values::from([(UNDO_STEPS.to_string(), value.to_string())]);
+    let of = |levels: Levels| with_levels(levels, stamp);
+    let user = of(Levels { user: one("50"), ..Default::default() });
+    assert_eq!(user, of(Levels { user: one("50"), ..Default::default() }));
+    assert_ne!(user, of(Levels { user: one("60"), ..Default::default() }));
+    assert_ne!(user, of(Levels { company: one("50"), ..Default::default() }));
+    assert_ne!(user, of(Levels::default()));
+}
+
 fn values(pairs: &[(&str, &str)]) -> Values {
     pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
 }
@@ -408,7 +419,7 @@ fn the_start_settings_are_refused_at_the_project_level() {
     let user = Levels { user: values(&[(REOPEN_PROJECT, "true")]), ..Default::default() };
     with_levels(user, || {
         assert_eq!(resolve(&prj, REOPEN_PROJECT), ("true".to_string(), SettingLevel::User));
-        assert!(machine_only(REOPEN_PAGE) && !machine_only(WARN_MOVED));
+        assert!(machine_only(REOPEN_PAGE) && machine_only(REOPEN_DIALOGS) && !machine_only(WARN_MOVED));
     });
 }
 

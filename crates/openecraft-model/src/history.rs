@@ -92,7 +92,7 @@ impl History {
     }
 
     /// Applies the limit `limit_by` reads again: the setting changed outside the project
-    /// (the settings of this computer), or the project changed without a step (a rebase).
+    /// (the settings of this computer). [`History::replace`] and [`History::rebase`] do it.
     pub fn follow_limit(&mut self) {
         let steps = self.limit_of.map_or(self.limit, |f| f(self.engine.project()));
         self.keep(steps);
@@ -112,10 +112,12 @@ impl History {
     fn cap_to(&mut self, steps: usize, spare: usize) {
         self.limit = steps.max(1);
         self.engine.set_limit(self.limit + 1);
-        let over = self.undo.len().saturating_sub(self.limit);
-        self.undo.drain(..over);
         self.engine.trim(self.client, self.limit + spare);
-        self.spare = self.engine.undo_steps(self.client) > self.limit;
+        let kept = self.engine.undo_steps(self.client);
+        self.spare = kept > self.limit;
+        // The ids go with the steps, the spare one included: a join takes one of each.
+        let over = self.undo.len().saturating_sub(kept);
+        self.undo.drain(..over);
     }
 
     /// The commands whose steps must not set the pages, device rows or parts whole (see [`Engine::with_typed`]).
@@ -172,6 +174,7 @@ impl History {
         self.undo.clear();
         self.redo.clear();
         self.state = self.new_state();
+        self.follow_limit();
         self.rev += 1;
         // A new project: everything changed, and the log was cleared.
         self.seen = self.engine.log().entries().last().map_or(0, |e| e.seq);
@@ -219,8 +222,7 @@ impl History {
             self.engine.join_last(self.client);
             // The state between the two steps is one no undo reaches any more.
             self.undo.pop();
-            self.engine.trim(self.client, self.limit);
-            self.spare = false;
+            self.keep(self.limit);
         }
     }
 
@@ -254,6 +256,8 @@ impl History {
         if !self.step_back(prj) {
             return false;
         }
+        // The oldest step the batch pushed beyond the limit can be undone again.
+        self.spare = false;
         self.engine.set_redo(self.client, mark.redo);
         self.redo = mark.ids;
         true
@@ -267,6 +271,18 @@ impl History {
     /// The project as last committed.
     pub fn committed(&self) -> &Project {
         self.engine.project()
+    }
+
+    /// Drops the loaded drawings of the pages on disk of the committed project for which `keep`
+    /// is false (`Project::unload_graphics`): the pages shown last keep theirs.
+    pub fn unload_graphics(&mut self, of: &std::sync::Arc<dyn crate::model::page_graphics::GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
+        self.engine.unload_graphics(of, keep)
+    }
+
+    /// Tries the graphics file of the page `page` again in the committed project
+    /// (`Page::retry_graphics`).
+    pub fn retry_graphics(&mut self, page: u64) -> bool {
+        self.engine.retry_graphics(page)
     }
 
     /// The transactions applied so far (steps, undos, redos and rebases), oldest first.
@@ -305,6 +321,7 @@ impl History {
         self.next_state = next;
         self.state = self.new_state();
         *prj = f(prj);
+        self.follow_limit();
         self.rev += 1;
         self.record();
     }
