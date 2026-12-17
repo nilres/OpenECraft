@@ -1,6 +1,6 @@
 use openecraft_core::ops::{self, ClipExt};
 use openecraft_ui::icons::{self, Icon};
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use super::App;
 use crate::editor::Tool;
 use openecraft_core::graphics::{self, DefaultLayers};
