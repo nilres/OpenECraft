@@ -478,8 +478,9 @@ chosen on a placed symbol comes first. Command: `set_pin_designation_side`.
 
 Every connection point of a placed function has a stable id that it keeps when the symbol
 is replaced by another one, when its library symbol gains or loses connection points and
-when the project is saved and opened again; a point the new symbol lacks is dropped and
-reported, and its id is never given again. A point also carries logic attributes: its
+when the project is saved and opened again (a library symbol keeps each point on the pin of
+its designation); a point the new symbol lacks is dropped, a replacement of the symbol
+reports it, and its id is never given again. A point also carries logic attributes: its
 designation, a description, its type (electrical, fluid or internal, from the symbol), the
 signal and potential type, the direction (in, out, both, none), the termination, how many
 connections it takes, the jumper kinds it accepts, potential transfer and the fluid port

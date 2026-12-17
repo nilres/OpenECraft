@@ -516,8 +516,14 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
     follow_points(pg, &moves);
     let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(Vec::new()) };
     s.sym = key;
-    let designations: Vec<String> = (new.pins.len()..old.pins.len()).map(|pin| s.point_value(&old, pin, "designation").unwrap_or_default()).collect();
-    let dropped: Vec<(u32, String)> = s.fit_points(new.pins.len()).into_iter().zip(designations).collect();
+    // A further placement has the points of its function, which keeps them.
+    let dropped: Vec<(u32, String)> = match s.is_placement() {
+        true => Vec::new(),
+        false => {
+            let designations: Vec<String> = (new.pins.len()..old.pins.len()).map(|pin| s.point_value(&old, pin, "designation").unwrap_or_default()).collect();
+            s.fit_points(new.pins.len()).into_iter().zip(designations).collect()
+        }
+    };
     s.pins.truncate(new.pins.len());
     s.pins.extend(new.pins.iter().skip(s.pins.len()).map(|pin| pin.label.to_string()));
     s.pin_placements.truncate(new.pins.len());

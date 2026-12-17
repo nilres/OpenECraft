@@ -540,8 +540,9 @@ geht vor. Befehl: `set_pin_designation_side`.
 
 Jeder Anschlusspunkt einer platzierten Funktion hat eine feste ID, die er behält, wenn das
 Symbol durch ein anderes ersetzt wird, wenn sein Bibliothekssymbol Anschlusspunkte gewinnt
-oder verliert und wenn das Projekt gespeichert und wieder geöffnet wird; ein Punkt, den das
-neue Symbol nicht hat, entfällt und wird gemeldet, und seine ID wird nie wieder vergeben.
+oder verliert und wenn das Projekt gespeichert und wieder geöffnet wird (ein Bibliothekssymbol
+hält jeden Punkt am Anschluss seiner Bezeichnung); ein Punkt, den das neue Symbol nicht hat,
+entfällt, ein Ersetzen des Symbols meldet ihn, und seine ID wird nie wieder vergeben.
 Ein Punkt trägt außerdem Logikattribute: seine Bezeichnung, eine Beschreibung, seinen Typ
 (elektrisch, Fluid oder intern, aus dem Symbol), den Signal- und Potenzialtyp, die Richtung
 (in, out, both, none), die Anschlussart, wie viele Verbindungen er aufnimmt, die

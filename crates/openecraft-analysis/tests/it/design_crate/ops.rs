@@ -1325,3 +1325,16 @@ fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
     assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
 }
+
+#[test]
+fn a_further_placement_given_another_symbol_drops_no_points_of_its_function() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "coil".into(), pos: p(60., 100.), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120., 100.), tag: "-K1".into(), function: 1, pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages[0].symbols[0].set_point_value(1, "direction", "out").unwrap();
+    prj.fix_next_id();
+    assert_eq!(replace_symbol(&mut prj, 0, 2, "plc_in").unwrap(), [], "the points are those of the function");
+    let (function, placement) = (&prj.pages[0].symbols[0], &prj.pages[0].symbols[1]);
+    assert_eq!((placement.sym.as_str(), placement.point_max, placement.point_ids.len()), ("plc_in", 0, 0));
+    assert_eq!((function.point_id(1), function.point_values.len()), (2, 1));
+}

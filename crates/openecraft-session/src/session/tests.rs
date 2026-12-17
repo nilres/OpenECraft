@@ -4041,3 +4041,41 @@ fn the_drawings_an_export_loaded_go_again() {
     assert!(s.prj.pages[1].graphics_if_loaded().is_some(), "not again within a minute");
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// Roadmap 2.43: a library symbol edited in the session fits its placed symbols at the commit, so a pin removed
+/// and added again gets a new connection point, not the dropped one with its values; undo takes both back.
+#[test]
+fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
+    use openecraft_core::engine::{FieldValue, TypedOp};
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let symbol = |labels: &[&str]| UserSymbol {
+        key: "user:box".into(),
+        name: "Box".into(),
+        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false }).collect(),
+        ..Default::default()
+    };
+    let mut prj = Project::default();
+    prj.symbols.push(symbol(&["1", "2", "3"]));
+    let mut placed = SymbolInst { id: 10, sym: "user:box".into(), pins: vec!["1".into(), "2".into(), "3".into()], ..Default::default() };
+    placed.set_point_value(2, "direction", "out").unwrap();
+    prj.pages[0].symbols.push(placed);
+    let mut s = Session::new(prj, None);
+    let edit = |s: &mut Session, labels: &[&str]| {
+        let mut symbols = s.prj.symbols.clone();
+        symbols[0] = symbol(labels);
+        let op = TypedOp::set_field(FieldValue::symbols(s.prj.symbols.clone()), FieldValue::symbols(symbols));
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+        s.commit(true);
+    };
+    edit(&mut s, &["1", "2"]);
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.pins.len(), placed.point_max, placed.point_values.len()), (2, 3, 0), "the third point is dropped with its value");
+    edit(&mut s, &["1", "2", "3"]);
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.pins.len(), placed.point_id(2), placed.point_values.len()), (3, 4, 0), "a new point");
+    s.undo();
+    s.undo();
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.point_id(2), placed.point_max, placed.point_values.len()), (3, 0, 1));
+}

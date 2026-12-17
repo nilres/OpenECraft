@@ -534,8 +534,10 @@ designación, y un lado elegido en un símbolo colocado tiene prioridad. Comando
 
 Cada punto de conexión de una función colocada tiene un identificador estable que conserva
 cuando el símbolo se sustituye por otro, cuando su símbolo de biblioteca gana o pierde
-puntos de conexión y cuando el proyecto se guarda y se vuelve a abrir; un punto que el
-nuevo símbolo no tiene se elimina y se notifica, y su identificador no se vuelve a asignar.
+puntos de conexión y cuando el proyecto se guarda y se vuelve a abrir (un símbolo de
+biblioteca mantiene cada punto en el pin de su designación); un punto que el nuevo símbolo
+no tiene se elimina, una sustitución del símbolo lo notifica, y su identificador no se
+vuelve a asignar.
 Un punto lleva además atributos lógicos: su designación, una descripción, su tipo
 (eléctrico, fluido o interno, según el símbolo), el tipo de señal y de potencial, la
 dirección (in, out, both, none), la terminación, cuántas conexiones admite, los tipos de

@@ -7,7 +7,7 @@
 //! dropped point gives its number up for good. Its logic attributes ([`ATTRIBUTES`]) are a
 //! default of the symbol, overridden by a value set on the point ([`SymbolInst::point_values`]).
 
-use crate::model::SymbolInst;
+use crate::model::{Project, SymbolInst};
 use crate::symbols::SymbolDef;
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::HashSet;
@@ -79,23 +79,51 @@ impl SymbolInst {
         self.point_ids.iter().position(|x| *x == id)
     }
 
-    /// Fits the points to a symbol with `n` pins, before the designations are fitted: the
-    /// points of the pins it keeps keep their numbers, those it lacks are dropped with their
-    /// values, new ones get numbers never given before. Returns the numbers of the dropped points.
+    /// Fits the points to a symbol with `n` pins by their place, as a replaced symbol keeps its
+    /// wire ends (before the designations are fitted): the points of the pins it keeps keep
+    /// their numbers, those it lacks are dropped with their values, new ones get numbers never
+    /// given before. Returns the numbers of the dropped points.
     pub fn fit_points(&mut self, n: usize) -> Vec<u32> {
         let old = self.points_len(n);
-        let mut ids: Vec<u32> = (0..old).map(|pin| self.point_id(pin)).collect();
-        let dropped = ids.split_off(n.min(old));
-        let mut next = ids.iter().chain(&dropped).copied().max().unwrap_or(0).max(self.point_max) + 1;
+        self.fit_points_by(old, &(0..n).map(|pin| (pin < old).then_some(pin)).collect::<Vec<_>>())
+    }
+
+    /// Fits the points to the pins of a library symbol that changed, `labels` its designations
+    /// (AG-27): a point stays with the pin of its designation when both are unique, the others
+    /// keep their order on the pins left. Designations, pin placements and wire ends go with
+    /// their points. Returns the numbers of the dropped points.
+    pub fn fit_points_to(&mut self, labels: &[&str]) -> Vec<u32> {
+        let old = self.points_len(labels.len());
+        let once = |l: &str| self.pins.iter().filter(|d| *d == l).count() == 1 && labels.iter().filter(|x| **x == l).count() == 1;
+        let mut map: Vec<Option<usize>> = labels.iter().map(|l| self.pins.iter().position(|d| d == l).filter(|i| *i < old && once(l))).collect();
+        let mut free = (0..old).filter(|i| !map.contains(&Some(*i))).collect::<Vec<_>>().into_iter();
+        map.iter_mut().filter(|m| m.is_none()).for_each(|m| *m = free.next());
+        if map.iter().enumerate().all(|(pin, m)| *m == (pin < old).then_some(pin)) {
+            return self.fit_points(labels.len());
+        }
+        let pins = std::mem::take(&mut self.pins);
+        self.pins = map.iter().zip(labels).map(|(m, l)| m.and_then(|i| pins.get(i).cloned()).unwrap_or_else(|| l.to_string())).collect();
+        if !self.pin_placements.is_empty() {
+            let placements = std::mem::take(&mut self.pin_placements);
+            self.pin_placements = map.iter().map(|m| m.and_then(|i| placements.get(i).copied()).unwrap_or_default()).collect();
+        }
+        let ends = std::mem::take(&mut self.pin_ends);
+        self.pin_ends = ends.into_iter().filter_map(|(i, e)| Some((map.iter().position(|m| *m == Some(i))?, e))).collect();
+        self.fit_points_by(old, &map)
+    }
+
+    /// Fits the `old` points to new pins, `map` the old pin of each new one (None: a new point).
+    fn fit_points_by(&mut self, old: usize, map: &[Option<usize>]) -> Vec<u32> {
+        let n = map.len();
+        let old: Vec<u32> = (0..old).map(|pin| self.point_id(pin)).collect();
+        let dropped: Vec<u32> = old.iter().enumerate().filter(|(i, _)| !map.contains(&Some(*i))).map(|(_, id)| *id).collect();
+        let mut ids: Vec<u32> = map.iter().map(|m| m.map_or(0, |i| old[i])).collect();
+        let mut next = old.iter().copied().max().unwrap_or(0).max(self.point_max) + 1;
         let mut seen = HashSet::new();
         for id in &mut ids {
             if *id == 0 || !seen.insert(*id) {
                 (*id, next) = (next, next + 1);
             }
-        }
-        while ids.len() < n {
-            ids.push(next);
-            next += 1;
         }
         self.point_max = match next - 1 {
             used if used as usize > n => used,
@@ -159,6 +187,25 @@ impl SymbolInst {
             self.point_values.remove(&id);
         }
         Ok(())
+    }
+}
+
+impl Project {
+    /// Fits the placed symbols to their library symbols, which may have gained or lost pins:
+    /// the connection points of each function ([`SymbolInst::fit_points_to`]; a further
+    /// placement has those of its function) and a designation for each pin.
+    pub fn fit_symbol_points(&mut self) {
+        let symbols = self.symbol_table();
+        for s in self.pages.iter_mut().flat_map(|pg| &mut pg.symbols) {
+            let Some(def) = symbols.get(&s.sym) else { continue };
+            if !s.is_placement() {
+                s.fit_points_to(&def.pins.iter().map(|p| p.label).collect::<Vec<_>>());
+            }
+            while s.pins.len() < def.pins.len() {
+                s.pins.push(def.pins[s.pins.len()].label.to_string());
+            }
+            s.pins.truncate(def.pins.len());
+        }
     }
 }
 

@@ -1456,6 +1456,17 @@ impl Session {
                 }
             }
         }
+        // Placed symbols follow a library symbol whose pins changed: their designations and connection points (roadmap
+        // 2.43), as ops of this step on the pages, so a pin added again later gets a new point.
+        let symbols = |op: &Op| matches!(op, Op::Typed(TypedOp::SetField { after, .. }) if after.name() == "symbols");
+        if self.prj.open.iter().any(symbols) {
+            let mut next = self.prj.project.clone();
+            next.fit_symbol_points();
+            if let Err(e) = self.apply_typed(openecraft_core::engine::diff(&self.prj, &next)) {
+                self.drop_open();
+                return Err(e.to_string());
+            }
+        }
         // The ops name the pages they changed, so the commit compares those and the fields beside the pages, not the
         // project (roadmap 1.2). Structure boxes and regions that give identifiers rename devices on other pages: with
         // them the whole project is compared for what the fixups did.

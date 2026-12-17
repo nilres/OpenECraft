@@ -113,3 +113,32 @@ fn the_format_language_reads_the_attributes_of_a_point() {
     assert!(path::is_element_property("connection_points", "direction"));
     assert!(path::navigates(&["connection_points".into(), "id".into()]));
 }
+
+/// A library symbol that loses a pin in the middle: the points stay with the pins of their
+/// designations, not with their places.
+#[test]
+fn points_follow_their_designations_when_the_library_symbol_loses_a_middle_pin() {
+    let mut prj = project();
+    prj.symbols[0] = user_symbol(&["13", "14", "21"]);
+    let s = &mut prj.pages[0].symbols[0];
+    s.pins = vec!["13".into(), "14".into(), "21".into()];
+    s.set_point_value(1, "description", "NO").unwrap();
+    s.set_point_value(2, "direction", "out").unwrap();
+    s.pin_ends.insert(2, crate::model::ConnectionEnd::Target);
+    prj.normalize();
+    assert!(prj.pages[0].symbols[0].point_ids.is_empty(), "nothing changed: the numbers are those of the order");
+
+    prj.symbols[0] = user_symbol(&["13", "21"]);
+    prj.normalize();
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!(s.pins, ["13", "21"]);
+    assert_eq!((s.point_id(0), s.point_id(1), s.point_max), (1, 3, 3));
+    assert_eq!(path::pin_value(&prj, 10, 1, "direction"), Some(PropValue::Text("out".into())));
+    assert_eq!(s.point_values.keys().copied().collect::<Vec<_>>(), [3], "point 14 is gone with its value");
+    assert_eq!(s.pin_ends.keys().copied().collect::<Vec<_>>(), [1], "the wire end goes with its pin");
+
+    // Designations of its own, matching none of the library: by place.
+    let mut s = SymbolInst { pins: vec!["A".into(), "B".into(), "C".into()], ..Default::default() };
+    assert_eq!(s.fit_points_to(&["13", "21"]), [3]);
+    assert_eq!(s.pins, ["A", "B", "C"], "designations by place are fitted by the caller");
+}

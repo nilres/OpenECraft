@@ -3846,21 +3846,10 @@ impl Project {
         self.sync_device_ids();
         let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
         self.property_db.assign_ids_above(self.client, floor);
-        // Make sure each symbol has a designation for each pin.
-        let symbols = self.symbol_table();
+        self.fit_symbol_points();
         for pg in &mut self.pages {
             pg.bind_points();
-            for s in &mut pg.symbols {
-                if let Some(def) = symbols.get(&s.sym) {
-                    // Before the designations: a library symbol that changed its number of pins.
-                    s.fit_points(def.pins.len());
-                    while s.pins.len() < def.pins.len() {
-                        s.pins.push(def.pins[s.pins.len()].label.to_string());
-                    }
-                    s.pins.truncate(def.pins.len());
-                }
-                migrate(s);
-            }
+            pg.symbols.iter_mut().for_each(migrate);
         }
         self.migrate_part_assignments();
         self.refresh_rail_mounts();
