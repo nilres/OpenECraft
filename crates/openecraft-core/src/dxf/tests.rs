@@ -292,7 +292,7 @@ fn a_line_type_of_the_table_is_written_as_its_strokes_on_a_continuous_layer() {
     layer.set_line_type("Long", &prj.line_types);
     prj.layers.push(layer);
     let id = prj.new_id();
-    prj.pages[0].shapes.push(crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, layer: "Long lines".into(), ..Default::default() });
+    prj.pages[0].graphics_mut().shapes_mut().push(crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, layer: "Long lines".into(), ..Default::default() });
     let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
     let pairs = pairs(&dxf);
     // Ten strokes of 3 mm, none of them dashed again by the layer.
@@ -315,7 +315,7 @@ fn a_shape_with_its_own_line_type_is_not_dashed_by_a_dashed_layer() {
         let id = prj.new_id();
         let mut s = crate::model::Shape { id, a: P { x: 20.0, y }, b: P { x: 60.0, y }, layer: "Hidden".into(), ..Default::default() };
         crate::graphics::set_shape_line_type(&mut s, line_type, &prj.line_types);
-        prj.pages[0].shapes.push(s);
+        prj.pages[0].graphics_mut().shapes_mut().push(s);
     }
     let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
     let pairs = pairs(&dxf);
