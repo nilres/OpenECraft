@@ -2288,3 +2288,23 @@ fn resulting_labels_show_the_values_of_the_connection_class() {
     draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0));
     assert_eq!(draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["RD", "1 mm²"]);
 }
+
+/// A placed label of the wire number prints the number of the definition point.
+#[test]
+fn a_placed_number_label_shows_the_number_of_a_definition_point() {
+    use crate::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj = Project::default();
+    let labels = vec![WireLabel { kind: WireLabelKind::Number, ..Default::default() }];
+    prj.pages[0].wires.push(Wire { id: 10, a: p(40., 40.), b: p(80., 40.), number: "5".into(), hide_labels: true, labels, ..Default::default() });
+    let drawn = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let mut draw = Rec::default();
+        draw_wire_labels(&mut draw, prj, (&an.netlist, &an.open), 0, &core_labels_with_index(prj, &an.index, 0));
+        draw.styled.iter().map(|s| s.1.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(&prj), ["5"]);
+    prj.pages[0].conn_defs.push(ConnDef { id: 11, line: 10, t: 0.5, pos: p(60., 40.), number: "W7".into(), ..Default::default() });
+    assert_eq!(drawn(&prj), ["W7"]);
+    prj.pages[0].wires[0].number.clear();
+    assert_eq!(drawn(&prj), ["W7"]);
+}

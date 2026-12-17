@@ -546,9 +546,15 @@ pub(crate) fn drop_misfits(prj: &mut Project, page: usize, id: u64) {
     }
 }
 
-/// Moves the wire ends and junctions at the first point of each of `moves` to its second.
+/// Moves the wire ends and junctions at the first point of each of `moves` to its second;
+/// the definition points on those wires keep their share of the drawn length.
 fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);
+    let line = |wires: &[Wire], id: u64| wires.iter().position(|w| w.id == id);
+    let held: Vec<(usize, f32)> = page.conn_defs.iter().enumerate().filter_map(|(i, c)| {
+        let w = &page.wires[line(&page.wires, c.line)?];
+        c.lies_on(w).then(|| (i, w.share_at(c.pos)))
+    }).collect();
     for w in &mut page.wires {
         if let Some(b) = to(w.a) {
             w.a = b;
@@ -560,6 +566,12 @@ fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     for j in &mut page.junctions {
         if let Some(b) = to(j.pos) {
             j.pos = b;
+        }
+    }
+    for (i, share) in held {
+        let c = &mut page.conn_defs[i];
+        if let Some(w) = line(&page.wires, c.line).map(|at| &page.wires[at]) {
+            (c.pos, c.t) = (w.at_share(share), share);
         }
     }
 }
@@ -740,17 +752,20 @@ pub fn restack(page: &mut Page, sel: &BTreeSet<u64>, front: bool) -> usize {
     n
 }
 
-/// Removes zero length wires and merges exact duplicates.
+/// Removes zero length wires and merges exact duplicates; the definition points of a duplicate
+/// go to the wire that stays.
 pub fn cleanup_wires(page: &mut Page) {
     page.wires.retain(|w| !w.a.same(w.b));
     let mut seen:HashMap<_,Vec<usize>> = HashMap::new();
     let mut kept: Vec<Wire> = Vec::new();
+    let mut gone: Vec<(u64, u64)> = Vec::new();
     for w in std::mem::take(&mut page.wires) {
         let (a, b) = (w.a.key(), w.b.key());
         let k = if a <= b { (a, b) } else { (b, a) };
         let group=seen.entry(k).or_default();
         if let Some(&index) = group.iter().find(|&&index| w.same_properties(&kept[index])) {
             let target = &mut kept[index];
+            gone.push((w.id, target.id));
             for mut label in w.labels.clone() {
                 label.rebase(&w, target.a, target.b);
                 if !target.labels.contains(&label) {target.labels.push(label);}
@@ -758,6 +773,12 @@ pub fn cleanup_wires(page: &mut Page) {
         } else {group.push(kept.len());kept.push(w);}
     }
     page.wires = kept;
+    for c in &mut page.conn_defs {
+        if let Some(&(_, id)) = gone.iter().find(|g| g.0 == c.line) {
+            c.line = id;
+            c.bind(&page.wires);
+        }
+    }
 }
 
 const CLIP_MAGIC: &str = "openecraft-clipboard-v1";
@@ -1329,6 +1350,9 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         x.number.clear();
         if let Some(tag)=cable_tags.get(&x.cable) {x.set_cable(tag.clone());}
         else {x.set_cable("");x.core.clear();}
+        // Bound to its pasted line, or else to the wire it lands on.
+        x.line = new_ids.iter().find(|(o, _)| *o == x.line).map_or(0, |(_, n)| *n);
+        x.bind(&prj.pages[page_i].wires);
         new_ids.push((old, x.id));
         prj.pages[page_i].conn_defs.push(x);
     }

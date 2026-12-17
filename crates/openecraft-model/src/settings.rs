@@ -11,6 +11,7 @@ use crate::properties::{self, Object, Origin};
 use openecraft_i18n::{tr_const, tr_fmt};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::RwLock;
 
@@ -72,7 +73,7 @@ impl SettingLevel {
 }
 
 /// The values of the levels of this computer, by setting key.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Hash)]
 pub struct Levels {
     pub company: Values,
     pub workstation: Values,
@@ -203,6 +204,14 @@ pub fn install(levels: Levels) {
 /// The levels in place.
 pub fn installed() -> Levels {
     OVERRIDE.with(|o| o.borrow().clone()).unwrap_or_else(|| LEVELS.read().unwrap_or_else(|e| e.into_inner()).clone())
+}
+
+/// A number for the levels in place, another one when a value of them changes: for a report that can show a setting
+/// (`Report::stamp`), since the levels are no part of the project.
+pub fn stamp() -> u64 {
+    let mut h = DefaultHasher::new();
+    installed().hash(&mut h);
+    h.finish()
 }
 
 /// Runs `f` with `levels` in place of the installed ones on this thread alone (tests: the

@@ -54,6 +54,7 @@ pub mod revision;
 pub mod released;
 pub mod protection;
 pub mod compare;
+pub mod connection;
 pub mod properties;
 pub mod prop_value;
 pub mod prop_rows;
@@ -1461,6 +1462,30 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
+    /// The definition points of a file written before points had a line (plan 2.20) that give
+    /// another number than their wire, with the number to give instead. There the number on
+    /// the wires was the one shown, the point's only where it was applied last: the point
+    /// takes one set by hand and gives none beside an automatic one.
+    fn outdated_numbers(&self) -> Vec<(usize, String)> {
+        let of = |c: &ConnDef| {
+            let w = self.wires.iter().find(|w| c.lies_on(w)).filter(|w| !w.number.is_empty() && w.number != c.number)?;
+            Some(if w.number_fixed { w.number.clone() } else { String::new() })
+        };
+        let old = |c: &ConnDef| c.line == 0 && c.from.is_none() && !c.number.is_empty();
+        self.conn_defs.iter().enumerate().filter(|(_, c)| old(c)).filter_map(|(i, c)| Some((i, of(c)?))).collect()
+    }
+
+    fn take_wire_numbers(&mut self) {
+        for (i, number) in self.outdated_numbers() {
+            self.conn_defs[i].number = number;
+        }
+    }
+
+    /// [`bind_points`] for the points and wires of the page.
+    pub fn bind_points(&mut self) {
+        bind_points(&mut self.conn_defs, &self.wires);
+    }
+
     /// The grid sizes in mm a page can keep, the editor offers and `set_page --grid` takes: EPLAN's
     /// sizes. On 8 and 16 mm some of the 4 mm connection points sit between grid points; the snap
     /// lines catch them.
@@ -2194,6 +2219,41 @@ impl Wire {
     pub fn distance_to(&self, q: P) -> f32 {
         if self.bend.is_none() { return crate::geom::dist_to_segment(q, self.a, self.b); }
         self.drawn_points().windows(2).map(|s| crate::geom::dist_to_segment(q, s[0], s[1])).fold(f32::INFINITY, f32::min)
+    }
+
+    /// The share of its drawn length from its end `a` at the place nearest to `q`, 0 to 1.
+    pub fn share_at(&self, q: P) -> f32 {
+        if self.bend.is_none() {
+            return (self.a.dist(q) / self.a.dist(self.b).max(1e-4)).clamp(0.0, 1.0);
+        }
+        let (mut nearest, mut at, mut length) = (f32::INFINITY, 0.0, 0.0);
+        for s in self.drawn_points().windows(2) {
+            let (len, off) = (s[0].dist(s[1]), crate::geom::dist_to_segment(q, s[0], s[1]));
+            if off < nearest {
+                let (ab, aq) = (s[1] - s[0], q - s[0]);
+                let along = ((aq.x * ab.x + aq.y * ab.y) / len.max(1e-4)).clamp(0.0, len);
+                (nearest, at) = (off, length + along);
+            }
+            length += len;
+        }
+        (at / length.max(1e-4)).clamp(0.0, 1.0)
+    }
+
+    /// The place on the drawn wire at the share `t` of its length ([`Wire::share_at`]).
+    pub fn at_share(&self, t: f32) -> P {
+        if self.bend.is_none() {
+            return self.point_at(t);
+        }
+        let points = self.drawn_points();
+        let mut rest = points.windows(2).map(|s| s[0].dist(s[1])).sum::<f32>() * t.clamp(0.0, 1.0);
+        for s in points.windows(2) {
+            let len = s[0].dist(s[1]);
+            if rest <= len {
+                return s[0] + (s[1] - s[0]) * (rest / len.max(1e-4));
+            }
+            rest -= len;
+        }
+        self.b
     }
 
     /// Parameter of the sampled point nearest the pointer.
@@ -3197,13 +3257,42 @@ pub struct ImageItem {
     pub angle: f32,
 }
 
-/// Connection definition point on a wire.
+/// The connections a definition point applies to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum PointTargets {
+    /// The connection of its line.
+    #[default]
+    This,
+    /// Every connection of the bundle its line belongs to (not acted on yet).
+    Bundle,
+}
+
+/// Connection definition point on a wire. It is bound to its line (`line`, `t`); `pos`
+/// is kept beside them, so that a build that does not know the binding draws the point
+/// and the next open binds it again by its place ([`Page::bind_points`]).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct ConnDef {
     pub id: u64,
     #[serde(skip_serializing_if = "stored_default")]
     pub pos: P,
+    /// The wire it sits on, 0 when it is on none (or names a pre-planned connection, `from` / `to`).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub line: u64,
+    /// Where on `line`: the share of its drawn length from its end `a`, 0 to 1.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub t: f32,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub targets: PointTargets,
+    /// The connection of a point on no line (pre-planned).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from: Option<connection::ConnectionKey>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to: Option<connection::ConnectionKey>,
+    /// The number is set by hand: automatic numbering keeps it.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub fixed: bool,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub number: String,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -3517,7 +3606,45 @@ impl ConnDef {
         self.cable = tag.into();
         self.cable_ref = Default::default();
     }
+
+    /// Binds the point to the wire of `wires` under its place: its own line while it lies
+    /// on it, else the first wire there. A point on no wire keeps its line (an orphan); a
+    /// wire of no length holds none.
+    pub fn bind(&mut self, wires: &[Wire]) {
+        let own = wires.iter().find(|w| w.id == self.line && self.lies_on(w));
+        if let Some(w) = own.or_else(|| wires.iter().find(|w| self.lies_on(w))) {
+            self.line = w.id;
+            self.t = w.share_at(self.pos);
+        }
+    }
+
+    /// Whether it lies on `w`.
+    pub fn lies_on(&self, w: &Wire) -> bool {
+        !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE
+    }
 }
+
+/// Brings the binding of `points` up to date with `wires`: a point on its line gets its share
+/// there, one that is not (written by an older build, moved, its wire changed or gone) is bound
+/// by its place ([`ConnDef::bind`]). Binding again changes nothing.
+pub fn bind_points(points: &mut [ConnDef], wires: &[Wire]) {
+    if points.is_empty() {
+        return;
+    }
+    let mut lines: BTreeMap<u64, &Wire> = BTreeMap::new();
+    for w in wires {
+        lines.entry(w.id).or_insert(w);
+    }
+    for c in points.iter_mut().filter(|c| c.from.is_none()) {
+        match lines.get(&c.line).filter(|w| c.lies_on(w)) {
+            Some(w) => c.t = w.share_at(c.pos),
+            None => c.bind(wires),
+        }
+    }
+}
+
+/// How near to a wire a definition point lies on it, in millimetres.
+pub const ON_WIRE: f32 = 0.01;
 
 impl CableDef {
     /// Sets the cable tag (see [`Wire::set_cable`]).
@@ -3681,10 +3808,29 @@ impl Project {
         self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty()
     }
 
+    /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, parked
+    /// options and baselines too, so that a revision still equals the pages it was made of.
+    fn take_wire_numbers(&mut self) {
+        self.pages.iter_mut().for_each(Page::take_wire_numbers);
+        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+            if let options::Item::Page(pg) = &mut p.item {
+                pg.take_wire_numbers();
+            }
+        }
+        let outdated = |pages: &[Page]| pages.iter().any(|pg| !pg.outdated_numbers().is_empty());
+        for r in self.revisions.iter_mut().filter(|r| outdated(&r.pages.0)) {
+            std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(Page::take_wire_numbers);
+        }
+        for b in self.baselines.iter_mut().filter(|b| outdated(&b.project.0.pages)) {
+            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(Page::take_wire_numbers);
+        }
+    }
+
     pub fn normalize(&mut self) {
         self.standards.normalize_names();
         self.format = self.file_format();
         self.fix_next_id();
+        self.take_wire_numbers();
         if self.clients.get(0).is_none() {
             self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
         }
@@ -3694,6 +3840,7 @@ impl Project {
         // Make sure each symbol has a designation for each pin.
         let symbols = self.symbol_table();
         for pg in &mut self.pages {
+            pg.bind_points();
             for s in &mut pg.symbols {
                 if let Some(def) = symbols.get(&s.sym) {
                     while s.pins.len() < def.pins.len() {

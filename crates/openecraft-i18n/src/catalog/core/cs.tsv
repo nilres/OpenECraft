@@ -336,7 +336,6 @@ Conductor class	Třída vodiče
 Conductors selected for current-carrying capacity and voltage drop	Vodiče zvoleny podle proudové zatížitelnosti a úbytku napětí
 Conduit	Elektroinstalační trubka
 Connected	Obsazeno
-Connection definition point on page {} is not applied to its connection	Bod definice spojení na stránce {} není použit na své spojení
 Connection definition point on page {} is not on a wire	Bod definice spojení na stránce {} neleží na vodiči
 Connection definitions	Definice spojení
 Connection list	Seznam spojení
@@ -347,6 +346,7 @@ Connection point {} lies on another one.	Přípojný bod {} leží na jiném.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol spojení na straně {} zapojuje své spojení ve smyčce: symboly spojení mu dávají více vodičů, než jeho přístroje potřebují
 Connection symbols	Symboly spojení
 Connection type	Typ připojení
+Connection {}	Spojení {}
 Connection {} has contradicting connection definition points	Spojení {} má protichůdné body definice spojení
 Connections of the conductors	Spoje vodičů
 Connector pin-outs and flat cables	Zapojení konektorů a ploché kabely
@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků v
 Copper-bonded steel	Poměděná ocel
 Copy ({}) of the archive of {}	Kopie ({}) archivu z {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) archivu z {}: {}
+Core {}	Žíla {}
 Core {} occurs more than once on cable {}	Žíla {} se na kabelu {} vyskytuje více než jednou
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
@@ -466,6 +467,7 @@ Daylight: no window to the sky	Denní světlo: žádné okno k obloze
 Daylight: the room has no window to the sky, asked for {}	Denní světlo: místnost nemá okno k obloze, požadováno {}
 Default {} ({})	Výchozí {} ({})
 Definition	Definice
+Definition points on no line	Body definice mimo vedení
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
@@ -867,6 +869,7 @@ Hose	Hadice
 Hose configuration	Konfigurace hadic
 Hose defaults	Výchozí hodnoty hadic
 Hose list	Seznam hadic
+Hose {}	Hadice {}
 Hose {} – {} without length	Hadice {} – {} bez délky
 Hose {} – {}: length {} m shorter than the routed {} m	Hadice {} – {}: délka {} m je kratší než vedených {} m
 Hose {}: different media on its wires ({})	Hadice {}: různá média na jejích vodičích ({})
@@ -874,6 +877,7 @@ Hose {}: different nominal sizes on its wires ({})	Hadice {}: různé jmenovité
 Hose {}: length {} m shorter than its 3D route of {} m	Hadice {}: délka {} m je kratší než její 3D trasa {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Hadice {}: tlakové vedení {} spojeno se zpětným vedením / odfukem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Hadice {}: dimenzována na {} bar, provozní tlak {} bar
+Hoses	Hadice
 Hour	Hodina
 Hour meter	Počítadlo provozních hodin
 House connection box	Přípojková skříň
@@ -1039,6 +1043,7 @@ Limit switch NO (NFPA)	Koncový spínač spínací (NFPA)
 Line reactor	Síťová tlumivka
 Linear motor 3-phase	Lineární motor 3fázový
 Lines of the type {} are drawn dashed.	Čáry typu {} se kreslí čárkovaně.
+List of values	Seznam hodnot
 Literal braces	Složené závorky (doslovně)
 Litre per minute	Litr za minutu
 Litre per second	Litr za sekundu
@@ -1104,11 +1109,13 @@ Manual switch NO, latching	Ruční spínač, spínací, s aretací
 Manual work	Ruční práce
 Manufacturer's table	Tabulka výrobce
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
+Marker {}	Popis {}
 Marking (CSV)	Popisování (CSV)
 Marking (Excel)	Popisování (Excel)
 Mass	Hmotnost
 Mating faces	Čelní strany
 Max. pressure (bar)	Max. tlak (bar)
+Maximum	Maximum
 Maximum ambient temperature	Maximální okolní teplota
 Maximum conductor cross-section	Maximální průřez vodiče
 Maximum installation altitude	Maximální nadmořská výška instalace
@@ -1146,6 +1153,7 @@ Millibar	Milibar
 Millimetre	Milimetr
 Millisecond	Milisekunda
 Millivolt	Milivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimální okolní teplota
 Minimum bending radius	Minimální poloměr ohybu
 Minimum clearance	Minimální odstup
@@ -1241,6 +1249,8 @@ Names panel item {}, which the files do not have	Odkazuje na prvek rozvaděče {
 Names section {}, which the files do not have	Odkazuje na oddíl {}, který soubory nemají
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
+Net {}	Síť {}
+Nets	Sítě
 Network (m)	Síť (m)
 Neutral (N)	Střední vodič (N)
 Neutral and protective conductors identified	Nulové a ochranné vodiče označeny
@@ -1403,6 +1413,7 @@ Overvoltage relay	Přepěťové relé
 Own item {}	Vlastní bod {}
 P&ID / process (ISO 10628)	P&ID / procesní technika (ISO 10628)
 P&ID number	Číslo P&ID
+PCT loop {}	Smyčka MaR {}
 PCT loop {} has no instrument in the P&ID	Smyčka MaR {} nemá v P&ID žádný přístroj
 PCT loop {} is in the P&ID but not in the pre-planning	Smyčka MaR {} je v P&ID, ale ne v předběžném návrhu
 PCT loop {}: devices not in the schematic yet: {}	Smyčka MaR {}: přístroje zatím nejsou ve schématu: {}
@@ -1424,6 +1435,7 @@ PLC card 8 digital outputs	Karta PLC 8 digitálních výstupů
 PLC card data of {} without PLC points	Data karty PLC {} bez přípojných bodů PLC
 PLC card {} is not assigned to a station	Karta PLC {} není přiřazena ke stanici
 PLC card {}: station {} does not exist	Karta PLC {}: stanice {} neexistuje
+PLC channel {}	Kanál PLC {}
 PLC connection point	Přípojný bod PLC
 PLC data	Údaje PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Komentáře operandů PLC pro Mitsubishi GX Works (CSV)
@@ -1537,6 +1549,8 @@ Plug data of {} without pins	Data konektoru {} bez kolíků
 Plug female socket	Zdířka konektoru
 Plug male pin	Kolík konektoru
 Plug pin and socket	Kolík a zdířka konektoru
+Plug pin {}	Kolík konektoru {}
+Plug pins	Kolíky konektorů
 Plug tag, e.g. -X10 (default: all plugs)	Označení konektoru, např. -X10 (výchozí: všechny konektory)
 Plug, socket outlet	Zástrčka, zásuvka
 Plug-in jumper	Zásuvná propojka
@@ -2111,6 +2125,7 @@ Terminal parts	Díly koncovek
 Terminal strip data of {} without terminals	Data svorkovnice {} bez svorek
 Terminal strip overview	Přehled svorkovnic
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
+Terminal {}	Svorka {}
 Terminal, square (CH)	Svorka, čtvercová (CH)
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
@@ -2234,6 +2249,8 @@ The record of the key {} has the ID {}	Záznam klíče {} má ID {}
 The record {} belongs in {}	Záznam {} patří do {}
 The reference drawing has no scale	Referenční výkres nemá měřítko
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reléový obvod z úrovně 2 zabudovaný do rozváděče na dvou montážních úrovních: jistič a svorkovnice na montážní desce, relé na desce na distančních sloupcích před ní s vlastní montážní lištou a kabelovým žlabem, tlačítka a signálky ve dveřích; vodiče mezi oběma úrovněmi se vedou ve 3D kolem desky a udávají své délky, deska má vlastní vrtací plán a její distanční sloupky se vrtají do montážní desky.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Definice výkazu používá {}, které tato verze OpenECraft nezná: možná vyžaduje novější verzi
+The report step {} gave a row with {} values for {} columns	Krok výkazu {} vrátil řádek s počtem hodnot {} pro počet sloupců {}
 The representation type {} is not active in this project	Typ zobrazení {} není v tomto projektu aktivní
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Požadovaná osvětlenost nemůže být záporná, rovnoměrnost leží mezi 0 a 1
 The result of a format needs at least one part	Výsledek formátu potřebuje alespoň jednu část
@@ -2339,7 +2356,9 @@ Tripping characteristic	Vypínací charakteristika
 Trunking	Elektroinstalační kanál
 Tube	Trubka
 Tubes	Trubky
+Tubing	Trubky
 Tubing / piping list	Seznam trubek / potrubí
+Tubing {}	Trubka {}
 Turned once (quarter landing)	Jednou zalomené (čtvrtinová podesta)
 Turned twice (two quarter landings)	Dvakrát zalomené (dvě čtvrtinové podesty)
 Twin ferrule	Dvojitá dutinka
@@ -2379,6 +2398,7 @@ Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
 Unknown macro	Neznámé makro
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown object: {}	Neznámý objekt: {}
+Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown representation type: {}	Neznámý typ zobrazení: {}
 Unknown revision	Neznámá revize
 Unknown settings level: {}	Neznámá úroveň nastavení: {}

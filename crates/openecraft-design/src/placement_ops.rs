@@ -87,7 +87,12 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     } else if !placement {
         return Err(placements::no_placement(&tag));
     }
-    let mut new = SymbolInst { id: prj.new_id(), sym: sym.to_string(), pos, rot, mirror, pins: def.pins.iter().map(|pin| pin.label.to_string()).collect(), ..SymbolInst::default() };
+    // Drawn with a symbol of the same kind it shows the connection point designations of the function.
+    let pins = match old.func == def.func && f.pins.len() == def.pins.len() {
+        true => f.pins.clone(),
+        false => def.pins.iter().map(|pin| pin.label.to_string()).collect(),
+    };
+    let mut new = SymbolInst { id: prj.new_id(), sym: sym.to_string(), pos, rot, mirror, pins, ..SymbolInst::default() };
     new.set_tag(tag);
     properties::apply_default_scheme(prj, &mut new);
     let new_id = new.id;
@@ -125,6 +130,10 @@ pub fn place_in_panel(prj: &mut Project, id: u64, enclosure: usize, face: Face, 
     let items = || prj.layout.enclosures.iter().flat_map(|e| e.items.iter().map(move |it| (e, it)));
     if let Some((e, _)) = items().find(|(_, it)| it.tag == tag && placements::item_function(prj, it).is_some()) {
         return Err(tr_fmt!("{}: the function is already placed as {} in enclosure {}", tag, ty.key, e.name));
+    }
+    // Mounted with another item: a member of a placed fluid group, the coil of a placed valve.
+    if let Some((e, _)) = panel::locate(prj, &tag).filter(|(_, it)| it.tag != tag) {
+        return Err(tr_fmt!("{}: the function is already placed as {} in enclosure {}", tag, ty.key, prj.layout.enclosures[e].name));
     }
     panel::place_device_on(prj, enclosure, &tag, at, face).ok_or_else(|| tr_fmt!("No enclosure {}", enclosure + 1))
 }
