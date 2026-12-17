@@ -3,25 +3,28 @@
 //! and the IDs it holds ([`storage::graphics::summary`]) and keeps the pages on disk
 //! (`Page::put_on_disk`); [`FolderGraphics`] reads a file again when its page is loaded.
 //!
-//! - A file whose hash differs from the stamp of the open, or that is gone (git removed the
-//!   drawing: no file is no drawing), was changed by another program: the page takes it, the
-//!   file is noted ([`FolderGraphics::take_changed`]) and the save sees it as read.
-//! - A file that exists and cannot be read marks the drawing failed: the page shows nothing
-//!   drawn and its graphics file is never written ([`Page::graphics_stay`]).
+//! - A file whose hash differs from the stamp of the open, or that is gone while its page file
+//!   is there (git removed the drawing: no file is no drawing), was changed by another program:
+//!   the page takes it, the file is noted ([`FolderGraphics::take_changed`]) and the save sees it
+//!   as read.
+//! - A file that cannot be read, or that is gone with its page or the whole folder (moved,
+//!   a drive unplugged), marks the drawing failed: the page shows nothing drawn and its graphics
+//!   file is never written ([`Page::graphics_stay`]). Showing the page again tries the file again
+//!   ([`Page::retry_graphics`]).
 //! - Before a save removes or writes over a graphics file, the pages on disk of that file that
 //!   are still held (undo steps) are loaded ([`FolderGraphics::keep`]): an undo of the delete
 //!   still has the drawing.
 //! - One source per folder in the process, as the files seen ([`super::SEEN`]); a reopen
 //!   puts the pages on disk with the same source.
 
-use super::{cannot_read, Key, ProjectFolder, DOCUMENTS, SEEN};
+use super::{cannot_read, Key, ProjectFolder, DOCUMENTS, INDEX_FILE, SEEN};
 use crate::fsys::Fs;
 use crate::model::page_graphics::{DiskCell, Drawing, GraphicsSource, Summary};
 use crate::model::{Page, PageGraphics};
 use crate::storage::{self, graphics, stamps, Files, EMBEDDED};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, Weak};
 
 /// The graphics files of the pages of one folder.
@@ -33,6 +36,9 @@ pub struct FolderGraphics {
     /// The cells of the pages on disk by the page whose file they read.
     cells: Mutex<BTreeMap<u64, Vec<Weak<DiskCell>>>>,
     changed: Mutex<Vec<String>>,
+    /// A step of a fold stopped after its journal (`fold::Stopped::journaled`): the files seen
+    /// are those it leaves, not those on the disk yet.
+    stopped: AtomicBool,
 }
 
 /// The source of every folder opened in the process while a page on disk or a session holds
@@ -48,7 +54,7 @@ impl ProjectFolder {
         if let Some(source) = all.get(&key).and_then(Weak::upgrade) {
             return source;
         }
-        let source = Arc::new(FolderGraphics { fs: self.fs.clone(), dir: self.dir().to_path_buf(), key: key.clone(), loads: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default() });
+        let source = Arc::new(FolderGraphics { fs: self.fs.clone(), dir: self.dir().to_path_buf(), key: key.clone(), loads: AtomicUsize::new(0), cells: Mutex::default(), changed: Mutex::default(), stopped: AtomicBool::new(false) });
         all.insert(key, Arc::downgrade(&source));
         source
     }
@@ -108,6 +114,17 @@ impl FolderGraphics {
         page.is_none_or(|page| self.keep(page))
     }
 
+    /// A step stopped after its journal was written (`true`), or was finished: meanwhile no
+    /// loaded drawing is dropped ([`GraphicsSource::holds`]).
+    pub(super) fn set_stopped(&self, stopped: bool) {
+        self.stopped.store(stopped, Ordering::SeqCst);
+    }
+
+    /// Whether the folder has the page of the graphics file `rel`: that file alone is gone.
+    fn has_page(&self, rel: &str) -> bool {
+        self.fs.is_file(&self.dir.join(INDEX_FILE)) && graphics::page_file(rel).is_some_and(|page| self.fs.is_file(&self.dir.join(page)))
+    }
+
     /// Notes what the folder now holds of `rel` (read by a load): the save takes it as read.
     fn seen(&self, rel: &str, content: Option<&[u8]>) {
         let Ok(mut all) = SEEN.lock() else { return };
@@ -131,7 +148,7 @@ impl GraphicsSource for FolderGraphics {
         let path = self.dir.join(&rel);
         let content = match self.fs.read(&path) {
             Ok(content) => Some(content),
-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound && self.has_page(&rel) => None,
             Err(e) => return Err(cannot_read(&path, &e)),
         };
         let now = content.as_deref().map(stamps::hash).unwrap_or_default();
@@ -167,6 +184,9 @@ impl GraphicsSource for FolderGraphics {
 
     // The folder's record of the file: what it last read or wrote of it.
     fn holds(&self, page: u64, hash: &str) -> bool {
+        if self.stopped.load(Ordering::SeqCst) {
+            return false;
+        }
         let Ok(all) = SEEN.lock() else { return true };
         let Some(seen) = all.get(&self.key) else { return true };
         match seen.stamps.get(&graphics::path(page)) {
@@ -175,23 +195,28 @@ impl GraphicsSource for FolderGraphics {
         }
     }
 
-    fn register(&self, cell: &Arc<DiskCell>) {
+    fn register(&self, cell: Arc<DiskCell>) -> Arc<DiskCell> {
         let mut cells = self.cells.lock().unwrap_or_else(|e| e.into_inner());
         let list = cells.entry(cell.page()).or_default();
         list.retain(|cell| cell.strong_count() > 0);
-        list.push(Arc::downgrade(cell));
+        let same = |held: &Arc<DiskCell>| !held.is_loaded() && held.file_hash() == cell.file_hash() && held.summary() == cell.summary();
+        if let Some(held) = list.iter().filter_map(Weak::upgrade).find(same) {
+            return held;
+        }
+        list.push(Arc::downgrade(&cell));
+        cell
     }
 }
 
 /// The page files whose graphics file can stay on disk: the page file holds the engineering
 /// only (`storage::graphics::engineering_only`), so its fields come from the graphics file
-/// alone. Takes those graphics files out of `files` (by page: path and content).
+/// alone, which holds no others (`storage::graphics::unknown_fields`). Takes those graphics files out of `files` (by page: path and content).
 pub(super) fn take_apart(files: &mut Files) -> BTreeMap<u64, Vec<u8>> {
     let candidates: Vec<(String, String)> = files.keys().filter_map(|name| Some((name.clone(), graphics::page_file(name)?))).collect();
     let mut apart = BTreeMap::new();
     for (name, page) in candidates {
         let Some(id) = files.get(&page).and_then(|content| graphics::engineering_only(content)) else { continue };
-        if graphics::path(id) == name {
+        if graphics::path(id) == name && !files.get(&name).is_some_and(|content| graphics::unknown_fields(content)) {
             if let Some(content) = files.remove(&name) {
                 apart.insert(id, content);
             }

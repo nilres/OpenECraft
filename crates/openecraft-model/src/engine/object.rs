@@ -97,6 +97,7 @@ macro_rules! page_objects {
                 }
                 $(Object::$V(x) => {
                     let pg = page_mut(p, at.parent)?;
+                    readable(pg, ObjectKind::$V)?;
                     if at.index > pg.$($get)+.len() {
                         return Err(bad());
                     }
@@ -118,6 +119,7 @@ macro_rules! page_objects {
                 }
                 $(Object::$V(x) => {
                     let pg = page_mut(p, at.parent)?;
+                    readable(pg, ObjectKind::$V)?;
                     if pg.$($get)+.get(at.index) != Some(&**x) {
                         return Err(stale());
                     }
@@ -274,6 +276,8 @@ pub enum PropRef {
     PageGrid,
     PagePlan,
     PageModel,
+    /// The page type (roadmap 2.38); added last of the page fields, so older logs read the same.
+    PageType,
     SymbolTag,
     SymbolLabel,
     SymbolFunctionText,
@@ -301,7 +305,7 @@ pub enum Value {
 
 impl PropRef {
     /// The fields of a page.
-    pub const PAGE: [PropRef; 16] = [
+    pub const PAGE: [PropRef; 17] = [
         PropRef::PageName,
         PropRef::PageDescription,
         PropRef::PageSection,
@@ -318,6 +322,7 @@ impl PropRef {
         PropRef::PageGrid,
         PropRef::PagePlan,
         PropRef::PageModel,
+        PropRef::PageType,
     ];
 
     fn kind(self) -> ObjectKind {
@@ -343,6 +348,7 @@ impl PropRef {
             PropRef::PageGrid => Value::Num(pg.grid),
             PropRef::PagePlan => Value::Plan(Box::new(pg.plan.clone())),
             PropRef::PageModel => Value::Model(Box::new(pg.model.clone())),
+            PropRef::PageType => Value::Text(pg.type_key.clone()),
             _ => unreachable!("{self:?} is no page field"),
         }
     }
@@ -383,6 +389,7 @@ impl PropRef {
             (PropRef::PageGrid, Value::Num(x)) => pg.grid = *x,
             (PropRef::PagePlan, Value::Plan(x)) => pg.plan = (**x).clone(),
             (PropRef::PageModel, Value::Model(x)) => pg.model = (**x).clone(),
+            (PropRef::PageType, Value::Text(t)) => pg.type_key = t.clone(),
             _ => return Err(wrong()),
         }
         Ok(())
@@ -645,6 +652,15 @@ impl TypedOp {
 /// drawing does not hold the id ([`Page::may_hold_drawn`]) instead of loading it.
 fn drawn(kind: ObjectKind) -> bool {
     matches!(kind, ObjectKind::Shape | ObjectKind::Dimension | ObjectKind::Image | ObjectKind::RefDrawing)
+}
+
+/// Refuses a change of an object drawn on a page whose graphics file cannot be read: the file is
+/// never written, the change would be lost.
+fn readable(pg: &Page, kind: ObjectKind) -> Result<(), EngineError> {
+    if drawn(kind) {
+        pg.graphics_checked().map_err(EngineError::Invalid)?;
+    }
+    Ok(())
 }
 
 fn count(pg: &Page, kind: ObjectKind) -> usize {
