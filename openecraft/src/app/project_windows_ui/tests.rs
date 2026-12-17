@@ -331,6 +331,7 @@ fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
     let other = second(&mut app, "Second");
     app.bring_to_front(MAIN);
     app.file_loaded(&ctx, load(Purpose::Project));
+    app.finish_reading(&ctx);
     assert!(app.session.is_host());
     let windows = app.projects.ids().len();
     // In a new window, and in the place of the project of another window: the window that has it comes to the front instead.
@@ -343,6 +344,7 @@ fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
     assert!(app.messages.last().unwrap().text.contains("is open in another window already"));
     // Opened again in its own window, it is read again there.
     app.file_loaded(&ctx, load(Purpose::Project));
+    app.finish_reading(&ctx);
     assert!(app.session.is_host());
     drop(app);
     let _ = std::fs::remove_dir_all(dir);
@@ -354,11 +356,11 @@ fn a_draft_of_the_report_designer_does_not_come_into_another_project() {
     let (mut app, _ctx) = app();
     let n = second(&mut app, "Second");
     app.activate(MAIN);
-    app.report_designer_ui.edit(MAIN, &app.session.prj).draft.title = "Of the first".into();
-    assert!(!app.report_designer_ui.edit(n, &app.session.prj).changed(), "the project of another window has its own");
-    assert!(app.report_designer_ui.edit(MAIN, &app.session.prj).changed());
+    app.report_designer_ui.edit_of(MAIN, &app.session.prj).draft.title = "Of the first".into();
+    assert!(!app.report_designer_ui.edit_of(n, &app.session.prj).changed(), "the project of another window has its own");
+    assert!(app.report_designer_ui.edit_of(MAIN, &app.session.prj).changed());
     app.replace_project(Project::new_default(), None);
-    assert!(!app.report_designer_ui.edit(MAIN, &app.session.prj).changed());
+    assert!(!app.report_designer_ui.edit_of(MAIN, &app.session.prj).changed());
 }
 
 /// The main project is a folder another tab of the browser edits: it is read only, the project
