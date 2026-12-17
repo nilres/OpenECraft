@@ -279,10 +279,12 @@ pub fn find(prj: &Project, q: &Query) -> Vec<Hit> {
                 out.push(Hit { kind: Kind::Text, page: Some(pi), item: t.id, text: t.text.replace('\n', " ") });
             }
         }
-        // The number of a connection is on its definition points; the hit is their wire.
-        for c in pg.conn_defs.iter().filter(|c| c.line != 0) {
-            if q.wants(Kind::WireNumber) && !c.number.is_empty() && q.matches(&c.number) && numbers.insert(c.number.clone()) {
-                out.push(Hit { kind: Kind::WireNumber, page: Some(pi), item: c.line, text: c.number.clone() });
+        if q.wants(Kind::WireNumber) {
+            // The number of a connection is on its definition points; the hit is their wire.
+            for c in pg.conn_defs.iter().filter(|c| !c.number.is_empty() && q.matches(&c.number)) {
+                if pg.wires.iter().any(|w| w.id == c.line && c.lies_on(w)) && numbers.insert(c.number.clone()) {
+                    out.push(Hit { kind: Kind::WireNumber, page: Some(pi), item: c.line, text: c.number.clone() });
+                }
             }
         }
     }

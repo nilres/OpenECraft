@@ -14,7 +14,7 @@ fn the_text_form_reads_back_in_any_order() {
     let key = ConnectionKey::new((12, 0), (34, 1));
     assert_eq!(key.to_string().parse::<ConnectionKey>(), Ok(key));
     assert_eq!(" 34:1 - 12:0 ".parse::<ConnectionKey>(), Ok(key));
-    for bad in ["", "12:0", "12-34", "12:0-34", "a:0-34:1", "12:0-34:x", "-1:0-34:1"] {
+    for bad in ["", "12:0", "12-34", "12:0-34", "a:0-34:1", "12:0-34:x", "-1:0-34:1", "12:0-12:0"] {
         assert!(bad.parse::<ConnectionKey>().is_err(), "{bad}");
     }
 }
@@ -79,9 +79,14 @@ fn a_point_placed_by_hand_takes_the_number_and_wins() {
     let w = prj.pages[0].wires[1].clone();
     prj.pages[0].conn_defs.push(ConnDef { id: 9, pos: w.point_at(0.25), line: 11, t: 0.25, number: "W7".into(), ..Default::default() });
     assert_eq!(number(&prj, A), "W7", "placed by hand first");
-    set_number(&mut prj, A, "W8", false);
-    let left: Vec<(u64, &str, bool)> = prj.pages[0].conn_defs.iter().map(|c| (c.id, c.number.as_str(), c.fixes_number())).collect();
-    assert_eq!(left, [(9, "W8", true)], "the points placed for a number go");
+    let left = |prj: &Project| prj.pages[0].conn_defs.iter().map(|c| (c.id, c.number.clone(), c.fixes_number())).collect::<Vec<_>>();
+    let before = prj.clone();
+    set_number(&mut prj, A, "W8", true);
+    assert_eq!(left(&prj), [(9, "W8".to_string(), true)], "the points placed for a number go");
+    // An automatic number does not stay on the point placed by hand: the next numbering changes it.
+    let mut prj = before;
+    set_number(&mut prj, A, "8", false);
+    assert_eq!(left(&prj), [(1, "8".to_string(), false), (9, String::new(), false)]);
 }
 
 #[test]

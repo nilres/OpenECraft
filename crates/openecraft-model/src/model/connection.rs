@@ -2,7 +2,7 @@
 //! drawing, never stored with the connection itself; and the values its definition
 //! points give, read through one funnel ([`effective`]).
 
-use super::{ConnDef, Project, Wire, ON_WIRE, P};
+use super::{ConnDef, Project, Wire, P};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fmt;
@@ -11,7 +11,8 @@ use std::str::FromStr;
 /// Names a connection by its two connection points, sorted, so that exchanging the
 /// source and target ends keeps the key. A connection point is `(symbol id, pin index)`
 /// until connection points get IDs of their own (roadmap 2.43); callers use only the
-/// type, its text form (`12:0-34:1`) and serde.
+/// type, its text form (`12:0-34:1`) and serde. Parallel cable cores between the same
+/// two points are connections with the same key.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ConnectionKey {
     lo: (u64, usize),
@@ -38,14 +39,15 @@ impl fmt::Display for ConnectionKey {
 impl FromStr for ConnectionKey {
     type Err = ();
 
-    /// Reads `<symbol id>:<pin>-<symbol id>:<pin>`, the ends in any order.
+    /// Reads `<symbol id>:<pin>-<symbol id>:<pin>`, the ends in any order; they are two different connection points.
     fn from_str(text: &str) -> Result<ConnectionKey, ()> {
         let end = |t: &str| -> Result<(u64, usize), ()> {
             let (s, p) = t.trim().split_once(':').ok_or(())?;
             Ok((s.trim().parse().map_err(|_| ())?, p.trim().parse().map_err(|_| ())?))
         };
         let (a, b) = text.split_once('-').ok_or(())?;
-        Ok(ConnectionKey::new(end(a)?, end(b)?))
+        let (a, b) = (end(a)?, end(b)?);
+        if a == b { Err(()) } else { Ok(ConnectionKey::new(a, b)) }
     }
 }
 
@@ -74,7 +76,7 @@ impl<'a> Index<'a> {
         for pi in pages.into_iter().collect::<BTreeSet<_>>() {
             let Some(pg) = prj.pages.get(pi).filter(|pg| !pg.conn_defs.is_empty()) else { continue };
             let wires: HashMap<u64, &Wire> = pg.wires.iter().map(|w| (w.id, w)).collect();
-            for cd in pg.conn_defs.iter().filter(|c| c.line != 0 && wires.get(&c.line).is_some_and(|w| w.distance_to(c.pos) < ON_WIRE)) {
+            for cd in pg.conn_defs.iter().filter(|c| c.line != 0 && wires.get(&c.line).is_some_and(|w| c.lies_on(w))) {
                 map.entry((pi, cd.line)).or_default().push(cd);
             }
         }
@@ -152,7 +154,8 @@ pub fn effective(point: &Value, wire: String) -> Value {
 
 /// Gives the connection of the wires `wires` (page index, wire ID) the number `number`,
 /// set by hand when `fixed` (decision 9 of plan 2.20). Its points placed by hand that give
-/// a number take it; without one, a point placed for the number does, in the middle of the
+/// a number take it, but not an automatic one: they give none then, so that the next numbering
+/// can change it. Without such a point, one placed for the number does, in the middle of the
 /// longest wire of its first page, and the other points placed for a number go. An empty
 /// number takes it away: points placed for a number go. Returns the number of points
 /// changed.
@@ -168,7 +171,7 @@ pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed
     for pi in numbers.iter().flat_map(|(wires, _)| wires.iter().map(|w| w.0)).collect::<BTreeSet<_>>() {
         let pg = &prj.pages[pi];
         lines.extend(pg.wires.iter().map(|w| ((pi, w.id), w)));
-        for (i, c) in pg.conn_defs.iter().enumerate().filter(|(_, c)| c.line != 0 && lines.get(&(pi, c.line)).is_some_and(|w| w.distance_to(c.pos) < ON_WIRE)) {
+        for (i, c) in pg.conn_defs.iter().enumerate().filter(|(_, c)| c.line != 0 && lines.get(&(pi, c.line)).is_some_and(|w| c.lies_on(w))) {
             at.entry((pi, c.line)).or_default().push(i);
         }
     }
@@ -181,12 +184,13 @@ pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed
         let by_hand: Vec<(usize, usize)> = points.iter().copied().filter(|p| !point(p).hidden && !point(p).number.is_empty()).collect();
         let mut hidden: Vec<(usize, usize)> = points.iter().copied().filter(|p| point(p).hidden).collect();
         hidden.sort_by_key(|p| point(p).id);
-        set.extend(by_hand.iter().map(|&(pi, i)| (pi, i, number)));
-        let keep = (by_hand.is_empty() && !number.is_empty()).then(|| hidden.first().copied()).flatten();
+        set.extend(by_hand.iter().map(|&(pi, i)| (pi, i, if fixed { number } else { "" })));
+        let on_placed = (by_hand.is_empty() || !fixed) && !number.is_empty();
+        let keep = on_placed.then(|| hidden.first().copied()).flatten();
         gone.extend(hidden.iter().filter(|&&p| Some(p) != keep));
         match keep {
             Some((pi, i)) => set.push((pi, i, number)),
-            None if by_hand.is_empty() && !number.is_empty() => placed.extend(label_line(&lines, wires).map(|(l, w)| (l, w.point_at(0.5), number))),
+            None if on_placed => placed.extend(label_line(&lines, wires).map(|(l, w)| (l, w.at_share(0.5), number))),
             None => {}
         }
     }
@@ -221,6 +225,15 @@ pub fn set_numbers(prj: &mut Project, numbers: &[(&[(usize, u64)], &str)], fixed
         }
     }
     n
+}
+
+/// Removes the points placed for another number than `number`, the one a point placed by hand
+/// gives the connection of the wires `wires`; those of a number set by hand only with
+/// `include_fixed`.
+pub fn remove_overridden(prj: &mut Project, wires: &[(usize, u64)], number: &str, include_fixed: bool) {
+    for &(pi, line) in wires {
+        prj.pages[pi].conn_defs.retain(|c| !(c.hidden && c.line == line && c.number != number && (include_fixed || !c.fixed)));
+    }
 }
 
 /// The page [`set_number`] places a point on for the number `number` of the connection of

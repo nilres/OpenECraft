@@ -984,7 +984,32 @@ fn a_connection_is_an_object_named_by_its_key() {
     assert!(obj.classes(&prj).is_empty());
     assert_eq!(get(&prj, &obj, "function.label"), "");
     assert!(set(&mut prj, &obj, "function.label", "x").is_err());
-    for missing in ["connection:10:0-99:0", "connection:10:0-11:99", "connection:10-11"] {
+    for missing in ["connection:10:0-99:0", "connection:10:0-11:99", "connection:10-11", "connection:10:0-10:0"] {
         assert!(Object::parse(&prj, missing).is_err(), "{missing}");
     }
+}
+
+#[test]
+fn the_properties_of_devices_are_the_same_while_their_symbols_are_kept() {
+    let prj = (openecraft_core::sample::EXAMPLES[0].build)();
+    let other = project();
+    let devices: Vec<Object> = prj.all_tags().into_iter().chain(["-none".to_string()]).map(Object::Device).collect();
+    let values = || -> Vec<String> {
+        let keys = ["device.functions", "device.main_position", "device.main_function", "device.main_reference", "device.aux_functions", "device.definition"];
+        let functions = prj.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| Object::Function(s.id));
+        let symbols = functions.flat_map(|f| ["function.symbol", "function.position", "function.label"].map(|k| get(&prj, &f, k)));
+        devices.iter().flat_map(|d| keys.map(|k| get(&prj, d, k))).chain(symbols).collect()
+    };
+    let plain = values();
+    let kept = keep_device_symbols(&prj);
+    assert_eq!(values(), plain);
+    assert!(find_symbol(&prj, u64::MAX).is_none());
+    assert_eq!(get(&other, &Object::Device("-M1".into()), "device.functions"), "1", "another project is read as it is");
+    let inner = keep_device_symbols(&other);
+    assert_eq!(get(&other, &Object::Device("-M1".into()), "device.functions"), "1");
+    assert_eq!(values(), plain);
+    drop(inner);
+    assert_eq!(values(), plain);
+    drop(kept);
+    assert_eq!(values(), plain);
 }

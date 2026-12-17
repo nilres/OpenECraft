@@ -10,7 +10,7 @@ use openecraft_api::Plugins;
 use openecraft_core::electrofluid::{self, DeviceGroup, GroupKind};
 use openecraft_core::engine::{FieldValue, Op, Origin, TypedOp};
 use openecraft_core::fluid::{self, Medium};
-use openecraft_core::model::{Project, ReportId, ReportKind, Wire};
+use openecraft_core::model::{ConnDef, Project, ReportId, ReportKind, Wire};
 use openecraft_core::netlist::Net;
 use openecraft_core::process::{self, PctLoop, Status};
 use openecraft_core::symbols::Category;

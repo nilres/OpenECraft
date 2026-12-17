@@ -155,3 +155,33 @@ fn the_hose_form_sets_what_changed() {
     set_hose(&mut w, &p);
     assert_eq!((w.color.as_str(), w.cross_section.as_str()), ("light blue", "8 mm"));
 }
+
+/// Regression: the form shows the number of the hose's definition point, so a number typed
+/// goes to the point too.
+#[test]
+fn a_hose_number_typed_goes_to_its_definition_point() {
+    use openecraft_core::model::ConnDef;
+    let mut prj = press();
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    let name = fluid::fluid_nets(&prj, &open).into_iter().next().expect("the press has hoses").net;
+    let net = open.nets.iter().find(|n| n.name == name).unwrap().clone();
+    let (pi, line) = net.wires[0];
+    let pos = prj.pages[pi].wires.iter().find(|w| w.id == line).unwrap().at_share(0.5);
+    let id = prj.new_id();
+    let mut cd = ConnDef { id, pos, line, number: "H7".into(), ..Default::default() };
+    cd.bind(&prj.pages[pi].wires);
+    prj.pages[pi].conn_defs.push(cd);
+    let mut session = Session::new(prj, None);
+    let number = |s: &Session| openecraft_core::wirenum::number_of(&s.prj, &net);
+    assert_eq!(number(&session), "H7");
+    openecraft_panes::app::open_copy(&mut session, |prj| {
+        edit_hose(prj, &net, None, Some(" H9 "));
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(number(&session), "H9");
+    assert!(session.prj.pages[pi].conn_defs.iter().any(|c| c.id == id && c.number == "H9"), "on the point placed by hand");
+    assert!(session.commit(true));
+    session.undo();
+    assert_eq!(number(&session), "H7");
+}

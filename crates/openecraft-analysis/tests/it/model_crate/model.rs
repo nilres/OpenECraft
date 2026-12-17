@@ -183,7 +183,8 @@ fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
         let pg: Page = serde_json::from_str(text).unwrap();
         assert_eq!(pg.own_grid(), None, "{text}");
     }
-    let mut pg = Page { grid: f32::NAN, ..Page::default() };
+    let mut pg = Page::default();
+    pg.grid = f32::NAN;
     assert_eq!(pg.own_grid(), None);
     pg.grid = 8.0;
     assert_eq!(pg.own_grid(), Some(8.0));
@@ -195,7 +196,8 @@ fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
 /// when the page is a drawing again.
 #[test]
 fn a_page_that_becomes_no_drawing_drops_its_grid_size() {
-    let mut pg = Page { grid: 8.0, ..Page::default() };
+    let mut pg = Page::default();
+    pg.grid = 8.0;
     pg.set_kind(PageKind::Graphic);
     assert_eq!(pg.own_grid(), Some(8.0));
     pg.set_kind(PageKind::Cover);
@@ -215,7 +217,8 @@ fn a_grid_size_out_of_range_never_reaches_the_next_save() {
         assert_eq!(again.grid, 0.0, "{text}");
     }
     for odd in [f32::INFINITY, f32::NAN, 3.7] {
-        let pg = Page { grid: odd, ..Page::default() };
+        let mut pg = Page::default();
+        pg.grid = odd;
         let text = serde_json::to_string(&pg).unwrap();
         assert!(!text.contains("grid"), "{text}");
         assert_eq!(serde_json::from_str::<Page>(&text).unwrap().grid, 0.0);
@@ -239,7 +242,7 @@ fn wire_numbers_of_an_older_file_move_onto_points() {
     assert!(!text.contains("number_fixed"), "{text}");
     let points: Vec<(u64, f32, P, bool, bool, &str)> = loaded.pages[0].conn_defs.iter().map(|c| (c.line, c.t, c.pos, c.hidden, c.fixed, c.number.as_str())).collect();
     assert_eq!(points, [(10, 0.5, p(20.0, 0.0), true, false, "5"), (11, 0.5, p(40.0, 10.0), true, true, "W7")]);
-    assert!(loaded.pages[0].conn_defs.iter().all(|c| c.on_line(&loaded.pages[0].wires)));
+    assert!(loaded.pages[0].conn_defs.iter().all(|c| loaded.pages[0].wires.iter().any(|w| w.id == c.line && c.lies_on(w))));
     assert_eq!(Project::from_json(&text).unwrap().to_json(), text, "the second save is the same");
 }
 

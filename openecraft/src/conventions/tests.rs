@@ -144,6 +144,10 @@ const STORE_MODULES: &[&str] = &[
     "crates/openecraft-core/src/storage/folder.rs",
     "crates/openecraft-core/src/storage/stamps.rs",
     "crates/openecraft-core/src/working_copy.rs",
+    // The session opens, saves and journals a project folder on the file system it is given
+    // (the browser's mirror; roadmap 3.30 slice 3).
+    "crates/openecraft-session/src/session.rs",
+    "crates/openecraft-session/src/copies.rs",
 ];
 
 /// The file calls of the standard library a store module must not make: `std::fs` (named
@@ -191,6 +195,98 @@ fn store_modules_call_files_only_through_the_file_system_layer() {
     assert!(found.is_empty(), "call files through `fs: &dyn FileSystem` (openecraft_core::fsys) instead:\n{}", found.join("\n"));
 }
 
+/// Functions of store modules that may read the clock of std: the writer thread of the
+/// operation journal (its batching and flush timers), which runs only where there are
+/// threads (not in the browser, where the journal writes inline). The rest of the file is
+/// checked, its imports too.
+const STD_CLOCK_CALLERS: &[(&str, &str)] = &[("crates/openecraft-core/src/store/journal.rs", "fn run(")];
+
+/// Modules outside the store that it calls and that must not read the clock of std either:
+/// the record of the computer the working copy keeps (its temporary file).
+const CLOCK_MODULES: &[&str] = &["crates/openecraft-model/src/working_copy.rs"];
+
+/// The calls of std that panic in the browser (`wasm32-unknown-unknown`: no clock, no
+/// process) and that a store module must not make: the time comes from the file system
+/// (`FileSystem::now`, the page's clock on the browser's mirror), a number of its own
+/// from `FileSystem::nonce` (roadmap 3.30 slice 3). Besides the calls: the time since
+/// (`elapsed`), std's monotonic clock (`Instant`, whose only source is the clock) and a
+/// clock imported under another name.
+fn std_clock_calls(text: &str) -> Vec<String> {
+    const CALLS: &[&str] = &["SystemTime::now", "process::id", ".elapsed("];
+    let words = |code: &str| code.split(|c: char| !c.is_alphanumeric() && c != '_').any(|w| w == "Instant");
+    let alias = |code: &str| code.trim_start().starts_with("use ") && code.contains(" as ") && (code.contains("SystemTime") || code.contains("time::"));
+    text.lines()
+        .filter_map(|line| {
+            let code = line.split("//").next().unwrap_or_default();
+            let call = CALLS.iter().find(|c| code.contains(*c)).copied().or_else(|| words(code).then_some("Instant")).or_else(|| alias(code).then_some("an alias of std's clock"));
+            call.map(|c| format!("{c} in `{}`", line.trim()))
+        })
+        .collect()
+}
+
+/// `text` without the function that starts with `function` (to the next `}` at the start of
+/// a line) and without the imports, which only that function may need.
+fn outside_function(text: &str, function: &str) -> String {
+    let mut inside = false;
+    let mut kept = String::new();
+    for line in text.lines() {
+        if line.starts_with(function) {
+            inside = true;
+        }
+        let import = line.starts_with("use ") && !line.contains(" as ");
+        if !inside && !import {
+            kept.push_str(line);
+            kept.push('\n');
+        }
+        if inside && line.starts_with('}') {
+            inside = false;
+        }
+    }
+    kept
+}
+
+#[test]
+fn store_modules_read_no_clock_or_process_of_std() {
+    let mut found = Vec::new();
+    for file in all_rust_files() {
+        let name = display(&file);
+        let in_store = STORE_MODULES.iter().any(|m| if m.ends_with('/') { name.starts_with(m) } else { name == *m });
+        if is_test_file(&file) || !(in_store || CLOCK_MODULES.contains(&name.as_str())) {
+            continue;
+        }
+        let mut text = std::fs::read_to_string(&file).unwrap();
+        if let Some((_, function)) = STD_CLOCK_CALLERS.iter().find(|(pinned, _)| *pinned == name) {
+            text = outside_function(&text, function);
+        }
+        found.extend(std_clock_calls(&text).into_iter().map(|c| format!("{name}: {c}")));
+    }
+    for (pinned, function) in STD_CLOCK_CALLERS {
+        let text = std::fs::read_to_string(root().join(pinned)).unwrap();
+        let body: String = text.lines().skip_while(|l| !l.starts_with(function)).take_while(|l| !l.starts_with('}')).collect::<Vec<_>>().join("\n");
+        assert!(!std_clock_calls(&body).is_empty(), "remove {pinned} `{function}` from STD_CLOCK_CALLERS, it no longer reads the clock");
+    }
+    for module in CLOCK_MODULES {
+        assert!(root().join(module).is_file(), "{module} moved: update CLOCK_MODULES");
+    }
+    assert!(found.is_empty(), "they panic in the browser: take the time from `fs.now()` and a number from `fs.nonce()` instead:\n{}", found.join("\n"));
+}
+
+#[test]
+fn the_clock_guard_finds_the_calls_of_std() {
+    assert_eq!(std_clock_calls("let t = std::time::SystemTime::now();").len(), 1);
+    assert_eq!(std_clock_calls("let t = Instant::now();\nlet p = std::process::id();").len(), 2);
+    assert!(std_clock_calls("let t = fs.now(); // not SystemTime::now").is_empty());
+    // The other ways to the clock: the time since, the type of std's monotonic clock, an alias.
+    assert_eq!(std_clock_calls("let age = UNIX_EPOCH.elapsed();\nlet d = t.elapsed();").len(), 2);
+    assert_eq!(std_clock_calls("fn wait(until: Option<Instant>) {}").len(), 1);
+    assert_eq!(std_clock_calls("use std::time::SystemTime as Clock;").len(), 1);
+    assert!(std_clock_calls("let t: SystemTime = fs.now(); // an Instantly kept time").is_empty());
+    // A pinned function is let through, not the rest of its file.
+    let journal = "use std::time::{Duration, Instant};\nfn inline() {\n    let t = Instant::now();\n}\nfn run(w: Writer) {\n    let t = Instant::now();\n}\n";
+    assert_eq!(std_clock_calls(&outside_function(journal, "fn run(")).len(), 1, "the inline path");
+    assert!(std_clock_calls(&outside_function("use std::time::Instant;\nfn run() {\n    Instant::now();\n}\n", "fn run(")).is_empty());
+}
+
 #[test]
 fn the_file_call_guard_finds_std_and_path_calls() {
     assert_eq!(file_calls("let b = std::fs::read(&p)?;").len(), 1);
@@ -214,7 +310,6 @@ fn the_file_call_guard_finds_std_and_path_calls() {
     assert!(file_calls("let n = 1; // std::fs::read").is_empty(), "comments at the end pass");
 }
 
-/// A pinned file that no longer uses the pinned API has to leave its list: the lists only shrink.
 /// Whether `text` allows or expects the lint `deprecated` (`allow(deprecated)`,
 /// `expect(unused, deprecated)`, …).
 fn allows_deprecated(text: &str) -> bool {
@@ -235,6 +330,7 @@ fn every_way_to_allow_deprecated_is_found() {
     assert!(!allows_deprecated(&format!("#[{lint}] #[allow(unused)] allow(not_{lint})")));
 }
 
+/// A pinned file that no longer uses the pinned API has to leave its list: the lists only shrink.
 fn assert_pins_in_use(pins: &[&str], uses: impl Fn(&str) -> bool) {
     let stale: Vec<_> = pins.iter().filter(|name| !uses(&std::fs::read_to_string(root().join(name)).unwrap())).collect();
     assert!(stale.is_empty(), "remove from the pinned list, they no longer use the API: {stale:?}");
@@ -400,7 +496,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("symbols", &["geom"]),
     ("symlib", &["geom", "model", "symbols"]),
     // 3 the project file format (data only)
-    ("model", &["geom", "graphics", "objectid", "properties", "structure", "symbols", "symlib", "units", "uuid"]),
+    ("model", &["geom", "graphics", "objectid", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
     // 4 evaluation of the model
     ("index", &["changes", "frame", "geom", "model", "properties", "references", "sections", "structure", "symbols", "symlib"]),
     ("netlist", &["changes", "device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
@@ -429,8 +525,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("potentials", &["functions", "model", "netlist", "wirenum"]),
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
     ("item_schemes", &["functions", "item_number", "model", "symbols"]),
-    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "units"]),
-    ("settings", &["model", "properties"]),
+    // text: device.shown_function_text is the function text a page shows (3.20, E6).
+    ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "units"]),
+    ("settings", &["history", "model", "properties"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "properties", "units"]),
     ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
@@ -481,7 +578,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("production", &["dxf", "dxf_header", "geom", "model", "netlist", "panel", "parts"]),
     ("parts", &["model", "symbols"]),
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
-    ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "structure"]),
+    ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols"]),
     ("compare", &["model", "objectid", "options", "panel", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),
@@ -537,7 +634,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel"]),
-    ("store", &["archive", "engine", "error_kind", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
+    ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
@@ -1177,8 +1274,8 @@ fn the_harness_text_guard_counts_writes_and_borrows() {
 /// `with_graphics`, so that they can stay on disk until a page is shown. Counted per file: every
 /// `.document`, `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call
 /// and whose holder is not one of [`OTHER_HOLDERS`], and the five names passed to a macro of the
-/// same file (`take_list!(shapes, …)` of `options` expands to `pg.shapes`). The readers move crate by crate;
-/// the last part makes the fields private.
+/// same file (`take_list!(shapes, …)` would expand to `pg.shapes`). The readers moved crate by crate;
+/// the last part made the fields private, so only the accessors themselves name them.
 const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
 
 /// Names of the drawn fields of a page.

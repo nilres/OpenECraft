@@ -38,6 +38,10 @@ pub struct Copied {
     pub title_blocks: Vec<String>,
     /// Names of the report schemes that came along.
     pub schemes: Vec<String>,
+    /// Names of the report definitions that came along with their pages.
+    pub report_defs: Vec<String>,
+    /// Keys of the page types that came along.
+    pub page_types: Vec<String>,
     /// Names of the layers that came along.
     pub layers: Vec<String>,
     /// Names of the connection classes that came along with wires of the class.
@@ -62,7 +66,7 @@ pub struct Copied {
 impl Copied {
     /// How many definitions were copied because the target lacked them.
     pub fn definitions(&self) -> usize {
-        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.layers.len() + self.connection_classes.len() + self.options.len() + self.networks.len() + self.properties.len()
+        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.report_defs.len() + self.page_types.len() + self.layers.len() + self.connection_classes.len() + self.options.len() + self.networks.len() + self.properties.len()
     }
 }
 
@@ -138,7 +142,7 @@ fn copy_title_block(from: &Project, to: &mut Project, name: &str, copied: &mut C
     }
 }
 
-/// Copies the plot frame, title block and report scheme a page names when `to` has
+/// Copies the plot frame, title block, report definition and report scheme a page names when `to` has
 /// none of that name; with the name of its own `to` draws the page in its own. The frame
 /// is the one `from`'s standards find. A report scheme is one of the page's report kind.
 fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
@@ -150,6 +154,15 @@ fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut C
         }
     }
     copy_title_block(from, to, &page.title_block, copied);
+    if let PageKind::Report(kind) = page.kind {
+        let frozen = page.report.as_ref().is_some_and(|r| r.frozen.is_some());
+        if !frozen && !to.forms.report_defs.iter().any(|d| d.name == kind.as_str()) {
+            if let Some(d) = from.forms.report_defs.iter().find(|d| d.name == kind.as_str()) {
+                to.forms.report_defs.push(d.clone());
+                copied.report_defs.push(d.name.clone());
+            }
+        }
+    }
     let scheme = page.report.as_ref().map(|r| r.scheme.as_str()).unwrap_or_default();
     if let (PageKind::Report(kind), false) = (page.kind, scheme.is_empty()) {
         let of = |s: &&crate::model::forms::ReportScheme| s.kind == kind && s.name == scheme;
@@ -162,6 +175,17 @@ fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut C
     }
 }
 
+/// Copies the page type of the project `from` that `page` names when `to` has none of that key.
+fn copy_page_type(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
+    if page.type_key.is_empty() || to.page_types.iter().any(|t| t.key == page.type_key) {
+        return;
+    }
+    if let Some(t) = from.page_types.iter().find(|t| t.key == page.type_key) {
+        to.page_types.push(t.clone());
+        copied.page_types.push(t.key.clone());
+    }
+}
+
 /// Copies the symbols the pages use and the parts `parts` that `to` lacks from `from`.
 fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeSet<String>, copied: &mut Copied) {
     let keys: BTreeSet<&str> = pages.iter().flat_map(|p| p.symbols.iter()).map(|s| crate::symlib::scale_of(&s.sym).0).collect();
@@ -170,7 +194,8 @@ fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeS
             continue;
         }
         if let Some(def) = from.symbols.iter().find(|s| s.key == key) {
-            to.symbols.push(def.clone());
+            // Its place in the order of the source says nothing here.
+            to.symbols.push(crate::symlib::UserSymbol { sort_key: String::new(), ..def.clone() });
             copied.symbols.push(key.to_string());
         }
     }
@@ -487,6 +512,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     let mut new = BTreeMap::new();
     for (pg, &i) in stage.pages.iter().zip(chosen) {
         copy_page_forms(&stage, to, pg, &mut copied);
+        copy_page_type(&stage, to, pg, &mut copied);
         copy_layers(&stage, to, page_layers(pg), &mut copied);
         copy_classes(&stage, to, pg.wires.iter().map(|w| &w.class).chain(pg.conn_defs.iter().map(|c| &c.class)), &mut copied);
         let mut page = pg.clone();
