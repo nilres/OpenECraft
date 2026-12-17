@@ -39,6 +39,7 @@ fn drawing_commands_make_only_typed_ops() {
     go(&mut prj, "send_to_back", json!({"page": pg, "ids": [sym]}));
     go(&mut prj, "add_cable_definition", json!({"page": pg, "points": [[50, 0], [50, 20]]}));
     go(&mut prj, "add_connection_definition", json!({"page": pg, "x": 70, "y": 10}));
+    go(&mut prj, "place_definition_point", json!({"page": pg, "line": wire, "t": 0.25}));
     go(&mut prj, "add_t_junction", json!({"page": pg, "x": 40, "y": 10, "direction": "down"}));
     go(&mut prj, "add_corner", json!({"page": pg, "x": 220, "y": 30}));
     go(&mut prj, "add_crossing", json!({"page": pg, "x": 240, "y": 40}));
@@ -372,6 +373,8 @@ fn native_wiring_connections_expose_stable_pin_identities() {
     let connections = run(&mut s,"list_connections",json!({})).unwrap();
     let connection=&connections[0];
     assert_eq!(connection["route_traced"],true);
+    let (lo,hi)=if a["id"].as_u64()<b["id"].as_u64() {((&a,1),(&b,0))} else {((&b,0),(&a,1))};
+    assert_eq!(connection["key"],format!("{}:{}-{}:{}",lo.0["id"],lo.1,hi.0["id"],hi.1),"the sorted pair of the connection points");
     let project=s.project().unwrap();
     let wires:Vec<_>=project.pages[0].wires.iter().map(|w|json!({"page":project.pages[0].id,"id":w.id})).collect();
     assert_eq!(connection["wires"],json!(wires));
@@ -525,6 +528,19 @@ fn ambiguous_connection_points_need_an_id() {
 }
 
 #[test]
+fn a_connection_point_of_a_terminal_is_found_as_the_reports_name_it() {
+    let mut s = new_session();
+    for x in [40, 80] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "term", "x": x, "y": 40, "tag": "-X1" })).unwrap();
+    }
+    // Both terminals have a point 2: the strip alone does not say which.
+    assert!(run(&mut s, "connect", json!({ "page": "1", "from": "-X1:2", "to": "-X1:2:2" })).is_err());
+    run(&mut s, "connect", json!({ "page": "1", "from": "-X1:1:2", "to": "-X1:2:2" })).unwrap();
+    let w = &s.project().unwrap().pages[0].wires[0];
+    assert_eq!((w.a.x.min(w.b.x), w.a.x.max(w.b.x)), (40.0, 80.0));
+}
+
+#[test]
 fn items_move_with_their_wires_and_can_be_deleted() {
     let mut s = new_session();
     let coil = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100 })).unwrap();
@@ -553,6 +569,71 @@ fn locked_pages_are_not_changed() {
     assert!(err.contains("released pages 1") && err.contains("start_revision"), "{err}");
 }
 
+/// Regression: a number typed for a wire goes to the definition points of its connection,
+/// so a point on a released page refuses it.
+#[test]
+fn a_number_typed_is_refused_for_a_point_on_a_released_page() {
+    let mut prj = Project::new_default();
+    let mut second = prj.pages[0].clone();
+    (second.id, second.name) = (prj.new_id(), "2".into());
+    prj.pages.push(second);
+    let def = prj.symbol("intr").unwrap();
+    let pin = def.pin_world(0, p(100.0, 100.0), 0, false);
+    let mut wires = Vec::new();
+    for pi in 0..2 {
+        let (sid, wid) = (prj.new_id(), prj.new_id());
+        prj.pages[pi].symbols.push(SymbolInst { id: sid, sym: "intr".into(), label: "X1".into(), pos: p(100.0, 100.0), ..Default::default() });
+        prj.pages[pi].wires.push(Wire { id: wid, a: pin, b: p(pin.x, pin.y - 40.0), ..Default::default() });
+        wires.push(wid);
+    }
+    let mut cd = ConnDef { id: prj.new_id(), pos: p(pin.x, pin.y - 20.0), number: "W7".into(), ..Default::default() };
+    cd.bind(&prj.pages[1].wires);
+    prj.pages[1].conn_defs.push(cd);
+    prj.pages[1].locked = true;
+    let open = openecraft_core::netlist::Netlist::build(&prj, false);
+    assert_eq!(openecraft_core::wirenum::unit_of_wire(&prj, &open, wires[0]).unwrap().wires.len(), 2, "one connection over both pages");
+    let mut s = crate::builtin::testing::with_project(prj);
+    let err = run(&mut s, "update_wire", json!({ "page": "1", "id": wires[0], "number": "W8" })).unwrap_err();
+    assert!(err.contains("released pages 2"), "{err}");
+    let prj = s.project().unwrap();
+    assert_eq!(prj.pages[1].conn_defs[0].number, "W7");
+    assert!(prj.pages[0].conn_defs.is_empty(), "no point placed for the number");
+    // Other values are still taken.
+    run(&mut s, "update_wire", json!({ "page": "1", "id": wires[0], "color": "BU" })).unwrap();
+}
+
+/// Regression: a connection without a point gets one on its label wire; on a released page
+/// that wire refuses the number typed on another page.
+#[test]
+fn a_number_typed_is_refused_where_its_point_would_go_on_a_released_page() {
+    let mut prj = Project::new_default();
+    let mut second = prj.pages[0].clone();
+    (second.id, second.name) = (prj.new_id(), "2".into());
+    prj.pages.push(second);
+    let def = prj.symbol("intr").unwrap();
+    let pin = def.pin_world(0, p(100.0, 100.0), 0, false);
+    let mut wires = Vec::new();
+    for pi in 0..2 {
+        let (sid, wid) = (prj.new_id(), prj.new_id());
+        prj.pages[pi].symbols.push(SymbolInst { id: sid, sym: "intr".into(), label: "X1".into(), pos: p(100.0, 100.0), ..Default::default() });
+        prj.pages[pi].wires.push(Wire { id: wid, a: pin, b: p(pin.x, pin.y - 40.0), ..Default::default() });
+        wires.push(wid);
+    }
+    prj.pages[0].locked = true;
+    let name = prj.pages[0].name.clone();
+    let mut s = crate::builtin::testing::with_project(prj);
+    let err = run(&mut s, "update_wire", json!({ "page": "2", "id": wires[1], "number": "W8" })).unwrap_err();
+    assert!(err.contains(&format!("released pages {name}")), "{err}");
+    assert!(s.project().unwrap().pages.iter().all(|pg| pg.conn_defs.is_empty()), "no point placed");
+    // Unlocked, the point goes there.
+    s.project_mut().unwrap().pages[0].locked = false;
+    let done = run(&mut s, "update_wire", json!({ "page": "2", "id": wires[1], "number": "W8" })).unwrap();
+    assert_eq!(done["number"], "W8");
+    assert_eq!(s.project().unwrap().pages[0].conn_defs[0].number, "W8");
+    let colored = run(&mut s, "update_wire", json!({ "page": "2", "id": wires[1], "color": "BU" })).unwrap();
+    assert_eq!(colored["number"], "W8", "read from the connection, the point is on another page");
+}
+
 #[test]
 fn routing_autoconnect_and_definitions() {
     let mut s = new_session();
@@ -573,8 +654,46 @@ fn routing_autoconnect_and_definitions() {
     assert!(cd["wires_changed"].as_u64().unwrap() >= 1);
     let prj = s.project().unwrap();
     let w = prj.pages[0].wires.iter().find(|w| w.id == wire).unwrap();
-    assert_eq!((w.number.as_str(), w.color.as_str()), ("W5", "BU"));
+    assert_eq!(w.color, "BU");
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    assert_eq!(openecraft_core::wirenum::number_of(prj, &open.nets[open.wire_net[&wire]]), "W5");
+    // The answers give the number of the point.
+    assert_eq!(run(&mut s, "update_wire", json!({ "page": "1", "id": wire })).unwrap()["number"], "W5");
+    let page = run(&mut s, "get_page", json!({ "page": "1" })).unwrap();
+    assert!(page["wires"].as_array().unwrap().iter().any(|w| w["id"] == wire && w["number"] == "W5"), "{page}");
+    // A number typed for the wire is the point's too.
+    assert_eq!(run(&mut s, "update_wire", json!({ "page": "1", "id": wire, "number": "W6" })).unwrap()["number"], "W6");
+    let prj = s.project().unwrap();
+    assert_eq!(openecraft_core::wirenum::number_of(prj, &open.nets[open.wire_net[&wire]]), "W6");
     assert!(run(&mut s, "add_connection_definition", json!({ "page": "1", "x": 300, "y": 10 })).is_err());
+    // Placed by its line: bound to it at the share given.
+    let placed = run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": 0.5, "color": "RD" })).unwrap();
+    let prj = s.project().unwrap();
+    let c = prj.pages[0].conn_defs.iter().find(|c| Some(c.id) == placed["id"].as_u64()).unwrap();
+    let w = prj.pages[0].wires.iter().find(|w| w.id == wire).unwrap();
+    assert_eq!((c.line, c.t, c.pos), (wire, 0.5, w.a + (w.b - w.a) * 0.5));
+    assert_eq!(w.color, "BU", "the point placed there first wins: as near the source, lower ID");
+    for t in [-0.1, 1.5] {
+        assert!(run(&mut s, "place_definition_point", json!({ "page": "1", "line": wire, "t": t })).unwrap_err().contains("0 to 1"));
+    }
+    assert_eq!(run(&mut s, "place_definition_point", json!({ "page": "1", "line": 999_999, "t": 0.5 })).unwrap_err(), "No wire with id 999999");
+    // On no line: a connection not drawn yet, from one coil to the other (F06.8).
+    let k9 = s.project().unwrap().pages[0].symbols.iter().find(|x| x.tag == "-K9").unwrap().id;
+    let (from, to) = (format!("{}:0", coil["id"]), format!("{k9}:0"));
+    let planned = run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "from": from, "to": to, "number": "W42" })).unwrap();
+    assert_eq!(planned["wires_changed"], 0);
+    let listed = run(&mut s, "list_connections", json!({})).unwrap();
+    let key = openecraft_core::model::connection::ConnectionKey::new((coil["id"].as_u64().unwrap(), 0), (k9, 0)).to_string();
+    let c = listed.as_array().unwrap().iter().find(|c| c["key"] == key.as_str()).unwrap();
+    assert_eq!((c["number"].as_str(), c["wires"].as_array().map(Vec::len)), (Some("W42"), Some(0)));
+    assert_eq!(c["from"]["symbol"], coil["id"]);
+    // Planned again, ends swapped: the same point takes the new number.
+    let again = run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "from": to, "to": from, "number": "W43" })).unwrap();
+    assert_eq!(again["id"], planned["id"]);
+    let points: Vec<&ConnDef> = s.project().unwrap().pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.planned().is_some()).collect();
+    assert_eq!(points.iter().map(|c| c.number.as_str()).collect::<Vec<_>>(), ["W43"]);
+    assert!(run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "from": from, "to": from })).unwrap_err().contains("two different"));
+    assert_eq!(run(&mut s, "place_definition_point", json!({ "page": "1", "line": 0, "from": from, "to": "999999:0" })).unwrap_err(), "No connection point 999999:0");
 
     let cable = run(&mut s, "add_cable_definition", json!({ "page": "1", "points": [[30, 60], [50, 60]] })).unwrap();
     assert_eq!(cable["cores"].as_array().unwrap().len(), 1);
@@ -598,6 +717,27 @@ fn texts_with_style_placeholders_and_links() {
     let item = s.project().unwrap().pages[0].texts.iter().find(|t| t.id == id).cloned().unwrap();
     assert!(item.path_function && item.link == "https://example.org" && item.width == 40.0);
     assert_eq!(run(&mut s, "update_text", json!({ "page": "1", "id": 999 })).unwrap_err(), "No text with id 999");
+}
+
+#[test]
+fn arrow_heads_are_set_at_the_ends_of_open_shapes() {
+    let mut s = new_session();
+    let page = &mut s.project_mut().unwrap().pages[0];
+    let line = Shape { id: 9001, b: p(40.0, 0.0), ..Default::default() };
+    let rect = Shape { id: 9002, kind: ShapeKind::Rect, b: p(40.0, 20.0), ..Default::default() };
+    page.graphics_mut().shapes_mut().extend([line, rect]);
+    let r = run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "end": "Filled" })).unwrap();
+    assert_eq!((r["start"].as_str(), r["end"].as_str()), (Some("none"), Some("filled")));
+    let r = run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "open" })).unwrap();
+    assert_eq!((r["start"].as_str(), r["end"].as_str()), (Some("open"), Some("filled")));
+    let shape = |s: &crate::builtin::testing::Session| s.project().unwrap().pages[0].graphics().shapes().iter().find(|x| x.id == 9001).cloned().unwrap();
+    assert_eq!((shape(&s).start_arrow, shape(&s).end_arrow), (LineEnd::Open, LineEnd::Filled));
+    assert!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "none", "end": "barbed" })).unwrap_err().contains("barbed"));
+    assert_eq!(shape(&s).start_arrow, LineEnd::Open, "a refused call changes nothing");
+    assert!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9002, "end": "open" })).is_err());
+    assert_eq!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 999, "end": "open" })).unwrap_err(), "No shape with id 999");
+    run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "none", "end": "none" })).unwrap();
+    assert_eq!((shape(&s).start_arrow, shape(&s).end_arrow), (LineEnd::None, LineEnd::None));
 }
 
 #[test]
@@ -1113,6 +1253,35 @@ fn update_sheet_wire_bend_and_straighten() {
         if offsets == json!([]) { assert!(result["bezier_offsets"].is_null()); }
         else { assert_eq!(result["bezier_offsets"],json!([[4.0,12.0],[-4.0,12.0]])); }
     }
+}
+
+/// On a bent wire the share given is the one stored: that of the drawn length from end `a`.
+#[test]
+fn a_point_placed_on_a_bent_wire_stores_the_share_of_its_place() {
+    let mut s = new_session();
+    let id = run(&mut s, "add_wire", json!({"page": "1", "points": [[40, 40], [80, 40]]})).unwrap()["ids"][0].as_u64().unwrap();
+    run(&mut s, "update_wire", json!({"page": "1", "id": id, "bezier_offsets": [[0, 20], [0, 20]]})).unwrap();
+    let placed = run(&mut s, "place_definition_point", json!({"page": "1", "line": id, "t": 0.5})).unwrap();
+    let pg = &s.project().unwrap().pages[0];
+    let c = pg.conn_defs.iter().find(|c| Some(c.id) == placed["id"].as_u64()).unwrap();
+    let w = pg.wires.iter().find(|w| w.id == id).unwrap();
+    assert!(c.pos.dist(w.point_at(0.5)) < 1e-3, "{c:?}");
+    assert_eq!(c.line, id);
+    assert!((c.t - 0.5).abs() < 1e-4, "{c:?}");
+}
+
+/// Where wires cross, the values go to the connection of the wire asked for.
+#[test]
+fn a_point_placed_on_a_crossing_defines_the_wire_asked_for() {
+    let mut s = new_session();
+    let mut add = |points: Value| run(&mut s, "add_wire", json!({"page": "1", "points": points})).unwrap()["ids"][0].as_u64().unwrap();
+    let (over, id) = (add(json!([[60, 20], [60, 60]])), add(json!([[40, 40], [80, 40]])));
+    let placed = run(&mut s, "place_definition_point", json!({"page": "1", "line": id, "t": 0.5, "color": "RD"})).unwrap();
+    assert_eq!(placed["wires_changed"], 1);
+    let pg = &s.project().unwrap().pages[0];
+    let color = |id: u64| pg.wires.iter().find(|w| w.id == id).unwrap().color.as_str();
+    assert_eq!((color(id), color(over)), ("RD", ""));
+    assert_eq!(pg.conn_defs[0].line, id);
 }
 
 #[test]
@@ -1775,7 +1944,7 @@ fn turning_back_keeps_the_labels_of_the_corner() {
 /// A corner leg with other properties than the wire keeps them: it does not fold.
 #[test]
 fn turning_back_keeps_a_corner_with_its_own_properties() {
-    for change in [json!({"color":"BU"}), json!({"number":"7"})] {
+    for change in [json!({"color":"BU"}), json!({"cross_section":"2.5 mm²"})] {
         let mut s = new_session();
         let (arrow, across) = arrow_turned(&mut s);
         let mut args = json!({"page":"1","id":across});
@@ -1788,6 +1957,22 @@ fn turning_back_keeps_a_corner_with_its_own_properties() {
         assert!(kept.same_properties(&leg), "{change}");
         assert!(breaker_turned_nets(s.project().unwrap()), "{change}");
     }
+}
+
+/// A number is on a definition point, no property of the wire: the corner folds, the
+/// connection keeps its number.
+#[test]
+fn turning_back_folds_a_numbered_corner_and_keeps_the_number() {
+    let mut s = new_session();
+    let (arrow, across) = arrow_turned(&mut s);
+    let answer = run(&mut s, "update_wire", json!({"page":"1","id":across,"number":"7"})).unwrap();
+    assert_eq!(answer["number"], "7");
+    run(&mut s, "update_symbol", json!({"page":"1","id":arrow,"rotation":0})).unwrap();
+    let prj = s.project().unwrap();
+    assert!(prj.pages[0].wires.iter().all(|w| w.id != across), "the corner folds");
+    let open = openecraft_core::netlist::Netlist::build(prj, false);
+    let numbers = openecraft_core::wirenum::wire_numbers(prj, &open, None);
+    assert!(prj.pages[0].wires.iter().all(|w| numbers.get(&w.id).is_some_and(|n| n == "7")), "{numbers:?}");
 }
 
 /// A cable definition line across the corner leg keeps the corner: a straight wire
@@ -2705,4 +2890,34 @@ fn polylines_and_polygons_become_splines_by_an_option() {
         let e = pl.run(pl.command(cmd).unwrap(), &mut p, args.as_object().unwrap()).unwrap_err();
         assert!(e.contains(text), "{args}: {e}");
     }
+}
+
+#[test]
+fn a_function_placed_once_more_shows_its_connection_point_designations() {
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    let pins = |prj: &Project, page: usize| prj.pages[page].symbols.last().unwrap().pins.clone();
+    prj.pages[0].symbols.iter_mut().find(|s| s.id == 402).unwrap().pins = vec!["23".into(), "24".into()];
+    let after = step(&p, &prj, "place_function", json!({"id": 402, "page": "3", "symbol": "no", "x": 60, "y": 60}), true, &[3]);
+    assert_eq!(pins(&after, 2), ["23", "24"]);
+    // A symbol of another kind has its own.
+    let after = step(&p, &prj, "place_function", json!({"id": 402, "page": "3", "symbol": "coil", "x": 60, "y": 60}), true, &[3]);
+    assert_ne!(pins(&after, 2), ["23", "24"]);
+}
+
+#[test]
+fn place_function_refuses_a_device_mounted_with_its_fluid_group_or_valve() {
+    use crate::builtin::step_testing::refused;
+    let (p, _) = setup();
+    let mut prj = with_enclosure();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 900, tag: "-QM1".into(), ..Default::default() });
+    let args = json!({"id": 400, "enclosure": "CAB", "x": 100, "y": 100});
+    let placed = "already placed as panel_2d in enclosure CAB";
+    let mut coil = prj.clone();
+    coil.fluid.links.insert("-QM1".into(), vec!["-K1".into()]);
+    assert!(refused(&p, &coil, "place_function", args.clone()).contains(placed));
+    let mut member = prj.clone();
+    member.fluid.groups.push(openecraft_core::electrofluid::DeviceGroup { tag: "-QM1".into(), members: vec!["-K1".into()], ..Default::default() });
+    assert!(refused(&p, &member, "place_function", args.clone()).contains(placed));
+    step(&p, &prj, "place_function", args, true, &[]);
 }

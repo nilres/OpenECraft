@@ -63,6 +63,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("prefix", Kind::Str, tr_const!("In front of the page name (default /)")),
             optional("separator", Kind::Str, tr_const!("Between page and column (default .)")),
             optional("row", Kind::Bool, tr_const!("Show the row after the column")),
+            optional("row_separator", Kind::Str, tr_const!("Between column and row when row is shown (default: same as separator; empty string joins them, e.g. /3.4B)")),
             optional("structure", Kind::Str, tr_const!("Structure of the target page: different (default), always or never")),
             optional("page", Kind::Str, tr_const!("Page of the target: full (default) or local (number within the section if both pages are in the same section)")),
             optional("interruptions", Kind::Str, tr_const!("Interruption points refer to: all (default), star, pairs or chain")),
@@ -153,6 +154,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("explode_axis", Kind::Str, tr_const!("Model view: the axis (x, y or z) the parts move apart along")),
             optional("dimension", Kind::Str, tr_const!("Model view: adds a dimension between two points of the model in mm: x1,y1,z1,x2,y2,z2; none: removes all dimensions")),
             optional("lineup", Kind::Bool, tr_const!("Model view: the whole line-up the enclosure is bayed in instead of the enclosure alone")),
+            optional("mounting_face", Kind::Str, tr_const!("Mounting layout: the one face shown alone, larger and with the legend plates of its devices (plate, door, left, right, rear, roof or bottom); all: every face that carries items")),
         ],
         run: set_page,
     },
@@ -350,8 +352,10 @@ fn list_pages(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
-    let pg = &prj.pages[page_index(prj, a.req("page"))?];
+    let pi = page_index(prj, a.req("page"))?;
+    let pg = &prj.pages[pi];
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+    let numbers = openecraft_core::wirenum::wire_numbers(prj, &open, Some(pi));
     let mut v = page_json(pg);
     let symbols = prj.symbol_table();
     v["symbols"] = pg
@@ -372,7 +376,7 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
                 "id": w.id,
                 "from": xy(w.a),
                 "to": xy(w.b),
-                "number": w.number,
+                "number": numbers.get(&w.id).cloned().unwrap_or_default(),
                 "color": w.color,
                 "cross_section": w.cross_section,
                 "class": w.class,
@@ -617,6 +621,19 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         ctx.set(id, PropRef::PageGrid, Prop::Num(g))?;
     }
+    if let Some(t) = a.str("mounting_face") {
+        if !matches!(ctx.project().pages[i].kind, PageKind::Mounting(_)) {
+            return Err(tr_fmt!("Page {} is no mounting layout", ctx.project().pages[i].name));
+        }
+        let key = match t.trim().to_ascii_lowercase().as_str() {
+            "" | "all" => String::new(),
+            k => match openecraft_core::panel::Face::from_key(k).filter(|f| openecraft_core::panel::Face::ALL.contains(f)) {
+                Some(f) => f.key().to_string(),
+                None => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown face: {}", t))),
+            },
+        };
+        ctx.set(id, PropRef::PageMountingFace, Prop::Text(key))?;
+    }
     if let Some(plan) = plan_of(ctx.project(), i, a)? {
         ctx.set(id, PropRef::PagePlan, Prop::Plan(Box::new(plan)))?;
     }
@@ -685,6 +702,9 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.value("row").and_then(Value::as_bool) {
             x.row = v;
         }
+        if let Some(v) = a.str("row_separator") {
+            x.row_separator = if v == x.separator { None } else { Some(v.to_string()) };
+        }
         if let Some(v) = a.value("contact_image").and_then(Value::as_bool) {
             x.hide_contact_image = !v;
         }
@@ -742,7 +762,7 @@ fn set_cross_references(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             InterruptionMode::Pairs => "pairs",
             InterruptionMode::Chain => "chain",
         };
-        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "first_only": x.first_only }))
+        Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "row_separator": x.effective_row_separator(), "structure": structure, "page": page, "interruptions": interruptions, "interruption_text": x.interruption_text, "contact_image": !x.hide_contact_image, "contact_image_devices": x.contact_image_devices, "contact_image_place": x.contact_image_place.code(), "contact_image_form": x.contact_image_form.code(), "first_only": x.first_only }))
     })
 }
 

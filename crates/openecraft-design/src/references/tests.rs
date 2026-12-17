@@ -411,3 +411,24 @@ fn a_function_that_shows_no_references_lists_no_placements() {
     prj.pages[0].symbols[0].values.insert(DISPLAY_PROPERTY.into(), "Never".into());
     assert_eq!(targets(&prj, 100), (vec![], vec![]));
 }
+
+/// Many overviews of one device on several pages: each function finds its own, in schematic order.
+#[test]
+fn each_function_of_a_strip_finds_its_placements_among_many() {
+    let mut prj = drawn_again();
+    let terminal = |id: u64, n: u64, function: u64| SymbolInst { id, sym: "term".into(), tag: "-X1".into(), pos: p(10. + n as f32 * 5., 200.), function, ..Default::default() };
+    prj.pages[0].symbols.extend((0..40).map(|n| terminal(1000 + n, n, 0)));
+    for (page, first) in [(1, 2000), (2, 3000)] {
+        // Right to left, so the order is not that of the list.
+        prj.pages[page].symbols.extend((0..40).rev().map(|n| terminal(first + n, n, 1000 + n)));
+    }
+    prj.pages[2].symbols.push(SymbolInst { pos: p(60., 250.), ..terminal(4000, 0, 1005) });
+    let idx = Index::build(&prj);
+    for n in 0..40 {
+        let found: Vec<u64> = placed(&prj, &idx.devices["-X1"], 1000 + n).iter().map(|l| l.sym_id).collect();
+        // The page in multi-line before the overview page.
+        let mut want = vec![2000 + n, 3000 + n];
+        want.extend((n == 5).then_some(4000));
+        assert_eq!(found, want, "{n}");
+    }
+}

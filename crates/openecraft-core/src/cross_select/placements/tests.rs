@@ -1,6 +1,7 @@
 use super::*;
-use crate::model::{Page, PageKind, SymbolInst};
-use crate::panel::{Enclosure, ItemKind, PanelItem};
+use crate::model::page_types::PageType;
+use crate::model::{Page, PageKind};
+use crate::panel::{Enclosure, PanelItem};
 use crate::sample::demo_project;
 
 #[test]
@@ -34,4 +35,54 @@ fn a_device_is_placed_on_a_schematic_page_as_a_single_line_symbol_on_an_overview
     assert_eq!(found, vec![("single_line", Container::Page(n - 2), 9001), ("overview", Container::Page(n - 1), 9002), ("panel_2d", Container::Enclosure(prj.layout.enclosures.len() - 1), 9003)]);
     assert_eq!((all.last().unwrap().x, all.last().unwrap().y), (10.0, 20.0));
     assert!(placements(&prj, "-NOPE").is_empty());
+}
+
+#[test]
+fn an_overview_symbol_on_a_schematic_page_is_an_overview() {
+    let mut prj = demo_project();
+    // No built-in symbol outside the single-line and P&ID sets is one; those of imported libraries are.
+    let mut own = crate::symlib::from_def(&prj.symbol("sl_cb").unwrap(), &prj.symbols);
+    let key = own.key.clone();
+    own.single_line = false;
+    prj.symbols.push(own);
+    prj.pages.push(Page::default());
+    let page = prj.pages.len() - 1;
+    for (sym, ty) in [("cb3", "multi_line"), ("sl_cb", "single_line"), (key.as_str(), "overview")] {
+        assert_eq!(symbol_type(&prj, page, sym).key, ty, "{sym}");
+    }
+}
+
+#[test]
+fn a_placement_is_analysed_as_the_netlist_reads_it() {
+    let mut prj = Project { pages: Vec::new(), ..Project::default() };
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..PageType::default() });
+    prj.page_types.push(PageType { key: "wired".into(), base: "overview".into(), analysed: true, ..PageType::default() });
+    for (id, kind, page_type, sym, analysed) in [
+        (1, PageKind::Schematic, "", "motor3", true),
+        (2, PageKind::Schematic, "", "sl_motor", false),
+        (3, PageKind::Schematic, "draft", "motor3", false),
+        (4, PageKind::Overview, "", "motor3", false),
+        (5, PageKind::Overview, "wired", "motor3", true),
+    ] {
+        let symbol = SymbolInst { id, sym: sym.into(), tag: "-M7".into(), ..SymbolInst::default() };
+        let mut page = Page::new(id, &id.to_string(), "", kind);
+        (page.type_key, page.symbols) = (page_type.into(), vec![symbol]);
+        prj.pages.push(page);
+        assert_eq!(placements(&prj, "-M7").last().map(|p| (p.id, p.analysed)), Some((id, analysed)));
+    }
+    // A further placement of the first one, on a page the netlist reads.
+    let symbol = SymbolInst { id: 6, sym: "motor3".into(), tag: "-M7".into(), function: 1, ..SymbolInst::default() };
+    let mut page = Page::new(6, "6", "", PageKind::Schematic);
+    page.symbols = vec![symbol];
+    prj.pages.push(page);
+    assert_eq!(placements(&prj, "-M7").last().map(|p| (p.id, p.analysed)), Some((6, false)));
+}
+
+#[test]
+fn what_has_no_tag_or_is_no_device_is_not_listed() {
+    let mut prj = demo_project();
+    prj.pages[0].symbols.push(SymbolInst { id: 9001, sym: "motor3".into(), ..SymbolInst::default() });
+    prj.layout.enclosures.push(Enclosure { items: vec![PanelItem { id: 9002, kind: ItemKind::Rail, tag: "-M1".into(), ..PanelItem::default() }], ..Enclosure::default() });
+    assert!(placements(&prj, "").is_empty());
+    assert!(placements(&prj, "-M1").iter().all(|p| p.id != 9002));
 }

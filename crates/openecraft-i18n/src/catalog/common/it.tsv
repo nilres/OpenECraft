@@ -42,6 +42,7 @@ At rest	A riposo
 Automatic	Automatico
 Automation	Automazione
 Aux	Aus.
+Average	Media
 Average illuminance	Illuminamento medio
 Barrier	Barriera
 Below	Sotto
@@ -120,6 +121,7 @@ Connecting…	Connessione in corso…
 Connection class	Classe di collegamento
 Connection class {} already exists	La classe di collegamento {} esiste già
 Connection point	Punto di connessione
+Connection point {}	Punto di connessione {}
 Connection points	Punti di connessione
 Connections	Collegamenti
 Connector	Connettore
@@ -184,6 +186,7 @@ Diode	Diodo
 Direction	Direzione
 Discard	Scarta
 Discard changes	Scarta le modifiche
+Discard the unsaved changes of {}?	Ignorare le modifiche non salvate di {}?
 Disconnector, main switch	Sezionatore, interruttore generale
 Display	Visualizzazione
 Document	Documento
@@ -376,6 +379,7 @@ Maintenance factor	Fattore di manutenzione
 Manufacturer	Produttore
 Manufacturers	Produttori
 Manufacturing	Produzione
+Markers	Marcatori
 Marking	Marcatura
 Match case	Maiuscole/minuscole
 Material	Materiale
@@ -498,7 +502,6 @@ OK	OK
 Off	Disattivato
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
-Only the items of this kind, e.g. part, symbol or title_block	Solo gli elementi di questo tipo, ad es. part, symbol o title_block
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
 OpenECraft	OpenECraft
@@ -523,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Indirizzo PLC {} usato su più schede: {}
 PLC address {} used {} times on card {}	Indirizzo PLC {} usato {} volte sulla scheda {}
 PLC card	Scheda PLC
+PLC channels	Canali PLC
 PV array	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unità di imballaggio
@@ -598,6 +602,7 @@ Previous page	Pagina precedente
 Price	Prezzo
 Price unit	Unità di prezzo
 Privacy	Privacy
+Problem	Problema
 Problems	Problemi
 Process engineering	Ingegneria di processo
 Product	Prodotto
@@ -761,7 +766,6 @@ Stand-offs	Distanziali
 Standard	Norma
 Standards	Norme
 Start	Inizio
-Start page	Pagina iniziale
 Started	Avviato
 State	Stato
 Status	Stato
@@ -808,6 +812,7 @@ Texts	Testi
 The PLC plugin is switched off	Il plugin PLC è disattivato
 The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The doors shown closed (otherwise they are left out and the inside shows)	Le porte mostrate chiuse (altrimenti sono omesse e si vede l'interno)
+The first {} of {} rows	Le prime {} di {} righe
 The freestanding PV array {} stands outside the plot boundary	Il campo FV a terra {} è fuori dal confine del lotto
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	L'abbagliamento viene valutato in posti a sedere ipotizzati: su una griglia, da seduti, guardando lungo entrambi gli assi del locale
 The glare rating UGR {} is above its limit of {}	L'indice di abbagliamento UGR {} supera il suo limite di {}
@@ -871,6 +876,7 @@ Unknown parameter: {}	Parametro sconosciuto: {}
 Unknown part: {}	Articolo sconosciuto: {}
 Unknown property: {}	Proprietà sconosciuta: {}
 Unknown report scheme: {}	Schema di report sconosciuto: {}
+Unknown report step: {}	Passo di report sconosciuto: {}
 Unknown report: {}	Report sconosciuto: {}
 Unknown scheme: {}	Schema sconosciuto: {}
 Unknown segment	Segmento sconosciuto
@@ -954,6 +960,7 @@ yes	sì
 {} is missing at this revision	{} manca in questa revisione
 {} is not a PNG or JPEG image	{} non è un'immagine PNG o JPEG
 {} is not defined	{} non è definito
+{} is used by: {}	{} è usato da: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, uniformità {}
 {} mm	{} mm

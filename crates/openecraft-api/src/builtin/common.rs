@@ -25,10 +25,26 @@ pub fn snake(debug: impl std::fmt::Debug) -> String {
     out
 }
 
-/// A report of the registry (built-in or of a plugin) by name.
-pub fn report_id(plugins: &Plugins, name: &str) -> Result<ReportId, String> {
-    let name = name.trim().to_ascii_lowercase().replace('-', "_");
-    plugins.report(&name).map(|r| ReportId::new(&r.name)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report: {}", name)))
+/// A report of the registry (built-in or of a plugin) by name, or one of the project
+/// ([`Plugins::reports_of`]).
+pub fn report_id(plugins: &Plugins, prj: Option<&Project>, name: &str) -> Result<ReportId, String> {
+    let name = report_key(name);
+    let known = plugins.report(&name).map(|r| r.name.clone()).or_else(|| prj.and_then(|p| plugins.report_of(p, &name)).map(|r| r.name));
+    known.map(|n| ReportId::new(&n)).ok_or_else(|| unknown_report(&name))
+}
+
+/// The report of `reports` ([`Plugins::reports_of`]) by its name as [`report_id`] takes it.
+pub fn report_named<'a>(reports: &'a [crate::Report], name: &str) -> Result<&'a crate::Report, String> {
+    let name = report_key(name);
+    reports.iter().find(|r| r.name == name).ok_or_else(|| unknown_report(&name))
+}
+
+fn report_key(name: &str) -> String {
+    name.trim().to_ascii_lowercase().replace('-', "_")
+}
+
+fn unknown_report(name: &str) -> String {
+    crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown report: {}", name))
 }
 
 pub fn kind_name(kind: PageKind) -> String {
@@ -222,6 +238,9 @@ pub fn page_json(pg: &Page) -> Value {
         v["level"] = level.into();
         let parts: Vec<&str> = openecraft_core::structure::Aspect::ALL.into_iter().filter(|a| pg.plan.tag_parts.get(*a)).map(|a| a.key()).collect();
         v["plan"] = json!({ "tags": pg.plan.tags, "circuit_colors": pg.plan.circuit_colors, "connections": pg.plan.connections, "room_names": pg.plan.room_names, "room_descriptions": pg.plan.room_descriptions, "legend": pg.plan.legend, "legend_at": pg.plan.legend_at.key(), "tag_size": pg.plan.tag_size, "room_size": pg.plan.room_size, "legend_size": pg.plan.legend_size, "symbol_scale": pg.plan.symbol_scale, "cabinet_scale": pg.plan.cabinet_scale, "tag_parts": parts, "rooms": pg.plan.rooms });
+    }
+    if let PageKind::Mounting(_) = pg.kind {
+        v["mounting_face"] = pg.mounting_face.map_or("all", |f| f.key()).into();
     }
     if let PageKind::Model(_) = pg.kind {
         let m = &pg.model;

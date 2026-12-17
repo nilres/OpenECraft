@@ -8,7 +8,7 @@ use crate::model::structure::Aspect;
 use crate::sections;
 use crate::symlib::Symbols;
 use crate::symbols::{ContactKind, Func, PinKind, SymbolDef};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 pub use crate::model::ops::Clip;
 
 /// Context remembered between placements (e.g. the coil contacts belong to).
@@ -265,7 +265,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         }
         Func::Terminal => {
             let letter = if letter.is_empty() { "X" } else { letter };
-            s.set_tag(ctx.last_strip.clone().unwrap_or_else(|| format!("{structure}-{letter}1")));
+            s.set_tag(ctx.last_strip.clone().unwrap_or_else(|| prj.allocate_device_tag(Some((page, pos)), &structure, letter)));
             if def.default_label.chars().all(|c| c.is_ascii_digit()) {
                 s.label = next_terminal(prj, &s.tag);
             }
@@ -366,7 +366,9 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .chain(g.shapes().iter().map(|s| s.id))
         .chain(g.dimensions().iter().map(|s| s.id))
         .chain(g.images().iter().map(|s| s.id))
-        .chain(page.conn_defs.iter().map(|s| s.id))
+        // A point placed for a number is its wire's number, never an item of its own; a planned
+        // one is not on the sheet.
+        .chain(page.conn_defs.iter().filter(|s| !s.hidden && s.planned().is_none()).map(|s| s.id))
         .chain(page.cable_defs.iter().map(|s| s.id))
         .chain(page.junctions.iter().map(|s| s.id))
         .chain(page.structure_boxes.iter().map(|s| s.id))
@@ -546,9 +548,15 @@ pub(crate) fn drop_misfits(prj: &mut Project, page: usize, id: u64) {
     }
 }
 
-/// Moves the wire ends and junctions at the first point of each of `moves` to its second.
+/// Moves the wire ends and junctions at the first point of each of `moves` to its second;
+/// the definition points on those wires keep their share of the drawn length.
 fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);
+    let lines: HashMap<u64, usize> = page.wires.iter().enumerate().map(|(i, w)| (w.id, i)).collect();
+    let held: Vec<(usize, f32)> = page.conn_defs.iter().enumerate().filter_map(|(i, c)| {
+        let w = &page.wires[*lines.get(&c.line)?];
+        c.lies_on(w).then(|| (i, w.share_at(c.pos)))
+    }).collect();
     for w in &mut page.wires {
         if let Some(b) = to(w.a) {
             w.a = b;
@@ -560,6 +568,12 @@ fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     for j in &mut page.junctions {
         if let Some(b) = to(j.pos) {
             j.pos = b;
+        }
+    }
+    for (i, share) in held {
+        let c = &mut page.conn_defs[i];
+        if let Some(w) = lines.get(&c.line).map(|&at| &page.wires[at]) {
+            (c.pos, c.t) = (w.at_share(share), share);
         }
     }
 }
@@ -706,6 +720,7 @@ pub fn mirror(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>) {
 pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     let drawn = selects_drawn(page, sel);
     page.symbols.retain(|s| !sel.contains(&s.id));
+    keep_numbers(page, sel);
     page.wires.retain(|w| !sel.contains(&w.id));
     page.texts.retain(|t| !sel.contains(&t.id));
     if drawn {
@@ -713,7 +728,8 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
         page.graphics_mut().dimensions_mut().retain(|s| !sel.contains(&s.id));
         page.graphics_mut().images_mut().retain(|s| !sel.contains(&s.id));
     }
-    page.conn_defs.retain(|s| !sel.contains(&s.id));
+    // A point placed for a number goes with its wire, when no other took it.
+    page.conn_defs.retain(|s| !sel.contains(&s.id) && !(s.hidden && sel.contains(&s.line)));
     page.cable_defs.retain(|s| !sel.contains(&s.id));
     page.junctions.retain(|s| !sel.contains(&s.id));
     page.structure_boxes.retain(|s| !sel.contains(&s.id));
@@ -740,17 +756,61 @@ pub fn restack(page: &mut Page, sel: &BTreeSet<u64>, front: bool) -> usize {
     n
 }
 
-/// Removes zero length wires and merges exact duplicates.
+/// Moves the points placed for a number on the wires `gone`, about to be removed, onto a wire that
+/// stays, touches an end of theirs and holds no such point yet: before numbers were kept on points,
+/// the other wires kept it. One of an automatic number only where the wires left with it hold none.
+fn keep_numbers(page: &mut Page, gone: &BTreeSet<u64>) {
+    let ends: HashMap<u64, [P; 2]> = page.wires.iter().filter(|w| gone.contains(&w.id)).map(|w| (w.id, [w.a, w.b])).collect();
+    if ends.is_empty() {
+        return;
+    }
+    let mut held: HashSet<u64> = page.conn_defs.iter().filter(|c| c.hidden && !gone.contains(&c.line)).map(|c| c.line).collect();
+    let Page { wires, conn_defs, .. } = page;
+    let left: Vec<&Wire> = wires.iter().filter(|w| !gone.contains(&w.id) && !w.a.same(w.b)).collect();
+    // Those set by hand first.
+    for fixed in [true, false] {
+        for c in conn_defs.iter_mut().filter(|c| c.hidden && !c.number.is_empty() && c.fixed == fixed) {
+            let Some(ends) = ends.get(&c.line) else { continue };
+            let Some(w) = left.iter().find(|w| !held.contains(&w.id) && ends.iter().any(|&e| w.distance_to(e) < crate::model::ON_WIRE)) else { continue };
+            if fixed || !holds_number(&left, w, &held) {
+                (c.line, c.t, c.pos) = (w.id, 0.5, w.at_share(0.5));
+                held.insert(w.id);
+            }
+        }
+    }
+}
+
+/// Whether one of the wires `wires` joined to `from`, end on wire, is among `held`.
+fn holds_number(wires: &[&Wire], from: &Wire, held: &HashSet<u64>) -> bool {
+    let touch = |a: &Wire, b: &Wire| [a.a, a.b].iter().any(|&e| b.distance_to(e) < crate::model::ON_WIRE);
+    let mut seen = HashSet::from([from.id]);
+    let mut open = vec![from];
+    while let Some(w) = open.pop() {
+        if held.contains(&w.id) {
+            return true;
+        }
+        open.extend(wires.iter().copied().filter(|x| (touch(x, w) || touch(w, x)) && seen.insert(x.id)));
+    }
+    false
+}
+
+/// Removes zero length wires and merges exact duplicates; the definition points of a duplicate
+/// go to the wire that stays.
 pub fn cleanup_wires(page: &mut Page) {
+    let empty: BTreeSet<u64> = page.wires.iter().filter(|w| w.a.same(w.b)).map(|w| w.id).collect();
+    keep_numbers(page, &empty);
     page.wires.retain(|w| !w.a.same(w.b));
+    page.conn_defs.retain(|c| !(c.hidden && empty.contains(&c.line)));
     let mut seen:HashMap<_,Vec<usize>> = HashMap::new();
     let mut kept: Vec<Wire> = Vec::new();
+    let mut gone: Vec<(u64, u64)> = Vec::new();
     for w in std::mem::take(&mut page.wires) {
         let (a, b) = (w.a.key(), w.b.key());
         let k = if a <= b { (a, b) } else { (b, a) };
         let group=seen.entry(k).or_default();
         if let Some(&index) = group.iter().find(|&&index| w.same_properties(&kept[index])) {
             let target = &mut kept[index];
+            gone.push((w.id, target.id));
             for mut label in w.labels.clone() {
                 label.rebase(&w, target.a, target.b);
                 if !target.labels.contains(&label) {target.labels.push(label);}
@@ -758,6 +818,13 @@ pub fn cleanup_wires(page: &mut Page) {
         } else {group.push(kept.len());kept.push(w);}
     }
     page.wires = kept;
+    for c in &mut page.conn_defs {
+        if let Some(&(_, id)) = gone.iter().find(|g| g.0 == c.line) {
+            c.line = id;
+            c.bind(&page.wires);
+        }
+    }
+    crate::model::connection::join_numbers(&mut page.conn_defs, &gone.iter().map(|g| g.1).collect());
 }
 
 const CLIP_MAGIC: &str = "openecraft-clipboard-v1";
@@ -1279,8 +1346,7 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         w.id = prj.new_id();
         w.a = w.a + d;
         w.b = w.b + d;
-        w.number.clear();
-        w.number_fixed = false;
+        w.clear_legacy_number();
         if let Some(tag)=cable_tags.get(&w.cable) {w.set_cable(tag.clone());}
         else {w.set_cable("");w.core.clear();}
         new_ids.push((old, w.id));
@@ -1320,8 +1386,10 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         new_ids.push((old, x.id));
         prj.pages[page_i].graphics_mut().images_mut().push(x);
     }
-    // Only cable references backed by a portable definition may be retained.
-    for x in &clip.conn_defs {
+    // Only cable references backed by a portable definition may be retained. The numbers
+    // stay behind, and the points placed for them; so do pre-planned points, which name
+    // the connection points they were planned for.
+    for x in clip.conn_defs.iter().filter(|x| !x.hidden && x.planned().is_none()) {
         let mut x = x.clone();
         let old = x.id;
         x.id = prj.new_id();
@@ -1329,6 +1397,9 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         x.number.clear();
         if let Some(tag)=cable_tags.get(&x.cable) {x.set_cable(tag.clone());}
         else {x.set_cable("");x.core.clear();}
+        // Bound to its pasted line, or else to the wire it lands on.
+        x.line = new_ids.iter().find(|(o, _)| *o == x.line).map_or(0, |(_, n)| *n);
+        x.bind(&prj.pages[page_i].wires);
         new_ids.push((old, x.id));
         prj.pages[page_i].conn_defs.push(x);
     }

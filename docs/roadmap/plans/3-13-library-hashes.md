@@ -35,7 +35,7 @@ projects (`.oecp`) and the project server, which have no `history/` (section 7).
 
 ## Current state (`master`)
 
-- **Item files** `crates/openecraft-core/src/storage/library.rs` (3.4 slices 1 to 3, #544, #604 and #686): the 17 kinds of
+- **Item files** `crates/openecraft-core/src/storage/library.rs` (3.4 slices 1 to 3, #544, #604 and #686): the 19 kinds of
   `KINDS` are written as `library/general/<kind>/<stem>.json` (the folder names of the code are the singular kind
   names, not the plural ones of storage.md's tree), the order as `library/general/<kind>.order.json`. The file is an
   `Envelope { format, id, kind, standard, key, name, item }` written by `storage::canonical`. `extract_kinds` puts the
@@ -43,7 +43,7 @@ projects (`.oecp`) and the project server, which have no `history/` (section 7).
   `List` and `Whole` sources, while `Map` (`report_form`) and `One` (`plot_style_table`, `dictionary`) keep their key
   in the envelope only. `restore` puts the items back before `storage::join`. No hash, revision or date anywhere.
 - **IDs** `crates/openecraft-model/src/identity.rs` (model types moved there by #592): `Project::library_ids` holds the
-  UUIDv7 by kind and key, `library_keys` lists the keys of the 17 kinds, `library_id` falls back to
+  UUIDv7 by kind and key, `library_keys` lists the keys of the 19 kinds, `library_id` falls back to
   `derived_library_id`, `sync_library_ids` / `follow_library_ids` keep an ID through a rename.
 - **Folder store** `crates/openecraft-core/src/store/layout.rs`: `ProjectFolder::read` reads every
   `library::is_file` file and hashes it with SHA-256 into `Seen`; `save` and `commit` write the library files first
@@ -51,7 +51,7 @@ projects (`.oecp`) and the project server, which have no `history/` (section 7).
   `create_at_in` refuses a folder that is not empty and saves `prj.as_new_project()` ("a project of its own"); it
   serves Save as into a new folder and `import`. `ProjectFolderStore::save_to` opens a new store for every save
   (`openecraft-panes/src/io.rs`, `cli/src/session.rs`), so nothing of one open lives in the store between saves.
-  `FOLDER_LAYOUT` is 11.
+  `FOLDER_LAYOUT` is 13.
 - **File system** `crates/openecraft-base/src/fsys.rs`: no append; `write_atomic` always writes `<path>.tmp` and
   renames it, so two writers of one path share the temporary file; `Lock::take` is an exclusive lock file made with
   `create_new` and a nonce of the file system (works in the browser). A lock left by a killed program stays until
@@ -115,8 +115,8 @@ Plant A/
   | Source (`storage::library::Source`) | Kinds | Naming field, inside the hashed item |
   | --- | --- | --- |
   | `List` | `part`, `symbol` | `number`, `key` |
-  | `Whole` | `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `table`, `page_template`, `layer`, `rule_set`, `labeling_scheme` | `name` (`labeling_scheme`: items of the nested field `marking/schemes` of `project.json`) |
-  | `Whole` | `function_definition`, `property` | `key` |
+  | `Whole` | `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `table`, `page_template`, `layer`, `rule_set`, `labeling_scheme`, `report_definition` | `name` (`labeling_scheme`: items of the nested field `marking/schemes` of `project.json`) |
+  | `Whole` | `function_definition`, `property`, `page_type` | `key` |
   | `Map` | `report_form` | none: the key (the report) is the envelope's only, so not hashed |
   | `One` | `plot_style_table`, `dictionary` | none: the key is always `project` |
 
@@ -292,8 +292,8 @@ together") with the removals added:
   `working_copy`; the command in `openecraft-api`; the host access in `openecraft-assistant`; the pane and dialog in
   `openecraft-panes` and the shell. No `CORE_RULES` change. `forms` and `openecraft-model`'s `properties` stay
   untouched (PR 6). docs/architecture.md's paragraph on `storage` and `store` names the new modules.
-- **No layout raised:** the item files, `project.json` and the order files are unchanged; `FOLDER_LAYOUT` stays 11
-  and `ARCHIVE_VERSION` 6; `folded.json` is unchanged. A build before this one opens the folder, ignores `history/`
+- **No layout raised:** the item files, `project.json` and the order files are unchanged; `FOLDER_LAYOUT` stays 13
+  and `ARCHIVE_VERSION` 8; `folded.json` is unchanged. A build before this one opens the folder, ignores `history/`
   and carries it in its archives and backups (it already does); its saves make no revision lines, which shows as a
   gap (section 4).
 - **Split projects and the project server** (`.oecp`, `storage::folder`) have no `history/`: their items show
@@ -328,7 +328,7 @@ the editor, the session crate and the command line keep one per open project; `c
 - Save as and an import from `.oec` write no history and no entries, and the first change of an item there names
   the hash it came with;
 - the item files of every example are byte for byte unchanged; after a save with a writer every file outside
-  `history/` (item, order and record files, `project.json`, the manifest with layout 11) equals that of a save
+  `history/` (item, order and record files, `project.json`, the manifest with layout 13) equals that of a save
   without one, so a build before, which already carries `history/`, reads the folder as today.
 
 As built: the editor's session name is 8 random hex digits (two opens of one working copy on one day must not
@@ -386,6 +386,29 @@ line and through `EditorHost`; done-when 2 for the MCP endpoint. Tests:
   back, and the next sync reports the source as older;
 - `EditorHost` lists `library_history` and `sync_library` with a folder and not without, and answers as the
   command line does for the same folder.
+
+As built: the rule is `store::library_sync` (`plan`, `apply`, `sync`, `sync_json`); a side is the library files below
+a folder (`side_of`: a project folder or any folder with `library/`, its items by `library::items_of` of those files)
+with the folder's history, the project's own items taken from the open project. Where each hash is in the other's
+chain the side whose history holds every revision of the other's (by `copy` and `seq`) is the newer one, so that an
+undo of a take, whose source revisions were copied, is "older in the source" as the tests ask; otherwise it is both
+changed. An item without revisions on either side is dated by its file's time only (git's date of the file follows
+with 3.29). A take goes through `storage::library::with_files`: the library kinds of the project (without its pages)
+split into their files, the source's envelope put in place (with the project's ID for an item matched by key) and read
+back with `restore` and `join`, of which only the kinds touched are put into a copy of the project; the front end makes
+it one undo step of typed ops (`engine::diff`: the command line's `edit_typed`, the editor's `edit_copy_as` through
+`Workspace::change`). Every taken item is named in `library_ids`, also by an ID derived from its key, so that the
+front end's `follow_library_ids` keeps the source's ID instead of giving a new key a new one. A row whose key another
+item of the project holds (`held_by`: the source renamed an item to the key of one it removed, or of one the project
+added) is taken by default only when that item's row is, and refused when chosen without it: its file would
+overwrite that item's. The notes are `history::Synced`, left with `Writer::note_sync` before the edit (the editor
+writes its folder within the edit); the copied lines are pending lines of their own, and the take's entry follows the
+source's head too for a decided take (`prev` = [the project's hash, the source's hash]). `take` is a string of
+`<kind>:<key>` names separated by commas (the parameters know no list of texts); an unknown name is refused, and
+`dry_run` lists what would be taken. Name, help and parameters of both tools are `openecraft_api::builtin::library`'s
+`HISTORY` and `SYNC` with the functions both hosts call; the editor's host reaches the folder and the writer through
+`Workspace::folder` and `Workspace::note_sync` rather than fields of `EditorHost`, since the session it works on owns
+both.
 
 **PR 5 (M). Synchronize in the editor.** The command and dialog of section 6 on top of PR 4, desktop only (the
 browser's folders follow 3.30's OPFS); a row *Master data › Synchronize library…* in `docs/user-interface.md` and

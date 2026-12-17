@@ -642,6 +642,9 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         return Err(AppError::new(StatusCode::UNPROCESSABLE_ENTITY, refusal));
     }
     server.sessions.touch(&name, &req.session, Instant::now())?;
+    // An older program sends definition points without their lines: bound as the stored ones are,
+    // so that only what its user changed counts as a change.
+    req.project.pages.iter_mut().for_each(|pg| pg.bind_points());
     let stored = server.store.get(&name).ok_or_else(|| not_found(&name))?.project.clone();
     if let Some(user) = &caller.user {
         openecraft_core::review::sign(&stored.review, &mut req.project.review, user);
@@ -688,7 +691,7 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         caller.need(&name, ProjectRight::EditPages)?;
     }
     let merged = merge(&stored, &req.project, &owned);
-    // A newer file format (standards that now hold items, regions) is taken only while no other session has
+    // A newer file format (standards that now hold items, regions, the first connection numbers) is taken only while no other session has
     // the project open: a session of an older build would go on with it without a word.
     let others = server.sessions.others(&name, &req.session.session);
     if merged.file_format() > stored.file_format() && others > 0 {

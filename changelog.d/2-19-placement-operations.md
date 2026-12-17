@@ -4,3 +4,5 @@
   main function of a device (`set_main_function`) and exchange a symbol for one with as many
   connection points (`replace_symbol`). The project setting *Active representation types* says which
   representation types a project uses; a check reports symbols of the others (roadmap 2.19).
+- A project with further placements or auxiliary functions is written in file format 11, which
+  OpenECraft 0.1.6 and older refuse to open.

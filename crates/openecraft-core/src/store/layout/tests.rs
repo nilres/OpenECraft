@@ -48,7 +48,7 @@ fn a_project_round_trips_through_a_folder() {
 
     let reopened = ProjectFolder::open(&manifest).unwrap();
     assert_eq!(reopened, folder);
-    assert_eq!((reopened.manifest.name.as_str(), reopened.manifest.format), (prj.info.name.as_str(), crate::model::FORMAT));
+    assert_eq!((reopened.manifest.name.as_str(), reopened.manifest.format), (prj.info.name.as_str(), prj.file_format()));
     assert_eq!(reopened.manifest.id.len(), 32);
     assert_eq!(reopened.manifest.standards, ["general"]);
     let loaded = reopened.load().unwrap();
@@ -63,7 +63,9 @@ fn a_project_round_trips_through_a_folder() {
     assert!(reopened.load().unwrap().project == edited);
     // The standards of the project and the items of IEC come back.
     assert!(!std::fs::read_to_string(dir.join("project.json")).unwrap().contains("\"standards\""));
+    // (Without the points placed for wire numbers, which need a newer format.)
     let mut standards = edited.clone();
+    standards.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
     standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
     standards.format = standards.file_format();
@@ -902,7 +904,10 @@ fn what_the_gitignore_lists_is_volatile_and_history_is_not() {
 #[test]
 fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too() {
     let dir = temp_dir("format-commit").join("plant");
-    let prj = demo_project();
+    // Without the points placed for wire numbers, which need the newest format.
+    let mut prj = demo_project();
+    prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    prj.format = prj.file_format();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     let format = || ProjectFolder::open(&folder.manifest_path).unwrap().manifest.format;
     assert_eq!(format(), crate::model::FORMAT);
@@ -2502,6 +2507,144 @@ fn page_types_need_folder_layout_12_and_archive_version_7() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// The demo with two report definitions, which a folder of layout 12 kept in `data/forms.json`.
+fn with_report_definitions() -> Project {
+    use crate::model::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
+    let mut prj = demo_project();
+    let col = |header: &'static str, format: &str| ReportColumn { header: header.into(), format: format.into(), ..Default::default() };
+    prj.forms.report_defs.push(ReportDef { name: "page_names".into(), title: "Page names".into(), columns: vec![col("Page", "page.name")], ..Default::default() });
+    prj.forms.report_defs.push(ReportDef {
+        name: "parts_by_number".into(),
+        root: ReportRoot::Device,
+        groups: vec!["device.parts".into()],
+        columns: vec![col("Part", "device.parts"), ReportColumn { aggregate: Some(Aggregate::Count), ..col("Qty", "device.parts") }],
+        total: true,
+        ..Default::default()
+    });
+    prj
+}
+
+/// The library files of the kind folder layout 13 added.
+fn report_definition_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
+    files.keys().filter(|rel| rel.starts_with("library/general/report_definition")).collect()
+}
+
+/// A folder of layout 12 of `prj` in `dir`: the report definitions in `data/forms.json`.
+/// Returns its manifest and the files this layout writes of `prj`.
+fn layout_12_folder(dir: &Path, prj: &Project) -> (PathBuf, BTreeMap<String, Vec<u8>>) {
+    let manifest = ProjectFolder::create(dir, prj).unwrap().manifest_path;
+    let new = disk(dir);
+    for rel in report_definition_files(&new) {
+        std::fs::remove_file(dir.join(rel)).unwrap();
+    }
+    let old = library::layout_12_files(prj);
+    for rel in [storage::INDEX, "data/forms.json"] {
+        std::fs::write(dir.join(disk_name(rel)), &old[rel]).unwrap();
+    }
+    std::fs::write(&manifest, r#"{"layout": 12}"#).unwrap();
+    (manifest, new)
+}
+
+#[test]
+fn a_folder_of_layout_12_loads_and_its_first_save_or_commit_writes_the_files_of_the_report_definitions() {
+    use crate::store::ProjectStore;
+    let prj = with_report_definitions();
+    // A save moves the definitions into their library files.
+    let dir = temp_dir("layout-12-save").join("plant");
+    let (manifest, new) = layout_12_folder(&dir, &prj);
+    assert_eq!(report_definition_files(&new).len(), 3, "{:?}", report_definition_files(&new));
+    assert!(report_definition_files(&disk(&dir)).is_empty());
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, 12);
+    assert!(folder.load().unwrap().project == prj);
+    folder.save(&prj).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert_eq!(json_files(&disk(&dir)), json_files(&new));
+    assert!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project == prj);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    // So does the first commit, as the editor and the command line make it.
+    let dir = temp_dir("layout-12-commit").join("plant");
+    let (manifest, new) = layout_12_folder(&dir, &prj);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == prj);
+    let stale = store.pages_stale(&base).unwrap();
+    assert!(stale, "files of an older layout");
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    let set = store.changes(Some(&base), &edited, stale).unwrap();
+    store.commit(&set).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let files = disk(&dir);
+    let page = format!("pages/{}.json", edited.pages[1].id);
+    for (rel, content) in json_files(&files) {
+        assert!(*rel == page || new.get(rel) == Some(content), "{rel}");
+    }
+    assert!(json_files(&new).iter().all(|(rel, _)| files.contains_key(*rel)));
+    assert!(store.load().unwrap().project == edited);
+    // A renamed definition keeps its ID; the last one removed takes its file and the order along.
+    let mut renamed = edited.clone();
+    renamed.forms.report_defs[0].name = "sheet_names".into();
+    renamed.sync_library_ids(&edited);
+    let id = edited.library_id("report_definition", "page_names").to_string();
+    let set = store.changes(Some(&edited), &renamed, false).unwrap();
+    store.commit(&set).unwrap();
+    let read = store.load().unwrap().project;
+    assert!(read == renamed);
+    assert_eq!(read.library_id("report_definition", "sheet_names"), id);
+    let mut fewer = renamed.clone();
+    fewer.forms.report_defs.clear();
+    fewer.sync_library_ids(&renamed);
+    let set = store.changes(Some(&renamed), &fewer, false).unwrap();
+    store.commit(&set).unwrap();
+    assert!(report_definition_files(&disk(&dir)).is_empty(), "{:?}", report_definition_files(&disk(&dir)));
+    assert!(store.load().unwrap().project == fewer);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_index_that_is_not_complete_keeps_the_version_of_the_library_files_it_had() {
+    let index = serde_json::to_vec(&serde_json::json!({ "layout": 6, "library": library::INDEX_LIBRARY, "pages": [], "project": {} })).unwrap();
+    for before in [0, 1] {
+        let written = index_as_written(storage::INDEX, &index, before, false).unwrap().unwrap();
+        assert_eq!(storage::index_library(&written).unwrap(), before);
+        assert!(index_as_written(storage::INDEX, &index, before, true).unwrap().is_none());
+    }
+    assert!(index_as_written(storage::INDEX, &index, library::INDEX_LIBRARY, false).unwrap().is_none());
+}
+
+#[test]
+fn a_saved_folder_with_report_definitions_gives_the_same_files_under_a_second_save() {
+    let prj = with_report_definitions();
+    let dir = temp_dir("report-definitions-resave").join("plant");
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    let first = disk(&dir);
+    assert_eq!(report_definition_files(&first).len(), 3);
+    let forms = String::from_utf8(first[&disk_name("data/forms.json")].clone()).unwrap_or_default();
+    assert!(!forms.contains("report_defs"), "the definitions leave data/forms.json: {forms}");
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    let read = folder.load().unwrap().project;
+    assert!(read == prj);
+    folder.save(&read).unwrap();
+    assert_eq!(json_files(&disk(&dir)), json_files(&first));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_archive_of_a_folder_with_report_definitions_needs_archive_version_8() {
+    // Builds of folder layout 12 read archives up to version 7, and would read this one without the definitions.
+    const { assert!(archive::ARCHIVE_VERSION >= 8) };
+    let base = temp_dir("layout-13-oecz");
+    let prj = with_report_definitions();
+    let folder = ProjectFolder::create(&base.join("plant"), &prj).unwrap();
+    let bytes = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+    assert!(names.iter().any(|n| n.starts_with("library/general/report_definition/")), "{names:?}");
+    assert!(archive::restore(&bytes).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
 fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
     let mut out = BTreeMap::new();
@@ -2567,6 +2710,24 @@ fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
     let read = read_files("plant.oecp", &files).unwrap();
     assert_eq!(read.pages.len(), prj.pages.len());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Review of PR 9: an archive written beside the window takes the files beside the project as
+/// they were when it started; a save that removes or adds one meanwhile changes nothing of it.
+#[test]
+fn an_archive_takes_the_files_beside_the_project_as_they_were_when_it_started() {
+    let base = temp_dir("archive-beside");
+    let prj = demo_project();
+    let dir = base.join("plant");
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    std::fs::write(dir.join("models/part.stl"), b"solid").unwrap();
+    let beside = folder.beside_project().unwrap();
+    std::fs::remove_file(dir.join("models/part.stl")).unwrap();
+    std::fs::write(dir.join("models/new.stl"), b"solid").unwrap();
+    let bytes = folder.archive_beside(&prj, &ArchiveOptions::default(), Vec::new(), beside).unwrap();
+    let files = archive::manifest(&bytes).unwrap().files;
+    assert!(files.iter().any(|f| f == "models/part.stl"), "{files:?}");
+    assert!(!files.iter().any(|f| f == "models/new.stl"), "{files:?}");
 }
 
 /// In the browser std has no clock and no process (both panic there): the day of the

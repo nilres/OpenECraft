@@ -317,6 +317,9 @@ Coils / Relays	Bobine / relee
 Coils and contacts	Bobine și contacte
 Coils, valves, lamps, heaters and motors	Bobine, supape, lămpi, încălzitoare și motoare
 Collision	Coliziune
+Colour of highlighted objects	Culoarea obiectelor evidențiate
+Colour of new objects being placed	Culoarea obiectelor noi în curs de plasare
+Colour of selected objects	Culoarea obiectelor selectate
 Column Segment is missing	Lipsește coloana Segment
 Column of the main function	Coloana funcției principale
 Column {} cannot be changed	Coloana {} nu poate fi modificată
@@ -336,9 +339,7 @@ Conductor class	Clasa conductorului
 Conductors selected for current-carrying capacity and voltage drop	Conductoare alese după curentul admisibil și căderea de tensiune
 Conduit	Tub de protecție
 Connected	Ocupat
-Connection definition point on page {} is not applied to its connection	Punctul de definire a conexiunii de pe pagina {} nu este aplicat conexiunii sale
 Connection definition point on page {} is not on a wire	Punctul de definire a conexiunii de pe pagina {} nu se află pe un conductor
-Connection definitions	Definiții de conexiune
 Connection list	Listă de conexiuni
 Connection point descriptions	Descrieri ale punctelor de conexiune
 Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
@@ -347,7 +348,9 @@ Connection point {} lies on another one.	Punctul de conexiune {} se suprapune pe
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Simbolul de conexiune de pe pagina {} cablează conexiunea sa în buclă: simbolurile conexiunii îi dau mai multe fire decât au nevoie aparatele sale
 Connection symbols	Simboluri de conexiune
 Connection type	Tip de conexiune
+Connection {}	Conexiunea {}
 Connection {} has contradicting connection definition points	Conexiunea {} are puncte de definire a conexiunii contradictorii
+Connection {} is drawn: its planned definition point on page {} is not read	Conexiunea {} este desenată: punctul de definire planificat de pe pagina {} nu este citit
 Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
 Connector pin-outs: mating faces and pin tables (SVG)	Configurația pinilor conectorilor: fețe de cuplare și tabele de pini (SVG)
@@ -397,6 +400,7 @@ Copper bar {}: {} segments need {} bends	Bara de cupru {}: {} segmente necesită
 Copper-bonded steel	Oțel cuprat
 Copy ({}) of the archive of {}	Copie ({}) a arhivei din {}
 Copy ({}) of the archive of {}: {}	Copie ({}) a arhivei din {}: {}
+Core {}	Fir {}
 Core {} occurs more than once on cable {}	Firul {} apare de mai multe ori pe cablul {}
 Cores used	Fire utilizate
 Cores × cross-section	Conductoare × secțiune
@@ -466,6 +470,8 @@ Daylight: no window to the sky	Lumină naturală: nicio fereastră către cer
 Daylight: the room has no window to the sky, asked for {}	Lumină naturală: încăperea nu are nicio fereastră către cer, cerut {}
 Default {} ({})	Implicit {} ({})
 Definition	Definiție
+Definition points on no line	Puncte de definire în afara unei linii
+Definition points that contradict each other	Puncte de definire care se contrazic
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -529,6 +535,7 @@ Disconnector 3-pole, lockable	Separator tripolar, blocabil
 Disconnector 4-pole	Separator tetrapolar
 Disconnector 4-pole, lockable	Separator tetrapolar, blocabil
 Displacement	Cilindree
+Distance at which the pointer snaps to a key point	Distanța la care cursorul se prinde de un punct cheie
 Distribution board	Tablou de distribuție
 Distribution board (IEC 61439)	Tablou de distribuție (IEC 61439)
 Division by zero in the formula	Împărțire la zero în formulă
@@ -843,6 +850,7 @@ Heating element three-phase	Element de încălzire trifazat
 Heating, ventilation and air conditioning	Încălzire, ventilație și climatizare
 Height of the room	Înălțimea încăperii
 Hertz	Hertz
+Hide the axis triad of the 3D view	Ascunde triedrul axelor din vizualizarea 3D
 High-risk task area	Zonă de lucru cu risc ridicat
 Higher-level product (-)	Produs de nivel superior (-)
 Higher-level product of the page	Produsul de nivel superior al paginii
@@ -867,6 +875,7 @@ Hose	Furtun
 Hose configuration	Configurație furtunuri
 Hose defaults	Valori implicite ale furtunurilor
 Hose list	Listă de furtunuri
+Hose {}	Furtunul {}
 Hose {} – {} without length	Furtunul {} – {} nu are lungime
 Hose {} – {}: length {} m shorter than the routed {} m	Furtunul {} – {}: lungimea de {} m este mai mică decât cei {} m pozați
 Hose {}: different media on its wires ({})	Furtunul {}: medii diferite pe conductoarele sale ({})
@@ -874,6 +883,7 @@ Hose {}: different nominal sizes on its wires ({})	Furtunul {}: diametre nominal
 Hose {}: length {} m shorter than its 3D route of {} m	Furtunul {}: lungimea de {} m este mai mică decât traseul său 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Furtunul {}: conducta de presiune {} este conectată la returul / evacuarea {}
 Hose {}: rated for {} bar, operating pressure {} bar	Furtunul {}: dimensionat pentru {} bar, presiune de lucru {} bar
+Hoses	Furtunuri
 Hour	Oră
 Hour meter	Contor de ore de funcționare
 House connection box	Cutie de branșament
@@ -1039,6 +1049,7 @@ Limit switch NO (NFPA)	Limitator de cursă ND (NFPA)
 Line reactor	Bobină de rețea
 Linear motor 3-phase	Motor liniar trifazat
 Lines of the type {} are drawn dashed.	Liniile de tipul {} sunt desenate întrerupt.
+List of values	Listă de valori
 Literal braces	Acolade literale
 Litre per minute	Litru pe minut
 Litre per second	Litru pe secundă
@@ -1104,11 +1115,13 @@ Manual switch NO, latching	Comutator manual ND, cu reținere
 Manual work	Lucru manual
 Manufacturer's table	Tabelul producătorului
 Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
+Marker {}	Marcajul {}
 Marking (CSV)	Marcare (CSV)
 Marking (Excel)	Marcare (Excel)
 Mass	Masă
 Mating faces	Fețe de cuplare
 Max. pressure (bar)	Presiune max. (bar)
+Maximum	Maxim
 Maximum ambient temperature	Temperatură ambiantă maximă
 Maximum conductor cross-section	Secțiune maximă a conductorului
 Maximum installation altitude	Altitudine maximă de instalare
@@ -1146,6 +1159,7 @@ Millibar	Milibar
 Millimetre	Milimetru
 Millisecond	Milisecundă
 Millivolt	Milivolt
+Minimum	Minim
 Minimum ambient temperature	Temperatură ambiantă minimă
 Minimum bending radius	Rază minimă de curbură
 Minimum clearance	Distanță minimă
@@ -1241,6 +1255,8 @@ Names panel item {}, which the files do not have	Numește elementul de dulap {},
 Names section {}, which the files do not have	Numește secțiunea {}, pe care fișierele nu o au
 Names structure identifier row {}, which the files do not have	Numește rândul {} al identificatorilor de structură, pe care fișierele nu îl au
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
+Net {}	Rețeaua {}
+Nets	Rețele
 Network (m)	Rețea (m)
 Neutral (N)	Neutru (N)
 Neutral and protective conductors identified	Conductoare de nul și de protecție marcate
@@ -1403,6 +1419,7 @@ Overvoltage relay	Releu de supratensiune
 Own item {}	Punct propriu {}
 P&ID / process (ISO 10628)	P&ID / procese (ISO 10628)
 P&ID number	Număr P&ID
+PCT loop {}	Bucla AMC {}
 PCT loop {} has no instrument in the P&ID	Bucla AMC {} nu are niciun instrument în P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Bucla AMC {} se află în P&ID, dar nu în preplanificare
 PCT loop {}: devices not in the schematic yet: {}	Bucla AMC {}: dispozitive care nu sunt încă în schemă: {}
@@ -1424,6 +1441,7 @@ PLC card 8 digital outputs	Card PLC 8 ieșiri digitale
 PLC card data of {} without PLC points	Date de card PLC pentru {} fără puncte PLC
 PLC card {} is not assigned to a station	Cardul PLC {} nu este atribuit unei stații
 PLC card {}: station {} does not exist	Cardul PLC {}: stația {} nu există
+PLC channel {}	Canalul PLC {}
 PLC connection point	Punct de conexiune PLC
 PLC data	Date PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Comentarii de dispozitiv PLC pentru Mitsubishi GX Works (CSV)
@@ -1537,6 +1555,8 @@ Plug data of {} without pins	Date de conector pentru {} fără pini
 Plug female socket	Mufă mamă de conector
 Plug male pin	Pin tată de conector
 Plug pin and socket	Pin de conector și mufă
+Plug pin {}	Pin de conector {}
+Plug pins	Pini de conector
 Plug tag, e.g. -X10 (default: all plugs)	Identificatorul conectorului, de ex. -X10 (implicit: toți conectorii)
 Plug, socket outlet	Conector, priză
 Plug-in jumper	Punte de inserție
@@ -1609,7 +1629,6 @@ Pressure switch NO	Presostat ND
 Pressure switch NO (NFPA)	Presostat ND (NFPA)
 Primary voltage	Tensiune primară
 Printed circuit board {}	Placă de circuit imprimat {}
-Problem	Problemă
 Process component	Componentă de proces
 Process connection	Racord de proces
 Process function	Funcție de proces
@@ -1946,6 +1965,7 @@ Single-pole switching devices in the line conductors	Aparate de comutație unipo
 Siren	Sirenă
 Site address	Adresa amplasamentului
 Size (mm)	Dimensiune (mm)
+Size of the grips of a selected item	Dimensiunea mânerelor unui element selectat
 Skipped	Omis
 Slats	Lamele
 Slats are above 0 and at most 500 mm wide and apart	Lamelele au lățimea și distanța dintre ele peste 0 și cel mult 500 mm
@@ -2111,6 +2131,7 @@ Terminal parts	Articole capete
 Terminal strip data of {} without terminals	Date de șir de borne pentru {} fără borne
 Terminal strip overview	Prezentare șiruri de borne
 Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
+Terminal {}	Bornă {}
 Terminal, square (CH)	Bornă, pătrată (CH)
 Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
@@ -2234,6 +2255,8 @@ The record of the key {} has the ID {}	Înregistrarea cheii {} are ID-ul {}
 The record {} belongs in {}	Înregistrarea {} trebuie să fie în {}
 The reference drawing has no scale	Desenul de referință nu are scară
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Circuitul cu releu de la nivelul 2 montat într-un dulap pe două niveluri de montaj: întrerupător automat și șir de cleme pe placa de montaj, releul pe o placă pe distanțiere în fața ei, cu propria șină de montaj și propriul canal de cablu, butoane și lămpi în ușă; firele dintre cele două niveluri sunt rutate în 3D în jurul plăcii și își dau lungimile, placa are propriul plan de găurire, iar distanțierele ei sunt găurite în placa de montaj.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Definiția raportului folosește {}, pe care această versiune de OpenECraft nu îl cunoaște: poate necesita o versiune mai nouă
+The report step {} gave a row with {} values for {} columns	Pasul de raport {} a dat un rând cu {} valori pentru {} coloane
 The representation type {} is not active in this project	Tipul de reprezentare {} nu este activ în acest proiect
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Iluminarea necesară nu poate fi negativă, uniformitatea se află între 0 și 1
 The result of a format needs at least one part	Rezultatul unui format are nevoie de cel puțin o parte
@@ -2285,6 +2308,7 @@ Through-beam transmitter	Emițător barieră unidirecțională
 Thyristor	Tiristor
 Tightening torque	Cuplu de strângere
 Tilted on a flat roof	Înclinat pe acoperiș plat
+Time a key point stays marked after the pointer left it	Timpul cât un punct cheie rămâne marcat după ce cursorul l-a părăsit
 Time function	Funcție de temporizare
 Time range	Domeniu de timp
 Time relay coil KT (GB)	Bobină de releu de timp KT (GB)
@@ -2339,7 +2363,9 @@ Tripping characteristic	Caracteristică de declanșare
 Trunking	Canal de cablu
 Tube	Tub
 Tubes	Tuburi
+Tubing	Tuburi
 Tubing / piping list	Listă de tuburi / conducte
+Tubing {}	Tubul {}
 Turned once (quarter landing)	Cu o întoarcere (podest de colț)
 Turned twice (two quarter landings)	Cu două întoarceri (două podeste de colț)
 Twin ferrule	Manșon dublu
@@ -2716,6 +2742,7 @@ yellow	galben
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
+{} takes a colour written #rrggbb, not {}	{} acceptă o culoare scrisă #rrggbb, nu {}
 {} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}

@@ -234,6 +234,7 @@ fn net_key(net: &Net) -> String {
 }
 
 /// The rows of a table. `nl`: potentials, `open`: connections (terminal sides apart).
+#[allow(clippy::too_many_lines)]
 pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
     match kind {
@@ -259,6 +260,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
             }
         }
         TableKind::Connections => {
+            let points = crate::model::connection::Index::all(prj);
             for net in connection_nets(prj, open).iter().map(|u| &**u) {
                 let wires = crate::wirenum::wires_of(prj, net);
                 let mut ends: Vec<String> = net
@@ -278,7 +280,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                         ends.first().cloned().unwrap_or_default(),
                         ends.get(1..).map(|r| r.join(", ")).unwrap_or_default(),
                         potential,
-                        crate::wirenum::number_of(prj, net),
+                        crate::wirenum::number_in(prj, &points, net),
                         first(|w| &w.color),
                         first(|w| &w.cross_section),
                         first(|w| &w.cable),
@@ -547,6 +549,35 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                 return Err(tr_fmt!("Unknown cable {}", value));
             }
             let mut changed = false;
+            // The points placed by hand on the lines that give the value give the new one; the
+            // cable and core go onto the wire under every point, so all of them take those.
+            for &(pi, line) in net.wires.iter().filter(|_| matches!(column, 4..=7)) {
+                let pg = &mut prj.pages[pi];
+                let Some(w) = pg.wires.iter().find(|w| w.id == line) else { continue };
+                for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.hidden && c.lies_on(w)) {
+                    let now = match column {
+                        4 => &c.color,
+                        5 => &c.cross_section,
+                        6 => &c.cable,
+                        _ => &c.core,
+                    };
+                    if (now.is_empty() && column < 6) || now == value {
+                        continue;
+                    }
+                    match column {
+                        4 => c.color = value.to_string(),
+                        5 => c.cross_section = value.to_string(),
+                        6 => {
+                            c.set_cable(value);
+                            if value.is_empty() {
+                                c.core.clear();
+                            }
+                        }
+                        _ => c.core = value.to_string(),
+                    }
+                    changed = true;
+                }
+            }
             for (pi, wid) in &net.wires {
                 let Some(w) = prj.pages[*pi].wires.iter_mut().find(|w| w.id == *wid) else { continue };
                 if column == 6 {

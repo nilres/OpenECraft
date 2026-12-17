@@ -42,6 +42,7 @@ At rest	Em repouso
 Automatic	Automático
 Automation	Automação
 Aux	Aux.
+Average	Média
 Average illuminance	Iluminância média
 Barrier	Barreira
 Below	Abaixo
@@ -120,6 +121,7 @@ Connecting…	Conectando…
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
 Connection point	Ponto de conexão
+Connection point {}	Ponto de conexão {}
 Connection points	Pontos de conexão
 Connections	Conexões
 Connector	Conector
@@ -184,6 +186,7 @@ Diode	Diodo
 Direction	Direção
 Discard	Descartar
 Discard changes	Descartar alterações
+Discard the unsaved changes of {}?	Descartar as alterações não salvas de {}?
 Disconnector, main switch	Seccionador, chave geral
 Display	Exibição
 Document	Documento
@@ -376,6 +379,7 @@ Maintenance factor	Fator de manutenção
 Manufacturer	Fabricante
 Manufacturers	Fabricantes
 Manufacturing	Fabricação
+Markers	Marcadores
 Marking	Marcação
 Match case	Diferenciar maiúsculas e minúsculas
 Material	Material
@@ -498,7 +502,6 @@ OK	OK
 Off	Desativado
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
-Only the items of this kind, e.g. part, symbol or title_block	Somente os itens deste tipo, p. ex. part, symbol ou title_block
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
 OpenECraft	OpenECraft
@@ -523,6 +526,7 @@ PLC	CLP
 PLC address {} used on several cards: {}	Endereço de CLP {} usado em vários cartões: {}
 PLC address {} used {} times on card {}	Endereço de CLP {} usado {} vezes no cartão {}
 PLC card	Cartão de CLP
+PLC channels	Canais de CLP
 PV array	Sistema fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Quantidade por embalagem
@@ -598,6 +602,7 @@ Previous page	Página anterior
 Price	Preço
 Price unit	Unidade de preço
 Privacy	Privacidade
+Problem	Problema
 Problems	Problemas
 Process engineering	Engenharia de processos
 Product	Produto
@@ -761,7 +766,6 @@ Stand-offs	Espaçadores
 Standard	Norma
 Standards	Normas
 Start	Início
-Start page	Página inicial
 Started	Iniciado
 State	Estado
 Status	Status
@@ -808,6 +812,7 @@ Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado
 The change could not be made an undo step and was not made	A alteração não pôde virar uma etapa de desfazer e não foi feita
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
+The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala
 The glare rating UGR {} is above its limit of {}	O índice de ofuscamento UGR {} está acima de seu limite de {}
@@ -871,6 +876,7 @@ Unknown parameter: {}	Parâmetro desconhecido: {}
 Unknown part: {}	Peça desconhecida: {}
 Unknown property: {}	Propriedade desconhecida: {}
 Unknown report scheme: {}	Esquema de relatório desconhecido: {}
+Unknown report step: {}	Etapa de relatório desconhecida: {}
 Unknown report: {}	Relatório desconhecido: {}
 Unknown scheme: {}	Esquema desconhecido: {}
 Unknown segment	Segmento desconhecido
@@ -954,6 +960,7 @@ yes	sim
 {} is missing at this revision	{} falta nesta revisão
 {} is not a PNG or JPEG image	{} não é uma imagem PNG ou JPEG
 {} is not defined	{} não está definido
+{} is used by: {}	{} é usado por: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, uniformidade {}
 {} mm	{} mm

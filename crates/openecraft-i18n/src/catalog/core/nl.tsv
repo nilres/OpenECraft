@@ -317,6 +317,9 @@ Coils / Relays	Spoelen / relais
 Coils and contacts	Spoelen en contacten
 Coils, valves, lamps, heaters and motors	Spoelen, ventielen, lampen, verwarmingselementen en motoren
 Collision	Botsing
+Colour of highlighted objects	Kleur van gemarkeerde objecten
+Colour of new objects being placed	Kleur van nieuwe objecten tijdens het plaatsen
+Colour of selected objects	Kleur van geselecteerde objecten
 Column Segment is missing	Kolom Segment ontbreekt
 Column of the main function	Kolom van de hoofdfunctie
 Column {} cannot be changed	Kolom {} kan niet worden gewijzigd
@@ -336,9 +339,7 @@ Conductor class	Geleiderklasse
 Conductors selected for current-carrying capacity and voltage drop	Geleiders gekozen op stroombelastbaarheid en spanningsval
 Conduit	Installatiebuis
 Connected	Aangesloten
-Connection definition point on page {} is not applied to its connection	Verbindingsdefinitiepunt op pagina {} is niet toegepast op zijn verbinding
 Connection definition point on page {} is not on a wire	Verbindingsdefinitiepunt op pagina {} ligt niet op een draad
-Connection definitions	Verbindingsdefinities
 Connection list	Verbindingslijst
 Connection point descriptions	Beschrijvingen van aansluitpunten
 Connection point {} is in more than one pair the current passes through	Aansluitpunt {} staat in meer dan één paar waar de stroom doorheen gaat
@@ -347,7 +348,9 @@ Connection point {} lies on another one.	Aansluitpunt {} ligt op een ander aansl
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Het verbindingssymbool op pagina {} bedraadt zijn verbinding in een lus: de symbolen van de verbinding geven haar meer draden dan haar apparaten nodig hebben
 Connection symbols	Verbindingssymbolen
 Connection type	Aansluittype
+Connection {}	Verbinding {}
 Connection {} has contradicting connection definition points	Verbinding {} heeft tegenstrijdige verbindingsdefinitiepunten
+Connection {} is drawn: its planned definition point on page {} is not read	Verbinding {} is getekend: het geplande definitiepunt op pagina {} wordt niet gelezen
 Connections of the conductors	Verbindingen van de geleiders
 Connector pin-outs and flat cables	Pinbezettingen van connectoren en platte kabels
 Connector pin-outs: mating faces and pin tables (SVG)	Pinbezettingen: steekzijden en pintabellen (SVG)
@@ -397,6 +400,7 @@ Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} bu
 Copper-bonded steel	Verkoperd staal
 Copy ({}) of the archive of {}	Kopie ({}) van het archief van {}
 Copy ({}) of the archive of {}: {}	Kopie ({}) van het archief van {}: {}
+Core {}	Ader {}
 Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
@@ -466,6 +470,8 @@ Daylight: no window to the sky	Daglicht: geen raam naar de hemel
 Daylight: the room has no window to the sky, asked for {}	Daglicht: de ruimte heeft geen raam naar de hemel, gevraagd {}
 Default {} ({})	Standaard {} ({})
 Definition	Definitie
+Definition points on no line	Definitiepunten op geen lijn
+Definition points that contradict each other	Tegenstrijdige definitiepunten
 Degree	Graad
 Degree Celsius	Graad Celsius
 Degree Fahrenheit	Graad Fahrenheit
@@ -529,6 +535,7 @@ Disconnector 3-pole, lockable	Scheidingsschakelaar 3-polig, afsluitbaar
 Disconnector 4-pole	Scheidingsschakelaar 4-polig
 Disconnector 4-pole, lockable	Scheidingsschakelaar 4-polig, afsluitbaar
 Displacement	Slagvolume
+Distance at which the pointer snaps to a key point	Afstand waarop de aanwijzer naar een sleutelpunt springt
 Distribution board	Verdeelinrichting
 Distribution board (IEC 61439)	Verdeelinrichting (IEC 61439)
 Division by zero in the formula	Deling door nul in de formule
@@ -843,6 +850,7 @@ Heating element three-phase	Verwarmingselement driefasig
 Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
 Height of the room	Hoogte van de ruimte
 Hertz	Hertz
+Hide the axis triad of the 3D view	Assenkruis van de 3D-weergave verbergen
 High-risk task area	Hoogrisico-taakgebied
 Higher-level product (-)	Bovenliggend product (-)
 Higher-level product of the page	Bovenliggend product van de pagina
@@ -867,6 +875,7 @@ Hose	Slang
 Hose configuration	Slangconfiguratie
 Hose defaults	Standaardwaarden voor slangen
 Hose list	Slangenlijst
+Hose {}	Slang {}
 Hose {} – {} without length	Slang {} – {} zonder lengte
 Hose {} – {}: length {} m shorter than the routed {} m	Slang {} – {}: lengte {} m korter dan de gerouteerde {} m
 Hose {}: different media on its wires ({})	Slang {}: verschillende media op de draden ervan ({})
@@ -874,6 +883,7 @@ Hose {}: different nominal sizes on its wires ({})	Slang {}: verschillende nomin
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: lengte {} m korter dan de 3D-route van {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: drukleiding {} verbonden met retour / ontluchting {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: geschikt voor {} bar, werkdruk {} bar
+Hoses	Slangen
 Hour	Uur
 Hour meter	Bedrijfsurenteller
 House connection box	Huisaansluitkast
@@ -1039,6 +1049,7 @@ Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
 Line reactor	Netsmoorspoel
 Linear motor 3-phase	Lineaire motor 3-fasig
 Lines of the type {} are drawn dashed.	Lijnen van het type {} worden gestreept getekend.
+List of values	Lijst met waarden
 Literal braces	Accolades (letterlijk)
 Litre per minute	Liter per minuut
 Litre per second	Liter per seconde
@@ -1104,11 +1115,13 @@ Manual switch NO, latching	Handschakelaar maakcontact, vergrendelend
 Manual work	Handwerk
 Manufacturer's table	Fabrikanttabel
 Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
+Marker {}	Markering {}
 Marking (CSV)	Markering (CSV)
 Marking (Excel)	Markering (Excel)
 Mass	Massa
 Mating faces	Steekzijden
 Max. pressure (bar)	Max. druk (bar)
+Maximum	Maximum
 Maximum ambient temperature	Maximale omgevingstemperatuur
 Maximum conductor cross-section	Maximale aderdoorsnede
 Maximum installation altitude	Maximale opstellingshoogte
@@ -1145,6 +1158,7 @@ Millibar	Millibar
 Millimetre	Millimeter
 Millisecond	Milliseconde
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimale omgevingstemperatuur
 Minimum bending radius	Minimale buigradius
 Minimum clearance	Minimale afstand
@@ -1240,6 +1254,8 @@ Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de 
 Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
+Net {}	Net {}
+Nets	Netten
 Network (m)	Net (m)
 Neutral (N)	Neutrale geleider (N)
 Neutral and protective conductors identified	Nul- en beschermingsleidingen gemarkeerd
@@ -1404,6 +1420,7 @@ Overvoltage relay	Overspanningsrelais
 Own item {}	Eigen punt {}
 P&ID / process (ISO 10628)	P&ID / proces (ISO 10628)
 P&ID number	P&ID-nummer
+PCT loop {}	PCT-lus {}
 PCT loop {} has no instrument in the P&ID	PCT-lus {} heeft geen instrument in het P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	PCT-lus {} staat in het P&ID maar niet in de voorplanning
 PCT loop {}: devices not in the schematic yet: {}	PCT-lus {}: apparaten nog niet in het schema: {}
@@ -1425,6 +1442,7 @@ PLC card 8 digital outputs	PLC-kaart 8 digitale uitgangen
 PLC card data of {} without PLC points	PLC-kaartgegevens van {} zonder PLC-aansluitingen
 PLC card {} is not assigned to a station	PLC-kaart {} is niet aan een station toegewezen
 PLC card {}: station {} does not exist	PLC-kaart {}: station {} bestaat niet
+PLC channel {}	PLC-kanaal {}
 PLC connection point	PLC-aansluitpunt
 PLC data	PLC-gegevens
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-operandcommentaren voor Mitsubishi GX Works (CSV)
@@ -1538,6 +1556,8 @@ Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
 Plug male pin	Stekkerpen
 Plug pin and socket	Stekkerpen en -bus
+Plug pin {}	Stekkerpen {}
+Plug pins	Stekkerpennen
 Plug tag, e.g. -X10 (default: all plugs)	Connectorcode, bijv. -X10 (standaard: alle connectoren)
 Plug, socket outlet	Stekker, wandcontactdoos
 Plug-in jumper	Insteekbrug
@@ -1610,7 +1630,6 @@ Pressure switch NO	Drukschakelaar maakcontact
 Pressure switch NO (NFPA)	Drukschakelaar maakcontact (NFPA)
 Primary voltage	Primaire spanning
 Printed circuit board {}	Printplaat {}
-Problem	Probleem
 Process component	Procescomponent
 Process connection	Procesaansluiting
 Process function	Procesfunctie
@@ -1947,6 +1966,7 @@ Single-pole switching devices in the line conductors	Eenpolige schakelaars in de
 Siren	Sirene
 Site address	Adres van de opstellingsplaats
 Size (mm)	Grootte (mm)
+Size of the grips of a selected item	Grootte van de grepen van een geselecteerd element
 Skipped	Overgeslagen
 Slats	Lamellen
 Slats are above 0 and at most 500 mm wide and apart	Lamellen zijn groter dan 0 en hoogstens 500 mm breed en uit elkaar
@@ -2112,6 +2132,7 @@ Terminal parts	Artikelen draadeinden
 Terminal strip data of {} without terminals	Klemmenstrookgegevens van {} zonder klemmen
 Terminal strip overview	Overzicht klemmenstroken
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
+Terminal {}	Klem {}
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
@@ -2235,6 +2256,8 @@ The record of the key {} has the ID {}	Het record van de sleutel {} heeft het ID
 The record {} belongs in {}	Het record {} hoort in {}
 The reference drawing has no scale	De referentietekening heeft geen schaal
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	De relaisschakeling van niveau 2 ingebouwd in een kast met twee montageniveaus: installatieautomaat en klemmenstrook op de montageplaat, het relais op een plaat op afstandsbouten ervoor met een eigen montagerail en kabelgoot, drukknoppen en lampen in de deur; de draden tussen de twee niveaus worden in 3D om de plaat heen gelegd en geven hun lengtes, de plaat heeft een eigen boorpatroon en de afstandsbouten worden in de montageplaat geboord.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	De rapportdefinitie gebruikt {}, dat deze versie van OpenECraft niet kent: mogelijk is een nieuwere versie nodig
+The report step {} gave a row with {} values for {} columns	De rapportstap {} gaf een rij met {} waarden voor {} kolommen
 The representation type {} is not active in this project	Het weergavetype {} is niet actief in dit project
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	De vereiste verlichtingssterkte kan niet negatief zijn, de gelijkmatigheid ligt tussen 0 en 1
 The result of a format needs at least one part	Het resultaat van een indeling heeft minstens één deel nodig
@@ -2286,6 +2309,7 @@ Through-beam transmitter	Eenrichtingslichtsluis zender
 Thyristor	Thyristor
 Tightening torque	Aanhaalmoment
 Tilted on a flat roof	Schuin op een plat dak
+Time a key point stays marked after the pointer left it	Tijd dat een sleutelpunt gemarkeerd blijft nadat de aanwijzer het verliet
 Time function	Tijdfunctie
 Time range	Tijdbereik
 Time relay coil KT (GB)	Spoel tijdrelais KT (GB)
@@ -2340,7 +2364,9 @@ Tripping characteristic	Uitschakelkarakteristiek
 Trunking	Kabelgoot
 Tube	Buis (flexibel)
 Tubes	Slangen
+Tubing	Buizen
 Tubing / piping list	Buis- / leidinglijst
+Tubing {}	Buis {}
 Turned once (quarter landing)	Eenmaal gedraaid (kwartbordes)
 Turned twice (two quarter landings)	Tweemaal gedraaid (twee kwartbordessen)
 Twin ferrule	Dubbele adereindhuls
@@ -2717,6 +2743,7 @@ yellow	geel
 {} single part assignments converted to part lists	{} afzonderlijke artikeltoewijzingen omgezet in artikellijsten
 {} stands outside the plot boundary	{} staat buiten de perceelgrens
 {} symbols, {} wires, {} texts / graphics	{} symbolen, {} draden, {} teksten / grafieken
+{} takes a colour written #rrggbb, not {}	{} neemt een kleur geschreven als #rrggbb, niet {}
 {} takes a whole number from {} to {}	{} neemt een geheel getal van {} tot {}
 {} takes {} values	{} heeft {} waarden nodig
 {} texts are not translated into {}	{} teksten zijn niet vertaald in {}

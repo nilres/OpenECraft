@@ -9,7 +9,7 @@
 
 use crate::engine::{Object, Op, PropRef, TypedOp};
 use crate::model::released::Refusal;
-use crate::model::{Page, PageKind, Project, SymbolInst};
+use crate::model::{Page, Project, SymbolInst};
 use crate::model::options::Item;
 use crate::model::panel::{ItemKind, PanelItem};
 use crate::representation;
@@ -25,6 +25,12 @@ impl SymbolInst {
     /// Whether the symbol is a further placement of a function drawn elsewhere.
     pub fn is_placement(&self) -> bool {
         self.function != 0
+    }
+
+    /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
+    /// wrongly: a further placement, or an auxiliary function.
+    pub fn newest_format(&self) -> bool {
+        self.is_placement() || self.auxiliary
     }
 
     /// What the symbol is in the evaluation: the function of its definition, an overview
@@ -237,10 +243,10 @@ pub fn draws_main(prj: &Project, s: &SymbolInst) -> bool {
 }
 
 /// The functions of the device `tag` that carry or could carry its main role, in page order: the symbols of
-/// a main function on schematic pages, without one the auxiliary ones among them, then the functions drawn in
+/// a main function on analysed pages, without one the auxiliary ones among them, then the functions drawn in
 /// single-line and the like.
 pub fn main_candidates(prj: &Project, tag: &str) -> Vec<u64> {
-    let mine = || prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
+    let mine = || prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && !s.is_placement() && s.box_role.is_device());
     let func = |s: &SymbolInst| prj.symbol(&s.sym).map(|d| s.func(&d));
     let mains: Vec<u64> = mine().filter(|(_, s)| matches!(func(s), Some(Func::Main { .. }))).map(|(_, s)| s.id).collect();
     if !mains.is_empty() {
@@ -369,7 +375,7 @@ pub struct Follow {
 /// that lost its main function or is new (a copy, another tag). Released and protected ones stay as they are.
 fn promoted(prj: &Project, before: &Project) -> BTreeSet<u64> {
     fn open(prj: &Project) -> impl Iterator<Item = (u64, &SymbolInst)> {
-        prj.pages.iter().filter(|p| p.kind == PageKind::Schematic && !p.locked).flat_map(|p| p.symbols.iter().map(move |s| (p.id, s)))
+        prj.pages.iter().filter(|p| prj.analysed(p) && !p.locked).flat_map(|p| p.symbols.iter().map(move |s| (p.id, s)))
     }
     let held = &before.protection.objects;
     let auxiliary = || open(prj).filter(|(page, s)| s.auxiliary && !held.contains_key(page) && !held.contains_key(&s.id) && draws_main(prj, s)).map(|(_, s)| s);
@@ -494,10 +500,16 @@ pub fn refused(before: &Project, after: &Project) -> Option<String> {
 
 // ------------------------------------------------------------- copies
 
-/// Points the placements of `page` to the new ids of their functions; a link without one stays.
+/// Points the placements of `page` to the new ids of their functions, and the pre-planned definition
+/// points to those of the symbols they connect; a link without one stays.
 pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     for s in page.symbols.iter_mut().filter(|s| s.is_placement()) {
         s.function = new(s.function).unwrap_or(s.function);
+    }
+    for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some()) {
+        for end in [&mut c.from, &mut c.to].into_iter().flatten() {
+            end.0 = new(end.0).unwrap_or(end.0);
+        }
     }
 }
 

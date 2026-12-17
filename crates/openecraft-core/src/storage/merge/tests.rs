@@ -1149,7 +1149,11 @@ fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name
 fn a_merged_index_takes_the_format_its_standards_need() {
     use crate::model::{FORMAT, STANDARDS_FORMAT};
     let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
-    let mut base = demo_project();
+    // Without the points placed for wire numbers, which need a newer format on their own.
+    let mut plain = demo_project();
+    plain.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    plain.format = plain.file_format();
+    let mut base = plain.clone();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
     // We add a frame to NFPA (format 9 as before), they take IEC's out (format 8): the standards
     // are a conflict that keeps ours, the format must not take their change alone.
@@ -1162,11 +1166,14 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     assert!(merged.standards.libraries.contains_key("nfpa"));
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(STANDARDS_FORMAT));
     // Both sides without standards: the older format stays.
-    let plain = demo_project();
     let mut renamed = plain.clone();
     renamed.info.name = "Renamed".into();
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
+    // One side numbers the wires (format 11), the other renames: the merge keeps the newer format.
+    let numbered = demo_project();
+    let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&numbered).unwrap());
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::NEWEST_FORMAT));
 }
 
 #[test]
@@ -1193,4 +1200,54 @@ fn pages_added_on_two_branches_merge_in_the_page_order_of_a_project_folder() {
     assert!(merged.conflicts.is_empty(), "{:?}", merged.conflicts);
     let text = String::from_utf8(merged.content).unwrap();
     assert!(text.contains(&format!("\"{}\"", ours.pages.last().unwrap().id)) && text.contains(&format!("\"{}\"", theirs.pages.last().unwrap().id)), "{text}");
+}
+
+fn report_definition(name: &str) -> crate::model::forms::ReportDef {
+    let column = crate::model::forms::ReportColumn { header: "Page".into(), format: "page.name".into(), ..Default::default() };
+    crate::model::forms::ReportDef { name: name.into(), columns: vec![column], ..Default::default() }
+}
+
+#[test]
+fn two_branches_that_change_different_report_definitions_merge_cleanly() {
+    let mut base = demo_project();
+    base.forms.report_defs = vec![report_definition("a"), report_definition("b")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.forms.report_defs[0].title = "Ours".into();
+    theirs.forms.report_defs[1].total = true;
+    // A definition each side adds is a file of its own.
+    ours.forms.report_defs.push(report_definition("ours"));
+    ours.sync_library_ids(&base);
+    theirs.forms.report_defs.push(report_definition("theirs"));
+    theirs.sync_library_ids(&base);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut names: Vec<&str> = merged.forms.report_defs.iter().map(|d| d.name.as_str()).collect();
+    names.sort();
+    assert_eq!(names, ["a", "b", "ours", "theirs"]);
+    assert_eq!(merged.forms.report_defs.iter().find(|d| d.name == "a").unwrap().title, "Ours");
+    assert!(merged.forms.report_defs.iter().find(|d| d.name == "b").unwrap().total);
+    // The same definition changed on both sides is a conflict of its file.
+    theirs.forms.report_defs[0].title = "Theirs".into();
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/report_definition/"), "{conflicts:?}");
+}
+
+#[test]
+fn a_branch_of_layout_12_that_added_a_report_definition_merges_with_a_branch_of_their_library_files() {
+    let old = crate::storage::library::layout_12_files;
+    let base = demo_project();
+    let mut ours = base.clone();
+    ours.forms.report_defs.push(report_definition("ours"));
+    let mut theirs = base.clone();
+    theirs.forms.report_defs.push(report_definition("theirs"));
+    for (o, t) in [(folder_files(&ours), old(&theirs)), (old(&theirs), folder_files(&ours))] {
+        let (out, conflicts) = merge_files(&old(&base), &o, &t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        // Read: the definitions of both, those of the forms after those of the files.
+        let names: Vec<String> = join_folder(&out).forms.report_defs.into_iter().map(|d| d.name).collect();
+        assert_eq!(names, ["ours", "theirs"]);
+    }
 }

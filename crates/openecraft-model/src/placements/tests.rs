@@ -153,3 +153,34 @@ fn auxiliary_changes_main_functions_only() {
     s.auxiliary = false;
     assert!(!serde_json::to_string(&s).unwrap().contains("auxiliary"));
 }
+
+#[test]
+fn a_property_of_a_function_is_read_without_a_search_for_its_placements() {
+    use crate::properties::{get, keep_device_symbols, Object};
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", crate::model::PageKind::Schematic)], ..Default::default() };
+    for id in 10..13 {
+        prj.pages[0].symbols.push(SymbolInst { id, tag: "-K1".into(), function_text: format!("Text {id}"), ..Default::default() });
+    }
+    let _kept = keep_device_symbols(&prj);
+    for id in 10..13 {
+        assert_eq!(get(&prj, &Object::Function(id), "function.function_text"), format!("Text {id}"));
+    }
+    assert!(prj.places().is_empty(), "every entry is a search through the pages");
+}
+
+#[test]
+fn the_main_function_of_a_device_is_on_a_page_of_an_analysed_type() {
+    use crate::model::page_types::PageType;
+    let mut prj = project();
+    prj.pages[1].symbols[0] = symbol(200, "-Q1", 0, "");
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.page_types.push(PageType { key: "wired".into(), base: "overview".into(), analysed: true, ..Default::default() });
+    assert_eq!(main_candidates(&prj, "-Q1"), [100, 200]);
+    prj.pages[0].type_key = "draft".into();
+    (prj.pages[1].kind, prj.pages[1].type_key) = (PageKind::Overview, "wired".into());
+    assert_eq!(main_candidates(&prj, "-Q1"), [200]);
+    assert!(may_be_main(&prj, 1, &prj.pages[1].symbols[0]));
+    assert!(!can_be_placement(&prj, 1, "coil"), "a multi-line symbol there is a function");
+    prj.pages[1].type_key.clear();
+    assert!(!may_be_main(&prj, 1, &prj.pages[1].symbols[0]) && can_be_placement(&prj, 1, "coil"));
+}

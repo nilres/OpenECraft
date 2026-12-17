@@ -42,6 +42,7 @@ At rest	In rust
 Automatic	Automatisch
 Automation	Automatisering
 Aux	Hulp
+Average	Gemiddeld
 Average illuminance	Gemiddelde verlichtingssterkte
 Barrier	Afscherming
 Below	Onder
@@ -120,6 +121,7 @@ Connecting…	Verbinden…
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
 Connection point	Aansluitpunt
+Connection point {}	Aansluitpunt {}
 Connection points	Aansluitpunten
 Connections	Verbindingen
 Connector	Connector
@@ -184,6 +186,7 @@ Diode	Diode
 Direction	Richting
 Discard	Verwerpen
 Discard changes	Wijzigingen verwerpen
+Discard the unsaved changes of {}?	De niet-opgeslagen wijzigingen van {} negeren?
 Disconnector, main switch	Scheidingsschakelaar, hoofdschakelaar
 Display	Weergave
 Document	Document
@@ -376,6 +379,7 @@ Maintenance factor	Onderhoudsfactor
 Manufacturer	Fabrikant
 Manufacturers	Fabrikanten
 Manufacturing	Productie
+Markers	Markeringen
 Marking	Markering
 Match case	Hoofdlettergevoelig
 Material	Materiaal
@@ -498,7 +502,6 @@ OK	OK
 Off	Uit
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
-Only the items of this kind, e.g. part, symbol or title_block	Alleen de items van deze soort, bijv. part, symbol of title_block
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
 OpenECraft	OpenECraft
@@ -523,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-adres {} op meerdere kaarten gebruikt: {}
 PLC address {} used {} times on card {}	PLC-adres {} {} keer op kaart {} gebruikt
 PLC card	PLC-kaart
+PLC channels	PLC-kanalen
 PV array	PV-veld
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
@@ -598,6 +602,7 @@ Previous page	Vorige pagina
 Price	Prijs
 Price unit	Prijseenheid
 Privacy	Privacy
+Problem	Probleem
 Problems	Problemen
 Process engineering	Procestechniek
 Product	Product
@@ -761,7 +766,6 @@ Stand-offs	Afstandsbouten
 Standard	Norm
 Standards	Normen
 Start	Begin
-Start page	Startpagina
 Started	Gestart
 State	Status
 Status	Status
@@ -808,6 +812,7 @@ Texts	Teksten
 The PLC plugin is switched off	De PLC-plugin is uitgeschakeld
 The change could not be made an undo step and was not made	De wijziging kon geen stap voor ongedaan maken worden en is niet uitgevoerd
 The doors shown closed (otherwise they are left out and the inside shows)	De deuren gesloten getoond (anders worden ze weggelaten en is de binnenkant te zien)
+The first {} of {} rows	De eerste {} van {} rijen
 The freestanding PV array {} stands outside the plot boundary	Het vrijstaande PV-veld {} staat buiten de perceelgrens
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	De verblinding wordt beoordeeld op aangenomen zitplaatsen: op een raster, zittend, kijkend langs beide assen van de ruimte
 The glare rating UGR {} is above its limit of {}	De verblindingswaarde UGR {} ligt boven zijn limiet van {}
@@ -870,6 +875,7 @@ Unknown parameter: {}	Onbekende parameter: {}
 Unknown part: {}	Onbekend artikel: {}
 Unknown property: {}	Onbekende eigenschap: {}
 Unknown report scheme: {}	Onbekend rapportschema: {}
+Unknown report step: {}	Onbekende rapportstap: {}
 Unknown report: {}	Onbekend rapport: {}
 Unknown scheme: {}	Onbekend schema: {}
 Unknown segment	Onbekend segment
@@ -953,6 +959,7 @@ yes	ja
 {} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
 {} is not defined	{} is niet gedefinieerd
+{} is used by: {}	{} wordt gebruikt door: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, gelijkmatigheid {}
 {} mm	{} mm

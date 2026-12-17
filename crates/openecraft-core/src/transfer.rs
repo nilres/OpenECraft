@@ -38,6 +38,8 @@ pub struct Copied {
     pub title_blocks: Vec<String>,
     /// Names of the report schemes that came along.
     pub schemes: Vec<String>,
+    /// Names of the report definitions that came along with their pages.
+    pub report_defs: Vec<String>,
     /// Keys of the page types that came along.
     pub page_types: Vec<String>,
     /// Names of the layers that came along.
@@ -64,7 +66,7 @@ pub struct Copied {
 impl Copied {
     /// How many definitions were copied because the target lacked them.
     pub fn definitions(&self) -> usize {
-        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.page_types.len() + self.layers.len() + self.connection_classes.len() + self.options.len() + self.networks.len() + self.properties.len()
+        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.report_defs.len() + self.page_types.len() + self.layers.len() + self.connection_classes.len() + self.options.len() + self.networks.len() + self.properties.len()
     }
 }
 
@@ -140,7 +142,7 @@ fn copy_title_block(from: &Project, to: &mut Project, name: &str, copied: &mut C
     }
 }
 
-/// Copies the plot frame, title block and report scheme a page names when `to` has
+/// Copies the plot frame, title block, report definition and report scheme a page names when `to` has
 /// none of that name; with the name of its own `to` draws the page in its own. The frame
 /// is the one `from`'s standards find. A report scheme is one of the page's report kind.
 fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
@@ -152,6 +154,15 @@ fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut C
         }
     }
     copy_title_block(from, to, &page.title_block, copied);
+    if let PageKind::Report(kind) = page.kind {
+        let frozen = page.report.as_ref().is_some_and(|r| r.frozen.is_some());
+        if !frozen && !to.forms.report_defs.iter().any(|d| d.name == kind.as_str()) {
+            if let Some(d) = from.forms.report_defs.iter().find(|d| d.name == kind.as_str()) {
+                to.forms.report_defs.push(d.clone());
+                copied.report_defs.push(d.name.clone());
+            }
+        }
+    }
     let scheme = page.report.as_ref().map(|r| r.scheme.as_str()).unwrap_or_default();
     if let (PageKind::Report(kind), false) = (page.kind, scheme.is_empty()) {
         let of = |s: &&crate::model::forms::ReportScheme| s.kind == kind && s.name == scheme;
@@ -497,8 +508,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     copy_properties(&stage, to, values, &mut copied);
     copy_library(&stage, to, &stage.pages, &parts, &mut copied);
     let mut at = at.min(to.pages.len());
-    let numbers: BTreeSet<String> = to.pages.iter().flat_map(|p| p.wires.iter().map(|w| &w.number).chain(p.conn_defs.iter().map(|c| &c.number)))
-        .filter(|n| !n.is_empty()).cloned().collect();
+    let numbers: BTreeSet<String> = to.pages.iter().flat_map(|p| p.conn_defs.iter().map(|c| &c.number)).filter(|n| !n.is_empty()).cloned().collect();
     // The new ids of each copied page by the old ones (a page chosen twice is copied twice).
     let mut new = BTreeMap::new();
     // Those of all copied pages, for the placements of a function on another one.
@@ -528,11 +538,8 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
         page.locked = false;
         page.generated = false;
         // A fixed number the target uses already (a copy within the project) would name two
-        // potentials: it goes, as with pasted objects.
-        for w in page.wires.iter_mut().filter(|w| !w.number_fixed || numbers.contains(&w.number)) {
-            w.number.clear();
-            w.number_fixed = false;
-        }
+        // potentials: it goes, as with pasted objects; an automatic one goes anyway.
+        page.conn_defs.retain(|c| !c.hidden || (c.fixes_number() && !numbers.contains(&c.number)));
         for c in page.conn_defs.iter_mut().filter(|c| numbers.contains(&c.number)) {
             c.number.clear();
         }
@@ -556,7 +563,12 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     }
     for (id, own) in &pages_new {
         if let Some(page) = to.pages.iter_mut().find(|p| p.id == *id) {
-            crate::placements::remap(page, |f| own.get(&f).or_else(|| pages_new.iter().find_map(|(_, new)| new.get(&f))).copied());
+            let new = |f: u64| own.get(&f).or_else(|| pages_new.iter().find_map(|(_, new)| new.get(&f))).copied();
+            // A connection planned to a symbol that is not copied stays with the source.
+            let lone: BTreeSet<u64> = page.conn_defs.iter().filter(|c| c.planned().is_some_and(|(a, b)| new(a.0).is_none() || new(b.0).is_none())).map(|c| c.id).collect();
+            page.conn_defs.retain(|c| !lone.contains(&c.id));
+            copied.objects.retain(|id| !lone.contains(id));
+            crate::placements::remap(page, new);
         }
     }
     to.move_values_to_rows();

@@ -1,7 +1,7 @@
 //! Live function references shared by property fields, drawing and extension queries.
 
 use crate::index::{DeviceEntry, Index, Loc};
-use crate::model::{Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
+use crate::model::{ContactImageForm, Project, SymbolInst, DEFAULT_INTERRUPTION_TEXT};
 use crate::netlist::PinRef;
 use crate::representation;
 use crate::symbols::{BlockRow, ContactKind, Func, Prim, SymbolDef};
@@ -195,17 +195,21 @@ impl Reference {
 /// The further placements of the function `function` of `device` in types that count for cross references (roadmap 2.19):
 /// by type, then in schematic order; with [`crate::model::CrossRefs::first_only`] the first of each type.
 pub fn placed<'a>(prj: &Project, device: &'a DeviceEntry, function: u64) -> Vec<&'a Loc> {
-    let mut found: Vec<(usize, &Loc)> = device
-        .overviews
-        .iter()
-        .filter_map(|loc| {
-            let s = prj.pages.get(loc.page)?.symbols.iter().find(|s| s.id == loc.sym_id).filter(|s| s.is_placement() && s.function == function)?;
-            let ty = representation::symbol_type(prj, loc.page, &s.sym);
+    // Each page once: a strip can have hundreds of overviews, and each of its functions asks in every frame.
+    let mut pages: Vec<usize> = device.overviews.iter().map(|loc| loc.page).collect();
+    pages.sort_unstable();
+    pages.dedup();
+    let mut found: Vec<(usize, &Loc)> = pages
+        .into_iter()
+        .flat_map(|page| prj.pages.get(page).into_iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement() && s.function == function).map(move |s| (page, s)))
+        .filter_map(|(page, s)| {
+            let loc = device.overviews.iter().find(|loc| loc.page == page && loc.sym_id == s.id)?;
+            let ty = representation::symbol_type(prj, page, &s.sym);
             let at = representation::TYPES.iter().position(|t| t.key == ty.key)?;
             ty.counts_for_cross_reference.then_some((at, loc))
         })
         .collect();
-    found.sort_by_key(|(ty, loc)| (*ty, loc.order(prj)));
+    found.sort_by_cached_key(|(ty, loc)| (*ty, loc.order(prj)));
     if prj.xref.first_only {
         found.dedup_by_key(|(ty, _)| *ty);
     }
@@ -238,7 +242,8 @@ pub fn of_symbol(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sym
     references(prj, idx, page_i, def, symbol, true)
 }
 
-/// [`of_symbol`]; without `contacts` the main function of a device leaves out its contacts and boxes.
+/// [`of_symbol`]; without `contacts` the main function of a device leaves out its contacts
+/// and the other functions its contact image shows ([`in_contact_image`]), keeping the rest, PLC points and boxes.
 fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol: &SymbolInst, contacts: bool) -> Vec<Reference> {
     let mut refs = Vec::new();
     let mut add = |loc: &Loc| {
@@ -263,9 +268,13 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
         }
         Func::Main { .. } => {
             if let Some(device) = device {
-                if contacts { for loc in &aux_order(prj, &symbol.tag, &device.auxs) { add(loc); } }
+                for loc in &aux_order(prj, &symbol.tag, &device.auxs) {
+                    if contacts || !image_shows(prj, loc) {
+                        add(loc);
+                    }
+                }
                 for loc in &device.plc_points { add(loc); }
-                if contacts { for loc in per_type(prj, device.boxes.iter().filter(|l| l.page != page_i)) { add(loc); } }
+                for loc in per_type(prj, device.boxes.iter().filter(|l| l.page != page_i)) { add(loc); }
             }
         }
         Func::Interruption => {
@@ -283,6 +292,19 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
         refs.extend(placed.into_iter().map(|loc| Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page), sym_id: loc.sym_id }));
     }
     refs
+}
+
+/// Whether the contact image of a main function with one (`mirror`) has a row for the auxiliary function `symbol`: for
+/// each contact, and for a function that is none (a shunt trip, a motor operator) in the form that has room for its own
+/// symbol. The others are in the tag block of the main function.
+pub fn in_contact_image(prj: &Project, def: &SymbolDef, symbol: &SymbolInst) -> bool {
+    let own_symbol = || !symbol.auxiliary && !prj.xref.hide_contact_image && prj.xref.contact_image_form == ContactImageForm::Mirror;
+    def.contact_kind().is_some() || own_symbol()
+}
+
+fn image_shows(prj: &Project, loc: &Loc) -> bool {
+    let symbol = prj.pages.get(loc.page).and_then(|p| p.symbols.iter().find(|s| s.id == loc.sym_id));
+    symbol.is_some_and(|s| prj.symbol(&s.sym).is_some_and(|def| in_contact_image(prj, &def, s)))
 }
 
 pub fn text(refs: &[Reference]) -> String {

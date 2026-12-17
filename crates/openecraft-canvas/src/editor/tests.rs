@@ -1035,6 +1035,7 @@ fn typed_points_place_connection_definitions() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![]);
     assert_eq!(prj.pages[0].conn_defs.len(), 1);
     assert_eq!(prj.pages[0].conn_defs[0].pos, p(100.0, 60.0));
+    assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (5, 0.375), "bound to the wire clicked");
     assert_eq!(ed.tool, Tool::ConnDef, "the tool stays for the next point");
 }
 
@@ -1677,6 +1678,35 @@ fn ctrl_click_on_a_cross_reference_leads_to_the_counterpart() {
     };
     assert_eq!(press(&mut ed, &mut prj, Modifiers::default()), None, "a plain click only selects");
     assert_eq!(press(&mut ed, &mut prj, Modifiers::COMMAND | Modifiers::CTRL), Some((1, 8)));
+}
+
+#[test]
+fn every_reference_of_a_multiple_interruption_point_leads_to_its_own_page() {
+    let mut prj = Project::default();
+    for name in ["2", "3", "4", "5"] {
+        let id = prj.new_id();
+        prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+    }
+    // Two of the counterparts are on the same page.
+    for (page, id, y) in [(0, 7, 100.0), (1, 8, 100.0), (2, 9, 100.0), (2, 10, 160.0), (3, 11, 100.0)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(100.0, y), label: "L1_OUT".into(), ..Default::default() });
+    }
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    let idx = Index::build(&prj);
+    let s = prj.pages[0].symbols[0].clone();
+    let links = render::symbol_links(&prj, &idx, 0, &prj.symbol(&s.sym).unwrap(), &s);
+    assert_eq!(links.iter().map(|l| l.1).collect::<Vec<_>>(), vec![1, 2, 2, 3], "one link per counterpart: {links:?}");
+    let targets: Vec<_> = links.iter().map(|(r, _)| ed.link_at(&prj, &idx, 0, r.center())).collect();
+    assert_eq!(targets, vec![Some((1, 8)), Some((2, 9)), Some((2, 10)), Some((3, 11))], "each reference leads to its own counterpart");
+    // Also at its very edges, within the tolerance of its neighbours.
+    for ((r, _), target) in links.iter().zip(&targets) {
+        for x in [r.min.x + 0.05, r.max.x - 0.05] {
+            assert_eq!(&ed.link_at(&prj, &idx, 0, p(x, r.center().y)), target);
+        }
+    }
 }
 
 #[test]
@@ -2613,6 +2643,24 @@ fn the_status_line_names_the_region_under_the_pointer() {
 }
 
 #[test]
+fn the_status_line_names_a_further_placement_with_the_number_of_its_terminal() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    let symbol = |id: u64, x: f32| SymbolInst { id, sym: "term".into(), tag: "-X1".into(), pos: p(x, 60.0), ..Default::default() };
+    prj.pages[0].symbols = vec![SymbolInst { label: "47".into(), ..symbol(8, 60.0) }, SymbolInst { function: 8, ..symbol(9, 120.0) }];
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    for x in [60.0, 120.0] {
+        let at = ed.w2s(SCREEN, p(x, 60.0));
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+        assert!(ed.status.contains("-X1") && ed.status.ends_with(" 47"), "{}", ed.status);
+    }
+}
+
+#[test]
 fn leaving_the_page_hides_the_keyboard_cursor_so_the_next_toggle_shows_it() {
     let mut ed = Editor::default();
     ed.key_cursor.toggle();
@@ -2946,4 +2994,68 @@ fn a_filled_spline_takes_the_points_its_zoom_needs() {
     let (near, far) = (vertices(40.0), vertices(1.0));
     assert!(far >= 40 && far * 2 < every_half, "{far} of {every_half}");
     assert!(near > far, "finer when zoomed in: {near} {far}");
+}
+
+#[test]
+fn leaving_the_page_forgets_the_key_point_held() {
+    let mut ed = Editor { tool: Tool::Wire, ..Default::default() };
+    let found = Snap { point: p(10., 10.), kind: SnapKind::Endpoint };
+    assert_eq!(crate::env::held_key_point(Some(found), &mut ed.snap_held, 1.0, 3.0), Some(found));
+    ed.snap_found = Some(found);
+    ed.leave_page();
+    assert_eq!((ed.snap_found, ed.snap_held), (None, None));
+    assert_eq!(crate::env::held_key_point(ed.snap_found, &mut ed.snap_held, 1.5, 3.0), None, "no marker of the page before");
+}
+
+#[test]
+fn the_handle_size_of_the_user_sets_how_near_the_grips_take_the_pointer() {
+    use openecraft_core::settings::{with_levels, Levels, HANDLE_SIZE};
+    let mut prj = Project::default();
+    prj.pages[0].graphics_mut().dimensions_mut().push(Dimension { id: 2, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10., 20.), b: p(50., 20.), ..Default::default() });
+    let mut ed = Editor { zoom: 1., ..Default::default() };
+    // 8 px beside the grip and the wire end: beyond the default 5 px, within 9 px of 15 px grips.
+    let (at_grip, at_end) = (p(2., 60.), p(2., 20.));
+    ed.selection.insert(2);
+    assert_eq!(ed.grip_hit(&prj, 0, at_grip), None);
+    ed.selection = [1].into_iter().collect();
+    assert_eq!(ed.wire_end_hit(&prj, 0, at_end), None);
+    let large = Levels { user: [(HANDLE_SIZE.to_string(), "15".to_string())].into_iter().collect(), ..Default::default() };
+    with_levels(large, || {
+        assert_eq!(ed.wire_end_hit(&prj, 0, at_end).map(|(id, a, _)| (id, a)), Some((1, true)));
+        ed.selection = [2].into_iter().collect();
+        assert_eq!(ed.grip_hit(&prj, 0, at_grip), Some((2, Grip::Point(0))));
+    });
+}
+
+#[test]
+fn the_key_point_radius_of_the_user_sets_how_near_the_pointer_snaps() {
+    use openecraft_core::settings::{with_levels, Levels, KEY_POINT_RADIUS};
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.3, 20.7), b: p(50.3, 20.7), ..Default::default() });
+    let mut ed = Editor { snap_kinds: SnapKinds::default().toggled(SnapKind::Endpoint), ..Default::default() };
+    // 20 px left of the end of the wire: beyond the default 10 px, within 30 px.
+    let w = p(10.3 - 20.0 / ed.zoom, 20.7);
+    ed.snap_pointer(&prj, 0, 1, w, None);
+    assert_eq!(ed.snap_found, None);
+    let levels = Levels { user: [(KEY_POINT_RADIUS.to_string(), "30".to_string())].into(), ..Default::default() };
+    with_levels(levels, || assert_eq!(ed.snap_pointer(&prj, 0, 1, w, None), p(10.3, 20.7)));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Endpoint));
+}
+
+#[test]
+fn the_colours_of_the_user_paint_the_selection_the_highlight_and_new_objects() {
+    use openecraft_core::settings::{with_levels, Levels, HIGHLIGHT_COLOR, NEW_OBJECT_COLOR, SELECTION_COLOR};
+    let theme = Palette::new(false);
+    let user = [(SELECTION_COLOR, "#00ff00"), (HIGHLIGHT_COLOR, "#0000ff"), (NEW_OBJECT_COLOR, "#ff0000")];
+    let levels = Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
+    with_levels(levels, || {
+        for dark in [false, true] {
+            let pal = Palette::new(dark);
+            assert_eq!(pal.ink(Ink::Selected), Color32::from_rgb(0, 255, 0));
+            assert_eq!(pal.ink(Ink::Highlight), Color32::from_rgb(0, 0, 255));
+            assert_eq!(pal.ink(Ink::Ghost), Color32::from_rgba_unmultiplied(255, 0, 0, theme.ghost.a()));
+        }
+    });
+    assert_eq!(Palette::new(false).selected, theme.selected, "without a colour of the user: the theme's");
 }
